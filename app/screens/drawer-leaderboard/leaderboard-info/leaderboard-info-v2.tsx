@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { FlatList, ImageBackground, View } from 'react-native'
+import { Alert, FlatList, ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -14,7 +14,7 @@ import {
   SwipeModal,
 } from '@components'
 import { DATE_FORMAT, Device, formatDate, images } from '@utils'
-import { useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE, STAKES_IMAGE_BACKGROUND } from '@constants'
 
@@ -26,6 +26,7 @@ import { FloatingRedirection } from '../components/floating-redirection'
 import { makeStyles } from './leaderboard-info-v2-styles'
 import DateContainer from './components/date-container/date-container'
 import Arrow from '../assets/gradient-arrow.svg'
+import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated'
 
 const MAX_SCROLL_ITEMS = 20
 
@@ -68,6 +69,29 @@ export interface LeaderboardInfoProps {
   }
 }
 
+const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, text }) => {
+  const flex = useSharedValue(0)
+  const styling = useAnimatedStyle(() => {
+    return {
+      ...textStyle,
+      width: flex.value
+    }
+  })
+
+  useEffect(() => {
+    flex.value = withDelay(500, withTiming(200, {}, () => {
+      flex.value = withDelay(1000, withTiming(0))
+    }))
+  }, [])
+  return <CustomTouchableOpacity
+  style={containerStyle}
+  onPress={openInfoModal}
+>
+  <Icon name="info-icon-big" color={colors.text} size={12} />
+  <Animated.Text style={styling}>{text}</Animated.Text>
+</CustomTouchableOpacity>
+})
+
 export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = observer((props) => {
   const { colors, isDark } = useTheme()
 
@@ -93,7 +117,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const store = useStores()
   const { avatarImage, userNickname } = store.AuthStore
 
-  const { cashLeaderboardData, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } =
+  const { filteredCashLeaderBoard, cashLeaderboardData, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } =
     store.LeaderboardStore
 
   const flatListRef = useRef<FlatList>()
@@ -103,7 +127,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     () => store.LeaderboardStore.getLeaderboardTypeDetails(gameType, selectedPromotionIndex, groupId, leaderBoardFinished) || {},
     [],
   )
-
   const selectedCashPromotion = cashLeaderboardData.length > 0 ? cashLeaderboardData[selectedPromotionIndex] : {}
 
   const [floatView, setFloatView] = useState(true)
@@ -111,6 +134,11 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const [show, setShow] = useState(false)
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
   const [datePickerType, setDatePickerType] = useState('')
+  const getSelectedTime = () => {
+    const time = leaderboardTypeDetails?.intervals?.[lastFilter.index || 0]?.startTime
+    const index = Math.floor(parseInt(time?.substring(0, 2)) / 2)
+    return { index, time }
+  }
   const [selectedTime, setSelectedTime] = useState(null)
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
   const [isLoading, setLoading] = useState(true)
@@ -131,6 +159,10 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     navigation.navigate('LeaderboardUserModal', { userData, gameType, promotionType, leaderboardTypeDetails, isPodium })
   }
 
+  useEffect(() => {
+    setSelectedTime(getSelectedTime()?.time || null)
+    setSelectedIndexPicker(getSelectedTime().index || 0)
+  }, [])
   const leaderBoardPickerItems = leaderboardTypeDetails?.leaderboards?.length
     ? leaderboardTypeDetails.leaderboards.map((item) => ({ value: item.id, label: item.name }))
     : leaderboardTypeDetails?.intervals?.map((item) => {
@@ -172,11 +204,16 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         setShow(true)
         break
       case 'date_time':
+        // setShow(true)
         showDatePicker()
         break
       case 'date':
         showDatePicker()
     }
+  }
+
+  const onTimePress = () => {
+    setShow(true)
   }
 
   const openInfoModal = useRef(() => {
@@ -378,7 +415,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         containerStyle={styles.HeaderContainer}
       />
       {(isAfterStartTime && !!filterHeaderText) ? <View style={styles.DateContainer}>
-              <DateContainer stakesGroup={stakesGroup} date={dateFormat()[0]} time={dateFormat()[1]} onPress={filterTypeDate} />
+              <DateContainer stakesGroup={stakesGroup} date={dateFormat()[0]} time={dateFormat()[1]} onPress={filterTypeDate} onTimePress={onTimePress} />
             </View> : null
             }
       </ImageBackground>
@@ -425,12 +462,18 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             ) : null}
           </View>
 
-         {isAfterStartTime && <CustomTouchableOpacity
-            style={styles.LeaderboardUpdateView}
+         {/* {isAfterStartTime && <CustomTouchableOpacity
+            style={[styles.LeaderboardUpdateView, leaderboardUserList?.length < 1 ? {marginTop : 35 } : {}]}
             onPress={openInfoModal}
           >
             <Icon name="info-icon-big" color={colors.text} size={12} />
+            <CustomText style={styles.LeaderboardInfoText}>Leaderboards will be updated every 20 minutes</CustomText>
           </CustomTouchableOpacity>
+} */}
+{isAfterStartTime && <AnimatedInfo
+containerStyle={[styles.LeaderboardUpdateView, leaderboardUserList?.length < 1 ? styles.InfoIconMargin : {}]}
+textStyle={styles.LeaderboardInfoText}
+openInfoModal={openInfoModal} text={'Leaderboards will be updated every 20 minutes'}/>
 }
 
          {isAfterStartTime && !!filterHeaderText && <View style={styles.buttonsContainer}>

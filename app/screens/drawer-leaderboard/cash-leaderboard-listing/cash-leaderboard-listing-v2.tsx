@@ -11,6 +11,7 @@ import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list
 
 import { makeStyles } from './cash-leaderboard-listing-v2.styles'
 import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
+import Treasure from '../assets/lottie/treasure-lottie.json'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
 
 export const CashLeaderboardListing = observer((props: any) => {
@@ -52,6 +53,7 @@ export const CashLeaderboardListing = observer((props: any) => {
         icon={promotionIcon}
         prize={promotionPrize}
         subTitle={'Play and Earn Now!'}
+        lottie={Treasure}
       />
       <View style={[styles.FilterContainer, (banners && banners.length > 0) && styles.FilterContainerBanners]}>
          <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilters} selectedColor={colors.palette.whiteEA}/>

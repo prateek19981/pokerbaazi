@@ -12,6 +12,7 @@ import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
 
 import { makeStyles } from './lobby-home.styles'
 import { AppLanguage } from '../../models/app-state'
+import { LeaderboardCongratulations } from '../drawer-leaderboard/components/leaderboard-congratulations/leaderboard-congratulations'
 
 const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']
 
@@ -172,7 +173,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }
 
   useEffect(() => {
-
     const onBackPress = () => {
       if (store.PokerShuffledStore.isShuffleModalVisible) {
         store.PokerShuffledStore.setShuffleModalVisible(false)
@@ -187,6 +187,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
     let hardwareBackListener
     if (isFocused) {
+      store.UserStore.fetchLeaderboardWinnings()
       getRequiredDetails(isInitialDataFetched.current)
       isInitialDataFetched.current = true
       hardwareBackListener = BackHandler.addEventListener('hardwareBackPress', onBackPress)
@@ -297,6 +298,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           </>
         }
       </CustomImageBackground>
+      {store.UserStore.leaderboardWinningsModals.length ? <LeaderboardCongratulations data={store.UserStore.leaderboardWinningsModals}/> : null}
     </View>
   )
 })

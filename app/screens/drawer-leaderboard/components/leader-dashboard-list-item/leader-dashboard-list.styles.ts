@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
   StatDataWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.palette.greenC36,
+    backgroundColor: colors.palette.greenF6C + 36,
     paddingHorizontal: 10,
     padding: 2,
     justifyContent: 'center',

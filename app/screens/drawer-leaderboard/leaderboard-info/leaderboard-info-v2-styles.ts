@@ -22,7 +22,8 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       textAlign: 'center',
       fontSize: 12,
       lineHeight: 17,
-      color: isDark ? colors.palette.whiteEA : colors.palette.grey70,
+      color: colors.palette.whiteEA,
+      flex: 0
     } as TextStyle,
 
     LeaderboardInfoTextDate: {
@@ -38,8 +39,9 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       justifyContent: 'center',
       alignItems: 'center',
       backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.infoBack,
-      height: 24,
-      width: 24,
+      height: 22,
+      paddingHorizontal: 5,
+      // width: 24,
       borderRadius: 12,
       position: 'absolute',
       top: (Device.isIOS ? 44 : 50) + Device.statusBarHeight + 70,
@@ -252,9 +254,12 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       justifyContent: 'space-between',
       left: 8,
       right: 8,
-      top: 200,
+      top: 230,
     },
     DateContainer: {
       width: '100%',
     },
+    InfoIconMargin: {
+      marginTop: 35
+    }
   })

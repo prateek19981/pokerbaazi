@@ -1,6 +1,6 @@
 import React, { useCallback } from 'react'
 import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getFormattedDate } from '@baazi-games/js-common-utils'
-import { CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, GradientText } from '@components'
+import { CustomGradient, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText } from '@components'
 import { ImageBackground, Text, View, StyleSheet, TextStyle } from 'react-native'
 import backDrop from '../../../assets/leaderboard-info-type2-backdrop.png'
 
@@ -9,6 +9,7 @@ import { images } from '@utils'
 
 import { styles } from './winner-default.styles'
 import { useNavigation } from '@react-navigation/native'
+import Treasure from '../../../assets/lottie/treasure-lottie.json'
 
 interface WinnersDefaultProps {
   promotion: any
@@ -56,8 +57,7 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
   const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
   return (
     <ImageBackground source={backDrop} style={styles.Container}>
-      <CustomImage source={images['image-leaderboard-treasure']} height={80} resizeMode="contain" width={80}></CustomImage>
-
+      <CustomLottieView style={styles.LottieImage} source={Treasure} autoPlay loop />
       <CustomText style={styles.TitleText}>{promotionName.toUpperCase()}</CustomText>
       <CustomText style={styles.Description}>Play & Earn Now!</CustomText>
 
@@ -75,21 +75,21 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         <View style={styles.infoSection}>
           <GradientText style={styles.PrizeMoney}>#47</GradientText>
           <View style={styles.rowDirection}>
-            <CustomImage source={images['image_small_cup_icon']} height={20} width={20} />
+            <CustomImage source={images['image_rank_icon']} height={20} width={20} />
             <CustomText style={styles.Description}>{'My RANK'}</CustomText>
           </View>
         </View>
         <View style={styles.infoSection}>
           <CustomText style={styles.TitleText}>4,340</CustomText>
           <View style={styles.rowDirection}>
-            <CustomImage source={images['image_small_cup_icon']} height={20} width={20} />
+            <CustomImage source={images['image_coin_stack_icon']} height={20} width={20} />
             <CustomText style={styles.Description}>{`My ${points}`}</CustomText>
           </View>
         </View>
         <View style={styles.infoSection}>
           <CustomText style={styles.TitleText}>{'\u20B9'} 55,000</CustomText>
           <View style={styles.rowDirection}>
-            <CustomImage source={images['image_small_cup_icon']} height={20} width={20} />
+            <CustomImage source={images['image_cash']} height={20} width={20} />
             <CustomText style={styles.Description}>{'My WINNINGS'}</CustomText>
           </View>
         </View>

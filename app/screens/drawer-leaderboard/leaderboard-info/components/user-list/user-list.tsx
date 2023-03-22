@@ -33,12 +33,13 @@ const ListItem = memo((props: ListItemProps) => {
   const { styles, username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress, stakesGroup } = props
   const { colors, isDark } = useTheme()
   // const styles = makeStyles(colors, isDark, stakesGroup)
-
+  const rankContainer = { borderRadius: 15 }
+  const rankStyle = { marginHorizontal: 0 }
   const UserView = () => (
     <>
       {isCurrentUser ? (
-        <CardView isTouchable={true} style={styles.CardContainer} onPress={onPress}>
-          <UserRank rank={rank} username={username} points={points} prize={prize} isPodium={isPodium} />
+        <CardView isTouchable={true} style={[styles.CardContainer, rankContainer]} onPress={onPress}>
+          <UserRank style={rankStyle} stakesGroup={stakesGroup} rank={rank} username={username} points={points} prize={prize} isPodium={isPodium} />
         </CardView>
       ) : (
         <CardView isTouchable={true} onPress={onPress} style={styles.CardContainer}>
@@ -76,7 +77,9 @@ const ListItem = memo((props: ListItemProps) => {
   )
 
   const PrizeView = () => (
-    <CardView style={[styles.CardContainer, styles.PrizeCardContainer]}>
+    <CardView style={styles.CardContainer}>
+      <View
+        style={[styles.UserInnerContainer, styles.PrizeCardContainer]}>
       <View>
         {badgesIndex.includes(index) ? (
           <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} />
@@ -94,6 +97,7 @@ const ListItem = memo((props: ListItemProps) => {
             {isPodium ? prize : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
           </CustomText>
         )}
+      </View>
       </View>
     </CardView>
   )
@@ -451,7 +455,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
         })
       }}
     >
-      <CustomImage source={images.image_insurance} style={styles.InsuranceImage} />
+      <CustomImage source={images.image_money_bag_2} style={styles.InsuranceImage} />
       <View style={styles.Flex}>
         {!!cashBannerText && (
           <CustomText style={styles.LICText} numberOfLines={1}>

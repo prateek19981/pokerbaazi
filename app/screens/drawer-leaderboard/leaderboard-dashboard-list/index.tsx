@@ -8,10 +8,9 @@ import { LeaderboardGameType, LEADERBOARD_TABS } from '@constants'
 import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-list-item'
 
 import Money from '../assets/money_1.svg'
-import WinnerPodium from '../assets/winner-podium_1.svg'
+import WinnerPodium from '../assets/winner-podium-1.svg'
 import Versus from '../assets/versus_1.svg'
 import Winnings from '../assets/winning-coins.svg'
-import { LeaderboardCongratulations } from '../components/leaderboard-congratulations/leaderboard-congratulations'
 import { useStores } from '@models'
 
 export interface LeaderboardsProps {
@@ -26,17 +25,17 @@ export interface LeaderboardsProps {
 }
 
 const tabs: any = [
-  { name: LEADERBOARD_TABS.cashGames.name, label: LEADERBOARD_TABS.cashGames.label, image: () => <Money /> },
-  { name: LEADERBOARD_TABS.tournaments.name, label: LEADERBOARD_TABS.tournaments.label, image: () => <Versus /> },
+  { name: LEADERBOARD_TABS.cashGames.name, label: LEADERBOARD_TABS.cashGames.label, image: () => <Money height={96}/> },
+  { name: LEADERBOARD_TABS.tournaments.name, label: LEADERBOARD_TABS.tournaments.label, image: () => <Versus height={96}/> },
   {
     name: LEADERBOARD_TABS.myLeaderboards.name,
     label: LEADERBOARD_TABS.myLeaderboards.label,
-    image: () => <WinnerPodium />,
+    image: () => <WinnerPodium height={96}/>,
   },
   {
     name: LEADERBOARD_TABS.myWinnings.name,
     label: LEADERBOARD_TABS.myWinnings.label,
-    image: () => <Winnings height={80}/>,
+    image: () => <Winnings height={96}/>,
   },
 ]
 
@@ -85,7 +84,6 @@ export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardsPr
         break
     }
   }
-  // return <LeaderboardCongratulations/>
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Leader Dashboard'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />

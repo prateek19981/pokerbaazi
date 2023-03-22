@@ -174,7 +174,8 @@ export const userInitialData = {
   tutorialScreenNo: 0,
   skipTutorial: false,
   pauseGameplay: false,
-  currentLBWinnings: null
+  currentLBWinnings: null,
+  leaderboardWinningsModals: []
 }
 
 export const KycStep = {

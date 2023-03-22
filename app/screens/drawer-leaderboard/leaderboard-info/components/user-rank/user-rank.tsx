@@ -1,5 +1,5 @@
 import React from 'react'
-import { ImageBackground, View } from 'react-native'
+import { ImageBackground, View, ViewStyle } from 'react-native'
 
 import { CustomGradient, CustomImage, CustomText } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, Device, images } from '@utils'
@@ -13,15 +13,16 @@ interface UserRankProps {
   prize: any
   points: number
   isPodium: boolean,
-  stakesGroup: string
+  stakesGroup: string,
+  style?: ViewStyle
 }
 
-export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, username, prize, points, isPodium, stakesGroup = 'high' }) => {
+export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, username, prize, points, isPodium, stakesGroup = 'high', style }) => {
   const stopColor1 = LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userRankGradient[0]
   const stopColor2 = LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userRankGradient[1]
   return (
     <>
-      <CustomGradient start={{ x: 0.5, y: 0 }} end={{ x: 1, y: 1 }} style={styles.LinearGradientContainer} colors={[stopColor1, stopColor2]}>
+      <CustomGradient start={{ x: 0.5, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.LinearGradientContainer, style]} colors={[stopColor1, stopColor2]}>
       {/* <View style={styles.LinearGradientContainer}> */}
         <View style={styles.LinearGradientContentContainer}>
           <View style={styles.FistItemRowContent}>

@@ -5,11 +5,13 @@ export const styles = StyleSheet.create({
   Container: {
     margin: 10,
   } as ViewStyle,
+  InnerGradient: {
+    borderRadius: 4,
+  } as ViewStyle,
   innerContainer: {
     padding: 15,
     paddingVertical: 20,
     flexDirection: 'row',
-    borderRadius: 5,
   },
   titleContainer: {
     flex: 1,

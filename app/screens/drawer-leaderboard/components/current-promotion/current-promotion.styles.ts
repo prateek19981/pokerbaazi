@@ -29,7 +29,10 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
-
+  LottieImage: {
+    height: 80,
+    width: 80
+  } as ViewStyle,
   InfoBlock: {
     flex: 1,
     paddingLeft: 10,

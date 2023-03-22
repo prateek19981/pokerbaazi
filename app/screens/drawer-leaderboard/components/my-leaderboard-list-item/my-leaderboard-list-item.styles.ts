@@ -281,7 +281,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       right: 0,
       left: 0,
       paddingLeft: '20%',
-      backgroundColor: STAKES_COLOR_CONFIG[stake].backgroundColor,
+      backgroundColor: STAKES_COLOR_CONFIG[stake]?.backgroundColor,
       borderTopRightRadius: 10,
       alignSelf: 'stretch',
       zIndex: 20,

@@ -74,13 +74,11 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
       color: colors.text,
       fontFamily: fonts.medium,
     } as TextStyle,
-
     CardContainer: {
-      flex: 1,
       height: 56,
       flexDirection: 'row',
       borderRadius: 6,
-      marginHorizontal: 15,
+      marginHorizontal: 18,
       marginVertical: 5,
     } as ViewStyle,
     UserInnerContainer: {

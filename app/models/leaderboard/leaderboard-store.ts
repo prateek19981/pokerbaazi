@@ -21,7 +21,9 @@ const leaderboardActions = self => ({
   updateLeaderboardUsers: (data) => {
     self.leaderboardUserList = !self.isDummyList ? data.filter((tournament) => ![1, 2, 3].includes(tournament.rank)) : data
   },
-
+  updateMyLeaderboardUsers: (data) => {
+    self.leaderboardUserList = data
+  },
   resetLeaderboardUser: () => {
     self.updateNote = ''
     self.updateDate = ''
@@ -58,7 +60,24 @@ const leaderboardActions = self => ({
     }
     return null
   },
-
+  getMyLeaderboardTypeDetails: (data, groupId) => {
+    if (data) {
+      return {
+        name: data?.name,
+        startDate: data.startDate,
+        endDate: data.endDate,
+        filterType: 'date_time',
+        leaderboards: data?.leaderboards,
+        intervals: data.intervals,
+        pointCriteria: data?.pointCriteria,
+        isActive: data?.isActive,
+        isPodium: data?.isPodium,
+        promotionLink: data?.promotionLink,
+        updatedLbDate: data?.updatedLbDate,
+      }
+    }
+    return null
+  },
   fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType, hideError: boolean) {
     const params = { leaderboard_type: gameType }
     try {
@@ -109,6 +128,30 @@ const leaderboardActions = self => ({
       const { msg } = yield Api.getFinishedLeaderBoard(params)
       self.finishedLeaderboards = msg?.lbList || []
       return self.finishedLeaderboards
+    } catch (e) {
+      return null
+    }
+  }),
+
+  fetchMyRecentLeaderboards: flow(function* (filterType: string) {
+    const params = { filter_type: filterType }
+    try {
+      const { msg } = yield Api.getMyLeaderboards(params)
+      console.log("Msg: ", msg)
+      self.myRecentLeaderboards = msg?.lbList || []
+      // return self.myRecentLeaderboards
+    } catch (e) {
+      return null
+    }
+  }),
+
+  fetchMyLeaderboards: flow(function* (filterType: string) {
+    const params = { filter_type: 'recently,currently,mostly' }
+    try {
+      const { msg } = yield Api.getMyLeaderboards(params)
+      console.log("Msg: ", msg)
+      self.myLeaderboardData = msg || {}
+      // return self.myRecentLeaderboards
     } catch (e) {
       return null
     }
@@ -232,6 +275,28 @@ const leaderboardActions = self => ({
         return {}
     }
   },
+  myLeaderboardInitialFilter: (data) => {
+    const isLeaderboardActive = data?.isActive
+    const { endDate, intervals } = data
+
+    console.log("END : ", endDate)
+    const today = formatDate(Date.now(), DATE_FORMAT.YYYY_MM_DD)
+    let date = checkIsAfter(today, endDate) ? endDate : today
+    const currentTime = formatDate(null, DATE_FORMAT.HH)
+    let time = intervals?.[0]?.startTime || ''
+    intervals.forEach(({ startTime, endTime }) => {
+      const hour = startTime?.slice(0, 2) || ''
+      const endHour = endTime?.slice(0, 2) || ''
+      if (+currentTime >= +hour) {
+        time = startTime
+      } else if (+hour > +endHour && isLeaderboardActive) {
+        // In case of midnight leaderboard with 10pm to 4am
+        // sending date according to 10pm
+        date = subtractFromDate(null, 1, TIME_HANDS.DAYS, DATE_FORMAT.YYYY_MM_DD)
+      }
+    })
+    return { date, time }
+  },
   fetchLeaderboardUserLists: flow(function* (gameType: string, selectedPromotionIndex:number, groupId:string, filter?: any, overrideParams?: any) {
     try {
       let params: any
@@ -274,7 +339,35 @@ const leaderboardActions = self => ({
       self.updateLeaderboardUsers([])
     }
   }),
-
+  fetchMyLeaderboardUserLists: flow(function* (filter, groupId) {
+    try {
+      // params.gameType = 'cash'
+      const { date, time } = filter
+      const params = { leaderboard_id: groupId, start_date: `${date} ${time}`, gameType: 'cash' }
+      self.isErrorUserList = false
+      self.lastFilter = filter
+      const { msg } = yield Api.getLeaderboardUsers(params)
+      const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList, howItWorks } = msg
+      self.isLoadingUserList = false
+      self.isDummyList = isDummyList
+      self.updateNote = updateNote
+      self.isPodium = isPodium
+      self.updateDate = updateDate
+      self.info = info
+      self.howItWorks = howItWorks
+      self.startDate = startDate
+      self.currentUser = currentUserData
+      self.topUsers = topUsers
+      console.log("Pohonch gaya : ", userList)
+      self.updateMyLeaderboardUsers(userList)
+      return currentUserData
+    } catch (e) {
+      self.isLoadingUserList = false
+      self.isErrorUserList = true
+      Sentry.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      self.updateMyLeaderboardUsers([])
+    }
+  }),
   fetchTableLeaderBoardData: flow(function* (gameId, gameBigBlind, tournamentTypeId, hideError = false) {
     try {
       const data = yield self.fetchLeaderboardForTable(gameId, gameBigBlind, tournamentTypeId)
@@ -344,7 +437,11 @@ export const LeaderboardModel = types
     leaderboardLastUpdated: {
       cash: 0,
       tournament: 0
-    }
+    },
+    // myCurrentLeaderboards: [],
+    // myRecentLeaderboards: [],
+    // myMostLeaderboards: [],
+    myLeaderboardData: {},
   }))
   .views((self) => ({
     get filteredCashLeaderBoard() {
@@ -360,9 +457,14 @@ export const LeaderboardModel = types
     },
 
     get myRecentLeaderboards() {
-      return self.filterDetails.filterRecentLeaderboard(self.cashLeaderboardData)
+      return self.myLeaderboardData?.recentLeaderboard || []
     },
-
+    get myCurrentLeaderboards() {
+      return self.myLeaderboardData?.currentLeaderboard || []
+    },
+    get myMostLeaderboards() {
+      return self.myLeaderboardData?.mostLeaderboard || []
+    },
     get filteredPromotions() {
       return self.filterDetails.filterPromotions(self.cashLeaderboardData)
     }

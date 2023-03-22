@@ -1,48 +1,119 @@
-import * as React from 'react'
-import { ImageBackground, View } from 'react-native'
+import React, { useCallback, useEffect, useRef } from 'react'
+import { ImageBackground, View, ScrollView } from 'react-native'
 
-import { STAKES_COLOR_CONFIG } from '@constants'
-import { images } from '@utils'
-import WinnerGlow from '../../assets/leaderboard-winner-glow.svg'
-import { CustomImage, CustomText, GradientText } from '@components'
+import { Device, images } from '@utils'
+import { CustomGradient, CustomImage, CustomText, GradientText, IconAvatar, ReanimatedCarousel } from '@components'
 import { styles } from './leaderboard-congratulations.style'
+import { useStores } from '@models'
+import { CONGRATULATIONS_MODAL_CONFIG, STAKES_COLOR_CONFIG } from '@constants'
 
-export const LeaderboardCongratulations = () => {
+export const LeaderboardCongratulations = ({ data }) => {
+  const store = useStores()
+  const { avatarImage } = store.AuthStore
+
+  const paginationViewRef = useRef([]).current
+  const currentActiveIndexRef = useRef(0)
+
+  useEffect(() => {
+    const unsubscribe = setTimeout(() => {
+      // store.UserStore.clearLeaderboardWinnings()
+    }, 4000)
+
+    return () => clearTimeout(unsubscribe)
+  }, [])
+
+  const onProgressChange = (_, activeItemIndex) => {
+    console.log(activeItemIndex)
+    activeItemIndex = Math.round(activeItemIndex) % data.length
+    if (currentActiveIndexRef.current !== activeItemIndex) {
+      paginationViewRef[activeItemIndex].setNativeProps({ style: styles.PaginationActiveDot })
+      paginationViewRef[currentActiveIndexRef.current].setNativeProps({ style: styles.PaginationInActiveDot })
+      currentActiveIndexRef.current = activeItemIndex
+    }
+  }
+
+  const renderItem = ({ item, index }) => {
+    const { coins, prizeMoney, rank, stake, winnings } = item
+    const modalContainer = { backgroundColor: CONGRATULATIONS_MODAL_CONFIG[stake].backgroundColor, width: '99%' }
+    const WinningContainerStyle = { backgroundColor: CONGRATULATIONS_MODAL_CONFIG[stake].dark }
+    const borderGradient = CONGRATULATIONS_MODAL_CONFIG[stake].borderGradient
+    const rankContainer = { backgroundColor: CONGRATULATIONS_MODAL_CONFIG[stake].rankBackground }
+    const triangleStyle = { borderTopColor: CONGRATULATIONS_MODAL_CONFIG[stake].rankBackground }
+    return <CustomGradient colors={borderGradient} style={styles.ModalContainer}>
+      <View style={[styles.ModalContainer, modalContainer]}>
+    <ImageBackground source={images[CONGRATULATIONS_MODAL_CONFIG[stake].headerImage]} style={styles.AvatarContainer} resizeMode="stretch">
+      <CustomImage source={ images['image_sun_rays']} height={160} width={160} />
+      <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
+    </ImageBackground>
+
+    <View style={styles.PrizeContainer}>
+      <View style={[styles.RankContainer, rankContainer]}>
+        <CustomText style={styles.CoinsWinningText}>RANK</CustomText>
+        <GradientText style={styles.RankText}>#{rank}</GradientText>
+        <View style={[styles.DividerTriangle, triangleStyle]}></View>
+      </View>
+      <CustomImage source={images['image_small_cup_icon']} height={20} width={20} />
+      <CustomText style={styles.PrizeText}>{'PRIZE '}</CustomText>
+      <GradientText style={styles.PrizeMoney}>{'\u20B9'} {prizeMoney}</GradientText>
+    </View>
+    <View style={styles.CongratulationContainer}>
+      <CustomImage source={images['image_congratulations']} height={18} width={193}/>
+    </View>
+
+    <View style={[styles.WalletContainer, WinningContainerStyle]}>
+      <View style={styles.WalletChildContainer}>
+        <View style={styles.durationInfo}>
+          <CustomImage source={images['image_coin_stack_icon']} height={16} width={16} />
+          <CustomText style={styles.durationText}>{coins}</CustomText>
+        </View>
+        <CustomText style={styles.CoinsWinningText}>COINS</CustomText>
+      </View>
+
+      <View style={styles.WalletChildContainer}>
+        <View style={styles.WinningAmountContainer}>
+          <CustomImage source={images['image_cash']} height={16} width={16} />
+          <CustomText style={styles.durationText}>{'\u20B9'} {winnings}</CustomText>
+        </View>
+        <CustomText style={styles.CoinsWinningText}>MY WINNINGS</CustomText>
+      </View>
+    </View>
+
+    {/* <CustomText style={styles.durationText}>{'\u20B9'}</CustomText> */}
+    <View style={styles.FlexDirection}>
+      <CustomImage source={images['image_double_quote']} height={24} width={24}/>
+      <CustomText style={styles.MotivationText}>{'Your hard work and perseverance has paid off. '}</CustomText>
+    </View>
+    </View>
+    </CustomGradient>
+  }
+
+  const Pagination = () => {
+    return (
+      <View style={styles.PaginationContainer}>
+        {data.map((_, index) => (
+          <View
+            key={index}
+            ref={(ref) => { paginationViewRef[index] = ref }}
+            style={currentActiveIndexRef.current === index ? styles.PaginationActiveDot : styles.PaginationInActiveDot}
+          />
+        ))}
+      </View>
+    )
+  }
+
   return (
     <View style={styles.Container}>
-      <ImageBackground source={images['image_blue_oval_shape']} style={styles.AvatarContainer}>
-        <WinnerGlow />
-      </ImageBackground>
-
-      <View style={styles.PrizeContainer}>
-        <CustomImage source={images['image_small_cup_icon']} height={20} width={20} />
-        <CustomText style={styles.PrizeText}>{'PRIZE '}</CustomText>
-        <GradientText style={styles.PrizeMoney}>{'\u20B9'} 3.5Cr</GradientText>
-      </View>
-
-      <View style={styles.CongratulationContainer}>
-        <CustomImage source={images['image_congratulations']} height={18} width={193}/>
-      </View>
-
-      <View style={styles.WalletContainer}>
-        <View>
-          <View style={styles.durationInfo}>
-            <CustomImage source={images['image_coin_stack_icon']} height={16} width={16} />
-            <CustomText style={styles.durationText}>4.340</CustomText>
-          </View>
-          <CustomText>COINS</CustomText>
-        </View>
-
-        <View>
-          <View style={styles.durationInfo}>
-            <CustomImage source={images['image_cash']} height={16} width={16} />
-            <CustomText style={styles.durationText}>{'\u20B9'} 75,000</CustomText>
-          </View>
-          <CustomText>MY WINNINGS</CustomText>
-        </View>
-      </View>
-
-      <CustomText style={styles.durationText}>{'\u20B9'}</CustomText>
+      <ReanimatedCarousel
+          loop={false}
+          width={Device.screenWidth}
+          autoPlay={false}
+          data={data}
+          renderItem={renderItem}
+          height={430}
+          onProgressChange={onProgressChange}
+        />
+        <Pagination/>
+      {/* <Carousel data={[1, 2]} renderItem={renderItem} width={'100%'} itemWidth={Device.screenWidth} renderPagination={renderTinyPagination}/> */}
     </View>
   )
 }

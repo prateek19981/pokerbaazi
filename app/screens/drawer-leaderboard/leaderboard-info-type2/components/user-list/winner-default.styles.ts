@@ -82,5 +82,9 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: 25,
     right: 5
+  },
+  LottieImage: {
+    height: 100,
+    width: 100
   }
 })

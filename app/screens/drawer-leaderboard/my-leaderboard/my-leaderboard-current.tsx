@@ -16,30 +16,21 @@ export const MyLeaderboardCurrent = observer((props: any) => {
 
   const store = useStores()
 
-  const { cashLeaderboardData, filteredCashLeaderBoard, filterDetails } = store.LeaderboardStore
+  const { cashLeaderboardData, filteredCashLeaderBoard, myCurrentLeaderboards } = store.LeaderboardStore
 
   // const banners = promotionType === 'lic' ? store?.AppConfigStore?.licBanners : store?.AppConfigStore?.cashSmashBanners
-
-  useEffect(() => {
-    const filters = {
-      ...filterDetails.filterData,
-      current: true,
-    }
-
-    filterDetails.applyFilter(filters)
-  }, [])
 
   return (
     <View style={styles.Container}>
       {/* <ScreenHeader title={title} containerStyle={styles.HeaderContainer} /> */}
 
-      <CurrentPromotion styles={styles.Promotion} />
+      {/* <CurrentPromotion styles={styles.Promotion} /> */}
 
-      {!filteredCashLeaderBoard.length ? (
+      {!myCurrentLeaderboards.length ? (
         <ListEmptyComponent />
       ) : (
         <View style={styles.FlatListContainer}>
-          <LeaderboardList listData={filteredCashLeaderBoard} listType={'cash'} promotionType={'TestType'} selectedPromotionIndex={0} />
+          <LeaderboardList listData={myCurrentLeaderboards} listType={'cash'} promotionType={'myLeaderboard'} selectedPromotionIndex={0} />
         </View>
       )}
       <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} />

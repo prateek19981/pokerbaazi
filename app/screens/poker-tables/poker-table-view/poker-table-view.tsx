@@ -19,7 +19,7 @@ import { PokerTableViewProps } from './poker-table-view.props'
 import { styles } from './poker-table-view.styles'
 import { TableHandHistoryButton } from './components/table-hand-history-button/table-hand-history-button'
 import { TableChatButton } from './components/table-chat-button/table-chat-button'
-import { TableLeaderboardButton } from './components/table-leaderboard-button/table-leaderboard-button'
+import { TableLeaderboardButton } from './components/table-leaderboard-button'
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from './/components/table-remove-chips/table-remove-chips'
@@ -414,7 +414,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       />
 
       <TableRemoveChipsButton sharedComponents={sharedComponents} table={table} />
-      <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
+      <TableLeaderboardButton sharedComponents={sharedComponents} table={table} events={events}/>
       <TableFTDBonusButton table={table} />
       <TableCoinsPopupButton sharedComponents={sharedComponents} roomId={roomId} table={table} />
       {table.isTutorial ? (

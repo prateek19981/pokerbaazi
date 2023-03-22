@@ -55,7 +55,7 @@ export const getLeaderboardDetails = (item, isDark) => {
   // Calculating active interval or next interval to be started on the basis of current time
   // for handling multiple interval scenario
   const intervalInfo =
-    item?.intervals.map((i) => {
+    item?.intervals?.map((i) => {
       const _startTime = getDateFromTime(i.startTime, DATE_FORMAT.HH_mm_ss)
       const _endTime = getDateFromTime(i.endTime, DATE_FORMAT.HH_mm_ss)
       const inBetweenInterval = checkDateInBetween(_startTime, _endTime, currentTime)
@@ -133,7 +133,7 @@ export const getLeaderboardDetails = (item, isDark) => {
 
 export const MyLeaderboardListItem = React.memo(
   ({ item, listType, promotionType, selectedPromotionIndex }: any) => {
-    const { name = '', prizePool = '', gameType = '', stakesGroup = '' } = item
+    const { name = '', prizePool = '', gameType = '', stakesGroup = 'micro' } = item
     const { colors, isDark } = useTheme()
     const styles = makeStyles(colors, isDark, stakesGroup)
 
@@ -196,7 +196,23 @@ export const MyLeaderboardListItem = React.memo(
     })
 
     const onPress = () => {
+      console.log("ITEM : ", item, text, finished, isIntervalActive, isAfterStartTime, isAfterStartTime)
+
+      // navigation.navigate('LeaderboardInfo', {
+      //   ...item,
+      //   gameType: listType,
+      //   promotionType,
+      //   selectedPromotionIndex,
+      //   groupId: item.id,
+      //   startingIn: false,
+      //   isIntervalActive: false,
+      //   leaderBoardFinished: true,
+      //   isAfterStartTime: false,
+      //   stakesGroup
+      // })
+      // return
       navigation.navigate('LeaderboardInfo', {
+        ...item,
         gameType: listType,
         promotionType,
         selectedPromotionIndex,

@@ -30,6 +30,7 @@ export const LeaderboardsTopNavigator: FunctionComponent<LeaderboardsTopNavigato
       screenOptions={topTabBarScreenOptions}
       initialLayout={{ width: Device.screenWidth, height: 100 }}
       sceneContainerStyle={{ backgroundColor: colors.black18 }}
+      initialRouteName={'current'}
     >
       {tabs.map((tab) => (
         <Tab.Screen key={tab.name} {...tab} />

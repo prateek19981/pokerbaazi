@@ -9,15 +9,22 @@ export const styles = StyleSheet.create({
   AvatarInfo: {
     flexDirection: 'row',
     justifyContent: 'center',
-    position: 'absolute',
-    top: 60,
-    bottom: 100,
+    alignItems: 'center',
+    height: 250,
     width: '100%',
   },
   Avatar: {
     justifyContent: 'center',
     alignItems: 'center',
-    width: '25%'
+    width: '25%',
+    marginTop: 70
+  },
+  AvatarInner: {
+    alignItems: 'center'
+  },
+  AvatarContainer: {
+    justifyContent: 'center',
+    alignItems: 'center'
   },
   AvatarImage: { },
   PointsText: {
@@ -101,5 +108,8 @@ export const styles = StyleSheet.create({
   AvatarLottieContainer: {
     justifyContent: 'center',
     alignItems: 'center'
+  },
+  GlowContainer: {
+    position: 'absolute'
   }
 })

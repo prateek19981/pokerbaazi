@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/core'
 
 import { CASH_LEADERBOARD_TABS, LeaderboardGameType, LEADERBOARD_TABS } from '@constants'
 
-import WinnerPodium from '../assets/winner-podium_1.svg'
+import WinnerPodium from '../assets/winner-podium-1.svg'
 import { CashLeaderboardDashboardListingItem } from '../components/cash-leaderboard-list-item'
 import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-list-item'
 import { colors } from '@theme'
@@ -89,7 +89,7 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
         tab={{
           name: LEADERBOARD_TABS.tournaments.name,
           label: LEADERBOARD_TABS.myLeaderboards.label,
-          image: () => <WinnerPodium />,
+          image: () => <WinnerPodium height={96}/>,
         }}
         onPress={() => navigation.navigate('MyLeaderboards', { listType: LEADERBOARD_TABS.myLeaderboards })}
       />

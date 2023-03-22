@@ -15,26 +15,17 @@ export const MyLeaderboardMost = observer((props: any) => {
 
   const store = useStores()
 
-  const { cashLeaderboardData, filteredCashLeaderBoard, filterDetails, myRecentLeaderboards } = store.LeaderboardStore
-
-  useEffect(() => {
-    const filters = {
-      ...filterDetails.filterData,
-      recent: true,
-    }
-
-    filterDetails.applyFilter(filters)
-  }, [])
+  const { cashLeaderboardData, filteredCashLeaderBoard, filterDetails, myMostLeaderboards } = store.LeaderboardStore
 
   return (
     <View style={styles.Container}>
-      <CurrentPromotion styles={styles.Promotion} />
+      {/* <CurrentPromotion styles={styles.Promotion} /> */}
 
-      {!myRecentLeaderboards.length ? (
+      {!myMostLeaderboards.length ? (
         <ListEmptyComponent />
       ) : (
         <View style={styles.FlatListContainer}>
-          <LeaderboardList listData={myRecentLeaderboards} listType={'cash'} promotionType={'TestType'} selectedPromotionIndex={0} />
+          <LeaderboardList listData={myMostLeaderboards} listType={'cash'} promotionType={'myLeaderboard'} selectedPromotionIndex={0} />
         </View>
       )}
 

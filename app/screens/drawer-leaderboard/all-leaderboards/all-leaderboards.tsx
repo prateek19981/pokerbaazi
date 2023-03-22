@@ -15,7 +15,7 @@ import { CurrentPromotion } from '../components/current-promotion/current-promot
 
 interface AllLeaderboardsProp {}
 
-export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = observer(() => {
+export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -54,6 +54,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
             promotionTitle: item.promotionName,
             promotionType: item.promotionType,
             selectedPromotionIndex: index,
+            ...props.route.params
           })
         }
       />

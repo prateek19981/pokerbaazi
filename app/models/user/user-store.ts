@@ -10,6 +10,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
 import { DATE_FORMAT, fixedToDecimal, formatDate, getQueryString } from '@utils'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { Firestore, Logger, Sentry } from '@services'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
@@ -684,7 +685,6 @@ const coinEnquiryActions = self => ({
 })
 
 const personalisedTargetsActions = self => ({
-
   setTargetSeen: flow(function* () {
     const params: any = {
       target_id: self.personalisedModalTargetIdToBeSeen
@@ -703,6 +703,33 @@ const personalisedTargetsActions = self => ({
   })
 })
 
+const leaderboardWinningActions = self => ({
+
+  fetchLeaderboardWinnings: flow(function* () {
+    try {
+      const firebaseUserData = yield Firestore.getUserData()
+      if (firebaseUserData?.leaderboardWinnings && firebaseUserData?.leaderboardWinnings.length) {
+        self.leaderboardWinningsModals = firebaseUserData.leaderboardWinnings
+      }
+    }
+    catch (error) {
+      // return false
+    }
+  }),
+  clearLeaderboardWinnings: flow(function* () {
+    const date = Date.now()
+    try {
+      yield Firestore.updateUserData({ leaderboardWinnings: [] })
+      self.leaderboardWinningsModals = []
+    } catch (e) {
+      Sentry.log(`Update LeaderboardWinnings Modal ERROR ${e}`)
+    }
+    Logger.info('leaderboardWinnings', JSON.stringify({
+      appSessionCount: self.appSessionCount
+    }, null, 2))
+  }),
+})
+
 export const UserModel = types
   .model('UserDetailsStore')
   .extend(withEnvironment)
@@ -710,6 +737,7 @@ export const UserModel = types
   .actions(userActions)
   .actions(personalisedTargetsActions)
   .actions(coinEnquiryActions)
+  .actions(leaderboardWinningActions)
   .volatile(() => ({ ...userInitialData }))
   .views((self) => ({
     get isUsernameChangeAllowed () {

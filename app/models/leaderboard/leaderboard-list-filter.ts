@@ -135,58 +135,6 @@ export const LeaderboardListFilterModel = types
       }
       return []
     },
-    filterRecentLeaderboard: (data: any = []) => {
-      const promotion = data[self.filterData.activeIndex]
-
-      if (promotion?.leaderboardGroup?.length) {
-        return promotion.leaderboardGroup
-          .filter((item) => {
-            if (!self.filterData.recent) return true
-            return true
-          })
-          .sort(sortComparator)
-      }
-      return []
-    },
-    filterCurrentLeaderboard: (data: any = []) => {
-      const promotion = data[self.filterData.activeIndex]
-
-      if (promotion?.leaderboardGroup?.length) {
-        return promotion.leaderboardGroup
-          .filter((item) => {
-            if (!self.filterData.current) return true
-            return item.isActive
-          })
-          .sort(sortComparator)
-      }
-      return []
-    },
-    filterByTime: (data: any = []) => {
-      const promotion = data[self.filterData.activeIndex]
-
-      const slots = filterConfig.filter((item) => {
-        return self.filterData[item.key]
-      })
-
-      if (promotion?.leaderboardGroup?.length) {
-        const copy = promotion.leaderboardGroup
-          .filter((item) => {
-            let isAllowed = true
-            if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
-            if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
-            if (isAllowed) {
-              if (!self.filterData.current) return true
-              return item.isActive
-            }
-            return isAllowed
-            // if (self.filterData.all) return true
-            // return self.getTimebasedResult(item, slots)
-          })
-          .sort(sortComparator)
-        return copy
-      }
-      return []
-    },
     filterStakes: (data: any = []) => {
       const stakes = {}
       let length = 0
@@ -207,7 +155,7 @@ export const LeaderboardListFilterModel = types
         return item.leaderboardGroup.some(element => element.gameType === gameType)
       })
       return result
-    }
+    },
   }))
   .actions((self) => ({
     applyFilter: (selectedFilter) => {

@@ -27,16 +27,10 @@ export const MyLeaderboard: React.FunctionComponent = (props) => {
 
   useEffect(() => {
     (async () => {
-      if (!cashLeaderboardData.length) {
-        setLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
-      }
+      setLoading(true)
+      await store.LeaderboardStore.fetchMyLeaderboards()
       setLoading(false)
     })()
-
-    return () => {
-      store.LeaderboardStore.filterDetails.clearFilters()
-    }
   }, [])
 
   if (isLoading) {

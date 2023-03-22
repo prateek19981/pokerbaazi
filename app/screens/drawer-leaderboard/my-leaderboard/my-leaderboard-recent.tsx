@@ -14,26 +14,17 @@ import { ListEmptyComponent } from './EmptyComponent'
 export const MyLeaderboardRecent = observer((props: any) => {
   const store = useStores()
 
-  const { cashLeaderboardData, filteredCashLeaderBoard, filterDetails, myRecentLeaderboards } = store.LeaderboardStore
-
-  useEffect(() => {
-    const filters = {
-      ...filterDetails.filterData,
-      recent: true,
-    }
-
-    filterDetails.applyFilter(filters)
-  }, [])
+  const { myRecentLeaderboards } = store.LeaderboardStore
 
   return (
     <View style={styles.Container}>
-      <CurrentPromotion styles={styles.Promotion} />
+      {/* <CurrentPromotion styles={styles.Promotion} /> */}
 
-      {myRecentLeaderboards.length ? (
+      {!myRecentLeaderboards.length ? (
         <ListEmptyComponent />
       ) : (
         <View style={styles.FlatListContainer}>
-          <LeaderboardList listData={myRecentLeaderboards} listType={'cash'} promotionType={'TestType'} selectedPromotionIndex={0} />
+          <LeaderboardList listData={myRecentLeaderboards} listType={'cash'} promotionType={'myLeaderboard'} selectedPromotionIndex={0} />
         </View>
       )}
 

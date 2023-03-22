@@ -11,6 +11,7 @@ interface DateContainerProps {
   time: string
   onPress: () => void
   stakesGroup: string
+  onTimePress?: () => void
 }
 
 const renderDivider = (stake) => {
@@ -23,7 +24,7 @@ const renderDivider = (stake) => {
 }
 
 const DateContainer = (props: DateContainerProps) => {
-  const { date, time, onPress, stakesGroup } = props
+  const { date, time, onPress, onTimePress, stakesGroup } = props
 
   const backgroundDateStyle = { backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.dateContainer }
   const backgroundStyle = { backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.timeContainer }
@@ -42,14 +43,17 @@ const DateContainer = (props: DateContainerProps) => {
 
       {renderDivider(stakesGroup)}
 
-      <View style={[styles.timeContainer, backgroundStyle]}>
+      <CustomTouchableOpacity
+      onPress={onTimePress}
+      activeOpacity={0.8}
+      style={[styles.timeContainer, backgroundStyle]}>
         <CustomImage source={images['image_big_arrow']} height={65} width={65} resizeMode="contain" style={styles.DividerImage}/>
 
         <CustomText style={styles.title}>SELECT TIME SLOT</CustomText>
         <CustomText style={styles.values}>
           <Icon name="edit-time" /> {time}
         </CustomText>
-      </View>
+      </CustomTouchableOpacity>
 
     </View>
   )
