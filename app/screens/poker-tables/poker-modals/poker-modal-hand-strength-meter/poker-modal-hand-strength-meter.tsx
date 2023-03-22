@@ -47,7 +47,7 @@ export const handStrengthDetails = [
     color: colors.palette.green2A,
   },
   {
-    rank: 'Royal flush',
+    rank: 'Royal Flush',
     color: colors.palette.green2A,
   },
 ]
