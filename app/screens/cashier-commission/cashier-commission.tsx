@@ -3,7 +3,16 @@ import { InteractionManager, Keyboard, ScrollView, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomText, CustomTouchableOpacity, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
+import {
+  BetterInput,
+  CardView,
+  CustomText,
+  CustomTouchableOpacity,
+  LinearProgress,
+  LoadProgress,
+  OtpModal,
+  ScreenHeader,
+} from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, transformDateTime } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
@@ -102,7 +111,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     await store.WithDrawStore.postWithdrawAmount(withdrawalAmount, true, isTransferring.current)
   }
 
-  const renderPopUpForTransactionLimitExceed = () => {
+  const renderPopUpForTransactionLimitExceed = (message, title) => {
     return (
       <View style={styles.PopUpContent}>
         <CustomTouchableOpacity style={styles.PendingStatusContainer}>
@@ -121,13 +130,13 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             </View>
           </View>
           <View style={styles.PopUpRightContent}>
-            <CustomText style={styles.PopUpText1}>Transaction Limit Exceeded</CustomText>
-            <CustomText style={styles.PopUpText2}>Withdrawals more
-              than {'\u20B9'}{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)} cannot be
-              instant</CustomText>
+            <CustomText style={styles.PopUpText1}>{title}</CustomText>
+            <CustomText style={styles.PopUpText2}>{message}</CustomText>
             <View style={styles.PopUpProcessingView}>
               <CustomText style={styles.ProcessingByText}>Processing By</CustomText>
-              <CustomText style={styles.ProcessingTimeText}>{transformDateTime(withdrawProcessedBy, DATE_FORMAT.DD_MM_YYYY_hh_mm_A, DATE_FORMAT.lll) }</CustomText>
+              <CustomText style={styles.ProcessingTimeText}>
+                {transformDateTime(withdrawProcessedBy, DATE_FORMAT.DD_MM_YYYY_hh_mm_A, DATE_FORMAT.lll)}
+              </CustomText>
             </View>
           </View>
         </View>
@@ -135,38 +144,6 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     )
   }
 
-  const renderPopUpForDailyLimitExhaust = () => {
-    return (
-      <View style={styles.PopUpContent}>
-        <CustomTouchableOpacity style={styles.PendingStatusContainer}>
-          <View style={styles.PendingTextStatusContainer}>
-            <CustomText style={styles.LeftTextStatus}>Pending</CustomText>
-          </View>
-        </CustomTouchableOpacity>
-        <View style={styles.DetailsView}>
-          <View style={styles.ArrowView}>
-            <View style={styles.TopOuterCircle}>
-              <View style={styles.TopInnerCircle} />
-            </View>
-            <View style={styles.DashLine} />
-            <View style={styles.BottomOuterCircle}>
-              <View style={styles.BottomInnerCircle} />
-            </View>
-          </View>
-          <View style={styles.PopUpRightContent}>
-            <CustomText style={styles.PopUpText1}>Daily Limit Exhausted</CustomText>
-            <CustomText style={styles.PopUpText2}>You can withdraw up
-              to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)} instantly
-              every day</CustomText>
-            <View style={styles.PopUpProcessingView}>
-              <CustomText style={styles.ProcessingByText}>Processing By</CustomText>
-              <CustomText style={styles.ProcessingTimeText}>{transformDateTime(withdrawProcessedBy, DATE_FORMAT.DD_MM_YYYY_hh_mm_A, DATE_FORMAT.lll)}</CustomText>
-            </View>
-          </View>
-        </View>
-      </View>
-    )
-  }
   const onTransaction = async (isWithdraw = false) => {
     Keyboard.dismiss()
     if (isWithdraw && withdrawalAmount && kycRemainingSteps.kycRemainingStep) {
@@ -191,6 +168,16 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       return
     }
     if (isWithdraw && withdrawalAmount && Number(withdrawalAmount) > perTransactionAmountLimitCommission) {
+      let message = `Withdrawals more than \u20B9${convertNumberToCommasKLC(
+        perTransactionAmountLimitCommission,
+        false,
+        true,
+      )} cannot be instant`
+      let title = 'Transaction Limit Exceeded'
+      if (Number(withdrawalAmount) > dailyTransactionAmountLimitCommission) {
+        message = `You can withdraw up to \u20B9${dailyTransactionAmountLimitCommission} instantly every day`
+        title = 'Daily Limit Exhausted'
+      }
       store.ToasterStore.showDialogWithView({
         status: DIALOG_STATE.REQUESTED,
         header: 'accountApi.dailyLimitExhaustHeading',
@@ -210,31 +197,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
             style: { button: styles.LimitProceedKYCButton },
           },
         ],
-        renderCustomView: renderPopUpForTransactionLimitExceed,
-      })
-      return
-    }
-    if (isWithdraw && withdrawalAmount && dailyTransactionAmountLimitUsedCommission + Number(withdrawalAmount) > dailyTransactionAmountLimitCommission) {
-      store.ToasterStore.showDialogWithView({
-        status: DIALOG_STATE.REQUESTED,
-        header: 'accountApi.dailyLimitExhaustHeading',
-        style: styles.SupportMailText,
-        buttons: [
-          {
-            actionText: 'CANCEL',
-            action: () => {},
-            style: { button: styles.LimitCancelKYCButton, text: styles.LimitCancelKYCText },
-          },
-          {
-            actionText: 'PROCEED',
-            action: () => {
-              isTransferring.current = !isWithdraw
-              withdrawAmount()
-            },
-            style: { button: styles.LimitProceedKYCButton },
-          },
-        ],
-        renderCustomView: renderPopUpForDailyLimitExhaust,
+        renderCustomView: () => renderPopUpForTransactionLimitExceed(message, title),
       })
       return
     }
@@ -247,7 +210,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }
 
   const otpRequest = () => {
-    const payload = { 'send_for': 'withdraw' }
+    const payload = { send_for: 'withdraw' }
     !sendingOTP && store.OtpStore.requestOtp(screenId, payload)
   }
 
@@ -264,7 +227,9 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       navigation.navigate('CashierTransactions', { screen: 'Commission' })
       store.WithDrawStore.toggleWithdrawDoneStatus(false)
     })
-    return () => { task.cancel() }
+    return () => {
+      task.cancel()
+    }
   }
 
   useEffect(() => {
@@ -301,10 +266,12 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
     <View style={styles.Container}>
       <ScreenHeader title={'Commission'} />
       {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
-        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
       )}
-      {isLoading ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
-        : <ScrollView keyboardShouldPersistTaps={'handled'}>
+      {isLoading ? (
+        <LoadProgress visible={true} containerStyle={styles.Loader} />
+      ) : (
+        <ScrollView keyboardShouldPersistTaps={'handled'}>
           <View style={styles.ContentContainer}>
             <View style={styles.CommissionBalanceContainer}>
               <CustomText style={styles.CommissionBalanceLabel}>Commission Balance</CustomText>
@@ -323,7 +290,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                 value={withdrawalAmount.replace(/\s/g, '')}
                 placeholderY={22}
                 leftIcon={<CustomText style={styles.RupeePrefixStaticText}>{'\u20B9'}</CustomText>}
-                onChangeText={text => {
+                onChangeText={(text) => {
                   if (/^\d*$/.test(text)) {
                     setWithdrawalAmount(text)
                   }
@@ -336,58 +303,64 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                 <CustomTouchableOpacity style={styles.TransferButton} onPress={() => onTransaction()}>
                   <CustomText style={styles.ButtonText}>{translate('cashier.transfer')}</CustomText>
                 </CustomTouchableOpacity>
-                {
-                  isCommissionWithdrawEnabled ? (
-                    <CustomTouchableOpacity style={styles.WithdrawButton} onPress={() => onTransaction(true)}>
-                      <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
-                    </CustomTouchableOpacity>
-                  ) : null
-                }
+                {isCommissionWithdrawEnabled ? (
+                  <CustomTouchableOpacity style={styles.WithdrawButton} onPress={() => onTransaction(true)}>
+                    <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
+                  </CustomTouchableOpacity>
+                ) : null}
               </View>
             </CardView>
-            {
-              isCommissionWithdrawEnabled ? (
-                <CardView style={styles.WithdrawLimitContainer}>
-                  <View style={styles.WithdrawLimitHeaderView}>
-                    <CustomText style={styles.WithdrawLimitHeadingText}>Per Transaction Limit</CustomText>
-                    <CustomText style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)}</CustomText>
-                  </View>
-                  <View style={styles.WithdrawLimitSlider}>
-                    <LinearProgress
-                      width={Device.screenWidth - 50}
-                      progress={0}
-                      startColor={colors.palette.green0F}
-                      endColor={colors.palette.greyEB}
-                      limit={0}
-                    />
-                  </View>
-                  <View style={styles.WithdrawLimitDivider} />
-                  <View style={styles.WithdrawLimitHeaderView}>
-                    <CustomText style={styles.WithdrawLimitHeadingText}>Daily Limit</CustomText>
-                    <CustomText style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)}</CustomText>
-                  </View>
-                  <View style={styles.WithdrawLimitSlider}>
-                    <LinearProgress
-                      width={Device.screenWidth - 50}
-                      progress={(dailyTransactionAmountLimitUsedCommission === 0) ? 0 : (dailyTransactionAmountLimitUsedCommission / dailyTransactionAmountLimitCommission)}
-                      startColor={colors.palette.green0F}
-                      endColor={colors.palette.greyEB}
-                      limit={dailyTransactionAmountLimitUsedCommission}
-                    />
-                  </View>
-                </CardView>
-              ) : null
-            }
-            {
-              isCommissionWithdrawEnabled ? (
-                <CardView style={styles.KycStatusContainer}>
-                  <View style={styles.BalanceDetails}>
-                    <CustomText style={styles.KycStatusLabel}>KYC Status</CustomText>
-                    <CustomText style={[styles.KycStatusText, !kycRemainingSteps.kycRemainingStep ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</CustomText>
-                  </View>
-                </CardView>
-              ) : null
-            }
+            {isCommissionWithdrawEnabled ? (
+              <CardView style={styles.WithdrawLimitContainer}>
+                <View style={styles.WithdrawLimitHeaderView}>
+                  <CustomText style={styles.WithdrawLimitHeadingText}>Per Transaction Limit</CustomText>
+                  <CustomText style={styles.WithdrawLimitText}>
+                    {convertNumberToCommasKLC(perTransactionAmountLimitCommission, false, true)}
+                  </CustomText>
+                </View>
+                <View style={styles.WithdrawLimitSlider}>
+                  <LinearProgress
+                    width={Device.screenWidth - 50}
+                    progress={0}
+                    startColor={colors.palette.green0F}
+                    endColor={colors.palette.greyEB}
+                    limit={0}
+                  />
+                </View>
+                <View style={styles.WithdrawLimitDivider} />
+                <View style={styles.WithdrawLimitHeaderView}>
+                  <CustomText style={styles.WithdrawLimitHeadingText}>Daily Limit</CustomText>
+                  <CustomText style={styles.WithdrawLimitText}>
+                    {convertNumberToCommasKLC(dailyTransactionAmountLimitCommission, false, true)}
+                  </CustomText>
+                </View>
+                <View style={styles.WithdrawLimitSlider}>
+                  <LinearProgress
+                    width={Device.screenWidth - 50}
+                    progress={
+                      dailyTransactionAmountLimitUsedCommission === 0
+                        ? 0
+                        : dailyTransactionAmountLimitUsedCommission / dailyTransactionAmountLimitCommission
+                    }
+                    startColor={colors.palette.green0F}
+                    endColor={colors.palette.greyEB}
+                    limit={dailyTransactionAmountLimitUsedCommission}
+                  />
+                </View>
+              </CardView>
+            ) : null}
+            {isCommissionWithdrawEnabled ? (
+              <CardView style={styles.KycStatusContainer}>
+                <View style={styles.BalanceDetails}>
+                  <CustomText style={styles.KycStatusLabel}>KYC Status</CustomText>
+                  <CustomText
+                    style={[styles.KycStatusText, !kycRemainingSteps.kycRemainingStep ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}
+                  >
+                    {!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}
+                  </CustomText>
+                </View>
+              </CardView>
+            ) : null}
 
             <CardView isTouchable={true} style={styles.TdsCardContainer} onPress={goToTdsPolicy}>
               <View style={styles.TdsCard}>
@@ -404,7 +377,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
               </View>
             </CardView>
           </View>
-        </ScrollView>}
+        </ScrollView>
+      )}
       <OtpModal
         enabled={isOTPDialogOpen[screenId]}
         phoneNo={String(personalInformation.mobile)}
@@ -416,7 +390,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
       />
       <TdsDialog
         show={isTDSDialogOpen}
-        onClose={() => store.WithDrawStore.toggleTDSDialog(false) }
+        onClose={() => store.WithDrawStore.toggleTDSDialog(false)}
         header={'TDS Alert!'}
         data={[
           { info: 'Total Withdrawal', value: addCommasToNumber(+withdrawalAmount) },
