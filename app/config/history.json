@@ -1,12 +1,16 @@
 [
   {
-    "time": "2023-03-23T10:42:21.638Z",
-    "version": "3.6.20+staging-test.hard",
+    "time": "2023-03-23T13:28:42.132Z",
+    "version": "3.7.0+release.hard",
     "changes": [
-      "Performance improvements & bug fixes"
+      "Ab India Khelega Glory ke liye!",
+      "National Poker Series starts from 29th March with a Guaranteed Prize pool of more than 25 Crores 💰",
+      "Critical Bug Fixes and Performance Updates",
+      "Lag Issues faced by users playing longer sessions and on specific devices has been fixed",
+      "Cases where users were unable to see their Hole cards and Avatars have been resolved"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.6.20.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.7.0.apk"
   },
   {
     "time": "2023-03-15T13:08:35.708Z",
