@@ -14,13 +14,6 @@ export const styles = StyleSheet.create({
     alignSelf: 'baseline',
     alignItems: 'baseline',
     justifyContent: 'center',
-    // borderWidth: 1,
-    borderColor: colors.palette.blue2F,
-    shadowColor: colors.palette.blue2F,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.5,
-    shadowRadius: 20,
-    elevation: 4.5,
   } as ViewStyle,
 
   StickyFooterContainerBottom: {
@@ -63,6 +56,5 @@ export const styles = StyleSheet.create({
     paddingRight: 10,
     alignItems: 'center',
     backgroundColor: colors.palette.green22,
-    // alignSelf: 'flex-end',
   }
 })

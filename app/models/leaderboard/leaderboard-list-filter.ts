@@ -156,12 +156,32 @@ export const LeaderboardListFilterModel = types
       })
       return result
     },
+    filterLeaderboards: (data: any = []) => {
+      const promotion = data[self.filterData.activeIndex]
+
+      if (promotion?.leaderboardGroup?.length) {
+        const slots = filterConfig.filter((item) => {
+          return self.filterData[item.key]
+        })
+        return promotion.leaderboardGroup
+          .filter((item) => {
+            let isAllowed = true
+            if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
+            if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
+            if (isAllowed && self.filterData.all) return true
+            return isAllowed
+          })
+          .sort(sortComparator)
+      }
+      return []
+    },
   }))
   .actions((self) => ({
     applyFilter: (selectedFilter) => {
       self.filterData = { ...selectedFilter }
     },
     applyFilters: (selectedFilter) => {
+      console.log("OPPPPPPPPPP")
       const updatedFilterData:any = { ...self.filterData }
 
       if (selectedFilter.key !== 'all') {
@@ -184,7 +204,25 @@ export const LeaderboardListFilterModel = types
         self.filterData = { ...self.filterData, promotionType, activeIndex }
       }
     },
-
+    clearStakeFilters: () => {
+      self.filterData = {
+        ...self.filterData,
+        blindsMicro: false,
+        blindsLow: false,
+        blindsMid: false,
+        blindsHigh: false,
+      }
+    },
+    clearTimeFilters: () => {
+      self.filterData = {
+        ...self.filterData,
+        all: true,
+        timeSlot1: false,
+        timeSlot2: false,
+        timeSlot3: false,
+        timeSlot4: false,
+      }
+    },
     clearFilters: () => {
       self.filterData = {
         gameTypeTexas: false,

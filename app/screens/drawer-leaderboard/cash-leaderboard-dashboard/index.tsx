@@ -65,6 +65,10 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
       await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
       setIsLoading(false)
     })()
+
+    return () => {
+      store.LeaderboardStore.filterDetails.clearFilters()
+    }
   }, [])
 
   const onTabPress = (type) => {

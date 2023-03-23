@@ -708,8 +708,8 @@ const leaderboardWinningActions = self => ({
   fetchLeaderboardWinnings: flow(function* () {
     try {
       const firebaseUserData = yield Firestore.getUserData()
-      if (firebaseUserData?.leaderboardWinnings && firebaseUserData?.leaderboardWinnings.length) {
-        self.leaderboardWinningsModals = firebaseUserData.leaderboardWinnings
+      if (firebaseUserData?.user_lb_winnings && firebaseUserData?.user_lb_winnings.length) {
+        self.leaderboardWinningsModals = firebaseUserData.user_lb_winnings
       }
     }
     catch (error) {
@@ -719,7 +719,7 @@ const leaderboardWinningActions = self => ({
   clearLeaderboardWinnings: flow(function* () {
     const date = Date.now()
     try {
-      yield Firestore.updateUserData({ leaderboardWinnings: [] })
+      yield Firestore.updateUserData({ user_lb_winnings: [] })
       self.leaderboardWinningsModals = []
     } catch (e) {
       Sentry.log(`Update LeaderboardWinnings Modal ERROR ${e}`)

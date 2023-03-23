@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useRef } from 'react'
 import { ImageBackground, View, ScrollView } from 'react-native'
 
-import { Device, images } from '@utils'
-import { CustomGradient, CustomImage, CustomText, GradientText, IconAvatar, ReanimatedCarousel } from '@components'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { CustomGradient, CustomImage, CustomLottieView, CustomText, GradientText, Icon, IconAvatar, ReanimatedCarousel } from '@components'
 import { styles } from './leaderboard-congratulations.style'
 import { useStores } from '@models'
 import { CONGRATULATIONS_MODAL_CONFIG, STAKES_COLOR_CONFIG } from '@constants'
+import { colors } from '@theme'
+import GoldRank from '../../assets/lottie/gold-medal.json'
 
 export const LeaderboardCongratulations = ({ data }) => {
   const store = useStores()
@@ -14,9 +16,15 @@ export const LeaderboardCongratulations = ({ data }) => {
   const paginationViewRef = useRef([]).current
   const currentActiveIndexRef = useRef(0)
 
+  const clearWinnings = () => {
+    store.UserStore.clearLeaderboardWinnings()
+  }
+
   useEffect(() => {
     const unsubscribe = setTimeout(() => {
-      // store.UserStore.clearLeaderboardWinnings()
+      if (data?.length === 1) {
+        clearWinnings()
+      }
     }, 4000)
 
     return () => clearTimeout(unsubscribe)
@@ -33,7 +41,8 @@ export const LeaderboardCongratulations = ({ data }) => {
   }
 
   const renderItem = ({ item, index }) => {
-    const { coins, prizeMoney, rank, stake, winnings } = item
+    const { coins, rank, stake, winnings } = item
+    const prizePool = convertNumberToCommasKLC(item?.prize_pool)
     const modalContainer = { backgroundColor: CONGRATULATIONS_MODAL_CONFIG[stake].backgroundColor, width: '99%' }
     const WinningContainerStyle = { backgroundColor: CONGRATULATIONS_MODAL_CONFIG[stake].dark }
     const borderGradient = CONGRATULATIONS_MODAL_CONFIG[stake].borderGradient
@@ -43,7 +52,9 @@ export const LeaderboardCongratulations = ({ data }) => {
       <View style={[styles.ModalContainer, modalContainer]}>
     <ImageBackground source={images[CONGRATULATIONS_MODAL_CONFIG[stake].headerImage]} style={styles.AvatarContainer} resizeMode="stretch">
       <CustomImage source={ images['image_sun_rays']} height={160} width={160} />
-      <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
+      <CustomLottieView source={GoldRank} autoPlay loop style={styles.AvatarLottie}/>
+      <IconAvatar style={styles.AvatarImage} icon={avatarImage}/>
+      <Icon name='header-cross' color={colors.text} style={styles.HeaderCross} size={20} onPress={clearWinnings}/>
     </ImageBackground>
 
     <View style={styles.PrizeContainer}>
@@ -54,7 +65,7 @@ export const LeaderboardCongratulations = ({ data }) => {
       </View>
       <CustomImage source={images['image_small_cup_icon']} height={20} width={20} />
       <CustomText style={styles.PrizeText}>{'PRIZE '}</CustomText>
-      <GradientText style={styles.PrizeMoney}>{'\u20B9'} {prizeMoney}</GradientText>
+      <GradientText style={styles.PrizeMoney}>{'\u20B9'} {prizePool}</GradientText>
     </View>
     <View style={styles.CongratulationContainer}>
       <CustomImage source={images['image_congratulations']} height={18} width={193}/>
@@ -109,7 +120,7 @@ export const LeaderboardCongratulations = ({ data }) => {
           autoPlay={false}
           data={data}
           renderItem={renderItem}
-          height={430}
+          height={450}
           onProgressChange={onProgressChange}
         />
         <Pagination/>

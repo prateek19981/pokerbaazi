@@ -131,7 +131,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
 
   const { type = 'home' } = props
 
-  const { dailyLbWinnings, lifetimeLbWinnings, currentLBWinnings } = store.UserStore
+  const { dailyLbWinnings, currentLBWinnings } = store.UserStore
 
   const config = buttonsConfig[type][dailyLbWinnings ? 'winButtons' : 'notWinButtons']
 

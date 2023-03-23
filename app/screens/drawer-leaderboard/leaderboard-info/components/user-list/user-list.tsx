@@ -521,7 +521,6 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
 
   return (
     <>
-      {/* {data.length === 2 && !!promotionType && <LicComponent />} */}
       {data.length === 2 && gameType === 'cash' && <ListEmptyComponent stakesGroup={stakesGroup}>
       {data.length === 2 && !!promotionType && <LicComponent />}
         </ListEmptyComponent>}

@@ -10,7 +10,7 @@ import { LeaderboardGameType } from '@constants'
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 
 import { makeStyles } from './cash-leaderboard-listing-v2.styles'
-import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
+import { FloatingRedirection } from '../components/floating-redirection'
 import Treasure from '../assets/lottie/treasure-lottie.json'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
 
@@ -24,7 +24,7 @@ export const CashLeaderboardListing = observer((props: any) => {
 
   const [isLoading, setLoading] = useState(true)
 
-  const { cashLeaderboardData, filteredCashLeaderBoard, filterDetails } = store.LeaderboardStore
+  const { cashLeaderboardData, filteredLeaderboards, filteredCashLeaderBoard, filterDetails } = store.LeaderboardStore
 
   const banners = promotionType === 'lic' ? store?.AppConfigStore?.licBanners : store?.AppConfigStore?.cashSmashBanners
 
@@ -39,7 +39,7 @@ export const CashLeaderboardListing = observer((props: any) => {
     })()
 
     return () => {
-      store.LeaderboardStore.filterDetails.clearFilters()
+      // store.LeaderboardStore.filterDetails.clearFilters()
     }
   }, [])
 

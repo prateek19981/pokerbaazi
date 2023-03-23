@@ -1,4 +1,3 @@
-import { CONGRATULATIONS_MODAL_CONFIG, STAKES_COLOR_CONFIG } from '@constants'
 import { colors, fonts } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
@@ -9,13 +8,20 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     height: '100%',
     width: '100%',
-    backgroundColor: colors.palette.grey626 + 90
+    backgroundColor: colors.palette.grey626 + 99
   },
   ModalContainer: {
     width: '85%',
     alignSelf: 'center',
-    // backgroundColor: STAKES_COLOR_CONFIG['low'].backgroundColor,
     borderRadius: 10
+  },
+  AvatarLottie: {
+    height: 160,
+    width: 160,
+    position: 'absolute',
+    top: 4,
+    zIndex: 1,
+    alignSelf: 'center'
   },
   AvatarContainer: {
     alignItems: 'center',
@@ -25,9 +31,10 @@ export const styles = StyleSheet.create({
     zIndex: 1
   },
   AvatarImage: {
-    width: 65,
-    height: 65,
+    width: 60,
+    height: 60,
     position: 'absolute',
+    zIndex: 10
   },
   CongratulationContainer: {
     alignItems: 'center',
@@ -42,7 +49,6 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    // backgroundColor: CONGRATULATIONS_MODAL_CONFIG['low'].dark,
     paddingVertical: 10,
   },
   WalletChildContainer: {
@@ -51,11 +57,10 @@ export const styles = StyleSheet.create({
   },
   PrizeContainer: {
     flexDirection: 'row',
-    // alignItems: 'center',
+    alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 5,
     marginRight: 10,
-    // transform: [{ translateY: -20 }],
   },
   PrizeText: {
     fontFamily: fonts.regular,
@@ -76,6 +81,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
   durationInfo: {
     flexDirection: 'row',
+    alignItems: 'center',
     borderRadius: 20,
     paddingHorizontal: 10,
     marginBottom: 5,
@@ -86,6 +92,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   WinningAmountContainer: {
     flexDirection: 'row',
+    alignItems: 'center',
     borderRadius: 20,
     paddingHorizontal: 10,
     marginBottom: 5,
@@ -107,7 +114,8 @@ export const styles = StyleSheet.create({
   FlexDirection: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 20
+    padding: 20,
+    paddingHorizontal: 25
   },
   MotivationText: {
     fontFamily: fonts.regular,
@@ -144,11 +152,17 @@ export const styles = StyleSheet.create({
     bottom: -15
   },
   RankContainer: {
-    height: 90,
+    height: 100,
     width: 60,
     marginTop: -50,
     justifyContent: 'flex-end',
     alignItems: 'center',
     transform: [{ translateX: -20 }]
+  },
+  HeaderCross: {
+    position: 'absolute',
+    right: 0,
+    top: 0,
+    padding: 10,
   }
 })

@@ -197,7 +197,6 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
   }
 
   const renderItem = useRef(({ item }) => {
-    console.log(item)
     return <CurrentPromotion
     title={item.name}
     subTitle={'Play and win'}

@@ -10,7 +10,7 @@ import { CASH_LEADERBOARD_TABS, LeaderboardGameType } from '@constants'
 import { useTheme } from '@theme'
 
 import { styles } from './all-leaderboards.styles'
-import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
+import { FloatingRedirection } from '../components/floating-redirection'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
 
 interface AllLeaderboardsProp {}
@@ -70,9 +70,6 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
           <LoadProgress visible={true} />
         ) : (
           <>
-            {/* <View style={styles.DailyWinningWidgetContainer}>
-              <LeaderboardDailyWinnings type={'leaderboard'}/>
-            </View> */}
             <FlatList data={filteredPromotions} keyExtractor={(item) => item.promotionName} renderItem={renderItem} />
             <FloatingRedirection type={'cash'} />
           </>

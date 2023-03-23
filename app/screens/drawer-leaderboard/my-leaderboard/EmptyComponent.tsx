@@ -13,7 +13,6 @@ export const ListEmptyComponent = () => {
     buttonStyle={styles.ErrorButton}
     lottieSource={images.image_empty_box}
     errorInfoStyle={styles.ErrorInfoText}
-    //   style={styles.ErrorMessageImageSize}
     isLottie={false}
     isImage={true}
     actionText={'PLAY CASH GAMES'}

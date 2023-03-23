@@ -4,7 +4,6 @@ import { LoadProgress } from '@components'
 import { MyLeaderboardCurrent } from './my-leaderboard-current'
 import { MyLeaderboardRecent } from './my-leaderboard-recent'
 import { useStores } from '@models'
-import { LeaderboardGameType } from '@constants'
 import { MyLeaderboardMost } from './my-leaderboard-most'
 
 export interface LeaderboardsProps {
@@ -22,8 +21,6 @@ export const MyLeaderboard: React.FunctionComponent = (props) => {
   const store = useStores()
 
   const [isLoading, setLoading] = useState(true)
-
-  const { cashLeaderboardData, filteredCashLeaderBoard, filterDetails, recentLeaderboards } = store.LeaderboardStore
 
   useEffect(() => {
     (async () => {

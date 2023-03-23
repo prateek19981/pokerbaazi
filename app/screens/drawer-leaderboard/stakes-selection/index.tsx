@@ -77,6 +77,10 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
     }
   }
 
+  React.useEffect(() => {
+    return store.LeaderboardStore.filterDetails.clearStakeFilters()
+  }, [])
+
   const onTabPress = (stake) => {
     const filters = {
       ...filterDetails.filterData,
