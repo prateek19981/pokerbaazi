@@ -27,71 +27,42 @@ export const apiErrorConfig = {
   '1002': { 'fallbackMessage': 'Expected user info from server' },
   '4050': { 'fallbackMessage': 'CONTEXTUAL_PARAM_VALIDATION_FAILED' },
   '422028': {
-    'fallbackMessage': 'Please ensure that the amount entered is 25 or above',
-    'enterAmount': 'Please ensure that the amount entered is 25 or above',
-    'amountShouldContainOnlyNumbers': 'Please ensure that the amount entered is 25 or above',
-    'minimumDepositAmountAllowedIs': 'Please ensure that the amount entered is 25 or above',
-    'amountIsLessThenMinimumRequired': 'Please ensure that the amount entered is 25 or above',
-    'amountValidationError': 'Please ensure that the amount entered is 25 or above',
+    'fallbackMessage': 'The amount must be at least AMOUNT',
   },
   '422104': {
-    'fallbackMessage': 'You are from a Banned state and cannot make any transactions on PokerBaazi',
-    'stateName': 'You are from a Banned state and cannot make any transactions on PokerBaazi',
-  },
-  '422091': {
-    'fallbackMessage': 'It\'s not you It\'s us! We are facing some issues in fullfilling your transaction. Please contact Support for further assisstance',
-    'juspayCustomerIdAlreadyExistForCurrentUsersMobile': 'It\'s not you It\'s us! We are facing some issues in fullfilling your transaction. Please contact Support for further assisstance',
-    'couldntInitiatePayment': 'It\'s not you It\'s us! We are facing some issues in fullfilling your transaction. Please contact Support for further assisstance',
-  },
-  '422059': {
-    'fallbackMessage': 'It\'s not you It\'s us! We are facing some issues in fullfilling your transaction. Please contact Support for further assisstance',
-    'transactionLimitValidationError': 'It\'s not you It\'s us! We are facing some issues in fullfilling your transaction. Please contact Support for further assisstance',
+    'fallbackMessage': 'Resident of STATE_NAME are restricted to make deposits',
   },
   '422007': {
-    'fallbackMessage': 'You have exceeded your Per Transaction limit. Head on to Responsible Gaming in Cashier to increase the same',
-    'transactionLimitExceeded': 'You have exceeded your Per Transaction limit. Head on to Responsible Gaming in Cashier to increase the same'
+    'fallbackMessage': 'Your deposit amount per transaction has exceeded',
   },
   "422008": {
-    'fallbackMessage': 'You have exceeded your Daily deposit limit. Head on to Responsible Gaming in Cashier to increase the same',
-    'dailyLimitExceeded': 'You have exceeded your Daily deposit limit. Head on to Responsible Gaming in Cashier to increase the same',
+    "fallbackMessage": "You have entered an invalid Referral Code. Please check the code and try again."
   },
   '422009': {
-    'fallbackMessage': 'You have exceeded your Daily deposit count. Head on to Responsible Gaming in Cashier to increase the same.',
-    'dailyTransactionCountLimitExceeded': 'You have exceeded your Daily deposit count. Head on to Responsible Gaming in Cashier to increase the same'
+    'fallbackMessage': 'Your daily deposit count has exceeded',
   },
   '422010': {
-    'fallbackMessage': 'You have exceeded your Weekly deposit limit. Head on to Responsible Gaming in Cashier to increase the same',
-    'weeklyLimitExceeded': 'You have exceeded your Weekly deposit limit. Head on to Responsible Gaming in Cashier to increase the same',
+    'fallbackMessage': 'Your weekly deposit limit has exceeded',
   },
   '422011': {
-    'fallbackMessage': 'You have exceeded your Weekly deposit count. Head on to Responsible Gaming in Cashier to increase the same',
-    'weeklyTransactionCountLimitExceeded': 'You have exceeded your Weekly deposit count. Head on to Responsible Gaming in Cashier to increase the same',
+    'fallbackMessage': 'Your weekly deposit count has exceeded',
   },
   '422012': {
-    'fallbackMessage': 'You have exceeded your Monthly deposit limit. Head on to Responsible Gaming in Cashier to increase the same',
-    'monthlyLimitExceeded': 'You have exceeded your Monthly deposit limit. Head on to Responsible Gaming in Cashier to increase the same'
+    'fallbackMessage': 'Your monthly deposit limit has exceeded',
   },
   '422013': {
-    'fallbackMessage': 'You have exceeded your Monthly deposit count. Head on to Responsible Gaming in Cashier to increase the same',
-    'monthlyTransactionCountLimitExceeded': 'You have exceeded your Monthly deposit count. Head on to Responsible Gaming in Cashier to increase the same',
+    'fallbackMessage': 'Your monthly deposit count has exceeded',
   },
   '422029': {
-    'fallbackMessage': 'Oops! The deposit code entered is invalid',
-    'codeIsValidForASpecificPartnerOnly': 'Sorry! You cannot use this deposit code. Try with another one',
-    'onlyAlphabetsNumbersUnderscoresAndHypenAllowedInPromoCod': 'Oops! The deposit code entered is invalid',
-    'maximum30CharactersAllowedInPromoCode': 'Oops! The deposit code entered is invalid',
-    'invalidCode': 'Oops! The deposit code entered is invalid',
-    'amountValidationError': 'There should be a minimum deposit amount to use this deposit code',
-    'codeIsValidForANewRegistrationsOnly': 'Looks like you entered a Sign Up code! Head on to \'Sign up code\' in Cashier to use this',
-    'youAlreadyHaveATicketToTournamentNameInYourMyTicketSectionTryADifferentDepositCode': 'You already have ticket to the tournament(s) associated with this code',
-    'codeAlreadyRedeemed': 'You have already used this deposit code. Please try with another one',
-    'depositCodeValidationError': 'Oops! The deposit code entered is invalid',
-    'depositCodeAlreadyUsedMaximumAllowedTimes': 'Oops! The deposit code entered has expired',
-    'codeCanBeRedeemedOnlyOnFirstTransaction': 'This deposit code can only be used for your First Deposit. Kindly try with another one.',
-    'codeCanBeUsedFromRedeemVoucherScreen': 'Looks like you entered a Voucher! Head on to \'Redeem Voucher\' in Cashier to use this',
-    'preKycDepositLimitExceededPleaseCompleteYourKycToMakeFurtherDeposits': 'Uh Oh! You cannot make any more deposits without completing your KYC',
+    'fallbackMessage': 'Invalid deposit code',
+    'codeAlreadyRedeemed': 'This deposit code has already been redeemed',
+    'youAlreadyHaveTicketToTheTournamentSAssociatedWithThisCode': 'You already have ticket to the tournament(s) associated with this code',
+    'codeIsValidForANewRegistrationsOnly': 'Code can be redeemed only on your first transaction',
+    'codeCanBeRedeemedOnlyOnFirstTransaction': 'Code can be redeemed only on your first transaction',
+    'codeIsValidForASpecificPartnerOnly': 'Code is valid for a specific partner only',
     'codeExpired': 'Offer Code has been expired',
     'promoNotYetStarted': 'Offer Code not started yet',
+    'depositCodeAlreadyUsedMaximumAllowedTimes': 'Oops! Deposit Code usage maximum limit reached',
   },
   '422099': {
     'fallbackMessage': 'Invalid card details',
@@ -103,62 +74,28 @@ export const apiErrorConfig = {
     'fallbackMessage': 'The entered password has been used by you previously. Please create a new password.',
   },
   '422039': {
-    'fallbackMessage': 'You have not selected a payment method to fulfill your transactions. Please try again',
-    'paymentMethodIsRequired': 'You have not selected a payment method to fulfill your transactions. Please try again',
-    'invalidPaymentMethod': 'You have not selected a payment method to fulfill your transactions. Please try again',
-  },
-  '422040': {
-    'fallbackMessage': 'We are unable to process your request. Please try again after sometime',
-    'unableToDeletePaymentOption': 'We are unable to process your request. Please try again after sometime'
-  },
-  '422042': {
-    'fallbackMessage': 'Please enter a valid card number to proceed',
-    'enterCardNumber': 'Please enter a valid card number to proceed',
-    'cardNumberCanBeBetween13To19DigitsOnly': 'Please enter a valid card number to proceed'
-  },
-  '422043': {
-    'fallbackMessage': 'Please enter valid card holder\'s name to proceed',
-    'maximum50CharactersAllowedInName': 'Please enter valid card holder\'s name to proceed',
-    'enterName': 'Please enter valid card holder\'s name to proceed',
-    'onlyAlphabetsNumbersAndSpacesAreAllowedInName': 'Please enter valid card holder\'s name to proceed',
+    'fallbackMessage': 'Invalid payment method',
   },
   '422038': {
-    'fallbackMessage': 'We are currently unable to process Deposits due to a technical error. Please contact Support for further assisstance',
-    'noEnabledPaymentMethodAvailable': 'We are currently unable to process Deposits due to a technical error. Please contact Support for further assisstance',
-    'paymentGatewayCodeIsRequired': 'We are currently unable to process Deposits due to a technical error. Please contact Support for further assisstance',
-    'invalidGateway': 'We are currently unable to process Deposits due to a technical error. Please contact Support for further assisstance',
-    'onlyAlphabetsUnderscoreAndNumbersAreAllowedInPaymentGatewayCode': 'We are currently unable to process Deposits due to a technical error. Please contact Support for further assisstance',
-  },
-  '422111': {
-    'fallbackMessage': 'Unauthorized! You cannot make deposits on PokerBaazi',
-    'invalidRequestPlatform': 'Unauthorized! You cannot make deposits on PokerBaazi',
+    'fallbackMessage': 'Unable to validate payment gateway. Please try again or contact support',
   },
   '422041': {
-    'fallbackMessage': 'You have entered a wrong UPI ID. Please try again',
-    'invalidVpa': 'You have entered a wrong UPI ID. Please try again',
-    'enterVpa': 'You have entered a wrong UPI ID. Please try again',
+    'fallbackMessage': 'Invalid UPI ID',
   },
   '422062': {
     'fallbackMessage': 'Unable to save payment details',
   },
   '422044': {
-    'fallbackMessage': 'Please enter a valid card expiry month to proceed',
-    'expiryMonthIsRequired': 'Please enter a valid card expiry month to proceed',
-    'invalidExpiryMonth': 'Please enter a valid card expiry month to proceed',
-    'expiryYearIsRequired': 'Please enter a valid card expiry month to proceed',
-    'expiryYearShouldBeOf4Digits': 'Please enter a valid card expiry month to proceed',
-    'invalidExpiry': 'Please enter a valid card expiry month to proceed',
+    'fallbackMessage': 'Expiry year should be of 4 digits',
   },
   '422060': {
-    'fallbackMessage': 'Oops! We made a mistake somewhere. Can you please try again?',
-    'failedToCreateOrder': 'Oops! We made a mistake somewhere. Can you please try again?',
+    'fallbackMessage': 'Failed to create order',
   },
   '422073': {
     'fallbackMessage': 'Your document will be verified manually within 1 working day.'
   },
   '422074': {
-    'fallbackMessage': 'Please add your First and Last name in your Profile to make deposits',
-    'userHasnTUpdatedName': 'Please add your First and Last name in your Profile to make deposits',
+    'fallbackMessage': 'oh-oh. Looks like there\'s no user by that name.',
   },
   '422076': {
     'fallbackMessage': 'oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won\'t be able to try again at this point.',
@@ -238,21 +175,10 @@ export const apiErrorConfig = {
     'fallbackMessage': 'You are already at your maximum limit',
   },
   '422045': {
-    'fallbackMessage': 'You have entered wrong NetBanking credentials to proceed further',
-    'netBankingCodeIsRequired': 'You have entered wrong NetBanking credentials to proceed further',
-    'invalidNetbankingCode': 'You have entered wrong NetBanking credentials to proceed further',
-    'onlyAlphabetsAndNumbersAreAllowedInNetBankingCode': 'You have entered wrong NetBanking credentials to proceed further',
+    'fallbackMessage': 'Bank account details not found',
   },
   '422053': {
     'fallbackMessage': 'We are currently facing some issues. Please try after some time',
-  },
-  '422054': {
-    'fallbackMessage': 'Please choose if you want to save the used card or not in order to proceed further',
-    'onlyBooleanIsAllowedInSavePaymentDetails': 'Please choose if you want to save the used card or not in order to proceed further',
-  },
-  '422096': {
-    'fallbackMessage': 'Please enter a valid CVV in order to proceed further',
-    'checkCvv': 'Please enter a valid CVV in order to proceed further',
   },
   '422046': {
     'fallbackMessage': 'The amount must be at least 100',
