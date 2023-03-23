@@ -991,7 +991,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               statusUpdate(false, user.seatId, user.state, user.isSitOut),
               updateBorder(false, user.seatId, gameState?.userNotes, user.username, user.userId)
             ]
-            if (!table.playersVisibleOnTable) {
+            if (!table.playersVisibleOnTable && arePlayersVisible) {
               arePlayersVisible = false
               animArray.splice(1, 0, player.setVisibility(false, true))
             }
