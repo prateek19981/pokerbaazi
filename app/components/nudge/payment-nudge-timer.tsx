@@ -20,6 +20,7 @@ const PaymentNudgeTimerChild: React.FunctionComponent<CashierPaymentStatusTimerP
   const styles = makeStyles(colors, isDark)
   const store = useStores()
   const { pollingTimeLeft } = store.PaymentStore
+  console.log('--pollingTime timer payment nudge---', pollingTimeLeft)
   // const [time, setTime] = useState(PAYMENT_WAITING_TIME - getDateDifferenceWithInputFormat(new Date(), store.PaymentStore.paymentStatusInfo?.createdDate, TIME_HANDS.SECONDS, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss))
   // useEffect(() => {
   //   const interval = setInterval(() => {

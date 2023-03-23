@@ -33,7 +33,7 @@ export class GetPaymentStatus implements BaseApiHandler {
       depositCode: data.deposit_code ? data.deposit_code : '',
       depositCodeDesc: data.deposit_code_description ? data.deposit_code_description : '',
       // paymentStatus: data.status,
-      paymentStatus: 'Success',
+      paymentStatus: 'Pending',
       txnid: data.txnid,
       updatedDate: data.updated_date,
       tickets: tickets || [],

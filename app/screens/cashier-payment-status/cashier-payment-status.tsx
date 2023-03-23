@@ -76,7 +76,7 @@ export const CashierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const [isCopied, setIsCopied] = useState(false)
-  const { amount, isGettingPaymentStatus, paymentStatusInfo, paymentParameters, lastTransaction, isPolling } = store.PaymentStore
+  const { amount, isGettingPaymentStatus, paymentStatusInfo, paymentParameters, lastTransaction, isPolling, paymentStatusScreenPolling } = store.PaymentStore
   const { totalBalance } = store.CashierStore
 
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode, txnid, timestamp, } = lastTransaction || {}
@@ -136,21 +136,25 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   // useEffect(() => {
-  //   // console.log('---polling payment status useeffect--')
+  //   console.log('---getPyament Status useeffect--')
   //   store.PaymentStore.getPaymentStatus()
   // }, [])
 
   // useEffect(() => {
-  //   if (paymentStatus === PAYMENT_STATUS.PENDING) {
+  //   console.log('--polling useEffect out--')
+  //   if (paymentStatus && paymentStatus === PAYMENT_STATUS.PENDING) {
+  //     console.log('--polling useEffect innnnnn--')
   //     store.PaymentStore.startPaymentStatusPolling()
   //   }
   // }, [])
 
   useEffect(() => {
-    // console.log('---polling payment status useeffect--')
-    store.PaymentStore.startPaymentStatusPolling()
+    if (paymentStatusScreenPolling) {
+      store.PaymentStore.startPaymentStatusPolling()
+    }
   }, [])
-  console.log('--oayment status', paymentStatus)
+
+  console.log('--payment status cashier status screen---', paymentStatus)
   // useEffect(() => {
   //   // console.log('---polling payment status useeffect--')
   //   store.PaymentStore.startPaymentStatusPolling()
@@ -218,18 +222,17 @@ export const CashierPaymentStatus = observer(() => {
 
     const style = tickets.length > 1 ? styles.TicketSmall : styles.TicketLarge
 
-
-      return (
-        <Ticket
-          key={ticket?.item.ticketId}
-          serverUrl={ticket?.item.serverUrl}
-          serverId={ticket?.item.serverId}
-          tourneyId={ticket?.item.tourneyId}
-          name={ticket?.item.name}
-          time={ticket?.item.startDate}
-          containerStyle={style}
-        />
-      )
+    return (
+      <Ticket
+        key={ticket?.item.ticketId}
+        serverUrl={ticket?.item.serverUrl}
+        serverId={ticket?.item.serverId}
+        tourneyId={ticket?.item.tourneyId}
+        name={ticket?.item.name}
+        time={ticket?.item.startDate}
+        containerStyle={style}
+      />
+    )
 
   }
   const Tickets = () => {
@@ -400,9 +403,16 @@ export const CashierPaymentStatus = observer(() => {
     )
   }
 
+  const rightHeaderComponentHandler = () => {
+    console.log('---dropdown arrow pressed--')
+    store.PaymentStore.clearPaymentStatusScreenPolling()
+    store.PaymentStore.hidePaymentNudge(true)
+    navigation.navigate('Home')
+  }
+
   const RightHeader = () => {
     return (
-      <Icon onPress={ () => { navigation.navigate('Home') } } name={'more-arrow'} size={20} color={colors.palette.white} style = {{ transform: [{ rotate: '90deg' }] }}/>
+      <Icon onPress={rightHeaderComponentHandler} name={'more-arrow'} size={20} color={colors.palette.white} style = {{ transform: [{ rotate: '90deg' }] }}/>
     )
   }
   const isRcbExist = !!(rcb + '').trim()

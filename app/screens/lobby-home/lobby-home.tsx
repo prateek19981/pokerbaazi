@@ -100,7 +100,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const styles = makeStyles(colors, isDark)
   // const paymentStatus = store.PaymentStore.paymentStatusInfo.paymentStatus
   const { lastTransaction, showPaymentNudge } = store.PaymentStore
-
+  console.log('---lobby home showpayment nudge: ' + showPaymentNudge)
   const [isRefreshing, setRefreshing] = useState(false)
   const [isInitialConfigLoading, setIsInitialConfigLoading] = useState(true)
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))

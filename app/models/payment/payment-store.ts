@@ -117,6 +117,10 @@ const updateDataActions = (self) => ({
     self.showPaymentNudge = value
   },
 
+  clearPaymentStatusScreenPolling: () => {
+    self.paymentStatusScreenPolling = false
+  },
+
   clearPaymentData: () => {
     self.paymentStatusInfo = defaultPaymentStatusInfo
   },
@@ -189,6 +193,7 @@ const paymentActions = (self) => ({
     try {
       const response = yield Api.getPaymentGateway()
       const { msg } = response
+      console.log('paymnetgateway paymentStore', msg)
       const { paymentModes, bankStore, cardList, UpiList, walletList, cardIconList } = msg
       console.log(msg)
       self.paymentModes = paymentModes
@@ -284,11 +289,12 @@ const paymentActions = (self) => ({
       }
       self.rootStore.UserStore.updateSelectedStateName(result.msg?.userSelectedState)
       self.isGettingPaymentStatus = false
-
+      // self.showPaymentNudge = true
       if (['Success', 'Failed'].includes(self.paymentStatusInfo.paymentStatus)) {
+        console.log('--on Succes and failed inside getPaymentStatus paymentStore--')
         self.clearGetPaymentStatusPolling() // clear polling for success or failed payment status
       }
-      console.log('---paymetnStatus: ' + self.paymentStatusInfo.paymentStatus)
+      console.log('---paymetnStatus getPyamentStatus paymentStore---: ' + self.paymentStatusInfo.paymentStatus)
     } catch (error) {
       self.showPaymentNudge = false
       self.isGettingPaymentStatus = false
@@ -313,6 +319,7 @@ const paymentActions = (self) => ({
     }
 
     if ((self.pollingTimeLeft % POLLING_INTERVAL === 0) && !(['Success', 'Failed'].includes(self.paymentStatusInfo.paymentStatus))) {
+      console.log('---getPaymentStatus moduli 0 case--')
       self.getPaymentStatus()
       // self.clearGetPaymentStatusPolling()
     }
@@ -322,7 +329,10 @@ const paymentActions = (self) => ({
     // initialise polling timer
     self.pollingTimeLeft = MAX_POLLING_TIMER
     self.isPolling = true
-
+    // self.showPaymentNudge = true
+    // if timer expires failed status reset via this
+    self.paymentStatusInfo.paymentStatus = ''
+    console.log('--startPaymentStatusPolling--')
     self.pollingTimer = setInterval(() => {
       self.updatePollingTimeLeft()
     }, 1000)
@@ -331,10 +341,12 @@ const paymentActions = (self) => ({
   clearGetPaymentStatusPolling: function () {
     // reset polling states
     self.isPolling = false
-    clearInterval(self.pollingTimer)
-    // if (self.pollingTimer) {
-    //   clearInterval(self.pollingTimer)
-    // }
+    // clearInterval(self.pollingTimer)
+    console.log('--clearGetPaymentStatusPolling---', self.pollingTimeLeft)
+    if (self.pollingTimer) {
+      console.log('---ckleaGetPolling--clearInterval case--')
+      clearInterval(self.pollingTimer)
+    }
 
   },
 
@@ -485,7 +497,6 @@ export const PaymentModel = types
   .volatile(() => ({
     amount: 0,
     minDepositForAppliedCode: 0,
-    // pollingTime: 500,
     paymentUrl: '',
     newUPI: '',
     customerId: null,
@@ -527,7 +538,7 @@ export const PaymentModel = types
     searchedBankText: '',
     lastBankUpdatedTimeStamp: 0,
     isPolling: false,
-    // pollingCount: 0,
     pollingTimer: '',
-    pollingTimeLeft: 0
+    pollingTimeLeft: 0,
+    paymentStatusScreenPolling: true
   }))

@@ -302,13 +302,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             <CustomText style={styles.CommonTitle}>Recommended</CustomText>
             <View style={styles.RecommendedContainer}>
               <RecommendedSection />
-              {/* <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.Border}>
-                - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-                - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-                - - - -
-              </CustomText> */}
-              {/* <View style={{ height: 5, width: '100%', borderBottomWidth: 5, borderBottomColor: 'grey', borderStyle: 'dashed', borderRadius: 1, }} /> */}
-              {/* <RecommendedSection /> */}
             </View>
           </>
         ) : null}

@@ -9,8 +9,6 @@ import { convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat
 import { useStores } from '@models'
 import { PaymentNudgeConstants } from './assets/payment-nudge.constants'
 
-const PAYMENT_WAITING_TIME = 5 * 60 // in seconds
-
 enum PAYMENT_STATUS {
   SUCCESS = 'success',
   PENDING = 'pending',
@@ -22,14 +20,14 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const { paymentStatusInfo, lastTransaction, pollingCount, clearGetPaymentStatusPolling, hidePaymentNudge } = store.PaymentStore
+  const { paymentStatusInfo, lastTransaction } = store.PaymentStore
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
 
   // const { showPendingDeposit, pendingDeposits, } = store.CashierStore
   // const [waitingTime, setWaitingTime] = useState(PAYMENT_WAITING_TIME - getDateDifferenceWithInputFormat(new Date(), paymentStatusInfo?.createdDate, TIME_HANDS.SECONDS, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss))
 
   const onClosePress = useRef(() => {
-    store.CashierStore.setShowPendingDeposit(false)
+    // store.CashierStore.setShowPendingDeposit(false)
     store.PaymentStore.clearGetPaymentStatusPolling()
     store.PaymentStore.hidePaymentNudge(false)
   }).current
@@ -53,8 +51,9 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
   // }, [paymentStatus])
 
   useEffect(() => {
+    console.log('---paymentNudge useffect start polling--')
     store.PaymentStore.startPaymentStatusPolling()
-  }, [paymentStatus])
+  }, [])
 
   // useEffect(() => {
   //   store.PaymentStore.startPaymentStatusPolling()
