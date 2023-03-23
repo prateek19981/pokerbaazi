@@ -118,9 +118,9 @@ const getCountDown = (startTime, endTime) => {
 //     "leaderboardId": 36623,
 //     "leaderboardGroupId": 1253,
 //     "paidPlaces": 90,
-//     "lbEndTime": "2023-03-15 12:00:00",
+//     "lbEndTime": "2023-03-23 18:00:00",
 //     "topPrize": "1600",
-//     "rank": 100,
+//     "rank": 80,
 //     "coins": 0.4,
 //     "winning": "1600"
 // }
@@ -145,10 +145,10 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
 
   const NoWinningView = () => (
     <CustomGradient colors={[colors.palette.grey25A, colors.palette.greyC37]} style={styles.NoWinningContainer}>
-      <Image source={images.image_leaderboard_daily_winnings_no_winning} style={styles.NoWinningHeaderIcon} />
+      <Image source={images.image_green_cash} style={styles.NoWinningHeaderIcon} />
       <View style={styles.NoWinningTitleContainer}>
         <CustomText style={styles.TitleText}>Play More, Rank Higher, Earn Bigger</CustomText>
-        <CustomText style={styles.NoWinningSubTitleText}>Click here and view all winnings</CustomText>
+        <CustomText style={styles.NoWinningSubTitleText}>Play cash games to win</CustomText>
       </View>
     </CustomGradient>
   )
@@ -168,7 +168,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
           <CustomText style={styles.WinningSubTitleText}>My Rank</CustomText>
         </View>
         <View style={styles.FlexSmall}>
-        <CustomImage source={images['image_cash']} height={30} width={30}></CustomImage>
+        <CustomImage source={images['image_blue_arrow_right']} height={20} width={20}></CustomImage>
         </View>
         <View style={styles.FlexSmall}>
           <GradientText style={styles.RankText}>
@@ -177,7 +177,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
           <CustomText style={styles.WinningSubTitleText}>Paid Ranks</CustomText>
         </View>
         <View style={styles.FlexSmall}>
-        <CustomImage source={images['image_cash']} height={30} width={30}></CustomImage>
+        <CustomImage source={images['image_green_cash_notes']} height={35} width={35}></CustomImage>
         </View>
         <View style={styles.Layer2Sections}>
           <View style={styles.WinningContainer}>
@@ -213,7 +213,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
           <CustomText style={styles.WinningSubTitleText}>My Coins</CustomText>
         </View>
         <View style={styles.FlexSmall}>
-        <CustomImage source={images['image_cash']} height={30} width={30}></CustomImage>
+        <CustomImage source={images['image_blue_arrow_right']} height={20} width={20}></CustomImage>
         </View>
         <View style={styles.FlexSmall}>
           <CustomText style={styles.TitleText}>
@@ -222,7 +222,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
           <CustomText style={styles.WinningSubTitleText}>Winnings</CustomText>
         </View>
         <View style={styles.FlexSmall}>
-        <CustomImage source={images['image_cash']} height={30} width={30}></CustomImage>
+        <CustomImage source={images['image_gold_shield']} height={30} width={30}></CustomImage>
         </View>
         <View style={styles.Layer2Sections}>
           <View style={styles.WinningContainer}>

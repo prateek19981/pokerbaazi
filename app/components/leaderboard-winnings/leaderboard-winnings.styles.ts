@@ -186,7 +186,7 @@ export const styles = StyleSheet.create({
     fontWeight: '400',
     lineHeight: 16,
     color: colors.palette.white,
-    marginTop: 8,
+    marginTop: 5,
   },
 
   NoWinningTitleContainer: {

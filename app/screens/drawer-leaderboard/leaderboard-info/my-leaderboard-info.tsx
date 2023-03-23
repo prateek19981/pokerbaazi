@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, FlatList, ImageBackground, View } from 'react-native'
+import { Alert, FlatList, ImageBackground, TextStyle, View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -68,8 +68,14 @@ export interface LeaderboardInfoProps {
     }
   }
 }
+export interface AnimatedInfoProps {
+  containerStyle: ViewStyle
+  textStyle: TextStyle
+  openInfoModal: () => void
+  text: string
+}
 
-const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, text }) => {
+const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, text }: AnimatedInfoProps) => {
   const width = useSharedValue(0)
   const styling = useAnimatedStyle(() => {
     return {
@@ -141,14 +147,12 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
   const [datePickerType, setDatePickerType] = useState('')
   const [selectedTime, setSelectedTime] = useState(null)
-  const [selectedTimelabel, setSelectedTimeLabel] = useState('')
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
   const [isLoading, setLoading] = useState(true)
   const [timePickerItems, setTimePickerItems] = useState([])
 
-  const selectedTimeRef = useRef(null)
   const selectedTimeLabel = useRef('')
-  const selectedTimePickerIndex = useRef(0)
+  const prevPickerIndex = useRef(0)
 
   const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
   const minimumDate = new Date(`${leaderboardTypeDetails?.startDate}`)
@@ -181,7 +185,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         timerItems.push({ value: element.startTime, label })
         if (element.startTime === leaderboardTypeDetails?.intervals[0]?.startTime && element.endTime === leaderboardTypeDetails?.intervals[0]?.endTime) {
           setSelectedIndexPicker(timerItems.length - 1)
-          selectedTimePickerIndex.current = timerItems.length - 1
+          prevPickerIndex.current = timerItems.length - 1
         }
       }
     })
@@ -201,7 +205,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       setSelectedTime(selectedTime?.time || null)
 
       setSelectedIndexPicker(selectedTime?.index || 0)
-      setSelectedTimeLabel(timePickerItems[selectedTime?.index]?.label)
+      // setSelectedTimeLabel(timePickerItems[selectedTime?.index]?.label)
       selectedTimeLabel.current = timePickerItems[selectedTime?.index]?.label
     }
   }, [timePickerItems.length])
@@ -372,7 +376,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         endTime = formatDate(endTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
         // return `${formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH)} (${startTime} to ${endTime})`
         // return [formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH), `${startTime} to ${endTime}`]
-        return [formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH), timePickerItems[selectedTimePickerIndex.current]?.label || `${startTime} to ${endTime}`]
+        return [formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH), timePickerItems[prevPickerIndex.current]?.label || `${startTime} to ${endTime}`]
 
       case 'date':
         return formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_DASH)
@@ -576,19 +580,19 @@ openInfoModal={openInfoModal} text={'Leaderboards will be updated every 20 minut
                 onValueChange={(value, itemIndex) => {
 
                   setSelectedTime(value)
-                  setSelectedTimeLabel(timePickerItems[itemIndex]?.label)
+                  // setSelectedTimeLabel(timePickerItems[itemIndex]?.label)
                   setSelectedIndexPicker(itemIndex)
 
                   // selectedTimeRef.current = value
                   selectedTimeLabel.current = timePickerItems[itemIndex]?.label
-                  // selectedTimePickerIndex.current = itemIndex
+                  // prevPickerIndex.current = itemIndex
                 }}
                 showPickerText={true}
                 onBackdropPress={() => setShow(false)}
                 onPress={() => {
                   // selectionDone(selectedIndexPicker)
                   onTimeSelection(selectedIndexPicker)
-                  selectedTimePickerIndex.current = selectedIndexPicker
+                  prevPickerIndex.current = selectedIndexPicker
                 }}
               />
             </>
@@ -603,9 +607,8 @@ openInfoModal={openInfoModal} text={'Leaderboards will be updated every 20 minut
               onValueChange={(value, itemIndex) => {
                 setSelectedTime(value)
                 setSelectedIndexPicker(itemIndex)
-                // selectionDone(itemIndex, null, value)
-                onTimeSelection(selectedIndexPicker)
-                // setShow(false)
+                onTimeSelection(itemIndex)
+                prevPickerIndex.current = itemIndex
               }}
               onBackdropPress={() => setShow(false)}
               pickerStyles={styles.PickerStyle}
