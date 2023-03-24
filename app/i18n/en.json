@@ -118,7 +118,7 @@
     "getHandHistoryDetailFailed": "Unable to fetch hand history details. Please try again or contact support",
     "rewardsPointsInfoHeader": "Rewards Points",
     "rewardsPointsInfoMessage": "Baazi Rewards is a unique player loyalty program designed to give players benefits that make gaming with us both pleasant and profitable. Players earn Reward Points with every game played, which can be used to claim real cash, holiday packages, tournament tickets, cool gadgets, and more!",
-    "addCashMinimumDepositValidation": "The amount must be at least AMOUNT",
+    "addCashMinimumDepositValidation": "Please ensure that the amount entered is AMOUNT or above",
     "getPaymentStoreDataFailed": "Unable to fetch payment details. Please try again or contact support",
     "invalidPaymentMethod": "Invalid payment method",
     "practiceChipsClaimedHeader": "__DAILY_CLAIM_PRACTICE_CHIPS__ Practice Chips Credited!",
