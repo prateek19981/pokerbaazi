@@ -401,7 +401,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       cardEnabled: true,
       cardBackEnabled: true,
     }
-    store.PokerTables.isVibrationSelected && AppHaptics.openThemeHaptic()
+    store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
     sharedComponents?.theme?.current?.show(themeConfig)
   }).current
 

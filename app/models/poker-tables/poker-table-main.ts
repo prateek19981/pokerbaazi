@@ -437,7 +437,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   formatBalance() {
-    self.isVibrationSelected && AppHaptics.stackChangeHaptic()
+    self.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
     const settingOptions = self.pokerTableSettings.currentSettings.settingOptions
     if (settingOptions) {
       const SETTINGS = SETTINGS_OPTIONS.showStackInBB
