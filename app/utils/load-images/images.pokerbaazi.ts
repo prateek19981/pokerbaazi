@@ -1,4 +1,4 @@
-import { getRemoteSource, getSource } from './images.utils'
+import { getRemoteSource, getSource } from '@baazi-games/rn-utils-images'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
 import { cardImages } from './images-poker-cards'

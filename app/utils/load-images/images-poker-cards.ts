@@ -1,4 +1,4 @@
-import { getSource } from './images.utils'
+import { getSource } from '@baazi-games/rn-utils-images'
 
 export const cardImages = {
   'image_tab_10c': getSource(require('../../components/icon-card/assets/tab/10C.webp')),

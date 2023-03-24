@@ -1,5 +1,6 @@
 export * from '@baazi-games/js-common-utils'
 export * from '@baazi-games/rn-utils-device'
+export * from '@baazi-games/rn-utils-images'
 export * from '@baazi-games/rn-services-logger'
 export * from './animated'
 export * from './navigation'
