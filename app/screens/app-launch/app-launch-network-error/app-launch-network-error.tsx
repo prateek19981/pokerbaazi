@@ -5,7 +5,7 @@ import { CustomLottieView, CustomPressable, CustomText } from '@components'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './app-launch-network-error.styles'
-import { CodePush } from '@utils'
+import { CodePush } from '@services'
 
 interface AppLaunchMainProps {}
 
