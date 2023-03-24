@@ -1,5 +1,5 @@
 import { NativeModules, PermissionsAndroid } from 'react-native'
-import { Sentry } from '../services/sentry'
+import { Sentry } from '@services'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export const AndroidUtils = {

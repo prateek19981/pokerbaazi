@@ -3,7 +3,7 @@ import semverParse from 'semver/functions/parse'
 
 import { CodePush, Device } from '@utils'
 
-import { Sentry } from '../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 import { Api } from '../account-api/network/api'
 
 import { Options, UpdaterInfo, UpdateTypes } from './types'

@@ -3,7 +3,7 @@ import axios, { AxiosInstance } from 'axios'
 import { config } from '@config'
 import { SNACKBAR_STATUS, SnackbarStatus } from '@constants'
 
-import { Sentry } from '../../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 import { getDecodedToken, getFirebaseInstance } from '../../firebase-oauth/react-hooks/firebase-config'
 
 import { APIError, getGeneralApiProblem } from './api-problem'

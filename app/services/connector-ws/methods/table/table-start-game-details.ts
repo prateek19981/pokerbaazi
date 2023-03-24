@@ -1,5 +1,5 @@
 import { TableConnector } from '@services'
-import { Sentry } from '../../../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'

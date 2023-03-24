@@ -1451,9 +1451,9 @@ PODS:
   - RNScreens (3.20.0):
     - React-Core
     - React-RCTImage
-  - RNSentry (5.0.0):
+  - RNSentry (5.2.0):
     - React-Core
-    - Sentry/HybridSDK (= 8.0.0)
+    - Sentry/HybridSDK (= 8.3.2)
   - RNShare (8.2.0):
     - React-Core
   - RNSound (0.11.2):
@@ -1479,9 +1479,9 @@ PODS:
   - SDWebImageWebPCoder (0.8.5):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.10)
-  - Sentry/HybridSDK (8.0.0):
-    - SentryPrivate (= 8.0.0)
-  - SentryPrivate (8.0.0)
+  - Sentry/HybridSDK (8.3.2):
+    - SentryPrivate (= 8.3.2)
+  - SentryPrivate (8.3.2)
   - ShieldFraud (1.5.22)
   - SocketRocket (0.6.0)
   - sparkfabrik-react-native-idfa-aaid (1.0.0):
@@ -2084,7 +2084,7 @@ SPEC CHECKSUMS:
   RNPermissions: dcdb7b99796bbeda6975a6e79ad519c41b251b1c
   RNReanimated: 3eb05867410b44acaa81dd423945af3093305bd4
   RNScreens: 218801c16a2782546d30bd2026bb625c0302d70f
-  RNSentry: eff1f32fe84682feb09a36c5e5f513d6ef964b70
+  RNSentry: 6f67e29b26d5cb687c5c8f6e2dc3351b8b80b605
   RNShare: b089c33619bbfb0a32bc4069c858b9274e694187
   RNSound: 6c156f925295bdc83e8e422e7d8b38d33bc71852
   RNSVG: c1e76b81c76cdcd34b4e1188852892dc280eb902
@@ -2093,8 +2093,8 @@ SPEC CHECKSUMS:
   Salvator: 084905ad83586b10de2c283c87b9241fefac5405
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
-  Sentry: 2158a4621096dcd0a3a4f7c80b84b04dde261035
-  SentryPrivate: 1e3acf96ee818a8d0d95b8e922d39ab6be338ea0
+  Sentry: e16896bd4be235a2713bdb4f47db199102902ac8
+  SentryPrivate: af44a161d76b7ce8c6b26e388f52a253b93fa35c
   ShieldFraud: a6d4f7b774bebe5dd874e474da681f237a1ffdee
   SocketRocket: fccef3f9c5cedea1353a9ef6ada904fde10d6608
   sparkfabrik-react-native-idfa-aaid: 8c1817e7f7703862a83457fb46c44a4642b1644c

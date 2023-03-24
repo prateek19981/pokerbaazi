@@ -1,5 +1,5 @@
 import { Device } from '@utils'
-import { Sentry } from '../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 import { Api } from '../account-api/network/api'
 
 export interface MaintenanceDataInterface {

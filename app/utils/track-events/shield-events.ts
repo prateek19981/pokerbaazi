@@ -1,4 +1,4 @@
-import { Sentry } from '../../services/sentry'
+import { Sentry } from '@services'
 import { Shield } from '../../services/shield-io'
 
 export const trackEventShieldLogin = async (userId, username, method, user, deviceParams) => {

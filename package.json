@@ -36,6 +36,7 @@
   "dependencies": {
     "@baazi-games/js-common-utils": "0.2.11",
     "@baazi-games/rn-services-logger": "0.1.4",
+    "@baazi-games/rn-services-sentry": "0.2.5",
     "@baazi-games/rn-utils-biometrics": "0.1.9",
     "@baazi-games/rn-utils-device": "0.1.16",
     "@gorhom/portal": "1.0.14",
@@ -57,7 +58,7 @@
     "@react-navigation/material-top-tabs": "6.6.0",
     "@react-navigation/native": "6.1.4",
     "@react-navigation/native-stack": "6.9.10",
-    "@sentry/react-native": "5.0.0",
+    "@sentry/react-native": "5.2.0",
     "@shopify/flash-list": "1.4.1",
     "@sparkfabrik/react-native-idfa-aaid": "1.0.0",
     "axios": "0.27.2",

@@ -1,4 +1,4 @@
-import { Sentry } from '../../../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 import { TableConnector } from '../../connector'
 import { translate } from '@translate'
 import { COIN_TYPE, GAME_ID, NUMBER_OF_CARDS } from '@constants'
