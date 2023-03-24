@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 import { sortBy } from 'lodash'
 
-import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS } from '@constants'
+import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Sentry } from '@services'
 
 import { Api } from '../../services/account-api/network/api'
@@ -227,26 +227,37 @@ const paymentActions = (self) => ({
     } catch (error) {
       self.isValidateDepositAmountLoading = false
       const dynamicValues = {}
-      if (error.code === ERROR_CODES.DEPOSIT_AMOUNT_INVALID) {
-        const amount = error.message.split(':')[1]
-        dynamicValues['AMOUNT'] = amount || 25
-      } else if (error.code === ERROR_CODES.USER_FROM_BANNED_STATE) {
-        dynamicValues['STATE_NAME'] = error.message
-      } else if (error.code === ERROR_CODES.DEPOSIT_CODE_INVALID) {
-        self.rootStore.ToasterStore.showDialog({
-          status: DIALOG_STATE.FAILURE,
-          message: 'accountApi.sameTicket',
-          dynamicValues: { message: { 'SAME_TICKET_MESSAGE': `${error.message}` } }
-        })
-        return false
+      const errorText = self.rootStore.AppStaticConfigStore.getErrorText(error)
+      switch (error?.code) {
+        case ERROR_CODES.DEPOSIT_CODE_INVALID: {
+          return self.rootStore.ToasterStore.showDialog(
+            {
+              status: DIALOG_STATE.FAILURE,
+              message: errorText,
+            },
+            { translate: false, priority: ToasterPriority.HIGH },
+          )
+        }
+        case ERROR_CODES.DEPOSIT_AMOUNT_INVALID:{
+          return self.rootStore.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.ERROR,
+            error: errorText,
+          }, { translate: false, priority: ToasterPriority.HIGH })
+        }
+        case ERROR_CODES.USER_FROM_BANNED_STATE:{
+          return self.rootStore.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.ERROR,
+            error: errorText,
+          }, { translate: false, priority: ToasterPriority.HIGH })
+        }
+        default:
+          return self.rootStore.showApiError({
+            error,
+            dynamicValues,
+            defaultError: 'validateDepositAmountFailed',
+            sentryLogText: 'validateDepositAmount',
+          })
       }
-      self.rootStore.showApiError({
-        error,
-        dynamicValues,
-        defaultError: 'validateDepositAmountFailed',
-        sentryLogText: 'validateDepositAmount',
-      })
-      return false
     }
   }),
 
