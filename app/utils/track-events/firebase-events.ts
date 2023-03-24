@@ -3,7 +3,7 @@ import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 
 import { config } from '@config'
 
-import { Storage } from '../storage'
+import { Storage } from '@baazi-games/rn-utils-storage'
 import { Sentry } from '@services'
 import { convertValuesToString, parseString } from '../helper'
 import { TRACK_EVENTS } from './events'

@@ -6,7 +6,7 @@ import { config } from '@config'
 import { colors } from '@theme'
 import { RNBranch, ChatBot } from '@services'
 
-import { Storage } from './storage'
+import { Storage } from '@baazi-games/rn-utils-storage'
 import { openFullInternalBrowser } from './in-app-browser'
 import { dialPhoneNumber } from './phone-number'
 import { translate } from '@translate'
