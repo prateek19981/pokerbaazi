@@ -84,6 +84,7 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, onPress })
   )
 }
 
+// TODO : Refactor Promotion Earnings
 export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
@@ -195,6 +196,16 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             isActive={promotionEarnings.aof.isActive}
             imageSource={promotionEarnings.aof.imageUrl}
             onPress={() => onPressLeaderboardGroupItem(promotionEarnings.aof.id)}
+          />
+        ) : null}
+      {
+        promotionEarnings?.summerCashCarnival ? (
+          <LeaderboardGroupItem
+            title={promotionEarnings.summerCashCarnival.label || 'Summer Cash Carnival'}
+            amount={promotionEarnings.summerCashCarnival.earnings || '0' }
+            isActive={promotionEarnings.summerCashCarnival.isActive}
+            imageSource={promotionEarnings.summerCashCarnival.imageUrl}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.summerCashCarnival.id)}
           />
         ) : null}
     </View>
