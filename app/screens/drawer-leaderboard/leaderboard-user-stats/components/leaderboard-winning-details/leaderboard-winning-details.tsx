@@ -84,6 +84,7 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, onPress })
   )
 }
 
+// TODO : Refactor Promotion Earnings
 export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
