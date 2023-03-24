@@ -489,7 +489,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     if (!table.isAlive) return
 
-    const onCatch = (err) => console.log(`Error in use game events roomId: ${roomId}`, event, params, err)
+    const onCatch = (err) => Logger.log(`Error in use game events roomId: ${roomId} Event -${event} Params - ${params}  Error - ${JSON.stringify(err)}`)
 
     try {
       const gameState = table?.c?.gameState
@@ -519,7 +519,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
       }
 
-      Logger.log(`Frontend - Event - ${event} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
+      Logger.log(`Frontend - Event - ${event} shouldAnimate - ${shouldAnimate} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
 
       if (event === 'table-init') {
         tableInit(params, onCatch)
@@ -991,7 +991,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               statusUpdate(false, user.seatId, user.state, user.isSitOut),
               updateBorder(false, user.seatId, gameState?.userNotes, user.username, user.userId)
             ]
-            if (!table.playersVisibleOnTable) {
+            if (!table.playersVisibleOnTable && arePlayersVisible) {
               arePlayersVisible = false
               animArray.splice(1, 0, player.setVisibility(false, true))
             }

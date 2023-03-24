@@ -132,7 +132,7 @@ export const LeaderboardTournamentListItem = ({ item, listType }) => {
         <CustomImage source={{ uri: item.imageUrl }} style={styles.CardImage} resizeMode={'contain'}/>
         <View style={styles.ContentContainer}>
           <CustomText style={styles.TournamentName} numberOfLines={1}>{item.name}</CustomText>
-          <CustomText style={styles.CardSubText} numberOfLines={2}>Play and win</CustomText>
+          <CustomText style={styles.CardSubText} numberOfLines={2}>{item.description}</CustomText>
           <View style={styles.PriceContainer}>
             <CustomImage source={images['image_small_cup_icon']}
               style={styles.SmallCupIcon}

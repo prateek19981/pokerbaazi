@@ -1,18 +1,16 @@
 import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
-import { ActivityIndicator, KeyboardAvoidingView, TouchableWithoutFeedback, View } from 'react-native'
-import Reanimated, { Extrapolate, interpolate, useAnimatedGestureHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { Animated, Easing, KeyboardAvoidingView, TouchableWithoutFeedback, View, ActivityIndicator } from 'react-native'
 
-import { Device, Logger, PanGestureHandler, State, animateSpring, animateTiming } from '@utils'
+import { Device, PanGestureHandler, State } from '@utils'
 import { colors } from '@theme'
 
 import { CustomText } from '../custom-native-components'
 
 import { ModalAnimation, SwipeModalProps } from './swipe-modal.props'
 import { styles } from './swipe-modal.styles'
+import { Logger } from '@baazi-games/rn-services-logger'
 
-const AnimatedView = Reanimated.createAnimatedComponent(View)
-
-export const SwipeModalReanimated = memo(forwardRef((props: SwipeModalProps, ref) => {
+export const SwipeModalOld = memo(forwardRef((props: SwipeModalProps, ref) => {
   const {
     enableSwipe = true,
     inOutAnimation = ModalAnimation.SLIDE,
@@ -64,29 +62,32 @@ export const SwipeModalReanimated = memo(forwardRef((props: SwipeModalProps, ref
   const _isVisible = useRef<boolean>(false)
   const backdropPressed = useRef<boolean>(false)
   const containerRef = useRef<View>(null)
-  const gestureX = useSharedValue(maxGestureAnimationValue)
-  const gestureY = useSharedValue(maxGestureAnimationValue)
+  const gestureX = useRef(new Animated.Value(maxGestureAnimationValue)).current
+  const gestureY = useRef(new Animated.Value(maxGestureAnimationValue)).current
   const animationDurationRef = useRef(animationDuration)
   const setAnimationDuration = useRef((duration) => { animationDurationRef.current = duration }).current
 
-  const animatedValue = useSharedValue(visibleInitially ? 1 : 0)
+  const animatedValue = useRef(new Animated.Value(visibleInitially ? 1 : 0)).current
 
-  const swipeDuration = useRef({ x: 0, y: 0 }).current
+  const swipeDuration = useRef({
+    x: 0,
+    y: 0,
+  }).current
 
   const translateInterpolationConfig = useRef({
     inputRange: isReversed ? [maxGestureAnimationValue, 0] : [0, maxGestureAnimationValue],
     outputRange: isReversed ? [maxGestureAnimationValue, 0] : [0, maxGestureAnimationValue],
-    extrapolate: Extrapolate.CLAMP,
-  }).current
+    extrapolate: 'clamp',
+  } as Animated.InterpolationConfigType).current
 
   const getOpacityInterpolationConfig = useRef(() => {
     const animationConfig = {
       inputRange: [0, 1],
       outputRange: [0, 1],
-      extrapolate: Extrapolate.CLAMP,
+      extrapolate: 'clamp',
     }
     switch (inOutAnimation) {
-      case ModalAnimation.SLIDE: {
+      case 'slide': {
         if (isReversed) {
           animationConfig.inputRange = [maxGestureAnimationValue, 0]
           animationConfig.outputRange = [0, 1]
@@ -96,82 +97,88 @@ export const SwipeModalReanimated = memo(forwardRef((props: SwipeModalProps, ref
         }
         break
       }
-      case ModalAnimation.SPRING: {
+      case 'spring': {
         animationConfig.inputRange = [0, 0.8, 1]
         animationConfig.outputRange = [0, 1, 1]
         break
       }
-      case ModalAnimation.FADE: {
+      case 'fade': {
         break
       }
     }
-    return animationConfig
+    return animationConfig as Animated.InterpolationConfigType
   }).current
 
   const opacityInterpolationConfig = useRef(getOpacityInterpolationConfig()).current
 
-  const translateStyle = useAnimatedStyle(() => {
-    const translateX = interpolate(gestureX.value, translateInterpolationConfig.inputRange, translateInterpolationConfig.outputRange, translateInterpolationConfig.extrapolate)
-    const translateY = interpolate(gestureY.value, translateInterpolationConfig.inputRange, translateInterpolationConfig.outputRange, translateInterpolationConfig.extrapolate)
+  const translateX = gestureX.interpolate(translateInterpolationConfig)
+  const translateY = gestureY.interpolate(translateInterpolationConfig)
 
-    return { transform: [horizontal ? { translateX } : { translateY }] }
-  })
+  let opacity
+  if (isSlide) {
+    opacity = horizontal
+      ? gestureX.interpolate(opacityInterpolationConfig)
+      : gestureY.interpolate(opacityInterpolationConfig)
+  } else {
+    opacity = animatedValue.interpolate(opacityInterpolationConfig)
+  }
 
-  const opacityStyle = useAnimatedStyle(() => {
-    let opacity
-    if (isSlide) {
-      opacity = horizontal
-        ? interpolate(gestureX.value, opacityInterpolationConfig.inputRange, opacityInterpolationConfig.outputRange, opacityInterpolationConfig.extrapolate)
-        : interpolate(gestureY.value, opacityInterpolationConfig.inputRange, opacityInterpolationConfig.outputRange, opacityInterpolationConfig.extrapolate)
-    } else {
-      opacity = interpolate(animatedValue.value, opacityInterpolationConfig.inputRange, opacityInterpolationConfig.outputRange, opacityInterpolationConfig.extrapolate)
-    }
-    return { opacity }
-  })
+  const handleGestureEvent = useRef(
+    Animated.event([{ nativeEvent: { translationX: gestureX, translationY: gestureY } }], { useNativeDriver: true }),
+  ).current
 
-  const animatedStyle = useAnimatedStyle(() => {
-    return { transform: [{ scale: animatedValue.value }] }
-  })
-
-  const handleGestureEvent = useAnimatedGestureHandler({
-    onActive: (event, _) => {
-      gestureX.value = event.translationX
-      gestureY.value = event.translationY
-    },
-  })
-
-  const show = useCallback(async () => {
+  const show = useCallback(() => {
     Logger.info(tag, 'show', inOutAnimation)
     if (!_isVisible.current) {
       _isVisible.current = true
       containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
       onModalOpening && onModalOpening()
 
-      if (inOutAnimation === ModalAnimation.NONE) {
-        animatedValue.value = 1
-      } else if (inOutAnimation === ModalAnimation.SLIDE) {
-        await animateTiming(horizontal ? gestureX : gestureY, 0, {
-          duration: animationInDuration || animationDurationRef.current
+      // NOTE: requestAnimationFrame call is required to eliminate janky fade-in animation.
+      // requestAnimationFrame(() => {
+      if (inOutAnimation === 'none') {
+        animatedValue.setValue(1)
+        onModalShow && onModalShow()
+      } else if (isSlide) {
+        Animated.timing(horizontal ? gestureX : gestureY, {
+          toValue: 0,
+          useNativeDriver: true,
+          duration: animationInDuration || animationDurationRef.current,
+        }).start(() => {
+          onModalShow && onModalShow()
         })
-      } else if (inOutAnimation === ModalAnimation.SPRING) {
-        await animateSpring(animatedValue, 1, {})
+      } else if (isSpring) {
+        Animated.spring(animatedValue, {
+          toValue: 1,
+          friction: 6,
+          useNativeDriver: true,
+        }).start(() => {
+          onModalShow && onModalShow()
+        })
       } else {
-        await animateTiming(animatedValue, 1, {
-          duration: animationInDuration || animationDurationRef.current
+        Animated.timing(animatedValue, {
+          toValue: 1,
+          duration: animationInDuration || animationDurationRef.current,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }).start(() => {
+          onModalShow && onModalShow()
         })
       }
-      onModalShow && onModalShow()
+      // })
     }
   }, [animationDurationRef.current, animationInDuration, gestureX, gestureY, horizontal, animatedValue, onModalShow, onModalOpening])
 
-  const hide = useCallback(async () => {
+  const hide = useCallback(() => {
     Logger.info(tag, 'hide', inOutAnimation)
     if (_isVisible.current) {
       _isVisible.current = false
       onModalClosing && onModalClosing()
 
-      if (inOutAnimation === ModalAnimation.NONE) {
-        animatedValue.value = 0
+      // NOTE: requestAnimationFrame call is required to eliminate janky fade-out animation.
+      // requestAnimationFrame(() => {
+      if (inOutAnimation === 'none') {
+        animatedValue.setValue(0)
         if (!isSameReference) {
           onModalHide && onModalHide()
         }
@@ -190,14 +197,21 @@ export const SwipeModalReanimated = memo(forwardRef((props: SwipeModalProps, ref
           toValue = 0
           duration = animationOutDuration || animationDurationRef.current
         }
-
-        await animateTiming(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, toValue, { duration })
-        if (!isSameReference || !backdropPressed.current) {
-          onModalHide && onModalHide()
-        }
-        backdropPressed.current = false
-        containerRef.current && containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+        Animated.timing(isSlide ? (horizontal ? gestureX : gestureY) : animatedValue, {
+          toValue,
+          duration,
+          easing: Easing.inOut(Easing.ease),
+          useNativeDriver: true,
+        }).start(() => {
+          // animatedValue.setValue(0)
+          if (!isSameReference || !backdropPressed.current) {
+            onModalHide && onModalHide()
+          }
+          backdropPressed.current = false
+          containerRef.current && containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+        })
       }
+      // })
     }
   }, [
     animationDurationRef.current,
@@ -253,38 +267,33 @@ export const SwipeModalReanimated = memo(forwardRef((props: SwipeModalProps, ref
     isVisible ? show() : hide()
   }, [isVisible])
 
-  useEffect(() => {
-    return () => {
-      Logger.info(tag, 'DESTROYED')
-    }
-  }, [])
-
   useImperativeHandle(ref, () => ({ show, hide, setAnimationDuration }))
 
-  Logger.info(tag, 'RENDER', { renderContent })
   return (
     <View ref={containerRef} style={[styles.Container, modalStyle, visibleInitially && styles.ContainerOpacity]}>
       <TouchableWithoutFeedback onPress={(onBackdropPress && handleOnBackdropPress) || null}>
-        <AnimatedView style={[styles.ModalBackground, { backgroundColor: backdropColor }, opacityStyle]} />
+        <Animated.View style={[styles.ModalBackground, { backgroundColor: backdropColor, opacity }]} />
       </TouchableWithoutFeedback>
 
       <SubContainer behavior={'padding'} style={[styles.SubContainer, containerStyle]} pointerEvents={'box-none'} keyboardVerticalOffset={keyboardVerticalOffset}>
         <PanGestureHandler
+          // activeOffsetX={[-SWIPE_DISTANCE_MINIMUM, SWIPE_DISTANCE_MINIMUM]}
+          // failOffsetY={[-SWIPE_DISTANCE_MINIMUM, SWIPE_DISTANCE_MINIMUM]}
           onGestureEvent={isSlide && enableSwipe ? handleGestureEvent : null}
           onHandlerStateChange={isSlide && enableSwipe ? handleGestureStateChange : null}
         >
-          <AnimatedView
+          <Animated.View
             style={[
-              isSlide && translateStyle,
-              inOutAnimation === ModalAnimation.FADE && opacityStyle,
+              isSlide && { transform: [horizontal ? { translateX } : { translateY }] },
+              inOutAnimation === 'fade' && { opacity },
               animatedContainerStyle,
             ]}
           >
             {showHeader ? <View style={styles.CloseButtonContainer} /> : null}
-            <AnimatedView
+            <Animated.View
               style={[
                 showHeader ? styles.ModalHeaderRoundBorder : styles.ModalHeaderBorder,
-                isSpring && animatedStyle,
+                isSpring && { transform: [{ scale: animatedValue }] },
                 contentContainerStyle,
               ]}
             >
@@ -299,8 +308,8 @@ export const SwipeModalReanimated = memo(forwardRef((props: SwipeModalProps, ref
               <View ref={loaderContainerRef} style={[styles.LoaderContainer, loaderContainerStyle]}>
                 <ActivityIndicator ref={loaderRef} style={loaderStyle} size={loaderSize} color={loaderColor} animating={false}/>
               </View>
-            </AnimatedView>
-          </AnimatedView>
+            </Animated.View>
+          </Animated.View>
         </PanGestureHandler>
 
       </SubContainer>

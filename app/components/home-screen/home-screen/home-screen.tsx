@@ -62,11 +62,11 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     }
     if (sectionName === 'VIDEOS' || sectionName === 'LEARN_VIDEOS') {
       trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
-        VIDEO_NAME: data?.redirectionParams?.extraParams?.title,
+        VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
         VIDEO_URL: data?.redirectionParams?.redirectionUrl,
       }, true)
       !Device.isFull && trackCustomBranchEvent(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
-        VIDEO_NAME: data?.redirectionParams?.extraParams?.title,
+        VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
         VIDEO_URL: data?.redirectionParams?.redirectionUrl,
       })
     }

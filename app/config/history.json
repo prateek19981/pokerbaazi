@@ -1,16 +1,25 @@
 [
   {
-    "time": "2023-03-22T10:07:33.378Z",
-    "version": "3.6.13+staging-test.soft",
+    "time": "2023-03-24T11:25:21.018Z",
+    "version": "3.7.2+staging-test.hard",
     "changes": [
-      "Fixed Mini Tourney UI",
-      "Fixed Royal Flush hand strength showing as undefined",
-      "Removed error messages from game table",
-      "Cyclic Tab Implementation swithed to Reanimated for iOS",
-      "Updated commission screen limit exceeded messages"
+      "Updated Deposit Error Messages"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.6.13.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.7.2.apk"
+  },
+  {
+    "time": "2023-03-23T13:28:42.132Z",
+    "version": "3.7.0+release.hard",
+    "changes": [
+      "Ab India Khelega Glory ke liye!",
+      "National Poker Series starts from 29th March with a Guaranteed Prize pool of more than 25 Crores 💰",
+      "Critical Bug Fixes and Performance Updates",
+      "Lag Issues faced by users playing longer sessions and on specific devices has been fixed",
+      "Cases where users were unable to see their Hole cards and Avatars have been resolved"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.7.0.apk"
   },
   {
     "time": "2023-03-15T13:08:35.708Z",
