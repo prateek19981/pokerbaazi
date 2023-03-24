@@ -30,7 +30,7 @@ export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = 
           {lottie ? (
             <CustomLottieView style={styles.LottieImage} source={lottie} autoPlay loop />
           ) : (
-            <CustomImage source={{ uri: icon }} height={50} resizeMode="contain" width={50}></CustomImage>
+            <CustomImage source={{ uri: icon }} height={67} resizeMode="contain" width={67}></CustomImage>
           )}
 
           <View style={styles.InfoBlock}>

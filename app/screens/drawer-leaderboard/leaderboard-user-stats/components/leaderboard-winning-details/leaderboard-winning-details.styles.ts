@@ -92,7 +92,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   LeaderboardGroupContainer: {
     height: 80,
-    marginVertical: 10
+    marginVertical: 15
   } as ViewStyle,
   LeaderboardGroupItemContainer: {
     flexDirection: 'row',

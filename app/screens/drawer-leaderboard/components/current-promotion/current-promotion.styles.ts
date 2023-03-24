@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
     borderBottomRightRadius: 30,
     flexDirection: 'row',
     marginRight: 15,
-    marginTop: 0.5,
+    marginTop: 10,
   } as ViewStyle,
   InnerContainer: {
     flex: 1,
@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
   prizeBlock: {
     alignItems: 'flex-end',
   },
-  SmallCup: { height: 19, width: 19 },
+  SmallCup: { height: 20, width: 20 },
 
   Heading: {
     fontSize: 18,
@@ -51,6 +51,7 @@ export const styles = StyleSheet.create({
   SubText: {
     fontSize: 12,
     color: colors.palette.whiteEA,
+    paddingTop: 5
   },
 
   ValueText: {

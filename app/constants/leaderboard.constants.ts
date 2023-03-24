@@ -81,18 +81,3 @@ export const filterConfig = [
   { key: 'timeSlot3', title: '12PM-6PM', start: 12, end: 18 },
   { key: 'timeSlot4', title: '6PM-12AM', start: 18, end: 24 },
 ]
-
-export const TimePickerItems = [
-  { startTime: "00:00:00", endTime: "02:00:00" },
-  { startTime: "02:00:00", endTime: "04:00:00" },
-  { startTime: "04:00:00", endTime: "06:00:00" },
-  { startTime: "06:00:00", endTime: "08:00:00" },
-  { startTime: "08:00:00", endTime: "10:00:00" },
-  { startTime: "10:00:00", endTime: "12:00:00" },
-  { startTime: "12:00:00", endTime: "14:00:00" },
-  { startTime: "14:00:00", endTime: "16:00:00" },
-  { startTime: "16:00:00", endTime: "18:00:00" },
-  { startTime: "18:00:00", endTime: "20:00:00" },
-  { startTime: "20:00:00", endTime: "22:00:00" },
-  { startTime: "22:00:00", endTime: "24:00:00" },
-]

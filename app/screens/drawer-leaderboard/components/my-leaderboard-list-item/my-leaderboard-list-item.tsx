@@ -188,7 +188,7 @@ export const MyLeaderboardListItem = React.memo(
         position: 'absolute',
         height: 140,
         width: position.value === 150 ? '0%' : '50%',
-        backgroundColor: 'green',
+        // backgroundColor: 'green',
         borderRadius: 10,
         opacity: position.value < 100 ? 1 : 0,
         // overflow: 'hidden',

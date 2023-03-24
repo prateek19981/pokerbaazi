@@ -43,16 +43,18 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
   const renderItem = ({ item, index }) => {
     return (
       <CurrentPromotion
+        containerStyle={styles.ItemContainer}
         title={item.promotionName}
         icon={item.promotionIcon}
         prize={item.promotionPrizePool}
-        subTitle={'Play and Earn Now!'}
+        subTitle={item?.promotionDesc || ''}
         onPress={() =>
           navigation.navigate('StakesSelection', {
             promotionIcon: item.promotionIcon,
             promotionPrize: item.promotionPrizePool,
             promotionTitle: item.promotionName,
             promotionType: item.promotionType,
+            promotionDescription: item?.promotionDesc,
             selectedPromotionIndex: index,
             ...props.route.params
           })

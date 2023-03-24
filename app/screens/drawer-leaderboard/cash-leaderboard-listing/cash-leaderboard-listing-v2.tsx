@@ -18,7 +18,7 @@ export const CashLeaderboardListing = observer((props: any) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { title, promotionTitle, promotionIcon, promotionPrize, promotionType, selectedPromotionIndex } = props.route.params
+  const { title, promotionTitle, promotionIcon, promotionPrize, promotionType, promotionDescription, selectedPromotionIndex } = props.route.params
 
   const store = useStores()
 
@@ -52,7 +52,7 @@ export const CashLeaderboardListing = observer((props: any) => {
         title={promotionTitle}
         icon={promotionIcon}
         prize={promotionPrize}
-        subTitle={'Play and Earn Now!'}
+        subTitle={promotionDescription}
         lottie={Treasure}
       />
       <View style={[styles.FilterContainer, (banners && banners.length > 0) && styles.FilterContainerBanners]}>

@@ -438,9 +438,6 @@ export const LeaderboardModel = types
       cash: 0,
       tournament: 0
     },
-    // myCurrentLeaderboards: [],
-    // myRecentLeaderboards: [],
-    // myMostLeaderboards: [],
     myLeaderboardData: {},
   }))
   .views((self) => ({
@@ -468,10 +465,10 @@ export const LeaderboardModel = types
     get filteredPromotions() {
       return self.filterDetails.filterPromotions(self.cashLeaderboardData)
     },
-    get leaderboardRankTimeFilters() {
-      return self.filterDetails.filterPromotions(self.cashLeaderboardData)
-    },
     get filteredLeaderboards() {
       return self.filterDetails.filterLeaderboards(self.cashLeaderboardData)
+    },
+    get leaderboardRankTimeFilters() {
+      return self.filterDetails.filterLeaderboardRankTimeFilters(self?.filteredLeaderboards || [])
     }
   }))
