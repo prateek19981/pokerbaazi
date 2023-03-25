@@ -246,12 +246,16 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer(() 
 
   const StaticBanners = ({ section }) => {
     return section.items.map((item, index) => (
-      <CustomImage
+      <CustomPressable
+        disabled={!item.redirectionType}
         key={`StaticBanners-${index}-${item.imageUri}`}
-        style={styles.StaticBannerStyle}
-        source={{ uri: item.imageUri }}
-        resizeMode={'contain'}
-      />
+        onPress={() => deeplinkNavigate(navigation, item, store)}>
+        <CustomImage
+          style={styles.StaticBannerStyle}
+          source={{ uri: item.imageUri }}
+          resizeMode={'contain'}
+        />
+      </CustomPressable>
     ))
   }
 
