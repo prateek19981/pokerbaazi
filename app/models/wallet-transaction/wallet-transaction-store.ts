@@ -126,11 +126,31 @@ export const WalletTransactionModel = types
       } catch (error) {
         self.toggleRevertStatus(false)
         self.isRevertWalletTransactionLoading = false
-        if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error.code)) {
-          self.rootStore.OtpStore.setOtpError(true)
-        }
-        if (error.code !== ERROR_CODES.OTP_INCORRECT) {
-          self.rootStore.showApiError({ error, defaultError: 'revertWalletTransactionFailed', sentryLogText: 'revertWalletTransaction' })
+        const dynamicValues = {}
+        switch (error?.code) {
+          case ([
+            ERROR_CODES.OTP_INCORRECT,
+            ERROR_CODES.OTP_EXPIRED,
+            ERROR_CODES.OTP_LIMIT_EXCEED
+          ].includes(error?.code)):{
+            return self.rootStore.OtpStore.setOtpError(true)
+          }
+          case !([ERROR_CODES.OTP_INCORRECT,
+            ERROR_CODES.OTP_EXPIRED,
+            ERROR_CODES.OTP_LIMIT_EXCEED
+          ].includes(error?.code)):{
+            return self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
+          }
+          case !(ERROR_CODES.OTP_INCORRECT): {
+            return self.rootStore.showApiError({ error, defaultError: 'revertWalletTransactionFailed', sentryLogText: 'revertWalletTransaction' })
+          }
+          default:
+            return self.rootStore.showApiError({
+              error,
+              dynamicValues,
+              defaultError: 'revertWalletTransactionFailed',
+              sentryLogText: 'revertWalletTransaction',
+            })
         }
       }
     })

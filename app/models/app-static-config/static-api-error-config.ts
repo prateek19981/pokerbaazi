@@ -216,7 +216,7 @@ export const apiErrorConfig = {
   },
   '422058': {
     'fallbackMessage': 'We are facing troubles with your withdrawal request. Please contact playerrelations@pokerbaazi.com for further assisstance',
-    'wrongBalanceTypeWithdrawInCommission': 'Congratulations! Your transaction has been processed succesfully',
+    'wrongBalanceTypeWithdrawInCommission': 'We are facing troubles with your withdrawal request. Please contact playerrelations@pokerbaazi.com for further assisstance',
   },
   '422075': {
     'fallbackMessage': 'Something went wrong. Please try again',
@@ -288,8 +288,8 @@ export const apiErrorConfig = {
     'theAmountMayNotBeGreaterThan999999': 'The amount may not be greater than 999999',
   },
   '422050': {
-    'fallbackMessage': 'Looks like you have insufficient withdrawable balance in your wallet. You need a minimum of INR 100 to withdraw',
-    'insufficiantBalance': 'Looks like you have insufficient withdrawable balance in your wallet. You need a minimum of INR 100 to withdraw',
+    'fallbackMessage': 'Looks like you have insufficient withdrawable balance in your wallet. You need a minimum of INR 50 to withdraw',
+    'insufficiantBalance': 'Looks like you have insufficient withdrawable balance in your wallet. You need a minimum of INR 50 to withdraw',
   },
   '422047': {
     'fallbackMessage': 'Please complete your KYC verification before going forward with your withdrawal request',
