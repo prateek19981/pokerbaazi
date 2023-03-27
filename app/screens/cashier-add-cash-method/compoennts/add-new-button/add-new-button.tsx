@@ -30,18 +30,8 @@ export const AddNewButton: React.FunctionComponent<AddNewButtonProps> = (props) 
         <View style={styles.Flex}>
           <CustomText style={styles.AddNewCardTittleText}>{title}</CustomText>
           <CustomText style={styles.AddNewCardDescriptionText}>{subTitle}</CustomText>
-          <View style={styles.AddCardMethodContainer}>
-            {iconList.map((icon, index) => {
-              return (
-                <View key={index} style={styles.CardSvgContainer}>
-                  <CustomImage source={images[icon.name]} style={[styles.AddCardType, { ...icon }]} />
-                </View>
-              )
-            })}
-          </View>
         </View>
       </View>
-      <Icon size={24} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
     </CustomTouchableOpacity>
   )
 }

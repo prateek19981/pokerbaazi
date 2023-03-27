@@ -28,19 +28,44 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NetBankingContainer: {
     backgroundColor: colors.cardViewBackgroundColor,
-    paddingTop: 12,
-    paddingLeft: 20,
-    paddingRight: 15,
-    paddingBottom: 10
+    paddingHorizontal: 4,
   } as ViewStyle,
 
   BanksWrapper: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
-    borderBottomWidth: 1,
-    paddingRight: 5,
   } as ViewStyle,
+  WalletIconContainer: {
+    height: 40,
+    width: 40,
+    flex: 1,
+    borderRadius: 8,
+    borderColor: colors.palette.whiteD3,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 10,
+  } as ViewStyle,
+  NetBankingIconContainer: {
+    // flex: 1,
+    height: 40,
+    width: 40,
+    borderRadius: 8,
+    borderColor: colors.palette.whiteD3,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  WalletsIconContainer: {
+    height: 40,
+    width: 40,
+    borderRadius: 8,
+    borderColor: colors.palette.whiteD3,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    margin: 8,
+  },
 
   MoreBankWrapper: {
     flexDirection: 'row',
@@ -74,6 +99,45 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.whiteEA : colors.palette.greyD4D,
     paddingHorizontal: 5
   } as TextStyle,
+
+  InternetBanking: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginHorizontal: 13,
+    marginVertical: 5,
+  } as ViewStyle,
+
+  BankName: {
+    marginVertical: 4,
+    fontSize: 8
+  }as ViewStyle,
+
+  Border: {
+    color: colors.palette.whiteD3,
+    fontSize: 10,
+  }as ViewStyle,
+
+  ViewAllTextContainer: {
+    alignItems: 'center'
+  },
+
+  ViewAllText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.blue04
+  }as TextStyle,
+
+  UpiIconContainer: {
+    width: 40,
+    height: 40,
+    borderRadius: 8,
+    borderColor: colors.palette.whiteD3,
+    // padding: 5,
+    borderWidth: 1,
+    // justifyContent: 'center',
+    // alignItems: 'center',
+    marginHorizontal: 6,
+  } as ViewStyle,
 
   Note: {
     fontFamily: fonts.regular,

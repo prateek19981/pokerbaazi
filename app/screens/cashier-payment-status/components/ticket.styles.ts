@@ -1,30 +1,36 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device/index'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TicketContainer: {
-    marginBottom: 35,
     backgroundColor: colors.palette.white,
     borderRadius: 8,
     shadowColor: colors.palette.shadowColor,
-    shadowOpacity: 0.6,
+    shadowOpacity: 0.3,
+    shadowRadius: 2,
     shadowOffset: {
       width: 0,
       height: 2,
     },
-    elevation: 5
+    elevation: 5,
+    marginRight: 15,
   } as ViewStyle,
   Rectangle: {
-    height: 76,
+    height: 65,
     flexDirection: 'row',
     alignItems: 'center',
     marginHorizontal: 20,
     position: 'relative'
   } as ViewStyle,
+  IconContainer: {
+    flex: 3,
+  } as ViewStyle,
   RightContainer: {
-    marginLeft: 15,
+    flex: 6,
   } as ViewStyle,
   BottomPanel: {
+    display: 'none',
     backgroundColor: colors.palette.green22,
     flexDirection: 'row',
     alignItems: 'center',
@@ -46,8 +52,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderTopRightRadius: 10,
     borderBottomRightRadius: 10,
     position: 'absolute',
-    top: 30,
-    left: -25,
+    top: 22,
+    left: -26,
   },
   rightCircle: {
     height: 20,
@@ -56,19 +62,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderTopLeftRadius: 10,
     borderBottomLeftRadius: 10,
     position: 'absolute',
-    top: 30,
-    right: -25
+    top: 22,
+    right: -27
   },
   TournamentName: {
     fontFamily: fonts.medium,
-    lineHeight: 16,
-    fontSize: 14,
+    fontSize: 12,
     color: colors.palette.grey21,
-    marginBottom: 10
+    marginBottom: 9,
   } as TextStyle,
   TournamentDate: {
     fontFamily: fonts.regular,
-    lineHeight: 12,
     fontSize: 10,
     color: colors.palette.black80,
     marginRight: 8
@@ -78,6 +82,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 16,
     fontSize: 12,
     color: colors.palette.black2E,
+  },
+  RightIconContainer: {
+    flex: 1,
+    alignItems: 'flex-end'
   },
   Date: {
     flexDirection: 'row',

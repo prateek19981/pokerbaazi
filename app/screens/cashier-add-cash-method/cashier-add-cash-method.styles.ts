@@ -3,9 +3,10 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  Container: {
+  ContainerMain: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    // backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.palette.greyF2,
   } as ViewStyle,
 
   CancelKYCButton: {
@@ -129,11 +130,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.inverseBlackWhiteColor,
     marginLeft: 15,
-    marginVertical: 13
+    marginVertical: 0
   } as TextStyle,
 
   SaveCardSectionContainer: {
     backgroundColor: colors.palette.white,
+    padding: 16,
+    borderRadius: 8,
   } as ViewStyle,
 
   LeftMargin: {
@@ -155,14 +158,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PaytmLogo: {
     height: 15,
-    width: 50
+    width: 40
   } as ImageStyle,
 
-  RecommendedContainer: {
-    backgroundColor: colors.cardViewBackgroundColor,
-    paddingRight: 15,
-    paddingLeft: 16,
-  } as ViewStyle,
+  // RecommendedContainer: {
+  //   backgroundColor: colors.cardViewBackgroundColor,
+  //   paddingRight: 15,
+  //   paddingLeft: 16,
+  // } as ViewStyle,
 
   RecommendedImageContainer: {
     flexDirection: 'row',
@@ -187,6 +190,123 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 20,
   } as TextStyle,
 
+  Container: {
+    backgroundColor: colors.palette.greyF2,
+    flex: 1,
+    marginBottom: 18,
+  } as ViewStyle,
+  InnerContainer: {
+    paddingHorizontal: 15,
+  } as ViewStyle,
+  RowContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  headerContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: colors.headerColor,
+    padding: 10,
+  } as ViewStyle,
+  HeaderText: {
+    color: colors.text,
+  } as TextStyle,
+  CommonText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.black212,
+    marginHorizontal: 12,
+    fontSize: 14,
+  } as TextStyle,
+  MoneyText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.black212,
+    marginHorizontal: 12,
+    fontSize: 16,
+  } as TextStyle,
+  CommonTitle: {
+    fontFamily: fonts.medium,
+    color: colors.palette.black212,
+    marginVertical: 24,
+    marginBottom: 8,
+    fontSize: 14,
+  } as TextStyle,
+  Border: {
+    color: colors.palette.whiteD3, paddingVertical: 5
+  } as TextStyle,
+  WalletsTitle: {
+    fontFamily: fonts.medium,
+    color: colors.palette.black212,
+    fontSize: 8,
+  } as TextStyle,
+  Flex: {
+    flex: 1,
+  },
+  RecommendedContainer: {
+    borderRadius: 8,
+    padding: 16,
+    backgroundColor: colors.background,
+    marginVertical: 8,
+  } as ViewStyle,
+  RecommendedItemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+  RecommendedIconContainer: {
+    borderRadius: 8,
+    borderColor: colors.palette.whiteD3,
+    padding: 10,
+    borderWidth: 1,
+    height: 40,
+    width: 42,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+  UpiContainer: {
+    borderRadius: 10,
+    padding: 10,
+    backgroundColor: colors.background,
+    marginVertical: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    // justifyContent: 'space-between',
+  } as ViewStyle,
+  UpiIconContainer: {
+    flex: 1,
+    borderRadius: 8,
+    borderColor: colors.palette.whiteD3,
+    borderWidth: 1,
+    height: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 6,
+  } as ViewStyle,
+  NetBankingContainer: {
+    borderRadius: 8,
+    padding: 7,
+    backgroundColor: colors.background,
+  } as ViewStyle,
+  NetBankingIconContainer: {
+    height: 40,
+    width: 40,
+    borderRadius: 8,
+    borderColor: colors.palette.whiteD3,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 6,
+  } as ViewStyle,
+  WalletIconContainer: {
+    height: 40,
+    width: 40,
+    flex: 1,
+    borderRadius: 8,
+    borderColor: colors.palette.whiteD3,
+    borderWidth: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 10,
+  } as ViewStyle,
   BottomSpace: {
     height: 40
   } as ViewStyle

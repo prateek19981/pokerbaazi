@@ -120,14 +120,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
-  OfferText: {
-    fontFamily: fonts.medium,
-    fontSize: 16,
-    lineHeight: 19,
-    color: colors.palette.black00,
-    marginBottom: 24,
-  } as TextStyle,
-
   BonusText: {
     fontFamily: fonts.medium,
     fontSize: 14,
@@ -343,5 +335,482 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ScrollView: {
 
-  }
+  },
+
+  // New styles
+
+  PaymentContainer: {
+    paddingHorizontal: 26,
+    paddingTop: 36,
+    flexGrow: 1,
+  } as ViewStyle,
+
+  PrimaryCard: {
+    backgroundColor: colors.palette.white,
+    paddingBottom: 24,
+    borderRadius: 16,
+    paddingTop: 130,
+  } as ViewStyle,
+
+  PaymentStatusContainer: {
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    paddingHorizontal: 24,
+  } as ViewStyle,
+
+  FaqContainer: {
+    bottom: 0,
+    alignSelf: 'flex-end',
+    borderWidth: 5,
+    flex:1,
+  },
+
+  PaymentStatusTextContainer: {
+    flexDirection: "row",
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  PaymentStatusText: {
+    marginLeft: 5,
+    fontSize: 18,
+    fontWeight: '500',
+    color: colors.palette.black00
+  } as TextStyle,
+
+  PaymentDescription: {
+    fontSize: 12,
+    textAlign: 'center',
+    marginTop: 8,
+    fontWeight: '400',
+    color: colors.palette.gre7A7,
+    marginBottom: 24,
+  } as TextStyle,
+
+  PaymentDate: {
+    fontSize: 12,
+    textAlign: 'center',
+    fontWeight: '400',
+    color: colors.palette.grey909,
+    marginTop: 4,
+  } as TextStyle,
+
+  PaymentLabel: {
+    fontSize: 12,
+    textAlign: 'center',
+    marginTop: 14,
+    fontWeight: '400',
+    color: colors.palette.grey909,
+    marginBottom: 4,
+  } as TextStyle,
+
+  Amount: {
+    fontSize: 48,
+    fontFamily: fonts.regular,
+    color: colors.palette.black212,
+  } as TextStyle,
+
+  ButtonContainer: {
+    marginTop: 24,
+    marginHorizontal: 29,
+  } as ViewStyle,
+
+  BottomContainer: {
+    paddingHorizontal: 12,
+  } as ViewStyle,
+
+  Button: {
+    flexDirection: 'row',
+    borderRadius: 4,
+    height: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  FailedButton: {
+    backgroundColor: colors.palette.redD5,
+  } as ViewStyle,
+
+  SuccessButton: {
+    backgroundColor: colors.palette.green22,
+  } as ViewStyle,
+
+  ButtonText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: colors.palette.white,
+    marginRight: 8,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  SecondaryCard: {
+    marginTop: 24,
+  } as ViewStyle,
+
+  TransactionHeader: {
+    marginBottom: 6,
+    color: colors.palette.black,
+    fontSize: 14,
+    lineHeight: 16,
+    fontWeight: '500',
+    textAlign: 'center',
+  } as TextStyle,
+
+  TransactionDesc: {
+    color: colors.palette.black80,
+    fontSize: 12,
+    fontWeight: '400',
+    lineHeight: 14.4,
+    textAlign: 'center',
+  } as TextStyle,
+
+  TransactionCellLabel: {
+    fontSize: 12,
+    color: colors.palette.gre7A7,
+    fontWeight: '500',
+  } as TextStyle,
+
+  TransactionCellValue: {
+    fontSize: 14,
+    color: colors.palette.gre7A7,
+    fontWeight: '400',
+  } as TextStyle,
+
+  TransactionCard: {
+    backgroundColor: colors.palette.white,
+    paddingHorizontal: 25,
+    marginTop: 18,
+    borderRadius: 16,
+  } as ViewStyle,
+
+  Row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 16,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  BottomBorder: {
+    borderBottomWidth: 1,
+    borderBottomColor: colors.palette.gre7A7,
+  } as ViewStyle,
+
+  PaymentSuccess: {
+    height: 16,
+    width: 16,
+  } as ImageStyle,
+
+  PaymentPending: {
+    alignItems: 'center',
+    paddingTop: 20,
+    // backgroundColor: 'blue'
+  } as ViewStyle,
+
+  DepositText: {
+    color: colors.palette.green65,
+    fontSize: 16,
+    fontWeight: '400',
+    marginTop: 8,
+  } as TextStyle,
+
+  DepositTextBold: {
+    fontSize: 16,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  OfferText: {
+    fontSize: 10,
+    color: colors.palette.greyA6A,
+    marginTop: 8,
+  } as TextStyle,
+
+  DepositCodeContainer: {
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: colors.palette.blue0A1,
+    backgroundColor: colors.palette.blue81A,
+    height: 36,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    borderRadius: 4,
+    marginTop: 13.31,
+  } as ViewStyle,
+
+  DepositCodeLabel: {
+    color: colors.palette.blue04,
+    fontSize: 12,
+    fontWeight: '500',
+  } as TextStyle,
+
+  DepositCode: {
+    marginLeft: 6,
+    color: colors.palette.blue04,
+    fontSize: 12,
+    fontFamily: fonts.semibold,
+    textTransform: 'uppercase',
+  } as TextStyle,
+
+  TicketHeader: {
+    textAlign: 'center',
+    marginTop: 16,
+    fontWeight: '500',
+    fontSize: 14,
+    color: colors.palette.black00,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  BalanceHeader: {
+    textAlign: 'center',
+    marginTop: 16,
+    fontWeight: '500',
+    fontSize: 14,
+    color: colors.palette.black00,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  PendingPaymentContainerColor: {
+    flex: 1,
+    backgroundColor: '#041B67',
+  } as ViewStyle,
+
+  Registered: {
+    fontWeight: '500',
+    fontSize: 14,
+    color: colors.palette.green4E,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  TicketContainer: {
+    paddingLeft: 20,
+    paddingVertical: 2,
+    flexDirection: 'row',
+    paddingBottom: 19.5,
+  } as ViewStyle,
+
+  TicketContainer1: {
+    paddingVertical: 2,
+    flexDirection: 'row',
+    marginVertical: 19.5,
+  } as ViewStyle,
+
+  RightPadding: {
+    paddingRight: 20,
+  } as ViewStyle,
+
+  LeftTicketContainer: {
+    flex: 8,
+  } as ViewStyle,
+
+  ViewAllTicketContainer: {
+    flex: 2,
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+    paddingVertical: 2,
+  } as ViewStyle,
+
+  ViewAllText: {
+    fontSize: 20,
+    color: colors.palette.blue04,
+  } as TextStyle,
+
+  TicketWrapper: {
+    paddingVertical: 2,
+    paddingLeft: 2,
+    flexDirection: 'row',
+  }as ViewStyle,
+
+  TicketLarge: {
+    width: Device.screenWidth - 100
+  } as ViewStyle,
+
+  TicketSmall: {
+    width: Device.screenWidth - 150
+  } as ViewStyle,
+
+  DashedBorder: {
+    height: 1,
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    flex: 1,
+    borderColor: colors.palette.greyBDB,
+    marginHorizontal: 20
+  } as ViewStyle,
+
+  MarginBottom: {
+    marginBottom: 5,
+  } as ViewStyle,
+
+  RecommendedGameHeader: {
+    fontFamily: fonts.semibold,
+    fontSize: 14,
+    paddingLeft: 20,
+    marginTop: 24,
+    marginBottom: 8,
+  } as TextStyle,
+  CommonText: {
+    fontFamily: fonts.medium,
+    color: colors.palette.black212,
+    marginTop: 20,
+  } as TextStyle,
+
+  FaqText: {
+    fontFamily: fonts.regular,
+    color: colors.palette.black212,
+    marginTop: 60,
+    fontSize: 14,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    alignSelf: 'center',
+  } as TextStyle,
+
+  ClickHere: {
+    color: colors.palette.blue04,
+    textDecorationLine: 'underline'
+  }as TextStyle,
+
+  PendingNote: {
+    backgroundColor: '#FCF0D4',
+    padding: 10,
+    borderRadius: 8,
+    marginVertical: 20,
+    alignItems: 'center',
+  }as TextStyle,
+
+  NoteTextPrimary: {
+    fontWeight: 'bold',
+    fontFamily: 'Fira Sans'
+  }as TextStyle,
+
+  NoteTextSecondary: {
+    fontWeight: 'normal'
+  }as TextStyle,
+
+  Timer: {
+    color: colors.palette.black212,
+    fontSize: 45,
+    fontFamily: fonts.semibold,
+    textAlign: 'center',
+  } as TextStyle,
+
+  ProcessingContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 20,
+    marginTop: 9,
+  } as ViewStyle,
+
+  ProcessingText: {
+    color: colors.palette.grey909,
+    fontSize: 14,
+    textAlign: 'center',
+    marginLeft: 5,
+  } as TextStyle,
+  TicketContainer: {
+    backgroundColor: colors.palette.white,
+    borderRadius: 8,
+    shadowColor: colors.palette.shadowColor,
+    shadowOpacity: 0.3,
+    shadowRadius: 2,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    elevation: 5,
+    marginRight: 15,
+  } as ViewStyle,
+  Rectangle: {
+    height: 65,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginHorizontal: 20,
+    position: 'relative'
+  } as ViewStyle,
+  IconContainer: {
+    flex: 3,
+  } as ViewStyle,
+  RightContainer: {
+    flex: 6,
+  } as ViewStyle,
+  BottomPanel: {
+    display: 'none',
+    backgroundColor: colors.palette.green22,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderBottomRightRadius: 8,
+    borderBottomLeftRadius: 8
+  } as ViewStyle,
+  BottomText: {
+    color: colors.palette.white,
+    margin: 6,
+    fontSize: 12,
+    lineHeight: 16,
+    fontFamily: fonts.medium
+  } as TextStyle,
+  leftCircle: {
+    height: 20,
+    width: 15,
+    backgroundColor: colors.palette.white,
+    borderTopRightRadius: 10,
+    borderBottomRightRadius: 10,
+    position: 'absolute',
+    top: 22,
+    left: -26,
+  },
+  SectionBannerContainer: {
+    // flex: 1,
+    paddingLeft: 20,
+    // marginBottom: 19.5,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+  rightCircle: {
+    height: 20,
+    width: 15,
+    backgroundColor: colors.palette.white,
+    borderTopLeftRadius: 10,
+    borderBottomLeftRadius: 10,
+    position: 'absolute',
+    top: 22,
+    right: -27
+  },
+  TournamentName: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.palette.grey21,
+    marginBottom: 9,
+  } as TextStyle,
+  TournamentDate: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    color: colors.palette.black80,
+    marginRight: 8
+  } as TextStyle,
+  TournamentTime: {
+    fontFamily: fonts.regular,
+    lineHeight: 16,
+    fontSize: 12,
+    color: colors.palette.black2E,
+  },
+  RightIconContainer: {
+    flex: 1,
+    alignItems: 'flex-end'
+  },
+  Date: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  Gradient: {
+    borderRadius: 4,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+  },
+  TickIcon: {
+    height: 12,
+    width: 12,
+    marginEnd: 5,
+    tintColor: colors.palette.white
+  } as ImageStyle,
 })

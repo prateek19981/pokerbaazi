@@ -26,10 +26,10 @@ const defaultPaymentStatusInfo = {
   userSelectedState: '',
   digiLockerUrlError: '',
   fppBonus: 0,
+  pollingCount: 0,
 }
 
-const updateDataActions = self => ({
-
+const updateDataActions = (self) => ({
   setGatewayLoadingStatus: (isPaymentGatewayLoading: boolean) => {
     if (self.isPaymentGatewayLoading !== isPaymentGatewayLoading) {
       self.isPaymentGatewayLoading = isPaymentGatewayLoading
@@ -94,9 +94,10 @@ const updateDataActions = self => ({
       appliedDepositCode: self.appliedDepositCode,
       amount: self.amount,
       selectedPaymentMethod: self.selectedPaymentMethod,
-      paymentStatus: !isDetailsSubmitted && !isAborted ? 'failed' : '',
+      paymentStatus: !isDetailsSubmitted && !isAborted ? 'Failed' : '',
       minDepositForAppliedCode: self.minDepositForAppliedCode,
     }
+    self.pollingCount = 0
     self.paymentUrl = ''
     self.updateSelectedNetBankingOption({ value: '', label: '' })
     self.selectedWallet = { name: '', code: '' }
@@ -110,10 +111,13 @@ const updateDataActions = self => ({
     self.lastTransaction = {}
   },
 
+  hidePaymentNudge: () => {
+    self.showPaymentNudge = false
+  },
+
   clearPaymentData: () => {
     self.paymentStatusInfo = defaultPaymentStatusInfo
   },
-
 })
 
 const paymentActions = (self) => ({
@@ -151,17 +155,17 @@ const paymentActions = (self) => ({
 
   depositCash: flow(function* () {
     try {
-      let payload:any
-      if (self.selectedPaymentMode === PaymentModes.PAYU) {
+      let payload: any
+      if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
         payload = self.getAddCashPayloads()
       } else {
-        payload = { 'amount': self.amount, 'code': self.appliedDepositCode, 'gateway_code': self.selectedPaymentMode }
+        payload = { amount: self.amount, code: self.appliedDepositCode, gateway_code: self.selectedPaymentMode }
         if (self.selectedPaymentMethod === PaymentMethods.UPI) {
           payload['vpa'] = self.newUPI
         }
       }
       const { msg } = yield Api.postAddCash(payload)
-      if (self.selectedPaymentMode === PaymentModes.PAYU) {
+      if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
         if (self.selectedPaymentMethod === PaymentMethods.CARD) {
           self.paymentParameters = { ...msg.paymentParams, ccvv: self.newCard.cvv }
         } else {
@@ -184,6 +188,7 @@ const paymentActions = (self) => ({
       const response = yield Api.getPaymentGateway()
       const { msg } = response
       const { paymentModes, bankStore, cardList, UpiList, walletList, cardIconList } = msg
+      console.log(msg)
       self.paymentModes = paymentModes
       if (paymentModes.includes(PaymentModes.JUSPAY)) {
         self.updateSelectedPaymentMode(PaymentModes.JUSPAY)
@@ -265,9 +270,9 @@ const paymentActions = (self) => ({
     try {
       self.isGettingPaymentStatus = true
       self.paymentStatusInfo.paymentStatus = ''
-
       const payload = { txn_id: self.paymentParameters.txnid }
       const result = yield Api.getPaymentStatus(payload)
+      self.pollingCount = self.pollingCount + 1
       result.msg.rcb = result.msg.rcb + ''
       self.paymentStatusInfo = result.msg
       self.lastTransaction = {
@@ -275,9 +280,14 @@ const paymentActions = (self) => ({
         paymentStatus: self.paymentStatusInfo?.paymentStatus,
         txnid: self.paymentStatusInfo?.txnid,
       }
+      if (self.pollingCount > 60) {
+        self.paymentStatusInfo.paymentStatus = 'Failed'
+      }
+      self.showPaymentNudge = true
       self.rootStore.UserStore.updateSelectedStateName(result.msg?.userSelectedState)
       self.isGettingPaymentStatus = false
     } catch (error) {
+      self.showPaymentNudge = false
       self.isGettingPaymentStatus = false
       self.rootStore.showApiError({
         error,
@@ -287,7 +297,7 @@ const paymentActions = (self) => ({
     }
   }),
 
-  getWithdrawPaymentStatus: flow(function* (txnId :string) {
+  getWithdrawPaymentStatus: flow(function* (txnId: string) {
     try {
       const payload = { txn_id: txnId, type: 'withdraw' }
       const result = yield Api.getPaymentStatus(payload)
@@ -321,11 +331,10 @@ const paymentActions = (self) => ({
       self.rootStore.showApiError({ error, defaultError: 'deleteCardFailed', sentryLogText: 'deleteCard' })
       return false
     }
-  })
+  }),
 })
 
 const cardActions = (self) => ({
-
   updateCardList: (cardList) => {
     self.cardList = cardList
   },
@@ -345,10 +354,9 @@ const cardActions = (self) => ({
   addNewCard: (card) => {
     self.cardList = [...self.cardList, card]
   },
-
 })
 
-const upiActions = self => ({
+const upiActions = (self) => ({
   updateUPIList: (upiList) => {
     self.UpiList = upiList
   },
@@ -359,10 +367,10 @@ const upiActions = self => ({
 
   clearUpiSearch: () => {
     self.searchedUpiText = ''
-  }
+  },
 })
 
-const walletActions = self => ({
+const walletActions = (self) => ({
   updateWalletList: (walletsList) => {
     self.walletsList = walletsList
   },
@@ -371,14 +379,13 @@ const walletActions = self => ({
   },
   clearWalletSearch: () => {
     self.searchedWalletText = ''
-  }
+  },
 })
 
-const bankActions = self => ({
-
+const bankActions = (self) => ({
   updateBankList: (bankList) => {
     self.lastBankUpdatedTimeStamp = +new Date()
-    bankList = sortBy(bankList, (bank) => (bank.label))
+    bankList = sortBy(bankList, (bank) => bank.label)
     self.bankList = bankList
   },
   updateLastUsed: (lastUsed) => {
@@ -389,10 +396,10 @@ const bankActions = self => ({
   },
   clearBankSearch: () => {
     self.searchedBankText = ''
-  }
+  },
 })
 
-const views = self => ({
+const views = (self) => ({
   get searchedUpiList() {
     if (self.searchedText) {
       return self.UpiList.filter((upi) => {
@@ -422,7 +429,7 @@ const views = self => ({
     } else {
       return self.bankList
     }
-  }
+  },
 })
 export const PaymentModel = types
   .model('PaymentStore')
@@ -436,6 +443,7 @@ export const PaymentModel = types
   .views(views)
   .volatile(() => ({
     amount: 0,
+    pollingCount: 0,
     minDepositForAppliedCode: 0,
     paymentUrl: '',
     newUPI: '',
@@ -450,6 +458,7 @@ export const PaymentModel = types
     selectedWallet: { name: '', code: '' },
     availableApps: null,
     lastTransaction: {},
+    showPaymentNudge: false,
     appliedDepositCode: null,
     amountSuggestions: null,
     paymentStatusInfo: defaultPaymentStatusInfo,
@@ -458,7 +467,7 @@ export const PaymentModel = types
       id: '',
       orderId: '',
       clientAuthToken: '',
-      clientTokenExpiry: 0
+      clientTokenExpiry: 0,
     },
     newCard: {
       cardNo: '',
@@ -475,5 +484,5 @@ export const PaymentModel = types
     bankList: [],
     lastUsed: null,
     searchedBankText: '',
-    lastBankUpdatedTimeStamp: 0
+    lastBankUpdatedTimeStamp: 0,
   }))

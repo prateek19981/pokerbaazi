@@ -9,6 +9,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
+import { PaymentNudge } from './components/payment-nudge/payment-nudge'
 
 import { makeStyles } from './lobby-home.styles'
 import { AppLanguage } from '../../models/app-state'
@@ -27,7 +28,6 @@ const HeaderRightComponent = observer(() => {
   const store = useStores()
 
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
-
   const navigateToNotifications = useRef(() => {
     navigation.navigate('UserNotifications')
   }).current
@@ -93,36 +93,13 @@ const UpdatePrompt = React.memo(
   () => true,
 )
 
-const PaymentFailedNudge = observer(() => {
-  const navigation = useNavigation()
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-  const store = useStores()
-
-  const { lastTransaction } = store.PaymentStore
-
-  const onRetryFailedPayment = useRef(() => navigation.navigate('CashierAddCash')).current
-
-  if (lastTransaction.paymentStatus?.toLowerCase() === 'failed') {
-    return (
-      <Nudge
-        title={'Add cash and head to the felts'}
-        description={'Top-up your cash balance now!'}
-        actionText={'RETRY NOW'}
-        onAction={onRetryFailedPayment}
-        onClose={store.PaymentStore.clearLastTransaction}
-        containerStyle={styles.NudgeContainer}
-      />
-    )
-  }
-  return null
-})
-
 export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const paymentStatus = store.PaymentStore.paymentStatusInfo.paymentStatus
+  const { lastTransaction, showPaymentNudge } = store.PaymentStore
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isInitialConfigLoading, setIsInitialConfigLoading] = useState(true)
@@ -131,6 +108,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isFocused = useIsFocused()
 
   const { fullHomeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
+  const { pendingDeposits, failedDeposits } = store.CashierStore
   const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
 
   const { avatarImage } = store.AuthStore
@@ -211,8 +189,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         await store.AppStateStore.updateAppSessionCount()
         await store.AppStaticConfigStore.fetchAppStaticConfig()
         setIsInitialConfigLoading(false)
-
-        store.AppBannersStore.fetchAppBanners()
+        store.AppStaticConfigStore.fetchAppStaticConfig()
         store.AuthStore.setAutoOpenTrueCallerModal(false)
 
         trackScreenView('Home')
@@ -292,8 +269,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           <>
             {HeaderComponent}
             {HomeScreenComponent}
-            {Device.isFull ? <PaymentFailedNudge /> : null}
             <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} />
+            {Device.isFull && lastTransaction && showPaymentNudge && <PaymentNudge/>}
           </>
         }
       </CustomImageBackground>

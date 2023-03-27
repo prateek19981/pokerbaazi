@@ -2,7 +2,17 @@ import React, { useState } from 'react'
 import { Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CheckBox, CustomSafeAreaView, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
+import {
+  BetterInput,
+  CardView,
+  CheckBox,
+  CustomSafeAreaView,
+  CustomText,
+  CustomTouchableOpacity,
+  Icon,
+  LoadProgress,
+  ScreenHeader,
+} from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, Device, getCardType, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
@@ -24,20 +34,30 @@ const REGEX = {
   CVV: /^[0-9]{3,4}$/,
   EXPIRY_DATE: /^(0[1-9]|1[0-2])\/?([0-9]{2})$/,
   EXPIRY_DATE_WITH_FULL_YEAR: /^(0[1-9]|1[0-2])\/?([0-9]{4})$/,
-  CARD_NUMBER: /^(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/
+  CARD_NUMBER:
+    /^(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/,
 }
 
 const cardTypeImage = (type) => {
   switch (type) {
-    case 'VISA': return VISA
-    case 'MASTERCARD': return MASTER
-    case 'AMERICAN-EXPRESS': return AMEX
-    case 'DISCOVER': return DISCOVER
-    case 'JCB': return JCB
-    case 'MAESTRO': return MAESTRO
-    case 'RUPAY': return RUPAY
-    case 'DINERS': return DINERS
-    default: return MAESTRO
+    case 'VISA':
+      return VISA
+    case 'MASTERCARD':
+      return MASTER
+    case 'AMERICAN-EXPRESS':
+      return AMEX
+    case 'DISCOVER':
+      return DISCOVER
+    case 'JCB':
+      return JCB
+    case 'MAESTRO':
+      return MAESTRO
+    case 'RUPAY':
+      return RUPAY
+    case 'DINERS':
+      return DINERS
+    default:
+      return MAESTRO
   }
 }
 
@@ -51,6 +71,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
 
   const store = useStores()
 
+  const [cardName, setCardName] = useState('')
   const [cardNumber, setCardNumber] = useState('')
   const [expiry, setExpiry] = useState('')
   const [cvv, setCVV] = useState('')
@@ -95,23 +116,21 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         const card = {
           cardNo: String(cardNo),
           expiryDate: expiry,
-          name: 'Temp',
+          name: String(cardName),
           cvv: String(cvv),
-          paymentOptionId: ''
+          paymentOptionId: '',
         }
         store.PaymentStore.addNewCard(card)
       }
       store.PaymentStore.updateSelectedPaymentMethod('card')
-      trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
-        {
-          clicked_item_text: 'PROCEED',
-          selected_amount: amount,
-          payment_method: PaymentMethods.CARD,
-          deposit_code: appliedDepositCode || ""
-        }
-      )
+      trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+        clicked_item_text: 'PROCEED',
+        selected_amount: amount,
+        payment_method: PaymentMethods.CARD,
+        deposit_code: appliedDepositCode || '',
+      })
       await onDeposit(async (clientAuthToken, orderId) => {
-        return await PaymentService.addNewCard(orderId, clientAuthToken, cvv, cardNo, expiry, saveCard)
+        return await PaymentService.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard, String(cardName))
       })
     }
   }
@@ -119,7 +138,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const setFormattedExpiry = (text) => {
     const length = text.length
     const [month = 0, year = 0] = text.split('/')
-    const isInvalidSlash = (length < 2 && text.includes('/'))
+    const isInvalidSlash = length < 2 && text.includes('/')
     if (/^\d*$/.test(month) && /^\d*$/.test(year) && text.split('/').length <= 2 && !isInvalidSlash) {
       if (length === 1 && +text > 1) {
         setExpiry(`0${text}/`)
@@ -136,9 +155,9 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
           }
         }
       } else if (length === 3 && !text.includes('/')) {
-        const textArray = text.split("")
+        const textArray = text.split('')
         textArray.splice(2, 0, '/')
-        setExpiry(textArray.join(""))
+        setExpiry(textArray.join(''))
       } else {
         setExpiry(text)
       }
@@ -183,7 +202,11 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
 
   const renderCardImage = () => {
     if (cardNumber.length >= 4) {
-      return <View style={styles.CardImageContainer}><SVG style={styles.MasterCardImage}/></View>
+      return (
+        <View style={styles.CardImageContainer}>
+          <SVG style={styles.MasterCardImage} />
+        </View>
+      )
     }
     return null
   }
@@ -191,15 +214,23 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Add Card'} />
-      {depositInProcess && (
-        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
-      )}
+      {depositInProcess && <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />}
       <View style={styles.AddAmountContainer}>
         <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
         <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</CustomText>
       </View>
       <ScrollView style={styles.ContentContainer}>
         <CardView style={styles.Form}>
+          <BetterInput
+            placeholder={'Name on card'}
+            returnKeyType={'done'}
+            descriptiveText="Enter your name on credit/debit card"
+            allowSpacedValue
+            value={cardName}
+            autoFocus={true}
+            onChangeText={(text) => setCardName(text)}
+            contextMenuHidden={true}
+          />
           <BetterInput
             placeholder={'Card Number'}
             keyboardType={'number-pad'}
@@ -243,7 +274,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
                 secureTextEntry={true}
                 rightIcon={
                   <CustomTouchableOpacity onPress={openCvvInfoDialog}>
-                    <InfoIcon height={14} width={14}/>
+                    <InfoIcon height={14} width={14} />
                   </CustomTouchableOpacity>
                 }
                 errorText={errorMsgForCVV}
@@ -255,10 +286,8 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
             </View>
           </View>
           <View style={styles.CVVSecureTextContainer}>
-            <Lock height={18} width={18}/>
-            <CustomText style={styles.CVVSecureText}>
-              Your CVV will not be saved
-            </CustomText>
+            <Lock height={18} width={18} />
+            <CustomText style={styles.CVVSecureText}>Your CVV will not be saved</CustomText>
           </View>
           {!isPayU && (
             <CheckBox
@@ -270,7 +299,9 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
               uncheckedColor={colors.palette.green22}
               checked={saveCard}
               containerStyle={styles.CheckBoxContainerStyle}
-              onPress={() => { setSaveCard(!saveCard) }}
+              onPress={() => {
+                setSaveCard(!saveCard)
+              }}
             />
           )}
           <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
