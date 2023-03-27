@@ -1,6 +1,6 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { formatNumber } from '@utils'
 import { Logger } from '@services'
 
@@ -54,6 +54,8 @@ const withdrawActions = self => ({
       self.updateWithdrawLimits(result.msg.response.data)
     } catch (error) {
       Logger.log(error)
+      self.rootStore.showApiError({ error, defaultError: 'withdrawLimitExceeded', sentryLogText: 'withdrawLimits' })
+
     }
   }),
 
@@ -106,26 +108,40 @@ const withdrawActions = self => ({
         })
       }
     } catch (error) {
-      if ([
-        ERROR_CODES.OTP_INCORRECT,
-        ERROR_CODES.OTP_EXPIRED,
-        ERROR_CODES.OTP_LIMIT_EXCEED
-      ].includes(error?.code)) {
-        self.rootStore.OtpStore.setOtpError(true)
-      } else {
-        self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
-      }
-      if (error.code !== ERROR_CODES.OTP_INCORRECT) {
-        self.rootStore.showApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
-      }
+      const dynamicValues = {}
       self.isWithdrawAmountLoading = false
+      switch (error?.code) {
+        case ([
+          ERROR_CODES.OTP_INCORRECT,
+          ERROR_CODES.OTP_EXPIRED,
+          ERROR_CODES.OTP_LIMIT_EXCEED
+        ].includes(error?.code)):{
+          return self.rootStore.OtpStore.setOtpError(true)
+        }
+        case !([ERROR_CODES.OTP_INCORRECT,
+          ERROR_CODES.OTP_EXPIRED,
+          ERROR_CODES.OTP_LIMIT_EXCEED
+        ].includes(error?.code)):{
+          return self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
+        }
+        case !(ERROR_CODES.OTP_INCORRECT): {
+          return self.rootStore.showApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
+        }
+        default:
+          return self.rootStore.showApiError({
+            error,
+            dynamicValues,
+            defaultError: 'withdrawMoneyFailed',
+            sentryLogText: 'withdrawAmount',
+          })
+      }
     }
   }),
 
   /**
    * make post withdraw check account-api-invokes call
    */
-  postWithdrawAmount: flow(function* (withdrawalAmount: string | number, isCommission = false, isTransfer = false) {
+  postWithdrawAmount: flow(function* (withdrawalAmount: string | number, withdrawableAmount: string | number, isCommission = false, isTransfer = false) {
     self.updateAmountToWithDraw(withdrawalAmount)
     const minimumWithdrawAllowed = isCommission ? self.minimumCommissionWithdrawLimit : self.minimumWithdrawLimit
 
@@ -137,10 +153,17 @@ const withdrawActions = self => ({
     } else if (!isTransfer && self.intAmount < minimumWithdrawAllowed) {
       self.rootStore.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.ERROR,
-        error: 'accountApi.postWithdrawAmountAtLeastFailed',
+        error: 'accountApi.postWithdrawAmountInsufficientFailed',
         dynamicValues: { '__AMOUNT__': minimumWithdrawAllowed }
       })
-    } else {
+    } else if (withdrawalAmount > withdrawableAmount) {
+      self.rootStore.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.ERROR,
+        error: 'accountApi.postWithdrawAmountInsufficientFailed',
+        dynamicValues: { '__AMOUNT__': withdrawalAmount }
+      })
+    }
+    else {
       try {
         const payload = {
           amount: self.intAmount,
