@@ -146,6 +146,26 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
         <CurrentStatsItem title={'This Month'} amount={currentMonthEarnings} onPress={() => showItemDetails('Month')}/>
       </View>
       {
+        promotionEarnings?.aof ? (
+          <LeaderboardGroupItem
+            title={promotionEarnings.aof.label || 'AOF'}
+            amount={promotionEarnings.aof.earnings || '0' }
+            isActive={promotionEarnings.aof.isActive}
+            imageSource={promotionEarnings.aof.imageUrl}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.aof.id)}
+          />
+        ) : null}
+      {
+        promotionEarnings?.summerCashCarnival ? (
+          <LeaderboardGroupItem
+            title={promotionEarnings.summerCashCarnival.label || 'Summer Cash Carnival'}
+            amount={promotionEarnings.summerCashCarnival.earnings || '0' }
+            isActive={promotionEarnings.summerCashCarnival.isActive}
+            imageSource={promotionEarnings.summerCashCarnival.imageUrl}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.summerCashCarnival.id)}
+          />
+        ) : null}
+      {
         promotionEarnings?.cashAnniversary ? (
           <LeaderboardGroupItem
             title={promotionEarnings.cashAnniversary.label || 'Cash Anniversary'}
@@ -186,26 +206,6 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             isActive={promotionEarnings.lic.isActive}
             imageSource={promotionEarnings.lic.imageUrl}
             onPress={() => onPressLeaderboardGroupItem(promotionEarnings.lic.id)}
-          />
-        ) : null}
-      {
-        promotionEarnings?.aof ? (
-          <LeaderboardGroupItem
-            title={promotionEarnings.aof.label || 'AOF'}
-            amount={promotionEarnings.aof.earnings || '0' }
-            isActive={promotionEarnings.aof.isActive}
-            imageSource={promotionEarnings.aof.imageUrl}
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.aof.id)}
-          />
-        ) : null}
-      {
-        promotionEarnings?.summerCashCarnival ? (
-          <LeaderboardGroupItem
-            title={promotionEarnings.summerCashCarnival.label || 'Summer Cash Carnival'}
-            amount={promotionEarnings.summerCashCarnival.earnings || '0' }
-            isActive={promotionEarnings.summerCashCarnival.isActive}
-            imageSource={promotionEarnings.summerCashCarnival.imageUrl}
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.summerCashCarnival.id)}
           />
         ) : null}
     </View>
