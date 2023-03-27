@@ -18,7 +18,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     backgroundColor: colors.palette.green0F,
   } as ViewStyle,
-
+  EmptyContainer: {
+    height: Device.screenHeight - Device.tabBarHeight
+  },
   ActiveText: {
     fontSize: 14,
     color: colors.palette.white,

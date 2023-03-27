@@ -199,7 +199,6 @@ export const LeaderboardListFilterModel = types
       self.filterData = { ...selectedFilter }
     },
     applyFilters: (selectedFilter) => {
-      console.log("OPPPPPPPPPP")
       const updatedFilterData:any = { ...self.filterData }
 
       if (selectedFilter.key !== 'all') {

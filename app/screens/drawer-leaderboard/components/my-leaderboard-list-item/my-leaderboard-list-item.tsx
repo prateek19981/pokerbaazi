@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { View } from 'react-native'
+import { View, ViewStyle } from 'react-native'
 import { makeStyles } from './my-leaderboard-list-item.styles'
 
 import SmallCupIcon from '../../assets/small-cup-icon.svg'
@@ -19,11 +19,11 @@ import {
   getFormattedDate,
   images,
   TIME_HANDS,
-  transformDateTime,
 } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import LinearGradient from 'react-native-linear-gradient'
 import { STAKES_COLOR_CONFIG } from '@constants'
+import moment from 'moment'
 
 const gameTypeBadge = {
   texas: {
@@ -43,6 +43,13 @@ enum BUTTON_TEXT {
   ACTIVE = 'Active Now',
   FINISHED = 'Finished',
   STARTING_SOON = 'Starting soon',
+}
+
+const transformDateTime = (inputDateTime, inputFormat, outputFormat) => {
+  const dateTime = inputFormat ? moment(inputDateTime, inputFormat) : moment(new Date(inputDateTime))
+  const roundUp =
+    dateTime.minute() || dateTime.second() || dateTime.millisecond() ? dateTime.add(1, 'hour').startOf('hour') : dateTime.startOf('hour')
+  return roundUp.format(outputFormat)
 }
 
 export const getLeaderboardDetails = (item, isDark) => {
@@ -79,7 +86,7 @@ export const getLeaderboardDetails = (item, isDark) => {
       isIntervalActive,
       isAfterStartTime,
       countDownTime,
-      interval: _startTime + '-' + _endTime
+      interval: _startTime + '-' + _endTime,
     }
   } else if (isAfterEndTime) {
     return {
@@ -87,7 +94,7 @@ export const getLeaderboardDetails = (item, isDark) => {
       text: BUTTON_TEXT.FINISHED,
       finished: true,
       isAfterStartTime,
-      interval: _startTime + '-' + _endTime
+      interval: _startTime + '-' + _endTime,
     }
   } else {
     let time
@@ -126,193 +133,184 @@ export const getLeaderboardDetails = (item, isDark) => {
       text: alreadyStarted ? time : `Starts in ${time}`,
       arrowStyle: { borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
       isAfterStartTime,
-      interval: _startTime + '-' + _endTime
+      interval: _startTime + '-' + _endTime,
     }
   }
 }
 
-export const MyLeaderboardListItem = React.memo(
-  ({ item, listType, promotionType, selectedPromotionIndex }: any) => {
-    const { name = '', prizePool = '', gameType = '', stakesGroup = 'micro' } = item
-    const { colors, isDark } = useTheme()
-    const styles = makeStyles(colors, isDark, stakesGroup)
+export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedPromotionIndex }: any) => {
+  const { name = '', prizePool = '', gameType = '', stakesGroup = 'micro' } = item
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark, stakesGroup)
 
-    const position = useSharedValue(150)
+  const position = useSharedValue(150)
 
-    const navigation = useNavigation()
-    const {
-      text,
-      isIntervalActive = false,
-      finished = false,
+  const navigation = useNavigation()
+  const {
+    text,
+    isIntervalActive = false,
+    finished = false,
+    isAfterStartTime,
+    countDownTime,
+    interval,
+  } = getLeaderboardDetails(item, isDark)
+
+  const gameTypeStrip = {
+    texas: {
+      backgroundColor: isDark ? colors.palette.blueFF40 : colors.palette.blueF4,
+    },
+    plo: {
+      backgroundColor: isDark ? colors.palette.red52 : colors.palette.redFFF,
+    },
+  }
+
+  const stats = [
+    {
+      title: 'My Winnings',
+      icon: 'image_cash',
+      value: convertNumberToCommasKLC(item?.userData?.winnings || 0, false, true),
+    },
+    promotionType === 'lic'
+      ? {
+          title: 'My Score',
+          icon: 'image_coin_stack_icon',
+          value: item?.userData?.score || 'N/R',
+        }
+      : {
+          title: 'My Coins',
+          icon: 'image_coin_stack_icon',
+          value: convertNumberToCommasKLC(item?.userData?.coins || 0, false, true),
+        },
+    {
+      title: 'My Rank',
+      icon: 'image_rank_icon',
+      value: item?.userData?.rank || 'N/R',
+    },
+  ]
+
+  const animatedRight = useAnimatedStyle(() => {
+    return {
+      right: position.value,
+      position: 'absolute',
+      height: 140,
+      width: position.value === 150 ? '0%' : '50%',
+      borderRadius: 10,
+      opacity: position.value < 100 ? 1 : 0,
+    }
+  })
+
+  const statusContainer = {
+    ...styles.ActiveTextContainer,
+    backgroundColor: isIntervalActive ? colors.palette.green0F : colors.palette.blueC9
+  } as ViewStyle
+
+  const onPress = () => {
+    navigation.navigate('LeaderboardInfo', {
+      ...item,
+      gameType: listType,
+      promotionType,
+      selectedPromotionIndex,
+      groupId: item.id,
+      startingIn: text,
+      isIntervalActive,
+      leaderBoardFinished: finished,
       isAfterStartTime,
-      countDownTime,
-      interval
-    } = getLeaderboardDetails(item, isDark)
-
-    const gameTypeStrip = {
-      texas: {
-        backgroundColor: isDark ? colors.palette.blueFF40 : colors.palette.blueF4,
-      },
-      plo: {
-        backgroundColor: isDark ? colors.palette.red52 : colors.palette.redFFF,
-      },
-    }
-
-    const stats = [
-      {
-        title: 'My Winnings',
-        icon: 'image_cash',
-        value: convertNumberToCommasKLC(item?.userData?.winnings || 0, false, true),
-      },
-      promotionType === 'lic'
-        ? {
-            title: 'My Score',
-            icon: 'image_coin_stack_icon',
-            value: item?.userData?.score || 'N/R',
-          }
-        : {
-            title: 'My Coins',
-            icon: 'image_coin_stack_icon',
-            value: convertNumberToCommasKLC(item?.userData?.coins || 0, false, true),
-          },
-      {
-        title: 'My Rank',
-        icon: 'image_rank_icon',
-        value: item?.userData?.rank || 'N/R',
-      },
-    ]
-
-    const animatedRight = useAnimatedStyle(() => {
-      return {
-        right: position.value,
-        position: 'absolute',
-        height: 140,
-        width: position.value === 150 ? '0%' : '50%',
-        // backgroundColor: 'green',
-        borderRadius: 10,
-        opacity: position.value < 100 ? 1 : 0,
-        // overflow: 'hidden',
-      }
+      stakesGroup,
     })
+  }
 
-    const onPress = () => {
-      console.log("ITEM : ", item, text, finished, isIntervalActive, isAfterStartTime, isAfterStartTime)
-
-      // navigation.navigate('LeaderboardInfo', {
-      //   ...item,
-      //   gameType: listType,
-      //   promotionType,
-      //   selectedPromotionIndex,
-      //   groupId: item.id,
-      //   startingIn: false,
-      //   isIntervalActive: false,
-      //   leaderBoardFinished: true,
-      //   isAfterStartTime: false,
-      //   stakesGroup
-      // })
-      // return
-      navigation.navigate('LeaderboardInfo', {
-        ...item,
-        gameType: listType,
-        promotionType,
-        selectedPromotionIndex,
-        groupId: item.id,
-        startingIn: text,
-        isIntervalActive,
-        leaderBoardFinished: finished,
-        isAfterStartTime,
-        stakesGroup
-      })
-    }
-
-    const ShadowMask = () => {
-      return (
-        <LinearGradient colors={[colors.palette.grey546, colors.palette.grey546, colors.palette.black18]} useAngle={true} angle={100} style={styles.ShadowMask} />
-      )
-    }
-
+  const ShadowMask = () => {
     return (
-      <CardView style={styles.CardContainer} isTouchable={true} onPress={onPress}>
-        <Animated.View style={animatedRight}>
-          <CustomGradient colors={STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.rankContainer}>
-            <View style={styles.durationInfo}>
-              <SunIcon />
-              <CustomText style={styles.durationText}>{interval}</CustomText>
-            </View>
-            <CustomText style={styles.StatDescriptionText}>{stats[2].title}</CustomText>
-            <View style={styles.StatDataWrapper}>
-              <CustomImage style={styles.StatIcon} source={images[stats[2].icon]} />
-              <CustomText style={styles.StatText}>{convertNumberToCommasKLC(stats[2].value, false, true)}</CustomText>
-            </View>
-          </CustomGradient>
+      <LinearGradient
+        colors={[colors.palette.grey546, colors.palette.grey546, colors.palette.black18]}
+        useAngle={true}
+        angle={100}
+        style={styles.ShadowMask}
+      />
+    )
+  }
 
-          <View style={styles.ActiveTextContainer}>
-            <CustomText style={styles.ActiveText}>{text}</CustomText>
-            <View style={styles.ArrowWrapper}>
-              <View style={styles.Arrow} />
-            </View>
+  return (
+    <CardView style={styles.CardContainer} isTouchable={true} onPress={onPress}>
+      <Animated.View style={animatedRight}>
+        <CustomGradient colors={STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.rankContainer}>
+          <View style={styles.durationInfo}>
+            <SunIcon />
+            <CustomText style={styles.durationText}>{interval}</CustomText>
           </View>
+          <CustomText style={styles.StatDescriptionText}>{stats[2].title}</CustomText>
+          <View style={styles.StatDataWrapper}>
+            <CustomImage style={styles.StatIcon} source={images[stats[2].icon]} />
+            <CustomText style={styles.StatText}>{convertNumberToCommasKLC(stats[2].value, false, true)}</CustomText>
+          </View>
+        </CustomGradient>
 
-          {countDownTime && <View style={styles.StopWatchContainer}>
+        <View style={statusContainer}>
+          <CustomText style={styles.ActiveText}>{text}</CustomText>
+          <View style={styles.ArrowWrapper}>
+            <View style={styles.Arrow} />
+          </View>
+        </View>
+
+        {countDownTime && (
+          <View style={styles.StopWatchContainer}>
             <Icon name="stopwatch" color={colors.palette.white} size={15} />
             <CustomText style={styles.CountDown}>Ends in {countDownTime}</CustomText>
           </View>
-          }
-        </Animated.View>
-        <Animated.View
-          entering={SlideInLeft.duration(1000).withCallback(() => {
-            'worklet'
-            position.value = withTiming(0, { duration: 500 })
-          })}
-          style={styles.innerContainer1}
-        >
-          <ShadowMask />
-          <View style={styles.titleContainer}>
-            <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
-              {name}
-            </CustomText>
-          </View>
-
-          <View style={styles.InfoContainer}>
-            {stats.slice(0, 2).map((info, index) => (
-              <View key={`state-${index}`}>
-                <CustomText style={[styles.StatDescriptionText, { color: colors.palette.greyBDB }]}>{info.title}</CustomText>
-                <View style={styles.StatDataWrapper}>
-                  <CustomImage style={styles.StatIcon} source={images[info.icon]} />
-                  <CustomText style={styles.StatText}>{convertNumberToCommasKLC(info.value, false, true)}</CustomText>
-                </View>
-              </View>
-            ))}
-          </View>
-        </Animated.View>
-
-        <CustomGradient colors={[colors.palette.grey650, colors.palette.grey42B]} useAngle={true} angle={90} style={styles.CashItemContainer}>
-          <View style={styles.SmallCupContainer}>
-            <SmallCupIcon />
-          </View>
-          <CustomText style={[styles.ValueText, styles.PrizeText]}>{` \u20B9 ${convertNumberToCommasKLC(
-            prizePool,
-            true,
-            false,
-          )}`}</CustomText>
-        </CustomGradient>
-
-        {gameType === 'plo' ? (
-          <CustomGradient
-            colors={[colors.palette.redD7, colors.palette.redE4, colors.palette.redA80]}
-            useAngle={true}
-            angle={90}
-            style={[styles.GameTypeBadge, gameTypeBadge['plo']]}
-          >
-            <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT['plo']}</CustomText>
-          </CustomGradient>
-        ) : (
-          <View style={[styles.GameTypeBadge, gameTypeBadge['texas']]}>
-            <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT['texas']}</CustomText>
-          </View>
         )}
-      </CardView>
-    )
-  },
-  (prevProps, nextProps) => prevProps.item !== nextProps.item,
-)
+      </Animated.View>
+      <Animated.View
+        entering={SlideInLeft.duration(1000).withCallback(() => {
+          'worklet'
+          position.value = withTiming(0, { duration: 500 })
+        })}
+        style={styles.innerContainer1}
+      >
+        <ShadowMask />
+        <View style={styles.titleContainer}>
+          <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
+            {name}
+          </CustomText>
+        </View>
+
+        <View style={styles.InfoContainer}>
+          {stats.slice(0, 2).map((info, index) => (
+            <View key={`state-${index}`}>
+              <CustomText style={[styles.StatDescriptionText, { color: colors.palette.greyBDB }]}>{info.title}</CustomText>
+              <View style={styles.StatDataWrapper}>
+                <CustomImage style={styles.StatIcon} source={images[info.icon]} />
+                <CustomText style={styles.StatText}>{convertNumberToCommasKLC(info.value, false, true)}</CustomText>
+              </View>
+            </View>
+          ))}
+        </View>
+      </Animated.View>
+
+      <CustomGradient colors={[colors.palette.grey650, colors.palette.grey42B]} useAngle={true} angle={90} style={styles.CashItemContainer}>
+        <View style={styles.SmallCupContainer}>
+          <SmallCupIcon />
+        </View>
+        <CustomText style={[styles.ValueText, styles.PrizeText]}>{` \u20B9 ${convertNumberToCommasKLC(
+          prizePool,
+          true,
+          false,
+        )}`}</CustomText>
+      </CustomGradient>
+
+      {gameType === 'plo' ? (
+        <CustomGradient
+          colors={[colors.palette.redD7, colors.palette.redE4, colors.palette.redA80]}
+          useAngle={true}
+          angle={90}
+          style={[styles.GameTypeBadge, gameTypeBadge['plo']]}
+        >
+          <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT['plo']}</CustomText>
+        </CustomGradient>
+      ) : (
+        <View style={[styles.GameTypeBadge, gameTypeBadge['texas']]}>
+          <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT['texas']}</CustomText>
+        </View>
+      )}
+    </CardView>
+  )
+}

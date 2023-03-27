@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list'
 
 import { styles } from './my-leaderboard.styles'
-import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
+import { FloatingRedirection } from '../components/floating-redirection'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
 import { ListEmptyComponent } from './EmptyComponent'
 

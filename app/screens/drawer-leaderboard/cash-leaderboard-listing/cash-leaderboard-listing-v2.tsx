@@ -39,9 +39,18 @@ export const CashLeaderboardListing = observer((props: any) => {
     })()
 
     return () => {
-      // store.LeaderboardStore.filterDetails.clearFilters()
+      store.LeaderboardStore.filterDetails.clearTimeFilters()
     }
   }, [])
+
+  useEffect(() => {
+    if (filteredCashLeaderBoard.length) {
+      setLoading(true)
+      setTimeout(() => {
+        setLoading(false)
+      }, 300)
+    }
+  }, [filteredCashLeaderBoard])
 
   return (
     <View style={styles.Container}>
@@ -56,7 +65,7 @@ export const CashLeaderboardListing = observer((props: any) => {
         lottie={Treasure}
       />
       <View style={[styles.FilterContainer, (banners && banners.length > 0) && styles.FilterContainerBanners]}>
-         <FilterButtons filters={filterDetails.filters} onFilterPress={store.LeaderboardStore.filterDetails.applyFilters} selectedColor={colors.palette.whiteEA}/>
+         <FilterButtons filters={filterDetails.filters} onFilterPress={filterDetails.applyFilters} selectedColor={colors.palette.whiteEA}/>
       </View>
       <View style={styles.FlatListContainer}>
         {isLoading ? (

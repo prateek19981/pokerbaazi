@@ -3,7 +3,7 @@ import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CardView, CustomImage, CustomText, GenericErrorLottie } from '@components'
-import { checkDateInBetween, checkIsAfter, convertNumberToCommasKLC, DATE_FORMAT, formatDate, getCountDownTime, getDateDifference, getDateInUTC, getFormattedDate, images, TIME_HANDS } from '@utils'
+import { checkDateInBetween, checkIsAfter, convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, getCountDownTime, getDateDifference, getDateInUTC, getFormattedDate, images, TIME_HANDS } from '@utils'
 import { translate } from '@translate'
 import { colors, useTheme } from '@theme'
 import { config } from '@config'
@@ -11,6 +11,7 @@ import { LeaderboardGameType } from '@constants'
 
 import { makeStyles } from './leaderboard-tournament-list-styles'
 import { CurrentPromotion } from '../current-promotion/current-promotion'
+import EmptyLottie from '../../assets//lottie/leaderboard-not-started.json'
 
 enum BUTTON_TEXT {
   ACTIVE = 'Active Now',
@@ -168,9 +169,8 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
       <GenericErrorLottie
         title={translate(`emptyStateMessages.noLeaderboardAvailableHeading`)}
         detail={translate(`emptyStateMessages.noLeaderboardAvailable`)}
-        lottieSource={images['image_no_leaderboard']}
-        isLottie={false}
-        isImage={true}
+        lottieSource={EmptyLottie}
+        isLottie={true}
         actionText={translate(`emptyStateMessages.noCashLeaderboardAvailableActionText`)}
         onPress={() => {
           navigation.navigate('BrowserView', {
@@ -178,6 +178,7 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
             title: 'Promotions',
           })
         }}
+        containerStyle={styles.EmptyContainer}
       />
     ),
     [],
