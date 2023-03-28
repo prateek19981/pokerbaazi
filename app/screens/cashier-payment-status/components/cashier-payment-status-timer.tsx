@@ -17,26 +17,6 @@ const CashierPaymentStatusTimerChild: React.FunctionComponent<CashierPaymentStat
   const store = useStores()
 
   const { pollingTimeLeft } = store.PaymentStore
-  console.log('--pollingTime timer', pollingTimeLeft)
-  // useEffect(() => {
-  //   const interval = setInterval(() => {
-  //     if (time > 0) {
-  //       setTime((prevTime) => {
-  //         if (prevTime <= 0) {
-  //           clearInterval(interval)
-  //           return 0
-  //         }
-  //         return prevTime - 1
-  //       })
-  //     } else {
-  //       clearInterval(interval)
-  //     }
-  //   }, 1000)
-
-  //   return () => {
-  //     interval && clearInterval(interval)
-  //   }
-  // }, [])
 
   const minutes = Math.floor(pollingTimeLeft / 60)
   const seconds = pollingTimeLeft - minutes * 60
