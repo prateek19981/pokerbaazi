@@ -288,8 +288,8 @@ export const apiErrorConfig = {
     'theAmountMayNotBeGreaterThan999999': 'The amount may not be greater than 999999',
   },
   '422050': {
-    'fallbackMessage': 'Looks like you have insufficient withdrawable balance in your wallet. You need a minimum of INR 50 to withdraw',
-    'insufficiantBalance': 'Looks like you have insufficient withdrawable balance in your wallet. You need a minimum of INR 50 to withdraw',
+    'fallbackMessage': 'Looks like you have insufficient withdrawable balance in your wallet',
+    'insufficiantBalance': 'Looks like you have insufficient withdrawable balance in your wallet',
   },
   '422047': {
     'fallbackMessage': 'Please complete your KYC verification before going forward with your withdrawal request',
