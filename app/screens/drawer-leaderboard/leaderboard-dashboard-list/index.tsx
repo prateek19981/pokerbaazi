@@ -25,17 +25,17 @@ export interface LeaderboardsProps {
 }
 
 const tabs: any = [
-  { name: LEADERBOARD_TABS.cashGames.name, label: LEADERBOARD_TABS.cashGames.label, image: () => <Money height={96}/> },
-  { name: LEADERBOARD_TABS.tournaments.name, label: LEADERBOARD_TABS.tournaments.label, image: () => <Versus height={96}/> },
+  { name: LEADERBOARD_TABS.cashGames.name, label: LEADERBOARD_TABS.cashGames.label, image: 'image_money_1' },
+  { name: LEADERBOARD_TABS.tournaments.name, label: LEADERBOARD_TABS.tournaments.label, image: 'image_versus_1' },
   {
     name: LEADERBOARD_TABS.myLeaderboards.name,
     label: LEADERBOARD_TABS.myLeaderboards.label,
-    image: () => <WinnerPodium height={96}/>,
+    image: 'image_winner_podium_1',
   },
   {
     name: LEADERBOARD_TABS.myWinnings.name,
     label: LEADERBOARD_TABS.myWinnings.label,
-    image: () => <Winnings height={96}/>,
+    image: 'image_life_time_winnings',
   },
 ]
 
@@ -44,6 +44,7 @@ export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardsPr
   const goBackRouteParams = route.params?.goBackRouteParams
   const navigation = useNavigation()
   const store = useStores()
+  const { leaderboardDashboardConfig } = store.AppStaticConfigStore
 
   const getLeaderboardWinningDetails = useRef(async () => {
     // setLoading(true)
@@ -84,10 +85,12 @@ export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardsPr
         break
     }
   }
+
+  console.log(tabs)
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Leaderboard Dashboard'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
-      {tabs.map((item) => (
+      {leaderboardDashboardConfig.leaderboardDashboardList.map((item) => (
         <LeaderboardDashboardListingItem key={item.name} tab={item} onPress={onTabPress} />
       ))}
     </View>

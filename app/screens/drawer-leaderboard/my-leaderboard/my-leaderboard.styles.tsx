@@ -16,11 +16,17 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     marginBottom: 5,
   } as ViewStyle,
-
+  ErrorContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  },
   ErrorDetailText: {
     fontFamily: fonts.medium,
     fontSize: 18,
-    color: colors.text
+    color: colors.text,
+    marginTop: 10,
+    marginBottom: 30
   } as TextStyle,
   ErrorButton: {
     marginTop: 20,
@@ -31,8 +37,16 @@ export const styles = StyleSheet.create({
   } as TextStyle,
   ErrorInfoText: {
     fontFamily: fonts.regular,
-    color: colors.palette.grey909
+    color: colors.palette.grey909,
+    paddingHorizontal: 40,
+    fontSize: 16,
+    textAlign: 'center'
   } as TextStyle,
+  ButtonText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
   FilterContainerBanners: {
     marginTop: 0,
   } as ViewStyle,
@@ -82,4 +96,7 @@ export const styles = StyleSheet.create({
   Promotion: {
     marginRight: 10,
   },
+  DoubleQuote: {
+    transform: [{ rotateY: '180deg' }]
+  }
 })

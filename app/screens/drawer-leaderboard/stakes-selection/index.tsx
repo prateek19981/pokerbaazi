@@ -4,7 +4,7 @@ import { ScreenHeader } from '@components'
 import { styles } from './index.styles'
 import { useNavigation } from '@react-navigation/core'
 
-import { CASH_LEADERBOARD_TABS, LEADERBOARD_TABS, STAKE_TYPES } from '@constants'
+import { CASH_LEADERBOARD_TABS, LEADERBOARD_TABS, STAKES_COLOR_CONFIG, STAKE_TYPES } from '@constants'
 import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-list-item'
 
 import Profit1 from '../assets/profits_1.svg'
@@ -30,9 +30,9 @@ const tabs: any = [
   {
     name: STAKE_TYPES.MICRO,
     label: 'Micro',
-    stake: 'Stakes-5/2,5/10',
+    stake: 'Stakes-2/5,5/10',
     borderColor: colors.palette.redE10,
-    gradient: [colors.palette.blackT90, colors.palette.redE10],
+    gradient: ['#371105', colors.palette.redE10],
     image: 'image_profit_micro',
   },
   {
@@ -56,7 +56,7 @@ const tabs: any = [
     label: 'High',
     stake: 'Stakes-250/100',
     borderColor: colors.palette.yellow700,
-    gradient: [colors.palette.yellow700, colors.palette.yellow97A, colors.palette.yellow700],
+    gradient: [colors.palette.yellow700, colors.palette.yellow700, colors.palette.yellow97A, colors.palette.yellow700],
     image: 'image_profit_high',
   },
 ]

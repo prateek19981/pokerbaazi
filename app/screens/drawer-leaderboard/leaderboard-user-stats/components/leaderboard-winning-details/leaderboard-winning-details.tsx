@@ -110,9 +110,9 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
 
   const onPressLeaderboardGroupItem = (promotionType) => {
     // In case of multiple leaderboard group presents with same promotion type, but there will be always one active at a time
-    let selectedPromotionIndex = cashLeaderboardData.findIndex(p => p.promotionType === promotionType && checkDateInBetween(p.promotionStartDate, p.promotionEndDate, Date.now()))
+    let selectedPromotionIndex = cashLeaderboardData.findIndex(p => p.promotionType === promotionType.id && checkDateInBetween(p.promotionStartDate, p.promotionEndDate, Date.now()))
     selectedPromotionIndex = selectedPromotionIndex === -1 ? 0 : selectedPromotionIndex // If no leaderboard is active
-    navigation.navigate('CashLeaderboardListing', { title: cashLeaderboardData[selectedPromotionIndex]?.promotionName, promotionType, selectedPromotionIndex })
+    navigation.navigate('CashLeaderboardListing', { title: cashLeaderboardData[selectedPromotionIndex]?.promotionName, promotionType: promotionType.id, selectedPromotionIndex, promotionPrize: promotionType.earnings, promotionTitle: promotionType.label, })
   }
 
   return (
@@ -146,7 +146,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.cashAnniversary.earnings || '0'}
             isActive={promotionEarnings.cashAnniversary.isActive}
             imageSource={promotionEarnings.cashAnniversary.imageUrl }
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.cashAnniversary.id)}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.cashAnniversary)}
           />
         ) : null
       }
@@ -157,7 +157,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.cashRoyale.earnings || '0'}
             isActive={promotionEarnings.cashRoyale.isActive}
             imageSource={promotionEarnings.cashRoyale.imageUrl }
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.cashRoyale.id)}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.cashRoyale)}
           />
         ) : null
       }
@@ -168,7 +168,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.cashSmash.earnings || '0'}
             isActive={promotionEarnings.cashSmash.isActive}
             imageSource={promotionEarnings.cashSmash.imageUrl }
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.cashSmash.id)}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.cashSmash)}
           />
         ) : null
       }
@@ -179,7 +179,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.lic.earnings || '0' }
             isActive={promotionEarnings.lic.isActive}
             imageSource={promotionEarnings.lic.imageUrl}
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.lic.id)}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.lic)}
           />
         ) : null}
       {
@@ -189,7 +189,17 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={promotionEarnings.aof.earnings || '0' }
             isActive={promotionEarnings.aof.isActive}
             imageSource={promotionEarnings.aof.imageUrl}
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.aof.id)}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.aof)}
+          />
+        ) : null}
+      {
+        promotionEarnings?.summer_cash_carnival ? (
+          <LeaderboardGroupItem
+            title={promotionEarnings.summer_cash_carnival.label || 'AOF'}
+            amount={promotionEarnings.summer_cash_carnival.earnings || '0' }
+            isActive={promotionEarnings.summer_cash_carnival.isActive}
+            imageSource={promotionEarnings.summer_cash_carnival.imageUrl}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.summer_cash_carnival)}
           />
         ) : null}
     </View>

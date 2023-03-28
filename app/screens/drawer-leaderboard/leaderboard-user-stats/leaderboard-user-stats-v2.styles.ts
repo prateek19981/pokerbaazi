@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
 
   ListFooter: {
     top: -1,
-    height: 100,
+    height: 400,
     backgroundColor: colors.palette.black24,
   } as ViewStyle,
 
@@ -25,7 +25,7 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 20,
     paddingTop: 25,
     paddingHorizontal: 20,
-    bottom: -1
+    // bottom: -1
   } as ViewStyle,
 
   LedgerHeaderTitleContainer: {

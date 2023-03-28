@@ -27,7 +27,7 @@ export const StakeSelectionListingItem = (props: ItemPropsType) => {
   const { label, stake, borderColor, gradient, image } = props.tab
   return (
     <GradientBorder style={styles.Container} gradient={getBorderGradient(borderColor)}>
-      <CustomGradient colors={gradient} useAngle={true} angle={80} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.InnerGradient}>
+      <CustomGradient colors={gradient} useAngle={true} angle={90} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.InnerGradient}>
         <CustomTouchableOpacity onPress={props.onPress} style={styles.innerContainer}>
           <CustomImage source={images[image]} height={50} width={60} resizeMode='contain'/>
           <View style={styles.titleContainer}>

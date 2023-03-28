@@ -15,7 +15,8 @@ import { observer } from 'mobx-react-lite'
 type PropsItemsType = {
   name: string
   label: string
-  image: () => void
+  description: string
+  image: string
 }
 interface ItemPropsType {
   tab: PropsItemsType
@@ -39,23 +40,27 @@ const useWinning = () => {
 }
 
 export const LeaderboardDashboardListingItem = observer((props: ItemPropsType) => {
-  const { name, label, image } = props.tab
+  const { name, label, description, image } = props.tab
   const shouldShowWinning = LEADERBOARD_TABS.myWinnings.name === name
   const totalEarnings = useWinning()
   const onPress = () => {
     props.onPress(name)
   }
 
+  console.log(image)
+
   return (
     <GradientBorder style={styles.Container}>
       <CustomTouchableOpacity onPress={onPress} style={styles.innerContainer}>
         {/* <BackgroundMask/> */}
-        {image()}
+        {/* {image()} */}
+        {/* <CustomImage source={{ uri: image }}/> */}
+        <CustomImage source={images[image]} height={90} width={90}/>
         <View style={styles.titleContainer}>
           <View>
           <Text style={styles.Title}>
             {label.toUpperCase()}
-            <Text style={styles.subTitle}>{`\nPlay & Earn Now!`}</Text>
+            <Text style={styles.subTitle}>{`\n${description}`}</Text>
           </Text>
           {shouldShowWinning && <View style={styles.StatDataWrapper}>
                   <CustomImage style={styles.StatIcon} source={images['image_cash']} />

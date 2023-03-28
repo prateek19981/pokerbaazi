@@ -38,7 +38,7 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
       {winning ? <View style={styles.AvatarInner}>
       <View style={styles.AvatarContainer}>
         <CustomLottieView style={lottieStyle} source={lottie} autoPlay loop />
-        <CustomImage source={images['image_avatar_' + avatar?.img]} style={avatarImage} />
+        <CustomImage source={images['image_avatar_' + (avatar?.img || 1)]} style={avatarImage} />
       </View>
       <CustomText style={styles.Nametext}>{avatar?.username.toUpperCase()}</CustomText>
       <CustomText style={styles.PointsText}>{points}</CustomText>

@@ -850,6 +850,11 @@ export const images = {
   'image_big_arrow': getSource(require('../../screens/drawer-leaderboard/assets/big-arrow.webp')),
   'image_double_quote': getSource(require('../../screens/drawer-leaderboard/assets/double-quote.webp')),
   'image_money_bag_2': getSource(require('../../screens/drawer-leaderboard/assets/money-bag.webp')),
+  'image_left_quote': getSource(require('../../screens/drawer-leaderboard/assets/left-double-quote.webp')),
+  'image_money_1': getSource(require('../../screens/drawer-leaderboard/assets/money-1.webp')),
+  'image_life_time_winnings': getSource(require('../../screens/drawer-leaderboard/assets/life-time-winnings.webp')),
+  'image_winner_podium_1': getSource(require('../../screens/drawer-leaderboard/assets/winner-podium-1.webp')),
+  'image_versus_1': getSource(require('../../screens/drawer-leaderboard/assets/versus-1.webp')),
 
   'image_extra_time': getSource(require('../../screens/poker-tables/poker-table-view/assets/extra-time-icon.png')),
   'show_rank': getSource(require('../../screens/poker-tables/poker-table-view/assets/rank.webp')),

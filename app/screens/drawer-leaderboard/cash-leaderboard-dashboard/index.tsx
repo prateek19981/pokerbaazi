@@ -47,7 +47,11 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
   const navigation = useNavigation()
-  const [isLoading, setIsLoading] = useState(true)
+  // const [isLoading, setIsLoading] = useState(true)
+  const store = useStores()
+  const { filterDetails, filteredStakes } = store.LeaderboardStore
+  const { leaderboardDashboardConfig } = store.AppStaticConfigStore
+
   const onBackButtonPress = () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)
@@ -56,14 +60,12 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
       navigation.goBack()
     }
   }
-  const store = useStores()
-  const { filterDetails, filteredStakes } = store.LeaderboardStore
 
   useEffect(() => {
     (async () => {
-      setIsLoading(true)
+      // setIsLoading(true)
       await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
-      setIsLoading(false)
+      // setIsLoading(false)
     })()
 
     return () => {
@@ -90,11 +92,12 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
       </View>
 
       <LeaderboardDashboardListingItem
-        tab={{
-          name: LEADERBOARD_TABS.tournaments.name,
-          label: LEADERBOARD_TABS.myLeaderboards.label,
-          image: () => <WinnerPodium height={96}/>,
-        }}
+        // tab={{
+        //   name: LEADERBOARD_TABS.tournaments.name,
+        //   label: LEADERBOARD_TABS.myLeaderboards.label,
+        //   image: () => <WinnerPodium height={96}/>,
+        // }}
+        tab={leaderboardDashboardConfig.leaderboardDashboardList[2]}
         onPress={() => navigation.navigate('MyLeaderboards', { listType: LEADERBOARD_TABS.myLeaderboards })}
       />
     </View>

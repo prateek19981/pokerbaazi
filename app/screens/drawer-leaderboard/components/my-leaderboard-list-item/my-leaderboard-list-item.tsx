@@ -12,6 +12,7 @@ import {
   checkIsAfter,
   convertNumberToCommasKLC,
   DATE_FORMAT,
+  Device,
   getCountDownTime,
   getDateDifference,
   getDateFromTime,
@@ -80,7 +81,6 @@ export const getLeaderboardDetails = (item, isDark) => {
   if (item.isActive || isIntervalActive) {
     const endDate = Date.now() + (item.startTime > item.endTime ? 86400000 : 0)
     const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${item.endTime}`)
-
     return {
       text: BUTTON_TEXT.ACTIVE,
       isIntervalActive,
@@ -90,7 +90,7 @@ export const getLeaderboardDetails = (item, isDark) => {
     }
   } else if (isAfterEndTime) {
     return {
-      buttonStyle: { backgroundColor: colors.palette.redC5 },
+      buttonStyle: { backgroundColor: colors.palette.redE1B },
       text: BUTTON_TEXT.FINISHED,
       finished: true,
       isAfterStartTime,
@@ -128,7 +128,7 @@ export const getLeaderboardDetails = (item, isDark) => {
       }
     }
     return {
-      buttonStyle: { backgroundColor: 'none', borderWidth: 1, borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
+      buttonStyle: { backgroundColor: colors.palette.blueC9, borderWidth: 1, borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
       textStyle: { color: isDark ? colors.palette.whiteEA : colors.palette.black },
       text: alreadyStarted ? time : `Starts in ${time}`,
       arrowStyle: { borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
@@ -153,6 +153,7 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
     isAfterStartTime,
     countDownTime,
     interval,
+    buttonStyle
   } = getLeaderboardDetails(item, isDark)
 
   const gameTypeStrip = {
@@ -201,7 +202,7 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
 
   const statusContainer = {
     ...styles.ActiveTextContainer,
-    backgroundColor: isIntervalActive ? colors.palette.green0F : colors.palette.blueC9
+    backgroundColor: buttonStyle?.backgroundColor || colors.palette.green0F
   } as ViewStyle
 
   const onPress = () => {
@@ -231,7 +232,7 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
   }
 
   return (
-    <CardView style={styles.CardContainer} isTouchable={true} onPress={onPress}>
+    <CardView style={styles.CardContainer} isTouchable={true} onPress={onPress} activeOpacity={Device.OS === 'ios' ? 0.6 : 0.9}>
       <Animated.View style={animatedRight}>
         <CustomGradient colors={STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.rankContainer}>
           <View style={styles.durationInfo}>
