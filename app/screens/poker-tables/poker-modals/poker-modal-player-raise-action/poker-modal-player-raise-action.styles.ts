@@ -11,9 +11,8 @@ export const styles = StyleSheet.create({
     right: 0,
     bottom: actionBottomPlacement,
     zIndex: Z_INDEX_MODALS.PLAYER_RAISE_ACTION,
-    display: 'none',
-    position: 'relative',
-    opacity: 0
+    display: 'flex',
+    position: 'absolute',
   } as ViewStyle,
 
   SubContainer: {
@@ -127,10 +126,6 @@ export const styles = StyleSheet.create({
     height: 1,
     backgroundColor: colors.palette.grey4F,
   } as ViewStyle,
-
-  LottieContainer: {
-    display: 'none',
-  },
 
   pulseLottie: {
     position: 'absolute',

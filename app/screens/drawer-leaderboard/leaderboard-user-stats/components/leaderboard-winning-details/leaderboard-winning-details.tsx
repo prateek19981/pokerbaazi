@@ -79,7 +79,8 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, onPress })
   )
 }
 
-export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = () => {
+// TODO : Refactor Promotion Earnings
+export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -112,7 +113,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
     // In case of multiple leaderboard group presents with same promotion type, but there will be always one active at a time
     let selectedPromotionIndex = cashLeaderboardData.findIndex(p => p.promotionType === promotionType.id && checkDateInBetween(p.promotionStartDate, p.promotionEndDate, Date.now()))
     selectedPromotionIndex = selectedPromotionIndex === -1 ? 0 : selectedPromotionIndex // If no leaderboard is active
-    navigation.navigate('CashLeaderboardListing', { title: cashLeaderboardData[selectedPromotionIndex]?.promotionName, promotionType: promotionType.id, selectedPromotionIndex, promotionPrize: promotionType.earnings, promotionTitle: promotionType.label, })
+    navigation.navigate('CashLeaderboardListing', { title: cashLeaderboardData[selectedPromotionIndex]?.promotionName, promotionType: promotionType.id, selectedPromotionIndex, promotionPrize: promotionType.earnings, promotionTitle: promotionType.label })
   }
 
   return (
@@ -195,7 +196,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
       {
         promotionEarnings?.summer_cash_carnival ? (
           <LeaderboardGroupItem
-            title={promotionEarnings.summer_cash_carnival.label || 'AOF'}
+            title={promotionEarnings.summer_cash_carnival.label || 'Summer Cash Carnival'}
             amount={promotionEarnings.summer_cash_carnival.earnings || '0' }
             isActive={promotionEarnings.summer_cash_carnival.isActive}
             imageSource={promotionEarnings.summer_cash_carnival.imageUrl}
@@ -204,4 +205,4 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
         ) : null}
     </View>
   )
-}
+})

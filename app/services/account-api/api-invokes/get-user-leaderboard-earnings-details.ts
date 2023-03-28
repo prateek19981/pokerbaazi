@@ -37,7 +37,7 @@ export class GetUserLeaderboardEarningsDetails implements BaseApiHandler {
       'cash': 'cashSmash',
       'lic': 'lic',
       'aof': 'aof',
-      'summer_cash_carnival': 'summer_cash_carnival'
+      'summer_cash_carnival': 'summerCashCarnival'
     }
 
     const data = response?.data

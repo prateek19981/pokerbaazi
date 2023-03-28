@@ -1,5 +1,4 @@
 import { CustomImage, CustomText, ScreenHeader } from '@components'
-import { TNC_LIST } from '@constants'
 import { useStores } from '@models'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { images, ScrollView } from '@utils'
@@ -26,9 +25,11 @@ const SubTitle = ({ subTitle }) => {
   )
 }
 
-export const NpsTermsAndConditions: FunctionComponent<NpsTermsAndConditionsProps> = observer((props) => {
+export const NpsTermsAndConditions: FunctionComponent<NpsTermsAndConditionsProps> = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
+
+  const tncList = store.AppStaticConfigStore.specialSeriesConfig.tncList || []
 
   const onBackButtonPress = useRef(() => {
     store.AppStateStore.setShowNpsShortVideo(true)
@@ -53,13 +54,11 @@ export const NpsTermsAndConditions: FunctionComponent<NpsTermsAndConditionsProps
       <ScreenHeader containerStyle={styles.HeaderStyle} title={'NPS: Terms & Conditions'} onBackButtonPress={onBackButtonPress} />
       <ScrollView style={styles.ScrollViewContainer} showsVerticalScrollIndicator={false}>
         <View style={styles.TnCContainer}>
-          {TNC_LIST.map((item) => (
+          {tncList.map((item) => (
             <Fragment key={item.id}>
               <View style={styles.Flex}>
-                {!item.showBullets && <CustomImage style={styles.ElipseImage} source={images['image_ellipses']} resizeMode={'contain'} />}
-                <CustomText key={item.id} style={[styles.TnCText, item.showBullets && styles.marginLeft13]}>
-                  {item.title}
-                </CustomText>
+                {!item.hideBullets && <CustomImage style={styles.ElipseImage} source={images['image_ellipses']} resizeMode={'contain'} />}
+                <CustomText key={item.id} style={[styles.TnCText, item.showBullets && styles.marginLeft13]}>{item.title}</CustomText>
               </View>
               <SubTitle subTitle={item.subTitle} />
             </Fragment>
