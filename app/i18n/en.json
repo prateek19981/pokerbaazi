@@ -19,6 +19,8 @@
   "accountApi": {
     "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
     "postWithdrawAmountInsufficientFailed": "Looks like you have insufficient withdrawable balance in your wallet. You need a minimum of __AMOUNT__ to withdraw",
+    "postWithdrawAmountInsufficient": "Looks like you have insufficient withdrawable balance in your wallet",
+    "postWithdrawAmountInsufficientAmount": "The minimum amount to withdraw must be atleast __AMOUNT__",
     "withdrawLimitExceeded": "You have exceeded your daily transaction limit. Contact playerrelations@pokerbaazi.com for further queries",
     "postWithdrawAmountAtLeastFailed": "Please enter a valid amount",
     "postTransferAmountAtLeastFailed": "The amount must be at least 1",
@@ -120,6 +122,7 @@
     "rewardsPointsInfoHeader": "Rewards Points",
     "rewardsPointsInfoMessage": "Baazi Rewards is a unique player loyalty program designed to give players benefits that make gaming with us both pleasant and profitable. Players earn Reward Points with every game played, which can be used to claim real cash, holiday packages, tournament tickets, cool gadgets, and more!",
     "addCashMinimumDepositValidation": "Please ensure that the amount entered is AMOUNT or above",
+    "addCashMinimumDeposit": "Please ensure that the amount entered is 25 or above",
     "getPaymentStoreDataFailed": "Unable to fetch payment details. Please try again or contact support",
     "invalidPaymentMethod": "Invalid payment method",
     "practiceChipsClaimedHeader": "__DAILY_CLAIM_PRACTICE_CHIPS__ Practice Chips Credited!",

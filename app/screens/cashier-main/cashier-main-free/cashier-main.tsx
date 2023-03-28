@@ -76,7 +76,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
       store.ToasterStore.showSnackbar(
         {
           status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.postWithdrawAmountInsufficientFailed',
+          error: 'accountApi.postWithdrawAmountInsufficient',
           dynamicValues: { '__AMOUNT__': store.WithDrawStore.minimumWithdrawLimit }
         })
     } else {
