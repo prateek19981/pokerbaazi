@@ -99,7 +99,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
   const store = useStores()
   const { currentUser, leaderboardUserList, topUsers, isPodium, isDummyList, isErrorUserList, howItWorks, updateNote } = store.LeaderboardStore
 
-  const [cashBannerText = '', cashBannerSubText = ''] = selectedCashPromotion?.promotionInfo.split('\n') ?? []
+  const [cashBannerText = '', cashBannerSubText = ''] = selectedCashPromotion?.promotionInfo?.split('\n') ?? []
   const showEmptyComponentInList = gameType === 'tournament' && (isDummyList || isErrorUserList)
   const promotionUri = leaderboardTypeDetails.promotionLink || (gameType === 'cash' ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS)
   const data = [
