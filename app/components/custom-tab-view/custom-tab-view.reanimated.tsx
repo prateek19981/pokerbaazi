@@ -50,7 +50,6 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   const lastTab = useSharedValue(0)
   const currentTabsLength = useSharedValue(1)
   const activeIndex = useSharedValue(0)
-  const scrollEnabled = useSharedValue(0)
 
   const circularRequired = useSharedValue(false)
 
@@ -69,14 +68,12 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
       onActiveIndexChange?.(tabPositionData.activeIndex)
     }
 
-    scrollEnabled.value = 0
     requestAnimationFrame(() => {
       sceneViewContainerRef.current?.scrollTo({ x: initialScrollOffset.value + (index * width), animated })
     })
   }).current
 
   const onScrollEvent = useAnimatedScrollHandler({
-    onBeginDrag: () => { scrollEnabled.value = 1 },
     onScroll: (event) => {
       scrollX.value = event.contentOffset.x - initialScrollOffset.value
 
@@ -109,7 +106,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
         }
       }
 
-      if (newIndex !== activeIndex.value && scrollEnabled.value) {
+      if (newIndex !== activeIndex.value) {
         activeIndex.value = newIndex
         runOnJS(onActiveIndexChange)(newIndex)
       }
