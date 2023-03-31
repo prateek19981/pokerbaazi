@@ -29,6 +29,17 @@ export class GetUserLeaderboardEarningsDetails implements BaseApiHandler {
       currentMonthEarnings: 0,
       earningSince: '',
       promotionEarnings: { cashAnniversary: null, cashSmash: null, lic: null, cashRoyale: null, aof: null },
+      promotionWiseEarnings: []
+    }
+
+    function getPromotionEarnings(promotionWiseEarning) {
+      return {
+        label: promotionWiseEarning.label || '',
+        earnings: promotionWiseEarning.earnings || 0,
+        isActive: !!promotionWiseEarning.is_active,
+        imageUrl: promotionWiseEarning.icon_url?.['3x'] || '',
+        id: promotionWiseEarning.id
+      }
     }
 
     const promotionWiseEarningPresets = {
@@ -47,6 +58,8 @@ export class GetUserLeaderboardEarningsDetails implements BaseApiHandler {
       result.currentWeekEarnings = data?.current_week_earnings || 0
       result.currentMonthEarnings = data?.current_month_earnings || 0
       result.earningSince = data?.earning_since || ''
+      // result.promotionWiseEarnings = data?.promotion_wise_earnings || []
+      result.promotionWiseEarnings = (data?.promotion_wise_earnings || []).map(getPromotionEarnings)
       data?.promotion_wise_earnings.forEach(promotionWiseEarning => {
         result.promotionEarnings[promotionWiseEarningPresets[promotionWiseEarning.id]] = {
           label: promotionWiseEarning.label || '',

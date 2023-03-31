@@ -58,9 +58,9 @@ export class GetMyLeaderboards implements BaseApiHandler {
     //   intervals: item.intervals,
     // }))
     const recentLeaderboard = recently.map(getItem)
-    const currenLeaderboard = currently.map(getItem)
+    const currentLeaderboard = currently.map(getItem)
     const mostLeaderboard = mostly.map(getItem)
 
-    return { recentLeaderboard, currenLeaderboard, mostLeaderboard }
+    return { recentLeaderboard, currentLeaderboard, mostLeaderboard }
   }
 }

@@ -92,8 +92,8 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         groupId,
         leaderBoardFinished,
       )
-      const startTime = leaderboardTypeDetails.intervals[0].startTime
-      const endTime = leaderboardTypeDetails.intervals[0].endTime
+      const startTime = leaderboardTypeDetails?.intervals?.[0].startTime
+      const endTime = leaderboardTypeDetails?.intervals?.[0].endTime
       interval.current.startTime = startTime
       interval.current.endTime = endTime
       setLeaderboardData(leaderboardData)

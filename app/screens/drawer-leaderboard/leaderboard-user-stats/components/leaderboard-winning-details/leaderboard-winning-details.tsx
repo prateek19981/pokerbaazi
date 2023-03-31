@@ -94,7 +94,8 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
     currentWeekEarnings = '-',
     currentMonthEarnings = '-',
     earningSince = '-',
-    promotionEarnings
+    promotionEarnings,
+    promotionWiseEarnings
   } = userEarningDetails
 
   const showItemDetails = (type: string) => {
@@ -140,7 +141,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
         <CurrentStatsItem title={'This Week'} amount={currentWeekEarnings} onPress={() => showItemDetails('Week')}/>
         <CurrentStatsItem title={'This Month'} amount={currentMonthEarnings} onPress={() => showItemDetails('Month')}/>
       </View>
-      {
+      {/* {
         promotionEarnings?.cashAnniversary ? (
           <LeaderboardGroupItem
             title={promotionEarnings.cashAnniversary.label || 'Cash Anniversary'}
@@ -194,15 +195,23 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
           />
         ) : null}
       {
-        promotionEarnings?.summer_cash_carnival ? (
+        promotionEarnings?.summerCashCarnival ? (
           <LeaderboardGroupItem
-            title={promotionEarnings.summer_cash_carnival.label || 'Summer Cash Carnival'}
-            amount={promotionEarnings.summer_cash_carnival.earnings || '0' }
-            isActive={promotionEarnings.summer_cash_carnival.isActive}
-            imageSource={promotionEarnings.summer_cash_carnival.imageUrl}
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.summer_cash_carnival)}
+            title={promotionEarnings.summerCashCarnival.label || 'Summer Cash Carnival'}
+            amount={promotionEarnings.summerCashCarnival.earnings || '0' }
+            isActive={promotionEarnings.summerCashCarnival.isActive}
+            imageSource={promotionEarnings.summerCashCarnival.imageUrl}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.summerCashCarnival)}
           />
-        ) : null}
+        ) : null} */}
+
+        {promotionWiseEarnings.map(item => <LeaderboardGroupItem key={item.id}
+            title={item.label || ''}
+            amount={item.earnings || '0' }
+            isActive={item.isActive}
+            imageSource={item.imageUrl}
+            onPress={() => onPressLeaderboardGroupItem(item)}
+          />)}
     </View>
   )
 })

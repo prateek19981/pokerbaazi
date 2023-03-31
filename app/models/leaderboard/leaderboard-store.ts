@@ -151,7 +151,6 @@ const leaderboardActions = self => ({
       const { msg } = yield Api.getMyLeaderboards(params)
       console.log("Msg: ", msg)
       self.myLeaderboardData = msg || {}
-      // return self.myRecentLeaderboards
     } catch (e) {
       return null
     }
@@ -189,6 +188,23 @@ const leaderboardActions = self => ({
     }
 
     return []
+  },
+  getLeaderboardTimePicker: () => {
+    const slots = {}
+    const timerItems = []
+    self.filteredLeaderboards.forEach(element => {
+      const key = element.startTime + '-' + element.endTime
+      if (!slots[key]) {
+        slots[key] = true
+        const label = `${formatDate(element.startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)} to ${formatDate(
+          element.endTime,
+          DATE_FORMAT.h_mm_A,
+          DATE_FORMAT.HH_mm_ss,
+        )}`
+        timerItems.push({ value: element.startTime, label })
+      }
+    })
+    return timerItems
   },
   getUserLeaderboardEarningsDetails: flow(function* () {
     try {

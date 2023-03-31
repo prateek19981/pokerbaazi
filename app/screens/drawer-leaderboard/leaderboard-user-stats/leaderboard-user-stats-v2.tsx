@@ -19,7 +19,7 @@ import { styles } from './leaderboard-user-stats-v2.styles'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { LeaderboardGameType } from '@constants'
-import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
+import { FloatingRedirection } from '../components/floating-redirection'
 
 interface LeaderboardUserStatsProps {}
 

@@ -254,7 +254,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       justifyContent: 'space-between',
       left: 8,
       right: 8,
-      top: 230,
+      top: 240,
     },
     DateContainer: {
       width: '100%',

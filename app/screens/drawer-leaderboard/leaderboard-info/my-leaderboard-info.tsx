@@ -13,7 +13,7 @@ import {
   ScreenHeader,
   SwipeModal,
 } from '@components'
-import { DATE_FORMAT, Device, formatDate, images } from '@utils'
+import { DATE_FORMAT, Device, formatDate, getMillis, images } from '@utils'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE, STAKES_IMAGE_BACKGROUND } from '@constants'
@@ -108,7 +108,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     groupId,
     startingIn,
     isIntervalActive,
-    leaderBoardFinished,
+    leaderBoardFinished = false,
     isAfterStartTime,
     overrideParams,
     title,
@@ -122,22 +122,11 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const navigation = useNavigation()
   const store = useStores()
 
-  const { filteredCashLeaderBoard, cashLeaderboardData, filteredLeaderboards, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } =
+  const { getLeaderboardTimePicker, cashLeaderboardData, filteredLeaderboards, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } =
     store.LeaderboardStore
 
   const flatListRef = useRef<FlatList>()
   const infoRef = useRef(null)
-
-  const leaderboardTypeDetails = useMemo(
-    () => {
-      if (promotionType === 'myLeaderboard') {
-        return store.LeaderboardStore.getMyLeaderboardTypeDetails(props.route.params, groupId) || {}
-      } else {
-        return store.LeaderboardStore.getLeaderboardTypeDetails(gameType, selectedPromotionIndex, groupId, leaderBoardFinished) || {}
-      }
-    },
-    [],
-  )
 
   const selectedCashPromotion = cashLeaderboardData.length > 0 ? cashLeaderboardData[selectedPromotionIndex] : {}
 
@@ -154,7 +143,19 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const selectedTimeLabel = useRef('')
   const prevPickerIndex = useRef(0)
 
-  const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
+  const leaderboardTypeDetails = useMemo(
+    () => {
+      if (promotionType === 'myLeaderboard') {
+        return store.LeaderboardStore.getMyLeaderboardTypeDetails(props.route.params, groupId) || {}
+      } else {
+        return store.LeaderboardStore.getLeaderboardTypeDetails(gameType, selectedPromotionIndex, groupId, leaderBoardFinished) || {}
+      }
+    },
+    [groupId],
+  )
+
+  // const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
+  const isLeaderboardActive = leaderboardTypeDetails.isActive
   const minimumDate = new Date(`${leaderboardTypeDetails?.startDate}`)
   const maximumDate =
     new Date(`${leaderboardTypeDetails?.endDate}`) > new Date() ? new Date() : new Date(`${leaderboardTypeDetails?.endDate}`)
@@ -171,25 +172,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   useEffect(() => {
-    const slots = {}
-    const timerItems = []
-    filteredLeaderboards.forEach(element => {
-      const key = element.startTime + '-' + element.endTime
-      if (!slots[key]) {
-        slots[key] = true
-        const label = `${formatDate(element.startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)} to ${formatDate(
-          element.endTime,
-          DATE_FORMAT.h_mm_A,
-          DATE_FORMAT.HH_mm_ss,
-        )}`
-        timerItems.push({ value: element.startTime, label })
-        if (element.startTime === leaderboardTypeDetails?.intervals[0]?.startTime && element.endTime === leaderboardTypeDetails?.intervals[0]?.endTime) {
-          setSelectedIndexPicker(timerItems.length - 1)
-          prevPickerIndex.current = timerItems.length - 1
-        }
-      }
-    })
-
+    const timerItems = getLeaderboardTimePicker()
     setTimePickerItems(timerItems)
   }, [])
 
@@ -204,8 +187,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       const selectedTime = getSelectedTime()
       setSelectedTime(selectedTime?.time || null)
 
+      // prevPickerIndex.current = selectedTime?.index || 0
       setSelectedIndexPicker(selectedTime?.index || 0)
-      // setSelectedTimeLabel(timePickerItems[selectedTime?.index]?.label)
       selectedTimeLabel.current = timePickerItems[selectedTime?.index]?.label
     }
   }, [timePickerItems.length])
@@ -331,8 +314,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const onTimeSelection = (index) => {
     const board = filteredLeaderboards.find(element => element.startTime === timePickerItems[index].value)
-    const dateSliced = date.toISOString()?.slice(0, 10) || ''
-    refreshUserList(gameType, board.id, { index, date: dateSliced, time: timePickerItems[index].value })
+    // const dateSliced = date?.toISOString?.()?.slice(0, 10) || ''
+    navigation.setParams({ groupId: board?.id || groupId })
+    refreshUserList(gameType, board.id, { index, date, time: timePickerItems[index].value })
     setShow(false)
   }
 
@@ -536,11 +520,16 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             ) : null}
           </View>
 
-{isAfterStartTime && <AnimatedInfo
-containerStyle={[styles.LeaderboardUpdateView, leaderboardUserList?.length < 1 ? styles.InfoIconMargin : {}]}
-textStyle={styles.LeaderboardInfoText}
-openInfoModal={openInfoModal} text={'Leaderboards will be updated every 20 minutes'}/>
-}
+            {
+              isAfterStartTime && (
+                <AnimatedInfo
+                  containerStyle={[styles.LeaderboardUpdateView, leaderboardUserList?.length < 1 ? styles.InfoIconMargin : {}]}
+                  textStyle={styles.LeaderboardInfoText}
+                  openInfoModal={openInfoModal}
+                  text={'Leaderboards will be updated every 20 minutes'}
+                />
+              )
+            }
 
          {isAfterStartTime && !!filterHeaderText && promotionType !== 'myLeaderboard' && <View style={styles.buttonsContainer}>
         <CustomTouchableOpacity onPress={onPreviousPress} style={styles.PreviousIconContainer}>
