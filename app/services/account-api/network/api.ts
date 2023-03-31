@@ -157,6 +157,7 @@ import { GetUserDisplaySegments } from '../api-invokes/get-user-display-segments
 import { GetTargetCoinsDetails } from '../api-invokes/get-target-coins-details'
 import { GetPokerShuffleData } from '../api-invokes/get-poker-shuffle-data'
 import { PostProfileUpdateExperiencedUser } from '../api-invokes/post-profile-update-experienced-user'
+import { GetCashGames } from '../api-invokes/get-cash-games'
 
 /**
  * Manages all requests to the API.
@@ -1198,6 +1199,13 @@ export class Api {
    */
   static async getLobbyList(payload): Promise<Types.APIResult> {
     return new GetLobbyList().invoke(payload)
+  }
+
+  /**
+   * Get cash game lobby listing
+   */
+  static async getCashGames(payload): Promise<Types.APIResult> {
+    return new GetCashGames().invoke(payload)
   }
 
   /**

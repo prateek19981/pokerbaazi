@@ -139,20 +139,23 @@ export const HomeCashGamesGroupsListModel = types
       if (listType === GAME_LIST_TYPE.PRACTICE_GAME && !self.rootStore.AppStaticConfigStore.practiceGamesConfig?.oldServerEnabled) {
         return []
       }
+      try {
+        // coinTypeId is '1' for cash games
+        const response = yield Api.getCashGames({ coinTypeId: [1] })
 
-      const response = yield self.env.lobbyConnector.getTableGroupList(LOBBY_TYPE.CASH_GAME, 1)
-      if (response?.success) {
         const cashGameListTags = self.rootStore.AppStaticConfigStore.cashGameListTags
-        // const coinTypeId = listType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
         const coinTypeIds = []
         if (listType === GAME_LIST_TYPE.CASH_GAME) {
           coinTypeIds.push(COIN_TYPE.CASH)
         } else if (listType === GAME_LIST_TYPE.PRACTICE_GAME) {
           coinTypeIds.push(COIN_TYPE.PRACTICE)
         }
-        const activeMiniGameTypes = listType === GAME_LIST_TYPE.PRACTICE_GAME ? self.rootStore.AppStaticConfigStore.practiceGamesConfig?.oldServerActiveMiniGameTypes : []
+        const activeMiniGameTypes =
+          listType === GAME_LIST_TYPE.PRACTICE_GAME
+            ? self.rootStore.AppStaticConfigStore.practiceGamesConfig?.oldServerActiveMiniGameTypes
+            : []
         const finalList = []
-        response.list.forEach((item) => {
+        response.msg?.list?.forEach((item) => {
           if (coinTypeIds.includes(item.coinType) && (!activeMiniGameTypes?.length || activeMiniGameTypes.includes(Number(item.gameId)))) {
             const key = `${item.gameId}_${item.bigBlind}`
             finalList.push({
@@ -161,12 +164,13 @@ export const HomeCashGamesGroupsListModel = types
               lobbyId: LOBBY_ID.RING_GAME,
               imageUrl: cashGameListTags[key]?.imageUrl || '',
               imageWidth: cashGameListTags[key]?.imageWidth || 0,
-              imageHeight: cashGameListTags[key]?.imageHeight || 0
+              imageHeight: cashGameListTags[key]?.imageHeight || 0,
             })
           }
         })
         return finalList
-      } else {
+      } catch (err) {
+        Sentry.log(`Fetch cash game lobby list: ${err}`)
         self.isFailed = true
         self.isLoading = false
       }

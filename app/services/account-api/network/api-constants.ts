@@ -163,6 +163,8 @@ export const API_PATH = {
 
   POKER_NEW_SERVER_LOBBY_LISTING: '/get-lobby-list',
   POKER_NEW_SERVER_TABLE_LISTING: '/get-table-list',
+  POKER_NEW_SERVER_CASH_GAMES: '/get-cash-lobby-list',
+  POKER_NEW_SERVER_CASH_TABLE_LISTING: '/get-cash-table-list',
 
   // Personalised targets endpoints
   RETRIEVE_USER_RECENT_CLAIMS: '/user/target/claim',

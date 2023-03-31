@@ -9,8 +9,8 @@ export class GetTableList implements BaseApiHandler {
    * Function to invoke GET API to fetch new server game listing
    */
   async invoke(payload): Promise<APIResult> {
-    const result = await ApiService.getInstance().post(`${API_PATH.POKER_NEW_SERVER_TABLE_LISTING}`, payload, {
-      baseURL: config.POKER_NEW_GAME_BASE_URL,
+    const result = await ApiService.getInstance().post(`${API_PATH.POKER_NEW_SERVER_CASH_TABLE_LISTING}`, payload, {
+      baseURL: config.POKER_NEW_GAME_CASH_GAME,
       transformResponse: this.transformResponse,
       extras: { timeout: 2500 }
     })
