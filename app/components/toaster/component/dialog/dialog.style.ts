@@ -44,7 +44,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     lineHeight: 19,
     marginBottom: 11,
-    textAlign: 'center'
+    textAlign: 'center',
+    paddingHorizontal: 20
   } as TextStyle,
 
   NoteText: {

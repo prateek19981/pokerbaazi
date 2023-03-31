@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native'
 
 import { fonts, colors } from '@theme'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -45,6 +46,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 10,
     borderRadius: 4,
+    marginBottom: Device.isAndroid ? 15 : 0
   },
   CheckCoinsEarnedText: {
     fontFamily: fonts.medium,

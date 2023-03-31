@@ -108,7 +108,7 @@ const getLeaderboardTournamentDetails = (item, isDark) => {
   }
 }
 
-export const LeaderboardTournamentListItem = ({ item, listType }) => {
+export const LeaderboardTournamentListItem = ({ item, listType, index }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -124,6 +124,7 @@ export const LeaderboardTournamentListItem = ({ item, listType }) => {
       leaderBoardFinished: finished,
       isAfterStartTime,
       groupId: item.id,
+      selectedPromotionIndex: index
     })
   }
 
@@ -198,6 +199,7 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
   }
 
   const renderItem = useRef(({ item }) => {
+    console.log(item.imageUrl)
     return <CurrentPromotion
     title={item.name}
     subTitle={'Play and win'}
