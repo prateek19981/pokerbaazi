@@ -5,12 +5,7 @@ import { styles } from './index.styles'
 import { useNavigation } from '@react-navigation/core'
 
 import { CASH_LEADERBOARD_TABS, LEADERBOARD_TABS, STAKES_COLOR_CONFIG, STAKE_TYPES } from '@constants'
-import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-list-item'
 
-import Profit1 from '../assets/profits_1.svg'
-import Profit2 from '../assets/profits_2.svg'
-import Profit3 from '../assets/profits_3.svg'
-import Profit4 from '../assets/profits_4.svg'
 import { StakeSelectionListingItem } from '../components/stakes-selection-list-item'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -30,7 +25,7 @@ const tabs: any = [
   {
     name: STAKE_TYPES.MICRO,
     label: 'Micro',
-    stake: 'Stakes-2/5,5/10',
+    stake: '2/5,5/10',
     borderColor: colors.palette.redE10,
     gradient: ['#371105', colors.palette.redE10],
     image: 'image_profit_micro',
@@ -38,7 +33,7 @@ const tabs: any = [
   {
     name: STAKE_TYPES.LOW,
     label: 'Low',
-    stake: 'Stakes-10/25,25/50',
+    stake: '10/25,25/50',
     borderColor: colors.palette.blueDA1,
     gradient: [colors.palette.blueDA1, colors.palette.blue0DF],
     image: 'image_profit_low',
@@ -46,7 +41,7 @@ const tabs: any = [
   {
     name: STAKE_TYPES.MID,
     label: 'Mid',
-    stake: 'Stakes-50/100,100/200',
+    stake: '50/100,100/200',
     borderColor: colors.palette.purple6E0,
     gradient: [colors.palette.purple381, colors.palette.purple6E0, colors.palette.purpleEAA],
     image: 'image_profit_mid',
@@ -54,7 +49,7 @@ const tabs: any = [
   {
     name: STAKE_TYPES.HIGH,
     label: 'High',
-    stake: 'Stakes-250/100',
+    stake: '250/100',
     borderColor: colors.palette.yellow700,
     gradient: [colors.palette.yellow700, colors.palette.yellow700, colors.palette.yellow97A, colors.palette.yellow700],
     image: 'image_profit_high',
@@ -102,11 +97,12 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
     navigation.navigate('CashLeaderboardListing', { ...route.params, title: headerTitle })
   }
 
+  console.log(filteredStakes)
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Stakes Selection'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
       {tabs.map((item) => (
-        filteredStakes[item.name] && <StakeSelectionListingItem key={item.name} tab={item} onPress={() => onTabPress(item)} />
+        filteredStakes[item.name] && <StakeSelectionListingItem key={item.name} tab={item} onPress={() => onTabPress(item)} filteredStakes={filteredStakes}/>
       ))}
     </View>
   )

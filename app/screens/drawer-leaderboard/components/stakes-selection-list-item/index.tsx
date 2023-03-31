@@ -24,7 +24,7 @@ const getBorderGradient = (color) => {
 }
 
 export const StakeSelectionListingItem = (props: ItemPropsType) => {
-  const { label, stake, borderColor, gradient, image } = props.tab
+  const { name, label, stake, borderColor, gradient, image } = props.tab
   return (
     <GradientBorder style={styles.Container} gradient={getBorderGradient(borderColor)}>
       <CustomGradient colors={gradient} useAngle={true} angle={90} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.InnerGradient}>
@@ -33,7 +33,7 @@ export const StakeSelectionListingItem = (props: ItemPropsType) => {
           <View style={styles.titleContainer}>
             <Text style={styles.Title}>
               {label}
-              <Text style={styles.subTitle}>{`\n${stake}`}</Text>
+              <Text style={styles.subTitle}>{`\nStakes-${props.filteredStakes[name] || stake}`}</Text>
             </Text>
 
             <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={20} />

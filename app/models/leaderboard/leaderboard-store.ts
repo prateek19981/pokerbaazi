@@ -481,7 +481,7 @@ export const LeaderboardModel = types
     get filteredPromotions() {
       return self.filterDetails.filterPromotions(self.cashLeaderboardData)
     },
-    get filteredLeaderboards() {
+    get filteredLeaderboards() { // leaderboards without time filters
       return self.filterDetails.filterLeaderboards(self.cashLeaderboardData)
     }
   }))

@@ -10,7 +10,7 @@ import { useTheme } from '@theme'
 import { LeaderboardTournamentList } from '../components/leaderboard-tournament-list'
 
 import { makeStyles } from './tournament-leaderboard-tab.styles'
-import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
+import { FloatingRedirection } from '../components/floating-redirection'
 
 export interface TournamentLeaderboardProps {
   route: {

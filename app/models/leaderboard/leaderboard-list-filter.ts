@@ -143,7 +143,7 @@ export const LeaderboardListFilterModel = types
       if (promotion?.leaderboardGroup?.length) {
         promotion.leaderboardGroup.forEach(item => {
           if (!stakes[item.stakesGroup]) {
-            stakes[item.stakesGroup] = true
+            stakes[item.stakesGroup] = item?.stake
             length++
           }
         })

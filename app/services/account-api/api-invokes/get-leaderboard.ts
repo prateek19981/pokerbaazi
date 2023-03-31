@@ -45,6 +45,7 @@ export class GetLeaderboard implements BaseApiHandler {
         updatedLbDate: item.last_updated_at,
         userData: item?.user,
         stakesGroup: item?.stakes_group,
+        stake: item?.stake?.join() || '',
         imageUrl: item?.icons?.['3x'],
       }
       let leaderboards = []
