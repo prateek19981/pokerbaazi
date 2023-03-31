@@ -483,8 +483,5 @@ export const LeaderboardModel = types
     },
     get filteredLeaderboards() {
       return self.filterDetails.filterLeaderboards(self.cashLeaderboardData)
-    },
-    get leaderboardRankTimeFilters() {
-      return self.filterDetails.filterLeaderboardRankTimeFilters(self?.filteredLeaderboards || [])
     }
   }))

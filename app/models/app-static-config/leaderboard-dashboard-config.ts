@@ -1,8 +1,8 @@
 export const leaderboardDashboardConfig = {
   leaderboardDashboardList: [
-    { name: 'CashLeaderboard', label: 'Cash Games', description: 'Play & Earn Now!', image: 'image_money_1' },
-    { name: 'TournamentLeaderboard', label: 'Tournaments', description: 'Play & Earn Now!', image: 'image_versus_1' },
-    { name: 'myLeaderboard', label: 'My Leaderboards', description: 'Play & Earn Now!', image: 'image_winner_podium_1' },
-    { name: 'lifetimeWinnings', label: 'Lifetime Winnings', description: 'Play & Earn Now!', image: 'image_life_time_winnings' },
+    { name: 'CashLeaderboard', label: 'Cash Games', description: 'Play & Earn Now!', image: 'https://mobile.alphabetabox.com/config/assets/leaderboard-dashboard/cash-games.png' },
+    { name: 'TournamentLeaderboard', label: 'Tournaments', description: 'Play & Earn Now!', image: 'https://mobile.alphabetabox.com/config/assets/leaderboard-dashboard/tournament.png' },
+    { name: 'myLeaderboard', label: 'My Leaderboards', description: 'Play & Earn Now!', image: 'https://mobile.alphabetabox.com/config/assets/leaderboard-dashboard/my-leaderboard.png' },
+    { name: 'lifetimeWinnings', label: 'Lifetime Winnings', description: 'View and Withdraw all LB prizes', image: 'https://mobile.alphabetabox.com/config/assets/leaderboard-dashboard/life-time-winnings.png' },
   ]
 }

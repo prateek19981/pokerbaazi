@@ -22,12 +22,20 @@ export const MyLeaderboard: React.FunctionComponent = (props) => {
 
   const [isLoading, setLoading] = useState(true)
 
+  const loadData = async () => {
+    setLoading(true)
+    await store.LeaderboardStore.fetchMyLeaderboards()
+    setLoading(false)
+  }
+
   useEffect(() => {
-    (async () => {
-      setLoading(true)
-      await store.LeaderboardStore.fetchMyLeaderboards()
-      setLoading(false)
-    })()
+    // (async () => {
+    //   setLoading(true)
+    //   await store.LeaderboardStore.fetchMyLeaderboards()
+    //   setLoading(false)
+    // })()
+
+    loadData()
   }, [])
 
   if (isLoading) {
@@ -36,11 +44,11 @@ export const MyLeaderboard: React.FunctionComponent = (props) => {
 
   switch (props?.route?.name) {
     case 'recent':
-      return <MyLeaderboardRecent />
+      return <MyLeaderboardRecent onRefresh={loadData}/>
     case 'current':
-      return <MyLeaderboardCurrent />
+      return <MyLeaderboardCurrent onRefresh={loadData}/>
     case 'most':
-      return <MyLeaderboardMost />
+      return <MyLeaderboardMost onRefresh={loadData}/>
     default:
       return null
   }

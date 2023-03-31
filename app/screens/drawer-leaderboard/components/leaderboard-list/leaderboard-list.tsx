@@ -14,6 +14,7 @@ import {
   getDateInUTC,
   getFormattedDate,
   images,
+  RefreshControl,
   TIME_HANDS,
 } from '@utils'
 import { translate } from '@translate'
@@ -275,14 +276,14 @@ export const getLeaderboardDetails = (item, isDark) => {
 //   (prevProps, nextProps) => prevProps.item !== nextProps.item,
 // )
 
-export const LeaderboardList = ({ listData, listType, promotionType, selectedPromotionIndex }) => {
+export const LeaderboardList = ({ listData, listType, promotionType, selectedPromotionIndex, onRefresh, emptyComponent }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
 
   const listEmptyComponent = useCallback(
     () => (
-      <GenericErrorLottie
+      !emptyComponent ? <GenericErrorLottie
         title={translate(`emptyStateMessages.noLeaderboardAvailableHeading`)}
         detail={translate(`emptyStateMessages.noLeaderboardAvailable`)}
         lottieSource={images['image_no_leaderboard']}
@@ -295,7 +296,7 @@ export const LeaderboardList = ({ listData, listType, promotionType, selectedPro
             title: 'Promotions',
           })
         }}
-      />
+      /> : emptyComponent()
     ),
     [],
   )
@@ -319,6 +320,7 @@ export const LeaderboardList = ({ listData, listType, promotionType, selectedPro
       keyExtractor={keyExtractor}
       ListEmptyComponent={listEmptyComponent}
       estimatedItemSize={90}
+      refreshControl={<RefreshControl refreshing={false} onRefresh={onRefresh} />}
     />
   )
 }

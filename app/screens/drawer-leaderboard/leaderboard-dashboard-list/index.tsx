@@ -86,7 +86,6 @@ export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardsPr
     }
   }
 
-  console.log(tabs)
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Leaderboard Dashboard'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />

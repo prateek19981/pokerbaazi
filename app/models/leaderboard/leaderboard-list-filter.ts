@@ -175,24 +175,7 @@ export const LeaderboardListFilterModel = types
           .sort(sortComparator)
       }
       return []
-    },
-    filterLeaderboardRankTimeFilters: (data: any) => {
-      const slots = {}
-      const timerItems = []
-      data.forEach(element => {
-        const key = element.startTime + '-' + element.endTime
-        if (!slots[key]) {
-          slots[key] = true
-          const label = `${formatDate(element.startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)} to ${formatDate(
-          element.endTime,
-          DATE_FORMAT.h_mm_A,
-          DATE_FORMAT.HH_mm_ss,
-        )}`
-          timerItems.push({ value: element.startTime, label })
-        }
-      })
-      return timerItems
-    },
+    }
   }))
   .actions((self) => ({
     applyFilter: (selectedFilter) => {

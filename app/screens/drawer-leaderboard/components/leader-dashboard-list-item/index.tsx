@@ -47,15 +47,10 @@ export const LeaderboardDashboardListingItem = observer((props: ItemPropsType) =
     props.onPress(name)
   }
 
-  console.log(image)
-
   return (
     <GradientBorder style={styles.Container}>
       <CustomTouchableOpacity onPress={onPress} style={styles.innerContainer}>
-        {/* <BackgroundMask/> */}
-        {/* {image()} */}
-        {/* <CustomImage source={{ uri: image }}/> */}
-        <CustomImage source={images[image]} height={90} width={90}/>
+        <CustomImage source={{ uri: image }} height={90} width={90}/>
         <View style={styles.titleContainer}>
           <View>
           <Text style={styles.Title}>

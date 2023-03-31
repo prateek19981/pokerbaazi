@@ -21,13 +21,13 @@ export const MyLeaderboardMost = observer((props: any) => {
     <View style={styles.Container}>
       {/* <CurrentPromotion styles={styles.Promotion} /> */}
 
-      {!myMostLeaderboards.length ? (
-        <ListEmptyComponent />
-      ) : (
-        <View style={styles.FlatListContainer}>
-          <LeaderboardList listData={myMostLeaderboards} listType={'cash'} promotionType={'myLeaderboard'} selectedPromotionIndex={0} />
-        </View>
-      )}
+      <View style={styles.FlatListContainer}>
+          <LeaderboardList listData={myMostLeaderboards}
+          listType={'cash'} promotionType={'myLeaderboard'}
+          selectedPromotionIndex={0}
+          onRefresh={props.onRefresh}
+          emptyComponent={() => <ListEmptyComponent />}/>
+      </View>
 
       <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} />
     </View>

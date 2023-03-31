@@ -170,7 +170,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
         renderItem={renderItem}
         onEndReached={loadMoreLeaderboardWinningDetails}
         onRefresh={onRefresh}
-        ListFooterComponent={list?.length ? <View style={styles.ListFooter}/> : null}
+        // ListFooterComponent={list?.length ? <View style={styles.ListFooter}/> : null}
       />
       {isLoading ? <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/> : null}
       <FloatingRedirection type={'cash'} isBottomTab={true} goBackRoute={'Leaderboards'}/>

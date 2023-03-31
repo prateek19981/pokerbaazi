@@ -28,14 +28,22 @@ export const CashLeaderboardListing = observer((props: any) => {
 
   const banners = promotionType === 'lic' ? store?.AppConfigStore?.licBanners : store?.AppConfigStore?.cashSmashBanners
 
+  const loadData = async () => {
+    try {
+      setLoading(true)
+      await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
+      setLoading(false)
+    } catch (error) {
+      setLoading(false)
+    }
+  }
+
   useEffect(() => {
     (async () => {
       store.LeaderboardStore.filterDetails.updateSelectedPromotion(selectedPromotionIndex, promotionType)
       if (!cashLeaderboardData.length) {
-        setLoading(true)
-        await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
+        loadData()
       }
-      setLoading(false)
     })()
 
     return () => {
@@ -76,6 +84,7 @@ export const CashLeaderboardListing = observer((props: any) => {
             listType={'cash'}
             promotionType={promotionType}
             selectedPromotionIndex={selectedPromotionIndex}
+            // onRefresh={loadData}
           />
         )}
       </View>

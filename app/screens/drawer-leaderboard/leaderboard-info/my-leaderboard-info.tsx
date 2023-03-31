@@ -178,7 +178,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const getSelectedTime = () => {
     const time = leaderboardTypeDetails?.intervals?.[lastFilter.index || 0]?.startTime
-    const index = Math.floor(parseInt(time?.substring(0, 2)) / 2)
+    const index = timePickerItems.findIndex(item => item.value === time)
+    // const index = Math.floor(parseInt(time?.substring(0, 2)) / 2)
     return { index, time }
   }
 
@@ -187,7 +188,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       const selectedTime = getSelectedTime()
       setSelectedTime(selectedTime?.time || null)
 
-      // prevPickerIndex.current = selectedTime?.index || 0
+      prevPickerIndex.current = selectedTime?.index || 0
       setSelectedIndexPicker(selectedTime?.index || 0)
       selectedTimeLabel.current = timePickerItems[selectedTime?.index]?.label
     }

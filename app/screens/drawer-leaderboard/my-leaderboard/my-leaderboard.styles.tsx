@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -19,7 +20,9 @@ export const styles = StyleSheet.create({
   ErrorContainer: {
     flex: 1,
     justifyContent: 'center',
-    alignItems: 'center'
+    alignItems: 'center',
+    height: Device.screenHeight - Device.statusBarHeight - Device.tabBarHeight - 70,
+    paddingHorizontal: 26
   },
   ErrorDetailText: {
     fontFamily: fonts.medium,
@@ -38,7 +41,7 @@ export const styles = StyleSheet.create({
   ErrorInfoText: {
     fontFamily: fonts.regular,
     color: colors.palette.grey909,
-    paddingHorizontal: 40,
+    // paddingHorizontal: 40,
     fontSize: 16,
     textAlign: 'center'
   } as TextStyle,
