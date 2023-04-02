@@ -298,7 +298,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           </>
         }
       </CustomImageBackground>
-      {store.UserStore.leaderboardWinningsModals.length ? <LeaderboardCongratulations data={store.UserStore.leaderboardWinningsModals}/> : null}
+      {/* {store.UserStore.leaderboardWinningsModals.length ? <LeaderboardCongratulations data={store.UserStore.leaderboardWinningsModals}/> : null} */}
     </View>
   )
 })

@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react'
-import { useNavigation } from '@react-navigation/core'
+import React, { useEffect, memo } from 'react'
+import { useFocusEffect, useNavigation } from '@react-navigation/core'
 import { CustomText, CustomTouchableOpacity, IconHeader } from '@components'
 import { colors } from '@theme'
 import { GAME_LIST_TYPE } from '@constants'
@@ -22,15 +22,15 @@ interface FloatingRedirectionProps {
   goBackRoute?: string
   goBackParams?: any
   isBottomTab?: boolean
+  animated?: boolean
 }
 
 export const FloatingRedirection = (props: FloatingRedirectionProps) => {
   const navigation = useNavigation()
-  const { type, goBackRoute = null, goBackParams = {}, isBottomTab = false } = props
+  const { type, goBackRoute = null, goBackParams = {}, isBottomTab = false, animated } = props
   const title = type === 'cash' ? 'CASH GAMES' : 'TOURNAMENTS'
 
   const right = useSharedValue(0)
-  const width = useSharedValue(100)
   const onPress = () => {
     if (type === 'cash') {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, goBackRoute, goBackParams })
@@ -39,21 +39,22 @@ export const FloatingRedirection = (props: FloatingRedirectionProps) => {
     }
   }
 
-  useEffect(() => {
-    InteractionManager.runAfterInteractions(() => {
-      right.value = withRepeat(
-        withDelay(2000, withRepeat(withSequence(withTiming(-120, { duration: 500 }), withDelay(1000, withTiming(0, { duration: 500 }))), 1)),
-        -1,
-      )
-    })
+  useFocusEffect(() => {
+    if (animated) {
+      const first = withDelay(2000, withTiming(120))
+      const second = withDelay(2000, withTiming(0))
+      right.value = withRepeat(withSequence(first, second), -1)
+    }
 
-    return () => cancelAnimation(right)
-  }, [])
+    return () => {
+      cancelAnimation(right)
+    }
+  })
 
   const animatedText = useAnimatedStyle(() => {
     return {
       ...styles.TextContainer,
-      right: right.value,
+      transform: [{ translateX: right.value }]
     }
   })
 

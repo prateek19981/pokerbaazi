@@ -27,7 +27,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const circleRef = useRef(null)
   const [leaderboardData, setLeaderboardData] = useState({})
   const [progress, setProgress] = useState(0)
-  const interval = useRef({ startTime: '', endTime: '', remainingTime: '' })
+  const interval = useRef({ startTime: '', endTime: '', remainingTime: '', shouldAnimate: true })
 
   const { table, sharedComponents } = props
   const { gameState } = table.c
@@ -66,19 +66,22 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   }
 
   useEffect(() => {
-    const id = setInterval(() => {
+    const id = setTimeout(() => {
       if (leaderboardData?.leaderboardId) {
         const remainingTime = getCountDown(interval.current.startTime, interval.current.endTime)
-        interval.current.remainingTime = remainingTime
-        if (remainingTime === '60m' || remainingTime === '45m' || remainingTime === '30m' || remainingTime === '15m') {
-          animate()
+        interval.current.remainingTime = remainingTime === '59m' ? '60m' : remainingTime
+        if (remainingTime === '59m' || remainingTime === '45m' || remainingTime === '30m' || remainingTime === '15m') {
+          interval.current.shouldAnimate && animate()
+          interval.current.shouldAnimate = false
+        } else {
+          interval.current.shouldAnimate = true
         }
         setProgress(getProgress())
       }
-    }, 60000)
+    }, 1000)
 
-    return () => clearInterval(id)
-  }, [])
+    return () => clearTimeout(id)
+  })
 
   useEffect(() => {
     setTimeout(async () => {

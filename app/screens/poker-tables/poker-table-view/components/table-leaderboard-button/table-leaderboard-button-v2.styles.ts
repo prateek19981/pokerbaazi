@@ -36,6 +36,7 @@ export const styles = StyleSheet.create({
   timeInnerContainer: {
     paddingHorizontal: 10,
     paddingVertical: 5,
+    marginTop: 10,
     alignSelf: 'stretch'
   },
   timetext: {

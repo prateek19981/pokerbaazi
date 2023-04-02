@@ -49,10 +49,14 @@ const DateContainer = (props: DateContainerProps) => {
       style={[styles.timeContainer, backgroundStyle]}>
         <CustomImage source={images['image_big_arrow']} height={65} width={65} resizeMode="contain" style={styles.DividerImage}/>
 
-        <CustomText style={styles.title}>SELECT TIME SLOT</CustomText>
-        <CustomText style={styles.values}>
+        {time && <CustomText style={styles.title}>SELECT TIME SLOT</CustomText>}
+        {time && <CustomText style={styles.values}>
           <Icon name="edit-time" /> {time}
-        </CustomText>
+        </CustomText>}
+        {/* <CustomText style={styles.title}>SELECT TIME SLOT</CustomText> */}
+        {/* <CustomText style={styles.values}>
+          <Icon name="edit-time" /> {time}
+        </CustomText> */}
       </CustomTouchableOpacity>
 
     </View>

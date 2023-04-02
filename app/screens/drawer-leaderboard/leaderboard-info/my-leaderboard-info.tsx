@@ -26,7 +26,7 @@ import { FloatingRedirection } from '../components/floating-redirection'
 import { makeStyles } from './leaderboard-info-v2-styles'
 import DateContainer from './components/date-container/date-container'
 import Arrow from '../assets/gradient-arrow.svg'
-import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated'
+import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 
 const MAX_SCROLL_ITEMS = 20
 
@@ -69,13 +69,14 @@ export interface LeaderboardInfoProps {
   }
 }
 export interface AnimatedInfoProps {
-  containerStyle: ViewStyle
+  containerStyle: ViewStyle[]
   textStyle: TextStyle
   openInfoModal: () => void
   text: string
+  animated?: boolean
 }
 
-const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, text }: AnimatedInfoProps) => {
+const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, text, animated }: AnimatedInfoProps) => {
   const width = useSharedValue(0)
   const styling = useAnimatedStyle(() => {
     return {
@@ -85,10 +86,13 @@ const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, tex
   })
 
   useEffect(() => {
-    width.value = withDelay(500, withTiming(280, {}, () => {
-      width.value = withDelay(3000, withTiming(0, { duration: 200 }))
-    }))
-  }, [])
+    if (animated) {
+      width.value = withDelay(500, withTiming(280, {}, () => {
+        width.value = withDelay(3000, withTiming(0, { duration: 200 }))
+      }))
+    }
+    return () => cancelAnimation(width)
+  })
   return <CustomTouchableOpacity
   style={containerStyle}
   onPress={openInfoModal}
@@ -364,7 +368,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         return [formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH), timePickerItems[prevPickerIndex.current]?.label || `${startTime} to ${endTime}`]
 
       case 'date':
-        return formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_DASH)
+        // return formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_DASH)
+        return [formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_DASH), '']
     }
     return formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_hh_mm_A_TO_hh_mm_A)
   }
@@ -462,8 +467,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     }
   }, [])
 
-  const infoIconStyle = { marginTop: 35 }
-
+  const infoIconStyle = leaderboardUserList?.length < 1 && gameType === 'cash' ? styles.InfoIconMargin : {}
   return (
     <View style={styles.Container}>
       <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup]?.winnerBackground]}>
@@ -524,10 +528,11 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             {
               isAfterStartTime && (
                 <AnimatedInfo
-                  containerStyle={[styles.LeaderboardUpdateView, leaderboardUserList?.length < 1 ? styles.InfoIconMargin : {}]}
+                  containerStyle={[styles.LeaderboardUpdateView, infoIconStyle]}
                   textStyle={styles.LeaderboardInfoText}
                   openInfoModal={openInfoModal}
                   text={'Leaderboards will be updated every 20 minutes'}
+                  animated={Device.OS === 'android'}
                 />
               )
             }
@@ -639,7 +644,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           </SwipeModal>
         </>
       )}
-      {!isLoading && <FloatingRedirection type={gameType === 'cash' ? 'cash' : 'tournament'} goBackRoute={'Leaderboards'} isBottomTab={true} />}
+      {!isLoading && <FloatingRedirection type={gameType === 'cash' ? 'cash' : 'tournament'} goBackRoute={'Leaderboards'} isBottomTab={true} animated={Device.OS === 'android'}/>}
     </View>
   )
 })
