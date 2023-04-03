@@ -8,7 +8,7 @@ import { Api } from '../../services/account-api/network/api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
-const MAX_POLLING_TIMER = 30 // seconds
+const MAX_POLLING_TIMER = 300 // seconds
 const POLLING_INTERVAL = 5 // seconds
 
 const defaultPaymentStatusInfo = {
@@ -319,7 +319,7 @@ const paymentActions = (self) => ({
         self.clearGetPaymentStatusPolling()
       }
 
-      if (self.pollingTimeLeft % POLLING_INTERVAL === 0) {
+      if ((self.pollingTimeLeft % POLLING_INTERVAL === 0) && !(['Success', 'Failed'].includes(self.paymentStatusInfo.paymentStatus))) {
         self.getPaymentStatus()
       }
     } else {

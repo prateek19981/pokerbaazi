@@ -93,7 +93,6 @@ export const CashierPaymentStatus = observer(() => {
   const totalTickets = tickets.length || 0
   const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
   const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
-  const WAITING_TIME = 60 * 5 // in seconds
 
   const onTryAgainPress = () => {
     store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
@@ -366,7 +365,6 @@ export const CashierPaymentStatus = observer(() => {
     )
   }
   const isRcbExist = !!(rcb + '').trim()
-
   return (
     <View style={styles.FullFlex}>
       <ScreenHeader title={'Payment Status'} leftComponent={<View />} rightComponent={(paymentStatus === PAYMENT_STATUS.PENDING || paymentStatus === '') ? <RightHeader/> : null } />

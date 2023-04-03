@@ -262,7 +262,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     return (
       <>
         <View style={styles.SaveCardSectionContainer}>
-          <AddedCardList onPayPress={onSavedCardPay} cards={cardList} onDeleteCard={onDeleteCard} />
+          {cardList?.length ? <AddedCardList onPayPress={onSavedCardPay} cards={cardList} onDeleteCard={onDeleteCard} /> : null}
           <AddNewButton
             onPress={() => {
               navigation.navigate('CashierAddCard')
@@ -289,77 +289,88 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Payment Method'} />
-      {isLoading ? <Loader /> : <>{depositInProcess ? <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} /> : null}</>}
-      <View style={styles.headerContainer}>
-        <CustomText style={styles.HeaderText}>Amount to be added</CustomText>
-        <CustomText style={styles.HeaderText}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
-      </View>
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <>
+          {depositInProcess ? (
+            <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
+          ) : (
+            <>
+              <View style={styles.headerContainer}>
+                <CustomText style={styles.HeaderText}>Amount to be added</CustomText>
+                <CustomText style={styles.HeaderText}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
+              </View>
 
-      <ScrollView style={styles.InnerContainer}>
-        {isPaytmAppExist || paytmWallet ? (
-          <>
-            <CustomText style={styles.CommonTitle}>Recommended</CustomText>
-            <View style={styles.RecommendedContainer}>
-              <RecommendedSection />
-            </View>
-          </>
-        ) : null}
+              <ScrollView style={styles.InnerContainer}>
+                {isPaytmAppExist || paytmWallet ? (
+                  <>
+                    <CustomText style={styles.CommonTitle}>Recommended</CustomText>
+                    <View style={styles.RecommendedContainer}>
+                      <RecommendedSection />
+                    </View>
+                  </>
+                ) : null}
 
-        {availableApps?.length ? (
-          <>
-            <CustomText style={styles.CommonTitle}>UPI</CustomText>
-            <View style={styles.NetBankingContainer}>
-              <PayOption
-                onMorePress={() => {
-                  navigation.navigate('CashierAddUpi')
-                }}
-                optionList={availableApps && availableApps.map((app) => ({ ...app, name: app.appName })).slice(0, 4)}
-                onOptionPress={onAvailableAppUpiPress}
-                type={'upi'}
-                blockedOption={getBlockedOptions(availableApps)}
-              />
-            </View>
-          </>
-        ) : null}
-        <CustomText style={styles.CommonTitle}>{`Cards & Debit Cards`}</CustomText>
+                {availableApps?.length ? (
+                  <>
+                    <CustomText style={styles.CommonTitle}>UPI</CustomText>
+                    <View style={styles.NetBankingContainer}>
+                      <PayOption
+                        onMorePress={() => {
+                          navigation.navigate('CashierAddUpi')
+                        }}
+                        optionList={availableApps && availableApps.map((app) => ({ ...app, name: app.appName })).slice(0, 4)}
+                        onOptionPress={onAvailableAppUpiPress}
+                        type={'upi'}
+                        blockedOption={getBlockedOptions(availableApps)}
+                      />
+                    </View>
+                  </>
+                ) : null}
+                <CustomText style={styles.CommonTitle}>{`Cards & Debit Cards`}</CustomText>
 
-        {cardList?.length ? <CardPaymentMethod /> : null}
+                <CardPaymentMethod />
 
-        {internetBanking?.length ? (
-          <>
-            <CustomText style={styles.CommonTitle}>Net Banking</CustomText>
-            <View style={styles.NetBankingContainer}>
-              <PayOption
-                onMorePress={() => {
-                  navigation.navigate('CashierNetBanking')
-                }}
-                optionList={internetBanking}
-                onOptionPress={onNetBankingPress}
-                type={'netbanking'}
-                blockedOption={getBlockedOptions(internetBanking)}
-              />
-            </View>
-          </>
-        ) : null}
+                {internetBanking?.length ? (
+                  <>
+                    <CustomText style={styles.CommonTitle}>Net Banking</CustomText>
+                    <View style={styles.NetBankingContainer}>
+                      <PayOption
+                        onMorePress={() => {
+                          navigation.navigate('CashierNetBanking')
+                        }}
+                        optionList={internetBanking}
+                        onOptionPress={onNetBankingPress}
+                        type={'netbanking'}
+                        blockedOption={getBlockedOptions(internetBanking)}
+                      />
+                    </View>
+                  </>
+                ) : null}
 
-            {walletsList?.length ? (
-                      <>
-                        <CustomText style={styles.CommonTitle}>Wallets</CustomText>
-                        <View style={styles.NetBankingContainer}>
-                          <PayOption
-                            onMorePress={() => {
-                              navigation.navigate('CashierWalletList')
-                            }}
-                            optionList={(walletsList || []).slice(0, 4)}
-                            onOptionPress={onWalletPress}
-                            type={'wallet'}
-                            blockedOption={getBlockedOptions((walletsList || []).slice(0, 4))}
-                          />
-                        </View>
-                      </>
-            ) : null}
-            <View style={styles.BottomSpace}/>
-          </ScrollView>
+                {walletsList?.length ? (
+                  <>
+                    <CustomText style={styles.CommonTitle}>Wallets</CustomText>
+                    <View style={styles.NetBankingContainer}>
+                      <PayOption
+                        onMorePress={() => {
+                          navigation.navigate('CashierWalletList')
+                        }}
+                        optionList={(walletsList || []).slice(0, 4)}
+                        onOptionPress={onWalletPress}
+                        type={'wallet'}
+                        blockedOption={getBlockedOptions((walletsList || []).slice(0, 4))}
+                      />
+                    </View>
+                  </>
+                ) : null}
+                <View style={styles.BottomSpace} />
+              </ScrollView>
+            </>
+          )}
+        </>
+      )}
     </View>
   )
 })
