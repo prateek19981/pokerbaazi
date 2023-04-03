@@ -19,6 +19,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
     } as ViewStyle,
 
     LeaderboardInfoText: {
+      width: 0,
       textAlign: 'center',
       fontSize: 12,
       lineHeight: 17,

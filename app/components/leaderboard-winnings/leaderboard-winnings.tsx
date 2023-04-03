@@ -135,7 +135,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
 
   const config = buttonsConfig[type][dailyLbWinnings ? 'winButtons' : 'notWinButtons']
 
-  const onContainerPress = () => navigation.navigate('LeaderboardUserStats')
+  const onContainerPress = () => navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
 
   const getData = () => {
     const { lbEndTime } = currentLBWinnings

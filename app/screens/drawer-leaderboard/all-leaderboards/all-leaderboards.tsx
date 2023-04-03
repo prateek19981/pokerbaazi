@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { CardView, CustomImage, CustomText, LeaderboardDailyWinnings, LoadProgress, ScreenHeader, TinyCarousel } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { CASH_LEADERBOARD_TABS, LeaderboardGameType } from '@constants'
 import { useTheme } from '@theme'
@@ -73,7 +73,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
         ) : (
           <>
             <FlatList data={filteredPromotions} keyExtractor={(item) => item.promotionName} renderItem={renderItem} />
-            <FloatingRedirection type={'cash'} />
+            <FloatingRedirection type={'cash'} animated={Device.OS === 'android'}/>
           </>
         )}
       </View>

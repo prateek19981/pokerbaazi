@@ -11,7 +11,7 @@ import {
   LoadProgress,
   ScreenHeader,
 } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import { LeaderboardDetails } from './components/leaderboard-winning-details/leaderboard-winning-details'
 
@@ -173,7 +173,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
         // ListFooterComponent={list?.length ? <View style={styles.ListFooter}/> : null}
       />
       {isLoading ? <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/> : null}
-      <FloatingRedirection type={'cash'} isBottomTab={true} goBackRoute={'Leaderboards'}/>
+      <FloatingRedirection type={'cash'} isBottomTab={true} goBackRoute={'Leaderboards'} animated={Device.OS === 'android'}/>
     </View>
   )
 })

@@ -76,7 +76,7 @@ export interface AnimatedInfoProps {
   animated?: boolean
 }
 
-const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, text, animated }: AnimatedInfoProps) => {
+const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, text, animated = false }: AnimatedInfoProps) => {
   const width = useSharedValue(0)
   const styling = useAnimatedStyle(() => {
     return {
@@ -92,13 +92,13 @@ const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, tex
       }))
     }
     return () => cancelAnimation(width)
-  })
+  }, [])
   return <CustomTouchableOpacity
   style={containerStyle}
   onPress={openInfoModal}
 >
   <Icon name="info-icon-big" color={colors.text} size={12} />
-  <Animated.Text style={styling}>{text}</Animated.Text>
+  <Animated.Text style={animated ? styling : textStyle}>{text}</Animated.Text>
 </CustomTouchableOpacity>
 })
 
