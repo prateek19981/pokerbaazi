@@ -71,7 +71,6 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
 
   const store = useStores()
 
-  const [cardName, setCardName] = useState('')
   const [cardNumber, setCardNumber] = useState('')
   const [expiry, setExpiry] = useState('')
   const [cvv, setCVV] = useState('')
@@ -116,7 +115,6 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         const card = {
           cardNo: String(cardNo),
           expiryDate: expiry,
-          name: String(cardName),
           cvv: String(cvv),
           paymentOptionId: '',
         }
@@ -130,7 +128,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         deposit_code: appliedDepositCode || '',
       })
       await onDeposit(async (clientAuthToken, orderId) => {
-        return await PaymentService.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard, String(cardName))
+        return await PaymentService.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
       })
     }
   }
@@ -221,16 +219,6 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
       </View>
       <ScrollView style={styles.ContentContainer}>
         <CardView style={styles.Form}>
-          <BetterInput
-            placeholder={'Name on card'}
-            returnKeyType={'done'}
-            descriptiveText="Enter your name on credit/debit card"
-            allowSpacedValue
-            value={cardName}
-            autoFocus={true}
-            onChangeText={(text) => setCardName(text)}
-            contextMenuHidden={true}
-          />
           <BetterInput
             placeholder={'Card Number'}
             keyboardType={'number-pad'}

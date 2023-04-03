@@ -85,7 +85,8 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
       {(type === 'upi' && optionList?.length < 3) ? null : (
         <View style={styles.ViewAllTextContainer}>
           <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.Border}>
-            - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+            - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+            - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
           </CustomText>
           <CustomText style={styles.ViewAllText} onPress={onMorePress}>
             View All

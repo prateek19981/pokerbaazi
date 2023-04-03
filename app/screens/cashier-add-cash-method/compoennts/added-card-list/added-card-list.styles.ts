@@ -111,12 +111,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   CardNumberText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
+    fontSize: 16,
+    fontFamily: fonts.medium,
     color: colors.palette.grey8C,
+    // color: colors.palette.grey8C,
     // lineHeight: 20,
     marginTop: 4
   } as TextStyle,
+
+  DashedBorder: {
+    color: colors.palette.whiteD3,
+    paddingVertical: 5
+  }as TextStyle,
 
   RadioButton: {
     height: 22,

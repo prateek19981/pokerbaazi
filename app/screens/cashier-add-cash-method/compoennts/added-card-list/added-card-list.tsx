@@ -97,7 +97,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
   const [selectedCard, setSelectedCard] = useState('')
   const expendedCard = useRef('')
   const isPayPressed = useRef(false)
-
+  console.log('--cards--', cards)
   const onTouch = (cardNumber) => {
     if (!isPayPressed.current) {
       expendedCard.current = expendedCard.current === cardNumber ? '' : cardNumber
@@ -105,6 +105,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
     }
     isPayPressed.current = false
   }
+
   return (
     <>
       {(cards || []).map((card, index) => {
@@ -129,8 +130,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                 <View style={styles.CardNumberContainer}>
                   <View style={styles.RecommendedIconContainer}><SVG style={styles.MasterCardImage}/></View>
                   <View style={styles.Flex}>
-                  <CustomText style={styles.CardNumberName}>{card.name}</CustomText>
-                    <CustomText style={styles.CardNumberText}>{card.cardNo}</CustomText>
+                    <CustomText style={styles.CardNumberText}>• • • • • • XX{card.cardNo.slice(-2)}</CustomText>
                   </View>
                 </View>
               </View>
@@ -144,7 +144,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                 shouldShow={shouldShow}
               />
             </View>
-            <CustomText ellipsizeMode="clip" numberOfLines={1} style={{ color: colors.palette.whiteD3, paddingVertical: 5 }}>
+            <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DashedBorder}>
               - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
               - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
             </CustomText>

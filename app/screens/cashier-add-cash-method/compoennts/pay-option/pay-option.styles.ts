@@ -113,12 +113,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   }as ViewStyle,
 
   Border: {
+    flex: 1,
     color: colors.palette.whiteD3,
-    fontSize: 10,
+    // fontSize: 10,
+    width: '100%'
   }as ViewStyle,
 
   ViewAllTextContainer: {
-    alignItems: 'center'
+    alignItems: 'center',
   },
 
   ViewAllText: {

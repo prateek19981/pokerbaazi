@@ -57,7 +57,7 @@ export const PaymentService = {
 
   payWithCard: async (orderId, clientAuthToken, card) => {
     if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
-      return await Juspay.getSavedCard(orderId, clientAuthToken, card.cvv, card.paymentOptionId, card.cardNo, card.cardName)
+      return await Juspay.getSavedCard(orderId, clientAuthToken, card.cvv, card.paymentOptionId, card.cardNo)
     } else {
       // RazorPay
       return await RazorpayPayment.card(orderId, card.cvv, card.paymentOptionId)
@@ -88,9 +88,9 @@ export const PaymentService = {
     }
   },
 
-  addNewCard: (orderId, clientAuthToken, cvv, cardNo, expiryDate, saveCard, cardName) => {
+  addNewCard: (orderId, clientAuthToken, cvv, cardNo, expiryDate, saveCard) => {
     if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
-      return Juspay.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiryDate, saveCard, String(cardName))
+      return Juspay.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiryDate, saveCard)
     } else {
       // RazorPay
       return RazorpayPayment.addNewCard(orderId, cvv, cardNo, expiryDate, saveCard)
