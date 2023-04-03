@@ -1,12 +1,12 @@
 [
   {
-    "time": "2023-04-03T08:08:26.629Z",
-    "version": "3.10.5+staging-test.hard",
+    "time": "2023-04-03T08:09:34.480Z",
+    "version": "3.10.6+staging-test.hard",
     "changes": [
-      "Updated NGE qa environment"
+      "Updated NGE qa env"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.10.5.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.10.6.apk"
   },
   {
     "time": "2023-03-30T10:17:12.969Z",
