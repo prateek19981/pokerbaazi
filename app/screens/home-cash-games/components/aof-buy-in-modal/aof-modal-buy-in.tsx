@@ -332,7 +332,7 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
     showLoader()
     if (buyInEnabledRef.current) {
       buyInEnabledRef.current = false
-      await store.PokerTables.joinGameRequest(aofGameSelected.current.roomName, aofGameSelected.current.serverAddress, aofGameSelected.current.configId, null, 'Allinfold')
+      await store.PokerTables.joinGameRequest(aofGameSelected.current.configId, null, 'Allinfold')
     }
     hide(false)
   }).current

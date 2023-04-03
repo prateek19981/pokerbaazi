@@ -681,11 +681,10 @@ const newServerTableMainActions = (self) => ({
     configId,
     buyInAmount: number,
     gameType: GAME_TYPE,
-    bigblind: number,
-    miniGameType: number,
-    coinType: number,
+    bigblind?: number,
+    miniGameType?: number,
+    coinType?: number,
   ) {
-    console.log({ configId, buyInAmount, gameType, bigblind, miniGameType, coinType })
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
     const result = yield sfsConnector.joinGameRequest({ configId, buyInAmount, gameType, bigblind, miniGameType, coinType })
     if (result.isSuccess) {

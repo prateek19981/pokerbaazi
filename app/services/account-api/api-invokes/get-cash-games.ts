@@ -1,7 +1,7 @@
 import ApiService from '../network/api-service'
-import { BaseApiHandler, APIResult } from '../network/api-types'
+import { APIResult, BaseApiHandler } from '../network/api-types'
 
-import { API_PATH, API_OK } from '../network/api-constants'
+import { API_OK, API_PATH } from '../network/api-constants'
 import { config } from '@config'
 import { COIN_TYPE, GAME_LIST_TYPE } from '@constants'
 
@@ -32,13 +32,14 @@ export class GetCashGames implements BaseApiHandler {
     if (Object.values(data).length) {
       Object.values(data).forEach((item:any) => {
         for (const [gameType, table] of Object.entries(item)) {
-          const { roomName, joinedUserCount, miniGameTypeId } = table?.[COIN_TYPE.CASH] || {}
+          const coinType = parseInt(Object.keys(table)[0])
+          const { roomName, joinedUserCount, miniGameTypeId } = table?.[coinType] || {}
           result.list.push({
-            ...table?.[COIN_TYPE.CASH] || {},
-            coinType: COIN_TYPE.CASH,
+            ...table?.[coinType] || {},
+            coinType,
             gameId: miniGameTypeId,
             id: roomName + '_' + item.configId,
-            listType: GAME_LIST_TYPE.CASH_GAME,
+            listType: coinType === COIN_TYPE.CASH ? GAME_LIST_TYPE.CASH_GAME : GAME_LIST_TYPE.PRACTICE_GAME,
             playersCount: joinedUserCount,
             newGameEngine: true,
           })

@@ -12,7 +12,6 @@ const transformZoomGameList = (list, originalListType, practiceGamesConfig) => {
   const finalList = []
   const activeMiniGameTypes = originalListType === GAME_LIST_TYPE.PRACTICE_GAME ? practiceGamesConfig?.newServerActiveMiniGameTypes : []
   const coinTypeId = originalListType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
-
   list.forEach((item) => {
     if (coinTypeId === item.coinTypeId && (!activeMiniGameTypes?.length || activeMiniGameTypes.includes(Number(item.miniGameTypeId)))) {
       const [address] = item.serverAddress.split(';')
@@ -174,8 +173,9 @@ export const HomeCashGamesGroupsListModel = types
     }),
     fetchNGECashGameList: flow(function* (listType: GAME_LIST_TYPE) {
       if (listType === GAME_LIST_TYPE.CASH_GAME || listType === GAME_LIST_TYPE.PRACTICE_GAME) {
-        const cashLobby = [1]
-        const response = yield Api.getCashGames({ coinTypeId: cashLobby })
+        const coinType = listType === GAME_LIST_TYPE.CASH_GAME ? COIN_TYPE.CASH : COIN_TYPE.PRACTICE
+        const coinTypeId = [coinType]
+        const response = yield Api.getCashGames({ coinTypeId })
         return response.msg.list
       }
       return []
@@ -191,9 +191,8 @@ export const HomeCashGamesGroupsListModel = types
           } else if (listType === GAME_LIST_TYPE.PRACTICE_GAME) {
             if (!self.rootStore.AppStaticConfigStore.practiceGamesConfig?.newServerEnabled) {
               return []
-            } else if (self.rootStore.AppStaticConfigStore.practiceGamesConfig?.newServerActiveGameTypes?.length) {
-              lobbyId.push(...self.rootStore.AppStaticConfigStore.practiceGamesConfig.newServerActiveGameTypes)
-            } else {
+            }
+            else {
               lobbyId.push(LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD)
             }
           }
@@ -216,23 +215,24 @@ export const HomeCashGamesGroupsListModel = types
       self.isFailed = false
 
       const fetchListArr = [new Promise((resolve) => self.fetchZoomList(listType).then(resolve))]
-      fetchListArr.push(new Promise((resolve) => self.fetchNGECashGameList(listType).then(resolve)))
       if (listType !== GAME_LIST_TYPE.All_IN_OR_FOLD) {
+        fetchListArr.push(new Promise((resolve) => self.fetchNGECashGameList(listType).then(resolve)))
         fetchListArr.push(new Promise((resolve) => self.fetchCashGameList(listType).then(resolve)))
       }
       const result = yield Promise.all(fetchListArr)
+
       const [flashGameList, cashGameNGEList, gameList] = result || []
 
-      if (flashGameList.length || cashGameNGEList.length) {
-        self.flashList = [...cashGameNGEList, ...flashGameList]
+      if (listType === GAME_LIST_TYPE.CASH_GAME) {
+        self.flashList = flashGameList || []
       }
 
-      if (gameList.length) {
-        if (listType === GAME_LIST_TYPE.All_IN_OR_FOLD) {
-          self.aofList = gameList
-        } else {
-          self.ringList = gameList
-        }
+      if (listType === GAME_LIST_TYPE.All_IN_OR_FOLD) {
+        self.aofList = flashGameList
+      }
+
+      if (gameList?.length) {
+        self.ringList = [...cashGameNGEList, ...gameList]
       }
 
       self.isLoading = false
