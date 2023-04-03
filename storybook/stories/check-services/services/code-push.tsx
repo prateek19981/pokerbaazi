@@ -2,8 +2,7 @@ import React, { useState } from 'react'
 import { ActivityIndicator } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity } from '@components'
-import { CodePush } from '@utils'
-import { Sentry } from '@services'
+import { CodePush, Sentry } from '@services'
 
 import { Box } from '../components/box'
 

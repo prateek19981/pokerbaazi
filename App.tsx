@@ -1,7 +1,7 @@
 import * as React from 'react'
 import App from './app/app'
-import { CodePush, Device } from '@utils'
-import { Sentry, Logger } from '@services'
+import { Device } from '@utils'
+import { Sentry, Logger, CodePush } from '@services'
 import { config } from '@config'
 
 let RootComponent = App
