@@ -130,7 +130,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                 <View style={styles.CardNumberContainer}>
                   <View style={styles.RecommendedIconContainer}><SVG style={styles.MasterCardImage}/></View>
                   <View style={styles.Flex}>
-                    <CustomText style={styles.CardNumberText}>• • • • • • XX{card.cardNo.slice(-2)}</CustomText>
+                    <CustomText style={styles.CardNumberText}>{card.cardNo}</CustomText>
                   </View>
                 </View>
               </View>
