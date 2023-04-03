@@ -383,7 +383,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
           showEmptyComponentInList={showEmptyComponentInList}
           isPodium={isPodium}
           isCurrentUser={item.username === currentUser.username}
-          onPress={() => onUserPress(item)}
+          // onPress={() => onUserPress(item)}
         />
       )
     }

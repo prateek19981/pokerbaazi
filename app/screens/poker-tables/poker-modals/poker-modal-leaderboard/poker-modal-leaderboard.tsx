@@ -25,6 +25,8 @@ export const PokerModalLeaderboard = forwardRef((props: PokerModalLeaderboardPro
   const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName, selectedPromotionIndex } = leaderboardData || {}
 
   const hide = () => {
+    setLeaderboardData({})
+    setGameState({})
     leaderboardModalRef.current?.hide()
   }
 
