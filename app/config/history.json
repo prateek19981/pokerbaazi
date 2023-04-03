@@ -1,13 +1,13 @@
 [
   {
-    "time": "2023-04-03T12:26:05.764Z",
-    "version": "3.10.8+staging-test.hard",
+    "time": "2023-04-03T12:40:46.486Z",
+    "version": "3.10.9+staging-test.hard",
     "changes": [
-      "Leaderboard tile click crash, date picker crash in iOS Performance",
+      "Leaderboard tile click crash, iOS date picker crash, Performance",
       "improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.10.8.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.10.9.apk"
   },
   {
     "time": "2023-03-30T10:17:12.969Z",
