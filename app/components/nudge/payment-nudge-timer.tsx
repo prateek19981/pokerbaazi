@@ -3,16 +3,10 @@ import { CustomText } from '@components'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
-// import { convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, TIME_HANDS } from '@utils'
 import { makeStyles } from './payment-nudge-timer.styles'
 import { useTheme } from '@theme'
 
-interface CashierPaymentStatusTimerProps {
-  // paymentStatus: string
-  // store: any
-  // time: any
-  // setTime: any
-}
+interface CashierPaymentStatusTimerProps {}
 
 const PaymentNudgeTimerChild: React.FunctionComponent<CashierPaymentStatusTimerProps> = observer(() => {
   const { colors, isDark } = useTheme()

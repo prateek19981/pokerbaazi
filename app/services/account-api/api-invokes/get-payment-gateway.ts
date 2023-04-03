@@ -20,7 +20,6 @@ export class GetPaymentGateway implements BaseApiHandler {
   /** func to transform account-api-invokes response */
   transformResponse = ({ response }) => {
     const { data = {} } = response
-    console.log('---getPaymentGatewayResponse DATA--', data)
     const {
       list: paymentModesList = {},
       bank = {},

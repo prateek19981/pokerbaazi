@@ -76,13 +76,12 @@ export const CashierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const [isCopied, setIsCopied] = useState(false)
-  const { amount, isGettingPaymentStatus, paymentStatusInfo, paymentParameters, lastTransaction, isPolling, paymentStatusScreenPolling } = store.PaymentStore
+  const { amount, isGettingPaymentStatus, paymentStatusInfo, paymentParameters, lastTransaction, isPolling, paymentStatusScreenPolling, pollingTimeLeft } = store.PaymentStore
   const { totalBalance } = store.CashierStore
 
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode, txnid, timestamp, } = lastTransaction || {}
   const { depositCode, totalAmount, rcb, fppBonus, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError, createdDate, txnid: transactionId } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
-
   const recommendedGames = [
     {
       bigBlind: 25, smallBlind: 10, gameType: "1"
@@ -99,6 +98,10 @@ export const CashierPaymentStatus = observer(() => {
   const onTryAgainPress = () => {
     store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
     navigation.navigate('CashierAddCash')
+  }
+
+  const onPlayCashGamesPress = () => {
+    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
   }
 
   const onCashierPress = () => {
@@ -135,62 +138,9 @@ export const CashierPaymentStatus = observer(() => {
     })
   }
 
-  // useEffect(() => {
-  //   console.log('---getPyament Status useeffect--')
-  //   store.PaymentStore.getPaymentStatus()
-  // }, [])
-
-  // useEffect(() => {
-  //   console.log('--polling useEffect out--')
-  //   if (paymentStatus && paymentStatus === PAYMENT_STATUS.PENDING) {
-  //     console.log('--polling useEffect innnnnn--')
-  //     store.PaymentStore.startPaymentStatusPolling()
-  //   }
-  // }, [])
-
   useEffect(() => {
-    if (paymentStatusScreenPolling) {
-      store.PaymentStore.startPaymentStatusPolling()
-    }
+    store.PaymentStore.startPaymentStatusPolling()
   }, [])
-
-  console.log('--payment status cashier status screen---', paymentStatus)
-  // useEffect(() => {
-  //   // console.log('---polling payment status useeffect--')
-  //   store.PaymentStore.startPaymentStatusPolling()
-  // }, [paymentStatus])
-
-  // useEffect(() => {
-  //   store.PaymentStore.startPaymentStatusPolling()
-  // }, [])
-
-  // useEffect (() => {
-  //   let timer
-  //   if (paymentStatus && paymentStatus === PAYMENT_STATUS.PENDING && pollingCount <= 5) {
-  //     timer = setTimeout(async () => {
-  //       await store.PaymentStore.getPaymentStatus()
-  //     }, 5000)
-  //   } else if ((paymentStatus === PAYMENT_STATUS.FAILED || pollingCount > 5) && !(paymentStatus === PAYMENT_STATUS.SUCCESS)) {
-  //     store.PaymentStore.clearPaymentState(false, false)
-  //   }
-  //   return () => {
-  //     timer && clearTimeout(timer)
-  //   }
-  // }, [paymentStatus])
-
-  // useEffect (() => {
-  //   let timer
-  //   if (paymentStatus && paymentStatus === PAYMENT_STATUS.PENDING && pollingCount <= 5) {
-  //     timer = setTimeout(async () => {
-  //       await store.PaymentStore.getPaymentStatus()
-  //     }, 5000)
-  //   } else if ((paymentStatus === PAYMENT_STATUS.FAILED || pollingCount > 5) && !(paymentStatus === PAYMENT_STATUS.SUCCESS)) {
-  //     store.PaymentStore.clearPaymentState(false, false)
-  //   }
-  //   return () => {
-  //     timer && clearTimeout(timer)
-  //   }
-  // }, [paymentStatus])
 
   useEffect(() => {
     if (lastTransaction?.paymentStatus) {
@@ -391,7 +341,7 @@ export const CashierPaymentStatus = observer(() => {
           </View>
           {!!tickets.length && <Tickets />}
           <View style={styles.ButtonContainer}>
-            <CustomTouchableOpacity style={[styles.Button, styles.SuccessButton]} onPress={ () => { navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME }) } } >
+            <CustomTouchableOpacity style={[styles.Button, styles.SuccessButton]} onPress={onPlayCashGamesPress} >
               <CustomText style={styles.ButtonText}>PLAY CASH GAMES</CustomText>
               <Icon name={'more-arrow'} size={12} color={colors.palette.white}/>
             </CustomTouchableOpacity>
@@ -404,8 +354,8 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const rightHeaderComponentHandler = () => {
-    console.log('---dropdown arrow pressed--')
-    store.PaymentStore.clearPaymentStatusScreenPolling()
+    store.PaymentStore.clearPaymentStatusScreenPolling(true)
+    store.PaymentStore.nudgePollingHandler(pollingTimeLeft, true)
     store.PaymentStore.hidePaymentNudge(true)
     navigation.navigate('Home')
   }
@@ -416,8 +366,6 @@ export const CashierPaymentStatus = observer(() => {
     )
   }
   const isRcbExist = !!(rcb + '').trim()
-
-  console.log('---last transaction--', lastTransaction)
 
   return (
     <View style={styles.FullFlex}>

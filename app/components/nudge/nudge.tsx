@@ -1,7 +1,7 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { images, TouchableWithoutFeedback } from '@utils'
+import { images } from '@utils'
 import { useTheme } from '@theme'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'

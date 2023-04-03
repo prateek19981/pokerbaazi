@@ -36,10 +36,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const [isLoading, setLoading] = useState(false)
   const [isPaymentInitiateFailed, setPaymentInitiateFailedStatus] = useState(false)
   const [isDeletingCard, setIsDeletingCard] = useState(false)
-  const { amount, paymentUrl, paymentParameters, selectedPaymentMode, customerId, availableApps, appliedDepositCode, walletsList, cardList, bankList, lastBankUpdatedTimeStamp } = store.PaymentStore
+  const { amount, paymentUrl, paymentParameters, selectedPaymentMode, customerId, availableApps, appliedDepositCode, walletsList, cardList, bankList, lastBankUpdatedTimeStamp, lastTransaction } = store.PaymentStore
   const { recommendedPaymentModes } = store.AppStaticConfigStore.cashierConfig || {}
   const { depositInProcess, onDeposit } = useDeposit()
-
   const internetBanking = useMemo(() => recommendedPaymentModes?.netBanking.map(option => ({ ...option, img: images[option.imageId] })), [recommendedPaymentModes?.netBanking]) || []
 
   const isPayU = selectedPaymentMode === PaymentModes.PAYU
@@ -269,7 +268,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               navigation.navigate('CashierAddCard')
             }}
             title={isPayU ? 'PAY VIA CARD' : 'Add Credit & Debit Cards'}
-            subTitle={isPayU ? 'Pay via credit / debit card' : 'Save and Pay Via Cards'}
+            subTitle={isPayU ? 'Pay via credit / debit card' : 'Visa master card, Rupay, Diners Club'}
           />
         </View>
       </>
@@ -322,11 +321,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             </View>
           </>
         ) : null}
-        {/* <CustomText style={styles.CommonTitle}>{`Cards & Debit Cards`}</CustomText>
+        <CustomText style={styles.CommonTitle}>{`Cards & Debit Cards`}</CustomText>
 
         {cardList?.length ? <CardPaymentMethod /> : null}
 
-        {InternetBanking?.length ? (
+        {internetBanking?.length ? (
           <>
             <CustomText style={styles.CommonTitle}>Net Banking</CustomText>
             <View style={styles.NetBankingContainer}>
@@ -334,30 +333,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                 onMorePress={() => {
                   navigation.navigate('CashierNetBanking')
                 }}
-                optionList={InternetBanking}
+                optionList={internetBanking}
                 onOptionPress={onNetBankingPress}
                 type={'netbanking'}
-                blockedOption={getBlockedOptions(InternetBanking)}
+                blockedOption={getBlockedOptions(internetBanking)}
               />
             </View>
           </>
-        ) : null} */}
-
-            {!cardList?.length ? <CardPaymentMethod title={'CREDIT / DEBIT CARDS'}/> : null}
-
-            {
-              internetBanking?.length ? (
-              <>
-                <CustomText style={styles.SectionTitleText}>NET BANKING</CustomText>
-                <PayOption
-                  onMorePress={() => { navigation.navigate('CashierNetBanking') }}
-                  optionList={internetBanking}
-                  onOptionPress={onNetBankingPress}
-                  blockedOption={getBlockedOptions(internetBanking)}
-                />
-              </>
-              ) : null
-            }
+        ) : null}
 
             {walletsList?.length ? (
                       <>
