@@ -102,8 +102,7 @@ export const coreEnv = {
   // Aadhaar Digi-locker return url
   AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com',
 
-  POKER_NEW_GAME_CASH_GAME: 'https://poker-api-v2.alphabetabox.com/v3',
-  POKER_NEW_GAME_BASE_URL_UAT: 'https://nxtgenapiqa.alphabetabox.com/ngv1-ci',
+  POKER_NEW_GAME_BASE_URL_UAT: 'https://nxtgenapiqa.alphabetabox.com/ngv3-uat',
   POKER_NEW_GAME_BASE_URL_QA: 'https://poker-api-v2.alphabetabox.com/v3',
   POKER_NEW_GAME_BASE_URL_VALUE: 'https://poker-api-v2.alphabetabox.com/v3',
   get POKER_NEW_GAME_BASE_URL() { return this.POKER_NEW_GAME_BASE_URL_VALUE },

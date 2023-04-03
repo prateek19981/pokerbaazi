@@ -11,7 +11,7 @@ export class GetCashGames implements BaseApiHandler {
    */
   async invoke(payload): Promise<APIResult> {
     const result = await ApiService.getInstance().post(`${API_PATH.POKER_NEW_SERVER_CASH_GAMES}`, payload, {
-      baseURL: config.POKER_NEW_GAME_CASH_GAME,
+      baseURL: config.POKER_NEW_GAME_BASE_URL,
       transformResponse: this.transformResponse,
       extras: { timeout: 10000 }
     })
@@ -32,16 +32,15 @@ export class GetCashGames implements BaseApiHandler {
     if (Object.values(data).length) {
       Object.values(data).forEach((item:any) => {
         for (const [gameType, table] of Object.entries(item)) {
-          const { bigBlind, roomName, minBuyIn, joinedUserCount, smallBlind } = table?.[COIN_TYPE.CASH] || {}
+          const { roomName, joinedUserCount, miniGameTypeId } = table?.[COIN_TYPE.CASH] || {}
           result.list.push({
+            ...table?.[COIN_TYPE.CASH] || {},
             coinType: COIN_TYPE.CASH,
-            bigBlind,
-            gameId: gameType,
-            id: roomName,
+            gameId: miniGameTypeId,
+            id: roomName + '_' + item.configId,
             listType: GAME_LIST_TYPE.CASH_GAME,
-            minBuyIn,
             playersCount: joinedUserCount,
-            smallBlind,
+            newGameEngine: true,
           })
         }
       })
