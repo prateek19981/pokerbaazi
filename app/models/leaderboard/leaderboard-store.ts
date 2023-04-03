@@ -137,7 +137,6 @@ const leaderboardActions = self => ({
     const params = { filter_type: filterType }
     try {
       const { msg } = yield Api.getMyLeaderboards(params)
-      console.log("Msg: ", msg)
       self.myRecentLeaderboards = msg?.lbList || []
       // return self.myRecentLeaderboards
     } catch (e) {
@@ -149,7 +148,6 @@ const leaderboardActions = self => ({
     const params = { filter_type: 'recently,currently,mostly' }
     try {
       const { msg } = yield Api.getMyLeaderboards(params)
-      console.log("Msg: ", msg)
       self.myLeaderboardData = msg || {}
     } catch (e) {
       return null
@@ -295,7 +293,6 @@ const leaderboardActions = self => ({
     const isLeaderboardActive = data?.isActive
     const { endDate, intervals } = data
 
-    console.log("END : ", endDate)
     const today = formatDate(Date.now(), DATE_FORMAT.YYYY_MM_DD)
     let date = checkIsAfter(today, endDate) ? endDate : today
     const currentTime = formatDate(null, DATE_FORMAT.HH)
@@ -374,7 +371,6 @@ const leaderboardActions = self => ({
       self.startDate = startDate
       self.currentUser = currentUserData
       self.topUsers = topUsers
-      console.log("Pohonch gaya : ", userList)
       self.updateMyLeaderboardUsers(userList)
       return currentUserData
     } catch (e) {

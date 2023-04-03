@@ -13,6 +13,7 @@ import { makeStyles } from './cash-leaderboard-listing-v2.styles'
 import { FloatingRedirection } from '../components/floating-redirection'
 import Treasure from '../assets/lottie/treasure-lottie.json'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const CashLeaderboardListing = observer((props: any) => {
   const { colors, isDark } = useTheme()
@@ -88,7 +89,7 @@ export const CashLeaderboardListing = observer((props: any) => {
           />
         )}
       </View>
-      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} />
+      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} animated={Device.OS === 'android'} />
     </View>
   )
 })

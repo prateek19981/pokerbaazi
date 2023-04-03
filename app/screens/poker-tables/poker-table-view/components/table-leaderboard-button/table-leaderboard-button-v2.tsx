@@ -101,7 +101,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
       interval.current.endTime = endTime
       setLeaderboardData(leaderboardData)
       setProgress(getProgress())
-    }, 2000)
+    }, 3000)
   }, [])
 
   const handleOpenLeaderboard = useCallback(async () => {
