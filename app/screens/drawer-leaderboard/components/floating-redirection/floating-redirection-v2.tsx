@@ -27,7 +27,7 @@ interface FloatingRedirectionProps {
 
 export const FloatingRedirection = (props: FloatingRedirectionProps) => {
   const navigation = useNavigation()
-  const { type, goBackRoute = null, goBackParams = {}, isBottomTab = false, animated } = props
+  const { type, goBackRoute = null, goBackParams = {}, isBottomTab = false, animated = false } = props
   const title = type === 'cash' ? 'CASH GAMES' : 'TOURNAMENTS'
 
   const right = useSharedValue(0)
@@ -47,7 +47,7 @@ export const FloatingRedirection = (props: FloatingRedirectionProps) => {
     }
 
     return () => {
-      cancelAnimation(right)
+      animated && cancelAnimation(right)
     }
   })
 
@@ -58,16 +58,29 @@ export const FloatingRedirection = (props: FloatingRedirectionProps) => {
     }
   })
 
+  if (animated) {
+    return <CustomTouchableOpacity style={[styles.StickyFooterContainer, isBottomTab && styles.StickyFooterContainerBottom]} onPress={onPress}>
+    <View style={styles.IconContainer}>
+      <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.arrowBack} />
+    </View>
+
+    <Animated.View style={animatedText}>
+      <CustomText style={styles.StickyFooterText} numberOfLines={1}>{title}</CustomText>
+      <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
+    </Animated.View>
+  </CustomTouchableOpacity>
+  }
+
   return (
     <CustomTouchableOpacity style={[styles.StickyFooterContainer, isBottomTab && styles.StickyFooterContainerBottom]} onPress={onPress}>
       <View style={styles.IconContainer}>
         <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.arrowBack} />
       </View>
 
-      <Animated.View style={animatedText}>
+      <View style={styles.TextContainer}>
         <CustomText style={styles.StickyFooterText} numberOfLines={1}>{title}</CustomText>
         <IconHeader icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />
-      </Animated.View>
+      </View>
     </CustomTouchableOpacity>
   )
 }

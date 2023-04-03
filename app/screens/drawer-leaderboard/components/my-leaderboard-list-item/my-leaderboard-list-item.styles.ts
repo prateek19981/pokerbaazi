@@ -245,7 +245,6 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       flexDirection: 'row',
       alignItems: 'center',
     } as ViewStyle,
-
     durationInfo: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -255,10 +254,27 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       marginBottom: 5,
       height: 18,
     } as ViewStyle,
+    paidPlacesContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      borderRadius: 10,
+      height: 18,
+      paddingRight: 8,
+      position: 'absolute',
+      bottom: 0,
+      left: '40%',
+      borderWidth: 0.5,
+      borderColor: colors.palette.gold6F,
+    } as ViewStyle,
     durationText: {
       fontFamily: fonts.regular,
       fontSize: 10,
       color: colors.palette.black,
+    } as TextStyle,
+    PaidPlacesText: {
+      fontFamily: fonts.regular,
+      fontSize: 10,
+      color: colors.palette.white,
     } as TextStyle,
 
     StatIcon: {
@@ -308,5 +324,19 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
     SmallCupContainer: {
       backgroundColor: colors.palette.greyE6B,
       borderRadius: 10,
+    },
+    RupeeContainer: {
+      backgroundColor: colors.transparent,
+      borderRadius: 10,
+      width: 18,
+      height: 18,
+      justifyContent: 'center',
+      alignItems: 'center',
+      borderWidth: 1,
+      borderColor: colors.palette.gold6F
+    },
+    RupeeText: {
+      color: colors.palette.green65,
+      paddingLeft: 4
     },
   })

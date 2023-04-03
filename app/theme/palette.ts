@@ -760,6 +760,7 @@ export const palette = {
   royalBlue: '#003775',
   silver: '#5D5D5D',
   golden: '#766300',
+  gold6F: '#DEAA6F',
   platinum: '#3F3F3F',
 
   primaryColor: '#0076E3',

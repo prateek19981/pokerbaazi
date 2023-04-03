@@ -89,7 +89,7 @@ export const CashLeaderboardListing = observer((props: any) => {
           />
         )}
       </View>
-      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} animated={Device.OS === 'android'} />
+      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} animated={true} />
     </View>
   )
 })

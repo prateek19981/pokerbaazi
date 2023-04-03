@@ -139,7 +139,7 @@ export const getLeaderboardDetails = (item, isDark) => {
 }
 
 export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedPromotionIndex }: any) => {
-  const { name = '', prizePool = '', gameType = '', stakesGroup = 'micro' } = item
+  const { name = '', prizePool = '', gameType = '', stakesGroup = 'micro', paidPlaces = '' } = item
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark, stakesGroup)
 
@@ -296,6 +296,14 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
           true,
           false,
         )}`}</CustomText>
+      </CustomGradient>
+
+      <CustomGradient colors={[colors.palette.transparent, colors.palette.white + '10', colors.palette.gold6F + '1A']} style={styles.paidPlacesContainer} useAngle={true} angle={90}>
+          <View style={styles.RupeeContainer}>
+            <CustomText style={styles.RupeeText}>{`\u20B9 `}</CustomText>
+          </View>
+          <CustomImage source={images['image_gold_person']} resizeMode='contain' height={12} width={20}/>
+          <CustomText style={styles.PaidPlacesText}>{paidPlaces}</CustomText>
       </CustomGradient>
 
       {gameType === 'plo' ? (

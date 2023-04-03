@@ -91,14 +91,24 @@ const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, tex
         width.value = withDelay(3000, withTiming(0, { duration: 200 }))
       }))
     }
-    return () => cancelAnimation(width)
+    return () => animated && cancelAnimation(width)
   }, [])
+
+  if (animated) {
+    return <CustomTouchableOpacity
+    style={containerStyle}
+    onPress={openInfoModal}
+  >
+    <Icon name="info-icon-big" color={colors.text} size={12} />
+    <Animated.Text style={animated ? styling : textStyle}>{text}</Animated.Text>
+  </CustomTouchableOpacity>
+  }
   return <CustomTouchableOpacity
   style={containerStyle}
   onPress={openInfoModal}
 >
   <Icon name="info-icon-big" color={colors.text} size={12} />
-  <Animated.Text style={animated ? styling : textStyle}>{text}</Animated.Text>
+  <CustomText style={textStyle}>{text}</CustomText>
 </CustomTouchableOpacity>
 })
 

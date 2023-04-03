@@ -855,6 +855,7 @@ export const images = {
   'image_life_time_winnings': getSource(require('../../screens/drawer-leaderboard/assets/life-time-winnings.webp')),
   'image_winner_podium_1': getSource(require('../../screens/drawer-leaderboard/assets/winner-podium-1.webp')),
   'image_versus_1': getSource(require('../../screens/drawer-leaderboard/assets/versus-1.webp')),
+  'image_gold_person': getSource(require('../../screens/drawer-leaderboard/assets/gold-person.webp')),
 
   'image_extra_time': getSource(require('../../screens/poker-tables/poker-table-view/assets/extra-time-icon.png')),
   'show_rank': getSource(require('../../screens/poker-tables/poker-table-view/assets/rank.webp')),
