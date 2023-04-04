@@ -7,8 +7,9 @@ import { CustomPressable, CustomText, CustomTextInput, SwipeModalNonAnimated } f
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { Device } from '@utils'
+import { Device, EVENT_INITIATIONS } from '@utils'
 import { useStores } from '@models'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
@@ -45,8 +46,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const buyChips = useRef(() => {
     hide()
     if (Device.isFull) {
-      const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-      navigation.navigate('CashierAddCash', params)
+      PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.GAME_TABLE)
     } else {
       store.CashierStore.claimPracticeChips()
     }

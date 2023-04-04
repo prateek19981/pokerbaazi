@@ -2,16 +2,28 @@ import React, { forwardRef, memo, MutableRefObject, useEffect, useImperativeHand
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageRef, CustomText, CustomTouchableOpacity, Divider, HeaderAddCashButton, HowToPlayTile, IconAvatar, Icon, SwipeModal } from '@components'
-import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import {
+  CustomImage,
+  CustomImageRef,
+  CustomText,
+  CustomTouchableOpacity,
+  Divider,
+  HeaderAddCashButton,
+  HowToPlayTile,
+  Icon,
+  IconAvatar,
+  SwipeModal,
+} from '@components'
+import { AppHaptics, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE } from '@constants'
+import { GAME_LIST_TYPE } from '@constants'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { MODAL_WIDTH } from '../constants'
 import { styles } from './poker-modal-menu.styles'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 interface PokerModalMenuComponentProps {
   isVisible: boolean
@@ -102,36 +114,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const onPressUserInfo = () => {
     hide()
     requestAnimationFrame(() => {
-      navigation.navigate('HomeNavigator', {
-        screen: 'DrawerMyInfo',
-        params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } },
-      })
+      PokerGameUtils.handleProfile(navigation, store, "")
     })
   }
 
   const goBack = () => {
-    const navigationParams: any = {
-      from: 'PokerTable',
-    }
-    let screen = 'HomeCashGames'
-    if (gameState?.isFreeRollTourney) {
-      screen = 'HomePracticeGames'
-    } else if (gameState?.isSng) {
-      screen = 'HomeSitAndGo'
-    } else if (gameState?.isTourney) {
-      screen = 'HomeTourney'
-    } else if (gameState?.isPrivateTable) {
-      screen = 'HomePrivateGames'
-    } else if (gameState?.isPracticeGame) {
-      screen = 'HomePracticeGames'
-      navigationParams.tab = FREEROLL_PRACTICE_TABS.practice.name
-    } else if (gameState?.isAllInFold) {
-      screen = 'HomeCashGames'
-      navigationParams.gameListType = GAME_LIST_TYPE.All_IN_OR_FOLD
-    } else {
-      navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
-    }
-    navigation.navigate('HomeNavigator', { screen, params: navigationParams, disableAnimation: true })
+    PokerGameUtils.goBackFromTable(navigation, gameState)
   }
 
   useEffect(
@@ -308,8 +296,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const cashierHandler = () => {
     hide()
-    navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
-    navigation.navigate('Cashier')
+    PokerGameUtils.handleCashier(navigation, store, EVENT_INITIATIONS.TABLE_MENU)
   }
 
   const onLeaderboardPress = () => {
@@ -634,8 +621,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               addIconWrapper={styles.AddIconWrapper}
               addIconSize={14}
               onPressAddCash={() => {
-                const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-                navigation.navigate('CashierAddCash', params)
+                PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.HEADER_ADD_CASH)
               }}
             />
           </View>
@@ -660,7 +646,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const [isVisible, setVisible] = useState<any>(false)
 
   const show = useRef(() => {
-    store.CashierStore.getCashierData(false, false)
+    store.CashierStore?.getCashierData(false, false)
     setActiveTable(store.PokerTables.activeTable)
     setVisible(true)
     gameMenuModalRef.current?.show()
