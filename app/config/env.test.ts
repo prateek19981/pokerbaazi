@@ -109,9 +109,9 @@ export const coreEnv = {
   set POKER_NEW_GAME_BASE_URL(val) { this.POKER_NEW_GAME_BASE_URL_VALUE = val },
 
   SFS_SERVER: {
-    SFS_ADDRESS_QA: 'pokermainlobby-v2.alphabetabox.com',
+    SFS_ADDRESS_QA: 'pokermainlobby-v2.alphabetabox.com:443',
     SFS_ADDRESS_UAT: 'pokermainlobby.alphabetabox.com:443',
-    SFS_ADDRESS_VALUE: 'pokermainlobby-v2.alphabetabox.com',
+    SFS_ADDRESS_VALUE: 'pokermainlobby-v2.alphabetabox.com:443',
     get address () { return this.SFS_ADDRESS_VALUE },
     set address (val) { this.SFS_ADDRESS_VALUE = val },
     useSSL: true,
