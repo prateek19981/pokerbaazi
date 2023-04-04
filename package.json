@@ -66,7 +66,7 @@
     "@shopify/flash-list": "1.4.1",
     "@sparkfabrik/react-native-idfa-aaid": "1.0.0",
     "axios": "0.27.2",
-    "clevertap-react-native": "1.0.0",
+    "clevertap-react-native": "1.0.2",
     "credit-card-type": "9.1.0",
     "deprecated-react-native-prop-types": "4.0.0",
     "expo": "47.0.13",
