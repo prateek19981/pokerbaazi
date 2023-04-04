@@ -484,7 +484,7 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
   const onBuyInPress = useRef(async (buyInAmount) => {
     showLoader()
     if (buyInEnabledRef.current) {
-      const { roomName, serverAddress, sitOutRefId, prevUniquePlayerId, bigBlind, miniGameTypeId, coinType } = zoomGameSelected?.current || {}
+      const { roomName, serverAddress, sitOutRefId, prevUniquePlayerId, bigBlind, miniGameTypeId, coinType, configId } = zoomGameSelected?.current || {}
       buyInEnabledRef.current = false
       if (zoomGameSelected?.current?.lobbyId === LOBBY_ID.ZOOM_GAME) {
         await store.PokerTables.joinZoomGameRequest(
@@ -499,7 +499,7 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
           }
         )
       } else if (zoomGameSelected?.current?.lobbyId === LOBBY_ID.RING_GAME) {
-        await store.PokerTables.joinGameRequest(0, buyInAmount, GAME_TYPE.RING_GAME, bigBlind, miniGameTypeId, coinType)
+        await store.PokerTables.joinGameRequest(configId, buyInAmount, GAME_TYPE.RING_GAME, bigBlind, miniGameTypeId, coinType)
       }
     }
     hide(false)

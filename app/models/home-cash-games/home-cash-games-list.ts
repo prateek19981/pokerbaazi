@@ -231,7 +231,7 @@ export const HomeCashGamesGroupsListModel = types
         self.aofList = flashGameList
       }
 
-      if (gameList?.length) {
+      if (gameList?.length || cashGameNGEList?.length) {
         self.ringList = [...cashGameNGEList, ...gameList]
       }
 
