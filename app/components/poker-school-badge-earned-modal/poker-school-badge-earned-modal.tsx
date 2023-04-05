@@ -9,7 +9,7 @@ import { Sentry } from '@services'
 import { translate } from '@translate'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
-import { SwipeModal } from '../swipe-modal'
+import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { Icon } from '../icon'
 
 import GenericBadgeInfo from '../../screens/poker-school-home/assets/genric-badge-info.svg'

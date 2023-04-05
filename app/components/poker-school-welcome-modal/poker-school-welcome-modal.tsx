@@ -9,7 +9,7 @@ import { config } from '@config'
 import { translate } from '@translate'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
-import { SwipeModal } from '../swipe-modal'
+import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { LoadProgress } from '../load-progress'
 import { Icon } from '../icon'
 

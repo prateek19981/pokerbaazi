@@ -11,7 +11,8 @@ import {
   CustomTouchableOpacity,
   Icon,
   IconAvatar,
-  SwipeModalNonAnimated,
+  ModalType,
+  SwipeModal
 } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, FlatList, formatDate, getAvatarIcon, images } from '@utils'
 import { colors } from '@theme'
@@ -833,11 +834,12 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   }
 
   return (
-      <SwipeModalNonAnimated
+      <SwipeModal
         ref={playerInfoModalRef}
         onBackdropPress={hideModal}
         showHeader={false}
         tag={'PokerModalPlayerDetails PlayerInfo'}
+        modalType={ModalType.NON_ANIMATED}
       >
         <View style={styles.Container}>
           <View style={styles.SubUserDetailContainer}>
@@ -884,6 +886,6 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
           </View>
 
         </View>
-      </SwipeModalNonAnimated>
+      </SwipeModal>
   )
 }))
