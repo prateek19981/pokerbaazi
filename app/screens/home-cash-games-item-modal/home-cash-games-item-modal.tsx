@@ -130,7 +130,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   useEffect(() => {
     if (item.newGameEngine) {
       (async () => {
-        await store.HomeCashGamesTables.getTableList(item.configId, item.lobbyId)
+        await store.HomeCashGamesTables.getTableList(item.smallBlind, item.bigBlind, item.gameId, item.coinType)
         setFetchingData(false)
       })()
     }

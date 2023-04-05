@@ -1,5 +1,5 @@
 import { Buffer } from 'buffer'
-import { Sentry } from '../services/sentry'
+import { Sentry } from '@services'
 
 export const camelize = (str) => {
   return str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase())

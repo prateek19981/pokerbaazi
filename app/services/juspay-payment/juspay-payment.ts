@@ -69,7 +69,7 @@ const JuspayCore = {
       } else {
         juspayError = capitalize(errorMessage.split('_').join(' '))
       }
-      JuspayCore.errorListener({ isAborted, customError: juspayError, errorCode, error, errorMessage })
+      JuspayCore.errorListener({ isAborted, customError: juspayError, errorCode, error, errorMessage, payload })
     } else if (orderId && action) {
       JuspayCore.successListener(payload)
     }
@@ -207,7 +207,7 @@ const JuspayCards = {
       cardNumber: cardNo,
       cardExpMonth: expiryMonth,
       cardExpYear: expiryYear,
-      saveToLocker
+      saveToLocker,
     }
     return JuspayCore.process(payload)
   },
@@ -220,7 +220,7 @@ const JuspayCards = {
       cardSecurityCode,
       endUrls: [config.PAYMENT_RETURN_URL],
       cardToken,
-      paymentMethod: getCardType(cardNo)
+      paymentMethod: getCardType(cardNo),
     }
     return JuspayCore.process(payload)
   }

@@ -1,6 +1,6 @@
 import { RoomHandler } from '../../connector'
 import { DEALER_CARDS_REQUEST } from '../sfs-connector-methods'
-import { Sentry } from '../../../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'

@@ -1,9 +1,9 @@
 import React from 'react'
-import { View } from 'react-native'
+import { StyleProp, View, ViewStyle } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
 
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
-import { images, DATE_FORMAT, getFormattedDateInUTC } from '@utils'
+import { CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import { images, DATE_FORMAT, getFormattedDateInUTC, } from '@utils'
 import { useTheme } from '@theme'
 
 import TicketIcon from '../assets/tab-satellite.svg'
@@ -13,16 +13,17 @@ import { useNavigation } from '@react-navigation/native'
 
 interface TicketProps {
   name: string
-  time: string
+  time: string | number
   serverId: string
   serverUrl:string
   tourneyId: any
+  containerStyle?: StyleProp<ViewStyle>
 }
 
 export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { name, time, serverId, serverUrl, tourneyId } = props
+  const { name, time, serverId, serverUrl, tourneyId, containerStyle = {} } = props
   const navigation = useNavigation()
   const date = new Date(time)
   const gradient = [colors.palette.lighterGrey, colors.palette.offWhite]
@@ -42,7 +43,7 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
 
   return (
     <CustomTouchableOpacity onPress={onTicketPressNavigate}>
-    <View style={styles.TicketContainer}>
+    <View style={[styles.TicketContainer, containerStyle]}>
       <View style={styles.Rectangle}>
         <LinearGradient
           style={styles.leftCircle}
@@ -50,11 +51,12 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
           start={{ x: 0, y: 0.4 }}
           end={{ x: 1, y: 0 }}
         >
-        <View ></View>
         </LinearGradient>
-        <TicketIcon />
+        <View style={styles.IconContainer}>
+          <TicketIcon height={35} width={35}/>
+        </View>
       <View style={styles.RightContainer}>
-        <CustomText style={styles.TournamentName}>{name}</CustomText>
+        <CustomText style={styles.TournamentName} numberOfLines={1}>{name}</CustomText>
         <View style={styles.Date}>
         <CustomText style={styles.TournamentDate}>{getFormattedDateInUTC(date, DATE_FORMAT.DD_MMM_YYYY, true)}</CustomText>
         <LinearGradient
@@ -69,13 +71,15 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
         </LinearGradient>
         </View>
       </View>
+      <View style={styles.RightIconContainer}>
+        <Icon name={'more-arrow'} size={12} color={colors.palette.black}/>
+      </View>
       <LinearGradient
           style={styles.rightCircle}
           colors={[colors.palette.grey4E4, colors.palette.white, colors.palette.white]}
           start={{ x: 0, y: 0.6 }}
           end={{ x: 1, y: 1 }}
         >
-      <View></View>
       </LinearGradient>
       </View>
       <View style={styles.BottomPanel}>

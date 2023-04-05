@@ -1,5 +1,4 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
 import { Device } from '@utils'
 
 const viewportHeight = Device.screenHeight
@@ -139,4 +138,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: isDark ? colors.palette.blackT85 : colors.palette.whiteT90,
     bottom: Device.isIOS ? Device.insetBottom + 44 : 58
   } as ViewStyle,
+
+  Timer: {
+    color: colors.palette.black00,
+  } as TextStyle,
 })

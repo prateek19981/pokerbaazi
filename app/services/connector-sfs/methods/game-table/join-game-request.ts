@@ -58,18 +58,25 @@ interface JoinGameRequestParams {
   gameType: GAME_TYPE
   roomName: string
   sendRequest?:boolean
+  bigblind: number,
+  miniGameType: number,
+  coinType: number
 }
 async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams) {
   try {
+    const { buyInAmount, configId, gameType, bigblind, miniGameType, coinType, roomName } = params
     const data = {
-      buyInAmount: params.buyInAmount,
-      configId: params.configId,
-      gameType: params.gameType,
+      buyInAmount,
+      configId,
+      gameType,
+      bigblind,
+      miniGameType,
+      coinType
     }
     const response: any = await this.emitAsync(
       LOBBY_JOIN_GAME,
       data,
-      params.roomName,
+      roomName,
       [
         {
           triggerAction: LOBBY_JOIN_GAME,

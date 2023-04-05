@@ -7,6 +7,9 @@ import { Sentry } from '@services'
 import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
+const MAX_POLLING_TIMER = 300 // seconds
+const POLLING_INTERVAL = 5 // seconds
+
 const defaultPaymentStatusInfo = {
   amount: '',
   createdDate: '',
@@ -92,9 +95,10 @@ const updateDataActions = (self) => ({
       appliedDepositCode: self.appliedDepositCode,
       amount: self.amount,
       selectedPaymentMethod: self.selectedPaymentMethod,
-      paymentStatus: !isDetailsSubmitted && !isAborted ? 'failed' : '',
+      paymentStatus: !isDetailsSubmitted && !isAborted ? 'Failed' : '',
       minDepositForAppliedCode: self.minDepositForAppliedCode,
     }
+    // self.pollingCount = 0
     self.paymentUrl = ''
     self.updateSelectedNetBankingOption({ value: '', label: '' })
     self.selectedWallet = { name: '', code: '' }
@@ -106,6 +110,24 @@ const updateDataActions = (self) => ({
 
   clearLastTransaction: () => {
     self.lastTransaction = {}
+  },
+
+  hidePaymentNudge: (value) => {
+    self.showPaymentNudge = value
+  },
+
+  nudgePollingHandler: (nudgePollingTimerLeft, value) => {
+    self.nudgePolling = value
+    self.pollingTimeLeft = nudgePollingTimerLeft
+    self.clearGetPaymentStatusPolling()
+  },
+
+  clearPaymentStatusScreenPolling: (value) => {
+    self.paymentStatusScreenPolling = value
+  },
+
+  clearPaymentStatus: () => {
+    self.paymentStatusInfo.paymentStatus = ''
   },
 
   clearPaymentData: () => {
@@ -148,8 +170,8 @@ const paymentActions = (self) => ({
 
   depositCash: flow(function* () {
     try {
-      let payload:any
-      if (self.selectedPaymentMode === PaymentModes.PAYU) {
+      let payload: any
+      if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
         payload = self.getAddCashPayloads()
       } else {
         payload = { amount: self.amount, code: self.appliedDepositCode, gateway_code: self.selectedPaymentMode }
@@ -262,7 +284,6 @@ const paymentActions = (self) => ({
     try {
       self.isGettingPaymentStatus = true
       self.paymentStatusInfo.paymentStatus = ''
-
       const payload = { txn_id: self.paymentParameters.txnid }
       const result = yield Api.getPaymentStatus(payload)
       result.msg.rcb = result.msg.rcb + ''
@@ -274,7 +295,11 @@ const paymentActions = (self) => ({
       }
       self.rootStore.UserStore.updateSelectedStateName(result.msg?.userSelectedState)
       self.isGettingPaymentStatus = false
+      if (['Success', 'Failed'].includes(self.paymentStatusInfo.paymentStatus)) {
+        self.clearGetPaymentStatusPolling()
+      }
     } catch (error) {
+      self.showPaymentNudge = false
       self.isGettingPaymentStatus = false
       self.rootStore.showApiError({
         error,
@@ -283,6 +308,40 @@ const paymentActions = (self) => ({
       })
     }
   }),
+
+  updatePollingTimeLeft: function() {
+    if (self.pollingTimeLeft >= 0) {
+      self.pollingTimeLeft -= 1
+      if (self.pollingTimeLeft <= 0 && (self.paymentStatusInfo.paymentStatus === 'Pending' || self.paymentStatusInfo.paymentStatus === '')) {
+        self.paymentStatusInfo.paymentStatus = 'Failed'
+        self.clearPaymentState(false, false)
+        self.clearGetPaymentStatusPolling()
+      }
+
+      if ((self.pollingTimeLeft % POLLING_INTERVAL === 0) && !(['Success', 'Failed'].includes(self.paymentStatusInfo.paymentStatus))) {
+        self.getPaymentStatus()
+      }
+    } else {
+      self.clearGetPaymentStatusPolling()
+    }
+  },
+
+  startPaymentStatusPolling: function () {
+    if (!self.nudgePolling) {
+      self.pollingTimeLeft = MAX_POLLING_TIMER
+      self.isPolling = true
+    }
+    self.paymentStatusInfo.paymentStatus = ''
+
+    self.pollingTimer = setInterval(() => {
+      self.updatePollingTimeLeft()
+    }, 1000)
+  },
+
+  clearGetPaymentStatusPolling: function () {
+    self.isPolling = false
+    clearInterval(self.pollingTimer)
+  },
 
   getWithdrawPaymentStatus: flow(function* (txnId: string) {
     try {
@@ -444,6 +503,7 @@ export const PaymentModel = types
     selectedWallet: { name: '', code: '' },
     availableApps: null,
     lastTransaction: {},
+    showPaymentNudge: false,
     appliedDepositCode: null,
     amountSuggestions: null,
     paymentStatusInfo: defaultPaymentStatusInfo,
@@ -470,4 +530,9 @@ export const PaymentModel = types
     lastUsed: null,
     searchedBankText: '',
     lastBankUpdatedTimeStamp: 0,
+    isPolling: false,
+    pollingTimer: '',
+    pollingTimeLeft: 0,
+    paymentStatusScreenPolling: false,
+    nudgePolling: false
   }))

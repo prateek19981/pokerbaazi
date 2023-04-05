@@ -1,5 +1,5 @@
 import { TABLE_INIT_REQUEST } from '../sfs-connector-methods'
-import { Sentry } from '../../../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 import { RoomHandler } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID, HAND_RANK } from '../../constants'

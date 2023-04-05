@@ -76,10 +76,15 @@ export const HomeCashGamesTablesListModel = types
       self.isLoading = false
     }),
 
-    getTableList: flow(function*(configId, lobbyId) {
+    getTableList: flow(function*(smallBlind: number, bigBlind: number, miniGameTypeId: number, coinTypeId: number) {
       self.isLoading = true
       try {
-        const response = yield Api.getTableList({ lobbyId, configId })
+        const response = yield Api.getTableList({
+          smallBlind,
+          bigBlind,
+          miniGameTypeId,
+          coinTypeId,
+        })
         const list = response?.msg?.list
         self.setList(list)
         return list

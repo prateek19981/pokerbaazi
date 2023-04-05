@@ -19,7 +19,7 @@ export const TableFTDBonusButton = observer((props: TableFTDBonusButtonProps) =>
   const { table } = props
   const navigation = useNavigation()
   const store = useStores()
-  const { ftdBonusAmount } = store.CashierStore
+  const { ftdBonusAmount } = store.CashierStore || {}
 
   const handlePress = useCallback(() => {
     navigation.navigate('FTDBonusDetails', {

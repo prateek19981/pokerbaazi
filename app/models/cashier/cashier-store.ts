@@ -39,6 +39,10 @@ export const CashierModel = types
     bonusModalData: {},
     ftdBonusAmount: 0,
     showBonusEnquiry: false,
+    showPendingDeposit: true,
+    pendingDeposits: [],
+    failedDeposits: [],
+    showFailedDeposit: true,
   }))
   .actions((self) => ({
     updateCashierDetails: (balances) => {
@@ -54,6 +58,32 @@ export const CashierModel = types
       self.commission = balances.commission.withdrawable || 0
       self.ftdBonusAmount = balances?.fpp_bonus?.total || 0
       self.showBonusEnquiry = !!balances?.fpp_bonus?.have_fpp
+      if (balances?.pending_deposit?.total_records >= 1) {
+        self.pendingDeposits = balances?.pending_deposit?.list.map((p) => ({
+          status: p.status,
+          txnID: p.txnid,
+          amount: p.amount,
+          createdOn: p.created_date,
+          updatedOn: p.updated_date,
+        }))
+      }
+      if (balances?.failed_deposit?.total_records >= 1) {
+        self.failedDeposits = balances?.failed_deposit?.list.map((p) => ({
+          status: p.status,
+          txnID: p.txnid,
+          amount: p.amount,
+          createdOn: p.created_date,
+          updatedOn: p.updated_date,
+        }))
+      }
+    },
+
+    setShowPendingDeposit: (value) => {
+      self.showPendingDeposit = value
+    },
+
+    showFailedDeposit: (value) => {
+      self.showFailedDeposit = value
     },
 
     setRedeemBonusAmount: (amount = 0) => {

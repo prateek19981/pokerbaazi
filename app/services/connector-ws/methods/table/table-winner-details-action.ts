@@ -1,5 +1,5 @@
 import { TableConnector } from '@services'
-import { Sentry } from '../../../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 import _ from 'lodash'
 
 function getCardRank(this: TableConnector, rank: string) {

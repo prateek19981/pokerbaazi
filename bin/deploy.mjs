@@ -13,7 +13,7 @@ const deployFile = path.resolve(__dirname, '../app/config/deploy.json')
 const deployScript = path.resolve(__dirname, '../bin/deploy.mjs')
 const buildGradleFile = path.resolve(__dirname, '../android/app/build.gradle')
 
-const COMMIT_MSG = 'Deploying $VERSION$'
+const COMMIT_MSG = 'BUILD: $VERSION$'
 const APK_STAGING_URL = 'https://mobile.alphabetabox.com/sources/$TYPE$/PokerBaazi-$TYPE$-$VERSION$.apk'
 const APK_RELEASE_URL = 'https://mobile.pokerbaazi.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
 const IPA_TEST_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793'

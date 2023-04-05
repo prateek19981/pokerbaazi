@@ -3,9 +3,6 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AddNewCardContainer: {
-    paddingLeft: 16,
-    paddingRight: 15,
-    paddingVertical: 17,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
@@ -19,9 +16,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   AddCardIconContainer: {
-    height: 18,
-    width: 26,
-    borderRadius: 2,
+    height: 40,
+    width: 40,
+    borderRadius: 8,
     borderWidth: 1,
     borderColor: isDark ? colors.palette.white : colors.palette.blue04,
     alignItems: 'center',
@@ -31,17 +28,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   AddNewCardTittleText: {
     fontFamily: fonts.medium,
-    fontSize: 12,
-    lineHeight: 17,
-    color: isDark ? colors.palette.white : colors.palette.blue67
-  } as TextStyle,
+    fontSize: 14,
+    color: '#212427'
+    } as TextStyle,
 
   AddNewCardDescriptionText: {
     fontFamily: fonts.regular,
     fontSize: 12,
-    lineHeight: 17,
+    // lineHeight: 17,
     color: colors.palette.grey8C,
-    marginVertical: 5
+    marginTop: 4
   } as TextStyle,
 
   AddCardMethodContainer: {
@@ -60,6 +56,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   Flex: {
-    flex: 1
+    flex: 1,
+    justifyContent: 'center',
   }
 })

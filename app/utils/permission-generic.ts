@@ -1,6 +1,6 @@
 import { request, check, RESULTS, PERMISSIONS } from 'react-native-permissions'
 import { Device } from '@baazi-games/rn-utils-device'
-import { Sentry } from '../services/sentry'
+import { Sentry } from '@services'
 import { trackEventCleverTap, TRACK_EVENTS } from './track-events'
 
 export const requestPermission = async (permission, authStore = null) => {

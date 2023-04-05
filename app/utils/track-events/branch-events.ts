@@ -1,6 +1,6 @@
 import { Logger } from '@baazi-games/rn-services-logger'
 
-import { Sentry } from '../../services/sentry'
+import { Sentry } from '@services'
 import { RNBranch } from '../../services/branch'
 import { deeplinkNavigate } from '../deeplink-navigate'
 import { convertValuesToString, parseString } from '../helper'

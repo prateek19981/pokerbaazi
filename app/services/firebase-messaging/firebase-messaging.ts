@@ -3,7 +3,7 @@ import messaging from '@react-native-firebase/messaging'
 import { config } from '@config'
 
 import { getFirebaseUser } from '../firebase-oauth/react-hooks/firebase-config'
-import { Storage } from '../../utils/storage'
+import { Storage } from '@baazi-games/rn-utils-storage'
 import { Device } from '@baazi-games/rn-utils-device'
 
 type TokenRefreshCallback = ({ deviceToken, firebaseIdToken }) => void

@@ -5,7 +5,7 @@ import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
 import { DummyRoomHandler } from '../../connector'
 import { HOLE_CARDS_REQUEST } from '../dummy-connector-methods'
 import { Logger } from '@baazi-games/rn-services-logger'
-import { Sentry } from '../../../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'

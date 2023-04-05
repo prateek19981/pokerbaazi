@@ -1,21 +1,13 @@
-// This is the first file that ReactNative will run when it starts up.
-//
-// We jump out of here immediately and into our main entry point instead.
-//
-// It is possible to have React Native load our main module first, but we'd have to
-// change that in both AppDelegate.m and MainApplication.java.  This would have the
-// side effect of breaking other tooling like mobile-center and react-native-rename.
-//
-// It's easier just to leave it here.
 import * as React from 'react'
 import App from './app/app'
-import { CodePush, Device } from '@utils'
-import { Sentry } from '@services'
+import { Device } from '@utils'
+import { Sentry, Logger, CodePush } from '@services'
+import { config } from '@config'
 
 let RootComponent = App
 
 if (!Device.isDebug) {
-  Sentry.init()
+  Sentry.init(config.SENTRY_CONFIG, { logger: Logger, isDebug: Device.isDebug, isRelease: Device.isRelease })
   RootComponent = CodePush({
     checkFrequency: CodePush.CheckFrequency.MANUAL,
     installMode: CodePush.InstallMode.ON_NEXT_RESTART,

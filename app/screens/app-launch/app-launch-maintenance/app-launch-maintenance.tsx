@@ -4,9 +4,8 @@ import { useTheme } from '@theme'
 
 import { makeStyles } from './app-launch-maintenance.styles'
 import { ButtonType, CustomLottieView, CustomPressable, CustomText, ScreenHeader } from '@components'
-import { CodePush } from '@utils'
 import LottieMaintenance from './assets/lottie-maintenance.json'
-import { MaintenanceDataInterface } from '@services'
+import { CodePush, MaintenanceDataInterface } from '@services'
 
 interface AppLaunchMaintenanceProps {
   route: any
