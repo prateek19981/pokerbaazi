@@ -8,10 +8,9 @@ import { useStores } from '@models'
 import { colors } from '@theme'
 
 import { CustomImage, CustomTouchableOpacity } from '../custom-native-components'
-import { SwipeModal } from '../swipe-modal'
+import { ModalAnimation, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { Icon } from '../icon'
 
-import { ModalAnimation } from '../swipe-modal/swipe-modal.props'
 import { CROSS_ICON_MINI_SIZE, CROSS_ICON_SIZE, styles } from './banner-modal.styles'
 
 export const BannerModal: FunctionComponent = observer(() => {

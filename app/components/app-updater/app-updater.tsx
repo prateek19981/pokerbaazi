@@ -12,13 +12,12 @@ import { useStores } from '@models'
 import { CustomLottieView } from '../custom-lottie-view'
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { ProgressBar } from '../progress-bar'
-import { SwipeModal } from '../swipe-modal'
+import { ModalAnimation, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { LoadProgress } from '../load-progress'
 
 import LottieUpdate from './assets/lottie-update.json'
 
 import { makeStyles } from './app-updater.style'
-import { ModalAnimation } from '../swipe-modal/swipe-modal.props'
 
 interface UpdateChangeLogProps {
   type: 'modal' | 'screen'

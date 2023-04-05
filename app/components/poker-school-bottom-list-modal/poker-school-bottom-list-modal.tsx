@@ -3,7 +3,7 @@ import { View } from 'react-native'
 
 import { Device, FlatList } from '@utils'
 import { colors } from '@theme'
-import { SwipeModal } from '../swipe-modal'
+import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { useStores } from '@models'
 import { SchoolItemType } from '@constants'
 

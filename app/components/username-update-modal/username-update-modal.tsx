@@ -9,7 +9,7 @@ import { useStores } from '@models'
 import { BetterInput } from '../better-input'
 import { Button } from '../rn-elements'
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
-import { SwipeModal } from '../swipe-modal'
+import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 
 import { makeStyles } from './username-update-modal.styles'
 

@@ -6,7 +6,7 @@ import { useStores } from '@models'
 import { AppHaptics, deeplinkNavigate } from '@utils'
 import { useTheme } from '@theme'
 
-import { SwipeModal } from '../../../swipe-modal'
+import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { makeStyles } from './notification.style'
 
 interface NotificationProps {

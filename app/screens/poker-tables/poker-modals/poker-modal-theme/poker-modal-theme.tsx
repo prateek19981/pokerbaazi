@@ -100,12 +100,12 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       if (selectedThemeIndex.current > -1) {
         themeItemsList[selectedThemeIndex.current].isActive = false
         setThemeImage(currentDeskRef, themeItemsList, selectedThemeIndex.current)
-        deskRefs[selectedThemeIndex.current].setNativeProps({ style: styles.ThemeBorderBlack })
+        deskRefs[selectedThemeIndex.current]?.setNativeProps({ style: styles.ThemeBorderBlack })
       }
       setThemeImage(currentDeskRef, themeItemsList, newThemeIndex)
 
       themeItemsList[newThemeIndex].isActive = true
-      deskRefs[newThemeIndex].setNativeProps({ style: styles.ThemeBorderBlue })
+      deskRefs[newThemeIndex]?.setNativeProps({ style: styles.ThemeBorderBlue })
       selectedThemeIndex.current = newThemeIndex
     }
   }).current
@@ -116,15 +116,15 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       if (selectedCardIndex.current > -1) {
         cardsItemsList[selectedCardIndex.current].isActive = false
         const cardInfo = cardsItemsList[selectedCardIndex.current]
-        currentCardTheme.current.setIcon(cardInfo.card, cardInfo.key)
-        cardRefs[selectedCardIndex.current].setNativeProps({ style: styles.ThemeBorderBlack })
+        currentCardTheme.current?.setIcon(cardInfo.card, cardInfo.key)
+        cardRefs[selectedCardIndex.current]?.setNativeProps({ style: styles.ThemeBorderBlack })
       }
 
       const cardInfo = cardsItemsList[newCardIndex]
-      currentCardTheme.current.setIcon(cardInfo.card, cardInfo.key)
+      currentCardTheme.current?.setIcon(cardInfo.card, cardInfo.key)
       cardsItemsList[newCardIndex].isActive = true
 
-      cardRefs[newCardIndex].setNativeProps({ style: styles.ThemeBorderBlue })
+      cardRefs[newCardIndex]?.setNativeProps({ style: styles.ThemeBorderBlue })
 
       selectedCardIndex.current = newCardIndex
     }
@@ -137,15 +137,15 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
         cardBackItemsList[selectedCardBackIndex.current].isActive = false
 
         const cardInfo = cardBackItemsList[selectedCardBackIndex.current]
-        currentCardBackTheme.current.setIcon(cardInfo.card, cardInfo.key)
-        cardBackRefs[selectedCardBackIndex.current].setNativeProps({ style: styles.ThemeBorderBlack })
+        currentCardBackTheme.current?.setIcon(cardInfo.card, cardInfo.key)
+        cardBackRefs[selectedCardBackIndex.current]?.setNativeProps({ style: styles.ThemeBorderBlack })
       }
 
       const cardInfo = cardBackItemsList[newCardBackIndex]
-      currentCardBackTheme.current.setIcon(cardInfo.card, cardInfo.key)
+      currentCardBackTheme.current?.setIcon(cardInfo.card, cardInfo.key)
 
       cardBackItemsList[newCardBackIndex].isActive = true
-      cardBackRefs[newCardBackIndex].setNativeProps({ style: styles.ThemeBorderBlue })
+      cardBackRefs[newCardBackIndex]?.setNativeProps({ style: styles.ThemeBorderBlue })
 
       selectedCardBackIndex.current = newCardBackIndex
     }
@@ -300,12 +300,12 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     if (newIndex !== selectedTabIndex.current) {
       if (selectedTabIndex.current > -1) {
         tabItemsList[selectedTabIndex.current].isActive = false
-        tabRefs[selectedTabIndex.current].setNativeProps({ display: 'none' })
-        bottomBarRefs[selectedTabIndex.current].setNativeProps({ opacity: 0 })
+        tabRefs[selectedTabIndex.current]?.setNativeProps({ display: 'none' })
+        bottomBarRefs[selectedTabIndex.current]?.setNativeProps({ opacity: 0 })
       }
       tabItemsList[newIndex].isActive = true
-      tabRefs[newIndex].setNativeProps({ display: 'flex' })
-      bottomBarRefs[newIndex].setNativeProps({ opacity: 1 })
+      tabRefs[newIndex]?.setNativeProps({ display: 'flex' })
+      bottomBarRefs[newIndex]?.setNativeProps({ opacity: 1 })
       selectedTabIndex.current = newIndex
       updateConfig()
     }
