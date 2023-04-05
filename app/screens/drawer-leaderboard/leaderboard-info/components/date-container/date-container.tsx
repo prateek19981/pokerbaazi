@@ -44,7 +44,7 @@ const DateContainer = (props: DateContainerProps) => {
       {renderDivider(stakesGroup)}
 
       <CustomTouchableOpacity
-      onPress={onTimePress}
+      onPress={time && gameType === 'cash' && onTimePress}
       activeOpacity={0.8}
       style={[styles.timeContainer, backgroundStyle]}>
         <CustomImage source={images['image_big_arrow']} height={65} width={65} resizeMode="contain" style={styles.DividerImage}/>

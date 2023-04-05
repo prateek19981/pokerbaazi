@@ -533,8 +533,6 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
     }
   }, [])
 
-  console.log("Active : ", isActive, startingIn, updateNote)
-
   return (
     <>
       {data.length === 2 && gameType === 'cash' && <ListEmptyComponent stakesGroup={stakesGroup}>
