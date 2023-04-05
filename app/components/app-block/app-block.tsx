@@ -6,7 +6,7 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { Device } from '@utils'
 
-import { ModalAnimation, SwipeModal } from '../swipe-modal'
+import { ModalAnimation, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
 import OrangeInfoIcon from '../toaster/assets/orange-info-icon.svg'

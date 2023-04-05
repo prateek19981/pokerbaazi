@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 
-import { SwipeModal } from '../../../swipe-modal'
+import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { CustomText, CustomTouchableOpacity } from '../../../custom-native-components'
 
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
@@ -81,6 +81,7 @@ export const DialogWithView: React.FunctionComponent<DialogWithViewProps> = (pro
       animationOffset={-500}
       showHeader={false}
       containerStyle={styles.ModalContainer}
+      enableSwipe={false}
     >
       <View style={styles.Container} >
         <View style={styles.AlertIconContainer}>

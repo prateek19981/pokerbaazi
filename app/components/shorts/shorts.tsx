@@ -1,7 +1,7 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 
-import { SwipeModal } from '../swipe-modal'
+import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { CustomPressable } from '../custom-native-components'
 
 import { INDICATOR_MARGIN, INDICATOR_SPACING, styles, WIDTH } from './shorts.styles'

@@ -9,7 +9,6 @@ import {
   CustomText,
   CustomTouchableOpacity,
   PersonalisedTargetsPrizeItem,
-  SwipeModal,
 } from '@components'
 import { getCountDownTime, images } from '@utils'
 import { GAME_LIST_TYPE } from '@constants'
@@ -17,7 +16,7 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './personalised-targets-bottom-modal.styles'
-import { ModalAnimation } from '../swipe-modal/swipe-modal.props'
+import { ModalAnimation, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 
 export const PersonalisedTargetsBottomModal = observer(() => {
   const navigation = useNavigation()

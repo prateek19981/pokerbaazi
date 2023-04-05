@@ -7,7 +7,7 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
-import { SwipeModal } from '../swipe-modal'
+import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 
 import { makeStyles } from './clevertap-native-display.styles'
 

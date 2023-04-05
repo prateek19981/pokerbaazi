@@ -3,7 +3,7 @@ import { Modal, View } from 'react-native'
 import DateTimePicker from '@react-native-community/datetimepicker'
 
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
-import { ModalAnimation } from '../swipe-modal'
+import { ModalAnimation } from '@baazi-games/rn-components-swipe-modal'
 
 import { DatePickerProps } from './date-picker.props'
 import { styles } from './date-picker.style'
