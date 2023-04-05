@@ -25,7 +25,7 @@ export const LeaderboardCongratulations = ({ data }) => {
       if (data?.length === 1) {
         clearWinnings()
       }
-    }, 4000)
+    }, 6000)
 
     return () => clearTimeout(unsubscribe)
   }, [])

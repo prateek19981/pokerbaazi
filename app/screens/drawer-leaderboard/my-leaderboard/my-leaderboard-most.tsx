@@ -9,18 +9,23 @@ import { styles } from './my-leaderboard.styles'
 import { FloatingRedirection } from '../components/floating-redirection'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
 import { ListEmptyComponent } from './EmptyComponent'
+import { TinyCarouselReanimated } from '@components'
+import { GAME_LIST_TYPE } from '@constants'
 
 export const MyLeaderboardMost = observer((props: any) => {
-  console.log('Props : ', props)
 
   const store = useStores()
+
+  const banners = store?.AppConfigStore?.leaderboardCashList || []
 
   const { cashLeaderboardData, filteredCashLeaderBoard, filterDetails, myMostLeaderboards } = store.LeaderboardStore
 
   return (
     <View style={styles.Container}>
       {/* <CurrentPromotion styles={styles.Promotion} /> */}
-
+      <View style={styles.BannerContainer}>
+      {banners ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.CASH_GAME} /> : null}
+      </View>
       <View style={styles.FlatListContainer}>
           <LeaderboardList listData={myMostLeaderboards}
           listType={'cash'} promotionType={'myLeaderboard'}

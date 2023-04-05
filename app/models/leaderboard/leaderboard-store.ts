@@ -24,6 +24,11 @@ const leaderboardActions = self => ({
   updateMyLeaderboardUsers: (data) => {
     self.leaderboardUserList = data
   },
+  updateTableLeaderboardData: (key) => {
+    const copy = { ...self.tableLeaderboardData }
+    delete copy[key]
+    self.tableLeaderboardData = copy
+  },
   resetLeaderboardUser: () => {
     self.updateNote = ''
     self.updateDate = ''
@@ -408,8 +413,6 @@ const leaderboardActions = self => ({
         data.selectedPromotionIndex = cashPromotionIndex || 0
         data.success = response.success
       }
-
-      console.log("PREVIOUS ", self.tableLeaderboardData, tableId)
       self.tableLeaderboardData = { ...self.tableLeaderboardData, [tableId]: data }
       return data
     }

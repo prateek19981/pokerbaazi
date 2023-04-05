@@ -53,10 +53,12 @@ export const styles = StyleSheet.create({
   FilterContainerBanners: {
     marginTop: 0,
   } as ViewStyle,
-
+  BannerContainer: {
+    marginTop: 16
+  },
   FlatListContainer: {
     flex: 1,
-    paddingTop: 16,
+    // paddingTop: 10,
   } as ViewStyle,
 
   CompleteBoardContainer: {

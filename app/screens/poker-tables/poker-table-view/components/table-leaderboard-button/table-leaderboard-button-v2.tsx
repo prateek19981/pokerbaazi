@@ -74,6 +74,12 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   }
 
   useEffect(() => {
+    return () => {
+      store.LeaderboardStore.updateTableLeaderboardData(table?.id)
+    }
+  }, [])
+
+  useEffect(() => {
     const id = setTimeout(() => {
       if (leaderboardData?.leaderboardId) {
         const remainingTime = getCountDown(interval.current.startTime, interval.current.endTime)
@@ -92,7 +98,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   })
 
   useEffect(() => {
-    if (Object.keys(tableLeaderboardData).length && table?.id) {
+    if (Object.keys(tableLeaderboardData).length && table?.id && tableLeaderboardData?.[table?.id]) {
       const { selectedPromotionIndex, groupId } = tableLeaderboardData[table?.id]
       const leaderBoardFinished = false
       const gameType = gameState?.isTourney ? 'tournament' : 'cash'
@@ -109,7 +115,6 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
       setLeaderboardData(tableLeaderboardData[table?.id])
       setProgress(getProgress())
     }
-
   }, [tableLeaderboardData])
 
   const handleOpenLeaderboard = useCallback(async () => {
