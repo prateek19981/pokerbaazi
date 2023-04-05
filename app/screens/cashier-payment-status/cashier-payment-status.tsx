@@ -184,6 +184,7 @@ export const CashierPaymentStatus = observer(() => {
     )
 
   }
+
   const Tickets = () => {
     if (totalTickets === 0) return null
 
@@ -195,13 +196,13 @@ export const CashierPaymentStatus = observer(() => {
         <CustomText style={styles.BalanceHeader}>
               Total Balance <CustomText style={styles.Registered}>{`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
         </CustomText>
-        <View style={styles.TicketContainer1}>
+        <View style={styles.TicketContainerMain}>
             <CustomHorizontalList
               keyExtractor={(item, index) => item}
               data={tickets}
               renderItem={(item) => renderTicketItem(item)}
               containerStyle={styles.SectionBannerContainer}
-              contentContainerStyle={{padding: 5}}
+              contentContainerStyle={styles.SectionBannerContainerContent}
               showIndicator={false}
             />
         </View>
@@ -240,7 +241,7 @@ export const CashierPaymentStatus = observer(() => {
       <>
         <CustomText style={styles.RecommendedGameHeader}>Recently Played Games</CustomText>
         <View style={[styles.DashedBorder, styles.MarginBottom]} />
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={{width:'100%'}}>
+        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.RecommendedGameContainerWidth}>
           {recommendedGames.map((game) => renderRecentlyPlayedItem(game))}
         </ScrollView>
       </>
@@ -248,7 +249,6 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const PaymentFailed = () => {
-    console.log('PaymentFailed')
     return (
       <View style={styles.PaymentContainer}>
         <CardView style={styles.PrimaryCard}>

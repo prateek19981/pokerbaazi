@@ -362,8 +362,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     bottom: 0,
     alignSelf: 'flex-end',
     borderWidth: 5,
-    flex:1,
+    flex: 1,
   },
+
+  SectionBannerContainerContent: {
+    padding: 5,
+  } as ViewStyle,
+
+  RecommendedGameContainerWidth: {
+    width: '100%'
+  } as ViewStyle,
 
   PaymentStatusTextContainer: {
     flexDirection: "row",
@@ -571,7 +579,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PendingPaymentContainerColor: {
     flex: 1,
-    backgroundColor: '#041B67',
+    backgroundColor: colors.palette.blueB67,
   } as ViewStyle,
 
   Registered: {
@@ -588,7 +596,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: 19.5,
   } as ViewStyle,
 
-  TicketContainer1: {
+  TicketContainerMain: {
     paddingVertical: 2,
     flexDirection: 'row',
     marginVertical: 19.5,
@@ -670,7 +678,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   }as TextStyle,
 
   PendingNote: {
-    backgroundColor: '#FCF0D4',
+    backgroundColor: colors.palette.yellow0D4,
     padding: 10,
     borderRadius: 8,
     marginVertical: 20,
@@ -707,19 +715,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center',
     marginLeft: 5,
   } as TextStyle,
-  TicketContainer: {
-    backgroundColor: colors.palette.white,
-    borderRadius: 8,
-    shadowColor: colors.palette.shadowColor,
-    shadowOpacity: 0.3,
-    shadowRadius: 2,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    elevation: 5,
-    marginRight: 15,
-  } as ViewStyle,
+
   Rectangle: {
     height: 65,
     flexDirection: 'row',

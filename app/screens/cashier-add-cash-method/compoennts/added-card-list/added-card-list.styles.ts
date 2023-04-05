@@ -2,7 +2,6 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 import { Device } from '@utils'
 import { fonts } from '@theme'
-import { DrawerHandHistoryItemModal } from 'app/screens/drawer-hand-history-item-modal/drawer-hand-history-item-modal'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AddedCardCVVContainer: {
@@ -100,15 +99,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 36,
     resizeMode: 'contain'
   } as ImageStyle,
-
-  CardNumberName: {
-    fontFamily: fonts.medium,
-    fontSize: 14,
-    color: colors.palette.grey8C,
-    // lineHeight: 20,
-    // marginTop: 4
-    color: '#212427'
-  } as TextStyle,
 
   CardNumberText: {
     fontSize: 16,
