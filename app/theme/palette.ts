@@ -655,6 +655,7 @@ export const palette = {
   yellowE31: '#FFBE31',
   yellowF2C: '#D59F2C',
   yellow500: '#332500',
+  yellow0D4: '#FCF0D4',
 
   cyan2C: '#2C98FF',
   cyan37: '#3797F1',
@@ -675,6 +676,7 @@ export const palette = {
 
   blueBA9: '#1D5BA9',
   blue25A: '#0A325A',
+  blueB67: '#041B67',
 
   royalBlue: '#003775',
   silver: '#5D5D5D',

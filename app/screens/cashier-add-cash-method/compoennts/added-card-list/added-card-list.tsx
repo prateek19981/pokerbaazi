@@ -97,7 +97,6 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
   const [selectedCard, setSelectedCard] = useState('')
   const expendedCard = useRef('')
   const isPayPressed = useRef(false)
-  console.log('--cards--', cards)
   const onTouch = (cardNumber) => {
     if (!isPayPressed.current) {
       expendedCard.current = expendedCard.current === cardNumber ? '' : cardNumber

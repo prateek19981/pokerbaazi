@@ -29,8 +29,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AddNewCardTittleText: {
     fontFamily: fonts.medium,
     fontSize: 14,
-    color: '#212427'
-    } as TextStyle,
+    color: isDark ? colors.palette.white : colors.palette.black212
+  } as TextStyle,
 
   AddNewCardDescriptionText: {
     fontFamily: fonts.regular,
