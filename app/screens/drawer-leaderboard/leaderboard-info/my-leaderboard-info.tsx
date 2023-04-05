@@ -27,6 +27,7 @@ import { makeStyles } from './leaderboard-info-v2-styles'
 import DateContainer from './components/date-container/date-container'
 import Arrow from '../assets/gradient-arrow.svg'
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
+import { getLeaderboardDetails } from '../components/my-leaderboard-list-item'
 
 const MAX_SCROLL_ITEMS = 20
 
@@ -145,7 +146,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const selectedCashPromotion = cashLeaderboardData.length > 0 ? cashLeaderboardData[selectedPromotionIndex] : {}
 
   const [floatView, setFloatView] = useState(true)
-  const [date, setDate] = useState(new Date())
+  const [date, setDate] = useState(new Date().toISOString()?.slice(0, 10) || '')
   const [show, setShow] = useState(false)
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
   const [datePickerType, setDatePickerType] = useState('')
@@ -167,7 +168,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     },
     [groupId],
   )
-
   // const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
   const isLeaderboardActive = leaderboardTypeDetails.isActive
   const minimumDate = new Date(`${leaderboardTypeDetails?.startDate}`)
@@ -191,7 +191,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }, [])
 
   const getSelectedTime = () => {
-    const time = leaderboardTypeDetails?.intervals?.[lastFilter.index || 0]?.startTime
+    // const time = leaderboardTypeDetails?.intervals?.[lastFilter.index || 0]?.startTime
+    const time = leaderboardTypeDetails?.startTime
     const index = timePickerItems.findIndex(item => item.value === time)
     // const index = Math.floor(parseInt(time?.substring(0, 2)) / 2)
     return { index, time }
@@ -328,9 +329,16 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const onTimeSelection = (index) => {
-    const board = filteredLeaderboards.find(element => element.startTime === timePickerItems[index].value)
-    // const dateSliced = date?.toISOString?.()?.slice(0, 10) || ''
-    navigation.setParams({ groupId: board?.id || groupId })
+    const board = filteredLeaderboards.find(element => element.startTime === timePickerItems[index]?.value)
+    if (!board) return
+    const {
+      text,
+      isIntervalActive = false,
+      finished = false,
+      isAfterStartTime,
+    } = getLeaderboardDetails(board, isDark)
+
+    navigation.setParams({ groupId: board?.id || groupId, startingIn: text, isIntervalActive, leaderBoardFinished: finished, isAfterStartTime } as never)
     refreshUserList(gameType, board.id, { index, date, time: timePickerItems[index].value })
     setShow(false)
   }
@@ -361,14 +369,16 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const dateFormat = () => {
     if (desc) return desc
 
-    let { startTime, endTime } = leaderboardTypeDetails?.intervals?.[lastFilter.index || 0] || {}
+    // let { startTime, endTime } = leaderboardTypeDetails?.intervals?.[lastFilter.index || 0] || {}
     // let { startTime, endTime } = lastFilter?.index >= 0 ? timePickerItems[lastFilter?.index || 0] : leaderboardTypeDetails?.intervals?.[lastFilter?.index || 0] || {}
+    let { startTime = '', endTime = '' } = leaderboardTypeDetails
 
     switch (leaderboardTypeDetails?.filterType) {
       case 'custom':
         return (
-          leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name ||
-          formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_hh_mm_A_TO_hh_mm_A)
+          // leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name ||
+          // formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_hh_mm_A_TO_hh_mm_A)
+          [leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name || formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_hh_mm_A_TO_hh_mm_A), '']
         )
       case 'date_time':
         startTime = formatDate(startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
@@ -379,9 +389,11 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
       case 'date':
         // return formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_DASH)
-        return [formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_DASH), '']
+        startTime = formatDate(startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
+        endTime = formatDate(endTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
+        return [formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_DASH), timePickerItems[prevPickerIndex.current]?.label || `${startTime} to ${endTime}`]
     }
-    return formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_hh_mm_A_TO_hh_mm_A)
+    return [formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_hh_mm_A_TO_hh_mm_A), '']
   }
 
   const lastUpdate = () => {
@@ -488,7 +500,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         containerStyle={styles.HeaderContainer}
       />
       {(isAfterStartTime && !!filterHeaderText) ? <View style={styles.DateContainer}>
-              <DateContainer stakesGroup={stakesGroup} date={dateFormat()[0]} time={dateFormat()[1]} onPress={promotionType !== 'myLeaderboard' ? filterTypeDate : null} onTimePress={promotionType !== 'myLeaderboard' ? onTimePress : null} />
+              <DateContainer gameType={gameType} stakesGroup={stakesGroup} date={dateFormat()[0]} time={dateFormat()[1]} onPress={promotionType !== 'myLeaderboard' ? filterTypeDate : null} onTimePress={promotionType !== 'myLeaderboard' ? onTimePress : null} />
             </View> : null
             }
       </ImageBackground>
@@ -583,7 +595,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                 isVisible={show}
                 selectedValue={selectedTime}
                 onValueChange={(value, itemIndex) => {
-
                   setSelectedTime(value)
                   // setSelectedTimeLabel(timePickerItems[itemIndex]?.label)
                   setSelectedIndexPicker(itemIndex)

@@ -360,6 +360,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
           onUserPress={onUserPress}
           showEmptyComponentInList={showEmptyComponentInList}
           topUsers={topUsers}
+          currentUser={currentUser}
         />
       )
     } else if (item.section === 'rank' && isPodium) {

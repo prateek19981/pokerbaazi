@@ -18,6 +18,7 @@ interface WinnersDefaultProps {
   showEmptyComponentInList: boolean
   leaderboardTypeDetails: any
   onUserPress: (data: any) => void
+  currentUser?: any
 }
 
 const LeaderboardButton = (props) => {
@@ -48,11 +49,13 @@ const getCountDown = (startTime, endTime) => {
 }
 
 const WinnersDefault = (props: WinnersDefaultProps) => {
-  const { leaderboardTypeDetails } = props
+  const { leaderboardTypeDetails, currentUser } = props
   const { promotionName, promotionPrizePool } = props?.promotion || {}
-  const points = leaderboardTypeDetails.pointCriteria !== 'COINS' ? 'POINTS' : 'COINS'
+  const pointsCriteria = leaderboardTypeDetails.pointCriteria !== 'COINS' ? 'POINTS' : 'COINS'
   const navigation = useNavigation()
 
+  console.log("USER : ", currentUser)
+  const { rank = '', points = '', prize = '' } = currentUser
   const { intervals } = leaderboardTypeDetails
   const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
   return (
@@ -73,21 +76,21 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
 
       <View style={[styles.rowDirection, styles.myInfoPadding]}>
         <View style={styles.infoSection}>
-          <GradientText style={styles.PrizeMoney}>#47</GradientText>
+          {rank ? <GradientText style={styles.PrizeMoney}>#{rank}</GradientText> : <CustomText style={styles.TitleText}>N/A</CustomText> }
           <View style={styles.rowDirection}>
             <CustomImage source={images['image_rank_icon']} height={20} width={20} />
             <CustomText style={styles.Description}>{'My RANK'}</CustomText>
           </View>
         </View>
         <View style={styles.infoSection}>
-          <CustomText style={styles.TitleText}>4,340</CustomText>
+          <CustomText style={styles.TitleText}>{convertNumberToCommasKLC(points)}</CustomText>
           <View style={styles.rowDirection}>
             <CustomImage source={images['image_coin_stack_icon']} height={20} width={20} />
-            <CustomText style={styles.Description}>{`My ${points}`}</CustomText>
+            <CustomText style={styles.Description}>{`My ${pointsCriteria}`}</CustomText>
           </View>
         </View>
         <View style={styles.infoSection}>
-          <CustomText style={styles.TitleText}>{'\u20B9'} 55,000</CustomText>
+          <CustomText style={styles.TitleText}>{'\u20B9'} {convertNumberToCommasKLC(prize)}</CustomText>
           <View style={styles.rowDirection}>
             <CustomImage source={images['image_cash']} height={20} width={20} />
             <CustomText style={styles.Description}>{'My WINNINGS'}</CustomText>

@@ -24,7 +24,7 @@ const renderDivider = (stake) => {
 }
 
 const DateContainer = (props: DateContainerProps) => {
-  const { date, time, onPress, onTimePress, stakesGroup } = props
+  const { date, time, onPress, onTimePress, stakesGroup, gameType } = props
 
   const backgroundDateStyle = { backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.dateContainer }
   const backgroundStyle = { backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.timeContainer }
@@ -49,8 +49,8 @@ const DateContainer = (props: DateContainerProps) => {
       style={[styles.timeContainer, backgroundStyle]}>
         <CustomImage source={images['image_big_arrow']} height={65} width={65} resizeMode="contain" style={styles.DividerImage}/>
 
-        {time && <CustomText style={styles.title}>SELECT TIME SLOT</CustomText>}
-        {time && <CustomText style={styles.values}>
+        {time && gameType === 'cash' && <CustomText style={styles.title}>SELECT TIME SLOT</CustomText>}
+        {time && gameType === 'cash' && <CustomText style={styles.values}>
           <Icon name="edit-time" /> {time}
         </CustomText>}
         {/* <CustomText style={styles.title}>SELECT TIME SLOT</CustomText> */}

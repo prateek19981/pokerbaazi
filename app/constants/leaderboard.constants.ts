@@ -47,6 +47,8 @@ export const STAKE_TYPES = {
 //   },
 // ]
 
+export const LEADERBOARD_RANK_TOOLTIP = 'Users earn Coins by participating in Cash Game hands where the Operator charges a commission for game services.'
+
 export const STAKES_IMAGE_BACKGROUND = {
   micro: { winnerBackground: 'image_micro_stake_background', rankBackground: 'image_user_rank_winning_micro', backgroundContainer: 'micro-stake-container' },
   low: { winnerBackground: 'image_low_stake_background', rankBackground: 'image_user_rank_winning_low', backgroundContainer: 'low-stake-container' },

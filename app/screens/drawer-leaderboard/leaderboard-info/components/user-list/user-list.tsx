@@ -2,7 +2,7 @@ import React, { Children, forwardRef, memo, Ref, useCallback, useRef } from 'rea
 import { FlatList, ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon } from '@components'
+import { CardView, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, IconHeader, Tooltip } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -19,7 +19,7 @@ import { ListItemProps, UserListProps } from './user-list.props'
 import { makeStyles } from './user-list.styles.v2'
 import { WinnersDefault } from './winners-default'
 import { FlashList, FlashListProps } from '@shopify/flash-list'
-import { STAKES_IMAGE_BACKGROUND } from '@constants'
+import { LEADERBOARD_RANK_TOOLTIP, STAKES_IMAGE_BACKGROUND } from '@constants'
 
 const badgesIndexImages = {
   3: images.image_leaderboard_badge_one,
@@ -428,7 +428,21 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
             )}
           </View>
         ) : (
+          <View style={styles.CoinsContainer}>
           <CustomText style={styles.TextCaption}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
+          <Tooltip
+        skipAndroidStatusBar={true}
+        // ref={tooltipRef}
+        containerStyle={styles.TooltipContainer}
+        backgroundColor={colors.palette.white}
+        overlayColor={colors.palette.transparent}
+        popover={<CustomText style={styles.TooltipText}>{LEADERBOARD_RANK_TOOLTIP}</CustomText>}
+        height={60}
+        width={160}
+      >
+        <Icon name="info-icon-big" color={colors.text} size={12} />
+      </Tooltip>
+          </View>
         )}
       </View>
       <View style={styles.RankContainer}>
@@ -518,6 +532,8 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
       )
     }
   }, [])
+
+  console.log("Active : ", isActive, startingIn, updateNote)
 
   return (
     <>

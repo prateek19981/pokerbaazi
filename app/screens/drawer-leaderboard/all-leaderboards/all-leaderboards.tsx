@@ -33,11 +33,21 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
   }, [])
 
   const onPress = (item, index) => {
-    navigation.navigate('CashLeaderboardListing', {
-      title: item.promotionName,
+    store.LeaderboardStore.filterDetails.updateSelectedPromotion(index, item.promotionType)
+    navigation.navigate('StakesSelection', {
+      promotionIcon: item.promotionIcon,
+      promotionPrize: item.promotionPrizePool,
+      promotionTitle: item.promotionName,
       promotionType: item.promotionType,
+      promotionDescription: item?.promotionDesc,
       selectedPromotionIndex: index,
+      ...props.route.params
     })
+    // navigation.navigate('CashLeaderboardListing', {
+    //   title: item.promotionName,
+    //   promotionType: item.promotionType,
+    //   selectedPromotionIndex: index,
+    // })
   }
 
   const renderItem = ({ item, index }) => {
@@ -48,17 +58,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
         icon={item.promotionIcon}
         prize={item.promotionPrizePool}
         subTitle={item?.promotionDesc || ''}
-        onPress={() =>
-          navigation.navigate('StakesSelection', {
-            promotionIcon: item.promotionIcon,
-            promotionPrize: item.promotionPrizePool,
-            promotionTitle: item.promotionName,
-            promotionType: item.promotionType,
-            promotionDescription: item?.promotionDesc,
-            selectedPromotionIndex: index,
-            ...props.route.params
-          })
-        }
+        onPress={() => onPress(item, index)}
       />
     )
   }

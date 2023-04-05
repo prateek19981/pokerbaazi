@@ -11,7 +11,7 @@ import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-s
 
 import { styles } from './table-leaderboard-button-v2.styles'
 import { colors } from '@theme'
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 import { async } from 'validate.js'
 import { View } from 'react-native'
 import moment from 'moment'
@@ -32,6 +32,8 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const { table, sharedComponents } = props
   const { gameState } = table.c
 
+  const { tableLeaderboardData } = store.LeaderboardStore
+
   const width = useSharedValue(0)
   const styling = useAnimatedStyle(() => {
     return {
@@ -40,11 +42,17 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     }
   })
 
+  const delayedAnimation = (delay, animation) => {
+    'worklet'
+    return withDelay(delay, animation)
+  }
+
   const animate = () => {
     'worklet'
-    width.value = withTiming(100, {}, () => {
-      width.value = withDelay(4000, withTiming(0))
-    })
+    const first = delayedAnimation(4000, withTiming(100))
+    const second = delayedAnimation(6000, withTiming(0))
+    const animation = withSequence(first, second)
+    width.value = withRepeat(animation, 2, true)
   }
 
   const getRemainingMinutes = () => {
@@ -84,9 +92,8 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   })
 
   useEffect(() => {
-    setTimeout(async () => {
-      const leaderboardData = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameState?.gameBigBlind)
-      const { selectedPromotionIndex, groupId } = leaderboardData
+    if (Object.keys(tableLeaderboardData).length && table?.id) {
+      const { selectedPromotionIndex, groupId } = tableLeaderboardData[table?.id]
       const leaderBoardFinished = false
       const gameType = gameState?.isTourney ? 'tournament' : 'cash'
       const leaderboardTypeDetails = store.LeaderboardStore.getLeaderboardTypeDetails(
@@ -99,10 +106,11 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
       const endTime = leaderboardTypeDetails?.intervals?.[0].endTime
       interval.current.startTime = startTime
       interval.current.endTime = endTime
-      setLeaderboardData(leaderboardData)
+      setLeaderboardData(tableLeaderboardData[table?.id])
       setProgress(getProgress())
-    }, 3000)
-  }, [])
+    }
+
+  }, [tableLeaderboardData])
 
   const handleOpenLeaderboard = useCallback(async () => {
     trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore, {

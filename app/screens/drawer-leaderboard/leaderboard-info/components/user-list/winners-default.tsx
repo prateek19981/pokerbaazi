@@ -56,9 +56,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
   const { intervals } = leaderboardTypeDetails
   const points = leaderboardTypeDetails.pointCriteria !== 'COINS' ? 'POINTS' : 'COINS'
 
-  // const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
-  const countDownTime = getCountDownTime(intervals[0]?.endTime)
-
+  const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
   return (
     <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup].winnerBackground]} style={styles.Container}>
       {/* <WinnerGlow /> */}

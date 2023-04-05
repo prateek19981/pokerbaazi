@@ -241,6 +241,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
           table.setHideBlocker(true)
 
+          const { gameBigBlind, isAllInFold, isZoomGame } = table?.c?.gameState || {}
+          store.LeaderboardStore.fetchTableLeaderBoardData(table?.id, table?.gameId, gameBigBlind)
+
           if (store.PokerTables.isJoinSimilarInProgress) {
 
             blocks.hideBlocks()

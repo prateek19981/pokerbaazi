@@ -56,6 +56,8 @@ const leaderboardActions = self => ({
         isPodium: game.isPodium,
         promotionLink: game.promotionLink,
         updatedLbDate: game.updatedLbDate,
+        startTime: game.startTime,
+        endTime: game.endTime
       }
     }
     return null
@@ -324,7 +326,7 @@ const leaderboardActions = self => ({
       }
 
       if (overrideParams) {
-        params = { ...params, ...overrideParams }
+        // params = { ...params, ...overrideParams }
       }
 
       params.gameType = gameType
@@ -380,7 +382,7 @@ const leaderboardActions = self => ({
       self.updateMyLeaderboardUsers([])
     }
   }),
-  fetchTableLeaderBoardData: flow(function* (gameId, gameBigBlind, tournamentTypeId, hideError = false) {
+  fetchTableLeaderBoardData: flow(function* (tableId, gameId, gameBigBlind, tournamentTypeId, hideError = false) {
     try {
       const data = yield self.fetchLeaderboardForTable(gameId, gameBigBlind, tournamentTypeId)
       if (data?.groupId) {
@@ -406,6 +408,9 @@ const leaderboardActions = self => ({
         data.selectedPromotionIndex = cashPromotionIndex || 0
         data.success = response.success
       }
+
+      console.log("PREVIOUS ", self.tableLeaderboardData, tableId)
+      self.tableLeaderboardData = { ...self.tableLeaderboardData, [tableId]: data }
       return data
     }
     catch (err) {
@@ -451,6 +456,7 @@ export const LeaderboardModel = types
       tournament: 0
     },
     myLeaderboardData: {},
+    tableLeaderboardData: {}
   }))
   .views((self) => ({
     get filteredCashLeaderBoard() {

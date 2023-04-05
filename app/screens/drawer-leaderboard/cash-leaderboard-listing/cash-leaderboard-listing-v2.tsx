@@ -41,7 +41,7 @@ export const CashLeaderboardListing = observer((props: any) => {
 
   useEffect(() => {
     (async () => {
-      store.LeaderboardStore.filterDetails.updateSelectedPromotion(selectedPromotionIndex, promotionType)
+      // store.LeaderboardStore.filterDetails.updateSelectedPromotion(selectedPromotionIndex, promotionType)
       if (!cashLeaderboardData.length) {
         loadData()
       }
@@ -61,6 +61,7 @@ export const CashLeaderboardListing = observer((props: any) => {
     }
   }, [filteredCashLeaderBoard])
 
+  console.log("FIlter : ", filterDetails)
   return (
     <View style={styles.Container}>
       <ScreenHeader title={title} containerStyle={styles.HeaderContainer} />

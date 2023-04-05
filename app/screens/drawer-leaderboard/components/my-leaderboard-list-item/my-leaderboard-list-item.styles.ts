@@ -264,6 +264,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       bottom: 0,
       left: '40%',
       borderWidth: 0.5,
+      marginBottom: 3,
       borderColor: colors.palette.gold6F,
     } as ViewStyle,
     durationText: {
