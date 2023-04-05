@@ -14,8 +14,6 @@ import { TinyCarouselReanimated } from '@components'
 import { GAME_LIST_TYPE } from '@constants'
 
 export const MyLeaderboardCurrent = observer((props: any) => {
-  console.log('Props : ', props)
-
   const store = useStores()
 
   const { myCurrentLeaderboards } = store.LeaderboardStore
@@ -28,7 +26,7 @@ export const MyLeaderboardCurrent = observer((props: any) => {
       {/* <ScreenHeader title={title} containerStyle={styles.HeaderContainer} /> */}
 
       <View style={styles.BannerContainer}>
-      {banners ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.CASH_GAME} /> : null}
+      {banners.length ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.CASH_GAME} /> : null}
       </View>
       <View style={styles.FlatListContainer}>
           <LeaderboardList listData={myCurrentLeaderboards}
@@ -36,7 +34,7 @@ export const MyLeaderboardCurrent = observer((props: any) => {
           promotionType={'myLeaderboard'}
           selectedPromotionIndex={0}
           onRefresh={props.onRefresh}
-          emptyComponent={() => <ListEmptyComponent />}/>
+          emptyComponent={() => <ListEmptyComponent containerStyle={banners.length ? styles.ErrorWithBannerContainer : styles.ErrorWithoutBannerContainer}/>}/>
       </View>
       <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} />
     </View>

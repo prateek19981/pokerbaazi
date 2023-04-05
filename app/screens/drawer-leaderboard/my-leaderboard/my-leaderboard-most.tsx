@@ -24,14 +24,14 @@ export const MyLeaderboardMost = observer((props: any) => {
     <View style={styles.Container}>
       {/* <CurrentPromotion styles={styles.Promotion} /> */}
       <View style={styles.BannerContainer}>
-      {banners ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.CASH_GAME} /> : null}
+      {banners.length ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.CASH_GAME} /> : null}
       </View>
       <View style={styles.FlatListContainer}>
           <LeaderboardList listData={myMostLeaderboards}
           listType={'cash'} promotionType={'myLeaderboard'}
           selectedPromotionIndex={0}
           onRefresh={props.onRefresh}
-          emptyComponent={() => <ListEmptyComponent />}/>
+          emptyComponent={() => <ListEmptyComponent containerStyle={banners.length ? styles.ErrorWithBannerContainer : styles.ErrorWithoutBannerContainer}/>}/>
       </View>
 
       <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} />

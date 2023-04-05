@@ -29,12 +29,6 @@ export const MyLeaderboard: React.FunctionComponent = (props) => {
   }
 
   useEffect(() => {
-    // (async () => {
-    //   setLoading(true)
-    //   await store.LeaderboardStore.fetchMyLeaderboards()
-    //   setLoading(false)
-    // })()
-
     loadData()
   }, [])
 

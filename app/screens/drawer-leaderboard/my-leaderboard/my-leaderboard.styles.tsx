@@ -17,11 +17,18 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     marginBottom: 5,
   } as ViewStyle,
-  ErrorContainer: {
+  ErrorWithoutBannerContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     height: Device.screenHeight - Device.statusBarHeight - Device.tabBarHeight - 70,
+    paddingHorizontal: 26
+  },
+  ErrorWithBannerContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: '100%',
     paddingHorizontal: 26
   },
   ErrorDetailText: {

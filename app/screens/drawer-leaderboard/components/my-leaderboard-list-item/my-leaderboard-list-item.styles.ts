@@ -40,6 +40,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       justifyContent: 'flex-end',
       paddingLeft: 18,
       padding: 3,
+      zIndex: 10
     },
     TournamentCardContainer: { paddingTop: 15 },
 
@@ -66,7 +67,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
 
     CardNameText: {
       fontFamily: fonts.medium,
-      fontSize: 14,
+      fontSize: 12,
       lineHeight: 20,
       textAlign: 'left',
       color: colors.text,

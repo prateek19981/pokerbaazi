@@ -5,7 +5,7 @@ import { makeStyles } from './my-leaderboard-list-item.styles'
 import SmallCupIcon from '../../assets/small-cup-icon.svg'
 import SunIcon from '../../assets/sun.svg'
 import { colors, useTheme } from '@theme'
-import { CardView, CustomGradient, CustomImage, CustomText, Icon, styles } from '@components'
+import { CardView, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, Icon, styles, Tooltip } from '@components'
 import Animated, { SlideInLeft, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import {
   checkDateInBetween,
@@ -25,6 +25,8 @@ import { useNavigation } from '@react-navigation/native'
 import LinearGradient from 'react-native-linear-gradient'
 import { STAKES_COLOR_CONFIG } from '@constants'
 import moment from 'moment'
+import { useStores } from '@models'
+import { capitalize } from 'validate.js'
 
 const gameTypeBadge = {
   texas: {
@@ -143,6 +145,9 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark, stakesGroup)
 
+  const store = useStores()
+  const { filteredStakes } = store.LeaderboardStore
+
   const position = useSharedValue(150)
 
   const navigation = useNavigation()
@@ -232,7 +237,7 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
   }
 
   return (
-    <CardView style={styles.CardContainer} isTouchable={true} onPress={onPress} activeOpacity={Device.OS === 'ios' ? 0.6 : 0.9}>
+    <CustomTouchableOpacity style={styles.CardContainer} onPress={onPress} activeOpacity={Device.OS === 'ios' ? 0.6 : 0.9}>
       <Animated.View style={animatedRight}>
         <CustomGradient colors={STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.rankContainer}>
           <View style={styles.durationInfo}>
@@ -270,7 +275,16 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
         <ShadowMask />
         <View style={styles.titleContainer}>
           <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
-            {name}
+            {name + "  "}
+            <Tooltip
+              skipAndroidStatusBar={true}
+              backgroundColor={colors.palette.white}
+              overlayColor={colors.palette.transparent}
+              popover={<CustomText>{`${capitalize(stakesGroup)} ${filteredStakes[stakesGroup]}`}</CustomText>}
+              height={60}
+              width={160}>
+                <Icon name="info-icon-big" color={colors.text} size={12} />
+            </Tooltip>
           </CustomText>
         </View>
 
@@ -320,6 +334,6 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
           <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT['texas']}</CustomText>
         </View>
       )}
-    </CardView>
+    </CustomTouchableOpacity>
   )
 }
