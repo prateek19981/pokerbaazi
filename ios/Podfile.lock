@@ -607,10 +607,10 @@ PODS:
   - Branch (1.45.2)
   - BVLinearGradient (2.6.2):
     - React-Core
-  - CleverTap-iOS-SDK (4.2.0):
+  - CleverTap-iOS-SDK (4.2.2):
     - SDWebImage (~> 5.11)
-  - clevertap-react-native (1.0.0):
-    - CleverTap-iOS-SDK (= 4.2.0)
+  - clevertap-react-native (1.0.2):
+    - CleverTap-iOS-SDK (= 4.2.2)
     - React-Core
   - CocoaAsyncSocket (7.6.5)
   - CocoaLumberjack (3.8.0):
@@ -1421,7 +1421,7 @@ PODS:
     - React
   - RNPermissions (3.6.1):
     - React-Core
-  - RNReanimated (3.0.2):
+  - RNReanimated (3.0.0-rc.10):
     - DoubleConversion
     - FBLazyVector
     - FBReactNativeSpec
@@ -1451,9 +1451,9 @@ PODS:
   - RNScreens (3.20.0):
     - React-Core
     - React-RCTImage
-  - RNSentry (5.0.0):
+  - RNSentry (5.2.0):
     - React-Core
-    - Sentry/HybridSDK (= 8.0.0)
+    - Sentry/HybridSDK (= 8.3.2)
   - RNShare (8.2.0):
     - React-Core
   - RNSound (0.11.2):
@@ -1479,9 +1479,9 @@ PODS:
   - SDWebImageWebPCoder (0.8.5):
     - libwebp (~> 1.0)
     - SDWebImage/Core (~> 5.10)
-  - Sentry/HybridSDK (8.0.0):
-    - SentryPrivate (= 8.0.0)
-  - SentryPrivate (8.0.0)
+  - Sentry/HybridSDK (8.3.2):
+    - SentryPrivate (= 8.3.2)
+  - SentryPrivate (8.3.2)
   - ShieldFraud (1.5.22)
   - SocketRocket (0.6.0)
   - sparkfabrik-react-native-idfa-aaid (1.0.0):
@@ -1926,8 +1926,8 @@ SPEC CHECKSUMS:
   BoringSSL-GRPC: 3175b25143e648463a56daeaaa499c6cb86dad33
   Branch: c1a7fa1811ef9203c01bc6c2588a229eb3ee1a84
   BVLinearGradient: 34a999fda29036898a09c6a6b728b0b4189e1a44
-  CleverTap-iOS-SDK: 124ee0f4bd90c5ffa213b2da05f81496d7339015
-  clevertap-react-native: 1fd21f3fae8672c564100d793c206496c4b0ee5f
+  CleverTap-iOS-SDK: 36c21b8a671d87a0f9c7b389b339d02528bbe4d7
+  clevertap-react-native: 5b73c22b6d6aa384eb4de7cc23fba5437074a5c8
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   CocoaLumberjack: 78abfb691154e2a9df8ded4350d504ee19d90732
   CodePush: dce1b253fde81078249ea9cd4b948e4ac7b761a9
@@ -2082,9 +2082,9 @@ SPEC CHECKSUMS:
   RNKeychain: ff836453cba46938e0e9e4c22e43d43fa2c90333
   RNPDF: 8526c7210ff375c29d2461c51945e2f5480f7b60
   RNPermissions: dcdb7b99796bbeda6975a6e79ad519c41b251b1c
-  RNReanimated: 0a5f87ec1da472cca3e835333fdebe51d983c411
+  RNReanimated: 3eb05867410b44acaa81dd423945af3093305bd4
   RNScreens: 218801c16a2782546d30bd2026bb625c0302d70f
-  RNSentry: eff1f32fe84682feb09a36c5e5f513d6ef964b70
+  RNSentry: 6f67e29b26d5cb687c5c8f6e2dc3351b8b80b605
   RNShare: b089c33619bbfb0a32bc4069c858b9274e694187
   RNSound: 6c156f925295bdc83e8e422e7d8b38d33bc71852
   RNSVG: c1e76b81c76cdcd34b4e1188852892dc280eb902
@@ -2093,8 +2093,8 @@ SPEC CHECKSUMS:
   Salvator: 084905ad83586b10de2c283c87b9241fefac5405
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
-  Sentry: 2158a4621096dcd0a3a4f7c80b84b04dde261035
-  SentryPrivate: 1e3acf96ee818a8d0d95b8e922d39ab6be338ea0
+  Sentry: e16896bd4be235a2713bdb4f47db199102902ac8
+  SentryPrivate: af44a161d76b7ce8c6b26e388f52a253b93fa35c
   ShieldFraud: a6d4f7b774bebe5dd874e474da681f237a1ffdee
   SocketRocket: fccef3f9c5cedea1353a9ef6ada904fde10d6608
   sparkfabrik-react-native-idfa-aaid: 8c1817e7f7703862a83457fb46c44a4642b1644c
@@ -2103,6 +2103,6 @@ SPEC CHECKSUMS:
   Yoga: 92d086bb705a41cc588599b51db726ba7b1d341c
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: 42db8176f3e071a4bc4cd2eb015d4c47ed2d5ca7
+PODFILE CHECKSUM: 668f58c1660bb066214aa9e9f336787c7fc2fc43
 
 COCOAPODS: 1.11.3
