@@ -4,7 +4,7 @@ import { FlatList, View } from 'react-native'
 import { CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal, Switch } from '@components'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { GameVariants, SnackbarStatus } from '@constants'
+import { GameVariants, SnackbarStatus, ToasterPriority } from '@constants'
 
 import { initialListSwitchItems, initialPreFlops, initialBetOptions } from '../../../../models/poker-tables/poker-table-main'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -114,7 +114,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const handleTableSetting = useRef(() => {
     tableSettingsRef.current = store.PokerTables.pokerTableSettings.currentSettings
 
-    isPLO.current = [GameVariants['5 PLO'], GameVariants['PLO']].includes(store.PokerTables.activeTable.gameId)
+    isPLO.current = [GameVariants['5 PLO'], GameVariants['PLO']].includes(store.PokerTables?.activeTable?.gameId)
 
     if (store.PokerTables?.activeTable) {
       const isTableAllInFold = store.PokerTables?.activeTable?.isTableAllInFold
@@ -262,7 +262,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   useImperativeHandle(ref, () => ({ show, hide }))
 
   const showPloMessage = useRef(() => {
-    store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: `pokerTable.ploGameMessage` })
+    store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: `pokerTable.ploGameMessage` }, { priority: ToasterPriority.HIGH })
   }).current
 
   const onBetViewLayout = useRef(({ nativeEvent }) => {

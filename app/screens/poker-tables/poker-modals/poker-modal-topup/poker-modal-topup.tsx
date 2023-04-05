@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { translate } from '@translate'
 import { colors } from '@theme'
-import { GameVariants, SnackbarStatus } from '@constants'
+import { GameVariants, SnackbarStatus, ToasterPriority } from '@constants'
 
 import { PokerModalTopupProps } from './poker-modal-topup.props'
 import { styles } from './poker-modal-topup.styles'
@@ -131,7 +131,7 @@ const PokerModalTopupComponent = memo(
         } else {
           if (topUpData.errorCode === 105) {
             closeModal()
-            store.ToasterStore.showSnackbar({ status: SnackbarStatus.REQUESTED, error: 'pokerTable.topUpNotSitting' })
+            store.ToasterStore.showSnackbar({ status: SnackbarStatus.REQUESTED, error: 'pokerTable.topUpNotSitting' }, { priority: ToasterPriority.HIGH })
           } else {
             errorTrueRef.current.setNativeProps({ display: 'flex' })
             errorFalseRef.current.setNativeProps({ display: 'none' })

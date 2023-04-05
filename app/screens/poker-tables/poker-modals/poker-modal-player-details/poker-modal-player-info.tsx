@@ -2,17 +2,27 @@ import React, { ForwardedRef, forwardRef, Fragment, memo, useEffect, useImperati
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, IconAvatar, SwipeModalNonAnimated } from '@components'
+import {
+  AnimationType,
+  CustomImage,
+  CustomPressable,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  Icon,
+  IconAvatar,
+  SwipeModalNonAnimated,
+} from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, FlatList, formatDate, getAvatarIcon, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { AllinOrFoldCircularStats } from '../../../allin-or-fold-circular-stats/allin-or-fold-circular-stats'
 import { EmojiPreset } from './poker-modal-player-details.presets'
 
-import { NO_OF_EMOJIS_PER_ROW, PROGRESS_WIDTH, styles } from './poker-modal-player-details.styles'
 import { POPUP_WIDTH } from '../constants'
+import { NO_OF_EMOJIS_PER_ROW, PROGRESS_WIDTH, styles } from './poker-modal-player-details.styles'
 
 interface PlayerInfoProps {
   hideModal: any
@@ -314,10 +324,10 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   ]
 
   const infoField = useRef((fieldName) => (
-      <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress(fieldName) }}>
+      <View style={styles.RowAlignedText} pointerEvents={'none'}>
         <CustomText style={styles.CategoryText}>{fieldName}</CustomText>
         <Icon name={'info-icon-big'} color={colors.palette.grey9A} size={10} />
-      </CustomTouchableOpacity>
+      </View>
   )).current
 
   const StatsRow = useRef(() => {
@@ -328,15 +338,24 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             {
               statsData.map((item) => (
               <Fragment key={item.title}>
-                <View style={styles.SeparateStatView} key={item.title}>
-                  <CustomTextInput ref={item.ref}
+                <CustomPressable
+                  useRn={true}
+                  animationType={AnimationType.OPACITY}
+                  style={styles.SeparateStatView}
+                  key={item.title}
+                  onPress={() => { onInfoIconPress(item.title) }}
+                >
+                  <CustomTextInput
+                    ref={item.ref}
                     style={styles.PercentageText}
                     editable={false}
                     underlineColorAndroid={null}
-                    defaultValue={'0%'} />
+                    defaultValue={'0%'}
+                    pointerEvents={'none'}
+                  />
                   {infoField(item.title)}
-                </View>
-                {item.hasSeparator && <View style={styles.Separator} />}
+                </CustomPressable>
+                {item.hasSeparator ? <View style={styles.Separator} /> : null}
               </Fragment>
               ))
             }
@@ -588,7 +607,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
           }
         </View>
         <View ref={allInFoldStatRef}>
-          <AllinOrFoldCircularStats ref={circularCareerStats} />
+          <AllinOrFoldCircularStats ref={circularCareerStats} infoField={infoField} onInfoIconPress={onInfoIconPress}/>
         </View>
         <View ref={gameStatTabRef} style={styles.StatisticContainer}>
           <StatsRow/>

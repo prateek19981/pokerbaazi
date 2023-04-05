@@ -1,11 +1,11 @@
-import React, { useReducer, useState } from 'react'
-import { Platform, ScrollView, View } from 'react-native'
+import React, { useEffect, useReducer, useState } from 'react'
+import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import { BetterInput, CardView, CustomButton, CustomImage, CustomText } from '@components'
 import { useStores } from '@models'
-import { images, trackCustomEventFirebase, TRACK_EVENTS, validate } from '@utils'
+import { images, TRACK_EVENTS, validate, Device, trackEventCleverTap } from '@utils'
 import {
   formErrors,
   formReducer,
@@ -43,6 +43,12 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
   const [frontImage, setFrontImage] = useState({ uri: '', size: 0 })
   const [isLoading, setIsLoading] = useState(false)
   const [formState, dispatch] = useReducer(formReducer, panCardDefaultForm)
+
+  useEffect(() => {
+    trackEventCleverTap(TRACK_EVENTS.KYC_PAN_DETAILS_STARTED, store.AuthStore, {
+      status: documentStatus
+    })
+  }, [])
 
   const hasValidValues = () => {
     let isValid = true
@@ -91,9 +97,9 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
     if (!isValidImage()) return null
 
     setIsLoading(true)
-    trackCustomEventFirebase(TRACK_EVENTS.KYC_PAN_DETAILS_STARTED, store.AuthStore,
+    trackEventCleverTap(TRACK_EVENTS.KYC_PAN_DETAILS_SUBMITTED, store.AuthStore,
       {
-        clicked_item_text: buttonText
+        status: documentStatus
       }
     )
 
@@ -129,11 +135,6 @@ export const PanCard: React.FunctionComponent<PanCardProps> = observer((props) =
         'front_file_name': frontImageName
       })
       if (success) {
-        trackCustomEventFirebase(TRACK_EVENTS.KYC_PAN_DETAILS_ENTERED, store.AuthStore,
-          {
-            clicked_item_text: buttonText
-          }
-        )
         resetForm()
       }
     }

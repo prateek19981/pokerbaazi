@@ -12,15 +12,14 @@ import { LOBBY_ID } from '@constants'
 
 interface TableRemoveChipsProps {
   table: PokerTableViewNew
-  gameState: any
   sharedComponents: SharedComponentsRef
 }
 
 export const TableRemoveChipsButton: React.FunctionComponent<TableRemoveChipsProps> = observer((props) => {
-  const { table, sharedComponents, gameState } = props
+  const { table, sharedComponents } = props
 
   const handleOpenRemoveChipsModal = useRef(() => {
-    sharedComponents?.removeChips?.current?.show(gameState)
+    sharedComponents?.removeChips?.current?.show(table.c.gameState)
   }).current
 
   if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD && table.userSeated) {

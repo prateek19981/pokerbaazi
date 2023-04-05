@@ -1,9 +1,9 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { colors, Icon } from '@theme'
-import { Button, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { Button, CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { DATE_FORMAT, formatDate, images } from '@utils'
+import { colors } from '@theme'
 
 import { styles } from './store-reward-modal-ui.styles'
 

@@ -1,8 +1,7 @@
 import React from 'react'
 
-import { Icon } from '@theme'
-
 import { CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { IconHeaderProps } from './icon-header.props'
 import { styles } from './icon-header.styles'

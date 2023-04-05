@@ -2,11 +2,11 @@ import React from 'react'
 import { Linking, View } from 'react-native'
 import { ShareDialog } from 'react-native-fbsdk-next'
 
-import { Button, CustomImage, CustomText, CustomTouchableOpacity, ProgressBar } from '@components'
+import { Button, CustomImage, CustomText, CustomTouchableOpacity, Icon, ProgressBar } from '@components'
 import { CustomSvg, Device, generateBranchObjectLink, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import Facebook from '../status-benefits/assets/facebook.svg'
 import Whatsapp from '../status-benefits/assets/whatsapp.svg'

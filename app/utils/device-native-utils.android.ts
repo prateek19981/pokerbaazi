@@ -52,5 +52,13 @@ export const AndroidUtils = {
       Sentry.log(`'[ANDROID_GET_APPS_ERROR]': ${error}`)
     }
     return getAppsResponse
+  },
+
+  getDeviceDefaultLanguage: () => {
+    return NativeModules.I18nManager.localeIdentifier
+  },
+
+  isDeprecatedAndroid: () => {
+    return Device.isAndroid && Device.getAndroidVersion() <= 28
   }
 }

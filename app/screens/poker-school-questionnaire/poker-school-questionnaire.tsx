@@ -4,8 +4,8 @@ import { useNavigation } from '@react-navigation/core'
 import { useIsFocused } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader, PokerSchoolQuestion } from '@components'
-import { colors, Icon } from '@theme'
+import { CustomSafeAreaView, GenericErrorLottie, LoadProgress, ScreenHeader, Icon, PokerSchoolQuestion } from '@components'
+import { colors } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import {

@@ -167,6 +167,7 @@ export class DummyRoomHandler extends DummyBaseConnector {
   protected gameState = new GameState()
 
   handleRaiseAmount = processGameRaiseAction
+
   get roomProperties(): any {
     return this._roomProperties
   }
@@ -256,6 +257,14 @@ export class DummyRoomHandler extends DummyBaseConnector {
 
   onPressNextButton() {
     this.emit('nextButtonClicked')
+  }
+
+  onPressFirstHandModalButtonClick() {
+    this.emit('userClicked')
+  }
+
+  onPressPlay() {
+    this.emit('userClicked')
   }
 
   public handleExtensionResponse = (evtParams: any) => {

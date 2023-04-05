@@ -1,9 +1,10 @@
 import React, { FunctionComponent, useRef } from 'react'
 import { StatusBar, View } from 'react-native'
 import { CommonActions, useNavigation } from '@react-navigation/native'
+import { PortalHost } from '@gorhom/portal'
 
-import { CustomText, CustomTouchableOpacity, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip } from '@components'
-import { Icon, useTheme } from '@theme'
+import { CustomText, CustomTouchableOpacity, HeaderAddCashButton, IconHeader, Icon, ScreenHeader, Tooltip } from '@components'
+import { useTheme } from '@theme'
 import { config } from '@config'
 import { Device } from '@utils'
 import { useStores } from '@models'
@@ -137,6 +138,7 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
       />
       <View style={styles.ListContainer}>
         <HomePracticeGamesTopNavigator {...props}/>
+        <PortalHost name={'PracticeGames'}/>
       </View>
     </View>
   )

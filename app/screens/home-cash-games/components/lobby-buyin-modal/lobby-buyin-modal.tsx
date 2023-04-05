@@ -3,7 +3,7 @@ import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { ButtonType, CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -15,7 +15,7 @@ import { makeStyles } from './lobby-buyin-modal.styles'
 
 const LobbyBuyInModalComponent = memo(
   forwardRef((props: LobbyBuyInModalComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, keyboardVerticalOffset } = props
+    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, keyboardVerticalOffset, listType } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -88,22 +88,25 @@ const LobbyBuyInModalComponent = memo(
     }
 
     const validateBuyInAmount = (changeSliderValue = true) => {
+      let validatedValue = buyInData.sliderContent
       if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
+        validatedValue = String(buyInData.minBuyIn)
         handleBuyInData({ sliderContent: String(buyInData.minBuyIn), })
       } else if (parseInt(buyInData.sliderContent) > buyInData.maxBuyIn) {
+        validatedValue = String(buyInData.maxBuyIn)
         handleBuyInData({ sliderContent: String(buyInData.maxBuyIn), })
       }
 
-      setBuyInInput(buyInData.sliderContent)
+      setBuyInInput(validatedValue)
       if (changeSliderValue) {
-        sliderRef.current && sliderRef.current.setValue(parseInt(buyInData.sliderContent))
+        sliderRef.current && sliderRef.current.setValue(parseInt(validatedValue))
       }
     }
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/[^0-9.]/g, '')
+      value = value.replace(/\D/g, '')
       value = value ? parseInt(value) : ''
-      if (value !== '') {
+      if (value !== '' && !isNaN(value)) {
         setSliderContent(value)
         sliderRef.current.setValue(value)
       }
@@ -131,9 +134,9 @@ const LobbyBuyInModalComponent = memo(
 
     const onPressBuyIn = () => {
       validateBuyInAmount(false)
-      trackCustomEventFirebase(TRACK_EVENTS.BUYIN, store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
         gameType: GameVariants[gameId],
-        listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
+        listType,
         bigBlind,
         buyinAmount: buyInData.sliderContent,
         screenName: store.NavigationState.currentRouteName || "",
@@ -145,19 +148,19 @@ const LobbyBuyInModalComponent = memo(
     }
 
     const goToAddCash = () => {
-      if (Device.isFree) {
-        store.CashierStore.claimPracticeChips()
-      } else {
+      if (Device.isFull) {
         trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
           clicked_item_text: 'ADD CASH',
           clicked_item_section: 'BuyIn Popup',
           gameType: GameVariants[gameId],
-          listType: GAME_LIST_TYPE[GAME_TYPE.ZOOM_GAME],
+          listType,
           screenName: store.NavigationState.currentRouteName || "",
           bigBlind
         })
         closeModal()
         navigation.navigate('CashierAddCash')
+      } else {
+        store.CashierStore.claimPracticeChips()
       }
     }
 
@@ -218,7 +221,7 @@ const LobbyBuyInModalComponent = memo(
                 </View>
                 <CustomPressable animated={true} style={styles.AddCashButton} onPress={goToAddCash}>
                   <CustomText style={styles.SmallText}>
-                    {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                    {Device.isFull ? translate('pokerTable.addCash') : translate('pokerTable.claimFreeChips')}
                   </CustomText>
                 </CustomPressable>
               </View>
@@ -267,7 +270,7 @@ const LobbyBuyInModalComponent = memo(
                     containerStyle={styles.SliderStyle}
                   />
                 </View>
-                <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn} buttonType={ButtonType.LARGE}>
+                <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
                   <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
                   <View style={styles.BuyInLoaderContainer} ref={loaderContainerRef}>
                     <ActivityIndicator ref={loaderRef} size={'small'} color={colors.palette.white} animating={false}/>
@@ -313,6 +316,7 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
     gameId: 1,
     reservedSeatId: 2,
     lobbyId: 1,
+    listType: null
   })
 
   const [buyInData, setBuyInState] = useState({
@@ -461,8 +465,8 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
       updatedData = await showRing(data)
     }
 
-    const { smallBlind, bigBlind, tableId, lobbyId } = data
-    setData({ ...data, smallBlind, bigBlind, tableId, lobbyId })
+    const { smallBlind, bigBlind, tableId, lobbyId, listType } = data
+    setData({ ...data, smallBlind, bigBlind, tableId, lobbyId, listType })
     hideModalLoader()
     updateModalUI(updatedData)
   }).current
@@ -509,6 +513,7 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
       smallBlind={data.bigBlind}
       bigBlind={data.smallBlind}
       gameId={data.gameId || 1} // gameId not coming in response
+      listType={data.listType}
       onModalHide={hide}
       onPress={onBuyInPress}
       buyInData={buyInData}

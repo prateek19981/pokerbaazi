@@ -1,3 +1,4 @@
+import { Device } from '@utils'
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
@@ -7,7 +8,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
-    top: 145,
+    top: Device.tableShift - Device.tableScale,
     right: 10,
     zIndex: 11,
     padding: 15,

@@ -4,8 +4,7 @@ import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase } from
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { GAME_LIST_TYPE, SNACKBAR_STATUS } from '@constants'
-import { config } from '@config'
+import { GAME_LIST_TYPE, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 
 import { PlayerInfo } from './poker-modal-player-info'
 import { NotesInput } from './poker-modal-player-notes'
@@ -66,6 +65,22 @@ const modalContentKeys = {
   'WTSD': {
     header: 'accountApi.wentToShowdownHeader',
     description: 'accountApi.wentToShowdownMessage'
+  },
+  'ALL-IN': {
+    header: 'accountApi.allInStatsHeader',
+    description: 'accountApi.allInStatsMessage'
+  },
+  'ATS': {
+    header: 'accountApi.atsStatsHeader',
+    description: 'accountApi.atsStatsMessage'
+  },
+  'FOLD': {
+    header: 'accountApi.foldStatsHeader',
+    description: 'accountApi.foldStatsMessage'
+  },
+  'FTA': {
+    header: 'accountApi.ftaStatsHeader',
+    description: 'accountApi.ftaStatsMessage'
   }
 }
 
@@ -166,7 +181,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       id: screenId,
       status: SNACKBAR_STATUS.ERROR,
       error: 'pokerTable.playerNotesUpdateFail'
-    })
+    }, { priority: ToasterPriority.HIGH })
     return false
 
   }, [])
@@ -254,7 +269,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       location: gameAnonymous && isOpponent ? '' : location,
       isAnonymous: gameAnonymous,
       isTourney,
-      throwingObjectsEnabled: userSeated && config.ENABLED_BLOCKS.throwingObjects,
+      throwingObjectsEnabled: userSeated,
       isAllInFold
     })
     currentUserId.current = userId

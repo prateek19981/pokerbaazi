@@ -128,6 +128,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     marginTop: 20,
     marginBottom: 15,
+    width: SLIDER_WIDTH,
+    height: 54,
+    borderRadius: 8,
   } as ViewStyle,
 
   BuyInButtonText: {

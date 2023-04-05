@@ -155,40 +155,31 @@ const userActions = (self) => ({
     self.isLoadingProfileDetails = true
   },
 
-  updatePersonalisedTargetTableModalData: (targetId) => {
-    self.personalisedTargetTableModalData = self.personalisedTargets?.activeTargets.find((target) => target.targetId === targetId)
+  updatePersonalisedTargetTableModalData: (target) => {
+    self.personalisedTargetTableModalData = target
   },
 
   getPersonalisedTargetsTablePopupData: (roomId) => {
     self.isLoadingPersonalisedTargetTablePopupData = true
-    const table = self.rootStore.PokerTables.openTables.find((table) => table.roomId === roomId)
-    const gameState = table?.c?.gameState
-    const { activeTargets } = self.personalisedTargets
-    const target = activeTargets?.find((target) => {
-      const { stakes, gameTypes } = target
-      const isMiniGameType = gameTypes.find((gameType) => gameType.miniGamesTypeId === table.gameType)
-      const isStake = stakes.find(
-        (stake) =>
-          +fixedToDecimal(stake.bigBlind, 2, false, false) === gameState.gameBigBlind &&
-          +fixedToDecimal(stake.smallBlind, 2, false, false) === gameState.gameSmallBlind,
-      )
-      if (isMiniGameType && isStake) {
-        return target
+    const table = self.rootStore.PokerTables.openTables.find((table) => table?.roomId === roomId)
+    if (table) {
+      const gameState = table?.c?.gameState
+      const { activeTargets } = self.personalisedTargets
+      const target = activeTargets?.find(target => {
+        const { stakes, gameTypes } = target
+        const isMiniGameType = gameTypes.find(gameType => gameType.miniGamesTypeId === table.gameId)
+        const isStake = stakes.find(stake => +fixedToDecimal(stake.bigBlind, 2, false, false) === gameState.gameBigBlind && +fixedToDecimal(stake.smallBlind, 2, false, false) === gameState.gameSmallBlind)
+        if (isMiniGameType && isStake) {
+          return target
+        }
+        return null
+      })
+      if (target) {
+        self.updatePersonalisedTargetTableModalData(target)
+        self.personalisedTargetTablePopupData = target
+        self.showPersonalisedTargetTableCoinsPopup = true
+        self.isLoadingPersonalisedTargetTablePopupData = false
       }
-      return null
-    })
-    if (target) {
-      const progressPercentage =
-        target.totalEligibleCoins < target.activeMilestone?.coins
-          ? Math.max(Math.min(100 * (target.totalEligibleCoins / target.activeMilestone?.coins), 99.99), 0)
-          : 100
-      const coinsToEarn = target.activeMilestone?.coins - target.totalEligibleCoins
-      self.updatePersonalisedTargetTableModalData(target.targetId)
-      self.personalisedTargetTablePopupData.targetId = target.targetId
-      self.personalisedTargetTablePopupData.coinsToEarn = coinsToEarn
-      self.personalisedTargetTablePopupData.progressPercentage = progressPercentage
-      self.showPersonalisedTargetTableCoinsPopup = true
-      self.isLoadingPersonalisedTargetTablePopupData = false
     }
   },
 
@@ -237,8 +228,12 @@ const userActions = (self) => ({
     self.tutorialScreenNo = screenNo
   },
 
-  setSkipTutorial(status: number) {
+  setSkipTutorial(status: boolean) {
     self.skipTutorial = status
+  },
+
+  setPauseGameplay(status: boolean) {
+    self.pauseGameplay = status
   },
 
   getCashierRelatedData: flow(function* () {
@@ -673,6 +668,17 @@ const coinEnquiryActions = (self) => ({
           sentryLogText: 'fetchUserCoins',
         })
       }
+    }
+  }),
+
+  /**
+   *  Update user info - experienced user
+   */
+  postUpdateExperiencedUser: flow(function* (payload: ObjectType) {
+    try {
+      yield Api.postProfileUpdateExperiencedUser(payload)
+    } catch (error) {
+      self.rootStore.showApiError({ error, defaultError: 'updateExperiencedUserFailed', sentryLogText: 'updateExperiencedUserFlag' })
     }
   }),
 

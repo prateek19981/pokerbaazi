@@ -14,7 +14,9 @@ function processSimilarTable(this: LobbyConnector, response: any) {
       lobbyId: this.parseInt(table.lobbyId),
       gameType: this.parseInt(table.gameType),
       gameId: this.parseInt(table.gameId),
-      serverUrl: this.parseString(table.serverURL)
+      serverUrl: this.parseString(table.serverURL),
+      coinTypeId: this.parseInt(table.coinType),
+      numberOfSeats: this.parseInt(table.maxPlayers)
     }
   }
 

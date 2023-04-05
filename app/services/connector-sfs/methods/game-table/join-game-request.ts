@@ -24,7 +24,8 @@ async function processJoinTable(this: SfsConnector, response) {
           serverAddress: table.serverAddress || '',
           newGameEngine: true,
           gameId: table.roomProperties.miniGameTypeId || 1,
-          numberOfSeats: table.roomProperties.tableSize
+          numberOfSeats: table.roomProperties.tableSize,
+          coinTypeId: table.roomProperties.coinTypeId
         }
         this.fireLobbyDataEvent('zoom-go-to-table', result)
       })
@@ -80,7 +81,7 @@ async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams
           processMethod: processJoinTable,
         }
       ],
-      5000,
+      10000,
       params.sendRequest ?? true
     )
 

@@ -76,7 +76,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
       store.ToasterStore.showSnackbar(
         {
           status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.postWithdrawAmountAtLeastFailed',
+          error: 'accountApi.postWithdrawAmountInsufficient',
           dynamicValues: { '__AMOUNT__': store.WithDrawStore.minimumWithdrawLimit }
         })
     } else {
@@ -166,13 +166,13 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
                 playStoreHideDetails ? null
                   : (
                     <>
-                      <TinyCarousel tournamentBanners={cashierBanners} from={screenId}/>
+                      <TinyCarousel items={cashierBanners} from={screenId}/>
                       <CashBalanceSection/>
                     </>
                     )
               }
               <OtherBalanceSection/>
-              <HowToPlayTile />
+              <HowToPlayTile source={'FREE_APP_CASHIER'}/>
               { playStoreHideDetails ? null : <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/> }
               <View style={styles.PaddingBottom} />
             </ScrollView>

@@ -2,9 +2,9 @@ import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomFastImage, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomTouchableOpacity, Icon } from '@components'
 import { getAudioManager, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { styles } from './poker-shuffled-overlay.styles'
@@ -55,7 +55,7 @@ export const PokerShuffledOverlay = observer(forwardRef(({ onPressShare, onClose
   return (
     <View style={styles.Container} pointerEvents={'box-none'}>
       <View style={styles.HeaderContainer}>
-        <CustomFastImage resizeMode={'contain'} style={styles.Logo} source={images.poker_shuffled_text_logo} />
+        <CustomImage resizeMode={'contain'} style={styles.Logo} source={images.poker_shuffled_text_logo} />
         <View ref={rightButtons} style={styles.HeaderRightContainer}>
           <CustomTouchableOpacity style={styles.HeaderButton} onPress={onToggleAudioPress}>
             <Icon name={'audio'} color={colors.palette.white} size={20} />
@@ -69,7 +69,7 @@ export const PokerShuffledOverlay = observer(forwardRef(({ onPressShare, onClose
 
       {showShareButton ? (
         <CustomTouchableOpacity ref={shareButton} style={styles.ShareButton} onPress={onPressShare}>
-          <CustomFastImage style={styles.Share} source={images.poker_shuffled_share_button} />
+          <CustomImage style={styles.Share} source={images.poker_shuffled_share_button} />
         </CustomTouchableOpacity>
       ) : null}
     </View>

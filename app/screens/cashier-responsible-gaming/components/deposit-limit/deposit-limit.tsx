@@ -3,10 +3,10 @@ import { Keyboard, Platform, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomKeyboardAvoidingView, CustomText, CustomTouchableOpacity, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, cooldownDaysCalculator, Device, ScrollView, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { BetterInput, CardView, CustomKeyboardAvoidingView, CustomText, CustomTouchableOpacity, Icon, LoadProgress } from '@components'
+import { convertNumberToCommasKLC, cooldownDaysCalculator, Device, ScrollView, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import {
   DEPOSIT_LIMIT_DEFAULT_EDIT_STATE,
   DEPOSIT_LIMIT_ERROR_MODES,
@@ -354,7 +354,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   }
 
   const onNavigation = () => {
-    trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+    trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
       {
         clicked_item_text: 'PROCEED'
       }
@@ -377,7 +377,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
         {
           actionText: 'CANCEL',
           action: () => {
-            trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+            trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
               {
                 clicked_item_text: 'CANCEL'
               }

@@ -5,8 +5,10 @@ import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
+
 import { CustomImage, CustomPressable } from '../../custom-native-components'
 import { LeaderboardDailyWinningsCashList } from '../../leaderboard-daily-winnings'
+import { CustomHorizontalList } from '../../custom-horizontal-list'
 
 import { makeStyles } from './tiny-carousel-reanimated.styles'
 import { ReanimatedCarousel } from '../carousel-reanimated'
@@ -14,7 +16,7 @@ import { useSharedValue } from 'react-native-reanimated'
 import Pagination from './pagination/pagination/pagination'
 
 export interface TinyCarouselReanimatedComponentProps {
-  tournamentBanners?: any
+  items?: any
   height?: number
   width?: number
   showPaginationDots?: boolean
@@ -25,6 +27,8 @@ export interface TinyCarouselReanimatedComponentProps {
   autoplay?: boolean
   loop?: boolean
   scrollAnimationDuration?: number
+  autoPlayInterval?: number
+  useHorizontalScroll?: boolean
 }
 
 const LEADERBOARD_TYPE = [
@@ -59,31 +63,33 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
   const progressValue = useSharedValue<number>(0)
 
   const {
-    tournamentBanners,
+    items,
     height,
     width = Device.windowWidth - 40,
     showPaginationDots = true,
     from = "",
     showLb = false,
     showHowToPlay = false,
-    autoplay = false,
+    autoplay = true,
     loop = true,
     scrollAnimationDuration = 500,
+    autoPlayInterval = 2000,
+    useHorizontalScroll = false
   } = props
 
   const itemHeight = height || (width / 5)
 
-  let banners = tournamentBanners
+  let banners = items
   const { leaderboardConfig } = store.AppStaticConfigStore
   if (showHowToPlay && store?.AppStateStore?.isM0M3User) {
-    const homeHowToPlayBanners = store?.AppConfigStore?.homeHowToPlay || []
-    banners = homeHowToPlayBanners.concat(tournamentBanners)
+    const homeHowToPlayBanners = store?.AppConfigStore?.homeBanners?.homeHowToPlay || []
+    banners = homeHowToPlayBanners.concat(items)
   } else if (showLb && leaderboardConfig?.showBannerOnCashListing) {
     banners = [
       { itemType: LEADERBOARD_TYPE[0] },
       { itemType: LEADERBOARD_TYPE[1] },
       { itemType: LEADERBOARD_TYPE[2] }
-    ].concat(tournamentBanners)
+    ].concat(items)
   }
 
   const renderTinyItem = useRef(({ item }) => {
@@ -107,34 +113,45 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
   }).current
 
   if (banners?.length) {
-    return (
-      <>
-        <ReanimatedCarousel
-          loop={loop}
-          width={Device.screenWidth}
-          height={itemHeight + 20}
-          autoPlay={autoplay}
+    if (useHorizontalScroll) {
+      return (
+        <CustomHorizontalList
+          containerStyle={[styles.HorizontalListContainer, { height: itemHeight + 20 }]}
           data={banners}
-          scrollAnimationDuration={scrollAnimationDuration}
           renderItem={renderTinyItem}
-          onProgressChange={(_, absoluteProgress) =>
-            (progressValue.value = absoluteProgress)
-          }
         />
-        {(showPaginationDots && banners.length && progressValue) ? (
-          <Pagination
-            length={banners.length}
-            progressValue={progressValue}
-            inactiveColor={colors.paginationDotsColor}
-            activeColor={colors.paginationDotsColor}
-            activeScaleSize={1}
-            inactiveScaleSize={0.9}
-            activeOpacity={1}
-            inactiveOpacity={0.2}
+      )
+    } else {
+      return (
+        <>
+          <ReanimatedCarousel
+            loop={loop}
+            width={Device.screenWidth}
+            height={itemHeight + 20}
+            autoPlay={autoplay}
+            data={banners}
+            autoPlayInterval={autoPlayInterval}
+            scrollAnimationDuration={scrollAnimationDuration}
+            renderItem={renderTinyItem}
+            onProgressChange={(_, absoluteProgress) =>
+              (progressValue.value = absoluteProgress)
+            }
           />
-        ) : null}
-      </>
-    )
+          {(showPaginationDots && banners.length && progressValue) ? (
+            <Pagination
+              length={banners.length}
+              progressValue={progressValue}
+              inactiveColor={colors.paginationDotsColor}
+              activeColor={colors.paginationDotsColor}
+              activeScaleSize={1}
+              inactiveScaleSize={0.9}
+              activeOpacity={1}
+              inactiveOpacity={0.2}
+            />
+          ) : null}
+        </>
+      )
+    }
   } else {
     return null
   }

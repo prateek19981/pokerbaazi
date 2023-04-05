@@ -8,7 +8,7 @@ export const styles = StyleSheet.create({
   Modal: {
     top: Device.tableHeight + Device.tableShift + 2 * Device.tableScale - barHeight,
     position: 'absolute',
-    left: Device.screenWidth / 2.8,
+    left: Device.screenWidth / 4,
   } as ViewStyle,
 
   Container: {

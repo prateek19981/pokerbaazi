@@ -2,9 +2,9 @@ import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { View, Animated, Easing } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, CustomLottieView } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, CustomLottieView, Icon } from '@components'
 import { addCommasToNumber, checkDateInBetween, DATE_FORMAT, images, transformDateTime } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
@@ -84,6 +84,7 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, onPress })
   )
 }
 
+// TODO : Refactor Promotion Earnings
 export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
@@ -144,6 +145,26 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
         <CurrentStatsItem title={'This Week'} amount={currentWeekEarnings} onPress={() => showItemDetails('Week')}/>
         <CurrentStatsItem title={'This Month'} amount={currentMonthEarnings} onPress={() => showItemDetails('Month')}/>
       </View>
+      {
+        promotionEarnings?.aof ? (
+          <LeaderboardGroupItem
+            title={promotionEarnings.aof.label || 'AOF'}
+            amount={promotionEarnings.aof.earnings || '0' }
+            isActive={promotionEarnings.aof.isActive}
+            imageSource={promotionEarnings.aof.imageUrl}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.aof.id)}
+          />
+        ) : null}
+      {
+        promotionEarnings?.summerCashCarnival ? (
+          <LeaderboardGroupItem
+            title={promotionEarnings.summerCashCarnival.label || 'Summer Cash Carnival'}
+            amount={promotionEarnings.summerCashCarnival.earnings || '0' }
+            isActive={promotionEarnings.summerCashCarnival.isActive}
+            imageSource={promotionEarnings.summerCashCarnival.imageUrl}
+            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.summerCashCarnival.id)}
+          />
+        ) : null}
       {
         promotionEarnings?.cashAnniversary ? (
           <LeaderboardGroupItem

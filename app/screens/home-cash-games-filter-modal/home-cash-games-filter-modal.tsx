@@ -3,8 +3,8 @@ import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import cloneDeep from 'lodash/cloneDeep'
 
-import { SwipeModal, CheckBox, CustomTouchableOpacity, ScreenHeader, IconHeader, CustomText, CustomAnimatedText } from '@components'
-import { Icon, useTheme } from '@theme'
+import { SwipeModal, CheckBox, CustomTouchableOpacity, ScreenHeader, IconHeader, CustomText, CustomAnimatedText, Icon } from '@components'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles, MENU_ITEM_HEIGHT } from './home-cash-games-filter-modal.styles'
@@ -12,7 +12,7 @@ import { makeStyles, MENU_ITEM_HEIGHT } from './home-cash-games-filter-modal.sty
 const gameTypeFilterValues = [
   { title: 'Texas', key: 'gameTypeTexas', enabled: true },
   { title: 'PLO', key: 'gameTypePlo', enabled: true },
-  { title: '⚡FLASH', key: 'flash', enabled: false }
+  { title: '⚡FAST', key: 'flash', enabled: false }
 ]
 const blindsFilterValues = [
   { title: '⭐ VIP Games', key: 'vip', enabled: false },

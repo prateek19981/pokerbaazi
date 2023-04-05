@@ -4,13 +4,16 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
-import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission } from '@utils'
+import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
 
 import { makeStyles } from './lobby-home.styles'
+import { AppLanguage } from '../../models/app-state'
+
+const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']
 
 export interface LobbyHomeProps {
   toggleToolTip?: () => void
@@ -122,6 +125,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const [isRefreshing, setRefreshing] = useState(false)
+  const [isInitialConfigLoading, setIsInitialConfigLoading] = useState(true)
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
   const isInitialDataFetched = useRef(false)
   const isFocused = useIsFocused()
@@ -141,6 +145,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
     if (!isInitialDataFetched) {
       store.CashierStore.getPendingBonus(true)
+      store.UserStore.getKycRemainingSteps()
       store.UserNotificationsStore.getNotificationsStatus()
       params.push('personal_info')
     }
@@ -149,13 +154,21 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const getAppConfig = useRef(async () => {
     setRefreshing(true)
-    await store.AppStaticConfigStore.fetchAppStaticConfig("")
+    await store.AppStaticConfigStore.fetchAppStaticConfig(true)
     setRefreshing(false)
     getRequiredDetails(false)
   }).current
 
   const toggleUpdatePrompt = () => {
     setShowUpdatePrompt(!showUpdatePrompt)
+  }
+
+  const handleDeviceLanguage = () => {
+    const { appLanguage, toggleAppLanguage } = store.AppStateStore
+    const deviceLanguage = Device.isIOS ? IOSUtils.getDeviceDefaultLanguage() : AndroidUtils.getDeviceDefaultLanguage()
+    if (HINDI_LANGUAGE.includes(deviceLanguage) && appLanguage !== AppLanguage.HINDI) {
+      toggleAppLanguage()
+    }
   }
 
   useEffect(() => {
@@ -187,6 +200,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   useEffect(() => {
     if (isFocused) {
+      StatusBar.setHidden(false, 'fade')
       StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', false)
     }
   }, [isDark, isFocused])
@@ -194,18 +208,20 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   useEffect(() => {
     (async () => {
       try {
-        store.AppStateStore.updateAppSessionCount()
+        await store.AppStateStore.updateAppSessionCount()
+        await store.AppStaticConfigStore.fetchAppStaticConfig()
+        setIsInitialConfigLoading(false)
+
         store.AppBannersStore.fetchAppBanners()
-        store.AppStaticConfigStore.fetchAppStaticConfig("")
         store.AuthStore.setAutoOpenTrueCallerModal(false)
-        store.PokerShuffledStore.fetchPokerShuffleData()
 
         trackScreenView('Home')
-        // Get push notification permission for Android 13 users and track user action
-        pushNotificationPermission(store.AuthStore)
         branchUnsubscribe.current = await initBranch(navigation, store)
+
         // To resume clevertap in-app notifications once the app has initialised
         CleverTap.resumeInAppNotification()
+        // Get permission for notifications on Android 13 or higher
+        pushNotificationPermission(store.AuthStore)
 
         if (pendingDeeplink.navigationData) {
           deeplinkNavigate(navigation, pendingDeeplink.navigationData, store)
@@ -231,15 +247,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           Storage.remove('IOS_NOTIFICATION', false)
         }
 
-        if (store.AppStateStore.showHowToPlayPokerModal) {
-          navigation.navigate('HowToPlayPokerModal', 'AUTO_OPEN')
-        }
-
         const deviceTokenData = await getFirebaseNotificationToken()
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
-        if (!store.AppStateStore.isTutorialClosed && !store.PokerTables.openTables.length && store?.AppStateStore?.appSessionCount < 3) {
-          store.AppStateStore.setStartTutorialVisible(true)
-        }
+        handleDeviceLanguage()
 
       } catch (err) {
         console.log('ERROR', err)
@@ -270,10 +280,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         isRefreshing={isRefreshing}
         onRefresh={getAppConfig}
         isNudgeVisible={showUpdatePrompt}
-
+        isLoading={isInitialConfigLoading}
       />
     )
-  }, [isRefreshing, showUpdatePrompt, isDark])
+  }, [isRefreshing, showUpdatePrompt, isDark, isInitialConfigLoading])
 
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>

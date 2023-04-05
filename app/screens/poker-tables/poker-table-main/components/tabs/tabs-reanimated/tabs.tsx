@@ -3,9 +3,9 @@ import { View } from 'react-native'
 import Animated, { interpolate, runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import uniq from 'lodash/uniq'
 
-import { CustomImage, CustomLottieView, CustomText, CustomTextInput, CustomTouchableOpacity, IconCard, ReanimatedFastImage } from '@components'
+import { CustomImage, CustomLottieView, CustomText, CustomTextInput, CustomTouchableOpacity, IconCard, Icon, ReanimatedCustomImage } from '@components'
 import { images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { GAME_ID, GameVariants } from '@constants'
 import { Logger } from '@services'
 
@@ -197,7 +197,7 @@ const Tab = forwardRef((props : any, ref) => {
       <View style={styles.Button}>
         <CustomImage style={styles.PokerTableTabsButtonImage} source={images.image_table_switch_normal} fadeDuration={0} resizeMode={'contain'} />
 
-        <ReanimatedFastImage
+        <ReanimatedCustomImage
           style={[styles.PokerTableTabsButtonImage, tabHighlightStyle]}
           source={images.image_table_switch_active}
           resizeMode={'contain'}
@@ -222,7 +222,7 @@ const Tab = forwardRef((props : any, ref) => {
             underlineColorAndroid={null}
           />
         </Animated.View>
-        <ReanimatedFastImage source={images.zoom_logo} style={[styles.ZoomLogoImage, zoomLogoAnimatedStyle]} resizeMode={'contain'} />
+        <ReanimatedCustomImage source={images['image_flash_logo']} style={[styles.ZoomLogoImage, zoomLogoAnimatedStyle]} resizeMode={'contain'} />
         <CustomTouchableOpacity onPress={() => onTabPress?.(index)} style={styles.Touchable}/>
       </View>
 
@@ -409,7 +409,8 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     setGameId,
     setTabTimer,
     updateTotalPotAmount,
-    toggleJoinSimilarLoader
+    toggleJoinSimilarLoader,
+    getCurrentTabsCount: () => activeTabsCount.value
   }))
 
   return (
@@ -433,7 +434,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
         <CustomTouchableOpacity activeOpacity={1} style={styles.Button} onPress={onJoinSimilarPress}>
           <CustomImage style={styles.PokerTableTabsButtonImage} source={images.image_table_switch_normal} fadeDuration={0} resizeMode={'contain'} />
 
-          <ReanimatedFastImage style={[styles.PokerTableTabsButtonImage, joinSimilarHighlightAnimatedStyle]} source={images.image_table_switch_active} resizeMode={'contain'} />
+          <ReanimatedCustomImage style={[styles.PokerTableTabsButtonImage, joinSimilarHighlightAnimatedStyle]} source={images.image_table_switch_active} resizeMode={'contain'} />
 
           <Animated.View style={[styles.JoinSimilarSubContainer, joinSimilarAddAnimatedStyle]}>
             <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />

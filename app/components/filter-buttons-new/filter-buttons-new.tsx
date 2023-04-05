@@ -145,13 +145,13 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
         }) }
       </ScrollView>
     )
-  }, [])
+  }, [filters, filterDetails])
 
   return (
     <View style={styles.Container}>
       <FilterButton
         ref={mainButtonRef}
-        key={'button-Filter'}
+        key={'button-filter'}
         title={mainFilterTitle}
         index={-1}
         onPress={onViewAllFiltersPress}

@@ -6,6 +6,7 @@ export interface PokerModalChatComponentProps {
   chatHistory: any
   renderContent: boolean
   users: any
+  isChatBlocked: boolean
 }
 
 export interface PokerModalChatProps {

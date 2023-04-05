@@ -96,7 +96,6 @@ export * from './fantasy-game-view'
 export * from './poker-tables'
 export * from './ftd-bonus-details'
 export * from './authorization'
-export * from './how-to-play-poker-modal'
 export * from './personalised-targets-recent-claims'
 export * from './personalised-targets-recent-claims-filter-modal'
 export * from './personalised-targets-all-tickets'
@@ -106,20 +105,22 @@ export * from './personalised-targets-expired-targets'
 export * from './personalised-target-summary'
 export * from './video-player'
 
+export * from './welcome-user'
+export * from './loading-experience'
+
+export * from './nps-home-screen'
+export * from './nps-schedule'
+export * from './nps-leaderboard'
+export * from './nps-terms-and-conditions'
+
+//* ***************************************************************************************
+// APP LAUNCH SCREENS
+export * from './app-launch'
+//* ***************************************************************************************
+
 //* ***************************************************************************************
 // POKER SCHOOL SCREENS
 //* ***************************************************************************************
-
-export * from './poker-school-guest-forgot-password'
-export * from './poker-school-guest-auto-logout'
-export * from './poker-school-guest-one-time-password'
-export * from './poker-school-guest-login-credentials'
-export * from './poker-school-guest-login-mobile-number'
-export * from './poker-school-guest-reset-password'
-export * from './poker-school-guest-reset-password-success'
-export * from './poker-school-guest-forgot-password'
-export * from './poker-school-guest-activate-legacy-user'
-export * from './poker-school-guest-password-expired'
 
 export * from './poker-school-chapter'
 export * from './poker-school-courses'

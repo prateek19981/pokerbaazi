@@ -1,165 +1,104 @@
-import React, { useCallback, useRef, useMemo, useEffect } from 'react'
-import { Animated, StyleSheet, ViewStyle } from 'react-native'
-
-import { config } from '@config'
+import React, { useCallback, useMemo, useRef } from 'react'
+import { StyleSheet, View, ViewStyle } from 'react-native'
+import { useSharedValue } from 'react-native-reanimated'
 
 import {
-  BlockChatBubble,
+  BlockBankChips,
+  BlockChatsBubble,
   BlockDealCards,
-  BlockDealer,
-  BlockEmoji,
-  BlockMoveChips,
-  BlockOpenCards,
-  BlockTiming,
-  BlockWinner,
-  BlockHandStrength,
-  BlockBountyChips,
+  BlockDealers,
   BlockDetails,
+  BlockEmojis,
+  BlockOpenCards,
+  BlockOpenCardsTutorial,
+  BlockPlayers,
   BlockRit,
-  BlockThrowObjects,
+  BlockStatuses,
+  BlockTimeExtra,
+  BlockTimings,
+  BlockUserChips,
+  BlockWinners,
 } from '../blocks'
+import { useStores } from '@models'
+import { Device } from '@utils'
 
-import { DURATION_BLOCKS } from '../poker-table-view.config'
+import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view.config'
 import { PlayerPoints } from './use-game-points'
-import { BlockPlayer } from '../blocks/block-player/block-player'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { Logger } from '@services'
-import { trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
-import { useStores } from '@models'
+import { TableTopUpButton } from '../components/table-top-up-button/table-top-up-button'
 
 export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
-export interface BlocksCommonValues{
-  values: {
-    isTourney: boolean
-    isPLO6: boolean
-    currentUserSeated: boolean
-    isAnonymousTable: boolean
-    seatsTaken: any[],
-    isZoomGame: boolean
-  },
-  animatedValues: {
-    isTourney: Animated.Value
-    isPLO6: Animated.Value
-    currentUserSeated: Animated.Value
-    isAnonymousTable: Animated.Value
-    seatsTaken: Animated.Value[]
-    opacity: Animated.Value
-  }
-}
 
 const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
     width: '100%',
-    height: '100%'
-  } as ViewStyle
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    // backgroundColor: 'red',
+    // zIndex: 1000, // Fix zIndex on Android, iOS = fine
+  } as ViewStyle,
+
+  Seat: {
+    zIndex: Z_INDEX_BLOCKS.PLAYER
+  },
+
 })
 
-export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef, tableIndex: number) => {
-
+export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
   const blocksRef = useRef(null)
-  const blockerVisible = useRef(false)
-  const gameStateRef = useRef(gameState)
-  const currentTableIndex = useRef(tableIndex)
+  // const blocksVisibility = useSharedValue(0, true)
+  const blocksNotInitialized = useSharedValue(true, true)
+
   const store = useStores()
-
-  const blocksCommonValues = useRef({
-    values: {
-      isTourney: false,
-      isPLO6: false,
-      currentUserSeated: false,
-      isAnonymousTable: false,
-      seatsTaken: [],
-      isZoomGame: false
-    },
-    animatedValues: {
-      isTourney: new Animated.Value(0),
-      isPLO6: new Animated.Value(0),
-      currentUserSeated: new Animated.Value(0),
-      isAnonymousTable: new Animated.Value(0),
-      seatsTaken: new Array(8).fill(0).map(_ => new Animated.Value(0)),
-      opacity: new Animated.Value(0)
-    }
-  }).current
-
-  const setCurrentUserSeated = useRef((isSeated: boolean) => {
-    if (isSeated !== blocksCommonValues.values.currentUserSeated) {
-      blocksCommonValues.values.currentUserSeated = isSeated
-      Animated.timing(blocksCommonValues.animatedValues.currentUserSeated, {
-        toValue: isSeated ? 1 : 0,
-        duration: 50,
-        useNativeDriver: true,
-      }).start()
-    }
-  }).current
-
-  const setTourney = useRef((isTourney: boolean) => {
-    blocksCommonValues.values.isTourney = isTourney
-    blocksCommonValues.animatedValues.isTourney.setValue(isTourney ? 1 : 0)
-  }).current
-
-  const setZoomGame = useRef((isZoomGame:boolean) => {
-    blocksCommonValues.values.isZoomGame = isZoomGame
-  }).current
-
-  const setAnonymousTable = useRef((isAnonymous: boolean) => {
-    blocksCommonValues.values.isAnonymousTable = isAnonymous
-    blocksCommonValues.animatedValues.isAnonymousTable.setValue(isAnonymous ? 1 : 0)
-  }).current
-
-  const setPLO6 = useRef((isPLO6: boolean) => {
-    blocksCommonValues.values.isPLO6 = isPLO6
-    blocksCommonValues.animatedValues.isPLO6.setValue(isPLO6 ? 1 : 0)
-  }).current
 
   const blocks = {
     dealCards: useRef(null),
-    moveChips: useRef(null),
+    bankChips: useRef(null),
+    userChips: useRef(null),
     openCards: useRef(null),
     player: useRef(null),
     timing: useRef(null),
+    timeExtra: useRef(null),
     winner: useRef(null),
     dealer: useRef(null),
     chatBubble: useRef(null),
     emoji: useRef(null),
-    throwObjects: useRef(null),
     handStrength: useRef(null),
     winningHand: useRef(null),
     details: useRef(null),
     rit: useRef(null),
+    status: useRef(null),
     handStrengthMeter: useRef(null),
-    commonValues: {
-      current: {
-        setCurrentUserSeated,
-        setTourney,
-        setAnonymousTable,
-        setPLO6,
-        setZoomGame
-      }
-    },
-    bountyChips: useRef(null)
   }
 
   const onPlayerImagePress = useCallback(seatId => {
-    Logger.info('onPlayerImagePress seatId: ', seatId, gameStateRef.current.userSeats)
-    const seatInfo = gameStateRef.current.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
-    Logger.info('onPlayerImagePress seatInfo: ', seatInfo, gameStateRef.current.userSeats)
-    if (!seatInfo) {
-      if (!table.userSeated && !gameStateRef.current.isTourney) {
-        trackCustomEventFirebase(TRACK_EVENTS.SEAT_SELECTED, store.AuthStore, {
-          screenName: store.NavigationState.currentRouteName || "",
-          bigBlind: gameState.gameBigBlind
-        })
-        modals?.buyIn?.current && modals.buyIn.current.show(gameStateRef.current, seatId, false, currentTableIndex.current)
+    if (!table.isTableClosed && !table.isTutorial) {
+      const gameState = table?.c?.gameState
+
+      const seatInfo = gameState?.userSeats.find((user: any) => user.seatId === seatId && user.state !== 'reserved')
+      Logger.info({ seatId, userSeats: gameState?.userSeats, seatInfo })
+      if (!seatInfo) {
+        if (!table.userSeated && !gameState?.isTourney) {
+          Logger.info('BUY_IN SHOW', modals?.buyIn?.current)
+          modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
+        }
+      } else {
+        Logger.info('PLAYER_DETAILS SHOW', modals?.buyIn?.current)
+        sharedComponents?.playerDetails?.current.show(seatId, gameState)
       }
-    } else {
-      sharedComponents?.playerDetails?.current.show(seatId, gameStateRef.current)
     }
   }, [table])
 
   const onCardPress = useCallback(async (seatId: number, showCardDetails: any) => {
-    if (table.userSeated && gameStateRef.current.userSeatId === seatId) {
+    if (table.isTutorial) {
+      return false
+    }
+    const gameState = table?.c?.gameState
+    if (table.userSeated && gameState?.userSeatId === seatId) {
       await table.c.setShowCards(showCardDetails)
       return true
     } else {
@@ -174,56 +113,58 @@ export const useGameBlocks = (table: PokerTableView, gameState, points: PlayerPo
   }, [table])
 
   const showBlocks = (duration = FADE_DURATION) => {
-    return new Promise((resolve) => {
-      blockerVisible.current = true
-      Animated.timing(blocksCommonValues.animatedValues.opacity, {
-        toValue: 1,
-        duration,
-        useNativeDriver: true,
-      }).start(resolve)
-    })
+    // return new Promise((resolve) => {
+    //   blocksVisibility.value = withTiming(1, { duration }, function() { runOnJS(resolve)(null) })
+    //   blocksNotInitialized.value = false
+    // })
+    blocksNotInitialized.value = false
   }
 
   const hideBlocks = (duration = FADE_DURATION) => {
-    return new Promise((resolve) => {
-      table.setBlocksVisible(false)
-      blockerVisible.current = false
-      Animated.timing(blocksCommonValues.animatedValues.opacity, {
-        toValue: 0,
-        duration,
-        useNativeDriver: true,
-      }).start(resolve)
-    })
+    // return new Promise((resolve) => {
+    //   blocksVisibility.value = withTiming(0, { duration }, function() { runOnJS(resolve)(null) })
+    //   blocksNotInitialized.value = true
+    // })
+    blocksNotInitialized.value = true
   }
 
-  useEffect(() => {
-    currentTableIndex.current = tableIndex
-  }, [tableIndex])
-
-  useEffect(() => {
-    gameStateRef.current = gameState
-  }, [JSON.stringify(gameState)])
+  // const containerStyle = useAnimatedStyle(() => ({
+  //   opacity: blocksVisibility.value
+  // }))
+  //
+  // const shiftSeatsContainerStyle = useAnimatedStyle(() => ({
+  //   opacity: points.emergenceTimeline.value
+  // }))
 
   const cachedBlocks = useMemo(() => {
-    return table.pointsReady && (
-      <Animated.View ref={blocksRef} style={styles.Container} onLayout={onBlocksLayout}>
-        {config.ENABLED_BLOCKS.moveChips && <BlockMoveChips ref={blocks.moveChips} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.openCards && <BlockOpenCards ref={blocks.openCards} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.winner && <BlockWinner ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.player && <BlockPlayer ref={blocks.player} points={points} onPress={onPlayerImagePress} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues} isZoom={gameState?.isZoomGame}/>}
-        {config.ENABLED_BLOCKS.timing && <BlockTiming ref={blocks.timing} points={points} duration={DURATION_BLOCKS} onTimerPress={onPlayerImagePress} sharedComponents={sharedComponents} tableIndex={currentTableIndex}/>}
-        {config.ENABLED_BLOCKS.dealCards && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.dealer && <BlockDealer ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.chatBubble && <BlockChatBubble ref={blocks.chatBubble} points={points} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.emoji && <BlockEmoji ref={blocks.emoji} points={points} onPress={onPlayerImagePress} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.throwingObjects && <BlockThrowObjects ref={blocks.throwObjects} points={points} onPress={onPlayerImagePress} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.handStrength && <BlockHandStrength ref={blocks.handStrength} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.details && <BlockDetails ref={blocks.details} blocksCommonValues={blocksCommonValues} table={table}/>}
-        {config.ENABLED_BLOCKS.rit && !gameState?.isTourney && <BlockRit ref={blocks.rit} points={points} blocksCommonValues={blocksCommonValues}/>}
-        {config.ENABLED_BLOCKS.bountyChips && gameState?.isTourney && <BlockBountyChips ref={blocks.bountyChips} duration={DURATION_BLOCKS} points={points} blocksCommonValues={blocksCommonValues}/>}
-      </Animated.View>
+    const gameState = table?.c?.gameState
+    const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
+
+    return (
+      <View ref={blocksRef} style={styles.Container} onLayout={onBlocksLayout}>
+        {(Device.isRelease || gameTableComponentsConfig.blockTimeExtra) && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />}
+        {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
+        {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+        {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && !table?.isTutorial && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+        {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && table?.isTutorial && <BlockOpenCardsTutorial ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
+        <View style={[styles.Container, styles.Seat]}>
+          {(Device.isRelease || gameTableComponentsConfig.blockDealers) && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockDealCards) && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} table={table} onCardPress={onCardPress} blocksNotInitialized={blocksNotInitialized} enableCardFan={Device.isRelease ? Device.isAndroid : gameTableComponentsConfig.blockDealCardsFan}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockUserChips) && <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && <BlockPlayers ref={blocks.player} points={points} duration={DURATION_BLOCKS} onPress={onPlayerImagePress} blocksNotInitialized={blocksNotInitialized}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockTimings) && <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockWinners) && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockBankChips) && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+          {/* Moving TopUp Button from PokerTableViewNew(parent's sibling) to blocks
+          to fix winning percentage and hole cards ui coming below topUp button */}
+          <TableTopUpButton sharedComponents={sharedComponents} table={table} />
+        </View>
+        {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+        {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+        {(Device.isRelease || gameTableComponentsConfig.blockStatuses) && <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+      </View>
     )
-  }, [table.pointsReady])
+  }, [])
 
   return {
     ...blocks,

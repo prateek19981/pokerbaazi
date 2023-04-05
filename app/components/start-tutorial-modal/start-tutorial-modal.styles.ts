@@ -1,7 +1,7 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
-import { Z_INDEX_MODALS } from '../../screens/poker-tables/poker-table-view-new/poker-table-view-new.config'
+import { Z_INDEX_MODALS } from '../../screens/poker-tables/poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   Modal: {
@@ -49,22 +49,24 @@ export const styles = StyleSheet.create({
   },
 
   LightBulbImage: {
-    width: 40,
-    height: 40,
-    marginLeft: 5
+    width: 35,
+    height: 35,
+    marginLeft: 5,
+    marginVertical: 2
   },
 
   NumberOfPlayersContainer: {
     flexDirection: 'row',
     flexWrap: "wrap",
-    backgroundColor: colors.palette.white25,
-    borderRadius: 12,
+    backgroundColor: colors.palette.black25,
+    borderRadius: 25,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 10,
+    paddingLeft: 10,
+    paddingRight: 30,
     paddingVertical: 5,
     alignSelf: 'center',
-    marginTop: 40
+    marginTop: 75 * Device.tableScale
   },
 
   NumberOfPlayersText: {
@@ -126,6 +128,17 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.bold,
     color: colors.palette.white,
-    marginRight: 8
-  }
+    marginRight: 8,
+    // marginLeft to removed when extra padding in lottie is removed
+    marginLeft: -18,
+  },
+
+  Switch: {
+    marginRight: 25
+  },
+
+  ArrowLottie: {
+    width: 80,
+    height: 80,
+  },
 })

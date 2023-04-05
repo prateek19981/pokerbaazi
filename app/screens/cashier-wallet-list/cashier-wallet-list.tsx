@@ -1,17 +1,17 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback } from 'react'
 import { FlatList, Keyboard, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, CustomTextInput, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomText, CustomTextInput, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
-import { Juspay } from '@services'
+import { useTheme } from '@theme'
+import { PaymentService } from '@services'
 import { TransactionSuccessRate } from '@constants'
 
 import { makeStyles } from './cashier-wallet-list.styles'
+import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 
-const ScreenId = 'Cashier.WalletsList'
 const ITEM_HEIGHT = 56
 interface CashierWalletsListProps {}
 
@@ -20,25 +20,10 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const [depositInProcess, setDepositProcessStatus] = useState(false)
-  const { amount, depositCash, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedWallet, appliedDepositCode } = store.PaymentStore
+  const { amount, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedWallet, appliedDepositCode } = store.PaymentStore
+  const { depositInProcess, onDeposit } = useDeposit()
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
-  const isJuspay = selectedPaymentMode === 'juspay'
-
-  const onDeposit = async (cb: (clientAuthToken, orderId) => void) => {
-    setDepositProcessStatus(true)
-    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
-      clicked_item_text: 'Add Cash',
-      selected_amount: amount,
-      deposit_code: appliedDepositCode || ''
-    })
-    const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = await depositCash(ScreenId)
-    if (clientTokenExpiry > +new Date() && orderId && cb && isJuspay) {
-      await cb(clientAuthToken, orderId)
-    }
-    setDepositProcessStatus(false)
-  }
 
   const onWalletPress = async (wallet) => {
     if (isPayU) updateSelectedWallet(wallet)
@@ -54,7 +39,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
     )
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
-      return await Juspay.wallet(orderId, clientAuthToken, wallet.code)
+      return await PaymentService.payWithWallet(orderId, clientAuthToken, wallet.code)
     })
   }
 

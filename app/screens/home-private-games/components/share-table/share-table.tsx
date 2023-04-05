@@ -1,20 +1,12 @@
 import React, { useRef } from 'react'
-import { Clipboard, Share, View } from 'react-native'
+import { Share, View } from 'react-native'
+import Clipboard from '@react-native-community/clipboard'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  ButtonType,
-  CardView,
-  CustomLottieView,
-  CustomPressable,
-  CustomText,
-  CustomTextInput,
-  CustomTouchableOpacity,
-  Header,
-} from '@components'
+import { CardView, CustomLottieView, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Header, Icon } from '@components'
 import { generateBranchObjectLink, ScrollView } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
 
@@ -51,7 +43,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
   const privateTableShareCustomMetadata = {
     "redirection_type": 'SCREEN',
     "redirection_url": 'HomePrivateGamesJoinTableModal',
-    "invite_code": item.inviteCode.toString(),
+    "invite_code": String(item?.inviteCode),
   }
 
   const copyToClipboard = () => {
@@ -105,9 +97,9 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
           <ListItem
             item={item}
             isShareableContent={false}
-            isPlaceholder={false}
             sharePrivateTable={() => null}
             modalShow={() => null}
+            onPress={() => null}
           />
         </View>
 
@@ -127,7 +119,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
               </View>
             </CustomTouchableOpacity>
           </View>
-          <CustomPressable buttonType={ButtonType.LARGE} onPress={onShare} style={styles.JoinButton} >
+          <CustomPressable onPress={onShare} style={styles.JoinButton} >
             <CustomText style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</CustomText>
           </CustomPressable>
         </CardView>

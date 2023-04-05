@@ -56,7 +56,6 @@ export const styles = StyleSheet.create({
 
   FreeHowToPlayPoker: {
     marginTop: 16,
-    height: Device.isIOS ? 280 : 420
   } as ViewStyle
 
 })

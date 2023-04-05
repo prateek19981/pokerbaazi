@@ -48,6 +48,9 @@ import { SignUpOtp } from '../../services/firebase-oauth/types/sign-up/sign-up-o
 const authProps = {
   avatarId: types.optional(types.maybeNull(types.number), 1),
   userNickname: types.optional(types.string, ''),
+
+  /** tutorialShow is added - To show Welcome screen to new user specific to tutorial */
+  tutorialShow: false
 }
 
 const authInstance = () => ({
@@ -381,7 +384,6 @@ const authSessionActions = (self) => ({
                 return { success: false, message: translate('authApi.getUserInfoFailed') }
               }
 
-              if (autoLogin) addLoginEvent(SignInMethods.AutoLogin)
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
               self.userNickname = userSessionData?.['user_details']?.['username']
@@ -656,6 +658,10 @@ const authUserDataActions = (self) => ({
     self.userPromoBalance = promoBalance
   },
 
+  setTutorialShow: (tutorialShow: boolean) => {
+    self.tutorialShow = tutorialShow
+  },
+
   saveUsername: (username: string) => {
     self.userNickname = username
   },
@@ -780,12 +786,13 @@ const authSignupInCreds = (self) => ({
               }
               const mfaChannels: MfaChannels = { phno: data.phno, for_app: Device.appGroupType }
               // send new observable back to the front en
-              yield self.sendOTP({ mfa_channels: mfaChannels })
-              return <SignUpFlowTypes>{ mfa_flow: 'CUSTOM_MFA', userInfo: data }
-            }
-            // server doesn't support custom MFA , or the default is not set to custom
-            // we are returning with MFA Flow
-            else return <SignUpFlowTypes>{ mfa_flow: 'FIREBASE_MFA', userInfo: data }
+              const response = yield self.sendOTP({ 'mfa_channels': mfaChannels })
+              const emailSent = response?.data?.is_email_sent || false
+              return <SignUpFlowTypes>({ 'mfa_flow': 'CUSTOM_MFA', userInfo: data, emailSent })
+            } else
+              // server doesn't support custom MFA , or the default is not set to custom
+              // we are returning with MFA Flow
+              return <SignUpFlowTypes>({ 'mfa_flow': 'FIREBASE_MFA', userInfo: data })
           }
           case ERROR_CODES.SDK_API_VERSION_NOT_SUPPORTED:
           case ERROR_CODES.PASSWORD_EXPIRED:
@@ -864,16 +871,17 @@ const authSignUpInOTP = (self) => ({
       if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
         const mfaChannels: MfaChannels = { phno: { number: phno, country_code: countryCode }, for_app: Device.appGroupType }
         Sentry.addBreadcrumb(`Sending OTP for sign-in mfaChannels : ${JSON.stringify(mfaChannels)}`)
-        const apiStatus = yield self.sendOTP({ mfa_channels: mfaChannels }, isProtected, true)
+        const apiStatus = yield self.sendOTP({ 'mfa_channels': mfaChannels }, isProtected, true)
+        const emailSent = apiStatus?.data?.is_email_sent || false
         if (!apiStatus?.error) {
           Sentry.addBreadcrumb(`Sending OTP for sign-in success`)
           trackEventCleverTap(TRACK_EVENTS.OTP_SENT, self)
-          return { mfa_flow: 'CUSTOM_MFA' }
+          return ({ 'mfa_flow': 'CUSTOM_MFA', emailSent })
         } else {
           const error = apiStatus.error
           switch (error?.errCode) {
             case ERROR_CODES.USER_NOT_FOUND: {
-              return { mfa_flow: 'CUSTOM_MFA', flowType: FlowType.SignUpOTP }
+              return { 'mfa_flow': 'CUSTOM_MFA', flowType: FlowType.SignUpOTP, emailSent }
             }
             case ERROR_CODES.SDK_API_VERSION_NOT_SUPPORTED:
             case ERROR_CODES.PHONE_NUMBER_NOT_VERIFIED: {
@@ -921,8 +929,8 @@ const authSignUpInOTP = (self) => ({
       const response = self.validateResponse(result.msg)
       if (response?.data && !response?.error) {
         Sentry.addBreadcrumb(`Signup using OTP success`)
-        self.rootStore.AppStateStore.setShowHowToPlayPokerModal(true)
         self.rootStore.AppStateStore.setAppSessionCount(0)
+        self.rootStore.AuthStore.setTutorialShow(true)
         return self.makeFirebaseSession(response.data)
       } else {
         const apiError = response.error
@@ -995,9 +1003,10 @@ const authSignUpInOTP = (self) => ({
       const response = self.validateResponse(result.msg)
 
       if (response?.data && !response?.error) {
+        const decodedData = parseJwt(response.data)
+        self.rootStore.AuthStore.setTutorialShow(decodedData?.claims?.cst_auth_type !== 'login')
         yield self.makeFirebaseSession(response.data)
         const success = yield self.login()
-        const decodedData = parseJwt(response.data)
 
         return {
           success,
@@ -1260,6 +1269,13 @@ const userPassword = (self) => ({
               },
               { priority: ToasterPriority.HIGH },
             )
+            return result.msg.errCode
+          }
+          case ERROR_CODES.REGISTERED_VIA_PHONE_NUMBER: {
+            self.rootStore.ToasterStore.showSnackbar({
+              status: SNACKBAR_STATUS.ERROR,
+              error: 'accountApi.registeredViaPhone',
+            }, { priority: ToasterPriority.HIGH })
             return result.msg.errCode
           }
           default: {

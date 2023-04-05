@@ -3,9 +3,9 @@ import { Animated, Easing, FlatList, InteractionManager, Keyboard, ScrollView, V
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomButton, CustomImage, CustomText, CustomTouchableOpacity, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, fixedToDecimal, images, trackCustomEventFirebase, TRACK_EVENTS, transformDateTime } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { BetterInput, CardView, CustomButton, CustomImage, CustomText, CustomTouchableOpacity, Icon, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
+import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, fixedToDecimal, images, trackCustomEventFirebase, trackEventCleverTap, TRACK_EVENTS, transformDateTime } from '@utils'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'
@@ -14,7 +14,6 @@ import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
 import SummaryIcon from './assets/summary-icon.svg'
 import TDSIcon from './assets/tds-icon.svg'
 import BalanceMechanics from './assets/balance-mechanics-icon.svg'
-import SliderDragArrow from './assets/slider-drag-arrow.svg'
 import CommissionIcon from '../cashier-main/assets/commission-icon.svg'
 
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
@@ -89,7 +88,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }, [showAlert])
 
   const withdrawAmount = async () => {
-    await store.WithDrawStore.postWithdrawAmount(withdrawalAmount)
+    await store.WithDrawStore.postWithdrawAmount(withdrawalAmount, withdrawableAmount)
   }
 
   const renderLimitItem = (item) => {
@@ -222,7 +221,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           {
             actionText: 'PROCEED',
             action: () => {
-              trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+              trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
                 {
                   clicked_item_text: 'PROCEED'
                 }
@@ -232,7 +231,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           },
           {
             actionText: 'CANCEL',
-            action: () => { trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
+            action: () => { trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore,
               {
                 clicked_item_text: 'CANCEL'
               }
@@ -532,7 +531,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                     endColor={colors.palette.greyEB}
                     limit={0}
                   />
-                  <SliderDragArrow />
                 </View>
                 <View style={styles.WithdrawLimitDivider} />
                 <View style={styles.WithdrawLimitHeaderView}>
@@ -547,7 +545,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                     endColor={colors.palette.greyEB}
                     limit={dailyTransactionAmountLimitUsed}
                   />
-                  <SliderDragArrow />
                 </View>
               </CardView>
               <CardView style={styles.WithdrawContainer}>

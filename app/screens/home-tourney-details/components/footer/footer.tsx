@@ -1,9 +1,9 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { appendTextForSingular, images } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { makeStyles } from './footer.styles'
 import { translate } from '@translate'
 import { FooterProps } from './footer.props'

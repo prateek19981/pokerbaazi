@@ -1,27 +1,29 @@
 import React, { FunctionComponent, memo, useMemo, useRef } from "react"
 import { RefreshControl, View } from "react-native"
 import { useNavigation } from "@react-navigation/native"
+import { observer } from "mobx-react-lite"
 
-import { colors, Icon, useTheme } from "@theme"
-import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from "@utils"
+import { colors, useTheme } from "@theme"
+import { AudioPlayer, Device, TRACK_EVENTS, trackCustomEventFirebase } from "@utils"
 import { translate } from "@translate"
 import { useStores } from "@models"
 import { GAME_LIST_TYPE, GameVariants } from "@constants"
 import { config } from "@config"
+
 import { CustomFlashList } from "../custom-flash-list"
 import { SngListCompact } from "../sng"
 import { CustomText, CustomTouchableOpacity } from "../custom-native-components"
 import { CustomShimmerPlaceholder } from "../custom-shimmer-placeholder"
+import { TourneyListItem } from "../tourney-list-item"
+import { CustomGradient } from "../custom-gradient"
+import { TinyCarouselReanimated } from "../carousel-reanimated"
+import { Icon } from '../icon'
 
 import SectionRedirection from "../common-assets/section-redirection.svg"
 
+import { FILTERS_CONTAINER_HEIGHT } from "../../screens/home-tourney/home-tourney.styles"
 import { TourneysListProps } from "./tourney-list.props"
 import { makeStyles } from "./tourney-list.styles"
-import { TourneyListItem } from "../tourney-list-item"
-import { CustomGradient } from "../custom-gradient"
-import { FILTERS_CONTAINER_HEIGHT } from "../../screens/home-tourney/home-tourney.styles"
-import { TinyCarouselReanimated } from "../carousel-reanimated"
-import { observer } from "mobx-react-lite"
 
 enum TITLE {
   NO_TITLE = -1,
@@ -246,9 +248,9 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     if (!store.AppStaticConfigStore.playStoreHideDetails && banners?.length) {
       return listType === GAME_LIST_TYPE.TOURNAMENT ? (
         <View style={styles.HeaderContainer}>
-          <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={false}/>
+          <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={false} useHorizontalScroll={Device.isAndroid}/>
         </View>
-      ) : <TinyCarouselReanimated tournamentBanners={banners} from={listType} showHowToPlay={true}/>
+      ) : <TinyCarouselReanimated items={banners} from={listType} showHowToPlay={true} useHorizontalScroll={Device.isAndroid}/>
     } else {
       return listType === GAME_LIST_TYPE.TOURNAMENT ? <View style={styles.HeaderContainer} /> : null
     }

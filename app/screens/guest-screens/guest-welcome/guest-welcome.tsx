@@ -1,11 +1,12 @@
-import React, { useCallback, useRef } from 'react'
+import React, { useCallback, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { BlurView } from '@react-native-community/blur'
 import Video from 'react-native-video'
 
+import { useStores } from '@models'
 import { AppLogo, CustomText, CustomTouchableOpacity } from '@components'
-import { Device } from '@utils'
+import { Device, initBranch } from '@utils'
 import { translate } from '@translate'
 import { config } from '@config'
 
@@ -14,9 +15,12 @@ import { styles } from './guest-welcome.styles'
 export interface GuestWelcomeProps { }
 
 export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
+  const store = useStores()
+
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const videoRef = useRef(null)
+  const branchUnsubscribe = useRef(null)
 
   const CustomBlurView = Device.isIOS ? BlurView : View
 
@@ -26,28 +30,44 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
 
   const goToContactUs = useRef(() => {
     navigation.navigate('GuestBrowserView', {
-      uri: Device.isFull ? config.SUPPORT : config.SUPPORT_FREE,
+      uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
       title: translate("auth.contactUs"),
+      showHeader: !Device.isFull,
     })
   }).current
 
+  useEffect(() => {
+
+    (async () => {
+      branchUnsubscribe.current = await initBranch(navigation, store)
+    })()
+
+    return () => {
+      branchUnsubscribe.current?.()
+    }
+  }, [])
+
   const BackgroundComponent = useCallback(() => {
-    return isFocused
-      ? <>
-          <Video
-            ref={videoRef}
-            source={require('./assets/guest-video.mp4')}
-            style={styles.VideoStyle}
-            paused={false}
-            muted={true}
-            repeat={true}
-            resizeMode={'cover'}
-            controls={false}
-            playInBackground={true}
-          />
-          <View style={styles.VideoOverlay} />
-        </>
-      : null
+    return isFocused ? (
+      <>
+        <Video
+          ref={videoRef}
+          source={require('./assets/guest-video.mp4')}
+          style={styles.VideoStyle}
+          paused={false}
+          muted={true}
+          repeat={true}
+          resizeMode={'cover'}
+          controls={false}
+          playInBackground={true}
+          shouldPlay={true}
+          isMuted={true}
+          isLooping={true}
+          useNativeControls={false}
+        />
+        <View style={styles.VideoOverlay} />
+      </>
+    ) : null
   }, [isFocused])
 
   return (

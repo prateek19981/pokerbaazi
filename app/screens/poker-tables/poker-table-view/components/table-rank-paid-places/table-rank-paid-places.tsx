@@ -1,16 +1,15 @@
-import React, { forwardRef, Ref, useImperativeHandle, useRef, useEffect } from 'react'
 import { View } from 'react-native'
-import { observer } from 'mobx-react-lite'
-
+import React, { forwardRef, Ref, useImperativeHandle, useRef, useEffect } from 'react'
+import { styles } from './table-rank-paid-places.styles'
 import { CustomImage, CustomTextInput } from '@components'
 import { images } from '@utils'
-
 import { TableRankAndPaidPlacesProps, TableRankAndPaidPlacesRef } from './table-rank-paid-places.props'
-import { styles } from './table-rank-paid-places.styles'
 
-export const TableRankAndPaidPlaces: React.FunctionComponent<any> = observer(forwardRef((props: TableRankAndPaidPlacesProps, ref: Ref<TableRankAndPaidPlacesRef>,) => {
+export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
+  props: TableRankAndPaidPlacesProps,
+  ref: Ref<TableRankAndPaidPlacesRef>,
+) => {
   const { table } = props
-
   const rankRef = useRef(null)
   const rankTextRef = useRef(null)
   const rankValueRef = useRef(null)
@@ -54,4 +53,4 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = observer(for
       </View>
     </View>
   )
-}))
+})

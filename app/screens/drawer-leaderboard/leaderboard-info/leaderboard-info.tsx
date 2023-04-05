@@ -3,9 +3,9 @@ import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomPicker, CustomText, CustomTouchableOpacity, LoadProgress, RNDateTimePickerModal, ScreenHeader, SwipeModal } from '@components'
-import { DATE_FORMAT, Device, formatDate } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { CustomPicker, CustomText, CustomTouchableOpacity, Icon, LoadProgress, RNDateTimePickerModal, ScreenHeader, SwipeModal } from '@components'
+import { DATE_FORMAT, delay, Device, formatDate } from '@utils'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
@@ -172,6 +172,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         }, i * 200)
       }
     }
+  }
+
+  const onScrollToIndexFailed = (info: any) => {
+    const wait = delay(500)
+    wait.then(() => {
+      flatListRef.current?.scrollToIndex({ index: info.index })
+    })
   }
 
   // Works for both custom and date_time
@@ -376,6 +383,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               startingIn={startingIn}
               leaderboardTypeDetails={leaderboardTypeDetails}
               selectedCashPromotion={selectedCashPromotion}
+              onScrollToIndexFailed={onScrollToIndexFailed}
             />
             {floatView && currentUser.username && leaderboardUserList?.length > 0 ? (
               <CustomTouchableOpacity

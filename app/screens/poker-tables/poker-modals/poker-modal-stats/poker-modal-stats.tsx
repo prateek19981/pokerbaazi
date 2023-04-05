@@ -1,10 +1,10 @@
 import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, PieChart, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, Icon, GenericErrorLottie, PieChart, SwipeModal } from '@components'
 import { FlatList, getPercent, images } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -25,6 +25,7 @@ interface PokerModalStatsComponentProps {
   loaderContainerRef: MutableRefObject<View>
   loaderRef: MutableRefObject<ActivityIndicator>
   commonModalRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
+  isAllInFold: boolean
 }
 
 const ITEM_HEIGHT = 40
@@ -96,6 +97,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     onShow,
     gameBigBlind,
     commonModalRef,
+    isAllInFold
   } = props
 
   const {
@@ -321,7 +323,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
           </View>
           {isSeated ? (
             <>
-              {!isZoom &&
+              {!isZoom && !isAllInFold &&
                 <ChartSection
                   headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', `${getPercent(flopSeen, numberOfPlayedHands, 0)}% (${flopSeen})`)}
                   chartData={flopSeenData}
@@ -359,7 +361,7 @@ interface PokerModalStatsProps {
   componentsRef: SharedComponentsRef
 }
 
-const initialState = { loaded: false, userProfitLossList: [], userTotalCount: 0, gameStats: {}, gameAntiBankingTime: 0, userSeated: false, roomId: null, gameBigBlind: null, isZoom: false }
+const initialState = { loaded: false, userProfitLossList: [], userTotalCount: 0, gameStats: {}, gameAntiBankingTime: 0, userSeated: false, roomId: null, gameBigBlind: null, isZoom: false, isAllInFold: false }
 
 export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => {
   const store = useStores()
@@ -413,7 +415,8 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
       userSeated: table.userSeated,
       roomId: table.roomId,
       gameBigBlind,
-      isZoom: table?.lobbyId && table?.lobbyId === 11
+      isZoom: table?.lobbyId && table?.lobbyId === 11,
+      isAllInFold: table?.lobbyId && table?.lobbyId === 12
     }
     putData()
   }).current
@@ -449,19 +452,20 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
     <PokerModalStatsComponent
       ref={gameStatsModalRef}
       username={store.AuthStore.userNickname}
-      userStats={data.gameStats}
-      profitLossData={data.userProfitLossList}
-      userTotalCount={data.userTotalCount}
-      isSeated={data.userSeated}
-      isZoom={data.isZoom}
-      time={data.gameAntiBankingTime}
-      gameBigBlind={data.gameBigBlind}
-      renderContent={data.loaded}
+      userStats={data?.gameStats}
+      profitLossData={data?.userProfitLossList}
+      userTotalCount={data?.userTotalCount}
+      isSeated={data?.userSeated}
+      isZoom={data?.isZoom}
+      time={data?.gameAntiBankingTime}
+      gameBigBlind={data?.gameBigBlind}
+      renderContent={data?.loaded}
       loaderContainerRef={loaderContainerRef}
       loaderRef={loaderRef}
       commonModalRef={commonModal}
       onHide={onHide}
       onShow={onShow}
+      isAllInFold={data?.isAllInFold}
     />
   )
 })

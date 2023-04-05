@@ -1,32 +1,29 @@
 import React from 'react'
 import { Animated, TextStyle, View } from 'react-native'
-import { CustomImage, CustomText } from '@components'
 
+import { CustomImage, CustomImageStyle, CustomText } from '@components'
 import { images } from '@utils'
-import { colors, Icon } from '@theme'
 
 import { styles } from './app-logo.styles'
-import { ImageStyle } from 'react-native-fast-image'
 
 interface AppLogoProps {
-  textLogoSize? : number
-  pbIcon? : 'normal' | 'white'
+  pbIcon? : 'normal' | 'white' | 'black'
   animated? : boolean
   showSubTitle? : boolean
-  logoStyle? : ImageStyle
+  logoStyle? : CustomImageStyle
   subTitleStyle? : TextStyle
   containerStyle? : any
 }
 
 const icon = {
-  normal: images.logo_pb,
-  white: images.logo_pb_white
+  normal: images.logo_pb_blue_white,
+  white: images.logo_pb_white_white,
+  black: images.logo_pb_blue_black
 }
 export const AppLogo = (props:AppLogoProps) => {
 
   const {
     pbIcon = 'normal',
-    textLogoSize = 35,
     animated = false,
     showSubTitle = true,
     logoStyle,
@@ -40,7 +37,6 @@ export const AppLogo = (props:AppLogoProps) => {
     <Container style={containerStyle}>
       <View style={styles.MainLogo}>
         <CustomImage source={icon[pbIcon]} style={[styles.LogoImage, logoStyle]} />
-        <Icon name={'pokerbaazi-icon'} size={textLogoSize} color={colors.palette.white} />
       </View>
       {showSubTitle ? <CustomText style={[styles.SubLogoText, subTitleStyle]}>India's Biggest Poker Platform</CustomText> : null}
     </Container>

@@ -55,7 +55,8 @@ const initialState = {
   success: true,
   dealMakingEnabled: false,
   dealMakingContinue: false,
-  dealDone: false
+  dealDone: false,
+  isFinalDay: false
 }
 
 export const HomeTourneyDetailsModel = types
@@ -172,7 +173,7 @@ export const HomeTourneyDetailsModel = types
             if (!maxPlayers) {
               Logger.warn(translate('tourney.canNotOpenEmptyTable'))
             } else if (maxPlayers <= 8) {
-              return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, maxPlayers }
+              return { id, roomId, serverId, tourneyId, gameType, lobbyId, serverUrl, gameId, numberOfSeats: maxPlayers }
             } else {
               Logger.warn(translate('tourney.doesNotSupportNinePlayer'))
             }

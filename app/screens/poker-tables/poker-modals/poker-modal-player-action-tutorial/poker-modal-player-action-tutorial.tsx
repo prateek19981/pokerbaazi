@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 
 import { Button, CustomLottieView, CustomTouchableOpacity } from '@components'
@@ -44,6 +44,11 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
       }).start()
     }).current
 
+    const showTutorialActionButtons = () => {
+      store.PokerTables?.activeTable?.setShowPauseButton?.(true)
+      store.PokerTables?.activeTable?.setShowNextButton?.(true)
+    }
+
     useImperativeHandle(ref, () => ({ show, hide, setData }))
 
     const fold = async () => {
@@ -56,6 +61,10 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
     }
 
     const onCallPress = async () => {
+      /** added only in case of call action because of a single case where
+       * we need to wait for narrator to complete even if user has clicked on action button  */
+      showTutorialActionButtons()
+
       hide()
       await table.c.gameCallAction()
     }

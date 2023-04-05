@@ -75,7 +75,7 @@ export const LobbyGameProfile: React.FunctionComponent<LobbyGameProfilePropsProp
                     key={`${tab.name}-${index}`}
                     onPress={() => {
                       setActiveTab(index)
-                      tabScrollRef.current.scrollTo({ x: index >= 2 ? 1000 : 0, animated: true })
+                      tabScrollRef.current?.scrollTo({ x: index >= 2 ? 1000 : 0, animated: true })
                     }}
                     activeOpacity={1}
                     style={styles.TabContainer}

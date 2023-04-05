@@ -13,10 +13,8 @@ const deployFile = path.resolve(__dirname, '../app/config/deploy.json')
 const deployScript = path.resolve(__dirname, '../bin/deploy.mjs')
 const buildGradleFile = path.resolve(__dirname, '../android/app/build.gradle')
 
-const VERSION_BUMP = 'patch'
-// const VERSION_REGEX = /^\d+\.\d+\.\d+\+(testing|staging|release)\.(soft|hard)(\.force)?$/
 const COMMIT_MSG = 'Deploying $VERSION$'
-const APK_STAGING_URL = 'https://mobile.alphabetabox.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
+const APK_STAGING_URL = 'https://mobile.alphabetabox.com/sources/$TYPE$/PokerBaazi-$TYPE$-$VERSION$.apk'
 const APK_RELEASE_URL = 'https://mobile.pokerbaazi.com/sources/PokerBaazi-$TYPE$-$VERSION$.apk'
 const IPA_TEST_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793'
 const IPA_PROD_URL = 'itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104'
@@ -140,29 +138,29 @@ async function enquireUser() {
   const changesList = []
 
   config = await inquirer.prompt([{
+    type: 'list',
+    name: 'type',
+    message: 'Who is this deployment intended for?',
+    choices: (currentBranch.includes('master')) ? [
+      { value: 'release', name: 'Release - Goes to end users, production-ready build', short: chalk.red('Release') },
+    ] : [
+      { value: 'staging-prod', name: 'Staging (Prod) - Goes to internal testers, debug screen is enabled', short: 'Staging-Prod' },
+      { value: 'staging-test', name: 'Staging (Test) - Goes to internal testers, debug screen is enabled', short: 'Staging-Test' },
+    ],
+  },{
     type: 'input',
     name: 'version',
     message: 'What will be the deployed app version?',
-    default: () => semver.inc(packageJson.version, VERSION_BUMP),
+    default: () => semver.inc(packageJson.version, currentBranch.includes('master') ? 'minor' : 'patch'),
     validate: (value) => {
       const versionExists = historyJson.findIndex(item => item.version.replace(/\+.+$/, '') === value) >= 0
       return versionExists ? `Version ${value} has already been deployed!` : true
     }
   }, {
     type: 'list',
-    name: 'type',
-    message: 'Who is this deployment intended for?',
-    choices: (currentBranch === 'master') ? [
-      { value: 'release', name: 'Release - Goes to end users, production-ready build', short: chalk.red('Release') },
-    ] : [
-      { value: 'staging-prod', name: 'Staging (Prod) - Goes to internal testers, debug screen is enabled', short: 'Staging-Prod' },
-      { value: 'staging-test', name: 'Staging (Test) - Goes to internal testers, debug screen is enabled', short: 'Staging-Test' },
-    ],
-  }, {
-    type: 'list',
     name: 'mode',
     message: 'How would you like to deploy?',
-    choices: (currentBranch === 'master') ? [
+    choices: (currentBranch.includes('master')) ? [
       { value: 'hard', name: 'Hard - Updates binary, uploads to S3 and TestFlight', short: 'Hard' },
       { value: 'both', name: 'Soft - Updates app JS-bundle using CodePush and uploads binary to S3 and TestFlight', short: 'Both' },
     ] : [
@@ -187,7 +185,7 @@ async function enquireUser() {
       return 'Performance improvements & bug fixes'
     },
     filter: (text) => {
-      const list = text.split('\n').map(line => line.trim()).filter(line => line.length)
+      const list = text.trim().split('\n').map(line => line.trim())
       changesList.push(...list)
       return list
     },
@@ -227,11 +225,11 @@ const postDeployProcess = async () => {
   if(userInput.updateDev){
     const progressFeedback = setInterval(() => process.stdout.write('.'), 1000)
     process.stdout.write(chalk.bold('\n\nUpdating dev branch, please wait'))
-    await execCommand(`git checkout dev`)
+    await execCommand(`HUSKY=0 git checkout dev`)
     process.stdout.write(chalk.bold(`\n\nMerging ${currentBranch} into dev branch`))
-    await execCommand(`git merge ${currentBranch}`)
+    await execCommand(`HUSKY=0 git merge ${currentBranch}`)
     process.stdout.write(chalk.bold(`\n\nPushing latest code to remote dev branch`))
-    await execCommand(`git push --no-verify`)
+    await execCommand(`HUSKY=0 git push --no-verify`)
     process.stdout.write(chalk.bold.green('\n\nDone!'))
     process.stdout.write('\n\n')
     clearInterval(progressFeedback)
@@ -273,13 +271,14 @@ async function saveChanges() {
 
     const APK_URL = isRelease ? APK_RELEASE_URL : APK_STAGING_URL
     update['ipa_url'] = config.type === 'staging-test' ? IPA_TEST_URL : IPA_PROD_URL
-    update['apk_url'] = APK_URL.replace('$TYPE$', config.type).replace('$VERSION$', config.version)
+    update['apk_url'] = APK_URL.replaceAll('$TYPE$', config.type).replaceAll('$VERSION$', config.version)
 
     if (isHard && isRelease) await updateAndroidBuildVersionCode(config.version)
 
-    historyFileJson.unshift(update)
+    const updatedHistoryJson = historyFileJson.filter(historyItem => historyItem.version.includes('release'))
+    updatedHistoryJson.unshift(update)
 
-    await refreshFile(historyFile, historyFileJson)
+    await refreshFile(historyFile, updatedHistoryJson)
     await refreshFile(packageLock, packageLockJson)
     await refreshFile(packageFile, packageFileJson)
     await refreshFile(deployFile, deployJson)

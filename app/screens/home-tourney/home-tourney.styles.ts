@@ -3,7 +3,7 @@ import { fonts } from '@theme'
 import { Device } from "@baazi-games/rn-utils-device"
 import { TAB_BAR_TOURNEY_DETAILS_HEIGHT } from "@navigation"
 
-export const FILTERS_CONTAINER_HEIGHT = 100
+export const FILTERS_CONTAINER_HEIGHT = 104
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TitleContainer: {
     flexDirection: 'row',
@@ -24,7 +24,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FiltersContainer: {
     overflow: 'hidden',
     position: 'absolute',
-    zIndex: 99,
+    zIndex: 1,
     height: FILTERS_CONTAINER_HEIGHT,
     top: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
   } as ViewStyle,

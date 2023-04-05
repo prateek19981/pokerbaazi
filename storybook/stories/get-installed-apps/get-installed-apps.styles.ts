@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   PackageNameTextStyle: {
     fontSize: 10,
     marginTop: 4,
-    fontFamily: fonts.italic,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   AppNameTextStyle: {

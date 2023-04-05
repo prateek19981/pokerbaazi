@@ -20,4 +20,5 @@ export interface ProgressBarProps extends ViewProps {
    * Style of progress container.
    */
   style?: StyleProp<ViewStyle>
+  duration?: number
 }

@@ -1,4 +1,5 @@
 import { LobbyConnector } from '../../connector'
+import { COIN_TYPE } from '@constants'
 
 function processUserOpenTableList(this: LobbyConnector, response: any) {
   const source = response.classObj
@@ -16,10 +17,13 @@ function processUserOpenTableList(this: LobbyConnector, response: any) {
         gameType: this.parseInt(table.gameType),
         serverUrl: this.parseString(table.serverURL),
         numberOfSeats: this.parseInt(table.maxPlayers),
+        coinTypeId: this.parseInt(table.coinTypeId || COIN_TYPE.CASH),
       })
     })
   }
   if (openTableList.length > 0) {
+    this.fireDataEvent('table-close-home-navigation', {})
+    this.fireDataEvent('table-close-tutorial', { tutorialClosedManually: true })
     this.fireDataEvent('current-playing-table', openTableList)
   }
 }

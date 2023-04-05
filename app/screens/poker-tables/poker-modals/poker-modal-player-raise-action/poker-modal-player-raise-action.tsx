@@ -1,20 +1,20 @@
 import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from "react"
 import { TouchableWithoutFeedback, View } from "react-native"
+import Animated, { interpolate, useAnimatedStyle, useSharedValue } from "react-native-reanimated"
 
 import { AnimationType, CustomLottieView, CustomPressable, CustomText, Input, RangeSlider } from "@components"
-import { AudioPlayer, SoundType } from "@utils"
+import { AudioPlayer, SoundType, animateTiming } from "@utils"
 import { colors } from "@theme"
 import { useStores } from "@models"
 import { config } from "@config"
 import { Logger } from "@services"
 
-import { PokerModalPlayerRaiseActionProps } from "./poker-modal-player-raise-action.props"
-import { styles } from "./poker-modal-player-raise-action.styles"
 import { PresetButton, SliderButton } from "./components"
 import pointerLottie from "./assets/finger-gesture.json"
 import pulseLottie from "./assets/pulse.json"
-import Animated, { interpolate, useAnimatedStyle, useSharedValue } from "react-native-reanimated"
-import { animateTiming } from "../../poker-table-view-new/blocks"
+
+import { PokerModalPlayerRaiseActionProps } from "./poker-modal-player-raise-action.props"
+import { styles } from "./poker-modal-player-raise-action.styles"
 
 const ALL_IN_LABEL = `All-in`
 const POT_LABEL = `Pot`
@@ -24,7 +24,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const { table, onCloseModal } = props
     const store = useStores()
     const movingPointer = useSharedValue(-1)
-    const movingPointerRef = useRef(null)
 
     const isPLO = () => {
       return (table?.gameId === 2 || table?.gameId === 17 || table?.gameId === 20)
@@ -39,9 +38,11 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const userBalance = user[0]?.stake
     const isRaiseVisible = useRef(false)
 
-    const [raiseValue, setRaiseValue] = useState(0)
-    const [callAmount, setCallAmount] = useState(0)
-    const [reload, forceReload] = useState(false)
+    const [raiseValue, setRaiseValue] = useState<number>(0)
+    const [callAmount, setCallAmount] = useState<number>(0)
+    const [reload, forceReload] = useState<boolean>(false)
+    const [showRaiseAction, setShowRaiseAction] = useState<boolean>(false)
+    const [showMovingPointer, setShowMovingPointer] = useState<boolean>(false)
 
     const raiseRefValue = useRef(0)
     const step = useRef(0.2 * (gameState?.gameBigBlind || 1))
@@ -53,7 +54,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }).current
     let prevSliderValue = useRef(0).current
 
-    const raiseActionRef = useRef(null)
     const raiseSliderRef = useRef(null)
     const raiseInputRef = useRef(null)
 
@@ -90,20 +90,20 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const hide = useRef(() => {
       isRaiseVisible.current = false
-      raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative', opacity: 0 } })
+      setShowRaiseAction(false)
       if (table.isTutorial) {
-        movingPointerRef.current.setNativeProps({ display: 'none' })
+        setShowMovingPointer(false)
       }
     }).current
 
     const show = useRef(() => {
       isRaiseVisible.current = true
-      raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute', opacity: 1 } })
+      setShowRaiseAction(true)
 
       if (table.isTutorial) {
-        movingPointerRef.current.setNativeProps({ display: 'flex' })
-        animateTiming(movingPointer, 1, { duration: 3200 }).then((finished) => {
-          movingPointerRef.current.setNativeProps({ display: 'none' })
+        setShowMovingPointer(true)
+        animateTiming(movingPointer, 1, { duration: 3200 }).then(() => {
+          setShowMovingPointer(false)
         })
       }
     }).current
@@ -242,8 +242,10 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       }
     })
 
+    if (!showRaiseAction) return <></>
+
     return (
-      <View ref={raiseActionRef} style={styles.Container}>
+      <View style={styles.Container}>
         <CustomPressable animated={false} onPress={onCloseModal}>
           <View style={styles.SubContainer}>
             <View style={styles.ButtonContainer}>
@@ -291,12 +293,12 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                 <CustomText style={styles.RaiseButtonTitle}>Raise</CustomText>
               </CustomPressable>
             </View>
-            {table?.isTutorial ? (
-              <Animated.View ref={movingPointerRef} style={[styles.LottieContainer, movingPointerStyle]}>
+            {table?.isTutorial && showMovingPointer && (
+              <Animated.View style={movingPointerStyle}>
                 <CustomLottieView style={styles.pulseLottie} source={pulseLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
                 <CustomLottieView style={styles.pointerLottie} source={pointerLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
               </Animated.View>
-            ) : null}
+            )}
             <View style={styles.SliderButtonContainer}>
               <SliderButton title={"+"} onPress={onSliderIncrease} customStyle={styles.AddButtonContainer} />
               <View style={styles.DividerContainer} />

@@ -586,6 +586,7 @@ export class TableConnector extends BaseConnector {
   // Added to remove linting errors
   reserveSeatRequest = (..._) => {}
   takeSeatRequest = (..._) => {}
+  setSeatAnimShown = (..._) => {}
 
   private readonly _lobbyConnector: LobbyConnector
   private readonly _gameType: number
@@ -596,6 +597,7 @@ export class TableConnector extends BaseConnector {
   private readonly _serverId: string
   private readonly _serverUrl: string
   public gameState = new GameState()
+  public previousUserSeatId = null
 
   constructor(config, lobbyConnector, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl?) {
     super(config)

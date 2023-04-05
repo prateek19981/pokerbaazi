@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FAQContainer: {
@@ -28,7 +29,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   QuestionText: {
     marginLeft: 10,
     color: isDark ? colors.palette.whiteEA : colors.palette.grey33,
-    fontSize: 14,
+    fontSize: 15,
+    width: (Device.screenWidth - 32) - 62,
   } as TextStyle,
 
   ExpandIcon: {
@@ -45,7 +47,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AnswerText: {
     marginLeft: 10,
     color: isDark ? colors.palette.grayD1 : colors.palette.gray6A,
-    fontSize: 12,
+    fontSize: 13,
   } as TextStyle,
 
   FAQFooterContainer: {

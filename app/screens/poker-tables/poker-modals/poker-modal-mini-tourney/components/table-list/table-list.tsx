@@ -1,9 +1,9 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, IconHighlightActiveTable } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, IconHighlightActiveTable, Icon } from '@components'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { FlatList, images } from '@utils'
 
 import { TableListProps } from './table-list.props'
@@ -50,7 +50,7 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
           <View style={styles.TableContentIcon}>
             <CustomImage source={images['image_chips']} style={styles.MR5} />
             <CustomText style={styles.TableDetails}>
-              {store.PokerTables.getFormattedBalance(item.maxStake, gameState?.gameBigBlind, gameState?.isTourney)}/{store.PokerTables.getFormattedBalance(item.minStake, gameState?.gameBigBlind, gameState?.isTourney)}
+              {store.PokerTables.getFormattedBalance(item.minStake, gameState?.gameBigBlind, gameState?.isTourney)}/{store.PokerTables.getFormattedBalance(item.maxStake, gameState?.gameBigBlind, gameState?.isTourney)}
             </CustomText>
           </View>
         </View>
@@ -69,7 +69,7 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
         data={tableList}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item.tableId.toString()}
+        keyExtractor={item => String(item.tableId)}
         ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No records available !</CustomText>}
         style={styles.ListContainer}
       />

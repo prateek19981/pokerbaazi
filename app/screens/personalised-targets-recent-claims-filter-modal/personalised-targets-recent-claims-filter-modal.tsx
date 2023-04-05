@@ -2,10 +2,10 @@ import React, { useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CheckBox, CustomAnimatedText, CustomButton, CustomText, CustomTouchableOpacity, IconHeader, RNDateTimePickerModal, ScreenHeader, SwipeModal } from '@components'
+import { CheckBox, CustomAnimatedText, CustomButton, CustomText, CustomTouchableOpacity, Icon, IconHeader, RNDateTimePickerModal, ScreenHeader, SwipeModal } from '@components'
 import { DATE_FORMAT, Device, formatDate } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { MENU_ITEM_HEIGHT } from '../home-cash-games-filter-modal/home-cash-games-filter-modal.styles'
 import { makeStyles } from './personalised-targets-recent-claims-enquiry-filter-modal.styles'

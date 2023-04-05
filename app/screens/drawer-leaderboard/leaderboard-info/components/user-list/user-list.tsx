@@ -2,10 +2,10 @@ import React, { forwardRef, memo, Ref, useCallback, useRef } from 'react'
 import { FlatList, ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { config } from '@config'
 
 import LeaderboardTwo from '../../../assets/winner-two-icon.svg'
@@ -90,7 +90,7 @@ const ListItem = memo((props: ListItemProps) => {
 
 const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) => {
 
-  const { gameType, selectedCashPromotion, isActive, leaderBoardFinished, startingIn, leaderboardTypeDetails, promotionType, floatView, setFloatView, } = props
+  const { gameType, selectedCashPromotion, isActive, leaderBoardFinished, startingIn, leaderboardTypeDetails, promotionType, floatView, setFloatView, onScrollToIndexFailed } = props
 
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
@@ -99,7 +99,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
   const store = useStores()
   const { currentUser, leaderboardUserList, topUsers, isPodium, isDummyList, isErrorUserList, howItWorks, updateNote } = store.LeaderboardStore
 
-  const [cashBannerText = '', cashBannerSubText = ''] = selectedCashPromotion?.promotionInfo.split('\n') ?? []
+  const [cashBannerText = '', cashBannerSubText = ''] = selectedCashPromotion?.promotionInfo?.split('\n') ?? []
   const showEmptyComponentInList = gameType === 'tournament' && (isDummyList || isErrorUserList)
   const promotionUri = leaderboardTypeDetails.promotionLink || (gameType === 'cash' ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS)
   const data = [
@@ -450,6 +450,8 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
           keyExtractor={(item) => `${item.section || item.rank}`}
           contentContainerStyle={styles.FlatListContentContainer}
           stickyHeaderIndices={showEmptyComponentInList || !!promotionType ? [2] : [1]}
+          initialScrollIndex={0}
+          onScrollToIndexFailed={onScrollToIndexFailed}
         />
       )}
     </>

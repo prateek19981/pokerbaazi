@@ -2,13 +2,12 @@ import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react
 import { View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { Device, images } from '@utils'
-import { CustomImage, CustomTouchableOpacity } from '@components'
+import { Device, images, animateSpring } from '@utils'
+import { CustomImage, CustomTextInput, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 
 import { ModalHandStrengthMeterProps, ModalHandStrengthMeterRef } from './poker-modal-hand-strength-meter.props'
 import { styles } from './poker-modal-hand-strength-meter.styles'
-import { animateSpring } from '../../poker-table-view-new/blocks'
 
 export const handStrengthDetails = [
   {
@@ -48,7 +47,7 @@ export const handStrengthDetails = [
     color: colors.palette.green2A,
   },
   {
-    rank: 'Royal flush',
+    rank: 'Royal Flush',
     color: colors.palette.green2A,
   },
 ]
@@ -64,6 +63,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
 
     const modalContainerRef = useRef<View>(null)
     const selectionRef = useRef<View>(null)
+    const handStrengthTextRef = useRef(null)
     const barContainerRef = useRef<any>(null)
     const overlayRef = useRef<any>(null)
     const isRankModalOpen = useRef(false)
@@ -82,6 +82,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
         ((9 - index) * 30 * Device.tableScale) +
         (2 * Device.tableScale)
       )
+      handStrengthTextRef?.current?.setNativeProps({ text: `${handStrengthDetails[index]?.rank}` })
       await animateSpring(translateY, value)
     }
 
@@ -119,6 +120,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       })
 
       selectionRef?.current?.setNativeProps(selectionDisabledStyle)
+      handStrengthTextRef?.current?.setNativeProps({ display: 'none' })
       translateY.value = 0
 
       prvRankIndex.current = null
@@ -127,12 +129,14 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     const hide = useRef(() => {
       barContainerRef?.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
       modalContainerRef?.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      handStrengthTextRef?.current?.setNativeProps({ display: 'none', text: '' })
       reset()
       isRankModalOpen.current = false
     }).current
 
     const show = useRef((rank: string) => {
       barContainerRef?.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+      handStrengthTextRef?.current?.setNativeProps({ display: rank ? 'flex' : 'none' })
       update(rank, false)
     }).current
 
@@ -172,21 +176,20 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     return (
       <>
         <CustomTouchableOpacity ref={barContainerRef} style={styles.Container} onPress={toggleRankModal}>
-        {
-            handStrengthDetails.map((handStrength, index) =>
-              <View
-                key={handStrength.rank}
-                ref={barColorRefs[index]}
-                style={styles.Bars}
-              />
-            )
-          }
+          <CustomTextInput
+            ref={handStrengthTextRef}
+            style={styles.HandStrengthInput}
+            editable={false}
+            underlineColorAndroid={null}
+          />
+          <View style={styles.MeterContainer}>
+          {
+            handStrengthDetails.map((handStrength, index) => (
+              <View key={handStrength.rank} ref={barColorRefs[index]} style={styles.Bars} />
+            ))}
+          </View>
         </CustomTouchableOpacity>
-        <CustomImage
-          ref={modalContainerRef}
-          source={images['image_hand_strength_meter']}
-          style={styles.ModalContainer}
-        />
+        <CustomImage ref={modalContainerRef} source={images['image_hand_strength_meter']} style={styles.ModalContainer} />
         <AnimatedView ref={selectionRef} style={[styles.Selection, selectionStyle]}/>
         <CustomTouchableOpacity ref={overlayRef} style={styles.Overlay} activeOpacity={1} onPress={toggleRankModal}/>
       </>

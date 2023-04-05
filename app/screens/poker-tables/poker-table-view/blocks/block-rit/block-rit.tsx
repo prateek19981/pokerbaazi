@@ -1,30 +1,60 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, Ref, useImperativeHandle } from 'react'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { StyleProp, ViewStyle } from 'react-native'
+import { images, Device, animateTiming } from '@utils'
 import { styles } from './block-rit.styles'
-import { BlockRitProps, BlockRitRef } from './block-rit.props'
-import { images } from '@utils'
-import { CustomImage } from '@components'
+import { DURATION_TYPE } from '../../poker-table-view.config'
+import { ReanimatedCustomImage } from '@components'
 
-export const BlockRit: React.FunctionComponent<any> = memo(
-  forwardRef((props: BlockRitProps, ref: Ref<BlockRitRef>) => {
+export interface BlockRitRef {
+  show: (animate?: boolean) => Promise<void>
+  hide: (animate?: boolean) => Promise<void>
+  reset: (animate?: boolean) => Promise<void>
+}
 
-    const ritContainerRef = useRef(null)
+export interface BlockRitProps {
+  ref?: Ref<BlockRitRef>
+  visible?: boolean
+  duration: DURATION_TYPE
+  style?: StyleProp<ViewStyle>
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+}
 
-    const hide = useRef(() => {
-      ritContainerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-    }).current
+export const BlockRit: React.FunctionComponent<BlockRitProps> = forwardRef((props, ref) => {
+  const { visible = false, blocksNotInitialized, duration: DURATION } = props
 
-    const show = useRef(() => {
-      ritContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-    }).current
+  const visibility = useSharedValue(visible ? 1 : 0, true)
 
-    useImperativeHandle(ref, () => ({ show, hide }))
-
-    return (
-      <CustomImage
-        ref={ritContainerRef}
-        style={styles.RitImage}
-        source={images['image_rit_background'] }
-      />
-    )
+  const containerStyle = useAnimatedStyle(() => {
+    return Device.isIOS || blocksNotInitialized.value ? {
+      opacity: visibility.value,
+      transform: [
+        { scale: visibility.value },
+      ]
+    } : {
+      opacity: visibility.value,
+      scaleX: visibility.value,
+      scaleY: visibility.value,
+    }
   })
-)
+
+  useImperativeHandle(ref, () => ({
+    show: async (animate = true) => {
+      await animateTiming(visibility, 1, animate && { duration: DURATION.RIT_SHOW })
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RIT_HIDE, delay: DURATION.RIT_SHOW_DURATION })
+    },
+
+    hide: async (animate = true) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RIT_HIDE })
+    },
+
+    reset: async (animate = true) => {
+      await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
+    },
+
+  }))
+
+  return (
+    <ReanimatedCustomImage style={[styles.Container, styles.Image, containerStyle]} source={images['image_rit_background'] } />
+  )
+})

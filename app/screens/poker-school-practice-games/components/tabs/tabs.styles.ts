@@ -40,6 +40,14 @@ export const styles = StyleSheet.create({
     marginHorizontal: (Device.screenWidth / 4 - 15) / 2,
   } as ViewStyle,
 
+  IndicatorHiddenStyle: {
+    height: 3,
+    width: 110,
+    backgroundColor: colors.palette.blue04,
+    marginHorizontal: (Device.screenWidth / 4 - 15) / 2,
+    opacity: 0
+  } as ViewStyle,
+
   HeaderRight: {
     flexDirection: 'row',
   } as ViewStyle,

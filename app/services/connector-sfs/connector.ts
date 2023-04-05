@@ -69,7 +69,6 @@ import getLobbyBalance from './methods/game-table/lobby-balance-refresh'
 import { roomManager } from './room-manager'
 import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
-import { Sentry } from '../sentry'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { v4 as uuid } from 'uuid'
 import { GAME_TYPE, LOBBY_ID } from '@constants'
@@ -717,12 +716,12 @@ export class SfsConnector extends SfSBaseConnector {
         }
       }
 
-      Logger.info('handleExtensionResponse', evtParams?.room?.name, roomManager.getAllRoomKeys(), roomManager.getAllRoomIds())
       const room = roomManager.getRoomUsingRoomId(evtParams?.room?.name)
       if (room) {
         room.roomHandler.handleExtensionResponse(evtParams)
       } else {
         const data = JSON.parse(evtParams.params.getUtfString('data'))
+        Logger.info(`Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} params - ${JSON.stringify(data) || {}}`)
         const eventName = evtParams.cmd
         if ([CONSTANTS.ZOOM_JOIN_GAME_REQUEST, CONSTANTS.ZOOM_LOBBY_USER_INFO].includes(eventName)) {
           const { configId, miniGameTypeId, maxSize } = this.getSFSVariable(evtParams.room, 'GameRoomProperties')
@@ -796,7 +795,7 @@ export class SfsConnector extends SfSBaseConnector {
         sfsLoginDetails.setSessionId(null)
       }
       if (!this.willReconnect) {
-        this.removeAllListeners()
+        this?.removeAllListeners()
       }
       this.removeAllSfsListeners()
     }
@@ -871,7 +870,8 @@ export class SfsConnector extends SfSBaseConnector {
                 tableName: roomName,
                 lobbyId: roomProperties?.lobbyId,
                 gameId: roomProperties?.miniGameTypeId,
-                numberOfSeats: roomProperties?.tableSize
+                numberOfSeats: roomProperties?.tableSize,
+                coinTypeId: roomProperties.coinTypeId
               })
             }
           })
@@ -883,7 +883,7 @@ export class SfsConnector extends SfSBaseConnector {
       roomManager.getAllRooms().forEach((room) => {
         if (!uniqueLobbyNames.has(room.lobbyName) && room.gameType === GAME_TYPE.ZOOM_GAME) {
           room.roomHandler.fireAnimationEvent('table-closed', {})
-        } else if (!userJoinedTables.includes(room.roomHandler.room.name) && room.gameType !== GAME_TYPE.ZOOM_GAME) {
+        } else if (room?.roomHandler?.room && !userJoinedTables.includes(room.roomHandler.room.name) && room.gameType !== GAME_TYPE.ZOOM_GAME) {
           // For reconnection of tables on which current user is not playing
           const result = {
             zoomTable: null,
@@ -910,7 +910,7 @@ export class SfsConnector extends SfSBaseConnector {
   /**
  * Handles auto opening and reconnection of user joined tables other than flash for new game server
  */
-  autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number, numberOfSeats:number}>) {
+  autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number, numberOfSeats:number, coinTypeId:number}>) {
     joinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
       const result = {
         zoomTable: null,
@@ -928,7 +928,8 @@ export class SfsConnector extends SfSBaseConnector {
         serverAddress: table.serverAddress || '',
         newGameEngine: true,
         gameId: table.gameId || 1,
-        numberOfSeats: table.numberOfSeats
+        numberOfSeats: table.numberOfSeats,
+        coinTypeId: table.coinTypeId
       }
       this.fireLobbyDataEvent('zoom-go-to-table', result)
     })
@@ -945,12 +946,10 @@ export class SfsConnector extends SfSBaseConnector {
 
   async onSocketError() {
     Logger.error(`Socket error from ${this.address}`)
-    Sentry.log(`SOCKET_ERROR_NEW_ENGINE_TRIGGERED from ${this.address}`)
   }
 
   onLogout() {
     Logger.log(`Logout from ${this.address}`)
-    Sentry.log(`LOGOUT_NEW_ENGINE_TRIGGERED from ${this.address}`)
     this.connected = false
   }
 
@@ -1015,7 +1014,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onUserExitRoom(evtParams: any) {
-    Logger.log('User ' + evtParams.user.name + ' just left Room ' + evtParams.room.name)
+    Logger.log('User ' + evtParams.user?.name + ' just left Room ' + evtParams.room.name)
     this.removeSfsEventListener(SFS2X.SFSEvent.USER_EXIT_ROOM, this.onUserExitRoom)
   }
 

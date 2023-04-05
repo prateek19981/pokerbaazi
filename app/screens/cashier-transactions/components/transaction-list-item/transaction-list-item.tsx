@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 
-import { CardView, CustomButton, CustomText, CustomTouchableOpacity } from '@components'
+import { CardView, CustomButton, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@utils'
 import { DIALOG_STATE, getTransactionStatusConfig, TransactionType } from '@constants'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 import { useStores } from '@models'

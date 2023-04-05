@@ -3,9 +3,9 @@ import { View, Alert, ActivityIndicator } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 
-import { BetterInput, CardView, CustomText, CustomTouchableOpacity, Header } from '@components'
+import { BetterInput, CardView, CustomText, CustomTouchableOpacity, Icon, Header } from '@components'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { Device } from '@utils'
 import { translate } from '@translate'
 import { GameVariants } from '@constants'
@@ -62,7 +62,7 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
       navigation.goBack()
     }
     navigation.navigate('PokerTableMain', {
-      openTableIds: [{
+      openTableIds: [item && {
         id: item.id,
         roomId: item.roomId,
         serverId: item.serverId,
@@ -71,7 +71,8 @@ export const HomePrivateGamesJoinTableModal: React.FunctionComponent<JoinTablePr
         lobbyId: item.lobbyId,
         serverUrl: item.serverUrl,
         gameId: item.gameId,
-        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
+        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
+        numberOfSeats: item.numberOfSeats
       }],
       disableAnimation: true
     })

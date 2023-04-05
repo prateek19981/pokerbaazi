@@ -201,8 +201,8 @@ export const Storage = {
   /**
    * Initialize the storage service from here.
    */
-  initStorage: () => {
-    Storage.enableMMKVStorage(Storage.MMKV_STORAGE_ENABLED)
+  initStorage: async () => {
+    await Storage.enableMMKVStorage(true)
   }
 
 }

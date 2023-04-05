@@ -1,226 +1,287 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
-import { Animated, Easing } from 'react-native'
+import React, { ForwardedRef, forwardRef, Ref, useCallback, useEffect, useImperativeHandle, useRef } from 'react'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { AppState, AppStateStatus, StyleProp, ViewStyle, View } from 'react-native'
+import { styles, TIMING_CUTOFF } from './block-timing.styles'
+import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
+import { DURATION_TYPE } from '../../poker-table-view.config'
+import { getPointCoordinates } from '../../import/use-game-points-native'
+import { CustomLottieView, CustomTextInput } from "@components"
+import timerLottie from './assets/timer-lottie.json'
+import { Device, animateTiming } from '@utils'
 
-import { CustomImageBackground, CustomImage, CustomTextInput, AnimatedCustomPressable, } from '@components'
-import { images, isNumber } from '@utils'
+export interface BlockTimingProps {
+  point: FloatingPoint
+  duration: DURATION_TYPE
+  visible?: boolean
+  style?: StyleProp<ViewStyle>
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+}
 
-import { BlockTimingProps, BlockTimingRef } from './block-timing.props'
-import { styles } from './block-timing.styles'
+export interface BlockTimingRef {
+  show: (animate: boolean, seatId: number, milliseconds: number, callback: (value: number) => void) => Promise<void>
+  hide: (animate: boolean) => Promise<void>
+  reset: (animate?: boolean) => Promise<void>
+}
 
-export const BlockTiming: React.FunctionComponent<BlockTimingProps> = memo(
-  forwardRef((props: BlockTimingProps, ref: Ref<BlockTimingRef>) => {
-    const { points, duration, onShowAnimationStart, onTimerPress, sharedComponents, tableIndex } = props
+const TIMER_LOTTIE_FRAMERATE = 60
+const TIMER_LOTTIE_FRAMES = 60
+const TIMER_LOTTIE_SPEED = (TIMER_LOTTIE_FRAMES / TIMER_LOTTIE_FRAMERATE) * 1000
 
-    const extraTimerRef = useRef(null)
-    const extraTimerTextRef = useRef(null)
-    const soundPlayed = useRef(false)
-    const timerRef = useRef(null)
-    const containerRef = useRef(null)
-    const spinnerRef = useRef(null)
-    const glowRef = useRef(null)
+const cutoffStyle = { height: TIMING_CUTOFF }
 
-    const progress = useRef(new Animated.Value(0)).current
-    const opacity = useRef(new Animated.Value(0)).current
-    const final = useRef(new Animated.Value(0)).current
+export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRef<BlockTimingRef>) => {
 
-    const rotate = useRef(progress.interpolate({ inputRange: [0, 1], outputRange: ['-180deg', '180deg'], })).current
-    const scale = useRef(Animated.add(1, Animated.multiply(final, Animated.subtract(1, opacity)))).current
+  const { point, visible = false, blocksNotInitialized, duration: DURATION } = props
 
-    const point = useRef(points.timing[0]).current
-    const translateX = useRef(Animated.multiply(point.x, points.seatOpacity)).current
-    const translateY = useRef(Animated.multiply(point.y, points.seatOpacity)).current
-    const timeoutRef = useRef(null)
+  const tickCallback = useRef(null)
+  const timingTextRef = useRef(null)
+  const lottieRef = useRef(null)
+  const intervalRef = useRef(null)
 
-    const rotateAnim = useRef(null)
+  // const finishing = useSharedValue(0, true)
+  const visibility = useSharedValue(visible ? 1 : 0, true)
+  const visibilityRef = useRef(!!visible)
+  const timestampRef = useRef(null)
 
-    const metadata = useRef({
-      seatId: -1,
-      isExtraTimer: false,
-      timerType: '',
-      isHide: false,
-      durationShow: 0,
-      timerValue: 0,
-      listenerId: '',
-      startingTimestamp: 0
-    }).current
+  const isLock = useRef<boolean>(false)
+  const queueRef = useRef<((value: unknown) => void)[]>([])
+  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
 
-    const anim = useRef({
-      container: {
-        opacity,
-        transform: [{ translateX }, { translateY }, { scale }],
-      },
-      progressContainer: {
-        opacity,
-        transform: [{ translateX }, { translateY }, { rotate }, { scale }],
-      },
-      glow: {
-        opacity,
-        transform: [{ translateX }, { translateY }],
-      }
-    }).current
+  const updateCallback = useCallback((value) => {
+    timingTextRef.current?.setNativeProps({ text: `0${value}`.slice(-2) })
+    tickCallback.current && tickCallback.current(value)
+  }, [])
 
-    const updateTimer = useRef((value, selfTimer = false, play) => {
-      if (!metadata.isHide && value !== metadata.timerValue && value >= 0) {
-        metadata.timerValue = value
-        if (selfTimer && value <= 6 && !soundPlayed.current) {
-          soundPlayed.current = true
-          play('timeEnding')
-        }
-        const timerText = `0${value}`.slice(-2)
-        timerRef.current && timerRef.current.setNativeProps({ text: timerText })
-        metadata.isExtraTimer && extraTimerTextRef.current?.setNativeProps({ text: timerText })
-        selfTimer && sharedComponents.tabs.current?.setTabTimer(tableIndex.current, timerText)
-      }
-    }).current
+  // Following is causing issues on Android 7.x
+  // const cutoffStyle = useAnimatedStyle(() => ({
+  //   height: finishing.value ? TIMING_HEIGHT : TIMING_CUTOFF,
+  // }))
 
-    const onPress = useRef(() => { onTimerPress && onTimerPress(metadata.seatId) }).current
+  // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
+  // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+  const params = point.params
+  const seatShiftActual = point.seatShiftActual
+  const seatShiftTarget = point.seatShiftTarget
+  const seatShiftTimeline = point.seatShiftTimeline
+  const spreadingTimeline = point.spreadingTimeline
 
-    const resetBlock = () => {
-      if (rotateAnim.current) {
-        rotateAnim.current.stop()
-        rotateAnim.current = null
-      }
-      clearTimeout(timeoutRef.current)
-      timeoutRef.current = null
-      metadata.startingTimestamp = 0
-      soundPlayed.current = false
-      progress.setValue(0)
-      final.setValue(0)
-      opacity.setValue(0)
-      containerRef.current && containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      spinnerRef.current && spinnerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      glowRef.current && glowRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-    }
+  const tickerContainerStyle = useAnimatedStyle(() => {
 
-    const shiftPoint = userPositionId => {
-      points.shiftPoint(userPositionId, point)
-    }
-
-    const hide = () => {
-      if (metadata && !metadata.isHide) {
-        metadata.isHide = true
-        Animated.timing(opacity, {
-          toValue: 0,
-          duration: duration.TIMING_HIDE,
-          useNativeDriver: true,
-          easing: Easing.linear,
-        }).start(() => {
-          resetBlock()
-        })
-      }
-    }
-
-    const stop = (seatId) => {
-      if (seatId === metadata.seatId) {
-        hide()
-      }
-    }
-
-    const getRemainingTime = useRef(() => metadata.durationShow - (Date.now() - metadata.startingTimestamp)).current
-
-    const startCountdown = useRef((play, selfTimer = false, init = false) => {
-      const remainingTime = getRemainingTime()
-      updateTimer(Math.ceil((remainingTime) / 1000), selfTimer, play)
-      if (remainingTime <= 1000) {
-        final.setValue(1)
-        Animated.timing(opacity, {
-          toValue: 0,
-          duration: remainingTime / 2,
-          useNativeDriver: true,
-          easing: Easing.linear,
-        }).start()
-      } else if (init) {
-        Animated.timing(opacity, {
-          toValue: 1,
-          duration: duration.TIMING_SHOW,
-          useNativeDriver: true,
-          easing: Easing.linear,
-        }).start()
-      }
-
-      clearTimeout(timeoutRef.current)
-      timeoutRef.current = null
-
-      if (remainingTime >= 1000) {
-        timeoutRef.current = setTimeout(() => {
-          startCountdown(play, selfTimer)
-        }, 1000)
-      }
-
-    }).current
-
-    const startRotation = useRef(() => {
-      progress.setValue(0)
-      rotateAnim.current = Animated.timing(progress, {
-        toValue: 1,
-        duration: 1000,
-        useNativeDriver: true,
-        easing: Easing.linear,
-      })
-      rotateAnim.current.start(({ finished }) => {
-        if (finished && getRemainingTime() > 500) {
-          progress.setValue(0)
-          startRotation()
-        }
-      })
-    }).current
-
-    const show = (time = 0, seatId = 0, seconds = 0, isExtraTimer = false, selfTimer = false, play) => {
-      onShowAnimationStart && onShowAnimationStart()
-      resetBlock()
-
-      if (isNumber(time) && time < seconds * 1000) {
-        metadata.isHide = false
-        shiftPoint(seatId)
-        metadata.seatId = seatId
-        metadata.timerValue = seconds
-        metadata.durationShow = seconds * 1000
-        metadata.isExtraTimer = isExtraTimer
-
-        containerRef.current && containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        spinnerRef.current && spinnerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        glowRef.current && glowRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        timerRef.current && timerRef.current.setNativeProps({ text: `0${metadata.timerValue}`.slice(-2) })
-
-        selfTimer && sharedComponents.tabs.current?.setTabTimer(tableIndex.current, `0${metadata.timerValue}`.slice(-2))
-        if (!timeoutRef.current) {
-          metadata.startingTimestamp = Date.now()
-          startCountdown(play, selfTimer, true)
-          startRotation()
-        }
-      }
-    }
-
-    const showExtraTimer = (time: number) => {
-      const timerText = `0${time}`.slice(-2)
-      extraTimerTextRef.current && extraTimerTextRef.current.setNativeProps({ text: timerText, display: 'flex', style: { position: 'absolute' } })
-      extraTimerRef.current && extraTimerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' }, opacity: 1 })
-    }
-
-    const hideExtraTimer = () => {
-      extraTimerRef.current && extraTimerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' }, opacity: 0 })
-      extraTimerTextRef.current && extraTimerTextRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-    }
-
-    useImperativeHandle(ref, () => ({ hide, show, stop, showExtraTimer, hideExtraTimer }))
-
-    return (
-      <>
-        <Animated.View ref={containerRef} style={[styles.SpinnerContainer, anim.container]}>
-          <CustomTextInput ref={timerRef} style={styles.TimerText} focusable={false} textAlignVertical={'center'} editable={false} underlineColorAndroid={null}/>
-        </Animated.View>
-        <AnimatedCustomPressable ref={spinnerRef} onPress={onPress} style={[styles.Progress, anim.progressContainer]}>
-          <CustomImage style={styles.ProgressImage} resizeMode={'contain'} source={images['image_progress']} />
-        </AnimatedCustomPressable>
-        <Animated.View ref={glowRef} style={[styles.GlowImageContainer, anim.glow]}>
-          <CustomImage source={images['image_winner_top_glow']} style={styles.GlowImage} resizeMode={'contain'} />
-        </Animated.View>
-
-        <CustomImageBackground viewRef={extraTimerRef} style={styles.ExtraTimerIcon} source={images['image_extra_time']}>
-          <CustomTextInput ref={extraTimerTextRef} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} style={styles.ExtraTimerText} />
-        </CustomImageBackground>
-      </>
+    const coords = getPointCoordinates(
+      params.value,
+      seatShiftActual,
+      seatShiftTarget,
+      seatShiftTimeline,
+      spreadingTimeline,
     )
-  }),
-  () => true,
-)
+
+    return Device.isIOS || blocksNotInitialized.value ? {
+      opacity: visibility.value,
+      transform: [
+        { translateX: coords.translateX },
+        { translateY: coords.translateY },
+        // { scale: 1 + finishing.value * (1 - visibility.value) },
+      ],
+    } : {
+      opacity: visibility.value,
+      translateX: coords.translateX,
+      translateY: coords.translateY,
+      // scaleX: 1 + finishing.value * (1 - visibility.value),
+      // scaleY: 1 + finishing.value * (1 - visibility.value),
+    }
+  })
+
+  const handleAppStateChange = useCallback(async (nextAppState: AppStateStatus) => {
+    if (nextAppState === 'active' && timestampRef.current !== null) {
+      const progress = Math.min(1, Math.max(0, Date.now() - timestampRef.current.start) / Math.max(0, timestampRef.current.end - timestampRef.current.start))
+      lottieRef.current?.setNativeProps({ progress })
+    }
+  }, [])
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', handleAppStateChange)
+    return () => subscription.remove()
+  }, [])
+
+  // Externally exposed methods
+  useImperativeHandle(ref, () => ({
+
+    show: async (animate: boolean, seatId: number, milliseconds: number, callback: (value: number) => void) => {
+
+      if (intervalRef.current !== null && point.seatId === seatId)
+        return
+
+      await isWait()
+
+      point.seatId = seatId
+
+      const endingTimestamp = Date.now() + milliseconds
+      let timingTextValue = Math.round(Math.max(0, milliseconds) / 1000)
+
+      // finishing.value = 0
+      visibility.value = 0
+      timestampRef.current = { start: Date.now(), end: endingTimestamp }
+      visibilityRef.current = false
+      tickCallback.current = callback
+
+      isLock.current = true
+
+      lottieRef.current?.pause()
+      lottieRef.current?.reset()
+      lottieRef.current?.setNativeProps({ speed: TIMER_LOTTIE_SPEED / milliseconds })
+
+      // setTimeout is required to:
+      // 1) Fix non-playing lotties bug
+      // 2) Delay lottie playback
+      // 3) Sync lottie with text
+      setTimeout(() => { lottieRef.current?.play() }, 50)
+
+      updateCallback(timingTextValue)
+
+      // The work of setIntrval in JS is not always consistent and there
+      // might be dozens of milliseconds delays. Therefore, we want to
+      // compensate these potential delays, assuming it'll be up to 50 ms.
+      setTimeout(() => {
+
+        clearInterval(intervalRef.current)
+
+        intervalRef.current = setInterval(async () => {
+          const currentTime = Math.round(Math.max(0, endingTimestamp - Date.now()) / 1000)
+
+          if (timingTextValue !== currentTime) {
+
+            timingTextValue = currentTime
+            updateCallback(currentTime)
+
+            if (currentTime === 0) {
+              clearInterval(intervalRef.current)
+              intervalRef.current = null
+              // finishing.value = 1
+              await animateTiming(visibility, 0, { duration: DURATION.TIMING_HIDE })
+              visibilityRef.current = false
+              // finishing.value = 0
+              timestampRef.current = null
+            }
+          }
+
+        }, 1000)
+
+      }, 50)
+
+      await animateTiming(visibility, 1, animate && { duration: DURATION.TIMING_SHOW })
+      visibilityRef.current = true
+
+      queueRef.current.forEach(resolve => resolve(true))
+      queueRef.current = []
+      isLock.current = false
+
+    },
+
+    hide: async (animate = true) => {
+      if (!visibilityRef.current) return
+
+      await isWait()
+
+      clearInterval(intervalRef.current)
+      intervalRef.current = null
+
+      isLock.current = true
+      // finishing.value = 0
+      timestampRef.current = null
+      lottieRef.current?.pause()
+
+      // const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.TIMING_HIDE })
+      visibility.value = 0
+
+      // if (finished) {
+      visibilityRef.current = false
+      lottieRef.current?.reset()
+      lottieRef.current?.setNativeProps({ sourceJson: null })
+      tickCallback.current = null
+      // }
+
+      queueRef.current.forEach(resolve => resolve(true))
+      queueRef.current = []
+      isLock.current = false
+
+    },
+
+    reset: async (animate = true) => {
+      if (!visibilityRef.current) return
+
+      await isWait()
+
+      clearInterval(intervalRef.current)
+      intervalRef.current = null
+
+      isLock.current = true
+      // finishing.value = 0
+      timestampRef.current = null
+      lottieRef.current?.pause()
+
+      const finished = await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
+
+      if (finished) {
+        visibilityRef.current = false
+        lottieRef.current?.reset()
+        lottieRef.current?.setNativeProps({ sourceJson: null })
+        tickCallback.current = null
+      }
+
+      queueRef.current.forEach(resolve => resolve(true))
+      queueRef.current = []
+      isLock.current = false
+
+    },
+
+  }))
+
+  return (
+    <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
+      <View style={[styles.Overflow, cutoffStyle]}>
+        <CustomTextInput ref={timingTextRef} style={styles.AmountTextInput} editable={false} underlineColorAndroid={null}/>
+        <CustomLottieView
+            style={styles.SpinnerLottie}
+            containerStyle={styles.ContainerSpinnerLottie}
+            ref={lottieRef}
+            source={timerLottie}
+            loop={false}
+            autoPlay={false}
+            resizeMode={'contain'}
+          />
+      </View>
+    </Animated.View>
+  )
+
+})
+
+export interface BlockTimingsProps {
+  ref?: Ref<BlockTimingsRef>,
+  duration: DURATION_TYPE,
+  points: PlayerPoints
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+}
+
+export interface BlockTimingsRef {
+  getByIndex: () => BlockTimingRef
+}
+
+export const BlockTimings = forwardRef((props: BlockTimingsProps, ref: Ref<BlockTimingsRef>) => {
+
+  const { points, blocksNotInitialized, duration } = props
+
+  const timingRef = useRef<BlockTimingRef>()
+
+  useImperativeHandle(ref, () => ({
+    getByIndex: () => timingRef.current
+  }))
+
+  return (
+    <>
+      {points.timings.map((point, index) => (
+        <BlockTiming key={`timing-${index}`} ref={timingRef} point={point} duration={duration} blocksNotInitialized={blocksNotInitialized}/>
+      ))}
+    </>
+  )
+
+})

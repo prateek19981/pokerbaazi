@@ -107,7 +107,7 @@ export const AppStarter: FunctionComponent<IntroScreenProps> = memo(forwardRef((
   }, [timeline])
 
   const checkForUpdate = useRef(async () => {
-    return await appUpdaterRef.current.checkForUpdate()
+    return await appUpdaterRef?.current?.checkForUpdate()
   }).current
 
   const checkForMaintenance = useCallback(async () => {

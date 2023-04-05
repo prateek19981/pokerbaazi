@@ -1,15 +1,15 @@
 import React, { FunctionComponent, memo, useCallback } from 'react'
+import { View } from 'react-native'
+
+import { useTheme } from '@theme'
+import { Device } from '@utils'
+
 import { CustomHorizontalList } from '../../custom-horizontal-list'
 import { RecentlyPlayedGames } from '../../recently-played-games'
 import { SngListCompact } from '../../sng/sng-list-compact/sng-list-compact'
-import { View } from 'react-native'
 import { HomeScreenSectionItem } from '../home-screen-section-item/home-screen-section-item'
-import { useTheme } from '@theme'
+
 import { makeStyles } from './home-screen-section-body.styles'
-import { Device } from '@utils'
-import { parseBool } from '@baazi-games/js-common-utils'
-import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 
 export interface HomeScreenSectionBodyProps {
   section: any
@@ -20,7 +20,7 @@ export interface HomeScreenSectionBodyProps {
   homeBanners: any
 }
 
-const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyProps> = observer((props) => {
+const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyProps> = (props) => {
   const {
     section,
     screenMargin,
@@ -30,39 +30,42 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
     homeBanners,
   } = props
 
-  const store = useStores()
-
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const renderItem = useCallback(({ item }, section) => {
     return (
-        <HomeScreenSectionItem
-          item={item}
-          section={section}
-          appLanguage={appLanguage}
-          screenMargin={screenMargin}
-          customButtonTextStyle={customButtonTextStyle}
-          navigateTo={navigateTo}
-        />
+      <HomeScreenSectionItem
+        item={item}
+        section={section}
+        appLanguage={appLanguage}
+        screenMargin={screenMargin}
+        customButtonTextStyle={customButtonTextStyle}
+        navigateTo={navigateTo}
+      />
     )
-  },
-  [isDark, appLanguage],
-  )
+  }, [isDark, appLanguage])
 
   const RenderSectionBody = (props: any) => {
     const { section } = props
     if (section.isHorizontal) {
-      return (
-        <CustomHorizontalList
-          containerStyle={styles.SectionBannerContainer}
-          keyExtractor={(item, index) => `${String(section.key)}-${String(index)}`}
-          data={section.items}
-          showIndicator={section.showCustomScrollbar}
-          renderItem={(item) => renderItem(item, section)}
-          contentContainerStyle={styles.SectionBannersScrollableView}
-        />
-      )
+      if (section.items?.length) {
+        if (section.items.length > 1) {
+          return (
+            <CustomHorizontalList
+              containerStyle={styles.SectionBannerContainer}
+              keyExtractor={(item, index) => `${String(section.key)}-${String(index)}`}
+              data={section.items}
+              showIndicator={section.showCustomScrollbar}
+              renderItem={(item) => renderItem(item, section)}
+              contentContainerStyle={styles.SectionBannersScrollableView}
+            />
+          )
+        } else {
+          return renderItem({ item: section.items[0] }, section)
+        }
+      }
+      return null
     } else {
       let itemsPerRow = section.itemsPerRow
       if (Device.screenWidth > 500) {
@@ -90,14 +93,6 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
         return <RecentlyPlayedGames />
       case 'SIT_AND_GO':
         return <SngListCompact showCustomScrollbar={section?.showCustomScrollbar} />
-      case 'HOME_POKER_SHUFFLED':
-        section.items = bannerStore[section.itemsKey].filter(banner => parseBool(banner.redirectionParams.extraParams?.showGeneric) || !store.PokerShuffledStore.isNewUser)
-        if (section?.items?.length === 1) {
-          overrideConfig.showCustomScrollbar = false
-          overrideConfig.isHorizontal = false
-          overrideConfig.itemsPerRow = 1
-        }
-        break
       default:
         if (section.itemsKey) {
           section.items = homeBanners[section.itemsKey]
@@ -106,6 +101,6 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
     return <RenderSectionBody section={{ ...section, ...overrideConfig }} />
   }
   return null
-})
+}
 
 export const HomeScreenSectionBody = memo(HomeScreenSectionBodyComponent)

@@ -1,21 +1,14 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { Easing, View } from 'react-native'
-import { styles } from './chat-item.style'
-import { useStores } from '@models'
-import { AudioRecorderPlayer, Device, getAvatarIcon, images } from '@utils'
-import { animateSpring, animateTiming } from '../../../../poker-table-view-new/blocks'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-gesture-handler'
-import {
-  CircularProgress,
-  CustomGradient,
-  CustomImage,
-  CustomText,
-  CustomTouchableOpacity,
-  IconAvatar,
-  ReanimatedFastImage,
-} from '@components'
+
+import { useStores } from '@models'
+import { AudioRecorderPlayer, Device, getAvatarIcon, images, animateSpring, animateTiming } from '@utils'
+import { CircularProgress, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
+
+import { styles } from './chat-item.style'
 import { ChatItemProps } from './chat-item.props'
 
 export const ChatItem = memo((props: ChatItemProps) => {
@@ -122,7 +115,7 @@ export const ChatItem = memo((props: ChatItemProps) => {
         minDurationMs={800}
       >
         <View style={styles.ChatMessageBlock}>
-          <ReanimatedFastImage
+          <ReanimatedCustomImage
             source={images['image_reply_chat']}
             style={[styles.ReplyChatImg, replyChatStyle]}
           />

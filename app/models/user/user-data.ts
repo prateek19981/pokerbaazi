@@ -172,7 +172,8 @@ export const userInitialData = {
   isCongratulationsModalVisible: false,
   headToPracticeGamesModalVisible: false,
   tutorialScreenNo: 0,
-  skipTutorial: false
+  skipTutorial: false,
+  pauseGameplay: false
 }
 
 export const KycStep = {

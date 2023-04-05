@@ -3,31 +3,20 @@ import { View, FlatList, RefreshControl, Alert } from 'react-native'
 import { CommonActions, StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CustomTouchableOpacity,
-  GenericErrorLottie,
-  HeaderAddCashButton,
-  IconHeader,
-  ScreenHeader,
-  TinyCarousel,
-  Tooltip,
-  LoadProgress,
-  CustomShimmerPlaceholder,
-  CustomText,
-} from '@components'
+import { CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, TinyCarousel, Tooltip, LoadProgress, CustomShimmerPlaceholder, CustomText, Icon } from '@components'
 import { useStores } from '@models'
 import { Sentry } from '@services'
 import { images } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
 import { GAME_LIST_TYPE, GameVariants } from '@constants'
 
 import { ListItem } from './components/list-item/list-item'
-import { makeStyles } from './home-private-games.style'
-
 import CreateIcon from './assets/create.svg'
 import JoinIcon from './assets/join.svg'
+
+import { makeStyles } from './home-private-games.style'
 
 export interface HomePrivateGamesProps {
   navigation: any
@@ -126,7 +115,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
 
   const navigateToTableNavigator = (item?) => {
     navigation.navigate('PokerTableMain', {
-      openTableIds: [{
+      openTableIds: [item && {
         id: item.id,
         roomId: item.roomId,
         serverId: item.serverId,
@@ -135,7 +124,8 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         lobbyId: item.lobbyId,
         serverUrl: item.serverUrl,
         gameId: item.gameId,
-        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : ''
+        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
+        numberOfSeats: item.numberOfSeats
       }],
       disableAnimation: true
     })
@@ -185,14 +175,16 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
   }, [])
 
   const renderListItem = ({ item }) => {
+    const onPress = async () => {
+      await handleJoinPrivateTable(item.inviteCode)
+    }
+
     return (
       <ListItem
         item={item}
-        isTouchable={true}
-        isPlaceholder={!!item.isPlaceholder}
         sharePrivateTable={() => { navigation.navigate('HomePrivateGamesShareTableModal', { item }) }}
         modalShow={show}
-        onPress={async () => { await handleJoinPrivateTable(item.inviteCode) }}
+        onPress={onPress}
       />
     )
   }
@@ -265,7 +257,7 @@ export const HomePrivateGames: React.FunctionComponent<HomePrivateGamesProps> = 
         }}
       />
       <View style={styles.MarginHelper} />
-      <TinyCarousel tournamentBanners={privateTablesListBanners} from={GAME_LIST_TYPE.PRIVATE_GAME} />
+      <TinyCarousel items={privateTablesListBanners} from={GAME_LIST_TYPE.PRIVATE_GAME} />
       <View style={styles.ActionButtonWrapper} >
         <CustomTouchableOpacity onPress={handleNavigateToCreateTableModal} style={styles.ActionButton} >
           <CustomText style={styles.ButtonText}>Create Private Table</CustomText>

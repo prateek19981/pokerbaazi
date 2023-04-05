@@ -39,3 +39,4 @@ local.properties
 *.keystore
 *.aab
 *.apk
+/ios/.xcode.env.local

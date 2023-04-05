@@ -1,7 +1,7 @@
 import React, { memo, useRef } from 'react'
 import { View } from 'react-native'
 
-import { GameVariantsImages } from '@constants'
+import { GameVariantColorPresets, GameVariants, COIN_TYPE } from '@constants'
 import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 
@@ -22,8 +22,18 @@ const getBlindsText = (item) => {
 }
 
 const DataItem = (props:any) => {
-  const { imageSource, label, value, containerStyle, styles, activeTableCount = 0 } = props
+  const { imageSource, label, value, containerStyle, styles, activeTableCount = 0, type } = props
   const showActiveTableBadge: boolean = (label === 'Playing' && activeTableCount)
+  if (type === 'big-label') {
+    return (
+      <View style={containerStyle}>
+        <View style={styles.BigLabelContainer}>
+          <CustomText style={styles.BigLabelContentValue}>{value}</CustomText>
+        </View>
+        <CustomText style={styles.BigLabelContentText}>{label}</CustomText>
+      </View>
+    )
+  }
   return (
     <View style={containerStyle}>
       <View style={styles.ContentIconContainer}><CustomImage style={styles.ContentIcon} source={imageSource} /></View>
@@ -46,11 +56,10 @@ const DataItem = (props:any) => {
 
 const GameTypeBadge = (props:any) => {
   const { styles, gameId } = props
-  const imageSource = (GameVariantsImages[gameId] || GameVariantsImages[1])
 
   return (
-    <View style={styles.GameTypeContainer}>
-      <CustomImage style={styles.GameTypeImage} resizeMode={'contain'} source={images[imageSource]} />
+    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
+      <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomText>
     </View>
   )
 }
@@ -60,7 +69,9 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, onLongPress, activeTableCount = 0 } = props
+  const { item, onPress, activeTableCount = 0, onLongPress } = props
+  console.log("free item", item)
+  const isPracticeGame = item.coinType === COIN_TYPE.PRACTICE
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0 } = item
 
@@ -91,7 +102,14 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       containerStyle: styles.MiddleContent,
       activeTableCount
     },
-    {
+    isPracticeGame ? {
+      key: 'min-buy-in',
+      type: 'big-label',
+      value: 'FREE',
+      label: 'Buy-in',
+      containerStyle: styles.BottomContentFree,
+      activeTableCount
+    } : {
       key: 'min-buy-in',
       type: 'default',
       imageSource: images['image_cash_games_buy_in_icon'],
@@ -107,8 +125,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       isTouchable={true}
       shadowRatio={0.1}
       onPress={onItemPress}
-      onLongPress={onItemLongPress}
       style={styles.CardView}
+      onLongPress={onItemLongPress}
     >
       <GameTypeBadge gameId={gameId} styles={styles}/>
       <View style={styles.GameDetailsContainer}>

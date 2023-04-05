@@ -1,7 +1,8 @@
+import { Alert } from 'react-native'
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger } from '@utils'
-import { SNACKBAR_STATUS } from '@constants'
+import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent, RootNavigation } from '@utils'
+import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, setAuthToken } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
@@ -56,8 +57,12 @@ import { AppUpdateModel } from '../app-update'
 import { PersonalisedTargetModel } from '../personalised-targets'
 import { PokerShuffledModel } from '../poker-shuffle'
 import { CustomAudioPlayerModel } from '../custom-audio-player'
+import { VersionModel } from './version-store'
+import { translate } from '@translate'
 
 const rootStoreProps = {
+
+  VersionStore: types.optional(VersionModel, {}),
 
   AppStateStore: types.optional(AppStateModel, {}),
   AppUpdateStore: types.optional(AppUpdateModel, {}),
@@ -191,8 +196,8 @@ const rootAppStateActions = (self) => {
               self.sfsMainLobbyConnector.removeAllListeners()
               self.sfsMainLobbyConnector.removeAllSfsListeners()
               Object.values(self.zoomLobbyConnector).forEach((address:string) => {
-                self.zoomLobbyConnector[address].removeAllListeners()
-                self.zoomLobbyConnector[address].removeAllSfsListeners()
+                self.zoomLobbyConnector[address]?.removeAllListeners()
+                self.zoomLobbyConnector[address]?.removeAllSfsListeners()
                 self.setZoomLobbyConnector(null, address)
                 delete self.zoomLobbyConnector[address]
                 delete self.isZoomLobbyConnected[address]
@@ -224,6 +229,25 @@ const rootAppStateActions = (self) => {
           })
 
           self.sfsMainLobbyConnector?.on('join-zoom-lobby', (data) => {
+
+            /** Exiting the tutorial if user has already joined rooms for new game server  */
+            const tableToExit = self.PokerTables.activeTable
+            if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL && Object.values(data).length) {
+              tableToExit.c.fireAnimationEvent('table-close-tutorial', { tutorialClosedManually: true })
+              Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
+                {
+                  text: translate(`commonMessages.continue`),
+                  onPress: () => {
+                    RootNavigation.navigate('PokerTableMain', { openTableIds: [], disableAnimation: true })
+                  },
+                },
+              ])
+            }
+
+            if (self.NavigationState.currentRouteName === 'HomeNavigationModal') {
+              RootNavigation.goBack()
+            }
+
             self.AuthStore.joinZoomLobbies(data.userJoinedLobbies)
           })
         }
@@ -286,8 +310,10 @@ const rootNavStateActions = (self) => {
           const gameType = ''
           self.AppStateStore.setShowVideoPlayer(false, "")
           trackScreenView(TRACK_EVENTS.POKER_TABLE_SCREEN_NAME + (gameType ? `_${gameType}` : ''))
+          trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName }).then(() => {})
         } else {
           trackScreenView(currentRouteName)
+          trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName }).then(() => {})
         }
         Device.isDebug && Logger.tron.log(currentRouteName)
       }
@@ -316,21 +342,6 @@ const rootNavStateActions = (self) => {
 
     logout: flow(function* () {
       yield self.AuthStore.logout()
-    }),
-
-    validateNavState: flow(function* () {
-      if (self.NavigationState.state) {
-        let stack
-        if (Device.isDebug) {
-          stack = self.NavigationState.state.routes.find((route) => route.name === 'MainStack')
-        } else {
-          stack = self.NavigationState.state
-        }
-        const guestStack = stack?.state?.routeNames?.find((routeName) => routeName === 'GuestStack')
-        if ((self.AuthStore.isLoggedIn && guestStack) || (!self.AuthStore.isLoggedIn && !guestStack)) {
-          self.NavigationState = { state: null }
-        }
-      }
     }),
   }
 }

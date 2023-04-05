@@ -195,7 +195,7 @@ export const CustomPressable = forwardRef((props:CustomPressableProps, ref:Forwa
     previousPressedTimestamp.current = buttonPressedTimestamp
   }
 
-  let customStyle = {}
+  let customStyle = { }
   if (buttonType === ButtonType.LARGE) {
     customStyle = commonStyles.BigButton
   }

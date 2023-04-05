@@ -1,6 +1,6 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { SNACKBAR_STATUS } from '@constants'
+import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { formatNumber } from '@utils'
 import { Logger } from '@services'
 
@@ -48,6 +48,8 @@ const withdrawActions = (self) => ({
     self.feePercentage = data.fee_percentage
     self.winBalance = data.win_balance
     self.tdsPercentage = data.tds_percent
+    self.withdrawTdsPercent = data.withdraw_tds_percent || 0
+    self.commissionTdsPercent = data.commission_tds_percent || 0
     self.minimumWithdrawLimit = data.min_withdrawable_amount_limit ?? 50
     self.minimumCommissionWithdrawLimit = data.min_comm_withdrawable_amount_limit ?? 50
   },
@@ -58,6 +60,8 @@ const withdrawActions = (self) => ({
       self.updateWithdrawLimits(result.msg.response.data)
     } catch (error) {
       Logger.log(error)
+      self.rootStore.showApiError({ error, defaultError: 'withdrawLimitExceeded', sentryLogText: 'withdrawLimits' })
+
     }
   }),
 
@@ -110,37 +114,65 @@ const withdrawActions = (self) => ({
         })
       }
     } catch (error) {
-      if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error?.code)) {
-        self.rootStore.OtpStore.setOtpError(true)
-      } else {
-        self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
-      }
-      if (error.code !== ERROR_CODES.OTP_INCORRECT) {
-        self.rootStore.showApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
-      }
+      const dynamicValues = {}
       self.isWithdrawAmountLoading = false
+      switch (error?.code) {
+        case ([
+          ERROR_CODES.OTP_INCORRECT,
+          ERROR_CODES.OTP_EXPIRED,
+          ERROR_CODES.OTP_LIMIT_EXCEED
+        ].includes(error?.code)):{
+          return self.rootStore.OtpStore.setOtpError(true)
+        }
+        case !([ERROR_CODES.OTP_INCORRECT,
+          ERROR_CODES.OTP_EXPIRED,
+          ERROR_CODES.OTP_LIMIT_EXCEED
+        ].includes(error?.code)):{
+          return self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
+        }
+        case !(ERROR_CODES.OTP_INCORRECT): {
+          return self.rootStore.showApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
+        }
+        default:
+          return self.rootStore.showApiError({
+            error,
+            dynamicValues,
+            defaultError: 'withdrawMoneyFailed',
+            sentryLogText: 'withdrawAmount',
+          })
+      }
     }
   }),
 
   /**
    * make post withdraw check account-api-invokes call
    */
-  postWithdrawAmount: flow(function* (withdrawalAmount: string | number, isCommission = false, isTransfer = false) {
+  postWithdrawAmount: flow(function* (withdrawalAmount: string | number, withdrawableAmount: string | number, isCommission = false, isTransfer = false) {
     self.updateAmountToWithDraw(withdrawalAmount)
     const minimumWithdrawAllowed = isCommission ? self.minimumCommissionWithdrawLimit : self.minimumWithdrawLimit
-
     if (isTransfer && self.intAmount < 1) {
       self.rootStore.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.ERROR,
-        error: 'accountApi.postTransferAmountAtLeastFailed',
+        error: 'accountApi.postWithdrawAmountAtLeastFailed',
       })
-    } else if (!isTransfer && self.intAmount < minimumWithdrawAllowed) {
+    } else if (!isTransfer && ((self.intAmount < minimumWithdrawAllowed) && (withdrawableAmount >= minimumWithdrawAllowed))) {
       self.rootStore.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.ERROR,
-        error: 'accountApi.postWithdrawAmountAtLeastFailed',
-        dynamicValues: { __AMOUNT__: minimumWithdrawAllowed },
+        error: 'accountApi.postWithdrawAmountInsufficientAmount',
+        dynamicValues: { '__AMOUNT__': minimumWithdrawAllowed }
       })
-    } else {
+    } else if (!isTransfer && ((self.intAmount < minimumWithdrawAllowed) && (withdrawableAmount < minimumWithdrawAllowed))) {
+      self.rootStore.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.ERROR,
+        error: 'accountApi.postWithdrawAmountInsufficient',
+      })
+    } else if (withdrawalAmount > withdrawableAmount) {
+      self.rootStore.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.ERROR,
+        error: 'accountApi.postWithdrawAmountInsufficient',
+      })
+    }
+    else {
       try {
         const payload = {
           amount: self.intAmount,
@@ -202,7 +234,6 @@ export const WithdrawModel = types
     winBalance: 0,
     tdsPercentage: 0,
     tdsDetails: {
-      tdsRequired: false,
       amount: 0,
       taxableAmount: 0,
       nonTaxableAmount: 0,

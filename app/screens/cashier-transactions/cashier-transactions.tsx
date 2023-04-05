@@ -65,7 +65,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
   const onOtpSubmit = useRef((otp) => {
     trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_REVERT_REQUESTED, store.AuthStore, {
       clicked_item_text: "REVERT",
-      withdraw_transaction_id: revertData.transactionId.toString()
+      withdraw_transaction_id: String(revertData.transactionId)
     })
     store.WalletTransactionStore.revertTransaction(screenId, revertData.transactionType, revertData.transactionId, revertData.type, otp)
   }).current

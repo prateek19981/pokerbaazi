@@ -17,12 +17,13 @@ export const CustomAudioPlayerModel = types
   }))
   .extend(withRootStore)
   .views(self => ({
-    get shouldPlayAudio() {
+    get shouldPlayTutorialAudio() {
       return (
         self.isPlaying &&
         !self.forcePause &&
         !self.stop &&
-        !self.rootStore.isAppMinimized
+        !self.rootStore.isAppMinimized &&
+        !self.rootStore.PokerTables?.activeTable?.pausedManually
       )
     },
   }))

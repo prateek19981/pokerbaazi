@@ -1,5 +1,5 @@
 import { Device } from '@baazi-games/rn-utils-device'
-import { CustomFastImage } from '@components'
+import { CustomImagePreload } from '@components'
 
 const defaultImagePack = require('./images.pokerbaazi')
 
@@ -36,7 +36,7 @@ export const images = getImages().images
 export const initRemoteImages = () => {
   return new Promise((resolve) => {
     try {
-      CustomFastImage.preload(Object.values(getImages().remoteImages))
+      CustomImagePreload(Object.values(getImages().remoteImages))
     } catch (error) {
       resolve(true)
     }

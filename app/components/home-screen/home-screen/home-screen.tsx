@@ -1,6 +1,6 @@
 import React, { FunctionComponent, memo, useCallback, useRef } from 'react'
-import { FlatList, NativeScrollEvent, NativeSyntheticEvent } from "react-native"
-import { useNavigation } from '@react-navigation/native'
+import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView } from 'react-native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
@@ -18,6 +18,7 @@ import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-but
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { styles } from './home-screen.styles'
+import { HomeScreenLoader } from '../home-screen-loader/home-screen-loader'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -25,15 +26,17 @@ export interface HomeScreenProps {
   showFtdTile?: boolean
   appLanguage?: any
   isNudgeVisible?: boolean
+  isLoading: boolean
 }
 
 const SCROLL_THRESHOLD = 300
+const NPS_VIDEO_SLIDER_THRESHOLD = 300
 
 const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props) => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const { isRefreshing, onRefresh, isNudgeVisible } = props
+  const { isRefreshing, onRefresh, isNudgeVisible, isLoading } = props
 
   const { fullHomeConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
@@ -59,11 +62,11 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     }
     if (sectionName === 'VIDEOS' || sectionName === 'LEARN_VIDEOS') {
       trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
-        VIDEO_NAME: data?.extraParams?.title,
+        VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
         VIDEO_URL: data?.redirectionParams?.redirectionUrl,
       }, true)
       !Device.isFull && trackCustomBranchEvent(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
-        VIDEO_NAME: data?.extraParams?.title,
+        VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
         VIDEO_URL: data?.redirectionParams?.redirectionUrl,
       })
     }
@@ -95,11 +98,47 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         activeTargets={personalisedTargets?.activeTargets || []}
       />
     )
-  }, [fullHomeConfig?.homeConfig?.sections])
+  }, [fullHomeConfig, showKycTile, appLanguage, showFtdTile, isM0M3User, isUsernameChangeAllowed, userNickname, ftdBonus.ftdFeaturedCode])
 
   const onScrollPress = useRef(() => {
-    homeScrollRef?.current?.scrollToIndex({ animated: true, index: 0 })
+    homeScrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
   }).current
+
+  // update home screen focus state
+  useFocusEffect(
+    useCallback(() => {
+      store.AppStateStore.setHomeScreenFocused(true)
+      return () => {
+        // pause video on home screen de focused
+        store.AppStateStore.setHomeScreenNpsVideoSliderPlaying(false)
+        store.AppStateStore.setHomeScreenFocused(false)
+      }
+    }, []),
+  )
+
+  function handleNPSVideoSliderVisiblity(nativeEvent: NativeScrollEvent) {
+    const { homeScreenNpsVideoSliderLayout, homeScreenNpsVideoSliderPlaying, homeScreenFocused } = store.AppStateStore
+
+    if (!nativeEvent || !homeScreenFocused) {
+      return
+    }
+    const {
+      contentOffset: { y },
+      layoutMeasurement: { height },
+    } = nativeEvent
+
+    // check if nps slider is visible on screen
+    if (
+      y < homeScreenNpsVideoSliderLayout.y + NPS_VIDEO_SLIDER_THRESHOLD &&
+      y + height > homeScreenNpsVideoSliderLayout.y + NPS_VIDEO_SLIDER_THRESHOLD
+    ) {
+      if (!homeScreenNpsVideoSliderPlaying) {
+        store.AppStateStore.setHomeScreenNpsVideoSliderPlaying(true)
+      }
+    } else if (homeScreenNpsVideoSliderPlaying) {
+      store.AppStateStore.setHomeScreenNpsVideoSliderPlaying(false)
+    }
+  }
 
   const onScrollListener = (e: NativeSyntheticEvent<NativeScrollEvent>) => {
     const showScrollToTop = e?.nativeEvent?.contentOffset?.y > SCROLL_THRESHOLD
@@ -111,28 +150,32 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         scrollButtonRef.current?.hide()
       }
     }
+
+    // nps video slider playback check
+    handleNPSVideoSliderVisiblity(e?.nativeEvent)
+  }
+
+  if (isLoading) {
+    return <HomeScreenLoader />
   }
 
   return (
     <>
-      <FlatList
-        data={fullHomeConfig?.homeConfig?.sections || []}
-        renderItem={renderItem}
-        scrollEventThrottle={16}
-        contentContainerStyle={styles.SectionParentContainer}
-        refreshing={isRefreshing}
-        onRefresh={onRefresh}
-        onScroll={onScrollListener}
-        ref={homeScrollRef}
+      <ScrollView
         showsVerticalScrollIndicator={false}
-        initialNumToRender={3}
-        windowSize={2}
-        maxToRenderPerBatch={3}
-      />
+        showsHorizontalScrollIndicator={false}
+        refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
+        ref={homeScrollRef}
+        scrollEventThrottle={16}
+        onScroll={onScrollListener}
+        contentContainerStyle={styles.SectionParentContainer}
+        horizontal={false}
+      >
+        {fullHomeConfig?.homeConfig?.sections?.map((item, index) => renderItem({ item, index }))}
+      </ScrollView>
       <ScrollToTopButton
         ref={scrollButtonRef}
         onPress={onScrollPress}
-        useBlurViewForIOS={true}
         containerStyle={isNudgeVisible ? styles.ScrollToTopButton : {}}
       />
     </>

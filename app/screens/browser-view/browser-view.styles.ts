@@ -4,10 +4,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorLow
-  },
+  } as ViewStyle,
 
   WebViewContainer: {
     flex: 1
+  } as ViewStyle,
+
+  WebView: {
+    opacity: 0.99,
+    minHeight: 1
   } as ViewStyle,
 
   BrowserView: {
@@ -15,5 +20,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.screenBackgroundColorLow,
-  }
+  } as ViewStyle
+
 })

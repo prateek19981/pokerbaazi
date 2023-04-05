@@ -100,7 +100,7 @@ async function processZoomSeatsInfo(this: DummyRoomHandler, params) {
       this.fireAnimationEvent('table-zoom-players-hide', freeSeat)
 
       // User was seated
-      this.fireAnimationEvent('table-player-hand-strength-hide', handStrength)
+      this.fireAnimationEvent('table-player-hand-strength-meter-hide', handStrength)
       this.fireAnimationEvent('table-post-blinds-hide', hideState)
       this.fireAnimationEvent('table-player-advance-action-hide', hideState)
       this.fireAnimationEvent('table-player-action-hide', hideState)

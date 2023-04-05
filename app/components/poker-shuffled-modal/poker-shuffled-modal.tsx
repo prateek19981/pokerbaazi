@@ -6,29 +6,7 @@ import { useStores } from '@models'
 import { CaptureShot, Device, generateBranchObjectLink, RNShare, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
 import { Shorts } from '../shorts'
-import {
-  PokerShuffledBestHandWon,
-  PokerShuffledBiggestTourney,
-  PokerShuffledCareerStats,
-  PokerShuffledFavouriteEmoji,
-  PokerShuffledFavouritePlayer,
-  PokerShuffledFriend,
-  PokerShuffledHandsIntro,
-  PokerShuffledIntro,
-  PokerShuffledMostUsedEmoji,
-  PokerShuffledMostUsedThrowable,
-  PokerShuffledOverlay,
-  PokerShuffledPrizeDistributed,
-  PokerShuffledRival,
-  PokerShuffledSummary,
-  PokerShuffledTopCashHeroesState,
-  PokerShuffledTopPerformer,
-  PokerShuffledTopTourneyHeroesState,
-  PokerShuffledTourneyWinner,
-  PokerShuffledUserIntro,
-  PokerShuffledWithdrawalProcessed,
-  PokerShuffledYouHoldTheCards,
-} from './components'
+import { PokerShuffledOverlay, } from './components'
 
 import { styles } from './poker-shuffled-modal.styles'
 
@@ -44,16 +22,6 @@ export const PokerShuffledModal = observer(() => {
     isShuffleModalVisible,
     shuffleLastUpdated,
     showGeneric,
-    bestRival,
-    favouriteOpponent,
-    bestFriend,
-    mostUsedByAllEmojiId,
-    mostUsedByAllThrowableId,
-    careerStatsCash,
-    careerStatsTourney,
-    stateHeroes,
-    overallTourneyStats,
-    withdrawInterval,
   } = store.PokerShuffledStore
 
   const overlayRef = useRef(null)
@@ -151,7 +119,7 @@ export const PokerShuffledModal = observer(() => {
     return null
   }
 
-  if (!shuffleLastUpdated) {
+  if (!shuffleLastUpdated && !showGeneric) {
     return (
       <View style={styles.EmptyView}>
         <ActivityIndicator style={StyleSheet.absoluteFill} size={'large'}/>
@@ -160,39 +128,15 @@ export const PokerShuffledModal = observer(() => {
     )
   }
 
-  const commonProps = { animatedValue }
+  // const commonProps = { animatedValue }
 
-  const screens : { key:string, Component:any, props:any }[] = [
-    { key: 'PokerShuffledUserIntro', Component: PokerShuffledUserIntro, props: commonProps }
-  ]
+  const screens : { key:string, Component:any, props:any }[] = []
 
   if (showGeneric) {
-
-    withdrawInterval && screens.push({ key: 'PokerShuffledWithdrawalProcessed', Component: PokerShuffledWithdrawalProcessed, props: commonProps })
-    overallTourneyStats?.usersWonMinAmount && overallTourneyStats?.minAmount && screens.push({ key: 'PokerShuffledTourneyWinner', Component: PokerShuffledTourneyWinner, props: commonProps })
-    overallTourneyStats && screens.push({ key: 'PokerShuffledPrizeDistributed', Component: PokerShuffledPrizeDistributed, props: commonProps })
-    overallTourneyStats.topPerformer?.prizeWon && screens.push({ key: 'PokerShuffledTopPerformer', Component: PokerShuffledTopPerformer, props: commonProps })
-    mostUsedByAllEmojiId && screens.push({ key: 'PokerShuffledMostUsedEmoji', Component: PokerShuffledMostUsedEmoji, props: commonProps })
-    mostUsedByAllThrowableId && screens.push({ key: 'PokerShuffledMostUsedThrowable', Component: PokerShuffledMostUsedThrowable, props: commonProps })
-
+    // Push Generic screens here
   } else {
-
-    screens.push({ key: 'PokerShuffledIntro', Component: PokerShuffledIntro, props: commonProps })
-    bestRival?.username && screens.push({ key: 'PokerShuffledRival', Component: PokerShuffledRival, props: commonProps })
-    favouriteOpponent?.username && screens.push({ key: 'PokerShuffledFavouritePlayer', Component: PokerShuffledFavouritePlayer, props: commonProps })
-    bestFriend?.username && bestFriend?.handsCount && screens.push({ key: 'PokerShuffledFriend', Component: PokerShuffledFriend, props: commonProps })
-    screens.push({ key: 'PokerShuffledFavouriteEmoji', Component: PokerShuffledFavouriteEmoji, props: commonProps })
-    careerStatsCash?.bestHand?.wonAmount && screens.push({ key: 'PokerShuffledHandsIntro', Component: PokerShuffledHandsIntro, props: commonProps })
-    careerStatsCash?.bestHand?.wonAmount && screens.push({ key: 'PokerShuffledBestHandWon', Component: PokerShuffledBestHandWon, props: commonProps })
-    careerStatsTourney?.tourneyPlayedCount && screens.push({ key: 'PokerShuffledCareerStats', Component: PokerShuffledCareerStats, props: commonProps })
-    careerStatsTourney?.tourneyBiggestWon?.name && careerStatsTourney?.tourneyBiggestWon?.amount && screens.push({ key: 'PokerShuffledBiggestTourney', Component: PokerShuffledBiggestTourney, props: commonProps })
-    stateHeroes?.state && stateHeroes.cashHeroes?.length && screens.push({ key: 'PokerShuffledTopCashHeroesState', Component: PokerShuffledTopCashHeroesState, props: commonProps })
-    stateHeroes?.state && stateHeroes.tourneyHeroes?.length && screens.push({ key: 'PokerShuffledTopTourneyHeroesState', Component: PokerShuffledTopTourneyHeroesState, props: commonProps })
-    screens.push({ key: 'PokerShuffledSummary', Component: PokerShuffledSummary, props: commonProps })
-
+    // Push User specific screens here
   }
-
-  screens.push({ key: 'PokerShuffledYouHoldTheCards', Component: PokerShuffledYouHoldTheCards, props: commonProps })
 
   return (
     <View style={styles.Container}>

@@ -2,7 +2,7 @@ import { TABLE_INIT_REQUEST } from '../sfs-connector-methods'
 import { Sentry } from '../../../sentry'
 import { RoomHandler } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
-import { ACTION_ID } from '../../constants'
+import { ACTION_ID, HAND_RANK } from '../../constants'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
 import { joinRoomQueue } from '@services'
@@ -256,7 +256,12 @@ function getTurnInfo(this: RoomHandler, params: any) {
 
     if (actionList[ACTION_ID["Raise"]]) {
       const raiseAmount = actionList[ACTION_ID['Raise']]
-      result.raise = { min: this.parseInt(raiseAmount[0]), max: this.parseInt(raiseAmount[1]) }
+      result.raise = {
+        min: this.parseInt(raiseAmount[0]),
+        max: this.parseInt(raiseAmount[1], raiseAmount[0]),
+        roundMaxBet: this.parseFloat(params.userTurnResponseData.roundMaxBet),
+        totalPotAmount: this.parseFloat(params.userTurnResponseData.totalPot),
+      }
     } else {
       result.raise = null
     }
@@ -280,7 +285,7 @@ function getTimerName(this: RoomHandler, response: any) {
 
 function getCurrentUserSeatId(this:RoomHandler) {
   const user = this.userList.find(_user => _user.username === sfsLoginDetails.username)
-  return user.seatId
+  return user?.seatId ?? -1
 }
 
 function getAdvanceTurnInfo(this: RoomHandler, params: any) {
@@ -470,8 +475,8 @@ function getHandStrengthInfo(this: RoomHandler, params: any) {
 
   const result: any = { }
 
-  if (this.parseBool(params.handStrength)) {
-    result.handStrength = this.parseString(params.handStrength)
+  if (params.playerInfoResponseData?.userBestHand) {
+    result.handStrength = this.parseString(HAND_RANK[params.playerInfoResponseData.userBestHand.handRank])
   }
 
   result.timestamp = params.timestamp
@@ -526,15 +531,6 @@ function getExtraTimer(this: RoomHandler, params: any) {
 
 }
 
-function getExtraTimeAvailability(this: RoomHandler, params) {
-  let isExtraTimeEnabled = false
-  if (params.extraTurnTimeResponseData) {
-    isExtraTimeEnabled = params.extraTurnTimeResponseData.isExtraTimeEnabled
-  }
-  this.setRoomProperties('isExtraTimeEnabled', isExtraTimeEnabled)
-  return isExtraTimeEnabled
-}
-
 function getJoinSimilarData(this:RoomHandler) {
   const result = {
     isJoinSimilarTableAllowed: false,
@@ -583,8 +579,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const gameChips = getGameChipsInfo.call(this, params)
     const flopState = getFlopStateInfo.call(this, params)
     const dealSeatId = getDealerSeatIdInfo.call(this, params)
-    const waitingListDetails = getWaitingListInfo.call(this, params)
-    const handStrength = getHandStrengthInfo.call(this, params)
+    const handStrengthInfo = getHandStrengthInfo.call(this, params)
     const userTurnOptions = getTurnInfo.call(this, params)
     const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, params)
     const postBlinds = getPostBlindInfo.call(this, params)
@@ -592,7 +587,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const showCards = getShowCardsInfo.call(this, params)
     const extraTimeSeat = getExtraTimer.call(this, params)
     const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
-    const showExtraTimer = getExtraTimeAvailability.call(this, params)
     const betChips = getBetChipsInfo.call(this, params)
     const removeChipsData = getRemoveChipsData.call(this, params)
 
@@ -615,7 +609,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       gameStraddleAllowed,
       isAutoSitout,
       gameLevel,
-      showHandStrength,
       sitOutNextHand,
       gameId,
       isTourney,
@@ -626,7 +619,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       isCashGame,
       isZoomGame,
       isAllInFold,
-      gameName,
       anteAmount,
       gameHandId,
       gameMaxBuyIn,
@@ -690,7 +682,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.gameMinBuyIn = gameMinBuyIn
     gameState.isHandFinished = false
 
-    gameState.handStrength = handStrength
+    gameState.handStrength = handStrengthInfo
     gameState.isInit = isInit
 
     gameState.gameLevel = gameLevel
@@ -746,7 +738,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     }
 
     // Show extra timer icon
-    if (userInGame && showExtraTimer && extraTime.availableExtraTime !== null) {
+    if (userInGame && extraTime.availableExtraTime !== null) {
       this.fireAnimationEvent('table-player-extra-timer-show', extraTime)
     } else {
       this.fireAnimationEvent('table-player-extra-timer-hide', extraTime)
@@ -777,14 +769,14 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     }
 
     // Show hand strength
-    if (showHandStrength) {
-      this.fireAnimationEvent('table-player-hand-strength-show', handStrength)
+    if (handStrengthInfo.handStrength) {
+      this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthInfo)
     }
 
     if (userSeated) {
-      this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrength)
+      this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthInfo)
     } else {
-      this.fireAnimationEvent('table-player-hand-strength-meter-hide', handStrength)
+      this.fireAnimationEvent('table-player-hand-strength-meter-hide', handStrengthInfo)
     }
 
     // Show/Hide rejoin

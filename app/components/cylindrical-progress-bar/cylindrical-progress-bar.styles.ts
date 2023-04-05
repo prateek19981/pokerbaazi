@@ -58,6 +58,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 11,
   } as ViewStyle,
 
+  JustifyCenter: {
+    justifyContent: 'center'
+  } as ViewStyle,
+
   LeftAlign: {
     left: 0
   } as ViewStyle,
@@ -71,6 +75,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.blue26,
     borderRadius: 11,
     opacity: 0.5,
+  } as ViewStyle,
+
+  Hidden: {
+    opacity: 0
   } as ViewStyle,
 
   ProgressBarEllipse: {

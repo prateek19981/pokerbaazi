@@ -22,13 +22,13 @@ project 'PokerBaazi', {
 target 'PokerBaazi' do
 
   use_expo_modules!(exclude: ['expo-splash-screen'])
-    post_integrate do |installer|
-      begin
-        expo_patch_react_imports!(installer)
-      rescue => e
-        Pod::UI.warn e
-      end
+  post_integrate do |installer|
+    begin
+      expo_patch_react_imports!(installer)
+    rescue => e
+      Pod::UI.warn e
     end
+  end
 
   config = use_native_modules!
 
@@ -64,6 +64,10 @@ target 'PokerBaazi' do
       end
     end
 
+    installer.pods_project.build_configurations.each do |config|
+      config. build_settings["EXCLUDED_ARCHS[sdk=iphonesimulator*]"] = "arm64"
+    end
+
     installer.generated_projects.each do |project|
       project.targets.each do |target|
         target.build_configurations.each do |config|
@@ -71,6 +75,13 @@ target 'PokerBaazi' do
         end
       end
     end
+
+    fuse_path = "./Pods/HyperSDK/Fuse.rb"
+     clean_assets = false # Pass true to re-download all the assets
+     if File.exist?(fuse_path)
+       if system("ruby", fuse_path.to_s, clean_assets.to_s)
+       end
+     end
   end
 
  # react-native-permissions

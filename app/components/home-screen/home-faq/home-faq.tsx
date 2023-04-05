@@ -1,19 +1,20 @@
-import React, { useRef, useState } from 'react'
+import React, { useCallback, useRef, useState } from 'react'
 import Accordion from 'react-native-collapsible/Accordion'
 import { View } from 'react-native'
-import { CustomPressable, CustomText } from '@components'
-import { Icon, palette, useTheme } from '@theme'
+import { CustomPressable, CustomText, Icon } from '@components'
+import { palette, useTheme } from '@theme'
 import { makeStyles } from './home-faq.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { deeplinkNavigate } from '@utils'
+import { deeplinkNavigate, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useNavigation } from '@react-navigation/native'
+import { Sentry } from '@services'
 
 interface HomeFAQProps {
 
 }
 
-export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer((props) => {
+export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer(() => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -26,10 +27,11 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer((props) =
   const [activeSections, setActiveSections] = useState([])
 
   const openChatBot = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.CHAT_WITH_US_SUPPORT_BUTTON_CLICKED, store.AuthStore)
     deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
   }).current
 
-  const _renderHeader = useRef((section, index: number, isActive: boolean) => {
+  const _renderHeader = useCallback((section, index: number, isActive: boolean) => {
     const borderBottomWidth = isActive || index === homeFaqConfig?.faq?.length - 1 ? 0 : 1
     const transformStyle = { transform: [{ rotate: `${isActive ? -90 : 90}deg` }] }
     return (
@@ -38,19 +40,30 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer((props) =
         <Icon name={'more-arrow'} style={[styles.ExpandIcon, transformStyle]} size={16} color={isDark ? palette.white : palette.blue04}/>
       </View>
     )
-  }).current
+  }, [isDark])
 
-  const _renderContent = useRef((section, index: number, isActive: boolean) => {
+  const _renderContent = useCallback((section, index: number, isActive: boolean) => {
     const borderBottomWidth = isActive && index !== homeFaqConfig?.faq?.length - 1 ? 1 : 0
     return (
       <View style={[styles.AnswerContainer, { borderBottomWidth }]}>
         <CustomText style={styles.AnswerText}>{section.content}</CustomText>
       </View>
     )
-  }).current
+  }, [isDark])
 
-  const _updateSections = (activeSections) => {
-    setActiveSections(activeSections)
+  const _updateSections = (indexes: number[]) => {
+    try {
+      if (indexes.length) {
+        const question = homeFaqConfig?.faq?.[indexes[0]]?.title
+        if (question) {
+          const params = { question, question_number: indexes[0] + 1 }
+          trackEventCleverTap(TRACK_EVENTS.FAQ_CLICKED, store.AuthStore, params)
+        }
+      }
+    } catch (error) {
+      Sentry.log(`Error in FAQ title tracking - ${error}`)
+    }
+    setActiveSections(indexes)
   }
 
   if (!homeFaqConfig?.faq?.length) {
@@ -68,7 +81,7 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer((props) =
           onChange={_updateSections}
           underlayColor={'transparent'}
           sectionContainerStyle={styles.SectionContainerStyle}
-          renderAsFlatList={true}
+          renderAsFlatList={false}
         />
       </View>
       <View style={styles.FAQFooterContainer}>

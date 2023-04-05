@@ -2,8 +2,8 @@ import React, { useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { Icon, useTheme } from '@theme'
-import { CustomAnimatedText, CustomTouchableOpacity } from '@components'
+import { CustomAnimatedText, CustomTouchableOpacity, Icon } from '@components'
+import { useTheme } from '@theme'
 
 import { makeStyles } from './filter-buttons.styles'
 

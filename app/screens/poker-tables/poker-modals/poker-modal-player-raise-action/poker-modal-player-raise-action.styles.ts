@@ -11,9 +11,8 @@ export const styles = StyleSheet.create({
     right: 0,
     bottom: actionBottomPlacement,
     zIndex: Z_INDEX_MODALS.PLAYER_RAISE_ACTION,
-    display: 'none',
-    position: 'relative',
-    opacity: 0
+    display: 'flex',
+    position: 'absolute',
   } as ViewStyle,
 
   SubContainer: {
@@ -128,24 +127,20 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grey4F,
   } as ViewStyle,
 
-  LottieContainer: {
-    display: 'none',
-  },
-
   pulseLottie: {
     position: 'absolute',
-    width: 104,
+    width: 60,
     height: 30,
-    right: 0,
-    bottom: Device.isAndroid ? 23 : 15,
+    bottom: (Device.isAndroid ? 23 : 15) * Device.tableScale,
+    right: (Device.isAndroid ? 10 : 7) * Device.tableScale,
   },
 
   pointerLottie: {
     position: 'absolute',
-    bottom: Device.isAndroid ? -14 : -9,
-    right: Device.isAndroid ? -10 : -6,
-    width: 135,
-    height: 135,
-    transform: [{ rotate: '-10deg' }]
+    bottom: (Device.isAndroid ? 5 : 3) * Device.tableScale,
+    right: (Device.isAndroid ? 3 : 2) * Device.tableScale,
+    width: 60,
+    height: 60,
+    transform: [{ rotate: '-10deg' }],
   }
 })

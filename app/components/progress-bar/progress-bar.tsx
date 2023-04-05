@@ -10,6 +10,7 @@ export const ProgressBar: FunctionComponent<ProgressBarProps> = memo((props) => 
     progress,
     style,
     progressStyle,
+    duration = 300,
     ...rest
   } = props
 
@@ -26,7 +27,7 @@ export const ProgressBar: FunctionComponent<ProgressBarProps> = memo((props) => 
     const animation = Animated.timing(animatedValue, {
       toValue: progress,
       easing: Easing.inOut(Easing.ease),
-      duration: 300,
+      duration,
       useNativeDriver: true,
     })
 

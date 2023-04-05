@@ -52,6 +52,7 @@ export const useLoginCredentials = () => {
               phoneNo: apiStatus.userInfo?.phno?.number,
               flowType: FlowType.SignInCredential,
               mfaType: MfaType.CustomMfa,
+              emailSent: !!apiStatus?.emailSent
             })
           } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
             navigation.navigate('GuestOneTimePassword', {

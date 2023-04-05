@@ -1,9 +1,9 @@
 import React, { useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomImageBackground, CustomPressable, CustomText, IconHeader } from '@components'
+import { CustomImage, CustomImageBackground, CustomPressable, CustomText, IconHeader, Icon } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, fixedToDecimal, images } from '@utils'
-import { colors, Icon, useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 import { ITEM_HEIGHT, makeStyles } from './entries-row.styles'
 import { ITEM_WIDTH } from '../prize/prize.styles'
 import EntryIcon from '../../../../components/common-assets/tournament-entry-icon.svg'

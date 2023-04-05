@@ -14,7 +14,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SectionHeader: {
     flex: 1,
-    flexDirection: 'row',
+    flexDirection: 'column',
     alignItems: 'baseline',
     justifyContent: 'space-around',
   } as ViewStyle,
@@ -31,9 +31,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SectionHeaderTextContainer: {
     flex: 1,
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    justifyContent: 'flex-start',
+    width: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    alignContent: 'space-between',
   } as ViewStyle,
 
   SectionHeaderRedirectionContainer: {

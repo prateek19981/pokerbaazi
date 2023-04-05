@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 import { sortBy } from 'lodash'
 
-import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS } from '@constants'
+import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Sentry } from '@services'
 
 import { Api, ERROR_CODES } from '../../services/account-api'
@@ -98,7 +98,7 @@ const updateDataActions = (self) => ({
     self.paymentUrl = ''
     self.updateSelectedNetBankingOption({ value: '', label: '' })
     self.selectedWallet = { name: '', code: '' }
-    self.juspayOrderInfo = { ...self.juspayOrderInfo, clientTokenExpiry: 0 }
+    self.orderInfo = { ...self.orderInfo, clientTokenExpiry: 0 }
     if (isDetailsSubmitted) {
       self.updateAppliedDepositCode('')
     }
@@ -148,8 +148,8 @@ const paymentActions = (self) => ({
 
   depositCash: flow(function* () {
     try {
-      let payload: any
-      if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
+      let payload:any
+      if (self.selectedPaymentMode === PaymentModes.PAYU) {
         payload = self.getAddCashPayloads()
       } else {
         payload = { amount: self.amount, code: self.appliedDepositCode, gateway_code: self.selectedPaymentMode }
@@ -158,7 +158,7 @@ const paymentActions = (self) => ({
         }
       }
       const { msg } = yield Api.postAddCash(payload)
-      if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
+      if (self.selectedPaymentMode === PaymentModes.PAYU) {
         if (self.selectedPaymentMethod === PaymentMethods.CARD) {
           self.paymentParameters = { ...msg.paymentParams, ccvv: self.newCard.cvv }
         } else {
@@ -166,12 +166,12 @@ const paymentActions = (self) => ({
         }
         self.paymentUrl = msg.paymentUrl
       } else {
-        self.juspayOrderInfo = msg
+        self.orderInfo = msg
       }
-      return self.juspayOrderInfo
+      return self.orderInfo
     } catch (error) {
       self.rootStore.showApiError({ error, defaultError: 'depositCashFailed', sentryLogText: 'postAddCash' })
-      return self.juspayOrderInfo
+      return self.orderInfo
     }
   }),
 
@@ -186,6 +186,8 @@ const paymentActions = (self) => ({
         self.updateSelectedPaymentMode(PaymentModes.JUSPAY)
       } else if (paymentModes.includes(PaymentModes.PAYU)) {
         self.updateSelectedPaymentMode(PaymentModes.PAYU)
+      } else if (paymentModes.includes(PaymentModes.RAZORPAY)) {
+        self.updateSelectedPaymentMode(PaymentModes.RAZORPAY)
       }
 
       const { bankList = [], lastUsed = '' } = bankStore
@@ -216,32 +218,43 @@ const paymentActions = (self) => ({
     self.isValidateDepositAmountLoading = true
     try {
       const { msg } = yield Api.validateDepositAmount(payload)
-      self.juspayCustomerId = msg.juspayCustomerId
+      self.customerId = msg.customerId
       self.isValidateDepositAmountLoading = false
       return true
     } catch (error) {
       self.isValidateDepositAmountLoading = false
       const dynamicValues = {}
-      if (error.code === ERROR_CODES.DEPOSIT_AMOUNT_INVALID) {
-        const amount = error.message.split(':')[1]
-        dynamicValues['AMOUNT'] = amount || 25
-      } else if (error.code === ERROR_CODES.USER_FROM_BANNED_STATE) {
-        dynamicValues['STATE_NAME'] = error.message
-      } else if (error.code === ERROR_CODES.DEPOSIT_CODE_INVALID) {
-        self.rootStore.ToasterStore.showDialog({
-          status: DIALOG_STATE.FAILURE,
-          message: 'accountApi.sameTicket',
-          dynamicValues: { message: { SAME_TICKET_MESSAGE: `${error.message}` } },
-        })
-        return false
+      const errorText = self.rootStore.AppStaticConfigStore.getErrorText(error)
+      switch (error?.code) {
+        case ERROR_CODES.DEPOSIT_CODE_INVALID: {
+          return self.rootStore.ToasterStore.showDialog(
+            {
+              status: DIALOG_STATE.FAILURE,
+              message: errorText,
+            },
+            { translate: false, priority: ToasterPriority.HIGH },
+          )
+        }
+        case ERROR_CODES.DEPOSIT_AMOUNT_INVALID:{
+          return self.rootStore.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.ERROR,
+            error: errorText,
+          }, { translate: false, priority: ToasterPriority.HIGH })
+        }
+        case ERROR_CODES.USER_FROM_BANNED_STATE:{
+          return self.rootStore.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.ERROR,
+            error: errorText,
+          }, { translate: false, priority: ToasterPriority.HIGH })
+        }
+        default:
+          return self.rootStore.showApiError({
+            error,
+            dynamicValues,
+            defaultError: 'validateDepositAmountFailed',
+            sentryLogText: 'validateDepositAmount',
+          })
       }
-      self.rootStore.showApiError({
-        error,
-        dynamicValues,
-        defaultError: 'validateDepositAmountFailed',
-        sentryLogText: 'validateDepositAmount',
-      })
-      return false
     }
   }),
 
@@ -420,7 +433,7 @@ export const PaymentModel = types
     minDepositForAppliedCode: 0,
     paymentUrl: '',
     newUPI: '',
-    juspayCustomerId: null,
+    customerId: null,
     isPaymentGatewayLoading: false,
     isValidateDepositAmountLoading: false,
     paymentModes: Object.values(PaymentModes),
@@ -435,7 +448,7 @@ export const PaymentModel = types
     amountSuggestions: null,
     paymentStatusInfo: defaultPaymentStatusInfo,
     cardIcons: [],
-    juspayOrderInfo: {
+    orderInfo: {
       id: '',
       orderId: '',
       clientAuthToken: '',

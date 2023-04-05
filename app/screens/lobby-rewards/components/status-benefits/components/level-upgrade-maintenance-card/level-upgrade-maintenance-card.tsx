@@ -1,16 +1,16 @@
 import React from 'react'
 import { ImageBackground, View } from 'react-native'
 
-import { CardView, CustomText, ProgressBar } from '@components'
+import { CardView, CustomText, Icon, ProgressBar } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate } from '@utils'
-import { colors, Icon } from '@theme'
-
-import { styles } from './level-upgrade-maintenance-card.styles'
+import { colors } from '@theme'
 
 import Alert from '../../assets/alert.svg'
 import MonthlyCoins from '../../assets/monthlycoins.svg'
 import Dollar from '../../assets/dollar.svg'
 import { cardColorStyles } from '../../constants'
+
+import { styles } from './level-upgrade-maintenance-card.styles'
 
 export interface LevelUpgradeDetailsContainerProps {
   nextLevelInfo: object,

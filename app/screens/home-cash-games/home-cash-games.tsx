@@ -1,30 +1,21 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { Fragment, FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
 import { CommonActions, StackActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import { Portal } from '@gorhom/portal'
 
-import {
-  CashGameList,
-  CustomImageBackground,
-  CustomText,
-  CustomTouchableOpacity,
-  FilterButtonsNew,
-  GenericErrorLottie,
-  HeaderAddCashButton,
-  IconHeader,
-  ScreenHeader,
-  Tooltip,
-} from '@components'
+import { CashGameList, CustomImageBackground, CustomText, CustomTouchableOpacity, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip, Icon } from '@components'
 import { translate } from '@translate'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { Device, images, TRACK_EVENTS, parseBool, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+
 import { LobbyBuyinModal, AOFModalBuyIn } from './components'
-import { makeStyles } from './home-cash-games.styles'
-import { parseBool } from '@baazi-games/js-common-utils'
 import { HomeCashGamesSortModal } from '../home-cash-games-sort-modal/home-cash-games-sort-modal'
+
+import { makeStyles } from './home-cash-games.styles'
 
 const screenId = 'CashGameListing'
 export interface HomeCashGamesProps {
@@ -89,12 +80,13 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFocused = useIsFocused()
 
-  const { isLoading, isFailed, filteredList: cashGameList, zoomGameList, aofGameList, filterDetails: cashFilterDetails, zoomFilterDetails, aofFilterDetails, isFilterModalVisible, activeLeaderboards } = store.HomeCashGamesGroupsStore
+  const { isLoading, isFailed, cashGameList, flashGameList, aofGameList, filterDetails: cashFilterDetails, zoomFilterDetails, aofFilterDetails, isFilterModalVisible, activeLeaderboards } = store.HomeCashGamesGroupsStore
   const { route } = props
   const gameListType = route?.params?.gameListType
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
+  const isPracticeGames = gameListType === GAME_LIST_TYPE.PRACTICE_GAME
   const isAof = gameListType === GAME_LIST_TYPE.All_IN_OR_FOLD
   const applyFilters = parseBool(route?.params?.applyFilters || false)
 
@@ -110,14 +102,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const isFlashList = applyFilters && parseBool(route?.params?.flash)
   const filterDetails = isAof ? aofFilterDetails : (isFlashList ? zoomFilterDetails : cashFilterDetails)
-  const filteredList = isAof ? aofGameList : (isFlashList ? zoomGameList : cashGameList)
+  const filteredList = isAof ? aofGameList : (isFlashList ? flashGameList : cashGameList)
 
   const gameSelected = useRef(null)
   const buyInModalRef = useRef(null)
   const aofModalRef = useRef(null)
-
-  const showCustomPracticeGame = isCashGames && store.CashierStore.isBalanceInitiallyFetched && store.CashierStore.totalBalance < 10
-  const practiceGamesItem = showCustomPracticeGame && store.HomeCashGamesGroupsStore.getSingleItemByCoinTypeGameId(COIN_TYPE.PRACTICE, [GAME_ID.HOLD_EM])
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
@@ -125,7 +114,17 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const tooltipRef = useRef(null)
 
   const showBanners = !store.AppStaticConfigStore.playStoreHideDetails
-  const listBanners = isCashGames ? store?.AppConfigStore?.cashGamesList : store?.AppConfigStore?.freeRollList
+
+  const listBanners = isCashGames
+    ? store?.AppConfigStore?.cashGamesList
+    : isAof
+      ? store?.AppConfigStore?.allinOrFoldList
+      : store?.AppConfigStore?.freeRollList
+
+  const funBanners = store?.AppConfigStore?.homeBanners.homeFunFormats
+
+  const BuyInContainer: any = Device.isAndroid && isPracticeGames ? Portal : Fragment
+  const buyInContainerProps: any = Device.isAndroid && isPracticeGames ? { hostName: 'PracticeGames' } : {}
 
   const openDialog = (header, message, note = '', status = DIALOG_STATE.SORRY, buttons = []) => {
     store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
@@ -144,7 +143,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
             openTableIds: null,
             disableAnimation: true,
           })
-          navigation.dispatch(StackActions.popToTop())
+          if (store.NavigationState.currentRouteName !== 'Home') {
+            navigation.dispatch(StackActions.popToTop())
+          }
         },
       },
       { text: translate(`commonMessages.continue`), onPress: () => {} },
@@ -189,15 +190,16 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
   }).current
 
-  const fetchData = useRef(async () => {
+  const fetchData = useCallback(async (isRefreshing = false) => {
+    !isRefreshing && store.HomeCashGamesGroupsStore.clearList()
     await store.HomeCashGamesGroupsStore.fetch(gameListType)
-  }).current
+  }, [gameListType])
 
-  const onRefresh = useRef(async () => {
+  const onRefresh = async () => {
     setRefreshing(true)
-    await fetchData()
+    await fetchData(true)
     setRefreshing(false)
-  }).current
+  }
 
   const onViewAllFiltersPress = useRef(() => {
     store.HomeCashGamesGroupsStore.setIsFilterModalVisible(true)
@@ -242,11 +244,15 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   useEffect(() => {
     (async () => {
       if (store.isLobbyConnected) {
-        await fetchData()
+        try {
+          await fetchData()
+        } catch (err) {
+          console.log('fetchData', err)
+        }
         setFetchingData(false)
       }
     }) ()
-  }, [store.isLobbyConnected])
+  }, [store.isLobbyConnected, gameListType, isFlashList])
 
   useEffect(() => {
     if (applyFilters) {
@@ -259,6 +265,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       trackEventCleverTap(TRACK_EVENTS.FREE_GAMES_CLICK, store.AuthStore)
     }
     store.HomeCashGamesGroupsStore.getActiveLeaderboards()
+  }, [route?.params])
+
+  useEffect(() => {
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
     }
@@ -333,7 +342,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               <CashGameList
                 isLoading={isFetchingData || isLoading}
                 isRefreshing={isRefreshing}
-                list={practiceGamesItem ? [practiceGamesItem, ...filteredList] : filteredList}
+                list={filteredList}
                 onRefresh={onRefresh}
                 onItemPress={onPress}
                 onLongPress={onLongPress}
@@ -342,6 +351,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 openTablesConfigIds={store.PokerTables.openTablesConfigIds}
                 filterDetails={filterDetails}
                 banners={(listBanners && showBanners) ? listBanners : null}
+                funBanners={funBanners}
                 activeLeaderboards={activeLeaderboards}
               />
             )
@@ -349,13 +359,15 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         </View>
         <HomeCashGamesSortModal isVisible={isFilterModalVisible} onModalClose={onHideAllFilters}/>
       </CustomImageBackground>
-      {!isFetchingData
-        ? <>
-            <LobbyBuyinModal ref={buyInModalRef} />
-            <AOFModalBuyIn ref={aofModalRef} />
-          </>
-        : null
-      }
+      <BuyInContainer {...buyInContainerProps}>
+        {!isFetchingData
+          ? <>
+              <LobbyBuyinModal ref={buyInModalRef} />
+              <AOFModalBuyIn ref={aofModalRef} />
+            </>
+          : null
+        }
+      </BuyInContainer>
     </View>
   )
 })

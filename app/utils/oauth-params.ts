@@ -7,7 +7,6 @@ import { getFirebaseNotificationToken } from '../services/firebase-messaging'
 import { Shield } from '../services/shield-io'
 import { BaaziLocationCheck, GameLoginApiRequest } from '../services/account-api'
 import { AndroidUtils } from './device-native-utils.android'
-import { Sign3 } from '@services'
 
 interface CommonDeviceParamsInterface {
   device_fingerprint: string
@@ -181,9 +180,6 @@ const getGameLoginParams = async (): Promise<GameLoginApiRequest> => {
 
 const getGameLoginLocationCheckParams = async (userSession): Promise<BaaziLocationCheck> => {
   const commonParams = await getCommonParams()
-  Sign3.updateUserSession(userSession.userId, userSession.loginRefNo)
-  const deviceIntelligence = await Sign3.getDeviceIntelligence()
-  console.log(JSON.stringify(deviceIntelligence, null, 2))
   return {
     app_type: commonParams.app_type,
     login_ref_no: userSession.loginRefNo,

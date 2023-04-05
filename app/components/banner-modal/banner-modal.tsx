@@ -1,17 +1,18 @@
 import React, { FunctionComponent, useRef, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import { Device } from '@baazi-games/rn-utils-device'
 
-import { deeplinkNavigate } from '@utils'
+import { deeplinkNavigate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import { CustomImage, CustomTouchableOpacity } from '../custom-native-components'
 import { SwipeModal } from '../swipe-modal'
+import { Icon } from '../icon'
 
-import { CROSS_ICON_MINI_SIZE, CROSS_ICON_SIZE, styles } from './banner-modal.styles'
-import { Device } from '@baazi-games/rn-utils-device'
 import { ModalAnimation } from '../swipe-modal/swipe-modal.props'
+import { CROSS_ICON_MINI_SIZE, CROSS_ICON_SIZE, styles } from './banner-modal.styles'
 
 export const BannerModal: FunctionComponent = observer(() => {
 
@@ -21,25 +22,26 @@ export const BannerModal: FunctionComponent = observer(() => {
   const { homeScreenBanner, isVisible, isMinimised } = store.AppBannersStore
   const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
   const [imageLoaded, setImageLoaded] = useState(false)
-  const bannerState = useRef({ visible: false }).current
 
   const onLoad = useRef(() => {
     setImageLoaded(true)
   }).current
 
-  const onLoadReverse = useRef(() => {
-  }).current
-
-  const onModalShow = useRef(() => {
-    bannerState.visible = true
-  }).current
-
   const closeBannerModal = useRef(() => {
-    bannerState.visible = false
-    store.AppBannersStore.setVisible(false)
+    if (store.AppBannersStore.isMinimised) {
+      store.AppBannersStore.setVisible(false)
+    } else {
+      store.AppBannersStore.toggleMinimise()
+
+    }
   }).current
 
   const onBannerPress = () => {
+    trackEventCleverTap(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
+      bannerType: 'POP_UP',
+      bannerName: homeScreenBanner.name,
+      isMinimised
+    })
     if (isMinimised) {
       store.AppBannersStore.toggleMinimise()
     } else {
@@ -48,7 +50,7 @@ export const BannerModal: FunctionComponent = observer(() => {
     }
   }
 
-  if (!homeScreenBanner && !isVisible) return null
+  if (!homeScreenBanner || !isVisible) return null
 
   return (
     <SwipeModal
@@ -58,23 +60,23 @@ export const BannerModal: FunctionComponent = observer(() => {
       animationOffset={-350}
       containerStyle={styles.ParentContainer}
       isVisible={imageLoaded}
-      onModalShow={onModalShow}
       inOutAnimation={ModalAnimation.SLIDE}
       slideDirection={'right'}
       tag={"BannerModal"}
       modalStyle={!isMinimised ? styles.Modal : styles.ModalMini}
     >
       <CustomTouchableOpacity activeOpacity={0.9} style={!isMinimised ? styles.Container : styles.ContainerMini} onPress={onBannerPress}>
-        { homeScreenBanner?.imageUri &&
+        {
+          homeScreenBanner?.imageUri && (
             <CustomImage
               source={{ uri: homeScreenBanner.imageUri }}
               style={styles.BannerImage}
               resizeMode={'contain'}
               onLoadEnd={onLoad}
-              onLoadStart={Device.isAndroid ? onLoad : onLoadReverse}
+              onLoadStart={Device.isAndroid ? onLoad : undefined}
               placeholder={null}
             />
-        }
+          )}
       </CustomTouchableOpacity>
       <CustomTouchableOpacity hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} onPress={closeBannerModal} style={!isMinimised ? styles.CrossIconStyle : styles.CrossIconStyleMini}>
         <Icon name={'header-cross-filled-sharp'} size={!isMinimised ? CROSS_ICON_SIZE : CROSS_ICON_MINI_SIZE} color={colors.palette.white} style={!isMinimised ? styles.CrossIconStyle : styles.CrossIconStyleMini}/>

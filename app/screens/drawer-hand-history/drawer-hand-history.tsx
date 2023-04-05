@@ -2,8 +2,8 @@ import React, { useRef } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, ScreenHeader } from '@components'
-import { colors, Icon } from '@theme'
+import { CustomTouchableOpacity, Icon, ScreenHeader } from '@components'
+import { colors } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 

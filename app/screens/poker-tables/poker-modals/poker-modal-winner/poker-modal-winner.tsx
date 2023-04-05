@@ -2,12 +2,12 @@ import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, Icon, SwipeModal } from '@components'
 import { AndroidUtils, Camera, CaptureShot, convertNumberToCommasKLC, DATE_FORMAT, Device, images, RNShare, transformDateTime } from '@utils'
 import { useStores } from '@models'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { translate } from '@translate'
-import { SnackbarStatus } from '@constants'
+import { SnackbarStatus, ToasterPriority } from '@constants'
 import { config } from '@config'
 
 import { IconWidth, styles } from './poker-modal-winner.styles'
@@ -174,7 +174,7 @@ export const PokerModalWinner = memo(
 
     const downloadPrizeImg = useRef(async () => {
       if (Device.isAndroid && !(await AndroidUtils.checkPermission(AndroidUtils.WRITE_EXTERNAL_STORAGE))) {
-        store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'commonMessages.storagePermissionDenied' })
+        store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'commonMessages.storagePermissionDenied' }, { priority: ToasterPriority.HIGH })
         return
       }
       footerRef.current.setNativeProps({ opacity: 0 })
@@ -183,10 +183,10 @@ export const PokerModalWinner = memo(
         const tag = Device.isAndroid ? 'file://' + uri : uri
         Camera.save(tag)
           .then(() => {
-            store.ToasterStore.showSnackbar({ status: SnackbarStatus.SUCCESS, error: 'commonMessages.downloadSuccess' })
+            store.ToasterStore.showSnackbar({ status: SnackbarStatus.SUCCESS, error: 'commonMessages.downloadSuccess' }, { priority: ToasterPriority.HIGH })
           })
           .catch((e) => {
-            store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: e.message || translate('commonMessages.downloadFailed') }, { translate: false })
+            store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: e.message || translate('commonMessages.downloadFailed') }, { translate: false, priority: ToasterPriority.HIGH })
           })
       })
     }).current

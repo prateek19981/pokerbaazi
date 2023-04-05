@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
-import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Firestore, Logger, Sentry } from '@services'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
@@ -14,26 +14,35 @@ export enum AppLanguage {
 export const AppStateModel = types
   .model('AppStateModel', {
     appSessionCount: types.optional(types.number, 0),
-    isTutorialClosed: types.optional(types.boolean, false),
     lastSessionTimeStamp: types.optional(types.number, 0),
     lastPlayedVideoUrl: types.optional(types.string, ""),
     videoPlayedCount: types.optional(types.number, 0),
     appLanguage: types.optional(types.enumeration<AppLanguage>(Object.values(AppLanguage)), AppLanguage.ENGLISH),
     showHowToUnlockFtd: types.optional(types.boolean, true),
-    isBottom: types.optional(types.boolean, false),
-    tableAnimations: types.optional(types.boolean, true),
-    isStartTutorialVisible: types.optional(types.boolean, false),
-    tutorialInHindi: types.optional(types.boolean, false),
     muteTutorialAudio: types.optional(types.boolean, false),
+    isProPlayer: types.optional(types.boolean, false),
+    aofBuyInCount: types.optional(types.number, 0),
+    aofStackInfoPopUpCount: types.optional(types.number, 0)
   })
   .volatile(() => ({
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showVideoPlayer: false,
-    showFloatingVideoPlayer: false,
-    floatingVideoPlayerUrl: "",
+    floatingVideoPlayerDetails: {
+      isVisible: false,
+      videoUrl: "",
+      videoWidth: 200,
+      videoHeight: 300
+    },
     achievedMilestone: null,
-    isDrawerOpen: false
+    isDrawerOpen: false,
+    isStartTutorialVisible: false,
+    isTutorialClosed: false,
+    showNpsShortVideo: false,
+    appLaunchChecksComplete: false,
+    homeScreenNpsVideoSliderPlaying: false,
+    homeScreenNpsVideoSliderLayout: {},
+    homeScreenFocused: false,
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -45,6 +54,10 @@ export const AppStateModel = types
         return self.rootStore?.AppStaticConfigStore?.sessionConfig?.newUserSession?.key
       }
       return DEFAULT_SEGMENT_KEY
+    },
+
+    get showAofInfoStackPopUp() {
+      return self.aofStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.allinOrFoldGameConfig?.maxInfoPopUpCount || 3) && self.aofBuyInCount > self.aofStackInfoPopUpCount
     }
   }))
   .actions((self) => ({
@@ -89,6 +102,66 @@ export const AppStateModel = types
       }, null, 2))
     }),
 
+    updateAoFBuyInCount: flow(function* () {
+      try {
+        const firebaseUserData = yield Firestore.getUserData()
+        if (firebaseUserData?.aofBuyInCount > 0) {
+          self.aofBuyInCount = firebaseUserData.aofBuyInCount
+        }
+      } catch (e) {
+        Sentry.log(`updateAoFBuyInCount ERROR ${e}`)
+      }
+      self.aofBuyInCount += 1
+      yield Firestore.updateUserData({ aofBuyInCount: self.aofBuyInCount })
+      Logger.info('updateAoFBuyInCount', JSON.stringify({
+        aofBuyInCount: self.aofBuyInCount
+      }, null, 2))
+    }),
+
+    setAoFBuyInCount: flow(function* (value: number) {
+      try {
+        if (self.aofBuyInCount !== value) {
+          self.aofBuyInCount = value
+        }
+        yield Firestore.updateUserData({ aofBuyInCount: value })
+      } catch (e) {
+        console.log(e)
+      }
+      console.log('setAOFBuyInCount', JSON.stringify({
+        aofBuyInCount: self.aofBuyInCount
+      }, null, 2))
+    }),
+
+    updateAoFStackInfoPopUpCount: flow(function* () {
+      try {
+        const firebaseUserData = yield Firestore.getUserData()
+        if (firebaseUserData?.aofStackInfoPopUpCount > 0) {
+          self.aofStackInfoPopUpCount = firebaseUserData.aofStackInfoPopUpCount
+        }
+      } catch (e) {
+        Sentry.log(`updateAoFStackInfoPopUpCount ERROR ${e}`)
+      }
+      self.aofStackInfoPopUpCount += 1
+      yield Firestore.updateUserData({ aofStackInfoPopUpCount: self.aofStackInfoPopUpCount })
+      Logger.info('updateAoFStackInfoPopUpCount', JSON.stringify({
+        aofStackInfoPopUpCount: self.aofStackInfoPopUpCount
+      }, null, 2))
+    }),
+
+    setAoFStackInfoPopUpCount: flow(function* (value: number) {
+      try {
+        if (self.aofStackInfoPopUpCount !== value) {
+          self.aofStackInfoPopUpCount = value
+        }
+        yield Firestore.updateUserData({ aofStackInfoPopUpCount: value })
+      } catch (e) {
+        console.log(e)
+      }
+      console.log('setAoFStackInfoPopUpCount', JSON.stringify({
+        aofStackInfoPopUpCount: self.aofStackInfoPopUpCount
+      }, null, 2))
+    }),
+
     setSplashVisible: (value: boolean) => {
       if (self.isSplashVisible !== value) {
         self.isSplashVisible = value
@@ -112,34 +185,21 @@ export const AppStateModel = types
       }
     },
 
-    setShowFloatingVideoPlayer: (value: boolean, videoUrl: string) => {
-      if (self.showFloatingVideoPlayer !== value) {
-        self.showFloatingVideoPlayer = value
-      }
-      if (self.showFloatingVideoPlayer) {
-        self.floatingVideoPlayerUrl = videoUrl
-      } else {
-        self.floatingVideoPlayerUrl = ""
+    showFloatingVideoPlayer: (isVisible, videoUrl = '', videoWidth = 200, videoHeight = 300) => {
+      self.floatingVideoPlayerDetails = {
+        isVisible, videoUrl, videoWidth, videoHeight
       }
     },
 
     toggleAppLanguage: () => {
       const newAppLanguage = self.appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH
       self.appLanguage = (newAppLanguage)
-      trackCustomEventFirebase(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore,
+      trackEventCleverTap(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore,
         {
           appLanguage: newAppLanguage,
           screenName: self.rootStore?.NavigationState.currentRouteName
         }
       )
-    },
-
-    toggleTabType: () => {
-      self.isBottom = !self.isBottom
-    },
-
-    toggleTableAnimations: () => {
-      self.tableAnimations = !self.tableAnimations
     },
 
     toggleAppDrawer: () => {
@@ -172,17 +232,26 @@ export const AppStateModel = types
       self.isStartTutorialVisible = status
     },
 
-    setTutorialInHindi: (status: boolean) => {
-      self.tutorialInHindi = status
-    },
-
     setMuteTutorialAudio: (status: boolean) => {
       self.muteTutorialAudio = status
     },
 
+    setProPlayerStatus: (status: boolean) => {
+      self.isProPlayer = status
+    },
+
     setTutorialClosed: (status: boolean) => {
       self.isTutorialClosed = status
-      self.isStartTutorialVisible = false
+    },
+
+    setShowNpsShortVideo: (status: boolean) => {
+      self.showNpsShortVideo = status
+    },
+
+    setAppLaunchChecksComplete: (value: boolean) => {
+      if (self.appLaunchChecksComplete !== value) {
+        self.appLaunchChecksComplete = value
+      }
     },
 
     clearAchievedMilestone: () => {
@@ -193,6 +262,16 @@ export const AppStateModel = types
       self.showHowToUnlockFtd = true
       self.achievedMilestone = null
       self.isTutorialClosed = false
+    },
+
+    setHomeScreenNpsVideoSliderPlaying: (value: boolean) => {
+      self.homeScreenNpsVideoSliderPlaying = value
+    },
+    setHomeScreenNpsVideoSliderLayout: (layout: any) => {
+      self.homeScreenNpsVideoSliderLayout = layout
+    },
+    setHomeScreenFocused: (value: any) => {
+      self.homeScreenFocused = value
     }
 
   }))

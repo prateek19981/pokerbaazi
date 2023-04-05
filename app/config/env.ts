@@ -1,7 +1,3 @@
-const enableBlocks = true
-const enableMainModals = true
-const enableViewModals = true
-
 export default {
   BUTTON_ACTIVE_OPACITY: 0.6,
   PARTNER_ID: '10001',
@@ -37,12 +33,12 @@ export default {
   UPDATE_HISTORY_URL_RELEASE: 'https://mobile.pokerbaazi.com/sources/release-history.json',
   UPDATE_APK_PROVIDER_RELEASE: 'com.baazigames.pokerbaazi.new.provider',
 
-  UPDATE_VERSION_URL_STAGING_PROD: 'https://mobile.alphabetabox.com/sources/staging-prod-version.json',
-  UPDATE_HISTORY_URL_STAGING_PROD: 'https://mobile.alphabetabox.com/sources/staging-prod-history.json',
+  UPDATE_VERSION_URL_STAGING_PROD: 'https://mobile.alphabetabox.com/sources/staging-prod/staging-prod-version.json',
+  UPDATE_HISTORY_URL_STAGING_PROD: 'https://mobile.alphabetabox.com/sources/staging-prod/staging-prod-history.json',
   UPDATE_APK_PROVIDER_STAGING_PROD: 'com.baazigames.pokerbaazi.new.provider',
 
-  UPDATE_VERSION_URL_STAGING_TEST: 'https://mobile.alphabetabox.com/sources/staging-test-version.json',
-  UPDATE_HISTORY_URL_STAGING_TEST: 'https://mobile.alphabetabox.com/sources/staging-test-history.json',
+  UPDATE_VERSION_URL_STAGING_TEST: 'https://mobile.alphabetabox.com/sources/staging-test/staging-test-version.json',
+  UPDATE_HISTORY_URL_STAGING_TEST: 'https://mobile.alphabetabox.com/sources/staging-test/staging-test-history.json',
   UPDATE_APK_PROVIDER_STAGING_TEST: 'com.baazigames.pokerbaaziqa.new.provider',
 
   DEEP_LINKING_CONFIG: {
@@ -57,69 +53,6 @@ export default {
 
   // ENABLE_QUEUE: false,
   ENABLE_AUDIO: true,
-  ENABLE_LAZY_MODALS: true,
-  ENABLED_BLOCKS: {
-    timeExtra: enableBlocks && true,
-    dealCards: enableBlocks && true,
-    moveChips: enableBlocks && true,
-    openCards: enableBlocks && true,
-    player: enableBlocks && true,
-    timing: enableBlocks && true,
-    winner: enableBlocks && true,
-    dealer: enableBlocks && true,
-    chatBubble: enableBlocks && true,
-    emoji: enableBlocks && true,
-    handStrength: enableBlocks && true,
-    bountyChips: enableBlocks && true,
-    details: enableBlocks && true,
-    rit: enableBlocks && true,
-    handStrengthMeter: enableBlocks && true,
-    throwingObjects: enableBlocks && true,
-    statuses: enableBlocks && true,
-  },
-
-  ENABLED_MODALS: {
-    // Table Specific Modals
-    userActionMain: enableViewModals && true,
-    userTutorialAction: enableViewModals && true,
-    userActionRaise: enableViewModals && true,
-    userActionAdvance: enableViewModals && true,
-    userPostBlinds: enableViewModals && true,
-    joinWaitingList: enableViewModals && true,
-    tourneyBreak: enableViewModals && true,
-    reJoinTable: enableViewModals && true,
-    addOnModal: enableViewModals && true,
-    winnerModal: enableViewModals && true,
-    reBuyModal: enableViewModals && true,
-    tourneyAddOnAction: enableViewModals && true,
-    tourneyMessageModal: enableViewModals && true,
-    commonModal: enableViewModals && true,
-    dealAction: enableViewModals && true,
-    pokerModalDeal: enableViewModals && true,
-    pokerModalMeter: enableViewModals && true,
-    findingOpponents: enableViewModals && true,
-    handId: enableViewModals && true,
-    removeChips: enableViewModals && true,
-    activeTableLogs: enableViewModals && true,
-    narratorText: enableViewModals && true,
-    reviewHandRanking: enableViewModals && true,
-    closeTutorial: enableViewModals && true,
-    personalisedTarget: enableViewModals && true,
-
-    // Common Modals
-    pokerModalMenu: enableMainModals && true,
-    pokerModalSettings: enableMainModals && true,
-    pokerModalTheme: enableMainModals && true,
-    pokerModalPlayerDetails: enableMainModals && true,
-    pokerModalGameTableStats: enableMainModals && true,
-    pokerModalMiniTourney: enableMainModals && true,
-    pokerModalHandHistory: enableMainModals && true,
-    pokerModalChat: enableMainModals && true,
-    pokerModalBuyIn: enableMainModals && true,
-    pokerModalRemoveChips: enableMainModals && true,
-    pokerModalTopUp: enableMainModals && true,
-    zoomModalBuyIn: enableMainModals && true,
-  },
 
   // M-SITE PAGES
   BALANCE_MECHANICS: 'https://mobile.pokerbaazi.com/static-web/faq.html',
@@ -145,6 +78,7 @@ export default {
   TERMS_OF_USE: 'https://www.pokerbaazi.com/terms-of-use?type=app',
   TERMS_OF_USE_FREE: 'https://www.pokerbaazi.net/terms-of-use?type=app',
   LEGALITY: 'https://www.pokerbaazi.com/legality?type=app',
+  SUPPORT_PRE_LOGIN: 'https://mobile.pokerbaazi.com/static-web/faq-guest.html',
   SUPPORT: 'https://www.pokerbaazi.com/support?type=app',
   SUPPORT_FREE: 'https://www.pokerbaazi.net/contact-us?type=app',
   CASH_PROMOTIONS_OFFERS: 'https://www.pokerbaazi.com/promotions/cash-smash-extreme?type=app',
@@ -168,5 +102,8 @@ export default {
   },
 
   ENABLE_SHIMMER_PLACEHOLDER: true,
+  PAYMENT_CONFIG: {
+    EMAIL_ID: '__USERID__@mobile.com'
+  }
 
 }

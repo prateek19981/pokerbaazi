@@ -3,8 +3,8 @@ import { observer } from 'mobx-react-lite'
 import { Switch, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, IconHeader, LoadProgress, OtpModal, ScreenHeader, Tooltip } from '@components'
-import { Icon, useTheme } from '@theme'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, Icon, IconHeader, LoadProgress, OtpModal, ScreenHeader, Tooltip } from '@components'
+import { useTheme } from '@theme'
 import { Device, images } from '@utils'
 import { useStores } from '@models'
 

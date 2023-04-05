@@ -8,6 +8,7 @@ import { useStores } from '@models'
 
 import { makeStyles } from './profile-drawer-tile.styles'
 import { translate } from '@translate'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const ProfileDrawerTile = ({ onPress }) => {
   const { colors, isDark } = useTheme()
@@ -16,7 +17,7 @@ export const ProfileDrawerTile = ({ onPress }) => {
   const { personalisedTargets = {} } = store.UserStore
   const { hasActiveTargets = false, hasExpiredTargets = false } = personalisedTargets
 
-  return hasActiveTargets || hasExpiredTargets ? (
+  return Device.isFull && (hasActiveTargets || hasExpiredTargets) ? (
     <CustomTouchableOpacity style={styles.PersonalisedTileContainer} onPress={onPress}>
       <CustomImageBackground source={images['image_personalised_target']} resizeMode={'contain'} style={styles.PersonalisedTileBackground}>
         <View style={styles.TargetIconContainer}>

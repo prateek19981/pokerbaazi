@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Animated, RefreshControl, ScrollView, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, FTDBonusTileView, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
@@ -114,6 +114,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const { kycRemainingSteps: kyc, postSignupBonusCode } = store.UserStore
   const { passwordStatus } = store.ChangePasswordStore
   const { bonusExpiry = '', isBonusApplicable = false } = postSignupBonusCode
+  const { isCommissionWithdrawEnabled, messages } = store.AppStaticConfigStore.cashierConfig || {}
 
   const {
     isPracticeChipsClaimed,
@@ -174,9 +175,9 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     openDialog('cashier.lockedFtdBonusInfoHeader', 'cashier.lockedFtdBonusInfoMessage')
   }).current
 
-  const openCommissionAmountModal = useRef(() => {
-    openDialog('accountApi.commissionInfoHeader', 'accountApi.commissionInfoMessage')
-  }).current
+  const openCommissionAmountModal = useCallback(() => {
+    store.ToasterStore.showDialog({ header: translate('accountApi.commissionInfoHeader'), message: messages?.commissionDescription }, { translate: false })
+  }, [messages?.commissionDescription])
 
   const ftdAnimatedStyle = useRef({
     height: Animated.multiply(animatedHeight, 104),
@@ -192,12 +193,12 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   }).current
 
   const onNavigation = useRef(() => {
-    trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore, { clicked_item_text: 'PROCEED' })
+    trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore, { clicked_item_text: 'PROCEED' })
     navigation.navigate('DrawerKycWrapper')
   }).current
 
   const onWithdrawPress = (isCommission = false, text, section) => {
-    trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_BUTTON_CLICK, store.AuthStore,
+    trackEventCleverTap(TRACK_EVENTS.WITHDRAW_BUTTON_CLICK, store.AuthStore,
       {
         clicked_item_text: text,
         clicked_item_section: section
@@ -220,7 +221,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           },
           {
             actionText: 'CANCEL',
-            action: () => trackCustomEventFirebase(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore, { clicked_item_text: 'CANCEL' }),
+            action: () => trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore, { clicked_item_text: 'CANCEL' }),
             style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
           },
         ],
@@ -376,7 +377,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                   <CustomImage style={styles.InfoIcon} source={images['image_info']} />
                 </CustomTouchableOpacity>
                 <CustomTouchableOpacity onPress={() => onWithdrawPress(true, translate('cashier.withdraw'), "Commission Balance Section")} style={styles.VerifyButton}>
-                  <CustomText style={styles.VerifyNowText}>{translate('cashier.withdraw')}</CustomText>
+                  <CustomText style={styles.VerifyNowText}>{translate(isCommissionWithdrawEnabled ? 'cashier.withdraw' : 'cashier.transfer')}</CustomText>
                 </CustomTouchableOpacity>
               </View>
               <View>

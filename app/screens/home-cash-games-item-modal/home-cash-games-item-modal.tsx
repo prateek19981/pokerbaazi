@@ -27,7 +27,7 @@ import { FilterButton } from '../../components/filter-buttons-new/filter-button'
 
 const arrFiltersOldGame = [
   // { title: 'Heads Up', key: 'headsUp' },
-  { title: '🔥 Turbo Tables', key: 'turbo' },
+  { title: '🔥 Turbo', key: 'turbo' },
   { title: 'Compulsory Run It Twice', key: 'runItTwice' },
   { title: 'Hide Full', key: 'hideFullTables' }
 ]
@@ -59,10 +59,18 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const gameTitle = gameId ? GameVariants[gameId].toUpperCase() : ''
 
-  const navigateToTableNavigator = async(item?) => {
+  const navigateToTableNavigator = async (item?) => {
     // Go back to HomeCashGames to close model/popup.
     // Otherwise, it's it will display over the game table!
     AudioPlayer.playClickSound()
+
+    if (item?.isPrivate) {
+      Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
+      return
+    }
+
+    const openTableIds = []
+
     if (item) {
       trackCustomEventFirebase(TRACK_EVENTS.CASH_TABLE_SELECTED, store.AuthStore,
         {
@@ -80,20 +88,14 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           screenName: store.NavigationState.currentRouteName || ""
         },
       )
-    }
-    if (item?.isPrivate) {
-      Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
-    } else {
 
-      // navigation.goBack()
-
-      const params = {
+      openTableIds.push({
         id: item.id,
         roomId: item.roomId,
         serverId: item.serverId,
         tourneyId: item.tourneyId,
         gameType: item.gameType,
-        lobbyId: LOBBY_ID.RING_GAME,
+        lobbyId: item.lobbyId || LOBBY_ID.RING_GAME,
         serverUrl: item.serverUrl,
         numberOfSeats: item.maxPlayersCount,
         newGameEngine,
@@ -105,19 +107,24 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         uniquePlayerId: item.uniquePlayerId,
         zoomConfigId: item.zoomConfigId,
         serverAddress: item.serverAddress,
-      }
+        coinTypeId: item.coinTypeId,
+      })
 
       if (item.newGameEngine) {
         await store.AuthStore.joinMainLobby()
       }
-      navigation.navigate('PokerTableMain', {
-        openTableIds: [item && params],
-        disableAnimation: true,
-      })
-
-      navigation.dispatch(StackActions.popToTop())
 
     }
+
+    if (Device.isIOS) {
+      navigation.goBack()
+    }
+
+    navigation.navigate('PokerTableMain', { openTableIds, disableAnimation: true })
+    if (store.NavigationState.currentRouteName !== 'Home') {
+      navigation.dispatch(StackActions.popToTop())
+    }
+
   }
 
   useEffect(() => {
@@ -238,13 +245,11 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           renderItem={renderItem}
           ListHeaderComponent={ListHeaderComponent}
           ListFooterComponent={ListFooterComponent}
-          keyExtractor={item => item.id.toString()}
+          keyExtractor={item => String(item.id)}
           extraData={item}
           getItemLayout={getItemLayout}
           ListEmptyComponent={ListEmptyComponent}
           initialNumToRender={10}
-          windowSize={2}
-          maxToRenderPerBatch={10}
         />
       )
     }

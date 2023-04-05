@@ -1,6 +1,7 @@
 import { types } from 'mobx-state-tree'
 import { startNetworkLogging } from '@services'
-import { Logger } from '@baazi-games/rn-services-logger'
+import { TABS_TYPE } from '@components'
+import { Device, Logger } from '@utils'
 
 export const DebuggerModel = types
   .model('DebuggerModel')
@@ -8,8 +9,8 @@ export const DebuggerModel = types
     showDebugButton: true,
     networkLoggingEnabled: true,
     logsEnabled: false,
-    tableLogsEnabled: false,
     storyBookEnabled: false,
+    selectedTabsType: Device.isAndroid ? TABS_TYPE.REANIMATED : TABS_TYPE.REANIMATED_GESTURE
   })
   .volatile(() => ({
     showNetworkLogs: false,
@@ -41,10 +42,6 @@ export const DebuggerModel = types
       self.showResourceUsageModal = !self.showResourceUsageModal
     },
 
-    toggleTableLogsEnabled: () => {
-      self.tableLogsEnabled = !self.tableLogsEnabled
-    },
-
     toggleLogsEnabled: () => {
       self.logsEnabled = !self.logsEnabled
       Logger.logsEnabled = self.logsEnabled
@@ -52,6 +49,14 @@ export const DebuggerModel = types
 
     toggleStorybookEnabled: () => {
       self.storyBookEnabled = !self.storyBookEnabled
+    },
+
+    setSelectedTabsType: (value) => {
+      if (self.selectedTabsType !== value) {
+        self.selectedTabsType = value
+      } else {
+        self.selectedTabsType = TABS_TYPE.REANIMATED_GESTURE
+      }
     },
 
   }))

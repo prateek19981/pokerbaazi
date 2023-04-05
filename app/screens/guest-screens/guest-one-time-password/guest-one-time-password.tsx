@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
-import { Clipboard, InteractionManager, ScrollView, View } from 'react-native'
+import { InteractionManager, ScrollView, View } from 'react-native'
+import Clipboard from '@react-native-community/clipboard'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -30,6 +31,7 @@ interface LoginOneTimePasswordScreenProps {
       creds: any
       userInfo?: ActivateLegacyReponse
       inviteCode?: string
+      emailSent?: false
     }
   }
 }
@@ -167,7 +169,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { flowType, mfaType, phoneNo, creds, userInfo, inviteCode = '' } = route.params
+  const { flowType, mfaType, phoneNo, creds, userInfo, inviteCode = '', emailSent = false } = route.params
   const { submit, resendOtp, isLoading } = useGuestOTPHook(flowType, mfaType, creds, phoneNo, inviteCode, userInfo)
 
   const { otp } = store.OtpStore
@@ -210,10 +212,18 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
               <CustomText style={styles.OTPTitle}>One Time Password (OTP) has been sent to</CustomText>
               <View style={styles.NumberViewContainer}>
                 <CustomText style={styles.OtpNumberViewText}>{phoneNo}</CustomText>
-                <CustomTouchableOpacity onPress={handleOnEditPress}>
-                  <CustomText style={styles.EditText}>EDIT</CustomText>
-                </CustomTouchableOpacity>
+                <CustomText style={styles.OTPTitle}>{emailSent ? ' and your registered email address' : ''}</CustomText>
+                {
+                  !emailSent && <CustomTouchableOpacity onPress={handleOnEditPress}>
+                    <CustomText style={styles.EditText}>Edit Number</CustomText>
+                  </CustomTouchableOpacity>
+                }
               </View>
+              {
+                emailSent && <CustomTouchableOpacity onPress={handleOnEditPress}>
+                  <CustomText style={styles.EditText}>Edit Number</CustomText>
+                </CustomTouchableOpacity>
+              }
             </View>
             <View style={styles.OtpContainer}>
               <Otp onSubmit={submit} otp={otp} setOTP={store.OtpStore.setOTP} />

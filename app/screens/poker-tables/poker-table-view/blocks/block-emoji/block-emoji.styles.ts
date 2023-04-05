@@ -1,32 +1,16 @@
 import { Device } from '@utils'
 import { ViewStyle } from 'react-native'
+import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
-const seatEmojiRadius = 100 * Device.tableScale
-const selfEmojiRadius = 150 * Device.tableScale
+const EMOJI_SIZE = 150 * Device.tableScale
 
 export const styles = {
-  AnimatedContainer: {
+
+  Container: {
     position: 'absolute',
-    top: Device.tableHeight / 2 - seatEmojiRadius / 2,
-    left: Device.tableWidth / 2 - seatEmojiRadius / 2,
-    height: seatEmojiRadius,
-    width: seatEmojiRadius,
+    height: EMOJI_SIZE,
+    width: EMOJI_SIZE,
+    zIndex: Z_INDEX_BLOCKS.EMOJI,
   } as ViewStyle,
 
-  AnimatedSelfContainer: {
-    top: Device.tableHeight / 2 - selfEmojiRadius / 2,
-    left: Device.tableWidth / 2 - selfEmojiRadius / 2,
-    height: selfEmojiRadius,
-    width: selfEmojiRadius,
-  } as ViewStyle,
-
-  CustomLottieView: {
-    height: seatEmojiRadius,
-    width: seatEmojiRadius,
-  } as ViewStyle,
-
-  LottieSelfView: {
-    height: selfEmojiRadius,
-    width: selfEmojiRadius,
-  } as ViewStyle,
 }

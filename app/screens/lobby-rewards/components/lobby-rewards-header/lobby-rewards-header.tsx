@@ -5,9 +5,9 @@ import { useIsFocused } from '@react-navigation/native'
 import { observer } from "mobx-react-lite"
 import Share from "react-native-share"
 
-import { CardView, Carousel, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, Pagination } from '@components'
+import { CardView, Carousel, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, Icon, Pagination } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, Device, generateBranchObjectLink, images } from '@utils'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Sentry } from '@services'

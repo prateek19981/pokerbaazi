@@ -33,7 +33,6 @@ export const trackCustomEventFirebase = async (eventName = 'customEvent', authDe
     if (authDetails?.userId) {
       analytics().setUserId(parseString((authDetails.userId)))
     }
-    // eventName = eventName + (Device.isProd ? '' : '_fe')
     await analytics().logEvent(eventName, data)
 
   } catch (e) {
@@ -58,7 +57,7 @@ export const trackEventFirebaseRegistration = async (userId, username, signUpCod
     if (userId) {
       await analytics().setUserId(parseString(userId))
     }
-    await analytics().logSignUp({ method: parseString(method), ...eventData })
+    await analytics().logSignUp({ method: parseString(method) })
   } catch (e) {
     Sentry.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }

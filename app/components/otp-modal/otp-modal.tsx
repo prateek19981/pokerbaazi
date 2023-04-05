@@ -3,12 +3,13 @@ import { View } from 'react-native'
 
 import { secureMail, secureMobileNo } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { SwipeModal } from '../swipe-modal'
 import { Button } from '../rn-elements/rn-elements'
 import { OtpView } from '../otp-view/otp-view'
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 import Lock from './assets/lock.svg'
 
 import { ModalOtpProps } from './otp-modal.props'

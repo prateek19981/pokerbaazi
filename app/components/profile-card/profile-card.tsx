@@ -4,11 +4,12 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { Icon, palette, useTheme } from '@theme'
+import { palette, useTheme } from '@theme'
 
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { CardView } from '../card-view'
 import { IconAvatar } from '../icon-avatar'
+import { Icon } from '../icon'
 
 import { makeStyles } from './profile-card.styles'
 

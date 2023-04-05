@@ -11,6 +11,7 @@ export enum PaymentModes {
   CASHFREE = 'cashfree',
   PAYTM = 'paytm',
   JUSPAY = 'juspay',
+  RAZORPAY = 'razorpay',
   NONE = 'none',
 }
 

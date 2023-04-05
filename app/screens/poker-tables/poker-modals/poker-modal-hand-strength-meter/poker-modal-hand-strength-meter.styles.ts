@@ -1,26 +1,32 @@
-import { StyleSheet, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-import { PLAYER_WIDTH } from '../../poker-table-view-new/blocks/block-player/block-player.styles'
+import { PLAYER_WIDTH } from '../../poker-table-view/blocks/block-player/block-player.styles'
 
 const barWidth = Math.ceil(2.5 * Device.tableScale)
 const barHeight = Math.ceil(12 * Device.tableScale)
 const barRadius = Math.ceil(3 * Device.tableScale)
+const textHeight = Math.ceil(15 * Device.tableScale)
 const barMargin = 0.8 * Device.tableScale
 const MODAL_HEIGHT = 304 * Device.tableScale
 const MODAL_WIDTH = 172 * Device.tableScale
 
+const containerHeight = barHeight + textHeight
 export const styles = StyleSheet.create({
 
   Container: {
-    flexDirection: 'row',
     display: 'none',
-    top: Device.tableHeight + Device.tableShift - barHeight - (4 * Device.tableScale),
-    position: 'relative',
+    top: Device.tableHeight + Device.tableShift - containerHeight - (4 * Device.tableScale),
     left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2),
     marginLeft: 4 * Device.tableScale,
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
+    justifyContent: 'flex-end',
+    height: containerHeight
+  } as ViewStyle,
+
+  MeterContainer: {
+    flexDirection: 'row',
   } as ViewStyle,
 
   ModalContainer: {
@@ -71,4 +77,18 @@ export const styles = StyleSheet.create({
     elevation: 30,
   } as ViewStyle,
 
+  HandStrengthInput: {
+    display: 'none',
+    color: colors.palette.whiteFF,
+    fontFamily: fonts.regular,
+    fontSize: 8 * Device.tableScale,
+    height: textHeight - 2,
+    marginBottom: 2,
+    includeFontPadding: false,
+    backgroundColor: colors.palette.black35,
+    alignSelf: 'flex-start',
+    borderRadius: 10,
+    paddingHorizontal: 5,
+    paddingVertical: 2
+  } as TextStyle
 })

@@ -20,6 +20,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingVertical: 0,
   } as ViewStyle,
 
+  HorizontalListContainer: {
+    alignItems: 'center'
+  } as ViewStyle,
+
   BannerContainer: {
     marginHorizontal: 20,
     borderRadius: 8,
@@ -28,7 +32,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   BannerImage: {
-    backgroundColor: colors.palette.greyBB,
     borderRadius: 8,
     resizeMode: "center",
     overflow: 'hidden',

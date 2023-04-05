@@ -55,7 +55,7 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
         data={stakeDetails}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
-        keyExtractor={item => item.level.toString()}
+        keyExtractor={item => String(item.level)}
         ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No blind structure available</CustomText>}
         style={styles.ListContainer}
       />

@@ -12,7 +12,7 @@ export const remoteImages = {
 
 export const images = {
   ...remoteImages,
-  'image_splash': getSource(require('../../screens/app-starter/assets/splash-screen-school.jpg')),
+  'image_splash': getSource(require('../../screens/app-starter/assets/splash-screen-school.webp')),
   'image_quiz_placeholder': getSource(require('../../components/poker-school-quiz-card/assets/quiz.png')),
 
   'image_filled_star': getSource(require('../../screens/poker-school-video-player/assets/star-filled.png')),
@@ -33,12 +33,8 @@ export const images = {
   'image_Expert_welcome': getSource(require('../../components/poker-school-welcome-modal/assets/expert-bazigar.png')),
 
   'image_welcome_background': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/guest-welcome-background.webp')),
-  'signup_brand_logo': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/school-mobile-login.webp')),
-
-  'logo_with_title': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-logo.png')),
-  'poker_school_coin_card': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-coin-card.webp')),
-  'poker_school_heart_image': getSource(require('../../screens/poker-school-guest-login-mobile-number/assets/poker-school-heart-image.png')),
-  'poker_school_otp_image': getSource(require('../../screens/poker-school-guest-one-time-password/assets/poker-school-otp-image.png')),
+  'signup_brand_logo': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/sign-up-brand-logo-school.webp')),
+  'image_cash_games_blinds_icon': getSource(require('../../components/game-list/cash-games/cash-game-list-item/assets/cash-games-blinds-icon.png')),
 
   'poker_school_thank_you_bg': getSource(require('../../screens/poker-school-video-player/assets/thank-you-bg.webp')),
   'poker_school_freerolls_card': getSource(require('../../screens/poker-school-video-player/assets/freerolls.webp')),

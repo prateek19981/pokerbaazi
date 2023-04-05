@@ -9,20 +9,19 @@ import { PokerTableView } from '../../../../../models/poker-tables/poker-table-v
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './table-top-up-button.styles'
-import { LOBBY_ID } from '@constants'
 
 interface TableTopUpProps {
   table: PokerTableView
   sharedComponents: SharedComponentsRef
-  gameState: any
 }
 
 export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
   const store = useStores()
 
-  const { table, sharedComponents, gameState } = props
+  const { table, sharedComponents } = props
 
   const handleOpenTopUp = useRef(() => {
+    const { gameState } = table.c
 
     trackCustomEventFirebase(TRACK_EVENTS.GAME_TOPUP_SHORTCUT_CLICKED, store.AuthStore,
       {
@@ -42,17 +41,17 @@ export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observ
     if (_table?.lobbyId === 11 && (_table.userKickedOut)) {
       _table.reJoinTable()
     } else {
-      sharedComponents?.topUp.current && sharedComponents?.topUp.current.show(gameState)
+      sharedComponents?.topUp.current && sharedComponents?.topUp.current.show(table.c.gameState)
     }
 
   }).current
 
   if (
     table.isTableClosed ||
-    gameState?.isTourney ||
+    table.c.gameState?.isTourney ||
+    table.isTutorial ||
     !table?.userSeated ||
-    table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD ||
-    table.isTutorial
+    table.isTableAllInFold
   ) {
     return null
   } else {

@@ -36,7 +36,7 @@ const TabScreen = React.memo((props:any) => {
   } else {
     return renderScreen({ item, index })
   }
-}, () => true)
+}, (prevProps, nextProps) => prevProps.isCircular === nextProps.isCircular && prevProps.index === nextProps.index)
 
 export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref) => {
   const { tabsData, isCircular, renderScreen, renderTabs, onActiveIndexChange } = props
@@ -62,56 +62,54 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   }).current
 
   const setActiveTabIndex = useRef((index, animated = true) => {
-    const prevIndex = tabPositionData.activeIndex
     if (index !== tabPositionData.activeIndex) {
       tabPositionData.activeIndex = index
       activeIndex.value = index
       onActiveIndexChange?.(tabPositionData.activeIndex)
     }
 
-    if (prevIndex !== index) {
-      requestAnimationFrame(() => {
-        sceneViewContainerRef.current.scrollTo({ x: initialScrollOffset.value + (index * width), animated })
-      })
-    }
+    requestAnimationFrame(() => {
+      sceneViewContainerRef.current?.scrollTo({ x: initialScrollOffset.value + (index * width), animated })
+    })
   }).current
 
-  const onActiveTabChange = (index) => {
-    tabPositionData.activeIndex = index
-    activeIndex.value = index
-    onActiveIndexChange?.(tabPositionData.activeIndex)
-  }
+  const onScrollEvent = useAnimatedScrollHandler({
+    onScroll: (event) => {
+      scrollX.value = event.contentOffset.x - initialScrollOffset.value
 
-  const onScrollEvent = useAnimatedScrollHandler((event) => {
-    scrollX.value = event.contentOffset.x - initialScrollOffset.value
+      const newIndex = (Math.round(scrollX.value / width) + currentTabsLength.value) % currentTabsLength.value
+      if (circularRequired.value) {
 
-    const newIndex = (Math.round(scrollX.value / width) + currentTabsLength.value) % currentTabsLength.value
-    if (circularRequired.value) {
+        const distanceToEdge = Math.abs(scrollX.value % width)
+        if (Math.abs(distanceToEdge) <= 2 || Math.abs(width - distanceToEdge) <= 2) {
 
-      if (Math.ceil(Math.abs(scrollX.value)) % Math.ceil(width) === 0) {
+          lastTab.value = 0
+          firstTab.value = 0
 
-        requestAnimationFrame(() => {
           scrollTo(sceneViewContainerRef, initialScrollOffset.value + (activeIndex.value * width), 0, false)
-          lastTab.value = 0
-          firstTab.value = 0
-        })
 
-      } else {
-        if (scrollX.value > (width * (currentTabsLength.value - 1))) {
-          firstTab.value = 1
-          lastTab.value = 0
-        } else if (scrollX.value < 0) {
-          firstTab.value = 0
-          lastTab.value = 1
         } else {
-          firstTab.value = 0
-          lastTab.value = 0
+          if (scrollX.value > (width * (currentTabsLength.value - 1))) {
+            if (firstTab.value !== 1) {
+              firstTab.value = 1
+              lastTab.value = 0
+            }
+          } else if (scrollX.value < 0) {
+            if (lastTab.value !== 1) {
+              firstTab.value = 0
+              lastTab.value = 1
+            }
+          } else {
+            firstTab.value = 0
+            lastTab.value = 0
+          }
         }
       }
-    }
 
-    if (newIndex !== activeIndex.value) {
-      runOnJS(onActiveTabChange)(newIndex)
+      if (newIndex !== activeIndex.value) {
+        activeIndex.value = newIndex
+        runOnJS(onActiveIndexChange)(newIndex)
+      }
     }
 
   }, [tabsData.length, isCircular])
@@ -136,6 +134,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   useImperativeHandle(ref, () => ({ setActiveTabIndex }))
 
   return useMemo(() => {
+    console.log('TAB VIEW RENDERED - REANIMATED')
 
     return (
       <>
@@ -144,7 +143,6 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
         <Animated.ScrollView
           ref={sceneViewContainerRef}
           style={styles.ScenesContainer}
-          scrollEnabled={tabsData.length > 1}
           horizontal={true}
           showsHorizontalScrollIndicator={false}
           snapToInterval={width}

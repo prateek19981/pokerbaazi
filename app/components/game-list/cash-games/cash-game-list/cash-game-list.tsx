@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useMemo } from 'react'
-import { FlatList, View } from 'react-native'
+import { FlatList } from 'react-native'
 
 import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
 import { LoadProgress } from '../../../load-progress/load-progress'
@@ -17,6 +17,7 @@ import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
 import { AofGameListItem } from '../../all-in-or-fold'
 import { CashGameListCompact } from '../cash-game-list-compact/cash-game-list-compact'
+import { GameListFunFormats } from '../../game-list-fun-formats'
 
 export interface GameListProps {
   isLoading: boolean
@@ -31,14 +32,9 @@ export interface GameListProps {
   openTablesConfigIds?
   filterDetails?
   banners?: any
+  funBanners?: any
   activeLeaderboards?
 }
-
-const FreeHowToPlayPoker = () => (
-  <View style={styles.FreeHowToPlayPoker}>
-    <HowToPlayTile />
-  </View>
-)
 
 const EmptyComponent = () => (
   <GenericErrorLottie
@@ -50,7 +46,7 @@ const EmptyComponent = () => (
 )
 
 const FooterComponent = () => (
-  Device.isFull ? null : <FreeHowToPlayPoker />
+  Device.isFull ? null : <HowToPlayTile containerStyle={styles.FreeHowToPlayPoker} source={'FREE_APP_GAME_LIST'}/>
 )
 
 const Loader = () => (
@@ -66,9 +62,23 @@ const Loader = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards } = props
+  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards, funBanners } = props
 
-  const renderItem = useCallback(({ item, index }) => {
+  const showFunBanners = gameListType === GAME_LIST_TYPE.CASH_GAME && !filterDetails.flash
+
+  const data = useMemo(() => {
+    const mergedData = list
+    if (showFunBanners) {
+      mergedData.splice(3, 0, { itemType: 'FUN_FORMATS' })
+    }
+    return mergedData
+  }, [list, showFunBanners])
+
+  const renderItem = useCallback(({ item }) => {
+
+    if (item.itemType === 'FUN_FORMATS') {
+      return <GameListFunFormats funBanners={funBanners} />
+    }
 
     const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
     item = {
@@ -91,12 +101,12 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const HeaderComponent = useMemo(() => {
     return (
       <>
-        {banners ? <TinyCarouselReanimated tournamentBanners={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
+        {banners ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
         <FlashGameListCompact onPress={onItemPress} filterDetails={filterDetails} gameListType={gameListType} />
         <CashGameListCompact onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} />
       </>
     )
-  }, [])
+  }, [banners])
 
   const keyExtractor = (item, i) => `cash-item-${i}-${item.id}`
 
@@ -106,10 +116,8 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
         (isLoading && !isRefreshing)
           ? <Loader />
           : <FlatList
-              data={list}
+              data={data}
               initialNumToRender={10}
-              windowSize={2}
-              maxToRenderPerBatch={10}
               renderItem={renderItem}
               refreshing={isRefreshing}
               onRefresh={onRefresh}

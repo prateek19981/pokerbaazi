@@ -142,6 +142,8 @@ export class GameState {
 
   isTutorial = false
 
+  handStrength = null
+
   setGameState = this.setState
 
   updatePlayerUserNotes(params) {
@@ -206,6 +208,8 @@ export class GameState {
       if (userSeatIndex >= 0) {
         this.userSeats[userSeatIndex].cards = []
       }
+
+      this.gameTotalPotAmount = null
     }
 
     // else if (event === 'table-update-tourney-blinds') {

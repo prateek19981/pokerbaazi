@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   TableLabel: {
-    flex: 0.08,
+    flex: 0.2,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
@@ -59,7 +59,7 @@ export const styles = StyleSheet.create({
   UsernameLabel: {
     flex: 0.52,
     fontSize: 12,
-    paddingLeft: 10,
+    paddingHorizontal: 10,
     fontFamily: fonts.regular,
     color: colors.palette.white,
   } as TextStyle,

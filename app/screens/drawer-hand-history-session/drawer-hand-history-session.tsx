@@ -3,9 +3,9 @@ import { ActivityIndicator, FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, GenericErrorLottie, LoadProgress, OverlapCardHolder, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomText, GenericErrorLottie, Icon, LoadProgress, OverlapCardHolder, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { GameVariants, GameVariantColorPresets } from '@constants'
 

@@ -1,5 +1,4 @@
 import RNCalendarEvents from 'react-native-calendar-events'
-import { Platform } from 'react-native'
 
 import { DATE_FORMAT, getDuration, isEmpty, Storage, subtractFromDate, TIME_HANDS } from '@utils'
 import { DIALOG_STATE } from '@constants'

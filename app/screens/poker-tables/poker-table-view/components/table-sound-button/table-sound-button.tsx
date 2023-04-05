@@ -2,15 +2,13 @@ import React from 'react'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomTouchableOpacity } from '@components'
-import { images } from '@utils'
+import { Device, images } from '@utils'
 
 import { styles } from './table-sound-button.styles'
 import { useStores } from '@models'
 
 interface TableSoundButtonProps {
   table: any
-  modals: any
-  gameState: any
 }
 
 export const TableSoundButton = observer((props: TableSoundButtonProps) => {
@@ -23,12 +21,28 @@ export const TableSoundButton = observer((props: TableSoundButtonProps) => {
     table.c.fireAnimationEvent('table-mute-unmute-audio', { volume: !muteTutorialAudio ? 0 : 1 })
   }
 
-  if (!table.isTutorial) {
-    return null
+  const handleLongPress = () => {
+    table.c.fireAnimationEvent('table-show-tooltip', {
+      title: 'sound',
+      modalContainerStyle: { top: Device.tableShift },
+      customImageName: 'image_right_arrow_tooltip',
+      slideInDirection: 'right'
+    })
   }
+
+  const handlePressOut = () => {
+    table.c.fireAnimationEvent('table-hide-tooltip')
+  }
+
   return (
-    <CustomTouchableOpacity style={styles.TableSoundButton} onPress={handlePress}>
-      <CustomImage source={images[muteTutorialAudio ? 'image_unmute_button' : 'image_mute_button']} style={styles.SoundButton} />
+    <CustomTouchableOpacity
+      style={styles.TableSoundButton}
+      onPress={handlePress}
+      onLongPress={handleLongPress}
+      onPressOut={handlePressOut}
+      delayLongPress={500}
+    >
+      <CustomImage source={images[muteTutorialAudio ? 'image_mute_button' : 'image_unmute_button']} style={styles.SoundButton} />
     </CustomTouchableOpacity>
   )
 })

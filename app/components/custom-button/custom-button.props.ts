@@ -1,6 +1,7 @@
-import { ColorValue, TextStyle, TouchableOpacityProps, ViewStyle } from 'react-native'
+import { ColorValue, TextStyle, ViewStyle } from 'react-native'
+import { CustomTouchableOpacityProps } from '../custom-native-components'
 
-export interface CustomButtonProps extends TouchableOpacityProps{
+export interface CustomButtonProps extends CustomTouchableOpacityProps {
   title: string
   type?: 'solid'|'outline'
   isLoading?: boolean

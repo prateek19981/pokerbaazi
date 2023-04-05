@@ -4,10 +4,11 @@ import { observer } from 'mobx-react-lite'
 
 import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { FREEROLL_PRACTICE_TABS, HAND_HISTORY_TABS, LEADERBOARD_TABS } from '@constants'
 
 import { AnimationType, CustomPressable, CustomText } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { makeStyles } from './active-table-badge.style'
 import { Animated, View } from "react-native"
@@ -59,7 +60,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
 
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
-  const openTables = store.PokerTables.openTables.filter(table => !table.isTableExiting)
+  const openTables = store.PokerTables?.openTables?.filter(table => !table.isTableExiting)
 
   const activeTablesCount = openTables.length
   const isUserTurn = openTables.filter(table => table.userTabTimer).length > 0
@@ -73,7 +74,9 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const openGameTables = useRef(() => {
     navigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true })
     trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore)
-    navigation.dispatch(StackActions.popToTop())
+    if (store.NavigationState.currentRouteName !== 'Home') {
+      navigation.dispatch(StackActions.popToTop())
+    }
   }).current
 
   const containerStyle = { transform: [{ translateY }] }

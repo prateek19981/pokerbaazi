@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomImageBackground, LoadProgress, ScreenHeader, HowToPlayTile, CustomText, CustomSafeAreaView, PokerSchoolCourseCard } from '@components'
 import { colors } from '@theme'
-import { Device, images } from '@utils'
+import { Device, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -36,6 +36,7 @@ export const PokerSchoolIntro = observer(() => {
 
   useEffect(() => {
     getAppConfigData()
+    trackEventCleverTap(TRACK_EVENTS.POKERSCHOOL_MSITE_CLICKED, stores.AuthStore)
   }, [])
 
   const handleDownloadPress = useRef(() => {
@@ -43,6 +44,10 @@ export const PokerSchoolIntro = observer(() => {
   }).current
 
   const onPress = (video) => {
+    trackEventCleverTap(TRACK_EVENTS.POKERSCHOOL_MSITE_VIDEO_CLICKED, stores.AuthStore, {
+      videoTitle: video?.title,
+      videoLink: video?.link
+    })
     navigation.navigate('VideoPlayer', { id: getVideoId(video?.link), goBackRoute: 'PokerSchoolIntro', title: video?.title, description: video?.description })
   }
 
@@ -98,7 +103,7 @@ export const PokerSchoolIntro = observer(() => {
             <CustomText style={styles.DownloadSubText}>Available on Android Play Store</CustomText>
           </View>
           <View style={styles.LearnPokerBanner}>
-            <HowToPlayTile />
+            <HowToPlayTile source={'SCHOOL_APP_INTRO'}/>
           </View>
         </ScrollView>
         )

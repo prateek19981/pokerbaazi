@@ -1,7 +1,7 @@
 import { Instance, detach, flow, types } from 'mobx-state-tree'
 
 import { AppHaptics, convertNumberToCommasKLC } from '@utils'
-import { GAME_TYPE, MAX_OPEN_TABLES } from '@constants'
+import { GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES } from '@constants'
 import { config } from '@config'
 import { Logger } from '@services'
 
@@ -47,7 +47,7 @@ export enum CHAT_OPTIONS {
 }
 
 export const initialListSwitchItems = [
-  { title: 'Show Hand Strength', isSelected: false },
+  { title: 'Show Hand Strength', isSelected: true },
   { title: 'Show Stack in BB', desc: 'Hint: You can turn your stack in BB by clicking on the pot amount on the table or by long pressing your stack.', values: [] },
   { title: 'Muck Hand', isSelected: false },
   { title: 'Sounds', isSelected: true },
@@ -91,6 +91,21 @@ const EmojiUsedModel = types.model({
   'emojiId-20': 0,
   'emojiId-21': 0,
   'emojiId-22': 0,
+  'emojiId-23': 0,
+  'emojiId-24': 0,
+  'emojiId-25': 0,
+  'emojiId-26': 0,
+  'emojiId-27': 0,
+  'emojiId-28': 0,
+  'emojiId-29': 0,
+  'emojiId-30': 0,
+  'emojiId-31': 0,
+  'emojiId-32': 0,
+  'emojiId-33': 0,
+  'emojiId-34': 0,
+  'emojiId-35': 0,
+  'emojiId-36': 0,
+  'emojiId-37': 0,
   counter: 0
 })
 
@@ -105,6 +120,8 @@ const ThrowableUsedModel = types.model({
   'emojiId-107': 0,
   'emojiId-108': 0,
   'emojiId-109': 0,
+  'emojiId-110': 0,
+  'emojiId-111': 0,
   counter: 0
 })
 
@@ -161,7 +178,6 @@ const pokerTableMainActions = (self) => ({
       else {
         table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
       }
-      table.setNumberOfSeats(tableInfo.numberOfSeats)
       self.openTables.push(table)
       return table
 
@@ -190,9 +206,11 @@ const pokerTableMainActions = (self) => ({
   exitTable: flow(function*(openTable: any = null, quitTable = true) {
     if (!openTable) openTable = self.activeTable
     self.setActiveTable(self.getNextActiveTable(openTable))
-    if (quitTable) yield openTable.exit()
-    openTable.setWillDestroy(true)
-    detach(openTable)
+    if (openTable) {
+      if (quitTable) yield openTable.exit()
+      openTable.setWillDestroy(true)
+      detach(openTable)
+    }
     return null
   }),
 
@@ -357,12 +375,12 @@ const pokerTableMainViews = (self) => ({
 
   get isBBTourneySelected() {
     return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes('Tourney')
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes('Tourney')
   },
 
   get isBBCashGameSelected() {
     return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values.includes('CashGame')
+      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes('CashGame')
   },
 
   get isSoundSelected() {
@@ -399,7 +417,7 @@ const pokerTableMainViews = (self) => ({
 
   getFormattedBalance(balance: number, bigBlind: number, isTourney: boolean, force = false) {
     if (balance && bigBlind) {
-      if ((self.isBBTourneySelected && isTourney) || (self.isBBCashGameSelected && !isTourney) || force) {
+      if ((self.isBBTourneySelected && isTourney) || (self.isBBCashGameSelected && !isTourney && self.activeTable?.lobbyId !== LOBBY_ID.TUTORIAL) || force) {
 
         return convertNumberToCommasKLC(
           (balance / bigBlind) || 0,
@@ -492,6 +510,11 @@ const pokerTableSettingsActions = self => ({
     self.pokerTableSettings.betOptionsLabels = betOptions.map(ele => ele.label)
     self.pokerTableSettings.currentSettings = tableSettings
     yield self.setTableSettings(settingOptions)
+    if (!settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected) {
+      self.openTables.forEach(table => table.c?.fireAnimationEvent('table-player-hand-strength-meter-hide'))
+    } else {
+      self.openTables.forEach(table => table.c?.gameState?.handStrength && table.c?.fireAnimationEvent('table-player-hand-strength-meter-show', table.c?.gameState?.handStrength))
+    }
   }),
 
   saveTableSwitchSettings: flow(function*(settingOptions: any) {
@@ -649,7 +672,10 @@ const newServerTableMainActions = (self) => ({
 
   joinGameRequest: flow(function* (lobbyName, lobbyAddress, configId, buyInAmount: number, gameType: GAME_TYPE) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-    yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
+    const result = yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
+    if (result.isSuccess) {
+      self.rootStore.AppStateStore.updateAoFBuyInCount()
+    }
   }),
 
   getUserBalance: flow(function*() {

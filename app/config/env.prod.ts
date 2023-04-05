@@ -44,12 +44,12 @@ export const coreEnv = {
   },
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/prod/miniBanner/',
+    baseUrl: 'https://devbaazi-upload-pb-prod.s3.ap-south-1.amazonaws.com/prod/miniBanner/',
     configFileName: 'miniBanner.json?V=10',
-    timeout: 5000,
+    timeout: 15000,
   },
   APP_REMOTE_POKER_SCHOOL_INTRO_CONFIG: {
-    baseUrl: 'https://devbaazi-upload.s3.amazonaws.com/prod/miniBanner/',
+    baseUrl: 'https://devbaazi-upload-pb-prod.s3.ap-south-1.amazonaws.com/prod/miniBanner/',
     configFileName: 'mSite.json',
     timeout: 15000,
   },
@@ -58,13 +58,6 @@ export const coreEnv = {
     configFileName: 'app-static-config.json',
     stagingConfigFileName: 'app-static-config-staging.json',
     timeout: 15000,
-  },
-  APP_REMOTE_ASSETS_CONFIG: {
-    baseUrl: 'https://mobile.pokerbaazi.com/config/',
-    configFileName: 'app-assets-config.json',
-    stagingConfigFileName: 'app-assets-config-staging.json',
-    timeout: 15000,
-    assetsTimestampStorageKey: 'ASSETS_UPDATED_TIMESTAMP',
   },
   APP_REMOTE_BANNERS: {
     baseUrl: 'https://mobile.pokerbaazi.com/config/',
@@ -95,6 +88,9 @@ export const coreEnv = {
   NOTIFICATION_CHANNEL_ID: 'POKERBAAZI',
   NOTIFICATION_CHANNEL_NAME: 'PokerBaazi',
   NOTIFICATION_CHANNEL_DESC: 'PokerBaazi',
+  NOTIFICATION_TOURNEY_CHANNEL_ID: 'POKERBAAZI_TOURNEY',
+  NOTIFICATION_TOURNEY_CHANNEL_NAME: 'PokerBaazi',
+  NOTIFICATION_TOURNEY_CHANNEL_DESC: 'PokerBaazi',
 
   // Aadhaar Digilocker return url
   AADHAAR_RETURN_URL: 'https://dashboard.pokerbaazi.com',

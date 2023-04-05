@@ -3,10 +3,10 @@ import { View, FlatList } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { Button, CardView, CheckBox, CustomText, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
+import { Button, CardView, CheckBox, CustomText, GenericErrorLottie, LoadProgress, Icon, ScreenHeader } from '@components'
 import { images, isEmpty } from '@utils'
 import { translate } from '@translate'
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 import { useStores } from '@models'
 
 import { AnimatedCard } from './components/animated-card'

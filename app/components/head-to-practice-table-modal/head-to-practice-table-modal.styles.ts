@@ -1,7 +1,7 @@
 import { StyleSheet, ViewStyle, StatusBar } from 'react-native'
-import { colors, fonts } from '@theme'
+import { colors } from '@theme'
 import { Device } from '@utils'
-import { Z_INDEX_MODALS } from '../../screens/poker-tables/poker-table-view-new/poker-table-view-new.config'
+import { Z_INDEX_MODALS } from '../../screens/poker-tables/poker-table-view/poker-table-view.config'
 
 export const styles = StyleSheet.create({
   Modal: {
@@ -18,10 +18,10 @@ export const styles = StyleSheet.create({
     height: Device.screenHeight
   },
 
-  ImagesContainer: {
+  ButtonContainer: {
     paddingHorizontal: 10,
     width: Device.screenWidth,
-    top: Device.screenHeight / 7,
+    top: Device.screenHeight / 6,
   },
 
   ImageBackground: {
@@ -37,51 +37,10 @@ export const styles = StyleSheet.create({
     top: 40 * Device.tableScale
   },
 
-  CongratulationsImage: {
-    width: '100%',
-    height: Device.screenWidth / 4,
-    alignSelf: 'center'
-  },
-
-  ChipsBagImage: {
-    width: '100%',
-    height: Device.screenHeight / 4.8,
-  },
-
-  FiveLacChipsImage: {
-    width: '100%',
-    marginTop: 10,
-    height: Device.screenHeight / 6
-  },
-
-  TickImage: {
-    width: 20,
-    height: 20,
-    marginLeft: 5
-  },
-
-  AutoCreditedTextContainer: {
-    flexDirection: 'row',
-    backgroundColor: colors.palette.white25,
-    borderRadius: 12,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    alignSelf: 'center'
-  },
-
-  PracticeChipsText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-  },
-
-  ChipsCreditedText: {
-    fontSize: 10,
-    fontFamily: fonts.regular,
-    color: colors.palette.white06,
-    textAlign: 'center',
-    marginTop: 10
+  PracticePokerImage: {
+    width: '90%',
+    height: Device.screenHeight / 2,
+    top: Device.screenHeight / 5.5,
   }
+
 })

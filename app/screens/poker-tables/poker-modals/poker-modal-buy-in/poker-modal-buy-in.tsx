@@ -12,7 +12,7 @@ import {
   RangeSlider,
   SwipeModal,
 } from '@components'
-import { Device, AppHaptics, convertNumberToCommasKLC, images, trackCustomEventFB, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { Device, AppHaptics, convertNumberToCommasKLC, images, trackCustomEventFB, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -190,14 +190,14 @@ const PokerModalBuyInComponent = memo(
     }).current
 
     const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/[^0-9.]/g, '')
-      const updatedValue = value ? parseInt(value) : ''
-      if (value !== '') {
-        setSliderContent(updatedValue)
-        sliderRef.current?.setValue(updatedValue)
+      value = value.replace(/\D/g, '')
+      value = value ? parseInt(value) : ''
+      if (value !== '' && !isNaN(value)) {
+        setSliderContent(value)
+        sliderRef.current?.setValue(value)
       }
 
-      setBuyInInput(updatedValue)
+      setBuyInInput(value)
     }
 
     const validateBuyInAmount = () => {
@@ -244,7 +244,7 @@ const PokerModalBuyInComponent = memo(
     const onPressBuyIn = useRef(async () => {
       buyInButtonLoaderToggle(true)
       validateBuyInAmount()
-      trackCustomEventFirebase(TRACK_EVENTS.BUYIN, store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
         screenName: store.NavigationState.currentRouteName || "",
         gameType: GameVariants[gameId],
         listType,
@@ -538,7 +538,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         eventName = table?.isTourney ? TRACK_EVENTS.TOURNAMENT_SEAT_TAKEN : TRACK_EVENTS.CASH_GAME_SEAT_TAKEN
       }
       trackCustomEventFB(eventName, store.AuthStore, {
-        roomId: table.roomId,
+        roomId: table?.roomId,
         buyIn,
       })
     }
@@ -630,6 +630,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         const maxBuyIn = gameState.gameMaxBuyIn
         if (gameState.userStake > maxBuyIn) {
           table.c.joinGame(seatId, maxBuyIn, false)
+          store.AppStateStore.updateAoFBuyInCount()
           return
         }
       }

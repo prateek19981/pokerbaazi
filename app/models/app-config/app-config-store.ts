@@ -2,10 +2,10 @@ import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
 import { Device } from '@baazi-games/rn-utils-device'
+import { CustomImagePreload, CustomImageSource } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
-// TODO: remove Device.isProd check when BO code moves to prod
-export const DEFAULT_SEGMENT_KEY = Device.isFull ? (Device.isProd ? 'base' : 'default') : ''
+export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : ''
 
 const appStaticActions = self => ({
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
@@ -15,46 +15,79 @@ const appStaticActions = self => ({
 
       if (data) {
 
-        self.tournamentList = data.tournamentList || []
-        self.sitAndGoList = data.sitAndGoList || []
-        self.freeRollList = data.freerollList || []
-        self.privateTablesList = data.privateTablesList || []
-        self.cashGamesList = data.cashGamesList || []
-        self.allinOrFoldList = data.allinOrFoldList || []
-        self.leaderboardTournamentList = data.leaderboardTournamentList || []
-        self.leaderboardCashList = data.leaderboardCashList || []
-        self.tinyCarousel = data.tinyCarousel || []
-        self.tournamentTabs = data.tournamentTabs || {}
-        self.cashSmashBanners = data.cashSmash || []
-        self.licBanners = data.lic || []
-        self.referFriendBanner = (data.referFriendBannermastHead && data.referFriendBannermastHead[0]) || {}
-        self.referFriendBannerHowItWorks =
-          (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) || {}
-        self.rafTestimonial = data.rafTestimonial || []
-        self.cashierBanners = data.cashierBanners || []
+        const bannersToPreload: CustomImageSource[] = []
 
-        self.homeBanners.homeLobbyBanners = data.homeLobbyBanners || []
-        self.homeBanners.homePopularFormats = data.homePopularFormats || []
-        self.homeBanners.homeFreeGameFormats = data.homeFreeGameFormats || []
-        self.homeBanners.homeFunFormats = data.homeFunFormats || []
-        self.homeBanners.homeSpecialHighlight = data.homeSpecialHighlight || []
-        self.homeBanners.homeFeatured = data.homeFeatured || []
-        self.homeBanners.homeOffers = data.homeOffers || []
-        self.homeBanners.homeAllGames = data.homeAllGames || []
-        self.homeBanners.homeFooterImage = data.homeFooterImage || []
-        self.homeBanners.homeSocialIcons = data.homeSocialIcons || []
-        self.homeBanners.homeBaaziStore = data.homeBaaziStore || []
-        self.homeBanners.homeTinyCarousel = data.homeTinyCarousel || []
-        self.homeBanners.homeVideos = data.homeVideos || []
-        self.homeBanners.homeLearnVideos = data.homeLearnVideos || []
-        self.homeBanners.homeHowToPlay = data.homeHowToPlay || []
-        self.homeBanners.homeSpecialHighlight2 = data.homeSpecialHighlight2 || []
-        self.homeBanners.homeSpecialHighlight3 = data.homeSpecialHighlight3 || []
-        self.homeBanners.homeFtd = data.homeFtd || []
-        self.homeBanners.homeKyc = data.homeKyc || []
+        if (data.tournamentList) self.tournamentList = data.tournamentList
+        if (data.sitAndGoList) self.sitAndGoList = data.sitAndGoList
+        if (data.freerollList) self.freeRollList = data.freerollList
+        if (data.privateTablesList) self.privateTablesList = data.privateTablesList
+        if (data.cashGamesList) self.cashGamesList = data.cashGamesList
+        if (data.allinOrFoldList) self.allinOrFoldList = data.allinOrFoldList
+        if (data.leaderboardTournamentList) self.leaderboardTournamentList = data.leaderboardTournamentList
+        if (data.leaderboardCashList) self.leaderboardCashList = data.leaderboardCashList
+        if (data.tinyCarousel) self.tinyCarousel = data.tinyCarousel
+        if (data.tournamentTabs) self.tournamentTabs = data.tournamentTabs
+        if (data.cashSmash) self.cashSmashBanners = data.cashSmash
+        if (data.lic) self.licBanners = data.lic
+        if (data.referFriendBanner && data.referFriendBannermastHead && data.referFriendBannermastHead[0]) {
+          self.referFriendBanner = data.referFriendBannermastHead[0]
+        }
+        if (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) {
+          self.referFriendBannerHowItWorks = data.referFriendBannerhowItWorks[0]
+        }
+        if (data.rafTestimonial) self.rafTestimonial = data.rafTestimonial
+        if (data.cashierBanners) self.cashierBanners = data.cashierBanners
+        if (data.appAllGames) self.appAllGames = data.appAllGames
+        if (data.npsNativeScreen) self.npsNativeScreen = data.npsNativeScreen
+
+        const homeBanners: any = {}
+
+        homeBanners.homeLobbyBanners = data.homeLobbyBanners || self.homeBanners.homeLobbyBanners || []
+        homeBanners.homePopularFormats = data.homePopularFormats || self.homeBanners.homePopularFormats || []
+        homeBanners.homeFreeGameFormats = data.homeFreeGameFormats || self.homeBanners.homeFreeGameFormats || []
+        homeBanners.homeFunFormats = data.homeFunFormats || self.homeBanners.homeFunFormats || []
+        homeBanners.homeSpecialHighlight = data.homeSpecialHighlight || self.homeBanners.homeSpecialHighlight || []
+        homeBanners.homeFeatured = data.homeFeatured || self.homeBanners.homeFeatured || []
+        homeBanners.homeOffers = data.homeOffers || self.homeBanners.homeOffers || []
+        homeBanners.homeAllGames = data.homeAllGames || self.homeBanners.homeAllGames || []
+        homeBanners.homeFooterImage = data.homeFooterImage || self.homeBanners.homeFooterImage || []
+        homeBanners.homeSocialIcons = data.homeSocialIcons || self.homeBanners.homeSocialIcons || []
+        homeBanners.homeBaaziStore = data.homeBaaziStore || self.homeBanners.homeBaaziStore || []
+        homeBanners.homeTinyCarousel = data.homeTinyCarousel || self.homeBanners.homeTinyCarousel || []
+        homeBanners.homeVideos = data.homeVideos || self.homeBanners.homeVideos || []
+        homeBanners.homeLearnVideos = data.homeLearnVideos || self.homeBanners.homeLearnVideos || []
+        homeBanners.homeHowToPlay = data.homeHowToPlay || self.homeBanners.homeHowToPlay || []
+        homeBanners.homeSpecialHighlight2 = data.homeSpecialHighlight2 || self.homeBanners.homeSpecialHighlight2 || []
+        homeBanners.homeSpecialHighlight3 = data.homeSpecialHighlight3 || self.homeBanners.homeSpecialHighlight3 || []
+        homeBanners.homePokerShuffled = data.homePokerShuffled || self.homeBanners.homePokerShuffled || []
+        homeBanners.homeFtd = data.homeFtd || self.homeBanners.homeFtd || []
+        homeBanners.homeKyc = data.homeKyc || self.homeBanners.homeKyc || []
+
+        Object.keys(homeBanners).forEach(bannerCategory => {
+          homeBanners[bannerCategory]?.forEach(banner => {
+            if (banner.imageUri) {
+              const uri = banner.imageUri
+              bannersToPreload.push({ uri, priority: 'high', cache: 'immutable' })
+            }
+          })
+        })
+
+        self.appAllGames?.forEach(banner => {
+          if (banner.imageUri) {
+            const uri = banner.imageUri
+            bannersToPreload.push({ uri, priority: 'high', cache: 'immutable' })
+          }
+        })
+
+        if (bannersToPreload?.length) {
+          CustomImagePreload(bannersToPreload)
+        }
+
+        self.homeBanners = homeBanners
 
       }
     } catch (err) {
+      console.log(err)
       Sentry.log(`Fetch app config: ${err}`)
     }
   }),
@@ -133,6 +166,7 @@ export const AppConfigData = {
   },
   rafTestimonial: [],
   cashierBanners: [],
+  appAllGames: [],
   pokerSchoolIntroConfigData: {}
 }
 
@@ -153,9 +187,11 @@ export const AppConfigModel = types
     cashSmashBanners: types.maybe(types.frozen()),
     licBanners: types.maybe(types.frozen()),
     tinyCarouselNew: types.maybe(types.frozen()),
-    homeBanners: types.maybe(types.frozen()),
+    homeBanners: types.optional(types.frozen(), {}),
     rafTestimonial: types.maybe(types.frozen()),
     cashierBanners: types.maybe(types.frozen()),
+    appAllGames: types.maybe(types.frozen()),
+    npsNativeScreen: types.maybe(types.frozen()),
     pokerSchoolIntroConfigData: types.maybe(types.frozen()),
     userCurrentSegment: types.maybe(types.frozen({ segmentKey: DEFAULT_SEGMENT_KEY }))
   })

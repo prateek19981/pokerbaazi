@@ -1,9 +1,15 @@
 import { Device } from '@utils'
 import { Sentry } from '../sentry'
-import { Api } from '../account-api/network/api'
+import { Api } from "../account-api"
+export interface MaintenanceDataInterface {
+  enabled: boolean
+  messageDescription: string
+  messageTitle: string
+  networkError: boolean
+}
 
-export const checkAppMaintenance = async () => {
-  const appMaintenance = {
+export const checkAppMaintenance: () => Promise<MaintenanceDataInterface> = async () => {
+  const appMaintenance: MaintenanceDataInterface = {
     enabled: false,
     messageDescription: "",
     messageTitle: "",

@@ -1,145 +1,216 @@
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, Easing } from 'react-native'
-
-import { CustomTouchableOpacity, CustomLottieView } from '@components'
-import { isNumber } from '@utils'
-
-import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
-import { EmojiPreset, getLottieSource } from '../../../poker-modals/poker-modal-player-details'
-
-import { BlockEmojiProps, BlockEmojiRef, EmojiProps } from './block-emoji.props'
+import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { CustomLottieView } from '@components'
+import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { styles } from './block-emoji.styles'
+import { Device, animateTiming } from '@utils'
+import { DURATION_TYPE } from '../../poker-table-view.config'
+import { getPointCoordinates } from '../../import/use-game-points-native'
+import { getLottieSource } from '../../../poker-modals/poker-modal-player-details'
 
-const Emoji = memo(forwardRef((props: EmojiProps, ref: any) => {
-  const { point, seatId, onPressEmoji } = props
-  const [emojiSource, setEmojiSource] = useState(null)
+export interface BlockEmojiRef {
+  hide: () => void
+  show: (emojiId: number, selfEmoji?: boolean) => void
+  throw: (toSeatId: number, objectId: number, enlarge?: boolean) => void
+}
 
-  const opacity = useRef(new Animated.Value(0)).current
-  const scale = useRef(new Animated.Value(0)).current
+export interface BlockEmojiProps {
+  points: PlayerPoints
+  ref?: Ref<BlockEmojiRef>
+  point: AnimatedPoint
+  duration: DURATION_TYPE
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+}
+
+export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((props, ref) => {
+
+  const { points, point, duration: DURATION, blocksNotInitialized } = props
+
   const lottieRef = useRef(null)
-  const emojiAnimatedContainerRef = useRef(null)
+  const containerRef = useRef(null)
 
-  const animationStyle = useMemo(() => {
-    return {
-      transform: [{ translateX: point.x }, { translateY: point.y }, { scale }],
-      opacity
-    } as any
-  }, [point])
+  const visibility = useSharedValue(0, true)
+  const large = useSharedValue(0, true)
+  const movement = useSharedValue(0, true)
+  const coordinates = useSharedValue<any>(null, true)
 
-  const hideEmoji = useRef(() => {
-    opacity.stopAnimation()
-    opacity.setValue(0)
+  useImperativeHandle(ref, () => ({
 
-    // Changing zIndex to move behind user avatar
-    // https://github.com/airbnb/lottie-android/issues/1387
-    // https://sentry.io/organizations/pokerbaazi/issues/2377499676/?project=5711406&query=is%3Aunresolved+user.username%3ADreamabd17&statsPeriod=14d
+    hide: async () => {
+      await animateTiming(visibility, 0, { duration: DURATION.THROW_OBJECT_HIDE })
+      movement.value = 0
+      lottieRef.current?.reset()
+    },
 
-    scale.setValue(0)
-    lottieRef.current?.pause()
-    lottieRef.current?.reset()
-    emojiAnimatedContainerRef.current?.setNativeProps({ style: { zIndex: 0 } })
-  }).current
+    show: async (emojiId, selfEmoji = false) => {
 
-  const fadeOutEmoji = useRef(() => {
-    Animated.timing(opacity, {
-      toValue: 0,
-      duration: DURATION_BLOCKS.EMOJI_HIDE,
-      delay: DURATION_BLOCKS.EMOJI_DELAY,
-      easing: Easing.inOut(Easing.ease),
-      useNativeDriver: true,
-    }).start(hideEmoji)
-  }).current
+      const coords = getPointCoordinates(
+        point.params.value,
+        point.seatShiftActual,
+        point.seatShiftTarget,
+        point.seatShiftTimeline,
+        point.spreadingTimeline,
+      )
 
-  const fadeInEmoji = useRef(() => {
-    Animated.timing(opacity, {
-      toValue: 1,
-      duration: DURATION_BLOCKS.EMOJI_SHOW,
-      easing: Easing.inOut(Easing.ease),
-      useNativeDriver: true,
-    }).start(fadeOutEmoji)
-  }).current
+      lottieRef.current?.reset()
+      large.value = selfEmoji ? 1 : 0
+      visibility.value = 0
+      movement.value = 0
 
-  const showEmoji = useRef((emojiId, selfEmoji) => {
-    const lottiePreset = EmojiPreset.emojis.find((preset) => preset.id === emojiId)
-    hideEmoji()
-    setEmojiSource({
-      lottieSource: getLottieSource(emojiId, true),
-      stubImage: lottiePreset?.image || EmojiPreset.emojis[0].image,
-      selfEmoji,
-    })
-
-  }).current
-
-  const _onPressEmoji = useRef(() => {
-    onPressEmoji(seatId)
-  }).current
-
-  useEffect(() => {
-    if (emojiSource) {
-      opacity.stopAnimation()
-      // Changing zIndex to move in front of user avatar
-      scale.setValue(1)
-      emojiAnimatedContainerRef.current?.setNativeProps({ style: { zIndex: Z_INDEX_BLOCKS.EMOJI } })
-      fadeInEmoji()
-      lottieRef.current?.play()
-    }
-  }, [emojiSource])
-
-  useImperativeHandle(ref, () => ({ hideEmoji, showEmoji }))
-  if (emojiSource) {
-    return (
-        <CustomTouchableOpacity
-          ref={emojiAnimatedContainerRef}
-          onPress={_onPressEmoji}
-          style={[styles.AnimatedContainer, emojiSource.selfEmoji && styles.AnimatedSelfContainer, animationStyle]}
-          activeOpacity={1}
-        >
-          <CustomLottieView
-            loop={true}
-            ref={lottieRef}
-            source={emojiSource.lottieSource}
-            stubImage={emojiSource.stubImage}
-            style={[styles.LottieView, emojiSource.selfEmoji && styles.LottieSelfView]}
-          />
-        </CustomTouchableOpacity>
-    )
-  } else {
-    return null
-  }
-}))
-
-export const BlockEmoji: React.FunctionComponent<any> = memo(
-  forwardRef((props: BlockEmojiProps, ref: Ref<BlockEmojiRef>) => {
-    const { points, onPress } = props
-
-    const emojiComponentRef = useRef<any>([]).current
-
-    const hide = useRef(seatId => {
-      if (isNumber(seatId)) {
-        emojiComponentRef[seatId]?.hideEmoji()
-      } else {
-        emojiComponentRef.forEach(emojiComponent => emojiComponent?.hideEmoji())
+      coordinates.value = {
+        type: 'static',
+        pointX1: coords.translateX,
+        pointY1: coords.translateY,
       }
-    }).current
 
-    const show = useRef((seatId: number, emojiId: number, selfEmoji: boolean) => {
-      emojiComponentRef[seatId]?.showEmoji(emojiId, selfEmoji)
-    }).current
+      lottieRef.current?.setNativeProps({ sourceJson: JSON.stringify(getLottieSource(emojiId, true)) })
 
-    useImperativeHandle(ref, () => ({ show, hide }))
+      lottieRef.current?.play()
+      await animateTiming(visibility, 1, { duration: DURATION.EMOJI_SHOW })
+      await animateTiming(visibility, 0, { delay: DURATION.EMOJI_DELAY, duration: DURATION.EMOJI_HIDE }, (finished) => {
+        finished && lottieRef.current?.reset()
+      })
 
-    return (
-      <>
-        {points.playerImages.map((point, key) => (
-          <Emoji
-            ref={ref => { emojiComponentRef[key] = ref }}
-            key={`player-emoji-${key}`}
-            point={point}
-            seatId={key}
-            onPressEmoji={onPress}
-          />
-        ))}
-      </>
-    )
-  }),
-)
+    },
+
+    throw: async (toSeatId: number, objectId: number, enlarge = false) => {
+
+      const coords = getPointCoordinates(
+        point.params.value,
+        point.seatShiftActual,
+        point.seatShiftTarget,
+        point.seatShiftTimeline,
+        point.spreadingTimeline,
+      )
+
+      const coordsTarget = getPointCoordinates(
+        points.seats[toSeatId].params.value,
+        point.seatShiftActual,
+        point.seatShiftTarget,
+        point.seatShiftTimeline,
+        point.spreadingTimeline,
+      )
+
+      lottieRef.current?.reset()
+      large.value = enlarge ? 1 : 0
+      visibility.value = 0
+      movement.value = 0
+
+      coordinates.value = {
+        type: 'moving',
+        pointX1: coords.translateX,
+        pointX2: coordsTarget.translateX,
+        pointY1: coords.translateY,
+        pointY2: coordsTarget.translateY,
+      }
+
+      lottieRef.current?.setNativeProps({ sourceJson: JSON.stringify(getLottieSource(objectId, true)) })
+
+      lottieRef.current?.play()
+      await animateTiming(visibility, 1, { duration: DURATION.THROW_OBJECT_SHOW })
+      await animateTiming(movement, 1, { duration: DURATION.THROW_OBJECT_TRAVEL })
+      await animateTiming(visibility, 0, { delay: DURATION.THROW_OBJECT_ANIMATION, duration: DURATION.THROW_OBJECT_HIDE }, (finished) => {
+        finished && lottieRef.current?.reset()
+      })
+
+    },
+
+  }))
+
+  const containerStyle = useAnimatedStyle(() => {
+
+    let opacity = visibility.value
+    let scale = opacity * (large.value ? 1 : 100 / 150)
+    let translateX = 0
+    let translateY = 0
+
+    if (coordinates?.value?.type === 'moving') {
+
+      const translateX1 = interpolate(movement.value, [0, 1], [coordinates.value.pointX1, 0])
+      const translateX2 = interpolate(movement.value, [0, 1], [0, coordinates.value.pointX2])
+      const translateY1 = interpolate(movement.value, [0, 1], [coordinates.value.pointY1, 0])
+      const translateY2 = interpolate(movement.value, [0, 1], [0, coordinates.value.pointY2])
+
+      opacity = visibility.value
+      scale = interpolate(movement.value, [0, 1], [0.25, 1.0]) * (large.value ? 1 : 100 / 150)
+      translateX = interpolate(movement.value, [0, 1], [translateX1, translateX2])
+      translateY = interpolate(movement.value, [0, 1], [translateY1, translateY2])
+
+    } else if (coordinates?.value?.type === 'static') {
+
+      translateX = coordinates.value.pointX1
+      translateY = coordinates.value.pointY1
+
+    }
+
+    return Device.isIOS || blocksNotInitialized.value ? {
+      opacity,
+      transform: [
+        { translateX },
+        { translateY },
+        { scale }
+      ],
+    } : {
+      opacity,
+      translateX,
+      translateY,
+      scaleX: scale,
+      scaleY: scale,
+    }
+  })
+
+  return (
+    <Animated.View ref={containerRef} pointerEvents={'none'} style={[styles.Container, containerStyle]}>
+      <CustomLottieView
+        loop={true}
+        ref={lottieRef}
+        source={undefined}
+        // onAnimationFinish={() => console.log('BlockEmoji: Lottie-Finish')}
+      />
+    </Animated.View>
+  )
+
+})
+
+export interface BlockEmojisRef {
+  getByIndex: (index) => BlockEmojiRef
+  getAll: () => BlockEmojiRef[]
+}
+
+export interface BlockEmojisProps {
+  ref?: Ref<BlockEmojisRef>
+  duration: DURATION_TYPE
+  points: PlayerPoints
+  blocksNotInitialized: Animated.SharedValue<boolean>,
+}
+
+export const BlockEmojis: React.FunctionComponent<BlockEmojisProps> = forwardRef((props, ref) => {
+
+  const { points, duration, blocksNotInitialized } = props
+
+  const emojisRefs = useRef<BlockEmojiRef[]>([])
+
+  useImperativeHandle(ref, () => ({
+
+    getByIndex: (index) => emojisRefs.current[index],
+
+    getAll: () => [...emojisRefs.current],
+
+  }))
+
+  return (
+    <>
+      {points.seats.map((point, seatId) => (
+        <BlockEmoji
+          blocksNotInitialized={blocksNotInitialized}
+          ref={ref => { emojisRefs.current[seatId] = ref }}
+          key={`player-emoji-${seatId}`}
+          duration={duration}
+          point={point}
+          points={points}
+        />
+      ))}
+    </>
+  )
+
+})

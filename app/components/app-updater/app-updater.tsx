@@ -4,7 +4,7 @@ import RNBootSplash from 'react-native-bootsplash'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
-import { codePush, DATE_FORMAT, Device, FlatList, formatDate, getPackVersion } from '@utils'
+import { CodePush, DATE_FORMAT, Device, FlatList, formatDate, getPackVersion } from '@utils'
 import { config } from '@config'
 import { Sentry, Updater } from '@services'
 import { useStores } from '@models'
@@ -203,7 +203,7 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
     store.AppUpdateStore.setDownloading(false)
   }
   const onInstallUpdatePress = useRef(() => {
-    codePush.default.restartApp(false)
+    CodePush.restartApp(false)
   }).current
 
   const onVersionPress = () => {

@@ -1,44 +1,41 @@
-import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import 'react-native-reanimated'
+import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState, AppStateStatus, LogBox } from 'react-native'
 import { NavigationContainer, NavigationContainerRef } from '@react-navigation/native'
 import * as ReactScreens from 'react-native-screens'
 import { observer } from 'mobx-react-lite'
 import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
+import { PortalProvider } from '@gorhom/portal'
 
-import { AudioPlayerComponent, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster } from '@components'
-import { initFonts, initIcons, initTheme } from '@theme'
+import {
+  AudioPlayerComponent,
+  CustomImagePreload,
+  CustomSafeAreaAssets,
+  CustomThemeProvider,
+  FloatingVideo,
+  Toaster,
+} from '@components'
 import { canExit, RootNavigator } from '@navigation'
-import { AppStarter, NetworkLogs } from '@screens'
+import { NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
 import {
-  AndroidUtils,
-  appTrackingTransparency,
   Biometrics,
-  BIOMETRICS_RESPONSE,
-  BIOMETRICS_STATUS,
   Device,
-  getCommonParams,
-  getPackVersion,
   handleNotification,
   handleNotificationClicked,
-  initSounds,
-  pushNotificationPermission,
+  images,
   setRootNavigation,
   Storage,
   useBackButtonHandler,
 } from '@utils'
-import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, Shield, Sign3, startNetworkLogging } from '@services'
+import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging } from '@services'
 import { translate } from '@translate'
-
-import { IntroScreenRef } from './screens/app-starter/app-starter.props'
 import { ApiService } from './services/account-api'
 import { config } from '@config'
 
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
-
-const APP_VERSION_KEY = 'APP_VERSION'
 
 interface AppProps {
   UIApplicationLaunchOptionsRemoteNotificationKey?: any
@@ -50,38 +47,27 @@ interface AppProps {
 LogBox.ignoreLogs(['new NativeEventEmitter'])
 
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
-  // After suspense mode stable release, we should update to it.
-  // Read more: https://reactjs.org/docs/concurrent-mode-suspense.html
+
   const [canRenderApp, setCanRenderApp] = useState(false) // #1 - Set true to trigger app JSX rendering (everything).
 
-  const starterRef = useRef<IntroScreenRef>()
   const appNavRef = useRef<NavigationContainerRef<any>>()
   const rootStoreRef = useRef<RootStore>(null)
   const appStateRef = useRef(AppState.currentState)
 
   let store = rootStoreRef.current
 
-  const isLoggedIn = !!store?.AuthStore?.isLoggedIn
-
   setRootNavigation(appNavRef)
-  useBackButtonHandler(appNavRef, canExit)
+  // useBackButtonHandler(appNavRef, canExit)
   useKeepAwake('PokerBaazi', { suppressDeactivateWarnings: true })
 
   const appStateListener = useRef(async (nextAppState: AppStateStatus) => {
     if (!store) return
-
     const appState = appStateRef.current
-    if (appState !== 'active' && nextAppState === 'active') {
-      // MAXIMIZE
-
+    if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
       await store.setAppMinimized(false)
-    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') {
-      // MINIMIZE
-
-      // await rootStore.AuthStore.reset()
+    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
       await store.setAppMinimized(true)
     }
-
     appStateRef.current = nextAppState
   }).current
 
@@ -106,173 +92,27 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
     Logger.logsEnabled = store.DebuggerStore.logsEnabled
 
-    if (Device.isAndroid) {
-      const previousAppVersion = await Storage.loadString(APP_VERSION_KEY)
-      const currentAppVersion = getPackVersion()
-      if (currentAppVersion !== previousAppVersion) {
-        await AndroidUtils.clearCache()
-        await Storage.saveString(APP_VERSION_KEY, currentAppVersion)
-      } else {
-        await store.AppAssetsConfigStore.fetchAppAssetsConfig()
-      }
-    } else {
-      await store.AppAssetsConfigStore.fetchAppAssetsConfig()
-    }
-
-    initSounds()
-    getCommonParams(true)
-    initTheme()
-
-    initFonts()
-    initIcons()
-
-    ApiService.getInstance().init(Device.isProd ? 'prod' : 'qa', config)
-    // Initialize firebase app
-    await store.AuthStore.init()
-
-    // As requested by Avneet, we should not wait for the following calls' execution.
-    // This may or may not lead to race condition issues. E.g. following calls may not
-    // finish by the time when we already expect their execution results.
     initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken, onNotificationClickedListener)
     addNotificationListener(appNotificationListener)
-    appTrackingTransparency()
-    pushNotificationPermission()
-    store.AppStaticConfigStore.fetchAppStaticConfig()
 
     AppState.addEventListener('change', appStateListener)
-    CleverTap.createNotificationChannel()
-    CleverTap.registerForPush()
+    CleverTap.init()
     CleverTap.addNotificationClickedListener(onNotificationClickedListener)
-    CleverTap.onInAppNotificationClick(onNotificationClickedListener)
+    CleverTap.addInAppNotificationClickedListener(onNotificationClickedListener)
     Biometrics.initBiometrics(true)
     Logger.init()
+    ApiService.getInstance().init(Device.isProd ? 'prod' : 'qa', config)
+    CustomImagePreload([images['image_nps_default_video_banner'], images['image_nps_video_error']])
     ApiService.getInstance().logoutHandler(logout)
-    return true
+
+    setCanRenderApp(true)
+
   }
-
-  const appResetSession = async () => {
-    await store.appResetSession()
-  }
-
-  const appCheckSession = async () => {
-    const prevIsLoggedIn = isLoggedIn
-    let isBiometricsEnabledForUser = false
-    let isBiometricsEnabled = false
-    let forceCheckBiometrics = false
-    try {
-      const { biometricsConfig } = store.AppStaticConfigStore
-      isBiometricsEnabled = biometricsConfig?.enabled
-      forceCheckBiometrics = biometricsConfig?.force
-
-      if (isBiometricsEnabled) {
-        const { isBiometricEnabled } = store.BiometricsStore
-        isBiometricsEnabledForUser = isBiometricEnabled
-      }
-    } catch (err) {
-      Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
-    }
-
-    let allowAutoLogin: boolean
-    if (!isBiometricsEnabled) {
-      allowAutoLogin = true
-    } else if (isBiometricsEnabledForUser) {
-      starterRef.current?.updateInitStatus('Authenticating Biometrics')
-      try {
-        const biometricsResponse: BIOMETRICS_RESPONSE = await Biometrics.checkBiometrics()
-        allowAutoLogin = biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS
-      } catch (err) {
-        allowAutoLogin = false
-        Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
-      }
-    } else {
-      allowAutoLogin = !forceCheckBiometrics
-    }
-
-    if (allowAutoLogin) {
-      starterRef.current?.updateInitStatus('Logging you in')
-      // When we reopen/reload the app, if the user session is no longer valid, we reset user session.
-      const checkSession = await store.AuthStore.check(true)
-      if (checkSession?.networkError) {
-        return false
-      }
-
-      if (checkSession?.success !== prevIsLoggedIn) {
-        await appResetSession()
-      }
-    } else {
-      try {
-        store.BiometricsStore.toggleBiometrics(false, false)
-        await logout()
-      } catch (err) {
-        Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
-      }
-    }
-
-    return true
-  }
-
-  const setSentryUserData = useCallback((isLoggedIn) => {
-    if (isLoggedIn && !Device.isDebug) {
-      Sentry.setUser({
-        id: store?.AuthStore.userId,
-        username: store?.AuthStore?.userNickname,
-      })
-    }
-  }, [])
-
-  const startApp = async () => {
-    try {
-      starterRef.current?.updateInitStatus('Logging you in')
-      const checkSessionComplete = await appCheckSession()
-      if (checkSessionComplete) {
-        // Required to clear the navigation state
-        await store.validateNavState()
-
-        starterRef.current?.updateInitStatus('')
-        await starterRef.current?.hide()
-      } else {
-        starterRef.current.disconnect()
-      }
-    } catch (err) {
-      Sentry.log(`'[appCheckSession]': ${err}`)
-    }
-  }
-
-  const performInitialChecks = useRef(async () => {
-    // Check if app is under maintenance
-    const appMaintenance = (await starterRef.current.checkForMaintenance()) || {}
-    if (!appMaintenance.enabled) {
-      if (appMaintenance.networkError) {
-        starterRef.current.disconnect()
-      } else {
-        starterRef.current.updateInitStatus('Checking for updates')
-        // Check for app updates
-        const appUpdate = (await starterRef.current.checkForUpdate()) || {}
-        if (!appUpdate.enabled || appUpdate?.silentUpdate) {
-          if (appUpdate.networkError) {
-            starterRef.current.disconnect()
-          } else {
-            // Initial checks complete
-            Shield.initShieldModule()
-            Sign3.init()
-            await startApp()
-          }
-        }
-      }
-    }
-  }).current
 
   useEffect(() => {
-    ;(async () => {
-      setSentryUserData(isLoggedIn)
-
+    (async () => {
       // Very basic app initialization, preloads fonts, icons, sounds, images and services
       await appInitialize()
-
-      // After a basic app initialization we should render our init screen and
-      // replace native splash screen with a custom one that we control. If we
-      // don't do this, we won't be able to update initialization status label.
-      setCanRenderApp(true)
 
       // For handling CleverTap Notification when ios app is in killed state
       if (props.UIApplicationLaunchOptionsRemoteNotificationKey) {
@@ -286,15 +126,11 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }, [])
 
   return useMemo(() => {
-    // Before we show the app, we have to wait for our state to be ready.
-    // In the meantime, don't render anything. This will be the background
-    // color set in native by rootView's background color. You can replace
-    // with your own loading assets if you wish.
+
+    // Before we show the app, we have to wait for our state to be ready. In the meantime, don't render anything.
     if (!canRenderApp) return null
 
-    // On Android we use immersive mode, where action bar won't show. Variable
-    // initialWindowMetrics knows nothing about immersive mode and still thinks
-    // action bar is there. So, we help it improve.
+    // On Android we use immersive mode, where action bar won't show. Variable initialWindowMetrics knows nothing about immersive mode and still thinks action bar is there. So, we help it improve.
     if (Device.isAndroid) {
       CustomSafeAreaAssets.initialWindowMetrics?.insets && (CustomSafeAreaAssets.initialWindowMetrics.insets.bottom = 0)
     }
@@ -304,16 +140,12 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         <RootStoreProvider value={store}>
           <CustomThemeProvider>
             <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
-              <NavigationContainer ref={appNavRef} onStateChange={store.onNavStateChange}>
-                <RootNavigator />
-              </NavigationContainer>
+              <PortalProvider>
+                <NavigationContainer ref={appNavRef} onStateChange={store.onNavStateChange}>
+                  <RootNavigator />
+                </NavigationContainer>
+              </PortalProvider>
               <Toaster navigationRef={appNavRef} />
-              <AppStarter
-                ref={starterRef}
-                onRendered={performInitialChecks}
-                onUpdateLaterPress={startApp}
-                onRetryPress={performInitialChecks}
-              />
               <NetworkLogs />
               <FloatingVideo />
               <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />

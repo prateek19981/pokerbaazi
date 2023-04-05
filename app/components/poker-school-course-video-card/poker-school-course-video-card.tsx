@@ -1,10 +1,11 @@
 import React, { memo } from 'react'
 import { View } from 'react-native'
 
-import { colors, Icon } from '@theme'
+import { colors } from '@theme'
 
 import { CircularProgress } from '../circular-progress'
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 
 import { PokerSchoolCourseVideoCardProps } from './poker-school-course-video-card.props'
 import { styles } from './poker-school-course-video-card.style'

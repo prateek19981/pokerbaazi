@@ -3,9 +3,10 @@ import { Animated, Easing, View } from 'react-native'
 import trim from 'lodash/trim'
 import isString from 'lodash/isString'
 
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import { CustomAnimatedText, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { Icon } from '../icon'
 import { Input } from '../rn-elements/rn-elements'
 
 import { BetterInputProps } from './better-input.props'
@@ -181,7 +182,8 @@ export const BetterInput: React.FunctionComponent<BetterInputProps> = forwardRef
           isUnderline && styles.Underline,
           isUnderline && { borderBottomColor: color },
         ]}
-        autoCompleteType={null}
+        autoComplete={'off'}
+        autoCorrect={false}
         inputStyle={[styles.Input, style]}
         inputContainerStyle={styles.InputContainer}
         underlineColorAndroid={colors.palette.transparent}

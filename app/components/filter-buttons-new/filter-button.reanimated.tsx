@@ -1,11 +1,11 @@
 import React, { forwardRef, useEffect, useImperativeHandle } from 'react'
 
-import { AnimationType, CustomPressable, CustomReanimatedText, CustomText } from '@components'
-import { Icon, useTheme } from '@theme'
+import { AnimationType, CustomPressable, CustomReanimatedText, CustomText, Icon } from '@components'
+import { useTheme } from '@theme'
+import { animateTiming } from '@utils'
 
 import { makeStyles } from './filter-buttons-new.styles'
 import Animated, { interpolateColor, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 
 export interface ButtonChildProps {

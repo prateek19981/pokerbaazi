@@ -7,10 +7,12 @@ import { HomeScreenSectionHeader } from '../home-screen-section-header/home-scre
 import { HowToPlayTile } from '../../how-to-play-tile-view'
 import { LeaderboardDailyWinnings } from '../../leaderboard-daily-winnings'
 import { UpdateUsernameTileView } from '../../update-username-tile-view'
-import { Device } from '@utils'
+import { Device, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { PersonalisedTargetsHomeScreenTile } from '../../../components/personalised-targets-home-screen-tile'
 import { HomeFAQ } from '../home-faq/home-faq'
 import { useNavigation } from '@react-navigation/native'
+import { useStores } from '@models'
+import HomeScreenNpsVideoSlider from '../home-screen-nps-video-slider/home-screen-nps-video-slider'
 
 export interface HomeScreenSectionProps {
   section: any
@@ -42,11 +44,13 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
     homeBanners,
     showFtdTile = false,
     ftdFeaturedCode = "",
+    showKycTile = false,
     appLanguage,
     activeTargets = [],
   } = props
 
   const { colors, isDark } = useTheme()
+  const store = useStores()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
 
@@ -55,6 +59,10 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
 
   const onFtdPress = useRef(() => {
     navigation.navigate('CashierAddCash', { couponApplied: ftdFeaturedCode, couponMinDeposit: 0 })
+  }).current
+
+  const onKycPress = useRef(() => {
+    navigation.navigate('DrawerKycWrapper')
   }).current
 
   if (section.key) {
@@ -149,7 +157,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         if (!Device.isFull || isM0M3User) {
           return (
             <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
-              <HowToPlayTile />
+              <HowToPlayTile source={'HOME_HOW_TO_PLAY_POKER_TILE'} />
             </View>
           )
         }
@@ -198,7 +206,43 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
                 section={section}
                 screenMargin={screenMargin}
                 customButtonTextStyle={homeConfigTheme.buttonTextStyle}
-                navigateTo={onFtdPress}
+                navigateTo={() => {
+                  trackEventCleverTap(TRACK_EVENTS.DEPOSIT_CODE_BANNER_CLICKED, store.AuthStore, {
+                    banner_name: section.key
+                  })
+                  onFtdPress()
+                }}
+                appLanguage={appLanguage}
+                homeBanners={homeBanners}
+              />
+            </View>
+          )
+        }
+        return null
+
+      case 'KYC':
+        if (showKycTile && section.itemsKey && homeBanners[section.itemsKey]?.length) {
+          return (
+            <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
+              <HomeScreenSectionHeader
+                section={section}
+                customMainTitleStyle={homeConfigTheme.mainTitleStyle}
+                customSubTitleStyle={homeConfigTheme.subTitleStyle}
+                customRedirectionContainerStyle={homeConfigTheme.redirectionContainerStyle}
+                customRedirectionTextStyle={homeConfigTheme.redirectionTextStyle}
+                customRedirectionIconStyle={homeConfigTheme.redirectionIconStyle}
+                navigateTo={navigateTo}
+              />
+              <HomeScreenSectionBody
+                section={section}
+                screenMargin={screenMargin}
+                customButtonTextStyle={homeConfigTheme.buttonTextStyle}
+                navigateTo={() => {
+                  trackEventCleverTap(TRACK_EVENTS.UPDATE_YOUR_KYC_BANNER_CLICKED, store.AuthStore, {
+                    banner_name: section.key
+                  })
+                  onKycPress()
+                }}
                 appLanguage={appLanguage}
                 homeBanners={homeBanners}
               />
@@ -227,6 +271,8 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         }
         return null
 
+      case 'NPS_VIDEO_SLIDER' :
+        return <HomeScreenNpsVideoSlider />
       default:
         if (section.itemsKey && homeBanners[section.itemsKey]?.length) {
           return (

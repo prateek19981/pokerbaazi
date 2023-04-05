@@ -1,17 +1,15 @@
-import React, { useCallback, useEffect, useState } from 'react'
-import { CheckBox, CustomReanimatedText, CustomText, Tooltip } from '@components'
-import { StyleSheet, View } from 'react-native'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { CheckBox, CustomAnimatedText, CustomText, Icon, Tooltip } from '@components'
+import { Animated, StyleSheet, View } from 'react-native'
 import { makeStyles } from './filter-buttons-new.styles'
-import { Icon, useTheme } from '@theme'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
 import cloneDeep from 'lodash/cloneDeep'
 import { buyInFilterValues } from '../../screens/home-tourney-filter-modal/home-tourney-filter-modal.presets'
-import Animated, { interpolateColor, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { animateTiming } from '../../screens/poker-tables/poker-table-view-new/blocks'
 import { observer } from 'mobx-react-lite'
 
-const ReAnimatedIcon = Animated.createAnimatedComponent(Icon)
+const AnimatedIcon = Animated.createAnimatedComponent(Icon)
 interface FilterData {
   key: string
   title: string
@@ -38,7 +36,7 @@ export const AnimatedDropdownButton = observer((props: AnimatedDropdownButtonPro
   const [form, setForm] = useState<any>(cloneDeep(filter))
   const totalFilters = store.HomeTourneysListStore.filterDetails.buyInCounter
   const buyInFiltered = store.HomeTourneysListStore.filterDetails.isBuyInFilterEnabled
-  const animatedValue = useSharedValue(buyInFiltered ? 1 : 0)
+  const animatedValue = useRef(new Animated.Value(buyInFiltered ? 1 : 0)).current
 
   const getNumSelectedFilters = (options = [], formValue = form) => {
     if (options.length) {
@@ -49,13 +47,21 @@ export const AnimatedDropdownButton = observer((props: AnimatedDropdownButtonPro
 
   useEffect(() => {
     setForm(cloneDeep(filter))
-    animateTiming(animatedValue, 1, { duration: ANIMATION_DURATION })
+    Animated.timing(animatedValue, {
+      duration: ANIMATION_DURATION,
+      toValue: 1,
+      useNativeDriver: false
+    }).start()
   }, [totalFilters])
 
   useEffect(() => {
     if (totalFilters === 0) {
       setForm(cloneDeep(filter))
-      animateTiming(animatedValue, 0, { duration: ANIMATION_DURATION })
+      Animated.timing(animatedValue, {
+        duration: ANIMATION_DURATION,
+        toValue: 0,
+        useNativeDriver: false
+      }).start()
     }
   }, [totalFilters])
 
@@ -69,22 +75,25 @@ export const AnimatedDropdownButton = observer((props: AnimatedDropdownButtonPro
     store.HomeTourneysListStore.filterDetails.applyFilter({ [key]: value })
   }, [])
 
-  const titleColorStyle = useAnimatedStyle(() => {
-    const color = interpolateColor(animatedValue.value, [0, 1], [colors.filterInactiveTextColor, colors.filterActiveTextColor])
-    return { color }
-  })
+  const titleColorStyle = {
+    color: animatedValue.interpolate({
+      inputRange: [0, 1],
+      outputRange: [colors.filterInactiveTextColor, colors.filterActiveTextColor],
+      extrapolate: 'clamp',
+    }),
+  }
 
-  const borderColorStyle = useAnimatedStyle(() => {
-    const borderColor = interpolateColor(animatedValue.value, [0, 1], [colors.filterInactiveBorderColor, colors.filterActiveBorderColor])
-    return { borderColor }
-  })
+  const borderColorStyle = {
+    borderColor: animatedValue.interpolate({
+      inputRange: [0, 1],
+      outputRange: [colors.filterInactiveBorderColor, colors.filterActiveBorderColor],
+      extrapolate: 'clamp',
+    }),
+  }
 
-  const widthStyle = useAnimatedStyle(() => {
-    const width = (animatedValue.value * 15) + 70
-    return {
-      width
-    }
-  })
+  const widthStyle = {
+    width: Animated.add(Animated.multiply(animatedValue, 15), 70)
+  }
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
@@ -117,11 +126,11 @@ export const AnimatedDropdownButton = observer((props: AnimatedDropdownButtonPro
         width={customProps.dropDownWidth}
       >
         <Animated.View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, borderColorStyle, widthStyle]}>
-            <CustomReanimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{displayTitle}</CustomReanimatedText>
+            <CustomAnimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{displayTitle}</CustomAnimatedText>
             {getNumSelectedFilters(buyInFilterValues, form) > 0 && <Animated.View style={styles.DropdownNumberOfFilters}>
                 <CustomText style={styles.NumberOfFiltersText}>{getNumSelectedFilters(buyInFilterValues)}</CustomText>
             </Animated.View>}
-            <ReAnimatedIcon name={'loss'} size={14} style={[styles.DownArrowIcon, titleColorStyle]} />
+            <AnimatedIcon name={'loss'} size={14} style={[styles.DownArrowIcon, titleColorStyle]} />
         </Animated.View>
       </Tooltip>
   )

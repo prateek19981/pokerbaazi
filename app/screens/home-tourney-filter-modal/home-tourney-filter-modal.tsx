@@ -3,9 +3,9 @@ import { Animated, Easing, StyleSheet, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import cloneDeep from 'lodash/cloneDeep'
 
-import { CheckBox, CustomAnimatedText, CustomText, CustomTouchableOpacity, IconHeader, ScreenHeader, SwipeModal } from '@components'
+import { CheckBox, CustomAnimatedText, CustomText, CustomTouchableOpacity, IconHeader, Icon, ScreenHeader, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { fonts, Icon, useTheme } from '@theme'
+import { fonts, useTheme } from '@theme'
 
 import { categoryFilterValues, filterOptions, formatFilterValues, gameTypeFilterValues, sortByValues, buyInFilterValues } from './home-tourney-filter-modal.presets'
 

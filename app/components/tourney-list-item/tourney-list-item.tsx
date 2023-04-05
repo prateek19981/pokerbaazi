@@ -75,12 +75,10 @@ const FirstPrizeTicket = (props:any) => {
       {
         prize > 1
           ? <View style={styles.MultipleTicketsContainer}>
-              <CustomText style={styles.FirstPrizeTicketText}>
-                1
-                <CustomText style={styles.FirstPrizeTicketSuperScriptText}>st</CustomText>
-                <CustomText style={styles.FirstPrizeTicketText}>{` - ${prize}`}</CustomText>
-                <CustomText style={styles.FirstPrizeTicketSuperScriptText}>{getSuperScript(prize)}</CustomText>
-              </CustomText>
+              <CustomText style={styles.FirstPrizeTicketText}>1</CustomText>
+              <CustomText style={styles.FirstPrizeTicketSuperScriptText}>st</CustomText>
+              <CustomText style={styles.FirstPrizeTicketText}>{` - ${prize}`}</CustomText>
+              <CustomText style={styles.FirstPrizeTicketSuperScriptText}>{getSuperScript(prize)}</CustomText>
             </View>
           : <CustomImage style={styles.FirstPrizeIcon} source={images['image_first_position_win']} />
       }
@@ -90,7 +88,7 @@ const FirstPrizeTicket = (props:any) => {
 }
 
 const BottomContainerData = (props:any) => {
-  const { styles, firstRankPrize, isPrizeTicket, prize, isMultiDay, completionTime } = props
+  const { styles, firstRankPrize, isPrizeTicket, prize, isMultiDay, completionTime, status } = props
 
   let completionTimeText = ''
   if (completionTime) {
@@ -111,8 +109,8 @@ const BottomContainerData = (props:any) => {
         }
       </View>
       {
-        completionTime
-          ? <CustomText style={styles.TournamentEndText}>{`Takes ~${completionTimeText} to complete`}</CustomText>
+        completionTime && [TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(Number(status))
+          ? <CustomText style={styles.TournamentEndText}>{`Takes ~ ${completionTimeText} to complete`}</CustomText>
           : null
       }
     </View>
@@ -156,19 +154,25 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       date = 'Starts in'
       time = appendTextForSingular(timeDiffInMinutes || 1, 'min', 's')
     }
-  } else if (Number(status) === TOURNEY_LIST_STATUS.LATE_REG && lateRegEndTime) {
-    let lateRegEndTimeText = appendTextForSingular(lateRegEndTime, 'min', 's')
-    if (lateRegEndTime >= 60) {
-      const hrs = Math.floor(lateRegEndTime / 60)
-      lateRegEndTimeText = appendTextForSingular(hrs, 'hr', 's')
-      const mins = Math.floor(lateRegEndTime % 60)
-      if (mins) {
-        lateRegEndTimeText += ` ${appendTextForSingular(mins, 'min', 's')}`
+  } else if (Number(status) === TOURNEY_LIST_STATUS.LATE_REG) {
+    if (lateRegEndTime) {
+      let lateRegEndTimeText = appendTextForSingular(lateRegEndTime, 'min', 's')
+      if (lateRegEndTime >= 60) {
+        const hrs = Math.floor(lateRegEndTime / 60)
+        lateRegEndTimeText = appendTextForSingular(hrs, 'hr', 's')
+        const mins = Math.floor(lateRegEndTime % 60)
+        if (mins) {
+          lateRegEndTimeText += ` ${appendTextForSingular(mins, 'min', 's')}`
+        }
       }
-    }
 
-    date = 'Reg Ends In'
-    time = lateRegEndTimeText
+      date = 'Reg Ends In'
+      time = lateRegEndTimeText
+    } else {
+      date = 'Running Since'
+    }
+  } else if (Number(status) === TOURNEY_LIST_STATUS.STARTED) {
+    date = 'Running Since'
   }
 
   const prize = (isMultiDay || !isPrizeTicket)
@@ -193,7 +197,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       cardView={true}
       style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]}
       onPress={() => onPress(tourney)}
-      unstable_pressDelay={50}
+      unstable_pressDelay={150}
     >
       <View style={styles.CardTopContainer}>
         <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
@@ -227,7 +231,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               { backgroundColor: TourneyPresets[status]?.backgroundColorAlternate }
             ]}
           >
-            <CustomText style={styles.TournamentDateText}>
+            <CustomText style={styles.TournamentDateText} numberOfLines={1}>
               {date}<CustomText style={styles.TournamentTimeText}> {time}</CustomText>
             </CustomText>
             <View style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor }]}>
@@ -246,6 +250,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               prize={prize}
               isMultiDay={isMultiDay}
               completionTime={completionTime}
+              status={status}
             />
           : null
       }
