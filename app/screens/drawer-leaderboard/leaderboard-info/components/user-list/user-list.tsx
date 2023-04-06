@@ -437,7 +437,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
         backgroundColor={colors.palette.white}
         overlayColor={colors.palette.transparent}
         popover={<CustomText style={styles.TooltipText}>{LEADERBOARD_RANK_TOOLTIP}</CustomText>}
-        height={60}
+        height={70}
         width={160}
       >
         <Icon name="info-icon-big" color={colors.text} size={12} />

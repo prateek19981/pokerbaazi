@@ -97,7 +97,6 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
     navigation.navigate('CashLeaderboardListing', { ...route.params, title: headerTitle })
   }
 
-  console.log(filteredStakes)
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Stakes Selection'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />

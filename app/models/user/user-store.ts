@@ -64,6 +64,8 @@ const userActions = self => ({
     }
     if (currentLBWinnings) {
       self.currentLBWinnings = currentLBWinnings
+    } else {
+      self.currentLBWinnings = null
     }
   },
 

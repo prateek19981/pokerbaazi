@@ -26,7 +26,7 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, usernam
       {/* <View style={styles.LinearGradientContainer}> */}
         <View style={styles.LinearGradientContentContainer}>
           <View style={styles.FistItemRowContent}>
-            <CustomText style={styles.LinearGradientText}>{rank ?? 'N/R'}</CustomText>
+            <CustomText style={styles.LinearGradientText}>{rank ? `#${rank}` : 'N/R'}</CustomText>
           </View>
           <View style={styles.SecondItemRowContent}>
             <CustomText style={styles.LinearGradientText} numberOfLines={1} ellipsizeMode={'tail'}>

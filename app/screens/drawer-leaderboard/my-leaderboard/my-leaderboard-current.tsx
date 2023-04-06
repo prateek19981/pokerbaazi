@@ -20,7 +20,6 @@ export const MyLeaderboardCurrent = observer((props: any) => {
   const banners = store?.AppConfigStore?.leaderboardCashList || []
 
   // const banners = promotionType === 'lic' ? store?.AppConfigStore?.licBanners : store?.AppConfigStore?.cashSmashBanners
-
   return (
     <View style={styles.Container}>
       {/* <ScreenHeader title={title} containerStyle={styles.HeaderContainer} /> */}

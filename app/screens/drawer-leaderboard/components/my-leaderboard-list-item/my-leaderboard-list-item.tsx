@@ -281,8 +281,7 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
               backgroundColor={colors.palette.white}
               overlayColor={colors.palette.transparent}
               popover={<CustomText>{`${capitalize(stakesGroup)} ${filteredStakes[stakesGroup]}`}</CustomText>}
-              height={60}
-              width={160}>
+              >
                 <Icon name="info-icon-big" color={colors.text} size={12} />
             </Tooltip>
           </CustomText>

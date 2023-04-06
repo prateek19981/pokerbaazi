@@ -9,7 +9,7 @@ import BronzeRank from '../../../assets/lottie/bronze-medal.json'
 import GoldRank from '../../../assets/lottie/gold-medal.json'
 
 import { fonts } from '@theme'
-import { images, DATE_FORMAT } from '@utils'
+import { images, DATE_FORMAT, getAvatarIcon } from '@utils'
 
 import { styles } from './winner-default.styles'
 import { STAKES_IMAGE_BACKGROUND } from '@constants'
@@ -33,12 +33,14 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
   const marginStyle = { marginBottom: -marginTop }
   const avatarImage = { height: size, width: size, marginBottom: 15 }
   const lottieStyle = { height: size + (lottieSize || 90), width: size + (lottieSize || 90), position: 'absolute' } as ViewStyle
+  const userImage = getAvatarIcon(avatar?.img)
   return (
     <View style={[styles.Avatar, marginStyle]}>
       {winning ? <View style={styles.AvatarInner}>
       <View style={styles.AvatarContainer}>
         <CustomLottieView style={lottieStyle} source={lottie} autoPlay loop />
-        <CustomImage source={images['image_avatar_' + (avatar?.img || 1)]} style={avatarImage} />
+        {/* <CustomImage source={images['image_avatar_' + (avatar?.img || 1)]} style={avatarImage} /> */}
+        <CustomImage source={images[userImage]} style={avatarImage} />
       </View>
       <CustomText style={styles.Nametext}>{avatar?.username.toUpperCase()}</CustomText>
       <CustomText style={styles.PointsText}>{points}</CustomText>
@@ -52,8 +54,7 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
 
 export const WinnersDefault = (props: WinnersDefaultProps) => {
   const { topUsers, isPodium, showEmptyComponentInList, leaderboardTypeDetails, onUserPress, stakesGroup } = props
-
-  const { intervals } = leaderboardTypeDetails
+  const { intervals, isActive } = leaderboardTypeDetails
   const points = leaderboardTypeDetails.pointCriteria !== 'COINS' ? 'POINTS' : 'COINS'
 
   const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
@@ -96,7 +97,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
         <Podium />
       </View>
 
-      {countDownTime ? <View style={styles.TimeContainer}>
+      {countDownTime && isActive ? <View style={styles.TimeContainer}>
         <Text style={styles.TimeText}>ENDS IN </Text>
         <Text style={[styles.TimeText, { fontFamily: fonts.bold }]}>{countDownTime}</Text>
       </View> : null

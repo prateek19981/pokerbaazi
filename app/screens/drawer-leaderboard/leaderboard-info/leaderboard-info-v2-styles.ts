@@ -40,16 +40,18 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       justifyContent: 'center',
       alignItems: 'center',
       backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.infoBack,
-      height: 22,
-      paddingHorizontal: 5,
-      // width: 24,
+      marginHorizontal: 5,
+      height: 24,
+      width: 24,
       borderRadius: 12,
-      position: 'absolute',
-      top: (Device.isIOS ? 44 : 50) + Device.statusBarHeight + 70,
-      left: 5,
       zIndex: 1,
     },
-
+    InfoAndButtonsContainer: {
+      position: 'absolute',
+      top: (Device.isIOS ? 44 : 50) + Device.statusBarHeight + 5,
+      width: '100%',
+      zIndex: 1,
+    },
     LeaderboardUpdateText: {
       textAlign: 'center',
       fontSize: 10,
@@ -250,17 +252,21 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       transform: [{ rotate: '180deg' }],
     } as ViewStyle,
     buttonsContainer: {
-      position: 'absolute',
+      // position: 'absolute',
       flexDirection: 'row',
       justifyContent: 'space-between',
-      left: 8,
-      right: 8,
-      top: 240,
+      paddingHorizontal: 10,
+      paddingRight: 15,
+      marginTop: 20
+      // alignSelf: 'flex-end',
+      // left: 8,
+      // right: 8,
+      // top: 240,
     },
     DateContainer: {
       width: '100%',
     },
-    InfoIconMargin: {
-      marginTop: 35
+    InfoAndButtonsContainerMargin: {
+      marginTop: 100
     }
   })

@@ -19,7 +19,7 @@ const LATENCY_DELAY = 5 * 1000
 const leaderboardActions = self => ({
 
   updateLeaderboardUsers: (data) => {
-    self.leaderboardUserList = !self.isDummyList ? data.filter((tournament) => ![1, 2, 3].includes(tournament.rank)) : data
+    self.leaderboardUserList = self.isDummyList ? data.filter((tournament) => ![1, 2, 3].includes(tournament.rank)) : data
   },
   updateMyLeaderboardUsers: (data) => {
     self.leaderboardUserList = data
@@ -73,6 +73,8 @@ const leaderboardActions = self => ({
         name: data?.name,
         startDate: data.startDate,
         endDate: data.endDate,
+        startTime: data.startTime,
+        endTime: data.endTime,
         filterType: 'date_time',
         leaderboards: data?.leaderboards,
         intervals: data.intervals,

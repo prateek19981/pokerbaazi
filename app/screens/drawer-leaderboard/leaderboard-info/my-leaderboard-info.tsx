@@ -13,7 +13,7 @@ import {
   ScreenHeader,
   SwipeModal,
 } from '@components'
-import { DATE_FORMAT, Device, formatDate, getMillis, images } from '@utils'
+import { checkIsAfter, DATE_FORMAT, Device, formatDate, getMillis, images } from '@utils'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE, STAKES_IMAGE_BACKGROUND } from '@constants'
@@ -186,8 +186,10 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   useEffect(() => {
-    const timerItems = getLeaderboardTimePicker()
-    setTimePickerItems(timerItems)
+    if (gameType === 'cash') {
+      const timerItems = getLeaderboardTimePicker()
+      setTimePickerItems(timerItems)
+    }
   }, [])
 
   const getSelectedTime = () => {
@@ -368,7 +370,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const dateFormat = () => {
     if (desc) return desc
-
     // let { startTime, endTime } = leaderboardTypeDetails?.intervals?.[lastFilter.index || 0] || {}
     // let { startTime, endTime } = lastFilter?.index >= 0 ? timePickerItems[lastFilter?.index || 0] : leaderboardTypeDetails?.intervals?.[lastFilter?.index || 0] || {}
     let { startTime = '', endTime = '' } = leaderboardTypeDetails
@@ -489,7 +490,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     }
   }, [])
 
-  const infoIconStyle = leaderboardUserList?.length < 1 && gameType === 'cash' ? styles.InfoIconMargin : {}
+  const marginTop = (leaderboardUserList?.length < 1 && gameType === 'cash') ? 100 : (isAfterStartTime && !!filterHeaderText) ? 70 : 0
+  // const infoIconStyle = (leaderboardUserList?.length < 1 && gameType === 'cash') ? styles.InfoAndButtonsContainerMargin : (isAfterStartTime && !!filterHeaderText) ? { marginTop: 70 } : { marginTop: 0 }
+  const infoIconStyle = { marginTop }
   return (
     <View style={styles.Container}>
       <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup]?.winnerBackground]}>
@@ -547,10 +550,11 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             ) : null}
           </View>
 
+          <View style={[styles.InfoAndButtonsContainer, infoIconStyle]}>
             {
               isAfterStartTime && (
                 <AnimatedInfo
-                  containerStyle={[styles.LeaderboardUpdateView, infoIconStyle]}
+                  containerStyle={styles.LeaderboardUpdateView}
                   textStyle={styles.LeaderboardInfoText}
                   openInfoModal={openInfoModal}
                   text={'Leaderboards will be updated every 20 minutes'}
@@ -568,6 +572,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         </CustomTouchableOpacity>
       </View>
 }
+
+</View>
 
           <RNDateTimePickerModal
             onChange={(event) => onChange(event)}
