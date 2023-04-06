@@ -686,7 +686,10 @@ const newServerTableMainActions = (self) => ({
     coinType?: number,
   ) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-    yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
+    const result = yield sfsConnector.joinGameRequest({ configId, buyInAmount, gameType, bigblind, miniGameType, coinType })
+    if (result.isSuccess && gameType === GAME_TYPE.All_IN_OR_FOLD) {
+      self.rootStore.AppStateStore.updateAoFBuyInCount()
+    }
   }),
 
   getUserBalance: flow(function* () {
