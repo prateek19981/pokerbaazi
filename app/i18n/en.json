@@ -18,7 +18,6 @@
 
   "accountApi": {
     "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
-    "postWithdrawAmountInsufficientFailed": "Looks like you have insufficient withdrawable balance in your wallet. You need a minimum of __AMOUNT__ to withdraw",
     "postWithdrawAmountInsufficient": "Looks like you have insufficient withdrawable balance in your wallet",
     "postWithdrawAmountInsufficientAmount": "The minimum amount to withdraw must be atleast __AMOUNT__",
     "withdrawLimitExceeded": "You have exceeded your daily transaction limit. Contact playerrelations@pokerbaazi.com for further queries",

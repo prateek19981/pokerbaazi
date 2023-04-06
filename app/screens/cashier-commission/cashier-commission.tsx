@@ -108,7 +108,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
   }
 
   const withdrawAmount = async () => {
-    await store.WithDrawStore.postWithdrawAmount(withdrawalAmount, true, isTransferring.current)
+    await store.WithDrawStore.postWithdrawAmount(withdrawalAmount, commission, true, isTransferring.current)
   }
 
   const renderPopUpForTransactionLimitExceed = (message, title) => {
