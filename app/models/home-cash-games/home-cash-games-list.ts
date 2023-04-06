@@ -7,6 +7,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 const transformZoomGameList = (list, originalListType, practiceGamesConfig) => {
   const finalList = []
@@ -172,11 +173,16 @@ export const HomeCashGamesGroupsListModel = types
       return []
     }),
     fetchNGECashGameList: flow(function* (listType: GAME_LIST_TYPE) {
-      if (listType === GAME_LIST_TYPE.CASH_GAME || listType === GAME_LIST_TYPE.PRACTICE_GAME) {
-        const coinType = listType === GAME_LIST_TYPE.CASH_GAME ? COIN_TYPE.CASH : COIN_TYPE.PRACTICE
-        const coinTypeId = [coinType]
-        const response = yield Api.getCashGames({ coinTypeId })
-        return response.msg.list
+      try {
+        if (listType === GAME_LIST_TYPE.CASH_GAME || listType === GAME_LIST_TYPE.PRACTICE_GAME) {
+          const coinType = listType === GAME_LIST_TYPE.CASH_GAME ? COIN_TYPE.CASH : COIN_TYPE.PRACTICE
+          const coinTypeId = [coinType]
+          const response = yield Api.getCashGames({ coinTypeId })
+          return response.msg.list
+        }
+      } catch (error) {
+        Sentry.log(`fetchNGECashGameList listType: ${listType}, ERROR ${error}`)
+        Logger.error(`fetchNGECashGameList listType: ${listType}, ERROR ${error}`)
       }
       return []
     }),
@@ -202,8 +208,8 @@ export const HomeCashGamesGroupsListModel = types
             return transformZoomGameList(response?.msg?.list, listType, self.rootStore.AppStaticConfigStore.practiceGamesConfig)
           }
         } catch (e) {
-          console.log(e)
-          Sentry.log(`Error in fetching lobby list -${e}`)
+          Logger.error(`Error in fetchZoomList -${e}`)
+          Sentry.log(`Error in fetchZoomList -${e}`)
         }
       }
       return []
@@ -213,28 +219,31 @@ export const HomeCashGamesGroupsListModel = types
     fetch: flow(function* (listType: GAME_LIST_TYPE) {
       self.isLoading = true
       self.isFailed = false
+      try {
+        const fetchListArr = [new Promise((resolve) => self.fetchZoomList(listType).then(resolve))]
+        if (listType !== GAME_LIST_TYPE.All_IN_OR_FOLD) {
+          fetchListArr.push(new Promise((resolve) => self.fetchNGECashGameList(listType).then(resolve)))
+          fetchListArr.push(new Promise((resolve) => self.fetchCashGameList(listType).then(resolve)))
+        }
+        const result = yield Promise.all(fetchListArr)
 
-      const fetchListArr = [new Promise((resolve) => self.fetchZoomList(listType).then(resolve))]
-      if (listType !== GAME_LIST_TYPE.All_IN_OR_FOLD) {
-        fetchListArr.push(new Promise((resolve) => self.fetchNGECashGameList(listType).then(resolve)))
-        fetchListArr.push(new Promise((resolve) => self.fetchCashGameList(listType).then(resolve)))
+        const [flashGameList, cashGameNGEList, gameList] = result || []
+
+        if (listType === GAME_LIST_TYPE.CASH_GAME) {
+          self.flashList = flashGameList || []
+        }
+
+        if (listType === GAME_LIST_TYPE.All_IN_OR_FOLD) {
+          self.aofList = flashGameList
+        }
+
+        if (gameList?.length || cashGameNGEList?.length) {
+          self.ringList = [...cashGameNGEList, ...gameList]
+        }
+      } catch (error) {
+        Logger.error(`fetch listType: ${listType}, ERROR ${error}`)
+        Sentry.log(`fetch listType: ${listType}, ERROR ${error}`)
       }
-      const result = yield Promise.all(fetchListArr)
-
-      const [flashGameList, cashGameNGEList, gameList] = result || []
-
-      if (listType === GAME_LIST_TYPE.CASH_GAME) {
-        self.flashList = flashGameList || []
-      }
-
-      if (listType === GAME_LIST_TYPE.All_IN_OR_FOLD) {
-        self.aofList = flashGameList
-      }
-
-      if (gameList?.length || cashGameNGEList?.length) {
-        self.ringList = [...cashGameNGEList, ...gameList]
-      }
-
       self.isLoading = false
     }),
   }))
