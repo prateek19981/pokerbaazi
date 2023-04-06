@@ -1,4 +1,4 @@
-import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
+import React, { forwardRef, useRef, useImperativeHandle, Ref, useReducer } from 'react'
 import { StyleProp, TextInput, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue } from 'react-native-reanimated'
 import { styles, PLAYER_WIDTH } from './status-labels.styles'
@@ -7,7 +7,6 @@ import { DURATION_TYPE } from '../../../poker-table-view.config'
 import { ReanimatedCustomImage } from '@components'
 
 export interface StatusLabelsVars {
-  actionProgress: SharedValue<number>,
   playerTurnValue: React.MutableRefObject<string>,
   blackoutProgress: SharedValue<number>,
   sitoutProgress: SharedValue<number>,
@@ -73,30 +72,44 @@ const badges = [
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
+const BADGE_ACTIONS = {
+  RESET: 'RESET',
+  SET_INFO: 'SET_INFO',
+}
+
+const badgeReducer = (state: any, action: any) => {
+  const { type, payload } = action
+  switch (type) {
+    case BADGE_ACTIONS.RESET:
+      return {
+        ...state,
+        badgeTitle: '',
+        badgeStyle: {},
+      }
+    case BADGE_ACTIONS.SET_INFO:
+      return {
+        ...state,
+        badgeTitle: payload.badgeTitle,
+        badgeStyle: payload.badgeStyle,
+      }
+    default:
+      return state
+  }
+}
+
 export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<StatusLabelsRef>) => {
   const { style, blocksNotInitialized, duration: DURATION } = props
 
-  const actionProgress = useSharedValue(0, true)
   const blackoutProgress = useSharedValue(0, true)
   const sitoutProgress = useSharedValue(0, true)
-
   const noteIndicatorValue = useSharedValue(0, true)
-
-  const badgeRef = useRef<TextInput>(null)
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
 
-  const actionContainerStyle = useAnimatedStyle(() => {
-    const scale = interpolate(actionProgress.value, [0, 1], [0.75, 1])
-
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity: actionProgress.value,
-      transform: [{ scale }]
-    } : {
-      opacity: actionProgress.value,
-      scaleX: scale,
-      scaleY: scale,
-    }
-  })
+  const initialBadgeState = {
+    badgeTitle: '',
+    badgeStyle: {},
+  }
+  const [badgeState, dispatchBadge] = useReducer(badgeReducer, initialBadgeState)
 
   const iconContainerStyle = useAnimatedStyle(() => {
     return {
@@ -140,7 +153,6 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
     getVariables: () => {
       return {
-        actionProgress,
         playerTurnValue,
         blackoutProgress,
         sitoutProgress,
@@ -151,20 +163,15 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
       if (!status || status === 'waitingForBlinds') {
         playerTurnValue.current = null
-        await animateTiming(actionProgress, 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
+        dispatchBadge({ type: BADGE_ACTIONS.RESET })
         return
       }
-
-      await animateTiming(actionProgress, 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
 
       const badge = badges.find(val => val.value === status)
       const title = badge?.title || ''
 
       playerTurnValue.current = status
-
-      badgeRef.current.setNativeProps({ text: `${title}`, ...badge.style })
-
-      await animateTiming(actionProgress, 1, animate && { duration: DURATION.PLAYER_BADGE_SHOW })
+      dispatchBadge({ type: BADGE_ACTIONS.SET_INFO, payload: { badgeTitle: title, badgeStyle: badge.style } })
     },
 
     showBlackout: async (animate, visibility = true) => {
@@ -192,8 +199,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     },
 
     resetPlayerTurn: async (animate = true) => {
-      await animateTiming(actionProgress, 0, animate && { duration: DURATION.RESET })
       playerTurnValue.current = null
+      dispatchBadge({ type: BADGE_ACTIONS.RESET })
     },
 
     reset: async (animate = true) => {
@@ -201,13 +208,13 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       const timingConfig = animate && { duration: DURATION.RESET }
 
       await Promise.all([
-        animateTiming(actionProgress, 0, timingConfig),
         animateTiming(blackoutProgress, 0, timingConfig),
         animateTiming(sitoutProgress, 0, timingConfig),
         animateTiming(noteIndicatorValue, 0, timingConfig)
       ])
 
       playerTurnValue.current = null
+      dispatchBadge({ type: BADGE_ACTIONS.RESET })
     },
 
     hide: async (animate = true) => {
@@ -215,13 +222,13 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       const timingConfig = animate && { duration: DURATION.PLAYER_IMAGE_HIDE }
 
       await Promise.all([
-        animateTiming(actionProgress, 0, timingConfig),
         animateTiming(blackoutProgress, 0, timingConfig),
         animateTiming(sitoutProgress, 0, timingConfig),
         animateTiming(noteIndicatorValue, 0, timingConfig)
       ])
 
       playerTurnValue.current = null
+      dispatchBadge({ type: BADGE_ACTIONS.RESET })
     },
 
   }))
@@ -230,7 +237,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
       <ReanimatedCustomImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
       <ReanimatedCustomImage source={images['image_sitting_out']} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
-      <AnimatedTextInput ref={badgeRef} style={[styles.Badge, actionContainerStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />
+      {!!badgeState.badgeTitle && <AnimatedTextInput value={badgeState.badgeTitle} style={[styles.Badge, badgeState.badgeStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />}
       <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
       {props.children}
     </Animated.View>
