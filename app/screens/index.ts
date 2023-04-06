@@ -1,7 +1,6 @@
 export * from './stubs'
 
 export * from './app-debug'
-export * from './app-starter'
 export * from './browser-view'
 export * from './network-logs'
 

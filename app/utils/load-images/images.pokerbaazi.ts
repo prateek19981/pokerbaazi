@@ -78,7 +78,6 @@ export const remoteImages = {
 export const images = {
   ...remoteImages,
   ...cardImages,
-  'image_splash': getSource(require('../../screens/app-starter/assets/splash-screen.webp')),
   'image_avatar_1': getSource(require('../../components/icon-avatar/assets/avatar-1.webp')),
   'image_avatar_2': getSource(require('../../components/icon-avatar/assets/avatar-2.webp')),
   'image_avatar_3': getSource(require('../../components/icon-avatar/assets/avatar-3.webp')),
