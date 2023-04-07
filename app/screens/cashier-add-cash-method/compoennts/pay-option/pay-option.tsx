@@ -37,7 +37,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
     switch (type) {
       case 'upi': {
         return (
-          <CustomTouchableOpacity key={index} style={styles.UpiIconContainer}>
+          <CustomTouchableOpacity key={index} style={styles.UpiIconContainer} onPress={() => { onOptionPress(option) }}>
             <CustomImage source={images[payOptionImageName(option.name, type)]} height={15} width={40} resizeMode = 'contain' />
           </CustomTouchableOpacity>
         )

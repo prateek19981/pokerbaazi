@@ -320,7 +320,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
                         onMorePress={() => {
                           navigation.navigate('CashierAddUpi')
                         }}
-                        optionList={availableApps && availableApps.map((app) => ({ ...app, name: app.appName })).slice(0, 4)}
+                        optionList={availableApps && availableApps.map((app) => ({ ...app, name: app.appName })).slice(0, 3)}
                         onOptionPress={onAvailableAppUpiPress}
                         type={'upi'}
                         blockedOption={getBlockedOptions(availableApps)}
