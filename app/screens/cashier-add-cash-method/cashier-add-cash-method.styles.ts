@@ -134,7 +134,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   SaveCardSectionContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     padding: 16,
     borderRadius: 8,
   } as ViewStyle,
@@ -191,9 +191,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   Container: {
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
-    marginBottom: 18,
+    // marginBottom: 18,
   } as ViewStyle,
   InnerContainer: {
     paddingHorizontal: 15,
@@ -214,19 +214,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
   CommonText: {
     fontFamily: fonts.regular,
-    color: colors.palette.black212,
+    color: colors.inverseBlackWhiteColor,
     marginHorizontal: 12,
     fontSize: 14,
   } as TextStyle,
   MoneyText: {
     fontFamily: fonts.regular,
-    color: colors.palette.black212,
+    color: colors.inverseBlackWhiteColor,
     marginHorizontal: 12,
     fontSize: 16,
   } as TextStyle,
   CommonTitle: {
     fontFamily: fonts.medium,
-    color: colors.palette.black212,
+    color: colors.inverseBlackWhiteColor,
     marginVertical: 24,
     marginBottom: 8,
     fontSize: 14,
@@ -245,7 +245,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RecommendedContainer: {
     borderRadius: 8,
     padding: 16,
-    backgroundColor: colors.background,
+    backgroundColor: colors.cardViewBackgroundColor,
     marginVertical: 8,
   } as ViewStyle,
   RecommendedItemContainer: {
@@ -269,7 +269,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginVertical: 8,
     flexDirection: 'row',
     alignItems: 'center',
-    // justifyContent: 'space-between',
   } as ViewStyle,
   UpiIconContainer: {
     flex: 1,
@@ -284,7 +283,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NetBankingContainer: {
     borderRadius: 8,
     padding: 7,
-    backgroundColor: colors.background,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
   NetBankingIconContainer: {
     height: 40,

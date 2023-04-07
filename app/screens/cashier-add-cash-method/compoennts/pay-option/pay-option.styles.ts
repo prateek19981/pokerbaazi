@@ -109,8 +109,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   BankName: {
     marginVertical: 4,
-    fontSize: 8
-  }as ViewStyle,
+    fontSize: 8,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
 
   Border: {
     flex: 1,
@@ -126,19 +127,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ViewAllText: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: colors.palette.blue04
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04
   }as TextStyle,
 
   UpiIconContainer: {
-    width: 40,
+    width: 90,
     height: 40,
     borderRadius: 8,
     borderColor: colors.palette.whiteD3,
     // padding: 5,
     borderWidth: 1,
-    // justifyContent: 'center',
-    // alignItems: 'center',
-    marginHorizontal: 6,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 10,
   } as ViewStyle,
 
   Note: {

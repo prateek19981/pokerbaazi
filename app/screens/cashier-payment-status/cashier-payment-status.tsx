@@ -194,7 +194,7 @@ export const CashierPaymentStatus = observer(() => {
           Ticket for Tournament <CustomText style={styles.Registered}>Registered</CustomText>
         </CustomText>
         <CustomText style={styles.BalanceHeader}>
-              Total Balance <CustomText style={styles.Registered}>{`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
+              Total Balance <CustomText style={styles.TotalBalance}> = {`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
         </CustomText>
         <View style={styles.TicketContainerMain}>
             <CustomHorizontalList
@@ -255,7 +255,7 @@ export const CashierPaymentStatus = observer(() => {
           <View style={styles.PaymentStatusContainer}>
             <View style={styles.PaymentStatusTextContainer}>
               <Icon name={'header-cross-filled'} size={16} color={colors.palette.redF4} />
-              <CustomText style={styles.PaymentStatusText}>Payment failed</CustomText>
+              <CustomText style={styles.PaymentStatusText}>Payment Failed</CustomText>
             </View>
             <CustomText style={styles.PaymentDescription}>
               If money was deducted from your bank account, kindly contact your bank with the Transaction ID
@@ -277,7 +277,7 @@ export const CashierPaymentStatus = observer(() => {
               <CustomText style={styles.TransactionCellLabel}>Transaction ID</CustomText>
               <CustomTouchableOpacity onPress={copyTransactionNumber}>
                 <CustomText style={styles.TransactionCellValue}>
-                  {transactionId} <Icon name={'copy-icon'} size={15} color={isCopied ? colors.palette.primaryColor : colors.palette.black} />
+                  {transactionId} <Icon name={'copy-icon'} size={15} color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
                 </CustomText>
               </CustomTouchableOpacity>
             </View>
@@ -335,7 +335,7 @@ export const CashierPaymentStatus = observer(() => {
               </CustomText>
             )}
             {!tickets.length && <CustomText style={styles.BalanceHeader}>
-              Total Balance <CustomText style={styles.Registered}>{`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
+              Total Balance <CustomText style={styles.TotalBalance}>= {`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
             </CustomText> }
           </View>
           {!!tickets.length && <Tickets />}

@@ -3,7 +3,7 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Timer: {
-    color: colors.palette.black212,
+    color: colors.inverseBlackWhiteColor,
     fontSize: 45,
     fontFamily: fonts.semibold,
     textAlign: 'center',

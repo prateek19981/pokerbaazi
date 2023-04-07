@@ -5,7 +5,8 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FullFlex: {
     flexGrow: 1,
-    flexBasis: 200
+    flexBasis: 200,
+    backgroundColor: colors.screenBackgroundColorLow
   } as ViewStyle,
 
   Container: {
@@ -346,7 +347,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   PrimaryCard: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     paddingBottom: 24,
     borderRadius: 16,
     paddingTop: 130,
@@ -383,7 +384,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 5,
     fontSize: 18,
     fontWeight: '500',
-    color: colors.palette.black00
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
   PaymentDescription: {
@@ -415,7 +416,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Amount: {
     fontSize: 48,
     fontFamily: fonts.regular,
-    color: colors.palette.black212,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   ButtonContainer: {
@@ -457,7 +458,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TransactionHeader: {
     marginBottom: 6,
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
     fontSize: 14,
     lineHeight: 16,
     fontWeight: '500',
@@ -485,7 +486,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   TransactionCard: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.cardViewBackgroundColor,
     paddingHorizontal: 25,
     marginTop: 18,
     borderRadius: 16,
@@ -511,7 +512,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   PaymentPending: {
     alignItems: 'center',
     paddingTop: 20,
-    // backgroundColor: 'blue'
   } as ViewStyle,
 
   DepositText: {
@@ -536,7 +536,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1,
     borderStyle: 'dashed',
     borderColor: colors.palette.blue0A1,
-    backgroundColor: colors.palette.blue81A,
+    backgroundColor: colors.screenBackgroundColorLow,
     height: 36,
     flexDirection: 'row',
     alignItems: 'center',
@@ -546,14 +546,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   DepositCodeLabel: {
-    color: colors.palette.blue04,
+    color: colors.customButtonTextColor,
     fontSize: 12,
     fontWeight: '500',
   } as TextStyle,
 
   DepositCode: {
     marginLeft: 6,
-    color: colors.palette.blue04,
+    color: colors.customButtonTextColor,
     fontSize: 12,
     fontFamily: fonts.semibold,
     textTransform: 'uppercase',
@@ -573,7 +573,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 16,
     fontWeight: '500',
     fontSize: 14,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.medium,
   } as TextStyle,
 
@@ -655,6 +655,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingLeft: 20,
     marginTop: 24,
     marginBottom: 8,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
   CommonText: {
     fontFamily: fonts.medium,
@@ -664,7 +665,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   FaqText: {
     fontFamily: fonts.regular,
-    color: colors.palette.black212,
+    color: colors.inverseBlackWhiteColor,
     marginTop: 60,
     fontSize: 14,
     alignItems: 'center',
@@ -673,7 +674,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ClickHere: {
-    color: colors.palette.blue04,
+    color: colors.customButtonTextColor,
     textDecorationLine: 'underline'
   }as TextStyle,
 
@@ -809,4 +810,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginEnd: 5,
     tintColor: colors.palette.white
   } as ImageStyle,
+
+  TotalBalance: {
+    fontSize: 14,
+    color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.regular
+  }
 })
