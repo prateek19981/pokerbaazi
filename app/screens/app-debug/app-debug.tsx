@@ -16,7 +16,7 @@ import {
 } from '@components'
 import { useStores } from '@models'
 import { Device, deeplinkNavigate, images, Storage } from '@utils'
-import { Logger, UpdateAppIcon } from '@services'
+import { config as apiConfig, Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { SnackbarStatus } from '@constants'
 import { config } from '@config'
@@ -66,10 +66,10 @@ export const AppDebug = observer(() => {
   const toggleUAT = () => {
     if (uatConfig.uatEnabled) {
       config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_QA
-      config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_QA
+      apiConfig.POKER_NEW_GAME_BASE_URL = apiConfig.POKER_NEW_GAME_BASE_URL_QA
     } else {
       config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
-      config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
+      apiConfig.POKER_NEW_GAME_BASE_URL = apiConfig.POKER_NEW_GAME_BASE_URL_UAT
     }
     store.AppStaticConfigStore.toggleUAT()
   }
