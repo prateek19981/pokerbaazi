@@ -30,11 +30,15 @@ const badgesIndexImages = {
 const badgesIndex = [3, 4, 5]
 
 const ListItem = memo((props: ListItemProps) => {
-  const { styles, username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress, stakesGroup } = props
+  const { styles, username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress, stakesGroup, topUsers } = props
   const { colors, isDark } = useTheme()
   // const styles = makeStyles(colors, isDark, stakesGroup)
   const rankContainer = { borderRadius: 15 }
   const rankStyle = { marginHorizontal: 0 }
+
+  if (topUsers?.rank1?.username === username || topUsers?.rank2?.username === username || topUsers?.rank3?.username === username) {
+    return null
+  }
   const UserView = () => (
     <>
       {isCurrentUser ? (
@@ -102,6 +106,7 @@ const ListItem = memo((props: ListItemProps) => {
     </CardView>
   )
 
+  // return <PrizeView />
   return showEmptyComponentInList ? <PrizeView /> : <UserView />
 })
 
@@ -528,6 +533,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
           isCurrentUser={item.username === currentUser.username}
           onPress={() => onUserPress(item)}
           stakesGroup={stakesGroup}
+          topUsers={topUsers}
         />
       )
     }

@@ -71,6 +71,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       lineHeight: 20,
       textAlign: 'left',
       color: colors.text,
+      textAlignVertical: 'center',
     } as TextStyle,
 
     Description: {

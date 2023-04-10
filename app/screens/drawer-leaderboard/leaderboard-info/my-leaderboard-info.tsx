@@ -75,16 +75,11 @@ export interface AnimatedInfoProps {
   openInfoModal: () => void
   text: string
   animated?: boolean
+  backgroundColor: string
 }
 
 const AnimatedInfo = React.memo(({ containerStyle, textStyle, backgroundColor, openInfoModal, text, animated = false }: AnimatedInfoProps) => {
   const width = useSharedValue(0)
-  const styling = useAnimatedStyle(() => {
-    return {
-      ...textStyle,
-      width: width.value,
-    }
-  })
 
   const animatedView = useAnimatedStyle(() => {
     return {
@@ -187,6 +182,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   )
   // const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
   const isLeaderboardActive = leaderboardTypeDetails.isActive
+  // const isLeaderboardActive = isIntervalActive
   const minimumDate = new Date(`${leaderboardTypeDetails?.startDate}`)
   const maximumDate =
     new Date(`${leaderboardTypeDetails?.endDate}`) > new Date() ? new Date() : new Date(`${leaderboardTypeDetails?.endDate}`)
@@ -341,6 +337,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       if (Device.isIOS && leaderboardTypeDetails?.startDate === leaderboardTypeDetails?.endDate) {
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
+      }
+      if (_date !== new Date().toISOString()?.slice(0, 10)) {
+        leaderboardTypeDetails.isActive = false
+        navigation.setParams({ isIntervalActive: false, leaderBoardFinished: true, startingIn: 'Finished' } as never)
+      } else {
+        leaderboardTypeDetails.isActive = true
+        navigation.setParams({ isIntervalActive: true, leaderBoardFinished: false, startingIn: 'Active Now' } as never)
       }
       refreshUserList(gameType, groupId, { index: itemIndex, date: _date, time })
     })()

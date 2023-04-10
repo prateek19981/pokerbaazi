@@ -275,7 +275,7 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
         <ShadowMask />
         <View style={styles.titleContainer}>
           <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
-            {name + "  "}
+            {capitalize(gameType) + " (" + capitalize(stakesGroup) + ")  "}
             <Tooltip
               skipAndroidStatusBar={true}
               backgroundColor={colors.palette.white}
