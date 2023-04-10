@@ -16,7 +16,7 @@ import {
 import { checkIsAfter, DATE_FORMAT, Device, formatDate, getMillis, images } from '@utils'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
-import { DIALOG_STATE, STAKES_IMAGE_BACKGROUND } from '@constants'
+import { DIALOG_STATE, LEADERBOARD_INFO_COLOR_CONFIG, STAKES_IMAGE_BACKGROUND } from '@constants'
 
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { UserList } from './components/user-list/user-list'
@@ -77,18 +77,32 @@ export interface AnimatedInfoProps {
   animated?: boolean
 }
 
-const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, text, animated = false }: AnimatedInfoProps) => {
+const AnimatedInfo = React.memo(({ containerStyle, textStyle, backgroundColor, openInfoModal, text, animated = false }: AnimatedInfoProps) => {
   const width = useSharedValue(0)
   const styling = useAnimatedStyle(() => {
     return {
       ...textStyle,
-      width: width.value
+      width: width.value,
+    }
+  })
+
+  const animatedView = useAnimatedStyle(() => {
+    return {
+      width: width.value,
+      position: 'absolute',
+      left: 0,
+      paddingLeft: 24,
+      height: 24,
+      borderRadius: 12,
+      paddingVertical: 3,
+      zIndex: -1,
+      backgroundColor
     }
   })
 
   useEffect(() => {
     if (animated) {
-      width.value = withDelay(500, withTiming(280, {}, () => {
+      width.value = withDelay(500, withTiming(300, {}, () => {
         width.value = withDelay(3000, withTiming(0, { duration: 200 }))
       }))
     }
@@ -100,8 +114,13 @@ const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, tex
     style={containerStyle}
     onPress={openInfoModal}
   >
-    <Icon name="info-icon-big" color={colors.text} size={12} />
-    <Animated.Text style={animated ? styling : textStyle}>{text}</Animated.Text>
+    <View style={containerStyle}>
+      {/* <Animated.Text numberOfLines={1} style={animated ? styling : textStyle}>{text}</Animated.Text> */}
+      <Icon name="info-icon-big" color={colors.text} size={12} />
+      <Animated.View style={animatedView}>
+        <CustomText numberOfLines={1} style={textStyle}>{text}</CustomText>
+      </Animated.View>
+    </View>
   </CustomTouchableOpacity>
   }
   return <CustomTouchableOpacity
@@ -109,7 +128,6 @@ const AnimatedInfo = React.memo(({ containerStyle, textStyle, openInfoModal, tex
   onPress={openInfoModal}
 >
   <Icon name="info-icon-big" color={colors.text} size={12} />
-  <CustomText style={textStyle}>{text}</CustomText>
 </CustomTouchableOpacity>
 })
 
@@ -154,7 +172,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const [selectedIndexPicker, setSelectedIndexPicker] = useState(0)
   const [isLoading, setLoading] = useState(true)
   const [timePickerItems, setTimePickerItems] = useState([])
-
   const selectedTimeLabel = useRef('')
   const prevPickerIndex = useRef(0)
 
@@ -559,6 +576,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   openInfoModal={openInfoModal}
                   text={'Leaderboards will be updated every 20 minutes'}
                   animated={Device.OS === 'android'}
+                  backgroundColor={LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.infoBack}
                 />
               )
             }

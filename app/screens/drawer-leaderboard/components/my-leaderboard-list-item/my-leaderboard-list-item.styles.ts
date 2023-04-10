@@ -335,10 +335,11 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       justifyContent: 'center',
       alignItems: 'center',
       borderWidth: 1,
-      borderColor: colors.palette.gold6F
+      borderColor: colors.palette.gold6F,
     },
     RupeeText: {
       color: colors.palette.green65,
-      paddingLeft: 4
+      paddingLeft: 4,
+      lineHeight: 18,
     },
   })

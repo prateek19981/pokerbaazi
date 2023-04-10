@@ -19,12 +19,9 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
     } as ViewStyle,
 
     LeaderboardInfoText: {
-      width: 0,
-      textAlign: 'center',
       fontSize: 12,
-      lineHeight: 17,
       color: colors.palette.whiteEA,
-      flex: 0
+      alignSelf: 'baseline',
     } as TextStyle,
 
     LeaderboardInfoTextDate: {
@@ -36,19 +33,28 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
     } as TextStyle,
 
     LeaderboardUpdateView: {
+      justifyContent: 'center',
+      alignItems: 'center',
+      alignSelf: 'baseline',
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.infoBack,
+      height: 24,
+      width: 24,
+      borderRadius: 12,
+    },
+    IosInfoContainer: {
       flexDirection: 'row',
       justifyContent: 'center',
       alignItems: 'center',
       backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.infoBack,
-      marginHorizontal: 5,
       height: 24,
       width: 24,
       borderRadius: 12,
-      zIndex: 1,
+      alignSelf: 'baseline'
     },
     InfoAndButtonsContainer: {
       position: 'absolute',
       top: (Device.isIOS ? 44 : 50) + Device.statusBarHeight + 5,
+      left: 5,
       width: '100%',
       zIndex: 1,
     },
@@ -252,16 +258,10 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       transform: [{ rotate: '180deg' }],
     } as ViewStyle,
     buttonsContainer: {
-      // position: 'absolute',
       flexDirection: 'row',
       justifyContent: 'space-between',
-      paddingHorizontal: 10,
       paddingRight: 15,
-      marginTop: 20
-      // alignSelf: 'flex-end',
-      // left: 8,
-      // right: 8,
-      // top: 240,
+      marginTop: 20,
     },
     DateContainer: {
       width: '100%',
