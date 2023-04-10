@@ -130,6 +130,7 @@ export const HomeCashGamesGroupsListModel = types
         const response = yield Api.getActiveLeaderboards(payload)
         self.activeLeaderboards = response?.msg?.result
       } catch (e) {
+        console.log(e)
         Sentry.log(`Error in fetching active leaderboards -${e}`)
       }
     }),

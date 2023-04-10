@@ -158,7 +158,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const getRightComponent = () => (
     <CustomText style={styles.RightComponent}>
-      {itemTables.length ? `${itemTables.length} table${itemTables.length > 1 ? 's' : ''}` : ``}
+      {itemTables?.length ? `${itemTables.length} table${itemTables.length > 1 ? 's' : ''}` : ``}
     </CustomText>
   )
 
@@ -168,8 +168,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       {
         (isRit && newGameEngine)
           ? <View style={styles.RITBadge}>
-              <CustomImage source={images['rit_icon']} height={10} width={27}/>
-            </View>
+            <CustomImage source={images['rit_icon']} height={10} width={27}/>
+          </View>
           : null
       }
     </View>
@@ -240,7 +240,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     if (!loading && !isFetchingData) {
       return (
         <FlatList
-          contentContainerStyle={[styles.FlatListContainer, !itemTables.length && styles.FlatListContainerHeight]}
+          contentContainerStyle={[styles.FlatListContainer, !itemTables?.length && styles.FlatListContainerHeight]}
           data={itemTables}
           bounces={true}
           scrollEnabled={!loading}
