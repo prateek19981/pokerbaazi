@@ -34,10 +34,12 @@ const onUpdaterError = (type?, description?) => {
 
 const update = new Updater({
   version: config.VERSION_ROW,
-  url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE
-    : (Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD : config.UPDATE_VERSION_URL_STAGING_TEST),
+  url: Device.isIOS ? (
+    Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE_IOS : Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD_IOS : config.UPDATE_VERSION_URL_STAGING_TEST_IOS
+  ) : (
+    Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE_ANDROID : Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD_ANDROID : config.UPDATE_VERSION_URL_STAGING_TEST_ANDROID
+  ),
   storeUrl: (Device.isRelease && Device.isIOS) ? config.UPDATE_VERSION_URL_STORE_IOS : '',
-  history: Device.isRelease ? config.UPDATE_HISTORY_URL_RELEASE : (Device.isProd ? config.UPDATE_HISTORY_URL_STAGING_PROD : config.UPDATE_HISTORY_URL_STAGING_TEST),
   provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : (Device.isProd ? config.UPDATE_APK_PROVIDER_STAGING_PROD : config.UPDATE_APK_PROVIDER_STAGING_TEST),
   enabled: {
     apk: enableUpdates && Device.isAndroid,
