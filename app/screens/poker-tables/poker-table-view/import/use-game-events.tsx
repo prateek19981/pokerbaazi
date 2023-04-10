@@ -161,7 +161,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (['extraTime', 'disconnectedTime'].includes(status)) {
         await playerStatus.showPlayerTurn(animate, status)
       }
-      if (status === 'none' && playerTurnValue.curren === 'waitingForBlinds') {
+      if (status === 'none' && playerTurnValue.current === 'waitingForBlinds') {
         await playerStatus.showPlayerTurn(animate, false)
       }
 
@@ -1058,7 +1058,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             const player = blocks.player?.current?.getByIndex(user.seatId)
             if (!player) return
             player?.setBalance(user.stake)
-            if (['muck', 'sitOut'].includes(user.state) || user.isSitOu) {
+            if (['muck', 'sitOut'].includes(user.state) || user.isSitOut) {
               await statusUpdate(shouldAnimate, user.seatId, user.state, user.isSitOut)
             }
           })
