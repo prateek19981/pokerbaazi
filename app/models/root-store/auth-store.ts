@@ -368,7 +368,7 @@ const authSessionActions = (self) => ({
 
               // Should send a getUserInfo request to server after successful lobby socket connection
               try {
-                const userInfo = yield lobbyConnector.getUserInfo(4, gameAuthToken, 2, 1, gameAuthToken, 1)
+                const userInfo = yield lobbyConnector.getUserInfo(Device.appType, gameAuthToken, 2, 1, gameAuthToken, 1)
                 if (userInfo.success) {
                   self.userBalance = userInfo.userBalance
                   self.totalPlayers = userInfo.totalPlayers
