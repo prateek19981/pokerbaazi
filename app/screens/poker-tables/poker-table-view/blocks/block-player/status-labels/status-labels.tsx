@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue } 
 import { styles, PLAYER_WIDTH } from './status-labels.styles'
 import { Device, images, animateTiming } from '@utils'
 import { DURATION_TYPE } from '../../../poker-table-view.config'
-import { ReanimatedCustomImage } from '@components'
+import { CustomTextInput, ReanimatedCustomImage } from '@components'
 
 export interface StatusLabelsVars {
   playerTurnValue: React.MutableRefObject<string>,
@@ -237,7 +237,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
       <ReanimatedCustomImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
       <ReanimatedCustomImage source={images['image_sitting_out']} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
-      {!!badgeState.badgeTitle && <AnimatedTextInput value={badgeState.badgeTitle} style={[styles.Badge, badgeState.badgeStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />}
+      {!!badgeState.badgeTitle && <CustomTextInput value={badgeState.badgeTitle} style={[styles.Badge, badgeState.badgeStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />}
       <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
       {props.children}
     </Animated.View>
