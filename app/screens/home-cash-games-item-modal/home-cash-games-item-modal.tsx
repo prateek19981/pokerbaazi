@@ -39,7 +39,7 @@ const ITEM_HEIGHT = 65
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
-  const { gameId, newGameEngine, isRit, listType } = item || {}
+  const { gameId, newGameEngine, listType } = item || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -165,13 +165,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const getTitleComponent = () => (
     <View style={styles.CenterComponent}>
       <CustomText style={styles.CenterComponentText}>{gameTitle}</CustomText>
-      {
-        (isRit && newGameEngine)
-          ? <View style={styles.RITBadge}>
-            <CustomImage source={images['rit_icon']} height={10} width={27}/>
-          </View>
-          : null
-      }
     </View>
   )
 
@@ -212,7 +205,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         isTurbo={item?.isTurbo}
         maxPlayersCount={item.maxPlayersCount}
         averageStackValue={item.averageStack}
-        runItTwice={newGameEngine ? isRit : item.runItTwice}
+        runItTwice={newGameEngine ? item.isRit : item.runItTwice}
         isAnonymous={item.isAnonymous}
         minBuyIn={item?.minBuyIn}
         currentPlayersCount={item.currentPlayersCount}
