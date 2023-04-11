@@ -9,16 +9,17 @@ export const styles = StyleSheet.create({
   },
   rowDirection: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
+    // alignItems: 'center',
+    // justifyContent: 'center',
   },
   infoSection: {
-    justifyContent: 'center',
+    // justifyContent: 'center',
     flex: 1,
     alignItems: 'center',
   },
   myInfoPadding: {
     paddingVertical: 15,
+    paddingRight: 10
   },
   TimeText: {
     fontSize: 12,

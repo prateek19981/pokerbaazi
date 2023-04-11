@@ -29,13 +29,13 @@ interface WinnersDefaultProps {
   stakesGroup: string
 }
 
-const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSize }) => {
+const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSize, onPress }) => {
   const marginStyle = { marginBottom: -marginTop }
   const avatarImage = { height: size, width: size, marginBottom: 15 }
   const lottieStyle = { height: size + (lottieSize || 90), width: size + (lottieSize || 90), position: 'absolute' } as ViewStyle
   const userImage = getAvatarIcon(avatar?.img)
   return (
-    <View style={[styles.Avatar, marginStyle]}>
+    <CustomTouchableOpacity activeOpacity={0.8} style={[styles.Avatar, marginStyle]} onPress={() => onPress(avatar)}>
       {winning ? <View style={styles.AvatarInner}>
       <View style={styles.AvatarContainer}>
         <CustomLottieView style={lottieStyle} source={lottie} autoPlay loop />
@@ -48,7 +48,7 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
         {'\u20B9'} {winning}
       </GradientText>
       </View> : null }
-    </View>
+    </CustomTouchableOpacity>
   )
 }
 
@@ -72,6 +72,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
             size={40}
             marginTop={60}
             lottie={SilverRank}
+            onPress={onUserPress}
           />
 
         <AvatarInfo
@@ -82,6 +83,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
           lottieSize={100}
           marginTop={0}
           lottie={GoldRank}
+          onPress={onUserPress}
         />
         <AvatarInfo
           avatar={topUsers?.rank3}
@@ -90,6 +92,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
           size={40}
           marginTop={80}
           lottie={BronzeRank}
+          onPress={onUserPress}
         />
       </View>
 

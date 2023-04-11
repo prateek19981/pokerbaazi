@@ -43,13 +43,14 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       zIndex: 10
     },
     TournamentCardContainer: { paddingTop: 15 },
-
     CardName: {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
     } as ViewStyle,
-
+    TooltipIcon: {
+      paddingHorizontal: 5
+    },
     MotivationTextContainer: {
       position: 'absolute',
       right: 0,

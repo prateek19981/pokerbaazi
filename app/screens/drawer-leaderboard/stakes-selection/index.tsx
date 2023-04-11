@@ -51,7 +51,7 @@ const tabs: any = [
     label: 'High',
     stake: '250/100',
     borderColor: colors.palette.yellow700,
-    gradient: [colors.palette.yellow700, colors.palette.yellow700, colors.palette.yellow97A, colors.palette.yellow700],
+    gradient: [colors.palette.yellow700, colors.palette.yellow700, colors.palette.yellow97A],
     image: 'image_profit_high',
   },
 ]

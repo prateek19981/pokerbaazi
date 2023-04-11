@@ -340,9 +340,10 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
       textAlign: 'center',
       lineHeight: 20,
     } as TextStyle,
-
     Flex: { flex: 1 },
-
+    ErrorContainer: {
+      paddingTop: 20,
+    },
     LICContainer: {
       flexDirection: 'row',
       alignItems: 'center',

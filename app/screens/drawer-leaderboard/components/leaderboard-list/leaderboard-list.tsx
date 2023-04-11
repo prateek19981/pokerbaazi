@@ -320,7 +320,7 @@ export const LeaderboardList = ({ listData, listType, promotionType, selectedPro
       keyExtractor={keyExtractor}
       ListEmptyComponent={listEmptyComponent}
       estimatedItemSize={90}
-      refreshControl={<RefreshControl refreshing={false} onRefresh={onRefresh} />}
+      refreshControl={onRefresh && <RefreshControl refreshing={false} onRefresh={onRefresh} />}
     />
   )
 }

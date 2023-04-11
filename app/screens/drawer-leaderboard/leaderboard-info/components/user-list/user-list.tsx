@@ -187,6 +187,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
       errorDetailStyle={styles.ErrorDetailText}
       errorInfoStyle={styles.ErrorInfoText}
       buttonStyle={styles.ErrorButton}
+      containerStyle={styles.ErrorContainer}
     />
     {children}
     </View>

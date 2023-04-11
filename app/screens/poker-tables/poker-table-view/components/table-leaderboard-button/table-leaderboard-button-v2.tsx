@@ -34,6 +34,8 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   const { tableLeaderboardData } = store.LeaderboardStore
 
+  const previousLeaderboardId = useRef('')
+
   const width = useSharedValue(0)
   const styling = useAnimatedStyle(() => {
     return {
@@ -79,6 +81,13 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     }
   }, [])
 
+  const clearData = () => {
+    interval.current.startTime = ''
+    interval.current.endTime = ''
+    interval.current.remainingTime = ''
+    setLeaderboardData({})
+  }
+
   useEffect(() => {
     const id = setTimeout(() => {
       if (leaderboardData?.leaderboardId) {
@@ -90,7 +99,18 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         } else {
           interval.current.shouldAnimate = true
         }
-        setProgress(getProgress())
+        let progress = getProgress()
+        // console.log("Progress : ", progress, interval.current)
+        if (progress >= 100 && previousLeaderboardId.current !== leaderboardData?.leaderboardId) {
+          previousLeaderboardId.current = leaderboardData?.leaderboardId
+          progress = 0
+          clearData()
+          store.LeaderboardStore.fetchTableLeaderBoardData(table?.id, table?.gameId, gameState?.gameBigBlind)
+        }
+        // else if (progress <= 100) {
+        //   setProgress(progress)
+        // }
+        setProgress(progress)
       }
     }, 1000)
 
@@ -99,6 +119,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   useEffect(() => {
     if (Object.keys(tableLeaderboardData).length && table?.id && tableLeaderboardData?.[table?.id]) {
+      // console.log("table ", tableLeaderboardData)
       const { selectedPromotionIndex, groupId } = tableLeaderboardData[table?.id]
       const leaderBoardFinished = false
       const gameType = gameState?.isTourney ? 'tournament' : 'cash'
@@ -113,7 +134,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
       interval.current.startTime = startTime
       interval.current.endTime = endTime
       setLeaderboardData(tableLeaderboardData[table?.id])
-      setProgress(getProgress())
+      // setProgress(getProgress())
     }
   }, [tableLeaderboardData])
 

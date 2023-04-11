@@ -73,6 +73,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       height: 56,
       flexDirection: 'row',
       borderBottomWidth: 1,
+      paddingRight: 5
     } as ViewStyle,
     CardGradientContainer: {
       flex: 1,
