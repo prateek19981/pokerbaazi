@@ -1,12 +1,16 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { CustomLottieView } from '@components'
-import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
-import { styles } from './block-emoji.styles'
+
 import { Device, animateTiming } from '@utils'
+import { CustomLottieView } from '@components'
+import { useStores } from "@models"
+
+import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { getLottieSource } from '../../../poker-modals/poker-modal-player-details'
+
+import { styles } from './block-emoji.styles'
 
 export interface BlockEmojiRef {
   hide: () => void
@@ -26,6 +30,8 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
 
   const { points, point, duration: DURATION, blocksNotInitialized } = props
 
+  const store = useStores()
+
   const lottieRef = useRef(null)
   const containerRef = useRef(null)
 
@@ -43,6 +49,8 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
     },
 
     show: async (emojiId, selfEmoji = false) => {
+      const emojiConfig = store.AppStaticConfigStore.emojiConfig
+      if (!emojiConfig.sections[0]?.emojis?.includes(emojiId)) return null
 
       const coords = getPointCoordinates(
         point.params.value,
