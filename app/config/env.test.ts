@@ -41,7 +41,6 @@ export const coreEnv = {
   // Juspay configuration
   JUSPAY_CONFIG: {
     service: 'in.juspay.ec',
-    // apiKey: 'A1A234A3E0C4C60A369DF9BB239333',
     merchantId: 'pokerbaazi'
   },
 

@@ -1,12 +1,23 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
-import { Device } from '@baazi-games/rn-utils-device'
+import { Device, getMillis } from '@utils'
 import { CustomImagePreload, CustomImageSource } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : ''
 
+const getActiveBanners = (banners) => {
+  return banners.filter(banner => {
+    if (!banner.startTime || !banner.endTime) return true
+
+    const startTime = getMillis(banner.startTime)
+    const endTime = getMillis(banner.endTime)
+    const currentTime = Date.now()
+
+    return currentTime >= startTime && currentTime <= endTime
+  })
+}
 const appStaticActions = self => ({
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
@@ -17,28 +28,28 @@ const appStaticActions = self => ({
 
         const bannersToPreload: CustomImageSource[] = []
 
-        if (data.tournamentList) self.tournamentList = data.tournamentList
-        if (data.sitAndGoList) self.sitAndGoList = data.sitAndGoList
-        if (data.freerollList) self.freeRollList = data.freerollList
-        if (data.privateTablesList) self.privateTablesList = data.privateTablesList
-        if (data.cashGamesList) self.cashGamesList = data.cashGamesList
-        if (data.allinOrFoldList) self.allinOrFoldList = data.allinOrFoldList
-        if (data.leaderboardTournamentList) self.leaderboardTournamentList = data.leaderboardTournamentList
-        if (data.leaderboardCashList) self.leaderboardCashList = data.leaderboardCashList
-        if (data.tinyCarousel) self.tinyCarousel = data.tinyCarousel
-        if (data.tournamentTabs) self.tournamentTabs = data.tournamentTabs
-        if (data.cashSmash) self.cashSmashBanners = data.cashSmash
-        if (data.lic) self.licBanners = data.lic
+        if (data.tournamentList) self.tournamentList = getActiveBanners(data.tournamentList)
+        if (data.sitAndGoList) self.sitAndGoList = getActiveBanners(data.sitAndGoList)
+        if (data.freerollList) self.freeRollList = getActiveBanners(data.freerollList)
+        if (data.privateTablesList) self.privateTablesList = getActiveBanners(data.privateTablesList)
+        if (data.cashGamesList) self.cashGamesList = getActiveBanners(data.cashGamesList)
+        if (data.allinOrFoldList) self.allinOrFoldList = getActiveBanners(data.allinOrFoldList)
+        if (data.leaderboardTournamentList) self.leaderboardTournamentList = getActiveBanners(data.leaderboardTournamentList)
+        if (data.leaderboardCashList) self.leaderboardCashList = getActiveBanners(data.leaderboardCashList)
+        if (data.tinyCarousel) self.tinyCarousel = getActiveBanners(data.tinyCarousel)
+        if (data.tournamentTabs) self.tournamentTabs = getActiveBanners(data.tournamentTabs)
+        if (data.cashSmash) self.cashSmashBanners = getActiveBanners(data.cashSmash)
+        if (data.lic) self.licBanners = getActiveBanners(data.lic)
         if (data.referFriendBanner && data.referFriendBannermastHead && data.referFriendBannermastHead[0]) {
           self.referFriendBanner = data.referFriendBannermastHead[0]
         }
         if (data.referFriendBannerhowItWorks && data.referFriendBannerhowItWorks[0]) {
           self.referFriendBannerHowItWorks = data.referFriendBannerhowItWorks[0]
         }
-        if (data.rafTestimonial) self.rafTestimonial = data.rafTestimonial
-        if (data.cashierBanners) self.cashierBanners = data.cashierBanners
-        if (data.appAllGames) self.appAllGames = data.appAllGames
-        if (data.npsNativeScreen) self.npsNativeScreen = data.npsNativeScreen
+        if (data.rafTestimonial) self.rafTestimonial = getActiveBanners(data.rafTestimonial)
+        if (data.cashierBanners) self.cashierBanners = getActiveBanners(data.cashierBanners)
+        if (data.appAllGames) self.appAllGames = getActiveBanners(data.appAllGames)
+        if (data.npsNativeScreen) self.npsNativeScreen = getActiveBanners(data.npsNativeScreen)
 
         const homeBanners: any = {}
 
@@ -64,6 +75,7 @@ const appStaticActions = self => ({
         homeBanners.homeKyc = data.homeKyc || self.homeBanners.homeKyc || []
 
         Object.keys(homeBanners).forEach(bannerCategory => {
+          homeBanners[bannerCategory] = getActiveBanners(homeBanners[bannerCategory])
           homeBanners[bannerCategory]?.forEach(banner => {
             if (banner.imageUri) {
               const uri = banner.imageUri
