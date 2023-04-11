@@ -1,12 +1,12 @@
 [
   {
-    "time": "2023-04-10T10:18:18.951Z",
-    "version": "3.10.24+staging-test.hard",
+    "time": "2023-04-11T08:12:19.575Z",
+    "version": "3.10.26+staging-prod.hard",
     "changes": [
-      "Fixed NGE UAT environment"
+      "Performance improvements & bug fixes"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.10.24.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.10.26.apk"
   },
   {
     "time": "2023-03-30T10:17:12.969Z",
