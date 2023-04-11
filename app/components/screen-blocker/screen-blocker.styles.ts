@@ -16,7 +16,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 20,
-    elevation: 10,
     opacity: 1,
   } as ViewStyle,
 
