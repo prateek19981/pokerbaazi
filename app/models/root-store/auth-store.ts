@@ -292,6 +292,8 @@ const authSessionActions = (self) => ({
                 Sentry.addBreadcrumb(`Got game token for user : ${gameUserId}`)
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
+                self.userNickname = userSessionData?.['user_details']?.['username']
+                self.avatarId = Number(userSessionData?.['user_details']?.['avatar_id'])
                 self.isLoggedIn = true
                 self.isGameLoggedIn = true
               } else {
@@ -386,8 +388,6 @@ const authSessionActions = (self) => ({
 
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
-              self.userNickname = userSessionData?.['user_details']?.['username']
-              self.avatarId = Number(userSessionData?.['user_details']?.['avatar_id'])
               // self.isLoggedIn = true
               self.autoLogout = false
               self.isVerified = true
