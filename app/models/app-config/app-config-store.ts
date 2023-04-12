@@ -37,7 +37,7 @@ const appStaticActions = self => ({
         if (data.leaderboardTournamentList) self.leaderboardTournamentList = getActiveBanners(data.leaderboardTournamentList)
         if (data.leaderboardCashList) self.leaderboardCashList = getActiveBanners(data.leaderboardCashList)
         if (data.tinyCarousel) self.tinyCarousel = getActiveBanners(data.tinyCarousel)
-        if (data.tournamentTabs) self.tournamentTabs = getActiveBanners(data.tournamentTabs)
+        if (data.tournamentTabs) self.tournamentTabs = data.tournamentTabs
         if (data.cashSmash) self.cashSmashBanners = getActiveBanners(data.cashSmash)
         if (data.lic) self.licBanners = getActiveBanners(data.lic)
         if (data.referFriendBanner && data.referFriendBannermastHead && data.referFriendBannermastHead[0]) {
@@ -99,7 +99,7 @@ const appStaticActions = self => ({
 
       }
     } catch (err) {
-      console.log(err)
+      console.error(err)
       Sentry.log(`Fetch app config: ${err}`)
     }
   }),
