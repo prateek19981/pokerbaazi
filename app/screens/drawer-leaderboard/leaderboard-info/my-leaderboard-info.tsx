@@ -180,6 +180,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     },
     [groupId],
   )
+
   // const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
   const isLeaderboardActive = leaderboardTypeDetails.isActive
   // const isLeaderboardActive = isIntervalActive
@@ -406,7 +407,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         endTime = formatDate(endTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
         // return `${formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH)} (${startTime} to ${endTime})`
         // return [formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH), `${startTime} to ${endTime}`]
-        return [formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH), timePickerItems[prevPickerIndex.current]?.label || `${startTime} to ${endTime}`]
+        // return [formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH), timePickerItems[prevPickerIndex.current]?.label || `${startTime} to ${endTime}`]
+        return [formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH), `${startTime} to ${endTime}`]
 
       case 'date':
         // return formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_DASH)
@@ -577,7 +579,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   containerStyle={styles.LeaderboardUpdateView}
                   textStyle={styles.LeaderboardInfoText}
                   openInfoModal={openInfoModal}
-                  text={'Leaderboards will be updated every 20 minutes'}
+                  text={gameType === 'cash' ? 'Leaderboards will be updated every 20 minutes' : 'Leaderboard updates 7AM every morning'}
                   animated={Device.OS === 'android'}
                   backgroundColor={LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.infoBack}
                 />

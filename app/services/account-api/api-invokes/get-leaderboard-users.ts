@@ -28,7 +28,7 @@ export class GetLeaderboardUsers implements BaseApiHandler {
   transformResponse = (result) => {
     if (result?.status === 'fail') return result
     const { data = {} } = result?.response || {}
-    const { users, current_user: currentUser, info, update_note: updateNote, updated_date: updateDate, start_date: startDate, is_podium: isPodium, prize_list: prizeList, how_it_works: howItWorks } = data
+    const { users, current_user: currentUser, info, update_note: updateNote, updated_date: updateDate, start_date: startDate, is_podium: isPodium, prize_list: prizeList, how_it_works: howItWorks, point_criteria: pointCriteria } = data
     let currentUserData = {}
     if (currentUser) {
       currentUserData = {
@@ -97,7 +97,7 @@ export class GetLeaderboardUsers implements BaseApiHandler {
         prize: item.prize,
       }
     })
-    return { userList, currentUserData, topUsers, info, updateNote, startDate, updateDate, isPodium, isDummyList, howItWorks }
+    return { userList, currentUserData, topUsers, info, updateNote, startDate, updateDate, isPodium, isDummyList, howItWorks, pointCriteria }
   }
 
 }

@@ -101,15 +101,12 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         }
         let progress = getProgress()
         // console.log("Progress : ", progress, interval.current)
-        if (progress >= 100 && previousLeaderboardId.current !== leaderboardData?.leaderboardId) {
+        if (progress > 101 && previousLeaderboardId.current !== leaderboardData?.leaderboardId) {
           previousLeaderboardId.current = leaderboardData?.leaderboardId
           progress = 0
           clearData()
           store.LeaderboardStore.fetchTableLeaderBoardData(table?.id, table?.gameId, gameState?.gameBigBlind)
         }
-        // else if (progress <= 100) {
-        //   setProgress(progress)
-        // }
         setProgress(progress)
       }
     }, 1000)

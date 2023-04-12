@@ -34,6 +34,7 @@ const leaderboardActions = self => ({
     self.updateDate = ''
     self.info = ''
     self.howItWorks = ''
+    self.pointCriteria = 'coins'
     self.topUsers = {}
     self.leaderboardUserList = []
     self.isDummyList = false
@@ -78,7 +79,7 @@ const leaderboardActions = self => ({
         filterType: 'date_time',
         leaderboards: data?.leaderboards,
         intervals: data.intervals,
-        pointCriteria: data?.pointCriteria,
+        pointCriteria: self?.pointCriteria,
         isActive: data?.isActive,
         isPodium: data?.isPodium,
         promotionLink: data?.promotionLink,
@@ -341,7 +342,7 @@ const leaderboardActions = self => ({
       self.isErrorUserList = false
       self.lastFilter = filter
       const { msg } = yield Api.getLeaderboardUsers(params)
-      const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList, howItWorks } = msg
+      const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList, howItWorks, pointCriteria } = msg
       self.isLoadingUserList = false
       self.isDummyList = isDummyList
       self.updateNote = updateNote
@@ -349,6 +350,7 @@ const leaderboardActions = self => ({
       self.updateDate = updateDate
       self.info = info
       self.howItWorks = howItWorks
+      self.pointCriteria = pointCriteria
       self.startDate = startDate
       self.currentUser = currentUserData
       self.topUsers = topUsers
@@ -452,6 +454,7 @@ export const LeaderboardModel = types
     updateDate: '',
     isDummyList: false,
     howItWorks: '',
+    pointCriteria: 'coins',
     userEarningDetails: {},
     winningLedger: { totalRecords: 0, list: [] },
     ledgerItemsOffset: 0,

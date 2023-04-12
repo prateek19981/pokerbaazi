@@ -21,7 +21,8 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
     LeaderboardInfoText: {
       fontSize: 12,
       color: colors.palette.whiteEA,
-      alignSelf: 'baseline',
+      // alignSelf: 'baseline',
+      textAlign: 'center'
     } as TextStyle,
 
     LeaderboardInfoTextDate: {

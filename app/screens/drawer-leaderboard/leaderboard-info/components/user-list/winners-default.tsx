@@ -1,5 +1,5 @@
 import React from 'react'
-import { convertNumberToCommasKLC, getCountDownTime, getFormattedDate } from '@baazi-games/js-common-utils'
+import { checkIsAfter, convertNumberToCommasKLC, getCountDownTime, getDateInUTC, getFormattedDate } from '@baazi-games/js-common-utils'
 import { CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText, Icon, IconAvatar } from '@components'
 import { ImageBackground, Text, View, ViewStyle } from 'react-native'
 import Podium from '../../../assets/leaderboard-podium.svg'
@@ -54,10 +54,13 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
 
 export const WinnersDefault = (props: WinnersDefaultProps) => {
   const { topUsers, isPodium, showEmptyComponentInList, leaderboardTypeDetails, onUserPress, stakesGroup } = props
-  const { intervals, isActive } = leaderboardTypeDetails
-  const points = leaderboardTypeDetails.pointCriteria !== 'COINS' ? 'POINTS' : 'COINS'
+  const { intervals, isActive, endDate, endTime } = leaderboardTypeDetails
+  const points = leaderboardTypeDetails.pointCriteria !== 'coins' ? 'POINTS ' : 'COINS '
 
   const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
+  const currentDate = getDateInUTC(new Date(), true)
+  const end = getDateInUTC(new Date(`${endDate} ${endTime}`), true)
+  const isAfterEndDate = checkIsAfter(currentDate, end)
   return (
     <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup].winnerBackground]} style={styles.Container}>
       {/* <WinnerGlow /> */}
@@ -100,7 +103,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
         <Podium />
       </View>
 
-      {countDownTime && isActive ? <View style={styles.TimeContainer}>
+      {countDownTime && isActive && !isAfterEndDate ? <View style={styles.TimeContainer}>
         <Text style={styles.TimeText}>ENDS IN </Text>
         <Text style={[styles.TimeText, { fontFamily: fonts.bold }]}>{countDownTime}</Text>
       </View> : null
