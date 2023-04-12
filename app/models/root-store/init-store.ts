@@ -6,6 +6,7 @@ import { Sentry } from '@services'
 import { Environment } from '../environment'
 import { RootStore, RootStoreModel } from './root-store'
 import { migrateStore } from './store-migrations'
+import { STORE_VERSION } from './version-store'
 
 /**
  * The key we'll be saving our state as within async storage.
@@ -83,10 +84,12 @@ export async function initStore() {
           rootStore = RootStoreModel.create(dataFromStorage, env)
         }
       } else {
+        await Storage.save(`${ROOT_STATE_STORAGE_KEY}.VersionStore`, { storeVersion: STORE_VERSION }, false)
         rootStore = RootStoreModel.create({}, env)
       }
     } catch (e) {
       Sentry.log(`Initial root store error: ${e}`)
+      await Storage.save(`${ROOT_STATE_STORAGE_KEY}.VersionStore`, { storeVersion: STORE_VERSION }, false)
       rootStore = RootStoreModel.create({}, env)
     }
 
