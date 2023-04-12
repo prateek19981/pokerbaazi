@@ -78,7 +78,7 @@ const UpdatePrompt = React.memo(
 
     const onUpdatePromptPress = useRef(() => navigation.navigate('AppSettingsUpdates')).current
 
-    return showUpdatePrompt ? (
+    return showUpdatePrompt && (
       <Nudge
         title={'A new update is available'}
         description={`Check out what's new for you this week`}
@@ -88,7 +88,7 @@ const UpdatePrompt = React.memo(
         containerStyle={styles.UpdateNudgeContainer}
         showDismissIcon={false}
       />
-    ) : null
+    )
   },
   () => true,
 )
@@ -98,7 +98,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { lastTransaction, showPaymentNudge } = store.PaymentStore
+  const { lastTransaction, paymentParameters, updatePaymentParameters } = store.PaymentStore
   const [isRefreshing, setRefreshing] = useState(false)
   const [isInitialConfigLoading, setIsInitialConfigLoading] = useState(true)
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
@@ -260,6 +260,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     )
   }, [isRefreshing, showUpdatePrompt, isDark, isInitialConfigLoading])
 
+  useEffect(() => {
+    updatePaymentParameters(pendingDeposits)
+  }, [pendingDeposits])
+
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
@@ -268,7 +272,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
             {HeaderComponent}
             {HomeScreenComponent}
             <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} />
-            {Device.isFull && lastTransaction && showPaymentNudge && <PaymentNudge/>}
+            {Device.isFull && paymentParameters?.length > 0 && <PaymentNudge/>}
           </>
         }
       </CustomImageBackground>

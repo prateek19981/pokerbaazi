@@ -4,7 +4,6 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NudgeContainer: {
     height: 56,
-    position: 'absolute',
     bottom: 0,
     width: '100%',
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
@@ -83,4 +82,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 24,
     marginHorizontal: 15
   } as ImageStyle,
+
+  PlaceholderStyle: {
+    paddingHorizontal: 12,
+    paddingVertical: 16,
+  }
 })

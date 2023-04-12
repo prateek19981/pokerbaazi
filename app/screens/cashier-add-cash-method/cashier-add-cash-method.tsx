@@ -192,10 +192,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const getPaymentFormData = () => {
     const formBody = []
-    for (const key in paymentParameters) {
-      if (paymentParameters[key]) {
+    const paymentParams = paymentParameters?.[0]
+    for (const key in paymentParams) {
+      if (paymentParams[key]) {
         const encodedKey = encodeURIComponent(key)
-        const encodedValue = encodeURIComponent(paymentParameters[key])
+        const encodedValue = encodeURIComponent(paymentParams[key])
         formBody.push(encodedKey + '=' + encodedValue)
       }
     }

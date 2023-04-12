@@ -76,7 +76,7 @@ export const CashierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const [isCopied, setIsCopied] = useState(false)
-  const { amount, isGettingPaymentStatus, paymentStatusInfo, paymentParameters, lastTransaction, isPolling, paymentStatusScreenPolling, pollingTimeLeft } = store.PaymentStore
+  const { amount, paymentStatusInfo, paymentParameters, lastTransaction, isPolling, pollingTimeLeft, activePollings } = store.PaymentStore
   const { totalBalance } = store.CashierStore
 
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode, txnid, timestamp, } = lastTransaction || {}
@@ -93,6 +93,8 @@ export const CashierPaymentStatus = observer(() => {
   const totalTickets = tickets.length || 0
   const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
   const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
+
+  // const currentPolling = Object.keys(activePollings).find((p: any) => p.transactionId === lastTransaction.id) ?? {}
 
   const onTryAgainPress = () => {
     store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
@@ -138,6 +140,8 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   useEffect(() => {
+    store.PaymentStore.clearPaymentState(false, false)
+    store.PaymentStore.clearGetPaymentStatusPolling()
     store.PaymentStore.startPaymentStatusPolling()
   }, [])
 
@@ -304,7 +308,7 @@ export const CashierPaymentStatus = observer(() => {
                 params: {
                   uri: config.DEPOSIT_SUCCESS_EVENT_URL.replace('__DEPOSIT_AMOUNT__', totalAmount).replace(
                     '__TRANSACTION_ID__',
-                    paymentParameters.txnid,
+                    paymentParameters?.[0]?.txnid,
                   ),
                   showHeader: false,
                   shouldStartLoad: false,
@@ -353,9 +357,8 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const rightHeaderComponentHandler = () => {
-    store.PaymentStore.clearPaymentStatusScreenPolling(true)
-    store.PaymentStore.nudgePollingHandler(pollingTimeLeft, true)
-    store.PaymentStore.hidePaymentNudge(true)
+    store.PaymentStore.nudgePollingHandler(false)
+    store.PaymentStore.showPaymentNudge(true)
     navigation.navigate('Home')
   }
 
@@ -365,10 +368,11 @@ export const CashierPaymentStatus = observer(() => {
     )
   }
   const isRcbExist = !!(rcb + '').trim()
+
   return (
     <View style={styles.FullFlex}>
       <ScreenHeader title={'Payment Status'} leftComponent={<View />} rightComponent={(paymentStatus === PAYMENT_STATUS.PENDING || paymentStatus === '') ? <RightHeader/> : null } />
-      {((isGettingPaymentStatus || fppBonus) && !(isPolling)) ? (
+      {(fppBonus && !isPolling) ? (
         <LoadProgress visible={true} />
       ) : (
         <View style={styles.FullFlex}>

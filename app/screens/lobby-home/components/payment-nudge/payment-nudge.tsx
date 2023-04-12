@@ -24,25 +24,29 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
   const { appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
   const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
 
-  const onClosePress = () => {
-    store.PaymentStore.clearGetPaymentStatusPolling()
-    store.PaymentStore.nudgePollingHandler(0, false)
-    store.PaymentStore.hidePaymentNudge(false)
+  const onClosePress = (swipe = false) => {
+    store.PaymentStore.nudgePollingHandler(false)
+    store.PaymentStore.showPaymentNudge(false, true, swipe)
+    store.PaymentStore.clearLastTransaction()
+  }
+
+  const onShowPrevious = () => {
+    store.PaymentStore.nudgePollingHandler(false)
+    store.PaymentStore.showPaymentNudge(false, false, true)
     store.PaymentStore.clearLastTransaction()
   }
 
   useEffect(() => {
     if (nudgePolling) {
+      store.PaymentStore.clearPaymentState(false, false)
+      store.PaymentStore.clearGetPaymentStatusPolling()
       store.PaymentStore.startPaymentStatusPolling()
     }
   }, [])
 
   const onRetryPress = () => {
     store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
-    store.PaymentStore.clearGetPaymentStatusPolling()
-    store.PaymentStore.nudgePollingHandler(0, false)
-    store.PaymentStore.hidePaymentNudge(false)
-    store.PaymentStore.clearLastTransaction()
+    onClosePress()
     navigation.navigate('CashierAddCash')
   }
 
@@ -66,10 +70,12 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
       actionText={nudgePaymentStatus?.action}
       onAction={nudgePaymentStatus?.triggerAction && onRetryPress}
       onClose={onClosePress}
+      onShowPrevious={onShowPrevious}
       containerStyle={styles?.UpdateNudgeContainer}
       showDismissIcon={nudgePaymentStatus?.showCloseIcon}
       paymentStatus={paymentStatus}
       // actionTextStyle={nudgePaymentStatus.actionTextStyle}
     />
   )
+
 })
