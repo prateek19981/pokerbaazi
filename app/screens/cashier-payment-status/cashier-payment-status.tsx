@@ -81,7 +81,7 @@ export const CashierPaymentStatus = observer(() => {
 
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode, txnid, timestamp, } = lastTransaction || {}
   const { depositCode, totalAmount, rcb, fppBonus, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError, createdDate, txnid: transactionId } = paymentStatusInfo
-  const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
+  const paymentStatus = paymentStatusInfo.status.toLowerCase()
   const recommendedGames = [
     {
       bigBlind: 25, smallBlind: 10, gameType: "1"
@@ -140,9 +140,8 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   useEffect(() => {
-    store.PaymentStore.clearPaymentState(false, false)
-    store.PaymentStore.clearGetPaymentStatusPolling()
-    store.PaymentStore.startPaymentStatusPolling()
+    console.log('lastTransaction', lastTransaction)
+    store.PaymentStore.startPaymentStatusPolling(null, 'NA')
   }, [])
 
   useEffect(() => {
@@ -358,7 +357,7 @@ export const CashierPaymentStatus = observer(() => {
 
   const rightHeaderComponentHandler = () => {
     store.PaymentStore.nudgePollingHandler(false)
-    store.PaymentStore.showPaymentNudge(true)
+    store.PaymentStore.getPaymentStatus()
     navigation.navigate('Home')
   }
 

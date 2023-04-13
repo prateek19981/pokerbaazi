@@ -36,7 +36,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const [isLoading, setLoading] = useState(false)
   const [isPaymentInitiateFailed, setPaymentInitiateFailedStatus] = useState(false)
   const [isDeletingCard, setIsDeletingCard] = useState(false)
-  const { amount, paymentUrl, paymentParameters, selectedPaymentMode, customerId, availableApps, appliedDepositCode, walletsList, cardList, bankList, lastBankUpdatedTimeStamp, lastTransaction } = store.PaymentStore
+  const { amount, paymentUrl, pendingPaymentsData, selectedPaymentMode, customerId, availableApps, appliedDepositCode, walletsList, cardList, bankList, lastBankUpdatedTimeStamp, lastTransaction } = store.PaymentStore
   const { recommendedPaymentModes } = store.AppStaticConfigStore.cashierConfig || {}
   const { depositInProcess, onDeposit } = useDeposit()
   const internetBanking = useMemo(() => recommendedPaymentModes?.netBanking.map(option => ({ ...option, img: images[option.imageId] })), [recommendedPaymentModes?.netBanking]) || []
@@ -192,7 +192,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const getPaymentFormData = () => {
     const formBody = []
-    const paymentParams = paymentParameters?.[0]
+    const paymentParams = pendingPaymentsData?.[0]
     for (const key in paymentParams) {
       if (paymentParams[key]) {
         const encodedKey = encodeURIComponent(key)
