@@ -95,6 +95,7 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
     if (nextAppState === 'active' && timestampRef.current !== null) {
       const progress = Math.min(1, Math.max(0, Date.now() - timestampRef.current.start) / Math.max(0, timestampRef.current.end - timestampRef.current.start))
       lottieRef.current?.setNativeProps({ progress })
+      lottieRef.current?.play()
     }
   }, [])
 
