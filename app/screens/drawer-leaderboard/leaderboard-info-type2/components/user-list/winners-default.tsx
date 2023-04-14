@@ -77,22 +77,24 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         <View style={styles.infoSection}>
           {rank ? <GradientText style={styles.TitleText}>#{rank}</GradientText> : <CustomText style={styles.TitleText}>N/A</CustomText> }
           <View style={styles.rowDirection}>
-            <CustomImage source={images['image_rank_icon']} height={20} width={22} resizeMode="contain" />
-            <CustomText style={styles.Description}>{'My RANK'}</CustomText>
+            <CustomImage source={images['image_rank_icon']} height={20} width={20} resizeMode="contain" />
+            <CustomText style={styles.Description}>{' My RANK'}</CustomText>
           </View>
         </View>
+        <View style={styles.InfoDivider}></View>
         <View style={styles.infoSection}>
           <CustomText style={styles.TitleText}>{convertNumberToCommasKLC(points)}</CustomText>
           <View style={styles.rowDirection}>
-            <CustomImage source={images['image_coin_stack_icon']} height={20} width={26} resizeMode="contain"/>
-            <CustomText style={styles.Description}>{`My ${pointsCriteria}`}</CustomText>
+            <CustomImage source={images['image_coin_stack_icon']} height={20} width={20} resizeMode="contain"/>
+            <CustomText style={styles.Description}>{` My ${pointsCriteria}`}</CustomText>
           </View>
         </View>
-        <View style={styles.infoSection}>
+        <View style={styles.InfoDivider}></View>
+        <View style={[styles.infoSection, styles.WinningContainer]}>
           <CustomText style={styles.TitleText}>{'\u20B9'} {convertNumberToCommasKLC(prize)}</CustomText>
           <View style={styles.rowDirection}>
-            <CustomImage source={images['image_cash']} height={20} width={26} resizeMode="contain" />
-            <CustomText style={styles.Description}>{'My WINNINGS'}</CustomText>
+            <CustomImage source={images['image_cash']} height={20} width={20} resizeMode="contain" />
+            <CustomText style={styles.Description}>{' My WINNINGS'}</CustomText>
           </View>
         </View>
       </View>

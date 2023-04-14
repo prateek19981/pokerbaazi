@@ -128,9 +128,8 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
 
     CashItemContainer: {
       position: 'absolute',
-      bottom: 0,
+      top: 120,
       flexDirection: 'row',
-      alignSelf: 'center',
       alignItems: 'center',
       paddingHorizontal: 10,
       backgroundColor: colors.palette.transparent,
@@ -264,8 +263,8 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       height: 18,
       paddingRight: 8,
       position: 'absolute',
-      bottom: 0,
-      left: '40%',
+      top: 120,
+      right: 10,
       borderWidth: 0.5,
       marginBottom: 3,
       borderColor: colors.palette.gold6F,

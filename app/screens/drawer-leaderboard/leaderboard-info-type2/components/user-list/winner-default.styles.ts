@@ -9,17 +9,20 @@ export const styles = StyleSheet.create({
   },
   rowDirection: {
     flexDirection: 'row',
-    // alignItems: 'center',
-    // justifyContent: 'center',
   },
   infoSection: {
-    // justifyContent: 'center',
     flex: 1,
     alignItems: 'center',
   },
   myInfoPadding: {
     paddingVertical: 15,
-    paddingRight: 12,
+  },
+  WinningContainer: {
+    flex: 1.2
+  },
+  InfoDivider: {
+    padding: 1,
+    backgroundColor: colors.palette.grey466
   },
   TimeText: {
     fontSize: 12,

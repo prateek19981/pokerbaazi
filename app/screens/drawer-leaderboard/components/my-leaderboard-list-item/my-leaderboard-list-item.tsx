@@ -298,28 +298,27 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
             </View>
           ))}
         </View>
-      </Animated.View>
 
-      <CustomGradient colors={[colors.palette.grey650, colors.palette.grey42B]} useAngle={true} angle={90} style={styles.CashItemContainer}>
-        <View style={styles.SmallCupContainer}>
-          <SmallCupIcon />
-        </View>
-        <CustomText style={[styles.ValueText, styles.PrizeText]}>{` \u20B9 ${convertNumberToCommasKLC(
-          prizePool,
-          true,
-          false,
-        )}`}</CustomText>
-      </CustomGradient>
-
-      <CustomGradient colors={[colors.palette.transparent, colors.palette.white + '10', colors.palette.gold6F + '1A']} style={styles.paidPlacesContainer} useAngle={true} angle={90}>
+        <CustomGradient colors={[colors.palette.transparent, colors.palette.white + '10', colors.palette.gold6F + '1A']} style={styles.paidPlacesContainer} useAngle={true} angle={90}>
           <View style={styles.RupeeContainer}>
             <CustomText style={styles.RupeeText}>{`\u20B9 `}</CustomText>
           </View>
           <CustomImage source={images['image_gold_person']} resizeMode='contain' height={12} width={20}/>
           <CustomText style={styles.PaidPlacesText}>{paidPlaces}</CustomText>
-      </CustomGradient>
+        </CustomGradient>
 
-      {gameType === 'plo' ? (
+        <CustomGradient colors={[colors.palette.grey650, colors.palette.grey42B]} useAngle={true} angle={90} style={styles.CashItemContainer}>
+          <View style={styles.SmallCupContainer}>
+            <SmallCupIcon />
+          </View>
+          <CustomText style={[styles.ValueText, styles.PrizeText]}>{` \u20B9 ${convertNumberToCommasKLC(
+            prizePool,
+            true,
+            false,
+          )}`}</CustomText>
+        </CustomGradient>
+
+        {gameType === 'plo' ? (
         <CustomGradient
           colors={[colors.palette.redD7, colors.palette.redE4, colors.palette.redA80]}
           useAngle={true}
@@ -327,12 +326,11 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
           style={[styles.GameTypeBadge, gameTypeBadge['plo']]}
         >
           <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT['plo']}</CustomText>
-        </CustomGradient>
-      ) : (
+        </CustomGradient>) : (
         <View style={[styles.GameTypeBadge, gameTypeBadge['texas']]}>
           <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT['texas']}</CustomText>
-        </View>
-      )}
+        </View>)}
+      </Animated.View>
     </CustomTouchableOpacity>
   )
 }
