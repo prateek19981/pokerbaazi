@@ -52,6 +52,7 @@ export const StartTutorialModal = observer(() => {
     }
 
     if (store.PokerTables.openTables.length) {
+      setStartTutorialVisible(false)
       Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
         { text: translate(`commonMessages.continue`), onPress: () => {} },
       ])
