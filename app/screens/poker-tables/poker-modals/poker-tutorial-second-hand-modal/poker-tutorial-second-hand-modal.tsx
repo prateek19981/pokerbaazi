@@ -1,7 +1,7 @@
 import React, { forwardRef, useImperativeHandle, useRef } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity, SwipeModal } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors } from '@theme'
 
 import { styles } from './poker-tutorial-second-hand-modal.styles'
@@ -9,12 +9,11 @@ import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useNavigation } from '@react-navigation/native'
-import { FREEROLL_PRACTICE_TABS } from '@constants'
 import { useStores } from '@models'
 
 interface PokerTutorialSecondHandModalProps {
   table?: any
-  modals? : any
+  modals?: any
 }
 
 export const PokerTutorialSecondHandModal = observer(
@@ -42,18 +41,24 @@ export const PokerTutorialSecondHandModal = observer(
       secondRoundModalRef.current?.hide()
     }).current
 
-    const navigateToPracticeGames = () => {
+    const joinPracticeTable = async() => {
+      const { configId, buyInAmount, gameType, bigblind, miniGameType, coinType } = store.AppStaticConfigStore.cashGameConfig.practiceTableConfig
+
+      store.PokerTables.joinGameRequest(configId, buyInAmount, gameType, bigblind, miniGameType, coinType)
+    }
+
+    const navigateToPracticeGames = async () => {
       const { tutorialScreenNo } = store.UserStore
       const { appLanguage } = store.AppStateStore
-      hide()
-      modals.closeTutorial?.current?.closeTutorial({ tutorialClosedManually: true })
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_PRACTICE_CLICKED, store.AuthStore, {
         screen_number: tutorialScreenNo,
         hands_completed: 1,
         source: 'manual',
         language: appLanguage,
       })
-      navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
+      modals.closeTutorial?.current?.closeTutorial(true, false)
+      joinPracticeTable()
+      hide()
     }
 
     const continueTutorial = () => {
@@ -84,16 +89,16 @@ export const PokerTutorialSecondHandModal = observer(
           <CustomTouchableOpacity style={styles.CloseButtonContainer} onPress={hide}>
             <CustomImage source={images['image_close']} style={styles.CloseButton} />
           </CustomTouchableOpacity>
-          <Text style={styles.Title}>{translate('tutorial.congratulations').toUpperCase()}</Text>
-          <Text style={styles.SubTitle}>{translate('tutorial.nowStartPlaying')}</Text>
+          <CustomText style={styles.Title}>{translate('tutorial.congratulations').toUpperCase()}</CustomText>
+          <CustomText style={styles.SubTitle}>{translate('tutorial.nowStartPlaying')}</CustomText>
           <View style={styles.Image}>
             <CustomImage source={images['image_practice_poker']} style={styles.PracticePokerImage} resizeMode={'contain'} />
           </View>
           <CustomTouchableOpacity style={[styles.ButtonContainer, styles.GreenButton]} onPress={navigateToPracticeGames}>
-            <Text style={styles.AnotherRound}>{translate('tutorial.playPracticeGames').toUpperCase()}</Text>
+            <CustomText style={styles.AnotherRound}>{translate('tutorial.playPracticeGames').toUpperCase()}</CustomText>
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.ButtonContainer} onPress={continueTutorial}>
-            <Text style={styles.AnotherRound}>{translate('tutorial.playAnotherRound').toUpperCase()}</Text>
+            <CustomText style={styles.AnotherRound}>{translate('tutorial.playAnotherRound').toUpperCase()}</CustomText>
           </CustomTouchableOpacity>
         </View>
       </SwipeModal>

@@ -1,3 +1,5 @@
+import { GAME_TYPE } from "@constants"
+
 export const cashGameConfig = {
   tagsEnabled: false,
   tagInfo: [
@@ -56,4 +58,12 @@ export const cashGameConfig = {
     }
   ],
   funBannersEnabled: true,
+  practiceTableConfig: {
+    configId: 0,
+    buyInAmount: 6000,
+    gameType: GAME_TYPE.RING_GAME,
+    bigblind: 50,
+    miniGameType: 2,
+    coinType: 2,
+  }
 }

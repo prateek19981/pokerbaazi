@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { CustomAnimatedButtonWithLottie, CustomImage, CustomImageBackground, SwipeModal, StatusBar } from '@components'
@@ -7,15 +7,15 @@ import { colors } from '@theme'
 import { styles } from './head-to-practice-table-modal.styles'
 import { observer } from 'mobx-react-lite'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { useFocusEffect } from '@react-navigation/native'
 import { translate } from '@translate'
-import { FREEROLL_PRACTICE_TABS } from '@constants'
+import { GAME_TYPE } from '@constants'
 import { useStores } from '@models'
 
 export const HeadToPracticeTableModal = observer(() => {
-  const navigation = useNavigation()
   const store = useStores()
   const buttonAnimationRef = useRef(null)
+  const [loading, setLoading] = useState(false)
 
   const { headToPracticeGamesModalVisible } = store.UserStore
   const { appLanguage } = store.AppStateStore
@@ -41,7 +41,15 @@ export const HeadToPracticeTableModal = observer(() => {
     store.UserStore.setHeadToPracticeGamesModalVisible(false)
   }).current
 
-  const navigateToPracticeTable = useRef((userClicked?: boolean) => {
+  const joinPracticeTable = async() => {
+    const { configId, buyInAmount, gameType, bigblind, miniGameType, coinType } = store.AppStaticConfigStore.cashGameConfig.practiceTableConfig
+
+    setLoading(true)
+    await store.PokerTables.joinGameRequest(configId, buyInAmount, gameType, bigblind, miniGameType, coinType)
+    setLoading(false)
+  }
+
+  const navigateToPracticeTable = useRef(async(userClicked?: boolean) => {
     const { tutorialScreenNo, headToPracticeGamesModalVisible } = store.UserStore
     const { appLanguage } = store.AppStateStore
 
@@ -56,8 +64,8 @@ export const HeadToPracticeTableModal = observer(() => {
       language: appLanguage
     })
 
+    await joinPracticeTable()
     hide()
-    navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name })
     buttonAnimationRef.current?.resetAnimation()
   }).current
 
@@ -88,6 +96,7 @@ export const HeadToPracticeTableModal = observer(() => {
               <View style={styles.ButtonContainer}>
                 <CustomAnimatedButtonWithLottie
                   ref={buttonAnimationRef}
+                  loading={loading}
                   onPress={navigateToPracticeTable}
                   title={translate('tutorial.headToPracticeTable').toUpperCase()}
                 />

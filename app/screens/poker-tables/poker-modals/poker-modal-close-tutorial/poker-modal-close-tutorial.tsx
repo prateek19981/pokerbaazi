@@ -26,12 +26,14 @@ export const PokerModalCloseTutorial = observer(
     const closeTutorialRef = useRef(null)
     const videoRef = useRef(null)
 
-    const goBack = useRef((tutorialClosedManually) => {
+    const goBack = useRef((tutorialClosedManually, navigateToHome) => {
       if (!tutorialClosedManually) {
         store.UserStore.setHeadToPracticeGamesModalVisible(true)
       }
       navigation.dispatch((state) => CommonActions.reset({ ...state, history: [] }))
-      navigation.navigate('HomeNavigator')
+      if (navigateToHome) {
+        navigation.navigate('HomeNavigator')
+      }
     }).current
 
     /** Looping through all the events that are ongoing to pause or resume all those events
@@ -90,7 +92,7 @@ export const PokerModalCloseTutorial = observer(
       closeTutorialRef.current?.hide()
     }).current
 
-    const closeTutorial = useRef((tutorialClosedManually?) => {
+    const closeTutorial = useRef((tutorialClosedManually = false, navigateToHome = true) => {
       const tableToExit = store.PokerTables.activeTable
 
       store.AppStateStore.setTutorialClosed(false)
@@ -98,7 +100,7 @@ export const PokerModalCloseTutorial = observer(
       if (tableToExit) {
         tableToExit.setTableExiting(true)
         tableToExit.c.fireAnimationEvent('table-tutorial-reset-audio', {})
-        goBack(tutorialClosedManually)
+        goBack(tutorialClosedManually, navigateToHome)
         store.PokerTables?.exitTable(tableToExit, false)
         tableToExit.setPlayingTutorial(false)
       }

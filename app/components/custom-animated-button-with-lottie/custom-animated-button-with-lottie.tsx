@@ -1,14 +1,16 @@
 import React, { forwardRef, memo, useImperativeHandle } from 'react'
-import { Text, View } from 'react-native'
-import { CustomImage, CustomTouchableOpacity } from '../custom-native-components'
+import { ActivityIndicator, View } from 'react-native'
+import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { AndroidUtils, images, animateTiming } from '@utils'
 
 import { styles } from './custom-animated-button-with-lottie.styles'
 import { CustomLottieView } from '../custom-lottie-view'
 import downArrowLottie from './assets/down-arrow.json'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 'react-native-reanimated'
+import { colors } from '@theme'
 
 interface CustomAnimatedButtonProps {
+  loading?: boolean
   title: string
   showLottie?: boolean
   containerStyle?: any
@@ -18,7 +20,7 @@ interface CustomAnimatedButtonProps {
 
 export const CustomAnimatedButtonWithLottie = memo(
   forwardRef((props: CustomAnimatedButtonProps, ref) => {
-    const { title, containerStyle, animationDuration, onPress } = props
+    const { title, containerStyle, animationDuration, onPress, loading } = props
     const progress = useSharedValue(0)
 
     const progressStyle = useAnimatedStyle(() => {
@@ -47,11 +49,18 @@ export const CustomAnimatedButtonWithLottie = memo(
       <View style={containerStyle}>
         <CustomLottieView style={styles.DownArrowLottie} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
         <CustomTouchableOpacity style={styles.ButtonContainer} onPress={handleOnPress} activeOpacity={0.7}>
-          <>
-            <Animated.View style={[styles.Progress, !AndroidUtils.isDeprecatedAndroid() && progressStyle]}></Animated.View>
-            <Text style={styles.ButtonText}>{title}</Text>
-            <CustomImage source={images['image_ribbon']} style={styles.RibbonImage} />
-          </>
+          {loading ? (
+            <View style={styles.LoadingContainer}>
+              <CustomText style={styles.LoadingText}>Loading</CustomText>
+              <ActivityIndicator color={colors.palette.white} />
+            </View>
+          ) : (
+            <>
+              <Animated.View style={[styles.Progress, !AndroidUtils.isDeprecatedAndroid() && progressStyle]}></Animated.View>
+              <CustomText style={styles.ButtonText}>{title}</CustomText>
+              <CustomImage source={images['image_ribbon']} style={styles.RibbonImage} />
+            </>
+          )}
         </CustomTouchableOpacity>
       </View>
     )
