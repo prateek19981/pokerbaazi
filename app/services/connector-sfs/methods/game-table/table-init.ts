@@ -1,11 +1,12 @@
 import { TABLE_INIT_REQUEST } from '../sfs-connector-methods'
-import { Sentry } from '../../../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 import { RoomHandler } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID, HAND_RANK } from '../../constants'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
 import { joinRoomQueue } from '@services'
+import { Device } from '@baazi-games/rn-utils-device'
 
 async function tableInitRequest(this:RoomHandler) {
   this.sendExtensionRequest(TABLE_INIT_REQUEST, null, this.room)
@@ -589,6 +590,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const { isFolded, isSitOut } = getUserStateInfo.call(this, params)
     const betChips = getBetChipsInfo.call(this, params)
     const removeChipsData = getRemoveChipsData.call(this, params)
+    const waitingListDetails = getWaitingListInfo.call(this, params)
 
     const { isJoinSimilarTableAllowed, maxTablesPerUser } = getJoinSimilarData.call(this, params)
 
@@ -795,12 +797,13 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     }
 
     // Show/Hide waiting list
-    // if (!userSeated && waitingListDetails.showCheckbox) {
-    //   this.fireAnimationEvent('table-waiting-list-show', waitingListDetails)
-    // } else {
-    //   this.fireAnimationEvent('table-waiting-list-hide', hideMessageState)
-    // }
-
+    if (!Device.isRelease) {
+      if (!userSeated && waitingListDetails.showCheckbox) {
+        this.fireAnimationEvent('table-waiting-list-show', waitingListDetails)
+      } else {
+        this.fireAnimationEvent('table-waiting-list-hide', hideMessageState)
+      }
+    }
     // Show hide user tab indicator
     if (userInGame && (turnSeatId === gameState.userSeatId)) {
       this.fireAnimationEvent('table-player-tab-timer-show', hideUserCards)

@@ -1,6 +1,6 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const FTDBonusModel = types
@@ -10,26 +10,25 @@ export const FTDBonusModel = types
     isLoading: true,
     bonusLedger: { totalRecords: 0, list: [] },
     ledgerItemsOffset: 0,
-    ftdBonusDetails: {}
+    ftdBonusDetails: {},
   }))
-  .actions(self => ({
-    getBonusOverview: flow(function *() {
+  .actions((self) => ({
+    getBonusOverview: flow(function* () {
       self.isLoading = true
       try {
         const response = yield Api.getFTDBonusOverview()
         self.ftdBonusDetails = response?.msg?.data
-      }
-      catch (error) {
+      } catch (error) {
         self.rootStore.showApiError({
           error,
           defaultError: 'somethingWentWrong',
-          sentryLogText: 'getFTDBonusOverview'
+          sentryLogText: 'getFTDBonusOverview',
         })
       }
       self.isLoading = false
     }),
 
-    getBonusLedger: flow(function *(offset: number) {
+    getBonusLedger: flow(function* (offset: number) {
       if (offset) {
         self.ledgerItemsOffset += offset
       } else {
@@ -38,18 +37,17 @@ export const FTDBonusModel = types
       }
       try {
         const response = yield Api.getFTDBonusLedger({ offset: self.ledgerItemsOffset, limit: 20 })
-        const { list = [], totalRecords = 0 } : any = response?.msg?.data || { }
+        const { list = [], totalRecords = 0 }: any = response?.msg?.data || {}
         if (offset) {
           self.bonusLedger = { list: [...self.bonusLedger.list, ...list], totalRecords }
         } else {
           self.bonusLedger = { list, totalRecords }
         }
-      }
-      catch (error) {
+      } catch (error) {
         self.rootStore.showApiError({
           error,
           defaultError: 'somethingWentWrong',
-          sentryLogText: 'getFTDBonusLedger'
+          sentryLogText: 'getFTDBonusLedger',
         })
       }
       self.isLoading = false
@@ -60,5 +58,5 @@ export const FTDBonusModel = types
       self.bonusLedger = { totalRecords: 0, list: [] }
       self.ledgerItemsOffset = 0
       self.ftdBonusDetails = {}
-    }
+    },
   }))

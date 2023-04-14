@@ -2,10 +2,10 @@ import { PixelRatio } from 'react-native'
 import { getBuildVersion, getPackVersion } from './version'
 import { Device } from '@baazi-games/rn-utils-device'
 import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid'
-import { Sentry } from '../services/sentry'
+import { Sentry } from '@services'
 import { getFirebaseNotificationToken } from '../services/firebase-messaging'
 import { Shield } from '../services/shield-io'
-import { BaaziLocationCheck, GameLoginApiRequest } from '../services/account-api/network/api-types'
+import { BaaziLocationCheck, GameLoginApiRequest } from '../services/account-api'
 import { AndroidUtils } from './device-native-utils.android'
 
 interface CommonDeviceParamsInterface {
@@ -89,19 +89,19 @@ const getCommonParams = async (forceRefresh = false) => {
     const firebaseData = await getFirebaseNotificationToken()
 
     commonDeviceParams = {
-      'device_fingerprint': getDeviceFingerprintId(),
-      'app_type': Device.appType,
-      'for_app': Device.appGroupType,
-      'screen_size': getScreenSize(),
-      'operating_system': getOS(),
-      'device_type': '2', // Default for mobile,
-      'device_model': getDeviceModel(),
-      'device_unique_id': getDeviceId(),
-      'device_ad_identifier': await getDeviceAdId(),
-      'pack_version': getPackVersion(),
-      'build_version': getBuildVersion(),
-      'device_token': firebaseData.deviceToken,
-      'user_id_game': await Shield.getSessionId(),
+      device_fingerprint: getDeviceFingerprintId(),
+      app_type: Device.appType,
+      for_app: Device.appGroupType,
+      screen_size: getScreenSize(),
+      operating_system: getOS(),
+      device_type: '2', // Default for mobile,
+      device_model: getDeviceModel(),
+      device_unique_id: getDeviceId(),
+      device_ad_identifier: await getDeviceAdId(),
+      pack_version: getPackVersion(),
+      build_version: getBuildVersion(),
+      device_token: firebaseData.deviceToken,
+      user_id_game: await Shield.getSessionId(),
     }
   }
   return commonDeviceParams
@@ -112,21 +112,21 @@ const getSignInParams = async () => {
     const commonParams = await getCommonParams()
     // Specify sign-in specific params if any
     return {
-      ...commonParams
+      ...commonParams,
     }
   } catch (error) {
     Sentry.log(`Error while preparing sign in params: ${error}`)
     // Return required fields with default values
     return {
-      'app_type': 0,
-      'device_type': '2',
-      'device_fingerprint': 'NOT_FOUND',
-      'screen_size': 'NOT_FOUND',
-      'operating_system': 'NOT_FOUND',
-      'device_model': '',
-      'device_unique_id': '',
-      'pack_version': '',
-      'build_version': '',
+      app_type: 0,
+      device_type: '2',
+      device_fingerprint: 'NOT_FOUND',
+      screen_size: 'NOT_FOUND',
+      operating_system: 'NOT_FOUND',
+      device_model: '',
+      device_unique_id: '',
+      pack_version: '',
+      build_version: '',
     }
   }
 }
@@ -136,26 +136,26 @@ const getSignUpParams = async (signUpCode?: string) => {
     const commonParams = await getCommonParams()
     // Specify signup specific params
     const signUpParams: any = {
-      'reg_type_id': 2, // Default for mobile app
+      reg_type_id: 2, // Default for mobile app
     }
     if (signUpCode) signUpParams['sign_up_code'] = signUpCode
     return {
       ...commonParams,
-      ...signUpParams
+      ...signUpParams,
     }
   } catch (error) {
     Sentry.log(`Error while preparing sign up params: ${error}`)
     // Return required fields with default values
     return {
-      'app_type': 0,
-      'device_type': '2',
-      'device_fingerprint': 'NOT_FOUND',
-      'screen_size': 'NOT_FOUND',
-      'operating_system': 'NOT_FOUND',
-      'device_model': '',
-      'device_unique_id': '',
-      'pack_version': '',
-      'build_version': '',
+      app_type: 0,
+      device_type: '2',
+      device_fingerprint: 'NOT_FOUND',
+      screen_size: 'NOT_FOUND',
+      operating_system: 'NOT_FOUND',
+      device_model: '',
+      device_unique_id: '',
+      pack_version: '',
+      build_version: '',
     }
   }
 }
@@ -168,9 +168,13 @@ const getGameLoginParams = async (): Promise<GameLoginApiRequest> => {
     device_identifiers: {
       device_ad_identifier: commonParams.device_ad_identifier,
       device_fingerprint: commonParams.device_fingerprint,
-      device_unique_id: commonParams.device_unique_id
+      device_unique_id: commonParams.device_unique_id,
     },
-    device_info: { device_model: commonParams.device_model, operating_system: commonParams.operating_system, screen_size: commonParams.screen_size }
+    device_info: {
+      device_model: commonParams.device_model,
+      operating_system: commonParams.operating_system,
+      screen_size: commonParams.screen_size,
+    },
   }
 }
 
@@ -181,7 +185,7 @@ const getGameLoginLocationCheckParams = async (userSession): Promise<BaaziLocati
     login_ref_no: userSession.loginRefNo,
     organization_name: 'POKERBAAZI',
     user_id_game: await Shield.getSessionId(),
-    installed_apps: await AndroidUtils.getApps()
+    installed_apps: await AndroidUtils.getApps(),
   }
 }
 

@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 import { SnackbarStatus, SnackbarStatusColor } from '@constants'
 
-import { SwipeModal } from '../../../swipe-modal'
+import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { styles } from './snackbar.style'
 
 interface ToastProps {

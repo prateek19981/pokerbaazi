@@ -3,12 +3,10 @@ import { flow, types } from 'mobx-state-tree'
 import { getCommonParams, OTPReader } from '@utils'
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api, API_OK } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { API_OK } from '../../services/account-api/network/api-constants'
 
-const otpActions = self => ({
-
+const otpActions = (self) => ({
   setOTP: (otp: string) => {
     self.otp = otp
   },
@@ -53,7 +51,7 @@ const otpActions = self => ({
    */
   requestOtp: flow(function* (screenId: string, payload = {}) {
     // withdraw/change-pwd/reset-pwd/2fa/app-download/register/login
-    payload = { 'send_to': 'both', ...payload }
+    payload = { send_to: 'both', ...payload }
 
     try {
       self.startListeningForOTP()
@@ -68,10 +66,13 @@ const otpActions = self => ({
       const { kind } = response
       return kind === API_OK
     } catch (error) {
-      self.rootStore.ToasterStore.showSnackbar({
-        status: SNACKBAR_STATUS.ERROR,
-        error: error.message || '',
-      }, { translate: false, priority: ToasterPriority.HIGH })
+      self.rootStore.ToasterStore.showSnackbar(
+        {
+          status: SNACKBAR_STATUS.ERROR,
+          error: error.message || '',
+        },
+        { translate: false, priority: ToasterPriority.HIGH },
+      )
       self.toggleOTPDialog(screenId, false)
       self.sendingOTP = false
       self.setListenForOtp(false)
@@ -89,7 +90,7 @@ const otpActions = self => ({
     self.otp = ''
     self.emailOtp = ''
     self.isListenForOtp = false
-  }
+  },
 })
 
 export const OtpModel = types

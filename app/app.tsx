@@ -31,6 +31,8 @@ import {
 } from '@utils'
 import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging } from '@services'
 import { translate } from '@translate'
+import { ApiService } from './services/account-api'
+import { config } from '@config'
 
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
@@ -76,9 +78,12 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   const onNotificationClickedListener = useRef((remoteMessage) => {
     handleNotificationClicked(remoteMessage, store, appNavRef.current)
   }).current
+  const logout = async () => {
+    await store.logout()
+  }
 
   const appInitialize = async () => {
-    await Storage.initStorage()
+    await Storage.init({ securely: Device.isProd, logger: Logger })
     store = rootStoreRef.current = await initStore()
 
     if (!Device.isRelease && store.DebuggerStore.networkLoggingEnabled) {
@@ -96,7 +101,9 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     CleverTap.addInAppNotificationClickedListener(onNotificationClickedListener)
     Biometrics.initBiometrics(true)
     Logger.init()
+    ApiService.getInstance().init(Device.isProd ? 'prod' : 'qa', config)
     CustomImagePreload([images['image_nps_default_video_banner'], images['image_nps_video_error']])
+    ApiService.getInstance().logoutHandler(logout)
 
     setCanRenderApp(true)
 
@@ -111,13 +118,11 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       if (props.UIApplicationLaunchOptionsRemoteNotificationKey) {
         await Storage.save('IOS_NOTIFICATION', props.UIApplicationLaunchOptionsRemoteNotificationKey.data, false)
       }
-
     })()
 
     return () => {
       CleverTap.removeNotificationClickedListener()
     }
-
   }, [])
 
   return useMemo(() => {
@@ -149,7 +154,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
         </RootStoreProvider>
       </GestureHandlerRootView>
     )
-
   }, [canRenderApp])
 })
 

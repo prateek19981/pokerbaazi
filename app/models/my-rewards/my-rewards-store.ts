@@ -3,12 +3,11 @@ import { flow, types } from 'mobx-state-tree'
 import { getDateInUTC, isEmpty } from '@utils'
 import { config } from '@config'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { getDeepClone } from '../../utils/helper'
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
-const rewardsActions = self => ({
+const rewardsActions = (self) => ({
   openSuccessModal: (screenId: string, message: string) => {
     self.successModalMessage = { ...self.successModalMessage, [screenId]: message }
   },
@@ -29,7 +28,7 @@ const rewardsActions = self => ({
       self.defaultOrAnyAvailableAddress = self.otherAddresses[0] || {}
       self.otherAddresses.splice(0, 1)
     }
-    self.allAddresses = [self.defaultOrAnyAvailableAddress, ...self.otherAddresses].filter(value => Object.keys(value).length !== 0)
+    self.allAddresses = [self.defaultOrAnyAvailableAddress, ...self.otherAddresses].filter((value) => Object.keys(value).length !== 0)
   },
 
   toggleDialog: (screenId: string, status = false): void => {
@@ -249,9 +248,7 @@ const rewardsActions = self => ({
 
   fetchRewardsStoreAddressModalStates: flow(function* () {
     try {
-      const params = [
-        { key: 'type', value: 'allowed' },
-      ]
+      const params = [{ key: 'type', value: 'allowed' }]
       const resp = yield Api.getMyRewardsStoreAddressModalStates(params)
       self.rewardStoreStates = resp.msg.statesList
     } catch (error) {
@@ -304,7 +301,7 @@ const rewardsActions = self => ({
         })
       }
     }
-  })
+  }),
 })
 
 export const MyRewardsModel = types

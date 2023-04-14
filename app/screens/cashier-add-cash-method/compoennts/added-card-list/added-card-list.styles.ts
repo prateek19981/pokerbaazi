@@ -51,11 +51,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   AddedCardContainer: {
     backgroundColor: colors.cardViewBackgroundColor,
-    paddingVertical: 16,
-    marginLeft: 14,
-    paddingRight: 18,
-    borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
-    borderBottomWidth: 1
+    // paddingVertical: 16,
+    // marginLeft: 14,
+    // paddingRight: 18,
+    // padding: 14,
+    // borderBottom: 'dashed',
+    // borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
+    // borderBottomWidth: 1,
+    // borderRadius: 10
   } as ViewStyle,
 
   AddedCardInfoContainer: {
@@ -66,7 +69,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardNumberContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    flex: 1
   } as ViewStyle,
+  Flex: {
+    flex: 1,
+    justifyContent: 'center',
+  },
 
   CardImageContainer: {
     minWidth: 40,
@@ -74,18 +82,37 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 14
   } as ViewStyle,
 
+  RecommendedIconContainer: {
+    borderRadius: 8,
+    borderColor: colors.palette.whiteD3,
+    padding: 10,
+    borderWidth: 1,
+    height: 40,
+    width: 40,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 10
+  } as ViewStyle,
+
   MasterCardImage: {
-    height: 18,
-    width: 30,
+    height: 36,
+    width: 36,
     resizeMode: 'contain'
   } as ImageStyle,
 
   CardNumberText: {
-    fontSize: 14,
+    fontSize: 16,
     fontFamily: fonts.medium,
-    color: colors.inverseBlackWhiteColor,
-    lineHeight: 20,
+    color: colors.palette.grey8C,
+    // color: colors.palette.grey8C,
+    // lineHeight: 20,
+    marginTop: 4
   } as TextStyle,
+
+  DashedBorder: {
+    color: colors.palette.whiteD3,
+    paddingVertical: 5
+  }as TextStyle,
 
   RadioButton: {
     height: 22,

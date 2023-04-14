@@ -3,7 +3,7 @@ import { types, flow } from 'mobx-state-tree'
 import { DATE_FORMAT, Device, getFormattedDate, getMillis } from '@utils'
 import { config } from '@config'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const AppBannersModel = types
@@ -18,8 +18,8 @@ export const AppBannersModel = types
     isVisible: false,
     isMinimised: false,
   }))
-  .actions(self => ({
-    setVisible: visible => {
+  .actions((self) => ({
+    setVisible: (visible) => {
       self.isVisible = visible
     },
     toggleMinimise: () => {
@@ -32,11 +32,11 @@ export const AppBannersModel = types
       self.isMinimised = isMinimised
     },
   }))
-  .actions(self => ({
-    fetchAppBanners: flow(function*() {
+  .actions((self) => ({
+    fetchAppBanners: flow(function* () {
       const payload = [
         { key: 'app_type', value: [Device.appType, Device.defaultAppType] },
-        { key: 'banner_category', value: 4 }
+        { key: 'banner_category', value: 4 },
       ]
       try {
         const response = yield Api.getAppBanner(payload)
@@ -61,5 +61,5 @@ export const AppBannersModel = types
       } catch (err) {
         // Sentry.log(`Fetch app banners: ${err}`)
       }
-    })
+    }),
   }))

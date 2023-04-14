@@ -2,13 +2,14 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomPressable, CustomText, CustomTextInput, SwipeModalNonAnimated } from '@components'
+import { CustomPressable, CustomText, CustomTextInput, ModalType, SwipeModal } from '@components'
 
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { Device } from '@utils'
+import { Device, EVENT_INITIATIONS } from '@utils'
 import { useStores } from '@models'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
@@ -45,8 +46,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const buyChips = useRef(() => {
     hide()
     if (Device.isFull) {
-      const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-      navigation.navigate('CashierAddCash', params)
+      PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.GAME_TABLE)
     } else {
       store.CashierStore.claimPracticeChips()
     }
@@ -110,7 +110,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    <SwipeModalNonAnimated
+    <SwipeModal
       ref={commonModalRef}
       tag={'PokerModalCommon'}
       onBackdropPress={hide}
@@ -118,6 +118,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       showHeader={false}
       contentContainerStyle={styles.Container}
       modalStyle={styles.Modal}
+      modalType={ModalType.NON_ANIMATED}
     >
 
       <CustomTextInput
@@ -172,7 +173,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         )) : null}
       </View>
 
-    </SwipeModalNonAnimated>
+    </SwipeModal>
   )
 }),
 () => true

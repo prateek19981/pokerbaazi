@@ -1,4 +1,4 @@
-import { getRemoteSource, getSource } from './images.utils'
+import { getRemoteSource, getSource } from '@baazi-games/rn-utils-images'
 import { config } from '@config'
 
 export const remoteImages = {
@@ -12,6 +12,5 @@ export const remoteImages = {
 
 export const images = {
   ...remoteImages,
-  'image_splash': getSource(require('../../screens/app-starter/assets/splash-screen-free.webp')),
   'signup_brand_logo': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/sign-up-brand-logo-school.webp')),
 }

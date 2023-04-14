@@ -2,7 +2,7 @@ import { types, flow } from 'mobx-state-tree'
 
 import { INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS } from '@constants'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const UserTicketsConstants = {
@@ -24,7 +24,7 @@ export const UserTicketsModel = types
     totalPastRecords: 0,
     personalisedTargetTickets: [],
     isLoadingPersonalisedTargetTickets: false,
-    totalRecords: 0
+    totalRecords: 0,
   }))
   .actions((self) => ({
     updateTickets: (result: any, reset: boolean) => {
@@ -57,11 +57,10 @@ export const UserTicketsModel = types
     resetData: () => {
       self.tournaments = {}
       self.pastTickets = []
-    }
+    },
   }))
 
   .actions((self) => ({
-
     getUserTickets: flow(function* (screenId: string, type = 'upcoming', offset = 0, ticketType = '') {
       try {
         if (offset === 0) {
@@ -73,17 +72,15 @@ export const UserTicketsModel = types
           { key: 'type', value: type },
           { key: 'offset', value: self.offset[screenId] },
           { key: 'limit', value: UserTicketsConstants.STANDARD_LIMIT },
-          { key: 'sub_type', value: 'app' }
+          { key: 'sub_type', value: 'app' },
         ]
 
         if (ticketType === 'used' || ticketType === 'expired') params.push({ key: 'ticket_type', value: ticketType })
 
         const data = yield Api.getUserTickets(params)
         if (data.msg) {
-          if (type === 'upcoming')
-            self.updateTickets(data.msg, self.offset[screenId] === 0)
-          else
-            self.updatePastTickets(data.msg, self.offset[screenId] === 0, ticketType)
+          if (type === 'upcoming') self.updateTickets(data.msg, self.offset[screenId] === 0)
+          else self.updatePastTickets(data.msg, self.offset[screenId] === 0, ticketType)
         } else {
           self.rootStore.ToasterStore.showSnackbar({
             id: screenId,
@@ -95,7 +92,7 @@ export const UserTicketsModel = types
         self.rootStore.showApiError({ error, defaultError: 'userTicketFailed', sentryLogText: 'getUserTickets' })
       }
     }),
-    getPersonalisedTargetTickets: flow(function* (screenId: string, type = 'past', source:'personalized_target', pageNum?: number) {
+    getPersonalisedTargetTickets: flow(function* (screenId: string, type = 'past', source: 'personalized_target', pageNum?: number) {
       try {
         self.isLoadingPersonalisedTargetTickets = true
         const params = [
@@ -103,7 +100,7 @@ export const UserTicketsModel = types
           { key: 'ticket_source', value: source },
           { key: 'sub_type', value: 'app' },
           { key: 'limit', value: RECORD_LIMIT },
-          { key: 'offset', value: pageNum }
+          { key: 'offset', value: pageNum },
         ]
         const data = yield Api.getPersonalisedTargetTickets(params)
         const { tickets, totalRecords } = data.msg
@@ -121,7 +118,7 @@ export const UserTicketsModel = types
         self.isLoadingPersonalisedTargetTickets = false
         self.rootStore.showApiError({ error, defaultError: 'userTicketFailed', sentryLogText: 'getUserTickets' })
       }
-    })
+    }),
   }))
 
-export type UserTicketsStoreType = typeof UserTicketsModel.Type;
+export type UserTicketsStoreType = typeof UserTicketsModel.Type

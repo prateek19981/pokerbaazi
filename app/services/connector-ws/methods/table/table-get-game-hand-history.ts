@@ -1,5 +1,5 @@
 import { Logger } from '@baazi-games/rn-services-logger'
-import { Sentry } from '../../../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 import { TableConnector } from '../../connector'
 
 function getCardRank(this: TableConnector, rank: string) {

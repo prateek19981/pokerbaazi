@@ -3,7 +3,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 
 import { config } from '@config'
 
-import { Sentry } from '../services/sentry'
+import { Sentry } from '@services'
 
 export const sounds = {
   check: { file: 'player_action_check.mp3', title: 'Check', icon: '', count: 1 },

@@ -2,7 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { DIALOG_STATE } from '@constants'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const MyCareerModel = types
@@ -11,11 +11,11 @@ export const MyCareerModel = types
   .volatile(() => ({
     isStatsLoading: {
       cash: true,
-      tournament: true
+      tournament: true,
     },
     data: {
       cash: {},
-      tournament: {}
+      tournament: {},
     },
     filter: {},
     noStatisticFound: false,
@@ -63,7 +63,7 @@ export const MyCareerModel = types
             self.rootStore.ToasterStore.showDialog({
               status: DIALOG_STATE.NONE,
               header: 'accountApi.noCareerStatisticsFoundHeader',
-              message: 'accountApi.noCareerStatisticsFoundMessage'
+              message: 'accountApi.noCareerStatisticsFoundMessage',
             })
           } else {
             self.rootStore.showApiError({ error, defaultError: 'getMyCareerStatsFailed', sentryLogText: 'getMyCareerStats' })
@@ -72,5 +72,5 @@ export const MyCareerModel = types
         self.setStatsLoading(gameType, false)
         return self.data
       }
-    })
+    }),
   }))

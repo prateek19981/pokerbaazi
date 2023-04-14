@@ -4,9 +4,11 @@ import { sortBy } from 'lodash'
 import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { Sentry } from '@services'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+
+const MAX_POLLING_TIMER = 300 // seconds
+const POLLING_INTERVAL = 5 // seconds
 
 const defaultPaymentStatusInfo = {
   amount: '',
@@ -28,8 +30,7 @@ const defaultPaymentStatusInfo = {
   fppBonus: 0,
 }
 
-const updateDataActions = self => ({
-
+const updateDataActions = (self) => ({
   setGatewayLoadingStatus: (isPaymentGatewayLoading: boolean) => {
     if (self.isPaymentGatewayLoading !== isPaymentGatewayLoading) {
       self.isPaymentGatewayLoading = isPaymentGatewayLoading
@@ -83,9 +84,10 @@ const updateDataActions = self => ({
   },
 
   updateTransactionId: (txnid) => {
-    if (self.paymentParameters?.txnid !== txnid) {
-      self.paymentParameters = { txnid, surl: '', furl: '' }
-    }
+    if (!self.paymentParameters.some(pay => pay.txnid === txnid))
+      self.paymentParameters.push({ txnid, surl: '', furl: '' })
+    if (!self.permanentPayments.some(pay => pay.txnid === txnid))
+      self.permanentPayments.push({ txnid, surl: '', furl: '' })
   },
 
   clearPaymentState: (isDetailsSubmitted = false, isAborted = false) => {
@@ -94,9 +96,10 @@ const updateDataActions = self => ({
       appliedDepositCode: self.appliedDepositCode,
       amount: self.amount,
       selectedPaymentMethod: self.selectedPaymentMethod,
-      paymentStatus: !isDetailsSubmitted && !isAborted ? 'failed' : '',
+      paymentStatus: !isDetailsSubmitted && !isAborted ? 'Failed' : '',
       minDepositForAppliedCode: self.minDepositForAppliedCode,
     }
+    // self.pollingCount = 0
     self.paymentUrl = ''
     self.updateSelectedNetBankingOption({ value: '', label: '' })
     self.selectedWallet = { name: '', code: '' }
@@ -110,19 +113,53 @@ const updateDataActions = self => ({
     self.lastTransaction = {}
   },
 
+  showPaymentNudge: async (value, right = true, swipe = false) => {
+    if (!value) {
+      if (swipe) {
+        if (right && self.paymentParameters.length > 1)
+          self.paymentParameters.shift()
+        else if (!right && self.paymentParameters.length !== self.permanentPayments.length) {
+          const index = self.permanentPayments.length - self.paymentParameters.length - 1
+          self.paymentParameters.unshift(self.permanentPayments[index])
+        }
+      } else {
+        self.paymentParameters.shift()
+        self.permanentPayments.shift()
+      }
+
+      if (self.paymentParameters?.length > 0) {
+        await self.clearPaymentState(false, false)
+        await self.clearGetPaymentStatusPolling()
+        await self.getPaymentStatus()
+        const remainingSeconds = MAX_POLLING_TIMER - parseInt(`${(new Date().getTime() - new Date(self.paymentStatusInfo.createdDate).getTime()) / 1000}`)
+        self.startPaymentStatusPolling(remainingSeconds > 0 ? remainingSeconds : 0)
+      }
+    }
+    // self.showPaymentNudge = value
+  },
+
+  nudgePollingHandler: (value) => {
+    self.nudgePolling = value
+    // self.pollingTimeLeft = nudgePollingTimerLeft
+    self.clearGetPaymentStatusPolling()
+  },
+
+  clearPaymentStatus: () => {
+    self.paymentStatusInfo.paymentStatus = ''
+  },
+
   clearPaymentData: () => {
     self.paymentStatusInfo = defaultPaymentStatusInfo
   },
-
 })
 
 const paymentActions = (self) => ({
   getAddCashPayloads: () => {
     const paymentMethodPayloads = {
-      'amount': self.amount,
-      'code': self.appliedDepositCode,
-      'gateway_code': self.selectedPaymentMode,
-      'payment_method': self.selectedPaymentMethod,
+      amount: self.amount,
+      code: self.appliedDepositCode,
+      gateway_code: self.selectedPaymentMode,
+      payment_method: self.selectedPaymentMethod,
     }
     switch (self.selectedPaymentMethod) {
       case 'card': {
@@ -151,21 +188,30 @@ const paymentActions = (self) => ({
 
   depositCash: flow(function* () {
     try {
-      let payload:any
-      if (self.selectedPaymentMode === PaymentModes.PAYU) {
+      let payload: any
+      if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
         payload = self.getAddCashPayloads()
       } else {
-        payload = { 'amount': self.amount, 'code': self.appliedDepositCode, 'gateway_code': self.selectedPaymentMode }
+        payload = { amount: self.amount, code: self.appliedDepositCode, gateway_code: self.selectedPaymentMode }
         if (self.selectedPaymentMethod === PaymentMethods.UPI) {
           payload['vpa'] = self.newUPI
         }
       }
       const { msg } = yield Api.postAddCash(payload)
       if (self.selectedPaymentMode === PaymentModes.PAYU) {
-        if (self.selectedPaymentMethod === PaymentMethods.CARD) {
-          self.paymentParameters = { ...msg.paymentParams, ccvv: self.newCard.cvv }
-        } else {
-          self.paymentParameters = msg.paymentParams
+        if (!self.paymentParameters.some(pay => pay.txnid === msg.paymentParams.txnid)) {
+          if (self.selectedPaymentMethod === PaymentMethods.CARD) {
+            self.paymentParameters.push({ ...msg.paymentParams, ccvv: self.newCard.cvv })
+          } else {
+            self.paymentParameters.push(msg.paymentParams)
+          }
+        }
+        if (!self.permanentPayments.some(pay => pay.txnid === msg.paymentParams.txnid)) {
+          if (self.selectedPaymentMethod === PaymentMethods.CARD) {
+            self.permanentPayments.push({ ...msg.paymentParams, ccvv: self.newCard.cvv })
+          } else {
+            self.permanentPayments.push(msg.paymentParams)
+          }
         }
         self.paymentUrl = msg.paymentUrl
       } else {
@@ -261,12 +307,27 @@ const paymentActions = (self) => ({
     }
   }),
 
+  updatePaymentParameters: flow(function* (pendingPayments) {
+    pendingPayments.forEach(async (payment, index) => {
+      if (!self.paymentParameters.some(pay => pay.txnid === payment.txnID))
+        self.paymentParameters.push({ txnid: payment.txnID, surl: '', furl: '' })
+      if (!self.permanentPayments.some(pay => pay.txnid === payment.txnID))
+        self.permanentPayments.push({ txnid: payment.txnID, surl: '', furl: '' })
+      if (index === 0) {
+        self.paymentStatusInfo.amount = payment.amount
+        self.clearPaymentState(false, false)
+        await self.clearGetPaymentStatusPolling()
+        const remainingSeconds = MAX_POLLING_TIMER - parseInt(`${(new Date().getTime() - new Date(payment.createdOn).getTime()) / 1000}`)
+        self.startPaymentStatusPolling(remainingSeconds > 0 ? remainingSeconds : 0)
+      }
+    })
+  }),
+
   getPaymentStatus: flow(function* () {
     try {
       self.isGettingPaymentStatus = true
       self.paymentStatusInfo.paymentStatus = ''
-
-      const payload = { txn_id: self.paymentParameters.txnid }
+      const payload = { txn_id: self.paymentParameters?.[0]?.txnid }
       const result = yield Api.getPaymentStatus(payload)
       result.msg.rcb = result.msg.rcb + ''
       self.paymentStatusInfo = result.msg
@@ -277,7 +338,11 @@ const paymentActions = (self) => ({
       }
       self.rootStore.UserStore.updateSelectedStateName(result.msg?.userSelectedState)
       self.isGettingPaymentStatus = false
+      if (['Success', 'Failed'].includes(self.paymentStatusInfo.paymentStatus)) {
+        self.clearGetPaymentStatusPolling()
+      }
     } catch (error) {
+      // self.showPaymentNudge = false
       self.isGettingPaymentStatus = false
       self.rootStore.showApiError({
         error,
@@ -287,7 +352,44 @@ const paymentActions = (self) => ({
     }
   }),
 
-  getWithdrawPaymentStatus: flow(function* (txnId :string) {
+  updatePollingTimeLeft: function() {
+    if (self.pollingTimeLeft >= 0) {
+      self.pollingTimeLeft -= 1
+      if (self.pollingTimeLeft <= 0 && (self.paymentStatusInfo.paymentStatus === 'Pending' || self.paymentStatusInfo.paymentStatus === '')) {
+        self.paymentStatusInfo.paymentStatus = 'Failed'
+        self.clearPaymentState(false, false)
+        self.clearGetPaymentStatusPolling()
+      }
+
+      if ((self.pollingTimeLeft % POLLING_INTERVAL === 0) && !(['Success', 'Failed'].includes(self.paymentStatusInfo.paymentStatus))) {
+        self.getPaymentStatus()
+      }
+    } else {
+      self.clearGetPaymentStatusPolling()
+    }
+  },
+
+  startPaymentStatusPolling: function (time = null) {
+    if (!self.nudgePolling) {
+      // self.pollingTimeLeft = Date.now() + (self.createDate + 5 * 60) // MAX_POLLING_TIMER
+      self.pollingTimeLeft = time === null ? MAX_POLLING_TIMER : time
+      self.isPolling = true
+    }
+    self.paymentStatusInfo.paymentStatus = ''
+
+    // if (self.pollingTimeLeft <= 0) self.updatePollingTimeLeft()
+
+    self.pollingTimer = setInterval(() => {
+      self.updatePollingTimeLeft()
+    }, 1000)
+  },
+
+  clearGetPaymentStatusPolling: function () {
+    self.isPolling = false
+    clearInterval(self.pollingTimer)
+  },
+
+  getWithdrawPaymentStatus: flow(function* (txnId: string) {
     try {
       const payload = { txn_id: txnId, type: 'withdraw' }
       const result = yield Api.getPaymentStatus(payload)
@@ -321,11 +423,10 @@ const paymentActions = (self) => ({
       self.rootStore.showApiError({ error, defaultError: 'deleteCardFailed', sentryLogText: 'deleteCard' })
       return false
     }
-  })
+  }),
 })
 
 const cardActions = (self) => ({
-
   updateCardList: (cardList) => {
     self.cardList = cardList
   },
@@ -345,10 +446,9 @@ const cardActions = (self) => ({
   addNewCard: (card) => {
     self.cardList = [...self.cardList, card]
   },
-
 })
 
-const upiActions = self => ({
+const upiActions = (self) => ({
   updateUPIList: (upiList) => {
     self.UpiList = upiList
   },
@@ -359,10 +459,10 @@ const upiActions = self => ({
 
   clearUpiSearch: () => {
     self.searchedUpiText = ''
-  }
+  },
 })
 
-const walletActions = self => ({
+const walletActions = (self) => ({
   updateWalletList: (walletsList) => {
     self.walletsList = walletsList
   },
@@ -371,14 +471,13 @@ const walletActions = self => ({
   },
   clearWalletSearch: () => {
     self.searchedWalletText = ''
-  }
+  },
 })
 
-const bankActions = self => ({
-
+const bankActions = (self) => ({
   updateBankList: (bankList) => {
     self.lastBankUpdatedTimeStamp = +new Date()
-    bankList = sortBy(bankList, (bank) => (bank.label))
+    bankList = sortBy(bankList, (bank) => bank.label)
     self.bankList = bankList
   },
   updateLastUsed: (lastUsed) => {
@@ -389,10 +488,10 @@ const bankActions = self => ({
   },
   clearBankSearch: () => {
     self.searchedBankText = ''
-  }
+  },
 })
 
-const views = self => ({
+const views = (self) => ({
   get searchedUpiList() {
     if (self.searchedText) {
       return self.UpiList.filter((upi) => {
@@ -422,7 +521,7 @@ const views = self => ({
     } else {
       return self.bankList
     }
-  }
+  },
 })
 export const PaymentModel = types
   .model('PaymentStore')
@@ -445,11 +544,13 @@ export const PaymentModel = types
     paymentModes: Object.values(PaymentModes),
     selectedPaymentMethod: '',
     selectedNetBankingOption: { value: '', label: '', code: '' },
-    paymentParameters: { surl: '', furl: '', txnid: '' },
+    paymentParameters: [], // { surl: '', furl: '', txnid: '' },
+    permanentPayments: [],
     isGettingPaymentStatus: true,
     selectedWallet: { name: '', code: '' },
     availableApps: null,
     lastTransaction: {},
+    // showPaymentNudge: false,
     appliedDepositCode: null,
     amountSuggestions: null,
     paymentStatusInfo: defaultPaymentStatusInfo,
@@ -458,7 +559,7 @@ export const PaymentModel = types
       id: '',
       orderId: '',
       clientAuthToken: '',
-      clientTokenExpiry: 0
+      clientTokenExpiry: 0,
     },
     newCard: {
       cardNo: '',
@@ -475,5 +576,10 @@ export const PaymentModel = types
     bankList: [],
     lastUsed: null,
     searchedBankText: '',
-    lastBankUpdatedTimeStamp: 0
+    lastBankUpdatedTimeStamp: 0,
+    isPolling: false,
+    pollingTimer: '',
+    pollingTimeLeft: 0,
+    nudgePolling: false
+    // activePollings: {}
   }))

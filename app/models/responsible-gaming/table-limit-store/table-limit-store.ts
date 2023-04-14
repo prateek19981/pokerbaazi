@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api } from '../../../services/account-api/network/api'
+import { Api } from '../../../services/account-api'
 import { CashLimitModel } from './cash-limit-store'
 import { OFCLimitModel } from './ofc-limit-store'
 import { withRootStore } from '../../extensions/with-root-store'
@@ -9,7 +9,8 @@ export const TableLimitModel = types
   .model('TableLimitStore', {
     CashLimitStore: types.optional(CashLimitModel, {}),
     OfcLimitStore: types.optional(OFCLimitModel, {}),
-  }).extend(withRootStore)
+  })
+  .extend(withRootStore)
   .volatile(() => ({
     isLoading: false,
   }))
@@ -27,5 +28,5 @@ export const TableLimitModel = types
         self.isLoading = false
         self.rootStore.showApiError({ error, defaultError: 'getTableLimitDataFailed', sentryLogText: 'getTableLimitData' })
       }
-    })
+    }),
   }))

@@ -30,7 +30,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 4 * Device.tableScale,
     paddingVertical: 0,
     height: 14 * Device.tableScale,
-
   },
 
   NoteIndicator: {

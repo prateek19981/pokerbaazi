@@ -39,7 +39,7 @@ const ITEM_HEIGHT = 65
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
-  const { gameId, newGameEngine, isRit, listType } = item || {}
+  const { gameId, newGameEngine, listType } = item || {}
   const store = useStores()
   const navigation = useNavigation()
 
@@ -130,7 +130,11 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   useEffect(() => {
     if (item.newGameEngine) {
       (async () => {
-        await store.HomeCashGamesTables.getTableList(item.configId, item.lobbyId)
+        if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+          await store.HomeCashGamesTables.getTableList(item.configId, item.lobbyId)
+        } else {
+          await store.HomeCashGamesTables.getCashTableList(item.smallBlind, item.bigBlind, item.gameId, item.coinType)
+        }
         setFetchingData(false)
       })()
     }
@@ -154,20 +158,13 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const getRightComponent = () => (
     <CustomText style={styles.RightComponent}>
-      {itemTables.length ? `${itemTables.length} table${itemTables.length > 1 ? 's' : ''}` : ``}
+      {itemTables?.length ? `${itemTables.length} table${itemTables.length > 1 ? 's' : ''}` : ``}
     </CustomText>
   )
 
   const getTitleComponent = () => (
     <View style={styles.CenterComponent}>
       <CustomText style={styles.CenterComponentText}>{gameTitle}</CustomText>
-      {
-        (isRit && newGameEngine)
-          ? <View style={styles.RITBadge}>
-              <CustomImage source={images['rit_icon']} height={10} width={27}/>
-            </View>
-          : null
-      }
     </View>
   )
 
@@ -208,7 +205,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         isTurbo={item?.isTurbo}
         maxPlayersCount={item.maxPlayersCount}
         averageStackValue={item.averageStack}
-        runItTwice={newGameEngine ? isRit : item.runItTwice}
+        runItTwice={newGameEngine ? item.isRit : item.runItTwice}
         isAnonymous={item.isAnonymous}
         minBuyIn={item?.minBuyIn}
         currentPlayersCount={item.currentPlayersCount}
@@ -236,7 +233,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     if (!loading && !isFetchingData) {
       return (
         <FlatList
-          contentContainerStyle={[styles.FlatListContainer, !itemTables.length && styles.FlatListContainerHeight]}
+          contentContainerStyle={[styles.FlatListContainer, !itemTables?.length && styles.FlatListContainerHeight]}
           data={itemTables}
           bounces={true}
           scrollEnabled={!loading}

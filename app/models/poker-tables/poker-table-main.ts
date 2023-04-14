@@ -437,7 +437,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   formatBalance() {
-    self.isVibrationSelected && AppHaptics.stackChangeHaptic()
+    self.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
     const settingOptions = self.pokerTableSettings.currentSettings.settingOptions
     if (settingOptions) {
       const SETTINGS = SETTINGS_OPTIONS.showStackInBB
@@ -582,21 +582,20 @@ const pokerTableSettingsActions = self => ({
 })
 
 const newServerTableMainActions = (self) => ({
-
   setZoomLobby: function (name, address) {
     self.zoomLobbyAddress = address
     self.zoomLobbyName = name
   },
 
-  setZoomBuyInOpen: function(isOpen) {
+  setZoomBuyInOpen: function (isOpen) {
     self.isZoomBuyInOpen = isOpen
   },
 
-  setAofBuyInOpen: function(isOpen) {
+  setAofBuyInOpen: function (isOpen) {
     self.isAofBuyInOpen = isOpen
   },
 
-  joinZoomLobbyServer: flow(function*(zoomLobbyAddress) {
+  joinZoomLobbyServer: flow(function* (zoomLobbyAddress) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
 
     const zoomLobbyConnector = config.SFS_SERVER.address === zoomLobbyAddress ? sfsConnector : self.env.getSfsConnector(zoomLobbyAddress)
@@ -632,7 +631,15 @@ const newServerTableMainActions = (self) => ({
 
   joinZoomGameRequest: flow(function* (data) {
     try {
-      const { buyInAmount, roomName = self.zoomLobbyName, serverAddress, reJoin = false, uniquePlayerId = 0, joinSimilar = false, prevUniquePlayerId = null } = data
+      const {
+        buyInAmount,
+        roomName = self.zoomLobbyName,
+        serverAddress,
+        reJoin = false,
+        uniquePlayerId = 0,
+        joinSimilar = false,
+        prevUniquePlayerId = null,
+      } = data
       const zoomLobbyConnector = yield self.joinZoomLobbyServer(serverAddress)
       const currentRoom = zoomLobbyConnector.sfs.getRoomByName(roomName)
       if (currentRoom?._isJoined) {
@@ -670,19 +677,26 @@ const newServerTableMainActions = (self) => ({
     }
   }),
 
-  joinGameRequest: flow(function* (lobbyName, lobbyAddress, configId, buyInAmount: number, gameType: GAME_TYPE) {
+  joinGameRequest: flow(function* (
+    configId,
+    buyInAmount: number,
+    gameType: GAME_TYPE,
+    bigblind?: number,
+    miniGameType?: number,
+    coinType?: number,
+  ) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
-    const result = yield sfsConnector.joinGameRequest({ buyInAmount, gameType, configId })
-    if (result.isSuccess) {
+    const result = yield sfsConnector.joinGameRequest({ configId, buyInAmount, gameType, bigblind, miniGameType, coinType })
+    if (result.isSuccess && gameType === GAME_TYPE.All_IN_OR_FOLD) {
       self.rootStore.AppStateStore.updateAoFBuyInCount()
     }
   }),
 
-  getUserBalance: flow(function*() {
+  getUserBalance: flow(function* () {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
     const { balance, practiceBalance } = yield sfsConnector.getLobbyBalance()
     return { balance, practiceBalance }
-  })
+  }),
 })
 
 export const PokerTableMainModel = types

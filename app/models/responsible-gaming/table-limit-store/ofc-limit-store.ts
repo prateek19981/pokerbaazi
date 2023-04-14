@@ -6,7 +6,7 @@ import { cooldownDaysCalculator, DATE_FORMAT, formatDate } from '@utils'
 
 import { withRootStore } from '../../extensions/with-root-store'
 import { withEnvironment } from '../../extensions/with-environment'
-import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
+import { ERROR_CODES } from '../../../services/account-api'
 
 export const OFCLimitModel = types
   .model('OFCLimitStore')
@@ -21,20 +21,18 @@ export const OFCLimitModel = types
     daysForCooldown: 7,
     isCoolDown: false,
     isLoading: false,
-  })).actions((self) => ({
-
+  }))
+  .actions((self) => ({
     onCancelClick: () => {
       const { value = '', label = '' } = self.defaultOption
       self.selectedOption = { label, value }
-    }
-
-  })).actions((self) => ({
-
+    },
+  }))
+  .actions((self) => ({
     updateOFCLimitData: (pokerStoreData) => {
       const { defaultOption, options, updatedDate } = pokerStoreData
-      const selectedOption = (defaultOption && +defaultOption > 0)
-        ? options.find((item) => +item.value === +defaultOption)
-        : { label: '', value: '' }
+      const selectedOption =
+        defaultOption && +defaultOption > 0 ? options.find((item) => +item.value === +defaultOption) : { label: '', value: '' }
       self.defaultOption = selectedOption
       self.selectedOption = selectedOption
       self.ofcLimitOptionList = options
@@ -42,7 +40,8 @@ export const OFCLimitModel = types
     },
 
     getFilteredOptionsList: (isKYCApproved: boolean) => {
-      const defaultIndex = self.ofcLimitOptionList.findIndex((element) => element.value === self.defaultOption?.value) || self.ofcLimitOptionList.length
+      const defaultIndex =
+        self.ofcLimitOptionList.findIndex((element) => element.value === self.defaultOption?.value) || self.ofcLimitOptionList.length
       return self.ofcLimitOptionList.filter(({ label, value }, index) => {
         return isKYCApproved || (!isKYCApproved && index <= defaultIndex)
       })
@@ -63,17 +62,17 @@ export const OFCLimitModel = types
     postOFCLimitData: flow(function* (screenId: string, depositLevel: string) {
       if (self.isCoolDown && depositLevel === 'CAT_C') {
         self.onCancelClick()
-        const coolDownDays = (self.daysForCooldown + 7) - cooldownDaysCalculator(self.updatedDate)
+        const coolDownDays = self.daysForCooldown + 7 - cooldownDaysCalculator(self.updatedDate)
         self.rootStore.ToasterStore.showDialog({
           id: screenId,
           status: DIALOG_STATE.FAILURE,
           header: 'accountApi.coolDownPeriodHeader',
           message: 'accountApi.coolDownPeriodMessage',
-          dynamicValues: { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
+          dynamicValues: { message: { COOLDOWN_TIME: `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } },
         })
         return
       }
-      const updatedSelectedValue = { 'ofc_table_limit': self.selectedOption.value }
+      const updatedSelectedValue = { ofc_table_limit: self.selectedOption.value }
       self.isLoading = true
       try {
         yield Api.putResponsibleGamingData(updatedSelectedValue)
@@ -83,7 +82,9 @@ export const OFCLimitModel = types
         if (self.isIncreasedLimit) {
           self.updatedDate = formatDate(null, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
         }
-        const snackbarMessage = self.isIncreasedLimit ? "accountApi.postOfcLimitIncreasedSuccess" : "accountApi.postOfcLimitDecreasedSuccess"
+        const snackbarMessage = self.isIncreasedLimit
+          ? 'accountApi.postOfcLimitIncreasedSuccess'
+          : 'accountApi.postOfcLimitDecreasedSuccess'
         self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: snackbarMessage })
       } catch (error) {
         if (error.code === ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN) {
@@ -99,6 +100,5 @@ export const OFCLimitModel = types
         self.isLoading = false
         yield self.rootStore.ResponsibleGamingStore.TableLimitStore.getTableLimitData()
       }
-    })
-
+    }),
   }))

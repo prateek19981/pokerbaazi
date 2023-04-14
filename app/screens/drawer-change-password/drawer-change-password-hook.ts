@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useStores } from '@models'
 import { getSignInParams } from '@utils'
 
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { ERROR_CODES } from '../../services/account-api'
 
 const screenId = 'ChangePassword'
 export function useIsMounted() {
@@ -33,7 +33,7 @@ export const useUpdatePassword = () => {
       password: newPassword,
       old_password: currentPassword,
       fingerprint_id: signInParams.device_fingerprint,
-      firebase_token: firebaseIdToken
+      firebase_token: firebaseIdToken,
     })
     if (typeof apiStatus === 'boolean' && apiStatus) {
       // change password success
@@ -41,12 +41,7 @@ export const useUpdatePassword = () => {
       setTimeout(() => store.AuthStore.logout(), 500)
       setLoading(false)
     } else if (apiStatus) {
-      const handledErrors = [
-        ERROR_CODES.OTP_INCORRECT,
-        ERROR_CODES.OTP_LIMIT_EXCEED,
-        ERROR_CODES.OTP_EXPIRED,
-        ERROR_CODES.INVALID_TOKEN,
-      ]
+      const handledErrors = [ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_LIMIT_EXCEED, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.INVALID_TOKEN]
       if (apiStatus && !handledErrors.includes(apiStatus)) {
         // Show error message and redirect back user to parent screen
         if (apiStatus && apiStatus === ERROR_CODES.INVALID_TOKEN) {

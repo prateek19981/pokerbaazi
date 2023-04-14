@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomTextInput, CustomTouchableOpacity, Icon, SwipeModalNonAnimated, Timer } from '@components'
+import { CustomImage, CustomTextInput, CustomTouchableOpacity, Icon, ModalType, SwipeModal, Timer } from '@components'
 import { colors } from '@theme'
 import { images } from '@utils'
 import { translate } from '@translate'
@@ -183,13 +183,14 @@ export const PokerModalTourneyMessage = memo(
       <>
         <PokerModalCommon ref={commonModalRef}/>
         <View ref={modalContainerRef} style={styles.ModalContainer} pointerEvents={'box-none'}>
-          <SwipeModalNonAnimated
+          <SwipeModal
             ref={tourneyMessageModalRef}
             showHeader={false}
             tag={'PokerModalTourneyMessage'}
             modalStyle={styles.ModalBackdropContainer}
             containerStyle={styles.Modal}
             backdropColor={colors.transparent}
+            modalType={ModalType.NON_ANIMATED}
           >
             <View pointerEvents={'none'} ref={messageBlockRef}>
               <CustomTouchableOpacity style={styles.Container} onPress={onPressHandStarting} >
@@ -233,7 +234,7 @@ export const PokerModalTourneyMessage = memo(
                 </View>
               </CustomTouchableOpacity>
             </View>
-          </SwipeModalNonAnimated>
+          </SwipeModal>
         </View>
       </>
     )

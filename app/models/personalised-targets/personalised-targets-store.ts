@@ -4,7 +4,7 @@ import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS } from '@utils'
 import { CLAIMS_LIMIT, COINS_LEDGER_LIMIT, INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { Api } from '@services'
 
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../extensions/with-root-store'
 
 export const defaultFilterValues = {
@@ -17,8 +17,7 @@ export const defaultFilterValues = {
   totalFilterCount: 0,
 }
 
-const personalisedTargetActions = self => ({
-
+const personalisedTargetActions = (self) => ({
   clearClaimsFilters: () => {
     self.recentClaimsFiltersEdited = { ...defaultFilterValues }
   },
@@ -47,7 +46,6 @@ const personalisedTargetActions = self => ({
   },
 
   fetchCoinsLedger: flow(function* (targetId: number, increaseOffset = false) {
-
     if (!increaseOffset || (increaseOffset && self.coinsLedgerTotalRecords > self.coinsLedger.length)) {
       try {
         if (increaseOffset) {
@@ -55,7 +53,7 @@ const personalisedTargetActions = self => ({
         } else {
           self.claimDetailsOffset = 0
         }
-        const params = { offset: self.claimDetailsOffset, target_id: targetId, limit: COINS_LEDGER_LIMIT, }
+        const params = { offset: self.claimDetailsOffset, target_id: targetId, limit: COINS_LEDGER_LIMIT }
         const data = yield Api.getTargetCoinsDetails(params)
         const { coinsLedger, totalRecords } = data.msg
         self.coinsLedger = increaseOffset ? [...self.coinsLedger, ...coinsLedger] : coinsLedger
@@ -65,10 +63,13 @@ const personalisedTargetActions = self => ({
         const errCode = error?.code
         switch (errCode) {
           case ERROR_CODES.TARGET_NOT_EXIST:
-            self.rootStore.ToasterStore.showSnackbar({
-              status: SNACKBAR_STATUS.ERROR,
-              error: error.message,
-            }, { translate: false, priority: ToasterPriority.HIGH })
+            self.rootStore.ToasterStore.showSnackbar(
+              {
+                status: SNACKBAR_STATUS.ERROR,
+                error: error.message,
+              },
+              { translate: false, priority: ToasterPriority.HIGH },
+            )
             break
           default:
             self.rootStore.showApiError({
@@ -81,8 +82,7 @@ const personalisedTargetActions = self => ({
     }
   }),
 
-  fetchRecentClaims: flow (function* (increaseOffset = false, isSummary = false) {
-
+  fetchRecentClaims: flow(function* (increaseOffset = false, isSummary = false) {
     if (self.filtersUpdated || !increaseOffset || (increaseOffset && self.totalRecentClaims > self.recentClaims.length)) {
       try {
         const { startDate, endDate, prizeTypeRCC, prizeTypeRCB, prizeTypeCommission, prizeTypeTicket } = self.recentClaimsFiltersEdited
@@ -116,7 +116,6 @@ const personalisedTargetActions = self => ({
         self.recentClaims = increaseOffset ? [...self.recentClaims, ...claimsList] : claimsList
         if (isSummary) self.recentClaimsSummary = claimsList
         self.totalRecentClaims = totalRecentClaims
-
       } catch (error) {
         self.rootStore.showApiError({
           error,
@@ -147,8 +146,7 @@ const personalisedTargetActions = self => ({
       self.totalRcbAmount = totalRcbAmount
       self.totalCashAmount = totalCashAmount
       return apiResp?.msg
-    }
-    catch (error) {
+    } catch (error) {
       self.rootStore.showApiError({
         error,
         defaultError: 'fetchUserTargetSummaryFailed',
@@ -157,7 +155,7 @@ const personalisedTargetActions = self => ({
     }
   }),
 
-  fetchTargetDetails: flow (function* (targetId: number) {
+  fetchTargetDetails: flow(function* (targetId: number) {
     try {
       const params: any = {
         target_id: targetId,
@@ -180,7 +178,7 @@ const personalisedTargetActions = self => ({
     try {
       const params: any = [
         { key: 'limit', value: RECORD_LIMIT },
-        { key: 'offset', value: pageNum }
+        { key: 'offset', value: pageNum },
       ]
       const data = yield Api.getExpiredTargets(params)
       const { expiredTargetsList, totalRecords } = data.msg
@@ -193,12 +191,11 @@ const personalisedTargetActions = self => ({
       self.expiredTargets = updatedList
       self.totalRecords = totalRecords
       return data.msg
-    }
-    catch (error) {
+    } catch (error) {
       self.rootStore.showApiError({
         error,
         defaultError: 'userExpiredTargetsFailed',
-        sentryLogText: 'fetchExpiredTargets'
+        sentryLogText: 'fetchExpiredTargets',
       })
     }
   }),
@@ -208,7 +205,6 @@ const personalisedTargetActions = self => ({
       const params: any = { target_id: targetId, milestone_id: milestoneId }
       const data = yield Api.postClaimTargetMilestone(params)
       return data?.msg
-
     } catch (error) {
       self.rootStore.showApiError({
         error,
@@ -224,7 +220,6 @@ export const PersonalisedTargetModel = types
   .extend(withRootStore)
   .actions(personalisedTargetActions)
   .volatile(() => ({
-
     activeTargets: [],
     hasExpiredTargets: false,
     totalWinningAmount: 0,
@@ -248,16 +243,15 @@ export const PersonalisedTargetModel = types
     totalRecentClaims: 0,
     recentClaimsOffset: 0,
     isFilterModalVisible: false,
-    showTableCoinsModal: false
-
+    showTableCoinsModal: false,
   }))
-  .views(self => ({
-    get filtersUpdated () {
+  .views((self) => ({
+    get filtersUpdated() {
       let areFiltersUnchanged = true
-      Object.keys(self.recentClaimsFilters).forEach(filterKey => {
+      Object.keys(self.recentClaimsFilters).forEach((filterKey) => {
         areFiltersUnchanged = areFiltersUnchanged && self.recentClaimsFiltersEdited[filterKey] === self.recentClaimsFilters[filterKey]
       })
 
       return !areFiltersUnchanged
-    }
+    },
   }))

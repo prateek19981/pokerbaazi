@@ -401,7 +401,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
     if (getReservedPlayers.length) {
       const updatedUsers = []
       getReservedPlayers.forEach(user => {
-        const updatedUser = seatDataList.find(_user => _user.userName === user.username && _user.caption !== 'Reserved')
+        const updatedUser = seatDataList.find(_user => (_user.userName === user.username || (_user.userName.includes('Anon') && (_user.seatId - 1) === user.seatId)) && _user.caption !== 'Reserved')
         if (updatedUser) updatedUsers.push(updatedUser)
       })
       if (updatedUsers.length) showSeatStatus.call(this, updatedUsers, params)

@@ -1,8 +1,7 @@
 import { types, flow } from 'mobx-state-tree'
 import { SNACKBAR_STATUS } from '@constants'
-import { Api } from '../../services/account-api/network/api'
+import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
 export const TwoFactorVerificationModel = types
   .model('TwoFactorVerification')
@@ -10,16 +9,16 @@ export const TwoFactorVerificationModel = types
   .volatile(() => ({
     twoStepStatus: 0,
     otpError: false,
-  })).actions((self) => ({
-
+  }))
+  .actions((self) => ({
     /**
      *  Update otp error state
      */
     setOtpError: (status = false): void => {
       self.otpError = status
-    }
-
-  })).actions((self) => ({
+    },
+  }))
+  .actions((self) => ({
     getTwoStepVerificationStatus: flow(function* () {
       try {
         const data = yield Api.getTwoStepVerificationStatus()
@@ -29,10 +28,10 @@ export const TwoFactorVerificationModel = types
       }
     }),
 
-    updateTwoStepVerificationStatus: flow(function* (screenId: string, payload, callback: ()=> void) {
+    updateTwoStepVerificationStatus: flow(function* (screenId: string, payload, callback: () => void) {
       try {
         const reqParams = {
-          ...payload
+          ...payload,
         }
         self.setOtpError(false)
         const data = yield Api.updateTwoStepVerificationStatus(reqParams)
@@ -49,7 +48,11 @@ export const TwoFactorVerificationModel = types
         } else {
           callback && callback()
         }
-        self.rootStore.showApiError({ error, defaultError: 'updateTwoStepVerificationStatusFailed', sentryLogText: 'updateTwoStepVerificationStatus' })
+        self.rootStore.showApiError({
+          error,
+          defaultError: 'updateTwoStepVerificationStatusFailed',
+          sentryLogText: 'updateTwoStepVerificationStatus',
+        })
       }
-    })
+    }),
   }))

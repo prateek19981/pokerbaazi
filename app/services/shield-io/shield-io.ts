@@ -1,5 +1,5 @@
 import { NativeModules } from 'react-native'
-import { Sentry } from '../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 
 export enum ShieldEventsName {
   ShieldDeviceResultSuccess = 'ShieldDeviceResultsSuccess',

@@ -3,11 +3,10 @@ import { flow, types } from 'mobx-state-tree'
 import { SNACKBAR_STATUS } from '@constants'
 import { Sentry } from '@services'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
-const notificationActions = self => ({
-
+const notificationActions = (self) => ({
   showNotificationError: (data) => {
     if (self.rootStore.NavigationState.currentRouteName === 'UserNotifications') {
       self.rootStore.ToasterStore.showSnackbar(data)
@@ -32,13 +31,12 @@ const notificationActions = self => ({
     try {
       const data = yield Api.getUserNotificationsStatus()
       self.isNewNotificationsAvailable = data?.msg?.isNewNotificationsAvailable || false
-    } catch (error) {
-    }
+    } catch (error) {}
   }),
 
   getNotifications: flow(function* (increaseOffset = false) {
     try {
-      if (!increaseOffset || (self.totalNotifications > self.notifications.length)) {
+      if (!increaseOffset || self.totalNotifications > self.notifications.length) {
         const params = { offset: 0, limit: 10 }
 
         if (increaseOffset) params.offset = self.notificationOffset + 1
@@ -65,13 +63,13 @@ const notificationActions = self => ({
     try {
       if (self.notifications?.length) {
         const notificationIds = []
-        self.notifications.forEach(notification => {
+        self.notifications.forEach((notification) => {
           if (notification.readStatus === 0) {
             notificationIds.push(notification.notificationUserId)
           }
         })
         if (notificationIds.length) {
-          const params = { 'notification_user_ids': notificationIds }
+          const params = { notification_user_ids: notificationIds }
           yield Api.markUserNotificationsRead(params)
         }
       }
@@ -80,8 +78,7 @@ const notificationActions = self => ({
       Sentry.log(`Mark notification read: ${JSON.stringify({ ErrorOnMarkingNotifications: snackbarData })}`)
       self.showNotificationError(snackbarData)
     }
-  })
-
+  }),
 })
 
 export const UserNotificationsModel = types
@@ -92,5 +89,5 @@ export const UserNotificationsModel = types
     notifications: [],
     totalNotifications: 0,
     notificationOffset: 0,
-    isNewNotificationsAvailable: false
+    isNewNotificationsAvailable: false,
   }))

@@ -3,13 +3,13 @@ import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity, Icon, PersonalisedTargetsPrizeItem, SwipeModal } from '@components'
+import { CustomImage, CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity, Icon, PersonalisedTargetsPrizeItem } from '@components'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { translate } from '@translate'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
-import { ModalAnimation } from '../swipe-modal/swipe-modal.props'
+import { ModalAnimation, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { styles } from './personalised-targets-milestone-achieved-modal.styles'
 
 export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {

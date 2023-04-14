@@ -97,7 +97,6 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
   const [selectedCard, setSelectedCard] = useState('')
   const expendedCard = useRef('')
   const isPayPressed = useRef(false)
-
   const onTouch = (cardNumber) => {
     if (!isPayPressed.current) {
       expendedCard.current = expendedCard.current === cardNumber ? '' : cardNumber
@@ -128,19 +127,10 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
             <View style={styles.AddedCardContainer}>
               <View style={styles.AddedCardInfoContainer}>
                 <View style={styles.CardNumberContainer}>
-                  <View style={styles.CardImageContainer}><SVG style={styles.MasterCardImage}/></View>
-                  <CustomText style={styles.CardNumberText}>{card.cardNo}</CustomText>
-                </View>
-                <View
-                  style={[
-                    styles.RadioButton,
-                    {
-                      backgroundColor: colors.palette[card.cardNo === selectedCard ? 'green22' : 'transparent'],
-                      borderColor: colors.palette[card.cardNo === selectedCard ? 'green22' : 'greyBB'],
-                    }
-                  ]}
-                >
-                  {card.cardNo === selectedCard ? <Icon name={'tick'} size={18} color={colors.palette.white} /> : <View/>}
+                  <View style={styles.RecommendedIconContainer}><SVG style={styles.MasterCardImage}/></View>
+                  <View style={styles.Flex}>
+                    <CustomText style={styles.CardNumberText}>{card.cardNo}</CustomText>
+                  </View>
                 </View>
               </View>
               <AnimatedCVVInputBox
@@ -153,6 +143,10 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                 shouldShow={shouldShow}
               />
             </View>
+            <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DashedBorder}>
+              - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+              - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+            </CustomText>
           </ScrollableItem>
         )
       })}

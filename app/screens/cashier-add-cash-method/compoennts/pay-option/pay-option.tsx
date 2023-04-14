@@ -6,6 +6,7 @@ import { images, payOptionImageName } from '@utils'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './pay-option.styles'
+import { StatusLabels } from 'app/screens/poker-tables/poker-table-view-new/blocks/block-player/status-labels/status-labels'
 
 interface PayOptionProps {
   onMorePress: () => void
@@ -33,12 +34,40 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
   const blockedOptionText = getBlockedOptionText(blockedOption)
 
   const options = optionList?.map((option, index) => {
-    return (
-      <CustomTouchableOpacity onPress={() => { onOptionPress(option) }} key={`option-${index}`} style={styles.BankImageContainer}>
-        <CustomImage source={images[payOptionImageName(option.name, type)]} style={styles.BankLogo} />
-        <CustomText numberOfLines={1} style={styles.BankNameText}>{option.name}</CustomText>
-      </CustomTouchableOpacity>
-    )
+    switch (type) {
+      case 'upi': {
+        return (
+          <CustomTouchableOpacity key={index} style={styles.UpiIconContainer} onPress={() => { onOptionPress(option) }}>
+            <CustomImage source={images[payOptionImageName(option.name, type)]} height={15} width={40} resizeMode = 'contain' />
+          </CustomTouchableOpacity>
+        )
+      }
+
+      case 'netbanking': {
+        return (
+          <View key={index} style={styles.InternetBanking}>
+            <CustomTouchableOpacity style={styles.NetBankingIconContainer} onPress={() => { onOptionPress(option) }} key={`option-${index}`}>
+              <CustomImage source={images[payOptionImageName(option.name, type)]} height={24} width={24} />
+            </CustomTouchableOpacity>
+            <CustomText style={styles.BankName}>{option.name}</CustomText>
+          </View>
+        )
+      }
+
+      case 'wallet': {
+        return (
+          <CustomTouchableOpacity key={index} style={styles.WalletsIconContainer}>
+            <CustomImage source={images[payOptionImageName(option.name, type)]} height={25} width={25} />
+          </CustomTouchableOpacity>
+        )
+      }
+
+      default:
+        return (
+          <React.Fragment key={index}></React.Fragment>
+        )
+    }
+
   })
 
   return (
@@ -47,13 +76,23 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
       {Boolean(blockedOptionText) && (
         <View style={styles.NoteContainer}>
           <CustomText style={styles.NoteBold}>NOTE:</CustomText>
-          <CustomText numberOfLines={2} style={styles.Note}>{`${blockedOptionText} ${singularCheck} experiencing low success rate`}</CustomText>
+          <CustomText
+            numberOfLines={2}
+            style={styles.Note}
+          >{`${blockedOptionText} ${singularCheck} experiencing low success rate`}</CustomText>
         </View>
       )}
-      <CustomTouchableOpacity onPress={onMorePress} style={styles.MoreBankWrapper}>
-        <CustomText style={styles.MoreBankText}>MORE</CustomText>
-        <Icon size={24} name={'ios-arrow-forward'} color={colors.palette.greyA2} />
-      </CustomTouchableOpacity>
+      {(type === 'upi' && optionList?.length < 3) ? null : (
+        <View style={styles.ViewAllTextContainer}>
+          <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.Border}>
+            - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+            - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+          </CustomText>
+          <CustomText style={styles.ViewAllText} onPress={onMorePress}>
+            View All
+          </CustomText>
+        </View>
+      )}
     </View>
   )
 }

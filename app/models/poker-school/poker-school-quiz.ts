@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { AnswerType, SchoolItemType, SchoolQuizVideoFinalStatus, StatusType } from '@constants'
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../extensions/with-root-store'
 
 const initialState = {
@@ -19,7 +19,7 @@ const initialState = {
   freeQuizzes: [],
   quizStatus: {},
   quizProgress: 0,
-  badgeAchieved: []
+  badgeAchieved: [],
 }
 
 export const PokerSchoolQuizModel = types
@@ -42,18 +42,20 @@ export const PokerSchoolQuizModel = types
     freeQuizzes: [],
     quizStatus: {},
     quizProgress: 0,
-    badgeAchieved: []
+    badgeAchieved: [],
   }))
   .actions((self) => ({
     getQuizStatus: (quizId) => {
-      return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.COMPLETED ? StatusType.COMPLETED
-        : self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.INCOMPLETED ? StatusType.RESUME
+      return self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.COMPLETED
+        ? StatusType.COMPLETED
+        : self.userQuizzesResponses[quizId] && self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.INCOMPLETED
+          ? StatusType.RESUME
           : StatusType.STARTED
     },
 
     getQuizProgress: (quizId) => {
       if (self.userQuizzesResponses[quizId]) {
-        const quizObj = self.rootStore.PokerSchoolStore.Courses.activeList.find(listObj => listObj?.quizId === quizId)
+        const quizObj = self.rootStore.PokerSchoolStore.Courses.activeList.find((listObj) => listObj?.quizId === quizId)
         return (Object.keys(self.userQuizzesResponses[quizId].userAnswers).length / quizObj.questionCount) * 100
       }
       return 0
@@ -62,9 +64,7 @@ export const PokerSchoolQuizModel = types
     fetchQuestionnaire: flow(function* (screenId: string, quizId: string, quizType = 'freeQuiz') {
       try {
         self.quizId = quizId
-        const params = [
-          { key: 'quizId', value: quizId },
-        ]
+        const params = [{ key: 'quizId', value: quizId }]
         let resp
         if (quizType === 'chapter') {
           resp = yield Api.getPokerSchoolChapterQuiz(params)
@@ -108,7 +108,7 @@ export const PokerSchoolQuizModel = types
     },
 
     clearQuizzesData() {
-      Object.keys(initialState).forEach(key => {
+      Object.keys(initialState).forEach((key) => {
         self[key] = initialState[key]
       })
     },
@@ -122,11 +122,14 @@ export const PokerSchoolQuizModel = types
         }
         self.questionnaireData = []
         const userQuizResponses = self.userQuizzesResponses[quizId].userAnswers
-        self.questionnaire.forEach(question => {
+        self.questionnaire.forEach((question) => {
           if (userQuizResponses[question.questionId] && Object.keys(userQuizResponses[question.questionId]).length) {
             const userAnswersLength = Object.keys(userQuizResponses[question.questionId]).length
             const correctOptionsLength = Object.keys(question.correctOptions).length
-            if (Object.keys(userQuizResponses[question.questionId]).every(optionId => question.correctOptions[optionId]) && (userAnswersLength === correctOptionsLength)) {
+            if (
+              Object.keys(userQuizResponses[question.questionId]).every((optionId) => question.correctOptions[optionId]) &&
+              userAnswersLength === correctOptionsLength
+            ) {
               self.questionnaireScore[AnswerType.CORRECT] = self.questionnaireScore[AnswerType.CORRECT] + 1
               self.questionnaireData.push({ questionId: question.questionId, answer: AnswerType.CORRECT })
             } else {
@@ -163,7 +166,10 @@ export const PokerSchoolQuizModel = types
           componentId: quizId,
           componentType: SchoolItemType.QUIZ,
           progressData: {
-            status: self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.COMPLETED ? self.userQuizzesResponses[quizId].status : SchoolQuizVideoFinalStatus.INCOMPLETED,
+            status:
+              self.userQuizzesResponses[quizId].status === SchoolQuizVideoFinalStatus.COMPLETED
+                ? self.userQuizzesResponses[quizId].status
+                : SchoolQuizVideoFinalStatus.INCOMPLETED,
           },
           userAnswers: self.userQuizzesResponses[quizId].userAnswers,
         })
@@ -174,7 +180,10 @@ export const PokerSchoolQuizModel = types
       try {
         const { msg } = yield Api.postUserSchoolProgress(payload)
         self.userQuizzesResponses[payload.bulkData[0].componentId] = {
-          status: payload.bulkData[0].progressData.status === SchoolQuizVideoFinalStatus.COMPLETED ? SchoolQuizVideoFinalStatus.COMPLETED : self.userQuizzesResponses[payload.bulkData[0].componentId].status,
+          status:
+            payload.bulkData[0].progressData.status === SchoolQuizVideoFinalStatus.COMPLETED
+              ? SchoolQuizVideoFinalStatus.COMPLETED
+              : self.userQuizzesResponses[payload.bulkData[0].componentId].status,
           userAnswers: { ...self.userQuizzesResponses[payload.bulkData[0].componentId].userAnswers },
         }
         self.userQuizzesResponses = { ...self.userQuizzesResponses }

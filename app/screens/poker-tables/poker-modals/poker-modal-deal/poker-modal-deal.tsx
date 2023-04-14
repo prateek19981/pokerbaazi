@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef } fro
 import { View } from 'react-native'
 import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CheckboxButtonGlow, CircularProgress, CustomImage, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, SwipeModalNonAnimated, Icon } from '@components'
+import { CheckboxButtonGlow, CircularProgress, CustomImage, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, ModalType, SwipeModal, Icon } from '@components'
 import { colors } from '@theme'
 import { convertNumberToCommasKLC, images, animateTiming } from '@utils'
 import { translate } from '@translate'
@@ -238,12 +238,13 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   useImperativeHandle(ref, () => ({ show, hide, updateData }))
 
   return (
-    <SwipeModalNonAnimated
+    <SwipeModal
       ref={swipeModalRef}
       onBackdropPress={onBackdropPress}
       showHeader={false}
       modalStyle={styles.Modal}
       tag={'PokerModalDealMaking'}
+      modalType={ModalType.NON_ANIMATED}
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
@@ -296,6 +297,6 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
           </View>
         </View>
       </View>
-    </SwipeModalNonAnimated>
+    </SwipeModal>
   )
 }))

@@ -1,6 +1,6 @@
 import { Device } from '@utils'
-import { Sentry } from '../sentry'
-import { Api } from '../account-api/network/api'
+import { Sentry } from '@baazi-games/rn-services-sentry'
+import { Api } from '../account-api'
 
 export interface MaintenanceDataInterface {
   enabled: boolean

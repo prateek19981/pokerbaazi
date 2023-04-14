@@ -12,6 +12,7 @@ import { makeStyles } from './debug-modal.styles'
 import { AppDebug } from '../app-debug'
 import { BlurView } from '@react-native-community/blur'
 import { images } from '@utils'
+import { config as apiConfig } from '@services'
 import { config } from '@config'
 
 const BUTTON_SIZE = 50
@@ -88,8 +89,7 @@ export const DebugModal = observer(() => {
   useEffect(() => {
     if (uatConfig.uatEnabled) {
       config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
-      config.POKER_NEW_GAME_BASE_URL = config.POKER_NEW_GAME_BASE_URL_UAT
-      config.SFS_SERVER.useSSL = true
+      apiConfig.POKER_NEW_GAME_BASE_URL = apiConfig.POKER_NEW_GAME_BASE_URL_UAT
     }
   }, [])
 

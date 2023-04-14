@@ -4,13 +4,14 @@ import { useNavigation } from '@react-navigation/native'
 
 import { ButtonType, CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { convertNumberToCommasKLC, Device, EVENT_INITIATIONS, images } from '@utils'
 import { translate } from '@translate'
 import { colors } from '@theme'
 import { GameVariants, SnackbarStatus, ToasterPriority } from '@constants'
 
 import { PokerModalTopupProps } from './poker-modal-topup.props'
 import { styles } from './poker-modal-topup.styles'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 interface PokerModalTopUpProps {
   overrideTopUp: () => void
@@ -225,8 +226,7 @@ const PokerModalTopupComponent = memo(
     const goToAddCash = () => {
       if (Device.isFull) {
         closeModal()
-        const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-        navigation.navigate('CashierAddCash', params)
+        PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.TOP_UP_MODAL)
       } else {
         store.CashierStore.claimPracticeChips()
       }

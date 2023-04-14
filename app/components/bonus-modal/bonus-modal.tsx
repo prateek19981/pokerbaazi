@@ -9,7 +9,7 @@ import { translate } from '@translate'
 import { BonusType, DIALOG_STATE, SnackbarStatus } from '@constants'
 
 import { CustomImage, CustomText } from '../custom-native-components'
-import { SwipeModal } from '../swipe-modal'
+import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { Button, CheckBox } from '../rn-elements'
 
 import { styles } from './bonus-modal.styles'

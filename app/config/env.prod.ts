@@ -39,7 +39,6 @@ export const coreEnv = {
   // Juspay configuration
   JUSPAY_CONFIG: {
     service: 'in.juspay.ec',
-    // apiKey: '672A262D8124E19AE47E9B575E3AE7',
     merchantId: 'pokerbaazi'
   },
 
@@ -95,7 +94,7 @@ export const coreEnv = {
   // Aadhaar Digilocker return url
   AADHAAR_RETURN_URL: 'https://dashboard.pokerbaazi.com',
 
-  POKER_NEW_GAME_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/ngv2',
+  POKER_NEW_GAME_BASE_URL: 'https://nxtgenapi.pokerbaazi.com/ngv3',
 
   SFS_SERVER: {
     address: 'pokermainlobby.pokerbaazi.com:8443',

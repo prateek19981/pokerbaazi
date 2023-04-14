@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 import uniqBy from 'lodash/uniqBy'
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../extensions/with-root-store'
 
 const initialState = {
@@ -11,15 +11,20 @@ const initialState = {
 }
 
 export const PokerSchoolFeedsModel = types
-  .model('PokerSchoolFeeds', {}).extend(withRootStore)
+  .model('PokerSchoolFeeds', {})
+  .extend(withRootStore)
   .volatile(() => initialState)
-  .actions(self => ({
+  .actions((self) => ({
     getFeedsFilters(feeds) {
       let tempFilters = []
       self.feedFilters = [{ name: 'all', title: 'ALL', type: 'all' }]
-      feeds.forEach(feed => {
+      feeds.forEach((feed) => {
         if (feed?.gameType && feed?.gameType !== 'null') {
-          tempFilters.push({ name: feed.gameType.toLowerCase(), title: feed.gameType.toLowerCase() === 'holdem' ? 'Texas Hold \'em' : feed.gameType, type: 'gameType' })
+          tempFilters.push({
+            name: feed.gameType.toLowerCase(),
+            title: feed.gameType.toLowerCase() === 'holdem' ? "Texas Hold 'em" : feed.gameType,
+            type: 'gameType',
+          })
         }
         if (feed?.audience && feed?.audience !== 'null') {
           tempFilters.push({ name: feed.audience.toLowerCase(), title: feed.audience, type: 'audience' })
@@ -41,14 +46,22 @@ export const PokerSchoolFeedsModel = types
         self.filteredFeeds = self.feeds
         return
       }
-      filters.forEach(filter => {
-        tempFilters = [...tempFilters, ...self.feeds.filter((feed) => (feed?.gameType.toLowerCase() === filter || feed?.audience.toLowerCase() === filter || feed.tags?.tag1.toLowerCase() === filter || feed.tags?.tag2.toLowerCase() === filter))]
+      filters.forEach((filter) => {
+        tempFilters = [
+          ...tempFilters,
+          ...self.feeds.filter(
+            (feed) =>
+              feed?.gameType.toLowerCase() === filter ||
+              feed?.audience.toLowerCase() === filter ||
+              feed.tags?.tag1.toLowerCase() === filter ||
+              feed.tags?.tag2.toLowerCase() === filter,
+          ),
+        ]
       })
       self.filteredFeeds = uniqBy(tempFilters, 'feedId')
     },
   }))
-  .actions(self => ({
-
+  .actions((self) => ({
     fetchFeeds: flow(function* (screenId: string) {
       try {
         const { msg } = yield Api.getSchoolFeedDetails()
@@ -61,9 +74,8 @@ export const PokerSchoolFeedsModel = types
     }),
 
     clearFeedsData: () => {
-      Object.keys(initialState).forEach(key => {
+      Object.keys(initialState).forEach((key) => {
         self[key] = initialState[key]
       })
-    }
-
+    },
   }))

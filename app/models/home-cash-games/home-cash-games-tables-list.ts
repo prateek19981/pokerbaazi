@@ -76,10 +76,28 @@ export const HomeCashGamesTablesListModel = types
       self.isLoading = false
     }),
 
-    getTableList: flow(function*(configId, lobbyId) {
+    getTableList: flow(function*(configId: number, lobbyId: number) {
       self.isLoading = true
       try {
         const response = yield Api.getTableList({ lobbyId, configId })
+        const list = response?.msg?.list
+        self.setList(list)
+        return list
+      } catch (e) {
+        self.setList([])
+      }
+      self.isLoading = false
+    }),
+
+    getCashTableList: flow(function*(smallBlind: number, bigBlind: number, miniGameTypeId: number, coinTypeId: number) {
+      self.isLoading = true
+      try {
+        const response = yield Api.getCashTableList({
+          smallBlind,
+          bigBlind,
+          miniGameTypeId,
+          coinTypeId,
+        })
         const list = response?.msg?.list
         self.setList(list)
         return list

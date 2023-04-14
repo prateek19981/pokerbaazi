@@ -41,7 +41,6 @@ export const coreEnv = {
   // Juspay configuration
   JUSPAY_CONFIG: {
     service: 'in.juspay.ec',
-    // apiKey: 'A1A234A3E0C4C60A369DF9BB239333',
     merchantId: 'pokerbaazi'
   },
 
@@ -102,16 +101,16 @@ export const coreEnv = {
   // Aadhaar Digi-locker return url
   AADHAAR_RETURN_URL: 'https://dashboard.alphabetabox.com',
 
-  POKER_NEW_GAME_BASE_URL_UAT: 'https://nxtgenapiqa.alphabetabox.com/ngv1-ci',
+  POKER_NEW_GAME_BASE_URL_UAT: 'https://nxtgenapiqa.alphabetabox.com/ngv3-uat',
   POKER_NEW_GAME_BASE_URL_QA: 'https://poker-api-v2.alphabetabox.com/v3',
   POKER_NEW_GAME_BASE_URL_VALUE: 'https://poker-api-v2.alphabetabox.com/v3',
   get POKER_NEW_GAME_BASE_URL() { return this.POKER_NEW_GAME_BASE_URL_VALUE },
   set POKER_NEW_GAME_BASE_URL(val) { this.POKER_NEW_GAME_BASE_URL_VALUE = val },
 
   SFS_SERVER: {
-    SFS_ADDRESS_QA: 'pokermainlobby-v2.alphabetabox.com',
+    SFS_ADDRESS_QA: 'pokermainlobby-v2.alphabetabox.com:443',
     SFS_ADDRESS_UAT: 'pokermainlobby.alphabetabox.com:443',
-    SFS_ADDRESS_VALUE: 'pokermainlobby-v2.alphabetabox.com',
+    SFS_ADDRESS_VALUE: 'pokermainlobby-v2.alphabetabox.com:443',
     get address () { return this.SFS_ADDRESS_VALUE },
     set address (val) { this.SFS_ADDRESS_VALUE = val },
     useSSL: true,

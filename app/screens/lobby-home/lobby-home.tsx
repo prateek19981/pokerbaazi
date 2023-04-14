@@ -9,6 +9,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
+import { PaymentNudge } from './components/payment-nudge/payment-nudge'
 
 import { makeStyles } from './lobby-home.styles'
 import { AppLanguage } from '../../models/app-state'
@@ -28,7 +29,6 @@ const HeaderRightComponent = observer(() => {
   const store = useStores()
 
   const { isNewNotificationsAvailable } = store.UserNotificationsStore
-
   const navigateToNotifications = useRef(() => {
     navigation.navigate('UserNotifications')
   }).current
@@ -79,7 +79,7 @@ const UpdatePrompt = React.memo(
 
     const onUpdatePromptPress = useRef(() => navigation.navigate('AppSettingsUpdates')).current
 
-    return showUpdatePrompt ? (
+    return showUpdatePrompt && (
       <Nudge
         title={'A new update is available'}
         description={`Check out what's new for you this week`}
@@ -89,42 +89,17 @@ const UpdatePrompt = React.memo(
         containerStyle={styles.UpdateNudgeContainer}
         showDismissIcon={false}
       />
-    ) : null
+    )
   },
   () => true,
 )
-
-const PaymentFailedNudge = observer(() => {
-  const navigation = useNavigation()
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-  const store = useStores()
-
-  const { lastTransaction } = store.PaymentStore
-
-  const onRetryFailedPayment = useRef(() => navigation.navigate('CashierAddCash')).current
-
-  if (lastTransaction.paymentStatus?.toLowerCase() === 'failed') {
-    return (
-      <Nudge
-        title={'Add cash and head to the felts'}
-        description={'Top-up your cash balance now!'}
-        actionText={'RETRY NOW'}
-        onAction={onRetryFailedPayment}
-        onClose={store.PaymentStore.clearLastTransaction}
-        containerStyle={styles.NudgeContainer}
-      />
-    )
-  }
-  return null
-})
 
 export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
+  const { lastTransaction, paymentParameters, updatePaymentParameters } = store.PaymentStore
   const [isRefreshing, setRefreshing] = useState(false)
   const [isInitialConfigLoading, setIsInitialConfigLoading] = useState(true)
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
@@ -132,6 +107,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isFocused = useIsFocused()
 
   const { fullHomeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
+  const { pendingDeposits, failedDeposits } = store.CashierStore
   const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
 
   const { avatarImage } = store.AuthStore
@@ -212,8 +188,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         await store.AppStateStore.updateAppSessionCount()
         await store.AppStaticConfigStore.fetchAppStaticConfig()
         setIsInitialConfigLoading(false)
-
-        store.AppBannersStore.fetchAppBanners()
+        store.AppStaticConfigStore.fetchAppStaticConfig()
         store.AuthStore.setAutoOpenTrueCallerModal(false)
 
         trackScreenView('Home')
@@ -286,6 +261,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     )
   }, [isRefreshing, showUpdatePrompt, isDark, isInitialConfigLoading])
 
+  useEffect(() => {
+    updatePaymentParameters(pendingDeposits)
+  }, [pendingDeposits])
+
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
@@ -293,8 +272,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           <>
             {HeaderComponent}
             {HomeScreenComponent}
-            {Device.isFull ? <PaymentFailedNudge /> : null}
             <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} />
+            {Device.isFull && paymentParameters?.length > 0 && <PaymentNudge/>}
           </>
         }
       </CustomImageBackground>

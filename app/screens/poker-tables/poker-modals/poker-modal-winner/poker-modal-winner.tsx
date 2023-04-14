@@ -3,14 +3,25 @@ import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageBackground, CustomText, CustomTextInput, CustomTouchableOpacity, Icon, SwipeModal } from '@components'
-import { AndroidUtils, Camera, CaptureShot, convertNumberToCommasKLC, DATE_FORMAT, Device, images, RNShare, transformDateTime } from '@utils'
+import {
+  AndroidUtils,
+  Camera,
+  CaptureShot,
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  Device,
+  EVENT_INITIATIONS,
+  images,
+  RNShare,
+  transformDateTime,
+} from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { SnackbarStatus, ToasterPriority } from '@constants'
-import { config } from '@config'
 
 import { IconWidth, styles } from './poker-modal-winner.styles'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 interface PokerModalWinnerProps { }
 
@@ -156,20 +167,11 @@ export const PokerModalWinner = memo(
     }).current
 
     const onTransactionsPress = useRef(() => {
-      navigation.navigate('CashierTransactions', {
-        tab: 'Tournament Figures',
-        goBackRoute: 'PokerTableMain',
-        goBackRouteParams: { openTableIds: null }
-      })
+      PokerGameUtils.handleTransactions(navigation, store, EVENT_INITIATIONS.GAME_TABLE)
     }).current
 
     const onSupportPress = useRef(() => {
-      navigation.navigate('BrowserView', {
-        uri: config.SUPPORT,
-        title: 'Contact Us',
-        goBackRoute: 'PokerTableMain',
-        goBackRouteParams: { openTableIds: null }
-      })
+      PokerGameUtils.handleSupport(navigation, store, EVENT_INITIATIONS.GAME_TABLE)
     }).current
 
     const downloadPrizeImg = useRef(async () => {

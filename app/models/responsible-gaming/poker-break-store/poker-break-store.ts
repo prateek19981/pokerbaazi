@@ -4,14 +4,13 @@ import { Alert } from 'react-native'
 import { DIALOG_STATE } from '@constants'
 import { DATE_FORMAT, Device, formatDate, getAppInstanceId } from '@utils'
 
-import { Api } from '../../../services/account-api/network/api'
+import { Api, ERROR_CODES } from '../../../services/account-api'
 import { withRootStore } from '../../extensions/with-root-store'
 import { withEnvironment } from '../../extensions/with-environment'
-import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
 
 const dateFormatToSave = (date) => formatDate(date, DATE_FORMAT.YYYY_MM_DD)
 
-const pokerBreakActions = self => ({
+const pokerBreakActions = (self) => ({
   updatePokerBreakData: (pokerStoreData) => {
     self.pokerBreakOptionList = pokerStoreData.options
   },
@@ -71,7 +70,6 @@ const pokerBreakActions = self => ({
           },
         ],
       })
-
     } catch (error) {
       self.isPokerBreakRequestInProgress = false
       if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error.code)) {
@@ -97,28 +95,23 @@ const pokerBreakActions = self => ({
   onOTPSubmit: (otp) => {
     if (otp) {
       if (self.deleteAccount) {
-        Alert.alert(
-          "Hold on!",
-          "Are you sure you want to delete your account?", [
-            {
-              text: "YES",
-              style: "destructive",
-              onPress: () => self.postPokerBreakData("SelfExclusion", dateFormatToSave(self.selfExclusionDate), otp)
-            },
-            {
-              text: "Cancel",
-              onPress: () => null,
-              style: "cancel"
-            }
-          ]
-        )
-      }
-      else {
-        self.postPokerBreakData("SelfExclusion", dateFormatToSave(self.selfExclusionDate), otp)
+        Alert.alert('Hold on!', 'Are you sure you want to delete your account?', [
+          {
+            text: 'YES',
+            style: 'destructive',
+            onPress: () => self.postPokerBreakData('SelfExclusion', dateFormatToSave(self.selfExclusionDate), otp),
+          },
+          {
+            text: 'Cancel',
+            onPress: () => null,
+            style: 'cancel',
+          },
+        ])
+      } else {
+        self.postPokerBreakData('SelfExclusion', dateFormatToSave(self.selfExclusionDate), otp)
       }
     }
-  }
-
+  },
 })
 
 export const PokerBreakModel = types
@@ -133,5 +126,5 @@ export const PokerBreakModel = types
     selectedOption: { label: '', value: '' },
     deleteAccount: false,
     selfExclusionDate: null,
-    isPokerBreakRequestInProgress: null
+    isPokerBreakRequestInProgress: null,
   }))

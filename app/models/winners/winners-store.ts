@@ -1,13 +1,12 @@
 import { flow, types } from 'mobx-state-tree'
 import { SNACKBAR_STATUS } from '@constants'
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { defaultWinnerData } from './winners-data'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const CACHE_MAX_AGE = 20 * 60 * 1000
 
-const winnersActions = self => ({
-
+const winnersActions = (self) => ({
   updateWinnerListData: (data, reset) => {
     if (reset) {
       self.winnersList = data
@@ -42,14 +41,14 @@ const winnersActions = self => ({
     }
   }),
 
-  fetchWinnerDetails: flow(function* (winnerIds: number[], infoParams : string[], noToaster = false,) {
+  fetchWinnerDetails: flow(function* (winnerIds: number[], infoParams: string[], noToaster = false) {
     self.isUserDetailLoading = true
 
-    const winnerIdsParam = winnerIds.filter(winnerId => {
+    const winnerIdsParam = winnerIds.filter((winnerId) => {
       let dataRequired = false
-      infoParams.forEach(infoParam => {
+      infoParams.forEach((infoParam) => {
         const lastUpdated = self.winnersData?.[winnerId]?.lastUpdated?.[infoParam] || 0
-        dataRequired = dataRequired || (Date.now() - lastUpdated) > CACHE_MAX_AGE
+        dataRequired = dataRequired || Date.now() - lastUpdated > CACHE_MAX_AGE
       })
       return dataRequired
     })
@@ -62,7 +61,7 @@ const winnersActions = self => ({
         const { msg } = yield Api.getWinnersData(params)
         const winnerUsersData = msg.winnerUsersData
         if (winnerUsersData) {
-          Object.keys(winnerUsersData).forEach(userId => {
+          Object.keys(winnerUsersData).forEach((userId) => {
             if (self.winnersData[userId]) {
               self.winnersData = { ...self.winnersData, [userId]: { ...self.winnersData[userId], ...winnerUsersData[userId] } }
             } else {
@@ -78,17 +77,18 @@ const winnersActions = self => ({
       } catch (error) {
         self.isUserDetailLoading = false
         self.isUserDetailLoading = false
-        !noToaster && self.rootStore.showApiError({
-          error,
-          defaultError: 'winnerDataFailed',
-          sentryLogText: 'getWinnersData'
-        })
+        !noToaster &&
+          self.rootStore.showApiError({
+            error,
+            defaultError: 'winnerDataFailed',
+            sentryLogText: 'getWinnersData',
+          })
         return self.winnersData
       }
     }
     self.isUserDetailLoading = false
     return self.winnersData
-  })
+  }),
 })
 export const WinnersModel = types
   .model('Winners')
@@ -104,5 +104,5 @@ export const WinnersModel = types
   .views(() => ({
     get defaultWinnerData() {
       return defaultWinnerData
-    }
+    },
   }))

@@ -4,19 +4,25 @@ import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { formatNumber } from '@utils'
 import { Logger } from '@services'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
 
-const withdrawActions = self => ({
+const withdrawActions = (self) => ({
+  toggleShowCashierRafModal: (status: boolean) => {
+    self.showCashierRafModal = status
+  },
 
-  toggleShowCashierRafModal: (status: boolean) => { self.showCashierRafModal = status },
+  toggleTDSDialog: (status = false): void => {
+    self.isTDSDialogOpen = status
+  },
 
-  toggleTDSDialog: (status = false): void => { self.isTDSDialogOpen = status },
+  toggleTransferConfirmDialog: (status = false): void => {
+    self.isTransferConfirmDialogOpen = status
+  },
 
-  toggleTransferConfirmDialog: (status = false): void => { self.isTransferConfirmDialogOpen = status },
-
-  toggleWithdrawDoneStatus: (status = false): void => { self.withdrawDone = status },
+  toggleWithdrawDoneStatus: (status = false): void => {
+    self.withdrawDone = status
+  },
 
   toggleTransferSuccessModal: (status = false, clearAmount = false): void => {
     self.isAmountTransferred = status
@@ -68,11 +74,11 @@ const withdrawActions = self => ({
   },
 
   /** account-api-invokes call for withdraw money */
-  withdrawMoney: flow(function* (screenId: string, otp:string, isCommission = false, isTransfer = false) {
+  withdrawMoney: flow(function* (screenId: string, otp: string, isCommission = false, isTransfer = false) {
     const payload = {
-      'amount': self.intAmount,
-      'type': isCommission ? 'commission' : 'cash',
-      'txn_type': isTransfer ? 'transfer' : 'withdraw',
+      amount: self.intAmount,
+      type: isCommission ? 'commission' : 'cash',
+      txn_type: isTransfer ? 'transfer' : 'withdraw',
     }
     if (!isTransfer) {
       payload['otp'] = otp
@@ -194,7 +200,7 @@ const withdrawActions = self => ({
         })
       }
     }
-  })
+  }),
 })
 
 export const WithdrawModel = types
@@ -235,5 +241,5 @@ export const WithdrawModel = types
       fee: 0,
       feeApplicableAmount: 0,
       intAmount: 0,
-    }
+    },
   }))

@@ -1,6 +1,6 @@
 import { TableConnector } from '../../connector'
 import * as RNFS from 'react-native-fs'
-import { Sentry } from '../../../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 
 function getMessagePath(voiceMessage, username) {
   if (voiceMessage) {

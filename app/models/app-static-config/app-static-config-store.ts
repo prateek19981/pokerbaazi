@@ -128,7 +128,7 @@ const staticConfigActions = (self) => ({
       self.achievementsConfig = AppStaticConfigData.achievementsConfig
       self.specialSeriesConfig = AppStaticConfigData.specialSeriesConfig
 
-      const response = yield Api.getAppStaticConfig(segmentKey)
+      const response = yield Api.getAppStaticConfig({ segmentKey, isRelease: Device.isRelease })
       const data = response?.msg
 
       if (data) {

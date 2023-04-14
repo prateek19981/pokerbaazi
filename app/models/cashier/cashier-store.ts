@@ -5,7 +5,7 @@ import { Api, Sentry } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { ERROR_CODES } from '../../services/account-api/network/api-error-code'
+import { ERROR_CODES } from '../../services/account-api'
 
 export const CashierModel = types
   .model('CashierStore')
@@ -38,10 +38,14 @@ export const CashierModel = types
     aadharDigilockerUrl: '',
     bonusModalData: {},
     ftdBonusAmount: 0,
-    showBonusEnquiry: false
+    showBonusEnquiry: false,
+    showPendingDeposit: true,
+    pendingDeposits: [],
+    failedDeposits: [],
+    showFailedDeposit: true,
   }))
-  .actions(self => ({
-    updateCashierDetails: balances => {
+  .actions((self) => ({
+    updateCashierDetails: (balances) => {
       self.bonus = balances.real.bonus
       self.totalBalance = balances.real.total
       self.lockedAmount = balances.real.locked
@@ -54,6 +58,32 @@ export const CashierModel = types
       self.commission = balances.commission.withdrawable || 0
       self.ftdBonusAmount = balances?.fpp_bonus?.total || 0
       self.showBonusEnquiry = !!balances?.fpp_bonus?.have_fpp
+      if (balances?.pending_deposit?.total_records >= 1) {
+        self.pendingDeposits = balances?.pending_deposit?.list.map((p) => ({
+          status: p.status,
+          txnID: p.txnid,
+          amount: p.amount,
+          createdOn: p.created_date,
+          updatedOn: p.updated_date,
+        }))
+      }
+      if (balances?.failed_deposit?.total_records >= 1) {
+        self.failedDeposits = balances?.failed_deposit?.list.map((p) => ({
+          status: p.status,
+          txnID: p.txnid,
+          amount: p.amount,
+          createdOn: p.created_date,
+          updatedOn: p.updated_date,
+        }))
+      }
+    },
+
+    setShowPendingDeposit: (value) => {
+      self.showPendingDeposit = value
+    },
+
+    showFailedDeposit: (value) => {
+      self.showFailedDeposit = value
     },
 
     setRedeemBonusAmount: (amount = 0) => {
@@ -102,8 +132,8 @@ export const CashierModel = types
       self.ftdBonusAmount = 0
     },
   }))
-  .actions(self => ({
-    getCashierData: flow(function*(recalculateCoinCriteria = false, showFailedError = true) {
+  .actions((self) => ({
+    getCashierData: flow(function* (recalculateCoinCriteria = false, showFailedError = true) {
       try {
         self.isLoading = true
         self.isBalanceInitiallyFetched = self.isBalanceInitiallyFetched || false
@@ -134,7 +164,7 @@ export const CashierModel = types
       }
     }),
 
-    getPendingBonus: flow(function*(isInit = false, txnStatusType = 'pending', bonusType = 'all') {
+    getPendingBonus: flow(function* (isInit = false, txnStatusType = 'pending', bonusType = 'all') {
       try {
         const payload = [
           { key: 'bonus_type', value: bonusType },
@@ -146,10 +176,8 @@ export const CashierModel = types
           self.signUpBonusType = msg.signUpBonusType || ''
           self.pendingBonuses = msg.pendingBonuses || []
           self.totalBonusAmount = msg.totalBonusAmount || 0
-          const signupBonusInfo =
-            (self.pendingBonuses.filter(bonusItem => bonusItem.bonusType === 'signup') || [])[0] || {}
-          isInit &&
-            self.setShowBonusModal(msg.showBonusModal || false, { ...signupBonusInfo, bonusAmount: msg.signUpBonusAmount || 0 })
+          const signupBonusInfo = (self.pendingBonuses.filter((bonusItem) => bonusItem.bonusType === 'signup') || [])[0] || {}
+          isInit && self.setShowBonusModal(msg.showBonusModal || false, { ...signupBonusInfo, bonusAmount: msg.signUpBonusAmount || 0 })
           self.rootStore.UserStore.updateSelectedStateName(msg?.userSelectedState)
         }
       } catch (error) {
@@ -157,8 +185,8 @@ export const CashierModel = types
       }
     }),
   }))
-  .actions(self => ({
-    claimPracticeChips: flow(function*() {
+  .actions((self) => ({
+    claimPracticeChips: flow(function* () {
       try {
         if (Device.isFree) {
           trackEventCleverTap(TRACK_EVENTS.CLAIM_PRACTICE_CHIPS, self.rootStore.AuthStore)
@@ -166,8 +194,8 @@ export const CashierModel = types
         self.isClaimingPracticeChips = true
         yield Api.claimPracticeChips()
         const dynamicValues = {
-          header: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
-          message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
+          header: { __DAILY_CLAIM_PRACTICE_CHIPS__: self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
+          message: { __DAILY_CLAIM_PRACTICE_CHIPS__: self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
         }
         self.rootStore.ToasterStore.showDialog({
           status: DIALOG_STATE.SUCCESS,
@@ -180,15 +208,15 @@ export const CashierModel = types
       } catch (error) {
         if (error.code === ERROR_CODES.PRACTICE_CHIPS_ALREADY_CLAIMED) {
           const dynamicValues = {
-            header: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
-            message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
+            header: { __DAILY_CLAIM_PRACTICE_CHIPS__: self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
+            message: { __DAILY_CLAIM_PRACTICE_CHIPS__: self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
           }
           self.rootStore.ToasterStore.showDialog({
             status: DIALOG_STATE.FAILURE,
             header: 'accountApi.practiceChipsAlreadyClaimedHeader',
             message: 'accountApi.practiceChipsClaimedMessage',
             note: 'accountApi.practiceChipsAlreadyClaimedMessage',
-            dynamicValues
+            dynamicValues,
           })
         } else {
           self.rootStore.showApiError({

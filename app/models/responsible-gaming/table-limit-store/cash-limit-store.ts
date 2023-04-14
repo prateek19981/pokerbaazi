@@ -6,10 +6,9 @@ import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 
 import { withRootStore } from '../../extensions/with-root-store'
 import { withEnvironment } from '../../extensions/with-environment'
-import { ERROR_CODES } from '../../../services/account-api/network/api-error-code'
+import { ERROR_CODES } from '../../../services/account-api'
 
 const cashLimitActions = (self) => ({
-
   onCancelClick: () => {
     const { value = '', label = '' } = self.defaultOption
     self.selectedOption = { label, value }
@@ -17,7 +16,7 @@ const cashLimitActions = (self) => ({
 
   updateCashLimitData: (pokerStoreData) => {
     const { defaultOption, options, updatedDate } = pokerStoreData
-    const selectedOption = (defaultOption && +defaultOption > 0) && options.find((item) => +item.value === +defaultOption)
+    const selectedOption = defaultOption && +defaultOption > 0 && options.find((item) => +item.value === +defaultOption)
     self.defaultOption = selectedOption || { value: '', label: '' }
     self.selectedOption = selectedOption || { value: '', label: '' }
     self.cashLimitOptionList = options
@@ -45,19 +44,19 @@ const cashLimitActions = (self) => ({
 
   postCashLimitData: flow(function* (screenId: string, depositLevel: string) {
     if (self.isCoolDown && depositLevel === 'CAT_C') {
-      const coolDownDays = (self.daysForCooldown + 7) - cooldownDaysCalculator(self.updatedDate)
+      const coolDownDays = self.daysForCooldown + 7 - cooldownDaysCalculator(self.updatedDate)
       self.onCancelClick()
       self.rootStore.ToasterStore.showDialog({
         id: screenId,
         status: DIALOG_STATE.FAILURE,
         header: 'accountApi.coolDownPeriodHeader',
         message: 'accountApi.coolDownPeriodMessage',
-        dynamicValues: { message: { 'COOLDOWN_TIME': `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } }
+        dynamicValues: { message: { COOLDOWN_TIME: `${coolDownDays} day${coolDownDays > 1 ? 's' : ''}` } },
       })
       return
     }
     const updatedSelectedValue = {
-      'cash_table_limit': self.selectedOption.value,
+      cash_table_limit: self.selectedOption.value,
     }
     self.isLoading = true
     try {
@@ -69,7 +68,9 @@ const cashLimitActions = (self) => ({
       if (self.isIncreasedLimit) {
         self.updatedDate = formatDate(null, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss)
       }
-      const snackbarMessage = self.isIncreasedLimit ? "accountApi.postCashLimitIncreasedSuccess" : "accountApi.postCashLimitDecreasedSuccess"
+      const snackbarMessage = self.isIncreasedLimit
+        ? 'accountApi.postCashLimitIncreasedSuccess'
+        : 'accountApi.postCashLimitDecreasedSuccess'
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.SUCCESS, error: snackbarMessage })
     } catch (error) {
       if (error.code === ERROR_CODES.POKER_DEPOSIT_LIMIT_COOLDOWN) {
@@ -85,8 +86,7 @@ const cashLimitActions = (self) => ({
       self.isLoading = false
       yield self.rootStore.ResponsibleGamingStore.TableLimitStore.getTableLimitData()
     }
-  })
-
+  }),
 })
 export const CashLimitModel = types
   .model('CashLimitStore')
@@ -101,4 +101,5 @@ export const CashLimitModel = types
     daysForCooldown: 7,
     isCoolDown: false,
     isLoading: false,
-  })).actions(cashLimitActions)
+  }))
+  .actions(cashLimitActions)

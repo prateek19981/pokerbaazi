@@ -12,16 +12,27 @@ import {
   RangeSlider,
   SwipeModal,
 } from '@components'
-import { Device, AppHaptics, convertNumberToCommasKLC, images, trackCustomEventFB, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import {
+  AppHaptics,
+  convertNumberToCommasKLC,
+  Device,
+  EVENT_INITIATIONS,
+  images,
+  TRACK_EVENTS,
+  trackCustomEventFB,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+} from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 
-import { GameVariants, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+import { GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
 import { Logger, Sentry } from '@services'
 
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { styles } from './poker-modal-buy-in.styles'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 const items = [
   { name: 'Auto Top-up', isActive: false },
@@ -237,8 +248,7 @@ const PokerModalBuyInComponent = memo(
     }).current
 
     const buyChips = useRef(() => {
-      const params = { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } }
-      navigation.navigate('CashierAddCash', params)
+      PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.BUY_IN_MODAL)
     }).current
 
     const onPressBuyIn = useRef(async () => {

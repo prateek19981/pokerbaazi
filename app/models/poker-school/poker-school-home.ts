@@ -1,5 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../extensions/with-root-store'
 
 const initialState = {
@@ -17,11 +17,12 @@ const initialState = {
   homeScreenBanners: [],
   homeScreenFeeds: [],
   homeScreenOrder: [],
-  isPlaying: true
+  isPlaying: true,
 }
 
 export const PokerSchoolHomeModel = types
-  .model('PokerSchoolHome', {}).extend(withRootStore)
+  .model('PokerSchoolHome', {})
+  .extend(withRootStore)
   .volatile(() => ({
     homeScreen: [],
     homeScreenLiveStreamHeader: '',
@@ -37,9 +38,9 @@ export const PokerSchoolHomeModel = types
     homeScreenBanners: [],
     homeScreenFeeds: [],
     homeScreenOrder: [],
-    isPlaying: true
+    isPlaying: true,
   }))
-  .actions(self => ({
+  .actions((self) => ({
     fetchSchoolHomeScreen: flow(function* (screenId: string) {
       try {
         const { msg } = yield Api.getSchoolHomeScreen()
@@ -64,12 +65,12 @@ export const PokerSchoolHomeModel = types
     }),
 
     clearHomeData: () => {
-      Object.keys(initialState).forEach(key => {
+      Object.keys(initialState).forEach((key) => {
         self[key] = initialState[key]
       })
     },
 
     setPlayer: (player) => {
       self.isPlaying = player
-    }
+    },
   }))

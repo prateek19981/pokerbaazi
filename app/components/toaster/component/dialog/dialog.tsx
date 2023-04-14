@@ -7,7 +7,7 @@ import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 
 import { CustomText, CustomTouchableOpacity } from '../../../custom-native-components'
-import { SwipeModal } from '../../../swipe-modal'
+import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 
 import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
@@ -108,6 +108,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
 
   return (
     <SwipeModal
+      enableSwipe={false}
       tag={'ToasterDialog'}
       isVisible={isVisible}
       onBackdropPress={onModalHide}

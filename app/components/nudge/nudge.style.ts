@@ -4,10 +4,15 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NudgeContainer: {
     height: 56,
-    position: 'absolute',
     bottom: 0,
     width: '100%',
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
+    borderColor: colors.palette.black,
+    elevation: 2,
+    shadowColor: colors.palette.black,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.5,
+    shadowRadius: 5,
   } as ViewStyle,
 
   NudgeWrapper: {
@@ -35,6 +40,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.medium,
     color: isDark ? colors.palette.whiteEA : colors.palette.blue67
+  } as TextStyle,
+  Timer: {
+    color: colors.palette.black00,
   } as TextStyle,
 
   PaymentNudgeTitle: {
@@ -74,4 +82,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 24,
     marginHorizontal: 15
   } as ImageStyle,
+
+  PlaceholderStyle: {
+    paddingHorizontal: 12,
+    paddingVertical: 16,
+  }
 })

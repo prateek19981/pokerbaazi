@@ -1,6 +1,6 @@
 import reverse from 'lodash/reverse'
 import { RoomHandler, SfsConnector } from '../../connector'
-import { Sentry } from '../../../sentry'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 import { GAME_HAND_HISTORY, ZOOM_GAME_HAND_HISTORY } from '../sfs-connector-methods'
 
 function getCardRank(this: SfsConnector, rank: string) {

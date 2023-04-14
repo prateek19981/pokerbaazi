@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api } from '../../services/account-api/network/api'
+import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const ChangePasswordModel = types
@@ -29,8 +29,7 @@ export const ChangePasswordModel = types
 
     updatePasswordStatus: (status = 0) => {
       self.passwordStatus = status
-    }
-  })
-  )
+    },
+  }))
 
 export type ChangePasswordStoreType = typeof ChangePasswordModel.Type

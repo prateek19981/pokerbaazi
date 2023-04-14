@@ -29,7 +29,7 @@ const assetsActions = (self) => ({
 
   fetchAppAssetsConfig: flow(function* () {
     try {
-      const response = yield Api.getRemoteAssetsConfig()
+      const response = yield Api.getRemoteAssetsConfig(Device.isRelease)
       const data = response?.msg
       if (data) {
         const { assetsUpdatedTimestamp, tableThemesConfig } = data

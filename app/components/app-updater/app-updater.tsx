@@ -4,21 +4,20 @@ import RNBootSplash from 'react-native-bootsplash'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
-import { CodePush, DATE_FORMAT, Device, FlatList, formatDate, getPackVersion } from '@utils'
+import { DATE_FORMAT, Device, FlatList, formatDate, getPackVersion } from '@utils'
 import { config } from '@config'
-import { Sentry, Updater } from '@services'
+import { CodePush, Sentry, Updater } from '@services'
 import { useStores } from '@models'
 
 import { CustomLottieView } from '../custom-lottie-view'
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { ProgressBar } from '../progress-bar'
-import { SwipeModal } from '../swipe-modal'
+import { ModalAnimation, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { LoadProgress } from '../load-progress'
 
 import LottieUpdate from './assets/lottie-update.json'
 
 import { makeStyles } from './app-updater.style'
-import { ModalAnimation } from '../swipe-modal/swipe-modal.props'
 
 interface UpdateChangeLogProps {
   type: 'modal' | 'screen'
@@ -29,18 +28,28 @@ interface UpdateChangeLogProps {
 
 const enableUpdates = !Device.isDebug
 
+const onUpdaterError = (type?, description?) => {
+  Sentry.log(`type - ${type} = description - ${description}`)
+}
+
 const update = new Updater({
   version: config.VERSION_ROW,
-  url: Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE
-    : (Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD : config.UPDATE_VERSION_URL_STAGING_TEST),
+  url: Device.isIOS ? (
+    Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE_IOS : Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD_IOS : config.UPDATE_VERSION_URL_STAGING_TEST_IOS
+  ) : (
+    Device.isRelease ? config.UPDATE_VERSION_URL_RELEASE_ANDROID : Device.isProd ? config.UPDATE_VERSION_URL_STAGING_PROD_ANDROID : config.UPDATE_VERSION_URL_STAGING_TEST_ANDROID
+  ),
   storeUrl: (Device.isRelease && Device.isIOS) ? config.UPDATE_VERSION_URL_STORE_IOS : '',
-  history: Device.isRelease ? config.UPDATE_HISTORY_URL_RELEASE : (Device.isProd ? config.UPDATE_HISTORY_URL_STAGING_PROD : config.UPDATE_HISTORY_URL_STAGING_TEST),
   provider: Device.isRelease ? config.UPDATE_APK_PROVIDER_RELEASE : (Device.isProd ? config.UPDATE_APK_PROVIDER_STAGING_PROD : config.UPDATE_APK_PROVIDER_STAGING_TEST),
   enabled: {
     apk: enableUpdates && Device.isAndroid,
     ipa: enableUpdates && Device.isIOS,
     app: enableUpdates,
-  }
+  },
+  isIOS: Device.isIOS,
+  isAndroid: Device.isAndroid,
+  isPlayStore: Device.isFree && Device.isRelease,
+  onUpdaterError
 })
 
 const UpdateDownloader = ({ styles, progress }) => {

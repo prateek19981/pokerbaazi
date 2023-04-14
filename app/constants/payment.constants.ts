@@ -19,3 +19,9 @@ export enum TransactionSuccessRate {
   DOWN = 'DOWN',
   GOOD = 'GOOD'
 }
+
+export enum PaymentStatus {
+  SUCCESS = 'success',
+  PENDING = 'pending',
+  FAILED = 'failed'
+}
