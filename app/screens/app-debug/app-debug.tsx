@@ -88,16 +88,17 @@ export const AppDebug = observer(() => {
   }).current
 
   const openTutorial = useRef(() => {
-    if (store.AuthStore.tutorialShow) {
-      if (store.PokerTables.openTables.length < 1) {
-        store.DebuggerStore.setShowDebugModal(false)
-        navigation.navigate('WelcomeUser')
-      } else {
-        Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
-          { text: translate(`commonMessages.continue`), onPress: () => {} },
-        ])
-      }
+    // if (store.AuthStore.tutorialShow) {
+    if (store.PokerTables.openTables.length < 1) {
+      const { setStartTutorialVisible } = store.AppStateStore
+      store.DebuggerStore.setShowDebugModal(false)
+      setStartTutorialVisible(true)
+    } else {
+      Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
+        { text: translate(`commonMessages.continue`), onPress: () => {} },
+      ])
     }
+    // }
   }).current
 
   const openNps = () => {
