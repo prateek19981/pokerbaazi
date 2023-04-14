@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomPressable, CustomText, CustomTextInput, ModalType, SwipeModal } from '@components'
+import { CustomPressable, CustomText, ModalType, SwipeModal } from '@components'
 
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
@@ -10,6 +10,7 @@ import { PokerTableView } from '../../../../models/poker-tables/poker-table-view
 import { Device, EVENT_INITIATIONS } from '@utils'
 import { useStores } from '@models'
 import { PokerGameUtils } from '../../poker-table-main/utils'
+import { SecondHeader, SecondHeaderRef } from "./second-header/second-header"
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
@@ -23,20 +24,35 @@ enum MESSAGE_ID {
 
 }
 // TODO - Refactor to make it dynamic for multiple messages and header - by Bhavya
+
+const initialModalData = {
+  header: '',
+  description: ''
+}
+
+enum TEXT_ALIGNMENT {
+  LEFT = 'left',
+  CENTER = 'center'
+}
+
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
 
   const navigation = useNavigation()
   const [buttons, setButtons] = useState([])
 
   const commonModalRef = useRef(null)
-  const headerInputRef = useRef(null)
-  const descriptionInputRef = useRef(null)
-  const secondHeaderRef = useRef<View>(null)
-  const secondHeaderInputRef = useRef(null)
-  const secondDescriptionInputRef = useRef(null)
-  const footerTextRef = useRef(null)
+  const [modalData, setModalData] = useState(initialModalData)
+  const [descriptionAlignment, setDescriptionAlignment] = useState<TEXT_ALIGNMENT>(TEXT_ALIGNMENT.CENTER)
+  const secondHeaderRef = useRef<SecondHeaderRef>(null)
+
   const messageId = useRef<number>(null)
   const store = useStores()
+
+  const toggleDescriptionAlignment = (alignment: TEXT_ALIGNMENT) => {
+    if (descriptionAlignment !== alignment) {
+      setDescriptionAlignment(alignment)
+    }
+  }
 
   const hide = useRef(() => {
     commonModalRef.current?.hide()
@@ -82,22 +98,14 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     }
 
     if (data.secondHeader && data.secondDescription) {
-      secondHeaderRef.current.setNativeProps({ display: 'flex' })
-      secondHeaderInputRef.current.setNativeProps({ text: `${data.secondHeader || ''}` })
-      secondDescriptionInputRef.current.setNativeProps({ text: `${data.secondDescription || ''}` })
-      footerTextRef.current.setNativeProps({ text: `${data.footerText || ''}` })
+      secondHeaderRef.current?.show(data.secondHeader || '', data.secondDescription || '', data.footerText || '')
     } else {
-      secondHeaderRef.current.setNativeProps({ display: 'none' })
+      secondHeaderRef.current?.hide()
     }
 
-    if (data.leftAlign) {
-      descriptionInputRef.current.setNativeProps({ style: { textAlign: 'left' } })
-    } else {
-      descriptionInputRef.current.setNativeProps({ style: { textAlign: 'center' } })
-    }
+    toggleDescriptionAlignment(data.leftAlign ? TEXT_ALIGNMENT.LEFT : TEXT_ALIGNMENT.CENTER)
+    setModalData({ header: data.header || '', description: data.description || '' })
 
-    headerInputRef.current.setNativeProps({ text: `${data.header || ''}` })
-    descriptionInputRef.current.setNativeProps({ text: `${data.description || ''}` })
     messageId.current = data.id
     setButtons(data.buttons)
   }).current
@@ -121,44 +129,9 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       modalType={ModalType.NON_ANIMATED}
     >
 
-      <CustomTextInput
-        ref={headerInputRef}
-        style={styles.HeaderText}
-        editable={false}
-        underlineColorAndroid={null}
-        multiline={true}
-      />
-      <CustomTextInput
-        ref={descriptionInputRef}
-        style={styles.ContentText}
-        editable={false}
-        underlineColorAndroid={null}
-        multiline={true}
-      />
-      <View ref={secondHeaderRef} style={styles.SecondHeader}>
-          <CustomTextInput
-            ref={secondHeaderInputRef}
-            style={styles.HeaderText}
-            editable={false}
-            underlineColorAndroid={null}
-            multiline={true}
-          />
-          <CustomTextInput
-            ref={secondDescriptionInputRef}
-            style={styles.ContentText}
-            editable={false}
-            underlineColorAndroid={null}
-            multiline={true}
-          />
-          <CustomTextInput
-            ref={footerTextRef}
-            style={styles.FooterText}
-            editable={false}
-            underlineColorAndroid={null}
-            multiline={true}
-          />
-      </View>
-
+      <CustomText style={styles.HeaderText}>{modalData.header}</CustomText>
+      <CustomText style={[styles.ContentText, { textAlign: descriptionAlignment }]}>{modalData.description}</CustomText>
+      <SecondHeader ref={secondHeaderRef} />
       <View style={styles.ContentContainer}>
         {buttons.length ? buttons.map((item, index) => (
           <CustomPressable
