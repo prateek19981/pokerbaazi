@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
 import { CardView, CustomImage, CustomText, LeaderboardDailyWinnings, LoadProgress, ScreenHeader, TinyCarousel } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, images } from '@utils'
@@ -24,12 +24,18 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
   const { filterDetails, filteredPromotions } = store.LeaderboardStore
   const leaderboardCashListBanners = store?.AppConfigStore?.leaderboardCashList
 
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     (async () => {
       setIsLoading(true)
       await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
       setIsLoading(false)
     })()
+  }, []))
+
+  useEffect(() => {
+    return () => {
+      store.LeaderboardStore.filterDetails.clearFilters()
+    }
   }, [])
 
   const onPress = (item, index) => {

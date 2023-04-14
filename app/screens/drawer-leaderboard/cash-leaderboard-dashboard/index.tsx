@@ -64,12 +64,12 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
   useEffect(() => {
     (async () => {
       // setIsLoading(true)
-      await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
+      // await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
       // setIsLoading(false)
     })()
 
     return () => {
-      store.LeaderboardStore.filterDetails.clearFilters()
+      // store.LeaderboardStore.filterDetails.clearFilters()
     }
   }, [])
 

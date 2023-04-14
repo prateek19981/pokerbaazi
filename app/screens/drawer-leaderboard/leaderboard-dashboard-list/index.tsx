@@ -50,7 +50,7 @@ export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardsPr
     // setLoading(true)
     await store.LeaderboardStore.getLeaderboardWinningLedger(0)
     await store.LeaderboardStore.getUserLeaderboardEarningsDetails()
-    await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
+    // await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
     // setLoading(false)
   }).current
 

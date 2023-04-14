@@ -1,4 +1,4 @@
-import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef } from 'react'
 import { TextInput, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 'react-native-reanimated'
 import { DURATION_TYPE } from '../../poker-table-view.config'
@@ -142,13 +142,15 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
       await Promise.all(promises)
     },
 
-    showHandleLeaderboardData: async () => {
+    showHandleLeaderboardData: async (params) => {
       try {
-        if (!table?.isTourney) {
+        if (!table?.isTourney && !Object.keys(params).length) {
           const { gameBigBlind, isAllInFold, isZoomGame } = table?.c?.gameState || {}
           const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
-          const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, tournamentTypeId, true)
+          const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, tournamentTypeId, true, table?.id)
           rankAndPaidPlacesRef.current?.showLeaderboardData(data)
+        } else {
+          rankAndPaidPlacesRef.current?.showLeaderboardData(params)
         }
       } catch (err) {
         Sentry.error(`Fetch table leaderboard data ${err})}`)

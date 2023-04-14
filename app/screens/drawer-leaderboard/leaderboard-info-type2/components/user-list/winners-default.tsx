@@ -51,10 +51,9 @@ const getCountDown = (startTime, endTime) => {
 const WinnersDefault = (props: WinnersDefaultProps) => {
   const { leaderboardTypeDetails, currentUser } = props
   const { promotionName, promotionPrizePool } = props?.promotion || {}
-  const pointsCriteria = leaderboardTypeDetails.pointCriteria !== 'COINS' ? 'POINTS' : 'COINS'
+  const pointsCriteria = leaderboardTypeDetails.pointCriteria !== 'coins' ? 'POINTS' : 'COINS'
   const navigation = useNavigation()
 
-  console.log("USER : ", currentUser)
   const { rank = '', points = '', prize = '' } = currentUser
   const { intervals } = leaderboardTypeDetails
   const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
@@ -76,7 +75,7 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
 
       <View style={[styles.rowDirection, styles.myInfoPadding]}>
         <View style={styles.infoSection}>
-          {rank ? <GradientText style={styles.PrizeMoney}>#{rank}</GradientText> : <CustomText style={styles.TitleText}>N/A</CustomText> }
+          {rank ? <GradientText style={styles.TitleText}>#{rank}</GradientText> : <CustomText style={styles.TitleText}>N/A</CustomText> }
           <View style={styles.rowDirection}>
             <CustomImage source={images['image_rank_icon']} height={20} width={22} resizeMode="contain" />
             <CustomText style={styles.Description}>{'My RANK'}</CustomText>

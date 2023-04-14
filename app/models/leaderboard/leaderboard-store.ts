@@ -391,7 +391,7 @@ const leaderboardActions = self => ({
       self.updateMyLeaderboardUsers([])
     }
   }),
-  fetchTableLeaderBoardData: flow(function* (tableId, gameId, gameBigBlind, tournamentTypeId, hideError = false) {
+  fetchTableLeaderBoardData: flow(function* (gameId, gameBigBlind, tournamentTypeId, hideError = false, tableId) {
     try {
       const data = yield self.fetchLeaderboardForTable(gameId, gameBigBlind, tournamentTypeId)
       if (data?.groupId) {

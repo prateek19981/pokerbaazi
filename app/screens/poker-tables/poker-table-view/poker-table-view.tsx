@@ -25,7 +25,7 @@ import { TableRemoveChipsButton } from './/components/table-remove-chips/table-r
 import { TableCloseButton } from './/components/table-close-button/table-close-button'
 import { CustomImage, CustomPressable } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
-import { LOBBY_ID } from '@constants'
+import { LOBBY_ID, TOURNEY_TYPE } from '@constants'
 import { TableSoundButton } from './components/table-sound-button/table-sound-button'
 import { TableNextButton } from './components/table-next-button/table-next-button'
 import { TablePauseButton } from './components/table-pause-button/table-pause-button'
@@ -242,7 +242,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
           table.setHideBlocker(true)
 
           const { gameBigBlind, isAllInFold, isZoomGame } = table?.c?.gameState || {}
-          store.LeaderboardStore.fetchTableLeaderBoardData(table?.id, table?.gameId, gameBigBlind)
+          const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
+          store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, tournamentTypeId, true, table?.id)
 
           if (store.PokerTables.isJoinSimilarInProgress) {
 

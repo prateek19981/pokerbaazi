@@ -134,6 +134,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       backgroundColor: colors.palette.black1C,
       flexDirection: 'row',
       paddingVertical: 10,
+      paddingHorizontal: 10,
       justifyContent: 'space-around',
     } as ViewStyle,
 
@@ -152,12 +153,11 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     RankContainer: {
       flex: 1,
-      alignItems: 'center',
+      // alignItems: 'center',
     } as ViewStyle,
 
     PlayerHeader: {
-      alignItems: 'flex-start',
-      marginLeft: 15,
+      flex: 1,
     } as ViewStyle,
 
     TextCaption: {
@@ -263,10 +263,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     MR10: {
       marginRight: 10,
+      textAlign: 'right'
     },
 
     ML20: {
-      marginLeft: -20,
+      // marginLeft: -20,
+      alignItems: 'center'
     },
 
     ErrorMessageImageSize: {

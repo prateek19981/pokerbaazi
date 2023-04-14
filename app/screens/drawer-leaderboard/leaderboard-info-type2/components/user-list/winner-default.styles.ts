@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
   },
   myInfoPadding: {
     paddingVertical: 15,
-    paddingRight: 10
+    paddingRight: 12,
   },
   TimeText: {
     fontSize: 12,

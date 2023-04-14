@@ -15,6 +15,7 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withRepe
 import { async } from 'validate.js'
 import { View } from 'react-native'
 import moment from 'moment'
+import { TOURNEY_TYPE } from '@constants'
 
 interface TableTopUpProps {
   table: PokerTableView
@@ -105,7 +106,9 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
           previousLeaderboardId.current = leaderboardData?.leaderboardId
           progress = 0
           clearData()
-          store.LeaderboardStore.fetchTableLeaderBoardData(table?.id, table?.gameId, gameState?.gameBigBlind)
+          const { gameBigBlind, isAllInFold, isZoomGame } = gameState || {}
+          const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
+          store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, tournamentTypeId, true, table?.id)
         }
         setProgress(progress)
       }
@@ -117,7 +120,8 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   useEffect(() => {
     if (Object.keys(tableLeaderboardData).length && table?.id && tableLeaderboardData?.[table?.id]) {
       // console.log("table ", tableLeaderboardData)
-      const { selectedPromotionIndex, groupId } = tableLeaderboardData[table?.id]
+      const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName, selectedPromotionIndex } = tableLeaderboardData[table?.id] || {}
+      // const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName, selectedPromotionIndex } = leaderboardData || {}
       const leaderBoardFinished = false
       const gameType = gameState?.isTourney ? 'tournament' : 'cash'
       const leaderboardTypeDetails = store.LeaderboardStore.getLeaderboardTypeDetails(
