@@ -37,7 +37,7 @@ export const AppStateModel = types
     achievedMilestone: null,
     isDrawerOpen: false,
     isStartTutorialVisible: false,
-    isTutorialClosed: false,
+    tutorialCompleted: false,
     showNpsShortVideo: false,
     appLaunchChecksComplete: false,
     homeScreenNpsVideoSliderPlaying: false,
@@ -240,8 +240,8 @@ export const AppStateModel = types
       self.isProPlayer = status
     },
 
-    setTutorialClosed: (status: boolean) => {
-      self.isTutorialClosed = status
+    setTutorialCompleted: (status: boolean) => {
+      self.tutorialCompleted = status
     },
 
     setShowNpsShortVideo: (status: boolean) => {
@@ -261,7 +261,7 @@ export const AppStateModel = types
     clearAppData: () => {
       self.showHowToUnlockFtd = true
       self.achievedMilestone = null
-      self.isTutorialClosed = false
+      self.tutorialCompleted = false
     },
 
     setHomeScreenNpsVideoSliderPlaying: (value: boolean) => {

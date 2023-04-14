@@ -221,7 +221,7 @@ const pokerTableModelHooks = (self) => ({
         await new Promise(resolve => {
           self.tutorialTimer[event.cmd] = new Timer(() => {
             // check added so that it will not run after tutorial is closed
-            if (self.rootStore?.AppStateStore?.isTutorialClosed) {
+            if (self.rootStore?.AppStateStore?.tutorialCompleted) {
               self.resolvingTimeout(event.cmd, resolve)
             }
           }, delay)

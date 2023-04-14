@@ -95,7 +95,7 @@ export const PokerModalCloseTutorial = observer(
     const closeTutorial = useRef((tutorialClosedManually = false, navigateToHome = true) => {
       const tableToExit = store.PokerTables.activeTable
 
-      store.AppStateStore.setTutorialClosed(false)
+      store.AppStateStore.setTutorialCompleted(false)
       hide(true)
       if (tableToExit) {
         tableToExit.setTableExiting(true)
