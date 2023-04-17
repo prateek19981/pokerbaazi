@@ -1,5 +1,6 @@
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE } from '@constants'
 import { config } from '@config'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const PokerGameUtils = {
 
@@ -61,5 +62,9 @@ export const PokerGameUtils = {
     }
     navigation.navigate('HomeNavigator', { screen, params: navigationParams, disableAnimation: true })
   },
+
+  showMenuLeaderboard: (gameState) => {
+    return Device.isFull && !gameState?.isTourney
+  }
 
 }
