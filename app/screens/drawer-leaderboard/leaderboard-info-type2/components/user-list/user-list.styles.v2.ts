@@ -27,7 +27,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     SecondItemRowContent: {
       flex: 1,
       alignItems: 'center',
-      marginRight: 30,
+      marginRight: 20,
       // marginLeft: 30,
       marginLeft: 10,
       justifyContent: 'center',
@@ -35,7 +35,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     ThirdItemRowContent: {
       flex: 0.5,
-      marginRight: 30,
+      marginRight: 35,
       // marginLeft: 10,
       alignItems: 'center',
       justifyContent: 'center',

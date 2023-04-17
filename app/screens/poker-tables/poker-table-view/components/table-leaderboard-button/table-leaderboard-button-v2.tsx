@@ -130,8 +130,10 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         groupId,
         leaderBoardFinished,
       )
-      const startTime = leaderboardTypeDetails?.intervals?.[0].startTime
-      const endTime = leaderboardTypeDetails?.intervals?.[0].endTime
+      // const startTime = leaderboardTypeDetails?.intervals?.[0].startTime
+      // const endTime = leaderboardTypeDetails?.intervals?.[0].endTime
+      const startTime = leaderboardTypeDetails?.startTime
+      const endTime = leaderboardTypeDetails?.endTime
       interval.current.startTime = startTime
       interval.current.endTime = endTime
       setLeaderboardData(tableLeaderboardData[table?.id])
@@ -169,7 +171,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     }
   }, [table, leaderboardData])
 
-  if (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isTableAllInFold || table.isPracticeTable) {
+  if (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable) {
     return null
   } else {
     return (

@@ -32,7 +32,7 @@ const ListItem = memo((props: ListItemProps) => {
 
   const UserView = () => (
     <>
-      <CustomTouchableOpacity onPress={onPress} style={styles.CardContainer}>
+      <View style={styles.CardContainer}>
       <View style={styles.FistItemRowContent}>
         {badgesIndex.includes(index) ? (
           <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} resizeMode="contain"/>
@@ -40,9 +40,6 @@ const ListItem = memo((props: ListItemProps) => {
           <CustomText style={styles.TextParagraph}>{rank}</CustomText>
         )}
       </View>
-        {/* <View style={styles.FistItemRowContent}>
-          <CustomText style={styles.TextParagraph}>{rank}</CustomText>
-        </View> */}
         <View style={styles.SecondItemRowContent}>
           <CustomText style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>
             {username || '-'}
@@ -62,35 +59,11 @@ const ListItem = memo((props: ListItemProps) => {
             </CustomText>
           )}
         </View>
-      </CustomTouchableOpacity>
+      </View>
     </>
   )
 
-  const PrizeView = () => (
-    <CardView style={[styles.CardContainer, styles.PrizeCardContainer]}>
-      <View>
-        {badgesIndex.includes(index) ? (
-          <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} />
-        ) : (
-          <CustomText style={[styles.TextParagraph, styles.PrizeRankText]}>#{rank}</CustomText>
-        )}
-      </View>
-      <View style={styles.PrizeContainer}>
-        <CustomImage source={images.image_buyIn_icon} style={styles.PrizeIcon} />
-        {prize === '' ? (
-          <CustomText style={styles.TextPrimaryLevel}>{'\u20B9'} 0</CustomText>
-        ) : (
-          <CustomText style={styles.TextPrimaryLevel}>
-            {'\u20B9'}
-            {isPodium ? prize : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
-          </CustomText>
-        )}
-      </View>
-    </CardView>
-  )
-
   return <UserView />
-  // return showEmptyComponentInList ? <PrizeView /> : <UserView />
 })
 
 const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) => {
