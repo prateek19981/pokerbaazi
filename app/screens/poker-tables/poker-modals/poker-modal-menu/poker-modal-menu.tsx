@@ -253,17 +253,15 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const exitTableHandler = () => {
     commonModalRef.current?.hide()
-    const tableToExit = store.PokerTables.activeTable
+    if (activeTable === store.PokerTables.activeTable) {
 
-    if (activeTable) {
-
-      tableToExit?.setTableExiting(true)
+      activeTable?.setTableExiting(true)
 
       if (store.PokerTables?.openTables?.length <= 1) {
         goBack()
       }
 
-      store.PokerTables.exitTable(tableToExit, true)
+      store.PokerTables.exitTable(activeTable, true)
     }
   }
 
@@ -471,7 +469,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           </CustomTouchableOpacity>
             ) : null}
 
-        {Device.isFull && !gameState?.isTourney ? (
+        {PokerGameUtils.showMenuLeaderboard(gameState) ? (
           <CustomTouchableOpacity onPress={onLeaderboardPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'lobby-drawer-leaderboard'} color={colors.palette.white} size={20} />
             <CustomText style={styles.MenuItemText}>Leaderboards</CustomText>

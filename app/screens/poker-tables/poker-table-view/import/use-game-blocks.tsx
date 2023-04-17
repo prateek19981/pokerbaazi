@@ -20,7 +20,7 @@ import {
   BlockWinners,
 } from '../blocks'
 import { useStores } from '@models'
-import { Device } from '@utils'
+import { Device, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view.config'
 import { PlayerPoints } from './use-game-points'
@@ -84,6 +84,9 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
       if (!seatInfo) {
         if (!table.userSeated && !gameState?.isTourney) {
           Logger.info('BUY_IN SHOW', modals?.buyIn?.current)
+          trackCustomEventFirebase(TRACK_EVENTS.SEAT_SELECTED, store.AuthStore, {
+            bigBlind: gameState.gameBigBlind
+          })
           modals?.buyIn?.current && modals.buyIn.current.show(gameState, seatId, false, table.tableIndex)
         }
       } else {

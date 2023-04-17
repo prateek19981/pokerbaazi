@@ -21,6 +21,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row'
   } as ViewStyle,
 
+  NudgeWrapperPlaceholder: {
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    flexDirection: 'row',
+  } as ViewStyle,
+
   CardViewGradient: {
     width: '100%',
     height: 60,
@@ -52,6 +58,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: 2
   } as TextStyle,
 
+  NudgeTitlePlaceholder: {
+    height: 12,
+    width: 120,
+  } as ViewStyle,
+
+  NudgeDescPlaceholder: {
+    height: 10,
+    width: 80,
+    marginTop: 4,
+  } as ViewStyle,
+
   PaymentNudgeDesc: {
     fontSize: 10,
     fontFamily: fonts.regular,
@@ -77,14 +94,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1
   } as ViewStyle,
 
+  NudgeTextContainerPlaceholder: {
+    justifyContent: 'center',
+  } as ViewStyle,
+
   NudgeImage: {
     height: 24,
     width: 24,
     marginHorizontal: 15
   } as ImageStyle,
 
-  PlaceholderStyle: {
-    paddingHorizontal: 12,
-    paddingVertical: 16,
-  }
+  NudgeTimerPlaceholder: {
+    height: 24,
+    width: 48,
+  } as ViewStyle,
+
 })

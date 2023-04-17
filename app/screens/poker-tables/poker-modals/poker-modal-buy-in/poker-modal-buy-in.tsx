@@ -251,7 +251,7 @@ const PokerModalBuyInComponent = memo(
       PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.BUY_IN_MODAL)
     }).current
 
-    const onPressBuyIn = useRef(async () => {
+    const onPressBuyIn = useRef(async (gameId, listType, gameBigBlind) => {
       buyInButtonLoaderToggle(true)
       validateBuyInAmount()
       trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
@@ -264,7 +264,7 @@ const PokerModalBuyInComponent = memo(
       await joinGame(parseInt(buyInData.sliderContent), buyInData.itemsList[1].isActive)
     }).current
 
-    const onPressAddCash = useRef(async () => {
+    const onPressAddCash = useRef(async (gameId, listType, gameBigBlind) => {
       trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
         clicked_item_text: 'ADD CASH',
         clicked_item_section: 'BuyIn Popup-Insufficient funds available',
@@ -281,7 +281,7 @@ const PokerModalBuyInComponent = memo(
       }
     }).current
 
-    const onPressAddCashError = useRef(async () => {
+    const onPressAddCashError = useRef(async (gameId, listType, gameBigBlind) => {
       hide()
       trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
         clicked_item_text: 'ADD CASH',
@@ -361,7 +361,7 @@ const PokerModalBuyInComponent = memo(
                       underlineColorAndroid={null}
                     />
                   </View>
-                  <CustomPressable useRn={true} style={styles.AddCashButton} onPress={onPressAddCashError}>
+                  <CustomPressable useRn={true} style={styles.AddCashButton} onPress={() => onPressAddCashError(gameId, listType, gameBigBlind)}>
                     <CustomText style={styles.SmallText}>
                       {Device.isFull ? translate('pokerTable.addCash') : translate('pokerTable.claimFreeChips')}
                     </CustomText>
@@ -419,7 +419,7 @@ const PokerModalBuyInComponent = memo(
                   sliderMin={buyInData.minBuyIn}
                 />
               </View>
-              <CustomPressable ref={buyInButtonRef} useRn={true} style={styles.BuyInButton} onPress={onPressBuyIn} buttonType={ButtonType.LARGE}>
+              <CustomPressable ref={buyInButtonRef} useRn={true} style={styles.BuyInButton} onPress={() => onPressBuyIn(gameId, listType, gameBigBlind)} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
               </CustomPressable>
               <CustomTextInput
@@ -451,7 +451,7 @@ const PokerModalBuyInComponent = memo(
             <View style={styles.ErrorButtonContainer}>
               <View ref={addCashButtonRef}>
                 <View style={styles.AddCashButtonContainer}>
-                  <CustomPressable useRn={true} style={styles.AddCashErrorButton} onPress={onPressAddCash}>
+                  <CustomPressable useRn={true} style={styles.AddCashErrorButton} onPress={() => onPressAddCash(gameId, listType, gameBigBlind)}>
                     <CustomText style={styles.AddCashButtonText}>
                       {!Device.isFull ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                     </CustomText>

@@ -99,7 +99,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { lastTransaction, paymentParameters, updatePaymentParameters } = store.PaymentStore
+  const { lastTransaction, pendingPaymentsData, updatePaymentParameters } = store.PaymentStore
   const [isRefreshing, setRefreshing] = useState(false)
   const [isInitialConfigLoading, setIsInitialConfigLoading] = useState(true)
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
@@ -262,6 +262,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isRefreshing, showUpdatePrompt, isDark, isInitialConfigLoading])
 
   useEffect(() => {
+    store.CashierStore.getCashierData(false, false)
+  }, [isFocused])
+
+  useEffect(() => {
     updatePaymentParameters(pendingDeposits)
   }, [pendingDeposits])
 
@@ -273,7 +277,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
             {HeaderComponent}
             {HomeScreenComponent}
             <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} />
-            {Device.isFull && paymentParameters?.length > 0 && <PaymentNudge/>}
+            {Device.isFull && pendingPaymentsData?.length > 0 && <PaymentNudge/>}
           </>
         }
       </CustomImageBackground>

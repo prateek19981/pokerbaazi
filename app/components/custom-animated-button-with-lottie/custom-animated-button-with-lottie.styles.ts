@@ -41,4 +41,18 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.green623,
     borderRadius: 4,
   },
+
+  LoadingContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+
+  LoadingText: {
+    fontSize: 15,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    textAlign: 'center',
+    marginRight: 5
+  }
 })

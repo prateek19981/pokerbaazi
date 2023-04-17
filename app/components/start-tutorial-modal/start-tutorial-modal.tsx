@@ -44,14 +44,16 @@ export const StartTutorialModal = observer(() => {
   }).current
 
   const startTutorial = useRef((userClicked?: boolean) => {
-    const { isStartTutorialVisible, setTutorialClosed, isTutorialClosed, appLanguage } = store.AppStateStore
+    const { isStartTutorialVisible, tutorialCompleted, appLanguage } = store.AppStateStore
     const { tutorialScreenNo } = store.UserStore
+    const { currentRouteName } = store.NavigationState
 
-    if (isTutorialClosed || !store.AppStaticConfigStore?.tutorialEnableConfig?.enableTutorial) {
+    if (tutorialCompleted || !store.AppStaticConfigStore?.tutorialEnableConfig?.enableTutorial) {
       return
     }
 
     if (store.PokerTables.openTables.length) {
+      setStartTutorialVisible(false)
       Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
         { text: translate(`commonMessages.continue`), onPress: () => {} },
       ])
@@ -62,12 +64,6 @@ export const StartTutorialModal = observer(() => {
       setStartTutorialVisible(false)
       return
     }
-
-    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_STARTED, store.AuthStore, {
-      source: userClicked ? 'manual' : 'auto',
-      screen_number: tutorialScreenNo,
-      language: appLanguage
-    })
 
     navigation.navigate('PokerTableMain', {
       openTableIds: [
@@ -87,11 +83,17 @@ export const StartTutorialModal = observer(() => {
       ],
       disableAnimation: true,
     })
-    if (store.NavigationState.currentRouteName !== 'Home') {
+    if (currentRouteName !== 'Home') {
       navigation.dispatch(StackActions.popToTop())
     }
     buttonAnimationRef.current?.resetAnimation()
-    setTutorialClosed(true)
+    store.AppStateStore.setTutorialCompleted(true)
+
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_STARTED, store.AuthStore, {
+      source: userClicked ? 'manual' : 'auto',
+      screen_number: tutorialScreenNo,
+      language: appLanguage
+    })
   }).current
 
   const onToggleSwitchHandler = useRef(() => {

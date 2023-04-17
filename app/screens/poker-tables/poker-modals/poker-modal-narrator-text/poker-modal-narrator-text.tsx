@@ -124,10 +124,10 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
   }
 
   useEffect(() => {
-    if (store.AppStateStore.isTutorialClosed) {
+    if (store.AppStateStore.tutorialCompleted) {
       resetHandler()
     }
-  }, [store.AppStateStore.isTutorialClosed])
+  }, [store.AppStateStore.tutorialCompleted])
 
   useImperativeHandle(ref, () => ({ show, hide, updateText, resetHandler, handleMuteUnmuteAudio, toggleAudio }))
 

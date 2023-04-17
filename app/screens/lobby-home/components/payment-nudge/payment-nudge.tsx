@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { PaymentNudgeProps } from './payment-nudge.props'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { makeStyles } from './payment-nudge.styles'
-import { Nudge } from '@components'
+import { CustomHorizontalList, Nudge } from '@components'
 import { observer } from 'mobx-react-lite'
-import { convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, TIME_HANDS } from '@utils'
+import { convertNumberToCommasKLC, Device } from '@utils'
 import { useStores } from '@models'
 import { PaymentNudgeConstants } from './assets/payment-nudge.constants'
 
@@ -15,67 +15,80 @@ enum PAYMENT_STATUS {
   FAILED = 'failed'
 }
 
+const SCREEN_WIDTH = Device.screenWidth
+const MAX_POLLING_TIMER = 300
+
 export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer(() => {
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const { paymentStatusInfo, lastTransaction, nudgePolling } = store.PaymentStore
+  const { lastTransaction, pendingPaymentsData } = store.PaymentStore
   const { appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
-  const paymentStatus = paymentStatusInfo.paymentStatus.toLowerCase()
-
-  const onClosePress = (swipe = false) => {
-    store.PaymentStore.nudgePollingHandler(false)
-    store.PaymentStore.showPaymentNudge(false, true, swipe)
-    store.PaymentStore.clearLastTransaction()
-  }
-
-  const onShowPrevious = () => {
-    store.PaymentStore.nudgePollingHandler(false)
-    store.PaymentStore.showPaymentNudge(false, false, true)
-    store.PaymentStore.clearLastTransaction()
-  }
+  const [activeIndex, setActiveIndex] = useState<number | string>(0)
 
   useEffect(() => {
-    if (nudgePolling) {
-      store.PaymentStore.clearPaymentState(false, false)
-      store.PaymentStore.clearGetPaymentStatusPolling()
-      store.PaymentStore.startPaymentStatusPolling()
+    if (pendingPaymentsData.length > 0) {
+      const payStatus = pendingPaymentsData?.[activeIndex]?.paymentStatus || pendingPaymentsData?.[activeIndex]?.status
+      if (['Success', 'Failed'].includes(payStatus)) {
+        store.PaymentStore.clearGetPaymentStatusPolling()
+        return
+      }
+
+      const remainingSeconds = MAX_POLLING_TIMER - parseInt(`${(new Date().getTime() - new Date(pendingPaymentsData?.[activeIndex]?.createdDate).getTime()) / 1000}`)
+      store.PaymentStore.startPaymentStatusPolling(remainingSeconds > 0 ? remainingSeconds : 0, activeIndex)
     }
-  }, [])
+  }, [activeIndex, pendingPaymentsData])
 
-  const onRetryPress = () => {
-    store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
-    onClosePress()
-    navigation.navigate('CashierAddCash')
-  }
-
-  const nudgePaymentStatus = useMemo(() => {
-    const status = paymentStatus
-    const amount = paymentStatusInfo?.amount
-    let response = PaymentNudgeConstants[status]
-    response = {
-      ...response,
-      desc: response?.desc?.replace("__AMOUNT__", convertNumberToCommasKLC(amount))
+  const renderItem = ({ item: pay, index }) => {
+    const paymentStatus = pay.paymentStatus?.toLowerCase() || pay.status?.toLowerCase()
+    let nudgePaymentStatus = PaymentNudgeConstants[paymentStatus]
+    nudgePaymentStatus = {
+      ...nudgePaymentStatus,
+      desc: nudgePaymentStatus?.desc?.replace("__AMOUNT__", convertNumberToCommasKLC(pay.totalAmount))
     }
 
-    return response
-  }, [lastTransaction])
+    const onClosePress = () => {
+      store.PaymentStore.removeTransaction(pay.txnid)
+    }
 
-  return (
-    <Nudge
+    const onRetryPress = () => {
+      store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
+      onClosePress()
+      navigation.navigate('CashierAddCash')
+    }
+
+    return <Nudge
+      key={pay.txnid}
       title={nudgePaymentStatus?.title}
       description={nudgePaymentStatus?.desc}
       icon={nudgePaymentStatus?.icon}
       actionText={nudgePaymentStatus?.action}
       onAction={nudgePaymentStatus?.triggerAction && onRetryPress}
       onClose={onClosePress}
-      onShowPrevious={onShowPrevious}
       containerStyle={styles?.UpdateNudgeContainer}
       showDismissIcon={nudgePaymentStatus?.showCloseIcon}
       paymentStatus={paymentStatus}
-      // actionTextStyle={nudgePaymentStatus.actionTextStyle}
+      showActionText={false}
+      showTimer={activeIndex === index}
     />
-  )
+  }
 
+  const onScroll = ({ nativeEvent }) => {
+    if (nativeEvent.contentOffset?.x / SCREEN_WIDTH < 0) return
+
+    const newIndex = Math.round(nativeEvent.contentOffset?.x / SCREEN_WIDTH)
+    if (newIndex <= pendingPaymentsData.length - 1 && newIndex >= 0)
+      setActiveIndex(newIndex)
+  }
+
+  return <CustomHorizontalList
+    onScroll={onScroll}
+    keyExtractor={item => item.txnid}
+    style={styles.CustomHorizontalStyle}
+    pagingEnabled
+    data={pendingPaymentsData}
+    renderItem={renderItem}
+    showsHorizontalScrollIndicator={false}
+  />
 })

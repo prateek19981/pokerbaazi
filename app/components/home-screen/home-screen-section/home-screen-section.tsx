@@ -164,32 +164,6 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         }
         return null
 
-      case 'HOW_TO_PLAY':
-        if ((!Device.isFull || isM0M3User) && section.itemsKey && homeBanners[section.itemsKey]?.length) {
-          return (
-            <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
-              <HomeScreenSectionHeader
-                section={section}
-                customMainTitleStyle={homeConfigTheme.mainTitleStyle}
-                customSubTitleStyle={homeConfigTheme.subTitleStyle}
-                customRedirectionContainerStyle={homeConfigTheme.redirectionContainerStyle}
-                customRedirectionTextStyle={homeConfigTheme.redirectionTextStyle}
-                customRedirectionIconStyle={homeConfigTheme.redirectionIconStyle}
-                navigateTo={navigateTo}
-              />
-              <HomeScreenSectionBody
-                section={section}
-                screenMargin={screenMargin}
-                customButtonTextStyle={homeConfigTheme.buttonTextStyle}
-                navigateTo={navigateTo}
-                appLanguage={appLanguage}
-                homeBanners={homeBanners}
-              />
-            </View>
-          )
-        }
-        return null
-
       case 'FTD':
         if (showFtdTile && section.itemsKey && homeBanners[section.itemsKey]?.length) {
           return (

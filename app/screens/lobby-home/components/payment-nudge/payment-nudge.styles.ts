@@ -1,6 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Timer: {
@@ -10,6 +9,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   UpdateNudgeContainer: {
     paddingRight: 10,
     backgroundColor: isDark ? colors.palette.blackT85 : colors.palette.white,
-    bottom: Device.isIOS ? Device.insetBottom + 44 : 58
+    width: Device.screenWidth,
   } as ViewStyle,
+
+  CustomHorizontalStyle: {
+    bottom: Device.isIOS ? Device.insetBottom + 44 : 58
+  },
 })
