@@ -299,33 +299,31 @@ const paymentActions = (self) => ({
     })
   }),
 
-  getPaymentStatus: flow(function* (isPolled = false) {
+  getPaymentStatus: flow(function* () {
     try {
       self.isGettingPaymentStatus = true
       self.paymentStatusInfo.status = ''
-      self.paymentParameters.map(async payment => {
-        if (self.pendingPaymentsData.length > 0 && isPolled && !self.pendingPaymentsData.some(pay => pay.txnid === payment.txnid))
-          return
 
-        const payload = { txn_id: payment.txnid }
-        const result = await Api.getPaymentStatus(payload)
-        result.msg.rcb = result.msg.rcb + ''
-        if (!self.pendingPaymentsData.some(pay => pay.txnid === result.msg.txnid))
-          self.pendingPaymentsData.push(result.msg)
+      if (self.paymentParameters?.length <= 0) return
 
-        self.paymentStatusInfo = self.pendingPaymentsData?.[0]
-        self.lastTransaction = {
-          ...self.lastTransaction,
-          paymentStatus: self.paymentStatusInfo?.status,
-          txnid: self.paymentStatusInfo?.txnid,
-        }
+      const txnIds = self.paymentParameters.map(pay => pay.txnid).join(',')
+      const payload = { txn_id: txnIds }
 
-        self.rootStore.UserStore.updateSelectedStateName(self.paymentStatusInfo?.userSelectedState)
-        self.isGettingPaymentStatus = false
-        if (['Success', 'Failed'].includes(self.paymentStatusInfo.status)) {
-          self.clearGetPaymentStatusPolling()
-        }
-      })
+      const result = yield Api.getPaymentStatus(payload)
+      self.pendingPaymentsData = result.msg
+
+      self.paymentStatusInfo = self.pendingPaymentsData?.[0]
+      self.lastTransaction = {
+        ...self.lastTransaction,
+        paymentStatus: self.paymentStatusInfo?.status,
+        txnid: self.paymentStatusInfo?.txnid,
+      }
+
+      self.rootStore.UserStore.updateSelectedStateName(self.paymentStatusInfo?.userSelectedState)
+      self.isGettingPaymentStatus = false
+      if (['Success', 'Failed'].includes(self.paymentStatusInfo.status)) {
+        self.clearGetPaymentStatusPolling()
+      }
     } catch (error) {
       self.isGettingPaymentStatus = false
       self.rootStore.showApiError({
@@ -361,7 +359,7 @@ const paymentActions = (self) => ({
       }
 
       if ((self.pollingTimeLeft % POLLING_INTERVAL === 0) && !(['Success', 'Failed'].includes(paymentStatus))) {
-        self.getPaymentStatus(true)
+        self.getPaymentStatus()
       }
     } else {
       self.clearGetPaymentStatusPolling()
