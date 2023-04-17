@@ -1,5 +1,6 @@
 import { MutableRefObject } from "react"
 import { ActivityIndicator, View } from "react-native"
+import { GAME_LIST_TYPE } from '@constants'
 
 export interface AOFModalBuyInComponentProps {
   bigBlind: number
@@ -13,4 +14,5 @@ export interface AOFModalBuyInComponentProps {
   modalLoaderContainerRef: MutableRefObject<View>
   loaderRef: MutableRefObject<ActivityIndicator>
   loaderContainerRef: MutableRefObject<View>
+  listType: GAME_LIST_TYPE
 }

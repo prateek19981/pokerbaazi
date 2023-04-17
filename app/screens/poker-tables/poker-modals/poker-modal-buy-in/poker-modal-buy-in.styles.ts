@@ -24,7 +24,6 @@ export const styles = StyleSheet.create({
     borderRadius: 4,
     justifyContent: 'center',
     height: 25,
-    width: Device.isFull ? 85 : 110,
     marginTop: 7,
   } as ViewStyle,
 
@@ -206,7 +205,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 12,
-    paddingHorizontal: 0,
+    paddingHorizontal: 5,
     paddingVertical: 0,
   },
 

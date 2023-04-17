@@ -15,7 +15,7 @@ import { makeStyles } from './aof-modal-buy-in.styles'
 
 const AOFModalBuyInComponent = memo(
   forwardRef((props: AOFModalBuyInComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef } = props
+    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, listType } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -165,7 +165,7 @@ const AOFModalBuyInComponent = memo(
               </View>
               <CustomPressable animated={true} style={styles.AddCashButton} onPress={goToAddCash}>
                 <CustomText style={styles.SmallText}>
-                  {Device.isFree ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                  {Device.isFree || listType === GAME_LIST_TYPE.PRACTICE_GAME ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                 </CustomText>
               </CustomPressable>
             </View>
@@ -224,6 +224,7 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
     bigBlind: null,
     smallBlind: null,
     gameId: 1,
+    listType: null
   })
 
   const [buyInData, setBuyInState] = useState({
@@ -353,6 +354,7 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
       loaderRef={loaderRef}
       loaderContainerRef={loaderContainerRef}
       handleBuyInData={handleBuyInData}
+      listType={data.listType}
     />
   )
 })
