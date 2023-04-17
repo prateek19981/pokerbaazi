@@ -681,7 +681,12 @@
     "lockedFtdBonusInfoMessage": "The bonus that will be available to withdraw as the coin criteria associated with bonus code used is met",
     "unlockedTooltipContent": "Total amount that has been released out of the total available bonus",
     "availableBonusTooltipContent": "Total bonus availed after using welcome bonus code",
-    "bonusLedgerHeaderTooltipContent": "Table wise bonus release information ledger"
+    "bonusLedgerHeaderTooltipContent": "Table wise bonus release information ledger",
+    "totalBalance": "Total Balance",
+    "allTransactions": "All Transactions",
+    "depositCash": "Deposit Cash",
+    "promoBalance": "Promo Balance",
+    "winnings": "Winnings"
   },
 
   "pokerSchoolApi": {

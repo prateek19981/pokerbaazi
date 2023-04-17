@@ -11,4 +11,5 @@ export interface CashierBalanceItemProps {
   note?
   expiryText?
   titlePng?
+  icon?
 }
