@@ -308,7 +308,7 @@ function parseFreeRollTourneyGroupListData(this: LobbyConnector, response: any) 
     const data = source.freerollGroupingDetails
 
     Object.values(data).forEach((tourneyList: any[]) => {
-      tourneyList.filter(tourney => this.parseInt(tourney.privateTournament) === 0).forEach(tourney => {
+      tourneyList.filter(tourney => this.parseInt(tourney.privateTournament) === 0 && !tourney.excludePartnerIds?.includes(config.PARTNER_ID)).forEach(tourney => {
         result.list.push({
           id: this.getId('tourney', `${tourney.coinType}-${tourney.gameId}-${tourney.id}`),
           maxPlayers: this.parseInt(tourney.maxPlayers),
