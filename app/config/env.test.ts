@@ -122,4 +122,6 @@ export const coreEnv = {
     APP_LINKS: 'https://sife1dce1826484ad88589102898479e0c.truecallerdevs.com'
   },
 
+  // M-SITE PAGES
+  LEADERBOARD_COIN_MSITE: 'https://mobile.alphabetabox.com/static-web/coins-msite.html',
 }

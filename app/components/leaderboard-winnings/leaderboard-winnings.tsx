@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, ImageBackground, Image } from 'react-native'
+import { View, ImageBackground, Image, Alert } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
@@ -21,76 +21,36 @@ type DailyWinningsProps = {
   type: 'home' | 'leaderboard'
 }
 
-const buttonsConfig = {
-  home: {
-    winButtons: {
-      rightButton: {
-        title: 'What are LBs?',
-        navigateTo: 'BrowserView',
-        navigationParams: {
-          uri: config.LEADERBOARD_DETAILS,
-          title: 'What are LBs?',
-          showHeader: true,
-        },
-      },
-      leftButton: {
-        title: 'Withdraw now',
-        navigateTo: 'CashierCommission',
-        navigationParams: {},
-      },
-    },
-    notWinButtons: {
-      leftButton: {
-        title: 'View Cash LBs',
-        navigateTo: 'Leaderboards',
-        navigationParams: {},
-      },
-      rightButton: {
-        title: 'What are LBs?',
-        navigateTo: 'BrowserView',
-        navigationParams: {
-          uri: config.LEADERBOARD_DETAILS,
-          title: 'What are LBs?',
-          showHeader: true,
-        },
-      },
+const FooterConfig = {
+  rightButton: {
+    title: 'What are LBs?',
+    navigateTo: 'BrowserView',
+    navigationParams: {
+      uri: config.LEADERBOARD_DETAILS,
+      title: 'What are LBs?',
+      showHeader: true,
     },
   },
-  leaderboard: {
-    winButtons: {
-      leftButton: {
-        title: 'Earn more',
-        navigateTo: 'HomeCashGames',
-        navigationParams: { gameListType: GAME_LIST_TYPE.CASH_GAME },
-      },
-      rightButton: {
-        title: 'Withdraw now',
-        navigateTo: 'CashierCommission',
-        navigationParams: {},
-      },
-    },
-    notWinButtons: {
-      leftButton: {
-        title: 'Earn more',
-        navigateTo: 'HomeCashGames',
-        navigationParams: { gameListType: GAME_LIST_TYPE.CASH_GAME, goBackRoute: 'Leaderboards' },
-      },
-      rightButton: null,
+  leftButton: {
+    navigateTo: 'BrowserView',
+    navigationParams: {
+      uri: config.LEADERBOARD_COIN_MSITE,
+      showHeader: false,
     },
   },
 }
 
 const ArrowIcon = () => <Icon name={'more-arrow'} size={10} color={colors.palette.blue67} />
 
-const BannerFooter = ({ config }) => {
+const BannerFooter = () => {
   const navigation = useNavigation()
 
   const onLeftActionPress = () => {
-    navigation.navigate(config.leftButton.navigateTo, config.leftButton.navigationParams)
+    navigation.navigate(FooterConfig.leftButton.navigateTo, FooterConfig.leftButton.navigationParams)
   }
 
   const onRightActionPress = () => {
-    navigation.navigate(config.rightButton.navigateTo, config.rightButton.navigationParams)
+    navigation.navigate(FooterConfig.rightButton.navigateTo, FooterConfig.rightButton.navigationParams)
   }
 
   return (
@@ -129,11 +89,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const { type = 'home' } = props
-
   const { dailyLbWinnings, currentLBWinnings } = store.UserStore
-
-  const config = buttonsConfig[type][dailyLbWinnings ? 'winButtons' : 'notWinButtons']
 
   const onContainerPress = () => navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
 
@@ -244,7 +200,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
      {!currentLBWinnings?.rank ? <NoWinningView/> : null }
      {currentLBWinnings?.rank && currentLBWinnings?.rank < currentLBWinnings?.paidPlaces && <WinningView/> }
      {currentLBWinnings?.rank && currentLBWinnings?.rank > currentLBWinnings?.paidPlaces && <NoWinningRank/> }
-      <BannerFooter config={config} />
+      <BannerFooter />
     </CardView>
   )
 })

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ImageBackground, View, ScrollView } from 'react-native'
 
 import { convertNumberToCommasKLC, Device, images } from '@utils'
@@ -15,30 +15,28 @@ export const LeaderboardCongratulations = ({ data }) => {
 
   const paginationViewRef = useRef([]).current
   const currentActiveIndexRef = useRef(0)
+  const carouselRef = useRef(0)
+  const [activeIndex, setActiveIndex] = useState(0)
 
-  const clearWinnings = () => {
-    store.UserStore.clearLeaderboardWinnings()
+  const onProgressChange = (_, activeItemIndex) => {
+    activeItemIndex = Math.round(activeItemIndex) % data.length
+    setActiveIndex(activeItemIndex)
+  }
+
+  const clearWinnings = (index) => {
+    carouselRef.current?.prev()
+    store.UserStore.clearLeaderboardWinnings(index)
   }
 
   useEffect(() => {
     const unsubscribe = setTimeout(() => {
       if (data?.length === 1) {
-        clearWinnings()
+        clearWinnings(0)
       }
     }, 6000)
 
     return () => clearTimeout(unsubscribe)
   }, [])
-
-  const onProgressChange = (_, activeItemIndex) => {
-    console.log(activeItemIndex)
-    activeItemIndex = Math.round(activeItemIndex) % data.length
-    if (currentActiveIndexRef.current !== activeItemIndex) {
-      paginationViewRef[activeItemIndex].setNativeProps({ style: styles.PaginationActiveDot })
-      paginationViewRef[currentActiveIndexRef.current].setNativeProps({ style: styles.PaginationInActiveDot })
-      currentActiveIndexRef.current = activeItemIndex
-    }
-  }
 
   const renderItem = ({ item, index }) => {
     const { coins, rank, stake, winnings } = item
@@ -54,7 +52,7 @@ export const LeaderboardCongratulations = ({ data }) => {
       <CustomImage source={ images['image_sun_rays']} height={160} width={160} />
       <CustomLottieView source={GoldRank} autoPlay loop style={styles.AvatarLottie}/>
       <IconAvatar style={styles.AvatarImage} icon={avatarImage}/>
-      <Icon name='header-cross' color={colors.text} style={styles.HeaderCross} size={20} onPress={clearWinnings}/>
+      <Icon name='header-cross' color={colors.text} style={styles.HeaderCross} size={20} onPress={() => clearWinnings(index)}/>
     </ImageBackground>
 
     <View style={styles.PrizeContainer}>
@@ -105,7 +103,7 @@ export const LeaderboardCongratulations = ({ data }) => {
           <View
             key={index}
             ref={(ref) => { paginationViewRef[index] = ref }}
-            style={currentActiveIndexRef.current === index ? styles.PaginationActiveDot : styles.PaginationInActiveDot}
+            style={activeIndex === index ? styles.PaginationActiveDot : styles.PaginationInActiveDot}
           />
         ))}
       </View>
@@ -115,6 +113,7 @@ export const LeaderboardCongratulations = ({ data }) => {
   return (
     <View style={styles.Container}>
       <ReanimatedCarousel
+          ref={carouselRef}
           loop={false}
           width={Device.screenWidth}
           autoPlay={false}
@@ -124,7 +123,6 @@ export const LeaderboardCongratulations = ({ data }) => {
           onProgressChange={onProgressChange}
         />
         <Pagination/>
-      {/* <Carousel data={[1, 2]} renderItem={renderItem} width={'100%'} itemWidth={Device.screenWidth} renderPagination={renderTinyPagination}/> */}
     </View>
   )
 }

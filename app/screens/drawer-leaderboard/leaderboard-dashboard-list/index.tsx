@@ -13,7 +13,7 @@ import Versus from '../assets/versus_1.svg'
 import Winnings from '../assets/winning-coins.svg'
 import { useStores } from '@models'
 
-export interface LeaderboardsProps {
+export interface LeaderboardDashboardProps {
   navigation: any
   route: {
     params: {
@@ -39,7 +39,7 @@ const tabs: any = [
   },
 ]
 
-export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardsProps> = ({ route }) => {
+export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardDashboardProps> = ({ route }) => {
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
   const navigation = useNavigation()

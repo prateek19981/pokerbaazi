@@ -19,7 +19,7 @@ export interface LeaderboardsProps {
   }
 }
 
-export const Leaderboards: React.FunctionComponent<LeaderboardsProps> = ({ route }) => {
+export const MyLeaderboards: React.FunctionComponent<LeaderboardsProps> = ({ route }) => {
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
   const navigation = useNavigation()
@@ -43,5 +43,5 @@ export const LeaderboardDashboard = {
   leaderboard: LeaderboardDashboardListing,
   cashLeaderboard: CashLeaderboardDashboardListing,
   stakesSelection: StakesSelection,
-  myLeaderBoard: Leaderboards,
+  myLeaderBoard: MyLeaderboards,
 }
