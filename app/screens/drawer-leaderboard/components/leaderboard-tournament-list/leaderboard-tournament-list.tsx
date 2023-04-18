@@ -185,7 +185,7 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
     [],
   )
 
-  const onPress = (item) => {
+  const onPress = (item, index) => {
     const { text, isIntervalActive = false, finished = false, isAfterStartTime } = getLeaderboardTournamentDetails(item, isDark)
     navigation.navigate('LeaderboardInfo', {
       gameType: listType,
@@ -194,17 +194,18 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
       leaderBoardFinished: finished,
       isAfterStartTime,
       groupId: item.id,
-      stakesGroup: 'high'
+      stakesGroup: 'high',
+      selectedPromotionIndex: index
     })
   }
 
-  const renderItem = useRef(({ item }) => {
+  const renderItem = useRef(({ item, index }) => {
     return <CurrentPromotion
     title={item.name}
     subTitle={'Play and win'}
     icon={item.imageUrl}
     prize={item.prizePool}
-    onPress={() => onPress(item)}
+    onPress={() => onPress(item, index)}
   />
     // return <LeaderboardTournamentListItem item={item} listType={listType}/>
   }).current

@@ -497,7 +497,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
       return null
     } else if (item.section === 'emptyComponent') {
       return <ListEmptyComponent stakesGroup={stakesGroup}/>
-    } else if (item.section === 'rank' && !isPodium) {
+    } else if (item.section === 'rank') {
       return promotionType === 'lic' ? (
         <WinnersLic />
       ) : (
@@ -510,8 +510,6 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
           stakesGroup={stakesGroup}
         />
       )
-    } else if (item.section === 'rank' && isPodium) {
-      return <WinnersPodium />
     } else if (item.section === 'prizeStructure') {
       return (
         <View style={styles.PrizeStructureView}>
