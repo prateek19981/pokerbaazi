@@ -115,39 +115,50 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
           shouldShow = true
         }
         return (
-          <ScrollableItem
-            key={`card-${index}`}
-            optionElement={
-              <CustomTouchableOpacity style={styles.DeleteButton} onPress={() => { onDeleteCard(card) }}>
-                <CustomImage style={styles.DeleteIcon} source={images['image_delete_icon']} />
-              </CustomTouchableOpacity>
-            }
-            onTouch={() => { onTouch(card.cardNo) }}
-          >
-            <View style={styles.AddedCardContainer}>
-              <View style={styles.AddedCardInfoContainer}>
-                <View style={styles.CardNumberContainer}>
-                  <View style={styles.RecommendedIconContainer}><SVG style={styles.MasterCardImage}/></View>
-                  <View style={styles.Flex}>
-                    <CustomText style={styles.CardNumberText}>{card.cardNo}</CustomText>
+          <View key={`card-${index}`}>
+            <ScrollableItem
+              optionElement={
+                <CustomTouchableOpacity
+                  style={styles.DeleteButton}
+                  onPress={() => {
+                    onDeleteCard(card)
+                  }}
+                >
+                  <CustomImage style={styles.DeleteIcon} source={images['image_delete_icon']} />
+                </CustomTouchableOpacity>
+              }
+              onTouch={() => {
+                onTouch(card.cardNo)
+              }}
+            >
+              <View style={styles.AddedCardContainer}>
+                <View style={styles.AddedCardInfoContainer}>
+                  <View style={styles.CardNumberContainer}>
+                    <View style={styles.RecommendedIconContainer}>
+                      <SVG style={styles.MasterCardImage} />
+                    </View>
+                    <View style={styles.Flex}>
+                      <CustomText style={styles.CardNumberText}>{card.cardNo}</CustomText>
+                    </View>
                   </View>
                 </View>
+                <AnimatedCVVInputBox
+                  onPayPress={(cvv) => {
+                    isPayPressed.current = true
+                    if (cvv) {
+                      onPayPress({ ...card, cvv })
+                    }
+                  }}
+                  shouldShow={shouldShow}
+                />
               </View>
-              <AnimatedCVVInputBox
-                onPayPress={(cvv) => {
-                  isPayPressed.current = true
-                  if (cvv) {
-                    onPayPress({ ...card, cvv })
-                  }
-                }}
-                shouldShow={shouldShow}
-              />
-            </View>
+            </ScrollableItem>
             <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DashedBorder}>
-              - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-              - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+              - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+              - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+              - -
             </CustomText>
-          </ScrollableItem>
+          </View>
         )
       })}
     </>

@@ -342,7 +342,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PaymentContainer: {
     paddingHorizontal: 26,
-    paddingTop: 36,
+    paddingTop: 28,
+    flexGrow: 1,
+  } as ViewStyle,
+
+  PaymentContainerMain: {
+    paddingHorizontal: 26,
+    paddingTop: 62,
     flexGrow: 1,
   } as ViewStyle,
 

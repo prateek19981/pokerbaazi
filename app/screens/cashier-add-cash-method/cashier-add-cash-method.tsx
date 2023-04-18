@@ -95,7 +95,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }, [lastBankUpdatedTimeStamp])
 
   const onNetBankingPress = async (bank) => {
-    if (isPayU) store.PaymentStore.updateSelectedNetBankingOption(bank)
+    if (isPayU) store.PaymentStore.updateSelectedNetBankingOption({ ...bank, code: bank.code })
     store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
     trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
       clicked_item_text: bank?.name || PaymentMethods.NETBANKING,

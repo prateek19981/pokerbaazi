@@ -16,12 +16,12 @@ import {
   CashGameListItem,
   Icon, CustomHorizontalList
 } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, ScrollView, Device, trackEventFirebasePurchase, DATE_FORMAT, getDateDifferenceWithInputFormat, TIME_HANDS } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, ScrollView, Device, trackEventFirebasePurchase, DATE_FORMAT, getDateDifferenceWithInputFormat, TIME_HANDS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
-import { DIALOG_STATE, GAME_LIST_TYPE, SnackbarStatus } from '@constants'
+import { DIALOG_STATE, COIN_TYPE, GAME_LIST_TYPE, LOBBY_ID, SnackbarStatus } from '@constants'
 
 import paymentFailed from './assets/payment-failed.json'
 import paymentSuccess from './assets/payment-success.json'
@@ -42,6 +42,7 @@ enum PAYMENT_STATUS {
 }
 
 const MAX_POLLING_TIMER = 300
+const recentlyPlayedCache = {}
 
 const getLottieSource = (status) => {
   switch (status) {
@@ -84,11 +85,9 @@ export const CashierPaymentStatus = observer(() => {
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode, txnid, timestamp, } = lastTransaction || {}
   const { depositCode, totalAmount, rcb, fppBonus, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError, createdDate, txnid: transactionId } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus?.toLowerCase()
-  const recommendedGames = [
-    {
-      bigBlind: 25, smallBlind: 10, gameType: "1"
-    }
-  ]
+
+  const { ringList } = store.HomeCashGamesGroupsStore
+  const { recentlyPlayedCashGames } = store.PokerTables
 
   const transactionDate = getFormattedDate(timestamp, 'DD MMM, YYYY [at] hh:mm A')
   const lottieSource = getLottieSource(paymentStatus)
@@ -132,15 +131,6 @@ export const CashierPaymentStatus = observer(() => {
     navigation.navigate('BrowserView', { uri: `${config.FAQ}?${queryString}`, title: 'FAQs', header: null, showHeader: false })
   }
 
-  const goToSupport = () => {
-    const queryString = store.UserStore.getProfileQueryString()
-    navigation.navigate('BrowserView', {
-      uri: `${config.CHAT_WITH_US}?${queryString}`,
-      title: 'Helpdesk',
-      showHeader: false,
-    })
-  }
-
   useEffect(() => {
     getCashierData(false, false)
   }, [])
@@ -179,6 +169,11 @@ export const CashierPaymentStatus = observer(() => {
   }).current
 
   const onPressRecommendedGame = useRef((item) => {
+    trackCustomEventFirebase(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore,
+      {
+        ...item
+      },
+    )
     navigation.navigate('HomeCashGamesItemModal', { item })
   }).current
 
@@ -226,17 +221,36 @@ export const CashierPaymentStatus = observer(() => {
     )
   }
 
+  const recommendedCashGame = recentlyPlayedCashGames[0] || []
+
   const renderRecentlyPlayedItem = useCallback((cashGamesItem) => {
     const recentlyPlayedItem = {
       bigBlind: cashGamesItem.bigBlind,
-      coinType: 1,
+      coinType: COIN_TYPE.CASH,
       id: 0,
       gameId: cashGamesItem.gameType,
       listType: GAME_LIST_TYPE.CASH_GAME,
-      minBuyIn: 20,
+      minBuyIn: 0,
       playersCount: 0,
-      smallBlind: cashGamesItem.smallBlind
+      smallBlind: cashGamesItem.smallBlind,
+      lobbyId: LOBBY_ID.RING_GAME,
+      coinTypeId: COIN_TYPE.CASH,
     }
+
+    const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
+    const realCashGamesItem = ringList?.find(item => {
+      return (
+        (item.gameId === cashGamesItem.gameType) &&
+        (item.smallBlind === cashGamesItem.smallBlind) &&
+        (item.bigBlind === cashGamesItem.bigBlind)
+      )
+    })
+    recentlyPlayedItem.minBuyIn = realCashGamesItem?.minBuyIn || recentlyPlayedCache[cacheKey]?.minBuyIn || 0
+    recentlyPlayedItem.playersCount = realCashGamesItem?.playersCount || recentlyPlayedCache[cacheKey]?.playersCount || 0
+    recentlyPlayedItem.coinTypeId = realCashGamesItem?.coinTypeId || recentlyPlayedCache[cacheKey]?.coinTypeId || COIN_TYPE.CASH
+    recentlyPlayedItem.coinType = realCashGamesItem?.coinType || recentlyPlayedCache[cacheKey]?.coinType || COIN_TYPE.CASH
+    recentlyPlayedItem.lobbyId = realCashGamesItem?.lobbyId || recentlyPlayedCache[cacheKey]?.lobbyId || LOBBY_ID.RING_GAME
+    recentlyPlayedCache[cacheKey] = recentlyPlayedItem
 
     return (
       <CashGameListItem
@@ -244,20 +258,21 @@ export const CashierPaymentStatus = observer(() => {
         item={recentlyPlayedItem}
         isPlaceholder={false}
         onPress={() => onPressRecommendedGame(cashGamesItem)}
+        onLongPress={() => {}}
         isLoading={false}
       />
     )
-  }, [])
+  }, [ringList])
 
   const RecommendedGames = () => {
-    if (recommendedGames.length === 0) return null
+    if (recommendedCashGame.length === 0) return null
 
     return (
       <>
         <CustomText style={styles.RecommendedGameHeader}>Recently Played Games</CustomText>
         <View style={[styles.DashedBorder, styles.MarginBottom]} />
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.RecommendedGameContainerWidth}>
-          {recommendedGames.map((game) => renderRecentlyPlayedItem(game))}
+        {recommendedCashGame.map((game) => renderRecentlyPlayedItem(game))}
         </ScrollView>
       </>
     )
@@ -265,7 +280,7 @@ export const CashierPaymentStatus = observer(() => {
 
   const PaymentFailed = () => {
     return (
-      <View style={styles.PaymentContainer}>
+      <View style={styles.PaymentContainerMain}>
         <CardView style={styles.PrimaryCard}>
           <View style={styles.PaymentStatusContainer}>
             <View style={styles.PaymentStatusTextContainer}>
@@ -311,7 +326,7 @@ export const CashierPaymentStatus = observer(() => {
 
   const PaymentSuccess = () => {
     return (
-      <View style={styles.PaymentContainer}>
+      <View style={styles.PaymentContainerMain}>
         <View style={styles.PixelEventContainer}>
           {Device.isProd ? (
             <BrowserView
