@@ -12,10 +12,9 @@ const PaymentNudgeTimerChild: React.FunctionComponent<CashierPaymentStatusTimerP
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const { paymentStatusInfo, pollingTimeLeft } = store.PaymentStore
 
-  const minutes = Math.floor(pollingTimeLeft / 60)
-  const seconds = pollingTimeLeft - minutes * 60
+  const minutes = Math.floor(store.PaymentStore.pollingTimeLeft / 60)
+  const seconds = store.PaymentStore.pollingTimeLeft - minutes * 60
   const time = `${("0" + minutes).slice(-2)} : ${("0" + seconds).slice(-2)}`
 
   return (

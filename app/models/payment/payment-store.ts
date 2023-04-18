@@ -14,7 +14,7 @@ const defaultPaymentStatusInfo = {
   amount: '',
   createdDate: '',
   depositCode: '',
-  status: '',
+  paymentStatus: '',
   txnid: '',
   updatedDate: '',
   tickets: '',
@@ -120,12 +120,7 @@ const updateDataActions = (self) => ({
 
   nudgePollingHandler: (value) => {
     self.nudgePolling = value
-    // self.pollingTimeLeft = nudgePollingTimerLeft
     self.clearGetPaymentStatusPolling()
-  },
-
-  clearPaymentStatus: () => {
-    self.paymentStatusInfo.status = ''
   },
 
   clearPaymentData: () => {
@@ -302,7 +297,7 @@ const paymentActions = (self) => ({
   getPaymentStatus: flow(function* () {
     try {
       self.isGettingPaymentStatus = true
-      self.paymentStatusInfo.status = ''
+      self.paymentStatusInfo.paymentStatus = ''
 
       if (self.paymentParameters?.length <= 0) return
 
@@ -312,16 +307,16 @@ const paymentActions = (self) => ({
       const result = yield Api.getPaymentStatus(payload)
       self.pendingPaymentsData = result.msg
 
-      self.paymentStatusInfo = self.pendingPaymentsData?.[0]
+      self.paymentStatusInfo = self.pendingPaymentsData?.[self.pendingPaymentsData?.length - 1]
       self.lastTransaction = {
         ...self.lastTransaction,
-        paymentStatus: self.paymentStatusInfo?.status,
+        paymentStatus: self.paymentStatusInfo?.paymentStatus,
         txnid: self.paymentStatusInfo?.txnid,
       }
 
       self.rootStore.UserStore.updateSelectedStateName(self.paymentStatusInfo?.userSelectedState)
       self.isGettingPaymentStatus = false
-      if (['Success', 'Failed'].includes(self.paymentStatusInfo.status)) {
+      if (['Success', 'Failed'].includes(self.paymentStatusInfo?.paymentStatus)) {
         self.clearGetPaymentStatusPolling()
       }
     } catch (error) {
@@ -337,23 +332,19 @@ const paymentActions = (self) => ({
   updatePollingTimeLeft: function(activeIndex) {
     if (self.pollingTimeLeft >= 0) {
       self.pollingTimeLeft -= 1
-      let paymentStatus = activeIndex === 'NA' ? self.paymentStatusInfo?.status : self.pendingPaymentsData?.[activeIndex]?.status
+      let paymentStatus = activeIndex === 'NA' ? self.paymentStatusInfo?.paymentStatus : self.pendingPaymentsData?.[activeIndex]?.paymentStatus
       if (paymentStatus === 'Pending' || paymentStatus === '') {
         if (self.pollingTimeLeft <= 0) {
-          if (activeIndex === 'NA') self.paymentStatusInfo.status = 'Failed'
-          else {
-            self.pendingPaymentsData[activeIndex].status = 'Failed'
-            self.pendingPaymentsData[activeIndex].paymentStatus = 'Failed'
-          }
+          if (activeIndex === 'NA') self.paymentStatusInfo.paymentStatus = 'Failed'
+          else self.pendingPaymentsData[activeIndex].paymentStatus = 'Failed'
+
           paymentStatus = 'Failed'
           self.clearPaymentState(false, false)
           self.clearGetPaymentStatusPolling()
         } else {
-          if (activeIndex === 'NA') self.paymentStatusInfo.status = 'Pending'
-          else {
-            self.pendingPaymentsData[activeIndex].status = 'Pending'
-            self.pendingPaymentsData[activeIndex].paymentStatus = 'Pending'
-          }
+          if (activeIndex === 'NA') self.paymentStatusInfo.paymentStatus = 'Pending'
+          else self.pendingPaymentsData[activeIndex].paymentStatus = 'Pending'
+
           paymentStatus = 'Pending'
         }
       }
@@ -375,9 +366,6 @@ const paymentActions = (self) => ({
       self.pollingTimeLeft = time === null ? MAX_POLLING_TIMER : time
       self.isPolling = true
     }
-
-    if (activeIndex === 'NA') self.paymentStatusInfo.status = ''
-    else self.pendingPaymentsData[activeIndex].status = ''
 
     self.pollingTimer = setInterval(() => {
       self.updatePollingTimeLeft(activeIndex)

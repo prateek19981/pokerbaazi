@@ -41,6 +41,8 @@ enum PAYMENT_STATUS {
   FAILED = 'failed'
 }
 
+const MAX_POLLING_TIMER = 300
+
 const getLottieSource = (status) => {
   switch (status) {
     case PAYMENT_STATUS.SUCCESS: return paymentSuccess
@@ -76,12 +78,12 @@ export const CashierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const [isCopied, setIsCopied] = useState(false)
-  const { amount, paymentStatusInfo, paymentParameters, lastTransaction, isPolling, pollingTimeLeft, activePollings } = store.PaymentStore
-  const { totalBalance } = store.CashierStore
+  const { amount, paymentStatusInfo, paymentParameters, lastTransaction, isPolling, updatePaymentParameters } = store.PaymentStore
+  const { totalBalance, getCashierData, pendingDeposits } = store.CashierStore
 
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode, txnid, timestamp, } = lastTransaction || {}
   const { depositCode, totalAmount, rcb, fppBonus, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError, createdDate, txnid: transactionId } = paymentStatusInfo
-  const paymentStatus = paymentStatusInfo.status.toLowerCase()
+  const paymentStatus = paymentStatusInfo.paymentStatus?.toLowerCase()
   const recommendedGames = [
     {
       bigBlind: 25, smallBlind: 10, gameType: "1"
@@ -140,9 +142,19 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   useEffect(() => {
-    console.log('lastTransaction', lastTransaction)
-    store.PaymentStore.startPaymentStatusPolling(null, 'NA')
+    getCashierData(false, false)
   }, [])
+
+  useEffect(() => {
+    updatePaymentParameters(pendingDeposits)
+  }, [pendingDeposits])
+
+  useEffect(() => {
+    if (paymentStatusInfo.amount) {
+      const remainingSeconds = MAX_POLLING_TIMER - parseInt(`${(new Date().getTime() - new Date(paymentStatusInfo?.createdDate).getTime()) / 1000}`)
+      store.PaymentStore.startPaymentStatusPolling(remainingSeconds, 'NA')
+    }
+  }, [paymentStatusInfo])
 
   useEffect(() => {
     if (lastTransaction?.paymentStatus) {
@@ -375,9 +387,7 @@ export const CashierPaymentStatus = observer(() => {
         <LoadProgress visible={true} />
       ) : (
         <View style={styles.FullFlex}>
-          {paymentStatus === PAYMENT_STATUS.SUCCESS && <PaymentSuccess />}
-          {paymentStatus === PAYMENT_STATUS.FAILED && <PaymentFailed />}
-          {(paymentStatus === PAYMENT_STATUS.PENDING || paymentStatus === '') ? <PaymentPending /> : null}
+          {(paymentStatus === PAYMENT_STATUS.PENDING || paymentStatus === '') ? <PaymentPending /> : paymentStatus === PAYMENT_STATUS.FAILED ? <PaymentFailed /> : <PaymentSuccess />}
           {isFtd && isRcbExist ? (
             <View>
               <View style={styles.FtdImageContainer}>
