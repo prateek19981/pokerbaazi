@@ -23,7 +23,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const { lastTransaction, pendingPaymentsData } = store.PaymentStore
+  const { lastTransaction, pendingPaymentsData, removedTransactionIds } = store.PaymentStore
   const { appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
   const [activeIndex, setActiveIndex] = useState<number | string>(0)
 
@@ -87,7 +87,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
     keyExtractor={item => item.txnid}
     style={styles.CustomHorizontalStyle}
     pagingEnabled
-    data={pendingPaymentsData}
+    data={pendingPaymentsData.filter(p => !removedTransactionIds.includes(p.txnid))}
     renderItem={renderItem}
     showsHorizontalScrollIndicator={false}
   />
