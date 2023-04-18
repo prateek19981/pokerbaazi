@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { ButtonType, CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
+import { CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -221,7 +221,7 @@ const LobbyBuyInModalComponent = memo(
                 </View>
                 <CustomPressable animated={true} style={styles.AddCashButton} onPress={goToAddCash}>
                   <CustomText style={styles.SmallText}>
-                    {Device.isFull ? translate('pokerTable.addCash') : translate('pokerTable.claimFreeChips')}
+                    {Device.isFree || listType === GAME_LIST_TYPE.PRACTICE_GAME ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                   </CustomText>
                 </CustomPressable>
               </View>

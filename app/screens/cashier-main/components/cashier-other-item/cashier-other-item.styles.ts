@@ -5,14 +5,15 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   SmallCardView: {
     marginBottom: 10,
-    height: 66,
+    height: 72,
     paddingHorizontal: 10,
-    paddingVertical: 20,
+    paddingVertical: 12,
     marginHorizontal: 15,
     flexDirection: 'row',
     justifyContent: 'space-between',
     backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 12,
+    alignItems: 'center'
   } as ViewStyle,
 
   Row: {
@@ -20,47 +21,32 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
 
   ButtonTextContainer: {
-    marginLeft: 10,
+    marginLeft: 20,
+    justifyContent: 'center'
   },
 
   CardIconOffsetContainer: {
-    marginLeft: 6,
+    marginLeft: 4,
   } as ViewStyle,
 
   CardIconOffset: {
-    height: 24,
-    width: 24
+    height: 48,
+    width: 48
   },
 
   OtherGreyStaticText: {
-    color: colors.cardViewPrimaryLabelColor,
-    fontSize: 12,
-    lineHeight: 14,
+    color: colors.customButtonTextColor,
+    fontSize: 14,
+    lineHeight: 17,
     fontFamily: fonts.regular,
+    marginBottom: 2
   } as TextStyle,
 
   OtherGreySubText: {
-    color: colors.cardViewSecondaryLabelColor,
+    color: colors.palette.grey646,
     fontSize: 10,
     lineHeight: 12,
     fontFamily: fonts.regular,
-  } as TextStyle,
-
-  ArrowContainer: {
-    width: 18,
-    height: 24,
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  Arrow: {
-    borderColor: colors.cardViewArrowColor,
-    borderTopWidth: 0,
-    borderRightWidth: 2,
-    borderBottomWidth: 2,
-    marginRight: 22,
-    padding: 5,
-    borderLeftWidth: 0,
-    transform: [{ rotate: '-45deg' }],
-  } as ViewStyle,
+  } as TextStyle
 
 })

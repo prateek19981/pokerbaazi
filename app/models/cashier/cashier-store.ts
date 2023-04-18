@@ -43,6 +43,9 @@ export const CashierModel = types
     pendingDeposits: [],
     failedDeposits: [],
     showFailedDeposit: true,
+    winAmount: 0,
+    depositAmount: 0,
+    availableCount: 0
   }))
   .actions((self) => ({
     updateCashierDetails: (balances) => {
@@ -54,6 +57,9 @@ export const CashierModel = types
       self.withdrawableAmount = balances.real.withdrawable
       self.availableLimit = balances.real.available_limit
       self.minimumDeposit = +balances.real.minimum_deposit
+      self.winAmount = balances.real.win_amount
+      self.depositAmount = balances.real.deposit_amount
+      self.availableCount = balances.real.available_count
       self.isPracticeChipsClaimed = balances.practice.is_practice_chips_claimed
       self.commission = balances.commission.withdrawable || 0
       self.ftdBonusAmount = balances?.fpp_bonus?.total || 0

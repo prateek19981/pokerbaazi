@@ -3,7 +3,7 @@ import { Animated, RefreshControl, ScrollView, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, FTDBonusTileView, ScreenHeader } from '@components'
+import { CardView, CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTouchableOpacity, FTDBonusTileView, Icon, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -26,7 +26,7 @@ const otherSectionItems = [
   {
     title: translate('accountApi.ftdBonusTitle'),
     description: translate('accountApi.ftdBonusSubText'),
-    icon: 'image_bonus',
+    icon: 'image_coins_summary',
     navigateTo: 'FTDBonusDetails'
   },
   {
@@ -127,6 +127,9 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     pendingBonuses,
     ftdBonusAmount,
     showBonusEnquiry,
+    winAmount,
+    depositAmount,
+    availableCount
   } = store.CashierStore
 
   const { kycRemainingStep = 4 } = kyc
@@ -293,70 +296,58 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     </CustomTouchableOpacity>
   )).current
 
+  const RightContainer = ({ amount, description }) => {
+    return <View style={styles.BlueBox}>
+      <CustomText style={styles.Amount}>{`\u20B9 ${convertNumberToCommasKLC(amount, false, true)}`}</CustomText>
+      <CustomText style={styles.Description}>{description}</CustomText>
+    </View>
+  }
+
+  const onTransactionNavigation = useRef(() => {
+    navigation.navigate('CashierTransactions')
+  }).current
+
   const CashBalanceSection = () => {
     return (
       <>
-        <CashierSectionHeader title={translate('cashier.cashBalance')} amount={totalBalance}/>
-        <CardView style={styles.CardView}>
-          <View style={styles.FirstColumnCustom}>
-            <View style={styles.CardViewContent}>
-
-              <View style={styles.FieldTextContainer}>
-                <CustomTouchableOpacity style={styles.LeftColumn} onPress={openWithdrawableModal}>
-                  <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-                  <CustomText numberOfLines={1} style={styles.ContentText}>{translate('cashier.withdrawable')}</CustomText>
-                  <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-                </CustomTouchableOpacity>
-                {
-                  !!kycRemainingStep &&
-                    <CustomTouchableOpacity onPress={onNavigation} style={styles.VerifyButton}>
-                      <CustomText style={styles.VerifyNowText}>{translate('cashier.verify')}</CustomText>
-                    </CustomTouchableOpacity>
-                }
-              </View>
-
-              <CustomText style={styles.AmountText}>
-                {`\u20B9${convertNumberToCommasKLC(withdrawableAmount, false, true)}`}
-              </CustomText>
-
-            </View>
+      <CardView style={styles.CardView}>
+        <CustomImageBackground
+        source={images.image_blue_bg}
+        imageStyle={styles.BgImage}
+        style={styles.ImageContainer}
+        >
+          <View style={styles.BalanceContainer}>
+            <CustomText style={styles.TotalBalance}>{`\u20B9 ${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
+            <CustomText style={styles.TotalBalanceDesc}>{translate('cashier.totalBalance')}</CustomText>
           </View>
 
-          <View style={styles.SecondColumnCustom}>
-            <View style={styles.CardViewContent}>
+          <CustomTouchableOpacity onPress={onTransactionNavigation} style={styles.TransactionContainer}>
+            <CustomText style={styles.Transactions}>{translate('cashier.allTransactions')}</CustomText>
+            <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} />
+          </CustomTouchableOpacity>
 
-              <CustomTouchableOpacity onPress={openRealCashBonusModal} style={styles.FieldTextContainer}>
-                <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-                <CustomText numberOfLines={1} style={styles.ContentText}>{translate('cashier.realCashBonus')}</CustomText>
-                <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-              </CustomTouchableOpacity>
+        </CustomImageBackground>
 
-              <CustomText style={styles.AmountText}>
-                {`\u20B9${convertNumberToCommasKLC(bonus, false, true)}`}
-              </CustomText>
+        <View style={styles.RightFlex}>
+          <RightContainer amount={depositAmount} description={translate('cashier.depositCash')} />
+          <RightContainer amount={bonus} description={translate('cashier.promoBalance')} />
+          <RightContainer amount={winAmount} description={translate('cashier.winnings')} />
+        </View>
 
-            </View>
-          </View>
-          <View style={styles.TableTopButtons}>
+      </CardView>
+      <View style={styles.TableTopButtons}>
 
-            <CustomPressable animated={true} onPress={() => onAddCashPress(translate('cashier.addCash'), "Cash Balance Section")} style={[styles.Button, styles.LeftButton]}>
-              <CustomText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomText>
-            </CustomPressable>
+        <CustomPressable animated={true} onPress={() => onAddCashPress(translate('cashier.addCash'), "Cash Balance Section")} style={[styles.Button, styles.LeftButton]}>
+            <Icon name={'plus'} color={colors.palette.whiteFF} size={20} style={styles.Icon} />
+          <CustomText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomText>
+        </CustomPressable>
 
-            <CustomPressable animated={true} onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), "Cash Balance Section")} style={[styles.Button, styles.RightButton]}>
-              <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
-            </CustomPressable>
+        <CustomPressable animated={true} onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), "Cash Balance Section")} style={[styles.Button, styles.RightButton]}>
+            <Icon name={'minus'} color={colors.palette.whiteFF} size={20} style={styles.Icon} />
+          <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
+        </CustomPressable>
 
-          </View>
-
-          {
-            !!kycRemainingStep &&
-            <View style={styles.VerifyTextContainer}>
-              <CustomText style={styles.VerifyText}>{translate('cashier.verifyAccountMessage')}</CustomText>
-            </View>
-          }
-
-        </CardView>
+      </View>
       </>
     )
   }
@@ -395,7 +386,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const OtherBalanceSection = () => {
     return (
       <>
-        <CashierSectionHeader title={translate('cashier.otherBalances')} />
         <CardView style={styles.OtherBalanceCardView}>
           <CashierBalanceItem
             title={translate('cashier.practiceChips')}
@@ -405,6 +395,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
             onInfoIconPress={openPracticeChipsModal}
             onActionButtonPress={store.CashierStore.claimPracticeChips}
             isActionButtonDisabled={isPracticeChipsClaimed}
+            icon={'casino-chip'}
           />
 
           {/* <CashierBalanceItem */}
@@ -428,6 +419,8 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                 onInfoIconPress={openLockedAmountModal}
                 onActionButtonPress={ () => navigation.navigate('LockedAmountDetail')}
                 titlePng={'releasable_deposit'}
+                icon={'releasable-deposit'}
+                containerStyle={styles.BorderTop}
               />
           }
           {
@@ -440,7 +433,9 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               onInfoIconPress={openLockedBonusModal}
               onActionButtonPress={ () => navigation.navigate('FTDBonusDetails')}
               titlePng={'releasable_bonus'}
-            />
+              icon={'releasable-deposit'}
+              containerStyle={styles.BorderTop}
+              />
           }
         </CardView>
       </>
@@ -527,7 +522,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                <FTDBonusTileView />
              </Animated.View>
              <PendingBonusSection/>
-             <CommissionBalanceSection/>
+             {/* <CommissionBalanceSection/> */}
              <OtherBalanceSection/>
              <OthersSection/>
              <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>

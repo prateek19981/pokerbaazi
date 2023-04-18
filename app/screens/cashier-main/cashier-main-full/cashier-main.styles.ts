@@ -2,33 +2,20 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 import { CustomImageStyle } from '@components'
+import { ImageStyle } from 'app/components/custom-fast-image'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderContainer: {
     backgroundColor: colors.headerColor,
   } as ViewStyle,
 
-  BalanceFieldContainer: {
-    marginTop: 20,
-  } as ViewStyle,
-
-  BalanceFieldSubContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center'
-  } as ViewStyle,
-
-  GreyedOutButton: {
-    opacity: 0.6
-  } as ViewStyle,
-
   OtherBalanceCardView: {
     paddingHorizontal: 10,
     justifyContent: 'center',
-    backgroundColor: colors.cardViewBackgroundColor,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blueD6,
     marginHorizontal: 15,
-    paddingBottom: 20,
     borderRadius: 12,
+    marginTop: 2
   } as ViewStyle,
 
   BonusCardView: {
@@ -41,14 +28,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 12,
   } as ViewStyle,
 
-  ContentText: {
-    color: colors.cardViewPrimaryLabelColor,
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    textAlign: 'justify',
-    marginRight: 6,
-  },
-
   FieldLabel: {
     color: colors.cardViewPrimaryLabelColor,
     fontSize: 12,
@@ -56,10 +35,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'justify',
     marginRight: 6,
     maxWidth: Device.isSmallScreen ? Device.horizontalScale(80) : 150
-  },
-
-  CardsContainer: {
-    marginTop: 30,
   },
 
   RightComponent: {
@@ -96,12 +71,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   CardView: {
-    paddingHorizontal: 10,
-    paddingVertical: 20,
-    justifyContent: 'center',
-    backgroundColor: colors.cardViewBackgroundColor,
-    marginHorizontal: 15,
-    borderRadius: 12,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blueD6,
+    borderRadius: 16,
+    // height: 165,
+    marginHorizontal: 16,
+    marginTop: 38,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between'
   },
 
   CardViewCommission: {
@@ -142,25 +119,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 9,
   },
 
-  ChipIcon: {
-    width: 24,
-    height: 24,
-    marginRight: 9,
-  },
-
   InfoIcon: {
     width: 14,
     height: 14,
     marginRight: 11,
-  },
-
-  ScrollableContainer: {
-    justifyContent: 'flex-start',
-    marginHorizontal: 15,
-    paddingBottom: 113,
-  },
-  Flex: {
-    flex: 1,
   },
 
   PaddingBottom: {
@@ -177,27 +139,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.whiteEA : colors.palette.blue67
   } as TextStyle,
 
-  Absolute: {
-    position: 'absolute',
-  },
   Container: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorHigh,
-  } as ViewStyle,
-
-  CashBalanceTitle: {
-    flex: 0.5,
-    alignItems: 'flex-start',
-  } as ViewStyle,
-
-  OthersTitleWrapper: {
-    flex: 0.5,
-    alignItems: 'flex-start',
-  } as ViewStyle,
-
-  CashBalanceValue: {
-    flex: 0.5,
-    alignItems: 'flex-end',
   } as ViewStyle,
 
   SectionHeader: {
@@ -208,82 +152,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 15,
   } as ViewStyle,
 
-  MainCardView: {
-    height: 273,
-    marginTop: 7,
-    paddingHorizontal: 14,
-  } as ViewStyle,
-
-  InternalCardView: {
-    marginTop: 16,
-    paddingVertical: 14,
-  } as ViewStyle,
-
-  ArrowContainer: {
-    width: 18,
-    height: 24,
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  SmallCardView: {
-    marginBottom: 10,
-    height: 66,
-    paddingHorizontal: 10,
-    paddingVertical: 20,
-    marginHorizontal: 15,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  } as ViewStyle,
-
-  Row: { flexDirection: 'row' },
-
-  ButtonTextContainer: {
-    marginLeft: 10,
-  },
-
-  FirstDetailView: {
-    marginRight: 11,
-    marginLeft: 12,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    height: 17,
-  } as ViewStyle,
-
-  SecondDetailView: {
-    marginTop: 17,
-    marginRight: 11,
-    marginLeft: 12,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    height: 17,
-  } as ViewStyle,
-
-  ThirdDetailView: {
-    marginTop: 16,
-    marginRight: 11,
-    marginLeft: 12,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    height: 17,
-  } as ViewStyle,
-
-  FirstColumnCustom: {
-    width: '100%',
-    marginBottom: 30,
-  },
-
-  SecondColumnCustom: {
-    width: '100%',
-    paddingBottom: 16,
-    borderBottomColor: colors.palette.greyF0,
-    borderBottomWidth: 1,
-  },
-
   TableTopButtons: {
-    paddingTop: 30,
+    paddingVertical: 16,
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
+    marginHorizontal: 16
   },
 
   Button: {
@@ -292,40 +166,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
     alignItems: 'center',
     justifyContent: 'center',
+    flexDirection: 'row'
   },
 
   LeftButton: {
-    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green04,
+    backgroundColor: colors.palette.green04,
     marginRight: 10,
   },
 
   RightButton: {
-    backgroundColor: colors.palette.blue04,
+    backgroundColor: colors.palette.lightblue,
     marginLeft: 10,
   },
 
   ButtonText: {
     color: colors.palette.white,
     fontSize: 14,
-    fontFamily: fonts.regular,
-  },
-
-  VerifyTextContainer: {
-    marginTop: 20,
-    width: '100%',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-
-  VerifyText: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.greyB3,
-  },
-
-  CommissionBalanceButtons: {
-    paddingTop: 30,
-    paddingBottom: 0,
+    fontFamily: fonts.medium,
   },
 
   AmountText: {
@@ -342,4 +199,88 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignSelf: 'center',
     marginVertical: 50,
   } as CustomImageStyle,
+
+  BgImage: {
+    width: 188,
+    height: 165,
+  } as ImageStyle,
+
+  ImageContainer: {
+    position: 'relative',
+    top: -20,
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'flex-start'
+  } as ViewStyle,
+
+  BlueBox: {
+    backgroundColor: isDark ? colors.palette.black212 : colors.palette.blueB2,
+    borderRadius: 4,
+    marginRight: 22,
+    paddingLeft: 16,
+    paddingTop: 4,
+    width: 108,
+    marginBottom: 7
+  } as ViewStyle,
+
+  Amount: {
+    color: colors.customButtonTextColor,
+    fontSize: 12,
+    lineHeight: 14,
+    fontFamily: fonts.medium
+  } as TextStyle,
+
+  Description: {
+    color: colors.palette.lightblue,
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    paddingBottom: 8
+  } as TextStyle,
+
+  RightFlex: {
+    justifyContent: 'space-between',
+    marginVertical: 10
+  } as ViewStyle,
+
+  TotalBalance: {
+    color: colors.headerTitleColor,
+    fontFamily: fonts.semibold,
+    fontSize: 28,
+    lineHeight: 34
+  } as TextStyle,
+
+  TotalBalanceDesc: {
+    color: colors.headerTitleColor,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    lineHeight: 22
+  } as TextStyle,
+
+  BalanceContainer: {
+    marginTop: 35,
+    marginLeft: 25
+  } as ViewStyle,
+
+  Transactions: {
+    color: colors.headerTitleColor,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 14
+  } as TextStyle,
+
+  TransactionContainer: {
+    marginLeft: 25,
+    marginTop: 40,
+    flexDirection: 'row',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  Icon: {
+    marginRight: 8
+  },
+
+  BorderTop: {
+    borderColor: colors.palette.black267,
+    borderTopWidth: 0.5
+  }
 })

@@ -587,6 +587,8 @@ export const palette = {
   blue1CF: '#61A1CF',
   blueCB5: '#487CB5',
   blue5DD: '#6FB5DD',
+  blueD6: '#D6E5F3',
+  blueB2: '#B2D4F4',
 
   red: '#FF0000',
   red45: '#DD4545',

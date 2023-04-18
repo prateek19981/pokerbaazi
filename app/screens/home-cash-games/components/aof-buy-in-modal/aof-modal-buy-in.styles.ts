@@ -92,6 +92,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     paddingHorizontal: 0,
     paddingVertical: 0,
+    textAlign: 'center'
   },
 
   Title: {

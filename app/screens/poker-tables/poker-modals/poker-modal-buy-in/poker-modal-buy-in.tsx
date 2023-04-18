@@ -363,7 +363,7 @@ const PokerModalBuyInComponent = memo(
                   </View>
                   <CustomPressable useRn={true} style={styles.AddCashButton} onPress={() => onPressAddCashError(gameId, listType, gameBigBlind)}>
                     <CustomText style={styles.SmallText}>
-                      {Device.isFull ? translate('pokerTable.addCash') : translate('pokerTable.claimFreeChips')}
+                      {Device.isFree || listType === GAME_LIST_TYPE.PRACTICE_GAME ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                     </CustomText>
                   </CustomPressable>
                 </View>
@@ -453,7 +453,7 @@ const PokerModalBuyInComponent = memo(
                 <View style={styles.AddCashButtonContainer}>
                   <CustomPressable useRn={true} style={styles.AddCashErrorButton} onPress={() => onPressAddCash(gameId, listType, gameBigBlind)}>
                     <CustomText style={styles.AddCashButtonText}>
-                      {!Device.isFull ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                      {Device.isFree || listType === GAME_LIST_TYPE.PRACTICE_GAME ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                     </CustomText>
                   </CustomPressable>
                   {Device.isFull && (

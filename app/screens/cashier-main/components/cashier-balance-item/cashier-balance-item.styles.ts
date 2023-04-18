@@ -3,7 +3,7 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any) => StyleSheet.create({
   Container: {
-    marginTop: 20,
+    padding: 16,
   } as ViewStyle,
 
   SubContainer: {
@@ -13,16 +13,16 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   } as ViewStyle,
 
   TitleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: 'column',
+    alignItems: 'flex-start',
     flex: 1,
-    justifyContent: 'space-between'
+    justifyContent: 'center'
   } as ViewStyle,
 
   Title: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     flex: 1
   } as ViewStyle,
 
@@ -33,33 +33,36 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   } as ViewStyle,
 
   TitleText: {
-    flex: 1,
-    color: colors.cardViewPrimaryLabelColor,
-    fontSize: 12,
+    color: colors.cardViewPrimaryValueColor,
+    fontSize: 14,
+    lineHeight: 17,
     fontFamily: fonts.regular,
-    textAlign: 'justify',
   } as TextStyle,
 
   InfoIcon: {
-    width: 14,
-    height: 14,
-    marginRight: 11,
+    color: colors.toolTipTextColor
   } as ViewStyle,
 
   ActionButtonContainer: {
-    width: 72,
+    width: 88,
   },
+
+  ButtonContainer: {
+    borderColor: colors.palette.lightblue,
+    backgroundColor: colors.cardViewBackgroundColor,
+    paddingVertical: 7.5,
+    borderRadius: 6
+  } as ViewStyle,
 
   DisabledButton: {
     opacity: 0.6
   } as ViewStyle,
 
   ValueText: {
-    color: colors.cardViewPrimaryValueColor,
+    color: colors.customButtonTextColor,
     fontFamily: fonts.regular,
-    fontSize: 16,
-    flex: 0.4,
-    textAlign: 'right'
+    fontSize: 20,
+    marginRight: 5
   } as TextStyle,
 
   NoteContainer: {
@@ -91,4 +94,13 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     fontSize: 10,
     color: colors.palette.redC5,
   } as TextStyle,
+
+  ButtonText: {
+    color: colors.palette.lightblue
+  } as TextStyle,
+
+  IconContainer: {
+    marginRight: 10,
+    color: colors.customButtonTextColor,
+  }
 })

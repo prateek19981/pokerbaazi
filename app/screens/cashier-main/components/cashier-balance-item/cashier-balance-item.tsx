@@ -1,7 +1,7 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomButton, CustomTouchableOpacity, CustomText } from '@components'
+import { CustomImage, CustomButton, CustomTouchableOpacity, CustomText, Icon } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
@@ -22,7 +22,8 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
     onActionButtonPress,
     onInfoIconPress,
     expiryText,
-    titlePng
+    titlePng,
+    icon
   } = props
 
   const { colors } = useTheme()
@@ -31,33 +32,35 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
   return (
     <View style={[styles.Container, containerStyle]}>
       <View style={styles.SubContainer}>
-
+        {
+          icon
+            ? <Icon name={icon} size={30} style={styles.IconContainer} />
+            : <CustomImage style={styles.TitleIcon} source={titlePng ? images[titlePng] : images['image_chip']} />
+        }
         <View style={styles.TitleContainer}>
           <CustomTouchableOpacity style={styles.Title} onPress={onInfoIconPress} >
-            {
-              TitleSvg
-                ? <TitleSvg style={styles.TitleIcon} />
-                : <CustomImage style={styles.TitleIcon} source={titlePng ? images[titlePng] : images['image_chip']} />
-            }
-            <CustomText numberOfLines={1} style={styles.TitleText}>{title}</CustomText>
-            <CustomImage style={styles.InfoIcon} source={images['image_info']} />
+          <CustomText style={styles.ValueText}>
+            {`${isRealMoney ? '\u20B9 ' : ''}${convertNumberToCommasKLC(value, false, true)}`}
+          </CustomText>
+
+          <Icon name={'info-icon-cashier'} size={16} style={styles.InfoIcon} />
           </CustomTouchableOpacity>
 
-          <View style={styles.ActionButtonContainer}>
-            {
-              !!actionButtonLabel && (
-                <CustomButton
-                  containerStyle={isActionButtonDisabled && styles.DisabledButton}
-                  onPress={onActionButtonPress}
-                  title={actionButtonLabel}
-                />
-              )
-            }
-          </View>
+          <CustomText numberOfLines={1} style={styles.TitleText}>{title}</CustomText>
+
         </View>
-        <CustomText style={styles.ValueText}>
-          {`${isRealMoney ? '\u20B9' : ''}${convertNumberToCommasKLC(value, false, true)}`}
-        </CustomText>
+        <View style={styles.ActionButtonContainer}>
+          {
+            !!actionButtonLabel && (
+              <CustomButton
+                containerStyle={isActionButtonDisabled ? { ...styles.ButtonContainer, ...styles.DisabledButton } : styles.ButtonContainer}
+                onPress={onActionButtonPress}
+                title={actionButtonLabel}
+                titleStyle={styles.ButtonText}
+              />
+            )
+          }
+        </View>
       </View>
       {
         !!note &&
