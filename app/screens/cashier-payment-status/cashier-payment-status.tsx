@@ -278,7 +278,9 @@ export const CashierPaymentStatus = observer(() => {
   }, [ringList])
 
   const RecommendedGames = () => {
-    if (recommendedGame.length === 0) return null
+    if (recommendedCashGame.length === 0) {
+      return null
+    }
 
     return (
       <>
