@@ -415,7 +415,7 @@ export const CashierPaymentStatus = observer(() => {
         <LoadProgress visible={true} />
       ) : (
         <View style={styles.FullFlex}>
-         {(paymentStatus === PAYMENT_STATUS.PENDING || paymentStatus === '') ? <PaymentPending/> : paymentStatus === PAYMENT_STATUS.FAILED ? <PaymentFailed/> : <PaymentSuccess/>}
+         {paymentStatus === PAYMENT_STATUS.PENDING ? <PaymentPending /> : paymentStatus === PAYMENT_STATUS.FAILED ? <PaymentFailed /> : <PaymentSuccess />}
           {isFtd && isRcbExist ? (
             <View>
               <View style={styles.FtdImageContainer}>
