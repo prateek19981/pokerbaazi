@@ -373,6 +373,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
+      if (_date !== new Date().toISOString()?.slice(0, 10)) {
+        leaderboardTypeDetails.isActive = false
+        navigation.setParams({ isIntervalActive: false, leaderBoardFinished: true, startingIn: 'Finished' } as never)
+      } else {
+        leaderboardTypeDetails.isActive = true
+        navigation.setParams({ isIntervalActive: true, leaderBoardFinished: false, startingIn: 'Active Now' } as never)
+      }
       refreshUserList(gameType, groupId, { date: _date })
     })()
     setShow(false)
