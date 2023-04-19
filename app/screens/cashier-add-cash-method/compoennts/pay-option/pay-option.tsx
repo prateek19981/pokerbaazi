@@ -56,7 +56,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
 
       case 'wallet': {
         return (
-          <CustomTouchableOpacity key={index} style={styles.WalletsIconContainer}>
+          <CustomTouchableOpacity key={index} style={styles.WalletsIconContainer} onPress={() => { onOptionPress(option) }}>
             <CustomImage source={images[payOptionImageName(option.name, type)]} height={25} width={25} />
           </CustomTouchableOpacity>
         )

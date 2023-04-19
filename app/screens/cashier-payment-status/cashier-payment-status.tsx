@@ -96,8 +96,6 @@ export const CashierPaymentStatus = observer(() => {
   const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
   const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
 
-  // const currentPolling = Object.keys(activePollings).find((p: any) => p.transactionId === lastTransaction.id) ?? {}
-
   const onTryAgainPress = () => {
     store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
     navigation.navigate('CashierAddCash')
@@ -235,6 +233,8 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const recommendedCashGame = recentlyPlayedCashGames[0] || []
+  const recommendedGame = []
+  recommendedGame.push(recommendedCashGame)
 
   const renderRecentlyPlayedItem = useCallback((cashGamesItem) => {
     const recentlyPlayedItem = {
@@ -278,15 +278,14 @@ export const CashierPaymentStatus = observer(() => {
   }, [ringList])
 
   const RecommendedGames = () => {
-    if (recommendedCashGame.length === 0) return null
+    if (recommendedGame.length === 0) return null
 
     return (
       <>
         <CustomText style={styles.RecommendedGameHeader}>Recently Played Games</CustomText>
         <View style={[styles.DashedBorder, styles.MarginBottom]} />
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.RecommendedGameContainerWidth}>
-        {/* FIXME: commenting it out to prevent crash */}
-        {/* {recommendedCashGame.map((game) => renderRecentlyPlayedItem(game))} */}
+        {recommendedGame.map((game) => renderRecentlyPlayedItem(game))}
         </ScrollView>
       </>
     )
@@ -416,7 +415,7 @@ export const CashierPaymentStatus = observer(() => {
         <LoadProgress visible={true} />
       ) : (
         <View style={styles.FullFlex}>
-          {paymentStatus === PAYMENT_STATUS.PENDING ? <PaymentPending /> : paymentStatus === PAYMENT_STATUS.FAILED ? <PaymentFailed /> : <PaymentSuccess />}
+         {(paymentStatus === PAYMENT_STATUS.PENDING || paymentStatus === '') ? <PaymentPending/> : paymentStatus === PAYMENT_STATUS.FAILED ? <PaymentFailed/> : <PaymentSuccess/>}
           {isFtd && isRcbExist ? (
             <View>
               <View style={styles.FtdImageContainer}>
