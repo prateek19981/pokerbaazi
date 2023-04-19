@@ -116,6 +116,8 @@ const updateDataActions = (self) => ({
     self.pendingPaymentsData = removedTransactions
     const removePayments = self.paymentParameters.filter(p => p.txnid !== txnID)
     self.paymentParameters = removePayments
+    if (!self.removedTransactionIds.includes(txnID))
+      self.removedTransactionIds.push(txnID)
   },
 
   nudgePollingHandler: (value) => {
@@ -310,6 +312,8 @@ const paymentActions = (self) => ({
       const payload = { txn_id: txnIds }
 
       const result = yield Api.getPaymentStatus(payload)
+      // arrange in descending order
+      result.msg.sort((a, b) => new Date(b.createdDate).getTime() - new Date(a.createdDate).getTime())
       self.pendingPaymentsData = result.msg
 
       self.paymentStatusInfo = self.pendingPaymentsData?.[0]
@@ -546,6 +550,7 @@ export const PaymentModel = types
     selectedNetBankingOption: { value: '', label: '', code: '' },
     paymentParameters: [], // { surl: '', furl: '', txnid: '' },
     pendingPaymentsData: [],
+    removedTransactionIds: [],
     isGettingPaymentStatus: true,
     selectedWallet: { name: '', code: '' },
     availableApps: null,
