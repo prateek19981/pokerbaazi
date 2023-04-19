@@ -41,7 +41,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
   }, [activeIndex, pendingPaymentsData])
 
   const renderItem = ({ item: pay, index }) => {
-    const paymentStatus = pay.paymentStatus?.toLowerCase()
+    const paymentStatus = pay.paymentStatus?.toLowerCase() || PAYMENT_STATUS.PENDING
     let nudgePaymentStatus = PaymentNudgeConstants[paymentStatus]
     nudgePaymentStatus = {
       ...nudgePaymentStatus,
@@ -58,7 +58,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
       navigation.navigate('CashierAddCash')
     }
 
-    const showTimer = activeIndex === index && (paymentStatus !== '' || !(paymentStatus === 'pending' && pollingTimeLeft <= 0))
+    const showTimer = activeIndex === index && !((paymentStatus === '' || paymentStatus === 'pending') && pollingTimeLeft <= 0)
     return <Nudge
       key={pay.txnid}
       title={nudgePaymentStatus?.title}
