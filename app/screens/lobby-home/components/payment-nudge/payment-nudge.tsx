@@ -23,7 +23,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const { lastTransaction, pendingPaymentsData, removedTransactionIds } = store.PaymentStore
+  const { lastTransaction, pendingPaymentsData, removedTransactionIds, pollingTimeLeft } = store.PaymentStore
   const { appliedDepositCode, minDepositForAppliedCode } = lastTransaction || {}
   const [activeIndex, setActiveIndex] = useState<number | string>(0)
 
@@ -41,7 +41,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
   }, [activeIndex, pendingPaymentsData])
 
   const renderItem = ({ item: pay, index }) => {
-    const paymentStatus = pay.paymentStatus?.toLowerCase() || pay.status?.toLowerCase()
+    const paymentStatus = pay.paymentStatus?.toLowerCase()
     let nudgePaymentStatus = PaymentNudgeConstants[paymentStatus]
     nudgePaymentStatus = {
       ...nudgePaymentStatus,
@@ -58,6 +58,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
       navigation.navigate('CashierAddCash')
     }
 
+    const showTimer = activeIndex === index && (paymentStatus !== '' || !(paymentStatus === 'pending' && pollingTimeLeft <= 0))
     return <Nudge
       key={pay.txnid}
       title={nudgePaymentStatus?.title}
@@ -70,7 +71,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
       showDismissIcon={nudgePaymentStatus?.showCloseIcon}
       paymentStatus={paymentStatus}
       showActionText={false}
-      showTimer={activeIndex === index}
+      showTimer={showTimer}
     />
   }
 
