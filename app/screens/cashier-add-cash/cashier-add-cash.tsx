@@ -358,11 +358,12 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
 
   const {
     couponApplied = isLastDepositFailed ? lastTransaction.appliedDepositCode : '',
-    amount = isLastDepositFailed ? lastTransaction.amount : '',
     couponMinDeposit = isLastDepositFailed ? lastTransaction.minDepositForAppliedCode : '',
     goBackRoute,
     goBackRouteParams
   } = route.params || {}
+
+  const amount = Math.trunc(route.params?.amount) || ''
 
   const onBackButtonPress = () => {
     if (goBackRoute) {

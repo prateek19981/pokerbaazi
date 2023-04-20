@@ -45,7 +45,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
     let nudgePaymentStatus = PaymentNudgeConstants[paymentStatus]
     nudgePaymentStatus = {
       ...nudgePaymentStatus,
-      desc: nudgePaymentStatus?.desc?.replace("__AMOUNT__", convertNumberToCommasKLC(pay.totalAmount))
+      desc: nudgePaymentStatus?.desc?.replace("__AMOUNT__", convertNumberToCommasKLC(pay.amount))
     }
 
     const onClosePress = () => {
@@ -55,7 +55,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
     const onRetryPress = () => {
       store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
       onClosePress()
-      navigation.navigate('CashierAddCash')
+      navigation.navigate('CashierAddCash', { amount: pay.amount || '' })
     }
 
     const showTimer = activeIndex === index && !((paymentStatus === '' || paymentStatus === 'pending') && pollingTimeLeft <= 0)
