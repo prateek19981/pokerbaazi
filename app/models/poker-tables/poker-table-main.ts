@@ -280,6 +280,10 @@ const pokerTableMainActions = (self) => ({
     if (self.openTablesInProgress !== value) self.openTablesInProgress = value
   },
 
+  setShowTutorialErrorMessage: (value: boolean) => {
+    if (self.showTutorialErrorMessage !== value) self.showTutorialErrorMessage = value
+  },
+
   setLoadUserTables: (value: boolean) => {
     if (self.loadUserTables !== value) self.loadUserTables = value
   },
@@ -469,7 +473,9 @@ const pokerTableMainInstances = () => ({
   zoomLobbyName: '',
   zoomLobbyAddress: '',
   isZoomBuyInOpen: false,
-  isAofBuyInOpen: false
+  isAofBuyInOpen: false,
+
+  showTutorialErrorMessage: true
 })
 
 const pokerTableModalProps = {

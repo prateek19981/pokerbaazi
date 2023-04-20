@@ -9,7 +9,6 @@ import { observer } from 'mobx-react-lite'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useFocusEffect } from '@react-navigation/native'
 import { translate } from '@translate'
-import { GAME_TYPE } from '@constants'
 import { useStores } from '@models'
 
 export const HeadToPracticeTableModal = observer(() => {

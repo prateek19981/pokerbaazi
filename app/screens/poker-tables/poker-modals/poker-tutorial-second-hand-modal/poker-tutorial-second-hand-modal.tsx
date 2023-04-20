@@ -1,5 +1,5 @@
-import React, { forwardRef, useImperativeHandle, useRef } from 'react'
-import { View } from 'react-native'
+import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
+import { ActivityIndicator, View } from 'react-native'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 import { colors } from '@theme'
@@ -20,8 +20,8 @@ export const PokerTutorialSecondHandModal = observer(
   forwardRef((props: PokerTutorialSecondHandModalProps, ref) => {
     const { table, modals } = props
     const store = useStores()
-    const navigation = useNavigation()
     const secondRoundModalRef = useRef(null)
+    const [loading, setLoading] = useState(false)
 
     const show = useRef(() => {
       const { setTutorialModalOpened } = store.PokerTables?.activeTable || {}
@@ -30,21 +30,26 @@ export const PokerTutorialSecondHandModal = observer(
       secondRoundModalRef.current?.show()
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_COMPLETED, store.AuthStore, {
         hands_completed: 1,
-        language: appLanguage
+        language: appLanguage,
       })
     }).current
 
-    const hide = useRef(() => {
+    const hide = () => {
+      if (loading) return
       const { setTutorialModalOpened } = store.PokerTables?.activeTable || {}
       setTutorialModalOpened(false)
       table.c.onPressFirstHandModalButtonClick()
       secondRoundModalRef.current?.hide()
-    }).current
+    }
 
-    const joinPracticeTable = async() => {
-      const { configId, buyInAmount, gameType, bigblind, miniGameType, coinType } = store.AppStaticConfigStore.cashGameConfig.practiceTableConfig
+    const joinPracticeTable = async () => {
+      const { configId, buyInAmount, gameType, bigblind, miniGameType, coinType } =
+        store.AppStaticConfigStore.cashGameConfig.practiceTableConfig
 
-      store.PokerTables.joinGameRequest(configId, buyInAmount, gameType, bigblind, miniGameType, coinType)
+      store.PokerTables.setShowTutorialErrorMessage(false)
+      setLoading(true)
+      await store.PokerTables.joinGameRequest(configId, buyInAmount, gameType, bigblind, miniGameType, coinType)
+      setLoading(false)
     }
 
     const navigateToPracticeGames = async () => {
@@ -56,8 +61,8 @@ export const PokerTutorialSecondHandModal = observer(
         source: 'manual',
         language: appLanguage,
       })
+      await joinPracticeTable()
       modals.closeTutorial?.current?.closeTutorial(true, false)
-      joinPracticeTable()
       hide()
     }
 
@@ -65,7 +70,7 @@ export const PokerTutorialSecondHandModal = observer(
       const { tutorialScreenNo } = store.UserStore
       hide()
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_CONTINUE_SECOND_HAND, store.AuthStore, {
-        screen_number: tutorialScreenNo
+        screen_number: tutorialScreenNo,
       })
     }
 
@@ -95,7 +100,14 @@ export const PokerTutorialSecondHandModal = observer(
             <CustomImage source={images['image_practice_poker']} style={styles.PracticePokerImage} resizeMode={'contain'} />
           </View>
           <CustomTouchableOpacity style={[styles.ButtonContainer, styles.GreenButton]} onPress={navigateToPracticeGames}>
-            <CustomText style={styles.AnotherRound}>{translate('tutorial.playPracticeGames').toUpperCase()}</CustomText>
+            {loading ? (
+              <View style={styles.LoadingContainer}>
+                <CustomText style={styles.LoadingText}>{translate('tutorial.loading')}</CustomText>
+                <ActivityIndicator color={colors.palette.white} />
+              </View>
+            ) : (
+              <CustomText style={styles.AnotherRound}>{translate('tutorial.playPracticeGames').toUpperCase()}</CustomText>
+            )}
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.ButtonContainer} onPress={continueTutorial}>
             <CustomText style={styles.AnotherRound}>{translate('tutorial.playAnotherRound').toUpperCase()}</CustomText>

@@ -8,6 +8,7 @@ import { CustomLottieView } from '../custom-lottie-view'
 import downArrowLottie from './assets/down-arrow.json'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 'react-native-reanimated'
 import { colors } from '@theme'
+import { translate } from '@translate'
 
 interface CustomAnimatedButtonProps {
   loading?: boolean
@@ -51,7 +52,7 @@ export const CustomAnimatedButtonWithLottie = memo(
         <CustomTouchableOpacity style={styles.ButtonContainer} onPress={handleOnPress} activeOpacity={0.7}>
           {loading ? (
             <View style={styles.LoadingContainer}>
-              <CustomText style={styles.LoadingText}>Loading</CustomText>
+              <CustomText style={styles.LoadingText}>{translate('tutorial.loading')}</CustomText>
               <ActivityIndicator color={colors.palette.white} />
             </View>
           ) : (

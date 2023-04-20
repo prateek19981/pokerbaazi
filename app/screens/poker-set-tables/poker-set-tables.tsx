@@ -72,6 +72,15 @@ export const PokerSetTables = observer(() => {
     } else if (event === 'zoom-go-to-table') {
       try {
         const { zoomTable } = data
+        const { isStartTutorialVisible } = store.AppStateStore
+
+        /**
+         * isStartTutorialVisible check is added in case if user opens start tutorial modal and then table is auto opened
+         */
+        if (isStartTutorialVisible) {
+          store.AppStateStore.setStartTutorialVisible(false)
+        }
+
         const alreadyOpenTable = zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME ? store.PokerTables?.openTables?.find(table => table.uniquePlayerId === zoomTable.uniquePlayerId)
           : store.PokerTables?.openTables?.find(table => table.roomId === zoomTable.roomId)
         Logger.log(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)

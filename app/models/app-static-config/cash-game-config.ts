@@ -60,10 +60,10 @@ export const cashGameConfig = {
   funBannersEnabled: true,
   practiceTableConfig: {
     configId: 0,
-    buyInAmount: 6000,
+    buyInAmount: 5000,
     gameType: GAME_TYPE.RING_GAME,
     bigblind: 50,
-    miniGameType: 2,
+    miniGameType: 1,
     coinType: 2,
   }
 }
