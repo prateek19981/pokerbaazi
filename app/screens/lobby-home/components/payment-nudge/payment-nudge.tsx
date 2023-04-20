@@ -8,6 +8,8 @@ import { observer } from 'mobx-react-lite'
 import { convertNumberToCommasKLC, Device } from '@utils'
 import { useStores } from '@models'
 import { PaymentNudgeConstants } from './assets/payment-nudge.constants'
+import { DIALOG_STATE } from '@constants'
+import { translate } from '@translate'
 
 enum PAYMENT_STATUS {
   SUCCESS = 'success',
@@ -49,12 +51,31 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
     }
 
     const onClosePress = () => {
-      store.PaymentStore.removeTransaction(pay.txnid)
+      store.ToasterStore.showDialog({
+        status: DIALOG_STATE.NONE,
+        header: 'Are you sure you want to close?',
+        message: translate('cashier.statusMyTransactions'),
+        note: null,
+        buttons: [
+          {
+            actionText: 'CANCEL',
+            action: () => {},
+            style: { button: styles.CancelButton, text: styles.CancelButtonText }
+          },
+          {
+            actionText: 'OKAY',
+            action: () => {
+              store.PaymentStore.removeTransaction(pay.txnid)
+            },
+          },
+        ]
+      }, {
+        translate: false
+      })
     }
 
     const onRetryPress = () => {
       store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
-      onClosePress()
       navigation.navigate('CashierAddCash', { amount: pay.amount || '' })
     }
 

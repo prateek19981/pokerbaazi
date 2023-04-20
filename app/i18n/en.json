@@ -687,7 +687,8 @@
     "allTransactions": "All Transactions",
     "depositCash": "Deposit Cash",
     "promoBalance": "Promo Balance",
-    "winnings": "Winnings"
+    "winnings": "Winnings",
+    "statusMyTransactions": "You can always check the status of your transactions in the My Transactions screen."
   },
 
   "pokerSchoolApi": {

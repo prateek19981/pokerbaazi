@@ -134,6 +134,7 @@ export const CashierPaymentStatus = observer(() => {
     // console.log('paymentStatusInfo??', paymentStatusInfo)
     if (paymentStatusInfo.txnid) {
       if (['Success', 'Failed'].includes(paymentStatusInfo?.paymentStatus)) {
+        store.PaymentStore.removeTransaction(paymentStatusInfo.txnid)
         store.PaymentStore.clearGetPaymentStatusPolling()
       } else {
         const remainingSeconds = MAX_POLLING_TIMER - parseInt(`${(new Date().getTime() - new Date(paymentStatusInfo?.createdDate).getTime()) / 1000}`)

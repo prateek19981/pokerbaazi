@@ -15,4 +15,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CustomHorizontalStyle: {
     bottom: Device.isIOS ? Device.insetBottom + 44 : 58
   },
+
+  CancelButton: {
+    backgroundColor: colors.palette.white,
+    borderWidth: 2,
+    borderColor: colors.palette.blue67,
+  } as ViewStyle,
+
+  CancelButtonText: {
+    color: colors.palette.blue67,
+  } as TextStyle,
 })

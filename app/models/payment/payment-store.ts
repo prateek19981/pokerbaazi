@@ -119,7 +119,12 @@ const updateDataActions = (self) => ({
     const removePayments = self.paymentParameters.filter(p => p.txnid !== txnID)
     self.paymentParameters = removePayments
     if (!self.removedTransactionIds.includes(txnID))
-      self.removedTransactionIds.push(txnID)
+      self.removedTransactionIds.push(`${txnID}`)
+  },
+
+  updateRemovedTransactions: () => {
+    const filteredRemovedTransactions = self.removedTransactionIds.filter(r => self.pendingPaymentsData.some(p => `${p.txnid}` === `${r}`))
+    self.removedTransactionIds = filteredRemovedTransactions
   },
 
   nudgePollingHandler: (value) => {
@@ -292,7 +297,6 @@ const paymentActions = (self) => ({
         }
 
         const remainingSeconds = MAX_POLLING_TIMER - parseInt(`${(new Date().getTime() - new Date(payment.createdOn).getTime()) / 1000}`)
-        console.log('startPaymentStatusPolling295')
         self.startPaymentStatusPolling(remainingSeconds > 0 ? remainingSeconds : 0)
       }
     })
@@ -311,6 +315,7 @@ const paymentActions = (self) => ({
       // arrange in descending order
       result.msg.sort((a, b) => new Date(b.createdDate).getTime() - new Date(a.createdDate).getTime())
       self.pendingPaymentsData = result.msg
+      self.updateRemovedTransactions()
 
       self.lastTransaction = {
         ...self.lastTransaction,
@@ -530,7 +535,9 @@ const views = (self) => ({
   },
 })
 export const PaymentModel = types
-  .model('PaymentStore')
+  .model('PaymentStore', {
+    removedTransactionIds: types.optional(types.array(types.string), [])
+  })
   .extend(withRootStore)
   .actions(updateDataActions)
   .actions(paymentActions)
@@ -552,7 +559,6 @@ export const PaymentModel = types
     selectedNetBankingOption: { value: '', label: '', code: '' },
     paymentParameters: [], // { surl: '', furl: '', txnid: '' },
     pendingPaymentsData: [],
-    removedTransactionIds: [],
     isGettingPaymentStatus: true,
     selectedWallet: { name: '', code: '' },
     availableApps: null,
