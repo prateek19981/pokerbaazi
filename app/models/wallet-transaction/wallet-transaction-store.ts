@@ -24,6 +24,11 @@ const getTransformedData = (list = []) => {
       creditedAmount: item.credited_amount > 0 ? item.credited_amount : 0,
       ticketSource: item.ticket_source || '',
       gatewayId: item.gateway_id,
+      cashBack: item.cash_back || 0,
+      coinsMade: item.coins_made || 0,
+      lbWinnings: item.lb_winnings || 0,
+      adjustedCashBack: item.adjusted_cash_back || 0,
+      netCashBack: item.net_cash_back || 0,
     })
   })
   return dataList

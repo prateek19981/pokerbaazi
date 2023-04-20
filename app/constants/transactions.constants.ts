@@ -232,6 +232,16 @@ const TourneyWinRefundConfig = {
   }
 }
 
+const CashBackConfig = {
+  ...DefaultConfig,
+  SUCCESS: {
+    ...DefaultConfig.SUCCESS,
+    showDropDown: true,
+    dropDownLabel: 'View Details',
+    showCashBreakup: true
+  }
+}
+
 export const TransactionsConfig = {
   DEPOSIT: {
     requestType: 'real',
@@ -278,6 +288,11 @@ export const TransactionsConfig = {
     requestSubType: 'all',
     ...TourneyWinRefundConfig
   },
+  CASHBACK: {
+    requestType: 'cashback',
+    requestSubType: 'all',
+    ...CashBackConfig
+  }
 }
 
 export type TransactionType = keyof typeof TransactionsConfig
