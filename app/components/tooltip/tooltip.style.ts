@@ -29,6 +29,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PointerContainer: {
     position: 'absolute',
-  } as ViewStyle
+  } as ViewStyle,
+
+  ContainerDefaultStyle: {
+    position: 'absolute',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 1,
+    borderRadius: 10,
+    padding: 10,
+  },
+  DefaultAbsoluteStyle: {
+    position: 'absolute'
+  }
 
 })
