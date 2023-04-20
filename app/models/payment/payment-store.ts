@@ -86,6 +86,8 @@ const updateDataActions = (self) => ({
   updateTransactionId: (txnid) => {
     if (!self.paymentParameters.some(pay => pay.txnid === txnid))
       self.paymentParameters.push({ txnid, surl: '', furl: '' })
+    self.clearPaymentData()
+    self.getCurrentPaymentStatus(txnid)
   },
 
   clearPaymentState: (isDetailsSubmitted = false, isAborted = false) => {
@@ -284,13 +286,13 @@ const paymentActions = (self) => ({
       if (index === pendingPayments.length - 1)
         self.getPaymentStatus()
       if (index === 0) {
-        self.paymentStatusInfo.amount = payment.amount
         if (['Success', 'Failed'].includes(payment.status)) {
           self.clearGetPaymentStatusPolling()
           return
         }
 
         const remainingSeconds = MAX_POLLING_TIMER - parseInt(`${(new Date().getTime() - new Date(payment.createdOn).getTime()) / 1000}`)
+        console.log('startPaymentStatusPolling295')
         self.startPaymentStatusPolling(remainingSeconds > 0 ? remainingSeconds : 0)
       }
     })
@@ -299,7 +301,6 @@ const paymentActions = (self) => ({
   getPaymentStatus: flow(function* () {
     try {
       self.isGettingPaymentStatus = true
-      self.paymentStatusInfo.paymentStatus = ''
 
       if (self.paymentParameters?.length <= 0) return
 
@@ -311,18 +312,17 @@ const paymentActions = (self) => ({
       result.msg.sort((a, b) => new Date(b.createdDate).getTime() - new Date(a.createdDate).getTime())
       self.pendingPaymentsData = result.msg
 
-      self.paymentStatusInfo = self.pendingPaymentsData?.[0]
       self.lastTransaction = {
         ...self.lastTransaction,
         paymentStatus: self.paymentStatusInfo?.paymentStatus,
         txnid: self.paymentStatusInfo?.txnid,
       }
 
-      self.rootStore.UserStore.updateSelectedStateName(self.paymentStatusInfo?.userSelectedState)
-      self.isGettingPaymentStatus = false
-      if (['Success', 'Failed'].includes(self.paymentStatusInfo?.paymentStatus)) {
-        self.clearGetPaymentStatusPolling()
-      }
+      // self.rootStore.UserStore.updateSelectedStateName(self.paymentStatusInfo?.userSelectedState)
+      // self.isGettingPaymentStatus = false
+      // if (['Success', 'Failed'].includes(self.paymentStatusInfo?.paymentStatus)) {
+      //   self.clearGetPaymentStatusPolling()
+      // }
     } catch (error) {
       self.isGettingPaymentStatus = false
       self.rootStore.showApiError({
@@ -339,22 +339,22 @@ const paymentActions = (self) => ({
       let paymentStatus = activeIndex === 'NA' ? self.paymentStatusInfo?.paymentStatus : self.pendingPaymentsData?.[activeIndex]?.paymentStatus
       if (paymentStatus === 'Pending' || paymentStatus === '') {
         if (self.pollingTimeLeft <= 0) {
-          if (activeIndex === 'NA') self.paymentStatusInfo.paymentStatus = 'Failed'
-          else self.pendingPaymentsData[activeIndex].paymentStatus = 'Failed'
-
+          self.paymentStatusInfo.paymentStatus = 'Failed'
+          if (activeIndex !== 'NA') self.pendingPaymentsData[activeIndex].paymentStatus = 'Failed'
           paymentStatus = 'Failed'
+
           self.clearPaymentState(false, false)
           self.clearGetPaymentStatusPolling()
         } else {
-          if (activeIndex === 'NA') self.paymentStatusInfo.paymentStatus = 'Pending'
-          else self.pendingPaymentsData[activeIndex].paymentStatus = 'Pending'
-
+          self.paymentStatusInfo.paymentStatus = 'Pending'
+          if (activeIndex !== 'NA') self.pendingPaymentsData[activeIndex].paymentStatus = 'Pending'
           paymentStatus = 'Pending'
         }
       }
 
       if ((self.pollingTimeLeft % POLLING_INTERVAL === 0) && !(['Success', 'Failed'].includes(paymentStatus))) {
-        self.getPaymentStatus()
+        if (activeIndex !== 'NA') self.getPaymentStatus()
+        else if (self.paymentStatusInfo.txnid) self.getCurrentPaymentStatus(self.paymentStatusInfo.txnid)
       }
     } else {
       self.clearGetPaymentStatusPolling()
@@ -380,6 +380,20 @@ const paymentActions = (self) => ({
     self.isPolling = false
     clearInterval(self.pollingTimer)
   },
+
+  getCurrentPaymentStatus: flow(function* (txnId: string) {
+    try {
+      const payload = { txn_id: txnId }
+      const result = yield Api.getPaymentStatus(payload)
+      self.paymentStatusInfo = result.msg[0]
+    } catch (error) {
+      self.rootStore.showApiError({
+        error,
+        defaultError: 'fetchPaymentStatusFailed',
+        sentryLogText: 'getPaymentStatus',
+      })
+    }
+  }),
 
   getWithdrawPaymentStatus: flow(function* (txnId: string) {
     try {

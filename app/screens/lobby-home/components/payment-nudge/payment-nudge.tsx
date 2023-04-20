@@ -83,12 +83,14 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
       setActiveIndex(newIndex)
   }
 
+  const actualTransactions = pendingPaymentsData.filter(p => !removedTransactionIds.includes(p.txnid))
   return <CustomHorizontalList
     onScroll={onScroll}
     keyExtractor={item => item.txnid}
     style={styles.CustomHorizontalStyle}
     pagingEnabled
-    data={pendingPaymentsData.filter(p => !removedTransactionIds.includes(p.txnid))}
+    scrollEnabled={!(actualTransactions.length === 1)}
+    data={actualTransactions}
     renderItem={renderItem}
     showsHorizontalScrollIndicator={false}
   />

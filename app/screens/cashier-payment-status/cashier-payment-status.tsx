@@ -79,7 +79,7 @@ export const CashierPaymentStatus = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const [isCopied, setIsCopied] = useState(false)
-  const { amount, paymentStatusInfo, paymentParameters, lastTransaction, isPolling, updatePaymentParameters } = store.PaymentStore
+  const { amount, paymentStatusInfo, lastTransaction, isPolling } = store.PaymentStore
   const { totalBalance, getCashierData, pendingDeposits } = store.CashierStore
 
   const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode, txnid, timestamp, } = lastTransaction || {}
@@ -131,29 +131,15 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   useEffect(() => {
-    setIsLoading(true)
-    getCashierData(false, false)
-  }, [])
-
-  useEffect(() => {
-    setIsLoading(true)
-    updatePaymentParameters(pendingDeposits)
-  }, [pendingDeposits])
-
-  useEffect(() => {
-    // console.log('paymentStatusInfo', paymentStatusInfo)
-    if (paymentStatusInfo.amount) {
-      const remainingSeconds = MAX_POLLING_TIMER - parseInt(`${(new Date().getTime() - new Date(paymentStatusInfo?.createdDate).getTime()) / 1000}`)
-      store.PaymentStore.startPaymentStatusPolling(remainingSeconds, 'NA')
-    }
-
-    // TODO: delay loading for reordering of the payments
-    const timeout = setTimeout(() => {
+    // console.log('paymentStatusInfo??', paymentStatusInfo)
+    if (paymentStatusInfo.txnid) {
+      if (['Success', 'Failed'].includes(paymentStatusInfo?.paymentStatus)) {
+        store.PaymentStore.clearGetPaymentStatusPolling()
+      } else {
+        const remainingSeconds = MAX_POLLING_TIMER - parseInt(`${(new Date().getTime() - new Date(paymentStatusInfo?.createdDate).getTime()) / 1000}`)
+        store.PaymentStore.startPaymentStatusPolling(remainingSeconds, 'NA')
+      }
       setIsLoading(false)
-    }, 1000)
-
-    return () => {
-      clearTimeout(timeout)
     }
   }, [paymentStatusInfo])
 
@@ -349,7 +335,7 @@ export const CashierPaymentStatus = observer(() => {
                 params: {
                   uri: config.DEPOSIT_SUCCESS_EVENT_URL.replace('__DEPOSIT_AMOUNT__', totalAmount).replace(
                     '__TRANSACTION_ID__',
-                    paymentParameters?.[0]?.txnid,
+                    paymentStatusInfo?.txnid,
                   ),
                   showHeader: false,
                   shouldStartLoad: false,

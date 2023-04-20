@@ -138,7 +138,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                       <SVG style={styles.MasterCardImage} />
                     </View>
                     <View style={styles.Flex}>
-                      <CustomText style={styles.CardNumberText}>{card.cardNo}</CustomText>
+                      <CustomText style={styles.CardNumberText}>{card.cardNo.replace(/^.{4}/g, 'XXXX')}</CustomText>
                     </View>
                   </View>
                 </View>
