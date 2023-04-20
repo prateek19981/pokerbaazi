@@ -278,7 +278,7 @@ const paymentActions = (self) => ({
   }),
 
   updatePaymentParameters: flow(function* (pendingPayments) {
-    pendingPayments.forEach(async (payment, index) => {
+    pendingPayments.forEach((payment, index) => {
       if (!self.paymentParameters.some(pay => pay.txnid === payment.txnID))
         self.paymentParameters.push({ txnid: payment.txnID, surl: '', furl: '' })
       if (index === pendingPayments.length - 1)

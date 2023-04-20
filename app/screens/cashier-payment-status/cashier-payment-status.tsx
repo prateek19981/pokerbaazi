@@ -88,14 +88,13 @@ export const CashierPaymentStatus = observer(() => {
 
   const { ringList } = store.HomeCashGamesGroupsStore
   const { recentlyPlayedCashGames } = store.PokerTables
+  const [isLoading, setIsLoading] = useState(true)
 
   const transactionDate = getFormattedDate(timestamp, 'DD MMM, YYYY [at] hh:mm A')
   const lottieSource = getLottieSource(paymentStatus)
   const totalTickets = tickets.length || 0
   const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
   const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
-
-  // const currentPolling = Object.keys(activePollings).find((p: any) => p.transactionId === lastTransaction.id) ?? {}
 
   const onTryAgainPress = () => {
     store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
@@ -132,17 +131,29 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   useEffect(() => {
+    setIsLoading(true)
     getCashierData(false, false)
   }, [])
 
   useEffect(() => {
+    setIsLoading(true)
     updatePaymentParameters(pendingDeposits)
   }, [pendingDeposits])
 
   useEffect(() => {
+    // console.log('paymentStatusInfo', paymentStatusInfo)
     if (paymentStatusInfo.amount) {
       const remainingSeconds = MAX_POLLING_TIMER - parseInt(`${(new Date().getTime() - new Date(paymentStatusInfo?.createdDate).getTime()) / 1000}`)
       store.PaymentStore.startPaymentStatusPolling(remainingSeconds, 'NA')
+    }
+
+    // TODO: delay loading for reordering of the payments
+    const timeout = setTimeout(() => {
+      setIsLoading(false)
+    }, 1000)
+
+    return () => {
+      clearTimeout(timeout)
     }
   }, [paymentStatusInfo])
 
@@ -222,6 +233,8 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   const recommendedCashGame = recentlyPlayedCashGames[0] || []
+  const recommendedGame = []
+  recommendedGame.push(recommendedCashGame)
 
   const renderRecentlyPlayedItem = useCallback((cashGamesItem) => {
     const recentlyPlayedItem = {
@@ -265,14 +278,16 @@ export const CashierPaymentStatus = observer(() => {
   }, [ringList])
 
   const RecommendedGames = () => {
-    if (recommendedCashGame.length === 0) return null
+    if (recommendedCashGame.length === 0) {
+      return null
+    }
 
     return (
       <>
         <CustomText style={styles.RecommendedGameHeader}>Recently Played Games</CustomText>
         <View style={[styles.DashedBorder, styles.MarginBottom]} />
         <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.RecommendedGameContainerWidth}>
-        {recommendedCashGame.map((game) => renderRecentlyPlayedItem(game))}
+        {recommendedGame.map((game) => renderRecentlyPlayedItem(game))}
         </ScrollView>
       </>
     )
@@ -398,11 +413,11 @@ export const CashierPaymentStatus = observer(() => {
   return (
     <View style={styles.FullFlex}>
       <ScreenHeader title={'Payment Status'} leftComponent={<View />} rightComponent={(paymentStatus === PAYMENT_STATUS.PENDING || paymentStatus === '') ? <RightHeader/> : null } />
-      {(fppBonus && !isPolling) ? (
+      {(fppBonus && !isPolling) || paymentStatus === '' || isLoading ? (
         <LoadProgress visible={true} />
       ) : (
         <View style={styles.FullFlex}>
-          {(paymentStatus === PAYMENT_STATUS.PENDING || paymentStatus === '') ? <PaymentPending /> : paymentStatus === PAYMENT_STATUS.FAILED ? <PaymentFailed /> : <PaymentSuccess />}
+         {paymentStatus === PAYMENT_STATUS.PENDING ? <PaymentPending /> : paymentStatus === PAYMENT_STATUS.FAILED ? <PaymentFailed /> : <PaymentSuccess />}
           {isFtd && isRcbExist ? (
             <View>
               <View style={styles.FtdImageContainer}>
