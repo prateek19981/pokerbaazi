@@ -80,6 +80,7 @@
     "responsibleGamingInfoMessage": "Responsible gaming can help you to self-regulate your gameplay by setting various limits and self-exclusion",
     "wrongOtp": "Incorrect OTP",
     "successWithdraw": "Your withdrawal request was successful",
+    "pendingWithdraw":"Your withdrawal request was Pending",
     "depositLimitHeader": "Deposit Limits",
     "depositLimitMessage": "Deposit Limit editing is a Responsible Gaming feature introduced by team PokerBaazi which allows you to modify the default deposit limits assigned to your account. Until the completion of your KYC, your lifetime deposit limit is capped at ₹30,000",
     "selfExclusionHeader": "Self Exclusion",

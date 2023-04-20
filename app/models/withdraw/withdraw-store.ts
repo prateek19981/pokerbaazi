@@ -107,10 +107,23 @@ const withdrawActions = (self) => ({
         self.toggleWithdrawDoneStatus(true)
       }
       if (!isTransfer && !self.isFraud) {
+        const { status } = response.data
+        let errorMessage = ''
+        let snackbarStatus = SNACKBAR_STATUS.ERROR
+        if (status === 'failed') {
+          errorMessage = 'accountApi.withdrawMoneyFailed'
+          snackbarStatus = SNACKBAR_STATUS.FAILURE
+        } else if (status === 'approved') {
+          errorMessage = 'accountApi.successWithdraw'
+          snackbarStatus = SNACKBAR_STATUS.SUCCESS
+        } else {
+          errorMessage = 'accountApi.pendingWithdraw'
+          snackbarStatus = SNACKBAR_STATUS.ERROR
+        }
         self.rootStore.ToasterStore.showSnackbar({
           id: screenId,
-          status: SNACKBAR_STATUS.SUCCESS,
-          error: 'accountApi.successWithdraw',
+          status: snackbarStatus,
+          error: errorMessage,
         })
       }
     } catch (error) {
