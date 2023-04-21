@@ -26,7 +26,7 @@ const otherSectionItems = [
   {
     title: translate('accountApi.ftdBonusTitle'),
     description: translate('accountApi.ftdBonusSubText'),
-    icon: 'image_coins_summary',
+    icon: 'image_bonus',
     navigateTo: 'FTDBonusDetails'
   },
   {
@@ -119,7 +119,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const {
     isPracticeChipsClaimed,
     totalBalance,
-    withdrawableAmount,
     bonus,
     lockedAmount,
     commission,
@@ -129,7 +128,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     showBonusEnquiry,
     winAmount,
     depositAmount,
-    availableCount
   } = store.CashierStore
 
   const { kycRemainingStep = 4 } = kyc
@@ -156,14 +154,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
       message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
     }
     store.ToasterStore.showDialog({ status, header, message, note, buttons, dynamicValues })
-  }).current
-
-  const openWithdrawableModal = useRef(() => {
-    openDialog('accountApi.withdrawableBalanceInfoHeader', 'accountApi.withdrawableBalanceInfoMessage',)
-  }).current
-
-  const openRealCashBonusModal = useRef(() => {
-    openDialog('accountApi.realCashInfoHeader', 'accountApi.realCashInfoMessage',)
   }).current
 
   const openPracticeChipsModal = useRef(() => {
@@ -352,41 +342,23 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     )
   }
 
-  const CommissionBalanceSection = () => {
-
-    return (commission && commission > 0) ? (
-      <>
-        <CardView style={styles.CardViewCommission}>
-          <View style={styles.CardViewContentContainer}>
-            <View style={styles.CardViewContent}>
-              <View style={styles.FieldTextContainer}>
-                <CustomTouchableOpacity onPress={openCommissionAmountModal} style={styles.LeftColumn}>
-                  <CustomImage style={styles.BuyInIcon} source={images['image_cash_games_buy_in_icon']} />
-                  <CustomText numberOfLines={1} style={styles.FieldLabel}>
-                    {translate('cashier.commissionBalance')}
-                  </CustomText>
-                  <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-                </CustomTouchableOpacity>
-                <CustomTouchableOpacity onPress={() => onWithdrawPress(true, translate('cashier.withdraw'), "Commission Balance Section")} style={styles.VerifyButton}>
-                  <CustomText style={styles.VerifyNowText}>{translate(isCommissionWithdrawEnabled ? 'cashier.withdraw' : 'cashier.transfer')}</CustomText>
-                </CustomTouchableOpacity>
-              </View>
-              <View>
-                <CustomText style={styles.AmountText}>
-                  {`\u20B9${convertNumberToCommasKLC(commission, false, true)}`}
-                </CustomText>
-              </View>
-            </View>
-          </View>
-        </CardView>
-      </>
-    ) : null
-  }
-
   const OtherBalanceSection = () => {
     return (
       <>
         <CardView style={styles.OtherBalanceCardView}>
+
+        {
+            (commission && commission > 0) &&
+            <CashierBalanceItem
+              title={translate('cashier.commissionBalance')}
+              actionButtonLabel={translate(isCommissionWithdrawEnabled ? 'cashier.withdraw' : 'cashier.transfer')}
+              value={commission}
+              isRealMoney={true}
+              onInfoIconPress={openCommissionAmountModal}
+              onActionButtonPress={() => onWithdrawPress(true, translate('cashier.withdraw'), "Commission Balance Section")}
+              icon={'commission-balance'}
+              />
+          }
           <CashierBalanceItem
             title={translate('cashier.practiceChips')}
             actionButtonLabel={translate('cashier.claim')}
@@ -396,6 +368,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
             onActionButtonPress={store.CashierStore.claimPracticeChips}
             isActionButtonDisabled={isPracticeChipsClaimed}
             icon={'casino-chip'}
+            containerStyle={commission && commission > 0 && styles.BorderTop}
           />
 
           {/* <CashierBalanceItem */}
@@ -419,7 +392,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                 onInfoIconPress={openLockedAmountModal}
                 onActionButtonPress={ () => navigation.navigate('LockedAmountDetail')}
                 titlePng={'releasable_deposit'}
-                icon={'releasable-deposit'}
+                icon={'locked-bonus'}
                 containerStyle={styles.BorderTop}
               />
           }
@@ -433,7 +406,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               onInfoIconPress={openLockedBonusModal}
               onActionButtonPress={ () => navigation.navigate('FTDBonusDetails')}
               titlePng={'releasable_bonus'}
-              icon={'releasable-deposit'}
+              icon={'releasable-withdraw-bonus'}
               containerStyle={styles.BorderTop}
               />
           }
@@ -522,7 +495,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                <FTDBonusTileView />
              </Animated.View>
              <PendingBonusSection/>
-             {/* <CommissionBalanceSection/> */}
              <OtherBalanceSection/>
              <OthersSection/>
              <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>

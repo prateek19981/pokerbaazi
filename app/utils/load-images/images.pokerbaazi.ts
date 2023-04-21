@@ -522,7 +522,7 @@ export const images = {
   'edit_username_home_tile_bg': getSource(require('../../components/update-username-tile-view/assets/edit_username_home_tile_bg.webp')),
   'username_update_success': getSource(require('../../screens/guest-screens/guest-reset-password-success/assets/verified.png')),
   'edit_icon': getSource(require('../../screens/lobby-drawer/assets/edit_icon.png')),
-  'post_signup_bonus_icon': getSource(require('../../screens/post-signup-bonus/assets/post_signup_bonus_icon.png')),
+  'post_signup_bonus_icon': getSource(require('../../screens/post-signup-bonus/assets/post_signup_bonus_icon.webp')),
   'bonus_image': getSource(require('../../screens/post-signup-bonus/assets/bonus_image.png')),
   'circular_check': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/circular_check.webp')),
   'cancel_blue': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/cancel_blue.webp')),

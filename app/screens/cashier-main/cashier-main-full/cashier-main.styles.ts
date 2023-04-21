@@ -28,15 +28,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 12,
   } as ViewStyle,
 
-  FieldLabel: {
-    color: colors.cardViewPrimaryLabelColor,
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    textAlign: 'justify',
-    marginRight: 6,
-    maxWidth: Device.isSmallScreen ? Device.horizontalScale(80) : 150
-  },
-
   RightComponent: {
     width: 85,
     height: 25,
@@ -53,23 +44,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.white : colors.palette.white,
   },
 
-  VerifyButton: {
-    height: 21,
-    paddingHorizontal: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: 2,
-    borderWidth: 1,
-    borderColor: colors.customButtonBorderColor,
-  },
-
-  VerifyNowText: {
-    color: colors.customButtonTextColor,
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    textAlign: 'justify',
-  },
-
   CardView: {
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blueD6,
     borderRadius: 16,
@@ -80,17 +54,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between'
   },
-
-  CardViewCommission: {
-    marginTop: 20,
-    paddingHorizontal: 10,
-    paddingVertical: 20,
-    justifyContent: 'center',
-    backgroundColor: colors.cardViewBackgroundColor,
-    marginHorizontal: 15,
-    alignItems: 'center',
-    borderRadius: 12,
-  } as ViewStyle,
 
   CardViewContentContainer: {
     width: '100%',
@@ -109,20 +72,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   FieldTextContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-  },
-
-  BuyInIcon: {
-    width: 24,
-    height: 24,
-    marginRight: 9,
-  },
-
-  InfoIcon: {
-    width: 14,
-    height: 14,
-    marginRight: 11,
+    justifyContent: 'space-between',
+    alignItems: 'center'
   },
 
   PaddingBottom: {
@@ -184,14 +135,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     fontFamily: fonts.medium,
   },
-
-  AmountText: {
-    color: colors.cardViewPrimaryValueColor,
-    fontFamily: fonts.regular,
-    fontSize: 16,
-    minWidth: 60,
-    textAlign: 'right'
-  } as TextStyle,
 
   FooterImage: {
     width: 222,
@@ -282,5 +225,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BorderTop: {
     borderColor: colors.palette.black267,
     borderTopWidth: 0.5
-  }
+  },
 })
