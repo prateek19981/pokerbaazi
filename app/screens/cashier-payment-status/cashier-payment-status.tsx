@@ -75,6 +75,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const { appliedDepositCode, minDepositForAppliedCode, txnid, timestamp, } = lastTransaction || {}
   const { depositCode, totalAmount, rcb, fppBonus, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError, txnid: transactionId } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus?.toLowerCase()
+  const updatedTotalBalance = totalBalance + amount
 
   const { ringList } = store.HomeCashGamesGroupsStore
   const { recentlyPlayedCashGames } = store.PokerTables
@@ -358,7 +359,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
               </CustomText>
             )}
             {!tickets.length && <CustomText style={styles.BalanceHeader}>
-              Total Balance <CustomText style={styles.TotalBalance}>= {`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
+              Total Balance <CustomText style={styles.TotalBalance}>= {`\u20B9${convertNumberToCommasKLC(updatedTotalBalance, false, true)}`}</CustomText>
             </CustomText> }
           </View>
           {!!tickets.length && <Tickets />}
