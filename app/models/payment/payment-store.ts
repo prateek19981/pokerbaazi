@@ -417,9 +417,8 @@ const paymentActions = (self) => ({
     try {
       const payload = { txn_id: txnId }
       const result = yield Api.forceFailPayment(payload)
-      // if (activeIndex !== 'NA') self.pendingPaymentsData[activeIndex].paymentStatus = ''
-      // self.paymentStatusInfo.paymentStatus = ''
-      console.log(result.msg)
+      if (activeIndex !== 'NA') self.pendingPaymentsData[activeIndex].paymentStatus = result.msg?.status
+      self.paymentStatusInfo.paymentStatus = result.msg?.status
     } catch (error) {
       self.rootStore.showApiError({
         error,

@@ -391,7 +391,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
 
   return (
     <View style={styles.FullFlex}>
-      <ScreenHeader title={'Payment Status'} leftComponent={<View />} rightComponent={(paymentStatus === PAYMENT_STATUS.PENDING || paymentStatus === '') ? <RightHeader/> : null } />
+      <ScreenHeader title={'Payment Status'} leftComponent={<View />} rightComponent={[PAYMENT_STATUS.PENDING, '', 'NA'].includes(paymentStatus) && <RightHeader/>} />
       {(fppBonus && !isPolling) || paymentStatus === '' || isLoading ? (
         <LoadProgress visible={true} />
       ) : paymentStatusInfo.error ? <View style ={styles.ErrorContainer}>
