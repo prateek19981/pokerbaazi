@@ -16,6 +16,10 @@ export const disableGestureConfig: NativeStackNavigationOptions = {
   gestureEnabled: false
 }
 
+export const fromBottomScreenConfig: NativeStackNavigationOptions = {
+  animation: 'slide_from_bottom'
+}
+
 export const baseModalConfig: NativeStackNavigationOptions =
   Device.isAndroid
     ? mainScreenConfig
