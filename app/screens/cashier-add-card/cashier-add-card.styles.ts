@@ -145,7 +145,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   RecommendedContainer: {
-    backgroundColor: colors.palette.white,
+    backgroundColor: colors.inverseWhiteBlackColor,
     paddingRight: 15,
     paddingLeft: 16,
   } as ViewStyle,
@@ -176,7 +176,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   UpiAppName: {
     fontSize: 16,
     fontFamily: fonts.regular,
-    color: colors.palette.black,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   PaytmLogoContainer: {

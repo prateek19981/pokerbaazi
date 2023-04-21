@@ -25,6 +25,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
+  SdkInitiateFailedText: {
+    color: colors.inverseBlackWhiteColor
+  } as TextStyle,
+
   AbsoluteCenter: {
     justifyContent: 'center',
     alignItems: 'center',
@@ -161,12 +165,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 40
   } as ImageStyle,
 
-  // RecommendedContainer: {
-  //   backgroundColor: colors.cardViewBackgroundColor,
-  //   paddingRight: 15,
-  //   paddingLeft: 16,
-  // } as ViewStyle,
-
   RecommendedImageContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -244,14 +242,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   RecommendedContainer: {
     borderRadius: 8,
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
     backgroundColor: colors.cardViewBackgroundColor,
     marginVertical: 8,
   } as ViewStyle,
+
   RecommendedItemContainer: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingVertical: 8
   } as ViewStyle,
+
   RecommendedIconContainer: {
     borderRadius: 8,
     borderColor: colors.palette.whiteD3,
@@ -262,6 +264,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
+
   UpiContainer: {
     borderRadius: 10,
     padding: 10,
@@ -270,6 +273,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
+
   UpiIconContainer: {
     flex: 1,
     borderRadius: 8,
@@ -280,11 +284,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     marginHorizontal: 6,
   } as ViewStyle,
+
   NetBankingContainer: {
     borderRadius: 8,
     padding: 7,
+    paddingBottom: 0,
     backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
+
   NetBankingIconContainer: {
     height: 40,
     width: 40,
@@ -295,6 +302,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     marginHorizontal: 6,
   } as ViewStyle,
+
   WalletIconContainer: {
     height: 40,
     width: 40,
@@ -306,6 +314,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     marginHorizontal: 10,
   } as ViewStyle,
+
   BottomSpace: {
     height: 40
   } as ViewStyle

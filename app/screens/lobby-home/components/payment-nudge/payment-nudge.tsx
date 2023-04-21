@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { PaymentNudgeProps } from './payment-nudge.props'
 import { useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
@@ -77,6 +77,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
     const onRetryPress = () => {
       store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
       navigation.navigate('CashierAddCash', { amount: pay.amount || '' })
+      store.PaymentStore.removeTransaction(pay.txnid)
     }
 
     const showTimer = activeIndex === index && !((paymentStatus === '' || paymentStatus === 'pending') && pollingTimeLeft <= 0)

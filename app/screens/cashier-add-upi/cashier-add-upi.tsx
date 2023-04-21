@@ -1,5 +1,5 @@
-import React, { useCallback, useState } from 'react'
-import { Keyboard, ScrollView, View } from 'react-native'
+import React, { useCallback } from 'react'
+import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -15,7 +15,7 @@ import { useStores } from '@models'
 import { PaymentService } from '@services'
 
 import { makeStyles } from '../cashier-add-card/cashier-add-card.styles'
-import { PaymentMethods, PaymentModes } from '@constants'
+import { PaymentMethods } from '@constants'
 import { useTheme } from '@theme'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 
@@ -64,7 +64,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
         </View>
       </View>
     )
-  }, [])
+  }, [isDark])
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>

@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 import { sortBy } from 'lodash'
 
-import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
+import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { Sentry } from '@services'
 
 import { Api, ERROR_CODES } from '../../services/account-api'
@@ -115,17 +115,14 @@ const updateDataActions = (self) => ({
   },
 
   removeTransaction: (txnID) => {
-    const removedTransactions = self.pendingPaymentsData.filter(p => p.txnid !== txnID)
-    self.pendingPaymentsData = removedTransactions
-    const removePayments = self.paymentParameters.filter(p => p.txnid !== txnID)
-    self.paymentParameters = removePayments
+    self.pendingPaymentsData = self.pendingPaymentsData.filter(p => p.txnid !== txnID)
+    self.paymentParameters = self.paymentParameters.filter(p => p.txnid !== txnID)
     if (!self.removedTransactionIds.includes(txnID))
       self.removedTransactionIds.push(`${txnID}`)
   },
 
   updateRemovedTransactions: () => {
-    const filteredRemovedTransactions = self.removedTransactionIds.filter(r => self.pendingPaymentsData.some(p => `${p.txnid}` === `${r}`))
-    self.removedTransactionIds = filteredRemovedTransactions
+    self.removedTransactionIds = self.removedTransactionIds.filter(r => self.pendingPaymentsData.some(p => `${p.txnid}` === `${r}`))
   },
 
   nudgePollingHandler: (value) => {
@@ -321,6 +318,11 @@ const paymentActions = (self) => ({
       const result = yield Api.getPaymentStatus(payload)
       // arrange in descending order
       result.msg.sort((a, b) => new Date(b.createdDate).getTime() - new Date(a.createdDate).getTime())
+      const pendingPayments = [...self.pendingPaymentsData]
+      result.msg.forEach(pendingPayment => {
+        const existingPendingPayment = pendingPayments.find(item => item.txnid === pendingPayment.txnid)
+        if (!existingPendingPayment) pendingPayments.push(pendingPayment)
+      })
       self.pendingPaymentsData = result.msg
       self.updateRemovedTransactions()
 

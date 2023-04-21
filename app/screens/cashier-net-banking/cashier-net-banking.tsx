@@ -58,7 +58,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
         )}
       </CustomTouchableOpacity>
     )
-  }, [])
+  }, [isDark])
 
   const getItemLayout = useCallback((data, index) => {
     return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }

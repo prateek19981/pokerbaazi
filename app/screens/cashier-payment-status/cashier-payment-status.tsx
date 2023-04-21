@@ -23,8 +23,6 @@ import { translate } from '@translate'
 import { useTheme } from '@theme'
 import { DIALOG_STATE, COIN_TYPE, GAME_LIST_TYPE, LOBBY_ID, SnackbarStatus } from '@constants'
 
-import paymentFailed from './assets/payment-failed.json'
-import paymentSuccess from './assets/payment-success.json'
 import paymentPending from './assets/payment-pending.json'
 
 import { BrowserView } from '../browser-view'
@@ -43,14 +41,6 @@ enum PAYMENT_STATUS {
 
 const MAX_POLLING_TIMER = 300
 const recentlyPlayedCache = {}
-
-const getLottieSource = (status) => {
-  switch (status) {
-    case PAYMENT_STATUS.SUCCESS: return paymentSuccess
-    case PAYMENT_STATUS.FAILED: return paymentFailed
-    default: return paymentPending
-  }
-}
 
 const PaymentPending = observer(() => {
   const { colors, isDark } = useTheme()
@@ -80,10 +70,10 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const store = useStores()
   const [isCopied, setIsCopied] = useState(false)
   const { amount, paymentStatusInfo, lastTransaction, isPolling } = store.PaymentStore
-  const { totalBalance, getCashierData, pendingDeposits } = store.CashierStore
+  const { totalBalance } = store.CashierStore
 
-  const { selectedPaymentMethod, appliedDepositCode, minDepositForAppliedCode, txnid, timestamp, } = lastTransaction || {}
-  const { depositCode, totalAmount, rcb, fppBonus, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError, createdDate, txnid: transactionId } = paymentStatusInfo
+  const { appliedDepositCode, minDepositForAppliedCode, txnid, timestamp, } = lastTransaction || {}
+  const { depositCode, totalAmount, rcb, fppBonus, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError, txnid: transactionId } = paymentStatusInfo
   const paymentStatus = paymentStatusInfo.paymentStatus?.toLowerCase()
 
   const { ringList } = store.HomeCashGamesGroupsStore
@@ -91,7 +81,6 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const [isLoading, setIsLoading] = useState(true)
 
   const transactionDate = getFormattedDate(timestamp, 'DD MMM, YYYY [at] hh:mm A')
-  const lottieSource = getLottieSource(paymentStatus)
   const totalTickets = tickets.length || 0
   const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
   const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
@@ -167,8 +156,8 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
     }
   }, [lastTransaction])
 
-  const copyTransactionNumber = useRef(async () => {
-    await Clipboard.setString(txnid)
+  const copyTransactionNumber = useRef(() => {
+    Clipboard.setString(txnid)
     setIsCopied(true)
   }).current
 
@@ -212,7 +201,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         </CustomText>
         <View style={styles.TicketContainerMain}>
             <CustomHorizontalList
-              keyExtractor={(item, index) => item}
+              keyExtractor={(item) => item}
               data={tickets}
               renderItem={(item) => renderTicketItem(item)}
               containerStyle={styles.SectionBannerContainer}
@@ -224,10 +213,6 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
       </>
     )
   }
-
-  const recommendedCashGame = recentlyPlayedCashGames[0] || []
-  const recommendedGame = []
-  recommendedGame.push(recommendedCashGame)
 
   const renderRecentlyPlayedItem = useCallback((cashGamesItem) => {
     const recentlyPlayedItem = {
@@ -271,19 +256,19 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   }, [ringList])
 
   const RecommendedGames = () => {
-    if (recommendedCashGame.length === 0) {
-      return null
+    const recentlyPlayedCashGame = recentlyPlayedCashGames?.[0]
+    if (recentlyPlayedCashGame) {
+      return (
+        <>
+          <CustomText style={styles.RecommendedGameHeader}>Recently Played Games</CustomText>
+          <View style={[styles.DashedBorder, styles.MarginBottom]} />
+          <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.RecommendedGameContainerWidth}>
+            {renderRecentlyPlayedItem(recentlyPlayedCashGame)}
+          </ScrollView>
+        </>
+      )
     }
-
-    return (
-      <>
-        <CustomText style={styles.RecommendedGameHeader}>Recently Played Games</CustomText>
-        <View style={[styles.DashedBorder, styles.MarginBottom]} />
-        <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.RecommendedGameContainerWidth}>
-        {recommendedGame.map((game) => renderRecentlyPlayedItem(game))}
-        </ScrollView>
-      </>
-    )
+    return null
   }
 
   const PaymentFailed = () => {
@@ -401,6 +386,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
       <Icon onPress={rightHeaderComponentHandler} name={'more-arrow'} size={20} color={colors.palette.white} style = {{ transform: [{ rotate: '90deg' }] }}/>
     )
   }
+
   const isRcbExist = !!(rcb + '').trim()
 
   return (
@@ -420,7 +406,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         </CustomTouchableOpacity>
       </View> : (
         <View style={styles.FullFlex}>
-         {paymentStatus === PAYMENT_STATUS.PENDING ? <PaymentPending /> : paymentStatus === PAYMENT_STATUS.FAILED ? <PaymentFailed /> : <PaymentSuccess />}
+          {paymentStatus === PAYMENT_STATUS.PENDING ? <PaymentPending /> : paymentStatus === PAYMENT_STATUS.FAILED ? <PaymentFailed /> : <PaymentSuccess />}
           {isFtd && isRcbExist ? (
             <View>
               <View style={styles.FtdImageContainer}>
