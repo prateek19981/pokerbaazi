@@ -147,11 +147,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
         ) : (
           <LobbyTabs.Screen name="Referral" component={Screens.Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
         )}
-        {store.AppStaticConfigStore.specialSeriesConfig.specialSeriesEnabled ? (
-          <LobbyTabs.Screen name="NpsHomeScreen" component={Screens.NpsHomeScreen} options={getTabOptions('footer-nps', '')} />
-        ) : (
-          <LobbyTabs.Screen name="Winners" component={Screens.LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
-        )}
+        <LobbyTabs.Screen name="Winners" component={Screens.LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
         <LobbyTabs.Screen name="Cashier" component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
         <LobbyTabs.Screen name="More" component={Screens.AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
       </LobbyTabs.Navigator>
