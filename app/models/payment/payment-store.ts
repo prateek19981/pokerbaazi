@@ -133,6 +133,12 @@ const updateDataActions = (self) => ({
     self.clearGetPaymentStatusPolling()
   },
 
+  clearPendingPaymentsData: () => {
+    self.pendingPaymentsData = []
+    self.paymentParameters = []
+    self.removedTransactionIds = []
+  },
+
   clearPaymentData: () => {
     self.paymentStatusInfo = defaultPaymentStatusInfo
   },
