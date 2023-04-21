@@ -72,7 +72,7 @@ const PaymentPending = observer(() => {
   )
 })
 
-export const CashierPaymentStatus = observer(() => {
+export const CashierPaymentStatus = observer(({ route }: any) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -98,11 +98,11 @@ export const CashierPaymentStatus = observer(() => {
 
   const onTryAgainPress = () => {
     store.PaymentStore.updateAppliedDepositCode(appliedDepositCode, minDepositForAppliedCode)
-    navigation.navigate('CashierAddCash')
+    navigation.navigate('CashierAddCash', { goBackRoute: route?.params?.goBackRoute })
   }
 
   const onPlayCashGamesPress = () => {
-    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
+    navigation.navigate(['HomeCashGames', 'PokerTableMain', 'HomeTourneyDetails'].includes(route?.params?.goBackRoute) ? `${route?.params?.goBackRoute}` : 'Home', { gameListType: GAME_LIST_TYPE.CASH_GAME })
   }
 
   const onCashierPress = () => {
@@ -379,7 +379,7 @@ export const CashierPaymentStatus = observer(() => {
           {!!tickets.length && <Tickets />}
           <View style={styles.ButtonContainer}>
             <CustomTouchableOpacity style={[styles.Button, styles.SuccessButton]} onPress={onPlayCashGamesPress} >
-              <CustomText style={styles.ButtonText}>PLAY CASH GAMES</CustomText>
+              <CustomText style={styles.ButtonText}>{['HomeCashGames', 'PokerTableMain'].includes(route?.params?.goBackRoute) ? `PLAY CASH GAMES` : route?.params?.goBackRoute === 'HomeTourneyDetails' ? `PLAY TOURNAMENTS` : `LET'S GO`}</CustomText>
               <Icon name={'more-arrow'} size={12} color={colors.palette.white}/>
             </CustomTouchableOpacity>
           </View>

@@ -104,7 +104,7 @@ const AOFModalBuyInComponent = memo(
           bigBlind
         })
         closeModal()
-        navigation.navigate('CashierAddCash')
+        navigation.navigate('CashierAddCash', { goBackRoute: 'HomeCashGames' })
       }
     }
 

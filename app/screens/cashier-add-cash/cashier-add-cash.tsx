@@ -86,7 +86,7 @@ const OffersAndPromotionsCard = () => {
   )
 }
 
-const AddCashCardView = observer(({ amount }: any) => {
+const AddCashCardView = observer(({ amount, goBackRoute }: any) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -118,7 +118,7 @@ const AddCashCardView = observer(({ amount }: any) => {
           clicked_item_text: 'Add Cash',
           deposit_code: appliedDepositCode
         })
-        navigation.navigate('CashierAddCashMethod')
+        navigation.navigate('CashierAddCashMethod', { goBackRoute })
       } else {
         appliedDepositCode && trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_FAILED, store.AuthStore, {
           clicked_item_text: 'Add Cash',
@@ -235,7 +235,7 @@ const ResponsibleGamingCard = () => {
   )
 }
 
-const AddCashView = observer(({ amount }: any) => {
+const AddCashView = observer(({ amount, goBackRoute }: any) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -278,7 +278,7 @@ const AddCashView = observer(({ amount }: any) => {
           </CustomText>
         </View>
       </View>
-      <AddCashCardView amount={amount}/>
+      <AddCashCardView amount={amount} goBackRoute={goBackRoute} />
       {
         featuredPromoCards?.length ? (
           <>
@@ -409,7 +409,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         isLoading
           ? <Loader />
           : userFirstNameAvailable
-            ? <AddCashView amount={amount}/>
+            ? <AddCashView amount={amount} goBackRoute={goBackRoute} />
             : <UserNameInput/>
       }
       {isValidateDepositAmountLoading || isUpdatingProfileDetails ? <LoadProgress absoluteCenter={true}/> : null}

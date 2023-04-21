@@ -158,7 +158,7 @@ const LobbyBuyInModalComponent = memo(
           bigBlind
         })
         closeModal()
-        navigation.navigate('CashierAddCash')
+        navigation.navigate('CashierAddCash', { goBackRoute: 'HomeCashGames' })
       } else {
         store.CashierStore.claimPracticeChips()
       }

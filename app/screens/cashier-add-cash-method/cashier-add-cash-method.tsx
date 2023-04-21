@@ -26,7 +26,7 @@ const getBlockedOptions = (list) => {
   )
 }
 
-export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodProps> = observer(() => {
+export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodProps> = observer(({ route }: any) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -57,14 +57,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${customError}`)
     store.PaymentStore.clearPaymentState(false, isAborted)
     store.PaymentStore.updateTransactionId(payload?.orderId)
-    navigation.navigate('CashierPaymentStatus')
+    navigation.navigate('CashierPaymentStatus', { goBackRoute: route?.params?.goBackRoute })
   }, [])
 
   const successListener = useCallback((response) => {
     Logger.log(`Payment success with - ${selectedPaymentMode}, got response: ${JSON.stringify(response)}`)
     store.PaymentStore.clearPaymentState(true)
     store.PaymentStore.updateTransactionId(response.orderId)
-    navigation.navigate('CashierPaymentStatus')
+    navigation.navigate('CashierPaymentStatus', { goBackRoute: route?.params?.goBackRoute })
   }, [])
 
   useEffect(() => {
@@ -208,7 +208,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     if (currentWebViewUrl.includes(config.PAYMENT_RETURN_URL)) {
       const popAction = StackActions.pop(1)
       navigation.dispatch(popAction)
-      navigation.navigate('CashierPaymentStatus')
+      navigation.navigate('CashierPaymentStatus', { goBackRoute: route?.params?.goBackRoute })
       store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
       store.PaymentStore.updateAppliedDepositCode('')
     }
