@@ -363,7 +363,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     goBackRouteParams
   } = route.params || {}
 
-  const amount = Math.trunc(route.params?.amount) || ''
+  const amount = parseInt(route.params?.amount) || ''
 
   const onBackButtonPress = () => {
     if (goBackRoute) {
