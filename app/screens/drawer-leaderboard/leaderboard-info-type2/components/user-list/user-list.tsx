@@ -26,7 +26,7 @@ const badgesIndexImages = {
 const badgesIndex = [2, 3, 4]
 
 const ListItem = memo((props: ListItemProps) => {
-  const { username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress } = props
+  const { username, rank, points, prize, isCurrentUser, isPodium, index, onPress } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -35,7 +35,7 @@ const ListItem = memo((props: ListItemProps) => {
       <View style={styles.CardContainer}>
       <View style={styles.FistItemRowContent}>
         {badgesIndex.includes(index) ? (
-          <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} resizeMode="contain"/>
+          <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} resizeMode="contain" height={28} width={28}/>
         ) : (
           <CustomText style={styles.TextParagraph}>{rank}</CustomText>
         )}
@@ -76,6 +76,8 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
     leaderboardTypeDetails,
     promotionType,
     floatView,
+    stakesGroup,
+    gameFormat,
     setFloatView,
   } = props
 
@@ -334,6 +336,8 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
           showEmptyComponentInList={showEmptyComponentInList}
           topUsers={topUsers}
           currentUser={currentUser}
+          stakesGroup={stakesGroup}
+          gameFormat={gameFormat}
         />
       )
     } else if (item.section === 'rank' && isPodium) {

@@ -68,6 +68,7 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, onPress })
       prize={amount}
       onPress={onPress}
       prizeTitle={'Total Winnings'}
+      pressable={isActive}
     />
     {isActive ? (
       <View style={styles.ActiveBadgeContainer}>
@@ -114,6 +115,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
     // In case of multiple leaderboard group presents with same promotion type, but there will be always one active at a time
     let selectedPromotionIndex = cashLeaderboardData.findIndex(p => p.promotionType === promotionType.id && checkDateInBetween(p.promotionStartDate, p.promotionEndDate, Date.now()))
     selectedPromotionIndex = selectedPromotionIndex === -1 ? 0 : selectedPromotionIndex // If no leaderboard is active
+    store.LeaderboardStore.filterDetails.updateSelectedPromotion(selectedPromotionIndex, promotionType.id)
     navigation.navigate('CashLeaderboardListing', { title: cashLeaderboardData[selectedPromotionIndex]?.promotionName, promotionType: promotionType.id, selectedPromotionIndex, promotionPrize: promotionType.earnings, promotionTitle: promotionType.label })
   }
 
@@ -210,7 +212,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
             amount={item.earnings || '0' }
             isActive={item.isActive}
             imageSource={item.imageUrl}
-            onPress={() => onPressLeaderboardGroupItem(item)}
+            onPress={() => item.isActive && onPressLeaderboardGroupItem(item)}
           />)}
     </View>
   )

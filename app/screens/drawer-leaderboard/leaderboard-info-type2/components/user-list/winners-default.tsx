@@ -22,7 +22,7 @@ interface WinnersDefaultProps {
 }
 
 const LeaderboardButton = (props) => {
-  const { navigation, gameType, startingIn, isAfterStartTime, isIntervalActive, goBackRoute, groupId, promotionType, selectedPromotionIndex, overrideParams } = props
+  const { navigation, gameType, startingIn, isAfterStartTime, isIntervalActive, goBackRoute, groupId, promotionType, selectedPromotionIndex, stakesGroup, overrideParams, gameFormat } = props
   const handleButton = () => {
     navigation.navigate('LeaderboardInfo', {
       gameType,
@@ -35,6 +35,8 @@ const LeaderboardButton = (props) => {
       promotionType,
       selectedPromotionIndex,
       overrideParams,
+      stakesGroup,
+      gameFormat
     })
   }
   return <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleButton}>

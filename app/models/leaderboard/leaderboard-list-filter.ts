@@ -161,9 +161,6 @@ export const LeaderboardListFilterModel = types
       const promotion = data[self.filterData.activeIndex]
 
       if (promotion?.leaderboardGroup?.length) {
-        const slots = filterConfig.filter((item) => {
-          return self.filterData[item.key]
-        })
         return promotion.leaderboardGroup
           .filter((item) => {
             let isAllowed = true

@@ -411,7 +411,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
     },
     LiveLottieStyle: {
       marginRight: 10,
-      height: 60
+      height: 40
     },
     CoinsContainer: {
       flexDirection: 'row',

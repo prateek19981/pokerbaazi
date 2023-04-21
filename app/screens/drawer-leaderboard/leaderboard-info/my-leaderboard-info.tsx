@@ -130,6 +130,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const { colors, isDark } = useTheme()
 
   const {
+    gameFormat,
     gameType,
     promotionType,
     selectedPromotionIndex = 0,
@@ -150,7 +151,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const navigation = useNavigation()
   const store = useStores()
 
-  const { getLeaderboardTimePicker, cashLeaderboardData, filteredLeaderboards, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } =
+  const { getLeaderboardTimePicker, cashLeaderboardData, filteredLeaderboards, filteredCashLeaderBoard, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } =
     store.LeaderboardStore
 
   const flatListRef = useRef<FlatList>()
@@ -201,7 +202,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   useEffect(() => {
     if (gameType === 'cash') {
-      const timerItems = getLeaderboardTimePicker()
+      const timerItems = getLeaderboardTimePicker(stakesGroup, gameFormat)
       setTimePickerItems(timerItems)
     }
   }, [])
@@ -352,7 +353,12 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const onTimeSelection = (index) => {
-    const board = filteredLeaderboards.find(element => element.startTime === timePickerItems[index]?.value)
+    const board = filteredLeaderboards.find(element => element.startTime === timePickerItems[index]?.value && element.stakesGroup === stakesGroup && element.gameType === gameFormat)
+    // if things break search in all the leaderboards
+    // let board = null
+    // if (selectedCashPromotion?.leaderboardGroup) {
+    //   board = selectedCashPromotion?.leaderboardGroup?.find(element => element.startTime === timePickerItems[index]?.value && element.stakesGroup === stakesGroup && element.gameType === gameFormat)
+    // }
     if (!board) return
     const {
       text,

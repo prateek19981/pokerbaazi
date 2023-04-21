@@ -59,7 +59,9 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
     overrideParams,
     title,
     desc,
-    goBackRoute
+    goBackRoute,
+    stakesGroup,
+    gameFormat
   } = props || {}
   const { cashLeaderboardData, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } =
     store.LeaderboardStore
@@ -134,6 +136,8 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
               groupId={groupId}
               selectedPromotionIndex={selectedPromotionIndex}
               overrideParams={overrideParams}
+              stakesGroup={stakesGroup}
+              gameFormat={gameFormat}
             />
           </View>
         </>

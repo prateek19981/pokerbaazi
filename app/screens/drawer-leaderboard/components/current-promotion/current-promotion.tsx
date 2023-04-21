@@ -5,8 +5,6 @@ import { styles } from './current-promotion.styles'
 
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
-import { useNavigation } from '@react-navigation/native'
-
 export interface CurrentPromotionProps {
   containerStyle?: ViewStyle
   title: string
@@ -16,15 +14,14 @@ export interface CurrentPromotionProps {
   prizeTitle?: string
   onPress?: () => void
   lottie?: any
+  pressable?: boolean
 }
 
 export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = (props) => {
-  const navigation = useNavigation()
-
-  const { containerStyle = {}, title, subTitle, icon, prize, onPress, prizeTitle = '', lottie } = props
+  const { containerStyle = {}, title, subTitle, icon, prize, onPress, prizeTitle = '', lottie, pressable = true } = props
 
   return (
-    <CustomTouchableOpacity onPress={onPress}>
+    <CustomTouchableOpacity onPress={onPress} activeOpacity={pressable ? 0.6 : 1}>
       <CustomGradient colors={[colors.palette.grey546, colors.palette.grey546 + '00']} style={{ ...styles.Container, ...containerStyle }}>
         <View style={{ ...styles.InnerContainer }}>
           {lottie ? (

@@ -196,19 +196,21 @@ const leaderboardActions = (self) => ({
 
     return []
   },
-  getLeaderboardTimePicker: () => {
+  getLeaderboardTimePicker: (stake, gameType) => {
     const slots = {}
     const timerItems = []
     self.filteredLeaderboards.forEach(element => {
-      const key = element.startTime + '-' + element.endTime
-      if (!slots[key]) {
-        slots[key] = true
-        const label = `${formatDate(element.startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)} to ${formatDate(
-          element.endTime,
-          DATE_FORMAT.h_mm_A,
-          DATE_FORMAT.HH_mm_ss,
-        )}`
-        timerItems.push({ value: element.startTime, label })
+      if (element.stakesGroup === stake && element.gameType === gameType) {
+        const key = element.startTime + '-' + element.endTime
+        if (!slots[key]) {
+          slots[key] = true
+          const label = `${formatDate(element.startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)} to ${formatDate(
+            element.endTime,
+            DATE_FORMAT.h_mm_A,
+            DATE_FORMAT.HH_mm_ss,
+          )}`
+          timerItems.push({ value: element.startTime, label })
+        }
       }
     })
     return timerItems
@@ -417,7 +419,7 @@ const leaderboardActions = (self) => ({
           return { success: false }
         }
         const leaderboard = cashPromotion?.leaderboardGroup?.find((group) => group.id === groupId) || {}
-        const { paidPlaces, userData } = leaderboard || {}
+        const { paidPlaces, userData, stakesGroup, gameType: gameFormat } = leaderboard || {}
 
         data.paidPlaces = paidPlaces
         data.userRank = userData?.rank
@@ -425,6 +427,8 @@ const leaderboardActions = (self) => ({
         data.promotionType = cashPromotion.promotionType || ''
         data.selectedPromotionIndex = cashPromotionIndex || 0
         data.success = response.success
+        data.stakesGroup = stakesGroup
+        data.gameFormat = gameFormat
       }
       self.tableLeaderboardData = { ...self.tableLeaderboardData, [tableId]: data }
       return data

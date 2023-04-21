@@ -20,4 +20,6 @@ export interface UserListProps {
   startingIn: string
   leaderboardTypeDetails: any
   selectedCashPromotion: any
+  stakesGroup: string
+  gameFormat: string
 }

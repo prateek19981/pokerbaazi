@@ -213,6 +213,7 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
   const onPress = () => {
     navigation.navigate('LeaderboardInfo', {
       ...item,
+      gameFormat: item.gameType,
       gameType: listType,
       promotionType,
       selectedPromotionIndex,
