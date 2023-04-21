@@ -364,6 +364,9 @@ const paymentActions = (self) => ({
           if (activeIndex !== 'NA') self.pendingPaymentsData[activeIndex].paymentStatus = 'Pending'
           paymentStatus = 'Pending'
         }
+
+        if (self.pollingTimeLeft === 2)
+          self.forceFailPayment(activeIndex !== 'NA' ? self.pendingPaymentsData[activeIndex]?.txnid : self.paymentStatusInfo.txnid, activeIndex)
       }
 
       if ((self.pollingTimeLeft % POLLING_INTERVAL === 0) && !(['Success', 'Failed'].includes(paymentStatus))) {
@@ -406,6 +409,22 @@ const paymentActions = (self) => ({
         error,
         defaultError: 'fetchPaymentStatusFailed',
         sentryLogText: 'getPaymentStatus',
+      })
+    }
+  }),
+
+  forceFailPayment: flow(function* (txnId: string, activeIndex: any = 0) {
+    try {
+      const payload = { txn_id: txnId }
+      const result = yield Api.forceFailPayment(payload)
+      // if (activeIndex !== 'NA') self.pendingPaymentsData[activeIndex].paymentStatus = ''
+      // self.paymentStatusInfo.paymentStatus = ''
+      console.log(result.msg)
+    } catch (error) {
+      self.rootStore.showApiError({
+        error,
+        defaultError: 'somethingWentWrong',
+        sentryLogText: 'forceFailPayment'
       })
     }
   }),

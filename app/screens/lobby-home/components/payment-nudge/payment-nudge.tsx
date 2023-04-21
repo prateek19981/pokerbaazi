@@ -110,10 +110,10 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = observer
     onScroll={onScroll}
     keyExtractor={item => item.txnid}
     style={styles.CustomHorizontalStyle}
-    pagingEnabled
+    pagingEnabled={true}
     scrollEnabled={!(actualTransactions.length === 1)}
     data={actualTransactions}
     renderItem={renderItem}
-    showsHorizontalScrollIndicator={false}
+    showsHorizontalScrollIndicator={!(actualTransactions.length === 1)}
   />
 })
