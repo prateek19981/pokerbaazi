@@ -1,9 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState, memo } from 'react'
-import { Text, View } from 'react-native'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
-import TicketIcon from './assets/tab-satellite.svg'
-import LinearGradient from 'react-native-linear-gradient'
 
 import {
   LoadProgress,
@@ -14,9 +12,11 @@ import {
   CustomTouchableOpacity,
   CustomText,
   CashGameListItem,
-  Icon, CustomHorizontalList
+  Icon,
+  CustomHorizontalList,
+  GenericErrorLottie,
 } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, ScrollView, Device, trackEventFirebasePurchase, DATE_FORMAT, getDateDifferenceWithInputFormat, TIME_HANDS, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, ScrollView, Device, trackEventFirebasePurchase, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'
@@ -131,7 +131,6 @@ export const CashierPaymentStatus = observer(() => {
   }
 
   useEffect(() => {
-    // console.log('paymentStatusInfo??', paymentStatusInfo)
     if (paymentStatusInfo.txnid) {
       if (['Success', 'Failed'].includes(paymentStatusInfo?.paymentStatus)) {
         store.PaymentStore.removeTransaction(paymentStatusInfo.txnid)
@@ -142,7 +141,14 @@ export const CashierPaymentStatus = observer(() => {
       }
       setIsLoading(false)
     }
+
+    if (paymentStatusInfo.error) setIsLoading(false)
   }, [paymentStatusInfo])
+
+  const handleRetry = () => {
+    setIsLoading(true)
+    store.PaymentStore.getCurrentPaymentStatus(paymentStatusInfo?.txnid)
+  }
 
   useEffect(() => {
     if (lastTransaction?.paymentStatus) {
@@ -402,7 +408,17 @@ export const CashierPaymentStatus = observer(() => {
       <ScreenHeader title={'Payment Status'} leftComponent={<View />} rightComponent={(paymentStatus === PAYMENT_STATUS.PENDING || paymentStatus === '') ? <RightHeader/> : null } />
       {(fppBonus && !isPolling) || paymentStatus === '' || isLoading ? (
         <LoadProgress visible={true} />
-      ) : (
+      ) : paymentStatusInfo.error ? <View style ={styles.ErrorContainer}>
+        <GenericErrorLottie
+          detail={translate('emptyStateMessages.somethingWentWrong')}
+          lottieSource={images['image_no_internet']}
+          isLottie={false}
+          isImage
+        />
+        <CustomTouchableOpacity style={styles.RetryButtonContainer} onPress={handleRetry}>
+          <CustomText style={styles.RetryButtonText}>RETRY</CustomText>
+        </CustomTouchableOpacity>
+      </View> : (
         <View style={styles.FullFlex}>
          {paymentStatus === PAYMENT_STATUS.PENDING ? <PaymentPending /> : paymentStatus === PAYMENT_STATUS.FAILED ? <PaymentFailed /> : <PaymentSuccess />}
           {isFtd && isRcbExist ? (

@@ -177,6 +177,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.blue67,
   } as TextStyle,
 
+  ErrorContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  RetryButtonContainer: {
+    paddingVertical: 14,
+    paddingHorizontal: 20,
+    backgroundColor: colors.palette.green4E,
+    borderRadius: 5,
+    position: 'absolute',
+    bottom: 200,
+  } as ViewStyle,
+
+  RetryButtonText: {
+    color: colors.palette.white,
+  } as TextStyle,
+
   FtdImageContainer: {
     height: Device.horizontalScale(160),
     flexDirection: 'row',

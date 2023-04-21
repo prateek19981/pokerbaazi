@@ -28,6 +28,7 @@ const defaultPaymentStatusInfo = {
   userSelectedState: '',
   digiLockerUrlError: '',
   fppBonus: 0,
+  error: false,
 }
 
 const updateDataActions = (self) => ({
@@ -390,8 +391,9 @@ const paymentActions = (self) => ({
     try {
       const payload = { txn_id: txnId }
       const result = yield Api.getPaymentStatus(payload)
-      self.paymentStatusInfo = result.msg[0]
+      self.paymentStatusInfo = { ...result.msg[0], error: false }
     } catch (error) {
+      self.paymentStatusInfo = { ...self.paymentStatusInfo, error: true, paymentStatus: 'NA' }
       self.rootStore.showApiError({
         error,
         defaultError: 'fetchPaymentStatusFailed',
