@@ -172,6 +172,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       { ...item },
     )
     if (item.newGameEngine) {
+      if (item.tableSize > 8) {
+        Alert.alert(`Table with number of seats - ${item.tableSize} is not supported in mobile app`)
+        return
+      }
       if ([LOBBY_ID.ZOOM_GAME, LOBBY_ID.RING_GAME].includes(item.lobbyId)) {
         handleJoinGame(item)
       } else if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
