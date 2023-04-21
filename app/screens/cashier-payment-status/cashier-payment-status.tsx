@@ -47,9 +47,9 @@ const PaymentPending = observer(() => {
   const styles = makeStyles(colors, isDark)
   return (
     <View style={[styles.PaymentContainer, styles.PendingPaymentContainerColor]} >
-      <CustomTouchableOpacity style={styles.PendingNote}>
+      <View style={styles.PendingNote}>
         <CustomText style={styles.NoteTextPrimary}>NOTE: <CustomText style={styles.NoteTextSecondary}>Please do not close this screen</CustomText></CustomText>
-      </CustomTouchableOpacity>
+      </View>
       <CardView style={[styles.PrimaryCard, styles.PaymentPending]}>
         <CustomLottieView style={styles.CustomLottieView} source={paymentPending} loop={true} autoPlay={true} />
         <CashierPaymentStatusTimer/>
@@ -260,7 +260,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
     if (recentlyPlayedCashGame) {
       return (
         <>
-          <CustomText style={styles.RecommendedGameHeader}>Recently Played Games</CustomText>
+          <CustomText style={styles.RecommendedGameHeader}>Recently Played Game</CustomText>
           <View style={[styles.DashedBorder, styles.MarginBottom]} />
           <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.RecommendedGameContainerWidth}>
             {renderRecentlyPlayedItem(recentlyPlayedCashGame)}

@@ -599,7 +599,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontWeight: '500',
     fontSize: 14,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.bold,
   } as TextStyle,
 
   PendingPaymentContainerColor: {
@@ -709,15 +709,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
     marginVertical: 20,
     alignItems: 'center',
+    textAlign: 'center',
+    lineHeight: 24,
+    letterSpacing: 0.01,
   }as TextStyle,
 
   NoteTextPrimary: {
     fontWeight: 'bold',
-    fontFamily: 'Fira Sans'
+    fontFamily: 'Fira Sans',
+    fontSize: 16,
+    lineHeight: 24,
+    letterSpacing: 0.01,
   }as TextStyle,
 
   NoteTextSecondary: {
-    fontWeight: 'normal'
+    fontWeight: 'normal',
+    fontFamily: 'Fira Sans',
+    fontSize: 16,
+    lineHeight: 24,
   }as TextStyle,
 
   Timer: {
@@ -838,7 +847,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TotalBalance: {
     fontSize: 14,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.palette.grey,
     fontFamily: fonts.regular
   }
 })
