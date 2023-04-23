@@ -1,20 +1,33 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
+import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+
+  CarousalContainer: {
+    position: 'absolute',
+    bottom: Device.isIOS ? Device.insetBottom + 44 : 58,
+    height: 56,
+    backgroundColor: isDark ? colors.palette.blackT85 : colors.palette.white,
+  } as ViewStyle,
+
+  PaginationDots: {
+    position: 'absolute',
+    top: 5,
+    right: 0,
+    left: 0
+  } as ViewStyle,
+
   Timer: {
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
+    fontSize: 16,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   UpdateNudgeContainer: {
-    paddingRight: 10,
-    backgroundColor: isDark ? colors.palette.blackT85 : colors.palette.white,
     width: Device.screenWidth,
+    backgroundColor: colors.palette.transparent,
   } as ViewStyle,
-
-  CustomHorizontalStyle: {
-    bottom: Device.isIOS ? Device.insetBottom + 44 : 58
-  },
 
   CancelButton: {
     backgroundColor: colors.palette.white,
@@ -25,4 +38,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CancelButtonText: {
     color: colors.palette.blue67,
   } as TextStyle,
+
 })

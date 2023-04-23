@@ -375,7 +375,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     paddingBottom: 24,
     borderRadius: 16,
-    paddingTop: 130,
+    paddingTop: 80,
   } as ViewStyle,
 
   PaymentStatusContainer: {
@@ -589,7 +589,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 16,
     fontWeight: '500',
     fontSize: 14,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.medium,
   } as TextStyle,
 
@@ -716,7 +716,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NoteTextPrimary: {
     fontWeight: 'bold',
-    fontFamily: 'Fira Sans',
     fontSize: 16,
     lineHeight: 24,
     letterSpacing: 0.01,
@@ -724,7 +723,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NoteTextSecondary: {
     fontWeight: 'normal',
-    fontFamily: 'Fira Sans',
     fontSize: 16,
     lineHeight: 24,
   }as TextStyle,

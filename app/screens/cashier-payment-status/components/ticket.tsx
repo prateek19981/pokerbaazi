@@ -47,7 +47,7 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
       <View style={styles.Rectangle}>
         <LinearGradient
           style={styles.leftCircle}
-          colors={[colors.palette.white, colors.palette.grey4E4, colors.palette.grey4E4]}
+          colors={isDark ? [colors.palette.black] : [colors.palette.white, colors.palette.grey4E4, colors.palette.grey4E4]}
           start={{ x: 0, y: 0.4 }}
           end={{ x: 1, y: 0 }}
         >
@@ -76,7 +76,7 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
       </View>
       <LinearGradient
           style={styles.rightCircle}
-          colors={[colors.palette.grey4E4, colors.palette.white, colors.palette.white]}
+          colors={isDark ? [colors.palette.black] : [colors.palette.grey4E4, colors.palette.white, colors.palette.white]}
           start={{ x: 0, y: 0.6 }}
           end={{ x: 1, y: 1 }}
         >

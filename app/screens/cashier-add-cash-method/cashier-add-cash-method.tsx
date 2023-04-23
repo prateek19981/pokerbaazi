@@ -3,7 +3,7 @@ import { ScrollView, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { AppHaptics, convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
@@ -39,6 +39,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const navigation = useNavigation()
   const store = useStores()
+  const { goBackRoute, goBackRouteParams } = route?.params || {}
 
   const [isLoading, setLoading] = useState(false)
   const [isPaymentInitiateFailed, setPaymentInitiateFailedStatus] = useState(false)
@@ -60,14 +61,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${customError}`)
     store.PaymentStore.clearPaymentState(false, isAborted)
     store.PaymentStore.updateTransactionId(payload?.orderId)
-    navigation.navigate('CashierPaymentStatus', { goBackRoute: route?.params?.goBackRoute })
+    navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
   }, [])
 
   const successListener = useCallback((response) => {
     Logger.log(`Payment success with - ${selectedPaymentMode}, got response: ${JSON.stringify(response)}`)
     store.PaymentStore.clearPaymentState(true)
     store.PaymentStore.updateTransactionId(response.orderId)
-    navigation.navigate('CashierPaymentStatus', { goBackRoute: route?.params?.goBackRoute })
+    navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
   }, [])
 
   const recommendedMethods = useMemo(() => {
@@ -237,7 +238,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     if (currentWebViewUrl.includes(config.PAYMENT_RETURN_URL)) {
       const popAction = StackActions.pop(1)
       navigation.dispatch(popAction)
-      navigation.navigate('CashierPaymentStatus', { goBackRoute: route?.params?.goBackRoute })
+      navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
       store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
       store.PaymentStore.updateAppliedDepositCode('')
     }
@@ -305,23 +306,11 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     return recommendedMethods?.length ? (
       <Fragment key={'RecommendedSection'}>
         <CustomText style={styles.CommonTitle}>Recommended</CustomText>
-        <View style={styles.RecommendedContainer}>
-          {recommendedMethods.map((method, index) => {
-            return (
-              <CustomTouchableOpacity key={`recommended-section-${index}`} style={styles.RecommendedItemContainer} onPress={() => onRecommendedPress(method)}>
-                <View style={styles.RecommendedIconContainer}>
-                  <CustomImage height={32} width={32} source={images[method.imageId]} resizeMode={'contain'}/>
-                </View>
-                <CustomText style={[styles.CommonText, styles.Flex]}>{method.displayName}</CustomText>
-                {
-                  method.balance
-                    ? <CustomText style={styles.MoneyText}>₹{convertNumberToCommasKLC(method.balance, false, true)}</CustomText>
-                    : null
-                }
-              </CustomTouchableOpacity>
-            )
-          })}
-        </View>
+        <PayOption
+          optionList={recommendedMethods}
+          onOptionPress={onRecommendedPress}
+          type={'recommended'}
+        />
       </Fragment>
     ) : null
   }, [recommendedMethods, isDark])

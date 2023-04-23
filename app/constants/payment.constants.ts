@@ -25,3 +25,30 @@ export enum PaymentStatus {
   PENDING = 'pending',
   FAILED = 'failed'
 }
+
+export const DEPOSIT_TIMEOUT = ((5 * 60) + 1) * 1000 // 5 minutes 1 second
+
+export const PaymentNudgeConfig = {
+  [PaymentStatus.PENDING]: {
+    title: 'Payment processing',
+    desc: 'Status awaits',
+    icon: 'image_payment_in_progress',
+    action: '',
+    showCloseIcon: true,
+  },
+  [PaymentStatus.SUCCESS]: {
+    title: 'Payment Successful',
+    desc: 'Your ₹__AMOUNT__ has been successfully added.',
+    icon: 'image_payment_success',
+    action: '',
+    showCloseIcon: true,
+  },
+  [PaymentStatus.FAILED]: {
+    title: 'Transaction failed',
+    desc: 'Your ₹__AMOUNT__ transaction failed',
+    icon: 'image_payment_failed',
+    showCloseIcon: true,
+    action: 'Retry',
+    triggerAction: true,
+  }
+}

@@ -348,16 +348,18 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         <CardView style={styles.OtherBalanceCardView}>
 
         {
-            (commission && commission > 0) &&
-            <CashierBalanceItem
-              title={translate('cashier.commissionBalance')}
-              actionButtonLabel={translate(isCommissionWithdrawEnabled ? 'cashier.withdraw' : 'cashier.transfer')}
-              value={commission}
-              isRealMoney={true}
-              onInfoIconPress={openCommissionAmountModal}
-              onActionButtonPress={() => onWithdrawPress(true, translate('cashier.withdraw'), "Commission Balance Section")}
-              icon={'commission-balance'}
+          commission
+            ? (
+              <CashierBalanceItem
+                title={translate('cashier.commissionBalance')}
+                actionButtonLabel={translate(isCommissionWithdrawEnabled ? 'cashier.withdraw' : 'cashier.transfer')}
+                value={commission}
+                isRealMoney={true}
+                onInfoIconPress={openCommissionAmountModal}
+                onActionButtonPress={() => onWithdrawPress(true, translate('cashier.withdraw'), "Commission Balance Section")}
+                icon={'commission-balance'}
               />
+              ) : null
           }
           <CashierBalanceItem
             title={translate('cashier.practiceChips')}
@@ -490,15 +492,13 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
              refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
              showsVerticalScrollIndicator={false}
            >
-             <CashBalanceSection/>
-             <Animated.View style={ftdAnimatedStyle}>
-               <FTDBonusTileView />
-             </Animated.View>
-             <PendingBonusSection/>
-             <OtherBalanceSection/>
-             <OthersSection/>
-             <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>
-             <View style={styles.PaddingBottom} />
+              <CashBalanceSection/>
+              <Animated.View style={ftdAnimatedStyle}><FTDBonusTileView /></Animated.View>
+              <PendingBonusSection/>
+              <OtherBalanceSection/>
+              <OthersSection/>
+              <CustomImage source={images.image_cashier_footer} style={styles.FooterImage}/>
+              <View style={styles.PaddingBottom} />
            </ScrollView>
            )
        }

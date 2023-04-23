@@ -17,6 +17,7 @@ import Pagination from './pagination/pagination/pagination'
 
 export interface TinyCarouselReanimatedComponentProps {
   items?: any
+  renderItem?: any
   height?: number
   width?: number
   showPaginationDots?: boolean
@@ -29,6 +30,7 @@ export interface TinyCarouselReanimatedComponentProps {
   scrollAnimationDuration?: number
   autoPlayInterval?: number
   useHorizontalScroll?: boolean
+  paginationStyle?: ViewStyle
 }
 
 const LEADERBOARD_TYPE = [
@@ -64,6 +66,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
 
   const {
     items,
+    renderItem,
     height,
     width = Device.windowWidth - 40,
     showPaginationDots = true,
@@ -74,7 +77,8 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
     loop = true,
     scrollAnimationDuration = 500,
     autoPlayInterval = 2000,
-    useHorizontalScroll = false
+    useHorizontalScroll = false,
+    paginationStyle
   } = props
 
   const itemHeight = height || (width / 5)
@@ -118,7 +122,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
         <CustomHorizontalList
           containerStyle={[styles.HorizontalListContainer, { height: itemHeight + 20 }]}
           data={banners}
-          renderItem={renderTinyItem}
+          renderItem={renderItem || renderTinyItem}
         />
       )
     } else {
@@ -132,22 +136,22 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
             data={banners}
             autoPlayInterval={autoPlayInterval}
             scrollAnimationDuration={scrollAnimationDuration}
-            renderItem={renderTinyItem}
-            onProgressChange={(_, absoluteProgress) =>
-              (progressValue.value = absoluteProgress)
-            }
+            renderItem={renderItem || renderTinyItem}
+            onProgressChange={(_, absoluteProgress) => (progressValue.value = absoluteProgress)}
           />
           {(showPaginationDots && banners.length && progressValue) ? (
-            <Pagination
-              length={banners.length}
-              progressValue={progressValue}
-              inactiveColor={colors.paginationDotsColor}
-              activeColor={colors.paginationDotsColor}
-              activeScaleSize={1}
-              inactiveScaleSize={0.9}
-              activeOpacity={1}
-              inactiveOpacity={0.2}
-            />
+            <View style={paginationStyle}>
+              <Pagination
+                length={banners.length}
+                progressValue={progressValue}
+                inactiveColor={colors.paginationDotsColor}
+                activeColor={colors.paginationDotsColor}
+                activeScaleSize={1}
+                inactiveScaleSize={0.9}
+                activeOpacity={1}
+                inactiveOpacity={0.2}
+              />
+            </View>
           ) : null}
         </>
       )

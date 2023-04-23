@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { Fragment } from 'react'
 import { View } from 'react-native'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
@@ -12,7 +12,7 @@ interface PayOptionProps {
   type?: string
   showViewAll?: boolean
   blockedOption?: string[]
-  onMorePress: () => void
+  onMorePress?: () => void
   onOptionPress: (option) => void
 }
 
@@ -29,7 +29,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { optionList, type, blockedOption, showViewAll, onMorePress, onOptionPress } = props
+  const { optionList, type, blockedOption = [], showViewAll, onMorePress, onOptionPress } = props
   const singularCheck = ([...blockedOption] || [])?.length > 1 ? 'are' : 'is'
   const blockedOptionText = getBlockedOptionText(blockedOption)
 
@@ -37,12 +37,32 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
     const imageSource = images[payOptionImageName(option.name, type)]
 
     switch (type) {
+      case 'recommended': {
+        return (
+          <Fragment key={index} >
+            <CustomTouchableOpacity key={`recommended-section-${index}`} style={styles.RecommendedItemContainer} onPress={() => onOptionPress(option)}>
+              <View style={styles.RecommendedIconContainer}>
+                <CustomImage height={30} width={30} source={images[option.imageId]} resizeMode={'contain'}/>
+              </View>
+              <CustomText style={styles.RecommendedText}>{option.displayName}</CustomText>
+            </CustomTouchableOpacity>
+            {
+              index < (optionList.length - 1) ? (
+                <View style={styles.DashContainer}>
+                  {Array(50).fill(0).map((_, i) => <View key={`dash-${i}`} style={styles.Dash} />)}
+                </View>
+              ) : null
+            }
+          </Fragment>
+        )
+      }
+
       case 'upi': {
         return (
           <CustomTouchableOpacity key={index} style={styles.UpiIconContainer} onPress={() => { onOptionPress(option) }}>
             {
               imageSource
-                ? <CustomImage source={imageSource} height={25} width={70} resizeMode={'contain'}/>
+                ? <CustomImage source={imageSource} height={20} width={70} resizeMode={'contain'}/>
                 : <CustomText style={styles.OptionNameUpi}>{option.name}</CustomText>
             }
           </CustomTouchableOpacity>
@@ -84,7 +104,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
 
   return (
     <View style={styles.NetBankingContainer}>
-      <View style={styles.BanksWrapper}>{options}</View>
+      <View style={type === 'recommended' ? styles.RecommendedContainer : styles.BanksWrapper}>{options}</View>
       {
         blockedOptionText ? (
           <View style={styles.NoteContainer}>

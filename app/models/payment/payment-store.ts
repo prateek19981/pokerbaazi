@@ -1,14 +1,10 @@
 import { flow, types } from 'mobx-state-tree'
 import { sortBy } from 'lodash'
 
-import { DIALOG_STATE, PaymentMethods, PaymentModes, SNACKBAR_STATUS, ToasterPriority } from '@constants'
-import { Sentry } from '@services'
+import { DIALOG_STATE, PaymentMethods, PaymentModes, PaymentStatus, SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { Sentry, Api, ERROR_CODES } from '@services'
 
-import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-
-const MAX_POLLING_TIMER = 300 // seconds
-const POLLING_INTERVAL = 5 // seconds
 
 const defaultPaymentStatusInfo = {
   amount: '',
@@ -31,7 +27,8 @@ const defaultPaymentStatusInfo = {
   error: false,
 }
 
-const updateDataActions = (self) => ({
+const updateDataActions = self => ({
+
   setGatewayLoadingStatus: (isPaymentGatewayLoading: boolean) => {
     if (self.isPaymentGatewayLoading !== isPaymentGatewayLoading) {
       self.isPaymentGatewayLoading = isPaymentGatewayLoading
@@ -85,22 +82,12 @@ const updateDataActions = (self) => ({
   },
 
   updateTransactionId: (txnid) => {
-    if (!self.paymentParameters.some(pay => pay.txnid === txnid))
-      self.paymentParameters.push({ txnid, surl: '', furl: '' })
-    self.clearPaymentData()
-    self.getCurrentPaymentStatus(txnid)
+    if (self.paymentParameters?.txnid !== txnid) {
+      self.paymentParameters = { txnid, surl: '', furl: '' }
+    }
   },
 
   clearPaymentState: (isDetailsSubmitted = false, isAborted = false) => {
-    self.lastTransaction = {
-      timestamp: +new Date(),
-      appliedDepositCode: self.appliedDepositCode,
-      amount: self.amount,
-      selectedPaymentMethod: self.selectedPaymentMethod,
-      paymentStatus: !isDetailsSubmitted && !isAborted ? 'Failed' : '',
-      minDepositForAppliedCode: self.minDepositForAppliedCode,
-    }
-    // self.pollingCount = 0
     self.paymentUrl = ''
     self.updateSelectedNetBankingOption({ value: '', label: '' })
     self.selectedWallet = { name: '', code: '' }
@@ -110,35 +97,10 @@ const updateDataActions = (self) => ({
     }
   },
 
-  clearLastTransaction: () => {
-    self.lastTransaction = {}
-  },
-
-  removeTransaction: (txnID) => {
-    self.pendingPaymentsData = self.pendingPaymentsData.filter(p => p.txnid !== txnID)
-    self.paymentParameters = self.paymentParameters.filter(p => p.txnid !== txnID)
-    if (!self.removedTransactionIds.includes(txnID))
-      self.removedTransactionIds.push(`${txnID}`)
-  },
-
-  updateRemovedTransactions: () => {
-    self.removedTransactionIds = self.removedTransactionIds.filter(r => self.pendingPaymentsData.some(p => `${p.txnid}` === `${r}`))
-  },
-
-  nudgePollingHandler: (value) => {
-    self.nudgePolling = value
-    self.clearGetPaymentStatusPolling()
-  },
-
-  clearPendingPaymentsData: () => {
-    self.pendingPaymentsData = []
-    self.paymentParameters = []
-    self.removedTransactionIds = []
-  },
-
   clearPaymentData: () => {
     self.paymentStatusInfo = defaultPaymentStatusInfo
   },
+
 })
 
 const paymentActions = (self) => ({
@@ -187,12 +149,10 @@ const paymentActions = (self) => ({
       }
       const { msg } = yield Api.postAddCash(payload)
       if (self.selectedPaymentMode === PaymentModes.PAYU) {
-        if (!self.pendingPaymentsData.some(pay => pay.txnid === msg.paymentParams.txnid)) {
-          if (self.selectedPaymentMethod === PaymentMethods.CARD) {
-            self.pendingPaymentsData.push({ ...msg.paymentParams, ccvv: self.newCard.cvv })
-          } else {
-            self.pendingPaymentsData.push(msg.paymentParams)
-          }
+        if (self.selectedPaymentMethod === PaymentMethods.CARD) {
+          self.paymentParameters = { ...msg.paymentParams, ccvv: self.newCard.cvv }
+        } else {
+          self.paymentParameters = msg.paymentParams
         }
         self.paymentUrl = msg.paymentUrl
       } else {
@@ -260,7 +220,7 @@ const paymentActions = (self) => ({
           return self.rootStore.ToasterStore.showDialog(
             {
               status: DIALOG_STATE.FAILURE,
-              message: errorText,
+              message: error.message.includes('already') ? error.message : errorText,
             },
             { translate: false, priority: ToasterPriority.HIGH },
           )
@@ -288,142 +248,22 @@ const paymentActions = (self) => ({
     }
   }),
 
-  updatePaymentParameters: flow(function* (pendingPayments) {
-    pendingPayments.forEach((payment, index) => {
-      if (!self.paymentParameters.some(pay => pay.txnid === payment.txnID))
-        self.paymentParameters.push({ txnid: payment.txnID, surl: '', furl: '' })
-      if (index === pendingPayments.length - 1)
-        self.getPaymentStatus()
-      if (index === 0) {
-        if (['Success', 'Failed'].includes(payment.status)) {
-          self.clearGetPaymentStatusPolling()
-          return
-        }
-
-        const remainingSeconds = MAX_POLLING_TIMER - parseInt(`${(new Date().getTime() - new Date(payment.createdOn).getTime()) / 1000}`)
-        self.startPaymentStatusPolling(remainingSeconds > 0 ? remainingSeconds : 0)
-      }
-    })
-  }),
-
-  getPaymentStatus: flow(function* () {
-    try {
-      self.isGettingPaymentStatus = true
-
-      if (self.paymentParameters?.length <= 0) return
-
-      const txnIds = self.paymentParameters.map(pay => pay.txnid).join(',')
-      const payload = { txn_id: txnIds }
-
-      const result = yield Api.getPaymentStatus(payload)
-      // arrange in descending order
-      result.msg.sort((a, b) => new Date(b.createdDate).getTime() - new Date(a.createdDate).getTime())
-      const pendingPayments = [...self.pendingPaymentsData]
-      result.msg.forEach(pendingPayment => {
-        const existingPendingPayment = pendingPayments.find(item => item.txnid === pendingPayment.txnid)
-        if (!existingPendingPayment) pendingPayments.push(pendingPayment)
-      })
-      self.pendingPaymentsData = result.msg
-      self.updateRemovedTransactions()
-
-      self.lastTransaction = {
-        ...self.lastTransaction,
-        paymentStatus: self.paymentStatusInfo?.paymentStatus,
-        txnid: self.paymentStatusInfo?.txnid,
-      }
-
-      // self.rootStore.UserStore.updateSelectedStateName(self.paymentStatusInfo?.userSelectedState)
-      // self.isGettingPaymentStatus = false
-      // if (['Success', 'Failed'].includes(self.paymentStatusInfo?.paymentStatus)) {
-      //   self.clearGetPaymentStatusPolling()
-      // }
-    } catch (error) {
-      self.isGettingPaymentStatus = false
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'fetchPaymentStatusFailed',
-        sentryLogText: 'getPaymentStatus',
-      })
-    }
-  }),
-
-  updatePollingTimeLeft: function(activeIndex) {
-    if (self.pollingTimeLeft >= 0) {
-      self.pollingTimeLeft -= 1
-      let paymentStatus = activeIndex === 'NA' ? self.paymentStatusInfo?.paymentStatus : self.pendingPaymentsData?.[activeIndex]?.paymentStatus
-      if (paymentStatus === 'Pending' || paymentStatus === '') {
-        if (self.pollingTimeLeft <= 0) {
-          self.paymentStatusInfo.paymentStatus = 'Failed'
-          if (activeIndex !== 'NA') self.pendingPaymentsData[activeIndex].paymentStatus = 'Failed'
-          paymentStatus = 'Failed'
-
-          self.clearPaymentState(false, false)
-          self.clearGetPaymentStatusPolling()
-        } else {
-          self.paymentStatusInfo.paymentStatus = 'Pending'
-          if (activeIndex !== 'NA') self.pendingPaymentsData[activeIndex].paymentStatus = 'Pending'
-          paymentStatus = 'Pending'
-        }
-
-        if (self.pollingTimeLeft === 2)
-          self.forceFailPayment(activeIndex !== 'NA' ? self.pendingPaymentsData[activeIndex]?.txnid : self.paymentStatusInfo.txnid, activeIndex)
-      }
-
-      if ((self.pollingTimeLeft % POLLING_INTERVAL === 0) && !(['Success', 'Failed'].includes(paymentStatus))) {
-        if (activeIndex !== 'NA') self.getPaymentStatus()
-        else if (self.paymentStatusInfo.txnid) self.getCurrentPaymentStatus(self.paymentStatusInfo.txnid)
-      }
-    } else {
-      self.clearGetPaymentStatusPolling()
-    }
-  },
-
-  startPaymentStatusPolling: function (time = null, activeIndex:any = 0) {
-    if (activeIndex >= self.pendingPaymentsData.length) return
-
-    clearInterval(self.pollingTimer)
-    if (!self.nudgePolling) {
-      // self.pollingTimeLeft = Date.now() + (self.createDate + 5 * 60) // MAX_POLLING_TIMER
-      self.pollingTimeLeft = time === null ? MAX_POLLING_TIMER : time
-      self.isPolling = true
-    }
-
-    self.pollingTimer = setInterval(() => {
-      self.updatePollingTimeLeft(activeIndex)
-    }, 1000)
-  },
-
-  clearGetPaymentStatusPolling: function () {
-    self.isPolling = false
-    clearInterval(self.pollingTimer)
-  },
-
   getCurrentPaymentStatus: flow(function* (txnId: string) {
     try {
       const payload = { txn_id: txnId }
       const result = yield Api.getPaymentStatus(payload)
-      self.paymentStatusInfo = { ...result.msg[0], error: false }
+      self.paymentStatusInfo = { ...result.msg[0], txnId, error: false }
+      if (self.paymentStatusInfo?.paymentStatus?.toLowerCase() === PaymentStatus.PENDING) {
+        self.rootStore.AppStateStore.setShowPendingTransactionModal(true)
+        self.rootStore.CashierStore.pendingDeposits.push(self.paymentStatusInfo)
+      }
+      self.rootStore.UserStore.updateSelectedStateName(self.paymentStatusInfo?.userSelectedState)
     } catch (error) {
       self.paymentStatusInfo = { ...self.paymentStatusInfo, error: true, paymentStatus: 'NA' }
       self.rootStore.showApiError({
         error,
         defaultError: 'fetchPaymentStatusFailed',
         sentryLogText: 'getPaymentStatus',
-      })
-    }
-  }),
-
-  forceFailPayment: flow(function* (txnId: string, activeIndex: any = 0) {
-    try {
-      const payload = { txn_id: txnId }
-      const result = yield Api.forceFailPayment(payload)
-      if (activeIndex !== 'NA') self.pendingPaymentsData[activeIndex].paymentStatus = result.msg?.status
-      self.paymentStatusInfo.paymentStatus = result.msg?.status
-    } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'somethingWentWrong',
-        sentryLogText: 'forceFailPayment'
       })
     }
   }),
@@ -462,10 +302,11 @@ const paymentActions = (self) => ({
       self.rootStore.showApiError({ error, defaultError: 'deleteCardFailed', sentryLogText: 'deleteCard' })
       return false
     }
-  }),
+  })
 })
 
 const cardActions = (self) => ({
+
   updateCardList: (cardList) => {
     self.cardList = cardList
   },
@@ -485,9 +326,10 @@ const cardActions = (self) => ({
   addNewCard: (card) => {
     self.cardList = [...self.cardList, card]
   },
+
 })
 
-const upiActions = (self) => ({
+const upiActions = self => ({
   updateUPIList: (upiList) => {
     self.UpiList = upiList
   },
@@ -498,10 +340,10 @@ const upiActions = (self) => ({
 
   clearUpiSearch: () => {
     self.searchedUpiText = ''
-  },
+  }
 })
 
-const walletActions = (self) => ({
+const walletActions = self => ({
   updateWalletList: (walletsList) => {
     self.walletsList = walletsList
   },
@@ -510,13 +352,14 @@ const walletActions = (self) => ({
   },
   clearWalletSearch: () => {
     self.searchedWalletText = ''
-  },
+  }
 })
 
-const bankActions = (self) => ({
+const bankActions = self => ({
+
   updateBankList: (bankList) => {
     self.lastBankUpdatedTimeStamp = +new Date()
-    bankList = sortBy(bankList, (bank) => bank.label)
+    bankList = sortBy(bankList, (bank) => (bank.label))
     self.bankList = bankList
   },
   updateLastUsed: (lastUsed) => {
@@ -527,10 +370,10 @@ const bankActions = (self) => ({
   },
   clearBankSearch: () => {
     self.searchedBankText = ''
-  },
+  }
 })
 
-const views = (self) => ({
+const views = self => ({
   get searchedUpiList() {
     if (self.searchedText) {
       return self.UpiList.filter((upi) => {
@@ -560,12 +403,10 @@ const views = (self) => ({
     } else {
       return self.bankList
     }
-  },
+  }
 })
 export const PaymentModel = types
-  .model('PaymentStore', {
-    removedTransactionIds: types.optional(types.array(types.string), [])
-  })
+  .model('PaymentStore')
   .extend(withRootStore)
   .actions(updateDataActions)
   .actions(paymentActions)
@@ -585,21 +426,20 @@ export const PaymentModel = types
     paymentModes: Object.values(PaymentModes),
     selectedPaymentMethod: '',
     selectedNetBankingOption: { value: '', label: '', code: '' },
-    paymentParameters: [], // { surl: '', furl: '', txnid: '' },
-    pendingPaymentsData: [],
+    paymentParameters: { surl: '', furl: '', txnid: '' },
     isGettingPaymentStatus: true,
     selectedWallet: { name: '', code: '' },
     availableApps: null,
-    lastTransaction: {},
     appliedDepositCode: null,
     amountSuggestions: null,
+    lastTransactionId: '',
     paymentStatusInfo: defaultPaymentStatusInfo,
     cardIcons: [],
     orderInfo: {
       id: '',
       orderId: '',
       clientAuthToken: '',
-      clientTokenExpiry: 0,
+      clientTokenExpiry: 0
     },
     newCard: {
       cardNo: '',
@@ -616,10 +456,5 @@ export const PaymentModel = types
     bankList: [],
     lastUsed: null,
     searchedBankText: '',
-    lastBankUpdatedTimeStamp: 0,
-    isPolling: false,
-    pollingTimer: '',
-    pollingTimeLeft: 0,
-    nudgePolling: false
-    // activePollings: {}
+    lastBankUpdatedTimeStamp: 0
   }))

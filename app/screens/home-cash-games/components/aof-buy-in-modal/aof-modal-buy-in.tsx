@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { ButtonType, CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTextInput, SwipeModal } from '@components'
+import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTextInput, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device, images, trackCustomEventFirebase, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -15,7 +15,7 @@ import { makeStyles } from './aof-modal-buy-in.styles'
 
 const AOFModalBuyInComponent = memo(
   forwardRef((props: AOFModalBuyInComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, listType } = props
+    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, listType } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -104,7 +104,7 @@ const AOFModalBuyInComponent = memo(
           bigBlind
         })
         closeModal()
-        navigation.navigate('CashierAddCash', { goBackRoute: 'HomeCashGames' })
+        navigation.navigate('CashierAddCash', { goBackRoute: 'HomeCashGames', goBackRouteParams: { gameListType: GAME_LIST_TYPE.All_IN_OR_FOLD } })
       }
     }
 

@@ -314,9 +314,3 @@ export const getTransactionStatusConfig = (type:TransactionType, status:string, 
 
   return {}
 }
-
-export enum PAYMENT_STATUS {
-  SUCCESS = 'Success',
-  PENDING = 'Pending',
-  FAILED = 'Failed'
-}

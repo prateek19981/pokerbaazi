@@ -3,6 +3,38 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+
+  RecommendedContainer: {
+    paddingHorizontal: 16,
+    backgroundColor: colors.cardViewBackgroundColor,
+    marginVertical: 8,
+  } as ViewStyle,
+
+  RecommendedItemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 10,
+  } as ViewStyle,
+
+  RecommendedIconContainer: {
+    borderRadius: 8,
+    borderColor: colors.palette.whiteD3,
+    padding: 10,
+    borderWidth: 1,
+    height: 40,
+    width: 42,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  RecommendedText: {
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor,
+    marginHorizontal: 12,
+    fontSize: 14,
+    flex: 1
+  } as TextStyle,
+
   BankImageContainer: {
     alignItems: 'center',
     minWidth: 36,
@@ -29,12 +61,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NetBankingContainer: {
     backgroundColor: colors.cardViewBackgroundColor,
     paddingHorizontal: 4,
+    borderRadius: 8
   } as ViewStyle,
 
   BanksWrapper: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    // backgroundColor: 'red'
   } as ViewStyle,
 
   WalletIconContainer: {
@@ -95,6 +127,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 2,
     alignItems: 'center',
     paddingVertical: 5,
+    marginBottom: 10
   } as ViewStyle,
 
   NoteBold: {

@@ -237,9 +237,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.black212,
     fontSize: 8,
   } as TextStyle,
-  Flex: {
-    flex: 1,
-  },
   RecommendedContainer: {
     borderRadius: 8,
     paddingHorizontal: 16,

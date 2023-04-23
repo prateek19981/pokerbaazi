@@ -31,7 +31,8 @@ import {
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
   VideoHome,
-  NpsTabBarIcon
+  NpsTabBarIcon,
+  CashierPaymentPending,
 } from '@components'
 
 import { Storybook } from '../../../storybook'
@@ -151,7 +152,6 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyTabs.Screen name="Cashier" component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
         <LobbyTabs.Screen name="More" component={Screens.AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
       </LobbyTabs.Navigator>
-      <Screens.LobbyDrawer />
     </>
   )
 })
@@ -443,6 +443,8 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <Screens.AuthorizationGame />
       <VideoHome />
       <PersonalisedTargetsMilestoneAchievedModal />
+      <CashierPaymentPending />
+      <Screens.LobbyDrawer />
     </>
   )
 })

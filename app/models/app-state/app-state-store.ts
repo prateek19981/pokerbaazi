@@ -27,6 +27,7 @@ export const AppStateModel = types
   .volatile(() => ({
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
+    showPendingTransactionModal: false,
     showVideoPlayer: false,
     floatingVideoPlayerDetails: {
       isVisible: false,
@@ -65,6 +66,11 @@ export const AppStateModel = types
     setShowHowToPlayPokerModal: (value: boolean) => {
       if (self.showHowToPlayPokerModal !== value) {
         self.showHowToPlayPokerModal = value
+      }
+    },
+    setShowPendingTransactionModal: (value: boolean) => {
+      if (self.showPendingTransactionModal !== value) {
+        self.showPendingTransactionModal = value
       }
     },
     updateAppSessionCount: flow(function* () {

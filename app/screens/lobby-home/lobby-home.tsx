@@ -9,7 +9,6 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
-import { PaymentNudge } from './components/payment-nudge/payment-nudge'
 
 import { makeStyles } from './lobby-home.styles'
 import { AppLanguage } from '../../models/app-state'
@@ -83,7 +82,7 @@ const UpdatePrompt = React.memo(
         title={'A new update is available'}
         description={`Check out what's new for you this week`}
         actionText={'VIEW DETAILS'}
-        onAction={onUpdatePromptPress}
+        onContainerPress={onUpdatePromptPress}
         onClose={toggleUpdatePrompt}
         containerStyle={styles.UpdateNudgeContainer}
         showDismissIcon={false}
@@ -98,7 +97,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { lastTransaction, pendingPaymentsData, updatePaymentParameters } = store.PaymentStore
   const [isRefreshing, setRefreshing] = useState(false)
   const [isInitialConfigLoading, setIsInitialConfigLoading] = useState(true)
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
@@ -106,7 +104,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isFocused = useIsFocused()
 
   const { fullHomeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
-  const { pendingDeposits, failedDeposits } = store.CashierStore
   const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
 
   const { avatarImage } = store.AuthStore
@@ -264,10 +261,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     store.CashierStore.getCashierData(false, false)
   }, [isFocused])
 
-  useEffect(() => {
-    updatePaymentParameters(pendingDeposits)
-  }, [pendingDeposits])
-
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
@@ -276,7 +269,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
             {HeaderComponent}
             {HomeScreenComponent}
             <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} />
-            {Device.isFull && pendingPaymentsData?.length > 0 && <PaymentNudge/>}
           </>
         }
       </CustomImageBackground>
