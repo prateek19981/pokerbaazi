@@ -4,7 +4,7 @@ import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 import { Api, Sentry } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Device, TRACK_EVENTS, trackEventCleverTap, getMillis } from '@utils'
 import { ERROR_CODES } from '../../services/account-api'
 
 export const CashierModel = types
@@ -79,6 +79,7 @@ export const CashierModel = types
             })
           }
         })
+        pendingDeposits.sort((p1, p2) => getMillis(p2.createdDate) - getMillis(p1.createdDate))
         self.pendingDeposits = pendingDeposits
       }
     },
