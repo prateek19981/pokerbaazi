@@ -422,4 +422,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
     textAlign: 'left'
   },
+  GenderIcon: {
+    width: 18,
+    height: 18
+  }
 })

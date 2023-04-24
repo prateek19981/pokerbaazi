@@ -113,6 +113,8 @@ export * from './gradient-text'
 export * from './leaderboard-winnings'
 export * from './custom-animated-tab'
 export * from './nps-tab-bar-icon'
+export * from './cashier-payment-pending'
+export * from './payment-nudge'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

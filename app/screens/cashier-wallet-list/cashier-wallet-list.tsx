@@ -59,7 +59,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
         )}
       </CustomTouchableOpacity>
     )
-  }, [])
+  }, [isDark])
 
   const onChangeText = (text) => {
     store.PaymentStore.searchWallet(text)

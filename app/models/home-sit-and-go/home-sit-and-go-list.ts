@@ -13,6 +13,7 @@ export const HomeSitAndGoListModel = types
     list: [],
     homeList: [],
     isFailed: false,
+    isFetching: false,
   }))
   .views(self => ({
     get filteredList() {
@@ -38,17 +39,23 @@ export const HomeSitAndGoListModel = types
   }))
   .actions(self => ({
     fetchSngList: flow(function*(lobbyType: number) {
-      self.isFailed = false
       try {
-        const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
-        if (response && response.success) {
-          self.setList(response.list)
-        } else {
-          self.isFailed = true
+        if (!self.isFetching) {
+          self.isFetching = true
+          self.isFailed = false
+          const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
+          if (response && response.success) {
+            self.setList(response.list)
+          } else {
+            self.isFailed = true
+          }
+          self.isFetching = false
+          return true
         }
       } catch (e) {
         self.isFailed = true
       }
+      return false
     }),
     fetchHomeSngList: flow(function*(lobbyType: number) {
       self.isFailed = false

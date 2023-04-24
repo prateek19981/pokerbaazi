@@ -16,6 +16,7 @@ interface TabType {
 const tabs: TabType[] = [
   { name: 'Deposits', transactionType: 'DEPOSIT' },
   { name: 'Withdrawals', transactionType: 'WITHDRAWALS' },
+  { name: 'Cashback', transactionType: 'CASHBACK' },
   { name: 'Fantasy Cricket', transactionType: 'FANTASY_CRICKET' },
   { name: 'Commission', transactionType: 'COMMISSION' },
   { name: 'TDS', transactionType: 'TDS' },

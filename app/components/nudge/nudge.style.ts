@@ -4,11 +4,12 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NudgeContainer: {
     height: 56,
-    bottom: 0,
     width: '100%',
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
     borderColor: colors.palette.black,
-    elevation: 2,
+  } as ViewStyle,
+
+  ContainerShadow: {
+    elevation: 1,
     shadowColor: colors.palette.black,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.5,
@@ -17,8 +18,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NudgeWrapper: {
     flex: 1,
-    zIndex: 9,
-    flexDirection: 'row'
+    flexDirection: 'row',
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
   } as ViewStyle,
 
   NudgeWrapperPlaceholder: {
@@ -36,19 +37,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute'
   } as ViewStyle,
 
-  RetryButtonContainer: {
+  ActionButtonContainer: {
     paddingHorizontal: 4,
     paddingVertical: 6,
     marginRight: 8
   } as ViewStyle,
 
-  RetryButtonText: {
+  ActionButtonText: {
     fontSize: 12,
     fontFamily: fonts.medium,
     color: isDark ? colors.palette.whiteEA : colors.palette.blue67
-  } as TextStyle,
-  Timer: {
-    color: colors.palette.black00,
   } as TextStyle,
 
   PaymentNudgeTitle: {
@@ -78,7 +76,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CloseIcon: {
     height: 20,
     width: 20,
-    // backgroundColor: colors.palette.white,
     marginRight: 8,
     justifyContent: 'center',
     alignItems: 'center',

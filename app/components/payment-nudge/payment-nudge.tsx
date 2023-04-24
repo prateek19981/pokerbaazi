@@ -1,0 +1,130 @@
+import React, { useCallback, useEffect } from 'react'
+import { View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+
+import { useTheme } from '@theme'
+import { Nudge, TinyCarouselReanimated } from '@components'
+import { convertNumberToCommasKLC, getMillis } from '@utils'
+import { useStores } from '@models'
+import { DEPOSIT_TIMEOUT, DIALOG_STATE, PaymentNudgeConfig, PaymentStatus } from '@constants'
+import { translate } from '@translate'
+
+import { makeStyles } from './payment-nudge.styles'
+
+interface PaymentNudgeProps {
+  transactions: any[]
+  currentTimestamp: number,
+  onCloseNudgePress?: any,
+}
+
+export const NudgeItem = ({ pendingDeposit, currentTimestamp, onCloseNudgePress }) => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const store = useStores()
+  const navigation = useNavigation()
+
+  const startedTime = getMillis(pendingDeposit.createdDate)
+  const remainingTime = DEPOSIT_TIMEOUT - (currentTimestamp - startedTime)
+  const totalSecondsRemaining = Math.max(Math.round((remainingTime / 1000)), 0)
+  const seconds = totalSecondsRemaining % 60
+  const minutes = Math.floor(totalSecondsRemaining / 60)
+  const time = `${String(minutes).padStart(2, '0')} : ${String(seconds).padStart(2, '0')}`
+
+  const paymentStatus = pendingDeposit.paymentStatus?.toLowerCase()
+
+  const isPending = paymentStatus === PaymentStatus.PENDING
+
+  const nudgePaymentStatus = {
+    ...PaymentNudgeConfig[paymentStatus],
+    desc: PaymentNudgeConfig[paymentStatus]?.desc?.replace("__AMOUNT__", convertNumberToCommasKLC(pendingDeposit.amount))
+  }
+
+  const onClosePress = () => {
+    store.ToasterStore.showDialog({
+      status: DIALOG_STATE.NONE,
+      header: 'Are you sure you want to close?',
+      message: translate('cashier.statusMyTransactions'),
+      note: null,
+      buttons: [
+        {
+          actionText: 'CANCEL',
+          action: () => null,
+          style: { button: styles.CancelButton, text: styles.CancelButtonText }
+        },
+        {
+          actionText: 'OKAY',
+          action: () => onCloseNudgePress(pendingDeposit.txnId),
+        },
+      ]
+    }, {
+      translate: false
+    })
+  }
+
+  const onRetryPress = () => {
+    const params = {
+      amount: pendingDeposit.amount || '',
+      couponApplied: pendingDeposit.appliedCode,
+      couponMinDeposit: pendingDeposit.minDepositForAppliedCode
+    }
+    navigation.navigate('CashierAddCash', params)
+    onCloseNudgePress(pendingDeposit.txnId)
+  }
+
+  useEffect(() => {
+    if (totalSecondsRemaining <= 0 && isPending) {
+      store.CashierStore.forceFailPayment(pendingDeposit.txnId)
+    }
+  }, [totalSecondsRemaining])
+
+  return (
+    <Nudge
+      title={nudgePaymentStatus?.title}
+      description={nudgePaymentStatus?.desc}
+      icon={nudgePaymentStatus?.icon}
+      actionText={(isPending && totalSecondsRemaining > 0) ? time : nudgePaymentStatus?.action}
+      onActionItemPress={nudgePaymentStatus?.triggerAction && onRetryPress}
+      onClose={onClosePress}
+      containerStyle={styles.UpdateNudgeContainer}
+      showDismissIcon={nudgePaymentStatus?.showCloseIcon}
+      paymentStatus={paymentStatus}
+      actionTextStyle={isPending && styles.Timer}
+      showShadow={false}
+    />
+  )
+}
+export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = (props) => {
+
+  const { transactions, currentTimestamp, onCloseNudgePress } = props
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const renderItem = useCallback(({ item: pendingDeposit }) => {
+    return <NudgeItem pendingDeposit={pendingDeposit} onCloseNudgePress={onCloseNudgePress} currentTimestamp={currentTimestamp}/>
+  }, [currentTimestamp])
+
+  if (!transactions?.length) return null
+
+  return (
+    <View style={styles.CarousalContainer}>
+      {
+        transactions.length > 1 ? (
+          <TinyCarouselReanimated
+            items={transactions}
+            renderItem={renderItem}
+            autoplay={false}
+            showPaginationDots={true}
+            paginationStyle={styles.PaginationDots}
+            height={36}
+            loop={false}
+          />
+        ) : (
+          renderItem({ item: transactions[0] })
+        )
+      }
+    </View>
+  )
+}

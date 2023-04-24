@@ -5,7 +5,8 @@ import { colors, fonts } from '@theme'
 import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs'
 
 export const mainScreenConfig: NativeStackNavigationOptions = {
-  animation: Device.isIOS ? 'default' : 'fade',
+  animation: Device.isIOS ? 'simple_push' : 'fade',
+  animationDuration: 200,
 }
 
 export const fadeScreenConfig: NativeStackNavigationOptions = {
@@ -14,6 +15,10 @@ export const fadeScreenConfig: NativeStackNavigationOptions = {
 
 export const disableGestureConfig: NativeStackNavigationOptions = {
   gestureEnabled: false
+}
+
+export const fromBottomScreenConfig: NativeStackNavigationOptions = {
+  animation: 'slide_from_bottom'
 }
 
 export const baseModalConfig: NativeStackNavigationOptions =
@@ -26,10 +31,11 @@ export const baseModalConfig: NativeStackNavigationOptions =
       }
 
 export const fadeModalConfig: NativeStackNavigationOptions = {
-  animation: 'none',
+  animation: 'fade',
   presentation: 'transparentModal',
   contentStyle: { backgroundColor: 'rgba(0, 0, 0, 0.5)' },
   headerShown: false,
+  animationDuration: 100,
 }
 
 export const tabBarOptions: BottomTabNavigationOptions = {

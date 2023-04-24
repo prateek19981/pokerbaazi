@@ -1,9 +1,21 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Animated, InteractionManager, Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
-import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
+import { Animated, Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
+import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader, Tooltip, TourneyList, Icon } from '@components'
+import {
+  CustomImage,
+  CustomText,
+  CustomTouchableOpacity,
+  FilterButtonsNew,
+  GenericErrorLottie,
+  HeaderAddCashButton,
+  Icon,
+  IconHeader,
+  ScreenHeader,
+  Tooltip,
+  TourneyList,
+} from '@components'
 import { images, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -131,22 +143,6 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   const onTourneyRefresh = useRef(() => {
     fetchTourneyList(true)
   }).current
-
-  useEffect(() => {
-    if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
-      InteractionManager.runAfterInteractions(() => {
-        // For preventing crash when opening table using active badge in android
-        setTimeout(() => {
-          const numberOfRoutesToPop = store.NavigationState.currentRouteName === 'HomeTourney' ? 1 : 2
-          const popAction = StackActions.pop(numberOfRoutesToPop)
-          navigation.dispatch(popAction)
-        }, 200)
-
-      })
-    } else {
-      navigation.setParams({ from: null } as never)
-    }
-  }, [store.PokerTables.isFocused])
 
   useFocusEffect(useCallback(() => { // Why to use useFocusEffect here
     if (store.isLobbyConnected) {

@@ -112,6 +112,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingTop: FILTERS_CONTAINER_HEIGHT
   } as ViewStyle,
 
+  ShimmerPlaceholderContainerSng: {
+    paddingTop: 0
+  } as ViewStyle,
+
   ShimmerPlaceholder: {
     width: Device.screenWidth - 40,
     borderRadius: 16,

@@ -177,6 +177,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.blue67,
   } as TextStyle,
 
+  ErrorContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  RetryButtonContainer: {
+    paddingVertical: 14,
+    paddingHorizontal: 20,
+    backgroundColor: colors.palette.green4E,
+    borderRadius: 5,
+    position: 'absolute',
+    bottom: 200,
+  } as ViewStyle,
+
+  RetryButtonText: {
+    color: colors.palette.white,
+  } as TextStyle,
+
   FtdImageContainer: {
     height: Device.horizontalScale(160),
     flexDirection: 'row',
@@ -350,7 +369,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     paddingBottom: 24,
     borderRadius: 16,
-    paddingTop: 130,
+    paddingTop: 80,
   } as ViewStyle,
 
   PaymentStatusContainer: {
@@ -564,7 +583,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 16,
     fontWeight: '500',
     fontSize: 14,
-    color: colors.palette.black00,
+    color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.medium,
   } as TextStyle,
 
@@ -574,7 +593,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontWeight: '500',
     fontSize: 14,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.bold,
   } as TextStyle,
 
   PendingPaymentContainerColor: {
@@ -684,15 +703,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
     marginVertical: 20,
     alignItems: 'center',
+    textAlign: 'center',
+    lineHeight: 24,
+    letterSpacing: 0.01,
   }as TextStyle,
 
   NoteTextPrimary: {
     fontWeight: 'bold',
-    fontFamily: 'Fira Sans'
+    fontSize: 16,
+    lineHeight: 24,
+    letterSpacing: 0.01,
   }as TextStyle,
 
   NoteTextSecondary: {
-    fontWeight: 'normal'
+    fontWeight: 'normal',
+    fontSize: 16,
+    lineHeight: 24,
   }as TextStyle,
 
   Timer: {
@@ -813,7 +839,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TotalBalance: {
     fontSize: 14,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.palette.grey,
     fontFamily: fonts.regular
   }
 })

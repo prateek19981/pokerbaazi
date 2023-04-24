@@ -12,11 +12,6 @@ import { translate } from '@translate'
 import { DIALOG_STATE } from '@constants'
 
 import CardLockIcon from './assets/lock.svg'
-import ActiveMaleIcon from './assets/active-male-icon.svg'
-import ActiveFemaleIcon from './assets/active-female-icon.svg'
-import InactiveMaleIcon from './assets/inactive-male-icon.svg'
-import InactiveFemaleIcon from './assets/inactive-female-icon.svg'
-import InactiveLgbtIcon from './assets/lgbt.svg'
 import EditAvatarIcon from './assets/edit-avatar-icon.svg'
 import EditIcon from './assets/edit-icon.svg'
 
@@ -27,20 +22,20 @@ const GENDERS = [
   {
     name: 'MALE',
     value: 'male',
-    SVG: { Active: ActiveMaleIcon, Inactive: InactiveMaleIcon },
-    color: colors.palette.blue6F3,
+    iconName: 'male-icon',
+    activeColor: colors.palette.blue6F3,
   },
   {
     name: 'FEMALE',
     value: 'female',
-    SVG: { Active: ActiveFemaleIcon, Inactive: InactiveFemaleIcon },
-    color: colors.palette.redD5,
+    iconName: 'female-icon',
+    activeColor: colors.palette.redD5,
   },
   {
     name: 'OTHER',
     value: 'other',
-    SVG: { Active: InactiveLgbtIcon, Inactive: InactiveLgbtIcon },
-    color: colors.palette.blue67,
+    iconName: 'lgbt-icon',
+    activeColor: colors.palette.yellowA1D,
   },
 ]
 
@@ -632,16 +627,16 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                 }
                 <CustomText style={styles.Label}>Gender</CustomText>
                 <View style={styles.GenderButtonContainer}>
-                  {GENDERS.map(({ name, value, SVG, color }) => {
-                    const theme = personalInformation.gender === value ? color : colors.palette.grey5C5
-                    const SVGIcon = personalInformation.gender === value ? SVG.Active : SVG.Inactive
+                  {GENDERS.map(({ name, value, iconName, activeColor }) => {
+                    const theme = personalInformation.gender === value ? activeColor : colors.palette.grey5C5
+                    const iconColor = personalInformation.gender === value ? activeColor : colors.palette.grey5C5
                     return (
                       <Button
                         key={value}
                         onPress={updateGender.bind(null, value)}
                         type={'outline'}
                         title={name}
-                        icon={<SVGIcon />}
+                        icon={<Icon name={iconName} color={iconColor} size={18} style={styles.GenderIcon} />}
                         buttonStyle={[styles.GenderButton, { borderColor: theme }]}
                         titleStyle={[styles.GenderText, { color: theme }]}
                         disabled={personalInformation.gender === value}

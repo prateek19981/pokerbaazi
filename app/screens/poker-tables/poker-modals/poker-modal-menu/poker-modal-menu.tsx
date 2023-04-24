@@ -14,7 +14,7 @@ import {
   IconAvatar,
   SwipeModal,
 } from '@components'
-import { AppHaptics, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AppHaptics, delay, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -25,8 +25,9 @@ import { MODAL_WIDTH } from '../constants'
 import { styles } from './poker-modal-menu.styles'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 
+const MODAL_CLOSING_DURATION = 200
+
 interface PokerModalMenuComponentProps {
-  isVisible: boolean
   activeTable: any
   hide: () => void
   settingsRef: MutableRefObject<{ show: () => void }>
@@ -121,16 +122,6 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const goBack = () => {
     PokerGameUtils.goBackFromTable(navigation, gameState)
   }
-
-  useEffect(
-    () =>
-      navigation.addListener('beforeRemove', (e) => {
-        // Prevent default behavior of leaving the screen (if needed)
-        e.preventDefault()
-        goBack()
-      }),
-    [navigation],
-  )
 
   const onThemeSettingsPress = () => {
     hide()
@@ -265,17 +256,19 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
   }
 
-  const onGoBackToLobby = () => {
+  const onGoBackToLobby = async () => {
     if (activeTable?.roomId.includes?.('Zoom-buy-in-')) {
       exitTableHandler()
     } else {
       hide()
+      await delay(MODAL_CLOSING_DURATION)
       goBack()
     }
   }
 
-  const onExitTablePress = () => {
+  const onExitTablePress = async () => {
     hide()
+    await delay(MODAL_CLOSING_DURATION)
     const userSeated = gameState?.userSeated
     if (userSeated) {
       if (commonModalRef?.current) {
@@ -641,17 +634,14 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const gameMenuModalRef = useRef(null)
 
   const [activeTable, setActiveTable] = useState<any>(null)
-  const [isVisible, setVisible] = useState<any>(false)
 
   const show = useRef(() => {
     store.CashierStore?.getCashierData(false, false)
     setActiveTable(store.PokerTables.activeTable)
-    setVisible(true)
     gameMenuModalRef.current?.show()
   }).current
 
   const hide = useRef(() => {
-    setVisible(false)
     gameMenuModalRef.current?.hide()
   }).current
 
@@ -672,13 +662,12 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
       showHeader={false}
       modalStyle={styles.Modal}
       animationOffset={-200}
-      animationDuration={300}
+      animationDuration={MODAL_CLOSING_DURATION}
       containerStyle={styles.PokerMenuModal}
       animatedContainerStyle={styles.PokerMenuModal}
     >
       <PokerModalMenuComponent
         activeTable={activeTable}
-        isVisible={isVisible}
         hide={hide}
         settingsRef={settings}
         themeRef={theme}

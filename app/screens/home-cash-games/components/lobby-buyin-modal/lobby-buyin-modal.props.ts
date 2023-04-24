@@ -6,6 +6,7 @@ export interface LobbyBuyInModalComponentProps {
   bigBlind: number
   smallBlind: number
   gameId: number
+  lobbyId: number
   onModalHide: (handleModal?:boolean) => void
   onPress: (buyInAmount) => void
   buyInData: any

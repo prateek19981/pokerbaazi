@@ -31,7 +31,8 @@ import {
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
   VideoHome,
-  NpsTabBarIcon
+  NpsTabBarIcon,
+  CashierPaymentPending,
 } from '@components'
 
 import { Storybook } from '../../../storybook'
@@ -147,15 +148,10 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
         ) : (
           <LobbyTabs.Screen name="Referral" component={Screens.Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
         )}
-        {store.AppStaticConfigStore.specialSeriesConfig.specialSeriesEnabled ? (
-          <LobbyTabs.Screen name="NpsHomeScreen" component={Screens.NpsHomeScreen} options={getTabOptions('footer-nps', '')} />
-        ) : (
-          <LobbyTabs.Screen name="Winners" component={Screens.LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
-        )}
+        <LobbyTabs.Screen name="Winners" component={Screens.LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
         <LobbyTabs.Screen name="Cashier" component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
         <LobbyTabs.Screen name="More" component={Screens.AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
       </LobbyTabs.Navigator>
-      <Screens.LobbyDrawer />
     </>
   )
 })
@@ -414,7 +410,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='DrawerHandHistoryItemModal' component={Screens.DrawerHandHistoryItemModal} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerMyCareer' component={Screens.LobbyGameProfile} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerAddEmail' component={Screens.DrawerAddEmail} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='CashierPaymentStatus' component={Screens.CashierPaymentStatus} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='CashierPaymentStatus' component={Screens.CashierPaymentStatus} options={styles.fromBottomScreenConfig}/>
         <LobbyStack.Screen name='CashierNetBanking' component={Screens.CashierNetBanking} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierAddUpi' component={Screens.CashierAddUpi} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierWalletList' component={Screens.CashierWalletList} options={styles.mainScreenConfig}/>
@@ -465,6 +461,8 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <Screens.AuthorizationGame />
       <VideoHome />
       <PersonalisedTargetsMilestoneAchievedModal />
+      <CashierPaymentPending />
+      <Screens.LobbyDrawer />
     </>
   )
 })

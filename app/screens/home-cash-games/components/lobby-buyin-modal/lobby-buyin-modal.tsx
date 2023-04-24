@@ -15,7 +15,7 @@ import { makeStyles } from './lobby-buyin-modal.styles'
 
 const LobbyBuyInModalComponent = memo(
   forwardRef((props: LobbyBuyInModalComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, keyboardVerticalOffset, listType } = props
+    const { smallBlind, bigBlind, gameId, lobbyId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, keyboardVerticalOffset, listType } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -158,7 +158,7 @@ const LobbyBuyInModalComponent = memo(
           bigBlind
         })
         closeModal()
-        navigation.navigate('CashierAddCash')
+        navigation.navigate('CashierAddCash', { goBackRoute: 'HomeCashGames', goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME, applyFilters: lobbyId === LOBBY_ID.ZOOM_GAME, flash: lobbyId === LOBBY_ID.ZOOM_GAME } })
       } else {
         store.CashierStore.claimPracticeChips()
       }
@@ -336,28 +336,25 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
 
   const validateBuyInValues = ({ minBuyIn, maxBuyIn, balance, errorMessage }) => {
     if (maxBuyIn && minBuyIn && maxBuyIn < minBuyIn) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
-      zoomGameBuyIn.current &&
-        zoomGameBuyIn.current.setTopUpMessageRef(`Invalid Config. Maximum Buy In(${convertNumberToCommasKLC(maxBuyIn)}) is less than Minimum Buy In(${convertNumberToCommasKLC(minBuyIn)})`)
+      zoomGameBuyIn.current?.setErrorFalseRef('none')
+      zoomGameBuyIn.current?.setErrorTrueRef('flex')
+      zoomGameBuyIn.current?.setTopUpMessageRef(`Invalid Config. Maximum Buy In(${convertNumberToCommasKLC(maxBuyIn)}) is less than Minimum Buy In(${convertNumberToCommasKLC(minBuyIn)})`)
     }
     else if (balance < minBuyIn) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
-      zoomGameBuyIn.current &&
-        zoomGameBuyIn.current.setTopUpMessageRef(translate('pokerTable.topUpInsufficientFunds'))
+      zoomGameBuyIn.current?.setErrorFalseRef('none')
+      zoomGameBuyIn.current?.setErrorTrueRef('flex')
+      zoomGameBuyIn.current?.setTopUpMessageRef(translate('pokerTable.topUpInsufficientFunds'))
     }
     else if ((!minBuyIn && minBuyIn !== 0) || (!maxBuyIn && maxBuyIn !== 0) || (!balance && balance !== 0)) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('none')
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('flex')
-      zoomGameBuyIn.current && zoomGameBuyIn.current.toggleAddCash('none')
-      zoomGameBuyIn.current &&
-        zoomGameBuyIn.current.setTopUpMessageRef(errorMessage || translate('pokerTable.somethingWentWrong'))
+      zoomGameBuyIn.current?.setErrorFalseRef('none')
+      zoomGameBuyIn.current?.setErrorTrueRef('flex')
+      zoomGameBuyIn.current?.toggleAddCash('none')
+      zoomGameBuyIn.current?.setTopUpMessageRef(errorMessage || translate('pokerTable.somethingWentWrong'))
     }
     else {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorFalseRef('flex')
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setErrorTrueRef('none')
-      zoomGameBuyIn.current && zoomGameBuyIn.current.toggleAddCash('flex')
+      zoomGameBuyIn.current?.setErrorFalseRef('flex')
+      zoomGameBuyIn.current?.setErrorTrueRef('none')
+      zoomGameBuyIn.current?.toggleAddCash('flex')
     }
   }
 
@@ -367,7 +364,7 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
     let roundedMaxBuyIn = Math.floor(maxBuyIn)
 
     if (balance || balance === 0) {
-      zoomGameBuyIn.current && zoomGameBuyIn.current.setBalance(balance)
+      zoomGameBuyIn.current?.setBalance(balance)
     }
 
     validateBuyInValues(data)
@@ -380,9 +377,9 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
       return
     }
 
-    zoomGameBuyIn.current && zoomGameBuyIn.current.setMinBuyInRef(roundedMinBuyIn)
-    zoomGameBuyIn.current && zoomGameBuyIn.current.setMaxBuyInRef(roundedMaxBuyIn)
-    zoomGameBuyIn.current && zoomGameBuyIn.current.setBuyInInput(roundedMaxBuyIn)
+    zoomGameBuyIn.current?.setMinBuyInRef(roundedMinBuyIn)
+    zoomGameBuyIn.current?.setMaxBuyInRef(roundedMaxBuyIn)
+    zoomGameBuyIn.current?.setBuyInInput(roundedMaxBuyIn)
     handleBuyInData({
       minBuyIn: roundedMinBuyIn,
       maxBuyIn: roundedMaxBuyIn,
@@ -514,6 +511,7 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
       smallBlind={data.bigBlind}
       bigBlind={data.smallBlind}
       gameId={data.gameId || 1} // gameId not coming in response
+      lobbyId={data.lobbyId}
       listType={data.listType}
       onModalHide={hide}
       onPress={onBuyInPress}

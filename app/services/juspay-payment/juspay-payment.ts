@@ -47,7 +47,6 @@ const JuspayCore = {
   },
 
   eventListener: (resp) => {
-    console.log('eventListener', resp)
     const { requestId, payload, errorCode, error, errorMessage } = JSON.parse(resp).payload
     const { orderId, action } = payload || {}
     if (requestId && JuspayCore.requests[requestId]) {
@@ -106,15 +105,21 @@ const JuspayCore = {
     return new Promise<any>((resolve, reject) => { JuspayCore.requests[requestId] = { resolve, reject } }) },
 
   process: (payload) => {
-    JuspayCore.init()
-    const requestId = uuidv4()
-    HyperSdkReact.process(JSON.stringify({ requestId, service: JuspayCore.config.service, payload }))
-    return new Promise<any>((resolve, reject) => { JuspayCore.requests[requestId] = { resolve, reject } })
+    try {
+      JuspayCore.init()
+      const requestId = uuidv4()
+      if (!HyperSdkReact.isNull()) {
+        HyperSdkReact.process(JSON.stringify({ requestId, service: JuspayCore.config.service, payload }))
+        return new Promise<any>((resolve, reject) => { JuspayCore.requests[requestId] = { resolve, reject } })
+      }
+    } catch (error) {
+      console.log(error)
+    }
+    return null
 
   },
 
   terminate: () => {
-    console.log('terminate')
     HyperSdkReact.terminate()
     JuspayCore.hyperSdkEventListener?.remove()
     BackHandler.removeEventListener('hardwareBackPress', onBackPress)

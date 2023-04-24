@@ -105,20 +105,13 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(forwardRef((p
 
       return StyleSheet.flatten([
         {
-          position: 'absolute',
           [I18nManager.isRTL ? 'right' : 'left']: x,
           top: y,
           width,
           height,
           backgroundColor,
-          // default styles
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          flex: 1,
-          borderRadius: 10,
-          padding: 10,
         },
+        styles.ContainerDefaultStyle,
         containerStyle,
       ])
     }
@@ -131,11 +124,12 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(forwardRef((p
     if (elementHeight > 0 || elementWidth > 0) {
       return (
           <View
-            style={[styles.PointerContainer, {
+            style={{
+              ...styles.DefaultAbsoluteStyle,
               top: pastMiddleLine ? yOffset - 13 : yOffset + elementHeight - 2,
               [I18nManager.isRTL ? 'right' : 'left']:
                 xOffset + getElementVisibleWidth(elementWidth, xOffset, Device.screenWidth) / 2 - 7.5,
-            }]}
+            }}
           >
             <Triangle style={{ borderBottomColor: pointerColor || backgroundColor }} isDown={pastMiddleLine} />
           </View>
@@ -194,7 +188,7 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(forwardRef((p
     if (tooltipStyle) {
       return (
           <View>
-            {renderHighlightedButton()}
+            {/* {renderHighlightedButton()} */}
             {withPointer && renderPointer(tooltipStyle.top)}
             <View style={tooltipStyle} testID="tooltipPopoverContainer">
               {popover}

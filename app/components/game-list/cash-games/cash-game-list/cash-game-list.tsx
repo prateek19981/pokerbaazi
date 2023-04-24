@@ -1,5 +1,4 @@
 import React, { memo, useCallback, useMemo } from 'react'
-import { FlatList } from 'react-native'
 
 import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
 import { LoadProgress } from '../../../load-progress/load-progress'
@@ -18,6 +17,7 @@ import { TinyCarouselReanimated } from '../../../carousel-reanimated'
 import { AofGameListItem } from '../../all-in-or-fold'
 import { CashGameListCompact } from '../cash-game-list-compact/cash-game-list-compact'
 import { GameListFunFormats } from '../../game-list-fun-formats'
+import { CustomFlashList } from '../../../custom-flash-list'
 
 export interface GameListProps {
   isLoading: boolean
@@ -115,11 +115,11 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
       {
         (isLoading && !isRefreshing)
           ? <Loader />
-          : <FlatList
+          : <CustomFlashList
               data={data}
-              initialNumToRender={10}
+              // initialNumToRender={10}
               renderItem={renderItem}
-              refreshing={isRefreshing}
+              isRefreshing={isRefreshing}
               onRefresh={onRefresh}
               keyExtractor={keyExtractor}
               ListEmptyComponent={EmptyComponent}

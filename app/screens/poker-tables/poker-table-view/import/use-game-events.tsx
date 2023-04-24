@@ -1680,7 +1680,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-show-hand-strength-meter') {
         modals.handStrengthMeter.current?.show()
       } else if (event === 'table-close-tutorial') {
-        modals.closeTutorial?.current?.closeTutorial(params.tutorialClosedManually)
+        modals.closeTutorial?.current?.closeTutorial(params.tutorialClosedManually, params.navigateToHome)
       } else if (event === 'table-highlight-user-cards-update') {
         blocks.dealCards?.current?.highlightCards(params.highlights)
       } else if (event === 'table-tutorial-reset-audio') {

@@ -411,7 +411,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           description={'Know how to win more for less'}
           actionText={'VIEW MORE'}
           containerStyle={styles.NudgeContainer}
-          onAction={openSatelliteExplanation}
+          onContainerPress={openSatelliteExplanation}
           onClose={() => {
             setSatelliteNudgeStatus(false)
             setShowStatusSatelliteNudge(false)

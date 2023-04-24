@@ -1,8 +1,7 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
-import { images } from '@utils'
+import { CustomText, CustomTouchableOpacity } from '@components'
 import { useTheme } from '@theme'
 
 import AddCardIcon from '../../assets/add-card.svg'
@@ -13,14 +12,13 @@ interface AddNewButtonProps {
   onPress: () => void
   title: string
   subTitle: string
-  iconList: any
 }
 
 export const AddNewButton: React.FunctionComponent<AddNewButtonProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { onPress = () => {}, title = '', subTitle = '', iconList = [] } = props
+  const { onPress = () => {}, title = '', subTitle = '' } = props
   return (
     <CustomTouchableOpacity onPress={onPress} style={styles.AddNewCardContainer}>
       <View style={styles.AddNewCardWrapper}>

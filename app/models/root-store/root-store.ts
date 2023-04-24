@@ -233,15 +233,21 @@ const rootAppStateActions = (self) => {
             /** Exiting the tutorial if user has already joined rooms for new game server  */
             const tableToExit = self.PokerTables.activeTable
             if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL && Object.values(data).length) {
-              tableToExit.c.fireAnimationEvent('table-close-tutorial', { tutorialClosedManually: true })
-              Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
-                {
-                  text: translate(`commonMessages.continue`),
-                  onPress: () => {
-                    RootNavigation.navigate('PokerTableMain', { openTableIds: [], disableAnimation: true })
+              const { showTutorialErrorMessage } = self.PokerTables
+
+              if (showTutorialErrorMessage) {
+                tableToExit.c.fireAnimationEvent('table-close-tutorial', { tutorialClosedManually: true, navigateToHome: showTutorialErrorMessage })
+                Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
+                  {
+                    text: translate(`commonMessages.continue`),
+                    onPress: () => {
+                      RootNavigation.navigate('PokerTableMain', { openTableIds: [], disableAnimation: true })
+                    },
                   },
-                },
-              ])
+                ])
+              } else {
+                self.PokerTables.setShowTutorialErrorMessage(true)
+              }
             }
 
             if (self.NavigationState.currentRouteName === 'HomeNavigationModal') {

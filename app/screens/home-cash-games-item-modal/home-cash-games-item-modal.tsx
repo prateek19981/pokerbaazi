@@ -173,6 +173,10 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }, [ITEM_HEIGHT])
 
   const onItemPress = useRef(async (item) => {
+    if (item.tableSize > 8) {
+      Alert.alert(`Table with number of seats - ${item.tableSize} is not supported in mobile app`)
+      return
+    }
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
     if (store.PokerTables.canJoinTables || isOpenTable) {
       if (Device.isFree) {

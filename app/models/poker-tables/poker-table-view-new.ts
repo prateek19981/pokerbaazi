@@ -851,7 +851,7 @@ const pokerTableEventActions = (self) => ({
       }
     } else {
       const currentUser = self.room.userList.find(user => user.username === sfsLoginDetails.username)
-      if (currentUser?.stake === 0) {
+      if (currentUser?.stake === 0 || (self.isTableAllInFold && currentUser?.stake < self.room?.roomProperties?.minbuyin)) {
         const gameState: any = { }
         gameState.gameTableMessagesDetails = {
           id: 299,

@@ -1,92 +1,107 @@
 import React from 'react'
-import { View } from 'react-native'
+import { TextStyle, View } from 'react-native'
 
 import { images } from '@utils'
 import { useTheme } from '@theme'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { Icon } from '../icon'
-import { PaymentNudgeTimer } from './payment-nudge-timer'
 import { makeStyles } from './nudge.style'
 import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
 
 interface NudgeProps {
-  icon?: string,
-  title: string,
-  description: string,
-  actionText: string,
-  onAction: () => void
-  onClose: () => void
+  icon?: string
+  title: string
+  description: string
+  actionText: string
   containerStyle?: any
   showDismissIcon?: boolean
-  actionTextStyle?: any
   paymentStatus?: string
-  showTimer?: boolean
-  showActionText?: boolean
-}
-
-enum PAYMENT_STATUS {
-  SUCCESS = 'success',
-  PENDING = 'pending',
-  FAILED = 'failed'
+  showActionItem?: boolean
+  showLoader?: boolean
+  showShadow?: boolean
+  actionTextStyle?: TextStyle
+  onContainerPress?: () => void
+  onActionItemPress?: () => void
+  onClose?: () => void
 }
 
 const NudgeTimerPlaceholder = ({ styles }) => {
-  return <CustomShimmerPlaceholder
-    style={styles.NudgeTimerPlaceholder}
-  />
+  return <CustomShimmerPlaceholder style={styles.NudgeTimerPlaceholder} />
 }
 
 const NudgeLoader = ({ styles }) => {
-  return <View style={[styles.NudgeWrapper, styles.NudgeWrapperPlaceholder]}>
-    <View style={styles.NudgeWrapperPlaceholder}>
-      <View style={styles.CenteredRow}>
-        <CustomShimmerPlaceholder
-          style={styles.NudgeImage}
-        />
+  return (
+    <View style={[styles.NudgeWrapper, styles.NudgeWrapperPlaceholder]}>
+      <View style={styles.NudgeWrapperPlaceholder}>
+        <View style={styles.CenteredRow}>
+          <CustomShimmerPlaceholder style={styles.NudgeImage} />
+        </View>
+        <View style={styles.NudgeTextContainerPlaceholder}>
+          <CustomShimmerPlaceholder style={styles.NudgeTitlePlaceholder} />
+          <CustomShimmerPlaceholder style={styles.NudgeDescPlaceholder} />
+        </View>
       </View>
-      <View style={styles.NudgeTextContainerPlaceholder}>
-        <CustomShimmerPlaceholder
-          style={styles.NudgeTitlePlaceholder}
-        />
-        <CustomShimmerPlaceholder
-          style={styles.NudgeDescPlaceholder}
-        />
-      </View>
+      <NudgeTimerPlaceholder styles={styles} />
     </View>
-    <NudgeTimerPlaceholder styles={styles} />
-  </View>
+  )
 }
 
 export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
-  const { title, description, actionText, onAction, onClose, icon, containerStyle, paymentStatus, showDismissIcon = true, showActionText = true, showTimer = true } = props
+  const {
+    title,
+    description,
+    actionText,
+    icon,
+    containerStyle,
+    showLoader,
+    showShadow = true,
+    showDismissIcon = true,
+    showActionItem = true,
+    onContainerPress,
+    onClose,
+    actionTextStyle,
+    onActionItemPress
+  } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   return (
-    <CustomTouchableOpacity style={[styles.NudgeContainer, containerStyle]} onPress={title && onAction} activeOpacity={1}>
-      {title && showTimer ? <View style={styles.NudgeWrapper}>
-        <View style={styles.CenteredRow}>
-          <CustomImage source={images[icon || 'image_payment_nudge_icon']} style={styles.NudgeImage}/>
-        </View>
-        <View style={styles.NudgeTextContainer}>
-          <CustomText style={styles.PaymentNudgeTitle}>{title}</CustomText>
-          <CustomText style={styles.PaymentNudgeDesc}>{description}</CustomText>
-        </View>
-        <View style={styles.CenteredRow}>
-          <View style={styles.RetryButtonContainer}>
-            {(paymentStatus === PAYMENT_STATUS.PENDING || paymentStatus === '') ? <PaymentNudgeTimer /> : null}
-            {(paymentStatus === PAYMENT_STATUS.FAILED || showActionText) && <CustomText style={styles.RetryButtonText}>{actionText}</CustomText>}
+    <CustomTouchableOpacity style={[styles.NudgeContainer, showShadow ? styles.ContainerShadow : null, containerStyle]} onPress={onContainerPress} activeOpacity={1}>
+      {
+        showLoader ? (
+          <NudgeLoader styles={styles} />
+        ) : (
+          <View style={styles.NudgeWrapper}>
+            <View style={styles.CenteredRow}>
+              <CustomImage source={images[icon || 'image_payment_nudge_icon']} style={styles.NudgeImage} />
+            </View>
+            <View style={styles.NudgeTextContainer}>
+              <CustomText style={styles.PaymentNudgeTitle}>{title}</CustomText>
+              <CustomText style={styles.PaymentNudgeDesc}>{description}</CustomText>
+            </View>
+            <View style={styles.CenteredRow}>
+              {
+                showActionItem ? (
+                  <View style={styles.ActionButtonContainer}>
+                    <CustomTouchableOpacity onPress={onActionItemPress}>
+                      <CustomText style={[styles.ActionButtonText, actionTextStyle]}>{actionText}</CustomText>
+                    </CustomTouchableOpacity>
+                  </View>
+                ) : null
+              }
+              {
+                showDismissIcon ? (
+                  <CustomTouchableOpacity style={styles.CloseIcon} onPress={onClose}>
+                    <Icon name={'header-cross'} size={12} color={colors.palette.greyA2} />
+                  </CustomTouchableOpacity>
+                ) : null
+              }
+            </View>
           </View>
-          { showDismissIcon
-            ? <CustomTouchableOpacity style={styles.CloseIcon} onPress={onClose}>
-                <Icon name={'header-cross'} size={12} color={colors.palette.greyA2} />
-              </CustomTouchableOpacity>
-            : null
-          }
-        </View>
-      </View> : <NudgeLoader styles={styles} />}
+        )
+      }
     </CustomTouchableOpacity>
   )
 }

@@ -3,6 +3,38 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+
+  RecommendedContainer: {
+    paddingHorizontal: 16,
+    backgroundColor: colors.cardViewBackgroundColor,
+    marginVertical: 8,
+  } as ViewStyle,
+
+  RecommendedItemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 10,
+  } as ViewStyle,
+
+  RecommendedIconContainer: {
+    borderRadius: 8,
+    borderColor: colors.palette.whiteD3,
+    padding: 10,
+    borderWidth: 1,
+    height: 40,
+    width: 42,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  RecommendedText: {
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor,
+    marginHorizontal: 12,
+    fontSize: 14,
+    flex: 1
+  } as TextStyle,
+
   BankImageContainer: {
     alignItems: 'center',
     minWidth: 36,
@@ -29,11 +61,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NetBankingContainer: {
     backgroundColor: colors.cardViewBackgroundColor,
     paddingHorizontal: 4,
+    borderRadius: 8
   } as ViewStyle,
 
   BanksWrapper: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
   } as ViewStyle,
+
   WalletIconContainer: {
     height: 40,
     width: 40,
@@ -45,8 +80,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     marginHorizontal: 10,
   } as ViewStyle,
+
   NetBankingIconContainer: {
-    // flex: 1,
+    flex: 1,
     height: 40,
     width: 40,
     borderRadius: 8,
@@ -91,6 +127,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 2,
     alignItems: 'center',
     paddingVertical: 5,
+    marginBottom: 10
   } as ViewStyle,
 
   NoteBold: {
@@ -108,38 +145,53 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   BankName: {
-    marginVertical: 4,
+    marginTop: 4,
     fontSize: 8,
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   Border: {
-    flex: 1,
+    height: 3,
     color: colors.palette.whiteD3,
-    // fontSize: 10,
-    width: '100%'
   }as ViewStyle,
 
   ViewAllTextContainer: {
-    alignItems: 'center',
+    alignSelf: 'center',
+    paddingVertical: 3,
+    marginBottom: 5,
+    paddingHorizontal: 5,
   },
 
   ViewAllText: {
-    fontSize: 10,
-    fontFamily: fonts.regular,
-    color: isDark ? colors.palette.whiteEA : colors.palette.blue04
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
+    paddingHorizontal: 10,
   }as TextStyle,
 
   UpiIconContainer: {
     width: 90,
     height: 40,
     borderRadius: 8,
-    borderColor: colors.palette.whiteD3,
-    // padding: 5,
+    borderColor: isDark ? colors.palette.greyEE : colors.palette.whiteD3,
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 10,
+    overflow: 'hidden',
+    marginBottom: 10,
+  } as ViewStyle,
+
+  DashContainer: {
+    flexDirection: 'row',
+    overflow: 'hidden',
+    marginVertical: 5,
+  } as ViewStyle,
+
+  Dash: {
+    height: 1,
+    width: 5,
+    backgroundColor: colors.palette.whiteD3,
+    marginRight: 3
   } as ViewStyle,
 
   Note: {
@@ -148,5 +200,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.whiteEA : colors.palette.greyD4D,
     marginRight: 15,
     paddingRight: 16
+  } as TextStyle,
+
+  OptionName: {
+    fontFamily: fonts.regular,
+    fontSize: 8,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  OptionNameUpi: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle
 })

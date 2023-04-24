@@ -1,10 +1,20 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, View } from 'react-native'
-import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
+import { View } from 'react-native'
+import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { GenericErrorLottie, IconHeader, ScreenHeader, Tooltip, TinyCarousel, HeaderAddCashButton, CustomTouchableOpacity, CustomText, Icon } from '@components'
-import { AppHaptics, images } from '@utils'
+import {
+  CustomText,
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  HeaderAddCashButton,
+  Icon,
+  IconHeader,
+  ScreenHeader,
+  TinyCarousel,
+  Tooltip,
+} from '@components'
+import { images } from '@utils'
 import { useStores } from '@models'
 import { GAME_LIST_TYPE, LOBBY_TYPE } from '@constants'
 import { useTheme } from '@theme'
@@ -72,61 +82,43 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
-  const self = useRef({
-    unsubscribeVibration: null,
-  }).current
-
-  const fetchData = useRef(async() => {
-    if (!isRefreshing) setIsLoading(true)
-    await store.HomeSitAndGoListStore.fetchSngList(LOBBY_TYPE.SNG)
-    if (isLoading) setIsLoading(false)
-  }).current
-
-  const getTourneyList = useRef(async () => {
-    try {
-      setRefreshing(true)
-      await fetchData()
-    } finally {
-      setRefreshing(false)
+  const fetchTourneyList = useRef(async (isRefreshing = false) => {
+    const loaderSetter = isRefreshing ? setRefreshing : setIsLoading
+    loaderSetter(true)
+    const isSuccess = await store.HomeSitAndGoListStore.fetchSngList(LOBBY_TYPE.SNG)
+    if (isSuccess) {
+      loaderSetter(false)
     }
   }).current
 
-  useEffect(() => {
-    if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
-      InteractionManager.runAfterInteractions(() => {
-        // For preventing crash when opening table using active badge in android
-        setTimeout(() => {
-          const numberOfRoutesToPop = store.NavigationState.currentRouteName === 'HomeSitAndGo' ? 1 : 2
-          const popAction = StackActions.pop(numberOfRoutesToPop)
-          navigation.dispatch(popAction)
-        }, 200)
+  const onBackButtonPress = useRef(() => {
+    navigation.dispatch((state) => (
+      CommonActions.reset({
+        ...state,
+        history: []
+      })))
+    navigation.navigate('LobbyNavigator')
+  }).current
 
-      })
-    } else {
-      navigation.setParams({ from: null } as never)
-    }
-  }, [store.PokerTables.isFocused])
+  const onTourneyRefresh = useRef(() => {
+    fetchTourneyList(true)
+  }).current
 
   useFocusEffect(useCallback(() => { // Why to use useFocusEffect here
     if (store.isLobbyConnected) {
-      InteractionManager.runAfterInteractions(async () => {
-        await store.HomeSitAndGoListStore.fetchSngList(LOBBY_TYPE.SNG)
-        setIsLoading(false)
-        self.unsubscribeVibration = props.navigation.addListener('tabPress', () => {
-          store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
-        })
-      })
+      fetchTourneyList(false)
     }
   }, [store.isLobbyConnected]))
 
   useEffect(() => {
-    (async () => { if (store.isLobbyConnected) { await getTourneyList() } })()
+    if (store.isLobbyConnected) {
+      fetchTourneyList(false)
+    }
   }, [store.isLobbyConnected])
 
   useEffect(() => {
     return () => {
       store.HomeSitAndGoListStore.clearList()
-      self.unsubscribeVibration && self.unsubscribeVibration()
     }
   }, [])
 
@@ -176,14 +168,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
           rightComponent={getRightComponent()}
           title={customProps.title}
           showTitleDropDown
-          onBackButtonPress={() => {
-            navigation.dispatch((state) => (
-              CommonActions.reset({
-                ...state,
-                history: []
-              })))
-            navigation.navigate('LobbyNavigator')
-          }}
+          onBackButtonPress={onBackButtonPress}
         />
         <FilterButtons filterDetails={filterDetails} />
       </>
@@ -196,11 +181,11 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
             lottieSource={images['image_no_internet']}
             isLottie={false}
             isImage={true}
-            onPress={fetchData}
+            onPress={fetchTourneyList}
           />
           : <SngList
             list={filteredList}
-            onRefresh={getTourneyList}
+            onRefresh={onTourneyRefresh}
             isRefreshing={isRefreshing}
             isPlaceholderVisible={isLoading}
           />}

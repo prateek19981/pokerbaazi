@@ -80,6 +80,7 @@
     "responsibleGamingInfoMessage": "Responsible gaming can help you to self-regulate your gameplay by setting various limits and self-exclusion",
     "wrongOtp": "Incorrect OTP",
     "successWithdraw": "Your withdrawal request was successful",
+    "pendingWithdraw":"Your withdrawal request was Pending",
     "depositLimitHeader": "Deposit Limits",
     "depositLimitMessage": "Deposit Limit editing is a Responsible Gaming feature introduced by team PokerBaazi which allows you to modify the default deposit limits assigned to your account. Until the completion of your KYC, your lifetime deposit limit is capped at ₹30,000",
     "selfExclusionHeader": "Self Exclusion",
@@ -665,7 +666,7 @@
     "claim": "CLAIM",
     "rewardPoints": "Reward Points",
     "store": "STORE",
-    "lockedAmount": "Releasable Deposit",
+    "lockedAmount": "Locked Bonus",
     "detail": "DETAIL",
     "bonus": "Bonus",
     "claimYourBonus": "Claim Your Bonuses",
@@ -686,7 +687,8 @@
     "allTransactions": "All Transactions",
     "depositCash": "Deposit Cash",
     "promoBalance": "Promo Balance",
-    "winnings": "Winnings"
+    "winnings": "Winnings",
+    "statusMyTransactions": "You can always check the status of your transactions in the My Transactions screen."
   },
 
   "pokerSchoolApi": {
@@ -937,7 +939,8 @@
    "takeMeToGames": "Take me to the games",
    "startMyTutorial": "Start my tutorial",
    "reviewHandRankingInEnglish": "Click here to review hand rankings.",
-   "reviewHandRankingInHindi": "हैंड रैंकिंग देखने के लिए यहां क्लिक करें।"
+   "reviewHandRankingInHindi": "हैंड रैंकिंग देखने के लिए यहां क्लिक करें।",
+   "loading": "Loading"
   },
 
   "responsibleGaming": {
