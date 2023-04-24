@@ -119,7 +119,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, onLongPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false } = props
+  const { item, onPress, onLongPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false, containerStyle } = props
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, newGameEngine, configId } = item
 
@@ -183,7 +183,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         cardView={true}
         onPress={onItemPress}
         onLongPress={onItemLongPress}
-        style={[styles.Container, styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice] }
+        style={[styles.Container, styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, containerStyle] }
       >
         { imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
 

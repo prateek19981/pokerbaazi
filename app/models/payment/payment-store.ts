@@ -255,7 +255,7 @@ const paymentActions = (self) => ({
       self.paymentStatusInfo = { ...result.msg[0], txnId, error: false }
       if (self.paymentStatusInfo?.paymentStatus?.toLowerCase() === PaymentStatus.PENDING) {
         self.rootStore.AppStateStore.setShowPendingTransactionModal(true)
-        self.rootStore.CashierStore.pendingDeposits.push(self.paymentStatusInfo)
+        self.rootStore.CashierStore.pendingDeposits[txnId] = self.paymentStatusInfo
       }
       self.rootStore.UserStore.updateSelectedStateName(self.paymentStatusInfo?.userSelectedState)
     } catch (error) {

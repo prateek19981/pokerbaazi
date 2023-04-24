@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
@@ -28,22 +28,26 @@ export const CashierPaymentPending = observer(() => {
   const timer = useRef(null)
   const counter = useRef(0)
 
-  const { pendingDeposits, pendingDepositDetails, closedTransactionIds } = store.CashierStore
+  const { pendingDeposits, closedTransactionIds } = store.CashierStore
   const { paymentStatusInfo, paymentParameters } = store.PaymentStore
   const { showPendingTransactionModal, homeScreenFocused } = store.AppStateStore
+  const depositTimeout = store.AppStaticConfigStore?.cashierConfig?.depositTimeout || DEPOSIT_TIMEOUT
 
-  const currentPaymentDetail = pendingDepositDetails[paymentParameters.txnid] || paymentStatusInfo
+  const currentPaymentDetail = pendingDeposits[paymentParameters.txnid] || paymentStatusInfo
   const currentPaymentStatus = currentPaymentDetail?.paymentStatus
   const startedTime = getMillis(currentPaymentDetail?.createdDate)
-  const remainingTime = DEPOSIT_TIMEOUT - (currentTimestamp - startedTime)
+  const remainingTime = depositTimeout - (currentTimestamp - startedTime)
   const totalSecondsRemaining = Math.max(Math.round((remainingTime / 1000)), 0)
   const seconds = Math.max(totalSecondsRemaining % 60, 0)
   const minutes = Math.max(Math.floor(totalSecondsRemaining / 60), 0)
   const time = `${String(minutes).padStart(2, '0')} : ${String(seconds).padStart(2, '0')}`
+  const transactionTimedOut = totalSecondsRemaining <= 0
 
-  const filteredTransactions = pendingDeposits
-    .filter(pendingDeposit => !closedTransactionIds.includes(pendingDeposit.txnId))
-    .map(pendingDeposit => pendingDepositDetails[pendingDeposit.txnId] || pendingDeposit)
+  const filteredTransactions = useMemo(() => {
+    return Object.values(pendingDeposits as any[])
+      .filter(pendingDeposit => !closedTransactionIds.includes(pendingDeposit.txnId) && pendingDeposit.paymentStatus)
+      .sort((p1, p2) => getMillis(p2.createdDate) - getMillis(p1.createdDate))
+  }, [pendingDeposits, closedTransactionIds.length])
 
   const mainViewStyle = useAnimatedStyle(() => {
     return {
@@ -95,7 +99,7 @@ export const CashierPaymentPending = observer(() => {
   useEffect(() => {
     if (
       showPendingTransactionModal ||
-      (filteredTransactions.find(transaction => transaction.status?.toLowerCase() === PaymentStatus.PENDING) && homeScreenFocused)
+      (filteredTransactions.find(transaction => transaction.paymentStatus?.toLowerCase() === PaymentStatus.PENDING) && homeScreenFocused)
     ) {
       startPaymentStatusPolling()
     } else {
@@ -119,11 +123,11 @@ export const CashierPaymentPending = observer(() => {
   }, [currentPaymentStatus])
 
   useEffect(() => {
-    if (showPendingTransactionModal && totalSecondsRemaining <= 0) {
+    if (transactionTimedOut && showPendingTransactionModal) {
       store.CashierStore.forceFailPayment(currentPaymentDetail.txnId)
       onCloseNudgePress(currentPaymentDetail.txnId)
     }
-  }, [totalSecondsRemaining])
+  }, [transactionTimedOut])
 
   if (!showPendingTransactionModal && !filteredTransactions.length) return null
 
@@ -137,7 +141,7 @@ export const CashierPaymentPending = observer(() => {
               NOTE: <CustomText>Please do not close this screen</CustomText>
             </CustomText>
           </View>
-          <CardView style={[styles.PrimaryCard, styles.PaymentPending]}>
+          <CardView style={styles.PaymentPending}>
             <CustomLottieView style={styles.CustomLottieView} source={paymentPending} loop={true} autoPlay={true} />
             <CustomText style={styles.Timer}>{time}</CustomText>
             <View style={styles.ProcessingContainer}>
@@ -154,6 +158,7 @@ export const CashierPaymentPending = observer(() => {
               transactions={filteredTransactions}
               currentTimestamp={currentTimestamp}
               onCloseNudgePress={onCloseNudgePress}
+              depositTimeout={depositTimeout}
             />
           </Animated.View>
         ) : null

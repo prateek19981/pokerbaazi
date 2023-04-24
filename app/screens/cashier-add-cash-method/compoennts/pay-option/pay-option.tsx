@@ -3,6 +3,7 @@ import { View } from 'react-native'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { images, payOptionImageName } from '@utils'
+import { TransactionSuccessRate } from '@constants'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './pay-option.styles'
@@ -34,7 +35,9 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
   const blockedOptionText = getBlockedOptionText(blockedOption)
 
   const options = optionList?.map((option, index) => {
+
     const imageSource = images[payOptionImageName(option.name, type)]
+    const isDown = option.transactionSuccessRate === TransactionSuccessRate.DOWN
 
     switch (type) {
       case 'recommended': {
@@ -43,6 +46,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
             <CustomTouchableOpacity key={`recommended-section-${index}`} style={styles.RecommendedItemContainer} onPress={() => onOptionPress(option)}>
               <View style={styles.RecommendedIconContainer}>
                 <CustomImage height={30} width={30} source={images[option.imageId]} resizeMode={'contain'}/>
+                {isDown ? <CustomImage style={styles.LowSuccessRateImage} source={images['image_maintenance_icon']} resizeMode={'contain'} /> : null}
               </View>
               <CustomText style={styles.RecommendedText}>{option.displayName}</CustomText>
             </CustomTouchableOpacity>
@@ -65,6 +69,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
                 ? <CustomImage source={imageSource} height={20} width={70} resizeMode={'contain'}/>
                 : <CustomText style={styles.OptionNameUpi}>{option.name}</CustomText>
             }
+            {isDown ? <CustomImage style={styles.LowSuccessRateImage} source={images['image_maintenance_icon']} resizeMode={'contain'} /> : null}
           </CustomTouchableOpacity>
         )
       }
@@ -78,6 +83,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
                   ? <CustomImage source={imageSource} height={25} width={25} />
                   : <CustomText style={styles.OptionName}>{option.name}</CustomText>
               }
+              {isDown ? <CustomImage style={styles.LowSuccessRateImage} source={images['image_maintenance_icon']} resizeMode={'contain'} /> : null}
             </CustomTouchableOpacity>
             <CustomText style={styles.BankName}>{option.name}</CustomText>
           </View>
@@ -92,6 +98,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
                 ? <CustomImage source={imageSource} height={25} width={25} />
                 : <CustomText style={styles.OptionName}>{option.name}</CustomText>
             }
+            {isDown ? <CustomImage style={styles.LowSuccessRateImage} source={images['image_maintenance_icon']} resizeMode={'contain'} /> : null}
           </CustomTouchableOpacity>
         )
       }

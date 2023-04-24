@@ -209,6 +209,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
   HeaderText: {
     color: colors.text,
+    marginHorizontal: 6,
   } as TextStyle,
   CommonText: {
     fontFamily: fonts.regular,
@@ -285,7 +286,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NetBankingContainer: {
     borderRadius: 8,
     padding: 7,
-    paddingBottom: 0,
     backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 

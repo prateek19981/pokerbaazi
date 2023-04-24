@@ -5,7 +5,7 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import Clipboard from '@react-native-community/clipboard'
 
 import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, CashGameListItem, Icon, CustomHorizontalList, GenericErrorLottie } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, ScrollView, Device, trackEventFirebasePurchase, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, Device, trackEventFirebasePurchase, trackCustomEventFirebase } from '@utils'
 import { DIALOG_STATE, COIN_TYPE, GAME_LIST_TYPE, LOBBY_ID, SnackbarStatus, PaymentStatus } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -21,6 +21,274 @@ import { DATE_FORMAT } from '@baazi-games/js-common-utils'
 
 const recentlyPlayedCache = {}
 
+const SUCCESS_BUTTONS = {
+  HomeCashGames: 'PLAY CASH GAMES',
+  PokerTableMain: 'GO BACK TO TABLE',
+  HomeTourneyDetails: 'PLAY TOURNAMENTS',
+  Default: `LET'S GO`,
+}
+const Tickets = observer<any>(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const store = useStores()
+  const { tickets } = store.PaymentStore.paymentStatusInfo || {}
+  const { totalBalance } = store.CashierStore
+
+  const renderTicketItem = ({ item }) => {
+
+    const style = tickets.length > 1 ? styles.TicketSmall : styles.TicketLarge
+
+    return (
+      <Ticket
+        serverUrl={item.serverUrl}
+        serverId={item.serverId}
+        tourneyId={item.tourneyId}
+        name={item.name}
+        time={item.startDate}
+        containerStyle={style}
+      />
+    )
+
+  }
+
+  if (!tickets.length) return null
+
+  return (
+    <>
+      <CustomText style={styles.TicketHeader}>
+        Ticket for Tournament <CustomText style={styles.Registered}>Registered</CustomText>
+      </CustomText>
+      <CustomText style={styles.BalanceHeader}>
+        Total Balance <CustomText style={styles.TotalBalance}> = {`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
+      </CustomText>
+      <View style={styles.TicketContainerMain}>
+        <CustomHorizontalList
+          data={tickets}
+          renderItem={(item) => renderTicketItem(item)}
+          containerStyle={styles.SectionBannerContainer}
+          contentContainerStyle={styles.SectionBannerContainerContent}
+          showIndicator={false}
+        />
+      </View>
+      <View style={styles.DashedBorder} />
+    </>
+  )
+})
+
+const RecommendedGames = observer<any>(() => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const store = useStores()
+  const navigation = useNavigation()
+
+  const { ringList } = store.HomeCashGamesGroupsStore
+  const { recentlyPlayedCashGames } = store.PokerTables
+  const recentlyPlayedCashGame = recentlyPlayedCashGames?.[0]
+
+  const onPressRecommendedGame = useRef((item) => {
+    trackCustomEventFirebase(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore, { ...item })
+    navigation.navigate('HomeCashGamesItemModal', { item })
+  }).current
+
+  const renderRecentlyPlayedItem = useCallback((cashGamesItem) => {
+    const recentlyPlayedItem = {
+      bigBlind: cashGamesItem.bigBlind,
+      coinType: COIN_TYPE.CASH,
+      id: 0,
+      gameId: cashGamesItem.gameType,
+      listType: GAME_LIST_TYPE.CASH_GAME,
+      minBuyIn: 0,
+      playersCount: 0,
+      smallBlind: cashGamesItem.smallBlind,
+      lobbyId: LOBBY_ID.RING_GAME,
+      coinTypeId: COIN_TYPE.CASH,
+    }
+
+    const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
+    const realCashGamesItem = ringList?.find(item => {
+      return (
+        (item.gameId === cashGamesItem.gameType) &&
+        (item.smallBlind === cashGamesItem.smallBlind) &&
+        (item.bigBlind === cashGamesItem.bigBlind)
+      )
+    })
+    recentlyPlayedItem.minBuyIn = realCashGamesItem?.minBuyIn || recentlyPlayedCache[cacheKey]?.minBuyIn || 0
+    recentlyPlayedItem.playersCount = realCashGamesItem?.playersCount || recentlyPlayedCache[cacheKey]?.playersCount || 0
+    recentlyPlayedItem.coinTypeId = realCashGamesItem?.coinTypeId || recentlyPlayedCache[cacheKey]?.coinTypeId || COIN_TYPE.CASH
+    recentlyPlayedItem.coinType = realCashGamesItem?.coinType || recentlyPlayedCache[cacheKey]?.coinType || COIN_TYPE.CASH
+    recentlyPlayedItem.lobbyId = realCashGamesItem?.lobbyId || recentlyPlayedCache[cacheKey]?.lobbyId || LOBBY_ID.RING_GAME
+    recentlyPlayedCache[cacheKey] = recentlyPlayedItem
+
+    return (
+      <CashGameListItem
+        key={`${recentlyPlayedItem.gameId}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.smallBlind}`}
+        item={recentlyPlayedItem}
+        isPlaceholder={false}
+        onPress={() => onPressRecommendedGame(cashGamesItem)}
+        onLongPress={() => {}}
+        isLoading={false}
+        containerStyle={styles.CashGameListItem}
+      />
+    )
+  }, [ringList, isDark])
+
+  if (recentlyPlayedCashGame) {
+    return (
+      <>
+        <CustomText style={styles.RecommendedGameHeader}>Recently Played Game</CustomText>
+        <View style={[styles.DashedBorder, styles.MarginBottom]} />
+        {renderRecentlyPlayedItem(recentlyPlayedCashGame)}
+      </>
+    )
+  }
+  return null
+})
+
+const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const store = useStores()
+
+  const { amount, paymentStatusInfo } = store.PaymentStore
+  const { totalBalance, pendingDeposits, } = store.CashierStore
+
+  const { updatedDate, totalAmount, depositCode, rcb, tickets } = paymentStatusInfo || {}
+  const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
+  const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, 'DD MMM, YYYY [at] hh:mm A')
+
+  return (
+    <View style={styles.PaymentContainerMain}>
+      <View style={styles.PixelEventContainer}>
+        {Device.isProd ? (
+          <BrowserView
+            route={{
+              params: {
+                uri: config.DEPOSIT_SUCCESS_EVENT_URL.replace('__DEPOSIT_AMOUNT__', totalAmount).replace(
+                  '__TRANSACTION_ID__',
+                  currentPaymentInfo?.txnid,
+                ),
+                showHeader: false,
+                shouldStartLoad: false,
+              },
+            }}
+          />
+        ) : null}
+      </View>
+      <CardView style={styles.PrimaryCard}>
+        <View style={styles.PaymentStatusContainer}>
+          <View style={styles.PaymentStatusTextContainer}>
+            <CustomImage source={images['image_deposit_success']} style={styles.PaymentSuccess} />
+            <CustomText style={styles.PaymentStatusText}>Payment Success</CustomText>
+          </View>
+          <CustomText style={styles.PaymentDate}>{transactionDate}</CustomText>
+          {!!depositCode && (
+            <View style={styles.DepositCodeContainer}>
+              <CustomText style={styles.DepositCodeLabel}>Offer Code Applied:</CustomText>
+              <CustomText style={styles.DepositCode}>{depositCode}</CustomText>
+            </View>
+          )}
+          <CustomText style={styles.PaymentLabel}>You’ve deposit</CustomText>
+          <CustomText style={styles.Amount}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
+          {!!rcb && (
+            <CustomText style={styles.DepositText}>
+              <CustomText style={styles.DepositTextBold}>+{Math.round((rcb / (totalAmount - rcb)) * 100)}% Bonus: </CustomText>₹
+              {Math.round(rcb)} Added
+            </CustomText>
+          )}
+          {<CustomText style={styles.BalanceHeader}>
+            Total Balance <CustomText style={styles.TotalBalance}>= {`\u20B9${convertNumberToCommasKLC(totalBalance + amount, false, true)}`}</CustomText>
+          </CustomText> }
+        </View>
+
+        {!!tickets.length && <Tickets />}
+
+        <View style={styles.ButtonContainer}>
+          <CustomTouchableOpacity style={[styles.Button, styles.SuccessButton]} onPress={onPlayCashGamesPress} >
+            <CustomText style={styles.ButtonText}>{SUCCESS_BUTTONS[goBackRoute] || SUCCESS_BUTTONS.Default}</CustomText>
+            <Icon name={'more-arrow'} size={12} color={colors.palette.white}/>
+          </CustomTouchableOpacity>
+        </View>
+        {!tickets.length ? <RecommendedGames /> : null }
+      </CardView>
+      <View style={styles.SecondaryCard}/>
+    </View>
+  )
+})
+
+const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const navigation = useNavigation()
+  const store = useStores()
+
+  const [isCopied, setCopied] = useState(false)
+
+  const { amount, paymentStatusInfo } = store.PaymentStore
+  const { depositCode, minDepositForAppliedCode, txnid, updatedDate } = paymentStatusInfo || {}
+  const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, 'DD MMM, YYYY [at] hh:mm A')
+
+  const onCopyTransactionIdPress = useRef(() => {
+    Clipboard.setString(txnid)
+    setCopied(true)
+  }).current
+
+  const onNeedHelpPress = useRef(() => {
+    const queryString = store.UserStore.getProfileQueryString()
+    navigation.navigate('BrowserView', { uri: `${config.FAQ}?${queryString}`, title: 'FAQs', header: null, showHeader: false })
+  }).current
+
+  const onTryAgainPress = () => {
+    store.PaymentStore.updateAppliedDepositCode(depositCode, minDepositForAppliedCode)
+    navigation.navigate('CashierAddCash', { goBackRoute, goBackRouteParams })
+  }
+
+  return (
+    <View style={styles.PaymentContainerMain}>
+      <CardView style={styles.PrimaryCard}>
+        <View style={styles.PaymentStatusContainer}>
+          <View style={styles.PaymentStatusTextContainer}>
+            <Icon name={'header-cross-filled'} size={16} color={colors.palette.redF4} />
+            <CustomText style={styles.PaymentStatusText}>Payment Failed</CustomText>
+          </View>
+          <CustomText style={styles.PaymentDescription}>
+            If money was deducted from your bank account, kindly contact your bank with the Transaction ID
+          </CustomText>
+          <CustomText style={styles.Amount}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
+        </View>
+        <View style={styles.ButtonContainer}>
+          <CustomTouchableOpacity style={[styles.Button, styles.FailedButton]} onPress={onTryAgainPress}>
+            <CustomText style={styles.ButtonText}>TRY ANOTHER PAYMENT METHOD</CustomText>
+            <Icon name={'more-arrow'} size={12} color={colors.palette.white} />
+          </CustomTouchableOpacity>
+        </View>
+      </CardView>
+      <View style={styles.SecondaryCard}>
+        <CustomText style={styles.TransactionHeader}>Transaction Summary</CustomText>
+        <CustomText style={styles.TransactionDesc}>Your transaction summary mentioned below</CustomText>
+        <View style={styles.TransactionCard}>
+          <View style={[styles.Row, styles.BottomBorder]}>
+            <CustomText style={styles.TransactionCellLabel}>Transaction ID</CustomText>
+            <CustomTouchableOpacity onPress={onCopyTransactionIdPress}>
+              <CustomText style={styles.TransactionCellValue}>
+                {txnid} <Icon name={'copy-icon'} size={15} color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
+              </CustomText>
+            </CustomTouchableOpacity>
+          </View>
+          <View style={styles.Row}>
+            <CustomText style={styles.TransactionCellLabel}>Date and Time</CustomText>
+            <CustomText style={styles.TransactionCellValue}>{transactionDate}</CustomText>
+          </View>
+        </View>
+      </View>
+
+      <CustomText style={styles.FaqText}> Need more help?  <CustomText onPress={onNeedHelpPress} style={styles.ClickHere}>Click Here</CustomText></CustomText>
+
+    </View>
+  )
+})
+
 export const CashierPaymentStatus = observer(({ route }: any) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -29,30 +297,18 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const store = useStores()
 
   const { amount, paymentStatusInfo, paymentParameters } = store.PaymentStore
-  const { totalBalance, pendingDepositDetails } = store.CashierStore
-  const { depositCode, minDepositForAppliedCode, updatedDate, totalAmount, rcb, fppBonus, tickets, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError, txnid } = paymentStatusInfo || {}
+  const { pendingDeposits } = store.CashierStore
+  const { rcb, fppBonus, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
   const { goBackRoute, goBackRouteParams } = route?.params || {}
 
-  const currentPaymentInfo = pendingDepositDetails[paymentStatusInfo.txnId] || paymentStatusInfo
+  const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
 
-  const [isCopied, setIsCopied] = useState(false)
   const [isLoading, setLoading] = useState(true)
 
   const paymentStatus = currentPaymentInfo.paymentStatus?.toLowerCase()
-  const updatedTotalBalance = totalBalance + amount
 
-  const { ringList } = store.HomeCashGamesGroupsStore
-  const { recentlyPlayedCashGames } = store.PokerTables
-
-  const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, 'DD MMM, YYYY [at] hh:mm A')
-  const totalTickets = tickets.length || 0
   const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
   const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
-
-  const onTryAgainPress = () => {
-    store.PaymentStore.updateAppliedDepositCode(depositCode, minDepositForAppliedCode)
-    navigation.navigate('CashierAddCash', { goBackRoute, goBackRouteParams })
-  }
 
   const onPlayCashGamesPress = () => {
 
@@ -60,7 +316,6 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
       navigation.navigate(goBackRoute, goBackRouteParams)
     } else {
       navigation.navigate('Home', goBackRouteParams)
-
     }
   }
 
@@ -82,11 +337,6 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
     } else {
       navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
     }
-  }
-
-  const goToFaq = () => {
-    const queryString = store.UserStore.getProfileQueryString()
-    navigation.navigate('BrowserView', { uri: `${config.FAQ}?${queryString}`, title: 'FAQs', header: null, showHeader: false })
   }
 
   const handleRetry = () => {
@@ -124,200 +374,6 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
     }
   }, [])
 
-  const copyTransactionNumber = useRef(() => {
-    Clipboard.setString(txnid)
-    setIsCopied(true)
-  }).current
-
-  const onPressRecommendedGame = useRef((item) => {
-    navigation.navigate('HomeCashGamesItemModal', { item })
-  }).current
-
-  const renderTicketItem = ({ item }) => {
-
-    const style = tickets.length > 1 ? styles.TicketSmall : styles.TicketLarge
-
-    return (
-      <Ticket
-        serverUrl={item.serverUrl}
-        serverId={item.serverId}
-        tourneyId={item.tourneyId}
-        name={item.name}
-        time={item.startDate}
-        containerStyle={style}
-      />
-    )
-
-  }
-
-  const Tickets = () => {
-    if (totalTickets === 0) return null
-
-    return (
-      <>
-        <CustomText style={styles.TicketHeader}>
-          Ticket for Tournament <CustomText style={styles.Registered}>Registered</CustomText>
-        </CustomText>
-        <CustomText style={styles.BalanceHeader}>
-          Total Balance <CustomText style={styles.TotalBalance}> = {`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
-        </CustomText>
-        <View style={styles.TicketContainerMain}>
-          <CustomHorizontalList
-            data={tickets}
-            renderItem={(item) => renderTicketItem(item)}
-            containerStyle={styles.SectionBannerContainer}
-            contentContainerStyle={styles.SectionBannerContainerContent}
-            showIndicator={false}
-          />
-        </View>
-        <View style={styles.DashedBorder} />
-      </>
-    )
-  }
-
-  const renderRecentlyPlayedItem = useCallback((cashGamesItem) => {
-    const recentlyPlayedItem = {
-      bigBlind: cashGamesItem.bigBlind,
-      coinType: 1,
-      id: 0,
-      gameId: cashGamesItem.gameType,
-      listType: GAME_LIST_TYPE.CASH_GAME,
-      minBuyIn: 20,
-      playersCount: 0,
-      smallBlind: cashGamesItem.smallBlind
-    }
-
-    return (
-      <CashGameListItem
-        key={`${recentlyPlayedItem.gameId}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.smallBlind}`}
-        item={recentlyPlayedItem}
-        isPlaceholder={false}
-        onPress={() => onPressRecommendedGame(cashGamesItem)}
-        isLoading={false}
-      />
-    )
-  }, [])
-
-  const RecommendedGames = () => {
-    const recentlyPlayedCashGame = recentlyPlayedCashGames?.[0]
-    if (recentlyPlayedCashGame) {
-      return (
-        <>
-          <CustomText style={styles.RecommendedGameHeader}>Recently Played Game</CustomText>
-          <View style={[styles.DashedBorder, styles.MarginBottom]} />
-          <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} contentContainerStyle={styles.RecommendedGameContainerWidth}>
-            {renderRecentlyPlayedItem(recentlyPlayedCashGame)}
-          </ScrollView>
-        </>
-      )
-    }
-    return null
-  }
-
-  const PaymentFailed = () => {
-    return (
-      <View style={styles.PaymentContainer}>
-        <CardView style={styles.PrimaryCard}>
-          <View style={styles.PaymentStatusContainer}>
-            <View style={styles.PaymentStatusTextContainer}>
-              <Icon name={'header-cross-filled'} size={16} color={colors.palette.redF4} />
-              <CustomText style={styles.PaymentStatusText}>Payment Failed</CustomText>
-            </View>
-            <CustomText style={styles.PaymentDescription}>
-              If money was deducted from your bank account, kindly contact your bank with the Transaction ID
-            </CustomText>
-            <CustomText style={styles.Amount}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
-          </View>
-          <View style={styles.ButtonContainer}>
-            <CustomTouchableOpacity style={[styles.Button, styles.FailedButton]} onPress={onTryAgainPress}>
-              <CustomText style={styles.ButtonText}>TRY ANOTHER PAYMENT METHOD</CustomText>
-              <Icon name={'more-arrow'} size={12} color={colors.palette.white} />
-            </CustomTouchableOpacity>
-          </View>
-        </CardView>
-        <View style={styles.SecondaryCard}>
-          <CustomText style={styles.TransactionHeader}>Transaction Summary</CustomText>
-          <CustomText style={styles.TransactionDesc}>Your transaction summary mentioned below</CustomText>
-          <View style={styles.TransactionCard}>
-            <View style={[styles.Row, styles.BottomBorder]}>
-              <CustomText style={styles.TransactionCellLabel}>Transaction ID</CustomText>
-              <CustomTouchableOpacity onPress={copyTransactionNumber}>
-                <CustomText style={styles.TransactionCellValue}>
-                  {txnid} <Icon name={'copy-icon'} size={15} color={isCopied ? colors.palette.primaryColor : colors.palette.gre7A7} />
-                </CustomText>
-              </CustomTouchableOpacity>
-            </View>
-            <View style={styles.Row}>
-              <CustomText style={styles.TransactionCellLabel}>Date and Time</CustomText>
-              <CustomText style={styles.TransactionCellValue}>{transactionDate}</CustomText>
-            </View>
-          </View>
-        </View>
-
-          <CustomText style={styles.FaqText}> Need more help?  <CustomText onPress={goToFaq} style={styles.ClickHere}>Click Here</CustomText></CustomText>
-
-      </View>
-    )
-  }
-
-  const PaymentSuccess = () => {
-    return (
-      <View style={styles.PaymentContainer}>
-        <View style={styles.PixelEventContainer}>
-          {Device.isProd ? (
-            <BrowserView
-              route={{
-                params: {
-                  uri: config.DEPOSIT_SUCCESS_EVENT_URL.replace('__DEPOSIT_AMOUNT__', totalAmount).replace(
-                    '__TRANSACTION_ID__',
-                    currentPaymentInfo?.txnid,
-                  ),
-                  showHeader: false,
-                  shouldStartLoad: false,
-                },
-              }}
-            />
-          ) : null}
-        </View>
-        <CardView style={styles.PrimaryCard}>
-          <View style={styles.PaymentStatusContainer}>
-            <View style={styles.PaymentStatusTextContainer}>
-              <CustomImage source={images['image_deposit_success']} style={styles.PaymentSuccess} />
-              <CustomText style={styles.PaymentStatusText}>Payment Success</CustomText>
-            </View>
-            <CustomText style={styles.PaymentDate}>{transactionDate}</CustomText>
-            {!!depositCode && (
-              <View style={styles.DepositCodeContainer}>
-                <CustomText style={styles.DepositCodeLabel}>Offer Code Applied:</CustomText>
-                <CustomText style={styles.DepositCode}>{depositCode}</CustomText>
-              </View>
-            )}
-            <CustomText style={styles.PaymentLabel}>You’ve deposit</CustomText>
-            <CustomText style={styles.Amount}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
-            {!!rcb && (
-              <CustomText style={styles.DepositText}>
-                <CustomText style={styles.DepositTextBold}>+{Math.round((rcb / (totalAmount - rcb)) * 100)}% Bonus: </CustomText>₹
-                {Math.round(rcb)} Added
-              </CustomText>
-            )}
-            {!tickets.length && <CustomText style={styles.BalanceHeader}>
-              Total Balance <CustomText style={styles.TotalBalance}>= {`\u20B9${convertNumberToCommasKLC(updatedTotalBalance, false, true)}`}</CustomText>
-            </CustomText> }
-          </View>
-          {!!tickets.length && <Tickets />}
-          <View style={styles.ButtonContainer}>
-            <CustomTouchableOpacity style={[styles.Button, styles.SuccessButton]} onPress={onPlayCashGamesPress} >
-              <CustomText style={styles.ButtonText}>{['HomeCashGames', 'PokerTableMain'].includes(goBackRoute) ? `PLAY CASH GAMES` : goBackRoute === 'HomeTourneyDetails' ? `PLAY TOURNAMENTS` : `LET'S GO`}</CustomText>
-              <Icon name={'more-arrow'} size={12} color={colors.palette.white}/>
-            </CustomTouchableOpacity>
-          </View>
-          {!tickets.length ? <RecommendedGames /> : <React.Fragment></React.Fragment> }
-        </CardView>
-        <View style={styles.SecondaryCard}></View>
-      </View>
-    )
-  }
-
   const isRcbExist = !!(rcb + '').trim()
 
   return (
@@ -341,7 +397,11 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         </CustomTouchableOpacity>
       </View> : (
         <View style={styles.FullFlex}>
-          {paymentStatus === PaymentStatus.PENDING ? null : paymentStatus === PaymentStatus.FAILED ? <PaymentFailed /> : <PaymentSuccess />}
+
+          {paymentStatus === PaymentStatus.FAILED ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams}/> : null}
+
+          {paymentStatus === PaymentStatus.SUCCESS ? <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute}/> : null}
+
           {isFtd && isRcbExist ? (
             <View>
               <View style={styles.FtdImageContainer}>

@@ -1,4 +1,5 @@
 export const cashierConfig = {
+  depositTimeout: 301000,
   bannedState: ["Andhra Pradesh", "Assam", "Gujarat", "Odisha", "Telangana"],
   suggestedAddCashAmounts: [100, 500, 2500],
   isCommissionWithdrawEnabled: true,

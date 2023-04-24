@@ -1,3 +1,4 @@
+import { ViewStyle } from 'react-native'
 import { COIN_TYPE, GAME_LIST_TYPE } from '@constants'
 
 export interface HomeCashGamesItemInterface {
@@ -33,4 +34,5 @@ export interface ListItemProps {
   gameListType?: GAME_LIST_TYPE
   activeTableCount?: number
   isRecentlyPlayed?: boolean
+  containerStyle?: ViewStyle
 }

@@ -361,7 +361,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PaymentContainer: {
     paddingHorizontal: 26,
-    paddingTop: 36,
+    paddingTop: 28,
+    flexGrow: 1,
+  } as ViewStyle,
+
+  PaymentContainerMain: {
+    paddingHorizontal: 26,
+    paddingTop: 62,
     flexGrow: 1,
   } as ViewStyle,
 
@@ -387,10 +393,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SectionBannerContainerContent: {
     padding: 5,
-  } as ViewStyle,
-
-  RecommendedGameContainerWidth: {
-    width: '100%'
   } as ViewStyle,
 
   PaymentStatusTextContainer: {
@@ -554,7 +556,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DepositCodeContainer: {
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: colors.palette.blue0A1,
+    borderColor: isDark ? colors.palette.greyBF : colors.palette.blue0A1,
     backgroundColor: colors.screenBackgroundColorLow,
     height: 36,
     flexDirection: 'row',
@@ -567,7 +569,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DepositCodeLabel: {
     color: colors.customButtonTextColor,
     fontSize: 12,
-    fontWeight: '500',
   } as TextStyle,
 
   DepositCode: {
@@ -676,6 +677,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: 8,
     color: colors.inverseBlackWhiteColor
   } as TextStyle,
+
+  CashGameListItem: {
+    backgroundColor: isDark ? colors.palette.grey373 : colors.palette.white
+  } as ViewStyle,
+
   CommonText: {
     fontFamily: fonts.medium,
     color: colors.palette.black212,

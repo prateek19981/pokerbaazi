@@ -8,7 +8,6 @@ const CARD_BORDER_RADIUS = 12
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    flex: 1,
     borderRadius: 8,
     height: CARD_HEIGHT,
   } as ViewStyle,

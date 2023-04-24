@@ -1,10 +1,10 @@
-import { types, flow } from 'mobx-state-tree'
+import { cast, flow, types } from 'mobx-state-tree'
 
-import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
+import { DIALOG_STATE, PaymentStatus, SNACKBAR_STATUS } from '@constants'
 import { Api, Sentry } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { Device, TRACK_EVENTS, trackEventCleverTap, getMillis } from '@utils'
+import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { ERROR_CODES } from '../../services/account-api'
 
 export const CashierModel = types
@@ -12,6 +12,7 @@ export const CashierModel = types
   .extend(withRootStore)
   .props({
     neverShowBonusModal: types.optional(types.boolean, false),
+    neverShowCloseNudgeDialog: types.optional(types.boolean, false),
     closedTransactionIds: types.optional(types.array(types.string), [])
   })
   .volatile(() => ({
@@ -41,8 +42,7 @@ export const CashierModel = types
     ftdBonusAmount: 0,
     showBonusEnquiry: false,
     showPendingDeposit: true,
-    pendingDeposits: [],
-    pendingDepositDetails: {},
+    pendingDeposits: {},
     showFailedDeposit: true,
     winAmount: 0,
     depositAmount: 0,
@@ -67,21 +67,19 @@ export const CashierModel = types
       self.showBonusEnquiry = !!balances.fpp_bonus?.have_fpp
 
       if (balances.pending_deposit?.list?.length) {
-        const pendingDeposits = [...self.pendingDeposits]
-        balances.pending_deposit.list.forEach((p) => {
-          if (!pendingDeposits.find(pendingDeposit => pendingDeposit.txnId === p.txnid)) {
-            pendingDeposits.push({
-              status: p.status,
-              txnId: p.txnid,
-              amount: p.amount,
-              createdDate: p.created_date,
-              updatedDate: p.updated_date,
-            })
+        const pendingDeposits = { ...self.pendingDeposits }
+        balances.pending_deposit.list.forEach((pendingDeposit) => {
+          pendingDeposits[pendingDeposit.txnid] = {
+            paymentStatus: pendingDeposit.status,
+            txnId: pendingDeposit.txnid,
+            amount: pendingDeposit.amount,
+            createdDate: pendingDeposit.created_date,
+            updatedDate: pendingDeposit.updated_date,
           }
         })
-        pendingDeposits.sort((p1, p2) => getMillis(p2.createdDate) - getMillis(p1.createdDate))
         self.pendingDeposits = pendingDeposits
       }
+      self.closedTransactionIds = cast(self.closedTransactionIds.filter(transactionId => self.pendingDeposits[transactionId]))
     },
 
     setShowPendingDeposit: (value) => {
@@ -118,6 +116,12 @@ export const CashierModel = types
       }
     },
 
+    setNeverShowCloseNudgeDialog: (value) => {
+      if (self.neverShowCloseNudgeDialog !== value) {
+        self.neverShowCloseNudgeDialog = value
+      }
+    },
+
     toggleNeverShowBonusModal: () => {
       self.neverShowBonusModal = !self.neverShowBonusModal
     },
@@ -142,8 +146,8 @@ export const CashierModel = types
       self.pendingBonuses = []
       self.neverShowBonusModal = false
       self.ftdBonusAmount = 0
-      self.pendingDeposits = []
-      self.closedTransactionIds = []
+      self.pendingDeposits = {}
+      self.closedTransactionIds = cast([])
     },
   }))
   .actions((self) => ({
@@ -245,18 +249,19 @@ export const CashierModel = types
 
     getPendingDepositsStatus: flow(function* () {
       try {
-        const transactionIds = self.pendingDeposits.filter(pendingDeposit => !self.closedTransactionIds.includes(pendingDeposit.txnId)).map(pendingDeposit => pendingDeposit.txnId)
-
+        const transactionIds = Object.keys(self.pendingDeposits).filter(transactionId => (
+          !self.closedTransactionIds.includes(transactionId) &&
+          ![PaymentStatus.SUCCESS, PaymentStatus.FAILED].includes(self.pendingDeposits[transactionId]?.paymentStatus?.toLowerCase())))
         if (transactionIds?.length <= 0) return
 
         const payload = { txn_id: transactionIds.join(',') }
 
         const result = yield Api.getPaymentStatus(payload)
-        const pendingPayments = { ...self.pendingDepositDetails }
+        const pendingPayments = { ...self.pendingDeposits }
         result.msg.forEach(pendingPayment => {
-          pendingPayments[pendingPayment.txnid] = { ...pendingPayment, txnId: pendingPayment.txnid, status: pendingPayment.paymentStatus }
+          pendingPayments[pendingPayment.txnid] = { ...self.pendingDeposits[pendingPayment.txnid], ...pendingPayment }
         })
-        self.pendingDepositDetails = pendingPayments
+        self.pendingDeposits = pendingPayments
       } catch (error) {
         self.rootStore.showApiError({
           error,
@@ -268,8 +273,18 @@ export const CashierModel = types
 
     forceFailPayment: flow(function* (txnId: string) {
       try {
-        const result = yield Api.forceFailPayment({ txn_id: txnId })
-        self.pendingDepositDetails[txnId] = { ...self.pendingDepositDetails[txnId], paymentStatus: result.msg?.status }
+        if (txnId) {
+          const result = yield Api.forceFailPayment({ txn_id: txnId })
+          if (self.pendingDeposits[txnId]) {
+            self.pendingDeposits = {
+              ...self.pendingDeposits,
+              [txnId]: {
+                ...self.pendingDeposits[txnId],
+                paymentStatus: result.msg?.paymentStatus,
+              },
+            }
+          }
+        }
       } catch (error) {
         Sentry.log(JSON.stringify({
           error,

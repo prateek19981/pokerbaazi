@@ -19,7 +19,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NudgeWrapper: {
     flex: 1,
     flexDirection: 'row',
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
   } as ViewStyle,
 
   NudgeWrapperPlaceholder: {

@@ -161,7 +161,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         break
       }
       case TOURNEY_DETAILS_STATUS.BUY_CHIPS: {
-        navigation.navigate('CashierAddCash', { goBackRoute: 'HomeTourneyDetails', goBackRouteParams: { tourney } })
+        navigation.navigate('CashierAddCash', { goBackRoute: 'HomeTourneyDetails', goBackRouteParams: { tourney: { ...tourney } } })
         break
       }
     }

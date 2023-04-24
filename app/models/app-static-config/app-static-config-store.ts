@@ -144,7 +144,6 @@ const staticConfigActions = (self) => ({
         if (data.socialLinkConfig) self.socialLinkConfig = data.socialLinkConfig
 
         if (data.cashierConfig) self.cashierConfig = data.cashierConfig
-        self.cashierConfig = AppStaticConfigData.cashierConfig
 
         if (data.kycConfig) self.kycConfig = data.kycConfig
 

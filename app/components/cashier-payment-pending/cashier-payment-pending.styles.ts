@@ -9,8 +9,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    paddingHorizontal: 26,
-    backgroundColor: colors.palette.blueB67,
+    backgroundColor: colors.screenBackgroundColorLow,
     overflow: 'hidden'
   } as ViewStyle,
 
@@ -24,6 +23,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
     marginVertical: 20,
     alignItems: 'center',
+    marginHorizontal: 26
   } as TextStyle,
 
   NoteTextPrimary: {
@@ -31,28 +31,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
-  PrimaryCard: {
+  PaymentPending: {
     backgroundColor: colors.cardViewBackgroundColor,
     paddingBottom: 24,
     borderRadius: 16,
-    paddingTop: 130,
-  } as ViewStyle,
-
-  PaymentPending: {
+    paddingTop: 40,
     alignItems: 'center',
-    paddingTop: 20,
+    marginHorizontal: 20,
   } as ViewStyle,
 
   CustomLottieView: {
-    height: Device.horizontalScale(280),
-    width: Device.horizontalScale(280),
+    height: Device.horizontalScale(200),
+    width: Device.horizontalScale(200),
   } as ViewStyle,
 
   ProcessingContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 20,
+    marginBottom: 50,
     marginTop: 9,
   } as ViewStyle,
 
@@ -64,6 +61,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   Timer: {
+    marginTop: 20,
     color: colors.inverseBlackWhiteColor,
     fontSize: 45,
     fontFamily: fonts.semibold,

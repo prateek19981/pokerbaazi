@@ -6,7 +6,7 @@ import { useTheme } from '@theme'
 import { Nudge, TinyCarouselReanimated } from '@components'
 import { convertNumberToCommasKLC, getMillis } from '@utils'
 import { useStores } from '@models'
-import { DEPOSIT_TIMEOUT, DIALOG_STATE, PaymentNudgeConfig, PaymentStatus } from '@constants'
+import { DIALOG_STATE, PaymentNudgeConfig, PaymentStatus } from '@constants'
 import { translate } from '@translate'
 
 import { makeStyles } from './payment-nudge.styles'
@@ -14,10 +14,11 @@ import { makeStyles } from './payment-nudge.styles'
 interface PaymentNudgeProps {
   transactions: any[]
   currentTimestamp: number,
-  onCloseNudgePress?: any,
+  depositTimeout: number,
+  onCloseNudgePress: any,
 }
 
-export const NudgeItem = ({ pendingDeposit, currentTimestamp, onCloseNudgePress }) => {
+export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, onCloseNudgePress }) => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -26,11 +27,12 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, onCloseNudgePress 
   const navigation = useNavigation()
 
   const startedTime = getMillis(pendingDeposit.createdDate)
-  const remainingTime = DEPOSIT_TIMEOUT - (currentTimestamp - startedTime)
+  const remainingTime = depositTimeout - (currentTimestamp - startedTime)
   const totalSecondsRemaining = Math.max(Math.round((remainingTime / 1000)), 0)
   const seconds = totalSecondsRemaining % 60
   const minutes = Math.floor(totalSecondsRemaining / 60)
   const time = `${String(minutes).padStart(2, '0')} : ${String(seconds).padStart(2, '0')}`
+  const transactionTimedOut = totalSecondsRemaining <= 0
 
   const paymentStatus = pendingDeposit.paymentStatus?.toLowerCase()
 
@@ -42,25 +44,32 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, onCloseNudgePress 
   }
 
   const onClosePress = () => {
-    store.ToasterStore.showDialog({
-      status: DIALOG_STATE.NONE,
-      header: 'Are you sure you want to close?',
-      message: translate('cashier.statusMyTransactions'),
-      note: null,
-      buttons: [
-        {
-          actionText: 'CANCEL',
-          action: () => null,
-          style: { button: styles.CancelButton, text: styles.CancelButtonText }
-        },
-        {
-          actionText: 'OKAY',
-          action: () => onCloseNudgePress(pendingDeposit.txnId),
-        },
-      ]
-    }, {
-      translate: false
-    })
+    if (store.CashierStore.neverShowCloseNudgeDialog) {
+      onCloseNudgePress(pendingDeposit.txnId)
+    } else {
+      store.ToasterStore.showDialog({
+        status: DIALOG_STATE.NONE,
+        header: 'Are you sure you want to close?',
+        message: translate('cashier.statusMyTransactions'),
+        note: null,
+        buttons: [
+          {
+            actionText: 'CANCEL',
+            action: () => null,
+            style: { button: styles.CancelButton, text: styles.CancelButtonText },
+          },
+          {
+            actionText: 'OKAY',
+            action: () => {
+              store.CashierStore.setNeverShowCloseNudgeDialog(true)
+              onCloseNudgePress(pendingDeposit.txnId)
+            },
+          },
+        ],
+      }, {
+        translate: false,
+      })
+    }
   }
 
   const onRetryPress = () => {
@@ -74,10 +83,10 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, onCloseNudgePress 
   }
 
   useEffect(() => {
-    if (totalSecondsRemaining <= 0 && isPending) {
+    if (transactionTimedOut && isPending) {
       store.CashierStore.forceFailPayment(pendingDeposit.txnId)
     }
-  }, [totalSecondsRemaining])
+  }, [transactionTimedOut])
 
   return (
     <Nudge
@@ -97,13 +106,13 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, onCloseNudgePress 
 }
 export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = (props) => {
 
-  const { transactions, currentTimestamp, onCloseNudgePress } = props
+  const { transactions, currentTimestamp, depositTimeout, onCloseNudgePress } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const renderItem = useCallback(({ item: pendingDeposit }) => {
-    return <NudgeItem pendingDeposit={pendingDeposit} onCloseNudgePress={onCloseNudgePress} currentTimestamp={currentTimestamp}/>
+    return <NudgeItem pendingDeposit={pendingDeposit} onCloseNudgePress={onCloseNudgePress} currentTimestamp={currentTimestamp} depositTimeout={depositTimeout}/>
   }, [currentTimestamp])
 
   if (!transactions?.length) return null
