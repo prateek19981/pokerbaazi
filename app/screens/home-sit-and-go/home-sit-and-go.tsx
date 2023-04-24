@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { InteractionManager, View } from 'react-native'
-import { CommonActions, StackActions, useFocusEffect, useNavigation } from '@react-navigation/native'
+import { View } from 'react-native'
+import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -103,22 +103,6 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   const onTourneyRefresh = useRef(() => {
     fetchTourneyList(true)
   }).current
-
-  useEffect(() => {
-    if (store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable') {
-      InteractionManager.runAfterInteractions(() => {
-        // For preventing crash when opening table using active badge in android
-        setTimeout(() => {
-          const numberOfRoutesToPop = store.NavigationState.currentRouteName === 'HomeTourney' ? 1 : 2
-          const popAction = StackActions.pop(numberOfRoutesToPop)
-          navigation.dispatch(popAction)
-        }, 200)
-
-      })
-    } else {
-      navigation.setParams({ from: null } as never)
-    }
-  }, [store.PokerTables.isFocused])
 
   useFocusEffect(useCallback(() => { // Why to use useFocusEffect here
     if (store.isLobbyConnected) {
