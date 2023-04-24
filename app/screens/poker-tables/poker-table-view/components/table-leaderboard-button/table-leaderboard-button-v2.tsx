@@ -12,9 +12,6 @@ import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-s
 import { styles } from './table-leaderboard-button-v2.styles'
 import { colors } from '@theme'
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
-import { async } from 'validate.js'
-import { View } from 'react-native'
-import moment from 'moment'
 import { TOURNEY_TYPE } from '@constants'
 
 interface TableTopUpProps {
@@ -33,7 +30,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const { table, sharedComponents } = props
   const { gameState } = table.c
 
-  const { tableLeaderboardData } = store.LeaderboardStore
+  const { cashLeaderboardData, tableLeaderboardData, filterDetails } = store.LeaderboardStore
 
   const previousLeaderboardId = useRef('')
 
@@ -101,7 +98,6 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
           interval.current.shouldAnimate = true
         }
         let progress = getProgress()
-        // console.log("Progress : ", progress, interval.current)
         if (progress > 101 && previousLeaderboardId.current !== leaderboardData?.leaderboardId) {
           previousLeaderboardId.current = leaderboardData?.leaderboardId
           progress = 0
@@ -119,7 +115,6 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   useEffect(() => {
     if (Object.keys(tableLeaderboardData).length && table?.id && tableLeaderboardData?.[table?.id]) {
-      // console.log("table ", tableLeaderboardData)
       const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName, selectedPromotionIndex } = tableLeaderboardData[table?.id] || {}
       // const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName, selectedPromotionIndex } = leaderboardData || {}
       const leaderBoardFinished = false
@@ -130,8 +125,11 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         groupId,
         leaderBoardFinished,
       )
-      // const startTime = leaderboardTypeDetails?.intervals?.[0].startTime
-      // const endTime = leaderboardTypeDetails?.intervals?.[0].endTime
+      cashLeaderboardData.forEach((element, index) => {
+        if (promotionType === element.promotionType) {
+          filterDetails.updateSelectedPromotion(selectedPromotionIndex, promotionType)
+        }
+      })
       const startTime = leaderboardTypeDetails?.startTime
       const endTime = leaderboardTypeDetails?.endTime
       interval.current.startTime = startTime

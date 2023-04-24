@@ -1,5 +1,5 @@
 import React from 'react'
-import { View, ImageBackground, Image, Alert } from 'react-native'
+import { View, Image } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
@@ -89,7 +89,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const { dailyLbWinnings, currentLBWinnings } = store.UserStore
+  const { currentLBWinnings } = store.UserStore
 
   const onContainerPress = () => navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
 

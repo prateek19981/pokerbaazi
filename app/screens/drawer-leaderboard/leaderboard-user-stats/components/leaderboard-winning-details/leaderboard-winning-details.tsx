@@ -96,7 +96,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
     currentMonthEarnings = '-',
     earningSince = '-',
     promotionEarnings,
-    promotionWiseEarnings
+    promotionWiseEarnings = []
   } = userEarningDetails
 
   const showItemDetails = (type: string) => {
@@ -207,7 +207,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
           />
         ) : null} */}
 
-        {promotionWiseEarnings.map(item => <LeaderboardGroupItem key={item.id}
+        {[...promotionWiseEarnings].reverse().map(item => <LeaderboardGroupItem key={item.id}
             title={item.label || ''}
             amount={item.earnings || '0' }
             isActive={item.isActive}

@@ -54,10 +54,11 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
 
 export const WinnersDefault = (props: WinnersDefaultProps) => {
   const { topUsers, isPodium, showEmptyComponentInList, leaderboardTypeDetails, onUserPress, stakesGroup } = props
-  const { intervals, isActive, endDate, endTime } = leaderboardTypeDetails
+  const { intervals, isActive, endDate, startTime, endTime } = leaderboardTypeDetails
   const points = leaderboardTypeDetails.pointCriteria !== 'coins' ? 'POINTS ' : 'COINS '
 
-  const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
+  // const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
+  const countDownTime = getCountDown(startTime, endTime)
   const currentDate = getDateInUTC(new Date(), true)
   const end = getDateInUTC(new Date(`${endDate} ${endTime}`), true)
   const isAfterEndDate = checkIsAfter(currentDate, end)

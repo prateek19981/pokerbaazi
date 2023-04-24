@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, FlatList, ImageBackground, TextStyle, View, ViewStyle } from 'react-native'
+import { FlatList, ImageBackground, TextStyle, View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -13,7 +13,7 @@ import {
   ScreenHeader,
   SwipeModal,
 } from '@components'
-import { checkIsAfter, DATE_FORMAT, Device, formatDate, getMillis, images } from '@utils'
+import { DATE_FORMAT, Device, formatDate, images } from '@utils'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE, LEADERBOARD_INFO_COLOR_CONFIG, STAKES_IMAGE_BACKGROUND } from '@constants'
@@ -367,7 +367,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       isAfterStartTime,
     } = getLeaderboardDetails(board, isDark)
 
-    navigation.setParams({ groupId: board?.id || groupId, startingIn: text, isIntervalActive, leaderBoardFinished: finished, isAfterStartTime } as never)
+    navigation.setParams({ groupId: board?.id, startingIn: text, isIntervalActive, leaderBoardFinished: finished, isAfterStartTime } as never)
     refreshUserList(gameType, board.id, { index, date, time: timePickerItems[index].value })
     setShow(false)
   }

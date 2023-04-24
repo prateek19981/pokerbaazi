@@ -2,16 +2,11 @@ import React, { forwardRef, memo, Ref, useCallback, useRef } from 'react'
 import { FlatList, ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { config } from '@config'
-
-import LeaderboardTwo from '../../../assets/winner-two-icon.svg'
-import LeaderboardOne from '../../../assets/winner-one-icon.svg'
-import LeaderboardThree from '../../../assets/winner-three-icon.svg'
-import { UserRank } from '../user-rank/user-rank'
 
 import { ListItemProps, UserListProps } from './user-list.props'
 import { makeStyles } from './user-list.styles.v2'
@@ -378,7 +373,6 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
           renderItem={renderItem}
           keyExtractor={(item) => `${item.section || item.rank}`}
           contentContainerStyle={styles.FlatListContentContainer}
-          stickyHeaderIndices={showEmptyComponentInList || !!promotionType ? [2] : [1]}
         />
       )}
     </>
