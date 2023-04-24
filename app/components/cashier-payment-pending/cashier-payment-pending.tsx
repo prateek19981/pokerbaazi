@@ -121,6 +121,7 @@ export const CashierPaymentPending = observer(() => {
   useEffect(() => {
     if (showPendingTransactionModal && totalSecondsRemaining <= 0) {
       store.CashierStore.forceFailPayment(currentPaymentDetail.txnId)
+      onCloseNudgePress(currentPaymentDetail.txnId)
     }
   }, [totalSecondsRemaining])
 
