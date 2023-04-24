@@ -86,7 +86,6 @@ export const UpdateUsernameTileView = observer(() => {
     <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
       <ImageBackground
         source={images['edit_username_home_tile_bg']}
-        style={styles.ImageBgStyle}
         imageStyle={styles.ImageBgImageStyle}
       >
         <TileView />
