@@ -133,7 +133,7 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
         emptyListMessage={translate(`emptyStateMessages.noSitAndGosAvailableText`)}
         loaderComponent={
           config.ENABLE_SHIMMER_PLACEHOLDER
-            ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
+            ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={[styles.ShimmerPlaceholderContainer, styles.ShimmerPlaceholderContainerSng]} />
             : null
         }
       />
