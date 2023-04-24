@@ -308,7 +308,20 @@ const pokerTableModelHooks = (self) => ({
             })
             self.room.setUserList(self.room.userList
               .filter((users) => users.username === currentUserName))
-          } else if (data.code === TABLE_QUIT_REASON.DUE_TO_PLAYER_REQUEST || data.code === TABLE_QUIT_REASON.DUE_TO_DISABLED_CONFIG_ID) {
+          } else if (data.code === TABLE_QUIT_REASON.DUE_TO_PLAYER_REQUEST) {
+            self.room.setUserList([])
+          } else if ([TABLE_QUIT_REASON.DUE_TO_TABLE_EXPIRATION, TABLE_QUIT_REASON.DUE_TO_DISABLED_CONFIG_ID].includes(data.code)) {
+            const playerHide = { timestamp: null, seatId: 0 }
+            const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
+            if (seatId) {
+              playerHide.seatId = seatId
+            }
+            const tableGameState = self.room.gameState
+            tableGameState.setState({ userInGame: false, userSeated: false })
+            self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
+            self.room.fireAnimationEvent('table-player-hide', playerHide)
+            self.room.fireAnimationEvent('table-rejoin-hide', { isAutoSitout: false })
+            self.room.fireAnimationEvent('table-closed', {})
             self.room.setUserList([])
           }
 
@@ -317,7 +330,7 @@ const pokerTableModelHooks = (self) => ({
           if (self.rootStore.PokerTables?.openTables?.length === 0) {
             self.rootStore.PokerTables.setJoinSimilarInProgress(false)
           }
-          if (![TABLE_QUIT_REASON.DUE_TO_PLAYER_REQUEST, TABLE_QUIT_REASON.DUE_TO_DISABLED_CONFIG_ID, TABLE_QUIT_REASON.DUE_TO_SITOUT].includes(data.code)) {
+          if (![TABLE_QUIT_REASON.DUE_TO_TABLE_EXPIRATION, TABLE_QUIT_REASON.DUE_TO_PLAYER_REQUEST, TABLE_QUIT_REASON.DUE_TO_DISABLED_CONFIG_ID, TABLE_QUIT_REASON.DUE_TO_SITOUT].includes(data.code)) {
             self.room.fireAnimationEvent('table-show-finding-opponents', { timestamp: null })
           }
         }

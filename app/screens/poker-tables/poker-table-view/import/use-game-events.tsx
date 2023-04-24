@@ -828,7 +828,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
 
         if (event === 'table-closed') {
-          setPlayerSeatEmpty(currentUserSeatedRef.current || gameState?.isTourney || gameState?.isZoomGame)
+          setPlayerSeatEmpty(true)
 
           Promise.all(
             points.seats.map(async (_, seatId) => {
