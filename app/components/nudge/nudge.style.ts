@@ -6,6 +6,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 56,
     width: '100%',
     borderColor: colors.palette.black,
+  } as ViewStyle,
+
+  ContainerShadow: {
     elevation: 1,
     shadowColor: colors.palette.black,
     shadowOffset: { width: 0, height: 2 },

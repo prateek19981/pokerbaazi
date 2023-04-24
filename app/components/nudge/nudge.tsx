@@ -19,6 +19,7 @@ interface NudgeProps {
   paymentStatus?: string
   showActionItem?: boolean
   showLoader?: boolean
+  showShadow?: boolean
   actionTextStyle?: TextStyle
   onContainerPress?: () => void
   onActionItemPress?: () => void
@@ -54,6 +55,7 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
     icon,
     containerStyle,
     showLoader,
+    showShadow = true,
     showDismissIcon = true,
     showActionItem = true,
     onContainerPress,
@@ -66,7 +68,7 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
   const styles = makeStyles(colors, isDark)
 
   return (
-    <CustomTouchableOpacity style={[styles.NudgeContainer, containerStyle]} onPress={onContainerPress} activeOpacity={1}>
+    <CustomTouchableOpacity style={[styles.NudgeContainer, showShadow ? styles.ContainerShadow : null, containerStyle]} onPress={onContainerPress} activeOpacity={1}>
       {
         showLoader ? (
           <NudgeLoader styles={styles} />

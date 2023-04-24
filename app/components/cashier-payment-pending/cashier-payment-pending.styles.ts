@@ -15,7 +15,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderIcon: {
-    marginTop: 100,
     alignSelf: 'flex-end'
   } as ViewStyle,
 

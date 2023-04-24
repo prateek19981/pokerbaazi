@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CardView, CustomLottieView, CustomText, Icon, PaymentNudge } from '@components'
+import { CardView, CustomLottieView, CustomText, Icon, PaymentNudge, ScreenHeader } from '@components'
 import { useTheme } from '@theme'
 import { animateTiming, Device, getMillis } from '@utils'
 import { DEPOSIT_TIMEOUT, PaymentStatus } from '@constants'
@@ -130,7 +130,7 @@ export const CashierPaymentPending = observer(() => {
     <>
       <Animated.View style={[styles.PaymentContainer, mainViewStyle]} >
         <Animated.View style={mainViewContentStyle} >
-          <Icon onPress={onHeaderIconPress} name={'table-arrow-down'} size={20} color={colors.palette.white} style={styles.HeaderIcon}/>
+          <ScreenHeader title={'Payment Status'} showBackButton={false} rightComponent={<Icon onPress={onHeaderIconPress} name={'table-arrow-down'} size={20} color={colors.palette.white} style={styles.HeaderIcon}/>}/>
           <View style={styles.PendingNote}>
             <CustomText style={styles.NoteTextPrimary}>
               NOTE: <CustomText>Please do not close this screen</CustomText>

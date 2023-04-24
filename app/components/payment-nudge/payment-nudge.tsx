@@ -91,6 +91,7 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, onCloseNudgePress 
       showDismissIcon={nudgePaymentStatus?.showCloseIcon}
       paymentStatus={paymentStatus}
       actionTextStyle={isPending && styles.Timer}
+      showShadow={false}
     />
   )
 }
