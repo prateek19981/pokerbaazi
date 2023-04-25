@@ -179,6 +179,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
     ActiveText: {
       fontSize: 14,
       color: colors.palette.white,
+      fontFamily: fonts.regular
     } as TextStyle,
 
     Arrow: {

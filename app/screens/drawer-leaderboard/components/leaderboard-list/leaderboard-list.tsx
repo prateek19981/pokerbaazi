@@ -301,13 +301,14 @@ export const LeaderboardList = ({ listData, listType, promotionType, selectedPro
     [],
   )
 
-  const renderItem = useRef(({ item }) => {
+  const renderItem = useRef(({ item, index }) => {
     return (
       <MyLeaderboardListItem
         item={item}
         listType={listType}
         promotionType={promotionType}
         selectedPromotionIndex={selectedPromotionIndex}
+        index={index}
       />
     )
   }).current

@@ -1,18 +1,15 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FlatList, View } from 'react-native'
-import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { ActivityIndicator, FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomPicker, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
-import { DATE_FORMAT, Device, formatDate } from '@utils'
+import { CustomView, Icon, LoadProgress, ScreenHeader } from '@components'
+import { DATE_FORMAT, formatDate } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { UserList } from './components/user-list/user-list'
 
 import { makeStyles } from './leaderboard-info-type2.styles'
-
-const MAX_SCROLL_ITEMS = 20
 
 interface FieldProps {
   label: string
@@ -115,7 +112,14 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
     <View style={styles.Container}>
       <ScreenHeader title={title || `${leaderboardTypeDetails?.name}`} containerStyle={styles.HeaderContainer} showBackButton={false} />
       {leaderboardTypeDetails && isLoading ? (
-        <LoadProgress />
+        <CustomView style={styles.LoaderContainer}>
+        <ActivityIndicator
+          animating={true}
+          hidesWhenStopped={true}
+          color={colors.palette.white}
+          size="large"
+        />
+        </CustomView>
       ) : (
         <>
           <View style={styles.ListHeaderContainer}>
@@ -142,7 +146,6 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
           </View>
         </>
       )}
-      {/* <FloatingRedirection type={gameType === 'cash' ? 'cash' : 'tournament'} goBackRoute={'Leaderboards'} isBottomTab={true} /> */}
     </View>
   )
 })

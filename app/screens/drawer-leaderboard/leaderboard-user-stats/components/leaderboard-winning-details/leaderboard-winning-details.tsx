@@ -116,7 +116,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
     let selectedPromotionIndex = cashLeaderboardData.findIndex(p => p.promotionType === promotionType.id && checkDateInBetween(p.promotionStartDate, p.promotionEndDate, Date.now()))
     selectedPromotionIndex = selectedPromotionIndex === -1 ? 0 : selectedPromotionIndex // If no leaderboard is active
     store.LeaderboardStore.filterDetails.updateSelectedPromotion(selectedPromotionIndex, promotionType.id)
-    navigation.navigate('CashLeaderboardListing', { title: cashLeaderboardData[selectedPromotionIndex]?.promotionName, promotionType: promotionType.id, selectedPromotionIndex, promotionPrize: promotionType.earnings, promotionTitle: promotionType.label })
+    navigation.navigate('CashLeaderboardListing', { title: cashLeaderboardData[selectedPromotionIndex]?.promotionName, promotionType: promotionType.id, selectedPromotionIndex, promotionPrize: promotionType.earnings, promotionTitle: promotionType.label, prizeTitle: 'Winnings' })
   }
 
   return (

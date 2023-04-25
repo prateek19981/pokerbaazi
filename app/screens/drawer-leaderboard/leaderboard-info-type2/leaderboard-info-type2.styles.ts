@@ -238,6 +238,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 30,
     height: 30,
     transform: [{ rotate: '180deg' }]
+  } as ViewStyle,
+  LoaderContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
   } as ViewStyle
 
 })

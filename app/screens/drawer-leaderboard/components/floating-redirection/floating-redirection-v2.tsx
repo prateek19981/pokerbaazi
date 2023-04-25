@@ -30,7 +30,7 @@ export const FloatingRedirection = (props: FloatingRedirectionProps) => {
   const { type, goBackRoute = null, goBackParams = {}, isBottomTab = false, animated = false } = props
   const title = type === 'cash' ? 'CASH GAMES' : 'TOURNAMENTS'
 
-  const right = useSharedValue(0)
+  const right = useSharedValue(120)
   const onPress = () => {
     if (type === 'cash') {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, goBackRoute, goBackParams })
@@ -41,9 +41,9 @@ export const FloatingRedirection = (props: FloatingRedirectionProps) => {
 
   useFocusEffect(() => {
     if (animated) {
-      const first = withDelay(2000, withTiming(120))
-      const second = withDelay(2000, withTiming(0))
-      right.value = withRepeat(withSequence(first, second), -1)
+      const first = withDelay(2000, withTiming(0))
+      const second = withDelay(2000, withTiming(120))
+      right.value = withRepeat(withSequence(first, second), 2)
     }
 
     return () => {

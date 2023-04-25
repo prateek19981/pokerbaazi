@@ -11,6 +11,7 @@ import { CashLeaderboardDashboardListingItem } from '../components/cash-leaderbo
 import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-list-item'
 import { colors } from '@theme'
 import { useStores } from '@models'
+import { FloatingRedirection } from '../components/floating-redirection'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -92,14 +93,11 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
       </View>
 
       <LeaderboardDashboardListingItem
-        // tab={{
-        //   name: LEADERBOARD_TABS.tournaments.name,
-        //   label: LEADERBOARD_TABS.myLeaderboards.label,
-        //   image: () => <WinnerPodium height={96}/>,
-        // }}
         tab={leaderboardDashboardConfig.leaderboardDashboardList[2]}
         onPress={() => navigation.navigate('MyLeaderboards', { listType: LEADERBOARD_TABS.myLeaderboards })}
       />
+
+      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} animated={true} />
     </View>
   )
 }

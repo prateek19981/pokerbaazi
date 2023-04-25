@@ -24,15 +24,12 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
   const { filterDetails, filteredPromotions } = store.LeaderboardStore
   const leaderboardCashListBanners = store?.AppConfigStore?.leaderboardCashList
 
-  useFocusEffect(useCallback(() => {
+  useEffect(() => {
     (async () => {
       setIsLoading(true)
       await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
       setIsLoading(false)
     })()
-  }, []))
-
-  useEffect(() => {
     return () => {
       store.LeaderboardStore.filterDetails.clearFilters()
     }

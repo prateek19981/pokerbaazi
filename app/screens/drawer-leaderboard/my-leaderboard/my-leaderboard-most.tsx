@@ -18,11 +18,10 @@ export const MyLeaderboardMost = observer((props: any) => {
 
   const banners = store?.AppConfigStore?.leaderboardCashList || []
 
-  const { cashLeaderboardData, filteredCashLeaderBoard, filterDetails, myMostLeaderboards } = store.LeaderboardStore
+  const { myMostLeaderboards } = store.LeaderboardStore
 
   return (
     <View style={styles.Container}>
-      {/* <CurrentPromotion styles={styles.Promotion} /> */}
       <View style={styles.BannerContainer}>
       {banners.length ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.CASH_GAME} /> : null}
       </View>

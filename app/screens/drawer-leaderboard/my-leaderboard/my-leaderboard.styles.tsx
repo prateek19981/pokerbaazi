@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
     fontSize: 18,
     color: colors.text,
     marginTop: 10,
-    marginBottom: 30
+    marginBottom: 20
   } as TextStyle,
   ErrorButton: {
     marginTop: 20,
