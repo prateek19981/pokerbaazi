@@ -76,7 +76,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
   RankText: {
     fontFamily: fonts.bold,
-    fontSize: 28,
+    fontSize: 24,
     paddingVertical: 2,
   } as TextStyle,
   durationInfo: {
@@ -104,7 +104,8 @@ export const styles = StyleSheet.create({
   durationText: {
     fontFamily: fonts.medium,
     fontSize: 16,
-    color: colors.text
+    color: colors.text,
+    paddingLeft: 5
   } as TextStyle,
   CoinsWinningText: {
     fontFamily: fonts.regular,

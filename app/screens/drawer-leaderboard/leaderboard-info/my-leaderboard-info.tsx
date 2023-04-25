@@ -13,7 +13,7 @@ import {
   ScreenHeader,
   SwipeModal,
 } from '@components'
-import { DATE_FORMAT, Device, formatDate, images } from '@utils'
+import { DATE_FORMAT, Device, checkIsAfter, checkIsBefore, formatDate, getMillis, images } from '@utils'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE, LEADERBOARD_INFO_COLOR_CONFIG, STAKES_IMAGE_BACKGROUND, MY_LEADERBOARD_LOADER_COLORS } from '@constants'
@@ -271,6 +271,9 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }
 
   const onTimePress = () => {
+    if (checkIsAfter(date, formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD))) {
+      return
+    }
     setShow(true)
   }
 
@@ -342,13 +345,28 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      if (_date !== new Date().toISOString()?.slice(0, 10)) { // selected previous date
+      const { endTime } = leaderboardTypeDetails
+      const dateSliced = formatDate(new Date(), `${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_mm_ss}`) || ''
+      const isLeaderboardFinished = checkIsBefore(`${selectedDate} ${endTime}`, `${dateSliced}`)
+      const leaderboardNotStarted = checkIsAfter(`${selectedDate} ${time}`, `${dateSliced}`)
+
+      if (isLeaderboardFinished) {
         leaderboardTypeDetails.isActive = false
         navigation.setParams({ isIntervalActive: false, leaderBoardFinished: true, startingIn: 'Finished' } as never)
-      } else { // selected current date
+      } else if (leaderboardNotStarted) {
+        leaderboardTypeDetails.isActive = false
+        navigation.setParams({ isIntervalActive: false, leaderBoardFinished: false, startingIn: 'not started' } as never)
+      } else {
         leaderboardTypeDetails.isActive = true
         navigation.setParams({ isIntervalActive: true, leaderBoardFinished: false, startingIn: 'Active Now' } as never)
       }
+      // if (_date !== new Date().toISOString()?.slice(0, 10)) { // selected previous date
+      //   leaderboardTypeDetails.isActive = false
+      //   navigation.setParams({ isIntervalActive: false, leaderBoardFinished: true, startingIn: 'Finished' } as never)
+      // } else { // selected current date
+      //   leaderboardTypeDetails.isActive = true
+      //   navigation.setParams({ isIntervalActive: true, leaderBoardFinished: false, startingIn: 'Active Now' } as never)
+      // }
       refreshUserList(gameType, groupId, { index: itemIndex, date: _date, time })
     })()
     setShow(false)
@@ -368,6 +386,10 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       finished = false,
       isAfterStartTime,
     } = getLeaderboardDetails(board, isDark)
+
+    // const { endTime } = leaderboardTypeDetails
+    // const dateSliced = formatDate(new Date(), `${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_mm_ss}`) || ''
+    // const isLeaderboardFinished = checkIsBefore(`${date} ${board?.endTime}`, `${dateSliced}`)
 
     navigation.setParams({ groupId: board?.id, startingIn: text, isIntervalActive, leaderBoardFinished: finished, isAfterStartTime } as never)
     refreshUserList(gameType, board.id, { index, date, time: timePickerItems[index].value })
@@ -395,7 +417,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const onDateConfirm = (date) => {
     hideDatePicker()
-    const dateSliced = date.toISOString()?.slice(0, 10) || ''
+    const dateSliced = formatDate(date, DATE_FORMAT.YYYY_MM_DD) || ''
     setDate(dateSliced)
     if (leaderboardTypeDetails?.filterType === 'date_time') {
       leaderboardTypeDetails?.intervals.length > 1 ? setShow(true) : selectionDone(0, dateSliced)
@@ -519,6 +541,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           isIntervalActive,
           leaderBoardFinished,
         )
+        filter.date = date
         refreshUserList(gameType, groupId, filter, overrideParams)
       }
     })()
@@ -612,8 +635,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       </View>
 }
 
-</View>
-
+    </View>
           <RNDateTimePickerModal
             onChange={(event) => onChange(event)}
             customCancelButtonIOS={() => null}
