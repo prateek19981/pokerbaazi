@@ -63,6 +63,13 @@ export const STAKES_COLOR_CONFIG = {
   high: { gradient: ['#B56700', '#FFD97A'], backgroundColor: colors.palette.yellow2302, dark: colors.palette.yellow704 + '70' },
 }
 
+export const MY_LEADERBOARD_LOADER_COLORS = {
+  micro: ['#FDA883', '#FFCFBA'],
+  low: ['#9FDDFF', '#C6EBFF'],
+  mid: ['#BEA2E1', '#CFB4F1'],
+  high: ['#F8DCA1', '#FFF2D6']
+}
+
 export const CONGRATULATIONS_MODAL_CONFIG = {
   micro: { backgroundColor: colors.palette.red401, dark: colors.palette.red303 + '70', headerImage: 'image_red_oval_shape', borderGradient: [colors.palette.redF4A, colors.palette.redA0E, colors.palette.red34F], rankBackground: colors.palette.brownF3B },
   low: { backgroundColor: colors.palette.blue753, dark: colors.palette.purple13E + '70', headerImage: 'image_blue_oval_shape', borderGradient: [colors.palette.blue1CF + '51', colors.palette.blueCB5 + 'ED', colors.palette.blue5DD + '00'], rankBackground: colors.palette.blueE81 },

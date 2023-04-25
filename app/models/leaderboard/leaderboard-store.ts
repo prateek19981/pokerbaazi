@@ -158,6 +158,11 @@ const leaderboardActions = (self) => ({
     try {
       const { msg } = yield Api.getMyLeaderboards(params)
       self.myLeaderboardData = msg || {}
+      self.myLeaderboardData.mostLeaderboard.forEach(item => {
+        item.userData.rank = 0
+        item.userData.coins = 'N/A'
+        item.userData.winnings = 'N/A'
+      })
     } catch (e) {
       return null
     }
@@ -376,7 +381,7 @@ const leaderboardActions = (self) => ({
     try {
       // params.gameType = 'cash'
       const { date, time } = filter
-      const params = { leaderboard_id: groupId, start_date: `${date} ${time}`, gameType: 'cash' }
+      const params = { group_id: groupId, start_date: `${date} ${time}`, gameType: 'cash' }
       self.isErrorUserList = false
       self.lastFilter = filter
       const { msg } = yield Api.getLeaderboardUsers(params)

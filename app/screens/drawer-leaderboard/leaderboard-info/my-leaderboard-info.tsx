@@ -16,7 +16,7 @@ import {
 import { DATE_FORMAT, Device, formatDate, images } from '@utils'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
-import { DIALOG_STATE, LEADERBOARD_INFO_COLOR_CONFIG, STAKES_IMAGE_BACKGROUND } from '@constants'
+import { DIALOG_STATE, LEADERBOARD_INFO_COLOR_CONFIG, STAKES_IMAGE_BACKGROUND, MY_LEADERBOARD_LOADER_COLORS } from '@constants'
 
 import BlueInfoIcon from '../../../components/toaster/assets/blue-info-icon.svg'
 import { UserList } from './components/user-list/user-list'
@@ -28,6 +28,7 @@ import DateContainer from './components/date-container/date-container'
 import Arrow from '../assets/gradient-arrow.svg'
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 import { getLeaderboardDetails } from '../components/my-leaderboard-list-item'
+import { Loader } from './components/loader/loader'
 
 const MAX_SCROLL_ITEMS = 20
 
@@ -537,14 +538,14 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         onBackButtonPress={goBackRoute && onBackButtonPress}
         containerStyle={styles.HeaderContainer}
       />
-      {(isAfterStartTime && !!filterHeaderText) ? <View style={styles.DateContainer}>
+      {(isAfterStartTime && !!filterHeaderText && !isLoading) ? <View style={styles.DateContainer}>
               <DateContainer gameType={gameType} stakesGroup={stakesGroup} date={dateFormat()[0]} time={dateFormat()[1]} onPress={promotionType !== 'myLeaderboard' ? filterTypeDate : null} onTimePress={promotionType !== 'myLeaderboard' ? onTimePress : null} />
             </View> : null
             }
       </ImageBackground>
 
       {isLoading ? (
-        <LoadProgress />
+        <Loader colors={MY_LEADERBOARD_LOADER_COLORS[stakesGroup]} />
       ) : (
         <>
           <View style={styles.ListHeaderContainer}>
