@@ -342,7 +342,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
         const result = { seatId: null, status: null, timestamp: 0 }
 
         result.seatId = this.parseInt(user.seatId)
-        result.status = 'none'
+        result.status = currentUser?.isPlaying ? 'empty' : 'none'
         result.timestamp = params.timestamp
 
         this.fireAnimationEvent('table-player-status', result)
