@@ -16,6 +16,7 @@ import {
   getCountDownTime,
   getDateDifference,
   getDateFromTime,
+  getDateFromTimer,
   getDateInUTC,
   getFormattedDate,
   images,
@@ -129,7 +130,7 @@ export const getLeaderboardDetails = (item, isDark) => {
         }
       }
     }
-    const leaderbordDate = moment().add(time.substring(0, time.length - 1), time.substring(time.length - 1, time.length)).toISOString()?.slice(0, 10) || ''
+    const leaderbordDate = getDateFromTimer(time)
     return {
       buttonStyle: { backgroundColor: colors.palette.blueC9, borderWidth: 1, borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
       textStyle: { color: isDark ? colors.palette.whiteEA : colors.palette.black },

@@ -12,10 +12,19 @@ import { ListItemProps, UserListProps } from './user-list.props'
 import { makeStyles } from './user-list.styles.v2'
 import WinnersDefault from './winners-default'
 
+import GoldMedal from '../../../assets/gold-medal.svg'
+import SilverMedal from '../../../assets/silver-medal.svg'
+import BronzeMedal from '../../../assets/bronze-medal.svg'
+// const badgesIndexImages = {
+//   2: images.image_leaderboard_medal_1,
+//   3: images.image_leaderboard_medal_2,
+//   4: images.image_leaderboard_medal_3,
+// }
+
 const badgesIndexImages = {
-  2: images.image_leaderboard_medal_1,
-  3: images.image_leaderboard_medal_2,
-  4: images.image_leaderboard_medal_3,
+  2: () => <GoldMedal height={30} width={30}/>,
+  3: () => <SilverMedal height={30} width={30}/>,
+  4: () => <BronzeMedal height={30} width={30}/>,
 }
 
 const badgesIndex = [2, 3, 4]
@@ -30,7 +39,8 @@ const ListItem = memo((props: ListItemProps) => {
       <View style={styles.CardContainer}>
       <View style={styles.FistItemRowContent}>
         {badgesIndex.includes(index) ? (
-          <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} resizeMode="contain" height={28} width={28}/>
+          badgesIndexImages[index]()
+          // <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} resizeMode="contain" height={28} width={28}/>
         ) : (
           <CustomText style={styles.TextParagraph}>{rank}</CustomText>
         )}
