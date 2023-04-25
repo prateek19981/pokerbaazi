@@ -262,20 +262,22 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
   const lastTabVisibility = useSharedValue(0)
   const joinSimilarHighlightOpacity = useSharedValue(0)
   const loaderOpacity = useSharedValue(0)
+  const activeTabsCountValue = useRef(0)
 
   const loaderRef = useRef(null)
 
   const insertTab = useRef((duration = animationDuration) => {
-    if (activeTabsCount.value < maximumTabs) {
-      if (activeTabsCount.value === maximumTabs - 1) {
+    if (activeTabsCountValue.current < maximumTabs) {
+      if (activeTabsCountValue.current === maximumTabs - 1) {
         lastTabVisibility.value = withTiming(1, { duration })
-      } else if (activeTabsCount.value === 1) {
+      } else if (activeTabsCountValue.current === 1) {
         centerTabVisibility.value = withTiming(1, { duration })
       }
-      tabsInfo[activeTabsCount.value]?.viewRef?.setTabVisibility(1, duration)
-      tabsInfo[activeTabsCount.value].active = true
+      tabsInfo[activeTabsCountValue.current]?.viewRef?.setTabVisibility(1, duration)
+      tabsInfo[activeTabsCountValue.current].active = true
 
-      activeTabsCount.value++
+      activeTabsCountValue.current++
+      activeTabsCount.value = activeTabsCountValue.current
     } else {
       Logger.warn(`Maximum (${maximumTabs}) number of tabs already added.`)
     }
@@ -296,13 +298,15 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     toggleTurnTimer(index, 0, 0)
     if (index < maximumTabs && tabsInfo[index].active) {
       tabsInfo[index].active = false
-      if (activeTabsCount.value === maximumTabs) {
+      if (activeTabsCountValue.current === maximumTabs) {
         lastTabVisibility.value = withTiming(0, { duration })
-      } else if (activeTabsCount.value === 2) {
+      } else if (activeTabsCountValue.current === 2) {
         centerTabVisibility.value = withTiming(0, { duration })
       }
       tabsInfo[index]?.viewRef?.setTabVisibility(0, duration)
-      activeTabsCount.value--
+
+      activeTabsCountValue.current--
+      activeTabsCount.value = activeTabsCountValue.current
     }
   }).current
 
@@ -356,13 +360,13 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     if (progress >= start && progress <= (1 - start)) {
       const tableOne = Math.floor(position.value)
       const tableTwo = Math.ceil(position.value)
-      result.push(limit(tableOne, activeTabsCount.value))
-      result.push(limit(tableTwo, activeTabsCount.value))
+      result.push(limit(tableOne, activeTabsCountValue.current))
+      result.push(limit(tableTwo, activeTabsCountValue.current))
 
       result = uniq(result)
     } else {
       const tableOne = Math.floor(position.value)
-      result.push(limit(tableOne, activeTabsCount.value))
+      result.push(limit(tableOne, activeTabsCountValue.current))
     }
 
     if (!compare(cache, result)) {
@@ -410,7 +414,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     setTabTimer,
     updateTotalPotAmount,
     toggleJoinSimilarLoader,
-    getCurrentTabsCount: () => activeTabsCount.value
+    getCurrentTabsCount: () => activeTabsCountValue.current
   }))
 
   return (

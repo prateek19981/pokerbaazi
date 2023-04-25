@@ -31,7 +31,11 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
 
     if (newScreensCount > currentScreensCount) {
       for (let index = currentScreensCount; index < newScreensCount; index++) {
-        tabsRef.current.insertTab()
+        if (newScreensCount - currentScreensCount > 1) {
+          tabsRef.current.insertTab(0)
+        } else {
+          tabsRef.current.insertTab()
+        }
       }
     } else if (newScreensCount < currentScreensCount) {
       tabsRef.current.removeTab(newScreensCount)
