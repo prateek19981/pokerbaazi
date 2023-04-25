@@ -158,17 +158,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
   }, [])
 
   useFocusEffect(useCallback(() => {
-    requestAnimationFrame(() => {
-      const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
-      if (table) {
-        table.c?.gameState?.setState({ isTableActive: true })
-        store.PokerTables.setActiveTable(table)
+    if (table) {
+      table.c?.gameState?.setState({ isTableActive: true })
 
-        if (table.isReady) {
-          table.eventQueueManager.executeEventQueue(false)
-        }
+      if (table.isReady) {
+        table.eventQueueManager.executeEventQueue(false)
       }
-    })
+    }
   }, []))
 
   const appStateHandler = (nextAppState: AppStateStatus) => {

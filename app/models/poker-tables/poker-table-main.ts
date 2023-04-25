@@ -161,7 +161,7 @@ const pokerTableMainActions = (self) => ({
     }
   }),
 
-  openTable: flow(function*(tableInfo: any) {
+  openTable: function (tableInfo: any) {
     // Check if table instance already exists
     try {
       const sameTable = self.openTables.find(table => ((table.roomId === tableInfo.roomId) || (table.id === tableInfo.id)))
@@ -184,7 +184,7 @@ const pokerTableMainActions = (self) => ({
     } catch (e) {
       Logger.error('main error', e)
     }
-  }),
+  },
 
   joinTable: flow(function*() {
     if (!self.canJoinTables) return null

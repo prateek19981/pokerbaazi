@@ -498,7 +498,7 @@ const pokerTableSetActions = (self) => ({
 
 const pokerTableViews = (self) => ({
   get tableIndex() {
-    return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
+    return self.rootStore.PokerTables.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
   get isAlive() {
@@ -526,15 +526,13 @@ const pokerTableViews = (self) => ({
   },
 
   get isActive() {
-    return (
-      isAlive(self) &&
-      self.rootStore &&
-      self.rootStore.PokerTables &&
+    return isAlive(self) &&
       self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
-      (self.forceActive ||
+      (
+        self.forceActive ||
         // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
-        self.rootStore.PokerTables.activeTable === self)
-    )
+        self.rootStore.PokerTables.activeTable === self
+      )
   },
 
 })

@@ -330,7 +330,7 @@ const pokerTableEventActions = (self) => ({
 const pokerTableViews = (self) => ({
 
   get tableIndex () {
-    return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
+    return self.rootStore.PokerTables.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
   get isAnimationShiftSeats() {
@@ -371,8 +371,6 @@ const pokerTableViews = (self) => ({
 
   get isActive() {
     return isAlive(self) &&
-      self.rootStore &&
-      self.rootStore.PokerTables &&
       self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
     (
       self.forceActive ||
@@ -383,8 +381,6 @@ const pokerTableViews = (self) => ({
 
   get isAudible() {
     return isAlive(self) &&
-      self.rootStore &&
-      self.rootStore.PokerTables &&
       self.rootStore.PokerTables.isReady && // Sound not play any sounds if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY play sounds for an active table
@@ -393,8 +389,6 @@ const pokerTableViews = (self) => ({
 
   get canVibrate() {
     return isAlive(self) &&
-      self.rootStore &&
-      self.rootStore.PokerTables &&
       self.rootStore.PokerTables.isReady && // Sound not vibrate if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not vibrate if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY vibrate for an active table

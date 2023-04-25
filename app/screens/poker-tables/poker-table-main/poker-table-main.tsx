@@ -185,46 +185,25 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     useCallback(() => {
       store.PokerTables.setOpenTablesInProgress(true)
 
-      requestAnimationFrame(async () => {
-        store.AudioPlayerStore.setForcePause(true)
+      store.AudioPlayerStore.setForcePause(true)
 
-        const openTableIds = props?.route?.params?.openTableIds || []
-        Logger.log(
+      const openTableIds = props?.route?.params?.openTableIds || []
+      Logger.log(
           `${Date.now()}, 'PokerTableMain - OPENING TABLES, roomIds:  ${openTableIds
             .map((id) => id.roomId)
             .join(', ')}`,
-        )
-        if (openTableIds.length) {
-          const openTablePromises = openTableIds.map((tableId) => store.PokerTables.openTable(tableId))
-          const tables = await Promise.all(openTablePromises) // Wait till all tables open
-          store.PokerTables.setActiveTable(tables[tables.length - 1])
-        }
-        store.PokerTables.setOpenTablesInProgress(false)
-      })
+      )
+      if (openTableIds.length) {
+        const tables = openTableIds.map((tableId) => store.PokerTables.openTable(tableId))
+        store.PokerTables.setActiveTable(tables[tables.length - 1])
+      }
+      store.PokerTables.setOpenTablesInProgress(false)
 
       return () => {
         store.AudioPlayerStore.setForcePause(false)
       }
     }, [props?.route?.params?.openTableIds]),
   )
-
-  // Commented by Bhupendra Joshi to fix the highlight tab issue
-  // WE can remove this code after testing
-  //
-  // useEffect(() => {
-  //   if (store.PokerTables.openTables.length) {
-  //     const tableIndex = store.PokerTables.openTables.findIndex((table) => table === store.PokerTables.activeTable)
-  //     tableTabViewRef.current?.setActiveTabIndex(tableIndex > 0 ? tableIndex : 0, false)
-  //   } else {
-  //     navigation.navigate('HomeNavigator')
-  //   }
-  // }, [
-  //   store.PokerTables.isReady,
-  //   store.PokerTables.openTables.length,
-  //   store.PokerTables.isJoiningSimilarTable,
-  //   store.PokerTables.activeTable,
-  //   store.PokerTables.openTablesInProgress
-  // ])
 
   useEffect(() => {
     Logger.log(`PokerTableMain - MOUNT`)

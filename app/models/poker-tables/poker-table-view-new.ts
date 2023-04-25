@@ -974,7 +974,7 @@ const pokerTableEventActions = (self) => ({
 const pokerTableViews = (self) => ({
 
   get tableIndex () {
-    return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
+    return self.rootStore.PokerTables.openTables?.findIndex((table) => table.roomId === self.roomId)
   },
 
   get isAnimationShiftSeats() {
@@ -1006,39 +1006,29 @@ const pokerTableViews = (self) => ({
   },
 
   get isActive() {
-    return (
-      isAlive(self) &&
-      self.rootStore &&
-      self.rootStore.PokerTables &&
+    return isAlive(self) &&
       self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
-      (self.forceActive ||
+      (
+        self.forceActive ||
         // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
-        self.rootStore.PokerTables.activeTable === self)
-    )
+        self.rootStore.PokerTables.activeTable === self
+      )
   },
 
   get isAudible() {
-    return (
-      isAlive(self) &&
-      self.rootStore &&
-      self.rootStore.PokerTables &&
+    return isAlive(self) &&
       self.rootStore.PokerTables.isReady && // Sound not play any sounds if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY play sounds for an active table
-      self.rootStore.PokerTables.isSoundSelected
-    ) // Should ONLY play sounds if sound is selected in settings modal
+      self.rootStore.PokerTables.isSoundSelected // Should ONLY play sounds if sound is selected in settings modal
   },
 
   get canVibrate() {
-    return (
-      isAlive(self) &&
-      self.rootStore &&
-      self.rootStore.PokerTables &&
+    return isAlive(self) &&
       self.rootStore.PokerTables.isReady && // Sound not vibrate if at least one table is loading
       self.rootStore.PokerTables.isFocused && // Should not vibrate if we're not at PokerTableMain (e.g. on lobby)
       self.rootStore.PokerTables.activeTable === self && // Should ONLY vibrate for an active table
-      self.rootStore.PokerTables.isVibrationSelected
-    ) // Should ONLY vibrate if vibration is selected in settings modal
+      self.rootStore.PokerTables.isVibrationSelected // Should ONLY vibrate if vibration is selected in settings modal
   },
 
   get lobbyRoomName() {
