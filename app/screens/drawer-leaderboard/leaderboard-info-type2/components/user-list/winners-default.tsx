@@ -1,7 +1,7 @@
-import React, { useCallback } from 'react'
-import { checkIsAfter, convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getDateInUTC, getFormattedDate } from '@baazi-games/js-common-utils'
-import { CustomGradient, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText } from '@components'
-import { ImageBackground, Text, View, StyleSheet, TextStyle } from 'react-native'
+import React from 'react'
+import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getDateInUTC, getFormattedDate } from '@baazi-games/js-common-utils'
+import { CustomGradient, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, GradientText } from '@components'
+import { ImageBackground, Text, View } from 'react-native'
 import backDrop from '../../../assets/leaderboard-info-type2-backdrop.png'
 
 import { fonts } from '@theme'
@@ -61,7 +61,7 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
   const countDownTime = getCountDown(startTime, endTime)
 
   return (
-    <ImageBackground source={backDrop} style={styles.Container}>
+    <CustomView style={styles.Container}>
       <CustomLottieView style={styles.LottieImage} source={Treasure} autoPlay loop />
       <CustomText style={styles.TitleText}>{promotionName.toUpperCase()}</CustomText>
       <CustomText style={styles.Description}>Play & Earn Now!</CustomText>
@@ -106,23 +106,13 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         <Text style={[styles.TimeText, { fontFamily: fonts.bold }]}>{countDownTime}</Text>
       </View>
 
-      {/* {countDownTime && isActive && !isAfterEndDate ? <View style={styles.TimeContainer}>
-        <Text style={styles.TimeText}>ENDS IN </Text>
-        <Text style={[styles.TimeText, { fontFamily: fonts.bold }]}>{countDownTime}</Text>
-      </View> : null
-      } */}
-
       <CustomGradient colors={['#21D9BD', '#44A527']} useAngle={true} angle={45} style={[styles.rowDirection, styles.activeBadge]}>
         <CustomImage source={images['image_is_active']} height={10} width={20} resizeMode="contain" />
         <CustomText style={styles.TimeText}>LIVE</CustomText>
       </CustomGradient>
 
-      <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={null}>
-        <CustomImage source={images['leaderboard_button']} height={50} width={50} />
-      </CustomTouchableOpacity>
-
       <LeaderboardButton navigation={navigation} {...props}/>
-    </ImageBackground>
+    </CustomView>
   )
 }
 

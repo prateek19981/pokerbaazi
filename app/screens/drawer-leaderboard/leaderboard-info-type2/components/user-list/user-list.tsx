@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useCallback, useRef } from 'react'
 import { FlatList, ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon } from '@components'
+import { CustomFlashList, CustomImage, CustomText, CustomTouchableOpacity, CustomView, GenericErrorLottie, Icon } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -95,16 +95,6 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
     ...(leaderboardUserList.length > 0 || gameType === 'cash' ? [{ section: 'header' }] : []),
     ...leaderboardUserList,
   ]
-
-  const onViewableItemsChanged = useRef(({ viewableItems }) => {
-    const currentIndex = viewableItems.findIndex((item) => item.item.rank === currentUser.rank)
-
-    if (currentIndex > -1 && floatView) {
-      setFloatView(false)
-    } else if (currentIndex < 0) {
-      setFloatView(true)
-    }
-  }).current
 
   const onUserPress = (userData) => {
     navigation.navigate('LeaderboardUserModal', {
@@ -319,22 +309,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
     if (item.section === 'emptyComponent') {
       return <ListEmptyComponent />
     } else if (item.section === 'rank' && !isPodium) {
-      return promotionType === 'lic' ? (
-        <WinnersLic />
-      ) : (
-        <WinnersDefault
-          {...props}
-          promotion={selectedCashPromotion}
-          isPodium={isPodium}
-          leaderboardTypeDetails={leaderboardTypeDetails}
-          onUserPress={onUserPress}
-          showEmptyComponentInList={showEmptyComponentInList}
-          topUsers={topUsers}
-          currentUser={currentUser}
-          stakesGroup={stakesGroup}
-          gameFormat={gameFormat}
-        />
-      )
+      return null
     } else if (item.section === 'rank' && isPodium) {
       return <WinnersPodium />
     } else if (item.section === 'prizeStructure') {
@@ -362,17 +337,30 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
     }
   }, [])
 
+  const renderHeader = () => {
+    return <WinnersDefault
+      {...props}
+      promotion={selectedCashPromotion}
+      isPodium={isPodium}
+      leaderboardTypeDetails={leaderboardTypeDetails}
+      onUserPress={onUserPress}
+      showEmptyComponentInList={showEmptyComponentInList}
+      topUsers={topUsers}
+      currentUser={currentUser}
+      stakesGroup={stakesGroup}
+      gameFormat={gameFormat}
+    />
+  }
   return (
     <>
       {data.length === 2 && gameType === 'cash' && <ListEmptyComponent />}
       {((gameType === 'cash' && data.length > 2) || gameType === 'tournament') && (
-        <FlatList
-          onViewableItemsChanged={onViewableItemsChanged}
-          ref={ref}
+        <CustomFlashList
           data={data}
           renderItem={renderItem}
           keyExtractor={(item) => `${item.section || item.rank}`}
-          contentContainerStyle={styles.FlatListContentContainer}
+          ListHeaderComponent={renderHeader}
+          estimatedItemSize={60}
         />
       )}
     </>

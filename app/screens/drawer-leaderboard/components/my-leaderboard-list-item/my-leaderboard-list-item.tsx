@@ -129,6 +129,7 @@ export const getLeaderboardDetails = (item, isDark) => {
         }
       }
     }
+    const leaderbordDate = moment().add(time.substring(0, time.length - 1), time.substring(time.length - 1, time.length)).toISOString()?.slice(0, 10) || ''
     return {
       buttonStyle: { backgroundColor: colors.palette.blueC9, borderWidth: 1, borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
       textStyle: { color: isDark ? colors.palette.whiteEA : colors.palette.black },
@@ -136,6 +137,7 @@ export const getLeaderboardDetails = (item, isDark) => {
       arrowStyle: { borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
       isAfterStartTime,
       interval: _startTime + '-' + _endTime,
+      leaderbordDate
     }
   }
 }
@@ -158,17 +160,9 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
     isAfterStartTime,
     countDownTime,
     interval,
-    buttonStyle
+    buttonStyle,
+    leaderbordDate
   } = getLeaderboardDetails(item, isDark)
-
-  const gameTypeStrip = {
-    texas: {
-      backgroundColor: isDark ? colors.palette.blueFF40 : colors.palette.blueF4,
-    },
-    plo: {
-      backgroundColor: isDark ? colors.palette.red52 : colors.palette.redFFF,
-    },
-  }
 
   const stats = [
     {
@@ -223,6 +217,7 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
       leaderBoardFinished: finished,
       isAfterStartTime,
       stakesGroup,
+      leaderbordDate
     })
   }
 
@@ -267,9 +262,9 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
         )}
       </Animated.View>
       <Animated.View
-        entering={SlideInLeft.duration(1000).withCallback(() => {
+        entering={SlideInLeft.duration(500).withCallback(() => {
           'worklet'
-          position.value = withTiming(0, { duration: 500 })
+          position.value = withTiming(0, { duration: 300 })
         })}
         style={styles.innerContainer1}
       >

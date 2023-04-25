@@ -4,7 +4,6 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     FlatListContentContainer: {
-      marginBottom: 10,
       backgroundColor: colors.palette.black24,
     } as ViewStyle,
 
@@ -73,7 +72,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       height: 56,
       flexDirection: 'row',
       borderBottomWidth: 1,
-      paddingRight: 5
+      paddingRight: 5,
+      width: '85%'
     } as ViewStyle,
     CardGradientContainer: {
       flex: 1,
@@ -136,6 +136,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 10,
       paddingHorizontal: 10,
       justifyContent: 'space-around',
+      width: '80%'
     } as ViewStyle,
 
     PrizeListHeader: {

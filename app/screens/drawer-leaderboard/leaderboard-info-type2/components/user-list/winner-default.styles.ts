@@ -6,6 +6,8 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingTop: 40,
+    width: '80%',
+    backgroundColor: colors.palette.greyC37
   },
   rowDirection: {
     flexDirection: 'row',

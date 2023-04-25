@@ -9,6 +9,7 @@ import { CASH_LEADERBOARD_TABS, LEADERBOARD_TABS, STAKES_COLOR_CONFIG, STAKE_TYP
 import { StakeSelectionListingItem } from '../components/stakes-selection-list-item'
 import { useStores } from '@models'
 import { colors } from '@theme'
+import { FloatingRedirection } from '../components/floating-redirection'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -103,6 +104,8 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
       {tabs.map((item) => (
         filteredStakes[item.name] && <StakeSelectionListingItem key={item.name} tab={item} onPress={() => onTabPress(item)} filteredStakes={filteredStakes}/>
       ))}
+
+      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} animated={true} />
     </View>
   )
 }
