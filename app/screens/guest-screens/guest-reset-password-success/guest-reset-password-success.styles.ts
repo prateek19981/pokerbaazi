@@ -6,6 +6,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContentContainer: {
     marginHorizontal: 18,
     alignItems: 'center',
+    marginTop: 30,
   } as ViewStyle,
 
   ChangeButton: {
@@ -46,5 +47,5 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorGuest,
   },
   ProceedButton: { width: '100%' },
-  HeaderContainer: { backgroundColor: colors.palette.black00 }
+
 })

@@ -17,7 +17,6 @@ export const GuestResetPasswordSuccess: React.FunctionComponent = observer(() =>
 
   return (
     <CustomImageBackground style={styles.Container} source={images['image_welcome_background']}>
-      <ScreenHeader showBackButton={false} containerStyle={styles.HeaderContainer} />
       <View style={styles.ContentContainer}>
         <CustomImage source={images['username_update_success']} style={styles.icon}/>
         <CustomText style={styles.label}>Your password has been reset successfully. Proceed to log in now.</CustomText>
