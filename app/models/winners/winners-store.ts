@@ -7,36 +7,28 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 const CACHE_MAX_AGE = 20 * 60 * 1000
 
 const winnersActions = (self) => ({
-  updateWinnerListData: (data, reset) => {
-    if (reset) {
-      self.winnersList = data
-    } else {
-      self.winnersList.push(...data)
-    }
-  },
 
   setBasicUserDetailLoading: (value) => {
     self.isBasicUserDetailLoading = value
   },
 
-  fetchWinners: flow(function* (offset = 0, limit = 10) {
+  fetchWinners: flow(function* (increaseOffset = false) {
     try {
-      const params = [
-        { key: 'offset', value: offset },
-        { key: 'limit', value: limit },
-      ]
-      const { msg } = yield Api.getWinners(params)
-      const { winnersListData, totalRecords } = msg
-      self.totalRecords = totalRecords
-      if (msg) {
-        self.updateWinnerListData(winnersListData, offset === 0)
-      } else {
-        self.rootStore.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.winnerListFailed',
-        })
+      if (!increaseOffset || self.totalRecords > self.winnersList.length) {
+
+        self.currentOffset = increaseOffset ? self.currentOffset + 1 : 0
+
+        const { msg } = yield Api.getWinners({ offset: self.currentOffset, limit: 20 })
+        const { winnersListData = [], totalRecords = 0 } = msg || {}
+        self.totalRecords = totalRecords
+        if (increaseOffset) {
+          self.winnersList = [...self.winnersList, ...winnersListData]
+        } else {
+          self.winnersList = winnersListData
+        }
       }
     } catch (error) {
+      console.log(error)
       self.rootStore.showApiError({ error, defaultError: 'winnerListFailed', sentryLogText: 'getWinners' })
     }
   }),
@@ -98,6 +90,7 @@ export const WinnersModel = types
     winnersList: [],
     winnersData: {},
     totalRecords: 0,
+    currentOffset: 0,
     isUserDetailLoading: true,
     isBasicUserDetailLoading: true,
   }))

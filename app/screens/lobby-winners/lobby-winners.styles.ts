@@ -3,11 +3,9 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  // TODO: Add padding bottom later when NPS is removed
   Container: {
     flex: 1,
     backgroundColor: colors.screenBackgroundColorHigh,
-    // paddingBottom: Device.isAndroid ? Device.tabBarHeight : Device.tabBarHeight + 15
   } as ViewStyle,
 
   HeaderContainer: {
@@ -16,18 +14,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderContainerFree: {
     backgroundColor: isDark ? colors.headerColor : colors.palette.white,
-  } as ViewStyle,
-
-  AddCashButtonFree: {
-    backgroundColor: colors.palette.transparent,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: colors.palette.greyB3,
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  FF: {
-    flex: 1
   } as ViewStyle,
 
   HeadingText: {
@@ -43,15 +29,67 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardViewContainer: {
     backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 16,
+    margin: 15,
+    shadowColor: colors.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 0,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 16,
+    elevation: 14,
   } as ViewStyle,
 
-  Margin: {
-    margin: 15,
+  TourneyDetailContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    paddingVertical: 13
   } as ViewStyle,
+
+  TourneyName: {
+    flex: 1,
+    paddingRight: 8,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  TourneyDate: {
+    paddingLeft: 8,
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  BreakLine: {
+    borderWidth: 1,
+    borderColor: colors.cardViewSeparatorColor
+  } as ViewStyle,
+
+  TourneyAmountContainer: {
+    flexDirection: 'row',
+    marginTop: 8,
+    marginLeft: 10,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TotalPrize: {
+    height: 16,
+    width: 16,
+  } as ImageStyle,
+
+  TourneyAmount: {
+    marginLeft: 10,
+    color: colors.inverseBlackWhiteColor,
+    fontSize: 18,
+    lineHeight: 20,
+    fontFamily: fonts.regular
+  } as TextStyle,
 
   InnerCardContainer: {
-    // backgroundColor: 'red',
-    // flexDirection: 'row',
     marginVertical: 6,
     paddingHorizontal: 6,
   } as ViewStyle,
@@ -66,54 +104,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 10,
   } as ViewStyle,
 
-  TourneyAmount: {
-    marginLeft: 10,
-    color: colors.inverseBlackWhiteColor,
-    fontSize: 18,
-    lineHeight: 20,
-    fontFamily: fonts.regular
-  } as TextStyle,
-
-  TourneyAmountContainer: {
+  RankContainer: {
     flexDirection: 'row',
-    marginTop: 8,
-    marginLeft: 10,
+    paddingLeft: 5,
     alignItems: 'center'
-  } as ViewStyle,
-
-  TotalPrize: {
-    height: 16,
-    width: 16,
-  } as ImageStyle,
-
-  TourneyName: {
-    flex: 1,
-    paddingRight: 8,
-    fontSize: 14,
-    fontFamily: fonts.medium,
-    color: colors.inverseBlackWhiteColor,
-  } as TextStyle,
-
-  TourneyDate: {
-    // flex:1,
-    paddingLeft: 8,
-    fontSize: 10,
-    lineHeight: 15,
-    color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  TourneyDetailContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 10,
-    paddingVertical: 13
-  } as ViewStyle,
-
-  BreakLine: {
-    borderWidth: 1,
-    borderColor: colors.cardViewSeparatorColor
   } as ViewStyle,
 
   Rank: {
@@ -123,51 +117,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
-  UserName: {
-    fontSize: 10,
-    lineHeight: 15,
-    fontFamily: fonts.regular,
-    color: isDark ? colors.palette.white : colors.palette.grey68,
-  } as TextStyle,
-
-  Avatar: {
-    height: 60,
-    width: 60,
-    borderRadius: 150 / 2,
-    // overflow: 'hidden',
-    // backgroundColor: colors.palette.grey99,
-    margin: 10,
-  } as ImageStyle,
-
-  PH: {
-    paddingHorizontal: 5
-  } as ViewStyle,
-
-  InnerCardBottom: {
-    borderBottomEndRadius: 4,
-    borderBottomStartRadius: 4,
-    backgroundColor: colors.palette.blueB3,
-    alignContent: 'center',
-  } as ViewStyle,
-
-  WinningAmount: {
-    // borderRadius: 10,
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    paddingHorizontal: 0,
-    paddingVertical: 4,
-    textAlign: 'center',
-  } as TextStyle,
-
-  FooterLoader: {
-    marginTop: 20,
-    alignItems: 'center'
-  } as ViewStyle,
-
-  RankContainer: {
-    flexDirection: 'row',
-    paddingLeft: 5,
-    alignItems: 'center'
+  DealDoneContainer: {
+    alignSelf: 'center',
+    marginLeft: 6
   } as ViewStyle,
 
   TooltipContainer: {
@@ -194,13 +146,43 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.toolTipTextColor,
   } as TextStyle,
 
-  DealDoneContainer: {
-    alignSelf: 'center',
-    marginLeft: 6
+  PH: {
+    paddingHorizontal: 5
   } as ViewStyle,
 
-  ShimmerPlaceholderContainer: {
-    marginHorizontal: 20,
+  UserName: {
+    fontSize: 10,
+    lineHeight: 15,
+    fontFamily: fonts.regular,
+    color: isDark ? colors.palette.white : colors.palette.grey68,
+  } as TextStyle,
+
+  Avatar: {
+    height: 60,
+    width: 60,
+    borderRadius: 150 / 2,
+    margin: 10,
+  } as ImageStyle,
+
+  InnerCardBottom: {
+    borderBottomEndRadius: 4,
+    borderBottomStartRadius: 4,
+    backgroundColor: colors.palette.blueB3,
+    alignContent: 'center',
+  } as ViewStyle,
+
+  WinningAmount: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    paddingHorizontal: 0,
+    paddingVertical: 4,
+    textAlign: 'center',
+  } as TextStyle,
+
+  FooterContainer: {
+    alignItems: 'center',
+    padding: 20,
+    marginBottom: Device.insetBottom + 80,
   } as ViewStyle,
 
   ShimmerPlaceholder: {
@@ -208,6 +190,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 242,
     borderRadius: 16,
     marginVertical: 16,
+  } as ViewStyle,
+
+  AddCashButtonFree: {
+    backgroundColor: colors.palette.transparent,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: colors.palette.greyB3,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  ShimmerPlaceholderContainer: {
+    marginHorizontal: 20,
   } as ViewStyle,
 
 })
