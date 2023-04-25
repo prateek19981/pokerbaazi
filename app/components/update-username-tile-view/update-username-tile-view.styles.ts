@@ -17,10 +17,6 @@ export const styles = StyleSheet.create({
     borderRadius: 16,
   },
 
-  ImageBgStyle: {
-    height: 104,
-  },
-
   TileFooter: {
     flexDirection: 'row',
     height: 32,
