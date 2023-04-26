@@ -3,13 +3,14 @@ import { StyleProp, View, ViewStyle } from 'react-native'
 import LinearGradient from 'react-native-linear-gradient'
 
 import { CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
-import { images, DATE_FORMAT, getFormattedDateInUTC, } from '@utils'
+import { images, DATE_FORMAT, getFormattedDateInUTC } from '@utils'
 import { useTheme } from '@theme'
 
 import TicketIcon from '../assets/tab-satellite.svg'
 
 import { makeStyles } from './ticket.styles'
 import { useNavigation } from '@react-navigation/native'
+import { useStores } from '@models'
 
 interface TicketProps {
   name: string
@@ -18,18 +19,20 @@ interface TicketProps {
   serverUrl:string
   tourneyId: any
   containerStyle?: StyleProp<ViewStyle>
+  onClick?: FunctionType
 }
 
 export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { name, time, serverId, serverUrl, tourneyId, containerStyle = {} } = props
+  const { name, time, serverId, serverUrl, tourneyId, containerStyle = {}, onClick = () => {} } = props
   const navigation = useNavigation()
   const date = new Date(time)
   const gradient = [colors.palette.lighterGrey, colors.palette.offWhite]
 
   const onTicketPressNavigate = () => {
     if (serverUrl && serverId && name && tourneyId) {
+      onClick()
       navigation.navigate('HomeTourneyDetails', {
         tourney: {
           tourneyId,

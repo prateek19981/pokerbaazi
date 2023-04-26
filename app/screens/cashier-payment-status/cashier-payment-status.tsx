@@ -5,7 +5,7 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import Clipboard from '@react-native-community/clipboard'
 
 import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, CashGameListItem, Icon, CustomHorizontalList, GenericErrorLottie } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, Device, trackEventFirebasePurchase, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, Device, trackEventFirebasePurchase, trackEventCleverTap } from '@utils'
 import { DIALOG_STATE, COIN_TYPE, GAME_LIST_TYPE, LOBBY_ID, SnackbarStatus, PaymentStatus } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -37,6 +37,9 @@ const Tickets = observer<any>(() => {
   const renderTicketItem = ({ item }) => {
 
     const style = tickets.length > 1 ? styles.TicketSmall : styles.TicketLarge
+    const onClickEvent = () => {
+      trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_CLICK, store.AuthStore, { ...item })
+    }
 
     return (
       <Ticket
@@ -46,6 +49,7 @@ const Tickets = observer<any>(() => {
         name={item.name}
         time={item.startDate}
         containerStyle={style}
+        onClick={onClickEvent}
       />
     )
 
@@ -86,7 +90,7 @@ const RecommendedGames = observer<any>(() => {
   const recentlyPlayedCashGame = recentlyPlayedCashGames?.[0]
 
   const onPressRecommendedGame = useRef((item) => {
-    trackCustomEventFirebase(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore, { ...item })
+    trackEventCleverTap(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore, { ...item })
     navigation.navigate('HomeCashGamesItemModal', { item })
   }).current
 
@@ -225,7 +229,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams }) => {
 
   const [isCopied, setCopied] = useState(false)
 
-  const { amount, paymentStatusInfo } = store.PaymentStore
+  const { amount, paymentStatusInfo, selectedPaymentMethod } = store.PaymentStore
   const { depositCode, minDepositForAppliedCode, txnid, updatedDate } = paymentStatusInfo || {}
   const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, 'DD MMM, YYYY [at] hh:mm A')
 
@@ -236,11 +240,17 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams }) => {
 
   const onNeedHelpPress = useRef(() => {
     const queryString = store.UserStore.getProfileQueryString()
+    trackEventCleverTap(TRACK_EVENTS.CLICK_CHAT_SUPPORT, store.AuthStore)
     navigation.navigate('BrowserView', { uri: `${config.FAQ}?${queryString}`, title: 'FAQs', header: null, showHeader: false })
   }).current
 
   const onTryAgainPress = () => {
     store.PaymentStore.updateAppliedDepositCode(depositCode, minDepositForAppliedCode)
+    trackEventCleverTap(TRACK_EVENTS.TRY_ANOTHER_PAYMENT_MEHOD_CLICK, store.AuthStore, {
+      payment_amount: amount,
+      offer_applied: depositCode,
+      payment_mode: selectedPaymentMethod
+    })
     navigation.navigate('CashierAddCash', { goBackRoute, goBackRouteParams })
   }
 
@@ -313,8 +323,14 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const onPlayCashGamesPress = () => {
 
     if (['HomeCashGames', 'PokerTableMain', 'HomeTourneyDetails'].includes(goBackRoute)) {
+      trackEventCleverTap(TRACK_EVENTS.PLAY_CASH_GAMES_CLICK, store.AuthStore, {
+        redirection_screen: goBackRoute
+      })
       navigation.navigate(goBackRoute, goBackRouteParams)
     } else {
+      trackEventCleverTap(TRACK_EVENTS.PLAY_CASH_GAMES_CLICK, store.AuthStore, {
+        redirection_screen: 'Home'
+      })
       navigation.navigate('Home', goBackRouteParams)
     }
   }

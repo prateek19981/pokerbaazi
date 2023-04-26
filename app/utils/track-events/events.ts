@@ -260,6 +260,21 @@ export const TRACK_EVENTS = {
   NPS_LEADERBOARD_CLICK: 'nps_leaderboard_click',
   NPS_REG_NOW_CLICK: 'nps_reg_now_click',
 
+  // New Deposit Flow Events
+  CASHIER_TAB_CLICK: 'cashier_tab_click',
+  HOME_HEADER_ADD_CASH_BUTTON_CLICK: 'home_header_add_cash_button_click',
+  PLAY_CASH_GAMES_CLICK: 'play_cash_games_click',
+  RECENTLY_PLAYED_CLICK: 'recently_played_click',
+  TOURNAMENT_CLICK: 'tournament_click',
+  TRY_ANOTHER_PAYMENT_MEHOD_CLICK: 'try_another_payment_mehod_click',
+  CLICK_CHAT_SUPPORT: 'click_chat_support',
+  NET_BANKING_VIEW_ALL_CLICKED: 'net_banking_view_all_clicked',
+  WALLETS_VIEW_ALL_CLICKED: 'wallets_view_all_clicked',
+  PAYMENT_STATUS_SCREEN_MINIMIZED: 'payment_status_screen_minimized',
+  HOME_PAYMENT_PROCESSING_CLOSED_CLICK: 'home_payment_processing_closed_click',
+  HOME_PAYMENT_RETRY_CLICK: 'home_payment_retry_click',
+  HOME_PAYMENT_RETRY_CLOSE_CLICK: 'home_payment_retry_close_click',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,

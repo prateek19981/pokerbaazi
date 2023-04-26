@@ -6,7 +6,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 
 import { CardView, CustomLottieView, CustomText, Icon, PaymentNudge, ScreenHeader } from '@components'
 import { useTheme } from '@theme'
-import { animateTiming, Device, getMillis } from '@utils'
+import { animateTiming, Device, getMillis, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { DEPOSIT_TIMEOUT, PaymentStatus } from '@constants'
 import { useStores } from '@models'
 
@@ -88,6 +88,7 @@ export const CashierPaymentPending = observer(() => {
   }).current
 
   const onHeaderIconPress = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.PAYMENT_STATUS_SCREEN_MINIMIZED, store.AuthStore)
     navigation.navigate('Home')
     store.AppStateStore.setShowPendingTransactionModal(false)
   }).current

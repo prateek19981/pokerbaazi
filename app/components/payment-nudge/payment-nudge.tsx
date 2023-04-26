@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { useTheme } from '@theme'
 import { Nudge, TinyCarouselReanimated } from '@components'
-import { convertNumberToCommasKLC, getMillis } from '@utils'
+import { convertNumberToCommasKLC, getMillis, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { DIALOG_STATE, PaymentNudgeConfig, PaymentStatus } from '@constants'
 import { translate } from '@translate'
@@ -44,6 +44,9 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, on
   }
 
   const onClosePress = () => {
+    nudgePaymentStatus?.triggerAction
+      ? trackEventCleverTap(TRACK_EVENTS.HOME_PAYMENT_RETRY_CLOSE_CLICK, store.AuthStore)
+      : trackEventCleverTap(TRACK_EVENTS.HOME_PAYMENT_PROCESSING_CLOSED_CLICK, store.AuthStore)
     if (store.CashierStore.neverShowCloseNudgeDialog) {
       onCloseNudgePress(pendingDeposit.txnId)
     } else {
@@ -78,6 +81,7 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, on
       couponApplied: pendingDeposit.appliedCode,
       couponMinDeposit: pendingDeposit.minDepositForAppliedCode
     }
+    trackEventCleverTap(TRACK_EVENTS.HOME_PAYMENT_RETRY_CLICK, store.AuthStore)
     navigation.navigate('CashierAddCash', params)
     onCloseNudgePress(pendingDeposit.txnId)
   }

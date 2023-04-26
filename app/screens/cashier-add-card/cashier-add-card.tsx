@@ -15,7 +15,7 @@ import {
 } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, Device, getCardType, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { convertNumberToCommasKLC, Device, getCardType, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { DIALOG_STATE, PaymentMethods, PaymentModes } from '@constants'
 import { PaymentService } from '@services'
 
@@ -121,7 +121,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         store.PaymentStore.addNewCard(card)
       }
       store.PaymentStore.updateSelectedPaymentMethod('card')
-      trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
         clicked_item_text: 'PROCEED',
         selected_amount: amount,
         payment_method: PaymentMethods.CARD,

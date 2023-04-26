@@ -9,7 +9,7 @@ import { useNavigation } from '@react-navigation/native'
 import RNBootSplash from 'react-native-bootsplash'
 
 import { useStores } from '@models'
-import { Device, getBranchInstallParams, images, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackPokerSchoolEvent } from '@utils'
+import { Device, getBranchInstallParams, images, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackPokerSchoolEvent, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { Sentry } from '@services'
 import * as Screens from '@screens'
@@ -149,7 +149,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
           <LobbyTabs.Screen name="Referral" component={Screens.Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
         )}
         <LobbyTabs.Screen name="Winners" component={Screens.LobbyWinners} options={getTabOptions('footer-winners', 'Winners')} />
-        <LobbyTabs.Screen name="Cashier" component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} />
+        <LobbyTabs.Screen name="Cashier" component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} listeners={{ tabPress: e => trackEventCleverTap(TRACK_EVENTS.CASHIER_TAB_CLICK, store.AuthStore) }} />
         <LobbyTabs.Screen name="More" component={Screens.AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
       </LobbyTabs.Navigator>
     </>

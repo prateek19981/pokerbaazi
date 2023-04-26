@@ -3,11 +3,11 @@ import { FlatList, Keyboard, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomText, CustomTextInput, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { PaymentService } from '@services'
-import { TransactionSuccessRate } from '@constants'
+import { PaymentMethods, TransactionSuccessRate } from '@constants'
 
 import { makeStyles } from './cashier-wallet-list.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
@@ -27,12 +27,12 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
 
   const onWalletPress = async (wallet) => {
     if (isPayU) updateSelectedWallet(wallet)
-    updateSelectedPaymentMethod('wallet')
-    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
+    updateSelectedPaymentMethod(PaymentMethods.WALLET)
+    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
-        clicked_item_text: 'Search for Wallet',
+        clicked_item_text: wallet?.name || PaymentMethods.WALLET,
         selected_amount: amount,
-        payment_method: 'wallet',
+        payment_method: PaymentMethods.WALLET,
         deposit_code: appliedDepositCode || ""
 
       }

@@ -4,7 +4,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
-import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils } from '@utils'
+import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -38,6 +38,11 @@ const HeaderRightComponent = observer(() => {
         showBalance
         addChipsButtonStyle={Device.isFree ? styles.AddCashButtonFree : styles.AddCashButton}
         amountTextStyle={Device.isFree ? null : styles.AmountText}
+        onPressAddCash={() => {
+          AudioPlayer.playClickSound()
+          trackEventCleverTap(TRACK_EVENTS.HOME_HEADER_ADD_CASH_BUTTON_CLICK, store.AuthStore)
+          navigation.navigate('CashierAddCash')
+        }}
       />
       {Device.isFull && (
         <CustomTouchableOpacity onPress={navigateToNotifications}>

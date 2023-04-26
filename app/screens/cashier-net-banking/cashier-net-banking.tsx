@@ -3,7 +3,7 @@ import { observer } from 'mobx-react-lite'
 import { FlatList, Keyboard, View } from 'react-native'
 
 import { CustomText, CustomTextInput, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { PaymentService } from '@services'
@@ -28,7 +28,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const onNetBankingPress = async (bank) => {
     if (isPayU) store.PaymentStore.updateSelectedNetBankingOption({ ...bank, code: bank.value })
     store.PaymentStore.updateSelectedPaymentMethod('netbanking')
-    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
+    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: bank.label,
         selected_amount: amount,

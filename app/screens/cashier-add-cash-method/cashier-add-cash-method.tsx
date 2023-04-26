@@ -4,7 +4,7 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -129,7 +129,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onNetBankingPress = async (bank) => {
     if (isPayU) store.PaymentStore.updateSelectedNetBankingOption(bank)
     store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
-    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
       clicked_item_text: bank?.name || PaymentMethods.NETBANKING,
       selected_amount: amount,
       payment_method: PaymentMethods.NETBANKING,
@@ -143,7 +143,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const onWalletPress = async (wallet) => {
     if (isPayU) store.PaymentStore.updateSelectedWallet(wallet)
     store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.WALLET)
-    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
       clicked_item_text: wallet?.name || PaymentMethods.WALLET,
       selected_amount: amount,
       payment_method: PaymentMethods.WALLET,
@@ -156,7 +156,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const onSavedCardPay = async (card) => {
     store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.CARD)
-    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
       clicked_item_text: card?.name || PaymentMethods.CARD,
       selected_amount: amount,
       payment_method: PaymentMethods.CARD,
@@ -197,7 +197,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const onAvailableAppUpiPress = async (app) => {
     store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.UPI)
-    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
       clicked_item_text: app?.name || PaymentMethods.UPI,
       selected_amount: amount,
       payment_method: PaymentMethods.UPI,
@@ -209,7 +209,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }
 
   const onPaytmAllInOne = async () => {
-    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
       clicked_item_text: 'Pay',
       selected_amount: amount,
       payment_method: 'PayTM',
@@ -336,12 +336,16 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   }, [availableApps, recommendedUpiCount, isDark])
 
   const InternetBankingSection = useMemo(() => {
+    const onMorePress = () => {
+      trackEventCleverTap(TRACK_EVENTS.NET_BANKING_VIEW_ALL_CLICKED, store.AuthStore)
+      navigation.navigate('CashierNetBanking')
+    }
     return internetBanking?.length ? (
       <Fragment key={'InternetBankingSection'}>
         <CustomText style={styles.CommonTitle}>Net Banking</CustomText>
         <View style={styles.NetBankingContainer}>
           <PayOption
-            onMorePress={() => navigation.navigate('CashierNetBanking')}
+            onMorePress={onMorePress}
             optionList={internetBanking}
             onOptionPress={onNetBankingPress}
             type={'netbanking'}
@@ -355,12 +359,16 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const WalletSection = useMemo(() => {
     const walletsListFiltered = (walletsList || []).slice(0, recommendedWalletCount)
+    const onMorePress = () => {
+      trackEventCleverTap(TRACK_EVENTS.WALLETS_VIEW_ALL_CLICKED, store.AuthStore)
+      navigation.navigate('CashierWalletList')
+    }
     return walletsList?.length ? (
       <Fragment key={'WalletSection'}>
         <CustomText style={styles.CommonTitle}>Wallets</CustomText>
         <View style={styles.NetBankingContainer}>
           <PayOption
-            onMorePress={() => navigation.navigate('CashierWalletList')}
+            onMorePress={onMorePress}
             optionList={walletsListFiltered}
             onOptionPress={onWalletPress}
             type={'wallet'}

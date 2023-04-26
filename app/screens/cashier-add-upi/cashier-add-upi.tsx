@@ -10,7 +10,7 @@ import {
   LoadProgress,
   ScreenHeader,
 } from '@components'
-import { convertNumberToCommasKLC, Device, images, payOptionImageName, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, Device, images, payOptionImageName, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { PaymentService } from '@services'
 
@@ -33,9 +33,9 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
 
   const onAvailableAppUpiPress = async (app) => {
     updateSelectedPaymentMethod('upi')
-    trackCustomEventFirebase(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
       {
-        clicked_item_text: 'PROCEED',
+        clicked_item_text: app?.name || PaymentMethods.UPI,
         selected_amount: amount,
         payment_method: PaymentMethods.UPI,
         deposit_code: appliedDepositCode || ""
