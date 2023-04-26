@@ -317,7 +317,6 @@ export const AppStaticConfigModel = types
     chatConfig: types.frozen<any>(AppStaticConfigData.chatConfig),
     cashierConfig: types.frozen<any>(AppStaticConfigData.cashierConfig),
     rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
-    darkThemeEnabled: types.optional(types.boolean, false),
     appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), Device.isFull ? AppTheme.DEFAULT : (Device.isFree ? AppTheme.DARK : AppTheme.LIGHT)),
     apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorConfig),
     socialMediaConfig: types.frozen<any>(AppStaticConfigData.socialMediaConfig),
@@ -454,9 +453,6 @@ export const AppStaticConfigModel = types
     },
   }))
   .actions((self) => ({
-    toggleDarkTheme: () => {
-      self.darkThemeEnabled = !self.darkThemeEnabled
-    },
     setAppTheme: (theme: AppTheme) => {
       self.appTheme = theme
     },

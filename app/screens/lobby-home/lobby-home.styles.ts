@@ -1,7 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 
-const viewportHeight = Device.screenHeight
 const BACKGROUND_IMAGE_WIDTH = Device.screenWidth
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -11,7 +10,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    backgroundColor: colors.palette.white,
+    flex: 1,
+    backgroundColor: colors.palette.white
   } as ViewStyle,
 
   HeaderContainer: {
@@ -28,8 +28,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ImageContainer: {
+    flex: 1,
     width: BACKGROUND_IMAGE_WIDTH,
-    height: viewportHeight
   } as ImageStyle,
 
   NotificationDot: {

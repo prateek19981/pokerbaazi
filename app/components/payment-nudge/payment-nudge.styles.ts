@@ -8,7 +8,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     bottom: Device.isIOS ? Device.insetBottom + 44 : 58,
     height: 56,
-    backgroundColor: isDark ? colors.palette.blackT85 : colors.palette.white,
+    backgroundColor: isDark ? colors.palette.blackT90 : colors.palette.whiteT90,
+    borderBottomWidth: 0.5
   } as ViewStyle,
 
   PaginationDots: {
@@ -38,5 +39,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CancelButtonText: {
     color: colors.palette.blue67,
   } as TextStyle,
+
+  LottieView: {
+    height: 50,
+    width: 50,
+    marginRight: 4
+  } as ViewStyle,
 
 })

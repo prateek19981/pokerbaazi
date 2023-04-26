@@ -27,13 +27,14 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
+  const store = useStores()
   const { depositInProcess, onDeposit } = useDeposit()
-  const { amount, availableApps, updateSelectedPaymentMethod, appliedDepositCode } = rootStore.PaymentStore
+  const { amount, upiList, appliedDepositCode } = store.PaymentStore
+  const { paymentModesLowSuccessRate } = store.AppStaticConfigStore.cashierConfig
 
   const onAvailableAppUpiPress = async (app) => {
-    updateSelectedPaymentMethod('upi')
-    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, rootStore.AuthStore,
+    store.PaymentStore.updateSelectedPaymentMethod('upi')
+    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: app?.name || PaymentMethods.UPI,
         selected_amount: amount,
@@ -77,11 +78,7 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
         <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</CustomText>
       </View>
       <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
-        <View style={styles.UpiList}>
-          {availableApps && availableApps.map((item) => {
-            return renderUpiApps(item)
-          })}
-        </View>
+        <View style={styles.UpiList}>{upiList?.map(renderUpiApps)}</View>
       </ScrollView>
     </CustomSafeAreaView>
   )

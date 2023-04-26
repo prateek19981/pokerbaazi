@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderText: {
@@ -19,6 +20,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     overflow: 'hidden',
     borderWidth: 1,
     borderColor: colors.inverseBlackWhiteColor,
+    height: Device.screenHeight * 0.8
   } as ViewStyle,
 
   SegmentHeader: {

@@ -378,7 +378,7 @@ const rootCommonAppActions = (self) => {
         defaultError = '',
         dynamicValues = {},
         sentryLogText = '',
-        noSnackbar = true,
+        noSnackbar = false,
         snackbarOptions = {}
       } = params || {}
 
@@ -390,7 +390,7 @@ const rootCommonAppActions = (self) => {
       } else {
         Sentry.log(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
       }
-      if (noSnackbar) {
+      if (!noSnackbar) {
         self.ToasterStore.showSnackbar(
           { status: SNACKBAR_STATUS.ERROR, error: errorText, dynamicValues },
           { ...snackbarOptions, translate: false },

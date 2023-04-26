@@ -107,10 +107,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 4
   } as TextStyle,
 
-  DashedBorder: {
-    color: colors.palette.whiteD3,
-    paddingVertical: 5
-  } as TextStyle,
+  DashContainer: {
+    flexDirection: 'row',
+    overflow: 'hidden',
+    marginVertical: 5,
+  } as ViewStyle,
 
   RadioButton: {
     height: 22,

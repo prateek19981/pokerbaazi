@@ -23,6 +23,7 @@ import { config } from '@config'
 
 import { makeStyles } from './app-debug.styles'
 import { translate } from '@translate'
+import { AppTheme } from '../../models/app-static-config'
 
 export const AppDebug = observer(() => {
   const store = useStores()
@@ -266,11 +267,25 @@ export const AppDebug = observer(() => {
       value: selectedTabsType === TABS_TYPE.REANIMATED_GESTURE
     },
     {
-      key: 'enable-nps',
+      key: 'enable-light-theme',
       type: 'toggle',
-      title: 'Enable NPS',
-      onPress: store.AppStaticConfigStore.toggleNpsEnable,
-      value: store.AppStaticConfigStore.specialSeriesConfig?.specialSeriesEnabled
+      title: 'Enable Light Theme',
+      onPress: () => store.AppStaticConfigStore.setAppTheme(AppTheme.LIGHT),
+      value: store.AppStaticConfigStore.appTheme === AppTheme.LIGHT
+    },
+    {
+      key: 'enable-dark-theme',
+      type: 'toggle',
+      title: 'Enable Dark Theme',
+      onPress: () => store.AppStaticConfigStore.setAppTheme(AppTheme.DARK),
+      value: store.AppStaticConfigStore.appTheme === AppTheme.DARK
+    },
+    {
+      key: 'enable-system-theme',
+      type: 'toggle',
+      title: 'Enable System Theme',
+      onPress: () => store.AppStaticConfigStore.setAppTheme(AppTheme.DEFAULT),
+      value: store.AppStaticConfigStore.appTheme === AppTheme.DEFAULT
     }
   ]
 

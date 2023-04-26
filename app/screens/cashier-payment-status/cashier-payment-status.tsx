@@ -4,8 +4,8 @@ import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import Clipboard from '@react-native-community/clipboard'
 
-import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, CashGameListItem, Icon, CustomHorizontalList, GenericErrorLottie } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFB, Device, trackEventFirebasePurchase, trackEventCleverTap } from '@utils'
+import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, CashGameListItem, Icon, CustomHorizontalList, GenericErrorLottie, CustomLottieView } from '@components'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, DATE_FORMAT, trackCustomEventFB, Device, trackEventFirebasePurchase, trackEventCleverTap, transformDateTime, deeplinkNavigate } from '@utils'
 import { DIALOG_STATE, COIN_TYPE, GAME_LIST_TYPE, LOBBY_ID, SnackbarStatus, PaymentStatus } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -16,8 +16,10 @@ import { BrowserView } from '../browser-view'
 import { Ticket } from './components/ticket'
 
 import { makeStyles } from './cashier-payment-status.styles'
-import { transformDateTime } from '@baazi-games/js-common-utils/src/date'
-import { DATE_FORMAT } from '@baazi-games/js-common-utils'
+
+import successLottie from './assets/success-lottie.json'
+import failedLottie from './assets/failed-lottie.json'
+import confettiLottie from './assets/confetti-lottie.json'
 
 const recentlyPlayedCache = {}
 
@@ -32,7 +34,6 @@ const Tickets = observer<any>(() => {
   const styles = makeStyles(colors, isDark)
   const store = useStores()
   const { tickets } = store.PaymentStore.paymentStatusInfo || {}
-  const { totalBalance } = store.CashierStore
 
   const renderTicketItem = ({ item }) => {
 
@@ -60,10 +61,7 @@ const Tickets = observer<any>(() => {
   return (
     <>
       <CustomText style={styles.TicketHeader}>
-        Ticket for Tournament <CustomText style={styles.Registered}>Registered</CustomText>
-      </CustomText>
-      <CustomText style={styles.BalanceHeader}>
-        Total Balance <CustomText style={styles.TotalBalance}> = {`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
+        Ticket for Tournament <CustomText style={styles.Registered}>(Registered)</CustomText>
       </CustomText>
       <View style={styles.TicketContainerMain}>
         <CustomHorizontalList
@@ -128,7 +126,7 @@ const RecommendedGames = observer<any>(() => {
         key={`${recentlyPlayedItem.gameId}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.smallBlind}`}
         item={recentlyPlayedItem}
         isPlaceholder={false}
-        onPress={() => onPressRecommendedGame(cashGamesItem)}
+        onPress={() => onPressRecommendedGame(recentlyPlayedItem)}
         onLongPress={() => {}}
         isLoading={false}
         containerStyle={styles.CashGameListItem}
@@ -180,6 +178,7 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
         ) : null}
       </View>
       <CardView style={styles.PrimaryCard}>
+        <CustomLottieView source={successLottie} style={styles.SuccessLottie} autoPlay={true} loop={true}/>
         <View style={styles.PaymentStatusContainer}>
           <View style={styles.PaymentStatusTextContainer}>
             <CustomImage source={images['image_deposit_success']} style={styles.PaymentSuccess} />
@@ -192,7 +191,7 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
               <CustomText style={styles.DepositCode}>{depositCode}</CustomText>
             </View>
           )}
-          <CustomText style={styles.PaymentLabel}>You’ve deposit</CustomText>
+          <CustomText style={styles.PaymentLabel}>You’ve deposited</CustomText>
           <CustomText style={styles.Amount}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
           {!!rcb && (
             <CustomText style={styles.DepositText}>
@@ -201,11 +200,11 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
             </CustomText>
           )}
           {<CustomText style={styles.BalanceHeader}>
-            Total Balance <CustomText style={styles.TotalBalance}>= {`\u20B9${convertNumberToCommasKLC(totalBalance + amount, false, true)}`}</CustomText>
+            Total Balance <CustomText style={styles.TotalBalance}>= {`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
           </CustomText> }
         </View>
 
-        {!!tickets.length && <Tickets />}
+        <Tickets />
 
         <View style={styles.ButtonContainer}>
           <CustomTouchableOpacity style={[styles.Button, styles.SuccessButton]} onPress={onPlayCashGamesPress} >
@@ -239,24 +238,23 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams }) => {
   }).current
 
   const onNeedHelpPress = useRef(() => {
-    const queryString = store.UserStore.getProfileQueryString()
     trackEventCleverTap(TRACK_EVENTS.CLICK_CHAT_SUPPORT, store.AuthStore)
-    navigation.navigate('BrowserView', { uri: `${config.FAQ}?${queryString}`, title: 'FAQs', header: null, showHeader: false })
+    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store, 'PaymentFailed')
   }).current
 
   const onTryAgainPress = () => {
-    store.PaymentStore.updateAppliedDepositCode(depositCode, minDepositForAppliedCode)
     trackEventCleverTap(TRACK_EVENTS.TRY_ANOTHER_PAYMENT_MEHOD_CLICK, store.AuthStore, {
       payment_amount: amount,
       offer_applied: depositCode,
       payment_mode: selectedPaymentMethod
     })
-    navigation.navigate('CashierAddCash', { goBackRoute, goBackRouteParams })
+    navigation.navigate('CashierAddCash', { couponApplied: depositCode, couponMinDeposit: minDepositForAppliedCode, goBackRoute, goBackRouteParams })
   }
 
   return (
     <View style={styles.PaymentContainerMain}>
       <CardView style={styles.PrimaryCard}>
+        <CustomLottieView source={failedLottie} style={styles.FailedLottie} autoPlay={true} loop={true}/>
         <View style={styles.PaymentStatusContainer}>
           <View style={styles.PaymentStatusTextContainer}>
             <Icon name={'header-cross-filled'} size={16} color={colors.palette.redF4} />
@@ -293,7 +291,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams }) => {
         </View>
       </View>
 
-      <CustomText style={styles.FaqText}> Need more help?  <CustomText onPress={onNeedHelpPress} style={styles.ClickHere}>Click Here</CustomText></CustomText>
+      <CustomText style={styles.FaqText}> Need more help?  <CustomText onPress={onNeedHelpPress} style={styles.ClickHere}>Chat with us</CustomText></CustomText>
 
     </View>
   )
@@ -369,6 +367,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   useEffect(() => {
     if (currentPaymentInfo?.paymentStatus) {
       if (paymentStatus === PaymentStatus.SUCCESS) {
+        store.CashierStore.getCashierData(true)
         trackEventFirebasePurchase(store.AuthStore, currentPaymentInfo.txnid, amount, currentPaymentInfo.appliedDepositCode)
         trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
         if (fppBonus) {
@@ -392,72 +391,81 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
 
   const isRcbExist = !!(rcb + '').trim()
 
-  return (
-    <View style={styles.FullFlex}>
-      {
-        paymentStatus !== PaymentStatus.PENDING
-          ? <ScreenHeader title={'Payment Status'} leftComponent={<View />} />
-          : null
-        }
-      {fppBonus || paymentStatus === '' || isLoading ? (
-        <LoadProgress visible={true} />
-      ) : currentPaymentInfo.error ? <View style ={styles.ErrorContainer}>
+  if (fppBonus || !paymentStatus || isLoading) {
+    return (<LoadProgress visible={true} />)
+  } else if (currentPaymentInfo.error) {
+    return (
+      <View style={styles.ErrorContainer}>
         <GenericErrorLottie
           detail={translate('emptyStateMessages.somethingWentWrong')}
           lottieSource={images['image_no_internet']}
           isLottie={false}
-          isImage
+          isImage={true}
         />
         <CustomTouchableOpacity style={styles.RetryButtonContainer} onPress={handleRetry}>
           <CustomText style={styles.RetryButtonText}>RETRY</CustomText>
         </CustomTouchableOpacity>
-      </View> : (
-        <View style={styles.FullFlex}>
+      </View>
+    )
+  } else {
+    return (
+      <View style={styles.Container}>
+        {
+          paymentStatus !== PaymentStatus.PENDING
+            ? <ScreenHeader title={'Payment Status'} leftComponent={<View />} />
+            : null
+        }
 
-          {paymentStatus === PaymentStatus.FAILED ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams}/> : null}
+        {paymentStatus === PaymentStatus.FAILED ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams}/> : null}
 
-          {paymentStatus === PaymentStatus.SUCCESS ? <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute}/> : null}
-
-          {isFtd && isRcbExist ? (
-            <View>
-              <View style={styles.FtdImageContainer}>
-                <CustomImage source={images['image_bonus_kyc']} style={styles.FtdImage} />
-                <View style={styles.FdtTextContainer}>
-                  <CustomText style={styles.VerifyPanTitleText}>
-                    {translate('bonusModal.verifyPanTitle').replace('__DOC__', ftdDocType)}
-                    <View style={styles.CashIconContainer}>
-                      <CustomImage source={images['image_bonus_cash']} style={styles.CashIcon} />
-                    </View>
-                    {translate('bonusModal.bonus').replace('__BONUS__', rcb)}
+        {
+          paymentStatus === PaymentStatus.SUCCESS ? (
+            <>
+              <CustomLottieView source={confettiLottie} style={styles.ConfettiLottie} autoPlay={true} loop={true}/>
+              <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute}/>
+            </>
+          ) : null
+        }
+        {isFtd && isRcbExist ? (
+          <View>
+            <View style={styles.FtdImageContainer}>
+              <CustomImage source={images['image_bonus_kyc']} style={styles.FtdImage} />
+              <View style={styles.FdtTextContainer}>
+                <CustomText style={styles.VerifyPanTitleText}>
+                  {translate('bonusModal.verifyPanTitle').replace('__DOC__', ftdDocType)}
+                  <View style={styles.CashIconContainer}>
+                    <CustomImage source={images['image_bonus_cash']} style={styles.CashIcon} />
+                  </View>
+                  {translate('bonusModal.bonus').replace('__BONUS__', rcb)}
+                </CustomText>
+                <CustomText style={styles.VerifyPanDescText}>
+                  <CustomText style={[styles.VerifyPanDescText, styles.BoldText]}>
+                    {translate('bonusModal.cashBonus').replace('__BONUS__', rcb)}
                   </CustomText>
-                  <CustomText style={styles.VerifyPanDescText}>
-                    <CustomText style={[styles.VerifyPanDescText, styles.BoldText]}>
-                      {translate('bonusModal.cashBonus').replace('__BONUS__', rcb)}
-                    </CustomText>
-                    {translate('bonusModal.willBeCredited').replace('__DOC__', ftdDocType)}
-                  </CustomText>
-                </View>
-              </View>
-              <View style={styles.DisclaimerContainer}>
-                <View style={styles.NoteContainer}>
-                  <CustomText style={styles.NoteBold}>{translate('bonusModal.note')}:</CustomText>
-                  <CustomText numberOfLines={1} style={styles.Note}>
-                    {translate('bonusModal.disclaimer')}
-                  </CustomText>
-                </View>
-              </View>
-              <View style={styles.FtdButtonContainer}>
-                <CustomTouchableOpacity onPress={onCashierPress} style={styles.FtdCashierButton}>
-                  <CustomText style={styles.FtdCashierButtonText}>CASHIER</CustomText>
-                </CustomTouchableOpacity>
-                <CustomTouchableOpacity onPress={onVerifyDocPress} style={styles.FtdPanButton}>
-                  <CustomText style={styles.FtdPanButtonText}>{`VERIFY ${ftdDocType} TO CLAIM`}</CustomText>
-                </CustomTouchableOpacity>
+                  {translate('bonusModal.willBeCredited').replace('__DOC__', ftdDocType)}
+                </CustomText>
               </View>
             </View>
-          ) : null }
-        </View>
-      )}
+            <View style={styles.DisclaimerContainer}>
+              <View style={styles.NoteContainer}>
+                <CustomText style={styles.NoteBold}>{translate('bonusModal.note')}:</CustomText>
+                <CustomText numberOfLines={1} style={styles.Note}>
+                  {translate('bonusModal.disclaimer')}
+                </CustomText>
+              </View>
+            </View>
+            <View style={styles.FtdButtonContainer}>
+              <CustomTouchableOpacity onPress={onCashierPress} style={styles.FtdCashierButton}>
+                <CustomText style={styles.FtdCashierButtonText}>CASHIER</CustomText>
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity onPress={onVerifyDocPress} style={styles.FtdPanButton}>
+                <CustomText style={styles.FtdPanButtonText}>{`VERIFY ${ftdDocType} TO CLAIM`}</CustomText>
+              </CustomTouchableOpacity>
+            </View>
+          </View>
+        ) : null
+      }
     </View>
-  )
+    )
+  }
 })

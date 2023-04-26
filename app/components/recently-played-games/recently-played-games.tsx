@@ -118,6 +118,7 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
         onLongPress={() => {}}
         isLoading={isFetching && !recentlyPlayedItem.minBuyIn}
         isRecentlyPlayed={true}
+        containerStyle={styles.CashGameItemContainer}
       />
     )
   }, [ringList, isFetching])

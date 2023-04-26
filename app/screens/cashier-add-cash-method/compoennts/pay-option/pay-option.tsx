@@ -3,8 +3,9 @@ import { View } from 'react-native'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { images, payOptionImageName } from '@utils'
-import { TransactionSuccessRate } from '@constants'
+import { PaymentMethodSections } from '@constants'
 import { useTheme } from '@theme'
+import { useStores } from '@models'
 
 import { makeStyles } from './pay-option.styles'
 
@@ -26,79 +27,94 @@ const getBlockedOptionText = (options) => {
   return options?.join(", ") || ''
 }
 
+const MaintenanceIcon = () => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  return <CustomImage style={styles.LowSuccessRateImage} source={images['image_maintenance_icon']} resizeMode={'contain'} />
+}
+
+const DashLine = () => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <View style={styles.DashContainer}>
+      {Array(50).fill(0).map((_, i) => <View key={`dash-${i}`} style={styles.Dash}/>)}
+    </View>
+  )
+}
+
 export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const store = useStores()
 
   const { optionList, type, blockedOption = [], showViewAll, onMorePress, onOptionPress } = props
   const singularCheck = ([...blockedOption] || [])?.length > 1 ? 'are' : 'is'
   const blockedOptionText = getBlockedOptionText(blockedOption)
 
+  const { paymentModesCustomIcons } = store.AppStaticConfigStore.cashierConfig
+
   const options = optionList?.map((option, index) => {
 
-    const imageSource = images[payOptionImageName(option.name, type)]
-    const isDown = option.transactionSuccessRate === TransactionSuccessRate.DOWN
+    const imageUrl = paymentModesCustomIcons?.[option.code]?.[isDark ? 'dark' : 'light']
+
+    const imageSource = imageUrl ? { uri: imageUrl } : images[payOptionImageName(option.name, type)]
 
     switch (type) {
-      case 'recommended': {
+      case PaymentMethodSections.RECOMMENDED: {
         return (
           <Fragment key={index} >
             <CustomTouchableOpacity key={`recommended-section-${index}`} style={styles.RecommendedItemContainer} onPress={() => onOptionPress(option)}>
-              <View style={styles.RecommendedIconContainer}>
+              <View style={styles.IconContainer}>
                 <CustomImage height={30} width={30} source={images[option.imageId]} resizeMode={'contain'}/>
-                {isDown ? <CustomImage style={styles.LowSuccessRateImage} source={images['image_maintenance_icon']} resizeMode={'contain'} /> : null}
+                {option.isDown ? <MaintenanceIcon /> : null}
               </View>
               <CustomText style={styles.RecommendedText}>{option.displayName}</CustomText>
             </CustomTouchableOpacity>
-            {
-              index < (optionList.length - 1) ? (
-                <View style={styles.DashContainer}>
-                  {Array(50).fill(0).map((_, i) => <View key={`dash-${i}`} style={styles.Dash} />)}
-                </View>
-              ) : null
-            }
+            {index < (optionList.length - 1) ? (<DashLine/>) : null}
           </Fragment>
         )
       }
 
-      case 'upi': {
+      case PaymentMethodSections.UPI: {
         return (
           <CustomTouchableOpacity key={index} style={styles.UpiIconContainer} onPress={() => { onOptionPress(option) }}>
             {
               imageSource
                 ? <CustomImage source={imageSource} height={20} width={70} resizeMode={'contain'}/>
-                : <CustomText style={styles.OptionNameUpi}>{option.name}</CustomText>
+                : <CustomText style={styles.PlaceholderOptionName}>{option.name}</CustomText>
             }
-            {isDown ? <CustomImage style={styles.LowSuccessRateImage} source={images['image_maintenance_icon']} resizeMode={'contain'} /> : null}
+            {option.isDown ? <MaintenanceIcon /> : null}
           </CustomTouchableOpacity>
         )
       }
 
-      case 'netbanking': {
+      case PaymentMethodSections.NETBANKING: {
         return (
-          <View key={index} style={styles.InternetBanking}>
-            <CustomTouchableOpacity style={styles.NetBankingIconContainer} onPress={() => { onOptionPress(option) }} key={`option-${index}`}>
+          <View key={index} style={styles.InternetBankingItemContainer}>
+            <CustomTouchableOpacity style={styles.IconContainer} onPress={() => { onOptionPress(option) }} key={`option-${index}`}>
               {
                 imageSource
                   ? <CustomImage source={imageSource} height={25} width={25} />
-                  : <CustomText style={styles.OptionName}>{option.name}</CustomText>
+                  : <CustomText style={styles.PlaceholderOptionName}>{option.name}</CustomText>
               }
-              {isDown ? <CustomImage style={styles.LowSuccessRateImage} source={images['image_maintenance_icon']} resizeMode={'contain'} /> : null}
+              {option.isDown ? <MaintenanceIcon /> : null}
             </CustomTouchableOpacity>
-            <CustomText style={styles.BankName}>{option.name}</CustomText>
+            <CustomText style={styles.BankName} numberOfLines={1}>{option.name}</CustomText>
           </View>
         )
       }
 
-      case 'wallet': {
+      case PaymentMethodSections.WALLET: {
         return (
-          <CustomTouchableOpacity key={index} style={styles.WalletsIconContainer} onPress={() => { onOptionPress(option) }}>
+          <CustomTouchableOpacity key={index} style={styles.IconContainer} onPress={() => { onOptionPress(option) }}>
             {
               imageSource
                 ? <CustomImage source={imageSource} height={25} width={25} />
-                : <CustomText style={styles.OptionName}>{option.name}</CustomText>
+                : <CustomText style={styles.PlaceholderOptionName}>{option.name}</CustomText>
             }
-            {isDown ? <CustomImage style={styles.LowSuccessRateImage} source={images['image_maintenance_icon']} resizeMode={'contain'} /> : null}
+            {option.isDown ? <MaintenanceIcon /> : null}
           </CustomTouchableOpacity>
         )
       }
@@ -110,8 +126,8 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
   })
 
   return (
-    <View style={styles.NetBankingContainer}>
-      <View style={type === 'recommended' ? styles.RecommendedContainer : styles.BanksWrapper}>{options}</View>
+    <View style={styles.Container}>
+      <View style={type === PaymentMethodSections.RECOMMENDED ? styles.RecommendedContainer : styles.SubContainer}>{options}</View>
       {
         blockedOptionText ? (
           <View style={styles.NoteContainer}>
@@ -126,9 +142,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
       {
         showViewAll ? (
           <>
-            <View style={styles.DashContainer}>
-              {Array(50).fill(0).map((_, i) => <View key={`dash-${i}`} style={styles.Dash}/>)}
-            </View>
+            <DashLine/>
             <CustomTouchableOpacity onPress={onMorePress} style={styles.ViewAllTextContainer}>
               <CustomText style={styles.ViewAllText}>View All</CustomText>
             </CustomTouchableOpacity>

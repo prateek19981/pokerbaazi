@@ -4,29 +4,144 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CardView, CustomLottieView, CustomText, Icon, PaymentNudge, ScreenHeader } from '@components'
-import { useTheme } from '@theme'
-import { animateTiming, Device, getMillis, trackEventCleverTap, TRACK_EVENTS } from '@utils'
-import { DEPOSIT_TIMEOUT, PaymentStatus } from '@constants'
+import { AnimatedIcon, CustomLottieView, CustomReanimatedText, CustomText, Icon, PaymentNudge, ScreenHeader } from '@components'
+import { animateTiming, animateSpring, Device, getMillis, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { DEPOSIT_TIMEOUT, PaymentStatus, STATUS_POLLING_INTERVAL } from '@constants'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
 
 import paymentPending from '../../screens/cashier-payment-status/assets/payment-pending.json'
 
 import { makeStyles } from './cashier-payment-pending.styles'
 
-const ANIMATION_DURATION = 500
-export const CashierPaymentPending = observer(() => {
-  const navigation = useNavigation()
-  const store = useStores()
+const ANIMATION_CONFIG = { damping: 8, mass: 0.6, stiffness: 80, duration: 500 }
+
+const BOTTOM_OFFSET = (Device.isIOS ? Device.insetBottom + 44 : 58)
+
+const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining, onHeaderIconPress, lottieRef }) => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const mainViewStyle = useAnimatedStyle(() => {
+    return {
+      opacity: animationTimeline.value,
+    }
+  })
+
+  const headerStyle = useAnimatedStyle(() => {
+    return {
+      opacity: animationTimeline.value,
+    }
+  })
+
+  const backgroundStyle = useAnimatedStyle(() => {
+    return {
+      opacity: animationTimeline.value === 0 ? 0 : 1,
+      width: Device.screenWidth - (animationTimeline.value * 80),
+      borderRadius: animationTimeline.value * 16,
+      paddingBottom: animationTimeline.value * 24,
+      paddingTop: animationTimeline.value * 40,
+      bottom: BOTTOM_OFFSET + animationTimeline.value * 150,
+      height: 56 + animationTimeline.value * 350,
+      transform: [
+        { translateX: (animationTimeline.value) * 80 / 2 },
+      ]
+    }
+  })
+
+  const lottieStyle = useAnimatedStyle(() => {
+    const size = 50 + (150 * animationTimeline.value)
+    return {
+      height: size,
+      width: size,
+      left: (animationTimeline.value * (((Device.screenWidth - 80) / 2 - size / 2)))
+    }
+  })
+
+  const timerStyle = useAnimatedStyle(() => {
+    const containerWidth = Device.screenWidth - (animationTimeline.value * 80)
+    return {
+      opacity: animationTimeline.value === 0 ? 0 : 1,
+      top: 18 + animationTimeline.value * 200,
+      right: animationTimeline.value * (containerWidth / 2 - 150 / 2) - 10,
+      fontSize: 16 + animationTimeline.value * 30,
+    }
+  })
+
+  const processingContainerStyle = useAnimatedStyle(() => {
+    const containerWidth = Device.screenWidth - (animationTimeline.value * 80)
+    return {
+      top: 14 + animationTimeline.value * 300,
+      left: 70 + (animationTimeline.value * ((containerWidth / 2 - (175 / 2)) - 70)),
+    }
+  })
+
+  const clockIconStyle = useAnimatedStyle(() => {
+    return {
+      opacity: animationTimeline.value
+    }
+  })
+
+  const processingTextStyle = useAnimatedStyle(() => {
+    return {
+      left: -20 * (1 - animationTimeline.value),
+      fontSize: 12 + animationTimeline.value * 2,
+      opacity: animationTimeline.value === 0 ? 0 : 1
+    }
+  })
+
+  const awaitsTextStyle = useAnimatedStyle(() => {
+    const containerWidth = Device.screenWidth - (animationTimeline.value * 80)
+    return {
+      top: 30 + animationTimeline.value * 220,
+      left: 9 + (animationTimeline.value * ((containerWidth / 2 - (150 / 2)) - 9)),
+      opacity: 1 - animationTimeline.value
+    }
+  })
+
+  return (
+    <>
+      <Animated.View style={[styles.Background, mainViewStyle]} />
+      <View style={styles.Container}>
+        <View style={styles.SubContainer}>
+          <Animated.View style={headerStyle}>
+            <ScreenHeader title={'Payment Status'} showBackButton={false} rightComponent={<Icon onPress={onHeaderIconPress} name={'table-arrow-down'} size={20} color={colors.palette.white} style={styles.HeaderIcon}/>}/>
+            <View style={styles.PendingNote}>
+              <CustomText style={styles.NoteTextPrimary}>
+                NOTE: <CustomText>Please do not close this screen</CustomText>
+              </CustomText>
+            </View>
+          </Animated.View>
+          <Animated.View style={[styles.ContentContainer, backgroundStyle]}>
+            <Animated.View style={[styles.LottieContainer, lottieStyle]}>
+              <CustomLottieView ref={lottieRef} style={styles.CustomLottieView} source={paymentPending} loop={true} autoPlay={true} />
+            </Animated.View>
+            {totalSecondsRemaining > 0 ? <CustomReanimatedText style={[styles.Timer, timerStyle]}>{time.value}</CustomReanimatedText> : null}
+            <Animated.View style={[styles.ProcessingContainer, processingContainerStyle]}>
+              <AnimatedIcon style={[styles.ClockIcon, clockIconStyle]} name={'clock-processing'} size={16} color={colors.palette.grey909} />
+              <CustomReanimatedText style={[styles.ProcessingText, processingTextStyle]}>Payment Processing</CustomReanimatedText>
+            </Animated.View>
+            <CustomReanimatedText style={[styles.AwaitsText, awaitsTextStyle]}>Status awaits</CustomReanimatedText>
+          </Animated.View>
+        </View>
+      </View>
+    </>
+  )
+}
+export const CashierPaymentPending = observer(() => {
+  const navigation = useNavigation()
+  const store = useStores()
+
   const animationTimeline = useSharedValue(1)
+  const timerValue = useSharedValue('00:00')
 
   const [currentTimestamp, setCurrentTimeStamp] = useState(Date.now())
+  const [isModalVisible, setModalVisible] = useState(false)
+
   const timer = useRef(null)
   const counter = useRef(0)
+  const lottieRef = useRef(null)
 
   const { pendingDeposits, closedTransactionIds } = store.CashierStore
   const { paymentStatusInfo, paymentParameters } = store.PaymentStore
@@ -35,47 +150,42 @@ export const CashierPaymentPending = observer(() => {
 
   const currentPaymentDetail = pendingDeposits[paymentParameters.txnid] || paymentStatusInfo
   const currentPaymentStatus = currentPaymentDetail?.paymentStatus
-  const startedTime = getMillis(currentPaymentDetail?.createdDate)
-  const remainingTime = depositTimeout - (currentTimestamp - startedTime)
-  const totalSecondsRemaining = Math.max(Math.round((remainingTime / 1000)), 0)
-  const seconds = Math.max(totalSecondsRemaining % 60, 0)
-  const minutes = Math.max(Math.floor(totalSecondsRemaining / 60), 0)
-  const time = `${String(minutes).padStart(2, '0')} : ${String(seconds).padStart(2, '0')}`
-  const transactionTimedOut = totalSecondsRemaining <= 0
+
+  const { time, transactionTimedOut, totalSecondsRemaining } = useMemo(() => {
+
+    const timestamp = Math.max(Date.now(), currentTimestamp - 1000)
+    const startedTime = getMillis(currentPaymentDetail?.createdDate)
+    const remainingTime = depositTimeout - (timestamp - startedTime)
+    const totalSecondsRemaining = Math.max(Math.round(remainingTime / 1000), 0)
+    const seconds = Math.max(totalSecondsRemaining % 60, 0)
+    const minutes = Math.max(Math.floor(totalSecondsRemaining / 60), 0)
+    const time = `${String(minutes).padStart(2, '0')} : ${String(seconds).padStart(2, '0')}`
+    const transactionTimedOut = totalSecondsRemaining <= 0
+    timerValue.value = time
+    return { time, transactionTimedOut, totalSecondsRemaining }
+
+  }, [currentPaymentDetail, currentTimestamp])
 
   const filteredTransactions = useMemo(() => {
     return Object.values(pendingDeposits as any[])
-      .filter(pendingDeposit => !closedTransactionIds.includes(pendingDeposit.txnId) && pendingDeposit.paymentStatus)
+      .filter((pendingDeposit) => !closedTransactionIds.includes(pendingDeposit.txnId) && pendingDeposit.paymentStatus)
       .sort((p1, p2) => getMillis(p2.createdDate) - getMillis(p1.createdDate))
   }, [pendingDeposits, closedTransactionIds.length])
 
-  const mainViewStyle = useAnimatedStyle(() => {
-    return {
-      height: `${animationTimeline.value * 100}%`,
-      opacity: animationTimeline.value,
-      bottom: ((Device.isIOS ? Device.insetBottom + 44 : 58) + 56) * (1 - animationTimeline.value),
-    }
-  })
-
-  const mainViewContentStyle = useAnimatedStyle(() => {
-    return {
-      opacity: animationTimeline.value,
-    }
-  })
-
   const nudgeStyle = useAnimatedStyle(() => {
     return {
-      opacity: 1 - animationTimeline.value
+      opacity: animationTimeline.value === 0 ? 1 : 0,
     }
   })
 
   const startPaymentStatusPolling = useRef(() => {
     if (timer.current) return null
     store.CashierStore.getPendingDepositsStatus()
+    const paymentStatusPollingInterval = (store.AppStaticConfigStore?.cashierConfig?.paymentStatusPollingInterval || STATUS_POLLING_INTERVAL) / 1000
     setCurrentTimeStamp(Date.now())
     timer.current = setInterval(() => {
       counter.current++
-      if (counter.current % 5 === 0) {
+      if (counter.current % paymentStatusPollingInterval === 0) {
         store.CashierStore.getPendingDepositsStatus()
       }
       setCurrentTimeStamp(Date.now())
@@ -100,7 +210,7 @@ export const CashierPaymentPending = observer(() => {
   useEffect(() => {
     if (
       showPendingTransactionModal ||
-      (filteredTransactions.find(transaction => transaction.paymentStatus?.toLowerCase() === PaymentStatus.PENDING) && homeScreenFocused)
+      (filteredTransactions.find((transaction) => transaction.paymentStatus?.toLowerCase() === PaymentStatus.PENDING) && homeScreenFocused)
     ) {
       startPaymentStatusPolling()
     } else {
@@ -109,17 +219,24 @@ export const CashierPaymentPending = observer(() => {
   }, [showPendingTransactionModal, filteredTransactions, homeScreenFocused])
 
   useEffect(() => {
-    if (showPendingTransactionModal) {
-      animateTiming(animationTimeline, 1, { duration: 0 })
-    } else {
-      animateTiming(animationTimeline, 0, { duration: ANIMATION_DURATION })
-    }
+    (async () => {
+      if (showPendingTransactionModal) {
+        setModalVisible(true)
+        lottieRef.current?.play()
+        animationTimeline.value = 1
+      } else {
+        lottieRef.current?.reset()
+        await animateSpring(animationTimeline, 0, ANIMATION_CONFIG)
+        setModalVisible(false)
+      }
+    })()
   }, [showPendingTransactionModal])
 
   useEffect(() => {
     if ([PaymentStatus.FAILED, PaymentStatus.SUCCESS].includes(currentPaymentStatus?.toLowerCase())) {
-      animateTiming(animationTimeline, 0, { duration: 0 })
       store.AppStateStore.setShowPendingTransactionModal(false)
+      store.CashierStore.setClosedTransactionIds(Array.from(new Set([...closedTransactionIds, paymentParameters.txnid])))
+      animationTimeline.value = 0
     }
   }, [currentPaymentStatus])
 
@@ -130,40 +247,33 @@ export const CashierPaymentPending = observer(() => {
     }
   }, [transactionTimedOut])
 
+  const PaymentPending = useMemo(() => {
+    return isModalVisible ? (
+      <PaymentPendingContent
+        time={timerValue}
+        totalSecondsRemaining={totalSecondsRemaining}
+        animationTimeline={animationTimeline}
+        lottieRef={lottieRef}
+        onHeaderIconPress={onHeaderIconPress}
+      />
+    ) : null
+  }, [isModalVisible, time, onHeaderIconPress])
+
   if (!showPendingTransactionModal && !filteredTransactions.length) return null
 
   return (
     <>
-      <Animated.View style={[styles.PaymentContainer, mainViewStyle]} >
-        <Animated.View style={mainViewContentStyle} >
-          <ScreenHeader title={'Payment Status'} showBackButton={false} rightComponent={<Icon onPress={onHeaderIconPress} name={'table-arrow-down'} size={20} color={colors.palette.white} style={styles.HeaderIcon}/>}/>
-          <View style={styles.PendingNote}>
-            <CustomText style={styles.NoteTextPrimary}>
-              NOTE: <CustomText>Please do not close this screen</CustomText>
-            </CustomText>
-          </View>
-          <CardView style={styles.PaymentPending}>
-            <CustomLottieView style={styles.CustomLottieView} source={paymentPending} loop={true} autoPlay={true} />
-            <CustomText style={styles.Timer}>{time}</CustomText>
-            <View style={styles.ProcessingContainer}>
-              <Icon name={'clock-processing'} size={16} color={colors.palette.grey909} />
-              <CustomText style={styles.ProcessingText}>Payment Processing</CustomText>
-            </View>
-          </CardView>
+      {PaymentPending}
+      {homeScreenFocused && filteredTransactions ? (
+        <Animated.View style={nudgeStyle}>
+          <PaymentNudge
+            transactions={filteredTransactions}
+            currentTimestamp={currentTimestamp}
+            onCloseNudgePress={onCloseNudgePress}
+            depositTimeout={depositTimeout}
+          />
         </Animated.View>
-      </Animated.View>
-      {
-        (homeScreenFocused && filteredTransactions) ? (
-          <Animated.View style={nudgeStyle}>
-            <PaymentNudge
-              transactions={filteredTransactions}
-              currentTimestamp={currentTimestamp}
-              onCloseNudgePress={onCloseNudgePress}
-              depositTimeout={depositTimeout}
-            />
-          </Animated.View>
-        ) : null
-      }
+      ) : null}
     </>
   )
 })

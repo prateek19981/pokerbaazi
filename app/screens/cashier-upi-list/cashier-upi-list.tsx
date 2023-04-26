@@ -19,7 +19,7 @@ export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = obs
   const { onDeposit = () => {} } = props.route?.params || {}
   const navigation = useNavigation()
   const store = useStores()
-  const { amount, searchedUpiText } = store.PaymentStore
+  const { amount, filteredUpiList, searchedUpiText } = store.PaymentStore
 
   const onItemPress = () => { navigation.navigate('CashierAddUpi', { onDeposit }) }
 
@@ -50,7 +50,7 @@ export const CashierUpiList: React.FunctionComponent<CashierUPIsListProps> = obs
         </CustomTouchableOpacity>
       </View>
       <FlatList
-        data={store.PaymentStore.searchedUpiList}
+        data={filteredUpiList}
         renderItem={renderItem}
         keyExtractor={(item, index) => `${index}`}
         getItemLayout={getItemLayout}

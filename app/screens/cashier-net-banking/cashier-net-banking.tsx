@@ -7,7 +7,7 @@ import { convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@ut
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { PaymentService } from '@services'
-import { TransactionSuccessRate } from '@constants'
+import { PaymentMethodSections, TransactionSuccessRate } from '@constants'
 
 import { makeStyles } from './cashier-net-banking.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
@@ -20,7 +20,8 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { amount, selectedPaymentMode, appliedDepositCode } = store.PaymentStore
+  const { amount, filteredBankList, selectedPaymentMode, appliedDepositCode } = store.PaymentStore
+  const { paymentModesLowSuccessRate } = store.AppStaticConfigStore.cashierConfig
   const { depositInProcess, onDeposit } = useDeposit()
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
@@ -43,19 +44,25 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
   }
 
   const renderItem = useCallback(({ item }) => {
-    const { label, transactionSuccessRate } = item
+    const { name, transactionSuccessRate } = item
+    const isDown = (
+      transactionSuccessRate === TransactionSuccessRate.DOWN ||
+      paymentModesLowSuccessRate.includes(PaymentMethodSections.NETBANKING) ||
+      paymentModesLowSuccessRate.includes(item.code)
+    )
+
     return (
       <CustomTouchableOpacity style={styles.BankNameContainer} onPress={() => onNetBankingPress(item)}>
         <View style={styles.BankLabelContainer}>
-          <CustomText style={styles.NameContainer}>{label}</CustomText>
+          <CustomText style={styles.NameContainer}>{name}</CustomText>
           <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
         </View>
-        {[TransactionSuccessRate.DOWN].includes(transactionSuccessRate) && (
+        {isDown ? (
           <View style={styles.NoteContainer}>
             <CustomText style={styles.NoteBold}>NOTE:</CustomText>
-            <CustomText numberOfLines={2} style={styles.Note}>{`${label} is experiencing low success rate`}</CustomText>
+            <CustomText numberOfLines={2} style={styles.Note}>{`${name} is experiencing low success rate`}</CustomText>
           </View>
-        )}
+        ) : null}
       </CustomTouchableOpacity>
     )
   }, [isDark])
@@ -81,7 +88,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
         </CustomTouchableOpacity>
       </View>
       <FlatList
-        data={store.PaymentStore.searchedBankList}
+        data={filteredBankList}
         renderItem={renderItem}
         keyExtractor={(item, index) => `${index}`}
         getItemLayout={getItemLayout}

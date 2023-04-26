@@ -4,8 +4,8 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { DialogStatus, PaymentMethods, PaymentModes, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
+import { AppHaptics, convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { DialogStatus, PaymentMethods, PaymentModes, PaymentMethodSections, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { PaymentService, Logger } from '@services'
@@ -17,20 +17,11 @@ import { makeStyles } from './cashier-add-cash-method.styles'
 import { useDeposit } from './deposit-hook'
 
 const ScreenId = 'Cashier.AddCashMethod'
-enum PAYMENT_METHODS_SECTIONS {
-  RECOMMENDED,
-  CARD,
-  WALLET,
-  UPI,
-  NET_BANKING
-}
 
 export interface CashierAddCashMethodProps {}
 
 const getBlockedOptions = (list) => {
-  return ((list || [])
-    .filter((option) => [TransactionSuccessRate.DOWN].includes(option.transactionSuccessRate)))
-    .map((option) => option.name)
+  return (list || []).filter((option) => option.isDown).map((option) => option.name)
 }
 
 export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodProps> = observer(({ route }: any) => {
@@ -43,8 +34,23 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const [isLoading, setLoading] = useState(false)
   const [isPaymentInitiateFailed, setPaymentInitiateFailedStatus] = useState(false)
-  const { amount, paymentUrl, pendingPaymentsData, selectedPaymentMode, customerId, availableApps, appliedDepositCode, walletsList, cardList, bankList, lastBankUpdatedTimeStamp } = store.PaymentStore
-  const { recommendedPaymentModes, recommendedWalletCount, recommendedUpiCount } = store.AppStaticConfigStore.cashierConfig || {}
+  const {
+    amount,
+    paymentUrl,
+    pendingPaymentsData,
+    selectedPaymentMode,
+    customerId,
+    upiList,
+    appliedDepositCode,
+    walletsList,
+    savedCardsList,
+    bankList,
+    recommendedNetBankingList,
+    recommendedWalletList,
+    recommendedUpiList,
+    recommendedPaymentMethodList,
+  } = store.PaymentStore
+
   const { depositInProcess, onDeposit } = useDeposit()
 
   const isPayU = selectedPaymentMode === PaymentModes.PAYU
@@ -71,57 +77,15 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
   }, [])
 
-  const recommendedMethods = useMemo(() => {
-    const genericMethods = []
-    recommendedPaymentModes.generic.forEach(option => {
-      const optionKey = option.key.toUpperCase()
-      if (option.type === 'wallet') {
-        const wallet = walletsList?.find(wallet => wallet.name?.toUpperCase().includes(optionKey))
-        if (wallet) {
-          genericMethods.push({ ...option, ...wallet })
-        }
-      } else if (option.type === 'netbanking') {
-        const bank = bankList?.find(bank => bank.label?.toUpperCase().includes(optionKey))
-        if (bank) {
-          genericMethods.push({ ...option, ...bank })
-        }
-      } else if (option.type === 'upi') {
-        const upiApp = availableApps?.find(upiApp => upiApp.label?.toUpperCase().includes(optionKey))
-        if (upiApp) {
-          genericMethods.push({ ...option, ...upiApp })
-        }
-      }
-    })
-    return genericMethods
-
-  }, [recommendedPaymentModes, walletsList, bankList, availableApps])
-
-  const internetBanking = useMemo(() => {
-
-    return recommendedPaymentModes?.netBanking.map(option => {
-      const bank = bankList.find(bank => ((bank.label || '').toUpperCase()).includes(option.name.toUpperCase()))
-      if (bank) {
-        const { value, transactionSuccessRate } = bank
-        option.code = value
-        option.transactionSuccessRate = transactionSuccessRate
-      }
-      return {
-        ...option,
-        img: images[option.imageId]
-      }
-    })
-
-  }, [lastBankUpdatedTimeStamp, recommendedPaymentModes?.netBanking])
-
   const paymentMethodSections = useMemo(() => {
     const sections = []
 
-    sections.push({ type: PAYMENT_METHODS_SECTIONS.RECOMMENDED })
-    cardList?.length && sections.push({ type: PAYMENT_METHODS_SECTIONS.CARD })
-    sections.push({ type: PAYMENT_METHODS_SECTIONS.UPI })
-    !cardList?.length && sections.push({ type: PAYMENT_METHODS_SECTIONS.CARD })
-    sections.push({ type: PAYMENT_METHODS_SECTIONS.WALLET })
-    sections.push({ type: PAYMENT_METHODS_SECTIONS.NET_BANKING })
+    sections.push({ type: PaymentMethodSections.RECOMMENDED })
+    savedCardsList?.length && sections.push({ type: PaymentMethodSections.CARD })
+    sections.push({ type: PaymentMethodSections.UPI })
+    !savedCardsList?.length && sections.push({ type: PaymentMethodSections.CARD })
+    sections.push({ type: PaymentMethodSections.NETBANKING })
+    sections.push({ type: PaymentMethodSections.WALLET })
 
     return sections
   }, [])
@@ -295,97 +259,101 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       const paymentMode = await store.PaymentStore.getPaymentStoreData()
       PaymentService.init(paymentMode, errorListener, successListener)
       await initiatePaymentSDK()
-      const availableApps = await PaymentService.getAvailableUpiApps()
-      store.PaymentStore.updateAvailableApps(availableApps)
+      const upiList = await PaymentService.getAvailableUpiApps()
+      store.PaymentStore.updateUpiList(upiList)
       setLoading(false)
     })()
     return PaymentService.terminate()
   }, [])
 
   const RecommendedSection = useMemo(() => {
-    return recommendedMethods?.length ? (
-      <Fragment key={'RecommendedSection'}>
+    return recommendedPaymentMethodList?.length ? (
+      <Fragment key={PaymentMethodSections.RECOMMENDED}>
         <CustomText style={styles.CommonTitle}>Recommended</CustomText>
         <PayOption
-          optionList={recommendedMethods}
+          optionList={recommendedPaymentMethodList}
           onOptionPress={onRecommendedPress}
-          type={'recommended'}
+          type={PaymentMethodSections.RECOMMENDED}
         />
       </Fragment>
     ) : null
-  }, [recommendedMethods, isDark])
+  }, [recommendedPaymentMethodList, isDark])
 
   const UpiSection = useMemo(() => {
-    const availableAppsListFiltered = availableApps?.slice(0, recommendedUpiCount).map((app) => ({ ...app, name: app.appName }))
-    return availableAppsListFiltered?.length ? (
-      <Fragment key={'UpiSection'}>
+    const onMorePress = () => {
+      trackEventCleverTap(TRACK_EVENTS.UPI_VIEW_ALL_CLICKED, store.AuthStore)
+      navigation.navigate('CashierAddUpi')
+    }
+
+    return recommendedUpiList?.length ? (
+      <Fragment key={PaymentMethodSections.UPI}>
         <CustomText style={styles.CommonTitle}>UPI</CustomText>
         <View style={styles.NetBankingContainer}>
           <PayOption
-            onMorePress={() => navigation.navigate('CashierAddUpi')}
-            optionList={availableAppsListFiltered}
+            onMorePress={onMorePress}
+            optionList={recommendedUpiList}
             onOptionPress={onAvailableAppUpiPress}
-            type={'upi'}
-            blockedOption={getBlockedOptions(availableApps)}
-            showViewAll={availableApps.length > availableAppsListFiltered.length}
+            type={PaymentMethodSections.UPI}
+            blockedOption={getBlockedOptions(recommendedUpiList)}
+            showViewAll={upiList.length > recommendedUpiList.length}
           />
         </View>
       </Fragment>
     ) : null
-
-  }, [availableApps, recommendedUpiCount, isDark])
+  }, [upiList, isDark])
 
   const InternetBankingSection = useMemo(() => {
+
     const onMorePress = () => {
       trackEventCleverTap(TRACK_EVENTS.NET_BANKING_VIEW_ALL_CLICKED, store.AuthStore)
       navigation.navigate('CashierNetBanking')
     }
-    return internetBanking?.length ? (
-      <Fragment key={'InternetBankingSection'}>
+
+    return recommendedNetBankingList?.length ? (
+      <Fragment key={PaymentMethodSections.NETBANKING}>
         <CustomText style={styles.CommonTitle}>Net Banking</CustomText>
         <View style={styles.NetBankingContainer}>
           <PayOption
             onMorePress={onMorePress}
-            optionList={internetBanking}
+            optionList={recommendedNetBankingList}
             onOptionPress={onNetBankingPress}
-            type={'netbanking'}
-            blockedOption={getBlockedOptions(internetBanking)}
-            showViewAll={bankList.length > internetBanking.length}
+            type={PaymentMethodSections.NETBANKING}
+            blockedOption={getBlockedOptions(recommendedNetBankingList)}
+            showViewAll={bankList.length > recommendedNetBankingList.length}
           />
         </View>
       </Fragment>
     ) : null
-  }, [internetBanking, isDark])
+  }, [recommendedNetBankingList, isDark])
 
   const WalletSection = useMemo(() => {
-    const walletsListFiltered = (walletsList || []).slice(0, recommendedWalletCount)
     const onMorePress = () => {
       trackEventCleverTap(TRACK_EVENTS.WALLETS_VIEW_ALL_CLICKED, store.AuthStore)
       navigation.navigate('CashierWalletList')
     }
-    return walletsList?.length ? (
-      <Fragment key={'WalletSection'}>
+    return recommendedWalletList?.length ? (
+      <Fragment key={PaymentMethodSections.WALLET}>
         <CustomText style={styles.CommonTitle}>Wallets</CustomText>
         <View style={styles.NetBankingContainer}>
           <PayOption
             onMorePress={onMorePress}
-            optionList={walletsListFiltered}
+            optionList={recommendedWalletList}
             onOptionPress={onWalletPress}
-            type={'wallet'}
-            blockedOption={getBlockedOptions(walletsListFiltered)}
-            showViewAll={walletsList.length > recommendedWalletCount}
+            type={PaymentMethodSections.WALLET}
+            blockedOption={getBlockedOptions(recommendedWalletList)}
+            showViewAll={walletsList.length > recommendedWalletList.length}
           />
         </View>
       </Fragment>
     ) : null
-  }, [walletsList, recommendedWalletCount, isDark])
+  }, [walletsList, isDark])
 
   const CardSection = useMemo(() => {
     return (
       <Fragment key={'CardSection'}>
         <CustomText style={styles.CommonTitle}>{`Cards & Debit Cards`}</CustomText>
         <View style={styles.SaveCardSectionContainer}>
-          {cardList?.length ? <AddedCardList onPayPress={onSavedCardPay} cards={cardList} onDeleteCard={onDeleteCard} /> : null}
+          {savedCardsList?.length ? <AddedCardList onPayPress={onSavedCardPay} cards={savedCardsList} onDeleteCard={onDeleteCard} /> : null}
           <AddNewButton
             onPress={() => navigation.navigate('CashierAddCard')}
             title={isPayU ? 'PAY VIA CARD' : 'Add Credit & Debit Cards'}
@@ -394,30 +362,27 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         </View>
       </Fragment>
     )
-  }, [cardList, isDark])
+  }, [savedCardsList, isDark])
 
   const renderPaymentMethodSections = (section) => {
     switch (section.type) {
-
-      case PAYMENT_METHODS_SECTIONS.RECOMMENDED :
+      case PaymentMethodSections.RECOMMENDED:
         return RecommendedSection
 
-      case PAYMENT_METHODS_SECTIONS.CARD :
+      case PaymentMethodSections.CARD:
         return CardSection
 
-      case PAYMENT_METHODS_SECTIONS.WALLET :
+      case PaymentMethodSections.WALLET:
         return WalletSection
 
-      case PAYMENT_METHODS_SECTIONS.UPI :
+      case PaymentMethodSections.UPI:
         return UpiSection
 
-      case PAYMENT_METHODS_SECTIONS.NET_BANKING :
+      case PaymentMethodSections.NETBANKING:
         return InternetBankingSection
-
     }
 
     return null
-
   }
 
   if (isPaymentInitiateFailed) {
@@ -437,29 +402,27 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Payment Method'} />
-      {
-        isLoading ? (
-          <Loader />
-        ) : (
-          <>
-            {
-              depositInProcess ? (
-                <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
-              ) : (
-                <>
-                  <View style={styles.headerContainer}>
-                    <CustomText style={styles.HeaderText}>Amount to be added</CustomText>
-                    <CustomText style={styles.HeaderText}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
-                  </View>
+      {isLoading ? (
+        <Loader />
+      ) : (
+        <>
+          {depositInProcess ? (
+            <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
+          ) : (
+            <>
+              <View style={styles.headerContainer}>
+                <CustomText style={styles.HeaderText}>Amount to be added</CustomText>
+                <CustomText style={styles.HeaderText}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
+              </View>
 
-                  <ScrollView style={styles.InnerContainer}>
-                    {paymentMethodSections.map(item => renderPaymentMethodSections(item))}
-                    <View style={styles.BottomSpace} />
-                  </ScrollView>
-                </>
-              )}
-          </>
-        )}
+              <ScrollView style={styles.InnerContainer}>
+                {paymentMethodSections.map((item) => renderPaymentMethodSections(item))}
+                <View style={styles.BottomSpace} />
+              </ScrollView>
+            </>
+          )}
+        </>
+      )}
     </View>
   )
 })

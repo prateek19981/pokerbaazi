@@ -6,6 +6,14 @@ export enum PaymentMethods {
   NONE = 'none',
 }
 
+export enum PaymentMethodSections {
+  RECOMMENDED = 'RECOMMENDED',
+  CARD = 'CARD',
+  WALLET = 'WALLET',
+  UPI = 'UPI',
+  NETBANKING = 'NETBANKING',
+}
+
 export enum PaymentModes {
   PAYU = 'payu_seamless',
   CASHFREE = 'cashfree',
@@ -27,12 +35,14 @@ export enum PaymentStatus {
 }
 
 export const DEPOSIT_TIMEOUT = ((5 * 60) + 1) * 1000 // 5 minutes 1 second
+export const STATUS_POLLING_INTERVAL = 5 * 1000 // 5 second
 
 export const PaymentNudgeConfig = {
   [PaymentStatus.PENDING]: {
-    title: 'Payment processing',
+    title: 'Payment Processing',
     desc: 'Status awaits',
-    icon: 'image_payment_in_progress',
+    // icon: 'image_payment_in_progress',
+    icon: null,
     action: '',
     showCloseIcon: true,
   },

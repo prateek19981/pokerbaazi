@@ -1,13 +1,15 @@
-import React, { useCallback, useEffect } from 'react'
+import React, { useCallback, useEffect, useMemo } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { useTheme } from '@theme'
-import { Nudge, TinyCarouselReanimated } from '@components'
+import { CustomLottieView, Nudge, TinyCarouselReanimated } from '@components'
 import { convertNumberToCommasKLC, getMillis, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { DIALOG_STATE, PaymentNudgeConfig, PaymentStatus } from '@constants'
 import { translate } from '@translate'
+
+import paymentPending from '../../screens/cashier-payment-status/assets/payment-pending.json'
 
 import { makeStyles } from './payment-nudge.styles'
 
@@ -26,13 +28,19 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, on
   const store = useStores()
   const navigation = useNavigation()
 
-  const startedTime = getMillis(pendingDeposit.createdDate)
-  const remainingTime = depositTimeout - (currentTimestamp - startedTime)
-  const totalSecondsRemaining = Math.max(Math.round((remainingTime / 1000)), 0)
-  const seconds = totalSecondsRemaining % 60
-  const minutes = Math.floor(totalSecondsRemaining / 60)
-  const time = `${String(minutes).padStart(2, '0')} : ${String(seconds).padStart(2, '0')}`
-  const transactionTimedOut = totalSecondsRemaining <= 0
+  const { time, transactionTimedOut, totalSecondsRemaining } = useMemo(() => {
+
+    const timestamp = Math.max(Date.now(), currentTimestamp - 1000)
+    const startedTime = getMillis(pendingDeposit?.createdDate)
+    const remainingTime = depositTimeout - (timestamp - startedTime)
+    const totalSecondsRemaining = Math.max(Math.round(remainingTime / 1000), 0)
+    const seconds = Math.max(totalSecondsRemaining % 60, 0)
+    const minutes = Math.max(Math.floor(totalSecondsRemaining / 60), 0)
+    const time = `${String(minutes).padStart(2, '0')} : ${String(seconds).padStart(2, '0')}`
+    const transactionTimedOut = totalSecondsRemaining <= 0
+    return { time, transactionTimedOut, totalSecondsRemaining }
+
+  }, [pendingDeposit, currentTimestamp])
 
   const paymentStatus = pendingDeposit.paymentStatus?.toLowerCase()
 
@@ -78,7 +86,7 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, on
   const onRetryPress = () => {
     const params = {
       amount: pendingDeposit.amount || '',
-      couponApplied: pendingDeposit.appliedCode,
+      couponApplied: pendingDeposit.depositCode,
       couponMinDeposit: pendingDeposit.minDepositForAppliedCode
     }
     trackEventCleverTap(TRACK_EVENTS.HOME_PAYMENT_RETRY_CLICK, store.AuthStore)
@@ -91,6 +99,8 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, on
       store.CashierStore.forceFailPayment(pendingDeposit.txnId)
     }
   }, [transactionTimedOut])
+
+  const LeftIconComponent = useCallback(() => <CustomLottieView style={styles.LottieView} source={paymentPending} loop={true} autoPlay={true} />, [])
 
   return (
     <Nudge
@@ -105,6 +115,7 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, on
       paymentStatus={paymentStatus}
       actionTextStyle={isPending && styles.Timer}
       showShadow={false}
+      LeftIconComponent={LeftIconComponent}
     />
   )
 }

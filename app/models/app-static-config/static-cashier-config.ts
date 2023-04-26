@@ -1,5 +1,5 @@
 export const cashierConfig = {
-  depositTimeout: 301000,
+  depositTimeout: 901000,
   bannedState: ["Andhra Pradesh", "Assam", "Gujarat", "Odisha", "Telangana"],
   suggestedAddCashAmounts: [100, 500, 2500],
   isCommissionWithdrawEnabled: true,
@@ -7,46 +7,73 @@ export const cashierConfig = {
     commissionDescription: "This represents the amount of withdrawable rewards received, subject to 5% TDS.\nThis can also be transferred to your cash",
     commissionEnterAmountDescription: "You can either withdraw all with 5% tds or transfer to poker wallet"
   },
-  recommendedWalletCount: 4,
-  recommendedUpiCount: 3,
+  paymentModesCustomIcons: {
+    PAYTM: {
+      dark: 'https://img.icons8.com/color/512/paytm.png',
+      light: 'https://assets.materialup.com/uploads/c565f4bf-998f-49b6-b691-f0f371141a23/preview.jpg'
+    }
+  },
+  paymentModesLowSuccessRate: [],
+  paymentStatusPollingInterval: 5000,
   recommendedPaymentModes: {
     generic: [
       {
         imageId: 'image_paytm',
         displayName: 'Paytm Wallet',
-        key: 'PAYTM',
         code: 'PAYTM',
         type: 'wallet',
-        transactionSuccessRate: 'GOOD'
       },
       {
         imageId: 'image_axis',
         displayName: 'Axis Bank',
-        key: 'AXIS',
         code: 'NB_AXIS',
         type: 'netbanking',
-        transactionSuccessRate: 'GOOD'
       },
     ],
-    netBanking: [
+    netbanking: [
       {
-        imageId: 'image_axis',
-        name: 'AXIS',
         code: 'NB_AXIS',
-        transactionSuccessRate: 'GOOD'
       },
       {
-        imageId: 'image_kotak',
-        name: 'KOTAK',
         code: 'NB_KOTAK',
-        transactionSuccessRate: 'GOOD'
       },
       {
-        imageId: 'image_yes',
-        name: 'YES',
         code: 'NB_YESB',
-        transactionSuccessRate: 'GOOD'
       },
+      {
+        code: 'NB_FED',
+      },
+      {
+        code: 'NB_INDUS',
+      }
+    ],
+    wallet: [
+      {
+        code: 'PAYTM',
+      },
+      {
+        code: 'PHONEPE',
+      },
+      {
+        code: 'PAYZAPP',
+      },
+      {
+        code: 'FREECHARGE',
+      },
+      {
+        code: 'JIOMONEY',
+      }
+    ],
+    upi: [
+      {
+        code: 'GPay',
+      },
+      {
+        code: 'PhonePe',
+      },
+      {
+        code: 'Paytm',
+      }
     ]
   }
 }

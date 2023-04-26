@@ -224,7 +224,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 16,
   } as TextStyle,
   CommonTitle: {
-    fontFamily: fonts.medium,
+    fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
     marginVertical: 24,
     marginBottom: 8,
@@ -287,17 +287,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
     padding: 7,
     backgroundColor: colors.cardViewBackgroundColor,
-  } as ViewStyle,
-
-  NetBankingIconContainer: {
-    height: 40,
-    width: 40,
-    borderRadius: 8,
-    borderColor: colors.palette.whiteD3,
-    borderWidth: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginHorizontal: 6,
   } as ViewStyle,
 
   WalletIconContainer: {

@@ -3,16 +3,9 @@ import { Device } from '@utils'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  FullFlex: {
-    flexGrow: 1,
-    flexBasis: 200,
-    backgroundColor: colors.screenBackgroundColorLow
-  } as ViewStyle,
-
   Container: {
     flex: 1,
-    alignSelf: 'center',
-    marginTop: 12,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   OfferContainer: {
@@ -181,6 +174,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   RetryButtonContainer: {
@@ -375,7 +369,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     paddingBottom: 24,
     borderRadius: 16,
-    paddingTop: 80,
   } as ViewStyle,
 
   PaymentStatusContainer: {
@@ -581,11 +574,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TicketHeader: {
     textAlign: 'center',
-    marginTop: 16,
-    fontWeight: '500',
+    marginTop: 20,
     fontSize: 14,
     color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   BalanceHeader: {
@@ -619,7 +611,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TicketContainerMain: {
     paddingVertical: 2,
     flexDirection: 'row',
-    marginVertical: 19.5,
+    marginTop: 5,
+    marginBottom: 19,
   } as ViewStyle,
 
   RightPadding: {
@@ -847,5 +840,26 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     color: colors.palette.grey,
     fontFamily: fonts.regular
-  }
+  } as TextStyle,
+
+  ConfettiLottie: {
+    position: 'absolute',
+    width: Device.screenWidth,
+    height: 280,
+  } as ViewStyle,
+
+  SuccessLottie: {
+    width: 150,
+    height: 150,
+    alignSelf: 'center',
+  } as ViewStyle,
+
+  FailedLottie: {
+    width: 60,
+    height: 100,
+    marginVertical: 10,
+    marginBottom: 30,
+    alignSelf: 'center'
+  } as ViewStyle
+
 })

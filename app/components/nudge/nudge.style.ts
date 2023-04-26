@@ -80,9 +80,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  IconContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: 24,
+    marginHorizontal: 15
+  } as ViewStyle,
+
   CenteredRow: {
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   NudgeTextContainer: {
@@ -97,7 +104,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NudgeImage: {
     height: 24,
     width: 24,
-    marginHorizontal: 15
   } as ImageStyle,
 
   NudgeTimerPlaceholder: {

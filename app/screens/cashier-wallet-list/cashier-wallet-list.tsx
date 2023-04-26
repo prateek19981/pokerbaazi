@@ -7,7 +7,7 @@ import { convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@ut
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { PaymentService } from '@services'
-import { PaymentMethods, TransactionSuccessRate } from '@constants'
+import { PaymentMethodSections, PaymentMethods, TransactionSuccessRate } from '@constants'
 
 import { makeStyles } from './cashier-wallet-list.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
@@ -20,14 +20,15 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { amount, updateSelectedPaymentMethod, selectedPaymentMode, updateSelectedWallet, appliedDepositCode } = store.PaymentStore
+  const { amount, filteredWalletList, selectedPaymentMode, appliedDepositCode } = store.PaymentStore
+  const { paymentModesLowSuccessRate } = store.AppStaticConfigStore.cashierConfig
   const { depositInProcess, onDeposit } = useDeposit()
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
 
   const onWalletPress = async (wallet) => {
-    if (isPayU) updateSelectedWallet(wallet)
-    updateSelectedPaymentMethod(PaymentMethods.WALLET)
+    if (isPayU) store.PaymentStore.updateSelectedWallet(wallet)
+    store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.WALLET)
     trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
         clicked_item_text: wallet?.name || PaymentMethods.WALLET,
@@ -45,18 +46,24 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
 
   const renderItem = useCallback(({ item }) => {
     const { name, transactionSuccessRate } = item
+    const isDown = (
+      transactionSuccessRate === TransactionSuccessRate.DOWN ||
+      paymentModesLowSuccessRate.includes(PaymentMethodSections.WALLET) ||
+      paymentModesLowSuccessRate.includes(item.code)
+    )
+
     return (
       <CustomTouchableOpacity style={styles.BankNameContainer} onPress={() => onWalletPress(item)}>
         <View style={styles.BankLabelContainer}>
           <CustomText style={styles.NameContainer}>{name}</CustomText>
           <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
         </View>
-        {[TransactionSuccessRate.DOWN].includes(transactionSuccessRate) && (
+        {isDown ? (
           <View style={styles.NoteContainer}>
             <CustomText style={styles.NoteBold}>NOTE:</CustomText>
             <CustomText numberOfLines={2} style={styles.Note}>{`${name} is experiencing low success rate`}</CustomText>
           </View>
-        )}
+        ) : null}
       </CustomTouchableOpacity>
     )
   }, [isDark])
@@ -86,7 +93,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
         </CustomTouchableOpacity>
       </View>
       <FlatList
-        data={store.PaymentStore.searchedWalletList}
+        data={filteredWalletList}
         renderItem={renderItem}
         keyExtractor={(item, index) => `${index}`}
         getItemLayout={getItemLayout}

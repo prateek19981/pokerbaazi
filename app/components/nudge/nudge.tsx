@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { ReactElement } from 'react'
 import { TextStyle, View } from 'react-native'
 
 import { images } from '@utils'
@@ -24,6 +24,7 @@ interface NudgeProps {
   onContainerPress?: () => void
   onActionItemPress?: () => void
   onClose?: () => void
+  LeftIconComponent?: () => ReactElement
 }
 
 const NudgeTimerPlaceholder = ({ styles }) => {
@@ -52,7 +53,7 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
     title,
     description,
     actionText,
-    icon,
+    icon = 'image_payment_nudge_icon',
     containerStyle,
     showLoader,
     showShadow = true,
@@ -61,7 +62,8 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
     onContainerPress,
     onClose,
     actionTextStyle,
-    onActionItemPress
+    onActionItemPress,
+    LeftIconComponent
   } = props
 
   const { colors, isDark } = useTheme()
@@ -74,9 +76,15 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
           <NudgeLoader styles={styles} />
         ) : (
           <View style={styles.NudgeWrapper}>
-            <View style={styles.CenteredRow}>
-              <CustomImage source={images[icon || 'image_payment_nudge_icon']} style={styles.NudgeImage} />
-            </View>
+            {
+              LeftIconComponent ? <LeftIconComponent/>
+                : (
+                  <View style={styles.IconContainer}>
+                    { icon ? <CustomImage source={images[icon]} style={styles.NudgeImage} /> : null}
+                  </View>
+                  )
+            }
+
             <View style={styles.NudgeTextContainer}>
               <CustomText style={styles.PaymentNudgeTitle}>{title}</CustomText>
               <CustomText style={styles.PaymentNudgeDesc}>{description}</CustomText>

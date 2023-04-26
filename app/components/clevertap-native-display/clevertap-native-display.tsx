@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import { View } from 'react-native'
+import { View, ScrollView } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CleverTap } from '@services'
@@ -42,9 +42,11 @@ export const ClevertapNativeDisplay = observer(() => {
   }
 
   useEffect(() => {
-    getNativeDisplayData()
-    store.AppConfigStore.fetchAllSegments()
-  }, [])
+    if (segmentSelectionVisible) {
+      getNativeDisplayData()
+      store.AppConfigStore.fetchAllSegments()
+    }
+  }, [segmentSelectionVisible])
 
   return (
     <>
@@ -66,15 +68,17 @@ export const ClevertapNativeDisplay = observer(() => {
       >
         <View style={styles.ModalContainer}>
           <CustomText style={styles.SegmentHeader}>{'Select segment'}</CustomText>
-          {displaySegments.map((segment) => (
-            <CustomTouchableOpacity
-              key={segment.segmentKey}
-              onPress={() => onSegmentSelected(segment)}
-              style={styles.SegmentItemContainer}
-            >
-              <CustomText style={styles.SegmentItemLabel}>{segment.segmentName} - {segment.segmentKey}</CustomText>
-            </CustomTouchableOpacity>
-          ))}
+          <ScrollView nestedScrollEnabled={true} >
+            {displaySegments.map((segment, index) => (
+              <CustomTouchableOpacity
+                key={`${segment.segmentKey}-${index}`}
+                onPress={() => onSegmentSelected(segment)}
+                style={styles.SegmentItemContainer}
+              >
+                <CustomText style={styles.SegmentItemLabel}>{segment.segmentName} - {segment.segmentKey}</CustomText>
+              </CustomTouchableOpacity>
+            ))}
+          </ScrollView>
         </View>
       </SwipeModal>
     </>

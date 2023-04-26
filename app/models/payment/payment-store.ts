@@ -1,11 +1,18 @@
 import { flow, types } from 'mobx-state-tree'
-import { sortBy } from 'lodash'
 
-import { DIALOG_STATE, PaymentMethods, PaymentModes, PaymentStatus, SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import {
+  DIALOG_STATE,
+  PaymentMethods, PaymentMethodSections,
+  PaymentModes,
+  PaymentStatus,
+  SNACKBAR_STATUS,
+  ToasterPriority,
+  TransactionSuccessRate,
+} from '@constants'
 import { Sentry, Api, ERROR_CODES } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 const defaultPaymentStatusInfo = {
   amount: '',
@@ -28,19 +35,54 @@ const defaultPaymentStatusInfo = {
   error: false,
 }
 
+const cardActions = (self) => ({
+
+  addNewCard: (card) => {
+    self.savedCardsList = [...self.savedCardsList, card]
+  },
+
+})
+
+const upiActions = self => ({
+  updateUpiList: (upiList) => {
+    self.upiList = upiList || []
+  },
+
+  searchUpi: (text) => {
+    self.searchedUpiText = text
+  },
+
+  clearUpiSearch: () => {
+    self.searchedUpiText = ''
+  }
+})
+
+const walletActions = self => ({
+
+  searchWallet: (text) => {
+    self.searchedWalletText = text
+  },
+  clearWalletSearch: () => {
+    self.searchedWalletText = ''
+  }
+})
+
+const bankActions = self => ({
+
+  searchBank: (text) => {
+    self.searchedBankText = text
+  },
+  clearBankSearch: () => {
+    self.searchedBankText = ''
+  }
+})
+
 const updateDataActions = self => ({
 
   setGatewayLoadingStatus: (isPaymentGatewayLoading: boolean) => {
     if (self.isPaymentGatewayLoading !== isPaymentGatewayLoading) {
       self.isPaymentGatewayLoading = isPaymentGatewayLoading
     }
-  },
-
-  updateAvailableApps: (availableApps = []) => {
-    if (self.availableApps !== availableApps) {
-      self.availableApps = availableApps
-    }
-    self.setGatewayLoadingStatus(false)
   },
 
   updateDepositAmount: (amount) => {
@@ -171,8 +213,14 @@ const paymentActions = (self) => ({
     try {
       const response = yield Api.getPaymentGateway()
       const { msg } = response
-      const { paymentModes, bankStore, cardList, UpiList, walletList, cardIconList } = msg
+      const { paymentModes, walletsList, cardsList, bankList, savedCardsList } = msg
+
       self.paymentModes = paymentModes
+      self.cardsList = cardsList
+      self.walletsList = walletsList
+      self.bankList = bankList
+      self.savedCardsList = savedCardsList
+
       if (paymentModes.includes(PaymentModes.JUSPAY)) {
         self.updateSelectedPaymentMode(PaymentModes.JUSPAY)
       } else if (paymentModes.includes(PaymentModes.PAYU)) {
@@ -180,14 +228,6 @@ const paymentActions = (self) => ({
       } else if (paymentModes.includes(PaymentModes.RAZORPAY)) {
         self.updateSelectedPaymentMode(PaymentModes.RAZORPAY)
       }
-
-      const { bankList = [], lastUsed = '' } = bankStore
-      self.updateBankList(bankList)
-      self.updateLastUsed(lastUsed)
-      self.updateCardList(cardList)
-      self.updateUPIList(UpiList)
-      self.updateWalletList(walletList)
-      self.cardIcons = cardIconList
 
       if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
         self.setGatewayLoadingStatus(false)
@@ -290,104 +330,109 @@ const paymentActions = (self) => ({
   })
 })
 
-const cardActions = (self) => ({
-
-  updateCardList: (cardList) => {
-    self.cardList = cardList
-  },
-
-  updateCard: (data, selectedCard) => {
-    const { cardList } = self
-    cardList.forEach((card) => {
-      const { cardNo } = card
-      if (cardNo === selectedCard) {
-        card.cvv = data
-      } else {
-        card.cvv = ''
-      }
-    })
-  },
-
-  addNewCard: (card) => {
-    self.cardList = [...self.cardList, card]
-  },
-
-})
-
-const upiActions = self => ({
-  updateUPIList: (upiList) => {
-    self.UpiList = upiList
-  },
-
-  searchUpi: (text) => {
-    self.searchedUpiText = text
-  },
-
-  clearUpiSearch: () => {
-    self.searchedUpiText = ''
-  }
-})
-
-const walletActions = self => ({
-  updateWalletList: (walletsList) => {
-    self.walletsList = walletsList
-  },
-  searchWallet: (text) => {
-    self.searchedWalletText = text
-  },
-  clearWalletSearch: () => {
-    self.searchedWalletText = ''
-  }
-})
-
-const bankActions = self => ({
-
-  updateBankList: (bankList) => {
-    self.lastBankUpdatedTimeStamp = +new Date()
-    bankList = sortBy(bankList, (bank) => (bank.label))
-    self.bankList = bankList
-  },
-  updateLastUsed: (lastUsed) => {
-    self.lastUsed = lastUsed
-  },
-  searchBank: (text) => {
-    self.searchedBankText = text
-  },
-  clearBankSearch: () => {
-    self.searchedBankText = ''
-  }
-})
-
 const views = self => ({
-  get searchedUpiList() {
-    if (self.searchedText) {
-      return self.UpiList.filter((upi) => {
-        const bankName = upi.name.toLowerCase()
-        return bankName.includes(self.searchedText.toLowerCase())
-      })
+  get filteredUpiList() {
+    const searchText = self.searchedUpiText?.trim().toLowerCase()
+    if (searchText) {
+      return self.upiList.filter((upi) => (upi.name + upi.code)?.toLowerCase().includes(searchText))
     } else {
-      return self.UpiList
+      return self.upiList
     }
   },
-  get searchedWalletList() {
+  get filteredWalletList() {
+    const searchText = self.searchedWalletText?.trim().toLowerCase()
     if (self.searchedWalletText) {
-      return self.walletsList.filter((wallet) => {
-        const bankName = wallet.name.toLowerCase()
-        return bankName.includes(self.searchedWalletText.toLowerCase())
-      })
+      return self.walletsList.filter((wallet) => (wallet.name + wallet.code)?.toLowerCase().includes(searchText))
     } else {
       return self.walletsList
     }
   },
-  get searchedBankList() {
+  get filteredBankList() {
+    const searchText = self.searchedBankText?.trim().toLowerCase()
     if (self.searchedBankText) {
-      return self.bankList.filter((bank) => {
-        const bankName = bank.label.toLowerCase()
-        return bankName.includes(self.searchedBankText.toLowerCase())
-      })
+      return self.bankList.filter((bank) => (bank.name + bank.code)?.toLowerCase().includes(searchText))
     } else {
       return self.bankList
     }
+  },
+
+  get recommendedPaymentMethodList() {
+    const genericMethods = []
+    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentModes.generic.forEach(option => {
+      const optionCode = option.code
+      if (option.type === 'wallet') {
+        const wallet = self.walletsList?.find(wallet => wallet.code === optionCode)
+        if (wallet) {
+          genericMethods.push({ ...option, ...wallet })
+        }
+      } else if (option.type === 'netbanking') {
+        const bank = self.bankList?.find(bank => bank.code === optionCode)
+        if (bank) {
+          genericMethods.push({ ...option, ...bank })
+        }
+      } else if (option.type === 'upi') {
+        const upiApp = self.upiList?.find(upiApp => upiApp.code === optionCode)
+        if (upiApp) {
+          genericMethods.push({ ...option, ...upiApp })
+        }
+      }
+    })
+    return genericMethods
+
+  },
+
+  get recommendedNetBankingList() {
+    const bankList = []
+    const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
+    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentModes?.netbanking?.forEach(option => {
+      const bank = self.bankList.find(bank => bank.code === option.code)
+      if (bank) bankList.push({
+        ...bank,
+        ...option,
+        isDown: (
+          option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+          paymentModesLowSuccessRate.includes(PaymentMethodSections.NETBANKING) ||
+          paymentModesLowSuccessRate.includes(option.code)
+        )
+      })
+    })
+    return bankList
+  },
+
+  get recommendedWalletList() {
+    const walletList = []
+    const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
+    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentModes?.wallet?.forEach(option => {
+      const wallet = self.walletsList.find(wallet => wallet.code === option.code)
+      if (wallet) walletList.push({
+        ...wallet,
+        ...option,
+        isDown: (
+          option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+          paymentModesLowSuccessRate.includes(PaymentMethodSections.WALLET) ||
+          paymentModesLowSuccessRate.includes(option.code)
+        )
+      })
+    })
+    return walletList
+  },
+
+  get recommendedUpiList() {
+    const upiList = []
+    const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
+    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentModes?.upi?.forEach(option => {
+      const upi = self.upiList.find(upi => upi.appName === option.code)
+      if (upi) upiList.push({
+        ...upi,
+        ...option,
+        isDown: (
+          option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+          paymentModesLowSuccessRate.includes(PaymentMethodSections.UPI) ||
+          paymentModesLowSuccessRate.includes(option.code)
+        )
+      })
+    })
+    return upiList
   }
 })
 export const PaymentModel = types
@@ -414,12 +459,11 @@ export const PaymentModel = types
     paymentParameters: { surl: '', furl: '', txnid: '' },
     isGettingPaymentStatus: true,
     selectedWallet: { name: '', code: '' },
-    availableApps: null,
     appliedDepositCode: null,
     amountSuggestions: null,
     lastTransactionId: '',
     paymentStatusInfo: defaultPaymentStatusInfo,
-    cardIcons: [],
+    cardsList: [],
     orderInfo: {
       id: '',
       orderId: '',
@@ -433,13 +477,11 @@ export const PaymentModel = types
       paymentOptionId: '',
       cvv: '',
     },
-    cardList: [],
-    UpiList: [],
+    savedCardsList: [],
     searchedUpiText: '',
     walletsList: [],
+    upiList: [],
     searchedWalletText: '',
     bankList: [],
-    lastUsed: null,
     searchedBankText: '',
-    lastBankUpdatedTimeStamp: 0
   }))

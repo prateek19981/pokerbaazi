@@ -523,9 +523,7 @@ export const images = {
   'image_airpods_reward_icon': getSource(require('../../screens/lobby-rewards/components/status-benefits/assets/airpods.png')),
   'image_white_airpods_reward_icon': getSource(require('../../screens/lobby-rewards/components/status-benefits/assets/white-earpods.png')),
   'image_iPhone_reward_icon': getSource(require('../../screens/lobby-rewards/components/status-benefits/assets/iphone.png')),
-  'image_exclusive_weekly_bonus_reward_icon': getSource(
-    require('../../screens/lobby-rewards/components/status-benefits/assets/exclusive-weekly-bonus.webp'),
-  ),
+  'image_exclusive_weekly_bonus_reward_icon': getSource(require('../../screens/lobby-rewards/components/status-benefits/assets/exclusive-weekly-bonus.webp')),
   'image_commission_balance_reward_icon': getSource(
     require('../../screens/lobby-rewards/components/status-benefits/assets/exclusive-commission-balance.png'),
   ),

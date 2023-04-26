@@ -4,13 +4,26 @@ import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
-  PaymentContainer: {
+  Container: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: '100%'
+  } as ViewStyle,
+
+  Background: {
     position: 'absolute',
     bottom: 0,
     left: 0,
     right: 0,
     backgroundColor: colors.screenBackgroundColorLow,
-    overflow: 'hidden'
+    overflow: 'hidden',
+    height: '100%'
+  } as ViewStyle,
+
+  SubContainer: {
+    flex: 1
   } as ViewStyle,
 
   HeaderIcon: {
@@ -31,40 +44,56 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
-  PaymentPending: {
+  ContentContainer: {
+    position: 'absolute',
     backgroundColor: colors.cardViewBackgroundColor,
-    paddingBottom: 24,
-    borderRadius: 16,
-    paddingTop: 40,
-    alignItems: 'center',
-    marginHorizontal: 20,
   } as ViewStyle,
 
-  CustomLottieView: {
+  LottieContainer: {
+    position: 'absolute',
     height: Device.horizontalScale(200),
     width: Device.horizontalScale(200),
   } as ViewStyle,
 
+  CustomLottieView: {
+    height: '100%',
+    width: '100%',
+  } as ViewStyle,
+
   ProcessingContainer: {
+    position: 'absolute',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 50,
-    marginTop: 9,
+    width: 175
+  } as ViewStyle,
+
+  ClockIcon: {
+    width: 25,
   } as ViewStyle,
 
   ProcessingText: {
-    color: colors.palette.grey909,
-    fontSize: 14,
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyD4D,
+    width: 150,
+    height: 20,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  AwaitsText: {
+    position: 'absolute',
+    color: isDark ? colors.palette.whiteEA : colors.palette.greyD4D,
+    fontSize: 10,
     textAlign: 'center',
-    marginLeft: 5,
+    width: 150,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   Timer: {
-    marginTop: 20,
+    position: 'absolute',
+    width: 150,
     color: colors.inverseBlackWhiteColor,
     fontSize: 45,
     fontFamily: fonts.semibold,
     textAlign: 'center',
   } as TextStyle,
+
 })

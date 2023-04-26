@@ -6,6 +6,7 @@ export const styles = StyleSheet.create({
   ShimmerPlaceholderContainer: {
     paddingHorizontal: 20,
     paddingVertical: 10,
+    flex: 1,
   } as ViewStyle,
 
   ShimmerPlaceholder: {

@@ -9,9 +9,7 @@ import { CustomLottieView } from '../custom-lottie-view/custom-lottie-view'
 import { GenericErrorLottieStateProps } from './generic-error-lottie.props'
 import { makeStyles } from './generic-error-lottie.styles'
 
-export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieStateProps> = (
-  props,
-) => {
+export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieStateProps> = (props,) => {
   const {
     title,
     detail,

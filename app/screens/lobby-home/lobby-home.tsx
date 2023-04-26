@@ -89,6 +89,7 @@ const UpdatePrompt = React.memo(
         description={`Check out what's new for you this week`}
         actionText={'VIEW DETAILS'}
         onContainerPress={onUpdatePromptPress}
+        onActionItemPress={onUpdatePromptPress}
         onClose={toggleUpdatePrompt}
         containerStyle={styles.UpdateNudgeContainer}
         showDismissIcon={false}

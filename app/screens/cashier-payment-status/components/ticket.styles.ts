@@ -1,6 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { Device } from '@baazi-games/rn-utils-device/index'
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TicketContainer: {
@@ -16,6 +16,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     elevation: 5,
     marginRight: 15,
   } as ViewStyle,
+
   Rectangle: {
     height: 65,
     flexDirection: 'row',
@@ -23,12 +24,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 20,
     position: 'relative'
   } as ViewStyle,
+
   IconContainer: {
-    flex: 3,
+    marginRight: 10
   } as ViewStyle,
+
   RightContainer: {
-    flex: 6,
+    flex: 1,
+    paddingLeft: 10
   } as ViewStyle,
+
   BottomPanel: {
     display: 'none',
     backgroundColor: colors.palette.green22,
@@ -38,6 +43,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderBottomRightRadius: 8,
     borderBottomLeftRadius: 8
   } as ViewStyle,
+
   BottomText: {
     color: colors.palette.white,
     margin: 6,
@@ -45,6 +51,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 16,
     fontFamily: fonts.medium
   } as TextStyle,
+
   leftCircle: {
     height: 20,
     width: 15,
@@ -55,6 +62,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: 22,
     left: -26,
   },
+
   rightCircle: {
     height: 20,
     width: 15,
@@ -65,37 +73,39 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: 22,
     right: -27
   },
+
   TournamentName: {
     fontFamily: fonts.medium,
     fontSize: 12,
     color: colors.palette.grey21,
     marginBottom: 9,
   } as TextStyle,
+
   TournamentDate: {
     fontFamily: fonts.regular,
     fontSize: 10,
     color: colors.palette.black80,
     marginRight: 8
   } as TextStyle,
+
   TournamentTime: {
     fontFamily: fonts.regular,
     lineHeight: 16,
     fontSize: 12,
     color: colors.palette.black2E,
   },
-  RightIconContainer: {
-    flex: 1,
-    alignItems: 'flex-end'
-  },
+
   Date: {
     flexDirection: 'row',
     alignItems: 'center'
   },
+
   Gradient: {
     borderRadius: 4,
     paddingHorizontal: 6,
     paddingVertical: 2,
   },
+
   TickIcon: {
     height: 12,
     width: 12,

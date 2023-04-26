@@ -32,7 +32,7 @@ export const PaymentService = {
   getAvailableUpiApps: async () => {
     if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
       const { availableApps = [] } = await Juspay.getAvailableApps()
-      return availableApps
+      return availableApps.map(app => ({ name: app.appName, code: app.appName, ...app }))
     }
     else {
       return await RazorpayPayment.getAvailableApps()

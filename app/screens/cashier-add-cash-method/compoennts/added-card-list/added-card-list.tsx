@@ -83,6 +83,17 @@ const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
   )
 }
 
+const DashLine = () => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <View style={styles.DashContainer}>
+      {Array(50).fill(0).map((_, i) => <View key={`dash-${i}`} style={styles.Dash}/>)}
+    </View>
+  )
+}
+
 interface AddedCardListProps {
   cards: any
   onPayPress: (info) => void
@@ -118,19 +129,11 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
           <View key={`card-${index}`}>
             <ScrollableItem
               optionElement={
-                <CustomTouchableOpacity
-                  style={styles.DeleteButton}
-                  onPress={() => {
-                    onDeleteCard(card)
-                  }}
-                >
+                <CustomTouchableOpacity style={styles.DeleteButton} onPress={() => onDeleteCard(card)}>
                   <CustomImage style={styles.DeleteIcon} source={images['image_delete_icon']} />
                 </CustomTouchableOpacity>
               }
-              onTouch={() => {
-                onTouch(card.cardNo)
-              }}
-            >
+              onTouch={() => onTouch(card.cardNo)}>
               <View style={styles.AddedCardContainer}>
                 <View style={styles.AddedCardInfoContainer}>
                   <View style={styles.CardNumberContainer}>
@@ -153,11 +156,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                 />
               </View>
             </ScrollableItem>
-            <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DashedBorder}>
-              - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-              - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-              - -
-            </CustomText>
+            <DashLine/>
           </View>
         )
       })}
