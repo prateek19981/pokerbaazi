@@ -93,12 +93,9 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
       if (currentAppVersion !== previousAppVersion) {
         await AndroidUtils.clearCache()
         await Storage.saveString(APP_VERSION_KEY, currentAppVersion)
-      } else {
-        await store.AppAssetsConfigStore.fetchAppAssetsConfig()
       }
-    } else {
-      await store.AppAssetsConfigStore.fetchAppAssetsConfig()
     }
+    store.AppAssetsConfigStore.fetchAppAssetsConfig()
   }
 
   const networkError = useRef(async (from = '') => {
