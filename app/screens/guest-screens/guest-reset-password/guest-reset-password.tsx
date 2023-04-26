@@ -290,7 +290,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
             </View>
             <View style={styles.OtpContainer}>
               <CustomText style={styles.OTPTitleText}>
-                {`Enter OTP sent to ***${userId?.slice(4)}`}
+                {`Enter OTP sent to your mobile no or registered email address`}
               </CustomText>
               <OtpView onOTPFilled={onOtpChange} autoFocussed={false} isForcedDark={true} />
               <View style={styles.MiddleContainer}>
