@@ -70,7 +70,6 @@ export const CashLeaderboardListing = observer((props: any) => {
         prize={promotionPrize}
         prizeTitle={prizeTitle}
         subTitle={promotionDescription}
-        lottie={Treasure}
       />
       <View style={[styles.FilterContainer, (banners && banners.length > 0) && styles.FilterContainerBanners]}>
          <FilterButtons filters={filterDetails.filters} onFilterPress={filterDetails.applyFilters} selectedColor={colors.palette.whiteEA}/>

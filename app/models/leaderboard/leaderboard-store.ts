@@ -46,7 +46,6 @@ const leaderboardActions = (self) => ({
         : gameType === 'cash'
           ? self.cashLeaderboardData[selectedPromotionIndex]?.leaderboardGroup
           : self.tournamentLeaderboardData
-
     const game = gameListData?.find((game) => game.id === groupId)
     if (game) {
       return {
@@ -62,7 +61,8 @@ const leaderboardActions = (self) => ({
         promotionLink: game.promotionLink,
         updatedLbDate: game.updatedLbDate,
         startTime: game.startTime,
-        endTime: game.endTime
+        endTime: game.endTime,
+        promotionIcon: self.cashLeaderboardData[selectedPromotionIndex]?.promotionIcon
       }
     }
     return null

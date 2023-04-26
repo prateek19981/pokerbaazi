@@ -57,12 +57,13 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
   const navigation = useNavigation()
 
   const { rank = '', points = '', prize = '' } = currentUser
-  const { intervals, startTime, endTime } = leaderboardTypeDetails
+  const { intervals, startTime, endTime, promotionIcon } = leaderboardTypeDetails
   const countDownTime = getCountDown(startTime, endTime)
 
   return (
     <CustomView style={styles.Container}>
-      <CustomLottieView style={styles.LottieImage} source={Treasure} autoPlay loop />
+      {/* <CustomLottieView style={styles.LottieImage} source={Treasure} autoPlay loop /> */}
+      <CustomImage source={{ uri: promotionIcon }} height={100} width={100} />
       <CustomText style={styles.TitleText}>{promotionName.toUpperCase()}</CustomText>
       <CustomText style={styles.Description}>Play & Earn Now!</CustomText>
 

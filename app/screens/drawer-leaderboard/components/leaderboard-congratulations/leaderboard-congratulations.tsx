@@ -33,7 +33,7 @@ export const LeaderboardCongratulations = ({ data }) => {
       if (data?.length === 1) {
         clearWinnings(0)
       }
-    }, 6000)
+    }, 10000)
 
     return () => clearTimeout(unsubscribe)
   }, [])

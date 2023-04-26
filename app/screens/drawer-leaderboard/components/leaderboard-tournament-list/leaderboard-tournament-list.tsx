@@ -206,8 +206,8 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
     icon={item.imageUrl}
     prize={item.prizePool}
     onPress={() => onPress(item, index)}
+    containerStyle={styles.LeaderboardContainer}
   />
-    // return <LeaderboardTournamentListItem item={item} listType={listType}/>
   }).current
 
   return (

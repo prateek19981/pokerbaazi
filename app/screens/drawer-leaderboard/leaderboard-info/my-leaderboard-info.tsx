@@ -162,7 +162,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const selectedCashPromotion = cashLeaderboardData.length > 0 ? cashLeaderboardData[selectedPromotionIndex] : {}
 
   const [floatView, setFloatView] = useState(true)
-  const [date, setDate] = useState(leaderbordDate || new Date().toISOString()?.slice(0, 10) || '')
+  const [date, setDate] = useState(new Date().toISOString()?.slice(0, 10) || '')
   const [show, setShow] = useState(false)
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
   const [datePickerType, setDatePickerType] = useState('')
@@ -530,7 +530,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     (async () => {
       if (promotionType === 'myLeaderboard') {
         const filter: any = store.LeaderboardStore.myLeaderboardInitialFilter(props.route.params)
-        filter.date = date
+        if (leaderbordDate) filter.date = leaderbordDate
         refreshUserList(gameType, groupId, filter, overrideParams)
       } else {
         const filter: any = store.LeaderboardStore.initialFilter(
@@ -541,7 +541,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           isIntervalActive,
           leaderBoardFinished,
         )
-        filter.date = date
+        if (leaderbordDate) filter.date = leaderbordDate
         refreshUserList(gameType, groupId, filter, overrideParams)
       }
     })()

@@ -112,5 +112,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Date: {
     fontSize: 11,
     color: isDark ? colors.palette.whiteEA : colors.palette.black00,
+  },
+  LeaderboardContainer: {
+    paddingBottom: 10
   }
 })
