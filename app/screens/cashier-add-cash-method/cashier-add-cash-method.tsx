@@ -57,9 +57,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     return true
   }
 
-  const errorListener = useCallback(({ customError, isAborted, payload }) => {
+  const errorListener = useCallback(({ customError, payload }) => {
     Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${customError}`)
-    store.PaymentStore.clearPaymentState(false, isAborted)
+    store.PaymentStore.clearPaymentState(false)
     store.PaymentStore.updateTransactionId(payload?.orderId)
     navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
   }, [])

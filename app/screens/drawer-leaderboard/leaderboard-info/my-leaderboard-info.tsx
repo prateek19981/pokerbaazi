@@ -175,7 +175,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const leaderboardTypeDetails = useMemo(
     () => {
       if (promotionType === 'myLeaderboard') {
-        return store.LeaderboardStore.getMyLeaderboardTypeDetails(props.route.params, groupId) || {}
+        return store.LeaderboardStore.getMyLeaderboardTypeDetails(props.route.params) || {}
       } else {
         return store.LeaderboardStore.getLeaderboardTypeDetails(gameType, selectedPromotionIndex, groupId, leaderBoardFinished) || {}
       }

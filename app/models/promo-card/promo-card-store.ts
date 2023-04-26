@@ -42,7 +42,7 @@ export const PromoCardModel = types
         self.isPromoCodesLoading = false
       } catch (error) {
         self.isPromoCodesLoading = false
-        self.rootStore.showApiError({ error, defaultError: 'getPromoCodesFailed', sentryLogText: 'getPromoCards' })
+        self.rootStore.onApiError({ error, defaultError: 'getPromoCodesFailed', sentryLogText: 'getPromoCards' })
       }
     })
     return { getPromoCodes }

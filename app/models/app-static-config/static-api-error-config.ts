@@ -601,5 +601,6 @@ export const apiErrorConfig = {
     'fetchLastSeenCoursesComponentFailed': 'Unable to fetch details. Please try again or contact support',
     'postUserSchoolBulkProgressFailed': 'Unable to submit your responses. Please try again or contact support',
     'updateExperiencedUserFailed': 'Unable to update user details. Please try again',
+    'getAppAssetsConfigFailed': 'Unable to fetch app assets config',
   },
 }

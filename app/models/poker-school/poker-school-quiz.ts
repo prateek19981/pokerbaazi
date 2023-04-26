@@ -74,24 +74,16 @@ export const PokerSchoolQuizModel = types
         self.questionnaire = resp.msg.quiz
         self.totalQuestions = resp.msg.totalQuestions
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'getPokerSchoolChapterFailed',
-          sentryLogText: 'getPokerSchoolChapterQuiz|getPokerSchoolQuiz',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'getPokerSchoolChapterFailed', sentryLogText: 'getPokerSchoolChapterQuiz|getPokerSchoolQuiz' })
       }
     }),
 
-    fetchFreeQuizzes: flow(function* (screenId: string) {
+    fetchFreeQuizzes: flow(function* () {
       try {
         const resp = yield Api.getPokerSchoolFreeQuizzes()
         self.freeQuizzes = resp.msg.quizzes
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'getPokerSchoolFreeQuizzesFailed',
-          sentryLogText: 'getPokerSchoolFreeQuizzes',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'getPokerSchoolFreeQuizzesFailed', sentryLogText: 'getPokerSchoolFreeQuizzes' })
       }
     }),
 
@@ -142,11 +134,7 @@ export const PokerSchoolQuizModel = types
           }
         })
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'getPokerSchoolFreeQuizzesFailed',
-          sentryLogText: 'getQuestionnaireScore',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'getPokerSchoolFreeQuizzesFailed', sentryLogText: 'getQuestionnaireScore' })
       }
     },
 
@@ -194,11 +182,7 @@ export const PokerSchoolQuizModel = types
           userAnswers: { ...self.userQuizzesResponses[payload.bulkData[0].componentId].userAnswers },
         }
         self.userQuizzesResponses = { ...self.userQuizzesResponses }
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'postUserSchoolQuizProgressFailed',
-          sentryLogText: 'postUserSchoolQuizProgress',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'postUserSchoolQuizProgressFailed', sentryLogText: 'postUserSchoolQuizProgress' })
       }
     }),
   }))

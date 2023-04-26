@@ -296,11 +296,11 @@ const staticConfigActions = (self) => ({
     const isCodeExistInJson = !!self.apiErrorMessages[errorCode]
     const errorJson = isCodeExistInJson
       ? self.apiErrorMessages[errorCode]
-      : self.apiErrorMessages['defaultErrorMessages']
+      : self.apiErrorMessages.defaultErrorMessages
     return (
       isCodeExistInJson
-        ? errorJson?.[message] || errorJson?.['fallbackMessage'] || ''
-        : errorJson?.[defaultErrorMessage] || errorJson?.['fallbackMessage'] || ''
+        ? errorJson?.[message] || errorJson?.fallbackMessage || ''
+        : errorJson?.[defaultErrorMessage] || errorJson?.fallbackMessage || ''
     ).replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)
   },
 

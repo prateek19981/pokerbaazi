@@ -99,7 +99,7 @@ const depositLimitActions = (self) => ({
       self.isDepositLimitDataLoading = false
     } catch (error) {
       self.isDepositLimitDataLoading = false
-      self.rootStore.showApiError({ error, defaultError: 'getDepositLimitDataFailed', sentryLogText: 'getDepositLimitData' })
+      self.rootStore.onApiError({ error, defaultError: 'getDepositLimitDataFailed', sentryLogText: 'getDepositLimitData' })
     }
   }),
 
@@ -150,7 +150,7 @@ const depositLimitActions = (self) => ({
           message: 'accountApi.pendingRequestToIncreaseDepositLimit',
         })
       } else {
-        self.rootStore.showApiError({ error, defaultError: 'postDepositLimitDataFailed', sentryLogText: 'putDepositLimitData' })
+        self.rootStore.onApiError({ error, defaultError: 'postDepositLimitDataFailed', sentryLogText: 'putDepositLimitData' })
       }
       yield self.getDepositLimitData()
     }

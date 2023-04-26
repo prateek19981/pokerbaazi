@@ -699,7 +699,7 @@ const authUtil = (self) => ({
 
   handleError: (apiError, defaultError, sentryLogText = '') => {
     const code = 'code' in apiError ? apiError?.code : apiError?.errCode
-    self.rootStore.showApiError({
+    self.rootStore.onApiError({
       error: {
         code: typeof code !== 'undefined' ? code : ERROR_CODES.SDK_API_UNKNOWN_SERVER_ERROR,
         message: apiError?.errMessage || '',
@@ -773,7 +773,7 @@ const authSignupInCreds = (self) => ({
             // check the default set
             if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
               if (!data) {
-                self.rootStore.showApiError({
+                self.rootStore.onApiError({
                   error: {
                     code: ERROR_CODES.SDK_API_UNKNOWN_SERVER_ERROR,
                   },

@@ -95,7 +95,7 @@ export const OFCLimitModel = types
             message: 'accountApi.pendingRequestToIncreaseDepositLimit',
           })
         } else {
-          self.rootStore.showApiError({ error, defaultError: 'putResponsibleGamingDataFailed', sentryLogText: 'putResponsibleGamingData' })
+          self.rootStore.onApiError({ error, defaultError: 'putResponsibleGamingDataFailed', sentryLogText: 'putResponsibleGamingData' })
         }
         self.isLoading = false
         yield self.rootStore.ResponsibleGamingStore.TableLimitStore.getTableLimitData()

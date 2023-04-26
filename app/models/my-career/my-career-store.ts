@@ -66,7 +66,7 @@ export const MyCareerModel = types
               message: 'accountApi.noCareerStatisticsFoundMessage',
             })
           } else {
-            self.rootStore.showApiError({ error, defaultError: 'getMyCareerStatsFailed', sentryLogText: 'getMyCareerStats' })
+            self.rootStore.onApiError({ error, defaultError: 'getMyCareerStatsFailed', sentryLogText: 'getMyCareerStats' })
           }
         }
         self.setStatsLoading(gameType, false)

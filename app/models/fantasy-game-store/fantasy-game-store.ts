@@ -11,13 +11,13 @@ export const FantasyGameModel = types
     gameUrl: ''
   }))
   .actions((self) => ({
-    fetchGameUrl: flow(function* (screenId: string) {
+    fetchGameUrl: flow(function* () {
       try {
         const data = yield Api.getFantasyGameUrl()
         self.gameUrl = data?.msg?.url || ''
         return true
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'somethingWentWrong', sentryLogText: 'getFantasyGameUrl' })
+        self.rootStore.onApiError({ error, defaultError: 'somethingWentWrong', sentryLogText: 'getFantasyGameUrl' })
         return false
       }
     }),

@@ -51,8 +51,6 @@ import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 
 export interface SchoolHomeProps {}
 
-const screenId = 'PokerSchoolHome'
-
 export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
@@ -92,7 +90,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
       await store.UserStore.getProfileDetails("Home", params)
       await store.PokerSchoolStore.fetchUserProgress()
       await store.PokerSchoolStore.fetchLastSeenCoursesComponent()
-      await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
+      await store.PokerSchoolStore.Home.fetchSchoolHomeScreen()
       setIsLoading(false)
     })()
   }, [])
@@ -108,7 +106,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await store.PokerSchoolStore.Home.fetchSchoolHomeScreen(screenId)
+    await store.PokerSchoolStore.Home.fetchSchoolHomeScreen()
     await store.AppStaticConfigStore.fetchAppStaticConfig(true)
     setRefreshing(false)
   }

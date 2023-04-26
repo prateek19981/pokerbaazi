@@ -72,11 +72,7 @@ const personalisedTargetActions = (self) => ({
             )
             break
           default:
-            self.rootStore.showApiError({
-              error,
-              defaultError: 'userClaimDetailsFailed',
-              sentryLogText: 'fetchCoinsLedger',
-            })
+            self.rootStore.onApiError({ error, defaultError: 'userClaimDetailsFailed', sentryLogText: 'fetchCoinsLedger' })
         }
       }
     }
@@ -117,11 +113,7 @@ const personalisedTargetActions = (self) => ({
         if (isSummary) self.recentClaimsSummary = claimsList
         self.totalRecentClaims = totalRecentClaims
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'userRecentClaimsFailed',
-          sentryLogText: 'fetchRecentClaims',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'userRecentClaimsFailed', sentryLogText: 'fetchRecentClaims' })
       }
     }
   }),
@@ -147,11 +139,7 @@ const personalisedTargetActions = (self) => ({
       self.totalCashAmount = totalCashAmount
       return apiResp?.msg
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'fetchUserTargetSummaryFailed',
-        sentryLogText: 'fetchUserTargetSummary',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'fetchUserTargetSummaryFailed', sentryLogText: 'fetchUserTargetSummary' })
     }
   }),
 
@@ -166,11 +154,7 @@ const personalisedTargetActions = (self) => ({
       return data.msg
     } catch (error) {
       self.targetDetails = null
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'userTargetDetailsFailed',
-        sentryLogText: 'fetchTargetDetails',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'userTargetDetailsFailed', sentryLogText: 'fetchTargetDetails' })
     }
   }),
 
@@ -192,11 +176,7 @@ const personalisedTargetActions = (self) => ({
       self.totalRecords = totalRecords
       return data.msg
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'userExpiredTargetsFailed',
-        sentryLogText: 'fetchExpiredTargets',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'userExpiredTargetsFailed', sentryLogText: 'fetchExpiredTargets' })
     }
   }),
 
@@ -206,11 +186,7 @@ const personalisedTargetActions = (self) => ({
       const data = yield Api.postClaimTargetMilestone(params)
       return data?.msg
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'claimTargetMilestoneFailed',
-        sentryLogText: 'claimTargetMilestone',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'claimTargetMilestoneFailed', sentryLogText: 'claimTargetMilestone' })
     }
   }),
 })

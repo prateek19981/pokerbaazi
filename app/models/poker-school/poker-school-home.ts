@@ -41,7 +41,7 @@ export const PokerSchoolHomeModel = types
     isPlaying: true,
   }))
   .actions((self) => ({
-    fetchSchoolHomeScreen: flow(function* (screenId: string) {
+    fetchSchoolHomeScreen: flow(function* () {
       try {
         const { msg } = yield Api.getSchoolHomeScreen()
         self.homeScreen = msg
@@ -60,7 +60,7 @@ export const PokerSchoolHomeModel = types
         self.homeScreenOrder = msg.homeScreenOrder
         self.homeScreenOrder.splice(2, 0, 'userNameUpdateTile')
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getSchoolHomeScreenFailed', sentryLogText: 'getSchoolHomeScreen' })
+        self.rootStore.onApiError({ error, defaultError: 'getSchoolHomeScreenFailed', sentryLogText: 'getSchoolHomeScreen' })
       }
     }),
 

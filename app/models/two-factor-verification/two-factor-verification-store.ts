@@ -24,7 +24,7 @@ export const TwoFactorVerificationModel = types
         const data = yield Api.getTwoStepVerificationStatus()
         self.twoStepStatus = data.status
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getTwoStepStatusFailed', sentryLogText: 'getTwoStepVerificationStatus' })
+        self.rootStore.onApiError({ error, defaultError: 'getTwoStepStatusFailed', sentryLogText: 'getTwoStepVerificationStatus' })
       }
     }),
 
@@ -48,11 +48,7 @@ export const TwoFactorVerificationModel = types
         } else {
           callback && callback()
         }
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'updateTwoStepVerificationStatusFailed',
-          sentryLogText: 'updateTwoStepVerificationStatus',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'updateTwoStepVerificationStatusFailed', sentryLogText: 'updateTwoStepVerificationStatus' })
       }
     }),
   }))

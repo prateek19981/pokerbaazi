@@ -171,11 +171,7 @@ export const CashierModel = types
         self.isLoading = false
         self.isBalanceInitiallyFetched = false
         if (showFailedError) {
-          self.rootStore.showApiError({
-            error,
-            defaultError: 'getCashierBalancesFailed',
-            sentryLogText: 'getCashierBalances',
-          })
+          self.rootStore.onApiError({ error, defaultError: 'getCashierBalancesFailed', sentryLogText: 'getCashierBalances' })
         } else {
           Sentry.log(`Get cashier balances failed: ${error}`)
         }
@@ -237,11 +233,7 @@ export const CashierModel = types
             dynamicValues,
           })
         } else {
-          self.rootStore.showApiError({
-            error,
-            defaultError: 'practiceChipsClaimFailed',
-            sentryLogText: 'claimPracticeChips',
-          })
+          self.rootStore.onApiError({ error, defaultError: 'practiceChipsClaimFailed', sentryLogText: 'claimPracticeChips' })
         }
         self.isClaimingPracticeChips = false
       }
@@ -263,11 +255,7 @@ export const CashierModel = types
         })
         self.pendingDeposits = pendingPayments
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'fetchPaymentStatusFailed',
-          sentryLogText: 'getPaymentStatus',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
       }
     }),
 

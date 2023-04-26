@@ -26,7 +26,7 @@ export const TableLimitModel = types
         self.isLoading = false
       } catch (error) {
         self.isLoading = false
-        self.rootStore.showApiError({ error, defaultError: 'getTableLimitDataFailed', sentryLogText: 'getTableLimitData' })
+        self.rootStore.onApiError({ error, defaultError: 'getTableLimitDataFailed', sentryLogText: 'getTableLimitData' })
       }
     }),
   }))

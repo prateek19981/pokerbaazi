@@ -1,24 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Alert, BackHandler, KeyboardAvoidingView, LogBox, View } from 'react-native'
+import { Alert, BackHandler, LogBox, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import ProgressWebView from 'react-native-progress-webview'
 
-import { CustomSafeAreaView, CustomText, CustomLottieView, ScreenHeader, CustomKeyboardAvoidingView } from '@components'
+import { CustomKeyboardAvoidingView, CustomLottieView, CustomSafeAreaView, CustomText, ScreenHeader } from '@components'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Sentry } from '@services'
 import { useStores } from '@models'
+import { translate } from '@translate'
 
 import fantasyGameLoader from './assets/fantasy-game-loading.json'
 
 import { styles } from './fantasy-game-view.styles'
-import { translate } from '@translate'
 
 interface FantasyGameViewProps {
   route?: any
 }
-const screenId = 'FantasyGameView'
-
 export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
@@ -52,7 +50,7 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
       BackHandler.addEventListener('hardwareBackPress', onHardwareBackPress)
       trackEventCleverTap(TRACK_EVENTS.FANTASY_CLICK, store.AuthStore)
       setLoading(true)
-      const success = await store.FantasyGameStore.fetchGameUrl(screenId)
+      const success = await store.FantasyGameStore.fetchGameUrl()
       if (!success) navigation?.goBack?.()
     })()
     return () => {

@@ -258,11 +258,7 @@ const userActions = (self) => ({
       self.kycRemainingSteps = { ...self.kycRemainingSteps, kycRemainingStep, activeMethod }
       self.rootStore.ChangePasswordStore.updatePasswordStatus(password?.status || 0)
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'getCashierBalancesFailed',
-        sentryLogText: 'getCashierData',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'getCashierBalancesFailed', sentryLogText: 'getCashierData' })
     }
   }),
 
@@ -279,11 +275,7 @@ const userActions = (self) => ({
       return data.msg
     } catch (error) {
       self.isLoadingProfileDetails = false
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'getProfileDetailsFailed',
-        sentryLogText: 'getProfileDetails',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'getProfileDetailsFailed', sentryLogText: 'getProfileDetails' })
     }
   }),
 
@@ -310,11 +302,7 @@ const userActions = (self) => ({
     } catch (error) {
       self.isLoadingKYCDetails = false
       self.kycStatus = false
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'getKycRemainingStepsFailed',
-        sentryLogText: 'getKycStatus',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'getKycRemainingStepsFailed', sentryLogText: 'getKycStatus' })
     }
     return null
   }),
@@ -325,7 +313,7 @@ const userActions = (self) => ({
       const { states } = result?.msg || {}
       self.states = states
     } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'getStatesListFailed', sentryLogText: 'getStatesList' })
+      self.rootStore.onApiError({ error, defaultError: 'getStatesListFailed', sentryLogText: 'getStatesList' })
     }
   }),
   /**
@@ -339,7 +327,7 @@ const userActions = (self) => ({
       self.kycUrl = data.msg
     } catch (error) {
       self.isLoadingProfileDetails = false
-      self.rootStore.showApiError({ error, defaultError: 'getKycUrlFailed', sentryLogText: 'getKycUrl' })
+      self.rootStore.onApiError({ error, defaultError: 'getKycUrlFailed', sentryLogText: 'getKycUrl' })
     }
   }),
 
@@ -362,11 +350,7 @@ const userActions = (self) => ({
         callback && callback()
       }
       if (error.code !== ERROR_CODES.OTP_INCORRECT) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'emailVerificationFailed',
-          sentryLogText: 'postKycVerifyEmailOtp',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'emailVerificationFailed', sentryLogText: 'postKycVerifyEmailOtp' })
       }
     }
   }),
@@ -420,11 +404,7 @@ const userActions = (self) => ({
       if (error?.code === ERROR_CODES.INVALID_USER_NAME) {
         return { error: error?.message }
       }
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'updateProfileDetailsFailed',
-        sentryLogText: 'postProfileDetails',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'updateProfileDetailsFailed', sentryLogText: 'postProfileDetails' })
       return null
     }
   }),
@@ -443,11 +423,7 @@ const userActions = (self) => ({
       })
       return true
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'updateProfileDetailsFailed',
-        sentryLogText: 'postProfileDetails',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'updateProfileDetailsFailed', sentryLogText: 'postProfileDetails' })
       return false
     }
   }),
@@ -459,11 +435,7 @@ const userActions = (self) => ({
     try {
       yield Api.postAccountDetails(payload)
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'updateAccountDetailsFailed',
-        sentryLogText: 'postAccountDetails',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'updateAccountDetailsFailed', sentryLogText: 'postAccountDetails' })
     }
   }),
 
@@ -474,7 +446,7 @@ const userActions = (self) => ({
     try {
       yield Api.postDocDetails(payload)
     } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'updateDocDetailsFailed', sentryLogText: 'postDocDetails' })
+      self.rootStore.onApiError({ error, defaultError: 'updateDocDetailsFailed', sentryLogText: 'postDocDetails' })
     }
   }),
 
@@ -502,11 +474,7 @@ const userActions = (self) => ({
 
       yield self.getKycRemainingSteps()
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'updateKycDetailsFailed',
-        sentryLogText: 'putUploadDocs|putUploadDocs|postDocDetails',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'updateKycDetailsFailed', sentryLogText: 'putUploadDocs|putUploadDocs|postDocDetails' })
     }
   }),
 
@@ -534,11 +502,7 @@ const userActions = (self) => ({
 
       return true
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'updateKycDetailsFailed',
-        sentryLogText: 'postUploadDetails|putUploadDocs|putUploadDocs',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'updateKycDetailsFailed', sentryLogText: 'postUploadDetails|putUploadDocs|putUploadDocs' })
       return false
     }
   }),
@@ -561,7 +525,7 @@ const userActions = (self) => ({
           return error
         }
       }
-      self.rootStore.showApiError({ error, defaultError: 'getInitiateKycFailed', sentryLogText: 'initiateKyc' })
+      self.rootStore.onApiError({ error, defaultError: 'getInitiateKycFailed', sentryLogText: 'initiateKyc' })
       return false
     }
   }),
@@ -620,7 +584,7 @@ const coinEnquiryActions = (self) => ({
       self.coinEnquiryBBList = data?.stakes || []
       return data
     } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'getCoinSummaryBBListFailed', sentryLogText: 'fetchCoinsEnquiryFiltersList' })
+      self.rootStore.onApiError({ error, defaultError: 'getCoinSummaryBBListFailed', sentryLogText: 'fetchCoinsEnquiryFiltersList' })
       return false
     }
   }),
@@ -673,11 +637,7 @@ const coinEnquiryActions = (self) => ({
         return data.msg
       } catch (error) {
         self.isLoadingCoinsEnquiry = false
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'userCoinEnquiryFailed',
-          sentryLogText: 'fetchUserCoins',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'userCoinEnquiryFailed', sentryLogText: 'fetchUserCoins' })
       }
     }
   }),
@@ -689,7 +649,7 @@ const coinEnquiryActions = (self) => ({
     try {
       yield Api.postProfileUpdateExperiencedUser(payload)
     } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'updateExperiencedUserFailed', sentryLogText: 'updateExperiencedUserFlag' })
+      self.rootStore.onApiError({ error, defaultError: 'updateExperiencedUserFailed', sentryLogText: 'updateExperiencedUserFlag' })
     }
   }),
 
@@ -718,7 +678,7 @@ const personalisedTargetsActions = (self) => ({
       self.personalisedModalTargetIdToBeSeen = 0
       return result?.msg
     } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'setTargetSeenFailed', sentryLogText: 'setTargetSeen' })
+      self.rootStore.onApiError({ error, defaultError: 'setTargetSeenFailed', sentryLogText: 'setTargetSeen' })
       return false
     }
   }),

@@ -19,11 +19,7 @@ export const FTDBonusModel = types
         const response = yield Api.getFTDBonusOverview()
         self.ftdBonusDetails = response?.msg?.data
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'somethingWentWrong',
-          sentryLogText: 'getFTDBonusOverview',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'somethingWentWrong', sentryLogText: 'getFTDBonusOverview' })
       }
       self.isLoading = false
     }),
@@ -44,11 +40,7 @@ export const FTDBonusModel = types
           self.bonusLedger = { list, totalRecords }
         }
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'somethingWentWrong',
-          sentryLogText: 'getFTDBonusLedger',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'somethingWentWrong', sentryLogText: 'getFTDBonusLedger' })
       }
       self.isLoading = false
     }),

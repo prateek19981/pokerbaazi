@@ -65,7 +65,7 @@ const schoolRootStoreActions = (self) => ({
       self.Quiz.getSchoolQuizzesStatus()
       self.Courses.getSchoolVideosStatus()
     } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'getUserProgressFailed', sentryLogText: 'getPokerSchoolUserProgress' })
+      self.rootStore.onApiError({ error, defaultError: 'getUserProgressFailed', sentryLogText: 'getPokerSchoolUserProgress' })
     }
   }),
 
@@ -78,7 +78,7 @@ const schoolRootStoreActions = (self) => ({
       }
       if (payload.bulkData.length) yield Api.postUserSchoolProgress(payload)
     } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'postUserSchoolBulkProgressFailed', sentryLogText: 'postUserSchoolBulkProgress' })
+      self.rootStore.onApiError({ error, defaultError: 'postUserSchoolBulkProgressFailed', sentryLogText: 'postUserSchoolBulkProgress' })
     }
   }),
 
@@ -101,11 +101,7 @@ const schoolRootStoreActions = (self) => ({
       self.getLastSeenCoursesComponent(resp.msg.lastSeenCourses)
       self.Courses.getSchoolLastSeenCoursesVideo()
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'fetchLastSeenCoursesComponentFailed',
-        sentryLogText: 'fetchLastSeenCoursesComponent',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'fetchLastSeenCoursesComponentFailed', sentryLogText: 'fetchLastSeenCoursesComponent' })
     }
   }),
 

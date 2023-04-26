@@ -181,7 +181,7 @@ export const PokerSchoolCoursesModel = types
         }
         return self.starRating
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getVideoRatingFailed', sentryLogText: 'getVideoRating' })
+        self.rootStore.onApiError({ error, defaultError: 'getVideoRatingFailed', sentryLogText: 'getVideoRating' })
         return self.starRating
       }
     }),
@@ -210,11 +210,7 @@ export const PokerSchoolCoursesModel = types
         }
         if (payload.LastSeenData.length) yield Api.postLastSeenCourseComponent(payload)
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'postUserLastSeenCoursesVideoBulkDataFailed',
-          sentryLogText: 'postUserLastSeenCoursesVideoBulkData',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'postUserLastSeenCoursesVideoBulkDataFailed', sentryLogText: 'postUserLastSeenCoursesVideoBulkData' })
       }
     }),
   }))
@@ -270,7 +266,7 @@ export const PokerSchoolCoursesModel = types
         const { msg } = yield Api.getSchoolCourses()
         self.courses = msg.courses
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getSchoolCoursesFailed', sentryLogText: 'getSchoolCourses' })
+        self.rootStore.onApiError({ error, defaultError: 'getSchoolCoursesFailed', sentryLogText: 'getSchoolCourses' })
       }
     }),
 
@@ -282,7 +278,7 @@ export const PokerSchoolCoursesModel = types
         self.learningCoursesChapterDetails = msg.courseChapterDetails
         self.learningCourses = Object.values(msg.courseDetails)
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getSchoolLearningFailed', sentryLogText: 'getSchoolCourses' })
+        self.rootStore.onApiError({ error, defaultError: 'getSchoolLearningFailed', sentryLogText: 'getSchoolCourses' })
       }
     }),
 
@@ -332,7 +328,7 @@ export const PokerSchoolCoursesModel = types
         self.activeList = msg.courseChapterDetails
         self.quizType = 'chapter'
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getSchoolCourseDetailsFailed', sentryLogText: 'getSchoolCourseDetails' })
+        self.rootStore.onApiError({ error, defaultError: 'getSchoolCourseDetailsFailed', sentryLogText: 'getSchoolCourseDetails' })
       }
     }),
 
@@ -342,11 +338,7 @@ export const PokerSchoolCoursesModel = types
         const { msg } = yield Api.getSchoolCoursesChaptersDetails(params)
         self.individualCourseDetail = msg.course
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'getSchoolCoursesChaptersDetailsFailed',
-          sentryLogText: 'getSchoolCoursesChaptersDetails',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'getSchoolCoursesChaptersDetailsFailed', sentryLogText: 'getSchoolCoursesChaptersDetails' })
       }
     }),
 
@@ -357,7 +349,7 @@ export const PokerSchoolCoursesModel = types
         self.getFilteredFreeLessons()
         self.getFreeLessonsFilters(self.freeLessons)
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getSchoolFreeLessonsFailed', sentryLogText: 'getSchoolFreeLessons' })
+        self.rootStore.onApiError({ error, defaultError: 'getSchoolFreeLessonsFailed', sentryLogText: 'getSchoolFreeLessons' })
       }
     }),
 
@@ -374,7 +366,7 @@ export const PokerSchoolCoursesModel = types
         if (self.videos.length > 0) self.chapterTabs.push({ name: ChapterDetailsTabs.VIDEOS })
         if (self.quizzes.length > 0) self.chapterTabs.push({ name: ChapterDetailsTabs.QUIZ })
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getSchoolChapterDetailsFailed', sentryLogText: 'getSchoolChapterDetails' })
+        self.rootStore.onApiError({ error, defaultError: 'getSchoolChapterDetailsFailed', sentryLogText: 'getSchoolChapterDetails' })
       }
     }),
 
@@ -410,7 +402,7 @@ export const PokerSchoolCoursesModel = types
         self.quizType = 'chapter'
         return msg.videos.filter((video) => !watchedVideoId.includes(video.videoId))[0]
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getSchoolChapterDetailsFailed', sentryLogText: 'getSchoolChapterDetails' })
+        self.rootStore.onApiError({ error, defaultError: 'getSchoolChapterDetailsFailed', sentryLogText: 'getSchoolChapterDetails' })
       }
     }),
 
@@ -453,11 +445,7 @@ export const PokerSchoolCoursesModel = types
         }
         self.videoStatus = { ...self.videoStatus }
         self.isVideoCompleted = false
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'postUserSchoolVideoProgressFailed',
-          sentryLogText: 'postUserSchoolVideoProgress',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'postUserSchoolVideoProgressFailed', sentryLogText: 'postUserSchoolVideoProgress' })
       }
     }),
 
@@ -507,7 +495,7 @@ export const PokerSchoolCoursesModel = types
         return true
       } catch (error) {
         self.ratingSubmitting = false
-        self.rootStore.showApiError({ error, defaultError: 'postVideoRatingFailed', sentryLogText: 'postVideoRating' })
+        self.rootStore.onApiError({ error, defaultError: 'postVideoRatingFailed', sentryLogText: 'postVideoRating' })
         return false
       }
     }),

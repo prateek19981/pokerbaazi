@@ -43,8 +43,8 @@ const assetsActions = (self) => ({
           self.cashTableThemeNames = tableThemesConfig.cashTableThemeNames
         }
       }
-    } catch (err) {
-      Sentry.log(`Fetch app assets config error: ${err}`)
+    } catch (error) {
+      self.rootStore.onApiError({ error, defaultError: 'getAppAssetsConfigFailed', sentryLogText: 'getAppAssetsConfigFailed', noSnackbar: true })
     }
   }),
 

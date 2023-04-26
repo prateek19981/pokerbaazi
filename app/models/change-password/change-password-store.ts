@@ -19,7 +19,7 @@ export const ChangePasswordModel = types
         self.passwordStatus = resData.msg.data.status
       } catch (error) {
         self.isPasswordStatusLoading = false
-        self.rootStore.showApiError({ error, defaultError: 'changePasswordStatusFailed', sentryLogText: 'getChangePasswordStatus' })
+        self.rootStore.onApiError({ error, defaultError: 'changePasswordStatusFailed', sentryLogText: 'getChangePasswordStatus' })
       }
     }),
 

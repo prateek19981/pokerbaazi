@@ -91,7 +91,7 @@ export const ReferralModel = types
         const { referralCodeData } = msg
         updateReferralCodeData(referralCodeData)
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getReferralCodeFailed', sentryLogText: 'getReferralCode' })
+        self.rootStore.onApiError({ error, defaultError: 'getReferralCodeFailed', sentryLogText: 'getReferralCode' })
       }
     })
 
@@ -113,11 +113,7 @@ export const ReferralModel = types
         updateReferralTransactionData(updatedReferralList)
         updateTotalRecords(totalRecords)
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'getReferralTransactionFailed',
-          sentryLogText: 'getReferralTransactions',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'getReferralTransactionFailed', sentryLogText: 'getReferralTransactions' })
       }
     })
 
@@ -157,7 +153,7 @@ export const ReferralModel = types
         updateReferralListData(updatedReferralList)
         updateTotalRecords(totalRecords)
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getReferralListFailed', sentryLogText: 'getReferralList' })
+        self.rootStore.onApiError({ error, defaultError: 'getReferralListFailed', sentryLogText: 'getReferralList' })
       }
     })
 

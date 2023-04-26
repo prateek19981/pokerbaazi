@@ -67,7 +67,7 @@ const leaderboardActions = (self) => ({
     }
     return null
   },
-  getMyLeaderboardTypeDetails: (data, groupId) => {
+  getMyLeaderboardTypeDetails: (data) => {
     if (data) {
       return {
         name: data?.name,
@@ -125,7 +125,7 @@ const leaderboardActions = (self) => ({
     } catch (error) {
       self.isLoading = false
       if (!hideError) {
-        self.rootStore.showApiError({ error, defaultError: 'getLeaderboardFailed', sentryLogText: 'getLeaderboard' })
+        self.rootStore.onApiError({ error, defaultError: 'getLeaderboardFailed', sentryLogText: 'getLeaderboard' })
       }
       return { success: false }
     }
@@ -153,7 +153,7 @@ const leaderboardActions = (self) => ({
     }
   }),
 
-  fetchMyLeaderboards: flow(function* (filterType: string) {
+  fetchMyLeaderboards: flow(function* () {
     const params = { filter_type: 'recently,currently,mostly' }
     try {
       const { msg } = yield Api.getMyLeaderboards(params)
@@ -225,7 +225,7 @@ const leaderboardActions = (self) => ({
       const userEarningDetails = yield Api.getLeaderBoardEarningDetails()
       self.userEarningDetails = userEarningDetails?.data
     } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'getLeaderboardWinnings', sentryLogText: 'getLeaderboardWinnings' })
+      self.rootStore.onApiError({ error, defaultError: 'getLeaderboardWinnings', sentryLogText: 'getLeaderboardWinnings' })
     }
   }),
 
@@ -244,7 +244,7 @@ const leaderboardActions = (self) => ({
         self.winningLedger = { list, totalRecords }
       }
     } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'getLeaderboardWinnings', sentryLogText: 'getLeaderboardWinnings' })
+      self.rootStore.onApiError({ error, defaultError: 'getLeaderboardWinnings', sentryLogText: 'getLeaderboardWinnings' })
     }
   }),
   initialFilter: (

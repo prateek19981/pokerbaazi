@@ -12,8 +12,6 @@ import { translate } from '@translate'
 
 import { makeStyles } from './locked-amount-details.styles'
 
-const screenId = 'Cashier.LockedAmount'
-
 const ITEM_HEIGHT = 221
 
 export interface LockedAmountDetailProps {}
@@ -26,7 +24,7 @@ export const LockedAmountDetail: React.FunctionComponent<LockedAmountDetailProps
   const rootStore = useStores()
   const { getLockedAmountDetails, deposit, isLockedAmountDetailsLoading } = rootStore.LockedAmountStore
 
-  useEffect(() => { getLockedAmountDetails(screenId) }, [])
+  useEffect(() => { getLockedAmountDetails() }, [])
 
   const data = deposit
   const renderItem = useCallback(({ item, index }) => {

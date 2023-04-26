@@ -1,7 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, Sentry } from '@services'
-import { SNACKBAR_STATUS } from '@constants'
+import { Api } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -25,7 +24,7 @@ export const LockedAmountModel = types
   }))
   .actions((self) => ({
 
-    getLockedAmountDetails: flow(function* (screenId: string) {
+    getLockedAmountDetails: flow(function* () {
       self.isLockedAmountDetailsLoading = true
       const payload = [
         { key: 'limit', value: 10 },
@@ -43,11 +42,11 @@ export const LockedAmountModel = types
         self.isLockedAmountDetailsLoading = false
       } catch (error) {
         self.isLockedAmountDetailsLoading = false
-        self.rootStore.showApiError({ error, defaultError: 'getLockedAmountDetailsFailed', sentryLogText: 'getLockedAmount' })
+        self.rootStore.onApiError({ error, defaultError: 'getLockedAmountDetailsFailed', sentryLogText: 'getLockedAmount' })
       }
     }),
 
-    getWithDrawableBalance: flow(function* (screenId: string) {
+    getWithDrawableBalance: flow(function* () {
       self.isWithdrawableBalanceLoading = true
       try {
         const data = yield Api.getWithDrawableBalance()
@@ -63,7 +62,7 @@ export const LockedAmountModel = types
         self.isWithdrawableBalanceLoading = false
       } catch (error) {
         self.isWithdrawableBalanceLoading = false
-        self.rootStore.showApiError({ error, defaultError: 'getWithDrawableBalanceFailed', sentryLogText: 'getWithDrawableBalance' })
+        self.rootStore.onApiError({ error, defaultError: 'getWithDrawableBalanceFailed', sentryLogText: 'getWithDrawableBalance' })
       }
     })
 

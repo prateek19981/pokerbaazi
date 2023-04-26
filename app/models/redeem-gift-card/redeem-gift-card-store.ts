@@ -49,7 +49,7 @@ export const RedeemGiftCardModel = types
         if (error.code === ERROR_CODES.USER_FROM_BANNED_STATE) {
           dynamicValues['STATE_NAME'] = error.message
         }
-        self.rootStore.showApiError({ error, dynamicValues, defaultError: 'postRedeemGiftCardFailed', sentryLogText: 'redeemGiftCard' })
+        self.rootStore.onApiError({ error, dynamicValues, defaultError: 'postRedeemGiftCardFailed', sentryLogText: 'redeemGiftCard' })
       }
       self.isLoading = false
     })

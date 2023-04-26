@@ -99,7 +99,7 @@ export const GamingHistoryModel = types
           self.tableHistory[gameType] = tableList
         }
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getTableHistoryFailed', sentryLogText: 'getTableHistory' })
+        self.rootStore.onApiError({ error, defaultError: 'getTableHistoryFailed', sentryLogText: 'getTableHistory' })
       }
     }),
   }))
@@ -130,7 +130,7 @@ export const GamingHistoryModel = types
           }
         }
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getHandHistoryFailed', sentryLogText: 'getHandHistory' })
+        self.rootStore.onApiError({ error, defaultError: 'getHandHistoryFailed', sentryLogText: 'getHandHistory' })
       }
     }),
 
@@ -143,7 +143,7 @@ export const GamingHistoryModel = types
           self.handsData = { ...self.handsData, [handId]: { summaryList, detailList } }
         }
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getHandHistoryDetailFailed', sentryLogText: 'getHandHistoryDetail' })
+        self.rootStore.onApiError({ error, defaultError: 'getHandHistoryDetailFailed', sentryLogText: 'getHandHistoryDetail' })
       }
     }),
 

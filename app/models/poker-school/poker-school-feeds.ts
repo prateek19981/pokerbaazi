@@ -62,14 +62,14 @@ export const PokerSchoolFeedsModel = types
     },
   }))
   .actions((self) => ({
-    fetchFeeds: flow(function* (screenId: string) {
+    fetchFeeds: flow(function* () {
       try {
         const { msg } = yield Api.getSchoolFeedDetails()
         self.feeds = msg.feeds
         self.getFilteredFeeds()
         self.getFeedsFilters(self.feeds)
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getSchoolFeedDetailsFailed', sentryLogText: 'getSchoolFeedDetails' })
+        self.rootStore.onApiError({ error, defaultError: 'getSchoolFeedDetailsFailed', sentryLogText: 'getSchoolFeedDetails' })
       }
     }),
 

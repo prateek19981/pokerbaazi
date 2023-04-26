@@ -15,11 +15,10 @@ export const CashierBalanceDetails: React.FunctionComponent<BalanceDetailsProps>
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const rootStore = useStores()
-  const { getWithDrawableBalance } = rootStore.LockedAmountStore
+  const store = useStores()
 
   useEffect(() => {
-    getWithDrawableBalance(screenId)
+    store.LockedAmountStore.getWithDrawableBalance(screenId)
   }, [])
 
   return (

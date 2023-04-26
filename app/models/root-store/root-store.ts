@@ -329,6 +329,7 @@ const rootNavStateActions = (self) => {
         currentRouteName,
         previousRouteName,
       }
+      Sentry.addBreadcrumb(`Screen View - ${JSON.stringify(self.NavigationState)}`)
     },
     resetNavState: flow(function* () {
       self.NavigationState = { state: null }
@@ -357,25 +358,42 @@ interface ShowApiErrorParams {
   defaultError: string
   sentryLogText: string
   dynamicValues?: any
+  noSnackbar?: boolean
   snackbarOptions?: SnackbarOptions
 }
+const IGNORE_KEYWORDS = [
+  'network',
+  'internet'
+]
+
+const IGNORE_KEYWORDS_REGEX = new RegExp(IGNORE_KEYWORDS.join('|'), 'g')
 
 const rootCommonAppActions = (self) => {
   return {
-    showApiError: (params: ShowApiErrorParams) => {
+    onApiError: (params: ShowApiErrorParams) => {
       const {
         error = {},
         defaultError = '',
         dynamicValues = {},
         sentryLogText = '',
-        snackbarOptions = {},
+        noSnackbar = false,
+        snackbarOptions = {}
       } = params || {}
+
       const errorText = self.AppStaticConfigStore.getErrorText(error, defaultError)
-      Sentry.log(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
-      self.ToasterStore.showSnackbar(
-        { status: SNACKBAR_STATUS.ERROR, error: errorText, dynamicValues },
-        { ...snackbarOptions, translate: false },
-      )
+
+      const sentryErrorMessage = `${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message, errorText })}`
+      if (IGNORE_KEYWORDS_REGEX.test(sentryErrorMessage.toLowerCase())) {
+        Sentry.addBreadcrumb(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
+      } else {
+        Sentry.log(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
+      }
+      if (noSnackbar) {
+        self.ToasterStore.showSnackbar(
+          { status: SNACKBAR_STATUS.ERROR, error: errorText, dynamicValues },
+          { ...snackbarOptions, translate: false },
+        )
+      }
     },
   }
 }

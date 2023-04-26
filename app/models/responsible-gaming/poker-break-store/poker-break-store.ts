@@ -37,7 +37,7 @@ const pokerBreakActions = (self) => ({
       self.updatePokerBreakData(pokerBreakOptionList)
     } catch (error) {
       self.isPokerBreakDataLoading = false
-      self.rootStore.showApiError({ error, defaultError: 'getPokerBreakDataFailed', sentryLogText: 'getPokerBreakData' })
+      self.rootStore.onApiError({ error, defaultError: 'getPokerBreakDataFailed', sentryLogText: 'getPokerBreakData' })
     }
   }),
 
@@ -76,17 +76,9 @@ const pokerBreakActions = (self) => ({
         self.rootStore.OtpStore.setOtpError(true)
       } else {
         if (error.code === ERROR_CODES.POKER_BREAK_LIMIT_EXCEEDED) {
-          self.rootStore.showApiError({
-            error,
-            defaultError: 'pokerBreakLimitExceeded',
-            sentryLogText: 'putResponsibleGamingData',
-          })
+          self.rootStore.onApiError({ error, defaultError: 'pokerBreakLimitExceeded', sentryLogText: 'putResponsibleGamingData' })
         } else {
-          self.rootStore.showApiError({
-            error,
-            defaultError: 'selfExclusionFailed',
-            sentryLogText: 'putResponsibleGamingData',
-          })
+          self.rootStore.onApiError({ error, defaultError: 'selfExclusionFailed', sentryLogText: 'putResponsibleGamingData' })
         }
       }
     }

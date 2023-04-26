@@ -30,7 +30,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
 
   const fetchData = async () => {
     setIsLoading(true)
-    await store.PokerSchoolStore.Feeds.fetchFeeds(screenId)
+    await store.PokerSchoolStore.Feeds.fetchFeeds()
     setIsLoading(false)
   }
 
@@ -47,7 +47,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
 
   const onRefresh = async () => {
     setRefreshing(true)
-    await store.PokerSchoolStore.Feeds.fetchFeeds(screenId)
+    await store.PokerSchoolStore.Feeds.fetchFeeds()
     setRefreshing(false)
   }
 

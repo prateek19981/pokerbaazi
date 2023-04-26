@@ -1,6 +1,6 @@
-import { types, flow } from 'mobx-state-tree'
+import { flow, types } from 'mobx-state-tree'
 
-import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { SNACKBAR_STATUS } from '@constants'
 import { formatNumber } from '@utils'
 import { Logger } from '@services'
 
@@ -60,7 +60,7 @@ const withdrawActions = (self) => ({
       self.updateWithdrawLimits(result.msg.response.data)
     } catch (error) {
       Logger.log(error)
-      self.rootStore.showApiError({ error, defaultError: 'withdrawLimitExceeded', sentryLogText: 'withdrawLimits' })
+      self.rootStore.onApiError({ error, defaultError: 'withdrawLimitExceeded', sentryLogText: 'withdrawLimits' })
 
     }
   }),
@@ -108,8 +108,8 @@ const withdrawActions = (self) => ({
       }
       if (!isTransfer && !self.isFraud) {
         const { status } = response.data
-        let errorMessage = ''
-        let snackbarStatus = SNACKBAR_STATUS.ERROR
+        let errorMessage
+        let snackbarStatus
         if (status === 'failed') {
           errorMessage = 'accountApi.withdrawMoneyFailed'
           snackbarStatus = SNACKBAR_STATUS.FAILURE
@@ -144,15 +144,10 @@ const withdrawActions = (self) => ({
           return self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
         }
         case !(ERROR_CODES.OTP_INCORRECT): {
-          return self.rootStore.showApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
+          return self.rootStore.onApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
         }
         default:
-          return self.rootStore.showApiError({
-            error,
-            dynamicValues,
-            defaultError: 'withdrawMoneyFailed',
-            sentryLogText: 'withdrawAmount',
-          })
+          return self.rootStore.onApiError({ error, dynamicValues, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
       }
     }
   }),
@@ -206,11 +201,7 @@ const withdrawActions = (self) => ({
         self.isPostWithdrawAmountLoading = false
       } catch (error) {
         self.isPostWithdrawAmountLoading = false
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'postWithdrawAmountFailed',
-          sentryLogText: 'postWithdrawAmount',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'postWithdrawAmountFailed', sentryLogText: 'postWithdrawAmount' })
       }
     }
   }),

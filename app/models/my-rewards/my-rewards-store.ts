@@ -51,11 +51,7 @@ const rewardsActions = (self) => ({
         if (error.code === ERROR_CODES.BANNED_USER) {
           self.isUserEligible = false
         } else {
-          self.rootStore.showApiError({
-            error,
-            defaultError: 'getStatusBenefitsDataFailed',
-            sentryLogText: 'getMyRewardStatusBenefitData',
-          })
+          self.rootStore.onApiError({ error, defaultError: 'getStatusBenefitsDataFailed', sentryLogText: 'getMyRewardStatusBenefitData' })
         }
       }
     }
@@ -69,11 +65,7 @@ const rewardsActions = (self) => ({
       self.powerUpExpiry = resp?.msg?.data?.powerUpEndTime
       self.powerUpModalState = false
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'activatePowerUpFailed',
-        sentryLogText: 'postActivatePowerUps',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'activatePowerUpFailed', sentryLogText: 'postActivatePowerUps' })
     }
   }),
 
@@ -98,11 +90,7 @@ const rewardsActions = (self) => ({
         if (error.code === ERROR_CODES.BANNED_USER) {
           self.isUserEligible = false
         } else {
-          self.rootStore.showApiError({
-            error,
-            defaultError: 'getStatusBenefitsDataFailed',
-            sentryLogText: 'getMyRewardsExclusiveProducts',
-          })
+          self.rootStore.onApiError({ error, defaultError: 'getStatusBenefitsDataFailed', sentryLogText: 'getMyRewardsExclusiveProducts' })
         }
       }
     }
@@ -124,11 +112,7 @@ const rewardsActions = (self) => ({
         self.rewardsStoreCategories = resp.msg.categoriesList
         self.isStoreVisited = true
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'getStoreDetailsFailed',
-          sentryLogText: 'getMyRewardsStoreCategories',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'getStoreDetailsFailed', sentryLogText: 'getMyRewardsStoreCategories' })
       }
     }
   }),
@@ -151,11 +135,7 @@ const rewardsActions = (self) => ({
         self.totalRecords['totalStoreProducts'] = resp.msg.totalRecords
         // self.isStoreVisited = true
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'getMyRewardsStoreProductsFailed',
-          sentryLogText: 'getMyRewardsStoreProducts',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'getMyRewardsStoreProductsFailed', sentryLogText: 'getMyRewardsStoreProducts' })
       }
     }
   }),
@@ -178,11 +158,7 @@ const rewardsActions = (self) => ({
     } catch (error) {
       self.toggleDialog(screenId, false)
       self.isLoading = false
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'getStoreDetailsFailed',
-        sentryLogText: 'postRewardClaimDetails',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'getStoreDetailsFailed', sentryLogText: 'postRewardClaimDetails' })
     }
   }),
 
@@ -191,11 +167,7 @@ const rewardsActions = (self) => ({
       const resp = yield Api.getMyRewardsAddressList()
       self.getAddress(resp.msg.list)
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'getStoreDetailsFailed',
-        sentryLogText: 'getMyRewardsAddressList',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'getStoreDetailsFailed', sentryLogText: 'getMyRewardsAddressList' })
     }
   }),
 
@@ -209,11 +181,7 @@ const rewardsActions = (self) => ({
       yield Api.postMyRewardsAddressAdd(payload)
       callback?.()
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'failedToUpdateDetails',
-        sentryLogText: 'postMyRewardsAddressAdd',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'failedToUpdateDetails', sentryLogText: 'postMyRewardsAddressAdd' })
     }
   }),
 
@@ -222,11 +190,7 @@ const rewardsActions = (self) => ({
       yield Api.postMyRewardsAddressUpdate(payload)
       callback?.()
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'failedToUpdateDetails',
-        sentryLogText: 'postMyRewardsAddressUpdate',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'failedToUpdateDetails', sentryLogText: 'postMyRewardsAddressUpdate' })
     }
   }),
 
@@ -238,11 +202,7 @@ const rewardsActions = (self) => ({
       self.isRemoveLoader = false
     } catch (error) {
       self.isRemoveLoader = false
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'failedToUpdateDetails',
-        sentryLogText: 'postMyRewardsAddressDelete',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'failedToUpdateDetails', sentryLogText: 'postMyRewardsAddressDelete' })
     }
   }),
 
@@ -252,11 +212,7 @@ const rewardsActions = (self) => ({
       const resp = yield Api.getMyRewardsStoreAddressModalStates(params)
       self.rewardStoreStates = resp.msg.statesList
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'getMyRewardsStoreProductsFailed',
-        sentryLogText: 'getMyRewardsStoreAddressModalStates',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'getMyRewardsStoreProductsFailed', sentryLogText: 'getMyRewardsStoreAddressModalStates' })
     }
   }),
 
@@ -278,11 +234,7 @@ const rewardsActions = (self) => ({
         self.totalRecords['totalHistoryTransactions'] = resp.msg.totalRecords
         // self.isHistoryVisited = true
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'getMyRewardsHistoryTransactionsFailed',
-          sentryLogText: 'getMyRewardsHistoryTransactions',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'getMyRewardsHistoryTransactionsFailed', sentryLogText: 'getMyRewardsHistoryTransactions' })
       }
     }
   }),
@@ -294,11 +246,7 @@ const rewardsActions = (self) => ({
         self.rewardsHistoryCategories = resp.msg.categoriesList
         self.isHistoryVisited = true
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'getMyRewardsHistoryCategoriesFailed',
-          sentryLogText: 'getMyRewardsHistoryCategories',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'getMyRewardsHistoryCategoriesFailed', sentryLogText: 'getMyRewardsHistoryCategories' })
       }
     }
   }),

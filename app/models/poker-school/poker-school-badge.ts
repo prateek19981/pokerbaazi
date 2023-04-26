@@ -38,17 +38,13 @@ export const PokerSchoolBadgeModel = types
     },
   }))
   .actions((self) => ({
-    fetchHeaderBadge: flow(function* (screenId: string) {
+    fetchHeaderBadge: flow(function* () {
       try {
         const { msg } = yield Api.getPokerSchoolBadgeHeader()
         self.currentStatus = msg.currentStatus
         self.individualStatus = msg.individualStatus
       } catch (error) {
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'getPokerSchoolBadgeHeaderFailed',
-          sentryLogText: 'getPokerSchoolBadgeHeaderFailed',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'getPokerSchoolBadgeHeaderFailed', sentryLogText: 'getPokerSchoolBadgeHeaderFailed' })
       }
     }),
 
@@ -57,7 +53,7 @@ export const PokerSchoolBadgeModel = types
         const { msg } = yield Api.getPokerSchoolEarnedBadge()
         self.badgesEarnedByUser = msg.earnedBadge
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'getSchoolEarnedBadgeFailed', sentryLogText: 'getSchoolEarnedBadgeFailed' })
+        self.rootStore.onApiError({ error, defaultError: 'getSchoolEarnedBadgeFailed', sentryLogText: 'getSchoolEarnedBadgeFailed' })
       }
     }),
 
@@ -69,11 +65,7 @@ export const PokerSchoolBadgeModel = types
         self.isLoading = false
       } catch (error) {
         self.isLoading = false
-        self.rootStore.showApiError({
-          error,
-          defaultError: 'getPokerSchoolBadgeInfoFailed',
-          sentryLogText: 'getPokerSchoolBadgeInfoFailed',
-        })
+        self.rootStore.onApiError({ error, defaultError: 'getPokerSchoolBadgeInfoFailed', sentryLogText: 'getPokerSchoolBadgeInfoFailed' })
       }
     }),
 

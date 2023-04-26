@@ -87,7 +87,7 @@ const updateDataActions = self => ({
     }
   },
 
-  clearPaymentState: (isDetailsSubmitted = false, isAborted = false) => {
+  clearPaymentState: (isDetailsSubmitted = false) => {
     self.paymentUrl = ''
     self.updateSelectedNetBankingOption({ value: '', label: '' })
     self.selectedWallet = { name: '', code: '' }
@@ -160,7 +160,7 @@ const paymentActions = (self) => ({
       }
       return self.orderInfo
     } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'depositCashFailed', sentryLogText: 'postAddCash' })
+      self.rootStore.onApiError({ error, defaultError: 'depositCashFailed', sentryLogText: 'postAddCash' })
       return self.orderInfo
     }
   }),
@@ -194,11 +194,7 @@ const paymentActions = (self) => ({
       return self.selectedPaymentMode
     } catch (error) {
       self.setGatewayLoadingStatus(false)
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'getPaymentStoreDataFailed',
-        sentryLogText: 'getPaymentGateway',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'getPaymentStoreDataFailed', sentryLogText: 'getPaymentGateway' })
       return ''
     }
   }),
@@ -238,12 +234,7 @@ const paymentActions = (self) => ({
           }, { translate: false, priority: ToasterPriority.HIGH })
         }
         default:
-          return self.rootStore.showApiError({
-            error,
-            dynamicValues,
-            defaultError: 'validateDepositAmountFailed',
-            sentryLogText: 'validateDepositAmount',
-          })
+          return self.rootStore.onApiError({ error, dynamicValues, defaultError: 'validateDepositAmountFailed', sentryLogText: 'validateDepositAmount' })
       }
     }
   }),
@@ -260,11 +251,7 @@ const paymentActions = (self) => ({
       self.rootStore.UserStore.updateSelectedStateName(self.paymentStatusInfo?.userSelectedState)
     } catch (error) {
       self.paymentStatusInfo = { ...self.paymentStatusInfo, error: true, paymentStatus: 'NA' }
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'fetchPaymentStatusFailed',
-        sentryLogText: 'getPaymentStatus',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
     }
   }),
 
@@ -274,11 +261,7 @@ const paymentActions = (self) => ({
       const result = yield Api.getPaymentStatus(payload)
       return result.msg.paymentStatus
     } catch (error) {
-      self.rootStore.showApiError({
-        error,
-        defaultError: 'fetchPaymentStatusFailed',
-        sentryLogText: 'getPaymentStatus',
-      })
+      self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
     }
   }),
 
@@ -299,7 +282,7 @@ const paymentActions = (self) => ({
       yield Api.deleteCard(payload)
       return true
     } catch (error) {
-      self.rootStore.showApiError({ error, defaultError: 'deleteCardFailed', sentryLogText: 'deleteCard' })
+      self.rootStore.onApiError({ error, defaultError: 'deleteCardFailed', sentryLogText: 'deleteCard' })
       return false
     }
   })

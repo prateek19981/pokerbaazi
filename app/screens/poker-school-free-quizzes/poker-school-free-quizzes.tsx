@@ -14,8 +14,6 @@ import { FilterButtons } from './filter-buttons/filter-buttons'
 
 import { styles } from './poker-school-free-quizzes.style'
 
-const screenId = 'PokerSchoolFreeQuizzes'
-
 export interface PokerSchoolFreeQuizzesProps {}
 
 export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesProps> = observer(() => {
@@ -34,7 +32,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
   const backdropPressed = useRef<boolean>(false)
 
   const fetchData = async () => {
-    await store.PokerSchoolStore.Quiz.fetchFreeQuizzes(screenId)
+    await store.PokerSchoolStore.Quiz.fetchFreeQuizzes()
   }
 
   useEffect(() => {
@@ -170,7 +168,7 @@ export const PokerSchoolFreeQuizzes: FunctionComponent<PokerSchoolFreeQuizzesPro
       /></>}
       {/* {homeScreenBanners.length ? <PokerSchoolPromotionalCard containerStyle={styles.PromotionalCard} data={homeScreenBanners} onPress={appBannerHandler}/> : null} */}
       <SwipeModal
-        tag={'PokerSchoolFreeQuizes'}
+        tag={'PokerSchoolFreeQuizzes'}
         isVisible={isVisible}
         onBackdropPress={onBackDropPress}
         slideDirection={'bottom'}

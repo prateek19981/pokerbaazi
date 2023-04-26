@@ -99,7 +99,7 @@ export const WalletTransactionModel = types
       } catch (error) {
         self.toggleRevertStatus(false)
         self.isWalletTransactionLoading = false
-        self.rootStore.showApiError({ error, defaultError: 'getWalletTransactionFailed', sentryLogText: 'getWalletTransaction' })
+        self.rootStore.onApiError({ error, defaultError: 'getWalletTransactionFailed', sentryLogText: 'getWalletTransaction' })
       }
     }),
   }))
@@ -141,15 +141,10 @@ export const WalletTransactionModel = types
             return self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
           }
           case !(ERROR_CODES.OTP_INCORRECT): {
-            return self.rootStore.showApiError({ error, defaultError: 'revertWalletTransactionFailed', sentryLogText: 'revertWalletTransaction' })
+            return self.rootStore.onApiError({ error, defaultError: 'revertWalletTransactionFailed', sentryLogText: 'revertWalletTransaction' })
           }
           default:
-            return self.rootStore.showApiError({
-              error,
-              dynamicValues,
-              defaultError: 'revertWalletTransactionFailed',
-              sentryLogText: 'revertWalletTransaction',
-            })
+            return self.rootStore.onApiError({ error, dynamicValues, defaultError: 'revertWalletTransactionFailed', sentryLogText: 'revertWalletTransaction' })
         }
       }
     }),

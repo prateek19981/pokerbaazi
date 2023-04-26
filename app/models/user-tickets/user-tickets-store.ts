@@ -1,4 +1,4 @@
-import { types, flow } from 'mobx-state-tree'
+import { flow, types } from 'mobx-state-tree'
 
 import { INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS } from '@constants'
 
@@ -50,10 +50,6 @@ export const UserTicketsModel = types
       }
     },
 
-    updatePersonalisedTicketsData: (result: any, reset: boolean) => {
-      self.personalisedTargetTickets = result
-    },
-
     resetData: () => {
       self.tournaments = {}
       self.pastTickets = []
@@ -89,7 +85,7 @@ export const UserTicketsModel = types
           })
         }
       } catch (error) {
-        self.rootStore.showApiError({ error, defaultError: 'userTicketFailed', sentryLogText: 'getUserTickets' })
+        self.rootStore.onApiError({ error, defaultError: 'userTicketFailed', sentryLogText: 'getUserTickets' })
       }
     }),
     getPersonalisedTargetTickets: flow(function* (screenId: string, type = 'past', source: 'personalized_target', pageNum?: number) {
@@ -104,19 +100,13 @@ export const UserTicketsModel = types
         ]
         const data = yield Api.getPersonalisedTargetTickets(params)
         const { tickets, totalRecords } = data.msg
-        let updatedTicketList = []
-        if (pageNum === INITIAL_PAGE_NUM) {
-          updatedTicketList = tickets
-        } else {
-          updatedTicketList = [...self.personalisedTargetTickets, ...tickets]
-        }
-        self.personalisedTargetTickets = updatedTicketList
+        self.personalisedTargetTickets = pageNum === INITIAL_PAGE_NUM ? tickets : [...self.personalisedTargetTickets, ...tickets]
         self.totalRecords = totalRecords
         self.isLoadingPersonalisedTargetTickets = false
         return data.msg
       } catch (error) {
         self.isLoadingPersonalisedTargetTickets = false
-        self.rootStore.showApiError({ error, defaultError: 'userTicketFailed', sentryLogText: 'getUserTickets' })
+        self.rootStore.onApiError({ error, defaultError: 'userTicketFailed', sentryLogText: 'getUserTickets' })
       }
     }),
   }))

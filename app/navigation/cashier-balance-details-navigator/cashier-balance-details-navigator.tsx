@@ -10,7 +10,6 @@ import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles
 import { Device } from '@utils'
 
 const Tab = createMaterialTopTabNavigator()
-const screenId = 'Cashier.BalanceDetail'
 
 export interface BalanceDetailsProps {}
 
@@ -32,7 +31,7 @@ export const CashierBalanceDetailsTopNavigator: React.FunctionComponent<BalanceD
   const rootStore = useStores()
   const { getWithDrawableBalance } = rootStore.LockedAmountStore
 
-  useEffect(() => { getWithDrawableBalance(screenId) }, [])
+  useEffect(() => { getWithDrawableBalance() }, [])
 
   return (
     <Tab.Navigator

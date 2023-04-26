@@ -29,7 +29,7 @@ const winnersActions = (self) => ({
       }
     } catch (error) {
       console.log(error)
-      self.rootStore.showApiError({ error, defaultError: 'winnerListFailed', sentryLogText: 'getWinners' })
+      self.rootStore.onApiError({ error, defaultError: 'winnerListFailed', sentryLogText: 'getWinners' })
     }
   }),
 
@@ -69,12 +69,7 @@ const winnersActions = (self) => ({
       } catch (error) {
         self.isUserDetailLoading = false
         self.isUserDetailLoading = false
-        !noToaster &&
-          self.rootStore.showApiError({
-            error,
-            defaultError: 'winnerDataFailed',
-            sentryLogText: 'getWinnersData',
-          })
+        !noToaster && self.rootStore.onApiError({ error, defaultError: 'winnerDataFailed', sentryLogText: 'getWinnersData' })
         return self.winnersData
       }
     }
