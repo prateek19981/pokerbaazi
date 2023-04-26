@@ -329,7 +329,9 @@ const rootNavStateActions = (self) => {
         currentRouteName,
         previousRouteName,
       }
-      Sentry.addBreadcrumb(`Screen View - ${JSON.stringify(self.NavigationState)}`)
+      const screenViewLog = `Screen View - ${JSON.stringify(self.NavigationState)}`
+      Logger.info(screenViewLog)
+      Sentry.addBreadcrumb(screenViewLog)
     },
     resetNavState: flow(function* () {
       self.NavigationState = { state: null }
