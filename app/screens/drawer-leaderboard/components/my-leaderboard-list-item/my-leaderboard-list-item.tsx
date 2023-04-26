@@ -5,7 +5,7 @@ import { makeStyles } from './my-leaderboard-list-item.styles'
 import SmallCupIcon from '../../assets/small-cup-icon.svg'
 import SunIcon from '../../assets/sun.svg'
 import { colors, useTheme } from '@theme'
-import { CardView, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, Icon, styles, Tooltip } from '@components'
+import { CustomGradient, CustomImage, CustomPressable, CustomText, Icon, Tooltip } from '@components'
 import Animated, { SlideInLeft, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import {
   checkDateInBetween,
@@ -16,7 +16,6 @@ import {
   getCountDownTime,
   getDateDifference,
   getDateFromTime,
-  getDateFromTimer,
   getDateInUTC,
   getFormattedDate,
   images,
@@ -28,6 +27,7 @@ import { STAKES_COLOR_CONFIG } from '@constants'
 import moment from 'moment'
 import { useStores } from '@models'
 import { capitalize } from 'validate.js'
+import { formatDate } from '@baazi-games/js-common-utils'
 
 const gameTypeBadge = {
   texas: {
@@ -47,6 +47,11 @@ enum BUTTON_TEXT {
   ACTIVE = 'Active Now',
   FINISHED = 'Finished',
   STARTING_SOON = 'Starting soon',
+}
+
+export const getDateFromTimer = (time) => {
+  if (!time) return ''
+  return formatDate(moment().add(time.substring(0, time.length - 1), time?.substring(time.length - 1, time.length)), DATE_FORMAT.YYYY_MM_DD) || ''
 }
 
 const transformDateTime = (inputDateTime, inputFormat, outputFormat) => {
@@ -130,7 +135,7 @@ export const getLeaderboardDetails = (item, isDark) => {
         }
       }
     }
-    const leaderbordDate = getDateFromTimer(time)
+    const leaderbordDate = getDateFromTimer(time || '')
     return {
       buttonStyle: { backgroundColor: colors.palette.blueC9, borderWidth: 1, borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
       textStyle: { color: isDark ? colors.palette.whiteEA : colors.palette.black },
@@ -234,7 +239,7 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
   }
 
   return (
-    <CustomTouchableOpacity style={styles.CardContainer} onPress={onPress} activeOpacity={Device.OS === 'ios' ? 0.6 : 0.9}>
+    <CustomPressable style={styles.CardContainer} onPress={onPress} activeOpacity={Device.OS === 'ios' ? 0.6 : 0.9}>
       <Animated.View style={animatedRight}>
         <CustomGradient colors={STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.rankContainer}>
           <View style={styles.durationInfo}>
@@ -328,6 +333,6 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
           <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT['texas']}</CustomText>
         </View>)}
       </Animated.View>
-    </CustomTouchableOpacity>
+    </CustomPressable>
   )
 }

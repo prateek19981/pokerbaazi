@@ -16,7 +16,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
     CardContainer: {
       flexDirection: 'row',
       marginHorizontal: 16,
-      marginVertical: 15,
+      marginVertical: 12,
       borderRadius: 10,
       // shadowColor: colors.white,
       shadowRadius: 2,
