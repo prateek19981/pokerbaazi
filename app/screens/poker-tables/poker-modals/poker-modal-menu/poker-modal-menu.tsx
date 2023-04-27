@@ -36,15 +36,15 @@ interface PokerModalMenuComponentProps {
   commonModalRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
   removeChipsRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
   tabsRef: MutableRefObject<{ onTabPress: (arg) => void }>
+  gameState: any
 }
 
 const isOFC = false
 const DEBOUNCE_DELAY = 1000
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo((props) => {
-  const { activeTable, hide, settingsRef, themeRef, topUpRef, commonModalRef, removeChipsRef } = props
+  const { activeTable, hide, settingsRef, themeRef, topUpRef, commonModalRef, removeChipsRef, gameState } = props
 
-  const gameState = activeTable?.c?.gameState || {}
   const navigation = useNavigation()
   const store = useStores()
   const authDetails = store.AuthStore
@@ -632,12 +632,15 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
 
   const { settings, theme, topUp, commonModal, removeChips, tabs } = props.componentsRef || {}
   const gameMenuModalRef = useRef(null)
+  const [gameState, setGameState] = useState({})
 
   const [activeTable, setActiveTable] = useState<any>(null)
 
   const show = useRef(() => {
+    const currentlyActiveTable = store.PokerTables.activeTable
     store.CashierStore?.getCashierData(false, false)
-    setActiveTable(store.PokerTables.activeTable)
+    setGameState({ ...currentlyActiveTable?.c?.gameState })
+    setActiveTable(currentlyActiveTable)
     gameMenuModalRef.current?.show()
   }).current
 
@@ -675,6 +678,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
         commonModalRef={commonModal}
         removeChipsRef={removeChips}
         tabsRef={tabs}
+        gameState={gameState}
       />
     </SwipeModal>
   )
