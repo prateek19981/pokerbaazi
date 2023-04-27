@@ -1,7 +1,7 @@
 import React from 'react'
-import { ImageBackground, View, ViewStyle } from 'react-native'
+import { View, ViewStyle } from 'react-native'
 
-import { CustomGradient, CustomImage, CustomText } from '@components'
+import { CustomGradient, CustomImage, CustomImageBackground, CustomText } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, Device, images } from '@utils'
 
 import { styles } from './user-rank.styles'
@@ -36,7 +36,7 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, usernam
           <View style={styles.ThirdItemRowContent}>
             <CustomText style={styles.LinearGradientText}>{convertNumberToCommasKLC(points, true, false) ?? '-'}</CustomText>
           </View>
-          <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup]?.rankBackground]} resizeMode="contain" style={styles.FourthItemRowContent}>
+          <CustomImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup]?.rankBackground]} resizeMode="stretch" style={styles.FourthItemRowContent}>
           <CustomImage source={images['image_buyIn_icon']} style={styles.PrizeIcon} />
             {prize === '' ? (
               <CustomText style={styles.LinearGradientText}>{'\u20B9'} 0</CustomText>
@@ -46,7 +46,7 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, usernam
                 {isPodium ? prize : convertNumberToCommasKLC(prize.split(' ')[0], true, false)}
               </CustomText>
             )}
-          </ImageBackground>
+          </CustomImageBackground>
         </View>
       {/* </View> */}
       </CustomGradient>

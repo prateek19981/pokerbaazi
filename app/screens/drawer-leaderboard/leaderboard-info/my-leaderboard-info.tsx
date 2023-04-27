@@ -345,28 +345,25 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         _date = leaderboardTypeDetails?.startDate
         setDate(_date)
       }
-      const { endTime } = leaderboardTypeDetails
-      const dateSliced = formatDate(new Date(), `${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_mm_ss}`) || ''
-      const isLeaderboardFinished = checkIsBefore(`${selectedDate} ${endTime}`, `${dateSliced}`)
-      const leaderboardNotStarted = checkIsAfter(`${selectedDate} ${time}`, `${dateSliced}`)
 
-      if (isLeaderboardFinished) {
-        leaderboardTypeDetails.isActive = false
-        navigation.setParams({ isIntervalActive: false, leaderBoardFinished: true, startingIn: 'Finished' } as never)
-      } else if (leaderboardNotStarted) {
-        leaderboardTypeDetails.isActive = false
-        navigation.setParams({ isIntervalActive: false, leaderBoardFinished: false, startingIn: 'not started' } as never)
-      } else {
-        leaderboardTypeDetails.isActive = true
-        navigation.setParams({ isIntervalActive: true, leaderBoardFinished: false, startingIn: 'Active Now' } as never)
+      try {
+        const { endTime } = leaderboardTypeDetails
+        const dateSliced = formatDate(new Date(), `${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_mm_ss}`) || ''
+        const isLeaderboardFinished = checkIsBefore(`${selectedDate} ${endTime}`, `${dateSliced}`)
+        const leaderboardNotStarted = checkIsAfter(`${selectedDate} ${time}`, `${dateSliced}`)
+        if (isLeaderboardFinished) {
+          leaderboardTypeDetails.isActive = false
+          navigation.setParams({ isIntervalActive: false, leaderBoardFinished: true, startingIn: 'Finished' } as never)
+        } else if (leaderboardNotStarted) {
+          leaderboardTypeDetails.isActive = false
+          navigation.setParams({ isIntervalActive: false, leaderBoardFinished: false, startingIn: 'not started' } as never)
+        } else {
+          leaderboardTypeDetails.isActive = true
+          navigation.setParams({ isIntervalActive: true, leaderBoardFinished: false, startingIn: 'Active Now' } as never)
+        }
+      } catch (error) {
+        console.log(error)
       }
-      // if (_date !== new Date().toISOString()?.slice(0, 10)) { // selected previous date
-      //   leaderboardTypeDetails.isActive = false
-      //   navigation.setParams({ isIntervalActive: false, leaderBoardFinished: true, startingIn: 'Finished' } as never)
-      // } else { // selected current date
-      //   leaderboardTypeDetails.isActive = true
-      //   navigation.setParams({ isIntervalActive: true, leaderBoardFinished: false, startingIn: 'Active Now' } as never)
-      // }
       refreshUserList(gameType, groupId, { index: itemIndex, date: _date, time })
     })()
     setShow(false)

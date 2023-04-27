@@ -35,7 +35,7 @@
   },
   "dependencies": {
     "@baazi-games/js-api-services": "0.0.17",
-    "@baazi-games/js-common-utils": "0.2.11",
+    "@baazi-games/js-common-utils": "0.2.12",
     "@baazi-games/rn-components-swipe-modal": "0.2.3",
     "@baazi-games/rn-services-logger": "0.1.4",
     "@baazi-games/rn-services-sentry": "0.2.5",

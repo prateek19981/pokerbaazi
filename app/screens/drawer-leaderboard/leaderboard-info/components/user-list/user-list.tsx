@@ -47,7 +47,7 @@ const ListItem = memo((props: ListItemProps) => {
         </CardView>
       ) : (
         <CardView isTouchable={true} onPress={onPress} style={styles.CardContainer}>
-          <CustomGradient colors={[colors.palette.purple8C + '00', colors.palette.purple8C]} style={styles.UserContainer}>
+          {/* <CustomGradient colors={[colors.palette.purple8C + '00', colors.palette.purple8C]} style={styles.UserContainer}> */}
             <View
               style={styles.UserInnerContainer}
             >
@@ -74,7 +74,7 @@ const ListItem = memo((props: ListItemProps) => {
                 )}
               </View>
             </View>
-          </CustomGradient>
+          {/* </CustomGradient> */}
         </CardView>
       )}
     </>
@@ -446,7 +446,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
         height={70}
         width={160}
       >
-        <Icon name="info-icon-big" color={colors.text} size={12} />
+        <Icon name="info-icon-big" color={colors.text} size={14} />
       </Tooltip>
           </View>
         )}
