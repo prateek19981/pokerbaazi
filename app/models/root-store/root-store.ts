@@ -378,7 +378,7 @@ const rootCommonAppActions = (self) => {
         defaultError = '',
         dynamicValues = {},
         sentryLogText = '',
-        noSnackbar = false,
+        noSnackbar = true,
         snackbarOptions = {}
       } = params || {}
 
