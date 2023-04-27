@@ -357,7 +357,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                 isRealMoney={true}
                 onInfoIconPress={openCommissionAmountModal}
                 onActionButtonPress={() => onWithdrawPress(true, translate('cashier.withdraw'), "Commission Balance Section")}
-                icon={'commission-balance'}
+                icon={'ic_commission-Balance'}
               />
               ) : null
           }
@@ -369,7 +369,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
             onInfoIconPress={openPracticeChipsModal}
             onActionButtonPress={store.CashierStore.claimPracticeChips}
             isActionButtonDisabled={isPracticeChipsClaimed}
-            icon={'casino-chip'}
+            icon={'ic_practice-chips'}
             containerStyle={commission && commission > 0 && styles.BorderTop}
           />
 
@@ -394,7 +394,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                 onInfoIconPress={openLockedAmountModal}
                 onActionButtonPress={ () => navigation.navigate('LockedAmountDetail')}
                 titlePng={'releasable_deposit'}
-                icon={'locked-bonus'}
+                icon={'ic_locked-amount'}
                 containerStyle={styles.BorderTop}
               />
           }
@@ -408,7 +408,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               onInfoIconPress={openLockedBonusModal}
               onActionButtonPress={ () => navigation.navigate('FTDBonusDetails')}
               titlePng={'releasable_bonus'}
-              icon={'releasable-withdraw-bonus'}
+              icon={'ic_releasable-bonus'}
               containerStyle={styles.BorderTop}
               />
           }
@@ -423,7 +423,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
     return (
       <>
-        <CashierSectionHeader title={translate('cashier.claimYourBonus')}/>
+        {/* <CashierSectionHeader title={translate('cashier.claimYourBonus')}/> */}
         {
           pendingBonuses.map((bonusItem, index) => {
             if (bonusItem.amount > 0) {
@@ -432,7 +432,8 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                   <CashierBalanceItem
                     title={getTitle(bonusItem.bonusType)}
                     actionButtonLabel={translate('cashier.claim')}
-                    value={`${bonusItem.amount} ${bonusItem.amountType}`}
+                    value={`\u20B9${bonusItem.amount}`}
+                    icon={'ic_ftd-Bonus'}
                     isRealMoney={false}
                     onInfoIconPress={() => { onPendingBonusInfoIconPress(bonusItem.bonusType) }}
                     onActionButtonPress={() => onBonusItemClaimPress(bonusItem)}

@@ -26,21 +26,21 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
     icon
   } = props
 
-  const { colors } = useTheme()
-  const styles = makeStyles(colors)
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   return (
     <View style={[styles.Container, containerStyle]}>
       <View style={styles.SubContainer}>
         {
           icon
-            ? <Icon name={icon} size={30} style={styles.IconContainer} />
+            ? <Icon name={icon} size={35} style={styles.IconContainer} />
             : <CustomImage style={styles.TitleIcon} source={titlePng ? images[titlePng] : images['image_chip']} />
         }
         <View style={styles.TitleContainer}>
           <CustomTouchableOpacity style={styles.Title} onPress={onInfoIconPress} >
           <CustomText style={styles.ValueText}>
-            {`${isRealMoney ? '\u20B9 ' : ''}${convertNumberToCommasKLC(value, false, true)}`}
+            {`${isRealMoney ? '\u20B9' : ''}${convertNumberToCommasKLC(value, false, true)}`}
           </CustomText>
 
           <Icon name={'info-icon-cashier'} size={16} style={styles.InfoIcon} />

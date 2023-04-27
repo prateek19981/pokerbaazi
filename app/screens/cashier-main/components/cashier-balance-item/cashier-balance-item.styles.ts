@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
-export const makeStyles = (colors: any) => StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     padding: 16,
   } as ViewStyle,
@@ -23,7 +23,8 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 1
+    flex: 1,
+    marginBottom: 4
   } as ViewStyle,
 
   TitleIcon: {
@@ -69,10 +70,10 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 5,
     paddingVertical: 5,
-    marginTop: 17,
-    backgroundColor: colors.palette.greyF1,
+    marginTop: 10,
+    backgroundColor: isDark ? colors.palette.black212 : colors.palette.blueB2,
     borderLeftWidth: 2,
-    borderLeftColor: colors.palette.goldFB,
+    borderLeftColor: colors.palette.redC5,
     borderRadius: 2
   } as ViewStyle,
 
@@ -102,5 +103,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   IconContainer: {
     marginRight: 10,
     color: colors.customButtonTextColor,
+    marginLeft: -10
   }
 })

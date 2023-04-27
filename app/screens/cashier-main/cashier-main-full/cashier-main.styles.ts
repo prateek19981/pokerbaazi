@@ -21,9 +21,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BonusCardView: {
     paddingHorizontal: 10,
     justifyContent: 'center',
-    backgroundColor: colors.cardViewBackgroundColor,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blueD6,
     marginHorizontal: 15,
-    paddingBottom: 20,
     marginVertical: 8,
     borderRadius: 12,
   } as ViewStyle,
@@ -157,32 +156,36 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   BlueBox: {
-    backgroundColor: isDark ? colors.palette.black212 : colors.palette.blueB2,
-    borderRadius: 4,
-    marginRight: 22,
+    backgroundColor: isDark ? colors.palette.black212 : colors.palette.grey037,
+    borderRadius: 8,
+    marginRight: 12,
     paddingLeft: 16,
-    paddingTop: 4,
-    width: 108,
-    marginBottom: 7
+    paddingVertical: 4,
+    width: 125,
+    marginVertical: 3,
+    border: 0.2,
+    flexDirection: 'column',
+    alignItems: 'flex-start',
+    justifyContent: 'space-around'
   } as ViewStyle,
 
   Amount: {
     color: colors.customButtonTextColor,
-    fontSize: 12,
-    lineHeight: 14,
+    fontSize: 14,
+    lineHeight: 19,
     fontFamily: fonts.medium
   } as TextStyle,
 
   Description: {
-    color: colors.palette.lightblue,
+    color: colors.palette.black80,
     fontFamily: fonts.regular,
-    fontSize: 10,
-    paddingBottom: 8
+    fontSize: 11,
   } as TextStyle,
 
   RightFlex: {
     justifyContent: 'space-between',
-    marginVertical: 10
+    alignItems: 'flex-start',
+    paddingVertical: 8
   } as ViewStyle,
 
   TotalBalance: {
