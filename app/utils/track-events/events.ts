@@ -274,6 +274,7 @@ export const TRACK_EVENTS = {
   HOME_PAYMENT_PROCESSING_CLOSED_CLICK: 'home_payment_processing_closed_click',
   HOME_PAYMENT_RETRY_CLICK: 'home_payment_retry_click',
   HOME_PAYMENT_RETRY_CLOSE_CLICK: 'home_payment_retry_close_click',
+  PRE_KYC_LIMIT_EXCEEDED_POPUP: 'pre_kyc_limit_exceeded_popup',
 
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,

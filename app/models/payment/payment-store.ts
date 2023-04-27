@@ -5,6 +5,7 @@ import { DIALOG_STATE, PaymentMethods, PaymentModes, PaymentStatus, SNACKBAR_STA
 import { Sentry, Api, ERROR_CODES } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 const defaultPaymentStatusInfo = {
   amount: '',
@@ -213,6 +214,7 @@ const paymentActions = (self) => ({
       const errorText = self.rootStore.AppStaticConfigStore.getErrorText(error)
       switch (error?.code) {
         case ERROR_CODES.DEPOSIT_CODE_INVALID: {
+          error?.message.includes('Pre-KYC') && trackEventCleverTap(TRACK_EVENTS.PRE_KYC_LIMIT_EXCEEDED_POPUP, self.rootStore.AuthStore)
           return self.rootStore.ToasterStore.showDialog(
             {
               status: DIALOG_STATE.FAILURE,
