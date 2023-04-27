@@ -69,7 +69,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
         ) : (
           <>
             <FlatList data={filteredPromotions} keyExtractor={(item) => item.promotionName} renderItem={renderItem} />
-            <FloatingRedirection type={'cash'} animated={Device.OS === 'android'}/>
+            <FloatingRedirection type={'cash'} animated={true}/>
           </>
         )}
       </View>

@@ -353,4 +353,11 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       paddingLeft: 4,
       lineHeight: 18,
     },
+    RightComponent: {
+      right: 0,
+      position: 'absolute',
+      height: 140,
+      width: '50%',
+      borderRadius: 10,
+    }
   })

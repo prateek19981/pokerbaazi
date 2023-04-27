@@ -51,7 +51,7 @@ export const TournamentLeaderboardTab: React.FunctionComponent<TournamentLeaderb
           <LeaderboardTournamentList listData={tournamentLeaderboardData} listType={LeaderboardGameType[screenName]} />
         )}
       </View>
-      <FloatingRedirection type={'tournament'}/>
+      <FloatingRedirection type={'tournament'} animated={true}/>
     </View>
   )
 })

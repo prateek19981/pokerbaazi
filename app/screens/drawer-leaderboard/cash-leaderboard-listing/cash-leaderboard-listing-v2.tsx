@@ -22,7 +22,7 @@ export const CashLeaderboardListing = observer((props: any) => {
 
   const store = useStores()
 
-  const [isLoading, setLoading] = useState(true)
+  const [isLoading, setLoading] = useState(false)
 
   const { cashLeaderboardData, filteredLeaderboards, filteredCashLeaderBoard, filterDetails } = store.LeaderboardStore
 
@@ -50,14 +50,14 @@ export const CashLeaderboardListing = observer((props: any) => {
     }
   }, [])
 
-  useEffect(() => {
-    if (filteredCashLeaderBoard.length) {
-      setLoading(true)
-      setTimeout(() => {
-        setLoading(false)
-      }, 300)
-    }
-  }, [filteredCashLeaderBoard])
+  // useEffect(() => {
+  //   if (filteredCashLeaderBoard.length) {
+  //     setLoading(true)
+  //     setTimeout(() => {
+  //       setLoading(false)
+  //     }, 300)
+  //   }
+  // }, [filteredCashLeaderBoard])
 
   return (
     <View style={styles.Container}>

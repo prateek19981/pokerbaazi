@@ -5,7 +5,7 @@ import { LEADERBOARD_INFO_COLOR_CONFIG } from '@constants'
 export const makeStyles = (colors: any, isDark: boolean, stake) =>
   StyleSheet.create({
     FlatListContentContainer: {
-      marginBottom: 10,
+      // marginBottom: 10,
     } as ViewStyle,
 
     CashEmptyComponent: { justifyContent: 'flex-start' },
@@ -290,7 +290,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
       marginTop: 20,
       paddingVertical: 10,
       paddingHorizontal: 20,
-      backgroundColor: colors.palette.green22,
+      backgroundColor: colors.palette.green04,
       borderRadius: 4,
     } as TextStyle,
     ErrorInfoText: {

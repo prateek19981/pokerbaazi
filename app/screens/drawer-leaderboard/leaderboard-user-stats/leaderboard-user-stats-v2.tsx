@@ -173,7 +173,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
         // ListFooterComponent={list?.length ? <View style={styles.ListFooter}/> : null}
       />
       {isLoading ? <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/> : null}
-      <FloatingRedirection type={'cash'} isBottomTab={true} goBackRoute={'Leaderboards'} animated={Device.OS === 'android'}/>
+      <FloatingRedirection type={'cash'} isBottomTab={true} goBackRoute={'Leaderboards'} animated={true}/>
     </View>
   )
 })

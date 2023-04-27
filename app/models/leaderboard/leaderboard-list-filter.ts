@@ -1,4 +1,4 @@
-import { DATE_FORMAT, formatDate } from '@baazi-games/js-common-utils'
+import { DATE_FORMAT, checkIsBefore, formatDate } from '@baazi-games/js-common-utils'
 import { types } from 'mobx-state-tree'
 
 // const filterConfig = [
@@ -149,6 +149,13 @@ export const LeaderboardListFilterModel = types
         })
       }
       return stakes
+    },
+    filterMostLeaderboard: (data: any = []) => {
+      return data.filter(item => {
+        const dateSliced = formatDate(new Date(), `${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_mm_ss}`) || ''
+        const isLeaderboardFinished = checkIsBefore(`${item.endDate} ${item.startTime}`, `${dateSliced}`)
+        return !isLeaderboardFinished
+      })
     },
     filterPromotions: (data: any = []) => {
       const gameType = self.filterData.gameTypeTexas ? GAME_TYPE.TEXAS : GAME_TYPE.PLO

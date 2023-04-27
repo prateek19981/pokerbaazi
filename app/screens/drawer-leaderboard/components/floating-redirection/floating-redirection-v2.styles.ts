@@ -42,7 +42,7 @@ export const styles = StyleSheet.create({
     right: 0,
     borderTopLeftRadius: 100,
     borderBottomLeftRadius: 100,
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green04,
     justifyContent: 'center',
     alignItems: 'center'
   },
@@ -55,6 +55,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 24,
     paddingRight: 10,
     alignItems: 'center',
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green04,
   }
 })

@@ -34,6 +34,7 @@ const DateContainer = (props: DateContainerProps) => {
       <CustomTouchableOpacity
         onPress={onPress}
         style={[styles.DateContainer, backgroundDateStyle]}
+        activeOpacity={onPress ? 0.9 : 1}
       >
         <CustomText style={styles.title}>SELECT DATE</CustomText>
         <CustomText style={styles.values}>
@@ -45,7 +46,7 @@ const DateContainer = (props: DateContainerProps) => {
 
       <CustomTouchableOpacity
       onPress={time && gameType === 'cash' && onTimePress}
-      activeOpacity={0.8}
+      activeOpacity={onPress ? 0.9 : 1}
       style={[styles.timeContainer, backgroundStyle]}>
         <CustomImage source={images['image_big_arrow']} height={65} width={65} resizeMode="contain" style={styles.DividerImage}/>
 
@@ -53,10 +54,6 @@ const DateContainer = (props: DateContainerProps) => {
         {time && gameType === 'cash' && <CustomText style={styles.values}>
           <Icon name="edit-time" /> {time}
         </CustomText>}
-        {/* <CustomText style={styles.title}>SELECT TIME SLOT</CustomText> */}
-        {/* <CustomText style={styles.values}>
-          <Icon name="edit-time" /> {time}
-        </CustomText> */}
       </CustomTouchableOpacity>
 
     </View>

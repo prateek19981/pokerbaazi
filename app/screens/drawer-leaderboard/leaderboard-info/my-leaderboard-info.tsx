@@ -162,7 +162,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const selectedCashPromotion = cashLeaderboardData.length > 0 ? cashLeaderboardData[selectedPromotionIndex] : {}
 
   const [floatView, setFloatView] = useState(true)
-  const [date, setDate] = useState(new Date().toISOString()?.slice(0, 10) || '')
+  const [date, setDate] = useState(formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD) || '')
   const [show, setShow] = useState(false)
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
   const [datePickerType, setDatePickerType] = useState('')
@@ -178,7 +178,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       if (promotionType === 'myLeaderboard') {
         return store.LeaderboardStore.getMyLeaderboardTypeDetails(props.route.params) || {}
       } else {
-        return store.LeaderboardStore.getLeaderboardTypeDetails(gameType, selectedPromotionIndex, groupId, leaderBoardFinished) || {}
+        return store.LeaderboardStore.getLeaderboardTypeDetails(gameType, selectedPromotionIndex, groupId) || {}
       }
     },
     [groupId],
@@ -387,10 +387,15 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       isAfterStartTime,
     } = getLeaderboardDetails(board, isDark)
 
-    // const { endTime } = leaderboardTypeDetails
     // const dateSliced = formatDate(new Date(), `${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_mm_ss}`) || ''
     // const isLeaderboardFinished = checkIsBefore(`${date} ${board?.endTime}`, `${dateSliced}`)
 
+    // if (isLeaderboardFinished) {
+    //   leaderboardTypeDetails.isActive = false
+    //   navigation.setParams({ isIntervalActive: false, leaderBoardFinished: true, startingIn: 'Finished' } as never)
+    // } else {
+    //   navigation.setParams({ groupId: board?.id, startingIn: text, isIntervalActive, leaderBoardFinished: finished, isAfterStartTime } as never)
+    // }
     navigation.setParams({ groupId: board?.id, startingIn: text, isIntervalActive, leaderBoardFinished: finished, isAfterStartTime } as never)
     refreshUserList(gameType, board.id, { index, date, time: timePickerItems[index].value })
     setShow(false)
@@ -732,7 +737,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           </SwipeModal>
         </>
       )}
-      {!isLoading && <FloatingRedirection type={gameType === 'cash' ? 'cash' : 'tournament'} goBackRoute={'Leaderboards'} isBottomTab={true} animated={Device.OS === 'android'}/>}
+      {!isLoading && <FloatingRedirection type={gameType === 'cash' ? 'cash' : 'tournament'} goBackRoute={'Leaderboards'} isBottomTab={true} animated={Device.OS === 'android' || gameType === 'tournament'}/>}
     </View>
   )
 })

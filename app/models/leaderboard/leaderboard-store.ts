@@ -503,7 +503,7 @@ export const LeaderboardModel = types
       return self.myLeaderboardData?.currentLeaderboard || []
     },
     get myMostLeaderboards() {
-      return self.myLeaderboardData?.mostLeaderboard || []
+      return self.filterDetails.filterMostLeaderboard(self.myLeaderboardData?.mostLeaderboard || []) || []
     },
     get filteredPromotions() {
       return self.filterDetails.filterPromotions(self.cashLeaderboardData)

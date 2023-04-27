@@ -3,7 +3,7 @@ import { flow, types } from 'mobx-state-tree'
 import { Api, ERROR_CODES } from '../../services/account-api'
 import { defaultFilterValues, KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
-import { GAME_ID, SNACKBAR_STATUS, ToasterPriority, TOURNEY_TYPE } from '@constants'
+import { GAME_ID, SNACKBAR_STATUS, STAKE_TYPES, ToasterPriority, TOURNEY_TYPE } from '@constants'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
@@ -689,7 +689,8 @@ const leaderboardWinningActions = (self) => ({
     try {
       const firebaseUserData = yield Firestore.getUserData()
       if (firebaseUserData?.user_lb_winnings && firebaseUserData?.user_lb_winnings.length) {
-        self.leaderboardWinningsModals = firebaseUserData.user_lb_winnings
+        const filtered = firebaseUserData.user_lb_winnings.filter(item => item.stake === STAKE_TYPES.HIGH || item.stake === STAKE_TYPES.MID || item.stake === STAKE_TYPES.LOW || item.stake === STAKE_TYPES.MICRO)
+        self.leaderboardWinningsModals = filtered
       }
     } catch (error) {
       // return false

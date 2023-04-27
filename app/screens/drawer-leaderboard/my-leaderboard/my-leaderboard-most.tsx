@@ -33,7 +33,7 @@ export const MyLeaderboardMost = observer((props: any) => {
           emptyComponent={() => <ListEmptyComponent containerStyle={banners.length ? styles.ErrorWithBannerContainer : styles.ErrorWithoutBannerContainer}/>}/>
       </View>
 
-      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} />
+      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} animated={true}/>
     </View>
   )
 })

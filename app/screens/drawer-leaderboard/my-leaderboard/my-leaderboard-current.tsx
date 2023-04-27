@@ -35,7 +35,7 @@ export const MyLeaderboardCurrent = observer((props: any) => {
           onRefresh={props.onRefresh}
           emptyComponent={() => <ListEmptyComponent containerStyle={banners.length ? styles.ErrorWithBannerContainer : styles.ErrorWithoutBannerContainer}/>}/>
       </View>
-      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} />
+      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} animated={true} />
     </View>
   )
 })

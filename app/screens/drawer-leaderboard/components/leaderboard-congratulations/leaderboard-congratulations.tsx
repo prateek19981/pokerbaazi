@@ -1,11 +1,11 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { ImageBackground, View, ScrollView } from 'react-native'
+import React, { useEffect, useRef, useState } from 'react'
+import { ImageBackground, View } from 'react-native'
 
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { CustomGradient, CustomImage, CustomLottieView, CustomText, GradientText, Icon, IconAvatar, ReanimatedCarousel } from '@components'
 import { styles } from './leaderboard-congratulations.style'
 import { useStores } from '@models'
-import { CONGRATULATIONS_MODAL_CONFIG, STAKES_COLOR_CONFIG } from '@constants'
+import { CONGRATULATIONS_MODAL_CONFIG } from '@constants'
 import { colors } from '@theme'
 import GoldRank from '../../assets/lottie/gold-medal.json'
 

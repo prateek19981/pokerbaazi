@@ -3,7 +3,6 @@ import { View, ViewStyle } from 'react-native'
 import { makeStyles } from './my-leaderboard-list-item.styles'
 
 import SmallCupIcon from '../../assets/small-cup-icon.svg'
-import SunIcon from '../../assets/sun.svg'
 import { colors, useTheme } from '@theme'
 import { CustomGradient, CustomImage, CustomPressable, CustomText, Icon, Tooltip } from '@components'
 import Animated, { SlideInLeft, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
@@ -148,7 +147,18 @@ export const getLeaderboardDetails = (item, isDark) => {
   }
 }
 
-export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedPromotionIndex }: any) => {
+const ShadowMask = ({ styles }) => {
+  return (
+    <LinearGradient
+      colors={[colors.palette.grey546, colors.palette.grey546, colors.palette.black18]}
+      useAngle={true}
+      angle={100}
+      style={styles}
+    />
+  )
+}
+
+export const MyLeaderboardListItem = ({ item, index, listType, promotionType, selectedPromotionIndex }: any) => {
   const { name = '', prizePool = '', gameType = '', stakesGroup = 'micro', paidPlaces = '' } = item
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark, stakesGroup)
@@ -227,23 +237,12 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
     })
   }
 
-  const ShadowMask = () => {
-    return (
-      <LinearGradient
-        colors={[colors.palette.grey546, colors.palette.grey546, colors.palette.black18]}
-        useAngle={true}
-        angle={100}
-        style={styles.ShadowMask}
-      />
-    )
-  }
-
   return (
     <CustomPressable style={styles.CardContainer} onPress={onPress} activeOpacity={Device.OS === 'ios' ? 0.6 : 0.9}>
       <Animated.View style={animatedRight}>
         <CustomGradient colors={STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.rankContainer}>
           <View style={styles.durationInfo}>
-            <SunIcon />
+            <CustomImage source={images.image_sun} height={16} width={16}/>
             <CustomText style={styles.durationText}>{interval}</CustomText>
           </View>
           <CustomText style={styles.StatDescriptionText}>{stats[2].title}</CustomText>
@@ -268,13 +267,13 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
         )}
       </Animated.View>
       <Animated.View
-        entering={SlideInLeft.duration(500).withCallback(() => {
+        entering={SlideInLeft.duration(300).withCallback(() => {
           'worklet'
           position.value = withTiming(0, { duration: 300 })
         })}
         style={styles.innerContainer1}
       >
-        <ShadowMask />
+        <ShadowMask styles={styles.ShadowMask}/>
         <View style={styles.TitleContainer}>
           <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
             {capitalize(gameType) + " (" + capitalize(stakesGroup) + ")  "}
