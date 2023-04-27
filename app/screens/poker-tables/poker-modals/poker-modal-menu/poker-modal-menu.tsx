@@ -63,16 +63,16 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const setAutoReBuy = (value: boolean, isDoubleReBuy: boolean) => {
     if (isDoubleReBuy) {
-      activeTable?.c?.gameState.setGameState({ gameOptionAutoDoubleReBuyChecked: !!value })
+      gameState.setGameState({ gameOptionAutoDoubleReBuyChecked: !!value })
     } else {
-      activeTable?.c?.gameState.setGameState({ gameOptionAutoReBuyChecked: !!value })
+      gameState.setGameState({ gameOptionAutoReBuyChecked: !!value })
     }
 
     activeTable.c.setAutoRebuy(value ? 1 : 0, isDoubleReBuy)
   }
 
   const setAutoAddOn = (value: boolean) => {
-    activeTable?.c?.gameState.setGameState({ gameOptionAutoAddOnChecked: !gameState?.gameOptionAutoAddOnChecked })
+    gameState.setGameState({ gameOptionAutoAddOnChecked: !gameState?.gameOptionAutoAddOnChecked })
     activeTable.c.setAutoAddOn(value ? 1 : 0)
   }
 
@@ -165,7 +165,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const leaveSeatHandler = () => {
     hideCommonModal()
-    activeTable?.c?.gameState.setGameState({
+    gameState.setGameState({
       sitOutNextHand: false,
       gameOptionAutoAddOnChecked: false,
       gameOptionAutoDoubleReBuyChecked: false,
@@ -323,7 +323,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const toggleRit = () => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-    activeTable?.c?.gameState.setGameState({ gameOptionRitChecked: !gameState?.gameOptionRitChecked })
+    gameState.setGameState({ gameOptionRitChecked: !gameState?.gameOptionRitChecked })
     ritImageRef.current.setNativeProps({ style: gameState?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage, })
     activeTable.c.setRit(gameState?.gameOptionRitChecked)
   }
@@ -331,7 +331,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const toggleStraddle = () => {
     if (gameState?.isSitOut || !gameState?.userInGame) return
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-    activeTable?.c?.gameState.setGameState({ gameOptionStraddleChecked: !gameState?.gameOptionStraddleChecked })
+    gameState.setGameState({ gameOptionStraddleChecked: !gameState?.gameOptionStraddleChecked })
     straddleImageRef.current.setNativeProps({ style: gameState?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
     activeTable.c.setStraddle(gameState?.gameOptionStraddleChecked)
   }
@@ -395,7 +395,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               : styles.CheckBoxImage,
         })
       if (gameState?.gameOptionStraddleChecked && gameState?.isSitOut) {
-        activeTable?.c?.gameState.setGameState({ gameOptionStraddleChecked: false })
+        gameState.setGameState({ gameOptionStraddleChecked: false })
       }
     }
 
