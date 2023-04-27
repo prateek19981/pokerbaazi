@@ -15,6 +15,7 @@ import {
   getAvatarIcon,
   getGameLoginParams,
   getAppInstanceId,
+  getGameLoginLocationCheckParams,
 } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { ChatBot, Firestore, Logger, Sentry, SfsConnector } from '@services'
@@ -170,7 +171,10 @@ const authSessionActions = (self) => ({
   }),
 
   checkUserLocation: flow(function* () {
-    const locationResult = yield Api.gameLoginLocationCheck(self.sessionId)
+    const params = yield getGameLoginLocationCheckParams(
+      self.sessionId,
+    )
+    const locationResult = yield Api.gameLoginLocationCheck(params)
     if (locationResult?.kind === 'ok') {
       const isLocationAllowed = locationResult?.msg?.isLocationAllowed
       const isDeviceParamsAllowed = locationResult?.msg?.isDeviceParamsAllowed
