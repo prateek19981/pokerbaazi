@@ -485,7 +485,7 @@ export const apiErrorConfig = {
   // '422007': { 'fallbackMessage': 'The code is not valid for you' },
   '422017': { 'fallbackMessage': 'The auth type field is required' },
   '422128': { 'fallbackMessage': 'You are trying to login from a restricted region, Contact - playerrelations@pokerbaazi.com to understand this better' },
-  '422129': { 'fallbackMessage': 'You have exceeded the OTP request limit for now. Please try again in 30 mins' },
+  '422129': { 'fallbackMessage': 'API_MESSAGE_OTP' },
   '422130': { 'fallbackMessage': 'We are facing an issue while logging you in via Truecaller. Please try to login using your phone number and OTP' },
   '422089': { 'fallbackMessage': 'Password is expired, Please change your password' },
   '422125': { 'fallbackMessage': 'Referral benefit can not be provided since referrer and referee are signing up from the same device' },

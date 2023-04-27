@@ -703,11 +703,14 @@ const authUtil = (self) => ({
 
   handleError: (apiError, defaultError, sentryLogText = '') => {
     const code = 'code' in apiError ? apiError?.code : apiError?.errCode
+    const dynamicValues = {}
+    dynamicValues['API_MESSAGE_OTP'] = apiError?.errMessage
     self.rootStore.onApiError({
       error: {
         code: typeof code !== 'undefined' ? code : ERROR_CODES.SDK_API_UNKNOWN_SERVER_ERROR,
         message: apiError?.errMessage || '',
       },
+      dynamicValues,
       defaultError,
       sentryLogText: sentryLogText || defaultError,
       snackbarOptions: {
