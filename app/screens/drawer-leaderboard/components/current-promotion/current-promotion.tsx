@@ -1,5 +1,5 @@
 import * as React from 'react'
-import { StyleProp, View, ViewStyle } from 'react-native'
+import { View, ViewStyle } from 'react-native'
 import { CustomGradient, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText } from '@components'
 import { styles } from './current-promotion.styles'
 
@@ -47,7 +47,7 @@ export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = 
             </GradientText>
             <View style={styles.CashItemContainer}>
               <CustomImage source={images['image_small_cup_icon']} style={styles.SmallCup} resizeMode={'contain'} />
-              <CustomText style={styles.SubText}>{prizeTitle || 'PRIZE'}</CustomText>
+              <CustomText style={styles.SubTextPrize}>{prizeTitle || 'PRIZE'}</CustomText>
             </View>
           </View>
         </View>

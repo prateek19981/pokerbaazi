@@ -1,5 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
 
@@ -7,20 +8,21 @@ export const styles = StyleSheet.create({
     flexDirection: 'column',
     alignItems: 'center',
     justifyContent: 'center',
+    backgroundColor: colors.palette.black
   } as ViewStyle,
 
   ShimmerPlaceholder: {
-    width: Device.screenWidth - 10,
-    marginVertical: 8,
+    width: Device.screenWidth,
     borderRadius: 5
   } as ViewStyle,
 
   ListItem: {
-    width: Device.screenWidth - 20,
-    height: 58
+    width: Device.screenWidth,
+    height: 56,
+    marginBottom: 8
   },
-  DatePlaceholder: { height: 56, marginBottom: 5 },
-  ContainerPlaceholder: { height: 330, marginBottom: 2 },
-  ItemPlaceholder: { height: 20, marginBottom: 5 }
+  DatePlaceholder: { height: 64, marginBottom: 8 },
+  ContainerPlaceholder: { height: 360, marginBottom: 4 },
+  ItemPlaceholder: { height: 25, marginBottom: 6 }
 
 })

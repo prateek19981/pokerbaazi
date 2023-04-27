@@ -50,7 +50,12 @@ export const styles = StyleSheet.create({
 
   SubText: {
     fontSize: 12,
-    color: colors.palette.whiteEA,
+    color: colors.palette.grey84,
+    paddingTop: 5
+  },
+  SubTextPrize: {
+    fontSize: 12,
+    color: colors.palette.greyBDB,
     paddingTop: 5
   },
 

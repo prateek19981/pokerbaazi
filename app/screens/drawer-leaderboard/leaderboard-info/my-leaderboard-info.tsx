@@ -28,7 +28,7 @@ import DateContainer from './components/date-container/date-container'
 import Arrow from '../assets/gradient-arrow.svg'
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 import { getLeaderboardDetails } from '../components/my-leaderboard-list-item'
-import { Loader } from './components/loader/loader'
+import { Loader } from '../components/loader/loader'
 
 const MAX_SCROLL_ITEMS = 20
 
@@ -570,7 +570,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       </ImageBackground>
 
       {isLoading ? (
-        <Loader colors={MY_LEADERBOARD_LOADER_COLORS[stakesGroup]} />
+        <Loader colors={MY_LEADERBOARD_LOADER_COLORS} />
       ) : (
         <>
           <View style={styles.ListHeaderContainer}>

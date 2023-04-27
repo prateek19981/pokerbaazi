@@ -5,6 +5,8 @@ import { MyLeaderboardCurrent } from './my-leaderboard-current'
 import { MyLeaderboardRecent } from './my-leaderboard-recent'
 import { useStores } from '@models'
 import { MyLeaderboardMost } from './my-leaderboard-most'
+import { MY_LEADERBOARD_LOADER_COLORS } from '@constants'
+import { Loader } from '../components/loader/loader'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -33,7 +35,7 @@ export const MyLeaderboard: React.FunctionComponent = (props) => {
   }, [])
 
   if (isLoading) {
-    return <LoadProgress />
+    return <Loader colors={MY_LEADERBOARD_LOADER_COLORS} />
   }
 
   switch (props?.route?.name) {

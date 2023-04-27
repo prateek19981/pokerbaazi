@@ -177,7 +177,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
     } as ViewStyle,
 
     ActiveText: {
-      fontSize: 14,
+      fontSize: 12,
       color: colors.palette.white,
       fontFamily: fonts.regular
     } as TextStyle,
