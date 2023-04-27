@@ -31,26 +31,35 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       borderRightColor: colors.palette.almostTransparent,
       borderBottomColor: colors.palette.black18,
     },
-    titleContainer: {
+    TitleContainer: {
       borderBottomWidth: 2,
       position: 'absolute',
       borderColor: colors.palette.grey331,
       width: '100%',
       height: 45,
-      justifyContent: 'flex-end',
+      paddingTop: 18,
       paddingLeft: 18,
       padding: 3,
-      zIndex: 10
+      zIndex: 10,
+      flexDirection: 'row',
+      justifyContent: 'flex-start',
+      alignItems: 'center',
     },
-    TournamentCardContainer: { paddingTop: 15 },
+
+    TournamentCardContainer: {
+      paddingTop: 15
+    },
+
     CardName: {
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
     } as ViewStyle,
+
     TooltipIcon: {
-      paddingHorizontal: 5
+      paddingHorizontal: 3,
     },
+
     MotivationTextContainer: {
       position: 'absolute',
       right: 0,

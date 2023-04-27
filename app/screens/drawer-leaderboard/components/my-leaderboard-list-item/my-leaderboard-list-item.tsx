@@ -275,18 +275,18 @@ export const MyLeaderboardListItem = ({ item, listType, promotionType, selectedP
         style={styles.innerContainer1}
       >
         <ShadowMask />
-        <View style={styles.titleContainer}>
+        <View style={styles.TitleContainer}>
           <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
             {capitalize(gameType) + " (" + capitalize(stakesGroup) + ")  "}
-            <Tooltip
-              skipAndroidStatusBar={true}
-              backgroundColor={colors.palette.white}
-              overlayColor={colors.palette.transparent}
-              popover={<CustomText>{`${capitalize(stakesGroup)} ${filteredStakes[stakesGroup]}`}</CustomText>}
-              >
-                <Icon name="info-icon-big" color={colors.palette.gre7A7} size={14} style={styles.TooltipIcon} />
-            </Tooltip>
           </CustomText>
+          <Tooltip
+            skipAndroidStatusBar={true}
+            backgroundColor={colors.palette.white}
+            overlayColor={colors.palette.transparent}
+            popover={<CustomText>{`${capitalize(stakesGroup)} ${filteredStakes[stakesGroup]}`}</CustomText>}
+            >
+              <Icon name="info-icon-big" color={colors.palette.gre7A7} size={14} style={styles.TooltipIcon} />
+          </Tooltip>
         </View>
 
         <View style={styles.InfoContainer}>
