@@ -20,7 +20,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { LeaderboardGameType, MY_LEADERBOARD_LOADER_COLORS } from '@constants'
 import { FloatingRedirection } from '../components/floating-redirection/floating-redirection'
-import { Loader } from '../components/loader/loader'
+import { GenericLoader } from '../components/generic-loader/generic-loader'
 
 interface LeaderboardUserStatsProps {}
 
@@ -177,7 +177,7 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
         onRefresh={onRefresh}
         ListFooterComponent={list?.length ? <View style={styles.ListFooter}/> : null}
       />
-      {isLoading ? <Loader colors={MY_LEADERBOARD_LOADER_COLORS} /> : null}
+      {isLoading ? <GenericLoader colors={MY_LEADERBOARD_LOADER_COLORS} /> : null}
       <FloatingRedirection type={'cash'} isBottomTab={true} goBackRoute={'Leaderboards'}/>
     </CustomImageBackground>
   )

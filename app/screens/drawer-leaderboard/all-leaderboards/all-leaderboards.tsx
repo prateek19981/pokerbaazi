@@ -11,7 +11,7 @@ import { LeaderboardGameType, MY_LEADERBOARD_LOADER_COLORS } from '@constants'
 import { styles } from './all-leaderboards.styles'
 import { FloatingRedirection } from '../components/floating-redirection'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
-import { Loader } from '../components/loader/loader'
+import { GenericLoader } from '../components/generic-loader/generic-loader'
 
 interface AllLeaderboardsProp {}
 
@@ -65,7 +65,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
       <ScreenHeader title="All Leaderboards" containerStyle={styles.HeaderContainer} />
       <View style={styles.FlatListContainer}>
         {isLoading ? (
-          <Loader colors={MY_LEADERBOARD_LOADER_COLORS} />
+          <GenericLoader colors={MY_LEADERBOARD_LOADER_COLORS} />
         ) : (
           <>
             <FlatList data={filteredPromotions} keyExtractor={(item) => item.promotionName} renderItem={renderItem} />
