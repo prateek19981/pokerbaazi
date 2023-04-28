@@ -42,7 +42,7 @@ export const styles = StyleSheet.create({
     marginTop: 20,
     paddingVertical: 10,
     paddingHorizontal: 20,
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green04,
     borderRadius: 4,
   } as TextStyle,
   ErrorInfoText: {

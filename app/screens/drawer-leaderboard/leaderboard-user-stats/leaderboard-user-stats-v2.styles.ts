@@ -148,7 +148,7 @@ export const styles = StyleSheet.create({
 
   CashLeaderboardTag: {
     fontSize: 10,
-    backgroundColor: colors.palette.greenA1,
+    backgroundColor: colors.palette.green04,
     textAlign: 'center',
     color: colors.palette.white,
     paddingVertical: 2,

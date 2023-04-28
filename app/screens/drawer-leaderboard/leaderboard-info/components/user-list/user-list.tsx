@@ -447,7 +447,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
         height={70}
         width={160}
       >
-        <Icon name="info-icon-big" color={colors.text} size={14} />
+        <Icon name="info-icon-big" color={colors.text} size={16} />
       </Tooltip>
           </View>
         )}
