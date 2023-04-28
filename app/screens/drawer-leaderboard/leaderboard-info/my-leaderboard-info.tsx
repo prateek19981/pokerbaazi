@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FlatList, ImageBackground, TextStyle, View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -355,7 +355,14 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           leaderboardTypeDetails.isActive = false
           navigation.setParams({ isIntervalActive: false, leaderBoardFinished: true, startingIn: 'Finished' } as never)
         } else if (leaderboardNotStarted) {
+          // const {
+          //   text,
+          //   isIntervalActive = false,
+          //   finished = false,
+          //   isAfterStartTime,
+          // } = getLeaderboardDetails(props.route.params, isDark)
           leaderboardTypeDetails.isActive = false
+          // navigation.setParams({ startingIn: text, isIntervalActive, leaderBoardFinished: finished, isAfterStartTime } as never)
           navigation.setParams({ isIntervalActive: false, leaderBoardFinished: false, startingIn: 'not started' } as never)
         } else {
           leaderboardTypeDetails.isActive = true
@@ -389,7 +396,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
     // if (isLeaderboardFinished) {
     //   leaderboardTypeDetails.isActive = false
-    //   navigation.setParams({ isIntervalActive: false, leaderBoardFinished: true, startingIn: 'Finished' } as never)
+    //   navigation.setParams({ groupId: board?.id, isIntervalActive: false, leaderBoardFinished: true, startingIn: 'Finished', isAfterStartTime } as never)
     // } else {
     //   navigation.setParams({ groupId: board?.id, startingIn: text, isIntervalActive, leaderBoardFinished: finished, isAfterStartTime } as never)
     // }
@@ -553,6 +560,19 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     }
   }, [])
 
+  const renderInfoIcon = useCallback(() => {
+    return isAfterStartTime && (
+      <AnimatedInfo
+        containerStyle={styles.LeaderboardUpdateView}
+        textStyle={styles.LeaderboardInfoText}
+        openInfoModal={openInfoModal}
+        text={gameType === 'cash' ? 'Leaderboards will be updated every 20 minutes' : 'Leaderboard updates 7AM every morning'}
+        animated={Device.OS === 'android'}
+        backgroundColor={LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.infoBack}
+      />
+    )
+  }, [])
+
   const marginTop = (leaderboardUserList?.length < 1 && gameType === 'cash') ? 100 : (isAfterStartTime && !!filterHeaderText) ? 70 : 0
   // const infoIconStyle = (leaderboardUserList?.length < 1 && gameType === 'cash') ? styles.InfoAndButtonsContainerMargin : (isAfterStartTime && !!filterHeaderText) ? { marginTop: 70 } : { marginTop: 0 }
   const infoIconStyle = { marginTop }
@@ -565,7 +585,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         onBackButtonPress={goBackRoute && onBackButtonPress}
         containerStyle={styles.HeaderContainer}
       />
-      {(isAfterStartTime && !!filterHeaderText && !isLoading) ? <View style={styles.DateContainer}>
+      {(isAfterStartTime && !!filterHeaderText && !isLoading) || promotionType === 'myLeaderboard' ? <View style={styles.DateContainer}>
               <DateContainer gameType={gameType} stakesGroup={stakesGroup} date={dateFormat()[0]} time={dateFormat()[1]} onPress={promotionType !== 'myLeaderboard' ? filterTypeDate : null} onTimePress={promotionType !== 'myLeaderboard' ? onTimePress : null} />
             </View> : null
             }
@@ -588,6 +608,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               leaderboardTypeDetails={leaderboardTypeDetails}
               selectedCashPromotion={selectedCashPromotion}
               stakesGroup={stakesGroup}
+              renderInfoIcon={renderInfoIcon}
             />
             {floatView && currentUser.username && leaderboardUserList?.length > 0 ? (
               <CustomTouchableOpacity
@@ -613,31 +634,16 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
             ) : null}
           </View>
 
-          <View style={[styles.InfoAndButtonsContainer, infoIconStyle]}>
-            {
-              isAfterStartTime && (
-                <AnimatedInfo
-                  containerStyle={styles.LeaderboardUpdateView}
-                  textStyle={styles.LeaderboardInfoText}
-                  openInfoModal={openInfoModal}
-                  text={gameType === 'cash' ? 'Leaderboards will be updated every 20 minutes' : 'Leaderboard updates 7AM every morning'}
-                  animated={Device.OS === 'android'}
-                  backgroundColor={LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.infoBack}
-                />
-              )
+          {isAfterStartTime && !!filterHeaderText && promotionType !== 'myLeaderboard' && <View style={styles.buttonsContainer}>
+              <CustomTouchableOpacity onPress={onPreviousPress} style={styles.PreviousIconContainer}>
+                <Arrow />
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity onPress={onNextPress} style={styles.NextIconContainer}>
+                <Arrow />
+              </CustomTouchableOpacity>
+            </View>
             }
 
-         {isAfterStartTime && !!filterHeaderText && promotionType !== 'myLeaderboard' && <View style={styles.buttonsContainer}>
-        <CustomTouchableOpacity onPress={onPreviousPress} style={styles.PreviousIconContainer}>
-          <Arrow />
-        </CustomTouchableOpacity>
-        <CustomTouchableOpacity onPress={onNextPress} style={styles.NextIconContainer}>
-          <Arrow />
-        </CustomTouchableOpacity>
-      </View>
-}
-
-    </View>
           <RNDateTimePickerModal
             onChange={(event) => onChange(event)}
             customCancelButtonIOS={() => null}

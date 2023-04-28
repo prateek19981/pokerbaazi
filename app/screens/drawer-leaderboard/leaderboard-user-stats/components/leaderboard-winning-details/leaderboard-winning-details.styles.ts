@@ -42,7 +42,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   WithdrawWinningButton: {
     flexDirection: 'row',
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green04,
     alignSelf: 'center',
     borderRadius: 4,
     paddingVertical: 6,

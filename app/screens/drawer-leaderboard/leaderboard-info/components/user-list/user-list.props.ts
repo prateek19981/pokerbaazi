@@ -26,4 +26,5 @@ export interface UserListProps {
   selectedCashPromotion: any
   onScrollToIndexFailed: (info: any) => void
   stakesGroup: string
+  renderInfoIcon?: () => void
 }

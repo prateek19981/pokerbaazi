@@ -2,7 +2,7 @@ import React, { useCallback, useRef } from 'react'
 import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomGradient, CustomImage, CustomText, GenericErrorLottie, Icon } from '@components'
+import { CardView, CustomFlashList, CustomGradient, CustomImage, CustomText, GenericErrorLottie, Icon } from '@components'
 import {
   checkDateInBetween,
   checkIsAfter,
@@ -25,7 +25,7 @@ import { LeaderboardGameType } from '@constants'
 import SmallCupIcon from '../../assets/small-cup-icon.svg'
 import { makeStyles } from './leaderboard-list.styles'
 import { LeaderboardListItem } from './leaderboard-list-item'
-import { FlashList } from '@shopify/flash-list'
+
 import { MyLeaderboardListItem } from '../my-leaderboard-list-item'
 
 const gameTypeBadge = {
@@ -314,7 +314,7 @@ export const LeaderboardList = ({ listData, listType, promotionType, selectedPro
   }).current
 
   return (
-    <FlashList
+    <CustomFlashList
       contentContainerStyle={styles.PB}
       data={listData}
       renderItem={renderItem}

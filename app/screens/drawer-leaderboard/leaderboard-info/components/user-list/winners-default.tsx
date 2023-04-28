@@ -53,7 +53,7 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
 }
 
 export const WinnersDefault = (props: WinnersDefaultProps) => {
-  const { topUsers, isPodium, showEmptyComponentInList, leaderboardTypeDetails, onUserPress, stakesGroup } = props
+  const { topUsers, isPodium, showEmptyComponentInList, leaderboardTypeDetails, onUserPress, stakesGroup, renderInfoIcon } = props
   const { intervals, isActive, endDate, startTime, endTime } = leaderboardTypeDetails
   const points = leaderboardTypeDetails.pointCriteria !== 'coins' ? 'POINTS ' : 'COINS '
 
@@ -66,6 +66,8 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
     <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup].winnerBackground]} style={styles.Container}>
       {/* <WinnerGlow /> */}
       {/* <CustomImage source={ images['image_sun_rays']} height={200} width={200} /> */}
+
+      {renderInfoIcon && renderInfoIcon()}
 
       <View style={styles.AvatarInfo}>
           <CustomImage source={ images['image_sun_rays']} height={200} width={200} style={styles.GlowContainer}/>

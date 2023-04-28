@@ -41,6 +41,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       height: 24,
       width: 24,
       borderRadius: 12,
+      margin: 5
     },
     IosInfoContainer: {
       flexDirection: 'row',
@@ -261,8 +262,12 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
     buttonsContainer: {
       flexDirection: 'row',
       justifyContent: 'space-between',
-      paddingRight: 15,
-      marginTop: 20,
+      // paddingRight: 15,
+      paddingHorizontal: 5,
+      paddingRight: 10,
+      position: 'absolute',
+      marginTop: 220,
+      width: '100%'
     },
     DateContainer: {
       width: '100%',

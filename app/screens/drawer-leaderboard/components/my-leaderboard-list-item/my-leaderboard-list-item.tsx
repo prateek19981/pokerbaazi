@@ -269,7 +269,7 @@ export const MyLeaderboardListItem = ({ item, index, listType, promotionType, se
       <Animated.View
         entering={SlideInLeft.duration(300).withCallback(() => {
           'worklet'
-          position.value = withTiming(0, { duration: 300 })
+          position.value = withTiming(0, { duration: 200 })
         })}
         style={styles.innerContainer1}
       >

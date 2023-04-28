@@ -88,7 +88,7 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
 
     store.LeaderboardStore.filterDetails.applyFilter(filters)
 
-    let headerTitle = route.params?.gameType === CASH_LEADERBOARD_TABS.holdem.name ? `Hold'em -` : `PLO -`
+    let headerTitle = route.params?.gameType === CASH_LEADERBOARD_TABS.holdem.name ? `Hold'em - ` : `PLO - `
     tabs.forEach((item, index) => {
       if (item.name === stake.name) {
         headerTitle = headerTitle + tabs[index].label

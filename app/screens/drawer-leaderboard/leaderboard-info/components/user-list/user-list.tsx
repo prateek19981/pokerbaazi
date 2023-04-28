@@ -122,7 +122,8 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
     floatView,
     setFloatView,
     onScrollToIndexFailed,
-    stakesGroup
+    stakesGroup,
+    renderInfoIcon
   } = props
 
   const navigation = useNavigation()
@@ -508,6 +509,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlashListPr
           showEmptyComponentInList={showEmptyComponentInList}
           topUsers={topUsers}
           stakesGroup={stakesGroup}
+          renderInfoIcon={renderInfoIcon}
         />
       )
     } else if (item.section === 'prizeStructure') {

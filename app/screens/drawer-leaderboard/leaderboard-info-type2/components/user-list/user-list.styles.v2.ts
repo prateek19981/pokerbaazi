@@ -24,8 +24,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
 
     SecondItemRowContent: {
-      flex: 1,
-      alignItems: 'center',
+      flex: 0.7,
+      // alignItems: 'center',
       marginRight: 20,
       // marginLeft: 30,
       marginLeft: 10,
@@ -33,7 +33,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
 
     ThirdItemRowContent: {
-      flex: 0.5,
+      flex: 0.4,
       marginRight: 35,
       // marginLeft: 10,
       alignItems: 'center',
@@ -41,7 +41,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
 
     FourthItemRowContent: {
-      minWidth: '20%',
+      minWidth: '22%',
       alignItems: 'center',
       paddingEnd: 2,
       justifyContent: 'flex-start',

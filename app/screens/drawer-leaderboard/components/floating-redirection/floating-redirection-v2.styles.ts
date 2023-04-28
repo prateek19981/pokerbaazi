@@ -37,7 +37,7 @@ export const styles = StyleSheet.create({
   },
   IconContainer: {
     height: 36,
-    width: 30,
+    width: 40,
     position: 'absolute',
     right: 0,
     borderTopLeftRadius: 100,

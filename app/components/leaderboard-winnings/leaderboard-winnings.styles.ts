@@ -41,7 +41,6 @@ export const styles = StyleSheet.create({
   Layer2Container: {
     flexDirection: 'row',
     alignItems: 'center',
-    // paddingVertical: 20,
     paddingTop: 30,
     paddingBottom: 10,
     paddingLeft: 15,
@@ -50,9 +49,11 @@ export const styles = StyleSheet.create({
   },
   Layer2Sections: {
     flex: 1,
+    alignItems: 'center'
   },
   FlexSmall: {
     flex: 0.5,
+    marginBottom: 6
   },
   CupContainer: {
     padding: 2,
@@ -162,12 +163,19 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontFamily: fonts.semibold,
   },
-  WinningContainer: {
+  PrizeContainer: {
     flexDirection: 'row',
     alignItems: 'center',
   },
+  WinningContainer: {
+    flex: 0.5,
+    alignItems: 'center'
+  },
+  MyCoinContainer: {
+    alignItems: 'center',
+    marginRight: 5
+  },
   WinningTitleContainer: {
-    // flexDirection: 'row',
     flex: 1,
     backgroundColor: colors.palette.lightblue,
     paddingVertical: 3,
