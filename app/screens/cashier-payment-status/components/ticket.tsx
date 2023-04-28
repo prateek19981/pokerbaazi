@@ -6,7 +6,6 @@ import { useNavigation } from '@react-navigation/native'
 import { CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { images, DATE_FORMAT, getFormattedDateInUTC } from '@utils'
 import { useTheme } from '@theme'
-import { useStores } from '@models'
 
 import TicketIcon from '../assets/tab-satellite.svg'
 

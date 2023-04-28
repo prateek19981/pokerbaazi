@@ -12,7 +12,7 @@ import {
 import { Sentry, Api, ERROR_CODES } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 const defaultPaymentStatusInfo = {
   amount: '',

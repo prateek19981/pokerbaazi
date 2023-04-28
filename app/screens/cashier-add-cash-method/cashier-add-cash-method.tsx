@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { AppHaptics, convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { DialogStatus, PaymentMethods, PaymentModes, PaymentMethodSections, SNACKBAR_STATUS, TransactionSuccessRate } from '@constants'
+import { DialogStatus, PaymentMethods, PaymentModes, PaymentMethodSections, SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { PaymentService, Logger } from '@services'

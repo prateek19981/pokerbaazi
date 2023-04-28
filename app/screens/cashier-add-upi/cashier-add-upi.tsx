@@ -30,7 +30,6 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
   const store = useStores()
   const { depositInProcess, onDeposit } = useDeposit()
   const { amount, upiList, appliedDepositCode } = store.PaymentStore
-  const { paymentModesLowSuccessRate } = store.AppStaticConfigStore.cashierConfig
 
   const onAvailableAppUpiPress = async (app) => {
     store.PaymentStore.updateSelectedPaymentMethod('upi')

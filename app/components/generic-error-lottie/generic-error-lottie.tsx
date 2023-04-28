@@ -1,5 +1,5 @@
 import React from 'react'
-import { ImageBackground, View } from 'react-native'
+import { ImageBackground } from 'react-native'
 
 import { useTheme } from '@theme'
 

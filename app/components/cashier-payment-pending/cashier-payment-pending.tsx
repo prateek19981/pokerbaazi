@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import { AnimatedIcon, CustomLottieView, CustomReanimatedText, CustomText, Icon, PaymentNudge, ScreenHeader } from '@components'
-import { animateTiming, animateSpring, Device, getMillis, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { animateSpring, Device, getMillis, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { DEPOSIT_TIMEOUT, PaymentStatus, STATUS_POLLING_INTERVAL } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
