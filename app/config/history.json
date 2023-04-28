@@ -1,13 +1,12 @@
 [
   {
-    "time": "2023-04-28T06:27:06.677Z",
-    "version": "3.10.68+staging-test.hard",
+    "time": "2023-04-28T06:56:45.842Z",
+    "version": "3.10.69+staging-prod.hard",
     "changes": [
-      "Deposit flow UI fixes & improvements",
       "Performance improvements & bug fixes"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.10.68.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.10.69.apk"
   },
   {
     "time": "2023-03-30T10:17:12.969Z",
