@@ -18,9 +18,10 @@ interface PaymentNudgeProps {
   currentTimestamp: number,
   depositTimeout: number,
   onCloseNudgePress: any,
+  isAppMinimized: boolean,
 }
 
-export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, onCloseNudgePress }) => {
+export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, isAppMinimized, onCloseNudgePress }) => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -99,7 +100,13 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, on
     }
   }, [transactionTimedOut])
 
-  const LeftIconComponent = useCallback(() => <CustomLottieView style={styles.LottieView} source={paymentPending} loop={true} autoPlay={true} />, [])
+  const LeftIconComponent = useCallback(() => {
+    if (isAppMinimized) {
+      return <View style={styles.LottieView}/>
+    } else {
+      return <CustomLottieView style={styles.LottieView} source={paymentPending} loop={true} autoPlay={true} />
+    }
+  }, [isAppMinimized])
 
   return (
     <Nudge
@@ -111,23 +118,22 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, on
       onClose={onClosePress}
       containerStyle={styles.UpdateNudgeContainer}
       showDismissIcon={nudgePaymentStatus?.showCloseIcon}
-      paymentStatus={paymentStatus}
       actionTextStyle={isPending && styles.Timer}
       showShadow={false}
-      LeftIconComponent={LeftIconComponent}
+      LeftIconComponent={isPending ? LeftIconComponent : null}
     />
   )
 }
 export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = (props) => {
 
-  const { transactions, currentTimestamp, depositTimeout, onCloseNudgePress } = props
+  const { transactions, currentTimestamp, depositTimeout, isAppMinimized, onCloseNudgePress } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const renderItem = useCallback(({ item: pendingDeposit }) => {
-    return <NudgeItem pendingDeposit={pendingDeposit} onCloseNudgePress={onCloseNudgePress} currentTimestamp={currentTimestamp} depositTimeout={depositTimeout}/>
-  }, [currentTimestamp])
+    return <NudgeItem pendingDeposit={pendingDeposit} onCloseNudgePress={onCloseNudgePress} currentTimestamp={currentTimestamp} depositTimeout={depositTimeout} isAppMinimized={isAppMinimized}/>
+  }, [currentTimestamp, isAppMinimized])
 
   if (!transactions?.length) return null
 

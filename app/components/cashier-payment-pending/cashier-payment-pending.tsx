@@ -274,6 +274,7 @@ export const CashierPaymentPending = observer(() => {
             currentTimestamp={currentTimestamp}
             onCloseNudgePress={onCloseNudgePress}
             depositTimeout={depositTimeout}
+            isAppMinimized={isAppMinimized}
           />
         </Animated.View>
       ) : null}

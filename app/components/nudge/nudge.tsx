@@ -16,7 +16,6 @@ interface NudgeProps {
   actionText: string
   containerStyle?: any
   showDismissIcon?: boolean
-  paymentStatus?: string
   showActionItem?: boolean
   showLoader?: boolean
   showShadow?: boolean
