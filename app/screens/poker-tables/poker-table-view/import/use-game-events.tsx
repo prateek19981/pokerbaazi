@@ -16,7 +16,7 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 import { tableDesks, tableBackgrounds } from '../assets'
 import { autorun } from 'mobx'
 
-const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
+export const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
 
 let gcLastRunTime = Date.now()
 let gcISRun = false
@@ -791,6 +791,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         Promise.all([
           blocks.openCards?.current?.reset(shouldAnimateOnReset),
+          blocks.rabbitCards?.current?.clearCards(),
           blocks.dealCards?.current?.reset(shouldAnimateOnReset),
           blocks.userChips?.current?.reset(shouldAnimateOnReset),
           blocks.bankChips?.current?.reset(shouldAnimateOnReset),
@@ -824,7 +825,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.handStrengthMeter.current?.reset()
         modals.hideAllActions()
 
-        if (prvHandId) gameState?.setState({ lastGameResetHandId: prvHandId })
+        if (prvHandId) gameState?.setState({ lastGameResetHandId: prvHandId, openCards: [] })
         if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
 
         if (event === 'table-closed') {
@@ -1303,6 +1304,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         blocks.dealCards?.current?.removeCards(false, params.seatId)?.catch(onCatch)
       } else if (event === 'table-deal-cards-dim-cards') {
         blocks.dealCards?.current?.dimCards(shouldAnimate, params.seatId)?.catch(onCatch)
+      } else if (event === 'table-rabbit-init-cards') {
+        blocks.rabbitCards?.current?.initCards(theme)
+      } else if (event === 'table-rabbit-run-cards') {
+        blocks.rabbitCards?.current?.runCards(params)
+      } else if (event === 'table-disable-rabbit-run-cards') {
+        blocks.rabbitCards?.current?.clearCards()
       } else if (event === 'table-open-cards-open') {
 
         const numberOfCards = params.openCards.length
@@ -1321,6 +1328,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           }
         }
         const openCards = params.openCards.map(normalizeCard)
+        gameState.setState({ openCards })
         blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, displayHandStrength, params.highlights).catch(onCatch)
 
       } else if (event === 'table-shift-seats') {

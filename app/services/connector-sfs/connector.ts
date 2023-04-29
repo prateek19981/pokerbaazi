@@ -22,6 +22,7 @@ import sitOut from './methods/game-table/table-sitout'
 import waitingList from './methods/game-table/table-waiting-list'
 import showCardsRequest from './methods/game-table/table-show-cards'
 import autoPostBB from './methods/game-table/table-auto-post-bbr-state-request'
+import rabbitRunCards from './methods/game-table/table-rabbit-run-cards'
 import userAction from './methods/game-table/table-user-action'
 import runItTwice from './methods/game-table/table-run-it-twice'
 import playerNotes from './methods/game-table/table-player-notes'
@@ -40,6 +41,7 @@ import potInfo from './methods/game-table/table-pot-info'
 import gameStart from './methods/game-table/table-start-game-details'
 import userTurn from './methods/game-table/table-user-turn'
 import dealerCards from './methods/game-table/table-dealer-cards-details'
+import rabbitInitCards from './methods/game-table/table-rabbit-init-cards'
 import holeCards from './methods/game-table/table-user-hole-cards-details'
 import cumulativeWinnerInfo from './methods/game-table/table-game-cumulative-winner-info'
 import tableInit from './methods/game-table/table-init'
@@ -334,6 +336,7 @@ export class RoomHandler extends SfSBaseConnector {
   joinWaitingList = waitingList.requestMethod
   showCardsRequest = showCardsRequest.requestMethod
   setWaitForBigBlindState = autoPostBB.requestMethod
+  rabbitRunCardsRequest = rabbitRunCards.requestMethod
   userActionRequest = userAction.requestMethod
   setRit = runItTwice.requestMethod
   updatePlayerNotes = playerNotes.requestMethod
@@ -363,11 +366,13 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.GAME_READY_REQUEST]: gameReady,
       [CONSTANTS.POT_INFO_REQUEST]: potInfo,
       [CONSTANTS.AUTO_POST_BB_REQUEST]: autoPostBB,
+      [CONSTANTS.RABBIT_RUN_REQUEST]: rabbitRunCards,
       [CONSTANTS.GAME_START_REQUEST]: gameStart,
       [CONSTANTS.USER_TURN_REQUEST]: userTurn,
       [CONSTANTS.HAND_STRENGTH_REQUEST]: handStrength,
       [CONSTANTS.ZOOM_GAME_PLAYER_ACTION]: zoomUserAction,
       [CONSTANTS.DEALER_CARDS_REQUEST]: dealerCards,
+      [CONSTANTS.RABBIT_INIT_REQUEST]: rabbitInitCards,
       [CONSTANTS.HOLE_CARDS_REQUEST]: holeCards,
       [CONSTANTS.RESERVE_SEAT_REQUEST]: reserveSeat,
       [CONSTANTS.TAKE_SEAT_REQUEST]: takeSeat,

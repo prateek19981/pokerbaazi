@@ -482,7 +482,8 @@ const pokerTableModalProps = {
   pokerTableSettings: types.optional(PokerTableSettingsModel, {}),
   emojiUsed: types.optional(EmojiUsedModel, {}),
   throwableUsed: types.optional(ThrowableUsedModel, {}),
-  recentlyPlayedCashGames: types.array(RecentlyPlayedCashGamesModel)
+  recentlyPlayedCashGames: types.array(RecentlyPlayedCashGamesModel),
+  rabbitTapEmoji: types.optional(types.number, 0)
 }
 
 const pokerTableSettingsActions = self => ({
@@ -558,6 +559,14 @@ const pokerTableSettingsActions = self => ({
   setEmojiFrequency: (id) => {
     self.emojiUsed.counter = ++self.emojiUsed.counter
     self.emojiUsed[`emojiId-${id}`] = ++self.emojiUsed[`emojiId-${id}`]
+  },
+
+  setRabbitTapEmojiFrequency: () => {
+    self.rabbitTapEmoji = self.rabbitTapEmoji + 1
+  },
+
+  resetRabbitTapEmojiFrequency: () => {
+    self.rabbitTapEmoji = 0
   },
 
   setThrowableFrequency: (id) => {
