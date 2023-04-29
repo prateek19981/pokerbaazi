@@ -171,6 +171,11 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     navigation.navigate('TourneySatelliteListing')
   }).current
 
+  const onBackButtonPress = () => {
+    navigation.dispatch(StackActions.popToTop())
+    navigation.navigate('HomeTourney')
+  }
+
   const getTourneyDetails = async () => {
     unsubscribeTourney.current = await store.HomeTourneysDetails.getTourneyDetails(tourney)
   }
@@ -237,7 +242,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         showPromoBalanceText={canUserRegister && !isBonusChipsAllowed}
       />
       <View style={styles.Container}>
-        <ScreenHeader title={tourney.tourneyName} rightComponent={getRightComponent()} centerComponent={getCenterComponent()} />
+        <ScreenHeader
+          title={tourney.tourneyName}
+          rightComponent={getRightComponent()}
+          centerComponent={getCenterComponent()}
+          onBackButtonPress={onBackButtonPress}
+        />
         {
           success
             ? (

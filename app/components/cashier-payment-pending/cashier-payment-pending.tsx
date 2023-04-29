@@ -12,9 +12,9 @@ import { useTheme } from '@theme'
 
 import paymentPending from '../../screens/cashier-payment-status/assets/payment-pending.json'
 
-import { makeStyles } from './cashier-payment-pending.styles'
+import { makeStyles, TIMER_WIDTH } from './cashier-payment-pending.styles'
 
-const ANIMATION_CONFIG = { damping: 8, mass: 0.6, stiffness: 80, duration: 500 }
+const ANIMATION_CONFIG = { damping: 8, mass: 0.5, stiffness: 80, duration: 5000 }
 
 const BOTTOM_OFFSET = (Device.isIOS ? Device.insetBottom + 44 : 58)
 
@@ -23,7 +23,7 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const mainViewStyle = useAnimatedStyle(() => {
+  const screenBackgroundStyle = useAnimatedStyle(() => {
     return {
       opacity: animationTimeline.value,
     }
@@ -64,7 +64,7 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
     return {
       opacity: animationTimeline.value === 0 ? 0 : 1,
       top: 18 + animationTimeline.value * 200,
-      right: animationTimeline.value * (containerWidth / 2 - 150 / 2) - 10,
+      right: -12 + animationTimeline.value * (((containerWidth / 2)) - (TIMER_WIDTH / 2) + 12),
       fontSize: 16 + animationTimeline.value * 30,
     }
   })
@@ -73,7 +73,7 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
     const containerWidth = Device.screenWidth - (animationTimeline.value * 80)
     return {
       top: 14 + animationTimeline.value * 300,
-      left: 70 + (animationTimeline.value * ((containerWidth / 2 - (175 / 2)) - 70)),
+      left: 33 + (animationTimeline.value * ((containerWidth / 2) - (150 / 2) - 33)),
     }
   })
 
@@ -85,9 +85,9 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
 
   const processingTextStyle = useAnimatedStyle(() => {
     return {
+      opacity: animationTimeline.value === 0 ? 0 : 1,
       left: -20 * (1 - animationTimeline.value),
       fontSize: 12 + animationTimeline.value * 2,
-      opacity: animationTimeline.value === 0 ? 0 : 1
     }
   })
 
@@ -102,7 +102,7 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
 
   return (
     <>
-      <Animated.View style={[styles.Background, mainViewStyle]} />
+      <Animated.View style={[styles.Background, screenBackgroundStyle]} />
       <View style={styles.Container}>
         <View style={styles.SubContainer}>
           <Animated.View style={headerStyle}>
@@ -143,6 +143,7 @@ export const CashierPaymentPending = observer(() => {
   const counter = useRef(0)
   const lottieRef = useRef(null)
 
+  const isAppMinimized = store.isAppMinimized
   const { pendingDeposits, closedTransactionIds } = store.CashierStore
   const { paymentStatusInfo, paymentParameters } = store.PaymentStore
   const { showPendingTransactionModal, homeScreenFocused } = store.AppStateStore
@@ -154,7 +155,7 @@ export const CashierPaymentPending = observer(() => {
   const { time, transactionTimedOut, totalSecondsRemaining } = useMemo(() => {
 
     const timestamp = Math.max(Date.now(), currentTimestamp - 1000)
-    const startedTime = getMillis(currentPaymentDetail?.createdDate)
+    const startedTime = getMillis(currentPaymentDetail?.createdDate || Date.now())
     const remainingTime = depositTimeout - (timestamp - startedTime)
     const totalSecondsRemaining = Math.max(Math.round(remainingTime / 1000), 0)
     const seconds = Math.max(totalSecondsRemaining % 60, 0)
@@ -235,7 +236,9 @@ export const CashierPaymentPending = observer(() => {
   useEffect(() => {
     if ([PaymentStatus.FAILED, PaymentStatus.SUCCESS].includes(currentPaymentStatus?.toLowerCase())) {
       store.AppStateStore.setShowPendingTransactionModal(false)
-      store.CashierStore.setClosedTransactionIds(Array.from(new Set([...closedTransactionIds, paymentParameters.txnid])))
+      if (showPendingTransactionModal) {
+        store.CashierStore.setClosedTransactionIds(Array.from(new Set([...closedTransactionIds, paymentParameters.txnid])))
+      }
       animationTimeline.value = 0
     }
   }, [currentPaymentStatus])
@@ -248,7 +251,7 @@ export const CashierPaymentPending = observer(() => {
   }, [transactionTimedOut])
 
   const PaymentPending = useMemo(() => {
-    return isModalVisible ? (
+    return (!isAppMinimized && isModalVisible) ? (
       <PaymentPendingContent
         time={timerValue}
         totalSecondsRemaining={totalSecondsRemaining}
@@ -257,7 +260,7 @@ export const CashierPaymentPending = observer(() => {
         onHeaderIconPress={onHeaderIconPress}
       />
     ) : null
-  }, [isModalVisible, time, onHeaderIconPress])
+  }, [isModalVisible, time, onHeaderIconPress, isAppMinimized])
 
   if (!showPendingTransactionModal && !filteredTransactions.length) return null
 

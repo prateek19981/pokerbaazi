@@ -34,7 +34,7 @@ export enum PaymentStatus {
   FAILED = 'failed'
 }
 
-export const DEPOSIT_TIMEOUT = ((5 * 60) + 1) * 1000 // 5 minutes 1 second
+export const DEPOSIT_TIMEOUT = ((15 * 60) + 1) * 1000 // 5 minutes 1 second
 export const STATUS_POLLING_INTERVAL = 5 * 1000 // 5 second
 
 export const PaymentNudgeConfig = {

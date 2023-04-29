@@ -362,7 +362,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   PaymentContainerMain: {
     paddingHorizontal: 26,
     paddingTop: 62,
-    flexGrow: 1,
+    marginTop: 10
   } as ViewStyle,
 
   PrimaryCard: {
@@ -845,7 +845,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ConfettiLottie: {
     position: 'absolute',
     width: Device.screenWidth,
-    height: 280,
+    height: 400,
+    top: 0,
   } as ViewStyle,
 
   SuccessLottie: {

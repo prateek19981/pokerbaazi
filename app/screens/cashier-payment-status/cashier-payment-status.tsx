@@ -152,6 +152,7 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
 
   const store = useStores()
 
+  const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo } = store.PaymentStore
   const { totalBalance, pendingDeposits, } = store.CashierStore
 
@@ -178,7 +179,7 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
         ) : null}
       </View>
       <CardView style={styles.PrimaryCard}>
-        <CustomLottieView source={successLottie} style={styles.SuccessLottie} autoPlay={true} loop={true}/>
+        {isAppMinimized ? <View style={styles.SuccessLottie} /> : <CustomLottieView source={successLottie} style={styles.SuccessLottie} autoPlay={true} loop={true} />}
         <View style={styles.PaymentStatusContainer}>
           <View style={styles.PaymentStatusTextContainer}>
             <CustomImage source={images['image_deposit_success']} style={styles.PaymentSuccess} />
@@ -228,6 +229,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams }) => {
 
   const [isCopied, setCopied] = useState(false)
 
+  const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo, selectedPaymentMethod } = store.PaymentStore
   const { depositCode, minDepositForAppliedCode, txnid, updatedDate } = paymentStatusInfo || {}
   const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, 'DD MMM, YYYY [at] hh:mm A')
@@ -254,7 +256,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams }) => {
   return (
     <View style={styles.PaymentContainerMain}>
       <CardView style={styles.PrimaryCard}>
-        <CustomLottieView source={failedLottie} style={styles.FailedLottie} autoPlay={true} loop={true}/>
+        {isAppMinimized ? <View style={styles.FailedLottie}/> : <CustomLottieView source={failedLottie} style={styles.FailedLottie} autoPlay={true} loop={true} />}
         <View style={styles.PaymentStatusContainer}>
           <View style={styles.PaymentStatusTextContainer}>
             <Icon name={'header-cross-filled'} size={16} color={colors.palette.redF4} />
@@ -304,6 +306,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const navigation = useNavigation()
   const store = useStores()
 
+  const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo, paymentParameters } = store.PaymentStore
   const { pendingDeposits } = store.CashierStore
   const { rcb, fppBonus, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
@@ -416,16 +419,19 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
             : null
         }
 
-        {paymentStatus === PaymentStatus.FAILED ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams}/> : null}
-
         {
-          paymentStatus === PaymentStatus.SUCCESS ? (
-            <>
-              <CustomLottieView source={confettiLottie} style={styles.ConfettiLottie} autoPlay={true} loop={true}/>
-              <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute}/>
-            </>
-          ) : null
+          paymentStatus === PaymentStatus.SUCCESS
+            ? isAppMinimized
+              ? <View style={styles.ConfettiLottie}/>
+              : <CustomLottieView source={confettiLottie} style={styles.ConfettiLottie} autoPlay={true} loop={true} speed={0.6} />
+            : null
         }
+        {
+
+        }
+        {paymentStatus === PaymentStatus.FAILED ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams}/> : null}
+        {paymentStatus === PaymentStatus.SUCCESS ? <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute} /> : null}
+
         {isFtd && isRcbExist ? (
           <View>
             <View style={styles.FtdImageContainer}>

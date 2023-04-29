@@ -2,24 +2,24 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 
+export const TIMER_WIDTH = 150
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     position: 'absolute',
+    top: 0,
     bottom: 0,
     left: 0,
     right: 0,
-    height: '100%'
   } as ViewStyle,
 
   Background: {
     position: 'absolute',
+    top: 0,
     bottom: 0,
     left: 0,
     right: 0,
     backgroundColor: colors.screenBackgroundColorLow,
-    overflow: 'hidden',
-    height: '100%'
   } as ViewStyle,
 
   SubContainer: {
@@ -64,16 +64,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     flexDirection: 'row',
     alignItems: 'center',
-    width: 175
+    justifyContent: 'space-between',
+    width: 150
   } as ViewStyle,
 
   ClockIcon: {
-    width: 25,
+    width: 20,
   } as ViewStyle,
 
   ProcessingText: {
     color: isDark ? colors.palette.whiteEA : colors.palette.greyD4D,
-    width: 150,
     height: 20,
     fontFamily: fonts.medium,
   } as TextStyle,
@@ -89,7 +89,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Timer: {
     position: 'absolute',
-    width: 150,
+    width: TIMER_WIDTH,
     color: colors.inverseBlackWhiteColor,
     fontSize: 45,
     fontFamily: fonts.semibold,

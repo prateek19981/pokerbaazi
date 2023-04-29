@@ -60,7 +60,6 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, on
     } else {
       store.ToasterStore.showDialog({
         status: DIALOG_STATE.NONE,
-        header: 'Are you sure you want to close?',
         message: translate('cashier.statusMyTransactions'),
         note: null,
         buttons: [
