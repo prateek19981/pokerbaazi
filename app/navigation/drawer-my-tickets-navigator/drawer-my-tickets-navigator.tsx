@@ -27,9 +27,7 @@ export const DrawerMyTicketsTopNavigator: React.FunctionComponent<DrawerMyTicket
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
       initialLayout={{ width: Device.screenWidth, height: 100 }}
-      sceneContainerStyle={{
-        backgroundColor: colors.screenBackgroundColorLow
-      }}
+      sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorLow }}
     >
       {tabs.map(route => (
         <Tab.Screen

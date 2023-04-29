@@ -14,9 +14,7 @@ export const DrawerMyTickets: React.FunctionComponent<DrawerMyTicketsProps> = pr
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        title={'My Tickets'}
-      />
+      <ScreenHeader title={'My Tickets'} />
       <DrawerMyTicketsTopNavigator/>
     </View>
   )

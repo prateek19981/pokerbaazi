@@ -329,7 +329,7 @@ const rootNavStateActions = (self) => {
         currentRouteName,
         previousRouteName,
       }
-      const screenViewLog = `Screen View - ${JSON.stringify(self.NavigationState)}`
+      const screenViewLog = `Screen View - ${JSON.stringify({ currentRouteName, previousRouteName })}`
       Logger.info(screenViewLog)
       Sentry.addBreadcrumb(screenViewLog)
     },

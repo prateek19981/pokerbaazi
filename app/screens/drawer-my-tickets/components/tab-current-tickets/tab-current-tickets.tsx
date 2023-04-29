@@ -43,7 +43,6 @@ export const TabCurrentTickets: React.FunctionComponent<TabCurrentTicketsProps> 
     })()
     return () => {
       store.UserTicketsStore.resetData()
-      store.UserTicketsStore.clearRequests()
     }
   }, [])
 
