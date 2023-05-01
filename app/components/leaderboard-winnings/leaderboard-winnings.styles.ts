@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
+    marginTop: 3
   },
   RankContainer: {
     paddingHorizontal: 20,
@@ -153,15 +154,18 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 8,
     backgroundColor: colors.palette.blueDCF,
   },
-
-  WinningSubTitleText: {
+  SubTitleText: {
     flex: 1,
     fontSize: 10,
-    fontWeight: '400',
     color: colors.palette.white,
     fontFamily: fonts.regular,
   },
-
+  WinningSubTitleText: {
+    flex: 1,
+    fontSize: 11,
+    color: colors.palette.white,
+    fontFamily: fonts.semibold,
+  },
   TitleText: {
     fontSize: 16,
     lineHeight: 19.2,
@@ -174,7 +178,7 @@ export const styles = StyleSheet.create({
   },
   WinningContainer: {
     // flex: 0.8,
-    // alignItems: 'center',
+    alignItems: 'center',
   },
   MyCoinContainer: {
     // alignItems: 'center',
