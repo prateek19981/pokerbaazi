@@ -113,6 +113,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginVertical: 5,
   } as ViewStyle,
 
+  Dash: {
+    height: 1,
+    width: 5,
+    backgroundColor: isDark ? colors.palette.grey41 : colors.palette.whiteD3,
+    marginRight: 3
+  } as ViewStyle,
+
   RadioButton: {
     height: 22,
     width: 22,

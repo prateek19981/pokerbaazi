@@ -360,6 +360,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   PaymentContainerMain: {
+    flex: 1,
     paddingHorizontal: 26,
     paddingTop: 62,
     marginTop: 10
@@ -376,13 +377,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'flex-end',
     paddingHorizontal: 24,
   } as ViewStyle,
-
-  FaqContainer: {
-    bottom: 0,
-    alignSelf: 'flex-end',
-    borderWidth: 5,
-    flex: 1,
-  },
 
   SectionBannerContainerContent: {
     padding: 5,
@@ -681,14 +675,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 20,
   } as TextStyle,
 
+  FaqContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    paddingBottom: 30,
+  } as ViewStyle,
+
   FaqText: {
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
-    marginTop: 60,
     fontSize: 14,
-    alignItems: 'center',
-    justifyContent: 'flex-end',
-    alignSelf: 'center',
   } as TextStyle,
 
   ClickHere: {

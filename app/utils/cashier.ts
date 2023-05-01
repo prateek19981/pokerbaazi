@@ -27,8 +27,12 @@ export const payOptionImageName = (name = '', method = '') => {
   else if (name.includes('phonepe')) return 'image_pay_phonepe'
   else if (name.includes('yespay')) return 'image_pay_yespay'
   else if (name.includes('whatsapp')) return 'image_pay_whatsapp'
-  else if (name.includes('paytm') && (method === PaymentMethodSections.UPI)) return 'image_big_paytm'
+  else if (name.includes('paytm') && (method === PaymentMethodSections.UPI)) return 'image_paytm'
   else if (name.includes('paytm')) return 'image_pay_paytm'
+  else if (name.includes('federal')) return 'image_pay_federal'
+  else if (name.includes('indusind')) return 'image_indusind'
+  else if (name.includes('cred')) return 'image_pay_cred'
+  else if (name.includes('imobile')) return 'image_pay_imobile'
   else {
     if (method === 'wallet') {
       return 'image_pay_generic_wallet'

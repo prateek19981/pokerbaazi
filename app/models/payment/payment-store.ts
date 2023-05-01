@@ -358,7 +358,7 @@ const views = self => ({
 
   get recommendedPaymentMethodList() {
     const genericMethods = []
-    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentModes.generic.forEach(option => {
+    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentMethods?.generic.forEach(option => {
       const optionCode = option.code
       if (option.type === 'wallet') {
         const wallet = self.walletsList?.find(wallet => wallet.code === optionCode)
@@ -384,7 +384,7 @@ const views = self => ({
   get recommendedNetBankingList() {
     const bankList = []
     const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
-    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentModes?.netbanking?.forEach(option => {
+    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentMethods?.netbanking?.forEach(option => {
       const bank = self.bankList.find(bank => bank.code === option.code)
       if (bank) bankList.push({
         ...bank,
@@ -402,7 +402,7 @@ const views = self => ({
   get recommendedWalletList() {
     const walletList = []
     const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
-    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentModes?.wallet?.forEach(option => {
+    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentMethods?.wallet?.forEach(option => {
       const wallet = self.walletsList.find(wallet => wallet.code === option.code)
       if (wallet) walletList.push({
         ...wallet,
@@ -420,7 +420,7 @@ const views = self => ({
   get recommendedUpiList() {
     const upiList = []
     const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
-    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentModes?.upi?.forEach(option => {
+    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentMethods?.upi?.forEach(option => {
       const upi = self.upiList.find(upi => upi.appName === option.code)
       if (upi) upiList.push({
         ...upi,

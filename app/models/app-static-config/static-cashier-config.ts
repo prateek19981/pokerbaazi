@@ -15,7 +15,7 @@ export const cashierConfig = {
   },
   paymentModesLowSuccessRate: [],
   paymentStatusPollingInterval: 5000,
-  recommendedPaymentModes: {
+  recommendedPaymentMethods: {
     generic: [
       {
         imageId: 'image_paytm',

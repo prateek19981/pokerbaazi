@@ -10,6 +10,7 @@ import { useStores } from '@models'
 import { makeStyles } from './pay-option.styles'
 
 interface PayOptionProps {
+  title: string
   optionList?: any
   type?: string
   showViewAll?: boolean
@@ -49,7 +50,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const { optionList, type, blockedOption = [], showViewAll, onMorePress, onOptionPress } = props
+  const { title, optionList, type, blockedOption = [], showViewAll, onMorePress, onOptionPress } = props
   const singularCheck = ([...blockedOption] || [])?.length > 1 ? 'are' : 'is'
   const blockedOptionText = getBlockedOptionText(blockedOption)
 
@@ -64,8 +65,8 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
     switch (type) {
       case PaymentMethodSections.RECOMMENDED: {
         return (
-          <Fragment key={index} >
-            <CustomTouchableOpacity key={`recommended-section-${index}`} style={styles.RecommendedItemContainer} onPress={() => onOptionPress(option)}>
+          <Fragment key={`recommended-section-${index}`} >
+            <CustomTouchableOpacity style={styles.RecommendedItemContainer} onPress={() => onOptionPress(option)}>
               <View style={styles.IconContainer}>
                 <CustomImage height={30} width={30} source={images[option.imageId]} resizeMode={'contain'}/>
                 {option.isDown ? <MaintenanceIcon /> : null}
@@ -79,20 +80,22 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
 
       case PaymentMethodSections.UPI: {
         return (
-          <CustomTouchableOpacity key={index} style={styles.UpiIconContainer} onPress={() => { onOptionPress(option) }}>
-            {
-              imageSource
-                ? <CustomImage source={imageSource} height={20} width={70} resizeMode={'contain'}/>
-                : <CustomText style={styles.PlaceholderOptionName}>{option.name}</CustomText>
-            }
-            {option.isDown ? <MaintenanceIcon /> : null}
-          </CustomTouchableOpacity>
+          <View key={`upi-section-${index}`} style={styles.OptionItemContainer}>
+            <CustomTouchableOpacity style={styles.UpiIconContainer} onPress={() => { onOptionPress(option) }}>
+              {
+                imageSource
+                  ? <CustomImage source={imageSource} height={20} width={70} resizeMode={'contain'}/>
+                  : <CustomText style={styles.PlaceholderOptionName}>{option.name}</CustomText>
+              }
+              {option.isDown ? <MaintenanceIcon /> : null}
+            </CustomTouchableOpacity>
+          </View>
         )
       }
 
       case PaymentMethodSections.NETBANKING: {
         return (
-          <View key={index} style={styles.InternetBankingItemContainer}>
+          <View key={`netbanking-section-${index}`} style={styles.OptionItemContainer}>
             <CustomTouchableOpacity style={styles.IconContainer} onPress={() => { onOptionPress(option) }} key={`option-${index}`}>
               {
                 imageSource
@@ -108,14 +111,18 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
 
       case PaymentMethodSections.WALLET: {
         return (
-          <CustomTouchableOpacity key={index} style={styles.IconContainer} onPress={() => { onOptionPress(option) }}>
-            {
-              imageSource
-                ? <CustomImage source={imageSource} height={25} width={25} />
-                : <CustomText style={styles.PlaceholderOptionName}>{option.name}</CustomText>
-            }
-            {option.isDown ? <MaintenanceIcon /> : null}
-          </CustomTouchableOpacity>
+          <Fragment key={index}>
+            <View key={`wallet-section-${index}`} style={styles.OptionItemContainer}>
+                <CustomTouchableOpacity key={index} style={styles.IconContainer} onPress={() => { onOptionPress(option) }}>
+                {
+                  imageSource
+                    ? <CustomImage source={imageSource} height={25} width={25} />
+                    : <CustomText style={styles.PlaceholderOptionName}>{option.name}</CustomText>
+                }
+                {option.isDown ? <MaintenanceIcon /> : null}
+              </CustomTouchableOpacity>
+            </View>
+          </Fragment>
         )
       }
 
@@ -126,29 +133,32 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
   })
 
   return (
-    <View style={styles.Container}>
-      <View style={type === PaymentMethodSections.RECOMMENDED ? styles.RecommendedContainer : styles.SubContainer}>{options}</View>
-      {
-        blockedOptionText ? (
-          <View style={styles.NoteContainer}>
-            <CustomText style={styles.NoteBold}>NOTE:</CustomText>
-            <CustomText numberOfLines={2} style={styles.Note}>
-              {`${blockedOptionText} ${singularCheck} experiencing low success rate`}
-            </CustomText>
-          </View>
-        ) : null
-      }
+    <>
+      <CustomText style={styles.SectionTitle}>{title}</CustomText>
+      <View style={styles.Container}>
+        <View style={type === PaymentMethodSections.RECOMMENDED ? null : styles.SubContainer}>{options}</View>
+        {
+          blockedOptionText ? (
+            <View style={styles.NoteContainer}>
+              <CustomText style={styles.NoteBold}>NOTE:</CustomText>
+              <CustomText numberOfLines={2} style={styles.Note}>
+                {`${blockedOptionText} ${singularCheck} experiencing low success rate`}
+              </CustomText>
+            </View>
+          ) : null
+        }
 
-      {
-        showViewAll ? (
-          <>
-            <DashLine/>
-            <CustomTouchableOpacity onPress={onMorePress} style={styles.ViewAllTextContainer}>
-              <CustomText style={styles.ViewAllText}>View All</CustomText>
-            </CustomTouchableOpacity>
-          </>
-        ) : null
-      }
-    </View>
+        {
+          showViewAll ? (
+            <>
+              <DashLine/>
+              <CustomTouchableOpacity onPress={onMorePress} style={styles.ViewAllTextContainer}>
+                <CustomText style={styles.ViewAllText}>View All</CustomText>
+              </CustomTouchableOpacity>
+            </>
+          ) : null
+        }
+      </View>
+    </>
   )
 }

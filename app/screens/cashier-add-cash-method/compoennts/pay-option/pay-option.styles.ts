@@ -3,21 +3,23 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
+  SectionTitle: {
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor,
+    fontSize: 14,
+    marginTop: 24,
+    marginBottom: 8,
+  } as TextStyle,
+
   Container: {
     backgroundColor: colors.cardViewBackgroundColor,
-    paddingHorizontal: 4,
     borderRadius: 8
   } as ViewStyle,
 
   SubContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    width: '100%'
-  } as ViewStyle,
-
-  RecommendedContainer: {
-    paddingHorizontal: 16,
-    backgroundColor: colors.cardViewBackgroundColor,
+    marginTop: 5,
   } as ViewStyle,
 
   LowSuccessRateImage: {
@@ -31,7 +33,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RecommendedItemContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingTop: 5,
+    marginVertical: 10,
+    borderRadius: 8,
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  OptionItemContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 5,
+    marginBottom: 10,
   } as ViewStyle,
 
   IconContainer: {
@@ -43,8 +55,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 5,
-    marginBottom: 10
   },
 
   UpiIconContainer: {
@@ -56,9 +66,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    overflow: 'hidden',
-    marginTop: 5,
-    marginBottom: 10
   } as ViewStyle,
 
   RecommendedText: {
@@ -72,7 +79,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DashContainer: {
     flexDirection: 'row',
     overflow: 'hidden',
-    marginVertical: 5,
   } as ViewStyle,
 
   Dash: {
@@ -82,13 +88,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 3
   } as ViewStyle,
 
-  InternetBankingItemContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginVertical: 5,
-    width: 40,
-  } as ViewStyle,
-
   PlaceholderOptionName: {
     fontFamily: fonts.regular,
     fontSize: 8,
@@ -96,7 +95,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   BankName: {
-    marginTop: 4,
+    marginTop: 5,
     fontSize: 8,
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,

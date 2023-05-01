@@ -293,8 +293,9 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams }) => {
         </View>
       </View>
 
-      <CustomText style={styles.FaqText}> Need more help?  <CustomText onPress={onNeedHelpPress} style={styles.ClickHere}>Chat with us</CustomText></CustomText>
-
+      <View style={styles.FaqContainer}>
+        <CustomText style={styles.FaqText}> Need more help?  <CustomText onPress={onNeedHelpPress} style={styles.ClickHere}>Chat with us</CustomText></CustomText>
+      </View>
     </View>
   )
 })

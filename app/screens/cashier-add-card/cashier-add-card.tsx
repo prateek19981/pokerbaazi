@@ -21,10 +21,10 @@ import { PaymentService } from '@services'
 
 import InfoIcon from './assets/info.svg'
 import Lock from './assets/lock.svg'
+import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from '../cashier-add-cash-method/assets'
 
 import { makeStyles } from './cashier-add-card.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
-import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from '../cashier-add-cash-method/assets/cards'
 
 const MAX_CARD_NUMBER_LENGTH = 23
 

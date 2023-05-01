@@ -7,7 +7,7 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { SNACKBAR_STATUS } from '@constants'
 
-import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from '../../assets/cards'
+import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from '../../assets'
 
 import { makeStyles } from './added-card-list.styles'
 

@@ -268,14 +268,13 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const RecommendedSection = useMemo(() => {
     return recommendedPaymentMethodList?.length ? (
-      <Fragment key={PaymentMethodSections.RECOMMENDED}>
-        <CustomText style={styles.CommonTitle}>Recommended</CustomText>
-        <PayOption
-          optionList={recommendedPaymentMethodList}
-          onOptionPress={onRecommendedPress}
-          type={PaymentMethodSections.RECOMMENDED}
-        />
-      </Fragment>
+      <PayOption
+        key={PaymentMethodSections.RECOMMENDED}
+        title={'Recommended'}
+        optionList={recommendedPaymentMethodList}
+        onOptionPress={onRecommendedPress}
+        type={PaymentMethodSections.RECOMMENDED}
+      />
     ) : null
   }, [recommendedPaymentMethodList, isDark])
 
@@ -286,19 +285,16 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     }
 
     return recommendedUpiList?.length ? (
-      <Fragment key={PaymentMethodSections.UPI}>
-        <CustomText style={styles.CommonTitle}>UPI</CustomText>
-        <View style={styles.NetBankingContainer}>
-          <PayOption
-            onMorePress={onMorePress}
-            optionList={recommendedUpiList}
-            onOptionPress={onAvailableAppUpiPress}
-            type={PaymentMethodSections.UPI}
-            blockedOption={getBlockedOptions(recommendedUpiList)}
-            showViewAll={upiList.length > recommendedUpiList.length}
-          />
-        </View>
-      </Fragment>
+      <PayOption
+        key={PaymentMethodSections.UPI}
+        title={'UPI'}
+        onMorePress={onMorePress}
+        optionList={recommendedUpiList}
+        onOptionPress={onAvailableAppUpiPress}
+        type={PaymentMethodSections.UPI}
+        blockedOption={getBlockedOptions(recommendedUpiList)}
+        showViewAll={upiList.length > recommendedUpiList.length}
+      />
     ) : null
   }, [upiList, isDark])
 
@@ -310,19 +306,16 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     }
 
     return recommendedNetBankingList?.length ? (
-      <Fragment key={PaymentMethodSections.NETBANKING}>
-        <CustomText style={styles.CommonTitle}>Net Banking</CustomText>
-        <View style={styles.NetBankingContainer}>
-          <PayOption
-            onMorePress={onMorePress}
-            optionList={recommendedNetBankingList}
-            onOptionPress={onNetBankingPress}
-            type={PaymentMethodSections.NETBANKING}
-            blockedOption={getBlockedOptions(recommendedNetBankingList)}
-            showViewAll={bankList.length > recommendedNetBankingList.length}
-          />
-        </View>
-      </Fragment>
+      <PayOption
+        key={PaymentMethodSections.NETBANKING}
+        title={'Net Banking'}
+        onMorePress={onMorePress}
+        optionList={recommendedNetBankingList}
+        onOptionPress={onNetBankingPress}
+        type={PaymentMethodSections.NETBANKING}
+        blockedOption={getBlockedOptions(recommendedNetBankingList)}
+        showViewAll={bankList.length > recommendedNetBankingList.length}
+      />
     ) : null
   }, [recommendedNetBankingList, isDark])
 
@@ -332,19 +325,16 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       navigation.navigate('CashierWalletList')
     }
     return recommendedWalletList?.length ? (
-      <Fragment key={PaymentMethodSections.WALLET}>
-        <CustomText style={styles.CommonTitle}>Wallets</CustomText>
-        <View style={styles.NetBankingContainer}>
-          <PayOption
-            onMorePress={onMorePress}
-            optionList={recommendedWalletList}
-            onOptionPress={onWalletPress}
-            type={PaymentMethodSections.WALLET}
-            blockedOption={getBlockedOptions(recommendedWalletList)}
-            showViewAll={walletsList.length > recommendedWalletList.length}
-          />
-        </View>
-      </Fragment>
+      <PayOption
+        key={PaymentMethodSections.WALLET}
+        title={'Wallets'}
+        onMorePress={onMorePress}
+        optionList={recommendedWalletList}
+        onOptionPress={onWalletPress}
+        type={PaymentMethodSections.WALLET}
+        blockedOption={getBlockedOptions(recommendedWalletList)}
+        showViewAll={walletsList.length > recommendedWalletList.length}
+      />
     ) : null
   }, [walletsList, isDark])
 
