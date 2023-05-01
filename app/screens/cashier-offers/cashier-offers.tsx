@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomText, CustomTouchableOpacity, GenericErrorLottie, LoadProgress, ScreenHeader } from '@components'
-import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
@@ -104,8 +104,9 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
             value={couponCode}
             returnKeyType={'done'}
             onFocus={sendFirebaseEvent}
-            style={styles.Input }
+            style={styles.Input}
             maxLength={25}
+            keyboardType={Device.OS === 'ios' ? 'ascii-capable' : 'visible-password'}
           />
           <CustomTouchableOpacity style={styles.ForgotPasswordView} onPress={() => applyForCoupon({ code: couponCode })}>
             <CustomText style={styles.ApplyText}>APPLY</CustomText>
