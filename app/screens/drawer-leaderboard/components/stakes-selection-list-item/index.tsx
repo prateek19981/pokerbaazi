@@ -33,7 +33,7 @@ export const StakeSelectionListingItem = (props: ItemPropsType) => {
           <View style={styles.titleContainer}>
             <Text style={styles.Title}>
               {label}
-              <Text style={styles.subTitle}>{`\nStakes-${props.filteredStakes[name] || stake}`}</Text>
+              <Text style={styles.subTitle}>{`\nStakes - ${props.filteredStakes[name] || stake}`}</Text>
             </Text>
 
             <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={20} />

@@ -108,7 +108,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
 
       {countDownTime && isActive && !isAfterEndDate ? <View style={styles.TimeContainer}>
         <Text style={styles.TimeText}>ENDS IN </Text>
-        <Text style={[styles.TimeText, { fontFamily: fonts.bold }]}>{countDownTime}</Text>
+        <Text style={styles.CountDownTimeText}>{countDownTime}</Text>
       </View> : null
       }
     </ImageBackground>

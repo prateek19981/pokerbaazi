@@ -9,9 +9,14 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 10,
     borderTopRightRadius: 10,
   },
+  RowContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   RankContainer: {
     paddingHorizontal: 20,
-    backgroundColor: colors.palette.green48,
+    backgroundColor: colors.palette.green71D + '80',
     paddingVertical: 3,
     marginRight: 10,
     overflow: 'hidden',
@@ -52,7 +57,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   },
   FlexSmall: {
-    flex: 0.5,
+    flex: 0.4,
     marginBottom: 6
   },
   CupContainer: {
@@ -168,12 +173,16 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   WinningContainer: {
-    flex: 0.5,
-    alignItems: 'center'
+    // flex: 0.8,
+    // alignItems: 'center',
   },
   MyCoinContainer: {
-    alignItems: 'center',
-    marginRight: 5
+    // alignItems: 'center',
+    marginRight: 15
+  },
+  CenterIcon: {
+    marginLeft: -10,
+    marginRight: 10
   },
   WinningTitleContainer: {
     flex: 1,

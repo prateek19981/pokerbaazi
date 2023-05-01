@@ -852,6 +852,7 @@ export const images = {
   'image_green_cash': getSource(require('../../components/leaderboard-winnings/assets/green-cash/green-cash.png')),
   'image_blue_arrow_right': getSource(require('../../components/leaderboard-winnings/assets/blue-right-arrow/blue-right-arrow.png')),
   'image_gold_shield': getSource(require('../../components/leaderboard-winnings/assets/gold-shield/gold-shield.png')),
+  'image_ranking_badge': getSource(require('../../components/leaderboard-winnings/assets/ranking-badge/ranking-badge.png')),
   'image_green_cash_notes': getSource(require('../../components/leaderboard-winnings/assets/green-cash-notes/green-cash-notes.png')),
   'image_profit_micro': getSource(require('../../screens/drawer-leaderboard/assets/profits-micro/profits_micro.png')),
   'image_profit_low': getSource(require('../../screens/drawer-leaderboard/assets/profits-low/profits_low.png')),
@@ -911,7 +912,7 @@ export const images = {
   'image_seat_reserved': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/seat-reserved.png')),
   'image_top_up': getSource(require('../../screens/poker-tables/poker-table-view/components/table-top-up-button/assets/top-up-icon-v2.webp')),
   'image_remove_chips': getSource(require('../../screens/poker-tables/poker-table-view/components/table-remove-chips/assets/remove-chips-icon.png')),
-  'image_table_leaderboard_icon': getSource(require('../../screens/poker-tables/poker-table-view/components/table-leaderboard-button/assets/leaderboard-icon.png')),
+  'image_table_leaderboard_icon': getSource(require('../../screens/poker-tables/poker-table-view/components/table-leaderboard-button/assets/image-leaderboard-icon.png')),
   'image_hand_strength_meter': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/hand-strength-meter.png')),
 
   'image_close': getSource(require('../../screens/poker-tables/poker-table-view/components/table-close-button/assets/close.png')),

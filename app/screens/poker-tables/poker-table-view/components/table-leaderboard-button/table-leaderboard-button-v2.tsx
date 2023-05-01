@@ -173,8 +173,8 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     return null
   } else {
     return (
-      <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard}>
-        <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} />
+      <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard} activeOpacity={0.9}>
+        <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} height={26} width={26}/>
         {leaderboardData?.leaderboardId ? (
           <CircularProgress
             ref={circleRef}
@@ -183,7 +183,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
             fill={progress}
             maxValue={100}
             style={styles.CircleProgress}
-            tintColor={colors.palette.yellow42}
+            tintColor={colors.palette.yellowPC}
             backgroundColor={colors.palette.black18}
           />
         ) : null}

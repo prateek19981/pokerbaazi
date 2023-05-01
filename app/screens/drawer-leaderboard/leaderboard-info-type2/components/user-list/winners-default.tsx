@@ -104,7 +104,7 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
       </View>
       <View style={styles.TimeContainer}>
         <Text style={styles.TimeText}>ENDS IN </Text>
-        <Text style={[styles.TimeText, { fontFamily: fonts.bold }]}>{countDownTime}</Text>
+        <Text style={styles.CountDownTimeText}>{countDownTime}</Text>
       </View>
 
       <CustomGradient colors={['#21D9BD', '#44A527']} useAngle={true} angle={45} style={[styles.rowDirection, styles.activeBadge]}>

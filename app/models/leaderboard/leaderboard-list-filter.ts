@@ -154,7 +154,7 @@ export const LeaderboardListFilterModel = types
       return data.filter(item => {
         const dateSliced = formatDate(new Date(), `${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_mm_ss}`) || ''
         const isLeaderboardFinished = checkIsBefore(`${item.endDate} ${item.startTime}`, `${dateSliced}`)
-        return !isLeaderboardFinished
+        return !isLeaderboardFinished || item.isActive
       })
     },
     filterPromotions: (data: any = []) => {

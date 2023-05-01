@@ -80,7 +80,7 @@ const getCountDown = (startTime, endTime) => {
 //     "paidPlaces": 90,
 //     "lbEndTime": "2023-03-23 18:00:00",
 //     "topPrize": "1600",
-//     "rank": 100,
+//     "rank": 80,
 //     "coins": 0.4,
 //     "winning": "1600"
 // }
@@ -113,27 +113,29 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
     const { rank, paidPlaces, topPrize, countDownTime } = getData()
     return (
       <CustomGradient
-        colors={[colors.palette.purple381, colors.palette.purple6E0, colors.palette.purple6E0]}
+        colors={[colors.palette.grey33, colors.palette.red818, colors.palette.red818]}
         style={styles.Layer2Container}
+        angle={90}
+        useAngle={true}
       >
         <View style={styles.TimeContainer}>
           <CustomText style={styles.WinningSubTitleText}>
             ENDS IN: <CustomText>{countDownTime}</CustomText>
           </CustomText>
         </View>
+        <View style={styles.RowContainer}>
         <View style={styles.MyCoinContainer}>
           <GradientText style={styles.RankText}>#{rank}</GradientText>
           <CustomText style={styles.WinningSubTitleText}>My Rank</CustomText>
         </View>
-        <View style={styles.FlexSmall}>
           <CustomImage source={images['image_blue_arrow_right']} height={20} width={20}></CustomImage>
         </View>
+        <View style={styles.RowContainer}>
+          <CustomImage source={images['image_green_cash_notes']} height={30} width={30} style={styles.CenterIcon}></CustomImage>
         <View style={styles.WinningContainer}>
           <GradientText style={styles.RankText}>#{paidPlaces}</GradientText>
           <CustomText style={styles.WinningSubTitleText}>Paid Ranks</CustomText>
         </View>
-        <View style={styles.FlexSmall}>
-          <CustomImage source={images['image_green_cash_notes']} height={30} width={30}></CustomImage>
         </View>
         <View style={styles.Layer2Sections}>
           <View style={styles.PrizeContainer}>
@@ -154,7 +156,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
     const { rank, topPrize, winning, coins, countDownTime } = getData()
     // const countDownTime = getCountDownTime(lb_end_time)
     return (
-      <CustomGradient colors={[colors.palette.blueDA1, colors.palette.blue0DF]} style={styles.Layer2Container}>
+      <CustomGradient colors={[colors.palette.green028, colors.palette.greenA57]} style={styles.Layer2Container} useAngle={true} angle={90}>
         <View style={styles.RankContainer}>
           <CustomText style={styles.WinningSubTitleText}>RANK-{rank}</CustomText>
         </View>
@@ -164,6 +166,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
             ENDS IN: <CustomText>{countDownTime}</CustomText>
           </CustomText>
         </View>
+        <View style={styles.RowContainer}>
         <View style={styles.MyCoinContainer}>
           <CustomText style={styles.CoinText}>
             <CustomImage source={images['image_coin_stack_icon']} height={12} width={12}></CustomImage>{' '}
@@ -171,15 +174,14 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
           </CustomText>
           <CustomText style={styles.WinningSubTitleText}>My Coins</CustomText>
         </View>
-        <View style={styles.FlexSmall}>
           <CustomImage source={images['image_blue_arrow_right']} height={20} width={20}></CustomImage>
         </View>
+        <View style={styles.RowContainer}>
+          <CustomImage source={images['image_ranking_badge']} height={30} width={30} style={styles.CenterIcon}></CustomImage>
         <View style={styles.WinningContainer}>
           <CustomText style={styles.TitleText}>{convertNumberToCommasKLC(winning, false, true)}</CustomText>
           <CustomText style={styles.WinningSubTitleText}>Winnings</CustomText>
         </View>
-        <View style={styles.FlexSmall}>
-          <CustomImage source={images['image_gold_shield']} height={30} width={30}></CustomImage>
         </View>
         <View style={styles.Layer2Sections}>
           <View style={styles.PrizeContainer}>

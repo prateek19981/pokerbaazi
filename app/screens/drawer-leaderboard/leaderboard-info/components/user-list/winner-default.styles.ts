@@ -37,6 +37,12 @@ export const styles = StyleSheet.create({
     color: colors.background,
     fontFamily: fonts.regular,
   },
+  CountDownTimeText: {
+    fontSize: 12,
+    color: colors.background,
+    fontFamily: fonts.bold,
+    marginTop: -1
+  },
   Nametext: {
     fontSize: 10,
     color: colors.text,
