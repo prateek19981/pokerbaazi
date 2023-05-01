@@ -1,7 +1,9 @@
 import * as SFS2X from 'sfs2x-api'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { Device } from '@baazi-games/rn-utils-device'
+import { SfsConnector } from '../../connector'
 
-export default async function loginRequest(userName, sessionId = null, firebaseToken = null) {
+export default async function loginRequest(this:SfsConnector, userName, sessionId = null, firebaseToken = null) {
   try {
     Logger.log('loginRequest', userName, sessionId, firebaseToken)
     const data = new SFS2X.SFSObject()
@@ -10,6 +12,7 @@ export default async function loginRequest(userName, sessionId = null, firebaseT
       sessionId,
       userId: 0,
       firebaseToken,
+      appType: Device.appType
     })
     data.putUtfString('data', res)
     this.sfs.addEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin, this)
