@@ -191,7 +191,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         await store.AppStateStore.updateAppSessionCount()
         await store.AppStaticConfigStore.fetchAppStaticConfig()
         setIsInitialConfigLoading(false)
-        store.AppStaticConfigStore.fetchAppStaticConfig()
+        store.AppBannersStore.fetchAppBanners()
         store.AuthStore.setAutoOpenTrueCallerModal(false)
 
         trackScreenView('Home')
