@@ -1,6 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { Device } from '@utils'
 import { CustomImageStyle } from '@components'
 import { ImageStyle } from 'app/components/custom-fast-image'
 
@@ -176,11 +175,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium
   } as TextStyle,
 
+  DescriptionContainer: {
+    flexDirection: 'row',
+    alignContent: 'center',
+  } as ViewStyle,
+
   Description: {
-    color: colors.palette.black80,
+    color: isDark ? colors.palette.greyA6A : colors.palette.black80,
     fontFamily: fonts.regular,
     fontSize: 11,
   } as TextStyle,
+
+  InfoIcon: {
+    width: 11,
+    height: 11,
+    marginLeft: 4,
+    marginTop: 1,
+  },
 
   RightFlex: {
     justifyContent: 'space-between',

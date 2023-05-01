@@ -111,6 +111,8 @@
     "withdrawableBalanceInfoHeader": "Withdrawable Balance",
     "withdrawableBalanceInfoMessage": "This represents the amount of real money that you can withdraw. In case you have used one of our deposit codes, there might be a coin criteria restriction on this withdrawable balance.",
     "withdrawableBalanceInfoNote": "You may withdraw your winnings anytime",
+    "depositBalanceInfoHeader": "Deposit Cash",
+    "depositBalanceInfoMessage": "..",
     "practiceChipInfoHeader": "Practice Chips",
     "practiceChipInfoMessage": "Practice chips can be used to play on practice tables and do not have any monetary value.\nYou can log in and claim __DAILY_CLAIM_PRACTICE_CHIPS__ practice chips daily.",
     "lockedAmountInfoHeader": "Releasable Deposit",

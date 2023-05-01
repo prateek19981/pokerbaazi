@@ -3,8 +3,27 @@ import { Animated, RefreshControl, ScrollView, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTouchableOpacity, FTDBonusTileView, Icon, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import {
+  CardView,
+  CustomImage,
+  CustomImageBackground,
+  CustomPressable,
+  CustomText,
+  CustomTouchableOpacity,
+  FTDBonusTileView,
+  Icon,
+  ScreenHeader,
+} from '@components'
+import {
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  getDateDifferenceWithInputFormat,
+  images,
+  TIME_HANDS,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+} from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
@@ -109,6 +128,20 @@ const getBonusText = (bonusType) => {
   }
 }
 
+const RightContainer = ({ amount, description, onPress }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  return (
+    <CustomPressable useRn={false} style={styles.BlueBox} onPress={onPress}>
+      <CustomText style={styles.Amount}>{`\u20B9 ${convertNumberToCommasKLC(amount, false, true)}`}</CustomText>
+      <View style={styles.DescriptionContainer}>
+        <CustomText style={styles.Description}>{description}</CustomText>
+        <Icon name={'info-icon-cashier'} size={11} style={styles.InfoIcon} color={isDark ? colors.palette.greyA6A : colors.palette.black80}/>
+      </View>
+    </CustomPressable>
+  )
+}
+
 export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observer(() => {
 
   const navigation = useNavigation()
@@ -165,6 +198,18 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
       message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
     }
     store.ToasterStore.showDialog({ status, header, message, note, buttons, dynamicValues })
+  }).current
+
+  const openWithdrawableModal = useRef(() => {
+    openDialog('accountApi.withdrawableBalanceInfoHeader', 'accountApi.withdrawableBalanceInfoMessage',)
+  }).current
+
+  const openDepositModal = useRef(() => {
+    openDialog('accountApi.depositBalanceInfoHeader', 'accountApi.depositBalanceInfoMessage',)
+  }).current
+
+  const openRealCashBonusModal = useRef(() => {
+    openDialog('accountApi.realCashInfoHeader', 'accountApi.realCashInfoMessage',)
   }).current
 
   const openPracticeChipsModal = useRef(() => {
@@ -297,13 +342,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     </CustomTouchableOpacity>
   )).current
 
-  const RightContainer = ({ amount, description }) => {
-    return <View style={styles.BlueBox}>
-      <CustomText style={styles.Amount}>{`\u20B9 ${convertNumberToCommasKLC(amount, false, true)}`}</CustomText>
-      <CustomText style={styles.Description}>{description}</CustomText>
-    </View>
-  }
-
   const onTransactionNavigation = useRef(() => {
     navigation.navigate('CashierTransactions')
   }).current
@@ -330,9 +368,9 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         </CustomImageBackground>
 
         <View style={styles.RightFlex}>
-          <RightContainer amount={depositAmount} description={translate('cashier.depositCash')} />
-          <RightContainer amount={bonus} description={translate('cashier.promoBalance')} />
-          <RightContainer amount={winAmount} description={translate('cashier.winnings')} />
+          <RightContainer amount={depositAmount} description={translate('cashier.depositCash')} onPress={openDepositModal} />
+          <RightContainer amount={bonus} description={translate('cashier.promoBalance')} onPress={openRealCashBonusModal} />
+          <RightContainer amount={winAmount} description={translate('cashier.winnings')} onPress={openWithdrawableModal} />
         </View>
 
       </CardView>

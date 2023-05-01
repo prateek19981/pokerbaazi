@@ -1,7 +1,7 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomButton, CustomTouchableOpacity, CustomText, Icon } from '@components'
+import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
@@ -52,12 +52,13 @@ export const CashierBalanceItem: React.FunctionComponent<CashierBalanceItemProps
         <View style={styles.ActionButtonContainer}>
           {
             !!actionButtonLabel && (
-              <CustomButton
-                containerStyle={isActionButtonDisabled ? { ...styles.ButtonContainer, ...styles.DisabledButton } : styles.ButtonContainer}
+              <CustomPressable
+                useRn={true}
+                style={isActionButtonDisabled ? { ...styles.ButtonContainer, ...styles.DisabledButton } : styles.ButtonContainer}
                 onPress={onActionButtonPress}
-                title={actionButtonLabel}
-                titleStyle={styles.ButtonText}
-              />
+              >
+                <CustomText style={styles.ButtonText}>{actionButtonLabel}</CustomText>
+              </CustomPressable>
             )
           }
         </View>

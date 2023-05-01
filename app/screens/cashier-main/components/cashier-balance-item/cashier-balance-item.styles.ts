@@ -52,7 +52,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: colors.palette.lightblue,
     backgroundColor: colors.cardViewBackgroundColor,
     paddingVertical: 7.5,
-    borderRadius: 6
+    borderRadius: 6,
+    borderWidth: 1,
+    alignItems: 'center'
   } as ViewStyle,
 
   DisabledButton: {

@@ -2,9 +2,9 @@ import React, { useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { BonusTimer, CardView, CustomImage, CustomText, Icon } from '@components'
+import { BonusTimer, CustomImage, CustomPressable, CustomText, Icon } from '@components'
 
-import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
@@ -29,7 +29,7 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
   ).current
 
   return (
-    <CardView isTouchable={true} style={styles.SmallCardView} onPress={navigateTo && onPress}>
+    <CustomPressable cardView={true} useRn={true} style={styles.SmallCardView} onPress={navigateTo && onPress}>
       <View style={styles.Row}>
         <View style={styles.CardIconOffsetContainer}>
           <CustomImage source={images[icon]} style={styles.CardIconOffset} />
@@ -40,6 +40,6 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
         </View>
       </View>
       <Icon name={'ios-arrow-forward'} color={colors.palette.grey646} size={16} />
-    </CardView>
+    </CustomPressable>
   )
 }
