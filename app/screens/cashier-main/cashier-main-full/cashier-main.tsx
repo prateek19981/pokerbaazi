@@ -322,7 +322,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
             <CustomText style={styles.TotalBalanceDesc}>{translate('cashier.totalBalance')}</CustomText>
           </View>
 
-          <CustomTouchableOpacity onPress={onTransactionNavigation} style={styles.TransactionContainer}>
+          <CustomTouchableOpacity hitSlop={{ top: 10, bottom: 20, left: 10, right: 10 }} onPress={onTransactionNavigation} style={styles.TransactionContainer}>
             <CustomText style={styles.Transactions}>{translate('cashier.allTransactions')}</CustomText>
             <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} />
           </CustomTouchableOpacity>
