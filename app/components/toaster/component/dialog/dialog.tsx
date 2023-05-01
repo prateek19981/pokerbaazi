@@ -124,7 +124,7 @@ export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
         </View>
         <View style={styles.AlertInfoContainer}>
           <View style={styles.InfoContainer}>
-            <CustomText style={styles.TitleText}>{header}</CustomText>
+            {header ? <CustomText style={styles.TitleText}>{header}</CustomText> : null}
             {description && description.map((text, index) => {
               return <CustomText key={index} style={styles.InfoText}>{styledText(text)}</CustomText>
             })}

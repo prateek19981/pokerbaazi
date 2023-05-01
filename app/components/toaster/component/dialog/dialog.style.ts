@@ -25,7 +25,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     marginTop: 50,
     marginBottom: 30,
-    minHeight: Device.verticalScale(100),
+    // minHeight: Device.verticalScale(100),
     justifyContent: 'space-between',
   } as ViewStyle,
 
