@@ -105,6 +105,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
             returnKeyType={'done'}
             onFocus={sendFirebaseEvent}
             style={styles.Input }
+            maxLength={25}
           />
           <CustomTouchableOpacity style={styles.ForgotPasswordView} onPress={() => applyForCoupon({ code: couponCode })}>
             <CustomText style={styles.ApplyText}>APPLY</CustomText>

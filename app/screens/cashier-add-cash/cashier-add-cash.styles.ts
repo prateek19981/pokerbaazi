@@ -354,6 +354,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     height: 35,
     minWidth: 60,
+    maxWidth: 200,
     borderColor: colors.inverseBlackWhiteColor,
     borderRadius: 6,
     borderWidth: 1,

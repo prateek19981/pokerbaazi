@@ -152,7 +152,7 @@ const AddCashCardView = observer(({ amount, goBackRoute, goBackRouteParams }: an
           rightIcon={
             appliedDepositCode ? (
               <View style={styles.CouponView}>
-                <CustomText style={styles.CouponCodeText}>{appliedDepositCode}</CustomText>
+                <CustomText style={styles.CouponCodeText} numberOfLines={1}>{appliedDepositCode}</CustomText>
                 <CustomTouchableOpacity onPress={() => store.PaymentStore.updateAppliedDepositCode('')} style={styles.CrossButtonView}>
                   <Icon name={'header-cross-filled'} size={14} color={colors.inverseBlackWhiteColor} />
                 </CustomTouchableOpacity>
