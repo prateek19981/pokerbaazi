@@ -201,15 +201,15 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   }).current
 
   const openWithdrawableModal = useRef(() => {
-    openDialog('accountApi.withdrawableBalanceInfoHeader', 'accountApi.withdrawableBalanceInfoMessage',)
+    openDialog('cashier.winnings', 'accountApi.withdrawableBalanceInfoMessage',)
   }).current
 
   const openDepositModal = useRef(() => {
-    openDialog('accountApi.depositBalanceInfoHeader', 'accountApi.depositBalanceInfoMessage',)
+    openDialog('cashier.depositCash', 'accountApi.depositBalanceInfoMessage',)
   }).current
 
   const openRealCashBonusModal = useRef(() => {
-    openDialog('accountApi.realCashInfoHeader', 'accountApi.realCashInfoMessage',)
+    openDialog('cashier.promoBalance', 'accountApi.realCashInfoMessage',)
   }).current
 
   const openPracticeChipsModal = useRef(() => {
