@@ -105,6 +105,8 @@ export const coreEnv = {
   TRUECALLER_IOS_CONFIG: {
     APP_KEY: 'R5kOxbd782c496edb4d538c4ef8649782a8bf',
     APP_LINKS: 'https://si04d92a2c39424f1ba31151fd7c055ea7.truecallerdevs.com'
-  }
+  },
+
+  CASHIER_FAQ_MSITE: 'https://mobile.pokerbaazi.com/static-web/faq-deposit.html',
 
 }

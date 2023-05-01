@@ -946,4 +946,5 @@ export const images = {
   'image_ellipses': getSource(require('../../screens/nps-home-screen/assets/ellipse.webp')),
   'image_empty_circle': getSource(require('../../screens/nps-home-screen/assets/empty-circle.webp')),
   'image_blue_bg': getSource(require('../../screens/cashier-main/assets/cashier-blue-bg.webp')),
+  'image_cashier_faq': getSource(require('../../screens/cashier-main/assets/cashier-faq.webp')),
 }

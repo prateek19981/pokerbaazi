@@ -13,10 +13,21 @@ import { useTheme } from '@theme'
 import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader, Loader } from '../components'
 
 import { makeStyles } from './cashier-main.styles'
+import { config } from '@config'
 
 export interface CashierMainFullProps {}
 
 const otherSectionItems = [
+  {
+    title: translate('accountApi.cashierFAQ'),
+    description: translate('accountApi.cashierFaqDescription'),
+    icon: 'image_cashier_faq',
+    navigateTo: 'BrowserView',
+    options: JSON.stringify({
+      uri: config.CASHIER_FAQ_MSITE,
+      showHeader: false,
+    }),
+  },
   {
     title: translate('accountApi.cashierMyTransactionsTitle'),
     description: translate('accountApi.cashierMyTransactionsSubText'),
@@ -471,6 +482,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               icon={item.icon}
               navigateTo={item.navigateTo}
               timer={ item.navigateTo === 'PostSignupBonus' ? timer : 0}
+              options={item.options}
             />
           ))
       }

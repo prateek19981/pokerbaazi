@@ -124,4 +124,5 @@ export const coreEnv = {
 
   // M-SITE PAGES
   LEADERBOARD_COIN_MSITE: 'https://mobile.alphabetabox.com/static-web/coins-msite.html',
+  CASHIER_FAQ_MSITE: 'https://mobile.alphabetabox.com/static-web/faq-deposit.html',
 }

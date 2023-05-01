@@ -309,7 +309,9 @@
     "cashierWithdrawRemoveFeeText": "Remove this fee by playing more",
     "cashierWithdrawRemoveFeeSubText": "Click on the arrow to go to the lobby.",
     "TournamentPopupHeader": "All Tickets",
-    "registeredViaPhone": "Please login using your registered phone number and OTP."
+    "registeredViaPhone": "Please login using your registered phone number and OTP.",
+    "cashierFAQ": "FAQ",
+    "cashierFaqDescription": "All your Deposit and Withdrawal queries answered"
   },
 
   "authApi": {
