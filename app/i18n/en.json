@@ -311,7 +311,7 @@
     "TournamentPopupHeader": "All Tickets",
     "registeredViaPhone": "Please login using your registered phone number and OTP.",
     "cashierFAQ": "FAQ",
-    "cashierFaqDescription": "All your Deposit and Withdrawal queries answered"
+    "cashierFaqDescription": "Deposit and Withdrawal queries answered"
   },
 
   "authApi": {
