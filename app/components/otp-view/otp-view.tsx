@@ -10,7 +10,7 @@ import { CustomPressable, CustomText, CustomTextInput } from '../custom-native-c
 import { makeStyles } from './otp-view.styles'
 
 const OTP_LENGTH = 6
-const OtpPlaceholder = new Array(OTP_LENGTH).fill(0).map((_, index) => index)
+const OtpPlaceholder = Array(OTP_LENGTH).fill(0).map((_, index) => index)
 
 const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
   const {
@@ -36,8 +36,8 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
   const [errorMsg, setErrorMsg] = useState(message)
 
   const handleFocusInput = () => {
-    otpInputRef.current.blur()
-    otpInputRef.current.focus()
+    otpInputRef.current?.blur()
+    otpInputRef.current?.focus()
   }
 
   const onTextChange = (text) => {
@@ -114,14 +114,14 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
           onLayout={onLayout}
           style={styles.TextInput}
           maxLength={6}
-          keyboardType="number-pad"
+          keyboardType={'number-pad'}
           onChangeText={onTextChange}
           onFocus={onFocus}
           onBlur={onBlur}
-          textContentType="oneTimeCode"
+          textContentType={'oneTimeCode'}
           caretHidden={true}
           value={otp}
-          keyboardAppearance="dark"
+          keyboardAppearance={'dark'}
           ref={otpInputRef}
           contextMenuHidden={true}
           selectionColor={colors.palette.black0E}
@@ -143,7 +143,7 @@ const Otp: FunctionComponent<OtpViewProps> = observer((props) => {
           })}
         </CustomPressable>
       </View>
-      {errorMsg !== '' && <CustomText style={styles.ErrorText}>{errorMsg}</CustomText>}
+      {errorMsg ? <CustomText style={styles.ErrorText}>{errorMsg}</CustomText> : null}
     </View>
   )
 })
