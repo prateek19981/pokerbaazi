@@ -51,13 +51,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.green22,
     marginTop: 8,
     borderRadius: 4,
-    paddingHorizontal: 6,
-    paddingVertical: 4,
-    flex: 1,
-    justifyContent: 'center',
+    padding: 4,
     alignItems: 'center',
-    minHeight: 24,
-    width: 110
+    width: 120
   } as ViewStyle,
 
   LeftTextStatus: {
@@ -67,9 +63,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   DepositCodeContainer: {
-    flex: 1.4,
+    flex: 1.2,
     marginHorizontal: 15,
-    justifyContent: 'flex-end'
+  } as ViewStyle,
+
+  RevertContainer: {
+    width: 60,
   } as ViewStyle,
 
   ScissorIcon: {
@@ -171,12 +170,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContentContainer: {
     paddingVertical: 12,
   } as ViewStyle,
+
   SubLabelText: {
     fontSize: 12,
     color: isDark ? colors.palette.whiteEA : colors.palette.greyFC,
     paddingHorizontal: 15,
     marginTop: 10
   } as TextStyle,
+
   CashbackContainer: {
     borderTopWidth: 1,
     borderColor: colors.palette.greyEB,
@@ -184,32 +185,38 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 5
   } as ViewStyle,
+
   RowContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center'
   } as ViewStyle,
+
   Title: {
     fontSize: 12,
     lineHeight: 16,
     color: colors.palette.black80,
   } as TextStyle,
+
   Value: {
     fontSize: 14,
     lineHeight: 16.8,
     color: colors.palette.black80,
     fontFamily: fonts.medium,
   } as TextStyle,
+
   NetTitle: {
     fontFamily: fonts.bold,
     marginTop: 3
   } as TextStyle,
+
   MarginTop: {
     marginTop: 7
-  },
+  } as ViewStyle,
+
   TransactionRow: {
-    justifyContent: 'center',
-    flexDirection: 'row'
+    flexDirection: 'row',
+    alignItems: 'center'
   } as ViewStyle,
 
 })

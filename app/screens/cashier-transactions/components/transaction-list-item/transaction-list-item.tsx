@@ -171,7 +171,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
           </View>
 
           <View style={styles.TransactionRow}>
-          <CustomTouchableOpacity
+            <CustomTouchableOpacity
               disabled={!statusConfig.isStatusTouchable || !transaction.isFraud}
               onPress={onStatusPress}
               style={[styles.LeftTextStatusContainer, { backgroundColor: statusConfig.backgroundColor }]}
@@ -179,24 +179,24 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
               <CustomText numberOfLines={1} style={styles.LeftTextStatus}>{statusConfig.statusLabel || transaction.status}</CustomText>
             </CustomTouchableOpacity>
 
-          <View style={styles.DepositCodeContainer}>
-            <DepositCode depositCode={transaction.depositCode}/>
-            <DropDownArrow
-              label={statusConfig.dropDownLabel}
-              isVisible={statusConfig.showDropDown || showBreakup || (transaction.subType === 'Deposit' && transaction.status === 'Failed' && transaction.gatewayId)}
-              isStatusDetailVisible={isStatusDetailVisible}
-              onPress={() => setStatusDetailVisible(!isStatusDetailVisible)}
-            />
-          </View>
+            <View style={styles.DepositCodeContainer}>
+              <DepositCode depositCode={transaction.depositCode}/>
+              <DropDownArrow
+                label={statusConfig.dropDownLabel}
+                isVisible={statusConfig.showDropDown || showBreakup || (transaction.subType === 'Deposit' && transaction.status === 'Failed' && transaction.gatewayId)}
+                isStatusDetailVisible={isStatusDetailVisible}
+                onPress={() => setStatusDetailVisible(!isStatusDetailVisible)}
+              />
+            </View>
 
             {
               (statusConfig.showRevert && !transaction.isFraud) &&
-              <CustomButton onPress={() => onRevertPress(transaction.transId, transactionType)} title={'Revert'} />
+              <CustomButton style={styles.RevertContainer} onPress={() => onRevertPress(transaction.transId, transactionType)} title={'Revert'} />
             }
           </View>
         </View>
         {
-          isStatusDetailVisible && transaction.tournament && (transaction.isFraud || statusConfig.showDropDown)
+          isStatusDetailVisible && (transaction.tournament || transaction.isFraud || statusConfig.showDropDown)
             ? <TransactionStatusBreakup data={statusConfig} transaction={transaction} />
             : null
         }
