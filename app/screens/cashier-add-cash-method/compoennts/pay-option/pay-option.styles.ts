@@ -20,6 +20,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginTop: 5,
+    marginHorizontal: 16,
   } as ViewStyle,
 
   LowSuccessRateImage: {
@@ -39,7 +40,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   OptionItemContainer: {
-    flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 5,
@@ -98,6 +98,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 5,
     fontSize: 8,
     color: colors.inverseBlackWhiteColor,
+    width: 40,
+    textAlign: 'center'
   } as TextStyle,
 
   NoteContainer: {
@@ -129,7 +131,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ViewAllTextContainer: {
-    padding: 5,
+    padding: 6,
     alignItems: 'center',
   },
 
