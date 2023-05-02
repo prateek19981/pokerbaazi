@@ -21,7 +21,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
-import { GAME_LIST_TYPE, LOBBY_TYPE, TOURNEY_FILTERS } from '@constants'
+import { GAME_LIST_TYPE, LEADERBOARD_TABS, LOBBY_TYPE, TOURNEY_FILTERS } from '@constants'
 
 import { HomeTourneyTopNavigator } from '../../navigation/home-tourney-navigator'
 
@@ -66,8 +66,8 @@ const dropDownData = [
   {
     title: 'Leaderboards',
     IconName: 'lobby-drawer-leaderboard',
-    navigateTo: 'Leaderboards',
-    navigationParams: { uri: '', screen: 'Tournament', goBackRoute: null, goBackRouteParams: null },
+    navigateTo: 'TournamentLeaderboard',
+    navigationParams: { listType: LEADERBOARD_TABS.tournaments.name, uri: '', screen: 'Tournament', goBackRoute: null, goBackRouteParams: null },
   },
   {
     title: 'How to play poker',

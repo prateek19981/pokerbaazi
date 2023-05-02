@@ -10,7 +10,7 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { Device, images, TRACK_EVENTS, parseBool, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { config } from '@config'
-import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_LIST_TYPE, LEADERBOARD_TABS, LOBBY_ID } from '@constants'
 
 import { LobbyBuyinModal, AOFModalBuyIn } from './components'
 import { HomeCashGamesSortModal } from '../home-cash-games-sort-modal/home-cash-games-sort-modal'
@@ -38,11 +38,11 @@ const dropDownDataCash = [
   {
     title: 'Leaderboards',
     IconName: 'lobby-drawer-leaderboard',
-    navigateTo: 'Leaderboards',
+    navigateTo: 'CashLeaderboards',
     navigationParams: {
       screen: 'Cash',
       goBackRoute: 'HomeCashGames',
-      goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME },
+      goBackRouteParams: { listType: LEADERBOARD_TABS.cashGames.name, gameListType: GAME_LIST_TYPE.CASH_GAME },
     },
   },
   {

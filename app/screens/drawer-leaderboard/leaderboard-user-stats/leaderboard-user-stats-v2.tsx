@@ -38,11 +38,11 @@ const LeaderHeader = () => {
           <CustomText style={styles.ColumnHeaderText}>Winning Ledger</CustomText>
         </View>
         <View style={styles.ColumnPrizeContainer}>
-          <CustomImage source={images.image_leaderboard_stats_money} style={styles.ColumnHeaderImage}/>
+          <CustomImage source={images.image_leaderboard_stats_money} style={styles.ColumnHeaderImage} />
           <CustomText style={styles.ColumnHeaderText}>Prize</CustomText>
         </View>
         <View style={styles.ColumnRankContainer}>
-          <CustomImage source={images.image_leaderboard_stats_rank} style={styles.ColumnHeaderImage}/>
+          <CustomImage source={images.image_leaderboard_stats_rank} style={styles.ColumnHeaderImage} resizeMode='contain'/>
           <CustomText style={styles.ColumnHeaderText}>Rank</CustomText>
         </View>
       </View>
