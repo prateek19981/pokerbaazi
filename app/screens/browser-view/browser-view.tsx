@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import ProgressWebView from 'react-native-progress-webview'
 import tinycolor from 'tinycolor2'
 
-import { LoadProgress, ScreenHeader, StatusBar } from '@components'
+import { CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader, StatusBar } from '@components'
 import { deeplinkNavigate, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { Sentry } from '@services'
@@ -32,6 +32,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     onNavigationStateChange,
     injectedJavaScript = '',
     avoidKeyboard = false,
+    showCross = false,
     onBackButtonPress,
     goBackRoute,
     goBackRouteParams
@@ -90,15 +91,26 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     }
   }, [])
 
+  const CrossIconComponent = () => {
+    return (
+    <CustomTouchableOpacity style={styles.CrossContainer} onPress={navigation.goBack}>
+      <Icon name={'header-cross'} size={24} color={isDarkBg ? colors.palette.white : colors.palette.black00}/>
+    </CustomTouchableOpacity>
+    )
+  }
+  console.log(uri)
+
   return uri ? (
     <ContainerView behavior={'padding'} style={styles.Container}>
       {!!parseBool(showHeader) && (
         <ScreenHeader
           title={title}
+          showBackButton={!showCross}
           onBackButtonPress={onHeaderBackPress}
           containerStyle={{ backgroundColor: headerColor }}
           backButtonColor={isDarkBg ? colors.palette.white : colors.palette.black00}
           titleColor={isDarkBg ? colors.palette.white : colors.palette.black00}
+          rightComponent={showCross ? <CrossIconComponent/> : null}
         />
       )}
       <StatusBar barStyle={isDarkBg ? 'light-content' : 'dark-content'} translucent={true}/>

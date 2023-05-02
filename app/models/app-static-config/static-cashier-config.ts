@@ -18,16 +18,22 @@ export const cashierConfig = {
   recommendedPaymentMethods: {
     generic: [
       {
-        imageId: 'image_paytm',
-        displayName: 'Paytm Wallet',
-        code: 'PAYTM',
-        type: 'wallet',
+        imageId: 'image_pay_gpay',
+        displayName: 'Google Pay',
+        code: 'GPay',
+        type: 'upi',
       },
       {
-        imageId: 'image_axis',
-        displayName: 'Axis Bank',
-        code: 'NB_AXIS',
-        type: 'netbanking',
+        imageId: 'image_pay_gpay',
+        displayName: 'Google Pay',
+        code: 'GooglePay',
+        type: 'upi',
+      },
+      {
+        imageId: 'image_pay_phonepe',
+        displayName: 'PhonePe UPI',
+        code: 'PhonePe',
+        type: 'upi',
       },
     ],
     netbanking: [

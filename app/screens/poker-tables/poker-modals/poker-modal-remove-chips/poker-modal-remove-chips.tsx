@@ -164,12 +164,12 @@ const RemoveChipsModalComponent = memo(
           <View style={styles.ContentContainer}>
             <View style={styles.CurrentChipsContainer}>
               <CustomText style={styles.CurrentChipsText}>{translate('pokerTable.currentChips')}</CustomText>
-              <CustomText style={styles.CurrentChipsValue}>{translate('pokerTable.rupee')}{currentChips}</CustomText>
+              <CustomText style={styles.CurrentChipsValue}>{translate('common.rupee')}{currentChips}</CustomText>
             </View>
             <View style={styles.Divider} />
             <View style={styles.SliderContainer}>
               <View style={styles.InputBox}>
-                <CustomText style={styles.RupeeSymbol}>{translate('pokerTable.rupee')}</CustomText>
+                <CustomText style={styles.RupeeSymbol}>{translate('common.rupee')}</CustomText>
                 <CustomTextInput
                   ref={inputRef}
                   underlineColorAndroid={null}

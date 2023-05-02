@@ -13,14 +13,14 @@ import { makeStyles } from './added-card-list.styles'
 
 const cardTypeImage = (type) => {
   switch (type) {
-    case 'visa': return VISA
-    case 'mastercard': return MASTER
-    case 'american-express': return AMEX
-    case 'discover': return DISCOVER
-    case 'jcb': return JCB
-    case 'maestro': return AMEX
-    case 'rupay': return RUPAY
-    case 'diners': return DINERS
+    case 'VISA': return VISA
+    case 'MASTERCARD': return MASTER
+    case 'AMERICAN-EXPRESS': return AMEX
+    case 'DISCOVER': return DISCOVER
+    case 'JCB': return JCB
+    case 'MAESTRO': return AMEX
+    case 'RUPAY': return RUPAY
+    case 'DINERS': return DINERS
     default: return MAESTRO
   }
 }
@@ -119,8 +119,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
   return (
     <>
       {(cards || []).map((card, index) => {
-        const typeOfCard = getCardType(card.cardNo)
-        const SVG = cardTypeImage(typeOfCard)
+        const SVG = cardTypeImage(getCardType(card.cardNo))
         let shouldShow = false
         if (card.cardNo !== "" && card.cardNo === selectedCard) {
           shouldShow = true

@@ -88,7 +88,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     sections.push({ type: PaymentMethodSections.WALLET })
 
     return sections
-  }, [])
+  }, [savedCardsList])
 
   const onNetBankingPress = async (bank) => {
     if (isPayU) store.PaymentStore.updateSelectedNetBankingOption(bank)

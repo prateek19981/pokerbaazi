@@ -107,6 +107,6 @@ export const coreEnv = {
     APP_LINKS: 'https://si04d92a2c39424f1ba31151fd7c055ea7.truecallerdevs.com'
   },
 
-  CASHIER_FAQ_MSITE: 'https://mobile.pokerbaazi.com/static-web/faq-deposit.html',
+  CASHIER_FAQ_MSITE: 'https://mobile.alphabetabox.com/static-web/faq-deposit.html',
 
 }

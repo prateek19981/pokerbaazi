@@ -10,6 +10,7 @@ import { useStores } from '@models'
 
 import { SectionCardProps } from './cashier-other-item.props'
 import { makeStyles } from './cashier-other-item.styles'
+import { config } from '@config'
 
 export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (props) => {
   const navigation = useNavigation()
@@ -19,12 +20,11 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
   const { navigateTo, icon, title, description, options, timer } = props
 
   const onPress = useRef(() => {
-    if (options)
-      navigation.navigate(navigateTo, JSON.parse(options))
-    else {
-      navigateTo === 'PostSignupBonus' && trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_CLICKED_CASHIER, store.AuthStore)
-      navigation.navigate(navigateTo)
+    navigateTo === 'PostSignupBonus' && trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_CLICKED_CASHIER, store.AuthStore)
+    if (navigateTo === 'BrowserView' && options.uri === config.CASHIER_FAQ_MSITE) {
+      options.uri = `${config.CASHIER_FAQ_MSITE}?${store.UserStore.getChatBotQueryString()}`
     }
+    navigation.navigate(navigateTo, options)
   }
   ).current
 

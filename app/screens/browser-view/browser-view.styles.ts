@@ -20,6 +20,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.screenBackgroundColorLow,
+  } as ViewStyle,
+
+  CrossContainer: {
+    paddingHorizontal: 5
   } as ViewStyle
 
 })

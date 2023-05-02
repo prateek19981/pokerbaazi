@@ -1,4 +1,7 @@
 {
+  "common": {
+    "rupee": "₹"
+  },
   "welcome": {
     "indiaBiggestPlatform": "India's Biggest Poker Platform",
     "register": "REGISTER",
@@ -312,7 +315,7 @@
     "cashierWithdrawRemoveFeeSubText": "Click on the arrow to go to the lobby.",
     "TournamentPopupHeader": "All Tickets",
     "registeredViaPhone": "Please login using your registered phone number and OTP.",
-    "cashierFAQ": "FAQ",
+    "cashierFAQ": "Frequently Asked Questions",
     "cashierFaqDescription": "Deposit and Withdrawal queries answered"
   },
 
@@ -538,7 +541,6 @@
     "fairPlayMessage": "Any user found playing with multiple accounts will be permanently banned",
     "refundTitle": "Amount has been refunded as you already have a ticket to \"__TOURNAMENT_NAME__\"",
     "removeChips": "Remove Chips",
-    "rupee": "₹",
     "removeChipsCheckboxLabel": "Auto Remove Chips",
     "allinOrFold": "All-in or Fold",
     "currentChips": "Current chip-stack",

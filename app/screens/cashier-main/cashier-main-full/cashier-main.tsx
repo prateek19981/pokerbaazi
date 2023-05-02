@@ -42,10 +42,12 @@ const otherSectionItems = [
     description: translate('accountApi.cashierFaqDescription'),
     icon: 'image_cashier_faq',
     navigateTo: 'BrowserView',
-    options: JSON.stringify({
+    options: {
+      title: 'Helpdesk',
       uri: config.CASHIER_FAQ_MSITE,
-      showHeader: false,
-    }),
+      showHeader: true,
+      showCross: true,
+    },
   },
   {
     title: translate('accountApi.cashierMyTransactionsTitle'),
@@ -133,7 +135,7 @@ const RightContainer = ({ amount, description, onPress }) => {
   const styles = makeStyles(colors, isDark)
   return (
     <CustomPressable useRn={false} style={styles.BlueBox} onPress={onPress}>
-      <CustomText style={styles.Amount}>{`\u20B9 ${convertNumberToCommasKLC(amount, false, true)}`}</CustomText>
+      <CustomText style={styles.Amount}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(amount, false, true)}`}</CustomText>
       <View style={styles.DescriptionContainer}>
         <CustomText style={styles.Description}>{description}</CustomText>
         <Icon name={'info-icon-cashier'} size={11} style={styles.InfoIcon} color={isDark ? colors.palette.greyA6A : colors.palette.black80}/>
@@ -356,7 +358,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
             style={styles.ImageContainer}
           >
             <View style={styles.BalanceContainer}>
-              <CustomText style={styles.TotalBalance}>{`\u20B9 ${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
+              <CustomText style={styles.TotalBalance}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
               <CustomText style={styles.TotalBalanceDesc}>{translate('cashier.totalBalance')}</CustomText>
             </View>
 

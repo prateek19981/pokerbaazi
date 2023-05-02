@@ -171,13 +171,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Amount: {
     color: colors.customButtonTextColor,
     fontSize: 14,
-    lineHeight: 19,
     fontFamily: fonts.medium
   } as TextStyle,
 
   DescriptionContainer: {
     flexDirection: 'row',
-    alignContent: 'center',
+    alignItems: 'center',
   } as ViewStyle,
 
   Description: {
@@ -187,10 +186,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   InfoIcon: {
-    width: 11,
-    height: 11,
     marginLeft: 4,
-    marginTop: 1,
   },
 
   RightFlex: {

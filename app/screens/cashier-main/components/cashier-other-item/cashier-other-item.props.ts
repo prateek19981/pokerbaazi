@@ -3,6 +3,6 @@ export interface SectionCardProps {
   description?: string
   icon?: string
   navigateTo?: string,
-  options?: string
+  options?: any
   timer?: number
 }

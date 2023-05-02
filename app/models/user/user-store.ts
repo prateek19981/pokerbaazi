@@ -30,7 +30,7 @@ const userActions = (self) => ({
       currentLBWinnings,
     } = data
     if (personalInformation) {
-      self.personalInformation = personalInformation
+      self.personalInformation = { ...(self.personalInformation || {}), ...personalInformation }
       if (personalInformation.username) {
         self.rootStore.AuthStore.saveUsername(personalInformation.username)
       }
@@ -253,7 +253,7 @@ const userActions = (self) => ({
       const { personalInformation, password, kyc } = result?.msg || {}
       const { activeMethod = '', kycRemainingStep = 4 } = kyc
       if (personalInformation) {
-        self.personalInformation = personalInformation
+        self.personalInformation = { ...(self.personalInformation || {}), ...personalInformation }
       }
       self.kycRemainingSteps = { ...self.kycRemainingSteps, kycRemainingStep, activeMethod }
       self.rootStore.ChangePasswordStore.updatePasswordStatus(password?.status || 0)
@@ -566,13 +566,23 @@ const userActions = (self) => ({
   }),
 
   getProfileQueryString: () => {
-    const { personalInformation } = self
-    const { firstName = '', lastName = '', email = '', mobile = '' } = personalInformation
+    const { firstName = '', lastName = '', email = '', mobile = '' } = self.personalInformation
     return getQueryString([
       { key: 'email', value: email },
       { key: 'fullname', value: `${firstName} ${lastName}`.trim() },
       { key: 'mobile', value: mobile },
     ])
+  },
+
+  getChatBotQueryString: () => {
+    const { uuid, username, mobile, email } = self.personalInformation
+    return getQueryString({
+      username,
+      email,
+      auth_code: username,
+      auth_id: uuid,
+      mobile_no: mobile,
+    })
   },
 })
 
@@ -689,8 +699,7 @@ const leaderboardWinningActions = (self) => ({
     try {
       const firebaseUserData = yield Firestore.getUserData()
       if (firebaseUserData?.user_lb_winnings && firebaseUserData?.user_lb_winnings.length) {
-        const filtered = firebaseUserData.user_lb_winnings.filter(item => item.stake === STAKE_TYPES.HIGH || item.stake === STAKE_TYPES.MID || item.stake === STAKE_TYPES.LOW || item.stake === STAKE_TYPES.MICRO)
-        self.leaderboardWinningsModals = filtered
+        self.leaderboardWinningsModals = firebaseUserData.user_lb_winnings.filter(item => item.stake === STAKE_TYPES.HIGH || item.stake === STAKE_TYPES.MID || item.stake === STAKE_TYPES.LOW || item.stake === STAKE_TYPES.MICRO)
       }
     } catch (error) {
       // return false
