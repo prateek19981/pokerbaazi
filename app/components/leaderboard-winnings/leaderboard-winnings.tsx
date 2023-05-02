@@ -75,6 +75,17 @@ const getCountDown = (startTime, endTime) => {
   return countDownTime
 }
 
+// const currentLBWinnings = {
+//   "leaderboardId": 36623,
+//   "leaderboardGroupId": 1253,
+//   "paidPlaces": 90,
+//   "lbEndTime": "2023-03-23 18:00:00",
+//   "topPrize": "1600",
+//   "rank": 91,
+//   "coins": 0.4,
+//   "winning": "1600"
+// }
+
 export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
   const navigation = useNavigation()
   const store = useStores()
