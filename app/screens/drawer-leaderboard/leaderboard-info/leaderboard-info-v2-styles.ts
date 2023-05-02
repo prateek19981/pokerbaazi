@@ -41,7 +41,6 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       height: 24,
       width: 24,
       borderRadius: 12,
-      margin: 5
     },
     IosInfoContainer: {
       flexDirection: 'row',

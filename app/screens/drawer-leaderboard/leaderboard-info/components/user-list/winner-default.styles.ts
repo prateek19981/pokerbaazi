@@ -117,5 +117,9 @@ export const styles = StyleSheet.create({
   },
   GlowContainer: {
     position: 'absolute'
+  },
+  InfoIconContainer: {
+    margin: 8,
+    alignSelf: 'flex-start'
   }
 })

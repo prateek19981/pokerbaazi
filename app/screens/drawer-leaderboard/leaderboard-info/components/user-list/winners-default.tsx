@@ -67,7 +67,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
       {/* <WinnerGlow /> */}
       {/* <CustomImage source={ images['image_sun_rays']} height={200} width={200} /> */}
 
-      {renderInfoIcon && renderInfoIcon()}
+      {renderInfoIcon && <View style={styles.InfoIconContainer}>{renderInfoIcon()}</View>}
 
       <View style={styles.AvatarInfo}>
           <CustomImage source={ images['image_sun_rays']} height={200} width={200} style={styles.GlowContainer}/>

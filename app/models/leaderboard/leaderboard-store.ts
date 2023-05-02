@@ -159,11 +159,14 @@ const leaderboardActions = (self) => ({
       const { msg } = yield Api.getMyLeaderboards(params)
       self.myLeaderboardData = msg || {}
       self.myLeaderboardData.mostLeaderboard.forEach(item => {
-        if (!item.isActive) {
-          item.userData.rank = 0
-          item.userData.coins = 'N/A'
-          item.userData.winnings = 'N/A'
-        }
+        item.userData.rank = 0
+        item.userData.coins = 'N/A'
+        item.userData.winnings = 'N/A'
+      })
+      self.myLeaderboardData.recentLeaderboard.forEach(item => {
+        const dateObj = new Date()
+        dateObj.setDate(dateObj.getDate() - 2)
+        item.endDate = formatDate(dateObj, DATE_FORMAT.YYYY_MM_DD)
       })
     } catch (e) {
       return null

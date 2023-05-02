@@ -111,7 +111,6 @@ const AnimatedInfo = React.memo(({ containerStyle, textStyle, backgroundColor, o
     onPress={openInfoModal}
   >
     <View style={containerStyle}>
-      {/* <Animated.Text numberOfLines={1} style={animated ? styling : textStyle}>{text}</Animated.Text> */}
       <Icon name="info-icon-big" color={colors.text} size={12} />
       <Animated.View style={animatedView}>
         <CustomText numberOfLines={1} style={textStyle}>{text}</CustomText>

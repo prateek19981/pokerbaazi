@@ -5,7 +5,7 @@ import { makeStyles } from './my-leaderboard-list-item.styles'
 import SmallCupIcon from '../../assets/small-cup-icon.svg'
 import { colors, useTheme } from '@theme'
 import { CustomGradient, CustomImage, CustomPressable, CustomText, Icon, Tooltip } from '@components'
-import Animated, { SlideInLeft, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import Animated, { SlideInLeft, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import {
   checkDateInBetween,
   checkIsAfter,
@@ -205,13 +205,16 @@ export const MyLeaderboardListItem = ({ item, index, listType, promotionType, se
   ]
 
   const animatedRight = useAnimatedStyle(() => {
+    const opacity = interpolate(position.value, [150, 0], [0, 1])
     return {
       right: position.value,
       position: 'absolute',
       height: 140,
-      width: position.value === 150 ? '0%' : '50%',
+      // width: position.value === 150 ? '0%' : '50%',
+      width: '50%',
       borderRadius: 10,
-      opacity: position.value < 100 ? 1 : 0,
+      opacity
+      // opacity: position.value < 100 ? 1 : 0,
     }
   })
 
