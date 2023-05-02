@@ -371,6 +371,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<FlatList>) 
           keyExtractor={(item) => `${item.section || item.rank}`}
           ListHeaderComponent={renderHeader}
           estimatedItemSize={60}
+          stickyHeaderIndices={showEmptyComponentInList ? [2] : [1]}
         />
       )}
     </>

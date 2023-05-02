@@ -177,7 +177,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   WinningContainer: {
-    alignItems: 'center',
+    // alignItems: 'center',
   },
   MyCoinContainer: {
     marginRight: 10
