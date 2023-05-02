@@ -1,7 +1,7 @@
 import React, { Fragment } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { images, payOptionImageName } from '@utils'
 import { PaymentMethodSections } from '@constants'
 import { useTheme } from '@theme'
@@ -153,7 +153,8 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
             <>
               <DashLine/>
               <CustomTouchableOpacity onPress={onMorePress} style={styles.ViewAllTextContainer}>
-                <CustomText style={styles.ViewAllText}>View All</CustomText>
+                <CustomText style={styles.ViewAllText}>MORE</CustomText>
+                <Icon name={'more-arrow'} size={12} color={isDark ? colors.palette.whiteEA : colors.palette.blue04}/>
               </CustomTouchableOpacity>
             </>
           ) : null

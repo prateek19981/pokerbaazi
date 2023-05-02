@@ -349,44 +349,44 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const CashBalanceSection = () => {
     return (
       <>
-      <CardView style={styles.CardView}>
-        <CustomImageBackground
-        source={images.image_blue_bg}
-        imageStyle={styles.BgImage}
-        style={styles.ImageContainer}
-        >
-          <View style={styles.BalanceContainer}>
-            <CustomText style={styles.TotalBalance}>{`\u20B9 ${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
-            <CustomText style={styles.TotalBalanceDesc}>{translate('cashier.totalBalance')}</CustomText>
+        <CardView style={styles.CardView}>
+          <CustomImageBackground
+            source={images.image_blue_bg}
+            imageStyle={styles.BgImage}
+            style={styles.ImageContainer}
+          >
+            <View style={styles.BalanceContainer}>
+              <CustomText style={styles.TotalBalance}>{`\u20B9 ${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
+              <CustomText style={styles.TotalBalanceDesc}>{translate('cashier.totalBalance')}</CustomText>
+            </View>
+
+            <CustomTouchableOpacity hitSlop={{ top: 10, bottom: 20, left: 10, right: 10 }} onPress={onTransactionNavigation} style={styles.TransactionContainer}>
+              <CustomText style={styles.Transactions}>{translate('cashier.allTransactions')}</CustomText>
+              <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} />
+            </CustomTouchableOpacity>
+
+          </CustomImageBackground>
+
+          <View style={styles.RightFlex}>
+            <RightContainer amount={depositAmount} description={translate('cashier.depositCash')} onPress={openDepositModal} />
+            <RightContainer amount={bonus} description={translate('cashier.promoBalance')} onPress={openRealCashBonusModal} />
+            <RightContainer amount={winAmount} description={translate('cashier.winnings')} onPress={openWithdrawableModal} />
           </View>
 
-          <CustomTouchableOpacity hitSlop={{ top: 10, bottom: 20, left: 10, right: 10 }} onPress={onTransactionNavigation} style={styles.TransactionContainer}>
-            <CustomText style={styles.Transactions}>{translate('cashier.allTransactions')}</CustomText>
-            <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} />
-          </CustomTouchableOpacity>
+        </CardView>
+        <View style={styles.TableTopButtons}>
 
-        </CustomImageBackground>
-
-        <View style={styles.RightFlex}>
-          <RightContainer amount={depositAmount} description={translate('cashier.depositCash')} onPress={openDepositModal} />
-          <RightContainer amount={bonus} description={translate('cashier.promoBalance')} onPress={openRealCashBonusModal} />
-          <RightContainer amount={winAmount} description={translate('cashier.winnings')} onPress={openWithdrawableModal} />
-        </View>
-
-      </CardView>
-      <View style={styles.TableTopButtons}>
-
-        <CustomPressable animated={true} onPress={() => onAddCashPress(translate('cashier.addCash'), "Cash Balance Section")} style={[styles.Button, styles.LeftButton]}>
+          <CustomPressable animated={true} onPress={() => onAddCashPress(translate('cashier.addCash'), "Cash Balance Section")} style={[styles.Button, styles.LeftButton]}>
             <Icon name={'plus'} color={colors.palette.whiteFF} size={20} style={styles.Icon} />
-          <CustomText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomText>
-        </CustomPressable>
+            <CustomText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomText>
+          </CustomPressable>
 
-        <CustomPressable animated={true} onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), "Cash Balance Section")} style={[styles.Button, styles.RightButton]}>
-            <Icon name={'minus'} color={colors.palette.whiteFF} size={20} style={styles.Icon} />
-          <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
-        </CustomPressable>
+          <CustomPressable animated={true} onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), "Cash Balance Section")} style={[styles.Button, styles.RightButton]}>
+              <Icon name={'minus'} color={colors.palette.whiteFF} size={20} style={styles.Icon} />
+            <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
+          </CustomPressable>
 
-      </View>
+        </View>
       </>
     )
   }

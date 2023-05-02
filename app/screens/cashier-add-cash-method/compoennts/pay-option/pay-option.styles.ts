@@ -131,15 +131,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ViewAllTextContainer: {
-    padding: 6,
+    padding: 8,
     alignItems: 'center',
+    justifyContent: 'space-between',
+    flexDirection: 'row'
   },
 
   ViewAllText: {
     fontSize: 12,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
-    paddingHorizontal: 10,
+    paddingHorizontal: 6,
   } as TextStyle,
 
 })

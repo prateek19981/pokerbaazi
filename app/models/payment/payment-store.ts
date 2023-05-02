@@ -421,7 +421,7 @@ const views = self => ({
     const upiList = []
     const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
     self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentMethods?.upi?.forEach(option => {
-      const upi = self.upiList.find(upi => upi.appName === option.code)
+      const upi = self.upiList.find(upi => option.code?.includes(upi.code))
       if (upi) upiList.push({
         ...upi,
         ...option,

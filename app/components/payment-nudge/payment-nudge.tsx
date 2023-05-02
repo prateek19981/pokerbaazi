@@ -94,6 +94,10 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, is
     onCloseNudgePress(pendingDeposit.txnId)
   }
 
+  const onNudgePress = () => {
+    navigation.navigate('CashierTransactions')
+  }
+
   useEffect(() => {
     if (transactionTimedOut && isPending) {
       store.CashierStore.forceFailPayment(pendingDeposit.txnId)
@@ -121,6 +125,7 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, is
       actionTextStyle={isPending && styles.Timer}
       showShadow={false}
       LeftIconComponent={isPending ? LeftIconComponent : null}
+      onContainerPress={onNudgePress}
     />
   )
 }

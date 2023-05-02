@@ -66,7 +66,7 @@ export const cashierConfig = {
     ],
     upi: [
       {
-        code: 'GPay',
+        code: 'GPay|GooglePay',
       },
       {
         code: 'PhonePe',

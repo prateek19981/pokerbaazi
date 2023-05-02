@@ -55,7 +55,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ContentContainer: {
-    flexGrow: 1,
+    flex: 1,
   } as ViewStyle,
 
   CVVContainer: {
@@ -74,7 +74,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   UpiList: {
     marginTop: 24,
-    paddingHorizontal: 20
   } as ViewStyle,
 
   ExpiryInputContainer: {
@@ -146,20 +145,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   RecommendedContainer: {
     backgroundColor: colors.inverseWhiteBlackColor,
-    paddingRight: 15,
-    paddingLeft: 16,
+    paddingHorizontal: 20,
+    borderBottomWidth: 1,
+    borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB
   } as ViewStyle,
 
   RecommendedImageContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginVertical: '2%'
   } as ViewStyle,
 
   QuickPayButton: {
     height: 30,
     marginLeft: 14,
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green04,
     alignItems: 'center',
     justifyContent: 'center',
     width: Device.horizontalScale(60),
@@ -192,8 +191,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderBottomWidth: 1,
-    borderColor: colors.palette.greyEB,
     height: 60
   } as ViewStyle,
 })
