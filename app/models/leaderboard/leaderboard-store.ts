@@ -159,9 +159,11 @@ const leaderboardActions = (self) => ({
       const { msg } = yield Api.getMyLeaderboards(params)
       self.myLeaderboardData = msg || {}
       self.myLeaderboardData.mostLeaderboard.forEach(item => {
-        item.userData.rank = 0
-        item.userData.coins = 'N/A'
-        item.userData.winnings = 'N/A'
+        if (!item.isActive) {
+          item.userData.rank = 0
+          item.userData.coins = 'N/A'
+          item.userData.winnings = 'N/A'
+        }
       })
     } catch (e) {
       return null
