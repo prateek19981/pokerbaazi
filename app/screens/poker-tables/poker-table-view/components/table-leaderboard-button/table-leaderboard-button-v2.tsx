@@ -49,7 +49,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   const animate = () => {
     'worklet'
-    const first = delayedAnimation(4000, withTiming(100))
+    const first = delayedAnimation(4000, withTiming(96))
     const second = delayedAnimation(6000, withTiming(0))
     const animation = withSequence(first, second)
     width.value = withRepeat(animation, 2, true)
@@ -178,7 +178,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         {leaderboardData?.leaderboardId ? (
           <CircularProgress
             ref={circleRef}
-            size={26}
+            size={24}
             width={3}
             fill={progress}
             maxValue={100}
