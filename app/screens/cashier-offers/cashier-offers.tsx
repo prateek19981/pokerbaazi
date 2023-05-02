@@ -50,7 +50,8 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
   }
 
   const onChangeHandler = (text) => {
-    setCouponCode(text)
+    const regex = /[`¥£€•~!@#$%^&*()_|+\-=?;:'",.<>{}[\]\\/]/gi
+    setCouponCode(text.replace(regex, ''))
   }
 
   const applyForCoupon = ({ code = '', minDeposit = 0 }) => {
