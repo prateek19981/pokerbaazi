@@ -139,7 +139,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SaveCardSectionContainer: {
     backgroundColor: colors.cardViewBackgroundColor,
-    padding: 16,
+    paddingVertical: 8,
     borderRadius: 8,
   } as ViewStyle,
 

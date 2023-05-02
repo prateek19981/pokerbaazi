@@ -6,12 +6,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: colors.cardViewBackgroundColor
+    backgroundColor: colors.cardViewBackgroundColor,
+    paddingVertical: 5
   } as ViewStyle,
 
   AddNewCardWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
+    paddingHorizontal: 16,
     flex: 1
   } as ViewStyle,
 

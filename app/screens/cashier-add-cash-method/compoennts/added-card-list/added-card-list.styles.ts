@@ -50,15 +50,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   AddedCardContainer: {
-    backgroundColor: colors.cardViewBackgroundColor,
-    // paddingVertical: 16,
-    // marginLeft: 14,
-    // paddingRight: 18,
-    // padding: 14,
-    // borderBottom: 'dashed',
-    // borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
-    // borderBottomWidth: 1,
-    // borderRadius: 10
+    paddingVertical: 5,
+    paddingHorizontal: 16,
   } as ViewStyle,
 
   AddedCardInfoContainer: {
