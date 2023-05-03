@@ -13,6 +13,7 @@ import { CustomPressable, CustomText } from '../custom-native-components'
 import SectionRedirection from '../common-assets/section-redirection.svg'
 
 import { styles } from './leaderboard-daily-winnings-cash-list.styles'
+import { LEADERBOARD_TABS } from '@constants'
 
 type DailyWinningsProps = {
   leaderboardType: 'LEADERBOARD_WINNINGS' | 'LEADERBOARD_VIEW_ALL' | 'LEADERBOARD_WHAT'
@@ -29,8 +30,8 @@ const leaderboardInfo = {
   LEADERBOARD_VIEW_ALL: {
     key: 'LEADERBOARD_VIEW_ALL',
     subTitle: 'View All Leaderboards',
-    navigateTo: 'Leaderboards',
-    navigationParams: {},
+    navigateTo: 'CashLeaderboards',
+    navigationParams: { listType: LEADERBOARD_TABS.cashGames.name },
     imageSource: images.image_leaderboard_background_green,
   },
   LEADERBOARD_WHAT: {

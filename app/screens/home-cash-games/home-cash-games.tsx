@@ -42,7 +42,8 @@ const dropDownDataCash = [
     navigationParams: {
       screen: 'Cash',
       goBackRoute: 'HomeCashGames',
-      goBackRouteParams: { listType: LEADERBOARD_TABS.cashGames.name, gameListType: GAME_LIST_TYPE.CASH_GAME },
+      listType: LEADERBOARD_TABS.cashGames.name,
+      goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME },
     },
   },
   {
