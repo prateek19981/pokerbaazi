@@ -251,8 +251,16 @@ export const CashierPaymentPending = observer(() => {
     }
   }, [transactionTimedOut])
 
+  useEffect(() => {
+    if (isAppMinimized) {
+      lottieRef.current?.reset()
+    } else {
+      lottieRef.current?.play()
+    }
+  }, [isAppMinimized])
+
   const PaymentPending = useMemo(() => {
-    return (!isAppMinimized && isModalVisible) ? (
+    return isModalVisible ? (
       <PaymentPendingContent
         time={timerValue}
         totalSecondsRemaining={totalSecondsRemaining}
@@ -261,7 +269,7 @@ export const CashierPaymentPending = observer(() => {
         onHeaderIconPress={onHeaderIconPress}
       />
     ) : null
-  }, [isModalVisible, time, onHeaderIconPress, isAppMinimized])
+  }, [isModalVisible, time, onHeaderIconPress])
 
   if (!showPendingTransactionModal && !filteredTransactions.length) return null
 
