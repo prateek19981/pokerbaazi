@@ -134,13 +134,6 @@ const LobbyBuyInModalComponent = memo(
 
     const onPressBuyIn = () => {
       validateBuyInAmount(false)
-      trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
-        gameType: GameVariants[gameId],
-        listType,
-        bigBlind,
-        buyinAmount: buyInData.sliderContent,
-        screenName: store.NavigationState.currentRouteName || "",
-      })
       onPress?.(parseInt(buyInData.sliderContent))
       // setBuyInInput(buyInData.maxBuyIn)
       // sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
@@ -492,7 +485,8 @@ export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
             reJoin: !!sitOutRefId,
             uniquePlayerId: sitOutRefId,
             isJoinSimilar: false,
-            prevUniquePlayerId
+            prevUniquePlayerId,
+            bigBlind: zoomGameSelected?.current.bigBlind
           }
         )
       } else if (zoomGameSelected?.current?.lobbyId === LOBBY_ID.RING_GAME) {

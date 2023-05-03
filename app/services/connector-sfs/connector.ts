@@ -897,6 +897,7 @@ export class SfsConnector extends SfSBaseConnector {
             roomId: room.roomHandler.room.name,
             serverAddress: room.roomHandler.serverAddress,
             newGameEngine: true,
+            isAutoOpen: true,
           }
           this.fireLobbyDataEvent('zoom-go-to-table', result)
         }
@@ -929,7 +930,8 @@ export class SfsConnector extends SfSBaseConnector {
         newGameEngine: true,
         gameId: table.gameId || 1,
         numberOfSeats: table.numberOfSeats,
-        coinTypeId: table.coinTypeId
+        coinTypeId: table.coinTypeId,
+        isAutoOpen: true,
       }
       this.fireLobbyDataEvent('zoom-go-to-table', result)
     })

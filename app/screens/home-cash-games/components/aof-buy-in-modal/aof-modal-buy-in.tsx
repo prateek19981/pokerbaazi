@@ -81,13 +81,6 @@ const AOFModalBuyInComponent = memo(
     }
 
     const onPressBuyIn = () => {
-      trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
-        gameType: GameVariants[gameId],
-        listType: GAME_LIST_TYPE.All_IN_OR_FOLD,
-        screenName: store.NavigationState.currentRouteName || "",
-        bigBlind,
-        buyinAmount: buyInData.minBuyIn
-      })
       onPress()
     }
 
@@ -224,7 +217,7 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
     bigBlind: null,
     smallBlind: null,
     gameId: 1,
-    listType: null
+    listType: null,
   })
 
   const [buyInData, setBuyInState] = useState({

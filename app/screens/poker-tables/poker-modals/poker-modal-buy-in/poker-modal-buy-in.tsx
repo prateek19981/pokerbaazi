@@ -48,7 +48,7 @@ enum BUY_IN_MESSAGE_CODE {
 
 const PokerModalBuyInComponent = memo(
   forwardRef((props: PokerModalBuyInComponentProps, ref) => {
-    const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, listType, onModalHide } = props
+    const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, listType, onModalHide, roomId } = props
     const navigation = useNavigation()
     const store = useStores()
 
@@ -260,6 +260,7 @@ const PokerModalBuyInComponent = memo(
         listType,
         bigBlind: gameBigBlind,
         buyinAmount: buyInData.sliderContent,
+        roomId
       })
       await joinGame(parseInt(buyInData.sliderContent), buyInData.itemsList[1].isActive)
     }).current
@@ -651,7 +652,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       currGameState.current = gameState
 
       const { gameBigBlind, gameSmallBlind, gameId, isCashGame, isZoomGame, isPracticeGame, isPrivateTable } = gameState
-      const listType = isCashGame ? GAME_LIST_TYPE.CASH_GAME : isPracticeGame ? GAME_LIST_TYPE.PRACTICE_GAME : isZoomGame ? GAME_LIST_TYPE.ZOOM_GAME : isPrivateTable ? GAME_LIST_TYPE.PRIVATE_GAME : ''
+      const listType = isPrivateTable ? GAME_LIST_TYPE.PRIVATE_GAME : isCashGame ? GAME_LIST_TYPE.CASH_GAME : isPracticeGame ? GAME_LIST_TYPE.PRACTICE_GAME : isZoomGame ? GAME_LIST_TYPE.ZOOM_GAME : ''
       setData({ ...data, gameBigBlind, gameSmallBlind, gameId, listType })
 
       buyInModalRef.current?.setIsLoading(true)
@@ -719,6 +720,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       gameId={data.gameId}
       onModalHide={hide}
       listType={data.listType}
+      roomId={table.roomId}
     />
   )
 })

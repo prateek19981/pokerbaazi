@@ -4,7 +4,7 @@ import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { GAME_TYPE } from '@constants'
 
-async function processJoinTable(this: SfsConnector, response) {
+async function processJoinTable(this: SfsConnector, response, buyInAmount) {
   try {
     if (response.tablesToJoin.length) {
       response.tablesToJoin.forEach(table => {
@@ -25,7 +25,10 @@ async function processJoinTable(this: SfsConnector, response) {
           newGameEngine: true,
           gameId: table.roomProperties.miniGameTypeId || 1,
           numberOfSeats: table.roomProperties.tableSize,
-          coinTypeId: table.roomProperties.coinTypeId
+          coinTypeId: table.roomProperties.coinTypeId,
+          bigBlind: table.roomProperties.bigBlind,
+          buyInAmount: buyInAmount || table.roomProperties.minbuyin || 0
+          // min buyin in case of Join similar
         }
         this.fireLobbyDataEvent('zoom-go-to-table', result)
       })
@@ -85,7 +88,7 @@ async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams
         },
         {
           triggerAction: LOBBY_JOIN_GAME_TABLE,
-          processMethod: processJoinTable,
+          processMethod: (response) => processJoinTable.call(this, response, buyInAmount),
         }
       ],
       10000,

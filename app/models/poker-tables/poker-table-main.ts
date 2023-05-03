@@ -645,6 +645,7 @@ const newServerTableMainActions = (self) => ({
         uniquePlayerId = 0,
         joinSimilar = false,
         prevUniquePlayerId = null,
+        bigBlind = 0
       } = data
       const zoomLobbyConnector = yield self.joinZoomLobbyServer(serverAddress)
       const currentRoom = zoomLobbyConnector.sfs.getRoomByName(roomName)
@@ -656,6 +657,7 @@ const newServerTableMainActions = (self) => ({
           uniquePlayerId,
           joinSimilar,
           prevUniquePlayerId,
+          bigBlind
         })
       } else {
       // Join the Zoom lobby before sending the request for game table in case of bust out
@@ -668,6 +670,7 @@ const newServerTableMainActions = (self) => ({
               uniquePlayerId,
               joinSimilar,
               prevUniquePlayerId,
+              bigBlind
             })
             console.log(`value returned here ${v} - onRoomJoined called joinZoomGameRequest`)
           }

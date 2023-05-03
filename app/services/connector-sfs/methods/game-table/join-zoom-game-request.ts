@@ -42,7 +42,8 @@ async function processJoinZoomGame(this: SfsConnector, response) {
       isZoom: true,
       isDummy: true,
       startingPlayerChips: response.playerChips || 0,
-      numberOfSeats: response.numberOfSeats
+      numberOfSeats: response.numberOfSeats,
+      bigBlind: response.bigBlind
     }
   } else {
     result.errorCode = response.errorCode
@@ -61,6 +62,7 @@ interface JoinGameRequestParams{
   uniquePlayerId?:number,
   isJoinSimilar?:boolean,
   prevUniquePlayerId?:number
+  bigBlind?: number
 }
 async function joinZoomGameRequest(this: SfsConnector, params:JoinGameRequestParams) {
   try {
@@ -83,6 +85,7 @@ async function joinZoomGameRequest(this: SfsConnector, params:JoinGameRequestPar
               ...response,
               isJoinSimilar: params.isJoinSimilar,
               prevUniquePlayerId: params.prevUniquePlayerId,
+              bigBlind: params.bigBlind
             }),
         },
       ],

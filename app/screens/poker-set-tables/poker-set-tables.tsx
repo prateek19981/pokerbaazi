@@ -3,9 +3,9 @@ import { Alert } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { AudioPlayer, RootNavigation } from '@utils'
+import { AudioPlayer, RootNavigation, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { translate } from '@translate'
-import { LOBBY_ID, MAX_OPEN_TABLES } from '@constants'
+import { GameVariants, GAME_LIST_TYPE, LOBBY_ID, MAX_OPEN_TABLES } from '@constants'
 import { Sentry, Logger } from '@services'
 import { StackActions } from '@react-navigation/native'
 
@@ -91,6 +91,15 @@ export const PokerSetTables = observer(() => {
           if (store.PokerTables?.isSoundSelected && zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME) {
             AudioPlayer.playSoundNew('zoomTableOpen', false)
           }
+          const listType = zoomTable.coinTypeId === 2 ? GAME_LIST_TYPE.PRACTICE_GAME : zoomTable.lobbyId === 12 ? GAME_LIST_TYPE.All_IN_OR_FOLD : GAME_LIST_TYPE.CASH_GAME
+          !zoomTable.isAutoOpen && trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
+            gameType: GameVariants[zoomTable.gameId],
+            listType,
+            screenName: store.NavigationState.currentRouteName || "",
+            bigBlind: zoomTable.bigBlind,
+            buyinAmount: zoomTable.buyInAmount,
+            roomId: zoomTable.roomId
+          })
           openPokerTable(zoomTable)
         }
       } catch (e) {
@@ -114,6 +123,15 @@ export const PokerSetTables = observer(() => {
           if (store.PokerTables?.isSoundSelected) {
             AudioPlayer.playSoundNew('zoomTableOpen', false)
           }
+          const listType = data.zoomTable.lobbyId === 11 ? GAME_LIST_TYPE.ZOOM_GAME : data.zoomTable.coinTypeId === 2 ? GAME_LIST_TYPE.PRACTICE_GAME : data.zoomTable.lobbyId === 12 ? GAME_LIST_TYPE.All_IN_OR_FOLD : GAME_LIST_TYPE.CASH_GAME
+          !data.zoomTable.isAutoOpen && trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
+            gameType: GameVariants[data.zoomTable.gameId],
+            listType,
+            screenName: store.NavigationState.currentRouteName || "",
+            bigBlind: data.zoomTable.bigBlind,
+            buyinAmount: data.zoomTable.startingPlayerChips,
+            roomId: data.zoomTable.roomId
+          })
           openPokerTable(data.zoomTable)
         }
       } else if (!data.isJoinSimilar) {

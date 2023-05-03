@@ -9,7 +9,8 @@ export interface PokerModalBuyInComponentProps {
   gameSmallBlind: number
   gameId: number,
   listType: string,
-  onModalHide: () => void
+  onModalHide: () => void,
+  roomId: number
 }
 
 export interface PokerModalBuyInProps {

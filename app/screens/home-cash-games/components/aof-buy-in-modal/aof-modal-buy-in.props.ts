@@ -14,5 +14,5 @@ export interface AOFModalBuyInComponentProps {
   modalLoaderContainerRef: MutableRefObject<View>
   loaderRef: MutableRefObject<ActivityIndicator>
   loaderContainerRef: MutableRefObject<View>
-  listType: GAME_LIST_TYPE
+  listType: GAME_LIST_TYPE,
 }

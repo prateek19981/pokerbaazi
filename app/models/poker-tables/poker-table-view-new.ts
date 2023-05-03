@@ -893,6 +893,7 @@ const pokerTableEventActions = (self) => ({
           reJoin: false,
           uniquePlayerId: null,
           isJoinSimilar: true,
+          bigBlind: zoomLobbyProperties.bigBlind
         })
       }
     } else {

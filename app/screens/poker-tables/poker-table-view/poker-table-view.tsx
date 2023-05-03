@@ -6,7 +6,7 @@ import { autorun } from 'mobx'
 // import { detach } from 'mobx-state-tree'
 
 import { useStores } from '@models'
-import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFB } from '@utils'
+import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
 
 import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
@@ -25,7 +25,7 @@ import { TableRemoveChipsButton } from './/components/table-remove-chips/table-r
 import { TableCloseButton } from './/components/table-close-button/table-close-button'
 import { CustomImage, CustomPressable } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
-import { LOBBY_ID, TOURNEY_TYPE } from '@constants'
+import { GameVariants, GAME_LIST_TYPE, LOBBY_ID, TOURNEY_TYPE } from '@constants'
 import { TableSoundButton } from './components/table-sound-button/table-sound-button'
 import { TableNextButton } from './components/table-next-button/table-next-button'
 import { TablePauseButton } from './components/table-pause-button/table-pause-button'
@@ -49,6 +49,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
   const appStateRef = useRef(AppState.currentState)
   const appMinimizeTime = useRef(null)
   const appMaximizeTime = useRef(null)
+  const isEventSent = useRef(false)
 
   const trackTableOpened = useCallback(() => {
     const gameState = table?.c?.gameState
@@ -59,6 +60,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
     }
     trackCustomEventFB(eventName, store.AuthStore, { roomId: table?.roomId })
+    const listType = gameState?.isAllInFold ? GAME_LIST_TYPE.All_IN_OR_FOLD : gameState?.isPracticeGame ? GAME_LIST_TYPE.PRACTICE_GAME : gameState?.isZoomGame ? GAME_LIST_TYPE.ZOOM_GAME : gameState?.isPrivateTable ? GAME_LIST_TYPE.PRIVATE_GAME : GAME_LIST_TYPE.CASH_GAME
+    trackEventCleverTap(eventName, store.AuthStore, {
+      roomId: table.roomId,
+      gameType: GameVariants[table.gameId],
+      listType,
+      bigBlind: gameState.gameBigBlind,
+      screenName: store.NavigationState.currentRouteName || "",
+    })
   }, [])
 
   const handleEvent = useCallback((type: string, event: string, params: any) => {
@@ -260,7 +269,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
           table.eventQueueManager.executeInitEvent()
 
-          trackTableOpened()
+          if (!isEventSent.current) {
+            isEventSent.current = true
+            trackTableOpened()
+          }
 
           if (table.lobbyId === LOBBY_ID.TUTORIAL && !store.PokerTables?.activeTable?.playingTutorial) {
             await table.playTutorial()
