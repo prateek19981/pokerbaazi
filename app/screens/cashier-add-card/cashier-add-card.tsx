@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import { Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -15,13 +15,12 @@ import {
 } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, Device, getCardType, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { convertNumberToCommasKLC, Device, getCardType, trackEventCleverTap, TRACK_EVENTS, getCardImage } from '@utils'
 import { DIALOG_STATE, PaymentMethods, PaymentModes } from '@constants'
 import { PaymentService } from '@services'
 
 import InfoIcon from './assets/info.svg'
 import Lock from './assets/lock.svg'
-import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from '../cashier-add-cash-method/assets'
 
 import { makeStyles } from './cashier-add-card.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
@@ -38,29 +37,6 @@ const REGEX = {
     /^(?:4[0-9]{12}(?:[0-9]{3})?|[25][1-7][0-9]{14}|6(?:011|5[0-9][0-9])[0-9]{12}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|(?:2131|1800|35\d{3})\d{11})$/,
 }
 
-const cardTypeImage = (type) => {
-  switch (type) {
-    case 'VISA':
-      return VISA
-    case 'MASTERCARD':
-      return MASTER
-    case 'AMERICAN-EXPRESS':
-      return AMEX
-    case 'DISCOVER':
-      return DISCOVER
-    case 'JCB':
-      return JCB
-    case 'MAESTRO':
-      return MAESTRO
-    case 'RUPAY':
-      return RUPAY
-    case 'DINERS':
-      return DINERS
-    default:
-      return MAESTRO
-  }
-}
-
 export interface AddCardProps {
   route?: any
 }
@@ -74,7 +50,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const [cardNumber, setCardNumber] = useState('')
   const [expiry, setExpiry] = useState('')
   const [cvv, setCVV] = useState('')
-  let SVG = cardTypeImage(getCardType(cardNumber))
+  const SVG = getCardImage(getCardType(cardNumber))
   const [saveCard, setSaveCard] = useState(true)
   const [errorMsgForCardNumber, setErrorMsgForCardNumber] = useState('')
   const [errorMsgForExpiry, setErrorMsgForExpiry] = useState('')
@@ -172,10 +148,6 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     if (/^[\d ]*$/.test(text)) {
       setCardNumber(getFormattedCardNo(text))
     }
-    if (text.length === 4) {
-      const typeOfCard = getCardType(cardNumber)
-      SVG = cardTypeImage(typeOfCard)
-    }
     setErrorMsgForCardNumber('')
   }
   const handleExpiryTextChanges = (text) => {
@@ -198,7 +170,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     })
   }
 
-  const renderCardImage = () => {
+  const renderCardImage = useCallback(() => {
     if (cardNumber.length >= 4) {
       return (
         <View style={styles.CardImageContainer}>
@@ -207,7 +179,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
       )
     }
     return null
-  }
+  }, [SVG, isDark, cardNumber])
 
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>

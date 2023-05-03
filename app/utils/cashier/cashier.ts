@@ -1,11 +1,6 @@
 import cardType from 'credit-card-type'
+import * as CARDS from './assets'
 import { PaymentMethodSections } from '@constants'
-
-export const getCardType = (cardNo = '') => {
-  const defaultType = { type: '' }
-  const { type } = cardType((cardNo || '').substr(0, 4))[0] || defaultType
-  return type ? type.toUpperCase() : ''
-}
 
 export const payOptionImageName = (name = '', method = '') => {
   name = (name || '').toLowerCase()
@@ -42,5 +37,32 @@ export const payOptionImageName = (name = '', method = '') => {
     } else {
       return 'image_pay_generic_upi'
     }
+  }
+}
+
+export const getCardType = (cardNo = '') => {
+  const defaultType = { type: '' }
+  const { type } = cardType((cardNo || '').substr(0, 4))[0] || defaultType
+  return type ? type.toUpperCase() : ''
+}
+
+export const CARD_TYPE_REGEX = /VISA|MASTERCARD|MASTER|AMERICAN-EXPRESS|AMEX|DISCOVER|JCB|MAESTRO|RUPAY|DINERS/
+export const getCardTypeFormLogo = (logoUrl = '') => {
+  const result = CARD_TYPE_REGEX.exec(logoUrl)
+  return result?.[0] || ''
+}
+export const getCardImage = (type) => {
+  switch (type) {
+    case 'VISA': return CARDS.VISA
+    case 'MASTERCARD': return CARDS.MASTER
+    case 'MASTER': return CARDS.MASTER
+    case 'AMERICAN-EXPRESS': return CARDS.AMEX
+    case 'AMEX': return CARDS.AMEX
+    case 'DISCOVER': return CARDS.DISCOVER
+    case 'JCB': return CARDS.JCB
+    case 'MAESTRO': return CARDS.MAESTRO
+    case 'RUPAY': return CARDS.RUPAY
+    case 'DINERS': return CARDS.DINERS
+    default: return CARDS.MAESTRO
   }
 }

@@ -22,13 +22,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   MasterCardImage: {
     height: 43,
     width: 50,
-    resizeMode: 'contain'
+    top: -5
   } as ImageStyle,
 
   CardImageContainer: {
-    minWidth: 40,
     alignItems: 'center',
-    marginRight: 14
   } as ViewStyle,
 
   AddAmountValue: {

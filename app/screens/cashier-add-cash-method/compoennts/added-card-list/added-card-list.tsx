@@ -2,28 +2,12 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 
 import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, ScrollableItem } from '@components'
-import { getCardType, images } from '@utils'
+import { getCardImage, getCardType, getCardTypeFormLogo, images } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { SNACKBAR_STATUS } from '@constants'
 
-import { AMEX, DINERS, DISCOVER, JCB, MAESTRO, MASTER, RUPAY, VISA } from '../../assets'
-
 import { makeStyles } from './added-card-list.styles'
-
-const cardTypeImage = (type) => {
-  switch (type) {
-    case 'VISA': return VISA
-    case 'MASTERCARD': return MASTER
-    case 'AMERICAN-EXPRESS': return AMEX
-    case 'DISCOVER': return DISCOVER
-    case 'JCB': return JCB
-    case 'MAESTRO': return AMEX
-    case 'RUPAY': return RUPAY
-    case 'DINERS': return DINERS
-    default: return MAESTRO
-  }
-}
 
 const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
   const { colors, isDark } = useTheme()
@@ -119,7 +103,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
   return (
     <>
       {(cards || []).map((card, index) => {
-        const SVG = cardTypeImage(getCardType(card.cardNo))
+        const SVG = getCardImage(getCardType(card.cardNo) || getCardTypeFormLogo(card.logo))
         let shouldShow = false
         if (card.cardNo !== "" && card.cardNo === selectedCard) {
           shouldShow = true
