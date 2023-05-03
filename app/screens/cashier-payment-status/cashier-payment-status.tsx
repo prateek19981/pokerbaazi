@@ -385,6 +385,8 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         trackCustomEventFB(TRACK_EVENTS.ADD_CASH_PENDING, store.AuthStore)
       } else if (paymentStatus === PaymentStatus.FAILED) {
         trackCustomEventFB(TRACK_EVENTS.ADD_CASH_FAILED, store.AuthStore)
+      } else if (paymentStatus === PaymentStatus.REFUND_INITIATED) {
+        trackCustomEventFB(TRACK_EVENTS.ADD_CASH_FAILED, store.AuthStore)
       }
     }
   }, [currentPaymentInfo])
@@ -433,7 +435,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         {
 
         }
-        {paymentStatus === PaymentStatus.FAILED ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} navigateTo={navigateTo}/> : null}
+        {[PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(paymentStatus) ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} navigateTo={navigateTo}/> : null}
         {paymentStatus === PaymentStatus.SUCCESS ? <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute}/> : null}
 
         {isFtd && isRcbExist ? (

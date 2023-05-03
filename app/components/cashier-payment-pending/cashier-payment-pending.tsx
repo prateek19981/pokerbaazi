@@ -234,7 +234,7 @@ export const CashierPaymentPending = observer(() => {
   }, [showPendingTransactionModal])
 
   useEffect(() => {
-    if ([PaymentStatus.FAILED, PaymentStatus.SUCCESS].includes(currentPaymentStatus?.toLowerCase())) {
+    if ([PaymentStatus.FAILED, PaymentStatus.SUCCESS, PaymentStatus.REFUND_INITIATED].includes(currentPaymentStatus?.toLowerCase())) {
       if (showPendingTransactionModal) {
         navigation.navigate('CashierPaymentStatus', store.PaymentStore.redirectionParams)
         store.AppStateStore.setShowPendingTransactionModal(false)

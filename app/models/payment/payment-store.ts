@@ -305,6 +305,7 @@ const paymentActions = (self) => ({
     } catch (error) {
       self.paymentStatusInfo = { ...self.paymentStatusInfo, error: true, paymentStatus: 'NA' }
       self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
+      return 'NA'
     }
   }),
 

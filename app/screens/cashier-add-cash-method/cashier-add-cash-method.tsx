@@ -67,7 +67,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     store.PaymentStore.updateTransactionId(txnId)
     const status = await store.PaymentStore.getCurrentPaymentStatus()
     navigation.dispatch(StackActions.popToTop())
-    if (![PaymentStatus.SUCCESS, PaymentStatus.FAILED].includes(status)) {
+    if (![PaymentStatus.SUCCESS, PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(status)) {
       store.PaymentStore.updateRedirectionParams({ goBackRoute, goBackRouteParams })
       navigation.navigate('Home')
     } else {

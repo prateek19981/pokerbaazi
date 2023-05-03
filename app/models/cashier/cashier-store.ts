@@ -243,7 +243,7 @@ export const CashierModel = types
       try {
         const transactionIds = Object.keys(self.pendingDeposits).filter(transactionId => (
           !self.closedTransactionIds.includes(transactionId) &&
-          ![PaymentStatus.SUCCESS, PaymentStatus.FAILED].includes(self.pendingDeposits[transactionId]?.paymentStatus?.toLowerCase())))
+          ![PaymentStatus.SUCCESS, PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(self.pendingDeposits[transactionId]?.paymentStatus?.toLowerCase())))
         if (transactionIds?.length <= 0) return
 
         const payload = { txn_id: transactionIds.join(',') }

@@ -31,7 +31,8 @@ export enum TransactionSuccessRate {
 export enum PaymentStatus {
   SUCCESS = 'success',
   PENDING = 'pending',
-  FAILED = 'failed'
+  FAILED = 'failed',
+  REFUND_INITIATED = 'refund initiated'
 }
 
 export const DEPOSIT_TIMEOUT = ((15 * 60) + 1) * 1000 // 5 minutes 1 second
@@ -54,6 +55,14 @@ export const PaymentNudgeConfig = {
     showCloseIcon: true,
   },
   [PaymentStatus.FAILED]: {
+    title: 'Transaction failed',
+    desc: 'Your ₹__AMOUNT__ transaction failed',
+    icon: 'image_payment_failed',
+    showCloseIcon: true,
+    action: 'Retry',
+    triggerAction: true,
+  },
+  [PaymentStatus.REFUND_INITIATED]: {
     title: 'Transaction failed',
     desc: 'Your ₹__AMOUNT__ transaction failed',
     icon: 'image_payment_failed',
