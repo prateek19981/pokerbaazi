@@ -3,36 +3,17 @@ import { Animated, RefreshControl, ScrollView, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CardView,
-  CustomImage,
-  CustomImageBackground,
-  CustomPressable,
-  CustomText,
-  CustomTouchableOpacity,
-  FTDBonusTileView,
-  Icon,
-  ScreenHeader,
-} from '@components'
-import {
-  convertNumberToCommasKLC,
-  DATE_FORMAT,
-  getDateDifferenceWithInputFormat,
-  images,
-  TIME_HANDS,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-  trackEventCleverTap,
-} from '@utils'
+import { CardView, CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTouchableOpacity, FTDBonusTileView, Icon, ScreenHeader } from '@components'
+import { Device, convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
 import { useTheme } from '@theme'
+import { config } from '@config'
 
 import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader, Loader } from '../components'
 
 import { makeStyles } from './cashier-main.styles'
-import { config } from '@config'
 
 export interface CashierMainFullProps {}
 
@@ -47,6 +28,7 @@ const otherSectionItems = [
       uri: config.CASHIER_FAQ_MSITE,
       showHeader: true,
       showCross: true,
+      avoidKeyboard: Device.isAndroid,
     },
   },
   {

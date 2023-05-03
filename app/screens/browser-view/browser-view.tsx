@@ -98,7 +98,6 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     </CustomTouchableOpacity>
     )
   }
-  console.log(uri)
 
   return uri ? (
     <ContainerView behavior={'padding'} style={styles.Container}>
