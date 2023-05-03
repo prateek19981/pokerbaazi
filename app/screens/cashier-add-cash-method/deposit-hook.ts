@@ -8,12 +8,14 @@ import { config } from '@config'
 
 export const useDeposit = () => {
   const [depositInProcess, setDepositProcessStatus] = useState(false)
+  const [isDepositInitiated, setDepositInitiated] = useState(false)
   const store = useStores()
   const { amount, selectedPaymentMode, customerId, appliedDepositCode } = store.PaymentStore
   const { userId } = store.AuthStore
 
   const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
+    setDepositInitiated(true)
     setDepositProcessStatus(true)
     trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_REQUESTED, store.AuthStore, {
       clicked_item_text: 'Add Cash',
@@ -40,5 +42,5 @@ export const useDeposit = () => {
     setDepositProcessStatus(false)
   }
 
-  return { depositInProcess, onDeposit }
+  return { depositInProcess, isDepositInitiated, onDeposit }
 }

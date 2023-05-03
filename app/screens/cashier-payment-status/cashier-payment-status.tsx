@@ -220,7 +220,7 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
   )
 })
 
-const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams }) => {
+const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateTo }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -245,12 +245,12 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams }) => {
   }).current
 
   const onTryAgainPress = () => {
-    trackEventCleverTap(TRACK_EVENTS.TRY_ANOTHER_PAYMENT_MEHOD_CLICK, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.TRY_ANOTHER_PAYMENT_METHOD_CLICK, store.AuthStore, {
       payment_amount: amount,
       offer_applied: depositCode,
       payment_mode: selectedPaymentMethod
     })
-    navigation.navigate('CashierAddCash', { couponApplied: depositCode, couponMinDeposit: minDepositForAppliedCode, goBackRoute, goBackRouteParams })
+    navigateTo('CashierAddCash', { amount, couponApplied: depositCode, couponMinDeposit: minDepositForAppliedCode, goBackRoute, goBackRouteParams })
   }
 
   return (
@@ -308,7 +308,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const store = useStores()
 
   const isAppMinimized = store.isAppMinimized
-  const { amount, paymentStatusInfo, paymentParameters } = store.PaymentStore
+  const { amount, paymentStatusInfo } = store.PaymentStore
   const { pendingDeposits } = store.CashierStore
   const { rcb, fppBonus, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
   const { goBackRoute, goBackRouteParams } = route?.params || {}
@@ -322,23 +322,27 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
   const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
 
+  const navigateTo = (screenName, params?: any) => {
+    navigation.dispatch(StackActions.popToTop())
+    navigation.navigate(screenName, params)
+  }
   const onPlayCashGamesPress = () => {
 
     if (['HomeCashGames', 'PokerTableMain', 'HomeTourneyDetails'].includes(goBackRoute)) {
       trackEventCleverTap(TRACK_EVENTS.PLAY_CASH_GAMES_CLICK, store.AuthStore, {
         redirection_screen: goBackRoute
       })
-      navigation.navigate(goBackRoute, goBackRouteParams)
+      navigateTo(goBackRoute, goBackRouteParams)
     } else {
       trackEventCleverTap(TRACK_EVENTS.PLAY_CASH_GAMES_CLICK, store.AuthStore, {
         redirection_screen: 'Home'
       })
-      navigation.navigate('Home', goBackRouteParams)
+      navigateTo('Home', goBackRouteParams)
     }
   }
 
   const onCashierPress = () => {
-    navigation.navigate('Cashier')
+    navigateTo('Cashier')
   }
 
   const onVerifyDocPress = () => {
@@ -353,13 +357,13 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         buttons: [],
       }, { translate: false })
     } else {
-      navigation.navigate('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
+      navigateTo('DrawerKycWrapper', { releaseDocument, aadharDigilockerUrl })
     }
   }
 
   const handleRetry = () => {
     setLoading(true)
-    store.PaymentStore.getCurrentPaymentStatus(paymentParameters?.txnid)
+    store.PaymentStore.getCurrentPaymentStatus()
   }
 
   useEffect(() => {
@@ -375,8 +379,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         trackEventFirebasePurchase(store.AuthStore, currentPaymentInfo.txnid, amount, currentPaymentInfo.appliedDepositCode)
         trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
         if (fppBonus) {
-          navigation.dispatch(StackActions.popToTop())
-          navigation.navigate('FTDBonusDetails')
+          navigateTo('FTDBonusDetails')
         }
       } else if (paymentStatus === PaymentStatus.PENDING) {
         trackCustomEventFB(TRACK_EVENTS.ADD_CASH_PENDING, store.AuthStore)
@@ -387,7 +390,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   }, [currentPaymentInfo])
 
   useEffect(() => {
-    store.PaymentStore.getCurrentPaymentStatus(paymentParameters?.txnid)
+    store.PaymentStore.getCurrentPaymentStatus()
     return () => {
       store.PaymentStore.clearPaymentData()
     }
@@ -430,8 +433,8 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         {
 
         }
-        {paymentStatus === PaymentStatus.FAILED ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams}/> : null}
-        {paymentStatus === PaymentStatus.SUCCESS ? <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute} /> : null}
+        {paymentStatus === PaymentStatus.FAILED ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} navigateTo={navigateTo}/> : null}
+        {paymentStatus === PaymentStatus.SUCCESS ? <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute}/> : null}
 
         {isFtd && isRcbExist ? (
           <View>

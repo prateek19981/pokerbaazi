@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { AppHaptics, convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { DialogStatus, PaymentMethods, PaymentModes, PaymentMethodSections, SNACKBAR_STATUS } from '@constants'
+import { DialogStatus, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { PaymentService, Logger } from '@services'
@@ -51,7 +51,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     recommendedPaymentMethodList,
   } = store.PaymentStore
 
-  const { depositInProcess, onDeposit } = useDeposit()
+  const { depositInProcess, isDepositInitiated, onDeposit } = useDeposit()
 
   const isPayU = selectedPaymentMode === PaymentModes.PAYU
 
@@ -63,18 +63,28 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     return true
   }
 
-  const errorListener = useCallback(({ customError, payload }) => {
+  const onPaymentGatewayResponse = async (txnId) => {
+    store.PaymentStore.updateTransactionId(txnId)
+    const status = await store.PaymentStore.getCurrentPaymentStatus()
+    navigation.dispatch(StackActions.popToTop())
+    if (![PaymentStatus.SUCCESS, PaymentStatus.FAILED].includes(status)) {
+      store.PaymentStore.updateRedirectionParams({ goBackRoute, goBackRouteParams })
+      navigation.navigate('Home')
+    } else {
+      navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
+    }
+  }
+
+  const errorListener = useCallback(async ({ customError, payload }) => {
     Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${customError}`)
     store.PaymentStore.clearPaymentState(false)
-    store.PaymentStore.updateTransactionId(payload?.orderId)
-    navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
+    await onPaymentGatewayResponse(payload?.orderId)
   }, [])
 
-  const successListener = useCallback((response) => {
+  const successListener = useCallback(async (response) => {
     Logger.log(`Payment success with - ${selectedPaymentMode}, got response: ${JSON.stringify(response)}`)
     store.PaymentStore.clearPaymentState(true)
-    store.PaymentStore.updateTransactionId(response.orderId)
-    navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
+    await onPaymentGatewayResponse(response.orderId)
   }, [])
 
   const paymentMethodSections = useMemo(() => {
@@ -197,12 +207,13 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     return formBody.join('&')
   }
 
-  const onWebViewStateChange = (webViewState) => {
+  const onWebViewStateChange = async (webViewState) => {
     const { url: currentWebViewUrl } = webViewState
     if (currentWebViewUrl.includes(config.PAYMENT_RETURN_URL)) {
-      const popAction = StackActions.pop(1)
-      navigation.dispatch(popAction)
-      navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
+      navigation.dispatch(StackActions.pop(1))
+      store.PaymentStore.updateRedirectionParams({ goBackRoute, goBackRouteParams })
+      await store.PaymentStore.getCurrentPaymentStatus()
+      navigation.navigate('Home')
       store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
       store.PaymentStore.updateAppliedDepositCode('')
     }
@@ -391,12 +402,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={'Payment Method'} />
+      <ScreenHeader title={isDepositInitiated ? 'Payment Status' : 'Payment Method' } />
       {isLoading ? (
         <Loader />
       ) : (
         <>
-          {depositInProcess ? (
+          {(depositInProcess || isDepositInitiated) ? (
             <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
           ) : (
             <>

@@ -77,8 +77,7 @@ const bankActions = self => ({
   }
 })
 
-const updateDataActions = self => ({
-
+const updateDataActions = (self) => ({
   setGatewayLoadingStatus: (isPaymentGatewayLoading: boolean) => {
     if (self.isPaymentGatewayLoading !== isPaymentGatewayLoading) {
       self.isPaymentGatewayLoading = isPaymentGatewayLoading
@@ -124,9 +123,15 @@ const updateDataActions = self => ({
     }
   },
 
-  updateTransactionId: (txnid) => {
-    if (self.paymentParameters?.txnid !== txnid) {
-      self.paymentParameters = { txnid, surl: '', furl: '' }
+  updateTransactionId: (txnId) => {
+    if (self.paymentParameters?.txnId !== txnId) {
+      self.paymentParameters = { txnId, surl: '', furl: '' }
+    }
+  },
+
+  updateRedirectionParams: (redirectionParams: any) => {
+    if (self.redirectionParams !== redirectionParams) {
+      self.redirectionParams = redirectionParams
     }
   },
 
@@ -142,6 +147,7 @@ const updateDataActions = self => ({
 
   clearPaymentData: () => {
     self.paymentStatusInfo = defaultPaymentStatusInfo
+    self.paymentParameters = { surl: '', furl: '', txnId: '' }
   },
 
 })
@@ -193,9 +199,9 @@ const paymentActions = (self) => ({
       const { msg } = yield Api.postAddCash(payload)
       if (self.selectedPaymentMode === PaymentModes.PAYU) {
         if (self.selectedPaymentMethod === PaymentMethods.CARD) {
-          self.paymentParameters = { ...msg.paymentParams, ccvv: self.newCard.cvv }
+          self.paymentParameters = { ...msg.paymentParams, ccvv: self.newCard.cvv, txnId: msg.paymentParams.txnid }
         } else {
-          self.paymentParameters = msg.paymentParams
+          self.paymentParameters = { ...msg.paymentParams, txnId: msg.paymentParams.txnid }
         }
         self.paymentUrl = msg.paymentUrl
       } else {
@@ -281,16 +287,21 @@ const paymentActions = (self) => ({
     }
   }),
 
-  getCurrentPaymentStatus: flow(function* (txnId: string) {
+  getCurrentPaymentStatus: flow(function* () {
     try {
+      const txnId = self.paymentParameters.txnId
       const payload = { txn_id: txnId }
       const result = yield Api.getPaymentStatus(payload)
       self.paymentStatusInfo = { ...result.msg[0], txnId, error: false }
-      if (self.paymentStatusInfo?.paymentStatus?.toLowerCase() === PaymentStatus.PENDING) {
+      const paymentStatus = self.paymentStatusInfo?.paymentStatus?.toLowerCase()
+      if (paymentStatus === PaymentStatus.PENDING) {
         self.rootStore.AppStateStore.setShowPendingTransactionModal(true)
-        self.rootStore.CashierStore.pendingDeposits[txnId] = self.paymentStatusInfo
+      } else {
+        self.rootStore.CashierStore.addClosedTransactionId(txnId)
       }
+      self.rootStore.CashierStore.pendingDeposits[txnId] = self.paymentStatusInfo
       self.rootStore.UserStore.updateSelectedStateName(self.paymentStatusInfo?.userSelectedState)
+      return paymentStatus
     } catch (error) {
       self.paymentStatusInfo = { ...self.paymentStatusInfo, error: true, paymentStatus: 'NA' }
       self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
@@ -456,7 +467,7 @@ export const PaymentModel = types
     paymentModes: Object.values(PaymentModes),
     selectedPaymentMethod: '',
     selectedNetBankingOption: { value: '', label: '', code: '' },
-    paymentParameters: { surl: '', furl: '', txnid: '' },
+    paymentParameters: { surl: '', furl: '', txnId: '' },
     isGettingPaymentStatus: true,
     selectedWallet: { name: '', code: '' },
     appliedDepositCode: null,
@@ -484,4 +495,5 @@ export const PaymentModel = types
     searchedWalletText: '',
     bankList: [],
     searchedBankText: '',
+    redirectionParams: null,
   }))

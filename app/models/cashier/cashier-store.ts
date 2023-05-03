@@ -110,9 +110,9 @@ export const CashierModel = types
       }
     },
 
-    setClosedTransactionIds: (value) => {
-      if (self.closedTransactionIds !== value) {
-        self.closedTransactionIds = value
+    addClosedTransactionId: (txnId: string) => {
+      if (!self.closedTransactionIds.includes(txnId)) {
+        self.closedTransactionIds = cast([...self.closedTransactionIds, txnId])
       }
     },
 

@@ -266,7 +266,7 @@ export const TRACK_EVENTS = {
   PLAY_CASH_GAMES_CLICK: 'play_cash_games_click',
   RECENTLY_PLAYED_CLICK: 'recently_played_click',
   TOURNAMENT_CLICK: 'tournament_click',
-  TRY_ANOTHER_PAYMENT_MEHOD_CLICK: 'try_another_payment_mehod_click',
+  TRY_ANOTHER_PAYMENT_METHOD_CLICK: 'try_another_payment_method_click',
   CLICK_CHAT_SUPPORT: 'click_chat_support',
   NET_BANKING_VIEW_ALL_CLICKED: 'net_banking_view_all_clicked',
   UPI_VIEW_ALL_CLICKED: 'upi_view_all_clicked',

@@ -149,7 +149,7 @@ export const CashierPaymentPending = observer(() => {
   const { showPendingTransactionModal, homeScreenFocused } = store.AppStateStore
   const depositTimeout = store.AppStaticConfigStore?.cashierConfig?.depositTimeout || DEPOSIT_TIMEOUT
 
-  const currentPaymentDetail = pendingDeposits[paymentParameters.txnid] || paymentStatusInfo
+  const currentPaymentDetail = pendingDeposits[paymentParameters.txnId] || paymentStatusInfo
   const currentPaymentStatus = currentPaymentDetail?.paymentStatus
 
   const { time, transactionTimedOut, totalSecondsRemaining } = useMemo(() => {
@@ -205,7 +205,7 @@ export const CashierPaymentPending = observer(() => {
   }).current
 
   const onCloseNudgePress = useRef((txnId) => {
-    store.CashierStore.setClosedTransactionIds(Array.from(new Set([...closedTransactionIds, txnId])))
+    store.CashierStore.addClosedTransactionId(txnId)
   }).current
 
   useEffect(() => {
@@ -235,13 +235,14 @@ export const CashierPaymentPending = observer(() => {
 
   useEffect(() => {
     if ([PaymentStatus.FAILED, PaymentStatus.SUCCESS].includes(currentPaymentStatus?.toLowerCase())) {
-      store.AppStateStore.setShowPendingTransactionModal(false)
       if (showPendingTransactionModal) {
-        store.CashierStore.setClosedTransactionIds(Array.from(new Set([...closedTransactionIds, paymentParameters.txnid])))
+        navigation.navigate('CashierPaymentStatus', store.PaymentStore.redirectionParams)
+        store.AppStateStore.setShowPendingTransactionModal(false)
+        store.CashierStore.addClosedTransactionId(paymentParameters.txnId)
       }
       animationTimeline.value = 0
     }
-  }, [currentPaymentStatus])
+  }, [currentPaymentStatus, paymentParameters])
 
   useEffect(() => {
     if (transactionTimedOut && showPendingTransactionModal) {
