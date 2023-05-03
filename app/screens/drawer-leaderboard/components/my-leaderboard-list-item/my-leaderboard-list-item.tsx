@@ -1,4 +1,4 @@
-import * as React from 'react'
+import React from 'react'
 import { View, ViewStyle } from 'react-native'
 import { makeStyles } from './my-leaderboard-list-item.styles'
 
@@ -60,7 +60,7 @@ const transformDateTime = (inputDateTime, inputFormat, outputFormat) => {
   return roundUp.format(outputFormat)
 }
 
-export const getLeaderboardDetails = (item, isDark) => {
+export const getLeaderboardDetails = (item) => {
   const currentTime = getDateFromTime(null, DATE_FORMAT.HH_mm_ss)
   const currentDate = getDateInUTC(new Date(), true)
   const startDate = getDateInUTC(new Date(`${item.startDate} ${item.startTime}`), true)
@@ -136,10 +136,10 @@ export const getLeaderboardDetails = (item, isDark) => {
     }
     const leaderbordDate = getDateFromTimer(time || '')
     return {
-      buttonStyle: { backgroundColor: colors.palette.blueC9, borderWidth: 1, borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
-      textStyle: { color: isDark ? colors.palette.whiteEA : colors.palette.black },
+      buttonStyle: { backgroundColor: colors.palette.blueC9, borderWidth: 1, borderColor: colors.palette.whiteEA },
+      textStyle: { color: colors.palette.whiteEA },
       text: alreadyStarted ? time : `Starts in ${time}`,
-      arrowStyle: { borderColor: isDark ? colors.palette.whiteEA : colors.palette.black },
+      arrowStyle: { borderColor: colors.palette.whiteEA },
       isAfterStartTime,
       interval: _startTime + '-' + _endTime,
       leaderbordDate
@@ -178,7 +178,7 @@ export const MyLeaderboardListItem = ({ item, index, listType, promotionType, se
     interval,
     buttonStyle,
     leaderbordDate
-  } = getLeaderboardDetails(item, isDark)
+  } = getLeaderboardDetails(item)
 
   const stats = [
     {
@@ -210,11 +210,9 @@ export const MyLeaderboardListItem = ({ item, index, listType, promotionType, se
       right: position.value,
       position: 'absolute',
       height: 140,
-      // width: position.value === 150 ? '0%' : '50%',
       width: '50%',
       borderRadius: 10,
       opacity
-      // opacity: position.value < 100 ? 1 : 0,
     }
   })
 

@@ -164,9 +164,7 @@ const leaderboardActions = (self) => ({
         item.userData.winnings = 'N/A'
       })
       self.myLeaderboardData.recentLeaderboard.forEach(item => {
-        const dateObj = new Date()
-        dateObj.setDate(dateObj.getDate() - 2)
-        item.endDate = formatDate(dateObj, DATE_FORMAT.YYYY_MM_DD)
+        item.isActive = false
       })
     } catch (e) {
       return null
