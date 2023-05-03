@@ -430,19 +430,38 @@ const views = self => ({
 
   get recommendedUpiList() {
     const upiList = []
+    const installedUpiCodes = []
+    const recommendedConfigUpi = self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentMethods?.upi || []
     const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
-    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentMethods?.upi?.forEach(option => {
+    recommendedConfigUpi.forEach(option => {
       const upi = self.upiList.find(upi => option.code?.includes(upi.code))
-      if (upi) upiList.push({
-        ...upi,
-        ...option,
-        isDown: (
-          option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
-          paymentModesLowSuccessRate.includes(PaymentMethodSections.UPI) ||
-          paymentModesLowSuccessRate.includes(option.code)
-        )
-      })
+      if (upi) {
+        installedUpiCodes.push(upi.code)
+        upiList.push({
+          ...upi,
+          ...option,
+          isDown: (
+            option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+            paymentModesLowSuccessRate.includes(PaymentMethodSections.UPI) ||
+            paymentModesLowSuccessRate.includes(option.code)
+          ),
+        })
+      }
     })
+    if (upiList.length < recommendedConfigUpi.length) {
+      for (const upi of self.upiList) {
+        if (!installedUpiCodes.includes(upi.code)) {
+          upiList.push({
+            ...upi,
+            isDown: (
+              paymentModesLowSuccessRate.includes(PaymentMethodSections.UPI) ||
+              paymentModesLowSuccessRate.includes(upi.code)
+            ),
+          })
+        }
+        if (upiList.length === recommendedConfigUpi.length) break
+      }
+    }
     return upiList
   }
 })

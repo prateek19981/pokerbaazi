@@ -9,6 +9,12 @@ export const getCardType = (cardNo = '') => {
 
 export const payOptionImageName = (name = '', method = '') => {
   name = (name || '').toLowerCase()
+  if (method === PaymentMethodSections.UPI) {
+    if ((name.includes('gpay') || name.includes('googlepay'))) return 'image_gpay'
+    else if (name.includes('phonepe')) return 'image_phonepe'
+    else if (name.includes('paytm')) return 'image_paytm'
+    return null
+  }
   if (name.includes('axis')) return 'image_axis'
   else if (name.includes('icici')) return 'image_icici'
   else if (name.includes('kotak')) return 'image_kotak'
@@ -18,16 +24,13 @@ export const payOptionImageName = (name = '', method = '') => {
   else if (name.includes('bhim')) return 'image_pay_bhim'
   else if (name.includes('airtel')) return 'image_pay_airtel'
   else if (name.includes('freecharge')) return 'image_pay_freecharge'
-  else if ((name.includes('gpay') || name.includes('googlepay')) && (method === PaymentMethodSections.UPI)) return 'image_gpay'
   else if (name.includes('gpay') || name.includes('googlepay')) return 'image_pay_gpay'
   else if (name.includes('jio')) return 'image_pay_jio'
   else if (name.includes('ola')) return 'image_pay_ola'
   else if (name.includes('payzapp')) return 'image_pay_payzapp'
-  else if (name.includes('phonepe') && (method === PaymentMethodSections.UPI)) return 'image_phonepe'
   else if (name.includes('phonepe')) return 'image_pay_phonepe'
   else if (name.includes('yespay')) return 'image_pay_yespay'
   else if (name.includes('whatsapp')) return 'image_pay_whatsapp'
-  else if (name.includes('paytm') && (method === PaymentMethodSections.UPI)) return 'image_paytm'
   else if (name.includes('paytm')) return 'image_pay_paytm'
   else if (name.includes('federal')) return 'image_pay_federal'
   else if (name.includes('indusind')) return 'image_indusind'

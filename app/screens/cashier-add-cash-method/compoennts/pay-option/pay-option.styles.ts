@@ -92,6 +92,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 8,
     color: colors.palette.black,
+    textAlign: 'center',
+    padding: 3
+  } as TextStyle,
+
+  PlaceholderOptionNameUPI: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.palette.black,
+    textAlign: 'center',
+    padding: 3
   } as TextStyle,
 
   BankName: {

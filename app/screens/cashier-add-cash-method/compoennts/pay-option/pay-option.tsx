@@ -85,7 +85,7 @@ export const PayOption: React.FunctionComponent<PayOptionProps> = (props) => {
               {
                 imageSource
                   ? <CustomImage source={imageSource} height={20} width={70} resizeMode={'contain'}/>
-                  : <CustomText style={styles.PlaceholderOptionName}>{option.name}</CustomText>
+                  : <CustomText numberOfLines={2} style={styles.PlaceholderOptionNameUPI}>{option.name}</CustomText>
               }
               {option.isDown ? <MaintenanceIcon /> : null}
             </CustomTouchableOpacity>
