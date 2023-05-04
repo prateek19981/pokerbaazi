@@ -5,13 +5,12 @@ import { useNavigation } from '@react-navigation/native'
 
 import {
   CustomImage,
-  CustomImageBackground,
   CustomText,
   GenericErrorLottie,
   LoadProgress,
   ScreenHeader,
 } from '@components'
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 
 import { LeaderboardDetails } from './components/leaderboard-winning-details/leaderboard-winning-details'
 
@@ -24,8 +23,6 @@ import { FloatingRedirection } from '../components/floating-redirection'
 interface LeaderboardUserStatsProps {}
 
 const LeaderHeader = () => {
-  const { colors, isDark } = useTheme()
-
   return (
     <View style={styles.LedgerHeaderContainer}>
       <View style={styles.LedgerHeaderTitleContainer}>
@@ -91,8 +88,6 @@ const LedgerItem = ({ data }) => {
 }
 
 const EmptyListItem = () => {
-  const { colors, isDark } = useTheme()
-
   const navigation = useNavigation()
   return (
     <GenericErrorLottie
@@ -106,7 +101,7 @@ const EmptyListItem = () => {
   )
 }
 export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> = observer(() => {
-  const { colors, isDark } = useTheme()
+  const { colors } = useTheme()
 
   const store = useStores()
 
@@ -152,10 +147,6 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
       return (<LedgerItem data={item}/>)
     }
   }).current
-
-  useEffect(() => {
-    // getLeaderboardWinningDetails()
-  }, [])
 
   return (
     <View style={styles.Container}>

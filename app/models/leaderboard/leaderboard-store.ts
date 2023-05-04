@@ -62,6 +62,8 @@ const leaderboardActions = (self) => ({
         updatedLbDate: game.updatedLbDate,
         startTime: game.startTime,
         endTime: game.endTime,
+        prizePool: game.prizePool,
+        paidPlaces: game.paidPlaces,
         promotionIcon: self.cashLeaderboardData[selectedPromotionIndex]?.promotionIcon
       }
     }

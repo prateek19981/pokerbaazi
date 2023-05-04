@@ -1,15 +1,12 @@
 import React from 'react'
-import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getDateInUTC, getFormattedDate } from '@baazi-games/js-common-utils'
-import { CustomGradient, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, GradientText } from '@components'
-import { ImageBackground, Text, View } from 'react-native'
-import backDrop from '../../../assets/leaderboard-info-type2-backdrop.png'
+import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getFormattedDate } from '@baazi-games/js-common-utils'
+import { CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, CustomView, GradientText } from '@components'
+import { Text, View } from 'react-native'
 
-import { fonts } from '@theme'
 import { images } from '@utils'
 
 import { styles } from './winner-default.styles'
 import { useNavigation } from '@react-navigation/native'
-import Treasure from '../../../assets/lottie/treasure-lottie.json'
 
 interface WinnersDefaultProps {
   promotion: any
@@ -57,21 +54,25 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
   const navigation = useNavigation()
 
   const { rank = '', points = '', prize = '' } = currentUser
-  const { intervals, startTime, endTime, promotionIcon } = leaderboardTypeDetails
+  const { startTime, endTime, promotionIcon, prizePool, paidPlaces } = leaderboardTypeDetails
   const countDownTime = getCountDown(startTime, endTime)
 
   return (
     <CustomView style={styles.Container}>
-      {/* <CustomLottieView style={styles.LottieImage} source={Treasure} autoPlay loop /> */}
       <CustomImage source={{ uri: promotionIcon }} height={100} width={100} />
       <CustomText style={styles.TitleText}>{promotionName.toUpperCase()}</CustomText>
-      <CustomText style={styles.Description}>Play & Earn Now!</CustomText>
+      {/* <CustomText style={styles.Description}>Play & Earn Now!</CustomText> */}
 
       <View style={styles.PrizeContainer}>
-        <CustomImage source={images['image_small_cup_icon']} height={20} width={20} />
+        <CustomImage source={images['image_small_cup_3d_icon']} height={20} width={20} />
         <CustomText style={styles.PrizeText}>{'PRIZE '}</CustomText>
         <GradientText style={styles.PrizeMoney}>
-          {'\u20B9'} {convertNumberToCommasKLC(promotionPrizePool, false, true)}
+          {'\u20B9'} {convertNumberToCommasKLC(prizePool, false, true)}
+        </GradientText>
+
+        <CustomText style={styles.PrizeText}> | RANKS </CustomText>
+        <GradientText style={styles.PrizeMoney}>
+          {paidPlaces}
         </GradientText>
       </View>
 

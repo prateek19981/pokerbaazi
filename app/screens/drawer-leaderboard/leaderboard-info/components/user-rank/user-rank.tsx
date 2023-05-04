@@ -2,7 +2,7 @@ import React from 'react'
 import { View, ViewStyle } from 'react-native'
 
 import { CustomGradient, CustomImage, CustomImageBackground, CustomText } from '@components'
-import { convertNumberToCommasKLC, CustomSvg, Device, images } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 
 import { styles } from './user-rank.styles'
 import { LEADERBOARD_INFO_COLOR_CONFIG, STAKES_IMAGE_BACKGROUND } from '@constants'
@@ -23,7 +23,6 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, usernam
   return (
     <>
       <CustomGradient start={{ x: 0.5, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.LinearGradientContainer, style]} colors={[stopColor1, stopColor2]}>
-      {/* <View style={styles.LinearGradientContainer}> */}
         <View style={styles.LinearGradientContentContainer}>
           <View style={styles.FistItemRowContent}>
             <CustomText style={styles.LinearGradientText}>{rank ? `#${rank}` : 'N/R'}</CustomText>
@@ -48,7 +47,6 @@ export const UserRank: React.FunctionComponent<UserRankProps> = ({ rank, usernam
             )}
           </CustomImageBackground>
         </View>
-      {/* </View> */}
       </CustomGradient>
     </>
   )

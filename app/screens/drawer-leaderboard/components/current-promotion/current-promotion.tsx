@@ -1,44 +1,136 @@
 import * as React from 'react'
 import { View, ViewStyle } from 'react-native'
-import { CustomGradient, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText } from '@components'
-import { styles } from './current-promotion.styles'
 
+import { CustomGradient, CustomImage, CustomLottieView, CustomReanimatedText, CustomText, CustomTouchableOpacity, GradientText } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
+
+import { styles } from './current-promotion.styles'
+import { useMemo } from 'react'
+import { STAKE_TYPES } from '@constants'
+
 export interface CurrentPromotionProps {
-  containerStyle?: ViewStyle
   title: string
   subTitle?: string
   icon: string
   prize: string
   prizeTitle?: string
-  onPress?: () => void
+  stakes?: string[]
   lottie?: any
+  data?: any
   pressable?: boolean
+  containerStyle?: ViewStyle
+  animatedStyles?: { label: any; stake: any }
+  onPress?: () => void
+  onStakeSelection: (data: any, index: number) => void
+  promotionIndex: number
+}
+
+const stakeChipsConfig = {
+  micro: {
+    name: STAKE_TYPES.MICRO,
+    label: 'Micro',
+    imageSrc: images.image_chip_micro
+  },
+  low: {
+    name: STAKE_TYPES.LOW,
+    label: 'Low',
+    imageSrc: images.image_chip_low
+  },
+  mid: {
+    name: STAKE_TYPES.MID,
+    label: 'Mid',
+    imageSrc: images.image_chip_mid
+  },
+  high: {
+    name: STAKE_TYPES.HIGH,
+    label: 'High',
+    imageSrc: images.image_chip_high
+  }
+}
+
+// const stakeChipsConfig = {
+//   micro: { label: 'Micro', imageSrc: images.image_chip_micro },
+//   low: { label: 'Low', imageSrc: images.image_chip_low },
+//   mid: { label: 'Mid', imageSrc: images.image_chip_mid },
+//   high: { label: 'High', imageSrc: images.image_chip_high },
+// }
+
+const StakeChips = ({ data, animatedStyles, onStakeSelection }) => {
+
+  const stakes = useMemo(() => {
+    const leaderboardStakes = { }
+    data?.leaderboardGroup?.forEach(group => {
+      leaderboardStakes[group.stakesGroup] = group.stake
+    })
+    return leaderboardStakes
+  }, [data])
+
+  if (!Object.keys(stakes)?.length) return null
+
+  return (
+    <View style={styles.StakeChipsContainer}>
+      {
+        Object.keys(stakes).map((stakeKey, index) => {
+
+          const stakeChipConfig = stakeChipsConfig[stakeKey]
+
+          if (!stakeChipConfig) return null
+
+          return (
+            <CustomTouchableOpacity key={stakeKey} style={styles.StakeChipsItemContainer} onPress={() => onStakeSelection(stakeChipConfig)}>
+              <CustomImage source={stakeChipConfig.imageSrc} style={styles.ChipImage}/>
+
+              <CustomReanimatedText style={[styles.StakeLabelPrimary, animatedStyles?.label]}>
+                {stakeChipConfig.label}{'\n'}<CustomText style={styles.StakeLabelSecondary}>Stakes</CustomText>
+              </CustomReanimatedText>
+
+              <CustomReanimatedText style={[styles.StakeBlinds, animatedStyles?.stake]}>
+                {stakes[stakeKey].replace(',', '\n').replace(' ', '')}
+              </CustomReanimatedText>
+
+            </CustomTouchableOpacity>
+          )
+        })
+      }
+    </View>
+  )
 }
 
 export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = (props) => {
-  const { containerStyle = {}, title, subTitle, icon, prize, onPress, prizeTitle = '', lottie, pressable = true } = props
+  const {
+    data,
+    title,
+    subTitle,
+    icon,
+    prize,
+    prizeTitle = '',
+    lottie,
+    pressable = true,
+    containerStyle = {},
+    animatedStyles,
+    onPress,
+    onStakeSelection,
+    promotionIndex
+  } = props
+
+  const onStakePress = (chipdata) => {
+    onStakeSelection(chipdata, promotionIndex)
+  }
 
   return (
-    <CustomTouchableOpacity onPress={onPress} activeOpacity={pressable ? 0.6 : 1}>
-      <CustomGradient colors={[colors.palette.grey546, colors.palette.grey546 + '00']} style={{ ...styles.Container, ...containerStyle }}>
-        <View style={{ ...styles.InnerContainer }}>
+    <CustomTouchableOpacity onPress={onPress || null} style={[styles.Container, containerStyle]} activeOpacity={onPress ? 0.6 : 1}>
+      <CustomGradient colors={[colors.palette.grey546, colors.palette.grey546 + '00']} style={styles.GradientContainer}>
+        <View style={styles.InnerContainer}>
           {lottie ? (
-            <CustomLottieView style={styles.LottieImage} source={lottie} autoPlay loop />
+            <CustomLottieView style={styles.LottieImage} source={lottie} autoPlay={true} loop={true} />
           ) : (
-            <CustomImage source={{ uri: icon }} height={67} resizeMode="contain" width={67}></CustomImage>
+            <CustomImage source={{ uri: icon }} height={67} width={67} resizeMode={'contain'}/>
           )}
 
           <View style={styles.InfoBlock}>
-            <CustomText style={styles.Heading} numberOfLines={2}>
-              {title}
-            </CustomText>
-            {subTitle && (
-              <CustomText style={styles.SubText} numberOfLines={2}>
-                {subTitle}
-              </CustomText>
-            )}
+            <CustomText style={styles.Heading} numberOfLines={2}>{title}</CustomText>
+            {subTitle && (<CustomText style={styles.SubText} numberOfLines={2}>{subTitle}</CustomText>)}
           </View>
 
           <View style={styles.prizeBlock}>
@@ -46,11 +138,12 @@ export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = 
               {'\u20B9'} {convertNumberToCommasKLC(prize, true, false)}
             </GradientText>
             <View style={styles.CashItemContainer}>
-              <CustomImage source={images['image_small_cup_icon']} style={styles.SmallCup} resizeMode={'contain'} />
-              <CustomText style={styles.SubTextPrize}>{prizeTitle || 'PRIZE'}</CustomText>
+              <CustomImage source={images.image_small_cup_3d_icon} style={styles.SmallCup} resizeMode={'contain'} />
+              <CustomText style={styles.SubTextPrize}> {prizeTitle || 'PRIZE'}</CustomText>
             </View>
           </View>
         </View>
+         <StakeChips data={data} animatedStyles={animatedStyles} onStakeSelection={onStakePress} />
       </CustomGradient>
     </CustomTouchableOpacity>
   )

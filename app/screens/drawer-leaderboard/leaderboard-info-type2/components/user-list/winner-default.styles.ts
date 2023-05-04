@@ -35,13 +35,13 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.background,
     fontFamily: fonts.bold,
-    marginTop: -1
   },
   TitleText: {
     fontSize: 18,
     color: colors.text,
     fontFamily: fonts.medium,
     paddingVertical: 2,
+    marginBottom: 10
   },
   Description: {
     fontSize: 12,
@@ -73,6 +73,7 @@ export const styles = StyleSheet.create({
     top: 0,
     backgroundColor: colors.palette.redA80,
     flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 15,
     padding: 3,
   },

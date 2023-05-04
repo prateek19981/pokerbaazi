@@ -1,12 +1,11 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { View } from 'react-native'
 import { ScreenHeader } from '@components'
 import { styles } from './index.styles'
 import { useNavigation } from '@react-navigation/core'
 
-import { CASH_LEADERBOARD_TABS, LeaderboardGameType, LEADERBOARD_TABS } from '@constants'
+import { CASH_LEADERBOARD_TABS, LEADERBOARD_TABS } from '@constants'
 
-import WinnerPodium from '../assets/winner-podium-1.svg'
 import { CashLeaderboardDashboardListingItem } from '../components/cash-leaderboard-list-item'
 import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-list-item'
 import { colors } from '@theme'
@@ -48,9 +47,8 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
   const navigation = useNavigation()
-  // const [isLoading, setIsLoading] = useState(true)
   const store = useStores()
-  const { filterDetails, filteredStakes } = store.LeaderboardStore
+  const { filterDetails } = store.LeaderboardStore
   const { leaderboardDashboardConfig } = store.AppStaticConfigStore
 
   const onBackButtonPress = () => {
@@ -61,18 +59,6 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
       navigation.goBack()
     }
   }
-
-  useEffect(() => {
-    (async () => {
-      // setIsLoading(true)
-      // await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
-      // setIsLoading(false)
-    })()
-
-    return () => {
-      // store.LeaderboardStore.filterDetails.clearFilters()
-    }
-  }, [])
 
   const onTabPress = (type) => {
     store.LeaderboardStore.filterDetails.applyFilter({

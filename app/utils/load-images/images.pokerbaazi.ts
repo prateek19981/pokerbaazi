@@ -878,6 +878,11 @@ export const images = {
   'image_versus_1': getSource(require('../../screens/drawer-leaderboard/assets/versus-1.webp')),
   'image_gold_person': getSource(require('../../screens/drawer-leaderboard/assets/gold-person.webp')),
   'image_sun': getSource(require('../../screens/drawer-leaderboard/assets/sun-icon/sun-icon.png')),
+  'image_chip_micro': getSource(require('../../screens/drawer-leaderboard/assets/chip-micro.webp')),
+  'image_chip_low': getSource(require('../../screens/drawer-leaderboard/assets/chip-low.webp')),
+  'image_chip_mid': getSource(require('../../screens/drawer-leaderboard/assets/chip-mid.webp')),
+  'image_chip_high': getSource(require('../../screens/drawer-leaderboard/assets/chip-high.webp')),
+  'image_small_cup_3d_icon': getSource(require('../../screens/drawer-leaderboard/assets/trophy-3d.webp')),
 
   'image_extra_time': getSource(require('../../screens/poker-tables/poker-table-view/assets/extra-time-icon.png')),
   'show_rank': getSource(require('../../screens/poker-tables/poker-table-view/assets/rank.webp')),

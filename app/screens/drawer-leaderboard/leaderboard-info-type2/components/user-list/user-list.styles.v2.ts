@@ -25,9 +25,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     SecondItemRowContent: {
       flex: 0.7,
-      // alignItems: 'center',
       marginRight: 20,
-      // marginLeft: 30,
       marginLeft: 10,
       justifyContent: 'center',
     } as ViewStyle,
@@ -35,7 +33,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     ThirdItemRowContent: {
       flex: 0.4,
       marginRight: 35,
-      // marginLeft: 10,
       alignItems: 'center',
       justifyContent: 'center',
     } as ViewStyle,
@@ -154,7 +151,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     RankContainer: {
       flex: 1,
-      // alignItems: 'center',
     } as ViewStyle,
 
     PlayerHeader: {
@@ -268,7 +264,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
 
     ML20: {
-      // marginLeft: -20,
       alignItems: 'center'
     },
 

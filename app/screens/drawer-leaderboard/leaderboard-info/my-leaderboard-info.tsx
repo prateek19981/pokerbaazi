@@ -209,10 +209,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }, [])
 
   const getSelectedTime = () => {
-    // const time = leaderboardTypeDetails?.intervals?.[lastFilter.index || 0]?.startTime
     const time = leaderboardTypeDetails?.startTime
     const index = timePickerItems.findIndex(item => item.value === time)
-    // const index = Math.floor(parseInt(time?.substring(0, 2)) / 2)
     return { index, time }
   }
 
@@ -310,27 +308,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     }
   }
 
-  // Works for both custom and date_time
-  // onChange of date time picker not working for android
-  // passing date and time directly to this function
-  // const selectionDone = (itemIndex, selectedDate = null, _selectedTime = null) => {
-  //   (async () => {
-  //     let time = (_selectedTime || selectedTime) ?? leaderboardTypeDetails?.intervals[0]?.startTime
-  //     let _date = selectedDate || date
-
-  //     if (!time) {
-  //       time = timePickerItems[0].value
-  //       setSelectedTime(time)
-  //     }
-  //     if (Device.isIOS && leaderboardTypeDetails?.startDate === leaderboardTypeDetails?.endDate) {
-  //       _date = leaderboardTypeDetails?.startDate
-  //       setDate(_date)
-  //     }
-  //     refreshUserList(gameType, groupId, { index: itemIndex, date: _date, time })
-  //   })()
-  //   setShow(false)
-  // }
-
   const selectionDone = (itemIndex, selectedDate = null, _selectedTime = null) => {
     (async () => {
       let time = (_selectedTime || selectedTime) ?? leaderboardTypeDetails?.intervals[0]?.startTime
@@ -361,7 +338,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           //   isAfterStartTime,
           // } = getLeaderboardDetails(props.route.params, isDark)
           leaderboardTypeDetails.isActive = false
-          // navigation.setParams({ startingIn: text, isIntervalActive, leaderBoardFinished: finished, isAfterStartTime } as never)
           navigation.setParams({ isIntervalActive: false, leaderBoardFinished: false, startingIn: 'not started' } as never)
         } else {
           leaderboardTypeDetails.isActive = true
@@ -443,20 +419,14 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     switch (leaderboardTypeDetails?.filterType) {
       case 'custom':
         return (
-          // leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name ||
-          // formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_hh_mm_A_TO_hh_mm_A)
           [leaderboardTypeDetails?.leaderboards?.[lastFilter.index]?.name || formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_hh_mm_A_TO_hh_mm_A), '']
         )
       case 'date_time':
         startTime = formatDate(startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
         endTime = formatDate(endTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
-        // return `${formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH)} (${startTime} to ${endTime})`
-        // return [formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH), `${startTime} to ${endTime}`]
-        // return [formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH), timePickerItems[prevPickerIndex.current]?.label || `${startTime} to ${endTime}`]
         return [formatDate(lastFilter.date || new Date(), DATE_FORMAT.DD_MM_yyyy_DASH), `${startTime} to ${endTime}`]
 
       case 'date':
-        // return formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_DASH)
         startTime = formatDate(startTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
         endTime = formatDate(endTime, DATE_FORMAT.h_mm_A, DATE_FORMAT.HH_mm_ss)
         return [formatDate(lastFilter.date, DATE_FORMAT.DD_MM_yyyy_DASH), timePickerItems[prevPickerIndex.current]?.label || `${startTime} to ${endTime}`]
@@ -573,8 +543,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   }, [])
 
   const marginTop = (leaderboardUserList?.length < 1 && gameType === 'cash') ? 100 : (isAfterStartTime && !!filterHeaderText) ? 70 : 0
-  // const infoIconStyle = (leaderboardUserList?.length < 1 && gameType === 'cash') ? styles.InfoAndButtonsContainerMargin : (isAfterStartTime && !!filterHeaderText) ? { marginTop: 70 } : { marginTop: 0 }
-  const infoIconStyle = { marginTop }
   return (
     <View style={styles.Container}>
       <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup]?.winnerBackground]}>

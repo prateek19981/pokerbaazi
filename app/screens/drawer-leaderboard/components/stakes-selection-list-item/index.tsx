@@ -17,6 +17,7 @@ type PropsItemsType = {
 interface ItemPropsType {
   tab: PropsItemsType
   onPress(): void
+  filteredStakes?: string[]
 }
 
 const getBorderGradient = (color) => {

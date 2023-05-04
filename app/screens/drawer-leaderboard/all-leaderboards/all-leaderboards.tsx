@@ -1,64 +1,106 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
+import { withRepeat, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 import { ScreenHeader } from '@components'
-import { Device } from '@utils'
 import { useStores } from '@models'
-import { LeaderboardGameType, MY_LEADERBOARD_LOADER_COLORS } from '@constants'
+import { CASH_LEADERBOARD_TABS, LeaderboardGameType, MY_LEADERBOARD_LOADER_COLORS, STAKE_TYPES } from '@constants'
 
 import { styles } from './all-leaderboards.styles'
 import { FloatingRedirection } from '../components/floating-redirection'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
 import { GenericLoader } from '../components/generic-loader/generic-loader'
 
-interface AllLeaderboardsProp {}
+interface AllLeaderboardsProp {
+  route:any
+}
 
 export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
 
   const [isLoading, setIsLoading] = useState(true)
+  const animatedValue = useSharedValue(0)
 
-  const { filteredPromotions } = store.LeaderboardStore
+  const { filteredPromotions, filteredStakes, filterDetails } = store.LeaderboardStore
+
+  const animatedStakeStyle = useAnimatedStyle(() => {
+    return {
+      opacity: animatedValue.value
+    }
+  })
+
+  const animateLabelStyle = useAnimatedStyle(() => {
+    return {
+      opacity: 1 - animatedValue.value
+    }
+  })
+
+  const animateStakeChips = () => {
+    animatedValue.value = 0
+    animatedValue.value = withRepeat(withTiming(1, { duration: 2000, }), -1, true)
+  }
+
+  const fetchLeaderboardData = async () => {
+    setIsLoading(true)
+    await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
+    setIsLoading(false)
+  }
 
   useEffect(() => {
-    (async () => {
-      setIsLoading(true)
-      await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
-      setIsLoading(false)
-    })()
+    fetchLeaderboardData()
+    animateStakeChips()
     return () => {
       store.LeaderboardStore.filterDetails.clearFilters()
     }
   }, [])
 
-  const onPress = (item, index) => {
-    store.LeaderboardStore.filterDetails.updateSelectedPromotion(index, item.promotionType)
-    navigation.navigate('StakesSelection', {
-      promotionIcon: item.promotionIcon,
-      promotionPrize: item.promotionPrizePool,
-      promotionTitle: item.promotionName,
-      promotionType: item.promotionType,
-      promotionDescription: item?.promotionDesc,
-      selectedPromotionIndex: index,
-      ...props.route.params
+  const onStakeSelection = (stake, promotionIndex) => {
+    const promotion = filteredPromotions[promotionIndex]
+    const filters = {
+      ...filterDetails.filterData,
+      blindsMicro: stake.name === STAKE_TYPES.MICRO,
+      blindsLow: stake.name === STAKE_TYPES.LOW,
+      blindsMid: stake.name === STAKE_TYPES.MID,
+      blindsHigh: stake.name === STAKE_TYPES.HIGH,
+    }
+
+    store.LeaderboardStore.filterDetails.applyFilter(filters)
+
+    let headerTitle = props?.route?.params?.gameType === CASH_LEADERBOARD_TABS.holdem.name ? `Hold'em - ` : `PLO - `
+    headerTitle = headerTitle + stake?.label
+
+    store.LeaderboardStore.filterDetails.updateSelectedPromotion(promotionIndex, promotion.promotionType)
+    navigation.navigate('CashLeaderboardListing', {
+      ...props?.route.params,
+      promotionIcon: promotion.promotionIcon,
+      promotionPrize: promotion.promotionPrizePool,
+      promotionTitle: promotion.promotionName,
+      promotionType: promotion.promotionType,
+      promotionDescription: promotion?.promotionDesc,
+      selectedPromotionIndex: promotionIndex,
+      title: headerTitle
     })
   }
 
-  const renderItem = ({ item, index }) => {
+  const renderItem = useCallback(({ item, index }) => {
     return (
       <CurrentPromotion
+        data={item}
         containerStyle={styles.ItemContainer}
         title={item.promotionName}
         icon={item.promotionIcon}
         prize={item.promotionPrizePool}
         subTitle={item?.promotionDesc || ''}
-        onPress={() => onPress(item, index)}
+        stakes={filteredStakes}
+        animatedStyles={{ stake: animatedStakeStyle, label: animateLabelStyle }}
+        onStakeSelection={onStakeSelection}
+        promotionIndex={index}
       />
     )
-  }
+  }, [])
 
   return (
     <View style={styles.Container}>

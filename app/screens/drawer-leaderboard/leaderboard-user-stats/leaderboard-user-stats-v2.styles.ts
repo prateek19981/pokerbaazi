@@ -25,7 +25,6 @@ export const styles = StyleSheet.create({
     borderTopRightRadius: 20,
     paddingTop: 25,
     paddingHorizontal: 20,
-    // bottom: -1
   } as ViewStyle,
 
   LedgerHeaderTitleContainer: {
@@ -167,8 +166,7 @@ export const styles = StyleSheet.create({
   EmptyViewContainer: {
     backgroundColor: colors.palette.grey845,
     borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    // height: 250,
+    borderTopRightRadius: 20
   } as ViewStyle,
 
 })

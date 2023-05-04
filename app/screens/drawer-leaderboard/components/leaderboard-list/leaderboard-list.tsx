@@ -1,12 +1,10 @@
 import React, { useCallback, useRef } from 'react'
-import { FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomFlashList, CustomGradient, CustomImage, CustomText, GenericErrorLottie, Icon } from '@components'
+import { CustomFlashList, GenericErrorLottie } from '@components'
 import {
   checkDateInBetween,
   checkIsAfter,
-  convertNumberToCommasKLC,
   DATE_FORMAT,
   getCountDownTime,
   getDateDifference,
@@ -22,25 +20,9 @@ import { colors, useTheme } from '@theme'
 import { config } from '@config'
 import { LeaderboardGameType } from '@constants'
 
-import SmallCupIcon from '../../assets/small-cup-icon.svg'
 import { makeStyles } from './leaderboard-list.styles'
-import { LeaderboardListItem } from './leaderboard-list-item'
 
 import { MyLeaderboardListItem } from '../my-leaderboard-list-item'
-
-const gameTypeBadge = {
-  texas: {
-    backgroundColor: colors.palette.blue04,
-  },
-  plo: {
-    backgroundColor: colors.palette.redA80,
-  },
-}
-
-enum GAME_VARIANT {
-  texas = `HOLD'EM`,
-  plo = 'PLO 4/5/6',
-}
 
 enum BUTTON_TEXT {
   ACTIVE = 'Active Now',
@@ -130,151 +112,6 @@ export const getLeaderboardDetails = (item, isDark) => {
     }
   }
 }
-
-// export const LeaderboardListItem = React.memo(
-//   ({ item, listType, promotionType, selectedPromotionIndex }: any) => {
-//     const { colors, isDark } = useTheme()
-//     const styles = makeStyles(colors, isDark)
-
-//     const navigation = useNavigation()
-
-//     const {
-//       buttonStyle = {},
-//       textStyle = {},
-//       text,
-//       arrowStyle = {},
-//       isIntervalActive = false,
-//       finished = false,
-//       isAfterStartTime,
-//       countDownTime,
-//     } = getLeaderboardDetails(item, isDark)
-
-//     const gameTypeStrip = {
-//       texas: {
-//         backgroundColor: isDark ? colors.palette.blueFF40 : colors.palette.blueF4,
-//       },
-//       plo: {
-//         backgroundColor: isDark ? colors.palette.red52 : colors.palette.redFFF,
-//       },
-//     }
-
-//     const stats = [
-//       {
-//         title: 'My Winnings',
-//         icon: 'image_cash',
-//         value: convertNumberToCommasKLC(item?.userData?.winnings || 0, false, true),
-//       },
-//       promotionType === 'lic'
-//         ? {
-//             title: 'My Score',
-//             icon: 'image_coin_stack_icon',
-//             value: item?.userData?.score || 'N/R',
-//           }
-//         : {
-//             title: 'My Coins',
-//             icon: 'image_coin_stack_icon',
-//             value: convertNumberToCommasKLC(item?.userData?.coins || 0, false, true),
-//           },
-//       {
-//         title: 'My Rank',
-//         icon: 'image_rank_icon',
-//         value: item?.userData?.rank || 'N/R',
-//       },
-//     ]
-
-//     const onPress = () => {
-//       navigation.navigate('LeaderboardInfo', {
-//         gameType: listType,
-//         promotionType,
-//         selectedPromotionIndex,
-//         groupId: item.id,
-//         startingIn: text,
-//         isIntervalActive,
-//         leaderBoardFinished: finished,
-//         isAfterStartTime,
-//       })
-//     }
-//     return (
-//       <CardView
-//         style={[styles.CardContainer, listType === LeaderboardGameType.TournamentLeaderboard && styles.TournamentCardContainer]}
-//         isTouchable={true}
-//         onPress={onPress}
-//       >
-//         {item.userData?.motivation_text ? (
-//           <View style={styles.MotivationTextContainer}>
-//             <CustomText style={styles.MotivationText} numberOfLines={1}>
-//               {item.userData?.motivation_text}
-//             </CustomText>
-//           </View>
-//         ) : null}
-//         <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
-//           {item.name}
-//         </CustomText>
-
-//         <View style={styles.DescriptionContainer}>
-//           <CustomText style={styles.Description} numberOfLines={2}>
-//             {item.description}
-//           </CustomText>
-
-//           {text === BUTTON_TEXT.ACTIVE && (
-//             <View style={styles.StopWatchContainer}>
-//               <Icon name={'stopwatch'} color={colors.palette.redA80} size={15} />
-//               <CustomText style={styles.CountDown}>Ends in {countDownTime}</CustomText>
-//             </View>
-//           )}
-//         </View>
-//         {text === BUTTON_TEXT.ACTIVE && (
-//           <View style={styles.InfoContainer}>
-//             {stats.map((info, index) => (
-//               <View key={`state-${index}`}>
-//                 <CustomText style={styles.StatDescriptionText}>{info.title}</CustomText>
-//                 <View style={styles.StatDataWrapper}>
-//                   <CustomImage style={styles.StatIcon} source={images[info.icon]} />
-//                   <CustomText style={styles.StatText}>{convertNumberToCommasKLC(info.value, false, true)}</CustomText>
-//                 </View>
-//               </View>
-//             ))}
-//           </View>
-//         )}
-
-//         <View style={[styles.CashValueContainer, gameTypeStrip[item.gameType]]}>
-//           <View style={styles.CashItemContainer}>
-//             <SmallCupIcon />
-//             <CustomText style={[styles.ValueText, styles.PrizeText]}>
-//               {`\u20B9 ${convertNumberToCommasKLC(item.prizePool, true, false)}`}
-//             </CustomText>
-//           </View>
-//           <View style={styles.CashItemContainer}>
-//             <Icon name={'player-icon'} color={colors.palette.greyA2} />
-//             <CustomText style={styles.ValueText}> {item.paidPlaces}</CustomText>
-//           </View>
-//           <View style={[styles.ActiveTextContainer, buttonStyle]}>
-//             <CustomText style={[styles.ActiveText, textStyle]}>{text}</CustomText>
-//             <View style={styles.ArrowWrapper}>
-//               <View style={[styles.Arrow, arrowStyle]} />
-//             </View>
-//           </View>
-//         </View>
-//         {listType === LeaderboardGameType.CashLeaderboard &&
-//           (item.gameType === 'plo' ? (
-//             <CustomGradient
-//               colors={[colors.palette.redD7, colors.palette.redE4, colors.palette.redA80]}
-//               useAngle={true}
-//               angle={90}
-//               style={[styles.GameTypeBadge, gameTypeBadge[item.gameType]]}
-//             >
-//               <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT[item.gameType]}</CustomText>
-//             </CustomGradient>
-//           ) : (
-//             <View style={[styles.GameTypeBadge, gameTypeBadge[item.gameType]]}>
-//               <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT[item.gameType]}</CustomText>
-//             </View>
-//           ))}
-//       </CardView>
-//     )
-//   },
-//   (prevProps, nextProps) => prevProps.item !== nextProps.item,
-// )
 
 export const LeaderboardList = ({ listData, listType, promotionType, selectedPromotionIndex, onRefresh, emptyComponent }) => {
   const { colors, isDark } = useTheme()

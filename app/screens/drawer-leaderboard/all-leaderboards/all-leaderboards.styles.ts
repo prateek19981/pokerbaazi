@@ -13,12 +13,15 @@ export const styles = StyleSheet.create({
     borderBottomColor: colors.palette.grey31,
     marginBottom: 10,
   },
+
   FlatListContainer: {
     flex: 1,
   } as ViewStyle,
+
   ItemContainer: {
     marginBottom: 10
   },
+
   CardContainer: {
     paddingTop: 16,
     paddingHorizontal: 0,

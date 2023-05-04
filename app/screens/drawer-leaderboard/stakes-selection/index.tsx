@@ -4,7 +4,7 @@ import { ScreenHeader } from '@components'
 import { styles } from './index.styles'
 import { useNavigation } from '@react-navigation/core'
 
-import { CASH_LEADERBOARD_TABS, LEADERBOARD_TABS, STAKES_COLOR_CONFIG, STAKE_TYPES } from '@constants'
+import { CASH_LEADERBOARD_TABS, STAKE_TYPES } from '@constants'
 
 import { StakeSelectionListingItem } from '../components/stakes-selection-list-item'
 import { useStores } from '@models'
@@ -89,11 +89,7 @@ export const StakesSelection: React.FunctionComponent<LeaderboardsProps> = ({ ro
     store.LeaderboardStore.filterDetails.applyFilter(filters)
 
     let headerTitle = route.params?.gameType === CASH_LEADERBOARD_TABS.holdem.name ? `Hold'em - ` : `PLO - `
-    tabs.forEach((item, index) => {
-      if (item.name === stake.name) {
-        headerTitle = headerTitle + tabs[index].label
-      }
-    })
+    headerTitle = headerTitle + stake?.label
 
     navigation.navigate('CashLeaderboardListing', { ...route.params, title: headerTitle })
   }

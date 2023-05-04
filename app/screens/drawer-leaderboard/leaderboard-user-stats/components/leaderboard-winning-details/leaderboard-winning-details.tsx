@@ -66,9 +66,8 @@ const LeaderboardGroupItem = ({ isActive, title, amount, imageSource, onPress })
       title={title}
       icon={imageSource}
       prize={amount}
-      onPress={onPress}
+      onPress={isActive ? onPress : null}
       prizeTitle={'Total Winnings'}
-      pressable={isActive}
     />
     {isActive ? (
       <View style={styles.ActiveBadgeContainer}>

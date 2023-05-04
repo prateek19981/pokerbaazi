@@ -40,8 +40,7 @@ export const styles = StyleSheet.create({
   CountDownTimeText: {
     fontSize: 12,
     color: colors.background,
-    fontFamily: fonts.bold,
-    marginTop: -1
+    fontFamily: fonts.bold
   },
   Nametext: {
     fontSize: 10,
@@ -104,6 +103,7 @@ export const styles = StyleSheet.create({
     top: 0,
     backgroundColor: colors.palette.redA80,
     flexDirection: 'row',
+    alignItems: 'center',
     paddingHorizontal: 15,
     padding: 5,
   },

@@ -8,7 +8,6 @@ import SilverRank from '../../../assets/lottie/silver-medal.json'
 import BronzeRank from '../../../assets/lottie/bronze-medal.json'
 import GoldRank from '../../../assets/lottie/gold-medal.json'
 
-import { fonts } from '@theme'
 import { images, DATE_FORMAT, getAvatarIcon } from '@utils'
 
 import { styles } from './winner-default.styles'
@@ -27,6 +26,7 @@ interface WinnersDefaultProps {
   leaderboardTypeDetails: any
   onUserPress: (data: any) => void
   stakesGroup: string
+  renderInfoIcon?: () => void
 }
 
 const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSize, onPress }) => {
@@ -39,7 +39,6 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
       {winning ? <View style={styles.AvatarInner}>
       <View style={styles.AvatarContainer}>
         <CustomLottieView style={lottieStyle} source={lottie} autoPlay loop />
-        {/* <CustomImage source={images['image_avatar_' + (avatar?.img || 1)]} style={avatarImage} /> */}
         <CustomImage source={images[userImage]} style={avatarImage} />
       </View>
       <CustomText style={styles.Nametext}>{avatar?.username.toUpperCase()}</CustomText>
@@ -53,19 +52,16 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
 }
 
 export const WinnersDefault = (props: WinnersDefaultProps) => {
-  const { topUsers, isPodium, showEmptyComponentInList, leaderboardTypeDetails, onUserPress, stakesGroup, renderInfoIcon } = props
-  const { intervals, isActive, endDate, startTime, endTime } = leaderboardTypeDetails
+  const { topUsers, isPodium, leaderboardTypeDetails, onUserPress, stakesGroup, renderInfoIcon } = props
+  const { isActive, endDate, startTime, endTime } = leaderboardTypeDetails
   const points = leaderboardTypeDetails.pointCriteria !== 'coins' ? 'POINTS ' : 'COINS '
 
-  // const countDownTime = getCountDown(intervals[0]?.startTime, intervals[0]?.endTime)
   const countDownTime = getCountDown(startTime, endTime)
   const currentDate = getDateInUTC(new Date(), true)
   const end = getDateInUTC(new Date(`${endDate} ${endTime}`), true)
   const isAfterEndDate = checkIsAfter(currentDate, end)
   return (
     <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup].winnerBackground]} style={styles.Container}>
-      {/* <WinnerGlow /> */}
-      {/* <CustomImage source={ images['image_sun_rays']} height={200} width={200} /> */}
 
       {renderInfoIcon && <View style={styles.InfoIconContainer}>{renderInfoIcon()}</View>}
 

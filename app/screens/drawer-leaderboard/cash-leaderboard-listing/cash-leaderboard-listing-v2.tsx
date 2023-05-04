@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { ScreenHeader, TinyCarousel, FilterButtons, LoadProgress } from '@components'
+import { ScreenHeader, FilterButtons, LoadProgress } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { LeaderboardGameType } from '@constants'
@@ -11,7 +11,6 @@ import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list
 
 import { makeStyles } from './cash-leaderboard-listing-v2.styles'
 import { FloatingRedirection } from '../components/floating-redirection'
-import Treasure from '../assets/lottie/treasure-lottie.json'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
 
 export const CashLeaderboardListing = observer((props: any) => {
@@ -24,7 +23,7 @@ export const CashLeaderboardListing = observer((props: any) => {
 
   const [isLoading, setLoading] = useState(false)
 
-  const { cashLeaderboardData, filteredLeaderboards, filteredCashLeaderBoard, filterDetails } = store.LeaderboardStore
+  const { cashLeaderboardData, filteredCashLeaderBoard, filterDetails } = store.LeaderboardStore
 
   const banners = promotionType === 'lic' ? store?.AppConfigStore?.licBanners : store?.AppConfigStore?.cashSmashBanners
 
@@ -50,28 +49,19 @@ export const CashLeaderboardListing = observer((props: any) => {
     }
   }, [])
 
-  // useEffect(() => {
-  //   if (filteredCashLeaderBoard.length) {
-  //     setLoading(true)
-  //     setTimeout(() => {
-  //       setLoading(false)
-  //     }, 300)
-  //   }
-  // }, [filteredCashLeaderBoard])
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title={title} containerStyle={styles.HeaderContainer} />
 
       <CurrentPromotion
-        styles={styles.Promotion}
+        containerStyle={styles.Promotion}
         title={promotionTitle}
         icon={promotionIcon}
         prize={promotionPrize}
         prizeTitle={prizeTitle}
         subTitle={promotionDescription}
       />
-      <View style={[styles.FilterContainer, (banners && banners.length > 0) && styles.FilterContainerBanners]}>
+      <View style={[styles.FilterContainer, banners?.length && styles.FilterContainerBanners]}>
          <FilterButtons filters={filterDetails.filters} onFilterPress={filterDetails.applyFilters} selectedColor={colors.palette.whiteEA}/>
       </View>
       <View style={styles.FlatListContainer}>
