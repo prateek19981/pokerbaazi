@@ -13,6 +13,56 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: Device.isAndroid ? Device.tabBarHeight : Device.tabBarHeight + 15
   } as ViewStyle,
 
+  SchimmerLoaderView: {
+    flexDirection: 'row',
+    margin: 10,
+  } as ViewStyle,
+
+  SchimmerButtonsView: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  SchimmerInviteButton: {
+    flexDirection: 'row',
+    marginVertical: -10,
+    marginHorizontal: 10,
+  } as ViewStyle,
+
+  SchimmerCommon: {
+    borderRadius: 10,
+    margin: 10,
+  } as ViewStyle,
+
+  SchimmerButtons: {
+    height: 30,
+    marginVertical: 0,
+  } as ViewStyle,
+
+  SchimmerInvite: {
+    flex: 1,
+    height: 50,
+  } as ViewStyle,
+
+  SchimmerHeader: {
+    height: 100,
+  } as ViewStyle,
+
+  SchimmerFooter: {
+    width: '90%',
+    alignSelf: 'center',
+    height: 60,
+  } as ViewStyle,
+
+  SchimmerSecondaryFooter: {
+    height: 80,
+  } as ViewStyle,
+
+  SchimmerTabs: {
+    width: '100%',
+    height: 50,
+  } as ViewStyle,
+
   LoaderContainer: {
     flex: 1,
     height: Device.screenHeight - 550

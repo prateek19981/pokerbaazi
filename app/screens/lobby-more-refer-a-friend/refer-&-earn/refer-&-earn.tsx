@@ -3,7 +3,7 @@ import { View, ScrollView, RefreshControl } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomImageBackground, CustomText, CustomTouchableButton, CustomTouchableOpacity, LoadProgress } from '@components'
+import { CardView, CustomImage, CustomImageBackground, CustomShimmerPlaceholder, CustomText, CustomTouchableButton, CustomTouchableOpacity, } from '@components'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -132,8 +132,31 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
     )
   }
 
+  const SchimmerLoader = () => {
+    return <>
+      <View style={styles.SchimmerLoaderView}>
+        <CustomShimmerPlaceholder style={[styles.SchimmerCommon, styles.SchimmerInvite, styles.SchimmerHeader]} />
+        <CustomShimmerPlaceholder style={[styles.SchimmerCommon, styles.SchimmerInvite, styles.SchimmerHeader]} />
+      </View>
+      <View style={styles.SchimmerInviteButton}>
+        <CustomShimmerPlaceholder style={[styles.SchimmerCommon, styles.SchimmerInvite]} />
+      </View>
+      <View style={styles.SchimmerLoaderView}>
+        <CustomShimmerPlaceholder style={[styles.SchimmerCommon, styles.SchimmerInvite]} />
+        <CustomShimmerPlaceholder style={[styles.SchimmerCommon, styles.SchimmerInvite]} />
+      </View>
+      <CustomShimmerPlaceholder style={styles.SchimmerTabs} />
+      <CustomShimmerPlaceholder style={[styles.SchimmerCommon, styles.SchimmerFooter]} />
+      <CustomShimmerPlaceholder style={[styles.SchimmerCommon, styles.SchimmerFooter, styles.SchimmerSecondaryFooter]} />
+      <View style={styles.SchimmerButtonsView}>
+        <CustomShimmerPlaceholder style={[styles.SchimmerCommon, styles.SchimmerButtons]} />
+        <CustomShimmerPlaceholder style={[styles.SchimmerCommon, styles.SchimmerButtons]} />
+      </View>
+    </>
+  }
+
   if (!referralCode?.referralCode && isLoading) {
-    return <LoadProgress visible={true} />
+    return <SchimmerLoader />
   }
 
   if (referralCode.rafStatus !== 'active' && !isLoading) {
@@ -148,49 +171,32 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
         <View>
           <ReferralTopNavigator {...props} setActiveTab={(tab) => setActiveTab(tab)} activeTab={activeTab} />
         </View>
-
-        {
-          isLoading && !pageRefresh ? (
-            <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/>
-          ) : (
-            <View style={styles.Container}>
-              {/* How It Works */}
-              <HowItWorks setActiveTab={setActiveTab} />
-
-              {
-                referralCode.friendsInvited ? (
-                  <>
-                    <BonusEarnedBanner onPressBonusInfoIcon={onPressBonusInfoIcon}/>
-
-                    <WithdrawAndEarnMoreButton/>
-
-                    {/*  Invite More Section */}
-                    <FriendsInvitedBanner />
-                  </>
-                ) : (
-                  <NoFriendsInvitedCard/>
-                )
-              }
-
-              <InviteNowButton/>
-
-              <WinnersTestimonials testimonials={rafTestimonial} />
-
-              {/* Private Table Card */}
-              <BottomBanner image={'image_byot'} buttonText={'Start a Private Table'} onPress={() => handleNavigation('HomePrivateGames')}/>
-
-              {/* Friends Earnings Card */}
-              {
-                referralCode.friendsInvited
-                  ? <BottomBanner image={'image_check_earnings'} buttonText={'View Now'} onPress={() => tabChange('Friends')}/>
-                  : null
-              }
-
-              {/* My Coins Card */}
-              <BottomBanner image={'image_withdrawable_earnings'} buttonText={'Check Now'} onPress={() => tabChange('Transactions')}/>
-
-            </View>
-          )}
+        {isLoading && !pageRefresh ? (
+          <SchimmerLoader />
+        ) : (
+          <View style={styles.Container}>
+            {/* How It Works */}
+            <HowItWorks setActiveTab={setActiveTab} />
+            {referralCode.friendsInvited ? (
+              <>
+                <BonusEarnedBanner onPressBonusInfoIcon={onPressBonusInfoIcon}/>
+                <WithdrawAndEarnMoreButton/>
+                {/*  Invite More Section */}
+                <FriendsInvitedBanner />
+              </>
+            ) : (
+              <NoFriendsInvitedCard/>
+            )}
+            <InviteNowButton/>
+            <WinnersTestimonials testimonials={rafTestimonial} />
+            {/* Private Table Card */}
+            <BottomBanner image={'image_byot'} buttonText={'Start a Private Table'} onPress={() => handleNavigation('HomePrivateGames')}/>
+            {/* Friends Earnings Card */}
+            {!!referralCode.friendsInvited && <BottomBanner image={'image_check_earnings'} buttonText={'View Now'} onPress={() => tabChange('Friends')}/>}
+            {/* My Coins Card */}
+            <BottomBanner image={'image_withdrawable_earnings'} buttonText={'Check Now'} onPress={() => tabChange('Transactions')}/>
+          </View>
+        )}
       </ScrollView>
     </>
   )
