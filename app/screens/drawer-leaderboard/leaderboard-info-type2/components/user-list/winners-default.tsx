@@ -16,6 +16,8 @@ interface WinnersDefaultProps {
   leaderboardTypeDetails: any
   onUserPress: (data: any) => void
   currentUser?: any
+  stakesGroup?: any
+  gameFormat?: any
 }
 
 const LeaderboardButton = (props) => {
@@ -43,13 +45,12 @@ const LeaderboardButton = (props) => {
 
 const getCountDown = (startTime, endTime) => {
   const endDate = Date.now() + (startTime > endTime ? 86400000 : 0)
-  const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
-  return countDownTime
+  return getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
 }
 
 const WinnersDefault = (props: WinnersDefaultProps) => {
   const { leaderboardTypeDetails, currentUser } = props
-  const { promotionName, promotionPrizePool } = props?.promotion || {}
+  const { promotionName } = props?.promotion || {}
   const pointsCriteria = leaderboardTypeDetails.pointCriteria !== 'coins' ? 'POINTS' : 'COINS'
   const navigation = useNavigation()
 
@@ -64,16 +65,13 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
       {/* <CustomText style={styles.Description}>Play & Earn Now!</CustomText> */}
 
       <View style={styles.PrizeContainer}>
-        <CustomImage source={images['image_small_cup_3d_icon']} height={20} width={20} />
+        <CustomImage source={images['image_small_cup_3d_icon']} height={30} width={30} />
         <CustomText style={styles.PrizeText}>{'PRIZE '}</CustomText>
         <GradientText style={styles.PrizeMoney}>
           {'\u20B9'} {convertNumberToCommasKLC(prizePool, false, true)}
         </GradientText>
-
-        <CustomText style={styles.PrizeText}> | RANKS </CustomText>
-        <GradientText style={styles.PrizeMoney}>
-          {paidPlaces}
-        </GradientText>
+        <CustomText style={styles.PrizeText}><CustomText style={styles.PrizeTextDivider}>|</CustomText> RANKS </CustomText>
+        <GradientText style={styles.PrizeMoney}>{paidPlaces}</GradientText>
       </View>
 
       <View style={styles.Divider} />

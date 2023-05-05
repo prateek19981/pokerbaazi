@@ -1,24 +1,28 @@
 import { colors, fonts } from '@theme'
-import { StyleSheet, TextStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
+
   Container: {
     justifyContent: 'center',
     alignItems: 'center',
     paddingTop: 40,
-    width: '80%',
     backgroundColor: colors.palette.greyC37
-  },
+  } as ViewStyle,
+
   rowDirection: {
     flexDirection: 'row',
-  },
+  } as ViewStyle,
+
   infoSection: {
     flex: 1,
     alignItems: 'center',
-  },
+  } as ViewStyle,
+
   myInfoPadding: {
     paddingVertical: 15,
-  },
+  } as ViewStyle,
+
   WinningContainer: {
     flex: 1.2
   },
@@ -37,11 +41,11 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.bold,
   },
   TitleText: {
-    fontSize: 18,
+    fontSize: 16,
     color: colors.text,
     fontFamily: fonts.medium,
     paddingVertical: 2,
-    marginBottom: 10
+    marginBottom: 10,
   },
   Description: {
     fontSize: 12,
@@ -62,11 +66,19 @@ export const styles = StyleSheet.create({
     paddingVertical: 2,
     paddingHorizontal: 5,
   } as TextStyle,
+
+  PrizeTextDivider: {
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    color: colors.palette.grey466
+  } as TextStyle,
+
   PrizeMoney: {
     fontFamily: fonts.bold,
-    fontSize: 20,
+    fontSize: 18,
     paddingVertical: 2,
   } as TextStyle,
+
   TimeContainer: {
     position: 'absolute',
     right: 0,
@@ -76,7 +88,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 15,
     padding: 3,
-  },
+  } as ViewStyle,
+
   Divider: {
     height: 1,
     width: '100%',

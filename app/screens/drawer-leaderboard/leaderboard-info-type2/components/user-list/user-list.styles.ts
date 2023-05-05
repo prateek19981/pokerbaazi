@@ -2,78 +2,76 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  FlatListContentContainer: {
-    marginBottom: 10,
+  ListContainer: {
+    width: '100%'
   } as ViewStyle,
-
-  CashEmptyComponent: { justifyContent: 'flex-start' },
-
-  TournamentEmptyComponent: { paddingVertical: 40 },
 
   TextPrimaryBlack: {
     fontSize: 14,
-    color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
+    color: colors.text,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
-  FistItemRowContent: {
-    flex: 0.4,
-    alignItems: 'center',
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  SecondItemRowContent: {
-    flex: 1,
-    alignItems: 'center',
-    marginRight: 30,
-    // marginLeft: 30,
-    marginLeft: 10,
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  ThirdItemRowContent: {
-    flex: 0.5,
-    marginRight: 30,
-    // marginLeft: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  FourthItemRowContent: {
-    minWidth: '20%',
-    alignItems: 'center',
-    paddingEnd: 2,
-    justifyContent: 'flex-start',
+  RankColumn: {
+    width: 50,
     flexDirection: 'row',
-    overflow: 'hidden',
-  },
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  PlayerColumn: {
+    flex: 1,
+    flexDirection: 'row',
+    // justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  CoinsColumn: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  PrizeColumn: {
+    flex: 1,
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+    marginRight: 10
+  } as ViewStyle,
 
   TextParagraph: {
     fontSize: 14,
-    color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
+    color: colors.text,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   TextPrimary: {
     fontSize: 14,
-    color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
+    color: colors.text,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   TextPrimaryLevel: {
     fontSize: 14,
-    color: colors.inverseBlackWhiteColor,
-    fontFamily: fonts.regular,
+    color: colors.text,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   CardContainer: {
+    height: 56,
+    flexDirection: 'row',
+    borderBottomWidth: 1,
+  } as ViewStyle,
+
+  CardGradientContainer: {
     flex: 1,
     height: 56,
     flexDirection: 'row',
-    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 6,
-    marginBottom: 12,
-    marginHorizontal: 20,
+    paddingHorizontal: 20,
+    margin: 0.2,
   } as ViewStyle,
 
   PrizeContainer: {
@@ -93,8 +91,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   LeaderboardBadgeIcon: {
-    width: 30,
-    height: 30,
+    width: 20,
+    height: 20,
     resizeMode: 'contain',
   } as ImageStyle,
 
@@ -121,12 +119,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   // from leaderboard
   HeaderContentContainer: {
-    borderBottomWidth: 10,
+    marginBottom: 10,
     borderColor: colors.screenBackgroundColorLow,
-    backgroundColor: isDark ? colors.headerColor : colors.palette.white,
+    backgroundColor: colors.palette.black1C,
     flexDirection: 'row',
     paddingVertical: 10,
-    justifyContent: 'space-around',
   } as ViewStyle,
 
   PrizeListHeader: {
@@ -142,22 +139,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.grey9A,
   } as ViewStyle,
 
-  RankContainer: {
-    flex: 1,
-    alignItems: 'center',
-  } as ViewStyle,
-
-  PlayerHeader: {
-    alignItems: 'flex-start',
-    marginLeft: 15,
-  } as ViewStyle,
-
   TextCaption: {
-    marginRight: 10,
     fontSize: 12,
     lineHeight: 17,
-    color: colors.palette.grey9D,
+    color: colors.text,
     fontFamily: fonts.regular,
+  } as TextStyle,
+
+  PlayerColumnHeader: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.text,
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+    flex: 1,
+  } as TextStyle,
+
+  PrizeColumnHeader: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.text,
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+    flex: 1,
   } as TextStyle,
 
   LicTextCaption: {
@@ -165,7 +169,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 17,
     color: colors.palette.grey9D,
     fontFamily: fonts.regular,
-    marginRight: 2
+    marginRight: 2,
   } as TextStyle,
 
   Points: {
@@ -202,7 +206,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     paddingBottom: 20,
     marginHorizontal: 5,
-    justifyContent: 'space-around'
+    justifyContent: 'space-around',
   } as ViewStyle,
 
   WinnerName: {
@@ -229,7 +233,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   LicBadgeView: {
     marginTop: 6,
-    alignItems: 'center'
+    alignItems: 'center',
   } as ViewStyle,
 
   Badge: {
@@ -252,14 +256,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 52,
   } as ViewStyle,
-
-  MR10: {
-    marginRight: 10,
-  },
-
-  ML20: {
-    marginLeft: -20,
-  },
 
   ErrorMessageImageSize: {
     height: 72,
@@ -290,7 +286,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 2,
     borderRadius: 20,
-    backgroundColor: colors.inverseWhiteBlackColor
+    backgroundColor: colors.inverseWhiteBlackColor,
   } as TextStyle,
 
   PodiumMedal: {
