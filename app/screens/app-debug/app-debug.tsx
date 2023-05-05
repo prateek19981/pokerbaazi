@@ -189,11 +189,6 @@ export const AppDebug = observer(() => {
       onPress: onPressMoM3,
       value: isM0M3User
     },
-    {
-      key: 'rabbit-tap-count',
-      type: 'toggle',
-      title: 'Rabbit Tap Count',
-    },
     // {
     //   key: 'all-in-or-fold',
     //   type: 'toggle',
@@ -409,14 +404,10 @@ export const AppDebug = observer(() => {
     store?.AppStateStore?.setAoFBuyInCount(0)
   }
 
-  const resetRabbitTapEmojiCount = () => {
-    store?.PokerTables?.resetRabbitTapEmojiFrequency()
-  }
-
   const ResetContent = ({ type }) => {
-    return ['aof-info-popup-count', 'rabbit-tap-count'].includes(type) ? (
+    return type === 'aof-info-popup-count' ? (
       <View style={styles.AppSessionContainer}>
-        <CustomPressable onPress={type === 'rabbit-tap-count' ? resetRabbitTapEmojiCount : resetAofPopUpCount} style={styles.AppSessionSave}>
+        <CustomPressable onPress={resetAofPopUpCount} style={styles.AppSessionSave}>
           <CustomText style={styles.AppSessionSaveText}>Reset</CustomText>
         </CustomPressable>
       </View>
@@ -472,7 +463,7 @@ export const AppDebug = observer(() => {
               <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
               <CustomText style={styles.MenuItemText}>{menuItem.title}</CustomText>
               {
-                ['app-session-count', 'aof-info-popup-count', 'rabbit-tap-count'].includes(menuItem.key)
+                ['app-session-count', 'aof-info-popup-count'].includes(menuItem.key)
                   ? <ResetContent type={menuItem.key} />
                   : isToggle
                     ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
