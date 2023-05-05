@@ -41,7 +41,6 @@ export const palette = {
   purple969: '#431969',
   purple653: '#251653',
   purple26B: '#26126B',
-  purple26F: '#26112F',
   purple7E4: '#9D27E4',
   purple92F: '#13092F',
   purpleC26: '#040C26',
