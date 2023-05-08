@@ -14,7 +14,6 @@ export const LeaderboardCongratulations = ({ data }) => {
   const { avatarImage } = store.AuthStore
 
   const paginationViewRef = useRef([]).current
-  const currentActiveIndexRef = useRef(0)
   const carouselRef = useRef(0)
   const [activeIndex, setActiveIndex] = useState(0)
 

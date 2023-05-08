@@ -4,6 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
 import {
+  CustomFlatList,
   CustomImage,
   CustomText,
   GenericErrorLottie,
@@ -136,6 +137,10 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
     setRefreshing(false)
   }).current
 
+  useEffect(() => {
+    if (!list.length) getLeaderboardWinningDetails()
+  }, [])
+
   const renderItem = useRef(({ item }) => {
     if (item.type === 'details') {
       return (<LeaderboardDetails />)
@@ -151,17 +156,15 @@ export const LeaderboardUserStats: FunctionComponent<LeaderboardUserStatsProps> 
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'My Leaderboard Winnings'} containerStyle={styles.HeaderContainer}/>
-      <FlatList
+      <CustomFlatList
         keyExtractor={(_, index) => `ledger-item-${index}`}
         stickyHeaderIndices={[1]}
         removeClippedSubviews={false}
         data={data}
         refreshing={isRefreshing}
-        refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white}/>}
+        refreshControl={<RefreshControl refreshing={isRefreshing} tintColor={colors.palette.white} onRefresh={onRefresh}/>}
         renderItem={renderItem}
         onEndReached={loadMoreLeaderboardWinningDetails}
-        onRefresh={onRefresh}
-        // ListFooterComponent={list?.length ? <View style={styles.ListFooter}/> : null}
       />
       {isLoading ? <LoadProgress visible={true} containerStyle={styles.LoaderContainer}/> : null}
       <FloatingRedirection type={'cash'} isBottomTab={true} goBackRoute={'Leaderboards'} animated={true}/>

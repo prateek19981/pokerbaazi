@@ -699,7 +699,8 @@ const leaderboardWinningActions = (self) => ({
     try {
       const firebaseUserData = yield Firestore.getUserData()
       if (firebaseUserData?.user_lb_winnings && firebaseUserData?.user_lb_winnings.length) {
-        self.leaderboardWinningsModals = firebaseUserData.user_lb_winnings.filter(item => item.stake === STAKE_TYPES.HIGH || item.stake === STAKE_TYPES.MID || item.stake === STAKE_TYPES.LOW || item.stake === STAKE_TYPES.MICRO)
+        const modalsData = firebaseUserData.user_lb_winnings.filter(item => item.stake === STAKE_TYPES.HIGH || item.stake === STAKE_TYPES.MID || item.stake === STAKE_TYPES.LOW || item.stake === STAKE_TYPES.MICRO).slice(-3)
+        self.leaderboardWinningsModals = modalsData
       }
     } catch (error) {
       // return false

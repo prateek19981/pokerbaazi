@@ -7,10 +7,6 @@ import { useNavigation } from '@react-navigation/core'
 import { LeaderboardGameType, LEADERBOARD_TABS } from '@constants'
 import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-list-item'
 
-import Money from '../assets/money_1.svg'
-import WinnerPodium from '../assets/winner-podium-1.svg'
-import Versus from '../assets/versus_1.svg'
-import Winnings from '../assets/winning-coins.svg'
 import { useStores } from '@models'
 
 export interface LeaderboardDashboardProps {
@@ -24,21 +20,6 @@ export interface LeaderboardDashboardProps {
   }
 }
 
-const tabs: any = [
-  { name: LEADERBOARD_TABS.cashGames.name, label: LEADERBOARD_TABS.cashGames.label, image: 'image_money_1' },
-  { name: LEADERBOARD_TABS.tournaments.name, label: LEADERBOARD_TABS.tournaments.label, image: 'image_versus_1' },
-  {
-    name: LEADERBOARD_TABS.myLeaderboards.name,
-    label: LEADERBOARD_TABS.myLeaderboards.label,
-    image: 'image_winner_podium_1',
-  },
-  {
-    name: LEADERBOARD_TABS.myWinnings.name,
-    label: LEADERBOARD_TABS.myWinnings.label,
-    image: 'image_life_time_winnings',
-  },
-]
-
 export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardDashboardProps> = ({ route }) => {
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
@@ -47,11 +28,9 @@ export const LeaderboardDashboardListing: React.FunctionComponent<LeaderboardDas
   const { leaderboardDashboardConfig } = store.AppStaticConfigStore
 
   const getLeaderboardWinningDetails = useRef(async () => {
-    // setLoading(true)
     await store.LeaderboardStore.getLeaderboardWinningLedger(0)
     await store.LeaderboardStore.getUserLeaderboardEarningsDetails()
     await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
-    // setLoading(false)
   }).current
 
   useEffect(() => {

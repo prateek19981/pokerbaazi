@@ -1,7 +1,6 @@
 import React from 'react'
 import { CustomImage, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { View } from 'react-native'
-import BackDrop from '../../../assets/leaderboard-info-date-container.svg'
 import { styles } from './date-container.styles'
 import { LEADERBOARD_INFO_COLOR_CONFIG } from '@constants'
 import { images } from '@utils'
