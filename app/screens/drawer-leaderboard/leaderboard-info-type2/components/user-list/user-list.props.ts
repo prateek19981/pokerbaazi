@@ -7,7 +7,7 @@ export interface ListItemProps {
   isPodium: boolean
   isCurrentUser: boolean
   showEmptyComponentInList: boolean
-  onPress: FunctionType
+  onPress?: FunctionType
 }
 
 export interface UserListProps {
@@ -22,4 +22,10 @@ export interface UserListProps {
   selectedCashPromotion: any
   stakesGroup: string
   gameFormat: string
+  isIntervalActive: boolean
+  isAfterStartTime: boolean
+  goBackRoute: string
+  groupId: string
+  selectedPromotionIndex: number
+  overrideParams: any
 }

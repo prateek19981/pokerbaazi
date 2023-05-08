@@ -427,7 +427,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       />
 
       <TableRemoveChipsButton sharedComponents={sharedComponents} table={table} />
-      <TableLeaderboardButton sharedComponents={sharedComponents} table={table} events={events}/>
+      <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
       <TableFTDBonusButton table={table} />
       <TableCoinsPopupButton sharedComponents={sharedComponents} roomId={roomId} table={table} />
       {table.isTutorial ? (

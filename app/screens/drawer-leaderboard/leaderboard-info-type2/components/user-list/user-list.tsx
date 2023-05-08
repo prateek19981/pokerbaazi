@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useCallback } from 'react'
+import React, { memo, useMemo } from 'react'
 import { ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -7,6 +7,7 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { config } from '@config'
+import { translate } from '@translate'
 
 import WinnersDefault from './winners-default'
 
@@ -16,97 +17,92 @@ import BronzeMedal from '../../../assets/bronze-medal.svg'
 
 import { ListItemProps, UserListProps } from './user-list.props'
 import { makeStyles } from './user-list.styles'
-import { translate } from '@translate'
-
-// const badgesIndexImages = {
-//   2: images.image_leaderboard_medal_1,
-//   3: images.image_leaderboard_medal_2,
-//   4: images.image_leaderboard_medal_3,
-// }
-
-const badgesIndexImages = {
-  2: () => <GoldMedal height={30} width={30}/>,
-  3: () => <SilverMedal height={30} width={30}/>,
-  4: () => <BronzeMedal height={30} width={30}/>,
+enum LIST_SECTIONS {
+  EMPTY_VIEW = 'EMPTY_VIEW',
+  PRIZE_STRUCTURE = 'PRIZE_STRUCTURE',
+  HEADER = 'HEADER',
+  RANK = 'RANK'
 }
 
-const ListItem = memo((props: ListItemProps) => {
-  const { username, rank, points, prize, isPodium, index } = props
+const Badge = ({ rank }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const UserView = () => (
-    <>
-      <View style={styles.CardContainer}>
-        <View style={styles.RankColumn}>
-          {
-            badgesIndexImages[index]?.() ||
-            <CustomText style={styles.TextParagraph}>{rank}</CustomText>
-          }
-        </View>
-        <View style={styles.PlayerColumn}>
-          <CustomText style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>{username || '-'}</CustomText>
-        </View>
-        <View style={styles.CoinsColumn}>
-          <CustomText style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(points, true, false)}</CustomText>
-        </View>
-        <View style={styles.PrizeColumn}>
-          <CustomImage source={images.image_buyIn_icon} style={styles.PrizeIcon} />
-          <CustomText style={styles.TextPrimaryLevel}>
-            {translate('common.rupee')}{isPodium ? (prize || 0) : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
-          </CustomText>
-        </View>
-      </View>
-    </>
-  )
-
-  return <UserView />
-})
-
-const UserListComponent = forwardRef((props: UserListProps) => {
-  const {
-    gameType,
-    selectedCashPromotion,
-    isActive,
-    leaderBoardFinished,
-    startingIn,
-    leaderboardTypeDetails,
-    promotionType,
-    stakesGroup,
-    gameFormat,
-  } = props
-
-  const navigation = useNavigation()
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-
-  const store = useStores()
-  const { currentUser, leaderboardUserList, topUsers, isPodium, isDummyList, isErrorUserList, howItWorks, updateNote } =
-    store.LeaderboardStore
-
-  const showEmptyComponentInList = gameType === 'tournament' && (isDummyList || isErrorUserList)
-  const promotionUri =
-    leaderboardTypeDetails.promotionLink || (gameType === 'cash' ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS)
-  const data = [
-    ...(showEmptyComponentInList ? [{ section: 'emptyComponent' }] : []),
-    ...(showEmptyComponentInList ? [{ section: 'prizeStructure' }] : []),
-    ...(showEmptyComponentInList ? [] : [{ section: 'rank' }]),
-    ...(leaderboardUserList.length > 0 || gameType === 'cash' ? [{ section: 'header' }] : []),
-    ...leaderboardUserList,
-  ]
-
-  const onUserPress = (userData) => {
-    navigation.navigate('LeaderboardUserModal', {
-      userData,
-      gameType,
-      promotionType,
-      leaderboardTypeDetails,
-      isPodium,
-      selectedCashPromotion,
-    })
+  switch (rank) {
+    case 1 : return <GoldMedal height={30} width={30}/>
+    case 2 : return <SilverMedal height={30} width={30}/>
+    case 3 : return <BronzeMedal height={30} width={30}/>
+    default: return <CustomText style={styles.TextParagraph}>{rank}</CustomText>
   }
 
-  const ListEmptyComponent = () => (
+}
+
+const PrizeListHeader = () => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <View style={[styles.HeaderContentContainer, styles.PrizeListHeader]}>
+      <CustomText style={styles.PrizeListTitle}>Rank</CustomText>
+      <CustomText style={styles.PrizeListTitle}>Prize</CustomText>
+    </View>
+  )
+}
+
+const UserListHeader = ({ howItWorks, promotionType, leaderboardTypeDetails }) => {
+
+  const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <View style={styles.HeaderContentContainer}>
+      <View style={styles.RankColumn}>
+        <CustomText style={styles.TextCaption}>Rank</CustomText>
+      </View>
+      <View style={styles.PlayerColumn}>
+        <CustomText style={styles.PlayerColumnHeader}>Player</CustomText>
+      </View>
+      <View style={styles.CoinsColumn}>
+        {promotionType === 'lic' ? (
+          <View style={styles.ScoreBlock}>
+            <CustomText style={styles.LicTextCaption}>Score</CustomText>
+            {howItWorks && (
+              <CustomTouchableOpacity
+                onPress={() => {
+                  navigation.navigate('SpecialSeriesLeaderboardDetails', {
+                    name: leaderboardTypeDetails?.name,
+                    description: howItWorks,
+                    title: 'How it Works?',
+                  })
+                }}
+                hitSlop={{ top: 20, left: 20, right: 20, bottom: 20 }}
+              >
+                <CustomImage source={images.image_question_circle} style={styles.QuestionImage} />
+              </CustomTouchableOpacity>
+            )}
+          </View>
+        ) : (
+          <CustomText style={styles.TextCaption}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
+        )}
+      </View>
+      <View style={styles.PrizeColumn}>
+        <CustomText style={styles.PrizeColumnHeader}>Prize</CustomText>
+      </View>
+    </View>
+  )
+}
+
+const ListEmptyComponent = ({ gameType, isActive, updateNote, startingIn, promotionUri, leaderBoardFinished }) => {
+
+  const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
     <GenericErrorLottie
       detail={isActive ? 'Leaderboard is live' : `Leaderboard ${leaderBoardFinished ? 'finished' : 'not started'}`}
       lottieSource={isActive ? images.image_is_live_in : images.image_leaderboard_not_started}
@@ -122,8 +118,13 @@ const UserListComponent = forwardRef((props: UserListProps) => {
       onPress={() => navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })}
     />
   )
+}
 
-  const WinnersPodium = () => (
+const WinnersPodium = ({ onUserPress, topUsers, showEmptyComponentInList, leaderboardTypeDetails }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
     <ImageBackground source={images.image_nps_bg} resizeMode={'cover'} style={styles.PodiumBackground}>
       <View style={styles.PodiumContainer}>
         <View style={styles.BadgeInnerView}>
@@ -195,68 +196,124 @@ const UserListComponent = forwardRef((props: UserListProps) => {
       </View>
     </ImageBackground>
   )
+}
 
-  const UserListHeader = () => (
-    <View style={styles.HeaderContentContainer}>
-      <View style={styles.RankColumn}>
-        <CustomText style={styles.TextCaption}>Rank</CustomText>
-      </View>
-      <View style={styles.PlayerColumn}>
-        <CustomText style={styles.PlayerColumnHeader}>Player</CustomText>
-      </View>
-      <View style={styles.CoinsColumn}>
-        {promotionType === 'lic' ? (
-          <View style={styles.ScoreBlock}>
-            <CustomText style={styles.LicTextCaption}>Score</CustomText>
-            {howItWorks && (
-              <CustomTouchableOpacity
-                onPress={() => {
-                  navigation.navigate('SpecialSeriesLeaderboardDetails', {
-                    name: leaderboardTypeDetails?.name,
-                    description: howItWorks,
-                    title: 'How it Works?',
-                  })
-                }}
-                hitSlop={{ top: 20, left: 20, right: 20, bottom: 20 }}
-              >
-                <CustomImage source={images.image_question_circle} style={styles.QuestionImage} />
-              </CustomTouchableOpacity>
-            )}
-          </View>
-        ) : (
-          <CustomText style={styles.TextCaption}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
-        )}
-      </View>
-      <View style={styles.PrizeColumn}>
-        <CustomText style={styles.PrizeColumnHeader}>Prize</CustomText>
-      </View>
-    </View>
-  )
+const ListItem = memo((props: ListItemProps) => {
+  const { username, rank, points, prize, isPodium } = props
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
-  const PrizeListHeader = () => (
-    <View style={[styles.HeaderContentContainer, styles.PrizeListHeader]}>
-      <CustomText style={styles.PrizeListTitle}>Rank</CustomText>
-      <CustomText style={styles.PrizeListTitle}>Prize</CustomText>
-    </View>
-  )
-
-  const renderItem = useCallback(({ item, index }) => {
-    if (item.section === 'emptyComponent') {
-      return <ListEmptyComponent />
-    } else if (item.section === 'rank' && !isPodium) {
-      return null
-    } else if (item.section === 'rank' && isPodium) {
-      return <WinnersPodium />
-    } else if (item.section === 'prizeStructure') {
-      return (
-        <View style={styles.PrizeStructureView}>
-          <CustomText style={styles.PrizeStructureText}>PRIZE STRUCTURE</CustomText>
+  const UserView = () => (
+    <>
+      <View style={styles.CardContainer}>
+        <View style={styles.RankColumn}>
+          <Badge rank={rank}/>
         </View>
-      )
-    } else if (item.section === 'header') {
-      return showEmptyComponentInList ? <PrizeListHeader /> : <UserListHeader />
+        <View style={styles.PlayerColumn}>
+          <CustomText style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>{username || '-'}</CustomText>
+        </View>
+        <View style={styles.CoinsColumn}>
+          <CustomText style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(points, true, false)}</CustomText>
+        </View>
+        <View style={styles.PrizeColumn}>
+          <CustomImage source={images.image_buyIn_icon} style={styles.PrizeIcon} />
+          <CustomText style={styles.TextPrimaryLevel}>
+            {translate('common.rupee')}{isPodium ? (prize || 0) : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
+          </CustomText>
+        </View>
+      </View>
+    </>
+  )
+
+  return <UserView />
+})
+
+const PrizeStructure = () => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <View style={styles.PrizeStructureView}>
+      <CustomText style={styles.PrizeStructureText}>PRIZE STRUCTURE</CustomText>
+    </View>
+  )
+}
+
+const UserListComponent = (props: UserListProps) => {
+  const {
+    gameType,
+    selectedCashPromotion,
+    isActive,
+    leaderBoardFinished,
+    startingIn,
+    leaderboardTypeDetails,
+    promotionType,
+    stakesGroup,
+    gameFormat,
+  } = props
+
+  const navigation = useNavigation()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const store = useStores()
+  const { currentUser, leaderboardUserList, topUsers, isPodium, isDummyList, isErrorUserList, howItWorks, updateNote } = store.LeaderboardStore
+
+  const showEmptyComponentInList = gameType === 'tournament' && (isDummyList || isErrorUserList)
+  const promotionUri = leaderboardTypeDetails.promotionLink || (gameType === 'cash' ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS)
+
+  const listItems = useMemo(() => {
+
+    const data = []
+
+    if (showEmptyComponentInList) {
+      data.push({ section: LIST_SECTIONS.EMPTY_VIEW })
+      data.push({ section: LIST_SECTIONS.PRIZE_STRUCTURE })
     } else {
-      return (
+      data.push({ section: LIST_SECTIONS.RANK })
+    }
+    if (leaderboardUserList.length || gameType === 'cash') {
+      data.push({ section: LIST_SECTIONS.HEADER })
+      data.push(...leaderboardUserList)
+    }
+
+    return data
+
+  }, [leaderboardUserList, showEmptyComponentInList])
+
+  const onUserPress = (userData) => {
+    navigation.navigate('LeaderboardUserModal', {
+      userData,
+      gameType,
+      promotionType,
+      leaderboardTypeDetails,
+      isPodium,
+      selectedCashPromotion,
+    })
+  }
+
+  const renderItem = ({ item, index }) => {
+
+    switch (item.section) {
+
+      case LIST_SECTIONS.PRIZE_STRUCTURE : return <PrizeStructure/>
+
+      case LIST_SECTIONS.HEADER : return showEmptyComponentInList ? <PrizeListHeader /> : <UserListHeader howItWorks={howItWorks} promotionType={promotionType} leaderboardTypeDetails={leaderboardTypeDetails}/>
+
+      case LIST_SECTIONS.RANK : return isPodium ? <WinnersPodium leaderboardTypeDetails={leaderboardTypeDetails} onUserPress={onUserPress} showEmptyComponentInList={showEmptyComponentInList} topUsers={topUsers} /> : null
+
+      case LIST_SECTIONS.EMPTY_VIEW : return (
+        <ListEmptyComponent
+          isActive={isActive}
+          startingIn={startingIn}
+          gameType={gameType}
+          promotionUri={promotionUri}
+          updateNote={updateNote}
+          leaderBoardFinished={leaderBoardFinished}
+        />
+      )
+
+      default : return (
         <ListItem
           username={item.username}
           points={item.points}
@@ -270,7 +327,7 @@ const UserListComponent = forwardRef((props: UserListProps) => {
         />
       )
     }
-  }, [])
+  }
 
   const renderHeader = () => {
     return (
@@ -288,22 +345,34 @@ const UserListComponent = forwardRef((props: UserListProps) => {
       />
     )
   }
+
+  const showEmptyView = listItems.length === 2 && gameType === 'cash'
+
   return (
     <>
-      {data.length === 2 && gameType === 'cash' && <ListEmptyComponent />}
-      {((gameType === 'cash' && data.length > 2) || gameType === 'tournament') && (
-        <CustomFlashList
-          data={data}
-          renderItem={renderItem}
-          keyExtractor={(item) => `${item.section || item.rank}`}
-          ListHeaderComponent={renderHeader}
-          estimatedItemSize={60}
-          stickyHeaderIndices={showEmptyComponentInList ? [2] : [1]}
-          containerStyle={styles.ListContainer}
-        />
-      )}
+      {
+        showEmptyView ? (
+          <ListEmptyComponent
+            isActive={isActive}
+            startingIn={startingIn}
+            gameType={gameType}
+            promotionUri={promotionUri}
+            updateNote={updateNote}
+            leaderBoardFinished={leaderBoardFinished}
+          />
+        ) : (
+          <CustomFlashList
+            data={listItems}
+            keyExtractor={(item) => `${item.section || item.rank}`}
+            ListHeaderComponent={renderHeader}
+            renderItem={renderItem}
+            estimatedItemSize={60}
+            stickyHeaderIndices={showEmptyComponentInList ? [2] : [1]}
+            containerStyle={styles.ListContainer}
+          />
+        )}
     </>
   )
-})
+}
 
 export const UserList = memo(UserListComponent)

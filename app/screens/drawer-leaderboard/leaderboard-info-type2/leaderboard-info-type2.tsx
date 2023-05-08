@@ -1,20 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, View } from 'react-native'
+import { ActivityIndicator, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomView, Icon, LoadProgress, ScreenHeader } from '@components'
-import { DATE_FORMAT, formatDate } from '@utils'
+import { CustomView, ScreenHeader } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { UserList } from './components/user-list/user-list'
 
 import { makeStyles } from './leaderboard-info-type2.styles'
-
-interface FieldProps {
-  label: string
-  value: string
-}
 
 type InfoTypes = {
   gameType: string
@@ -30,12 +24,8 @@ type InfoTypes = {
   desc?: string
   leaderboardId?: string
   goBackRoute?: string
-}
-
-export interface LeaderboardInfoType2Props {
-  route?: {
-    params?: InfoTypes
-  }
+  stakesGroup?: string
+  gameFormat?: string
 }
 
 export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer((props) => {
@@ -55,16 +45,11 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
     isAfterStartTime,
     overrideParams,
     title,
-    desc,
     goBackRoute,
     stakesGroup,
     gameFormat
   } = props || {}
-  const { cashLeaderboardData, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } =
-    store.LeaderboardStore
-
-  const flatListRef = useRef<FlatList>()
-  const infoRef = useRef(null)
+  const { cashLeaderboardData } = store.LeaderboardStore
 
   const leaderboardTypeDetails = useMemo(
     () => store.LeaderboardStore.getLeaderboardTypeDetails(gameType, selectedPromotionIndex, groupId, leaderBoardFinished) || {},
@@ -86,10 +71,6 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
       setLoading(false)
     }
   }).current
-
-  const lastUpdate = () => {
-    return formatDate(updateDate, DATE_FORMAT.hh_mm_A_PIPE_DD_MM_YYYY_DASH)
-  }
 
   useEffect(() => {
     (async () => {
@@ -128,7 +109,6 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
               setFloatView={setFloatView}
               gameType={gameType}
               promotionType={promotionType}
-              ref={flatListRef}
               isActive={isLeaderboardActive}
               leaderBoardFinished={leaderBoardFinished}
               startingIn={startingIn}

@@ -1,18 +1,28 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
+import Animated, { useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 
 import { useStores } from '@models'
 import { CircularProgress, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
-import { AppHaptics, Device, images, TRACK_EVENTS, trackCustomEventFirebase, getCountDownTime, DATE_FORMAT, getMillis, getFormattedDate } from '@utils'
+import {
+  AppHaptics,
+  DATE_FORMAT,
+  Device,
+  getCountDownTime,
+  getFormattedDate,
+  getMillis,
+  images,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+} from '@utils'
+import { colors } from '@theme'
+import { TOURNEY_TYPE } from '@constants'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './table-leaderboard-button-v2.styles'
-import { colors } from '@theme'
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
-import { TOURNEY_TYPE } from '@constants'
 
 interface TableTopUpProps {
   table: PokerTableView
@@ -23,7 +33,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const store = useStores()
   const navigation = useNavigation()
   const circleRef = useRef(null)
-  const [leaderboardData, setLeaderboardData] = useState({})
+  const [leaderboardData, setLeaderboardData] = useState<any>({})
   const [progress, setProgress] = useState(0)
   const interval = useRef({ startTime: '', endTime: '', remainingTime: '', shouldAnimate: true })
 
@@ -55,22 +65,15 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     width.value = withRepeat(animation, 2, true)
   }
 
-  const getRemainingMinutes = () => {
-    const remainingMilliSeconds = getMillis(interval.current.endTime, DATE_FORMAT.HH_mm_ss) - Date.now()
-    return (remainingMilliSeconds / 1000) / 60
-  }
-
   const getProgress = () => {
     const total = getMillis(interval.current.endTime, DATE_FORMAT.HH_mm_ss) - getMillis(interval.current.startTime, DATE_FORMAT.HH_mm_ss)
-    const progressInMili = Date.now() - getMillis(interval.current.startTime, DATE_FORMAT.HH_mm_ss)
-    const progressInPercent = (progressInMili / total) * 100
-    return progressInPercent
+    const progressInMilli = Date.now() - getMillis(interval.current.startTime, DATE_FORMAT.HH_mm_ss)
+    return (progressInMilli / total) * 100
   }
 
   const getCountDown = (startTime, endTime) => {
     const endDate = Date.now() + (startTime > endTime ? 86400000 : 0)
-    const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
-    return countDownTime
+    return getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
   }
 
   useEffect(() => {
@@ -115,8 +118,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   useEffect(() => {
     if (Object.keys(tableLeaderboardData).length && table?.id && tableLeaderboardData?.[table?.id]) {
-      const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName, selectedPromotionIndex } = tableLeaderboardData[table?.id] || {}
-      // const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName, selectedPromotionIndex } = leaderboardData || {}
+      const { promotionType, groupId, selectedPromotionIndex } = tableLeaderboardData[table?.id] || {}
       const leaderBoardFinished = false
       const gameType = gameState?.isTourney ? 'tournament' : 'cash'
       const leaderboardTypeDetails = store.LeaderboardStore.getLeaderboardTypeDetails(
@@ -125,7 +127,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         groupId,
         leaderBoardFinished,
       )
-      cashLeaderboardData.forEach((element, index) => {
+      cashLeaderboardData.forEach((element) => {
         if (promotionType === element.promotionType) {
           filterDetails.updateSelectedPromotion(selectedPromotionIndex, promotionType)
         }
@@ -152,12 +154,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     })
 
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-    // const leaderboardData = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameState?.gameBigBlind)
 
-    //  If leaderboard api fails, do not navigate when user clicks leaderboard button
-    // if (!leaderboardData.success) {
-    //   return
-    // }
     if (leaderboardData?.leaderboardId) {
       sharedComponents?.leaderboard?.current?.show(leaderboardData, gameState)
     } else {

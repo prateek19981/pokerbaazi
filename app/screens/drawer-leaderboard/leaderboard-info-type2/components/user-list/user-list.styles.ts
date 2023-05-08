@@ -119,7 +119,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   // from leaderboard
   HeaderContentContainer: {
-    marginBottom: 10,
     borderColor: colors.screenBackgroundColorLow,
     backgroundColor: colors.palette.black1C,
     flexDirection: 'row',
