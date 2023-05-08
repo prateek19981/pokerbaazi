@@ -154,7 +154,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DeductionValue: {
     fontSize: 14,
     lineHeight: 16.8,
-    color: colors.palette.black80,
+    color: isDark ? colors.palette.white : colors.palette.black80,
     fontFamily: fonts.medium,
     marginTop: 4
   } as TextStyle,
@@ -195,13 +195,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Title: {
     fontSize: 12,
     lineHeight: 16,
-    color: colors.palette.black80,
+    color: isDark ? colors.palette.white : colors.palette.black80,
   } as TextStyle,
 
   Value: {
     fontSize: 14,
     lineHeight: 16.8,
-    color: colors.palette.black80,
+    color: isDark ? colors.palette.white : colors.palette.black80,
     fontFamily: fonts.medium,
   } as TextStyle,
 

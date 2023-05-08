@@ -134,7 +134,6 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
       </View>
       <View style={{ ...styles.RowContainer, ...styles.MarginTop }}>
         <CustomText style={styles.Title}>Less:</CustomText>
-        {/* <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.lbWinnings) || 0}</CustomText> */}
       </View>
       <View style={styles.RowContainer}>
         <CustomText style={styles.Title}>Leaderboard Winnings</CustomText>
@@ -165,7 +164,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
             <View style={styles.AmountContainer}>
               {isReward ? <RewardsStar width={14} height={14} /> : null}
               <CustomText style={isReward ? styles.RewardBalanceText : styles.BalanceText}>
-                {'\u20B9'}{transaction.netCashBack ? convertNumberToCommasKLC(transaction.netCashBack, false, true) : convertNumberToCommasKLC(transaction.amount, false, true)}
+                 {translate('common.rupee')} {convertNumberToCommasKLC(transaction.netCashBack || transaction.amount, false, true)}
               </CustomText>
             </View>
           </View>
