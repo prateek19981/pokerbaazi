@@ -1,28 +1,18 @@
 import { Alert, ScrollView, View } from 'react-native'
-import React, { useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import {
-  ClevertapNativeDisplay,
-  CustomImage,
-  CustomPressable,
-  CustomText,
-  CustomTextInput,
-  CustomTouchableOpacity,
-  Icon,
-  Switch,
-  TABS_TYPE,
-} from '@components'
+import { CustomImage, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
 import { useStores } from '@models'
 import { Device, deeplinkNavigate, images, Storage } from '@utils'
-import { config as apiConfig, Logger, UpdateAppIcon } from '@services'
+import { CleverTap, config as apiConfig, Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { SnackbarStatus } from '@constants'
 import { config } from '@config'
+import { translate } from '@translate'
 
 import { makeStyles } from './app-debug.styles'
-import { translate } from '@translate'
 import { AppTheme } from '../../models/app-static-config'
 
 export const AppDebug = observer(() => {
@@ -33,13 +23,14 @@ export const AppDebug = observer(() => {
 
   const { setDefaultIcon, setNewIcon } = UpdateAppIcon
   const [imageChanged, setImageChanged] = useState(false)
-  // const [mmkvEnabled, setMmkvEnabled] = useState(Storage.MMKV_STORAGE_ENABLED)
   const [activeTab, setActiveTab] = useState('toggle')
+  const [nativeData, setNativeData] = useState(null)
 
   const appSessionCountRef = useRef(null)
 
   const { rewardsConfig, biometricsConfig, uatConfig } = store.AppStaticConfigStore
   const { isM0M3User, appSessionCount } = store.AppStateStore
+  const { displaySegments, userCurrentSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled, selectedTabsType } = store.DebuggerStore
 
   const appSessionCountValueRef = useRef(appSessionCount || 0)
@@ -74,11 +65,6 @@ export const AppDebug = observer(() => {
     }
     store.AppStaticConfigStore.toggleUAT()
   }
-
-  // const onPressToggleMMKVStorage = () => {
-  //   setMmkvEnabled(!mmkvEnabled)
-  //   Storage.enableMMKVStorage(!mmkvEnabled)
-  // }
 
   const handleResetAsyncStorage = useRef(async () => {
     try {
@@ -122,6 +108,12 @@ export const AppDebug = observer(() => {
       return store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: res?.error }, { translate: false })
     }
     return setImageChanged(!imageChanged)
+  }
+
+  const getNativeDisplayData = async () => {
+    const response = await CleverTap.getCTUserSegment()
+    store.AppStaticConfigStore.fetchAppStaticConfig(false, response)
+    setNativeData(response)
   }
 
   const toggleItems = [
@@ -168,13 +160,6 @@ export const AppDebug = observer(() => {
       value: uatConfig.uatEnabled,
       disabled: Device.isProd && !uatConfig.uatEnabled,
     },
-    // {
-    //   key: 'mmkv-storage',
-    //   type: 'toggle',
-    //   title: 'MMKV Storage',
-    //   onPress: onPressToggleMMKVStorage,
-    //   value: mmkvEnabled
-    // },
     {
       key: 'app-session-count',
       type: 'toggle',
@@ -189,20 +174,6 @@ export const AppDebug = observer(() => {
       onPress: onPressMoM3,
       value: isM0M3User
     },
-    // {
-    //   key: 'all-in-or-fold',
-    //   type: 'toggle',
-    //   title: 'All-In or Fold',
-    //   onPress: store.AppStaticConfigStore.toggleAllinOrFoldGame,
-    //   value: allinOrFoldGameConfig.allinOrFoldGameEnabled
-    // },
-    // {
-    //   key: 'flash',
-    //   type: 'toggle',
-    //   title: 'Flash',
-    //   onPress: store.AppStaticConfigStore.toggleZoomGame,
-    //   value: zoomGameConfig.zoomGameEnabled
-    // },
     {
       key: 'rewards',
       type: 'toggle',
@@ -353,6 +324,34 @@ export const AppDebug = observer(() => {
     },
   ]
 
+  const segmentItems = useMemo(() => {
+    const segmentsItemsData = [{
+      key: `${userCurrentSegment.segmentKey}`,
+      type: 'custom',
+      title: `User Segment Key - ${userCurrentSegment.segmentKey}`,
+      subTitle: '',
+      onPress: () => store.AppConfigStore.fetchAllSegments()
+    },
+    {
+      key: `native-data-${nativeData?.segmentKey}`,
+      type: 'custom',
+      title: `Native Segment: ${nativeData ? JSON.stringify(nativeData) : 'NOT FOUND'} `,
+      subTitle: '',
+      onPress: () => getNativeDisplayData()
+    }]
+
+    displaySegments.forEach((segment, index) => {
+      segmentsItemsData.push({
+        key: `${segment.segmentKey}-${index}`,
+        type: 'custom',
+        title: segment.segmentName,
+        subTitle: segment.segmentKey,
+        onPress: () => store.AppStaticConfigStore.fetchAppStaticConfig(false, segment.segmentKey)
+      })
+    })
+    return segmentsItemsData
+  }, [displaySegments, userCurrentSegment, nativeData])
+
   const customItems = [
     {
       key: 'change-app-icon',
@@ -380,6 +379,7 @@ export const AppDebug = observer(() => {
     { key: 'toggle', title: 'Toggle', selected: activeTab === 'toggle' },
     { key: 'navigation', title: 'Navigation', selected: activeTab === 'navigation' },
     { key: 'gameTable', title: 'Game Table', selected: activeTab === 'gameTable' },
+    { key: 'segment', title: 'Segments', selected: activeTab === 'segment' },
     { key: 'custom', title: 'Custom', selected: activeTab === 'custom' },
   ]
 
@@ -387,6 +387,7 @@ export const AppDebug = observer(() => {
     toggle: toggleItems,
     navigation: navigationItems,
     gameTable: gameTableComponents,
+    segment: segmentItems,
     custom: customItems
   }
 
@@ -395,14 +396,21 @@ export const AppDebug = observer(() => {
   }
 
   const onPressAppSessionCountSave = () => {
-    store?.AppStateStore?.setAppSessionCount(Number(appSessionCountValueRef.current))
-    store?.AppStaticConfigStore?.fetchAppStaticConfig()
+    store.AppStateStore.setAppSessionCount(Number(appSessionCountValueRef.current))
+    store.AppStaticConfigStore.fetchAppStaticConfig()
   }
 
   const resetAofPopUpCount = () => {
-    store?.AppStateStore?.setAoFStackInfoPopUpCount(0)
-    store?.AppStateStore?.setAoFBuyInCount(0)
+    store.AppStateStore.setAoFStackInfoPopUpCount(0)
+    store.AppStateStore.setAoFBuyInCount(0)
   }
+
+  useEffect(() => {
+    if (activeTab === 'segment') {
+      getNativeDisplayData()
+      store.AppConfigStore.fetchAllSegments()
+    }
+  }, [activeTab])
 
   const ResetContent = ({ type }) => {
     return type === 'aof-info-popup-count' ? (
@@ -420,6 +428,7 @@ export const AppDebug = observer(() => {
           style={styles.MenuItemInput}
           keyboardType={'number-pad'}
           maxLength={4}
+          placeholderTextColor={colors.inverseBlackWhiteColor}
         />
         <CustomPressable onPress={onPressAppSessionCountSave} style={styles.AppSessionSave}>
           <CustomText style={styles.AppSessionSaveText}>Save</CustomText>
@@ -429,50 +438,53 @@ export const AppDebug = observer(() => {
   }
 
   return (
-
-    <ScrollView style={styles.Container} contentContainerStyle={styles.SubContainer} showsVerticalScrollIndicator={false}>
-
-      <ClevertapNativeDisplay />
+    <View style={styles.Container}>
 
       <View style={styles.TabsContainer}>
         {
           tabs.map(tab => (
             <CustomTouchableOpacity key={tab.key} style={tab.selected ? styles.SelectedTabContainer : styles.TabContainer} onPress={() => setActiveTab(tab.key)}>
-              <CustomText style={styles.MenuItemText}>{tab.title}</CustomText>
+              <CustomText style={styles.TabLabel}>{tab.title}</CustomText>
             </CustomTouchableOpacity>
           ))
         }
       </View>
-      {
-        menuItems[activeTab]?.map(menuItem => {
-          if (menuItem.disabled) return null
-          const isToggle = menuItem.type === 'toggle'
-          const isNavigation = menuItem.type === 'navigation'
-          return (
-            <CustomTouchableOpacity
-              key={menuItem.key}
-              style={styles.MenuItem}
-              onPress={() => {
-                if (menuItem.onPress) {
-                  menuItem.onPress()
-                } else if (isNavigation) {
-                  navigateTo(menuItem)
+      <ScrollView contentContainerStyle={styles.SubContainer} showsVerticalScrollIndicator={false} >
+
+        {
+          menuItems[activeTab]?.map(menuItem => {
+            if (menuItem.disabled) return null
+            const isToggle = menuItem.type === 'toggle'
+            const isNavigation = menuItem.type === 'navigation'
+            return (
+              <CustomTouchableOpacity
+                key={menuItem.key}
+                style={styles.MenuItem}
+                onPress={() => {
+                  if (menuItem.onPress) {
+                    menuItem.onPress()
+                  } else if (isNavigation) {
+                    navigateTo(menuItem)
+                  }
+                }}
+              >
+                <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
+                <View style={styles.TitleContainer}>
+                  {menuItem.title ? <CustomText style={styles.MenuItemTitle}>{menuItem.title}</CustomText> : null}
+                  {menuItem.subTitle ? <CustomText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomText> : null}
+                </View>
+                {
+                  ['app-session-count', 'aof-info-popup-count'].includes(menuItem.key)
+                    ? <ResetContent type={menuItem.key} />
+                    : isToggle
+                      ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
+                      : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
                 }
-              }}
-            >
-              <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-              <CustomText style={styles.MenuItemText}>{menuItem.title}</CustomText>
-              {
-                ['app-session-count', 'aof-info-popup-count'].includes(menuItem.key)
-                  ? <ResetContent type={menuItem.key} />
-                  : isToggle
-                    ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
-                    : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-              }
-            </CustomTouchableOpacity>
-          )
-        })
-      }
-    </ScrollView>
+              </CustomTouchableOpacity>
+            )
+          })
+        }
+      </ScrollView>
+    </View>
   )
 })

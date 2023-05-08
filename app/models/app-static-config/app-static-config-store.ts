@@ -265,11 +265,7 @@ const staticConfigActions = (self) => ({
         const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
         const cleverTapUserSegment = yield CleverTap.getCTUserSegment()
         const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment || self.rootStore.AppConfigStore.userSegmentKey
-        Logger.info(JSON.stringify({
-          localUserSegment,
-          cleverTapUserSegment,
-          finalUserSegment
-        }, null, 2))
+        Logger.info(JSON.stringify({ localUserSegment, cleverTapUserSegment, finalUserSegment }, null, 2))
         self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
         if (finalUserSegment && finalUserSegment !== DEFAULT_SEGMENT_KEY) {
           yield Promise.all([

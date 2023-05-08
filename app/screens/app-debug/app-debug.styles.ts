@@ -8,23 +8,34 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     marginHorizontal: 20,
     borderRadius: BORDER_RADIUS,
-  },
+    backgroundColor: colors.cardViewBackgroundColor,
+  } as ViewStyle,
 
   TabsContainer: {
     flexDirection: 'row',
-  },
+    borderBottomWidth: 1,
+    borderColor: colors.inverseBlackWhiteColor,
+  } as ViewStyle,
 
   SelectedTabContainer: {
     flex: 1,
     alignItems: 'center',
     borderBottomWidth: 2,
     borderColor: colors.inverseBlackWhiteColor,
-  },
+    paddingVertical: 10,
+  } as ViewStyle,
 
   TabContainer: {
     flex: 1,
     alignItems: 'center',
-  },
+    paddingVertical: 10,
+  } as ViewStyle,
+
+  TabLabel: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
 
   SubContainer: {
     borderRadius: BORDER_RADIUS,
@@ -82,12 +93,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     borderColor: isDark ? colors.palette.black2E : colors.palette.greyEB,
     borderTopWidth: 1,
-  },
+  } as ViewStyle,
 
-  MenuItemText: {
+  TitleContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginRight: 50,
+  } as ViewStyle,
+
+  MenuItemTitle: {
     marginLeft: 8,
     fontSize: 14,
-    lineHeight: 32,
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
+
+  MenuItemSubTitle: {
+    fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
