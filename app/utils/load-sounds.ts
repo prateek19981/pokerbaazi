@@ -25,7 +25,7 @@ export const sounds = {
   foldVoice: { file: 'player_action_fold_voice.mp3', title: 'Fold Voice', icon: '', count: 1 },
   winnerAof: { file: 'winner_aof.mp3', title: 'Winner Aof', icon: '', count: 1 },
   buttonPressAof: { file: 'aof_button_press.mp3', title: 'AOF Button Press', icon: '', count: 1 },
-  specialThemeAnthem: { file: 'special_theme_anthem.mp3', title: 'NPS', icon: 'image_nps_music_icon', count: 1 },
+  specialThemeAnthem: { file: 'special_theme_anthem.mp3', title: 'End Boss', icon: 'image_nps_music_icon', count: 1 },
   generic: { file: 'generic.mp3', title: 'Generic Default', icon: '', count: 1 },
   tourneyTheme: { file: 'tourney_theme.mp3', title: 'Tourney Theme', icon: '', count: 1 },
 }
