@@ -10,6 +10,7 @@ import { GenericLoader } from '../components/generic-loader/generic-loader'
 export interface LeaderboardsProps {
   navigation: any
   route: {
+    name: string
     params: {
       tab?: string
       goBackRoute?: string
@@ -18,7 +19,7 @@ export interface LeaderboardsProps {
   }
 }
 
-export const MyLeaderboard: React.FunctionComponent = (props) => {
+export const MyLeaderboard: React.FunctionComponent = (props:LeaderboardsProps) => {
   const store = useStores()
 
   const [isLoading, setLoading] = useState(true)

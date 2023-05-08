@@ -3,20 +3,16 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 
 import { useTheme } from '@theme'
 import { Device } from '@utils'
-import { LEADERBOARD_TABS } from '@constants'
 
-import { CashLeaderboardTab } from '../../screens/drawer-leaderboard/cash-leaderboard-tab'
-import { TournamentLeaderboardTab } from '../../screens/drawer-leaderboard/tournament-leaderboard-tab'
-
-import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
 import { MyLeaderboard } from '../../screens/drawer-leaderboard/my-leaderboard'
 import { makeMyLeaderboardScreenOptions } from './drawer-leaderboard.styles'
+
 const Tab = createMaterialTopTabNavigator()
 
 const tabs: any = [
   { name: 'recent', component: MyLeaderboard, options: { title: 'Recent' } },
   { name: 'current', component: MyLeaderboard, options: { title: 'Current' } },
-  { name: 'most', component: MyLeaderboard, options: { title: 'Most' } },
+  { name: 'most', component: MyLeaderboard, options: { title: 'Preferred' } },
 ]
 
 export interface LeaderboardsTopNavigatorProps {}
