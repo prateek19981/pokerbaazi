@@ -100,7 +100,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
         promotionIndex={index}
       />
     )
-  }, [])
+  }, [filteredPromotions])
 
   return (
     <View style={styles.Container}>

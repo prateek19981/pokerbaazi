@@ -1,4 +1,4 @@
-import { DATE_FORMAT, checkIsBefore, formatDate } from '@baazi-games/js-common-utils'
+import { checkIsBefore, DATE_FORMAT, formatDate } from '@baazi-games/js-common-utils'
 import { types } from 'mobx-state-tree'
 
 // const filterConfig = [
@@ -159,10 +159,9 @@ export const LeaderboardListFilterModel = types
     },
     filterPromotions: (data: any = []) => {
       const gameType = self.filterData.gameTypeTexas ? GAME_TYPE.TEXAS : GAME_TYPE.PLO
-      const result = data.filter(item => {
-        return item.leaderboardGroup.some(element => element.gameType === gameType)
+      return data.filter((item) => {
+        return item.leaderboardGroup.some((element) => element.gameType === gameType)
       })
-      return result
     },
     filterLeaderboards: (data: any = []) => {
       const promotion = data[self.filterData.activeIndex]
