@@ -115,7 +115,7 @@ const WithdrawalConfig = {
       },
       {
         label: 'Estimated Resolution Time',
-        subLabel: 'Next Banking Day'
+        subLabel: 'Next 3 Banking Days'
       }
     ]
   },
@@ -132,7 +132,7 @@ const WithdrawalConfig = {
       },
       {
         label: 'Estimated Resolution Time',
-        subLabel: 'Next Banking Day'
+        subLabel: 'Next 3 Banking Days'
       }
     ]
   },
