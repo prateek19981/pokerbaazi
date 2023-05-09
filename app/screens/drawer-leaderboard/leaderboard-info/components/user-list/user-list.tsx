@@ -35,11 +35,12 @@ enum LIST_SECTIONS {
 }
 
 const ListItem = memo((props: ListItemProps) => {
-  const { styles, username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress, stakesGroup } = props
+  const { styles, username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress, stakesGroup, topUsers } = props
 
   const rankContainer = { borderRadius: 15 }
   const rankStyle = { marginHorizontal: 0 }
 
+  if (topUsers && Number(rank) <= 3) return null
   const UserView = () => (
     <>
       {isCurrentUser ? (
