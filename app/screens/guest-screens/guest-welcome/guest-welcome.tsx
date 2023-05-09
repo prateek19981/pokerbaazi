@@ -52,7 +52,7 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
       <>
         <Video
           ref={videoRef}
-          source={require('./assets/guest-video.mp4')}
+          source={require('./assets/guest-video-old.mp4')}
           style={styles.VideoStyle}
           paused={false}
           muted={true}
