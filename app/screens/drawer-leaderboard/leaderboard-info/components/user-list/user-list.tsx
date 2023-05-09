@@ -35,12 +35,11 @@ enum LIST_SECTIONS {
 }
 
 const ListItem = memo((props: ListItemProps) => {
-  const { styles, username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress, stakesGroup, topUsers } = props
+  const { styles, username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress, stakesGroup } = props
 
   const rankContainer = { borderRadius: 15 }
   const rankStyle = { marginHorizontal: 0 }
 
-  if (topUsers && Number(rank) <= 3) return null
   const UserView = () => (
     <>
       {isCurrentUser ? (
@@ -252,12 +251,16 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
     }
     if (leaderboardUserList.length || gameType === 'cash') {
       data.push({ section: LIST_SECTIONS.HEADER })
-      data.push(...leaderboardUserList)
+      if (isDummyList) {
+        data.push(...leaderboardUserList)
+      } else {
+        data.push(...leaderboardUserList.slice(3))
+      }
     }
 
     return data
 
-  }, [leaderboardUserList, showEmptyComponentInList])
+  }, [leaderboardUserList, showEmptyComponentInList, isDummyList])
 
   const onViewableItemsChanged = useRef(({ viewableItems }) => {
     const currentIndex = viewableItems.findIndex((item) => item.item.rank === currentUser.rank)
