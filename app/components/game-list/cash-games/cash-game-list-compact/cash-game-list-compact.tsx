@@ -72,6 +72,7 @@ export const CashGameListCompact: FunctionComponent<CashGameListCompactProps> = 
         onLongPress={onItemLongPress}
         gameListType={gameListType}
         activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}
+        containerStyle={styles.CashGameItemContainer}
       />
     )
   }, [beginnerGameList])

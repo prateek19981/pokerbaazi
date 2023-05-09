@@ -96,7 +96,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     customProps = customPropsAof
   }
 
-  let dropDownData = dropDownDataCash
+  let dropDownData: any = dropDownDataCash
   if (isAof) {
     dropDownData = dropDownDataAof
   }

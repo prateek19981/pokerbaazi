@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SectionBannerContainer: {
@@ -20,7 +21,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 6,
     marginBottom: 6,
     flex: 1,
-    flexDirection: 'column',
     paddingVertical: 10,
     backgroundColor: isDark ? colors.palette.black15 : colors.palette.blue2SK
   } as ViewStyle,
@@ -105,4 +105,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     marginLeft: 24,
   } as ViewStyle,
+
+  CashGameItemContainer: {
+    width: Device.screenWidth * 0.8
+  } as ViewStyle
+
 })
