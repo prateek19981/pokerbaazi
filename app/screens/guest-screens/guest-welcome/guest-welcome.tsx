@@ -32,7 +32,7 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
     navigation.navigate('GuestBrowserView', {
       uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
       title: translate("auth.contactUs"),
-      showHeader: !Device.isFull,
+      showHeader: true,
     })
   }).current
 

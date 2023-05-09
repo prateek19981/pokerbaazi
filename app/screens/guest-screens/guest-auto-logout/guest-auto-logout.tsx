@@ -6,6 +6,7 @@ import { AppLogo, CustomText, CustomPressable, StatusBar, ButtonType } from "@co
 import { config } from '@config'
 
 import { styles } from './guest-auto-logout.styles'
+import { Device } from '@utils'
 
 export interface GuestAutoLogoutProps { }
 
@@ -17,6 +18,8 @@ export const GuestAutoLogout: React.FunctionComponent<GuestAutoLogoutProps> = ()
     navigation.navigate('GuestBrowserView', {
       uri: config.SUPPORT,
       title: 'Contact Us',
+      avoidKeyboard: Device.isAndroid
+
     })
   }
 
