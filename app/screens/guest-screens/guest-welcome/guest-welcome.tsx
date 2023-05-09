@@ -33,6 +33,7 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
       uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
       title: translate("auth.contactUs"),
       showHeader: true,
+      avoidKeyboard: Device.isAndroid
     })
   }).current
 
