@@ -1,8 +1,17 @@
 [
   {
+    "time": "2023-05-09T08:00:59.543Z",
+    "version": "3.11.1+staging-prod.hard",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.11.1.apk"
+  },
+  {
     "time": "2023-05-08T14:09:42.752Z",
     "version": "3.11.0+release.hard",
-    "changes":[
+    "changes": [
       "Congratulations to all the 324 NPS medal winners!! 🏅",
       "A whopping 1,25,195 entries were made in the tournament",
       "",
