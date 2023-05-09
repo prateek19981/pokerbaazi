@@ -312,7 +312,7 @@ const paymentActions = (self) => ({
   getWithdrawPaymentStatus: flow(function* (txnId: string) {
     try {
       const payload = { txn_id: txnId, type: 'withdraw' }
-      const result = yield Api.getPaymentStatus(payload)
+      const result = yield Api.getWithdrawStatus(payload)
       return result.msg.paymentStatus
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
