@@ -1,16 +1,7 @@
 [
   {
-    "time": "2023-05-09T12:26:00.768Z",
-    "version": "3.11.5+staging-prod.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.11.5.apk"
-  },
-  {
-    "time": "2023-05-08T14:09:42.752Z",
-    "version": "3.11.0+release.hard",
+    "time": "2023-05-09T13:15:41.002Z",
+    "version": "3.12.0+release.hard",
     "changes": [
       "Congratulations to all the 324 NPS medal winners!! 🏅",
       "A whopping 1,25,195 entries were made in the tournament",
@@ -23,25 +14,16 @@
       "And of course, we are constantly working to get you the best poker experience on mobile hence, sending some critical performance enhancements"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.12.0.apk"
+  },
+  {
+    "time": "2023-05-08T14:09:42.752Z",
+    "version": "3.11.0+release.hard",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.11.0.apk"
-  },
-  {
-    "time": "2023-03-30T10:17:12.969Z",
-    "version": "3.10.0+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.10.0.apk"
-  },
-  {
-    "time": "2023-03-25T12:11:30.059Z",
-    "version": "3.9.0+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.9.0.apk"
   },
   {
     "time": "2023-03-15T13:08:35.708Z",
@@ -95,14 +77,5 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.3.0.apk"
-  },
-  {
-    "time": "2023-02-15T10:00:26.882Z",
-    "version": "3.2.0+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.2.0.apk"
   }
 ]
