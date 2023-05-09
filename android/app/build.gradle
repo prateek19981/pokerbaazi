@@ -325,8 +325,8 @@ android {
       buildConfigField 'String', 'MODE', '"prod"'
       buildConfigField 'String', 'BUILD_TYPE', '"debug"'
       buildConfigField 'String', 'APP_TYPE', '"full"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
+      buildConfigField 'String', "PUSHER_APP_KEY", '"b33da1b99d2161fe0909"'
+      buildConfigField 'String', "RAZORPAY_KEY", '"rzp_live_F7ZGCHq6DOWMsO"'
       resValue "string", "app_name", "PokerBaazi"
       resValue "string", "CodePushDeploymentKey", '"vZdOwgyixmosKfPihEDk1RASfv-G9fOIDZCYa"'
       resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
@@ -353,8 +353,8 @@ android {
       buildConfigField 'String', 'MODE', '"test"'
       buildConfigField 'String', 'BUILD_TYPE', '"debug"'
       buildConfigField 'String', 'APP_TYPE', '"full"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
+      buildConfigField 'String', "PUSHER_APP_KEY", '"fa97c5d105c7b2219424"'
+      buildConfigField 'String', "RAZORPAY_KEY", '"rzp_test_IbgIoIpWrKea5n"'
       resValue "string", "app_name", "PokerBaazi"
       resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
       resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
@@ -387,8 +387,8 @@ android {
       buildConfigField 'String', 'MODE', '"prod"'
       buildConfigField 'String', 'BUILD_TYPE', '"staging"'
       buildConfigField 'String', 'APP_TYPE', '"full"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
+      buildConfigField 'String', "PUSHER_APP_KEY", '"b33da1b99d2161fe0909"'
+      buildConfigField 'String', "RAZORPAY_KEY", '"rzp_live_F7ZGCHq6DOWMsO"'
       resValue "string", "app_name", "PokerBaazi"
       resValue "string", "CodePushDeploymentKey", '"vZdOwgyixmosKfPihEDk1RASfv-G9fOIDZCYa"'
       resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
@@ -422,8 +422,8 @@ android {
       buildConfigField 'String', 'MODE', '"test"'
       buildConfigField 'String', 'BUILD_TYPE', '"staging"'
       buildConfigField 'String', 'APP_TYPE', '"full"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
+      buildConfigField 'String', "PUSHER_APP_KEY", '"fa97c5d105c7b2219424"'
+      buildConfigField 'String', "RAZORPAY_KEY", '"rzp_test_IbgIoIpWrKea5n"'
       resValue "string", "app_name", "PokerBaazi"
       resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
       resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
@@ -455,8 +455,8 @@ android {
       buildConfigField 'String', 'MODE', '"prod"'
       buildConfigField 'String', 'BUILD_TYPE', '"release"'
       buildConfigField 'String', 'APP_TYPE', '"full"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
+      buildConfigField 'String', "PUSHER_APP_KEY", '"b33da1b99d2161fe0909"'
+      buildConfigField 'String', "RAZORPAY_KEY", '"rzp_live_F7ZGCHq6DOWMsO"'
       resValue "string", "app_name", "PokerBaazi"
       resValue "string", "CodePushDeploymentKey", '"sqiCqIqiGyc2dFg2nh-wNQzRAApYXLQIPucrm"'
       resValue "string", "BranchKey", '"key_live_aku9h8bB7VHh9ikdGC31AebjEFmXc0F5"'
@@ -481,8 +481,6 @@ android {
       matchingFallbacks = ['debug']
       applicationIdSuffix ".pokerbaazi.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
       resValue "string", "BranchKey", '"key_live_gc93jFWyvfYM0fqbH1jzgcefttdXkCD4"'
       resValue "string", "BranchDomain", '"pbf2p.app.link"'
@@ -502,8 +500,6 @@ android {
       matchingFallbacks = ['debug']
       applicationIdSuffix ".pokerbaaziqa.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
       resValue "string", "BranchKey", '"key_test_ei79js6wBp0Q9hugO8gylaioErm7gCTp"'
       resValue "string", "BranchDomain", '"pbf2p.test-app.link"'
@@ -523,8 +519,6 @@ android {
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaazi.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
       resValue "string", "BranchKey", '"key_live_gc93jFWyvfYM0fqbH1jzgcefttdXkCD4"'
       resValue "string", "BranchDomain", '"pbf2p.app.link"'
@@ -545,8 +539,6 @@ android {
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaaziqa.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
       resValue "string", "BranchKey", '"key_test_ei79js6wBp0Q9hugO8gylaioErm7gCTp"'
       resValue "string", "BranchDomain", '"pbf2p.test-app.link"'
@@ -571,8 +563,6 @@ android {
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaazi.free"
       buildConfigField 'String', 'APP_TYPE', '"free"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
       resValue "string", "app_name", "PokerBaazi: Practice Poker"
       resValue "string", "BranchKey", '"key_live_gc93jFWyvfYM0fqbH1jzgcefttdXkCD4"'
       resValue "string", "BranchDomain", '"pbf2p.app.link"'
@@ -593,8 +583,6 @@ android {
       matchingFallbacks = ['debug']
       applicationIdSuffix ".pokerbaazi.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
       resValue "string", "app_name", "Poker School"
       resValue "string", "BranchKey", '"key_live_df65cdtOjma5JIjyfjqUwafctFkWgkmw"'
       resValue "string", "BranchDomain", '"y88jc.app.link"'
@@ -614,8 +602,6 @@ android {
       matchingFallbacks = ['debug']
       applicationIdSuffix ".pokerbaaziqa.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
       resValue "string", "app_name", "Poker School"
       resValue "string", "BranchKey", '"key_test_kk60ocFNamf8KUhwjeFRynpnrxlYmjbI"'
       resValue "string", "BranchDomain", '"y88jc.test-app.link"'
@@ -635,8 +621,6 @@ android {
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaazi.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
       resValue "string", "app_name", "Poker School"
       resValue "string", "BranchKey", '"key_live_df65cdtOjma5JIjyfjqUwafctFkWgkmw"'
       resValue "string", "BranchDomain", '"y88jc.app.link"'
@@ -657,8 +641,6 @@ android {
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaaziqa.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
       resValue "string", "app_name", "Poker School"
       resValue "string", "BranchKey", '"key_test_kk60ocFNamf8KUhwjeFRynpnrxlYmjbI"'
       resValue "string", "BranchDomain", '"y88jc.test-app.link"'
@@ -683,8 +665,6 @@ android {
       matchingFallbacks = ['release']
       applicationIdSuffix ".pokerbaazi.school"
       buildConfigField 'String', 'APP_TYPE', '"school"'
-      buildConfigField 'String', "SIGN3_CLIENT_ID", '"project-test-0f8442bb-3fb0-4a0c-aab5-2e8268738eda"'
-      buildConfigField 'String', "SIGN3_CLIENT_SECRET", '"secret-test-GUb0RZhYoTiqrj28zXIYZv7LcS37CSzG8iqtsrbL"'
       resValue "string", "app_name", "Poker School"
       resValue "string", "BranchKey", '"key_live_df65cdtOjma5JIjyfjqUwafctFkWgkmw"'
       resValue "string", "BranchDomain", '"y88jc.app.link"'

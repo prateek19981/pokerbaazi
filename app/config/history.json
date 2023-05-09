@@ -1,31 +1,12 @@
 [
   {
-    "time": "2023-06-07T15:16:49.944Z",
-    "version": "3.20.0+release.soft",
+    "time": "2023-06-13T11:39:16.466Z",
+    "version": "3.20.20+staging-prod.hard",
     "changes": [
-      "Performance improvements & bug fixes"
+      "Pusher build"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.20.0.apk"
-  },
-  {
-    "time": "2023-05-31T03:34:20.171Z",
-    "version": "3.19.0+release.soft",
-    "changes": [
-      "All cash leaderboards to now include VIP stakes as well, bigger just got better",
-      "As per new IT policies, cash leaderboard winnings to now be directly sent to poker wallet as win balance"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.19.0.apk"
-  },
-  {
-    "time": "2023-05-29T12:29:56.825Z",
-    "version": "3.18.0+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.18.0.apk"
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.20.20.apk"
   },
   {
     "time": "2023-05-24T02:43:15.363Z",

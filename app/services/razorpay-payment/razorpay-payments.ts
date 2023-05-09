@@ -1,6 +1,6 @@
 import Razorpay from 'react-native-customui'
-import { Sentry } from '@services'
-import { Logger } from '@baazi-games/rn-services-logger/index'
+import { Sentry, Logger } from '@services'
+import { Device } from '@utils'
 
 enum RazorpayPaymentMethods {
   NetBanking = 'netbanking',
@@ -26,7 +26,7 @@ export const RazorpayPayment = {
   init: (onError, onSuccess) => {
     RazorpayPayment.errorHandler = onError
     RazorpayPayment.successHandler = onSuccess
-    RazorpayPayment.key = "rzp_test_IbgIoIpWrKea5n"
+    RazorpayPayment.key = Device.razorpayKey
   },
 
   initSDK: async () => {

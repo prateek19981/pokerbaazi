@@ -159,6 +159,7 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
   const { updatedDate, totalAmount, depositCode, rcb, tickets, isFtd } = paymentStatusInfo || {}
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
   const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, 'DD MMM, YYYY [at] hh:mm A')
+  const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
 
   return (
     <View style={styles.PaymentContainerMain}>

@@ -22,7 +22,7 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
 
   const showLeaderboardData = useRef((data) => {
     const { userRank, paidPlaces, promotionName } = data || {}
-    if (userRank && table.userSeated) {
+    if (userRank) {
       rankTextRef.current.setNativeProps({ text: `Rank` })
       rankValueRef.current.setNativeProps({ text: `${userRank}` })
       promotionNameRef.current.setNativeProps({ text: `${promotionName?.toUpperCase() || ''}` })

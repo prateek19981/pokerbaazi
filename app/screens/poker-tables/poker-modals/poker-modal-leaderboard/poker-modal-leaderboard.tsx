@@ -17,7 +17,7 @@ export const PokerModalLeaderboard = forwardRef((props: PokerModalLeaderboardPro
   const [leaderboardData, setLeaderboardData] = useState({})
   const [gameStateData, setGameState] = useState({})
 
-  const { promotionType, leaderboardId, groupId, paidPlaces, userRank, promotionName, selectedPromotionIndex, stakesGroup, gameFormat } = leaderboardData || {}
+  const { leaderboardId, groupId } = leaderboardData || {}
 
   const hide = () => {
     setLeaderboardData({})
@@ -55,17 +55,10 @@ export const PokerModalLeaderboard = forwardRef((props: PokerModalLeaderboardPro
         {leaderboardId ? (
           <LeaderboardInfoType2
             gameType={gameStateData?.isTourney ? 'tournament' : 'cash'}
-            startingIn={'Active Now'}
-            isIntervalActive={true}
-            isAfterStartTime={true}
-            leaderBoardFinished={false}
-            goBackRoute="PokerTableMain"
             groupId={groupId}
-            promotionType={promotionType}
-            selectedPromotionIndex={selectedPromotionIndex}
+            startDate={leaderboardData?.startDate * 1000}
             overrideParams={[{ key: 'leaderboard_id', value: leaderboardId }]}
-            stakesGroup={stakesGroup}
-            gameFormat={gameFormat}
+            closeModal={hide}
           />
         ) : null}
       </View>

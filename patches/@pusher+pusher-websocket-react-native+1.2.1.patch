@@ -1,0 +1,48 @@
+diff --git a/node_modules/@pusher/pusher-websocket-react-native/android/src/main/java/com/pusherwebsocketreactnative/PusherWebsocketReactNativeModule.kt b/node_modules/@pusher/pusher-websocket-react-native/android/src/main/java/com/pusherwebsocketreactnative/PusherWebsocketReactNativeModule.kt
+index 363808c..d1f54d2 100644
+--- a/node_modules/@pusher/pusher-websocket-react-native/android/src/main/java/com/pusherwebsocketreactnative/PusherWebsocketReactNativeModule.kt
++++ b/node_modules/@pusher/pusher-websocket-react-native/android/src/main/java/com/pusherwebsocketreactnative/PusherWebsocketReactNativeModule.kt
+@@ -153,11 +153,15 @@ class PusherWebsocketReactNativeModule(reactContext: ReactApplicationContext) :
+ 
+   @ReactMethod
+   fun onAuthorizer(channelName: String, socketId: String, data: ReadableMap, promise: Promise) {
++  try {
+     val key = channelName + socketId
+-    authorizerResult[key] = data
+-    authorizerMutex[key]!!.release()
+-    authorizerMutex.remove(key)
+-    promise.resolve(null)
++        authorizerResult[key] = data
++        authorizerMutex[key]!!.release()
++        authorizerMutex.remove(key)
++        promise.resolve(null)
++  } catch (e: Exception) {
++        print(e)
++      }
+   }
+ 
+   // Event handlers
+diff --git a/node_modules/@pusher/pusher-websocket-react-native/pusher-websocket-react-native.podspec b/node_modules/@pusher/pusher-websocket-react-native/pusher-websocket-react-native.podspec
+index 3b07f04..f8bcdf7 100644
+--- a/node_modules/@pusher/pusher-websocket-react-native/pusher-websocket-react-native.podspec
++++ b/node_modules/@pusher/pusher-websocket-react-native/pusher-websocket-react-native.podspec
+@@ -19,5 +19,5 @@ Pod::Spec.new do |s|
+   s.dependency 'React'
+   s.framework    = 'Network'
+   s.swift_version = '5'
+-  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
++  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES'}
+ end
+diff --git a/node_modules/@pusher/pusher-websocket-react-native/src/index.tsx b/node_modules/@pusher/pusher-websocket-react-native/src/index.tsx
+index 29445a0..6b3880a 100644
+--- a/node_modules/@pusher/pusher-websocket-react-native/src/index.tsx
++++ b/node_modules/@pusher/pusher-websocket-react-native/src/index.tsx
+@@ -209,7 +209,7 @@ export class Pusher {
+         default:
+           const pusherEvent = new PusherEvent(event);
+           args.onEvent?.(pusherEvent);
+-          channel.onEvent?.(pusherEvent);
++          channel?.onEvent?.(pusherEvent);
+           break;
+       }
+     });

@@ -8,12 +8,11 @@ import {
   CustomText,
   CustomTouchableOpacity,
   Icon,
-  LoadProgress,
   RNDateTimePickerModal,
   ScreenHeader,
   SwipeModal,
 } from '@components'
-import { DATE_FORMAT, Device, checkIsAfter, checkIsBefore, formatDate, getMillis, images } from '@utils'
+import { DATE_FORMAT, Device, checkIsAfter, checkIsBefore, formatDate, images } from '@utils'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
 import { DIALOG_STATE, LEADERBOARD_INFO_COLOR_CONFIG, STAKES_IMAGE_BACKGROUND, MY_LEADERBOARD_LOADER_COLORS } from '@constants'
@@ -29,8 +28,6 @@ import Arrow from '../assets/gradient-arrow.svg'
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 import { getLeaderboardDetails } from '../components/my-leaderboard-list-item'
 import { Loader } from '../components/loader/loader'
-
-const MAX_SCROLL_ITEMS = 20
 
 interface FieldProps {
   label: string
@@ -87,7 +84,7 @@ const AnimatedInfo = React.memo(({ containerStyle, textStyle, backgroundColor, o
       width: width.value,
       position: 'absolute',
       left: 0,
-      paddingLeft: 24,
+      paddingLeft: 22,
       height: 24,
       borderRadius: 12,
       paddingVertical: 3,
@@ -98,7 +95,7 @@ const AnimatedInfo = React.memo(({ containerStyle, textStyle, backgroundColor, o
 
   useEffect(() => {
     if (animated) {
-      width.value = withDelay(500, withTiming(300, {}, () => {
+      width.value = withDelay(500, withTiming(280, {}, () => {
         width.value = withDelay(3000, withTiming(0, { duration: 200 }))
       }))
     }
@@ -152,7 +149,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const navigation = useNavigation()
   const store = useStores()
 
-  const { getLeaderboardTimePicker, cashLeaderboardData, filteredLeaderboards, filteredCashLeaderBoard, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } =
+  const { getLeaderboardTimePicker, cashLeaderboardData, filteredLeaderboards, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, howItWorks } =
     store.LeaderboardStore
 
   const flatListRef = useRef<FlatList>()
@@ -195,10 +192,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       navigation.navigate(goBackRoute, { disableAnimation: true })
     }
     navigation.goBack()
-  }
-
-  const onUserPress = (userData) => {
-    navigation.navigate('LeaderboardUserModal', { userData, gameType, promotionType, leaderboardTypeDetails, isPodium })
   }
 
   useEffect(() => {
@@ -293,21 +286,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       </CustomTouchableOpacity>
     ) : null
 
-  const scrollToIndex = (index: number) => {
-    const maxScroll = Math.floor(index / MAX_SCROLL_ITEMS) + 1
-    for (let i = 1; i <= maxScroll; i++) {
-      if (i === maxScroll) {
-        setTimeout(() => {
-          flatListRef.current.scrollToIndex({ index })
-        }, i * 200)
-      } else {
-        setTimeout(() => {
-          flatListRef.current.scrollToIndex({ index: i * MAX_SCROLL_ITEMS })
-        }, i * 200)
-      }
-    }
-  }
-
   const selectionDone = (itemIndex, selectedDate = null, _selectedTime = null) => {
     (async () => {
       let time = (_selectedTime || selectedTime) ?? leaderboardTypeDetails?.intervals[0]?.startTime
@@ -364,7 +342,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       isIntervalActive = false,
       finished = false,
       isAfterStartTime,
-    } = getLeaderboardDetails(board, isDark)
+    } = getLeaderboardDetails(board)
 
     // const dateSliced = formatDate(new Date(), `${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_mm_ss}`) || ''
     // const isLeaderboardFinished = checkIsBefore(`${date} ${board?.endTime}`, `${dateSliced}`)
@@ -535,14 +513,13 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
         containerStyle={styles.LeaderboardUpdateView}
         textStyle={styles.LeaderboardInfoText}
         openInfoModal={openInfoModal}
-        text={gameType === 'cash' ? 'Leaderboards will be updated every 20 minutes' : 'Leaderboard updates 7AM every morning'}
+        text={updateNote}
         animated={Device.OS === 'android'}
         backgroundColor={LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.infoBack}
       />
     )
-  }, [])
+  }, [updateNote])
 
-  const marginTop = (leaderboardUserList?.length < 1 && gameType === 'cash') ? 100 : (isAfterStartTime && !!filterHeaderText) ? 70 : 0
   return (
     <View style={styles.Container}>
       <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup]?.winnerBackground]}>
@@ -578,15 +555,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
               renderInfoIcon={renderInfoIcon}
             />
             {floatView && currentUser.username && leaderboardUserList?.length > 0 ? (
-              <CustomTouchableOpacity
-                onPress={() => {
-                  if (currentUser.rank) {
-                    scrollToIndex(parseInt(currentUser.rank) - 4)
-                    setFloatView(false)
-                  } else if (currentUser.rank === null) {
-                    onUserPress(currentUser)
-                  }
-                }}
+              <View
                 style={styles.floatView}
               >
                 <UserRank
@@ -597,7 +566,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
                   prize={currentUser.prize}
                   stakesGroup={stakesGroup}
                 />
-              </CustomTouchableOpacity>
+              </View>
             ) : null}
           </View>
 

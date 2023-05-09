@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     borderBottomRightRadius: 30,
     marginTop: 10,
     borderTopWidth: 1.5,
-    borderBottomWidth: 0.2,
+    borderBottomWidth: 0.3,
     borderRightWidth: 2,
     borderColor: colors.palette.white25,
   } as ViewStyle,
@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
   GradientContainer: {
     flex: 1,
     paddingVertical: 10,
-    borderTopRightRadius: 30,
+    borderTopRightRadius: 28,
     borderBottomRightRadius: 30,
   } as ViewStyle,
 

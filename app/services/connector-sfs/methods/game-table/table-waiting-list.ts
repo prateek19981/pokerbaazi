@@ -1,19 +1,17 @@
-import { WAITING_LIST_REQUEST } from '../sfs-connector-methods'
+import { WAITING_LIST_REQUEST, WAIT_LIST_STATUS_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-async function waitingListRequest(this:RoomHandler, joinWaitingList, room) {
+async function waitingListRequest(this:RoomHandler, joinWaitingList) {
   const params = { joinWaitingList }
-  this.sendExtensionRequest(WAITING_LIST_REQUEST, params, room)
+  this.sendExtensionRequest(WAITING_LIST_REQUEST, params, this.room)
 }
 
 async function processWaitingListStatus(this:RoomHandler, params) {
-  const source = params.classObj
   const waitingListDetails: any = { }
-
-  waitingListDetails.usersCount = source.waitingListUserId.length
-  // waitingListDetails.userPosition = source.waitingListUserId.findIndex(userId => session.USER_ID === this.parseInt(userId))
-  waitingListDetails.showCheckbox = this.parseBool(source.waitingListButton)
-  waitingListDetails.joined = waitingListDetails.userPosition >= 0
+  waitingListDetails.usersCount = params.waitListSize
+  waitingListDetails.userPosition = params.userPosition > 0 ? params.userPosition - 1 : params.userPosition
+  waitingListDetails.showCheckbox = this.parseBool(params.showJoinWaitListButton)
+  waitingListDetails.joined = params.userJoinedWaitingList
 
   waitingListDetails.gameHandId = this.parseInt(this.gameHandId)
   waitingListDetails.timestamp = null
@@ -30,7 +28,7 @@ async function processWaitingListStatus(this:RoomHandler, params) {
 export default {
   requestMethod: waitingListRequest,
   responseHandlers: [{
-    triggerAction: WAITING_LIST_REQUEST,
+    triggerAction: WAIT_LIST_STATUS_REQUEST,
     processMethod: processWaitingListStatus
   }]
 }

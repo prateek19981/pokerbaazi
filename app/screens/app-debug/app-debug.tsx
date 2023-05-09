@@ -322,6 +322,13 @@ export const AppDebug = observer(() => {
       redirectionType: 'DIAL_NUMBER',
       redirectionParams: { redirectionUrl: '+919876543210' }
     },
+    {
+      key: 'pusher-leaderboard',
+      type: 'navigation',
+      title: 'Pusher Leaderboard Test',
+      redirectionType: 'SCREEN',
+      redirectionParams: { redirectionUrl: 'PusherLeaderboard' }
+    }
   ]
 
   const segmentItems = useMemo(() => {

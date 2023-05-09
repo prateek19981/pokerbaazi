@@ -7,7 +7,6 @@ import { convertNumberToCommasKLC, images, animateTiming } from '@utils'
 import { colors } from '@theme'
 import { GameVariants, TOURNEY_TYPE } from '@constants'
 import { Sentry } from '@services'
-import { useStores } from '@models'
 
 import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
@@ -34,8 +33,6 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardRef((props, ref) => {
   const { duration: DURATION, table } = props
-
-  const store = useStores()
 
   const gameInfoProgress = useSharedValue(0, true)
   const timerInfoProgress = useSharedValue(0, true)
@@ -145,15 +142,11 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
       await Promise.all(promises)
     },
 
-    showLeaderboardData: async (params) => {
+    showLeaderboardData: async (eventData) => {
       try {
-        if (!table?.isTourney && !Object.keys(params).length) {
-          const { gameBigBlind, isAllInFold, isZoomGame } = table?.c?.gameState || {}
-          const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
-          const data = await store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, tournamentTypeId, true, table?.id)
-          rankAndPaidPlacesRef.current?.showLeaderboardData(data)
-        } else {
-          rankAndPaidPlacesRef.current?.showLeaderboardData(params)
+        if (!table?.isTourney && Object.keys(eventData).length > 0) {
+          const { userRank, paidPlaces, promotionName } = eventData
+          rankAndPaidPlacesRef.current?.showLeaderboardData({ userRank, paidPlaces, promotionName })
         }
       } catch (err) {
         Sentry.log(`Fetch table leaderboard data ${err})}`)

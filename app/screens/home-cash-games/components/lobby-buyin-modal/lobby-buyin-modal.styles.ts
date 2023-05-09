@@ -29,7 +29,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
     justifyContent: 'center',
     height: 34,
-    width: Device.isFree ? 110 : 85,
     marginTop: 7,
   } as ViewStyle,
 

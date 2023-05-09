@@ -176,10 +176,23 @@ export const HomeCashGamesGroupsListModel = types
     fetchNGECashGameList: flow(function* (listType: GAME_LIST_TYPE) {
       try {
         if (listType === GAME_LIST_TYPE.CASH_GAME || listType === GAME_LIST_TYPE.PRACTICE_GAME) {
+          const cashGameListTags = self.rootStore.AppStaticConfigStore.cashGameListTags
+
           const coinType = listType === GAME_LIST_TYPE.CASH_GAME ? COIN_TYPE.CASH : COIN_TYPE.PRACTICE
           const coinTypeId = [coinType]
           const response = yield Api.getCashGames({ coinTypeId })
-          return response.msg.list
+          const finalNGECashGameList = []
+
+          response.msg.list.forEach((item) => {
+            const key = `${item.gameId}_${item.bigBlind}`
+            finalNGECashGameList.push({
+              ...item,
+              imageUrl: cashGameListTags[key]?.imageUrl || '',
+              imageWidth: cashGameListTags[key]?.imageWidth || 0,
+              imageHeight: cashGameListTags[key]?.imageHeight || 0,
+            })
+          })
+          return finalNGECashGameList
         }
       } catch (error) {
         Sentry.log(`fetchNGECashGameList listType: ${listType}, ERROR ${error}`)

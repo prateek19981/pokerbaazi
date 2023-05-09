@@ -11,21 +11,14 @@ export interface ListItemProps {
 }
 
 export interface UserListProps {
-  floatView: boolean
-  setFloatView: (value: boolean) => void
   gameType: string
   promotionType: string
   isActive: boolean
-  leaderBoardFinished: boolean
-  startingIn: string
   leaderboardTypeDetails: any
   selectedCashPromotion: any
   stakesGroup: string
   gameFormat: string
-  isIntervalActive: boolean
-  isAfterStartTime: boolean
-  goBackRoute: string
-  groupId: string
-  selectedPromotionIndex: number
+  groupId: any
   overrideParams: any
+  closeModal: () => void
 }

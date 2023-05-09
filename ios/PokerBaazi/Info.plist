@@ -178,6 +178,8 @@
 	<string>The information collected will help us provide a personalized experience for you in compliance with our Privacy Policy</string>
 	<key>PUSHER_APP_KEY</key>
 	<string>$(PUSHER_APP_KEY)</string>
+	<key>RAZORPAY_KEY</key>
+	<string>$(RAZORPAY_KEY)</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>FiraSans-Bold.ttf</string>

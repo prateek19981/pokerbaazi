@@ -84,6 +84,32 @@ const userActions = (self) => ({
     self.addressProof = { ...self.addressProof, address: updatedAddress }
   },
 
+  updateMyMissionEarnedCoins: (data) => {
+    data.forEach(item => {
+      self.personalisedTargets.activeTargets.forEach(target => {
+        if (target.targetId === +item.target_id) {
+          target.totalCoinsEarned = +item.total_coins_earned
+        }
+      })
+    })
+    self.personalisedTargets = Object.assign({}, self.personalisedTargets)
+  },
+
+  updateMyMissionMilestone: (targetId) => {
+    const activeTarget = self.personalisedTargets.activeTargets.find(target => target.targetId === targetId)
+    if (activeTarget) {
+      const { milestones } = activeTarget
+      const activeMilestone = milestones.find((milestone) => milestone.coins > activeTarget.totalCoinsEarned - activeTarget.totalCoinsConsumed)
+      if (activeMilestone) {
+        activeTarget.activeMilestone = activeMilestone
+        self.personalisedTargets = Object.assign({}, self.personalisedTargets)
+        return activeMilestone
+      } else {
+        return null
+      }
+    }
+  },
+
   updateKycScreenData: (screen, data) => {
     const updatedConfig = { [screen]: { ...self.kycInfo[screen], ...data } }
     self.kycInfo = { ...self.kycInfo, ...updatedConfig }
@@ -161,36 +187,36 @@ const userActions = (self) => ({
     self.isLoadingProfileDetails = true
   },
 
-  updatePersonalisedTargetTableModalData: (target) => {
-    self.personalisedTargetTableModalData = target
-  },
-
-  getPersonalisedTargetsTablePopupData: (roomId) => {
+  getActiveTargetOnTable: (roomId) => {
     self.isLoadingPersonalisedTargetTablePopupData = true
+    let targetId = null
+    let targetId = null
     const table = self.rootStore.PokerTables.openTables.find((table) => table?.roomId === roomId)
     if (table) {
       const gameState = table?.c?.gameState
+      const { isAllInFold, isZoomGame, gameBigBlind, gameSmallBlind } = gameState
+      const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
       const { activeTargets } = self.personalisedTargets
       const target = activeTargets?.find((target) => {
-        const { stakes, gameTypes } = target
+        const { stakes, gameTypes, tournamentTypes } = target
         const isMiniGameType = gameTypes.find((gameType) => gameType.miniGamesTypeId === table.gameId)
         const isStake = stakes.find(
           (stake) =>
-            +fixedToDecimal(stake.bigBlind, 2, false, false) === gameState.gameBigBlind &&
-            +fixedToDecimal(stake.smallBlind, 2, false, false) === gameState.gameSmallBlind,
+            +fixedToDecimal(stake.bigBlind, 2, false, false) === gameBigBlind &&
+            +fixedToDecimal(stake.smallBlind, 2, false, false) === gameSmallBlind,
         )
-        if (isMiniGameType && isStake) {
+        const isTournamentTypeId = tournamentTypes.find(tourneyType => tourneyType.tournamentTypeId === tournamentTypeId)
+        if (isMiniGameType && isStake && isTournamentTypeId) {
           return target
         }
         return null
       })
       if (target) {
-        self.updatePersonalisedTargetTableModalData(target)
-        self.personalisedTargetTablePopupData = target
-        self.showPersonalisedTargetTableCoinsPopup = true
-        self.isLoadingPersonalisedTargetTablePopupData = false
+        targetId = target.targetId
       }
     }
+    return targetId
+    return targetId
   },
 
   clearUserData: () => {

@@ -7,7 +7,6 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { config } from '@config'
-import { translate } from '@translate'
 
 import WinnersDefault from './winners-default'
 
@@ -17,6 +16,12 @@ import BronzeMedal from '../../../assets/bronze-medal.svg'
 
 import { ListItemProps, UserListProps } from './user-list.props'
 import { makeStyles } from './user-list.styles'
+import { translate } from '@translate'
+import { LeaderboardGameType } from '@constants'
+
+import { translate } from '@translate'
+import { LeaderboardGameType } from '@constants'
+
 enum LIST_SECTIONS {
   EMPTY_VIEW = 'EMPTY_VIEW',
   PRIZE_STRUCTURE = 'PRIZE_STRUCTURE',
@@ -92,31 +97,6 @@ const UserListHeader = ({ howItWorks, promotionType, leaderboardTypeDetails }) =
         <CustomText style={styles.PrizeColumnHeader}>Prize</CustomText>
       </View>
     </View>
-  )
-}
-
-const ListEmptyComponent = ({ gameType, isActive, updateNote, startingIn, promotionUri, leaderBoardFinished }) => {
-
-  const navigation = useNavigation()
-
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-
-  return (
-    <GenericErrorLottie
-      detail={isActive ? 'Leaderboard is live' : `Leaderboard ${leaderBoardFinished ? 'finished' : 'not started'}`}
-      lottieSource={isActive ? images.image_is_live_in : images.image_leaderboard_not_started}
-      style={styles.ErrorMessageImageSize}
-      isLottie={false}
-      isImage={true}
-      info={
-        isActive
-          ? updateNote || (gameType !== 'cash' ? 'Rankings will be updated at 7 AM daily' : 'Rankings will be updated within 20 minutes')
-          : `Leaderboard ${startingIn.toLowerCase()}. \n May the flops be with you!`
-      }
-      actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
-      onPress={() => navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })}
-    />
   )
 }
 
@@ -198,8 +178,67 @@ const WinnersPodium = ({ onUserPress, topUsers, showEmptyComponentInList, leader
   )
 }
 
+const ListEmptyComponent = ({ gameType, isActive, updateNote, promotionUri }) => {
+
+  const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <GenericErrorLottie
+    detail={'Leaderboard is live'}
+    lottieSource={isActive ? images.image_is_live_in : images.image_leaderboard_not_started}
+    style={styles.ErrorMessageImageSize}
+    isLottie={false}
+    isImage={true}
+    info={updateNote || (gameType !== 'cash' ? 'Rankings will be updated at 7 AM daily' : 'Rankings will be updated within 20 minutes')}
+    actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
+    onPress={async() => {
+      navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })
+    }}
+  />
+  )
+}
+
+const badgesIndexImages = {
+  2: () => <GoldMedal height={30} width={30}/>,
+  3: () => <SilverMedal height={30} width={30}/>,
+  4: () => <BronzeMedal height={30} width={30}/>,
+}
+
+const ListEmptyComponent = ({ gameType, isActive, updateNote, promotionUri }) => {
+
+  const navigation = useNavigation()
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <GenericErrorLottie
+    detail={'Leaderboard is live'}
+    lottieSource={isActive ? images.image_is_live_in : images.image_leaderboard_not_started}
+    style={styles.ErrorMessageImageSize}
+    isLottie={false}
+    isImage={true}
+    info={updateNote || (gameType !== 'cash' ? 'Rankings will be updated at 7 AM daily' : 'Rankings will be updated within 20 minutes')}
+    actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
+    onPress={async() => {
+      navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })
+    }}
+  />
+  )
+}
+
+const badgesIndexImages = {
+  2: () => <GoldMedal height={30} width={30}/>,
+  3: () => <SilverMedal height={30} width={30}/>,
+  4: () => <BronzeMedal height={30} width={30}/>,
+}
+
 const ListItem = memo((props: ListItemProps) => {
-  const { username, rank, points, prize, isPodium } = props
+  const { username, rank, points, prize, isPodium, index } = props
+  const { username, rank, points, prize, isPodium, index } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -207,7 +246,14 @@ const ListItem = memo((props: ListItemProps) => {
     <>
       <View style={styles.CardContainer}>
         <View style={styles.RankColumn}>
-          <Badge rank={rank}/>
+          {
+            badgesIndexImages[index]?.() ||
+            <CustomText style={styles.TextParagraph}>{rank}</CustomText>
+          }
+          {
+            badgesIndexImages[index]?.() ||
+            <CustomText style={styles.TextParagraph}>{rank}</CustomText>
+          }
         </View>
         <View style={styles.PlayerColumn}>
           <CustomText style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>{username || '-'}</CustomText>
@@ -244,8 +290,6 @@ const UserListComponent = (props: UserListProps) => {
     gameType,
     selectedCashPromotion,
     isActive,
-    leaderBoardFinished,
-    startingIn,
     leaderboardTypeDetails,
     promotionType,
     stakesGroup,
@@ -257,15 +301,17 @@ const UserListComponent = (props: UserListProps) => {
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { currentUser, leaderboardUserList, topUsers, isPodium, isDummyList, isErrorUserList, howItWorks, updateNote } = store.LeaderboardStore
+  const { cashLeaderboardData, currentUser, leaderboardUserList, topUsers, isPodium, isDummyList, isErrorUserList, howItWorks, updateNote } =
+    store.LeaderboardStore
+  const { cashLeaderboardData, currentUser, leaderboardUserList, topUsers, isPodium, isDummyList, isErrorUserList, howItWorks, updateNote } =
+    store.LeaderboardStore
 
   const showEmptyComponentInList = gameType === 'tournament' && (isDummyList || isErrorUserList)
-  const promotionUri = leaderboardTypeDetails.promotionLink || (gameType === 'cash' ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS)
+  const promotionUri =
+    leaderboardTypeDetails.promotionLink || (gameType === 'cash' ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS)
 
   const listItems = useMemo(() => {
-
     const data = []
-
     if (showEmptyComponentInList) {
       data.push({ section: LIST_SECTIONS.EMPTY_VIEW })
       data.push({ section: LIST_SECTIONS.PRIZE_STRUCTURE })
@@ -305,11 +351,9 @@ const UserListComponent = (props: UserListProps) => {
       case LIST_SECTIONS.EMPTY_VIEW : return (
         <ListEmptyComponent
           isActive={isActive}
-          startingIn={startingIn}
           gameType={gameType}
           promotionUri={promotionUri}
           updateNote={updateNote}
-          leaderBoardFinished={leaderBoardFinished}
         />
       )
 
@@ -323,13 +367,64 @@ const UserListComponent = (props: UserListProps) => {
           showEmptyComponentInList={showEmptyComponentInList}
           isPodium={isPodium}
           isCurrentUser={item.username === currentUser.username}
-          // onPress={() => onUserPress(item)}
         />
       )
     }
   }
 
   const renderHeader = () => {
+
+    const onLeaderboardButtonPress = async() => {
+      const { gameType, groupId, promotionType, overrideParams } = props
+
+      const { promotionList } = await store.LeaderboardStore.fetchLeaderboardData(gameType === 'cash' ? LeaderboardGameType.CashLeaderboard : LeaderboardGameType.TournamentLeaderboard)
+      const selectedPromotionIndex = promotionList.findIndex((item) => item.promotionType === leaderboardTypeDetails?.promotionType)
+      props.closeModal()
+      if (selectedPromotionIndex >= 0) {
+        navigation.navigate('LeaderboardInfo', {
+          gameType,
+          startingIn: 'Active Now',
+          isIntervalActive: true,
+          isAfterStartTime: true,
+          leaderBoardFinished: false,
+          goBackRoute: "PokerTableMain",
+          groupId,
+          promotionType,
+          selectedPromotionIndex: selectedPromotionIndex < 0 ? 0 : selectedPromotionIndex,
+          overrideParams,
+          stakesGroup,
+          gameFormat
+        })
+      }
+    }
+
+
+    const onLeaderboardButtonPress = async() => {
+      const { gameType, groupId, promotionType, overrideParams } = props
+
+      let selectedPromotionIndex = 0
+      if (!cashLeaderboardData.length) {
+        const { promotionList } = await store.LeaderboardStore.fetchLeaderboardData(gameType === 'cash' ? LeaderboardGameType.CashLeaderboard : LeaderboardGameType.TournamentLeaderboard)
+        selectedPromotionIndex = promotionList.findIndex((item) => item.promotionType === leaderboardTypeDetails?.promotionType)
+      }
+
+      props.closeModal()
+      navigation.navigate('LeaderboardInfo', {
+        gameType,
+        startingIn: 'Active Now',
+        isIntervalActive: true,
+        isAfterStartTime: true,
+        leaderBoardFinished: false,
+        goBackRoute: "PokerTableMain",
+        groupId,
+        promotionType,
+        selectedPromotionIndex: selectedPromotionIndex < 0 ? 0 : selectedPromotionIndex,
+        overrideParams,
+        stakesGroup,
+        gameFormat
+      })
+    }
+
     return (
       <WinnersDefault
         {...props}
@@ -342,6 +437,8 @@ const UserListComponent = (props: UserListProps) => {
         currentUser={currentUser}
         stakesGroup={stakesGroup}
         gameFormat={gameFormat}
+        onLeaderboardButtonPress={onLeaderboardButtonPress}
+        onLeaderboardButtonPress={onLeaderboardButtonPress}
       />
     )
   }
@@ -354,11 +451,9 @@ const UserListComponent = (props: UserListProps) => {
         showEmptyView ? (
           <ListEmptyComponent
             isActive={isActive}
-            startingIn={startingIn}
             gameType={gameType}
             promotionUri={promotionUri}
             updateNote={updateNote}
-            leaderBoardFinished={leaderBoardFinished}
           />
         ) : (
           <CustomFlashList
@@ -374,5 +469,4 @@ const UserListComponent = (props: UserListProps) => {
     </>
   )
 }
-
 export const UserList = memo(UserListComponent)

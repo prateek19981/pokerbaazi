@@ -1,19 +1,20 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Sentry, Api } from '@services'
+import { Api, Sentry } from '@services'
 import { LeaderboardGameType, SNACKBAR_STATUS } from '@constants'
-import { checkDateInBetween, checkIsAfter, DATE_FORMAT, formatDate, getDateInUTC, subtractFromDate, getMillis, TIME_HANDS } from '@utils'
+import { checkDateInBetween, checkIsAfter, DATE_FORMAT, formatDate, getDateInUTC, getMillis, subtractFromDate, TIME_HANDS } from '@utils'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { LeaderboardListFilterModel } from './leaderboard-list-filter'
 import { FinishedLeaderboardListFilterModel } from './finished-leaderboard-list-filter'
 
-const LEADERBOARD_REFRESH_IN_MINUTES = 10
+// const LEADERBOARD_REFRESH_IN_MINUTES = 10
+//
+// const LEADERBOARD_UPDATE_DELAY = 10 * 1000
+// const LEADERBOARD_CACHE_AGE = LEADERBOARD_REFRESH_IN_MINUTES * 60 * 1000 + LEADERBOARD_UPDATE_DELAY
 
-const LEADERBOARD_UPDATE_DELAY = 10 * 1000
-const LEADERBOARD_CACHE_AGE = LEADERBOARD_REFRESH_IN_MINUTES * 60 * 1000 + LEADERBOARD_UPDATE_DELAY
-const LATENCY_DELAY = 5 * 1000
-
+const LEADERBOARD_REFRESH_IN_MINUTES = 0
+const LEADERBOARD_CACHE_AGE = 0
 const leaderboardActions = (self) => ({
   updateLeaderboardUsers: (data) => {
     self.leaderboardUserList = data
@@ -22,10 +23,21 @@ const leaderboardActions = (self) => ({
     self.leaderboardUserList = data
   },
   updateTableLeaderboardData: (key) => {
-    const copy = { ...self.tableLeaderboardData }
-    delete copy[key]
-    self.tableLeaderboardData = copy
+    const tableData = { ...self.tableLeaderboardData }
+    delete tableData[key]
+    self.tableLeaderboardData = tableData
   },
+  updatePusherTableLeaderboardData: (eventData) => {
+    self.tableLeaderboardStatsEventCache = eventData
+    const tableData = { ...self.tableLeaderboardData }
+    delete tableData[key]
+    self.tableLeaderboardData = tableData
+  },
+  updatePusherTableLeaderboardData: (eventData) => {
+    self.tableLeaderboardStatsEventCache = eventData
+  },
+
+
   resetLeaderboardUser: () => {
     self.updateNote = ''
     self.updateDate = ''
@@ -121,7 +133,8 @@ const leaderboardActions = (self) => ({
         }
       }
       self.isLoading = false
-      return { success: true }
+      return { success: true, promotionList: self.cashLeaderboardData }
+      return { success: true, promotionList: self.cashLeaderboardData }
     } catch (error) {
       self.isLoading = false
       if (!hideError) {
@@ -169,21 +182,6 @@ const leaderboardActions = (self) => ({
     } catch (e) {
       return null
     }
-  }),
-
-  fetchLeaderboardForTable: flow(function* (gameType: number, bigBlind: number, tournamentTypeId: number) {
-    try {
-      const leaderboardKey = `${gameType}-${bigBlind}-${tournamentTypeId}`
-      const lastUpdated = self.tableLeaderboards[leaderboardKey]?.lastUpdated
-      const currentTime = new Date(Date.now() - LATENCY_DELAY)
-
-      if (!lastUpdated || lastUpdated.getHours() !== currentTime.getHours()) {
-        const { msg } = yield Api.getLeaderboardForTable({ mini_game_type: gameType, big_blind: bigBlind, tournament_type_id: tournamentTypeId })
-        self.tableLeaderboards = { ...self.tableLeaderboards, [leaderboardKey]: { ...msg, lastUpdated: new Date() } }
-      }
-
-      return self.tableLeaderboards[leaderboardKey]
-    } catch (e) {}
   }),
 
   getFilterUserParams: (selectedHeader, filter) => {
@@ -408,42 +406,107 @@ const leaderboardActions = (self) => ({
       self.updateMyLeaderboardUsers([])
     }
   }),
-  fetchTableLeaderBoardData: flow(function* (gameId, gameBigBlind, tournamentTypeId, hideError = false, tableId) {
+
+  transformStatsEventResponse: (event) => {
+    const {
+      leaderboard_group_id: groupId,
+      leaderboard_id: leaderboardId,
+      rank: userRank,
+      paid_places: paidPlaces,
+      created_at: createdAt,
+      end_date: endDate,
+      start_date: startDate,
+      promotion_name: promotionName,
+      user_id: userId,
+      points, timestamp,
+    } = event
+    return { groupId, leaderboardId, userRank, paidPlaces, createdAt, endDate, startDate, promotionName, success: true, points, timestamp, userId }
+  },
+
+  fetchTableLeaderBoardData: async (gameId, gameBigBlind, tournamentTypeId, tableId) => {
+
+  transformStatsEventResponse: (event) => {
+    const {
+      leaderboard_group_id: groupId,
+      leaderboard_id: leaderboardId,
+      rank: userRank,
+      paid_places: paidPlaces,
+      created_at: createdAt,
+      end_date: endDate,
+      start_date: startDate,
+      promotion_name: promotionName,
+      user_id: userId,
+      points, timestamp,
+    } = event
+    return { groupId, leaderboardId, userRank, paidPlaces, createdAt, endDate, startDate, promotionName, success: true, points, timestamp, userId }
+  },
+
+  fetchTableLeaderBoardData: async (gameId, gameBigBlind, tournamentTypeId, tableId) => {
     try {
-      const data = yield self.fetchLeaderboardForTable(gameId, gameBigBlind, tournamentTypeId)
-      if (data?.groupId) {
-        const { groupId } = data
-        const gameType = LeaderboardGameType.CashLeaderboard
-
-        const response = yield self.fetchLeaderboardData(gameType, hideError)
-        if (!response.success) {
-          return { success: false }
+      const data = self.tableLeaderboardStatsEventCache.find(item => {
+        const { big_blinds: bigBlinds = [], mini_game_type_ids: miniGameTypeIds = [], tournament_type_ids: tournamentTypeIds = [] } = item
+        if (miniGameTypeIds?.includes(gameId) && bigBlinds?.includes(gameBigBlind) && tournamentTypeIds?.includes(tournamentTypeId)) {
+          return item
         }
-        const cashPromotionIndex = self.cashLeaderboardData.findIndex((promotion) =>
-          promotion.leaderboardGroup.find((group) => group.id === groupId),
-        )
-        const cashPromotion = self.cashLeaderboardData[cashPromotionIndex]
-        if (!cashPromotion) {
-          return { success: false }
-        }
-        const leaderboard = cashPromotion?.leaderboardGroup?.find((group) => group.id === groupId) || {}
-        const { paidPlaces, userData, stakesGroup, gameType: gameFormat } = leaderboard || {}
-
-        data.paidPlaces = paidPlaces
-        data.userRank = userData?.rank
-        data.promotionName = cashPromotion.promotionName || ''
-        data.promotionType = cashPromotion.promotionType || ''
-        data.selectedPromotionIndex = cashPromotionIndex || 0
-        data.success = response.success
-        data.stakesGroup = stakesGroup
-        data.gameFormat = gameFormat
-      }
-      self.tableLeaderboardData = { ...self.tableLeaderboardData, [tableId]: data }
+        return false
+      })
+      const transformedData = self.transformStatsEventResponse(data)
+      transformedData.bigBlind = gameBigBlind
+      transformedData.tournamentTypeId = tournamentTypeId
+      transformedData.miniGameTypeId = gameId
+      self.tableLeaderboardData = { ...self.tableLeaderboardData, [tableId]: transformedData }
       return data
     } catch (err) {
       return { success: false }
     }
+  },
+  // this function will be common to all the rank page eventually i.e fetchLeaderboardUserLists & fetchMyLeaderboardUserLists will be removed
+  fetchTableLeaderBoardUsers: flow(function* (gameType, filter, groupId) {
+    try {
+      const { date, time } = filter
+      const params = { group_id: groupId, start_date: `${date} ${time}`, gameType }
+      self.isErrorUserList = false
+      self.lastFilter = filter
+      const { msg } = yield Api.getLeaderboardUsers(params)
+      const {
+        userList,
+        currentUserData,
+        topUsers,
+        info,
+        updateNote,
+        updateDate,
+        startDate,
+        isPodium,
+        isDummyList,
+        howItWorks,
+      } = msg
+      self.isLoadingUserList = false
+      self.isDummyList = isDummyList
+      self.updateNote = updateNote
+      self.isPodium = isPodium
+      self.updateDate = updateDate
+      self.info = info
+      self.howItWorks = howItWorks
+      self.startDate = startDate
+      self.currentUser = currentUserData
+      self.topUsers = topUsers
+      self.updateMyLeaderboardUsers(userList)
+      return (({ userList, topUsers, currentUserData, ...rest }) => rest)(msg)
+    } catch (e) {
+      self.isLoadingUserList = false
+      self.isErrorUserList = true
+      Sentry.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      self.updateMyLeaderboardUsers([])
+    }
   }),
+
+  setLeaderboardRankData: (eventData) => {
+    self.leaderboardRankData = eventData
+  }
+
+  setLeaderboardRankData: (eventData) => {
+    self.leaderboardRankData = eventData
+  }
 })
 
 export const LeaderboardModel = types
@@ -483,8 +546,14 @@ export const LeaderboardModel = types
       cash: 0,
       tournament: 0
     },
-    myLeaderboardData: {} as any,
-    tableLeaderboardData: {}
+    leaderboardRankData: null,
+    myLeaderboardData: {},
+    tableLeaderboardData: {},
+    tableLeaderboardStatsEventCache: null
+    leaderboardRankData: null,
+    myLeaderboardData: {},
+    tableLeaderboardData: {},
+    tableLeaderboardStatsEventCache: null
   }))
   .views((self) => ({
     get filteredCashLeaderBoard() {

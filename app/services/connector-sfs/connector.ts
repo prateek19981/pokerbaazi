@@ -72,6 +72,7 @@ import { sfsLoginDetails } from './sfs-login-details'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { v4 as uuid } from 'uuid'
 import { GAME_TYPE, LOBBY_ID } from '@constants'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -838,9 +839,11 @@ export class SfsConnector extends SfSBaseConnector {
 
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom.name !== this.LOBBY_ROOM_NAME) {
       const response: any = await this.joinRoomRequest(this.LOBBY_ROOM_NAME)
-      if (response?.success) {
-        this.emit('login_success', { reconnected: this.willReconnect, ...evtParams })
+      if (!response?.success) {
+        Sentry.log(`Failed to join room Lobby of ${this.address} - ${JSON.stringify({ response })}`)
       }
+      this.emit('login_success', { reconnected: this.willReconnect, ...evtParams })
+
     }
 
     this.willReconnect = false

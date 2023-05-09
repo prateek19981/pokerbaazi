@@ -503,7 +503,6 @@ function processStartGame(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-tourney-message-hide', tourneyMessageHideState)
 
   this.fireAnimationEvent('table-zoom-update-hand-id', handId)
-
 }
 
 export default {

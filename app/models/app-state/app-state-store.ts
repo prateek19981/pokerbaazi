@@ -22,7 +22,8 @@ export const AppStateModel = types
     muteTutorialAudio: types.optional(types.boolean, false),
     isProPlayer: types.optional(types.boolean, false),
     aofBuyInCount: types.optional(types.number, 0),
-    aofStackInfoPopUpCount: types.optional(types.number, 0)
+    aofStackInfoPopUpCount: types.optional(types.number, 0),
+    lastSessionDate: types.optional(types.string, '')
   })
   .volatile(() => ({
     isSplashVisible: true,
@@ -63,6 +64,9 @@ export const AppStateModel = types
   }))
   .actions((self) => ({
 
+    updateLastSessionDate: (newDate) => {
+      self.lastSessionDate = newDate
+    },
     setShowHowToPlayPokerModal: (value: boolean) => {
       if (self.showHowToPlayPokerModal !== value) {
         self.showHowToPlayPokerModal = value

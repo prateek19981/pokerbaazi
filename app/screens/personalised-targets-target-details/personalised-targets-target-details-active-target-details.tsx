@@ -71,6 +71,7 @@ export const PersonalisedTargetActiveTargetDetails = observer((props: Personalis
     setTargetClaimModalVisible(false)
     setMilestoneToClaim(null)
     store.PersonalisedTargetStore.fetchTargetDetails(targetId)
+    store.UserStore.getProfileDetails('PersonalisedTargetDetaills', ['personalized_target'])
   }
 
   const onEligibilityCriteriaPress = useRef(() => {

@@ -12,6 +12,7 @@ import { styles } from './all-leaderboards.styles'
 import { FloatingRedirection } from '../components/floating-redirection'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
 import { GenericLoader } from '../components/generic-loader/generic-loader'
+import LeaderboardEmptyComponent from '../components/empty-leaderboard/empty-leaderboard'
 
 interface AllLeaderboardsProp {
   route:any
@@ -111,7 +112,11 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
           <GenericLoader colors={MY_LEADERBOARD_LOADER_COLORS} />
         ) : (
           <>
-            <FlatList data={filteredPromotions} keyExtractor={(item, index) => index.toString()} renderItem={renderItem} />
+            <FlatList data={filteredPromotions}
+              keyExtractor={(item, index) => index.toString()}
+              renderItem={renderItem}
+              ListEmptyComponent={() => <LeaderboardEmptyComponent type={LeaderboardGameType.CashLeaderboard}/>}
+            />
             <FloatingRedirection type={'cash'} animated={true}/>
           </>
         )}

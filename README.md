@@ -15,11 +15,11 @@ This project currently includes:
 ### Clone Repository
 - SSH
 ```
-git clone git@bitbucket.org:newpoker/new-poker-base.git
+git clone git@bitbucket.org:moonshinedevs/pokerbaazi-mobile-app.git
 ```
 - HTTPS
 ```
-git clone https://bitbucket.org/newpoker/new-poker-base.git
+git clone https://bitbucket.org/moonshinedevs/pokerbaazi-mobile-app.git
 ```
 
 ### Install dependencies
@@ -160,3 +160,53 @@ This is a great place to put miscellaneous helpers and utilities. Things like da
 ### ./storybook directory
 
 This is where your stories will be registered and where the Storybook configs will live
+
+
+### Standards
+
+**Branch Naming Standards:**
+
+- feat/NPBA-ticket-your-branch-name: The new feature you're adding
+    - feat/NPBA-4444-deposit-flow
+- fix/NPBA-ticket-your-branch-name: A bug fix
+    - fix/NPBA-5555-ante-bankchips-bugfix
+- refactor/NPBA-your-branch-name: Refactoring a specific section of the codebase
+    - refactor/NPBA-6666-poker-modal-refactor
+- test/NPBA-ticket-your-branch-name: Everything related to testing
+    - test/NPBA-7777-dev-test
+- docs/NPBA-ticket-your-branch-name: Everything related to documentation
+    - docs/NPBA-8888-readme-update
+- build/NPBA-ticket-your-branch-name: Anything related to code’s build process, CICD etc
+    - build/NPBA-9999-staging-test
+- style/NPBA-ticket-your-branch-name: Styling related changed (UI/UX etc)
+    - feat/NPBA-1010-tournament-styling
+- opti/NPBA-ticket-your-branch-name: Code optimisations
+    - feat/NPBA-1212-leaderboard-optimization
+
+**Commit Message Standards:**
+
+- Sentence case should be used for commit messages
+- FEAT: The new feature you're adding to a particular application
+- REFACTOR: Refactoring a specific section of the codebase
+- FIX: A bug fix
+- TEST: Everything related to testing
+- DOCS: Everything related to documentation
+- BUILD: Anything related to code’s build process, CICD etc
+- STYLE: Styling related changed (UI/UX etc) 
+- OPTI: Code optimisations
+
+**PR Standards:**
+
+- PR Title Standards
+  - FEAT: The new feature you're adding to a particular application
+  - REFACTOR: Refactoring a specific section of the codebase
+  - FIX: A bug fix
+  - TEST: Everything related to testing
+  - DOCS: Everything related to documentation
+  - BUILD: Anything related to code’s build process, CICD etc
+  - STYLE: Styling related changed (UI/UX etc) 
+  - OPTI: Code optimisations
+- Follow the existing PR template
+- In case there are multiple commits, makes sure they are squashed
+- Always rebase your PR from Dev branch
+- Do mention respective jira tickets and links in the PR description

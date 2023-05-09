@@ -7,6 +7,8 @@ import { images } from '@utils'
 
 import { styles } from './winner-default.styles'
 import { useNavigation } from '@react-navigation/native'
+import { getLeaderboardDetails } from 'app/screens/drawer-leaderboard/components/my-leaderboard-list-item'
+import { getLeaderboardDetails } from 'app/screens/drawer-leaderboard/components/my-leaderboard-list-item'
 
 interface WinnersDefaultProps {
   promotion: any
@@ -18,27 +20,12 @@ interface WinnersDefaultProps {
   currentUser?: any
   stakesGroup?: any
   gameFormat?: any
+  onLeaderboardButtonPress?: any
 }
 
 const LeaderboardButton = (props) => {
-  const { navigation, gameType, startingIn, isAfterStartTime, isIntervalActive, goBackRoute, groupId, promotionType, selectedPromotionIndex, stakesGroup, overrideParams, gameFormat } = props
-  const handleButton = () => {
-    navigation.navigate('LeaderboardInfo', {
-      gameType,
-      startingIn,
-      isIntervalActive,
-      isAfterStartTime,
-      leaderBoardFinished: false,
-      goBackRoute,
-      groupId,
-      promotionType,
-      selectedPromotionIndex,
-      overrideParams,
-      stakesGroup,
-      gameFormat
-    })
-  }
-  return <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleButton}>
+  return <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={props.onLeaderboardButtonPress}>
+  return <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={props.onLeaderboardButtonPress}>
   <CustomImage source={images['leaderboard_button']} height={50} width={50} />
 </CustomTouchableOpacity>
 }
@@ -50,12 +37,12 @@ const getCountDown = (startTime, endTime) => {
 
 const WinnersDefault = (props: WinnersDefaultProps) => {
   const { leaderboardTypeDetails, currentUser } = props
-  const { promotionName } = props?.promotion || {}
   const pointsCriteria = leaderboardTypeDetails.pointCriteria !== 'coins' ? 'POINTS' : 'COINS'
   const navigation = useNavigation()
 
   const { rank = '', points = '', prize = '' } = currentUser
-  const { startTime, endTime, promotionIcon, prizePool, paidPlaces } = leaderboardTypeDetails
+  const { startTime, endTime, promotionIcon, prizePool, paidPlaces, promotionName = '' } = leaderboardTypeDetails
+  const { startTime, endTime, promotionIcon, prizePool, paidPlaces, promotionName = '' } = leaderboardTypeDetails
   const countDownTime = getCountDown(startTime, endTime)
 
   return (
@@ -78,7 +65,7 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
 
       <View style={[styles.rowDirection, styles.myInfoPadding]}>
         <View style={styles.infoSection}>
-          {rank ? <GradientText style={styles.TitleText}>#{rank}</GradientText> : <CustomText style={styles.TitleText}>N/A</CustomText> }
+          {rank ? <GradientText style={styles.TitleText}>#{rank}</GradientText> : <CustomText style={styles.TitleText}>N/R</CustomText> }
           <View style={styles.rowDirection}>
             <CustomImage source={images['image_rank_icon']} height={20} width={20} resizeMode="contain" />
             <CustomText style={styles.Description}>{' My RANK'}</CustomText>

@@ -120,7 +120,7 @@ const rootStoreProps = {
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, {}),
   PaymentStore: types.optional(PaymentModel, {}),
   PersonalisedTargetStore: types.optional(PersonalisedTargetModel, {}),
-  PokerShuffledStore: types.optional(PokerShuffledModel, {})
+  PokerShuffledStore: types.optional(PokerShuffledModel, {}),
 }
 
 const rootStoreVolatileProps = () => ({

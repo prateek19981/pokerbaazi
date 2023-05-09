@@ -157,8 +157,10 @@ const authSessionActions = (self) => ({
     const params = yield getGameLoginLocationCheckParams(
       self.sessionId,
     )
+    Sentry.addBreadcrumb(`Sending request for location check`)
     const locationResult = yield Api.gameLoginLocationCheck(params)
     if (locationResult?.kind === 'ok') {
+      Sentry.addBreadcrumb(`Location check request success`)
       const isLocationAllowed = locationResult?.msg?.isLocationAllowed
       const isDeviceParamsAllowed = locationResult?.msg?.isDeviceParamsAllowed
       self.isLocationAllowed = isLocationAllowed

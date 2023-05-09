@@ -15,11 +15,11 @@ import {
   PokerModalTheme,
   PokerModalTopup,
   PokerModalRemoveChips,
-  PokerModalPersonalisedTarget
+  PokerModalPersonalisedTarget,
+  PokerModalLeaderboard
 } from '../../poker-modals'
 
 import { TableTabs } from '../components/table-tabs/table-tabs'
-import { PokerModalLeaderboard } from '../../poker-modals/poker-modal-leaderboard/poker-modal-leaderboard'
 
 interface Modal {
   show: (arg1?, arg2?, arg3?) => void
@@ -62,6 +62,7 @@ export interface SharedComponentsRef {
   removeChips: MutableRefObject<any>
 
   personalisedTarget: MutableRefObject<any>
+  leaderboardButton: MutableRefObject<any>
 }
 
 export const useGameSharedComponents = function() {
@@ -86,7 +87,8 @@ export const useGameSharedComponents = function() {
     desk: useRef(new Array(3).fill(null)),
     background: useRef(new Array(3).fill(null)),
     removeChips: useRef<Modal>(null),
-    personalisedTarget: useRef<Modal>(null)
+    personalisedTarget: useRef<Modal>(null),
+    leaderboardButton: useRef<any>(null)
   }
 
   const modals = useMemo(() => (

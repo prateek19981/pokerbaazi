@@ -36,3 +36,4 @@ export * from './poker-modal-personalised-target/poker-modal-personalised-target
 export * from './poker-tooltip-modal/poker-tooltip-modal'
 export * from './poker-table-tutorial-animations/poker-table-tutorial-animations'
 export * from './poker-tutorial-second-hand-modal/poker-tutorial-second-hand-modal'
+export * from './poker-modal-leaderboard/poker-modal-leaderboard'

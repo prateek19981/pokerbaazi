@@ -8,15 +8,14 @@ import SilverRank from '../../../assets/lottie/silver-medal.json'
 import BronzeRank from '../../../assets/lottie/bronze-medal.json'
 import GoldRank from '../../../assets/lottie/gold-medal.json'
 
-import { images, DATE_FORMAT, getAvatarIcon } from '@utils'
+import { DATE_FORMAT, getAvatarIcon, images } from '@utils'
 
 import { styles } from './winner-default.styles'
 import { STAKES_IMAGE_BACKGROUND } from '@constants'
 
-const getCountDown = (startTime, endTime) => {
-  const endDate = Date.now() + (startTime > endTime ? 86400000 : 0)
-  const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
-  return countDownTime
+const getCountDown = (startTime, endTime, endDate) => {
+  const _endDate = endDate || Date.now() + (startTime > endTime ? 86400000 : 0)
+  return getCountDownTime(`${getFormattedDate(_endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
 }
 
 interface WinnersDefaultProps {
@@ -50,10 +49,26 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
     }
   }, [])
 
+  const lottieRef = useRef(null)
+
+  function handleAppStateChange(nextAppState: AppStateStatus) {
+    if (nextAppState === 'active') {
+      lottieRef.current?.play()
+    }
+  }
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', handleAppStateChange)
+    return () => {
+      subscription.remove()
+    }
+  }, [])
+
   return (
     <CustomTouchableOpacity activeOpacity={0.8} style={[styles.Avatar, marginStyle]} onPress={() => onPress(avatar)}>
       {winning ? <View style={styles.AvatarInner}>
       <View style={styles.AvatarContainer}>
+        <CustomLottieView ref={lottieRef} style={lottieStyle} source={lottie} autoPlay loop progress={1}/>
         <CustomLottieView ref={lottieRef} style={lottieStyle} source={lottie} autoPlay loop progress={1}/>
         <CustomImage source={images[userImage]} style={avatarImage} />
       </View>
@@ -72,10 +87,11 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
   const { isActive, endDate, startTime, endTime } = leaderboardTypeDetails
   const points = leaderboardTypeDetails.pointCriteria !== 'coins' ? 'POINTS ' : 'COINS '
 
-  const countDownTime = getCountDown(startTime, endTime)
+  const countDownTime = getCountDown(startTime, endTime, gameType === 'tournament' ? endDate : null)
   const currentDate = getDateInUTC(new Date(), true)
   const end = getDateInUTC(new Date(`${endDate} ${endTime}`), true)
   const isAfterEndDate = checkIsAfter(currentDate, end)
+
   return (
     <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup].winnerBackground]} style={styles.Container}>
 
@@ -118,6 +134,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
         <Podium />
       </View>
 
+      {countDownTime && isActive && !isAfterEndDate && gameType !== 'tournament' ? <View style={styles.TimeContainer}>
       {countDownTime && isActive && !isAfterEndDate && gameType !== 'tournament' ? <View style={styles.TimeContainer}>
         <Text style={styles.TimeText}>ENDS IN </Text>
         <Text style={styles.CountDownTimeText}>{countDownTime}</Text>

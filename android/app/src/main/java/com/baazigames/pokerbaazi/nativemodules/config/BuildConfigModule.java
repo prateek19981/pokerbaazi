@@ -28,6 +28,8 @@ public class BuildConfigModule extends ReactContextBaseJavaModule {
     constants.put("BUILD_TYPE", BuildConfig.BUILD_TYPE);
     constants.put("VERSION_NAME", BuildConfig.VERSION_NAME);
     constants.put("APP_TYPE", BuildConfig.APP_TYPE);
+    constants.put("PUSHER_APP_KEY", BuildConfig.PUSHER_APP_KEY);
+    constants.put("RAZORPAY_KEY", BuildConfig.RAZORPAY_KEY);
     return constants;
   }
 }

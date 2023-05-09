@@ -949,7 +949,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
         const status = currentUserSeatedRef.current && params.status === 'none' ? 'empty' : params.status
         statusUpdate(shouldAnimate, params.seatId, status, params.isSitOut)
-
       } else if (event === 'table-player-hide') {
 
         if (params.seatId === -1) return
@@ -1368,9 +1367,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         )?.catch(onCatch)
         // blocks.dealHandStrength?.current?.showPercentage(true, winPercentagesInfo)
       } else if (event === 'table-top-up-show-status') {
-        console.log('event', event, params)
+        const snackbarStatus = params?.isTopUpSuccess ? SNACKBAR_STATUS.SUCCESS : SNACKBAR_STATUS.REQUESTED
         store.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.REQUESTED,
+          status: snackbarStatus,
           error: `${params.topUpMessage}`,
         }, { translate: false, priority: ToasterPriority.HIGH })
       } else if (event === 'table-rebuy-status') {
@@ -1528,7 +1527,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.postBlinds?.current?.hide()
       } else if (event === 'table-waiting-list-show') {
         // Sometime BE is not handling this case
-        if (!gameState?.userSeated && gameState?.userSeatId === -1 && gameState?.userSeats.length === gameState?.gameNumberOfSeats) {
+        if (!gameState?.userSeated && (gameState?.userSeatId === -1 || gameState?.userSeatId === null) && gameState?.userSeats.length === gameState?.gameNumberOfSeats) {
           modals.joinWaitingList?.current?.show(params)
         }
       } else if (event === 'table-waiting-list-hide') {

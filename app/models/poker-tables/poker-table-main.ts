@@ -475,7 +475,7 @@ const pokerTableMainInstances = () => ({
   isZoomBuyInOpen: false,
   isAofBuyInOpen: false,
 
-  showTutorialErrorMessage: true
+  showTutorialErrorMessage: true,
 })
 
 const pokerTableModalProps = {

@@ -1,8 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomView, ScreenHeader } from '@components'
+import { DATE_FORMAT, getFormattedDateInUTC } from '@utils'
+import { DATE_FORMAT, getFormattedDateInUTC } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
@@ -12,20 +14,15 @@ import { makeStyles } from './leaderboard-info-type2.styles'
 
 type InfoTypes = {
   gameType: string
-  promotionType: string
   selectedPromotionIndex?: number
   groupId: string
-  startingIn: string
-  isIntervalActive: boolean
-  leaderBoardFinished: boolean
-  isAfterStartTime: boolean
   overrideParams?: any
   title?: string
   desc?: string
   leaderboardId?: string
   goBackRoute?: string
-  stakesGroup?: string
-  gameFormat?: string
+  startDate: any
+  closeModal: () => void
 }
 
 export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer((props) => {
@@ -36,35 +33,30 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
 
   const {
     gameType,
-    promotionType,
-    selectedPromotionIndex = 0,
     groupId,
-    startingIn,
-    isIntervalActive,
-    leaderBoardFinished,
-    isAfterStartTime,
-    overrideParams,
     title,
-    goBackRoute,
-    stakesGroup,
-    gameFormat
+    startDate,
+    title,
+    startDate,
+    overrideParams,
+    closeModal
+    closeModal
   } = props || {}
-  const { cashLeaderboardData } = store.LeaderboardStore
 
-  const leaderboardTypeDetails = useMemo(
-    () => store.LeaderboardStore.getLeaderboardTypeDetails(gameType, selectedPromotionIndex, groupId, leaderBoardFinished) || {},
-    [],
-  )
-  const selectedCashPromotion = cashLeaderboardData.length > 0 ? cashLeaderboardData[selectedPromotionIndex] : {}
+  const leaderboardTypeDetails = useRef(null)
 
-  const [floatView, setFloatView] = useState(true)
   const [isLoading, setLoading] = useState(true)
 
-  const isLeaderboardActive = leaderboardTypeDetails.isActive || isIntervalActive
+  const isLeaderboardActive = leaderboardTypeDetails.current?.isActive
+  const isLeaderboardActive = leaderboardTypeDetails.current?.isActive
 
-  const refreshUserList = useRef(async (gameType, groupId, filter, overrideParams?) => {
+  const refreshUserList = useRef(async (gameType, groupId, filter) => {
+  const refreshUserList = useRef(async (gameType, groupId, filter) => {
     try {
-      await store.LeaderboardStore.fetchLeaderboardUserLists(gameType, selectedPromotionIndex, groupId, filter, overrideParams)
+      setLoading(true)
+      leaderboardTypeDetails.current = await store.LeaderboardStore.fetchTableLeaderBoardUsers(gameType, filter, groupId)
+      setLoading(true)
+      leaderboardTypeDetails.current = await store.LeaderboardStore.fetchTableLeaderBoardUsers(gameType, filter, groupId)
       setLoading(false)
     } catch (error) {
       console.log(error)
@@ -72,17 +64,24 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
     }
   }).current
 
+  const getFilter = () => {
+    const date = getFormattedDateInUTC(startDate, `${DATE_FORMAT.YYYY_MM_DD}`, false)
+    const time = getFormattedDateInUTC(startDate, DATE_FORMAT.HH_mm_ss, false)
+    return { date, time }
+  }
+
+  const getFilter = () => {
+    const date = getFormattedDateInUTC(startDate, `${DATE_FORMAT.YYYY_MM_DD}`, false)
+    const time = getFormattedDateInUTC(startDate, DATE_FORMAT.HH_mm_ss, false)
+    return { date, time }
+  }
+
   useEffect(() => {
     (async () => {
-      const filter: any = store.LeaderboardStore.initialFilter(
-        gameType,
-        selectedPromotionIndex,
-        groupId,
-        isAfterStartTime,
-        isIntervalActive,
-        leaderBoardFinished,
-      )
-      refreshUserList(gameType, groupId, filter, overrideParams)
+      const filter = getFilter()
+      refreshUserList(gameType, groupId, filter)
+      const filter = getFilter()
+      refreshUserList(gameType, groupId, filter)
     })()
     return () => {
       store.LeaderboardStore.resetLeaderboardUser()
@@ -91,8 +90,8 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={title || `${leaderboardTypeDetails?.name}`} containerStyle={styles.HeaderContainer} showBackButton={false} />
-      {leaderboardTypeDetails && isLoading ? (
+      {!leaderboardTypeDetails.current && isLoading ? (
+      {!leaderboardTypeDetails.current && isLoading ? (
         <CustomView style={styles.LoaderContainer}>
         <ActivityIndicator
           animating={true}
@@ -103,25 +102,25 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
         </CustomView>
       ) : (
         <>
+          <ScreenHeader title={title || `${leaderboardTypeDetails.current?.leaderboardName}`} containerStyle={styles.HeaderContainer} showBackButton={false} />
+          <ScreenHeader title={title || `${leaderboardTypeDetails.current?.leaderboardName}`} containerStyle={styles.HeaderContainer} showBackButton={false} />
           <View style={styles.ListHeaderContainer}>
             <UserList
-              floatView={floatView}
-              setFloatView={setFloatView}
               gameType={gameType}
-              promotionType={promotionType}
+              promotionType={leaderboardTypeDetails.current?.promotionType}
               isActive={isLeaderboardActive}
-              leaderBoardFinished={leaderBoardFinished}
-              startingIn={startingIn}
-              leaderboardTypeDetails={leaderboardTypeDetails}
-              selectedCashPromotion={selectedCashPromotion}
-              isIntervalActive={isIntervalActive}
-              isAfterStartTime={true}
-              goBackRoute={goBackRoute}
+              leaderboardTypeDetails={leaderboardTypeDetails.current}
+              selectedCashPromotion={leaderboardTypeDetails.current}
+              stakesGroup={leaderboardTypeDetails.current?.stakesGroup}
+              gameFormat={leaderboardTypeDetails.current?.gameFormat}
+              leaderboardTypeDetails={leaderboardTypeDetails.current}
+              selectedCashPromotion={leaderboardTypeDetails.current}
+              stakesGroup={leaderboardTypeDetails.current?.stakesGroup}
+              gameFormat={leaderboardTypeDetails.current?.gameFormat}
               groupId={groupId}
-              selectedPromotionIndex={selectedPromotionIndex}
               overrideParams={overrideParams}
-              stakesGroup={stakesGroup}
-              gameFormat={gameFormat}
+              closeModal={closeModal}
+              closeModal={closeModal}
             />
           </View>
         </>

@@ -1,15 +1,16 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => {
+export const makeStyles = (colors: any) => {
   return StyleSheet.create({
     ModalContainerStyle: {
       flexDirection: 'row',
       position: 'absolute',
       top: 105,
+      height: 'auto'
     },
     Container: {
-      flexDirection: 'row'
+      flexDirection: 'row',
     },
     Background: {
       width: 314,
@@ -94,7 +95,7 @@ export const makeStyles = (colors: any, isDark: boolean) => {
       height: 32,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.palette.green44A,
+      backgroundColor: colors.palette.green04,
       marginTop: 20,
       borderRadius: 5,
     },
@@ -104,7 +105,7 @@ export const makeStyles = (colors: any, isDark: boolean) => {
       fontSize: 16
     },
     ArrowContainer: {
-      height: 33,
+      height: 34,
       width: 13,
       backgroundColor: colors.palette.blue165,
       borderTopRightRadius: 5,

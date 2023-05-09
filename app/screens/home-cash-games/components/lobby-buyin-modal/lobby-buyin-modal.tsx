@@ -20,7 +20,7 @@ const LobbyBuyInModalComponent = memo(
     const navigation = useNavigation()
 
     const isPracticeGame = !Device.isFull || listType === GAME_LIST_TYPE.PRACTICE_GAME
-
+    const addCashButtonWidth = isPracticeGame ? 110 : 85
     const { colors, isDark } = useTheme()
     const styles = makeStyles(colors, isDark)
 
@@ -197,7 +197,7 @@ const LobbyBuyInModalComponent = memo(
             <View style={styles.TitleContainer}>
               <CustomImage style={styles.Chips} source={images['image_chips']} />
               <CustomText style={styles.Title}>
-                {`${bigBlind}/${smallBlind} `}({gameId ? GameVariants[gameId].toUpperCase() : ''})
+                {`${smallBlind}/${bigBlind} `}({gameId ? GameVariants[gameId].toUpperCase() : ''})
               </CustomText>
             </View>
           </View>
@@ -214,7 +214,7 @@ const LobbyBuyInModalComponent = memo(
                     underlineColorAndroid={null}
                   />
                 </View>
-                <CustomPressable animated={true} style={styles.AddCashButton} onPress={goToAddCash}>
+                <CustomPressable animated={true} style={[styles.AddCashButton, { width: addCashButtonWidth }]} onPress={goToAddCash}>
                   <CustomText style={styles.SmallText}>
                     {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                   </CustomText>
@@ -251,7 +251,7 @@ const LobbyBuyInModalComponent = memo(
                     ref={sliderRef}
                     horizontal={true}
                     type={'value'}
-                    step={smallBlind || 1}
+                    step={bigBlind || 1}
                     handleSize={20}
                     barWidth={10}
                     snapping={true}
@@ -504,8 +504,8 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
   return (
     <LobbyBuyInModalComponent
       ref={zoomGameBuyIn}
-      smallBlind={data.bigBlind}
-      bigBlind={data.smallBlind}
+      smallBlind={data.smallBlind}
+      bigBlind={data.bigBlind}
       gameId={data.gameId || 1} // gameId not coming in response
       lobbyId={data.lobbyId}
       listType={data.listType}

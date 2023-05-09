@@ -3,8 +3,6 @@ import { AppState, AppStateStatus, StyleSheet, View } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import { autorun } from 'mobx'
 
-// import { detach } from 'mobx-state-tree'
-
 import { useStores } from '@models'
 import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
 
@@ -38,6 +36,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
   const { roomId, sharedComponents } = props
   const store = useStores()
   const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
+  const userId = store.AuthStore.userId
 
   const prevRoomId = useRef<number>(null)
 
@@ -430,10 +429,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       {
         (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable)
           ? null
-          : <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
+          : <TableLeaderboardButton ref={ref => { sharedComponents.leaderboardButton.current = ref }} sharedComponents={sharedComponents} table={table} />
       }
       <TableFTDBonusButton table={table} />
-      <TableCoinsPopupButton sharedComponents={sharedComponents} roomId={roomId} table={table} />
+      <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
       {table.isTutorial ? (
           <>
             <TableCloseButton modals={modals} />

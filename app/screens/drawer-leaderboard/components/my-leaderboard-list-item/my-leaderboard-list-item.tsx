@@ -134,7 +134,17 @@ export const getLeaderboardDetails = (item) => {
         }
       }
     }
-    const leaderbordDate = getDateFromTimer(time || '')
+    let leaderbordDate = ''
+    const startTime = parseInt(item.startTime.slice(0, 2))
+    const timeLeftUnit = time.slice(time.length - 1)
+    // setting date manually for future leaderboard in case of leaderboard startTime is 12AM-2AM
+    if (timeLeftUnit === 'h' && startTime >= 0 && startTime < 2) {
+      const result = new Date()
+      result.setDate(result.getDate() + 1)
+      leaderbordDate = formatDate(result, DATE_FORMAT.YYYY_MM_DD)
+    } else {
+      leaderbordDate = getDateFromTimer(time || '')
+    }
     return {
       buttonStyle: { backgroundColor: colors.palette.blueC9, borderWidth: 1, borderColor: colors.palette.whiteEA },
       textStyle: { color: colors.palette.whiteEA },

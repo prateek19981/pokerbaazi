@@ -126,4 +126,9 @@ export const coreEnv = {
   // M-SITE PAGES
   LEADERBOARD_COIN_MSITE: 'https://mobile.alphabetabox.com/static-web/coins-msite.html',
   CASHIER_FAQ_MSITE: 'https://mobile.alphabetabox.com/static-web/faq-deposit.html',
+  PUSHER_CONFIG: {
+    CLUSTER: 'ap2',
+    AUTH_ENDPOINT: 'https://bfi6vp41gj.execute-api.ap-south-1.amazonaws.com/default/PB-QA-CHANNEL-AUTHORIZOR-LAMBDA'
+  }
+
 }

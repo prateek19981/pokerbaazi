@@ -338,9 +338,10 @@ function getWaitingListInfo(this: RoomHandler, params: any) {
     fromInit: true,
     timestamp: params.timestamp
   }
+  const { userPosition } = params.waitingListResponseData || {}
   if (params.waitingListResponseData) {
     result.usersCount = params.waitingListResponseData.waitListSize
-    result.userPosition = params.waitingListResponseData.userPosition
+    result.userPosition = userPosition > 0 ? userPosition - 1 : userPosition
     result.showCheckbox = this.parseBool(params.waitingListResponseData.showJoinWaitListButton)
     result.joined = params.waitingListResponseData.userJoinedWaitingList
   }

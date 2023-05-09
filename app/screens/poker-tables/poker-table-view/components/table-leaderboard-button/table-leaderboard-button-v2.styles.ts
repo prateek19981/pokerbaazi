@@ -1,4 +1,4 @@
-import { ImageStyle, StatusBar, StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 import { colors, fonts } from '@theme'
@@ -39,9 +39,10 @@ export const styles = StyleSheet.create({
     marginTop: 10,
     alignSelf: 'stretch'
   },
-  timetext: {
+  TimeText: {
     fontFamily: fonts.regular,
     color: colors.text,
     fontSize: 12,
-  }
+    textTransform: 'uppercase'
+  } as TextStyle
 })
