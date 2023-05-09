@@ -13,6 +13,7 @@ import { useStores } from '@models'
 import { CommonActions, useNavigation } from '@react-navigation/native'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
+import { LOBBY_ID } from '@constants'
 
 interface PokerModalCloseTutorialProps {
   table: PokerTableView | PokerTableViewNew
@@ -30,8 +31,8 @@ export const PokerModalCloseTutorial = observer(
       if (!tutorialClosedManually) {
         store.UserStore.setHeadToPracticeGamesModalVisible(true)
       }
-      navigation.dispatch((state) => CommonActions.reset({ ...state, history: [] }))
       if (navigateToHome) {
+        navigation.dispatch((state) => CommonActions.reset({ ...state, history: [] }))
         navigation.navigate('HomeNavigator')
       }
     }).current
@@ -93,7 +94,7 @@ export const PokerModalCloseTutorial = observer(
     }).current
 
     const closeTutorial = useRef((tutorialClosedManually = false, navigateToHome = true) => {
-      const tableToExit = store.PokerTables.activeTable
+      const tableToExit = store.PokerTables?.openTables?.find(table => table.lobbyId === LOBBY_ID.TUTORIAL)
 
       store.AppStateStore.setTutorialCompleted(false)
       hide(true)

@@ -274,7 +274,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
             trackTableOpened()
           }
 
-          if (table.lobbyId === LOBBY_ID.TUTORIAL && !store.PokerTables?.activeTable?.playingTutorial) {
+          if (table.lobbyId === LOBBY_ID.TUTORIAL && !table.playingTutorial) {
             await table.playTutorial()
           }
 

@@ -61,7 +61,7 @@ export const PokerTutorialSecondHandModal = observer(
         source: 'manual',
         language: appLanguage,
       })
-      await joinPracticeTable()
+      joinPracticeTable()
       modals.closeTutorial?.current?.closeTutorial(true, false)
       hide()
     }
