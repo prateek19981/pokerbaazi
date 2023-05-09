@@ -2,18 +2,16 @@
   {
     "time": "2023-05-08T14:09:42.752Z",
     "version": "3.11.0+release.hard",
-    "changes": [
+    "changes":[
       "Congratulations to all the 324 NPS medal winners!! 🏅",
-      "A whopping 1,25,195 entries were made in the tournament.",
+      "A whopping 1,25,195 entries were made in the tournament",
       "",
       "What's new in the upgrade?",
-      "A brand new experience for our Cash Leaderboards.",
-      "Revamped experience on our Cashier Screen. Find details of all your balances up front.",
-      "Did we mention that we upgraded the deposit experience? One click and you reach your recent cash table after completing the",
-      "deposit.",
+      "A brand new experience for our Cash Leaderboards",
+      "Revamped experience on our Cashier Screen. Find details of all your balances up front",
+      "Did we mention that we upgraded the deposit experience? One click and you reach your recent cash table after completing the deposit",
       "",
-      "And of course, we are constantly working to get you the best poker experience on mobile hence, sending some critical performance",
-      "enhancements."
+      "And of course, we are constantly working to get you the best poker experience on mobile hence, sending some critical performance enhancements"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.11.0.apk"
