@@ -132,7 +132,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
     PrizeStructureText: {
       fontSize: 14,
       fontFamily: fonts.medium,
-      color: colors.inverseBlackWhiteColor,
+      color: colors.palette.white,
     } as TextStyle,
 
     // from leaderboard
@@ -142,7 +142,6 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
       backgroundColor: colors.palette.gray22,
       flexDirection: 'row',
       paddingVertical: 8,
-      // justifyContent: 'space-between',
     } as ViewStyle,
 
     PrizeListHeader: {

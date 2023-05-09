@@ -12,6 +12,7 @@ export interface ListItemProps {
   showEmptyComponentInList: boolean
   onPress: FunctionType
   stakesGroup: string
+  topUsers: any
 }
 
 export interface UserListProps {
