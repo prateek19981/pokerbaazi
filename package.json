@@ -28,7 +28,7 @@
     "clean": "./bin/clean.sh",
     "deps-check": "./bin/deps-check.sh",
     "deploy": "node ./bin/deploy.mjs",
-    "splash": "node ./bin/splash.mjs",
+    "splash": "node ./bin/splash-native.mjs",
     "images": "node ./bin/images.mjs",
     "watchman:clean": "watchman watch-del './'; watchman watch-project './'",
     "prepare": "husky install"
