@@ -75,7 +75,11 @@ export const PaymentService = {
 
   payWithWallet: async (orderId, clientAuthToken, wallet) => {
     if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
-      const { status } = await Juspay.isAppReady()
+      let status = false
+      if (wallet === 'PAYTM') {
+        const res = await Juspay.isAppReady()
+        status = res.status
+      }
       if (status) {
         await Juspay.paytmAllInOne(orderId, clientAuthToken, true)
       } else {
