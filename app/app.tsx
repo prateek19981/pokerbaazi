@@ -22,6 +22,7 @@ import { initStore, RootStore, RootStoreProvider } from '@models'
 import {
   Biometrics,
   Device,
+  getAppInstanceId,
   handleNotification,
   handleNotificationClicked,
   images,
@@ -82,6 +83,11 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     await store.logout()
   }
 
+  const getPostPayload = async () => {
+    const appInstanceId = await getAppInstanceId()
+    return { app_instance_id: appInstanceId, app_type: Device.appType }
+  }
+
   const appInitialize = async () => {
     await Storage.init({ securely: Device.isProd, logger: Logger })
     store = rootStoreRef.current = await initStore()
@@ -101,7 +107,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     CleverTap.addInAppNotificationClickedListener(onNotificationClickedListener)
     Biometrics.initBiometrics(true)
     Logger.init()
-    ApiService.getInstance().init(Device.isProd ? 'prod' : 'qa', config)
+    const commonRequestParams = await getPostPayload()
+    ApiService.getInstance().init({ configtype: Device.isProd ? 'prod' : 'qa', config, commonRequestParams })
     CustomImagePreload([images['image_nps_default_video_banner'], images['image_nps_video_error']])
     ApiService.getInstance().logoutHandler(logout)
 
