@@ -240,7 +240,8 @@ const userActions = (self) => ({
 
   getCashierRelatedData: flow(function* () {
     try {
-      const result = yield Api.getCashierData(['personal_info'])
+      const params = ['personal_info']
+      const result = yield Api.getCashierData({ info_params: `[${params.map(item => `'${item}'`).join(',')}]` })
       const { personalInformation, password, kyc } = result?.msg || {}
       const { activeMethod = '', kycRemainingStep = 4 } = kyc
       if (personalInformation) {
