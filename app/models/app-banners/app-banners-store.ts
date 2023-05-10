@@ -2,8 +2,8 @@ import { types, flow } from 'mobx-state-tree'
 
 import { DATE_FORMAT, Device, getFormattedDate, getMillis } from '@utils'
 import { config } from '@config'
+import { Api } from '@services'
 
-import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const AppBannersModel = types

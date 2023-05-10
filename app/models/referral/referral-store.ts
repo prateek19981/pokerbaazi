@@ -1,9 +1,10 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { FRIENDS_INITIAL_PAGE_NUM, FRIENDS_INVITED_LIMIT, TRANS_INITIAL_PAGE_NUM, TRANSACTION_LIMIT } from '@constants'
-import { Api } from '../../services/account-api'
-import { withRootStore } from '../../models/extensions/with-root-store'
+import { Api } from '@services'
 import { getDateDifference, getDateInUTC, TIME_HANDS } from '@utils'
+
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 const ReferralCodeTypes = types.model('ReferralCodeTypes', {
   referralCode: types.string,

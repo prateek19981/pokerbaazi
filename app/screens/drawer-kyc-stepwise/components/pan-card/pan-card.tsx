@@ -6,16 +6,7 @@ import { useNavigation } from '@react-navigation/native'
 import { BetterInput, CardView, CustomButton, CustomImage, CustomText } from '@components'
 import { useStores } from '@models'
 import { images, TRACK_EVENTS, validate, Device, trackEventCleverTap } from '@utils'
-import {
-  formErrors,
-  formReducer,
-  KycDocStatus,
-  KycScreenComponentKey,
-  PanButtonAndErrorText,
-  panCardDefaultForm,
-  panNumberConstraints,
-  uploadDocConstraints,
-} from '../../kyc-constants'
+import { formErrors, formReducer, KycDocStatus, KycScreenComponentKey, PanButtonAndErrorText, panCardDefaultForm, panNumberConstraints, uploadDocConstraints } from '@constants'
 import { ImagePicker } from '../image-picker/image-picker'
 import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'

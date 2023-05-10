@@ -2,8 +2,8 @@ import { flow, types } from 'mobx-state-tree'
 
 import { getCommonParams, OTPReader } from '@utils'
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { Api, API_OK } from '@services'
 
-import { Api, API_OK } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const otpActions = (self) => ({

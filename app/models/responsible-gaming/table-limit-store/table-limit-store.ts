@@ -1,6 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api } from '../../../services/account-api'
+import { Api } from '@services'
+
 import { CashLimitModel } from './cash-limit-store'
 import { OFCLimitModel } from './ofc-limit-store'
 import { withRootStore } from '../../extensions/with-root-store'

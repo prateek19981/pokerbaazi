@@ -1,8 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS } from '@constants'
+import { Api } from '@services'
 
-import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const UserTicketsConstants = {

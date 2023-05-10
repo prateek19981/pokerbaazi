@@ -2,8 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { useStores } from '@models'
 import { getSignInParams } from '@utils'
-
-import { ERROR_CODES } from '../../services/account-api'
+import { ERROR_CODES } from '@services'
 
 const screenId = 'ChangePassword'
 export function useIsMounted() {

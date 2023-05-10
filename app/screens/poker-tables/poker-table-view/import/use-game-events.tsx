@@ -1549,7 +1549,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         const roomId = table.roomId
         const leaveSeatAction = () => {
           try {
-            const table = store.PokerTables?.openTables?.find((table) => table.roomId === roomId)
+            const table = store.PokerTables.openTables?.find((table) => table.roomId === roomId)
             table.quitLobby(gameState?.userSeatId)
             modals.commonMessage.current?.hide()
           } catch (error) {
@@ -1673,7 +1673,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-hide-review-hand-ranking') {
         modals.reviewHandRanking?.current?.hide()
       } else if (event === 'table-player-change-raise-amount') {
-        store.PokerTables?.activeTable?.setRaisedAmount?.(params)
+        store.PokerTables.activeTable?.setRaisedAmount?.(params)
       } else if (event === 'table-show-your-seat-image') {
         blocks.details.current?.toggleYourSeatImage(params)
         blocks.details.current?.rotate()
@@ -1689,9 +1689,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.narratorText?.current?.handleMuteUnmuteAudio(params.volume)
       } else if (event === 'table-tutorial-toggle-next-button') {
         if (params.show) {
-          store.PokerTables?.activeTable?.setShowNextButton?.(true)
+          store.PokerTables.activeTable?.setShowNextButton?.(true)
         } else {
-          store.PokerTables?.activeTable?.setShowNextButton?.(false)
+          store.PokerTables.activeTable?.setShowNextButton?.(false)
         }
       } else if (event === 'table-show-tooltip') {
         modals.tooltip?.current?.show(params)
@@ -1717,10 +1717,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         // blocks.dealer?.current?.getByIndex()?.scaleUp()?.catch(onCatch)
       } else if (event === 'table-toggle-pause-gameplay') {
         if (params.show) {
-          store.PokerTables?.activeTable?.setShowPauseButton?.(true)
+          store.PokerTables.activeTable?.setShowPauseButton?.(true)
         }
         else {
-          store.PokerTables?.activeTable?.setShowPauseButton?.(false)
+          store.PokerTables.activeTable?.setShowPauseButton?.(false)
         }
       } else if (event === 'table-tutorial-toggle-audio') {
         modals.narratorText?.current?.toggleAudio(params)

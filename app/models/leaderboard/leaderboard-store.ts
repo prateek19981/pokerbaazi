@@ -1,12 +1,10 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Sentry } from '@services'
+import { Sentry, Api } from '@services'
 import { LeaderboardGameType, SNACKBAR_STATUS } from '@constants'
 import { checkDateInBetween, checkIsAfter, DATE_FORMAT, formatDate, getDateInUTC, subtractFromDate, getMillis, TIME_HANDS } from '@utils'
 
-import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
-
 import { LeaderboardListFilterModel } from './leaderboard-list-filter'
 import { FinishedLeaderboardListFilterModel } from './finished-leaderboard-list-filter'
 
@@ -485,7 +483,7 @@ export const LeaderboardModel = types
       cash: 0,
       tournament: 0
     },
-    myLeaderboardData: {},
+    myLeaderboardData: {} as any,
     tableLeaderboardData: {}
   }))
   .views((self) => ({

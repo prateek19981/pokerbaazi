@@ -2,9 +2,8 @@ import { flow, types } from 'mobx-state-tree'
 
 import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS } from '@utils'
 import { CLAIMS_LIMIT, COINS_LEDGER_LIMIT, INITIAL_PAGE_NUM, RECORD_LIMIT, SNACKBAR_STATUS, ToasterPriority } from '@constants'
-import { Api } from '@services'
+import { Api, ERROR_CODES } from '@services'
 
-import { ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../extensions/with-root-store'
 
 export const defaultFilterValues = {

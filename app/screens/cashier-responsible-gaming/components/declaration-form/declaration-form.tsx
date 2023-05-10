@@ -4,13 +4,13 @@ import { useNavigation, useRoute } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomTouchableOpacity, ScreenHeader, LoadProgress, CustomText } from '@components'
+import { DEPOSIT_LIMIT_DEFAULT_EDIT_STATE, DIALOG_STATE, SnackbarStatus } from '@constants'
 import { addCommasToNumber } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { DEPOSIT_LIMIT_DEFAULT_EDIT_STATE, DIALOG_STATE, SnackbarStatus } from '@constants'
+import { ERROR_CODES } from '@services'
 
-import { ERROR_CODES } from '../../../../services/account-api'
 import { PopUpForDepositLimitChanges } from '../deposit-limit-changes-pop-up'
 
 import { makeStyles } from './declaration-form.styles'

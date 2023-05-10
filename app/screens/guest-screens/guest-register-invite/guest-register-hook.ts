@@ -3,8 +3,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { addRegisterEvent, countryCode, FlowType, getSignUpParams, MfaType, SignInMethods } from '@utils'
 import { useStores } from '@models'
-
-import { ERROR_CODES } from '../../../services/account-api'
+import { ERROR_CODES } from '@services'
 
 export function useIsMounted() {
   const isMounted = useRef(false)

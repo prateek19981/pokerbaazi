@@ -1,6 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 import uniqBy from 'lodash/uniqBy'
-import { Api } from '../../services/account-api'
+
+import { Api } from '@services'
+
 import { withRootStore } from '../extensions/with-root-store'
 
 const initialState = {

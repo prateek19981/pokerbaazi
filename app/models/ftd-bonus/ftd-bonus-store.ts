@@ -1,6 +1,7 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { Api } from '../../services/account-api'
+import { Api } from '@services'
+
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const FTDBonusModel = types

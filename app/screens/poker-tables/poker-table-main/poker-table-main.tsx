@@ -286,14 +286,14 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   )
 
   useEffect(() => {
-    const table = store.PokerTables.activeTable
+    const activeTable = store.PokerTables.activeTable
 
-    if (table?.isTutorial && table?.resettingTable) {
+    if (activeTable?.isTutorial && activeTable?.resettingTable) {
       blockerRef.current?.show('Initializing...')
-    } else if (table?.isTutorial && !table?.resettingTable) {
+    } else if (activeTable?.isTutorial && !activeTable?.resettingTable) {
       blockerRef.current?.hide()
     }
-  }, [store.PokerTables?.activeTable?.resettingTable])
+  }, [store.PokerTables.activeTable?.resettingTable])
 
   const renderTable = useRef(({ item }) => {
     return <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />

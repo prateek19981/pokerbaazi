@@ -16,16 +16,16 @@ export const TableNextButton = observer((props: TableNextButtonProps) => {
   const store = useStores()
 
   const handlePress = () => {
-    const { setPauseGameplay, pauseGameplay, setPausedManually } = store.PokerTables?.activeTable || {}
+    const activeTable = store.PokerTables.activeTable
 
     table.c.onPressNextButton()
-    setPauseGameplay(false)
+    activeTable?.setPauseGameplay(false)
     store.UserStore.setSkipTutorial(false)
 
     /** if user has paused gameplay we are resuming it when user presses next button */
-    if (pauseGameplay) {
+    if (activeTable?.pauseGameplay) {
       table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause: false })
-      setPausedManually(false)
+      activeTable?.setPausedManually(false)
     }
   }
 
@@ -44,7 +44,7 @@ export const TableNextButton = observer((props: TableNextButtonProps) => {
     table.c.fireAnimationEvent('table-hide-tooltip')
   }
 
-  return store.PokerTables?.activeTable?.showNextButton ? (
+  return store.PokerTables.activeTable?.showNextButton ? (
     <CustomTouchableOpacity
       activeOpacity={0.5}
       style={styles.TableNextButton}

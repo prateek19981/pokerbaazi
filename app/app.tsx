@@ -8,31 +8,13 @@ import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { PortalProvider } from '@gorhom/portal'
 
-import {
-  AudioPlayerComponent,
-  CustomImagePreload,
-  CustomSafeAreaAssets,
-  CustomThemeProvider,
-  FloatingVideo,
-  Toaster,
-} from '@components'
-import { canExit, RootNavigator } from '@navigation'
+import { AudioPlayerComponent, CustomImagePreload, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster } from '@components'
+import { RootNavigator } from '@navigation'
 import { NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
-import {
-  Biometrics,
-  Device,
-  getAppInstanceId,
-  handleNotification,
-  handleNotificationClicked,
-  images,
-  setRootNavigation,
-  Storage,
-  useBackButtonHandler,
-} from '@utils'
-import { addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging } from '@services'
+import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, setRootNavigation, Storage } from '@utils'
+import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging } from '@services'
 import { translate } from '@translate'
-import { ApiService } from './services/account-api'
 import { config } from '@config'
 
 ReactScreens.enableScreens()
@@ -83,7 +65,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     await store.logout()
   }
 
-  const getPostPayload = async () => {
+  const getCommonRequestPayload = async () => {
     const appInstanceId = await getAppInstanceId()
     return { app_instance_id: appInstanceId, app_type: Device.appType }
   }
@@ -107,8 +89,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     CleverTap.addInAppNotificationClickedListener(onNotificationClickedListener)
     Biometrics.initBiometrics(true)
     Logger.init()
-    const commonRequestParams = await getPostPayload()
-    ApiService.getInstance().init({ configtype: Device.isProd ? 'prod' : 'qa', config, commonRequestParams })
+    const commonRequestParams = await getCommonRequestPayload()
+    ApiService.getInstance().init({ configType: Device.isProd ? 'prod' : 'qa', config, commonRequestParams })
     CustomImagePreload([images['image_nps_default_video_banner'], images['image_nps_video_error']])
     ApiService.getInstance().logoutHandler(logout)
 

@@ -248,7 +248,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
       activeTable?.setTableExiting(true)
 
-      if (store.PokerTables?.openTables?.length <= 1) {
+      if (store.PokerTables.openTables?.length <= 1) {
         goBack()
       }
 
@@ -649,7 +649,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   }).current
 
   const exitZoomTable = useRef(() => {
-    if (store.PokerTables?.openTables?.length === 1) {
+    if (store.PokerTables.openTables?.length === 1) {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
     }
   }).current

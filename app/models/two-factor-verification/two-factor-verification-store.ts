@@ -1,6 +1,6 @@
 import { types, flow } from 'mobx-state-tree'
 import { SNACKBAR_STATUS } from '@constants'
-import { Api, ERROR_CODES } from '../../services/account-api'
+import { Api, ERROR_CODES } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const TwoFactorVerificationModel = types

@@ -1,11 +1,10 @@
 import { cast, flow, types } from 'mobx-state-tree'
 
 import { DIALOG_STATE, PaymentStatus, SNACKBAR_STATUS } from '@constants'
-import { Api, Sentry } from '@services'
+import { Api, ERROR_CODES, Sentry } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { ERROR_CODES } from '../../services/account-api'
 
 export const CashierModel = types
   .model('CashierStore')

@@ -75,7 +75,7 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
     if (audio && audioPlayerRef.current) {
       const isLoaded = await audioPlayerRef.current.load(audio + '.mp3')
       if (isLoaded) {
-        if (!store.PokerTables?.activeTable?.pauseGameplay) {
+        if (!store.PokerTables.activeTable?.pauseGameplay) {
           audioPlayerRef.current.play()
         }
         audioPlayerRef.current.setAudioVolume(muteTutorialAudio ? 0 : 1)

@@ -1,8 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { DIALOG_STATE } from '@constants'
+import { Api } from '@services'
 
-import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const MyCareerModel = types

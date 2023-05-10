@@ -1,12 +1,11 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, Logger } from '@services'
+import { Api, Logger, ERROR_CODES } from '@services'
 import { cooldownDaysCalculator, DATE_FORMAT, formatDate } from '@utils'
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
 
 import { withRootStore } from '../../extensions/with-root-store'
 import { withEnvironment } from '../../extensions/with-environment'
-import { ERROR_CODES } from '../../../services/account-api'
 
 const cashLimitActions = (self) => ({
   onCancelClick: () => {

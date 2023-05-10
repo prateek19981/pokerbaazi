@@ -1,6 +1,7 @@
-import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
-import { KYC_BUTTON } from '../../screens/drawer-kyc/kyc-status'
+import { KycDocStatus, KycScreenComponentKey } from '@constants'
 import { subtractFromDate, TIME_HANDS } from '@utils'
+
+import { KYC_BUTTON } from '../../screens/drawer-kyc/kyc-status'
 
 export const defaultFilterValues = {
   blindsFrom: 0,
@@ -173,7 +174,6 @@ export const userInitialData = {
   headToPracticeGamesModalVisible: false,
   tutorialScreenNo: 0,
   skipTutorial: false,
-  pauseGameplay: false,
   currentLBWinnings: null,
   leaderboardWinningsModals: []
 }

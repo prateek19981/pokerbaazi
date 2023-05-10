@@ -31,7 +31,7 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
     } else {
       trackCustomEventFirebase(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { source })
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { source })
-      if (store.PokerTables?.openTables?.length < 1) {
+      if (store.PokerTables.openTables?.length < 1) {
         store.AppStateStore.setStartTutorialVisible(true)
       } else {
         Alert.alert(

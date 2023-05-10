@@ -1,9 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api } from '@services'
+import { Api, ERROR_CODES } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { ERROR_CODES } from '../../services/account-api'
 
 export const RedeemGiftCardModel = types
   .model('RedeemGiftCard')

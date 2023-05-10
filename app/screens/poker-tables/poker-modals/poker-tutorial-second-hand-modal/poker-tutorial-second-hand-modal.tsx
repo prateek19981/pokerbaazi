@@ -8,7 +8,6 @@ import { styles } from './poker-tutorial-second-hand-modal.styles'
 import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
-import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 
 interface PokerTutorialSecondHandModalProps {
@@ -24,20 +23,17 @@ export const PokerTutorialSecondHandModal = observer(
     const [loading, setLoading] = useState(false)
 
     const show = useRef(() => {
-      const { setTutorialModalOpened } = store.PokerTables?.activeTable || {}
-      const { appLanguage } = store.AppStateStore
-      setTutorialModalOpened(true)
+      store.PokerTables.activeTable?.setTutorialModalOpened(true)
       secondRoundModalRef.current?.show()
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_COMPLETED, store.AuthStore, {
         hands_completed: 1,
-        language: appLanguage,
+        language: store.AppStateStore.appLanguage,
       })
     }).current
 
     const hide = () => {
       if (loading) return
-      const { setTutorialModalOpened } = store.PokerTables?.activeTable || {}
-      setTutorialModalOpened(false)
+      store.PokerTables.activeTable?.setTutorialModalOpened(false)
       table.c.onPressFirstHandModalButtonClick()
       secondRoundModalRef.current?.hide()
     }

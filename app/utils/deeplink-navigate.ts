@@ -123,7 +123,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
       }
     } else if (item.redirectionParams.redirectionUrl === 'InteractiveTutorial') {
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { })
-      if (store.PokerTables?.openTables?.length < 1) {
+      if (store.PokerTables.openTables?.length < 1) {
         store.AppStateStore.setStartTutorialVisible(true)
       } else {
         Alert.alert(

@@ -2,8 +2,8 @@ import { flow, types } from 'mobx-state-tree'
 
 import { getDateInUTC, isEmpty } from '@utils'
 import { config } from '@config'
+import { Api, ERROR_CODES } from '@services'
 
-import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { getDeepClone } from '../../utils/helper'
 

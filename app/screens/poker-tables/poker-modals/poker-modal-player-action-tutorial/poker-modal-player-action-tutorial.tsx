@@ -43,8 +43,8 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
     }).current
 
     const showTutorialActionButtons = () => {
-      store.PokerTables?.activeTable?.setShowPauseButton?.(true)
-      store.PokerTables?.activeTable?.setShowNextButton?.(true)
+      store.PokerTables.activeTable?.setShowPauseButton?.(true)
+      store.PokerTables.activeTable?.setShowNextButton?.(true)
     }
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))

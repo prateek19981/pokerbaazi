@@ -9,13 +9,12 @@ import { observer } from 'mobx-react-lite'
 import { colors, useTheme } from '@theme'
 import { config } from '@config'
 import { translate } from '@translate'
-import { DIALOG_STATE } from '@constants'
+import { DIALOG_STATE, BonusReleaseDocType } from '@constants'
 
 import CardLockIcon from './assets/lock.svg'
 import EditAvatarIcon from './assets/edit-avatar-icon.svg'
 import EditIcon from './assets/edit-icon.svg'
 
-import { BonusReleaseDocType } from '../drawer-kyc-stepwise/kyc-constants'
 import { makeStyles } from './drawer-my-info.styles'
 
 const GENDERS = [

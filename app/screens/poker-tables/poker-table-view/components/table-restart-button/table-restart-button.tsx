@@ -22,7 +22,7 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
   const commonModalRef = useRef(null)
 
   const handlePauseTutorialEvents = async (pause: boolean) => {
-    const { tutorialTimer } = store.PokerTables?.activeTable || {}
+    const { tutorialTimer } = store.PokerTables.activeTable || {}
     if (!tutorialTimer) return
     await new Promise((resolve) => {
       for (const key of Object.keys(tutorialTimer)) {
@@ -37,7 +37,7 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
   }
 
   const clearTimers = async () => {
-    const { tutorialTimer } = store.PokerTables?.activeTable || {}
+    const { tutorialTimer } = store.PokerTables.activeTable || {}
     if (!tutorialTimer) return
     for (const key of Object.keys(tutorialTimer)) {
       clearTimeout(tutorialTimer?.[key])
@@ -46,15 +46,15 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
   }
 
   const handlePauseGameplay = (pause: boolean) => {
-    const { setPausedManually, setPauseGameplay } = store.PokerTables?.activeTable || {}
+    const activeTable = store.PokerTables.activeTable
     table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause })
-    setPausedManually(pause)
-    setPauseGameplay(pause)
+    activeTable?.setPausedManually(pause)
+    activeTable?.setPauseGameplay(pause)
     handlePauseTutorialEvents(pause)
   }
 
   const playGameplay = () => {
-    const { pausedManually } = store.PokerTables?.activeTable || {}
+    const { pausedManually } = store.PokerTables.activeTable || {}
     if (pausedManually) {
       handlePauseGameplay(false)
     }
@@ -62,11 +62,11 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
   }
 
   const restartGameplay = async () => {
-    const { setTutorialModalOpened, setPausedManually, setPauseGameplay, setTableExited } = store.PokerTables?.activeTable || {}
+    const activeTable = store.PokerTables.activeTable
     const { userSeats } = store.AppStaticConfigStore.tutorialConfig
     const { userName } = store.AppStaticConfigStore.tutorialUsersData
     /** Breaking loop for prev tutorial events */
-    setTableExited(true)
+    activeTable?.setTableExited(true)
 
     // hiding all the data
     commonModalRef.current.hide()
@@ -90,12 +90,12 @@ export const TableRestartButton = observer((props: TableRestartButtonProps) => {
     clearTimers()
     table.setResetTable(true)
     modals.narratorText?.current?.resetHandler()
-    setTutorialModalOpened?.(false)
+    activeTable?.setTutorialModalOpened(false)
     await table.resetGameplay()
     playGameplay()
     table.setResetTable(false)
-    setPausedManually(false)
-    setPauseGameplay(false)
+    activeTable?.setPausedManually(false)
+    activeTable?.setPauseGameplay(false)
 
     /** Playing gameplay from start */
     table.playTutorial()

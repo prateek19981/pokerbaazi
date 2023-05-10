@@ -1,7 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { AnswerType, SchoolItemType, SchoolQuizVideoFinalStatus, StatusType } from '@constants'
-import { Api } from '../../services/account-api'
+import { Api } from '@services'
+
 import { withRootStore } from '../extensions/with-root-store'
 
 const initialState = {

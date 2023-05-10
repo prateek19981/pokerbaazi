@@ -1,9 +1,10 @@
 import { clone, flow, types } from 'mobx-state-tree'
 
-import { Api, ERROR_CODES } from '../../../services/account-api'
+import { Api, ERROR_CODES } from '@services'
 import { DEPOSIT_LIMIT_DEFAULT_EDIT_STATE, DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
-import { withRootStore } from '../../extensions/with-root-store'
 import { cooldownDaysCalculator } from '@utils'
+
+import { withRootStore } from '../../extensions/with-root-store'
 
 const depositLimitActions = (self) => ({
   updateUpdatedDate: (value) => {

@@ -1,23 +1,11 @@
 import { useEffect, useState, useRef } from 'react'
-import { useStores } from '@models'
 import { useNavigation } from '@react-navigation/native'
-import {
-  addLoginEvent,
-  addRegisterEvent,
-  countryCode,
-  FlowType,
-  getSignInParams,
-  getSignUpParams,
-  MfaType,
-  trackCustomEventFirebase,
-  TRACK_EVENTS,
-  Biometrics,
-  trackEventCleverTap,
-  SignInMethods,
-} from '@utils'
+
+import { useStores } from '@models'
+import { addLoginEvent, addRegisterEvent, countryCode, FlowType, getSignInParams, getSignUpParams, MfaType, trackCustomEventFirebase, TRACK_EVENTS, Biometrics, trackEventCleverTap, SignInMethods } from '@utils'
+import { ERROR_CODES } from '@services'
 
 import { MfaHelper } from '../../../services/firebase-oauth/types/others/mfa-helper'
-import { ERROR_CODES } from '../../../services/account-api'
 
 export function useIsMounted() {
   const isMounted = useRef(false)

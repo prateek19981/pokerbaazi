@@ -1,9 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS } from '@constants'
-import { Sentry } from '@services'
+import { Sentry, Api } from '@services'
 
-import { Api } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const notificationActions = (self) => ({

@@ -5,17 +5,9 @@ import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomButton, CustomImage, CustomText } from '@components'
 import { images, TRACK_EVENTS, validate, getAppInstanceId, Device, trackEventCleverTap } from '@utils'
+import { DIALOG_STATE, SNACKBAR_STATUS, bankAccountConstraints, bankAccountDefaultForm, BankButtonAndErrorText, BonusReleaseDocType, formReducer, KycDocStatus, KycScreenComponentKey } from '@constants'
 import { useStores } from '@models'
-import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
-import {
-  bankAccountConstraints,
-  bankAccountDefaultForm,
-  BankButtonAndErrorText,
-  BonusReleaseDocType,
-  formReducer,
-  KycDocStatus,
-  KycScreenComponentKey,
-} from '../../kyc-constants'
+
 import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
 

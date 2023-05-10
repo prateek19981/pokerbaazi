@@ -21,7 +21,7 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
    * @param pause: { 'true' to pause and 'false' to resume all the events }
    */
   const handlePauseTutorialEvents = (pause: boolean) => {
-    const { tutorialTimer } = store.PokerTables?.activeTable || {}
+    const { tutorialTimer } = store.PokerTables.activeTable || {}
 
     if (!tutorialTimer) return
 
@@ -36,18 +36,18 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
 
   /** handling pause or play functionality on press of a pause/play button */
   const handlePress = useCallback(() => {
-    const { setPauseGameplay, pauseGameplay, setPausedManually } = store.PokerTables.activeTable
-    if (!pauseGameplay) {
+    const activeTable = store.PokerTables.activeTable
+    if (!activeTable?.pauseGameplay) {
       handlePauseTutorialEvents(true)
-      setPausedManually(true)
+      activeTable?.setPausedManually(true)
       table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause: true })
     } else {
       handlePauseTutorialEvents(false)
       table.c.onPressPlay()
-      setPausedManually(false)
+      activeTable?.setPausedManually(false)
       table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause: false })
     }
-    setPauseGameplay(!pauseGameplay)
+    activeTable?.setPauseGameplay(!activeTable?.pauseGameplay)
   }, [])
 
   const handleLongPress = () => {
@@ -68,11 +68,12 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
 
   /** useEffect added for app minimized functionality i.e pause the tutorial when app gets minimized */
   useEffect(() => {
-    const { setPauseGameplay, tutorialModalOpened, pausedManually } = store.PokerTables?.activeTable || {}
+    const activeTable = store.PokerTables.activeTable
+
     if (isAppMinimized) {
       handlePauseTutorialEvents(true)
-      setPauseGameplay?.(true)
-    } else if (!isAppMinimized && !tutorialModalOpened && !pausedManually) {
+      activeTable?.setPauseGameplay?.(true)
+    } else if (!isAppMinimized && !activeTable?.tutorialModalOpened && !activeTable?.pausedManually) {
       /** !isAppMinimized - to check if app is maximized again
        *  !tutorialModalOpened - to check if any other modal is opened or not (we have already paused the gameplay while opening that modal)
        *  pausedManually - this check is added to confirm if pause button is clicked by user or not
@@ -81,18 +82,18 @@ export const TablePauseButton = observer((props: TablePauseButtonProps) => {
       table.c.fireAnimationEvent('table-tutorial-toggle-audio', { pause: false })
       setPaused?.(false)
       table?.c?.onPressPlay()
-      setPauseGameplay?.(false)
+      activeTable?.setPauseGameplay?.(false)
     }
   }, [isAppMinimized])
 
   useEffect(() => {
-    const { pauseGameplay } = store.PokerTables?.activeTable || {}
+    const { pauseGameplay } = store.PokerTables.activeTable || {}
     if (pauseGameplay !== undefined) {
       setPaused(pauseGameplay)
     }
-  }, [store.PokerTables?.activeTable?.pauseGameplay])
+  }, [store.PokerTables.activeTable?.pauseGameplay])
 
-  return store.PokerTables?.activeTable?.showPauseButton ? (
+  return store.PokerTables.activeTable?.showPauseButton ? (
     <CustomTouchableOpacity
       activeOpacity={0.5}
       style={styles.TablePauseButton}

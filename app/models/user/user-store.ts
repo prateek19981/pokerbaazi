@@ -1,15 +1,14 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, ERROR_CODES } from '../../services/account-api'
+import { DATE_FORMAT, fixedToDecimal, formatDate, getQueryString } from '@utils'
+import { Api, ERROR_CODES, Firestore, Sentry } from '@services'
+
 import { defaultFilterValues, KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
-import { GAME_ID, SNACKBAR_STATUS, STAKE_TYPES, ToasterPriority, TOURNEY_TYPE } from '@constants'
+import { GAME_ID, KycDocStatus, KycScreenComponentKey, SNACKBAR_STATUS, STAKE_TYPES, ToasterPriority, TOURNEY_TYPE } from '@constants'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
-import { KycDocStatus, KycScreenComponentKey } from '../../screens/drawer-kyc-stepwise/kyc-constants'
-import { DATE_FORMAT, fixedToDecimal, formatDate, getQueryString } from '@utils'
-import { Firestore, Sentry } from '@services'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
@@ -227,10 +226,6 @@ const userActions = (self) => ({
     self.usernameErrorMessage = error
   },
 
-  setIsCongratulationsModalVisible: (status: boolean) => {
-    self.isCongratulationsModalVisible = status
-  },
-
   setHeadToPracticeGamesModalVisible: (status: boolean) => {
     self.headToPracticeGamesModalVisible = status
   },
@@ -241,10 +236,6 @@ const userActions = (self) => ({
 
   setSkipTutorial(status: boolean) {
     self.skipTutorial = status
-  },
-
-  setPauseGameplay(status: boolean) {
-    self.pauseGameplay = status
   },
 
   getCashierRelatedData: flow(function* () {
@@ -268,8 +259,7 @@ const userActions = (self) => ({
   getProfileDetails: flow(function* (screenId: string, details: Array<string>) {
     try {
       self.isLoadingProfileDetails = true
-      const params = { key: 'info_params', value: details }
-      const data = yield Api.getProfileDetails(params)
+      const data = yield Api.getProfileDetails({ info_params: `[${details.map(item => `'${item}'`).join(',')}]` })
       self.updateUserDetail(data.msg)
       self.isLoadingProfileDetails = false
       return data.msg
@@ -699,8 +689,15 @@ const leaderboardWinningActions = (self) => ({
     try {
       const firebaseUserData = yield Firestore.getUserData()
       if (firebaseUserData?.user_lb_winnings && firebaseUserData?.user_lb_winnings.length) {
-        const modalsData = firebaseUserData.user_lb_winnings.filter(item => item.stake === STAKE_TYPES.HIGH || item.stake === STAKE_TYPES.MID || item.stake === STAKE_TYPES.LOW || item.stake === STAKE_TYPES.MICRO).slice(-3)
-        self.leaderboardWinningsModals = modalsData
+        self.leaderboardWinningsModals = firebaseUserData.user_lb_winnings
+          .filter(
+            (item) =>
+              item.stake === STAKE_TYPES.HIGH ||
+              item.stake === STAKE_TYPES.MID ||
+              item.stake === STAKE_TYPES.LOW ||
+              item.stake === STAKE_TYPES.MICRO,
+          )
+          .slice(-3)
       }
     } catch (error) {
       // return false

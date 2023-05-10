@@ -1,6 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api } from '../../services/account-api'
+import { Api } from '@services'
+
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const ChangePasswordModel = types

@@ -4,22 +4,12 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomPicker, Icon, LoadProgress, PickerText, RNDateTimePickerModal, CustomImage, CustomTouchableOpacity, CustomButton, CustomText } from '@components'
-import { useStores } from '@models'
+import { AddressButtonAndErrorText, addressDefaultForm, addressValidationConstraints, BonusReleaseDocType, formErrors, formReducer, KycDocStatus, KycScreenComponentKey, uploadDocConstraints } from '@constants'
 import { Device, validate, images, formatDate, DATE_FORMAT, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { useStores } from '@models'
 import { config } from '@config'
 import { useTheme } from '@theme'
 
-import {
-  AddressButtonAndErrorText,
-  addressDefaultForm,
-  addressValidationConstraints,
-  BonusReleaseDocType,
-  formErrors,
-  formReducer,
-  KycDocStatus,
-  KycScreenComponentKey,
-  uploadDocConstraints,
-} from '../../kyc-constants'
 import { SuccessInfo } from '../success-info/success-info'
 import { KycFooter } from '../kyc-footer/kyc-footer'
 import { ImagePicker } from '../image-picker/image-picker'

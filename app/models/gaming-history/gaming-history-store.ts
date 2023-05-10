@@ -1,8 +1,10 @@
 import { flow, types } from 'mobx-state-tree'
-import { Api } from '../../services/account-api'
-import { withRootStore } from '../../models/extensions/with-root-store'
+
+import { Api } from '@services'
 import { formatDate, subtractFromDate, TIME_HANDS, DATE_FORMAT } from '@utils'
 import { API_GAME_TYPES } from '@constants'
+
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 const dateFormat = DATE_FORMAT.YYYY_MM_DD
 

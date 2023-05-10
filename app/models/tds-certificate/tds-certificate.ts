@@ -1,5 +1,6 @@
-import { Api } from '../../services/account-api'
 import { flow, types } from 'mobx-state-tree'
+
+import { Api } from '@services'
 
 export const TdsCertificateModel = types
   .model('TdsCertificateModel')

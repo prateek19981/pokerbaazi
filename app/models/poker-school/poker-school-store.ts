@@ -1,5 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 
+import { Api } from '@services'
+
 import { PokerSchoolQuizModel } from './poker-school-quiz'
 import { PokerSchoolCoursesModel } from './poker-school-courses'
 import { PokerSchoolHomeModel } from './poker-school-home'
@@ -7,7 +9,6 @@ import { PokerSchoolFeedsModel } from './poker-school-feeds'
 import { PokerSchoolBadgeModel } from './poker-school-badge'
 
 import { withEnvironment } from '../extensions/with-environment'
-import { Api } from '../../services/account-api'
 import { withRootStore } from '../extensions/with-root-store'
 
 const schoolRootStoreProps = {

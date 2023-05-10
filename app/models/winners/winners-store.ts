@@ -1,6 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
+
 import { SNACKBAR_STATUS } from '@constants'
-import { Api } from '../../services/account-api'
+import { Api } from '@services'
+
 import { defaultWinnerData } from './winners-data'
 import { withRootStore } from '../../models/extensions/with-root-store'
 

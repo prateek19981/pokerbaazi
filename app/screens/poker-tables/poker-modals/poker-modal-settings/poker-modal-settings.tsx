@@ -54,7 +54,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
 
   const setValue = (index: number, value: boolean) => {
     if (index === 1) {
-      const newValue = store.PokerTables?.activeTable?.isTourney ? 'Tourney' : 'CashGame'
+      const newValue = store.PokerTables.activeTable?.isTourney ? 'Tourney' : 'CashGame'
       if (!settingOptions[index].values.includes(newValue)) {
         settingOptions[index].values.push(newValue)
         switchRefs[index].setValue(true)
@@ -114,10 +114,10 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const handleTableSetting = useRef(() => {
     tableSettingsRef.current = store.PokerTables.pokerTableSettings.currentSettings
 
-    isPLO.current = [GameVariants['5 PLO'], GameVariants['PLO']].includes(store.PokerTables?.activeTable?.gameId)
+    isPLO.current = [GameVariants['5 PLO'], GameVariants['PLO']].includes(store.PokerTables.activeTable?.gameId)
 
-    if (store.PokerTables?.activeTable) {
-      const isTableAllInFold = store.PokerTables?.activeTable?.isTableAllInFold
+    if (store.PokerTables.activeTable) {
+      const isTableAllInFold = store.PokerTables.activeTable?.isTableAllInFold
       raiseActionsDisabledRef.current?.setNativeProps({ style: { display: isTableAllInFold ? 'flex' : 'none' } })
     }
 
@@ -126,7 +126,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         tableSettingsRef.current.settingOptions.forEach((ele, index) => {
           settingOptions[index] = ele
           if (index === 1) {
-            const isTourney = store.PokerTables?.activeTable?.isTourney
+            const isTourney = store.PokerTables.activeTable?.isTourney
             let selected = false
 
             if (typeof isTourney !== 'undefined') {

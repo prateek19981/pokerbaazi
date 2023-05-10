@@ -2,9 +2,8 @@ import { flow, types } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS } from '@constants'
 import { formatNumber } from '@utils'
-import { Logger } from '@services'
+import { Logger, Api, ERROR_CODES } from '@services'
 
-import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const withdrawActions = (self) => ({

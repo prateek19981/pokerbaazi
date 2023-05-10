@@ -1,8 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS, WALLET_TRANSACTION_CONSTANTS, TransactionsConfig } from '@constants'
+import { Api, ERROR_CODES } from '@services'
 
-import { Api, ERROR_CODES } from '../../services/account-api'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 const getTransformedData = (list = []) => {

@@ -1,12 +1,11 @@
 import { PixelRatio } from 'react-native'
-import { getBuildVersion, getPackVersion } from './version'
-import { Device } from '@baazi-games/rn-utils-device'
 import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid'
-import { Sentry } from '@services'
-import { getFirebaseNotificationToken } from '../services/firebase-messaging'
-import { Shield } from '../services/shield-io'
-import { BaaziLocationCheck, GameLoginApiRequest } from '../services/account-api'
+import { Device } from '@baazi-games/rn-utils-device'
+
+import { BaaziLocationCheck, GameLoginApiRequest, getFirebaseNotificationToken, Sentry, Shield } from '@services'
+
 import { AndroidUtils } from './device-native-utils.android'
+import { getBuildVersion, getPackVersion } from './version'
 
 interface CommonDeviceParamsInterface {
   device_fingerprint: string

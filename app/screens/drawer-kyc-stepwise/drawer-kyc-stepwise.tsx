@@ -5,11 +5,10 @@ import { capitalize } from 'lodash'
 
 import { useStores } from '@models'
 import { LoadProgress, ScreenHeader } from '@components'
-import { SnackbarStatus } from '@constants'
+import { BonusReleaseDocType, KycDocStatus, KycScreenComponentKey, SnackbarStatus } from '@constants'
 import { stringifyArray } from '@utils'
 
-import { KycHeader, AddressProof, PanCard, BankAccount } from './components'
-import { KycScreenComponentKey, KycDocStatus, BonusReleaseDocType } from './kyc-constants'
+import { AddressProof, BankAccount, KycHeader, PanCard } from './components'
 
 import { makeStyles } from './drawer-kyc-stepwise.styles'
 import { useTheme } from '@theme'
@@ -17,7 +16,7 @@ import { useTheme } from '@theme'
 const ScreenComponent = {
   [KycScreenComponentKey.PAN]: PanCard,
   [KycScreenComponentKey.ADDRESS]: AddressProof,
-  [KycScreenComponentKey.BANK]: BankAccount
+  [KycScreenComponentKey.BANK]: BankAccount,
 }
 
 const screenId = 'DrawerKycStepwise'

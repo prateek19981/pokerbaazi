@@ -1,20 +1,20 @@
-import * as React from 'react'
+import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useEffect, useState } from 'react'
+import { useNavigation } from '@react-navigation/native'
+
 import { LoadProgress, ScreenHeader, SearchList } from '@components'
 import { useStores } from '@models'
+import { config } from '@config'
+import { BonusReleaseDocType, KycDocStatus, KycScreenComponentKey, SNACKBAR_STATUS } from '@constants'
+import { useTheme } from '@theme'
+
 import { CashierVerifyAccount } from '../cashier-verify-account/cashier-verify-account'
 import { DrawerKyc } from '../drawer-kyc/drawer-kyc'
 import { DrawerKycPb } from '../drawer-kyc-pb/drawer-kyc-pb'
 import { DrawerKycStepwise } from '../drawer-kyc-stepwise/drawer-kyc-stepwise'
 import { makeStyles } from './drawer-kyc-wrapper.styles'
-import { BonusReleaseDocType, KycDocStatus, KycScreenComponentKey } from '../drawer-kyc-stepwise/kyc-constants'
 import { BrowserView } from '../browser-view/browser-view'
-import { config } from '@config'
-import { useNavigation } from '@react-navigation/native'
-import { SNACKBAR_STATUS } from '@constants'
-import { useTheme } from '@theme'
 
 const screenId = 'DrawerKycWrapper'
 interface DrawerKycWrapperProps {

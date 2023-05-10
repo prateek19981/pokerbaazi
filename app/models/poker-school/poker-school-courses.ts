@@ -3,8 +3,8 @@ import uniqBy from 'lodash/uniqBy'
 
 import { SNACKBAR_STATUS } from '@constants'
 import { formatHMSToSec, formatStringToHHMMSS, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Api } from '@services'
 
-import { Api } from '../../services/account-api'
 import { withRootStore } from '../extensions/with-root-store'
 import { ChapterDetailsTabs, SchoolItemType, SchoolQuizVideoFinalStatus } from '../../constants/school.constants'
 

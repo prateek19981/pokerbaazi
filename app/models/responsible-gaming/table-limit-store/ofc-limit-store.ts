@@ -1,12 +1,11 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { DIALOG_STATE, SNACKBAR_STATUS } from '@constants'
-import { Api } from '@services'
+import { Api, ERROR_CODES } from '@services'
 import { cooldownDaysCalculator, DATE_FORMAT, formatDate } from '@utils'
 
 import { withRootStore } from '../../extensions/with-root-store'
 import { withEnvironment } from '../../extensions/with-environment'
-import { ERROR_CODES } from '../../../services/account-api'
 
 export const OFCLimitModel = types
   .model('OFCLimitStore')

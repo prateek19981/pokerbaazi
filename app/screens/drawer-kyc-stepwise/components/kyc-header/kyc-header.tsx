@@ -7,7 +7,7 @@ import { images } from '@utils'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
 
-import { KycScreenComponentKey, KycDocStatus } from '../../kyc-constants'
+import { KycScreenComponentKey, KycDocStatus } from '@constants'
 
 import { makeStyles } from './kyc-header.styles'
 
@@ -68,18 +68,19 @@ export const KycHeader: React.FunctionComponent<KycHeaderProps> = observer((prop
       {
         headerData.map((headerCard, index) => {
           const { backgroundColor, text } = getStatusInfo(headerCard.documentStatus)
+
+          const cardStyle = {
+            shadowOpacity: index === activeIndex ? 0.2 : 0.0,
+            elevation: index === activeIndex ? 4 : 2,
+            opacity: headerCard.isDisabled ? 0.5 : 1
+          }
+
           return (
           <Fragment key={`header-key-${index}`}>
             {index ? (<CustomText numberOfLines={1} style={styles.Divider}>--</CustomText>) : null}
             <View style={styles.CardContainer}>
               <CardView
-                style={[
-                  styles.Card, {
-                    shadowOpacity: index === activeIndex ? 0.2 : 0.0,
-                    elevation: index === activeIndex ? 4 : 2,
-                    opacity: headerCard.isDisabled ? 0.5 : 1
-                  }
-                ]}
+                style={[styles.Card, cardStyle]}
                 onPress={() => onPress({ ...headerCard, index })}
                 isTouchable={true}
                >

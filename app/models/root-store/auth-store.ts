@@ -1,30 +1,14 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import {
-  Device,
-  Storage,
-  getCommonParams,
-  addLoginEvent,
-  FlowType,
-  SignInMethods,
-  TRACK_EVENTS,
-  trackEventCleverTap,
-  getSignInParams,
-  parseJwt,
-  getAvatarIcon,
-  getGameLoginParams,
-  getAppInstanceId,
-  getGameLoginLocationCheckParams,
-} from '@utils'
+import { Device, Storage, getCommonParams, addLoginEvent, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt, getAvatarIcon, getGameLoginParams, getAppInstanceId, getGameLoginLocationCheckParams } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
-import { ChatBot, Firestore, Logger, Sentry, SfsConnector } from '@services'
+import { ChatBot, Firestore, Logger, Sentry, SfsConnector, Api, ERROR_CODES, API_OK, setAuthToken, updateFirebaseConfig } from '@services'
 import { config } from '@config'
 import { translate } from '@translate'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
-// import ApiService from '../../services/account-api-service'
 import {
   getFirebaseUser,
   getFirebaseCustomClaimsUserId,
@@ -32,7 +16,6 @@ import {
   initFirebase,
   signOutFirebase,
 } from '../../services/firebase-oauth/react-hooks/firebase-config'
-import { Api, ERROR_CODES, API_OK, setAuthToken, updateFirebaseConfig } from '../../services/account-api'
 import { DEFAULT_MFA, SERVER_MFA_SUPPORT, SUPPORTED_API_CODE_MAX, SUPPORTED_API_CODE_MIN } from '../../services/firebase-oauth/config'
 import { signInMfaRequiredType, SignUpFlowTypes } from '../../services/firebase-oauth/api-types'
 import { MfaChannels } from '../../services/firebase-oauth/types/others/mfa-helper'

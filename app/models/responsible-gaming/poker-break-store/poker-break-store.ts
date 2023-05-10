@@ -3,8 +3,8 @@ import { Alert } from 'react-native'
 
 import { DIALOG_STATE } from '@constants'
 import { DATE_FORMAT, Device, formatDate, getAppInstanceId } from '@utils'
+import { Api, ERROR_CODES } from '@services'
 
-import { Api, ERROR_CODES } from '../../../services/account-api'
 import { withRootStore } from '../../extensions/with-root-store'
 import { withEnvironment } from '../../extensions/with-environment'
 
