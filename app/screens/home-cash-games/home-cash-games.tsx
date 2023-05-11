@@ -12,7 +12,7 @@ import { Device, images, TRACK_EVENTS, parseBool, trackCustomEventFirebase, trac
 import { config } from '@config'
 import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_LIST_TYPE, LEADERBOARD_TABS, LOBBY_ID } from '@constants'
 
-import { LobbyBuyinModal, AOFModalBuyIn } from './components'
+import { LobbyBuyInModal, AOFModalBuyIn } from './components'
 import { HomeCashGamesSortModal } from '../home-cash-games-sort-modal/home-cash-games-sort-modal'
 
 import { makeStyles } from './home-cash-games.styles'
@@ -367,7 +367,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       <BuyInContainer {...buyInContainerProps}>
         {!isFetchingData
           ? <>
-              <LobbyBuyinModal ref={buyInModalRef} />
+              <LobbyBuyInModal ref={buyInModalRef} />
               <AOFModalBuyIn ref={aofModalRef} />
             </>
           : null

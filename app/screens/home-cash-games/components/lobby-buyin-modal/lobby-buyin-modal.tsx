@@ -3,7 +3,7 @@ import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -18,6 +18,8 @@ const LobbyBuyInModalComponent = memo(
     const { smallBlind, bigBlind, gameId, lobbyId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, keyboardVerticalOffset, listType } = props
     const store = useStores()
     const navigation = useNavigation()
+
+    const isPracticeGame = !Device.isFull || listType === GAME_LIST_TYPE.PRACTICE_GAME
 
     const { colors, isDark } = useTheme()
     const styles = makeStyles(colors, isDark)
@@ -141,7 +143,9 @@ const LobbyBuyInModalComponent = memo(
     }
 
     const goToAddCash = () => {
-      if (Device.isFull) {
+      if (isPracticeGame) {
+        store.CashierStore.claimPracticeChips()
+      } else {
         trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
           clicked_item_text: 'ADD CASH',
           clicked_item_section: 'BuyIn Popup',
@@ -152,8 +156,6 @@ const LobbyBuyInModalComponent = memo(
         })
         closeModal()
         navigation.navigate('CashierAddCash', { goBackRoute: 'HomeCashGames', goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME, applyFilters: lobbyId === LOBBY_ID.ZOOM_GAME, flash: lobbyId === LOBBY_ID.ZOOM_GAME } })
-      } else {
-        store.CashierStore.claimPracticeChips()
       }
     }
 
@@ -214,7 +216,7 @@ const LobbyBuyInModalComponent = memo(
                 </View>
                 <CustomPressable animated={true} style={styles.AddCashButton} onPress={goToAddCash}>
                   <CustomText style={styles.SmallText}>
-                    {Device.isFree || listType === GAME_LIST_TYPE.PRACTICE_GAME ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                    {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                   </CustomText>
                 </CustomPressable>
               </View>
@@ -292,7 +294,7 @@ interface ZoomModalBuyInProps {
   keyboardVerticalOffset?: number
 }
 
-export const LobbyBuyinModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
+export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
   const zoomGameBuyIn = useRef(null)
   const modalLoaderRef = useRef<View>(null)
   const modalLoaderContainerRef = useRef<View>(null)

@@ -33,7 +33,7 @@ import {
   PokerTableTutorialAnimations,
   PokerTutorialSecondHandModal
 } from '../../poker-modals'
-import { LobbyBuyinModal } from '../../../home-cash-games/components/lobby-buyin-modal/lobby-buyin-modal'
+import { LobbyBuyInModal } from '../../../home-cash-games/components/lobby-buyin-modal/lobby-buyin-modal'
 import { Device } from '@utils'
 import { useStores } from '@models'
 interface Blocks {
@@ -109,7 +109,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalReJoinTable) && <PokerModalRejoin ref={modals.reJoin} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalFindingOpponents) && table.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalZoomBuyIn) && table.isZoom && <LobbyBuyinModal ref={modals.zoomBuyIn}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalZoomBuyIn) && table.isZoom && <LobbyBuyInModal ref={modals.zoomBuyIn}/>}
 
       {(Device.isRelease || gameTableComponentsConfig.modalUserPostBlinds) && !table.isTourney && !table.isZoom && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalJoinWaitingList) && !table.isTourney && !table.isZoom && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} />}

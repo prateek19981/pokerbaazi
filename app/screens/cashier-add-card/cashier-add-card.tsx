@@ -2,17 +2,7 @@ import React, { useCallback, useState } from 'react'
 import { Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  CardView,
-  CheckBox,
-  CustomSafeAreaView,
-  CustomText,
-  CustomTouchableOpacity,
-  Icon,
-  LoadProgress,
-  ScreenHeader,
-} from '@components'
+import { BetterInput, CardView, CheckBox, CustomSafeAreaView, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, Device, getCardType, trackEventCleverTap, TRACK_EVENTS, getCardImage } from '@utils'
