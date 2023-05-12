@@ -40,7 +40,7 @@ export const styles = StyleSheet.create({
   },
 
   Container: {
-    marginHorizontal: 16
+    marginHorizontal: 16,
   },
 
   WinningFooterButtonContainer: {

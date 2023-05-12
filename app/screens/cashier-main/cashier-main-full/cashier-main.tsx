@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { Animated, RefreshControl, ScrollView, View } from 'react-native'
+import { RefreshControl, ScrollView, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import { CardView, CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTouchableOpacity, FTDBonusTileView, Icon, ScreenHeader } from '@components'
-import { Device, convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { Device, convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, animateTiming } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
@@ -165,7 +166,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const timer = bonusExpiry && isBonusApplicable ? getDateDifferenceWithInputFormat(bonusExpiry, null, TIME_HANDS.SECONDS, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) : 0
 
-  const animatedHeight = useRef(new Animated.Value(0)).current
+  const animatedValue = useSharedValue(0)
 
   const initCashierInfo = useRef(async () => {
     await store.UserStore.getCashierRelatedData()
@@ -212,12 +213,14 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     store.ToasterStore.showDialog({ header: translate('accountApi.commissionInfoHeader'), message: messages?.commissionDescription }, { translate: false })
   }, [messages?.commissionDescription])
 
-  const ftdAnimatedStyle = useRef({
-    height: Animated.multiply(animatedHeight, 104),
-    marginBottom: Animated.multiply(animatedHeight, 0),
-    marginTop: Animated.multiply(animatedHeight, 12),
-    opacity: animatedHeight,
-  }).current
+  const ftdAnimatedStyle = useAnimatedStyle(() => {
+    return {
+      height: animatedValue.value * 104,
+      marginBottom: animatedValue.value * 20,
+      marginTop: animatedValue.value * 8,
+      opacity: animatedValue.value,
+    }
+  })
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
@@ -312,12 +315,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   )
 
   useEffect(() => {
-    Animated.timing(animatedHeight, {
-      delay: 1000,
-      duration: 500,
-      toValue: showFtdTile ? 1 : 0,
-      useNativeDriver: false,
-    }).start()
+    animateTiming(animatedValue, showFtdTile ? 1 : 0, { delay: 1000, duration: 500 })
   }, [showFtdTile])
 
   const RightHeaderComponent = useRef(({ isLoading, isRefreshing }) => (

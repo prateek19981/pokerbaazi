@@ -45,7 +45,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardView: {
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blueD6,
     borderRadius: 16,
-    // height: 165,
     marginHorizontal: 16,
     marginTop: 38,
     flexDirection: 'row',
