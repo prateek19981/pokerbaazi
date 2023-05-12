@@ -264,10 +264,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     )
   }, [isRefreshing, showUpdatePrompt, isDark, isInitialConfigLoading])
 
-  useEffect(() => {
-    store.CashierStore.getCashierData(false, false)
-  }, [isFocused])
-
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
