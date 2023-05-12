@@ -330,14 +330,10 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const onPlayCashGamesPress = () => {
 
     if (['HomeCashGames', 'PokerTableMain', 'HomeTourneyDetails'].includes(goBackRoute)) {
-      trackEventCleverTap(TRACK_EVENTS.PLAY_CASH_GAMES_CLICK, store.AuthStore, {
-        redirection_screen: goBackRoute
-      })
+      trackEventCleverTap(TRACK_EVENTS.PLAY_CASH_GAMES_CLICK, store.AuthStore, { redirection_screen: goBackRoute })
       navigateTo(goBackRoute, goBackRouteParams)
     } else {
-      trackEventCleverTap(TRACK_EVENTS.PLAY_CASH_GAMES_CLICK, store.AuthStore, {
-        redirection_screen: 'Home'
-      })
+      trackEventCleverTap(TRACK_EVENTS.PLAY_CASH_GAMES_CLICK, store.AuthStore, { redirection_screen: 'Home' })
       navigateTo('Home', goBackRouteParams)
     }
   }

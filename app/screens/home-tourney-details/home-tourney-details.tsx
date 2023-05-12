@@ -26,6 +26,8 @@ export interface CashGamesModalProps {
   route: {
     params: {
       tourney: TourneyType
+      goBackRoute: string
+      goBackRouteParams: any
     }
   }
 }
@@ -33,7 +35,7 @@ export interface CashGamesModalProps {
 export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { tourney } = props.route.params
+  const { tourney, goBackRoute, goBackRouteParams } = props.route.params
   const navigation = useNavigation()
   const store = useStores()
 
@@ -53,7 +55,8 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     ticketAvailable,
     tourneyCoinType,
     success,
-    isBonusChipsAllowed
+    isBonusChipsAllowed,
+    isSng
   } = store.HomeTourneysDetails
 
   const shouldShowTicketAvailability = ticketAvailable && [TOURNEY_DETAILS_STATUS.REGISTER, TOURNEY_DETAILS_STATUS.LATE_REG].includes(tourneyStatus)
@@ -161,7 +164,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
         break
       }
       case TOURNEY_DETAILS_STATUS.BUY_CHIPS: {
-        navigation.navigate('CashierAddCash', { goBackRoute: 'HomeTourneyDetails', goBackRouteParams: { tourney: { ...tourney } } })
+        navigation.navigate('CashierAddCash', { goBackRoute: 'HomeTourneyDetails', goBackRouteParams: { tourney: { ...tourney }, goBackRoute: isSng ? 'HomeSitAndGo' : 'HomeTourney' } })
         break
       }
     }
@@ -172,8 +175,12 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
   }).current
 
   const onBackButtonPress = () => {
-    navigation.dispatch(StackActions.popToTop())
-    navigation.navigate('HomeTourney')
+    if (goBackRoute) {
+      navigation.dispatch(StackActions.popToTop())
+      navigation.navigate(goBackRoute, goBackRouteParams)
+    } else {
+      navigation.goBack()
+    }
   }
 
   const getTourneyDetails = async () => {
