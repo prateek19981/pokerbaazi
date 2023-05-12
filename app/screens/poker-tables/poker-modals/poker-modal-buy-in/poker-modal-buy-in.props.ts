@@ -11,6 +11,7 @@ export interface PokerModalBuyInComponentProps {
   listType: string,
   onModalHide: () => void,
   roomId: number
+  isPracticeGame: boolean
 }
 
 export interface PokerModalBuyInProps {

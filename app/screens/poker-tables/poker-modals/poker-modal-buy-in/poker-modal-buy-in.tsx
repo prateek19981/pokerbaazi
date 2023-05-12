@@ -46,278 +46,278 @@ enum BUY_IN_MESSAGE_CODE {
   TABLE_LIMIT_EXCEEDED,
 }
 
-const PokerModalBuyInComponent = memo(
-  forwardRef((props: PokerModalBuyInComponentProps, ref) => {
-    const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, listType, onModalHide, roomId } = props
-    const navigation = useNavigation()
-    const store = useStores()
+const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponentProps, ref) => {
+  const { resetTimer, unReserveSeat, joinGame, gameBigBlind, gameSmallBlind, gameId, listType, onModalHide, roomId, isPracticeGame } = props
+  const navigation = useNavigation()
+  const store = useStores()
 
-    const buyInData = useRef({
-      minBuyIn: 0,
-      maxBuyIn: 0,
-      sliderContent: '0',
-      reserveSeatActionMessage: '',
-      reserveTimer: 0,
-      itemsList: items,
-    }).current
+  const buyInData = useRef({
+    minBuyIn: 0,
+    maxBuyIn: 0,
+    sliderContent: '0',
+    reserveSeatActionMessage: '',
+    reserveTimer: 0,
+    itemsList: items,
+  }).current
 
-    const loaderRef = useRef<View>(null)
-    const circularProgressRef = useRef(null)
-    const errorTrueRef = useRef<View>(null)
-    const errorFalseRef = useRef<View>(null)
+  const loaderRef = useRef<View>(null)
+  const circularProgressRef = useRef(null)
+  const errorTrueRef = useRef<View>(null)
+  const errorFalseRef = useRef<View>(null)
 
-    const buyInRef = useRef(null)
+  const buyInRef = useRef(null)
 
-    const buyInButtonRef = useRef(null)
+  const buyInButtonRef = useRef(null)
 
-    const countDownRef = useRef(null)
-    const inputRef = useRef(null)
-    const reserveSeatMsgRef = useRef(null)
-    const balanceTextRef = useRef(null)
-    const balanceTextErrorRef = useRef(null)
-    const balanceContainerRef = useRef<View>(null)
-    const addCashButtonRef = useRef<View>(null)
-    const closeButtonRef = useRef<View>(null)
-    const sliderRef = useRef(null)
+  const countDownRef = useRef(null)
+  const inputRef = useRef(null)
+  const reserveSeatMsgRef = useRef(null)
+  const balanceTextRef = useRef(null)
+  const balanceTextErrorRef = useRef(null)
+  const balanceContainerRef = useRef<View>(null)
+  const addCashButtonRef = useRef<View>(null)
+  const closeButtonRef = useRef<View>(null)
+  const sliderRef = useRef(null)
 
-    const minBuyInText = useRef(null)
-    const maxBuyInText = useRef(null)
-    const promoBalanceText = useRef(null)
-    const promoBalanceTextErrorCase = useRef(null)
-    const messageCode = useRef(0)
+  const minBuyInText = useRef(null)
+  const maxBuyInText = useRef(null)
+  const promoBalanceText = useRef(null)
+  const promoBalanceTextErrorCase = useRef(null)
+  const messageCode = useRef(0)
 
-    const setCountDown = useRef((value) => {
-      countDownRef.current?.setNativeProps({ text: `${value}` })
-      circularProgressRef.current?.animate((100 * value) / buyInData.reserveTimer, 500)
-    }).current
+  const setCountDown = useRef((value) => {
+    countDownRef.current?.setNativeProps({ text: `${value}` })
+    circularProgressRef.current?.animate((100 * value) / buyInData.reserveTimer, 500)
+  }).current
 
-    const setBuyInInput = (value) => {
-      inputRef.current?.setNativeProps({ text: `${value}` })
-    }
+  const setBuyInInput = (value) => {
+    inputRef.current?.setNativeProps({ text: `${value}` })
+  }
 
-    const setMessageCode = useRef((value) => {
-      messageCode.current = value
-    }).current
+  const setMessageCode = useRef((value) => {
+    messageCode.current = value
+  }).current
 
-    const setSliderContent = useRef((value) => {
-      buyInData.sliderContent = `${value}`
-    }).current
+  const setSliderContent = useRef((value) => {
+    buyInData.sliderContent = `${value}`
+  }).current
 
-    const setReserveTimer = useRef((value) => {
-      buyInData.reserveTimer = value
-    }).current
+  const setReserveTimer = useRef((value) => {
+    buyInData.reserveTimer = value
+  }).current
 
-    const setReserveSeatMessage = useRef((msg) => {
-      buyInData.reserveSeatActionMessage = `${msg}`
-      reserveSeatMsgRef.current?.setNativeProps({ text: `${msg}` })
-    }).current
+  const setReserveSeatMessage = useRef((msg) => {
+    buyInData.reserveSeatActionMessage = `${msg}`
+    reserveSeatMsgRef.current?.setNativeProps({ text: `${msg}` })
+  }).current
 
-    const setIsLoading = useRef((loading) => {
-      if (loading) {
-        loaderRef.current?.setNativeProps({ animating: true })
-        errorFalseRef.current.setNativeProps({ display: 'none' })
+  const setIsLoading = useRef((loading) => {
+    if (loading) {
+      loaderRef.current?.setNativeProps({ animating: true })
+      errorFalseRef.current.setNativeProps({ display: 'none' })
+      errorTrueRef.current.setNativeProps({ display: 'none' })
+      addCashButtonRef.current.setNativeProps({ display: 'none' })
+      closeButtonRef.current.setNativeProps({ display: 'none' })
+    } else {
+      loaderRef.current?.setNativeProps({ animating: false })
+      if (buyInData.reserveTimer) {
+        errorFalseRef.current.setNativeProps({ display: 'flex' })
         errorTrueRef.current.setNativeProps({ display: 'none' })
         addCashButtonRef.current.setNativeProps({ display: 'none' })
         closeButtonRef.current.setNativeProps({ display: 'none' })
       } else {
-        loaderRef.current?.setNativeProps({ animating: false })
-        if (buyInData.reserveTimer) {
-          errorFalseRef.current.setNativeProps({ display: 'flex' })
-          errorTrueRef.current.setNativeProps({ display: 'none' })
-          addCashButtonRef.current.setNativeProps({ display: 'none' })
+        errorFalseRef.current.setNativeProps({ display: 'none' })
+        errorTrueRef.current.setNativeProps({ display: 'flex' })
+        if (messageCode.current === BUY_IN_MESSAGE_CODE.INSUFFICIENT_BALANCE) {
+          addCashButtonRef.current.setNativeProps({ display: 'flex' })
           closeButtonRef.current.setNativeProps({ display: 'none' })
-        } else {
-          errorFalseRef.current.setNativeProps({ display: 'none' })
-          errorTrueRef.current.setNativeProps({ display: 'flex' })
-          if (messageCode.current === BUY_IN_MESSAGE_CODE.INSUFFICIENT_BALANCE) {
-            addCashButtonRef.current.setNativeProps({ display: 'flex' })
-            closeButtonRef.current.setNativeProps({ display: 'none' })
-            reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInInsufficient') })
-          } else if (messageCode.current === BUY_IN_MESSAGE_CODE.SEAT_RESERVED) {
-            addCashButtonRef.current.setNativeProps({ display: 'none' })
-            closeButtonRef.current.setNativeProps({ display: 'flex' })
-            reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInSeatReserved') })
-          } else if (messageCode.current === BUY_IN_MESSAGE_CODE.TABLE_LIMIT_EXCEEDED) {
-            addCashButtonRef.current.setNativeProps({ display: 'none' })
-            closeButtonRef.current.setNativeProps({ display: 'flex' })
-            reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInTableLimitExceeded') })
-          } else if (messageCode.current === BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG) {
-            addCashButtonRef.current.setNativeProps({ display: 'none' })
-            closeButtonRef.current.setNativeProps({ display: 'flex' })
-            reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.somethingWentWrong') })
-          }
+          reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInInsufficient') })
+        } else if (messageCode.current === BUY_IN_MESSAGE_CODE.SEAT_RESERVED) {
+          addCashButtonRef.current.setNativeProps({ display: 'none' })
+          closeButtonRef.current.setNativeProps({ display: 'flex' })
+          reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInSeatReserved') })
+        } else if (messageCode.current === BUY_IN_MESSAGE_CODE.TABLE_LIMIT_EXCEEDED) {
+          addCashButtonRef.current.setNativeProps({ display: 'none' })
+          closeButtonRef.current.setNativeProps({ display: 'flex' })
+          reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInTableLimitExceeded') })
+        } else if (messageCode.current === BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG) {
+          addCashButtonRef.current.setNativeProps({ display: 'none' })
+          closeButtonRef.current.setNativeProps({ display: 'flex' })
+          reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.somethingWentWrong') })
         }
       }
-    }).current
+    }
+  }).current
 
-    const setMinBuyInRef = useRef((value) => {
-      minBuyInText.current.setNativeProps({ text: `${value}` })
-    }).current
+  const setMinBuyInRef = useRef((value) => {
+    minBuyInText.current.setNativeProps({ text: `${value}` })
+  }).current
 
-    const setMaxBuyInRef = useRef((value) => {
-      maxBuyInText.current.setNativeProps({ text: `${value}` })
-    }).current
+  const setMaxBuyInRef = useRef((value) => {
+    maxBuyInText.current.setNativeProps({ text: `${value}` })
+  }).current
 
-    const setPromoBalanceText = useRef((value) => {
-      promoBalanceText.current?.setNativeProps({ text: `${value}` })
-      promoBalanceTextErrorCase.current?.setNativeProps({ text: `${value}` })
-    }).current
+  const setPromoBalanceText = useRef((value) => {
+    promoBalanceText.current?.setNativeProps({ text: `${value}` })
+    promoBalanceTextErrorCase.current?.setNativeProps({ text: `${value}` })
+  }).current
 
-    const setBuyInData = (minBuyIn: number, maxBuyIn: number, initialBuyIn: number) => {
-      buyInData.minBuyIn = minBuyIn
-      buyInData.maxBuyIn = maxBuyIn
-      setSliderContent(initialBuyIn)
-      sliderRef.current?.setSliderRange(minBuyIn, maxBuyIn)
-      sliderRef.current?.setValue(initialBuyIn)
+  const setBuyInData = (minBuyIn: number, maxBuyIn: number, initialBuyIn: number) => {
+    buyInData.minBuyIn = minBuyIn
+    buyInData.maxBuyIn = maxBuyIn
+    setSliderContent(initialBuyIn)
+    sliderRef.current?.setSliderRange(minBuyIn, maxBuyIn)
+    sliderRef.current?.setValue(initialBuyIn)
+  }
+
+  const hideBalanceContainer = useRef((hide: boolean) => {
+    balanceContainerRef.current?.setNativeProps({ display: hide ? 'none' : 'flex' })
+  }).current
+
+  const setBalance = useRef((balance: number) => {
+    if (balance) {
+      balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+      balanceTextErrorRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+    }
+    hideBalanceContainer(!balance)
+  }).current
+
+  const validateValue = useRef((value) => {
+    if (value > buyInData.maxBuyIn) {
+      value = buyInData.maxBuyIn
+    } else if (value < buyInData.minBuyIn) {
+      value = buyInData.minBuyIn
+    }
+    return value
+  }).current
+
+  const setSliderValue = useRef((value: number) => {
+    if (inputRef.current && buyInData.sliderContent) {
+      const updatedValue = validateValue(value)
+      setSliderContent(updatedValue)
+      inputRef.current.setNativeProps({ text: `${updatedValue}` })
+    }
+  }).current
+
+  const changeText = (value: string | any | ((prevState: string) => string)) => {
+    value = value.replace(/\D/g, '')
+    value = value ? parseInt(value) : ''
+    if (value !== '' && !isNaN(value)) {
+      setSliderContent(value)
+      sliderRef.current?.setValue(value)
     }
 
-    const hideBalanceContainer = useRef((hide: boolean) => {
-      balanceContainerRef.current?.setNativeProps({ display: hide ? 'none' : 'flex' })
-    }).current
+    setBuyInInput(value)
+  }
 
-    const setBalance = useRef((balance: number) => {
-      if (balance) {
-        balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
-        balanceTextErrorRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
-      }
-      hideBalanceContainer(!balance)
-    }).current
-
-    const validateValue = useRef((value) => {
-      if (value > buyInData.maxBuyIn) {
-        value = buyInData.maxBuyIn
-      } else if (value < buyInData.minBuyIn) {
-        value = buyInData.minBuyIn
-      }
-      return value
-    }).current
-
-    const setSliderValue = useRef((value: number) => {
-      if (inputRef.current && buyInData.sliderContent) {
-        const updatedValue = validateValue(value)
-        setSliderContent(updatedValue)
-        inputRef.current.setNativeProps({ text: `${updatedValue}` })
-      }
-    }).current
-
-    const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/\D/g, '')
-      value = value ? parseInt(value) : ''
-      if (value !== '' && !isNaN(value)) {
-        setSliderContent(value)
-        sliderRef.current?.setValue(value)
-      }
-
-      setBuyInInput(value)
+  const validateBuyInAmount = () => {
+    if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
+      buyInData.sliderContent = String(buyInData.minBuyIn)
+    } else if (parseInt(buyInData.sliderContent) > buyInData.maxBuyIn) {
+      buyInData.sliderContent = String(buyInData.maxBuyIn)
     }
 
-    const validateBuyInAmount = () => {
-      if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
-        buyInData.sliderContent = String(buyInData.minBuyIn)
-      } else if (parseInt(buyInData.sliderContent) > buyInData.maxBuyIn) {
-        buyInData.sliderContent = String(buyInData.maxBuyIn)
-      }
+    setBuyInInput(buyInData.sliderContent)
+    sliderRef.current?.setValue(parseInt(buyInData.sliderContent))
+  }
 
-      setBuyInInput(buyInData.sliderContent)
-      sliderRef.current?.setValue(parseInt(buyInData.sliderContent))
+  const buyInButtonLoaderToggle = useRef((show: boolean) => {
+    buyInButtonRef?.current?.setNativeProps({
+      disabled: show,
+      opacity: show ? 0.25 : 1,
+      style: { backgroundColor: show ? colors.palette.grey71 : colors.palette.green04 }
+    })
+  }).current
+
+  const closeModal = useRef(async () => {
+    loaderRef.current?.setNativeProps({ animating: false })
+    buyInButtonLoaderToggle(false)
+    onModalHide()
+    if (buyInData.reserveTimer) {
+      await unReserveSeat()
     }
+  }).current
 
-    const buyInButtonLoaderToggle = useRef((show: boolean) => {
-      buyInButtonRef?.current?.setNativeProps({
-        disabled: show,
-        opacity: show ? 0.25 : 1,
-        style: { backgroundColor: show ? colors.palette.grey71 : colors.palette.green04 }
-      })
-    }).current
+  const show = useRef(() => {
+    buyInRef.current?.show()
+  }).current
 
-    const closeModal = useRef(async () => {
-      loaderRef.current?.setNativeProps({ animating: false })
-      buyInButtonLoaderToggle(false)
-      onModalHide()
-      if (buyInData.reserveTimer) {
-        await unReserveSeat()
-      }
-    }).current
+  const hide = useRef(() => {
+    buyInRef.current?.hide()
+  }).current
 
-    const show = useRef(() => {
-      buyInRef.current?.show()
-    }).current
+  const buyChips = useRef(() => {
+    PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.BUY_IN_MODAL)
+  }).current
 
-    const hide = useRef(() => {
-      buyInRef.current?.hide()
-    }).current
+  const onPressBuyIn = useRef(async (gameId, listType, gameBigBlind) => {
+    buyInButtonLoaderToggle(true)
+    validateBuyInAmount()
+    trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
+      screenName: store.NavigationState.currentRouteName || "",
+      gameType: GameVariants[gameId],
+      listType,
+      bigBlind: gameBigBlind,
+      buyinAmount: buyInData.sliderContent,
+      roomId
+    })
+    await joinGame(parseInt(buyInData.sliderContent), buyInData.itemsList[1].isActive)
+  }).current
 
-    const buyChips = useRef(() => {
-      PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.BUY_IN_MODAL)
-    }).current
+  const onPressAddCash = useCallback(async (gameId, listType, gameBigBlind) => {
+    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
+      clicked_item_text: 'ADD CASH',
+      clicked_item_section: 'BuyIn Popup-Insufficient funds available',
+      gameType: GameVariants[gameId],
+      listType,
+      bigBlind: gameBigBlind,
+      screenName: store.NavigationState.currentRouteName || "",
+    })
+    console.log({ isPracticeGame })
+    if (isPracticeGame) {
+      store.CashierStore.claimPracticeChips()
+    } else {
+      resetTimer()
+      buyChips()
+    }
+  }, [isPracticeGame])
 
-    const onPressBuyIn = useRef(async (gameId, listType, gameBigBlind) => {
-      buyInButtonLoaderToggle(true)
-      validateBuyInAmount()
-      trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
-        screenName: store.NavigationState.currentRouteName || "",
-        gameType: GameVariants[gameId],
-        listType,
-        bigBlind: gameBigBlind,
-        buyinAmount: buyInData.sliderContent,
-        roomId
-      })
-      await joinGame(parseInt(buyInData.sliderContent), buyInData.itemsList[1].isActive)
-    }).current
+  const onPressAddCashError = useCallback(async (gameId, listType, gameBigBlind) => {
+    hide()
+    trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
+      clicked_item_text: 'ADD CASH',
+      clicked_item_section: 'BuyIn Popup',
+      gameType: GameVariants[gameId],
+      listType,
+      bigBlind: gameBigBlind,
+      screenName: store.NavigationState.currentRouteName || "",
+    })
+    if (isPracticeGame) {
+      store.CashierStore.claimPracticeChips()
+    } else {
+      buyChips()
+    }
+  }, [isPracticeGame])
 
-    const onPressAddCash = useRef(async (gameId, listType, gameBigBlind) => {
-      trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
-        clicked_item_text: 'ADD CASH',
-        clicked_item_section: 'BuyIn Popup-Insufficient funds available',
-        gameType: GameVariants[gameId],
-        listType,
-        bigBlind: gameBigBlind,
-        screenName: store.NavigationState.currentRouteName || "",
-      })
-      if (Device.isFull) {
-        resetTimer()
-        buyChips()
-      } else {
-        store.CashierStore.claimPracticeChips()
-      }
-    }).current
+  useImperativeHandle(ref, () => ({
+    show,
+    hide,
+    setCountDown,
+    setBuyInInput,
+    setSliderContent,
+    setReserveSeatMessage,
+    setIsLoading,
+    setMinBuyInRef,
+    setMaxBuyInRef,
+    setReserveTimer,
+    setBuyInData,
+    setBalance,
+    setMessageCode,
+    setPromoBalanceText,
+    hideBalanceContainer,
+  }))
 
-    const onPressAddCashError = useRef(async (gameId, listType, gameBigBlind) => {
-      hide()
-      trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
-        clicked_item_text: 'ADD CASH',
-        clicked_item_section: 'BuyIn Popup',
-        gameType: GameVariants[gameId],
-        listType,
-        bigBlind: gameBigBlind,
-        screenName: store.NavigationState.currentRouteName || "",
-      })
-      if (Device.isFull) {
-        buyChips()
-      } else {
-        store.CashierStore.claimPracticeChips()
-      }
-    }).current
-
-    useImperativeHandle(ref, () => ({
-      show,
-      hide,
-      setCountDown,
-      setBuyInInput,
-      setSliderContent,
-      setReserveSeatMessage,
-      setIsLoading,
-      setMinBuyInRef,
-      setMaxBuyInRef,
-      setReserveTimer,
-      setBuyInData,
-      setBalance,
-      setMessageCode,
-      setPromoBalanceText,
-      hideBalanceContainer,
-    }))
-
-    return (
+  return (
       <SwipeModal
         tag={'PokerModalBuyIn'}
         ref={buyInRef}
@@ -364,7 +364,7 @@ const PokerModalBuyInComponent = memo(
                   </View>
                   <CustomPressable useRn={true} style={styles.AddCashButton} onPress={() => onPressAddCashError(gameId, listType, gameBigBlind)}>
                     <CustomText style={styles.SmallText}>
-                      {Device.isFree || listType === GAME_LIST_TYPE.PRACTICE_GAME ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                      {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                     </CustomText>
                   </CustomPressable>
                 </View>
@@ -454,7 +454,7 @@ const PokerModalBuyInComponent = memo(
                 <View style={styles.AddCashButtonContainer}>
                   <CustomPressable useRn={true} style={styles.AddCashErrorButton} onPress={() => onPressAddCash(gameId, listType, gameBigBlind)}>
                     <CustomText style={styles.AddCashButtonText}>
-                      {Device.isFree || listType === GAME_LIST_TYPE.PRACTICE_GAME ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+                      {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                     </CustomText>
                   </CustomPressable>
                   {Device.isFull && (
@@ -476,8 +476,8 @@ const PokerModalBuyInComponent = memo(
           </View>
         </CustomPressable>
       </SwipeModal>
-    )
-  }),
+  )
+}),
 )
 
 export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => {
@@ -494,7 +494,8 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     gameSmallBlind: null,
     gameId: null,
     reservedSeatId: null,
-    listType: null
+    listType: null,
+    isPracticeGame: null
   })
 
   const resetTimer = useRef(() => {
@@ -653,7 +654,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
       const { gameBigBlind, gameSmallBlind, gameId, isCashGame, isZoomGame, isPracticeGame, isPrivateTable } = gameState
       const listType = isPrivateTable ? GAME_LIST_TYPE.PRIVATE_GAME : isCashGame ? GAME_LIST_TYPE.CASH_GAME : isPracticeGame ? GAME_LIST_TYPE.PRACTICE_GAME : isZoomGame ? GAME_LIST_TYPE.ZOOM_GAME : ''
-      setData({ ...data, gameBigBlind, gameSmallBlind, gameId, listType })
+      setData({ ...data, gameBigBlind, gameSmallBlind, gameId, listType, isPracticeGame })
 
       buyInModalRef.current?.setIsLoading(true)
       buyInModalRef.current?.show()
@@ -720,6 +721,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       gameId={data.gameId}
       onModalHide={hide}
       listType={data.listType}
+      isPracticeGame={data.isPracticeGame}
       roomId={table.roomId}
     />
   )
