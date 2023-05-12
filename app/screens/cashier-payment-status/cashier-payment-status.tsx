@@ -156,9 +156,10 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
   const { amount, paymentStatusInfo } = store.PaymentStore
   const { totalBalance, pendingDeposits, } = store.CashierStore
 
-  const { updatedDate, totalAmount, depositCode, rcb, tickets } = paymentStatusInfo || {}
+  const { updatedDate, totalAmount, depositCode, rcb, tickets, bonusStatus } = paymentStatusInfo || {}
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
   const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, 'DD MMM, YYYY [at] hh:mm A')
+  const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
 
   return (
     <View style={styles.PaymentContainerMain}>
@@ -167,10 +168,10 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
           <BrowserView
             route={{
               params: {
-                uri: config.DEPOSIT_SUCCESS_EVENT_URL.replace('__DEPOSIT_AMOUNT__', totalAmount).replace(
-                  '__TRANSACTION_ID__',
-                  currentPaymentInfo?.txnid,
-                ),
+                uri: config.DEPOSIT_SUCCESS_EVENT_URL
+                  .replace('__DEPOSIT_AMOUNT__', totalAmount)
+                  .replace('__IS_FTD__', isFtd)
+                  .replace('__TRANSACTION_ID__', currentPaymentInfo?.txnid),
                 showHeader: false,
                 shouldStartLoad: false,
               },
