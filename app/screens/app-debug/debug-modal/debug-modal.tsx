@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { PanGestureHandler } from 'react-native-gesture-handler'
-import Animated, { useAnimatedGestureHandler, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { useAnimatedGestureHandler, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
 
 import { CustomImage, CustomPressable, CustomText } from '@components'
@@ -42,6 +42,14 @@ const DebugButton = React.memo(() => {
       translateX.value = Math.min(Math.max(ctx.startX + event.translationX, MIN_TRANSLATE_X), MAX_TRANSLATE_X)
       translateY.value = Math.min(Math.max(ctx.startY + event.translationY, MIN_TRANSLATE_Y), MAX_TRANSLATE_Y)
     },
+
+    onEnd: () => {
+      if (Math.abs(translateX.value - MIN_TRANSLATE_X) > Math.abs(MAX_TRANSLATE_X - translateX.value)) {
+        translateX.value = withSpring(MAX_TRANSLATE_X)
+      } else {
+        translateX.value = withSpring(MIN_TRANSLATE_X)
+      }
+    }
 
   })
 
