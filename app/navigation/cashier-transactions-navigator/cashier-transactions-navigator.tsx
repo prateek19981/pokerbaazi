@@ -2,27 +2,26 @@ import React, { FunctionComponent } from 'react'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 
 import { useTheme } from '@theme'
-import { TransactionType } from '@constants'
+import { TransactionsConfig, TransactionType } from '@constants'
 import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
 import { Device } from '@utils'
 
 const Tab = createMaterialTopTabNavigator()
 
 interface TabType {
-  name: string
   transactionType: TransactionType
 }
 
 const tabs: TabType[] = [
-  { name: 'Deposits', transactionType: 'DEPOSIT' },
-  { name: 'Withdrawals', transactionType: 'WITHDRAWALS' },
-  { name: 'Cashback', transactionType: 'CASHBACK' },
-  { name: 'Fantasy Cricket', transactionType: 'FANTASY_CRICKET' },
-  { name: 'Commission', transactionType: 'COMMISSION' },
-  { name: 'TDS', transactionType: 'TDS' },
-  { name: 'Bonus', transactionType: 'BONUS' },
-  // { name: 'Rewards', transactionType: 'REWARDS' },
-  { name: 'Tournament Figures', transactionType: 'TOURNEY_WIN_REFUND' },
+  { transactionType: TransactionType.DEPOSIT },
+  { transactionType: TransactionType.WITHDRAWALS },
+  { transactionType: TransactionType.CASHBACK },
+  { transactionType: TransactionType.FANTASY_CRICKET },
+  { transactionType: TransactionType.COMMISSION },
+  { transactionType: TransactionType.TDS },
+  { transactionType: TransactionType.BONUS },
+  // { transactionType: TransactionType..REWARDS },
+  { transactionType: TransactionType.TOURNEY_WIN_REFUND },
 ]
 
 export interface CashierTransactionsTopNavigatorProps {
@@ -52,7 +51,8 @@ export const CashierTransactionsTopNavigator: React.FunctionComponent<CashierTra
       }}
     >
       {
-        tabs.map(({ name, transactionType }) => {
+        tabs.map(({ transactionType }) => {
+          const name = TransactionsConfig[transactionType].title
           return (
             <Tab.Screen key={name} name={name}>
               {

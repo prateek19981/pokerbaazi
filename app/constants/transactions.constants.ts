@@ -3,8 +3,7 @@ import { colors } from '@theme'
 // constants for different Limit and Offset
 export const WALLET_TRANSACTION_CONSTANTS = {
   DEFAULT_OFFSET: 0,
-  INCREASED_OFFSET: 50,
-  DEFAULT_LIMIT: 10,
+  DEFAULT_LIMIT: 20,
 }
 
 const DefaultConfig = {
@@ -242,60 +241,81 @@ const CashBackConfig = {
   }
 }
 
+export enum TransactionType {
+  DEPOSIT = 'DEPOSIT',
+  WITHDRAWALS = 'WITHDRAWALS',
+  REWARDS = 'REWARDS',
+  COMMISSION = 'COMMISSION',
+  RCC = 'RCC',
+  TDS = 'TDS',
+  BONUS = 'BONUS',
+  FANTASY_CRICKET = 'FANTASY_CRICKET',
+  TOURNEY_WIN_REFUND = 'TOURNEY_WIN_REFUND',
+  CASHBACK = 'CASHBACK',
+}
+
 export const TransactionsConfig = {
-  DEPOSIT: {
+  [TransactionType.DEPOSIT]: {
+    title: 'Deposits',
     requestType: 'real',
     requestSubType: 'purchase',
     ...DefaultConfig
   },
-  WITHDRAWALS: {
+  [TransactionType.WITHDRAWALS]: {
+    title: 'Withdrawals',
     requestType: 'real',
     requestSubType: 'withdrawals',
     ...WithdrawalConfig
   },
-  REWARDS: {
+  [TransactionType.REWARDS]: {
+    title: 'Rewards',
     requestType: 'reward',
     requestSubType: 'all',
     ...DefaultConfig
   },
-  COMMISSION: {
+  [TransactionType.COMMISSION]: {
+    title: 'Commission',
     requestType: 'commission',
     requestSubType: 'all',
     ...DefaultConfig
   },
-  RCC: {
+  [TransactionType.RCC]: {
+    title: 'RCC',
     requestType: 'personalised_target',
     requestSubType: 'rcc',
     ...DefaultConfig
   },
-  TDS: {
+  [TransactionType.TDS]: {
+    title: 'TDS',
     requestType: 'tds',
     requestSubType: 'all',
     ...DefaultConfig
   },
-  BONUS: {
+  [TransactionType.BONUS]: {
+    title: 'Bonus',
     requestType: 'bonus',
     requestSubType: 'all',
     ...DefaultConfig
   },
-  FANTASY_CRICKET: {
+  [TransactionType.FANTASY_CRICKET]: {
+    title: 'Fantasy Cricket',
     requestType: 'fantasy',
     requestSubType: 'all',
     ...DefaultConfig
   },
-  TOURNEY_WIN_REFUND: {
+  [TransactionType.TOURNEY_WIN_REFUND]: {
+    title: 'Tournament Figures',
     requestType: 'tournament',
     requestSubType: 'all',
     ...TourneyWinRefundConfig
   },
-  CASHBACK: {
+  [TransactionType.CASHBACK]: {
+    title: 'Cashback',
     requestType: 'cashback',
     requestSubType: 'all',
     ...CashBackConfig
   }
 }
-
-export type TransactionType = keyof typeof TransactionsConfig
 
 export const getTransactionStatusConfig = (type:TransactionType, status:string, transType:string) => {
 

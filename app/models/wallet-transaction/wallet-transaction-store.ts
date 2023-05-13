@@ -83,12 +83,13 @@ export const WalletTransactionModel = types
       }
 
       self.isWalletTransactionLoading = true
-      const params = [
-        { key: 'offset', value: self.offset[transactionType] },
-        { key: 'limit', value: WALLET_TRANSACTION_CONSTANTS.DEFAULT_LIMIT },
-        { key: 'transaction_type', value: transactionConfig.requestType },
-        { key: 'transaction_sub_type', value: transactionConfig.requestSubType },
-      ]
+      const params = {
+        offset: self.offset[transactionType],
+        limit: WALLET_TRANSACTION_CONSTANTS.DEFAULT_LIMIT,
+        transaction_type: transactionConfig.requestType,
+        transaction_sub_type: transactionConfig.requestSubType,
+      }
+
       try {
         const { msg } = yield Api.getWalletTransaction(params)
         const { data } = msg.response

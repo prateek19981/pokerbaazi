@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useRef } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
@@ -77,11 +77,6 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
       navigation.goBack()
     }
   }
-
-  useEffect(() => {
-    store.UserStore.getProfileDetails('PersonalInfo', ['personal_info'])
-  }, [])
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'My Transactions'} onBackButtonPress={onBackButtonPress}/>
