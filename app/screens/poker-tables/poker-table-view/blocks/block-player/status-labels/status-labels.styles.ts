@@ -25,11 +25,8 @@ export const styles = StyleSheet.create({
     borderRadius: 2.2 * Device.tableScale,
     borderColor: colors.palette.white,
     borderWidth: 0.5 * Device.tableScale,
-    alignSelf: 'center',
     textAlign: 'center',
     paddingHorizontal: 4 * Device.tableScale,
-    paddingVertical: 0,
-    height: 14 * Device.tableScale,
   },
 
   NoteIndicator: {
@@ -46,12 +43,11 @@ export const styles = StyleSheet.create({
   },
 
   FontSmall: {
-    lineHeight: 7.5 * Device.tableScale,
+    paddingVertical: 2 * Device.tableScale,
     fontSize: 6.5 * Device.tableScale,
   },
 
   FontMiddle: {
-    lineHeight: 12 * Device.tableScale,
     fontSize: 10 * Device.tableScale,
   },
 

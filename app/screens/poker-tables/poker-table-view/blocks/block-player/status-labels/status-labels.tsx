@@ -1,10 +1,12 @@
 import React, { forwardRef, useRef, useImperativeHandle, Ref, useState } from 'react'
 import { StyleProp, TextInput, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue } from 'react-native-reanimated'
-import { styles, PLAYER_WIDTH } from './status-labels.styles'
-import { Device, images, animateTiming } from '@utils'
-import { DURATION_TYPE } from '../../../poker-table-view.config'
+
 import { CustomText, ReanimatedCustomImage } from '@components'
+import { Device, images, animateTiming } from '@utils'
+
+import { DURATION_TYPE } from '../../../poker-table-view.config'
+import { styles, PLAYER_WIDTH } from './status-labels.styles'
 
 export interface StatusLabelsVars {
   playerTurnValue: React.MutableRefObject<string>,
@@ -13,6 +15,7 @@ export interface StatusLabelsVars {
 }
 
 export enum StatusLabelsType {
+  None = 'none',
   Fold = 'fold',
   SitOut = 'sitOut',
   Call = 'call',
@@ -55,28 +58,23 @@ export interface StatusLabelsProps {
 }
 
 const badges = {
-  [StatusLabelsType.Call]: { value: StatusLabelsType.Call, title: 'Call', style: Object.assign({}, styles.BadgeCall, styles.FontMiddle), },
-  [StatusLabelsType.Fold]: { value: StatusLabelsType.Fold, title: 'Fold', style: Object.assign({}, styles.BadgeFold, styles.FontMiddle), },
-  [StatusLabelsType.Raise]: { value: StatusLabelsType.Raise, title: 'Raise', style: Object.assign({}, styles.BadgeCall, styles.BadgeRaise, styles.FontMiddle), },
-  [StatusLabelsType.Check]: { value: StatusLabelsType.Check, title: 'Check', style: Object.assign({}, styles.BadgeCheck, styles.FontMiddle), },
-  [StatusLabelsType.AllIn]: { value: StatusLabelsType.AllIn, title: 'All in', style: Object.assign({}, styles.BadgeAllIn, styles.FontMiddle), },
-  [StatusLabelsType.Straddle]: { value: StatusLabelsType.Straddle, title: 'Straddle', style: Object.assign({}, styles.BadgeStraddle, styles.FontMiddle), },
-  [StatusLabelsType.SB]: { value: StatusLabelsType.SB, title: 'SB', style: Object.assign({}, styles.BadgeSB, styles.FontMiddle), },
-  [StatusLabelsType.BB]: { value: StatusLabelsType.BB, title: 'BB', style: Object.assign({}, styles.BadgeBB, styles.FontMiddle), },
-  [StatusLabelsType.Muck]: { value: StatusLabelsType.Muck, title: 'Muck', style: Object.assign({}, styles.BadgeMuck, styles.FontMiddle), },
-  [StatusLabelsType.WaitingForBlinds]: { value: StatusLabelsType.WaitingForBlinds, title: 'Waiting for Blinds', style: Object.assign({}, styles.BadgeWaitingForBlinds, styles.FontSmall), },
-  [StatusLabelsType.WaitingForRebuy]: { value: StatusLabelsType.WaitingForRebuy, title: 'Waiting For Rebuy', style: Object.assign({}, styles.BadgeWaitingForRebuy, styles.FontSmall), },
-  [StatusLabelsType.ExtraTime]: { value: StatusLabelsType.ExtraTime, title: 'Extra Time', style: Object.assign({}, styles.BadgeExtraTime, styles.FontSmall), },
-  [StatusLabelsType.DisconnectedTime]: { value: StatusLabelsType.DisconnectedTime, title: 'Disconnect Time', style: Object.assign({}, styles.BadgeDisconnectedTime, styles.FontSmall), }
-
+  [StatusLabelsType.None]: { title: '', style: {} },
+  [StatusLabelsType.Call]: { title: 'Call', style: { ...styles.BadgeCall, ...styles.FontMiddle } },
+  [StatusLabelsType.Fold]: { title: 'Fold', style: { ...styles.BadgeFold, ...styles.FontMiddle } },
+  [StatusLabelsType.Raise]: { title: 'Raise', style: { ...styles.BadgeCall, ...styles.BadgeRaise, ...styles.FontMiddle } },
+  [StatusLabelsType.Check]: { title: 'Check', style: { ...styles.BadgeCheck, ...styles.FontMiddle } },
+  [StatusLabelsType.AllIn]: { title: 'All in', style: { ...styles.BadgeAllIn, ...styles.FontMiddle } },
+  [StatusLabelsType.Straddle]: { title: 'Straddle', style: { ...styles.BadgeStraddle, ...styles.FontMiddle } },
+  [StatusLabelsType.SB]: { title: 'SB', style: { ...styles.BadgeSB, ...styles.FontMiddle } },
+  [StatusLabelsType.BB]: { title: 'BB', style: { ...styles.BadgeBB, ...styles.FontMiddle } },
+  [StatusLabelsType.Muck]: { title: 'Muck', style: { ...styles.BadgeMuck, ...styles.FontMiddle } },
+  [StatusLabelsType.WaitingForBlinds]: { title: 'Waiting for Blinds', style: { ...styles.BadgeWaitingForBlinds, ...styles.FontSmall } },
+  [StatusLabelsType.WaitingForRebuy]: { title: 'Waiting For Rebuy', style: { ...styles.BadgeWaitingForRebuy, ...styles.FontSmall } },
+  [StatusLabelsType.ExtraTime]: { title: 'Extra Time', style: { ...styles.BadgeExtraTime, ...styles.FontSmall } },
+  [StatusLabelsType.DisconnectedTime]: { title: 'Disconnect Time', style: { ...styles.BadgeDisconnectedTime, ...styles.FontSmall } }
 }
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
-
-const initialBadgeState = {
-  title: '',
-  style: {},
-}
 
 export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<StatusLabelsRef>) => {
   const { style, blocksNotInitialized, duration: DURATION } = props
@@ -86,8 +84,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const noteIndicatorValue = useSharedValue(0, true)
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
 
-  // const [badgeState, dispatchBadge] = useReducer(badgeReducer, initialBadgeState)
-  const [badgeData, setBadgeData] = useState(initialBadgeState)
+  const [badgeData, setBadgeData] = useState(badges[StatusLabelsType.None])
 
   const iconContainerStyle = useAnimatedStyle(() => {
     return {
@@ -141,13 +138,11 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
       if (!status || status === 'waitingForBlinds') {
         playerTurnValue.current = null
-        setBadgeData(initialBadgeState)
+        setBadgeData(badges[StatusLabelsType.None])
         return
       }
-
-      const badge = badges[status]
       playerTurnValue.current = status
-      setBadgeData(badge || initialBadgeState)
+      setBadgeData(badges[status] || badges[StatusLabelsType.None])
     },
 
     showBlackout: async (animate, visibility = true) => {
@@ -176,7 +171,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
     resetPlayerTurn: async (animate = true) => {
       playerTurnValue.current = null
-      setBadgeData(initialBadgeState)
+      setBadgeData(badges[StatusLabelsType.None])
     },
 
     reset: async (animate = true) => {
@@ -190,7 +185,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       ])
 
       playerTurnValue.current = null
-      setBadgeData(initialBadgeState)
+      setBadgeData(badges[StatusLabelsType.None])
     },
 
     hide: async (animate = true) => {
@@ -204,7 +199,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       ])
 
       playerTurnValue.current = null
-      setBadgeData(initialBadgeState)
+      setBadgeData(badges[StatusLabelsType.None])
     },
 
   }))
