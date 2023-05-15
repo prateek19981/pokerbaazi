@@ -825,7 +825,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     }
 
   } catch (e) {
-    Sentry.error(`Error in table init for smartfox - ${e}`)
+    Sentry.log(`Error in table init for smartfox - ${e}`)
     this.fireAnimationEvent('table-closed', {})
   }
 

@@ -93,7 +93,7 @@ const FloatingVideoComponent = observer(() => {
 
   const onError = useCallback((error) => {
     Logger.info('error', error)
-    Sentry.error(`floating_video_error url - ${floatingVideoPlayerDetails?.videoUrl} - ${error}`)
+    Sentry.log(`floating_video_error url - ${floatingVideoPlayerDetails?.videoUrl} - ${error}`)
     hidePlayer()
   }, [])
 

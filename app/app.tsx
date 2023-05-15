@@ -13,7 +13,7 @@ import { RootNavigator } from '@navigation'
 import { NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
 import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, setRootNavigation, Storage } from '@utils'
-import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging } from '@services'
+import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, startNetworkLogging } from '@services'
 import { translate } from '@translate'
 import { config } from '@config'
 
@@ -28,6 +28,11 @@ interface AppProps {
 // react-native-sound, hyper-sdk-react, TruecallerAuthPackage
 // https://stackoverflow.com/questions/69538962/new-nativeeventemitter-was-called-with-a-non-null-argument-without-the-requir
 LogBox.ignoreLogs(['new NativeEventEmitter'])
+
+const apiLogger = {
+  log: (message) => Sentry.addBreadcrumb(message),
+  error: (message) => Sentry.log(message),
+}
 
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
@@ -90,7 +95,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     Biometrics.initBiometrics(true)
     Logger.init()
     const commonRequestParams = await getCommonRequestPayload()
-    ApiService.getInstance().init({ configType: Device.isProd ? 'prod' : 'qa', config, commonRequestParams })
+    ApiService.getInstance().init({ configType: Device.isProd ? 'prod' : 'qa', config, commonRequestParams, logger: apiLogger })
     CustomImagePreload([images['image_nps_default_video_banner'], images['image_nps_video_error']])
     ApiService.getInstance().logoutHandler(logout)
 

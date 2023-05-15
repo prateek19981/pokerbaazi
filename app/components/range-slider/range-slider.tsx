@@ -56,10 +56,10 @@ export const RangeSlider = React.memo(
 
     const _roundDigits = Math.floor(step) === step ? 0 : (step?.toString()?.split('.')[1]?.length || 1)
     if (sliderMin > sliderMax) {
-      Sentry.error(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
+      Sentry.log(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
     }
     if (type === 'range' && valueMin >= valueMax) {
-      Sentry.error(`Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`)
+      Sentry.log(`Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`)
     }
     if (((_sliderMax.current - _sliderMin.current) * 100) % (_step.current * 100) !== 0) {
       // Logger.warn(

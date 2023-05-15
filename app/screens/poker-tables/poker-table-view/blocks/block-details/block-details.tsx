@@ -1,18 +1,20 @@
-import React, { forwardRef, Ref, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import { TextInput, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 'react-native-reanimated'
-import { DURATION_TYPE } from '../../poker-table-view.config'
+
+import { CustomImage, CustomLottieView } from '@components'
 import { convertNumberToCommasKLC, images, animateTiming } from '@utils'
 import { colors } from '@theme'
-import { styles } from './block-details.style'
-import { GameVariants, TOURNEY_TYPE } from '@constants'
+import { GameVariants } from '@constants'
+import { Sentry } from '@services'
+
 import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
-import { useStores } from '@models'
-import { CustomImage, CustomLottieView } from '@components'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
+import { DURATION_TYPE } from '../../poker-table-view.config'
 import downArrowLottie from './assets/down-arrow.json'
-import { Sentry } from '@services'
+
+import { styles } from './block-details.style'
 
 export interface BlockDetailsRef {
   setData: (data: ObjectType, animate?: boolean) => Promise<void>
@@ -31,8 +33,6 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardRef((props, ref) => {
   const { duration: DURATION, table } = props
-
-  const store = useStores()
 
   const gameInfoProgress = useSharedValue(0, true)
   const timerInfoProgress = useSharedValue(0, true)
@@ -153,7 +153,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
           rankAndPaidPlacesRef.current?.showLeaderboardData(params)
         }
       } catch (err) {
-        Sentry.error(`Fetch table leaderboard data ${err})}`)
+        Sentry.log(`Fetch table leaderboard data ${err})}`)
       }
     },
     rotate: async (animate = true): Promise<void> => {
