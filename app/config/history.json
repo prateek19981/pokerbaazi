@@ -1,5 +1,17 @@
 [
   {
+    "time": "2023-05-16T07:33:21.920Z",
+    "version": "3.13.3+staging-prod.hard",
+    "changes": [
+      "Raise slider flicker fixed",
+      "Status label flicker fixed",
+      "Claim chips navigation from Buy-In modal fixed",
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.13.3.apk"
+  },
+  {
     "time": "2023-05-11T13:43:46.829Z",
     "version": "3.13.0+release.hard.force",
     "changes": [
