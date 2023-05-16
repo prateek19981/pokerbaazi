@@ -232,7 +232,7 @@ export const TableLeaderboardButton = observer(forwardRef((props:TableTopUpProps
 
   useImperativeHandle(ref, () => ({ syncTableLeaderboards }))
 
-  if (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable) {
+  if (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable || table.isSuperHoldem) {
     return null
   } else {
     return (

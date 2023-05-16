@@ -3,7 +3,7 @@ import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue 
 import { images, Device, animateTiming } from '@utils'
 import { styles } from './block-time-extra.styles'
 import { DURATION_TYPE } from '../../poker-table-view.config'
-import { CustomImage, CustomTextInput } from '@components'
+import { CustomImageBackground, CustomTextInput } from '@components'
 
 export interface BlockTimeExtraProps {
   duration: DURATION_TYPE
@@ -68,9 +68,10 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
   }))
 
   return (
-    <Animated.View style={[styles.Container, style]}>
-      <CustomImage style={styles.Icon} resizeMode={'contain'} source={images['image_extra_time']} />
-      <CustomTextInput ref={spinningRef} style={styles.Text} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} value='00' />
+    <Animated.View style={[styles.Container, style]} pointerEvents={'none'}>
+      <CustomImageBackground style={styles.Icon} resizeMode={'contain'} source={images['image_extra_time']}>
+        <CustomTextInput ref={spinningRef} style={styles.Text} textAlignVertical={'center'} editable={false} underlineColorAndroid={null} value='00' />
+      </CustomImageBackground>
     </Animated.View>
   )
 

@@ -2,11 +2,11 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { useCallback, useEffect, useRef } from 'react'
 
 import { config } from '@config'
-import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images, SoundType } from '@utils'
+import { GAME_ID, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { useStores } from '@models'
 import { Sentry } from '@services'
 import { translate } from '@translate'
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
@@ -243,12 +243,33 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     if (params.isAllInFold && params.userSeated && store.AppStateStore.showAofInfoStackPopUp) {
       store.AppStateStore.updateAoFStackInfoPopUpCount()
-      modals.commonMessage.current.show({
+      modals.tableInfo.current.show({
         header: translate('pokerTable.aofHeader'),
-        message: translate('pokerTable.aofInfo'),
+        message: [
+          {
+            image: images['image_aof_rule_1'],
+            text: translate('pokerTable.aofRule1')
+          },
+          {
+            image: images['image_aof_rule_2'],
+            text: translate('pokerTable.aofRule2')
+          },
+          {
+            image: images['image_aof_rule_3'],
+            text: translate('pokerTable.aofRule3')
+          },
+          {
+            image: images['image_aof_rule_4'],
+            text: translate('pokerTable.aofRule3')
+          }
+        ],
+        imageRatio: 3,
+        imageWidth: 48,
+        imageHeight: 48,
+        headerBackground: images['image_aof_header_bg'],
         leftAlign: true,
         buttons: [
-          { label: 'Okay', handler: () => modals.commonMessage.current?.hide() },
+          { label: 'Okay', handler: () => modals.tableInfo.current?.hide() },
         ],
       })
     }
@@ -328,6 +349,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       try {
         await blocks.dealCards?.current?.dealCards(false, userSeats, params.userSeatId, theme.backCardType)
         await blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId, theme.frontCardType)
+        store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && await blocks.dealCards?.current?.highlightCards(gameState?.userBestHand)
       } catch (err) {
         onCatch(err)
       }
@@ -386,6 +408,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             } else if (table.isTutorial) {
               backgroundType = 'tutorialBackground1'
               deskType = 'tutorialDesk1'
+            } else if (table.gameId === 21) {
+              backgroundType = 'tourneyBackgroundSuperHoldem'
+              deskType = 'tourneyDeskSuperHoldem'
             }
 
             if (!isFinalGame && !tableThemeId) {
@@ -920,12 +945,56 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           // blocks.commonValues?.current?.setCurrentUserSeated(true)
           if (table.isTableAllInFold && store.AppStateStore.showAofInfoStackPopUp) {
             store.AppStateStore.updateAoFStackInfoPopUpCount()
-            modals.commonMessage.current.show({
+            modals.tableInfo.current.show({
               header: translate('pokerTable.aofHeader'),
-              message: translate('pokerTable.aofInfo'),
+              message: [
+                {
+                  image: images['image_aof_rule_1'],
+                  text: translate('pokerTable.aofRule1')
+                },
+                {
+                  image: images['image_aof_rule_2'],
+                  text: translate('pokerTable.aofRule2')
+                },
+                {
+                  image: images['image_aof_rule_3'],
+                  text: translate('pokerTable.aofRule3')
+                },
+                {
+                  image: images['image_aof_rule_4'],
+                  text: translate('pokerTable.aofRule3')
+                }
+              ],
+              imageRatio: 3,
+              imageWidth: 48,
+              imageHeight: 48,
+              headerBackground: images['image_aof_header_bg'],
               leftAlign: true,
               buttons: [
-                { label: 'Okay', handler: () => modals.commonMessage.current?.hide() },
+                { label: 'Okay', handler: () => modals.tableInfo.current?.hide() },
+              ],
+            })
+          }
+          else if (params.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
+            store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
+            modals.tableInfo.current.show({
+              header: translate('pokerTable.superHoldemHeader'),
+              message: [
+                {
+                  image: images['image_super_rule_1'],
+                  text: translate('pokerTable.superRule1')
+                },
+                {
+                  image: images['image_super_rule_2'],
+                  text: translate('pokerTable.superRule2')
+                }
+              ],
+              imageRatio: 2,
+              imageWidth: 100,
+              imageHeight: 70,
+              leftAlign: true,
+              buttons: [
+                { label: 'Okay', handler: () => modals.tableInfo.current?.hide() },
               ],
             })
           }
@@ -1451,6 +1520,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
       } else if (event === 'table-player-hand-strength-meter-hide') {
         modals.handStrengthMeter.current?.hide()
+      } else if (event === 'table-player-highlight-cards') {
+        store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && blocks.openCards?.current?.highlightCards(params.bestHandCards.map(normalizeCard))
+        store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && blocks.dealCards?.current?.highlightCards(params.bestHandCards.map(normalizeCard))
       }
 
       // -------------------------------------- Modals Events ------------------------------------- //
@@ -1652,6 +1724,29 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
       } else if (event === 'table-user-seated') {
         table.setUserSeated(params.userSeated)
+        if (table.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
+          store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
+          modals.tableInfo.current.show({
+            header: translate('pokerTable.superHoldemHeader'),
+            message: [
+              {
+                image: images['image_super_rule_1'],
+                text: translate('pokerTable.superRule1')
+              },
+              {
+                image: images['image_super_rule_2'],
+                text: translate('pokerTable.superRule2')
+              }
+            ],
+            imageRatio: 2,
+            imageWidth: 100,
+            imageHeight: 70,
+            leftAlign: true,
+            buttons: [
+              { label: 'Okay', handler: () => modals.tableInfo.current?.hide() },
+            ],
+          })
+        }
       } else if (event === 'table-final-table') {
         const finalTableThemeId = gameState?.finalTableThemeId || 0
         sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[`tourneyDesk${finalTableThemeId}`] })

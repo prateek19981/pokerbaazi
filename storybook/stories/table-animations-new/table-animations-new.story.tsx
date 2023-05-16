@@ -473,7 +473,7 @@ export const NewTableAnimationStory = (props) => {
       await blocks.dealCards.current.dealCards(animation, users, 0, 'classic')
     }
 
-    const openCards = async (animation = true, seatIds = [0, 1]) => {
+    const openCards = async (animation = true, seatIds = [0, 1, 2, 3, 4, 5, 6, 7]) => {
       const users = USERS.map((user, i) => ({
         ...user,
         cards: Array(NUMBER_OF_CARDS).fill(seatIds.includes(i) ? 'AS' : 'CB')
@@ -1552,19 +1552,18 @@ export const NewTableAnimationStory = (props) => {
           <ScrollView>
             <StatusUseCase/>
             <DealCardsUseCase/>
+            <PlayerUseCase/>
+            <BankUseCase/>
+            <CardsHandStrengthUseCase/>
+            <OpenCardsUseCase/>
+            <RitUseCase/>
+            <ChipsUseCase/>
             <StatusesUseCase/>
             <WinnerUseCase/>
             <ChatsBubbleUseCase/>
-            <BankUseCase/>
-            <ChipsUseCase/>
-            <BankUseCase/>
             <TimingUseCase/>
             <DealerUseCase/>
-            <OpenCardsUseCase/>
-            <PlayerUseCase/>
             <ResetUseCase/>
-            <CardsHandStrengthUseCase/>
-            <RitUseCase/>
             <SeatsSpinUseCase/>
             <EmojiUseCase/>
             <ThrowObjectUseCase/>

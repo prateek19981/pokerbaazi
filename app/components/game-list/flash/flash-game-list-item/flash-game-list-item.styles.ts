@@ -2,7 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const CARD_HEIGHT = 84
-const CARD_HEIGHT_FLASH = 116
+const CARD_HEIGHT_WITH_FOOTER = 116
 const CARD_MARGIN_HORIZONTAL = 16
 const CARD_BORDER_RADIUS = 12
 
@@ -37,6 +37,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 2,
     overflow: 'hidden',
     elevation: 1000,
+  } as ViewStyle,
+
+  GameTypeBadgeSuperHoldem: {
+    minWidth: 84,
   } as ViewStyle,
 
   ActiveBadge: {
@@ -183,7 +187,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 46,
     height: 20,
     top: -10,
-    left: 86,
     elevation: 1000,
     paddingHorizontal: 10,
     paddingVertical: 1,
@@ -195,6 +198,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: isDark ? colors.palette.black27 : colors.palette.whiteEA,
     flexDirection: 'row',
     marginRight: 6,
+    left: 86
   } as ViewStyle,
 
   TestLabel: {
@@ -207,7 +211,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardViewFlash: {
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
-    height: CARD_HEIGHT_FLASH,
+    height: CARD_HEIGHT_WITH_FOOTER,
     borderWidth: isDark ? 0.5 : 0,
     borderColor: colors.palette.green0F,
     marginHorizontal: CARD_MARGIN_HORIZONTAL,
@@ -254,12 +258,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   PracticeGameContainer: {
+    height: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
     backgroundColor: isDark ? colors.palette.blue1CF2 : colors.palette.white,
     flexDirection: 'row',
-    paddingVertical: 6,
-    paddingLeft: 10,
-    paddingRight: 8,
     justifyContent: 'space-between',
+    alignItems: 'center',
     borderBottomLeftRadius: 12,
     borderBottomRightRadius: 12,
     position: 'absolute',
@@ -282,8 +285,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PracticeGameBadgeHelperText: {
     color: isDark ? colors.palette.white : colors.palette.grey1D,
-    paddingVertical: 4,
     fontSize: 10.5,
+    paddingLeft: 10
   } as TextStyle,
 
   CardBackground: {
@@ -344,5 +347,56 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 4,
     fontFamily: fonts.medium,
     fontSize: 12,
+  } as TextStyle,
+
+  SuperHoldemType: {
+    minWidth: 85,
+    height: 20,
+    position: 'absolute',
+    top: -10,
+    left: 14,
+    borderRadius: 2,
+    overflow: 'hidden',
+    elevation: 1000,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  LeaderboardInfoContainer: {
+    width: 130,
+    backgroundColor: colors.palette.orangeFB30,
+    height: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderBottomRightRadius: 10,
+    justifyContent: 'center',
+    paddingRight: 8,
+  } as ViewStyle,
+
+  LeaderboardEdge: {
+    width: 0,
+    height: 0,
+    backgroundColor: colors.palette.transparent,
+    borderStyle: "solid",
+    borderRightWidth: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
+    borderTopWidth: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
+    borderRightColor: colors.palette.transparent,
+    borderTopColor: colors.palette.orangeFB30,
+    transform: [{ rotate: "180deg" }],
+    left: -30,
+    position: 'absolute',
+  } as ViewStyle,
+
+  LeaderboardPrizeIcon: {
+    width: 14,
+    height: 14,
+    marginHorizontal: 4,
+  } as ImageStyle,
+
+  LeaderboardPrizeText: {
+    fontSize: 12,
+    color: colors.palette.orange43,
+    fontFamily: fonts.medium,
   } as TextStyle,
 })

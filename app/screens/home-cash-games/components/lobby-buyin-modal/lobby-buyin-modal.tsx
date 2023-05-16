@@ -198,8 +198,9 @@ const LobbyBuyInModalComponent = memo(
             <View style={styles.TitleContainer}>
               <CustomImage style={styles.Chips} source={images['image_chips']} />
               <CustomText style={styles.Title}>
-                {`${smallBlind}/${bigBlind} `}({gameId ? GameVariants[gameId].toUpperCase() : ''})
+                {`${smallBlind}/${bigBlind} `}
               </CustomText>
+              <CustomText style={styles.Title}>({gameId ? GameVariants[gameId].toUpperCase() : ''})</CustomText>
             </View>
           </View>
           <View>

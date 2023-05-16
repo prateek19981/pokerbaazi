@@ -3,7 +3,7 @@ import { StyleProp, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolate, cancelAnimation } from 'react-native-reanimated'
 import { cards, DeckType, CardType } from './block-card.assets'
 import { colors } from '@theme'
-import { Device, TOGGLE, RANDOM, AnimationConfig, animateTiming } from '@utils'
+import { Device, TOGGLE, RANDOM, AnimationConfig, animateTiming, images } from '@utils'
 import { styles } from './block-card.styles'
 import { StaticPoint } from '../../import/use-game-points'
 import { CustomImage, ReanimatedCustomImage } from '@components'
@@ -501,12 +501,16 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
         }
         <Animated.View style={[styles.CardSide, cardFlipStyle, shadowStyle]}>
           {cardImageSource && <CustomImage style={[sizeStyle, styles.Backer]} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
-          {supportBezel && <Animated.View style={[sizeStyle, styles.Bezel, bezelStyle]} />}
+          {supportBezel && <Animated.View style={[sizeStyle, styles.Bezel, bezelStyle]}>
+            <ReanimatedCustomImage style={[sizeStyle, styles.Highlight]} source={images['image_highlight_overlay']} resizeMode="contain" />
+          </Animated.View>}
           {supportShade && <Animated.View style={[sizeStyle, styles.Shade, shadeStyle]} />}
         </Animated.View>
       </> : <>
         {cardImageSource && <CustomImage style={styles.Backer} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
-        {supportBezel && <Animated.View style={[sizeStyle, styles.Bezel, bezelStyle]} />}
+        {supportBezel && <Animated.View style={[sizeStyle, styles.Bezel, bezelStyle]}>
+            <ReanimatedCustomImage style={[sizeStyle, styles.Highlight]} source={images['image_highlight_overlay']} resizeMode="stretch" />
+          </Animated.View>}
         {supportShade && <Animated.View style={[sizeStyle, styles.Shade, shadeStyle]} />}
       </>}
     </Animated.View>

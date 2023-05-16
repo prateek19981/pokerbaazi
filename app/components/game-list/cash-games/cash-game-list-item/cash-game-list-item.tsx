@@ -2,18 +2,82 @@ import React, { memo, useCallback, useRef } from 'react'
 import { View } from 'react-native'
 
 import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { COIN_TYPE, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
+import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
 import { colors, useTheme } from '@theme'
 import { AnimationType, CustomImage, CustomPressable, CustomText } from '../../../custom-native-components'
 
 import { ListItemProps } from './cash-game-list-item.props'
-import { makeStyles } from './cash-game-list-item.styles'
+import { CARD_HEIGHT, CARD_HEIGHT_WITH_FOOTER, makeStyles } from './cash-game-list-item.styles'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
-import PlayersIcon from '../../../common-assets/tournament-players-icon.svg'
-import EntryIcon from '../../../common-assets/tournament-entry-icon.svg'
+import { Icon } from '../../../icon'
+import { translate } from '@translate'
+import {
+  CashGameListItemFeatureTooltip,
+  CashGameListItemFeatureTooltipRef,
+  FEATURE_TOOL_TIP,
+} from '../cash-game-list-item-feature-tooltip/cash-game-list-item-feature-tooltip'
 
 const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
 const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
+
+const featuredInfoData = {
+  rabbit: {
+    iconName: 'rabbit',
+    header: 'homeCashGame.rabbitHeader',
+    description: 'homeCashGame.rabbitDescription',
+    descriptionLong: 'homeCashGame.rabbitDescriptionLong',
+    showMore: false,
+    showMoreText: 'homeCashGame.rabbitShowMoreText',
+    height: 70,
+    width: 230
+  },
+  turbo: {
+    iconName: 'turbo',
+    header: 'homeCashGame.turboHeader',
+    description: 'homeCashGame.turboDescription',
+    descriptionLong: 'homeCashGame.turboDescriptionLong',
+    showMore: false,
+    showMoreText: 'homeCashGame.turboShowMoreText',
+    height: 56,
+    width: 220
+  },
+  rit: {
+    iconName: 'rit',
+    header: 'homeCashGame.ritHeader',
+    description: 'homeCashGame.ritDescription',
+    descriptionLong: 'homeCashGame.ritDescriptionLong',
+    showMore: false,
+    showMoreText: 'homeCashGame.ritShowMoreText',
+    height: 70,
+    width: 230
+  },
+  replayer: {
+    iconName: 'replay',
+    header: 'homeCashGame.replayerHeader',
+    description: 'homeCashGame.replayerDescription',
+    descriptionLong: 'homeCashGame.replayerDescriptionLong',
+    showMore: false,
+    showMoreText: 'homeCashGame.replayerShowMoreText',
+    height: 70,
+    width: 230
+  },
+  leaderboard: {
+    iconName: '',
+    header: 'homeCashGame.leaderboardsHeader',
+    description: 'homeCashGame.leaderboardsDescription',
+    descriptionLong: 'homeCashGame.leaderboardsDescriptionLong',
+    showMore: false,
+    showMoreText: 'homeCashGame.leaderboardsShowMoreText',
+    height: 60,
+    width: 230
+  },
+}
+
+const TOOLTIP_ADJ = Device.isAndroid ? 40 : 0
+
+const getTranslation = (key = '') => {
+  return translate(key) || key
+}
 
 const getBlindsText = (item) => {
   if (item) {
@@ -72,12 +136,84 @@ const DataItem = (props:any) => {
   }
 }
 
-const GameTypeBadge = (props:any) => {
-  const { styles, gameId } = props
+const GameTypeBadge = ({ gameId = 1, styles }) => {
 
   return (
-    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
+    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId], gameId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}>
       <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomText>
+    </View>
+  )
+}
+
+const FeaturedIcon = ({ styles, isDark, name, featureTooltipRef }) => {
+
+  const onPress = useRef((e) => {
+    const data = {
+      visible: true,
+      header: featuredInfoData[name]?.header,
+      description: featuredInfoData[name]?.description,
+      descriptionLong: featuredInfoData[name]?.descriptionLong,
+      showMore: featuredInfoData[name]?.showMore,
+      translate: true,
+      showMoreText: featuredInfoData[name]?.showMoreText,
+      height: featuredInfoData[name]?.height,
+      width: featuredInfoData[name]?.width,
+      top: e.nativeEvent.pageY - featuredInfoData[name]?.height - e.nativeEvent.locationY - (CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT) - TOOLTIP_ADJ,
+      left: e.nativeEvent.pageX - e.nativeEvent.locationX - 16
+    } as FEATURE_TOOL_TIP
+    featureTooltipRef.current.setTooltipData(data)
+  }).current
+
+  return (
+    <CustomPressable onPress={onPress} animated={false} hitSlop={styles.FeatureIconContainerHitSlop} style={styles.FeatureIconContainer}>
+      <Icon
+        name={featuredInfoData[name]?.iconName}
+        size={16}
+        style={styles.FeatureIcon}
+        color={isDark ? colors.palette.grey8B : colors.palette.grey4F4F}
+      />
+    </CustomPressable>
+  )
+}
+
+const InformationFooter = ({ styles, isDark, rabbit, replayer, turbo, lbPrize, rit, featureTooltipRef }) => {
+
+  const leaderboardDescription = lbPrize ? getTranslation(featuredInfoData['leaderboard']?.description).replace('__LB_PRIZE__', `${convertNumberToCommasKLC(lbPrize)}`) : ''
+
+  const onLeaderboardPress = useRef((e) => {
+    const data = {
+      visible: true,
+      header: getTranslation(featuredInfoData['leaderboard']?.header),
+      description: leaderboardDescription,
+      descriptionLong: featuredInfoData['leaderboard']?.descriptionLong,
+      showMore: false,
+      translate: false,
+      showMoreText: featuredInfoData['leaderboard']?.showMoreText,
+      height: featuredInfoData['leaderboard']?.height,
+      width: featuredInfoData['leaderboard']?.width,
+      top: e.nativeEvent.pageY - featuredInfoData['leaderboard']?.height - e.nativeEvent.locationY - (CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT) - TOOLTIP_ADJ,
+      left: e.nativeEvent.pageX - e.nativeEvent.locationX
+    } as FEATURE_TOOL_TIP
+    featureTooltipRef.current.setTooltipData(data)
+  }).current
+
+  return (
+    <View style={styles.CardViewFooter}>
+      <View style={styles.FeatureContainer}>
+        { rabbit ? <FeaturedIcon name={'rabbit'} styles={styles} isDark={isDark} featureTooltipRef={featureTooltipRef} /> : null}
+        { replayer ? <FeaturedIcon name={'replayer'} styles={styles} isDark={isDark} featureTooltipRef={featureTooltipRef} /> : null}
+        { rit ? <FeaturedIcon name={'rit'} styles={styles} isDark={isDark} featureTooltipRef={featureTooltipRef} /> : null}
+        { turbo ? <FeaturedIcon name={'turbo'} styles={styles} isDark={isDark} featureTooltipRef={featureTooltipRef} /> : null}
+      </View>
+      {
+        lbPrize
+          ? <CustomPressable animated={false} style={styles.LeaderboardInfoContainer} onPress={onLeaderboardPress}>
+              <View style={styles.LeaderboardEdge} />
+              <CustomImage source={images.image_cash_item_leaderboard} style={styles.LeaderboardPrizeIcon} />
+              <CustomText style={styles.LeaderboardPrizeText}>{`Win ${convertNumberToCommasKLC(lbPrize)} Daily`}</CustomText>
+            </CustomPressable>
+          : null
+      }
     </View>
   )
 }
@@ -112,9 +248,11 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   const { item, onPress, onLongPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false, containerStyle } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, roomName, newGameEngine, configId } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, roomName, newGameEngine, configId, lbPrize, turbo, rit, rabbit, replayer } = item
 
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
+
+  const showFooter = !isPracticeGame && (lbPrize || rit || turbo || rabbit || replayer)
 
   const showCustomPracticeBadge = isPracticeGame && gameListType === GAME_LIST_TYPE.CASH_GAME
 
@@ -126,12 +264,14 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     onLongPress(item)
   }).current
 
+  const featureTooltipRef = useRef<CashGameListItemFeatureTooltipRef>(null)
+
   const dataItems = [
     {
       key: 'blinds',
       type: 'default',
       iconType: 'image',
-      ImageSource: images['image_games_chip'],
+      ImageSource: images.image_games_chip,
       value: getBlindsText(item),
       label: 'Blinds',
       containerStyle: styles.TopContent,
@@ -140,8 +280,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     {
       key: 'playing',
       type: 'default',
-      iconType: 'svg',
-      ImageSource: PlayersIcon,
+      iconType: 'image',
+      ImageSource: images.image_games_tournament_players,
       value: playersCount || 0,
       label: 'Playing',
       containerStyle: styles.MiddleContent,
@@ -157,8 +297,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     } : {
       key: 'min-buy-in',
       type: 'default',
-      iconType: 'svg',
-      ImageSource: EntryIcon,
+      iconType: 'image',
+      ImageSource: images.image_games_tournament_entry,
       value: convertNumberToCommasKLC(minBuyIn, true, false, false),
       label: 'Min Buy-in',
       containerStyle: styles.BottomContent,
@@ -167,34 +307,48 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   ]
 
   return (
-      <CustomPressable
-        unstable_pressDelay={150}
-        useRn={true}
-        animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-        cardView={true}
-        onPress={onItemPress}
-        onLongPress={onItemLongPress}
-        style={[styles.Container, styles.CardView, showCustomPracticeBadge && styles.CardViewCustomPractice, containerStyle] }
-      >
-        { imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
+    <CustomPressable
+    unstable_pressDelay={150}
+    useRn={true}
+    animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
+    cardView={true}
+    onPress={onItemPress}
+    onLongPress={onItemLongPress}
+    style={[
+      styles.Container,
+      styles.CardView,
+      showCustomPracticeBadge && styles.CardViewCustomPractice,
+      containerStyle,
+      showFooter && styles.CardViewWithFooter,
+      gameId === GAME_ID.SUPER_HOLD_EM && styles.SuperCardViewGradient
+    ]}
+    >
+      { imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
 
-        { newGameEngine && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null }
+      { newGameEngine && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null }
 
-        <View style={styles.DetailsContainer}>
+      <View style={styles.DetailsContainer}>
 
-          { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
+        { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
 
-          <View style={styles.ContentContainer}>
-            { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} />) }
-          </View>
-
+        <View style={styles.ContentContainer}>
+        { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} />) }
         </View>
 
-        { showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null }
+      </View>
 
-        <GameTypeBadge gameId={gameId} styles={styles}/>
+      { showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null }
 
-      </CustomPressable>
+      <GameTypeBadge gameId={gameId} styles={styles}/>
+
+      {showFooter
+        ? <>
+            <InformationFooter styles={styles} isDark={isDark} lbPrize={lbPrize} rit={rit} turbo={turbo} rabbit={rabbit} replayer={replayer} featureTooltipRef={featureTooltipRef}/>
+            <CashGameListItemFeatureTooltip ref={featureTooltipRef} />
+          </>
+        : null
+      }
+    </CustomPressable>
 
   )
 }

@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   Container: {
     position: 'relative',
     alignSelf: 'center',
-    top: 55 * Device.tableScale,
+    top: 12 * Device.tableScale,
     justifyContent: "center",
     alignItems: 'center',
     zIndex: Z_INDEX_BLOCKS.RIT

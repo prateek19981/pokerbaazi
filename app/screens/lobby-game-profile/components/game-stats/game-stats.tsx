@@ -16,7 +16,8 @@ const filters = [
   { name: 'Texas', id: 1 },
   { name: '4 PLO', id: 2 },
   { name: '5 PLO', id: 17 },
-  { name: '6 PLO', id: 20 }
+  { name: '6 PLO', id: 20 },
+  { name: 'Super Hold\'em', id: 21 }
 ]
 const miniGameType = ['1', '2', '17', '20']
 const BAR_WIDTH = 87
@@ -255,6 +256,8 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
       miniGamesTypeId = 17
     } else if (item.playerCards.length === 6) {
       miniGamesTypeId = 20
+    } else if (item.playerCards.length === 3) {
+      miniGamesTypeId = 21
     }
 
     return (
@@ -315,7 +318,7 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
             labelKey={'name'}
             selectedFilter={filter[gameType]}
             onChange={(item) => { store.MyCareerStore.setFilter(gameType, item) }}
-            filterList={filters}
+            filterList={filters.filter((item) => !(item?.id === 21 && !store.AppStaticConfigStore?.superHoldemGameConfig?.superHoldemEnabled))}
             filterButtonStyle={styles.FilterButton}
           />
           <ScrollView contentContainerStyle={styles.Wrapper}>

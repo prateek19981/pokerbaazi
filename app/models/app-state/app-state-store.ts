@@ -26,7 +26,8 @@ export const AppStateModel = types
     // states used for hand replayer
     firstHandPlayed: types.optional(types.boolean, false),
     animatedHandHistoryIconShown: types.optional(types.boolean, false),
-    lastSessionDate: types.optional(types.string, '')
+    lastSessionDate: types.optional(types.string, ''),
+    superHoldemStackInfoPopUpCount: types.optional(types.number, 0)
   })
   .volatile(() => ({
     isSplashVisible: true,
@@ -63,6 +64,10 @@ export const AppStateModel = types
 
     get showAofInfoStackPopUp() {
       return self.aofStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.allinOrFoldGameConfig?.maxInfoPopUpCount || 3) && self.aofBuyInCount > self.aofStackInfoPopUpCount
+    },
+
+    get showSuperHoldemInfoStackPopUp() {
+      return self.superHoldemStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.superHoldemConfig?.maxInfoPopUpCount || 3)
     }
   }))
   .actions((self) => ({
@@ -184,6 +189,36 @@ export const AppStateModel = types
       }
       console.log('setAoFStackInfoPopUpCount', JSON.stringify({
         aofStackInfoPopUpCount: self.aofStackInfoPopUpCount
+      }, null, 2))
+    }),
+
+    updateSuperHoldemStackInfoPopUpCount: flow(function* () {
+      try {
+        const firebaseUserData = yield Firestore.getUserData()
+        if (firebaseUserData?.superHoldemStackInfoPopUpCount > 0) {
+          self.superHoldemStackInfoPopUpCount = firebaseUserData.superHoldemStackInfoPopUpCount
+        }
+      } catch (e) {
+        Sentry.log(`updateSuperHoldemStackInfoPopUpCount ERROR ${e}`)
+      }
+      self.superHoldemStackInfoPopUpCount += 1
+      yield Firestore.updateUserData({ superHoldemStackInfoPopUpCount: self.superHoldemStackInfoPopUpCount })
+      Logger.info('updateSuperHoldemStackInfoPopUpCount', JSON.stringify({
+        superHoldemStackInfoPopUpCount: self.superHoldemStackInfoPopUpCount
+      }, null, 2))
+    }),
+
+    setSuperHoldemStackInfoPopUpCount: flow(function* (value: number) {
+      try {
+        if (self.superHoldemStackInfoPopUpCount !== value) {
+          self.superHoldemStackInfoPopUpCount = value
+        }
+        yield Firestore.updateUserData({ superHoldemStackInfoPopUpCount: value })
+      } catch (e) {
+        console.log(e)
+      }
+      console.log('setAoFStackInfoPopUpCount', JSON.stringify({
+        superHoldemStackInfoPopUpCount: self.superHoldemStackInfoPopUpCount
       }, null, 2))
     }),
 

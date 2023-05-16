@@ -2,7 +2,7 @@ import React, { forwardRef, useRef, useImperativeHandle, Ref, useCallback, useSt
 import { TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, useSharedValue, useAnimatedStyle, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
 
-import { Device, animateTiming, AsyncQueue } from '@utils'
+import { Device, animateTiming, AsyncQueue, images } from '@utils'
 import { CustomImage, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
 
@@ -75,7 +75,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
       const scale = isUserCurrent ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN
       positionX.value = coords.translateX <= 0
         ? (numberOfCards) * (CARD_WIDTH / 2) + (CARD_WIDTH * scale) / 2
-        : -PERCENTAGE_WIDTH + 2.5 * Device.tableScale
+        : -PERCENTAGE_WIDTH
 
       percentageRef?.current?.setNativeProps({ text: `${text}` })
       percentageColor.value = maxWinPercent ? colors.palette.green0F : colors.palette.red121
@@ -325,7 +325,9 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
     <AnimatedPress style={[styles.Container, styles.Shadow, containerStyle]} onPress={onHandlerPress}>
       <ReanimatedCustomImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
       <ReanimatedCustomImage source={SHOW_CARD_ICON} style={[styles.ShowCardIcon, ShowCardIconStyle]}/>
-      {showBezel && <Animated.View style={[styles.BorderStyle, styles.Bezel, BezelStyle]} />}
+      {showBezel && <Animated.View style={[styles.BorderStyle, styles.Bezel, BezelStyle]} >
+      <ReanimatedCustomImage style={[styles.BorderStyle, styles.Highlight]} source={images['image_highlight_overlay']} resizeMode="contain" />
+      </Animated.View>}
     </AnimatedPress>
   )
 })
@@ -672,6 +674,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     cardRefs.current.forEach((card) => {
       card?.setShowCardIcon(0)
+      card?.setBezel(0)
     })
 
     dealing.value = 0
@@ -801,7 +804,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           numberOfSeats={points.numberOfSeats}
           dealing={dealing}
           seatOpen={seat.openBool}
-          showBezel={table?.isTutorial}
+          showBezel={true}
           seatBlackout={seat.blackout}
           isUserCurrent={seat.isUserCurrent}
           blocksNotInitialized={blocksNotInitialized}

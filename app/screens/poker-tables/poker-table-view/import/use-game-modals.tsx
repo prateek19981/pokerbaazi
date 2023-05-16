@@ -31,7 +31,8 @@ import {
   PokerModalCloseTutorial,
   PokerToolTipModal,
   PokerTableTutorialAnimations,
-  PokerTutorialSecondHandModal
+  PokerTutorialSecondHandModal,
+  PokerModalTableInfo
 } from '../../poker-modals'
 import { LobbyBuyInModal } from '../../../home-cash-games/components/lobby-buyin-modal/lobby-buyin-modal'
 import { Device } from '@utils'
@@ -74,7 +75,8 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     closeTutorial: useRef(null),
     tooltip: useRef(null),
     tableTutorialAnimations: useRef(null),
-    tutorialSecondHand: useRef(null)
+    tutorialSecondHand: useRef(null),
+    tableInfo: useRef<Blocks>(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -107,6 +109,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalUserActionRaise) && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} onCloseModal={showMainActions} />}
       {(Device.isRelease || gameTableComponentsConfig.modalUserActionAdvance) && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} onCloseModal={hideAdvanceActions} />}
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalTableInfo ref={modals.tableInfo} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalReJoinTable) && <PokerModalRejoin ref={modals.reJoin} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalFindingOpponents) && table.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
       {(Device.isRelease || gameTableComponentsConfig.modalZoomBuyIn) && table.isZoom && <LobbyBuyInModal ref={modals.zoomBuyIn}/>}

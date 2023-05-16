@@ -88,7 +88,7 @@ export const GameListFunFormats: FunctionComponent<GameListFunFormatsProps> = (p
         containerStyle={styles.SectionBannerContainer}
         contentContainerStyle={styles.FlashScrollableView}
         scrollEnabled={funBanners?.length > 1}
-        data={funBanners}
+        data={funBanners.filter((item) => !(item?.redirectionParams?.extraParams?.superHoldem && !store.AppStaticConfigStore?.superHoldemGameConfig?.superHoldemEnabled))}
         renderItem={renderItem}
         showIndicator={funBanners?.length > 1 ? showCustomScrollbar : false}
         onScroll={onScrollListener}

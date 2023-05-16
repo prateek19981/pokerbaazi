@@ -22,6 +22,11 @@ export interface HomeCashGamesItemInterface {
   imageHeight?: number
   isActiveLeaderBoard?: boolean
   gameType?:string
+  lbPrize?: number
+  rit?: boolean
+  turbo?: boolean
+  rabbit?: boolean
+  replayer?: boolean
 }
 
 export interface ListItemProps {

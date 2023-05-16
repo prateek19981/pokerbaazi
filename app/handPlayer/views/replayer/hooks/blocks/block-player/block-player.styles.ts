@@ -86,15 +86,15 @@ export const styles = StyleSheet.create({
   },
 
   Types: {
-    color: colors.palette.white,
+    color: colors.palette.yellow79,
     fontFamily: fonts.medium,
-    fontSize: 7 * Device.tableScale,
-    lineHeight: 7 * Device.tableScale,
+    fontSize: 7.5 * Device.tableScale,
+    lineHeight: 9 * Device.tableScale,
     textAlign: 'center',
     includeFontPadding: false,
-    paddingTop: 4 * Device.tableScale,
-    paddingBottom: 2 * Device.tableScale,
     zIndex: 2,
+    paddingTop: 6 * Device.tableScale,
+    paddingBottom: 6 * Device.tableScale,
   },
 
   TypesContainer: {

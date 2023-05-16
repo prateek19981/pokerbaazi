@@ -134,8 +134,8 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
       case TOURNEY_DETAILS_STATUS.LATE_REG: {
         trackCustomEventFirebase(TRACK_EVENTS.TOUR_REGISTER_CLICK, store.AuthStore, {
           screenName: store.NavigationState.currentRouteName || "",
-          gameType: GameVariants[tourney.gameId],
-          listType: LOBBY_TYPE[tourney.lobbyId],
+          gameType: GameVariants[tourney.gameId] || GameVariants[tourney.gameType],
+          listType: LOBBY_TYPE[tourney.lobbyId] || tourney?.listType,
           isLateReg: tourneyStatus === TOURNEY_DETAILS_STATUS.LATE_REG
         })
         tourneyDetailsModalRef.current && tourneyDetailsModalRef.current.show()

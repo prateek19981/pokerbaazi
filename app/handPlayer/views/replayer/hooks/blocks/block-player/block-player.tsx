@@ -63,7 +63,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   } = props
 
   const dividerSource = images['image_divider']
-  const dividerWinnerSource = images['image_winner_divider']
   const backgroundSource = images['image_winner_background']
 
   const [highlightPlayer, setHighlightPlayer] = useState(false)
@@ -210,7 +209,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         <Animated.View style={[styles.TypesContainer, typesStyle]}>
           <CustomImage style={styles.TypesBackground} resizeMode={'stretch'} source={backgroundSource} />
           <CustomTextInput style={styles.Types} ref={typesRef} editable={false} multiline={true} numberOfLines={2} />
-          <CustomImage style={styles.TypesDivider} source={dividerWinnerSource} />
         </Animated.View>
         <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
           <View style={styles.Avatar}>

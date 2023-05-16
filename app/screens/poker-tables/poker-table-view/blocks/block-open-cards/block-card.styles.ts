@@ -2,7 +2,7 @@ import { StyleSheet } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
-const BEZEL_WIDTH = 3
+const BEZEL_WIDTH = 1.5
 
 export const cardWidth = 34 * Device.tableScale
 export const percentageWidth = 38 * Device.tableScale
@@ -102,4 +102,10 @@ export const styles = StyleSheet.create({
     height: '100%',
     overflow: 'hidden',
   },
+
+  Highlight: {
+    position: 'absolute',
+    bottom: -2,
+    left: -2
+  }
 })

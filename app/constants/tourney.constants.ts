@@ -130,4 +130,5 @@ export interface TourneyType {
   remainingPlayers?: number
   tourneyShortName?: string
   lobbyId?: number
+  listType?: string
 }

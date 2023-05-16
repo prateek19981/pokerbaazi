@@ -5,7 +5,7 @@ import * as RNFS from 'react-native-fs'
 import Clipboard from '@react-native-community/clipboard'
 
 import { AnimationType, CustomGradient, CustomImage, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTextInput, GenericErrorLottie, IconAvatar, ReanimatedCustomImage, SwipeModal, Icon } from '@components'
-import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, getAvatarIcon, images, TRACK_EVENTS, trackCustomEventFirebase, animateTiming } from '@utils'
+import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, getAvatarIcon, images, TRACK_EVENTS, trackCustomEventFirebase, animateTiming, getGameListType } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -226,12 +226,10 @@ const PokerModalChatComponent = memo(
       }
       const table = store.PokerTables.activeTable
       const gameState = table?.c?.gameState || {}
-      const { isAllInFold = false, isFreeRollTourney = false, isPracticeGame = false, isPrivateTable = false, isSng = false, isTourney = false, isZoomGame = false, gameId } = gameState
-      const listType = isSng ? GAME_LIST_TYPE.SIT_AND_GO : isFreeRollTourney ? GAME_LIST_TYPE.FREE_ROLL : isTourney ? GAME_LIST_TYPE.TOURNAMENT : isAllInFold ? GAME_LIST_TYPE.All_IN_OR_FOLD : isPracticeGame ? GAME_LIST_TYPE.PRACTICE_GAME : isZoomGame ? GAME_LIST_TYPE.ZOOM_GAME : isPrivateTable ? GAME_LIST_TYPE.PRIVATE_GAME : GAME_LIST_TYPE.CASH_GAME
       trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_MESSAGE_SENT, store.AuthStore, {
         chatMessage: `${inputText.current}`,
-        list_type: listType,
-        game_type: GameVariants[gameId] || null,
+        list_type: getGameListType(gameState),
+        game_type: GameVariants[table?.gameId] || null,
         table_id: table?.roomId,
         big_blind: gameState?.gameBigBlind,
         min_buy_in: gameState?.gameMinBuyIn

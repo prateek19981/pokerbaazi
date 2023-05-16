@@ -5,6 +5,7 @@ import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 export const PLAYER_WIDTH = 62 * Device.tableScale
 export const PLAYER_HEIGHT = 90.7 * Device.tableScale
+export const BADGE_HEIGHT = 34 * Device.tableScale
 
 export const styles = StyleSheet.create({
 
@@ -78,7 +79,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: PLAYER_WIDTH * 0.90,
     backgroundColor: colors.palette.black1,
-    height: 34 * Device.tableScale,
+    height: BADGE_HEIGHT,
     width: PLAYER_WIDTH,
     borderRadius: 6 * Device.tableScale,
     borderWidth: 1.3 * Device.tableScale,
@@ -93,14 +94,14 @@ export const styles = StyleSheet.create({
   },
 
   Types: {
-    color: colors.palette.white,
+    color: colors.palette.yellow79,
     fontFamily: fonts.medium,
-    fontSize: 7 * Device.tableScale,
-    lineHeight: 7 * Device.tableScale,
+    fontSize: 7.5 * Device.tableScale,
+    lineHeight: 9 * Device.tableScale,
     textAlign: 'center',
     includeFontPadding: false,
-    paddingTop: 4 * Device.tableScale,
-    paddingBottom: 2 * Device.tableScale,
+    paddingTop: 6 * Device.tableScale,
+    paddingBottom: 6 * Device.tableScale,
   },
 
   TypesContainer: {

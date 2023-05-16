@@ -166,6 +166,15 @@ export const AppDebug = observer(() => {
       key: 'rabbit-tap-count',
       type: 'toggle',
       title: 'Rabbit Tap Count',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: 'super-holdem-info-popup-count',
+      type: 'toggle',
+      title: 'Reset Super Holdem Popup',
+      onPress: onPressMoM3,
+      value: isM0M3User
     },
     {
       key: 'rewards',
@@ -405,6 +414,10 @@ export const AppDebug = observer(() => {
     store.AppStateStore.setAoFBuyInCount(0)
   }
 
+  const resetSuperHoldemPopUpCount = () => {
+    store.AppStateStore.setSuperHoldemStackInfoPopUpCount(0)
+  }
+
   useEffect(() => {
     if (activeTab === 'segment') {
       getNativeDisplayData()
@@ -417,9 +430,9 @@ export const AppDebug = observer(() => {
   }
 
   const ResetContent = ({ type }) => {
-    return ['aof-info-popup-count', 'rabbit-tap-count'].includes(type) ? (
+    return ['aof-info-popup-count', 'rabbit-tap-count', 'super-holdem-info-popup-count'].includes(type) ? (
       <View style={styles.AppSessionContainer}>
-        <CustomPressable onPress={type === 'rabbit-tap-count' ? resetRabbitTapEmoji : resetAofPopUpCount} style={styles.AppSessionSave}>
+        <CustomPressable onPress={type === 'aof-info-popup-count' ? resetAofPopUpCount : type === 'rabbit-tap-count' ? resetRabbitTapEmoji : resetSuperHoldemPopUpCount} style={styles.AppSessionSave}>
           <CustomText style={styles.AppSessionSaveText}>Reset</CustomText>
         </CustomPressable>
       </View>
@@ -480,7 +493,7 @@ export const AppDebug = observer(() => {
                   {menuItem.subTitle ? <CustomText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomText> : null}
                 </View>
                 {
-                  ['app-session-count', 'aof-info-popup-count', 'rabbit-tap-count'].includes(menuItem.key)
+                  ['app-session-count', 'aof-info-popup-count', 'rabbit-tap-count', 'super-holdem-info-popup-count'].includes(menuItem.key)
                     ? <ResetContent type={menuItem.key} />
                     : isToggle
                       ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />

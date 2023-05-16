@@ -72,6 +72,7 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
         serverUrl: tourney.serverUrl,
         tourneyName: tourney.tourneyName,
         tourneyShortName: tourney.tourneyShortName,
+        lobbyId: LOBBY_TYPE.SNG
       }
     })
   }).current

@@ -69,6 +69,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   let height = section.itemHeight
   let marginHorizontalMultiple = 2
   let marginBottomFinal = 16
+  let marginTopFinal = 0
   let marginRightFinal = section.marginRight
   let itemsPerRow = section.itemsPerRow
   if (Device.screenWidth > 500) {
@@ -80,6 +81,9 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
     if (section.forceDimensionsOverride && width > section.itemWidth) width = section.itemWidth
     height = (width * section.itemHeight) / section.itemWidth
     marginBottomFinal = section.marginBottom
+    if (section.marginTop) {
+      marginTopFinal = section.marginTop
+    }
     marginRightFinal = screenMargin
   }
 
@@ -100,7 +104,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
       style={[
         styles.SectionBanner,
         section.itemShadow && styles.SectionBannerShadow,
-        { marginBottom: marginBottomFinal, marginRight: marginRightFinal }
+        { marginBottom: marginBottomFinal, marginRight: marginRightFinal, marginTop: marginTopFinal }
       ]}
     >
       <CustomImage

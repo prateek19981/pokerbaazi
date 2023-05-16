@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     height: BOUNTY_CHIP_HEIGHT,
     backgroundColor: colors.palette.black75,
     borderRadius: BOUNTY_CHIP_HEIGHT / 2,
-    top: -8 * Device.tableScale,
+    top: -4 * Device.tableScale,
     borderWidth: 0.5 * Device.tableScale,
     borderColor: colors.palette.grey70,
 

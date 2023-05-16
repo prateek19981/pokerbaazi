@@ -29,6 +29,8 @@ import { TableNextButton } from './components/table-next-button/table-next-butto
 import { TablePauseButton } from './components/table-pause-button/table-pause-button'
 import { TableRestartButton } from './components/table-restart-button/table-restart-button'
 import { getGameListType } from '../../../utils/game-list-type'
+import { TableInfoButton } from './components/table-info-button/table-info-button'
+import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -411,7 +413,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
     const gameState = table?.c?.gameState
 
     const themeConfig = {
-      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState?.isAllInFold && !gameState?.isZoomGame,
+      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState?.isAllInFold && !gameState?.isZoomGame && !gameState?.isSuperHoldem,
       cardEnabled: true,
       cardBackEnabled: true,
     }
@@ -430,10 +432,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
       <TableRemoveChipsButton sharedComponents={sharedComponents} table={table} />
       {
-        (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable)
+        (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable || table.isSuperHoldem)
           ? null
           : <TableLeaderboardButton ref={ref => { sharedComponents.leaderboardButton.current = ref }} sharedComponents={sharedComponents} table={table} />
       }
+      <TableInfoButton table={table} />
       <TableFTDBonusButton table={table} />
       <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
       {table.isTutorial ? (
@@ -459,6 +462,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
         <TableHandHistoryButton sharedComponents={sharedComponents} table={table}/>
         <TableChatButton sharedComponents={sharedComponents} table={table}/>
+        <TableTopUpButton sharedComponents={sharedComponents} table={table} />
 
         {/* {Device.isDebug ? tests.renderButtons() : null} */}
 

@@ -1,7 +1,7 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CardView, CustomImage, CustomText, Icon } from '@components'
+import { CardView, CustomGradient, CustomImage, CustomText, Icon } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -13,6 +13,7 @@ export const CashGameItem = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
+  const superHoldemColors = [colors.palette.orange25, colors.palette.orangeE8]
 
   const { blinds, buyIn, winLoss, miniGamesTypeId, startGameTime, gameName, onItemPress } = props
   const isZoomGame = gameName === 'zoom'
@@ -59,7 +60,11 @@ export const CashGameItem = (props) => {
     <CardView isTouchable={true} style={styles.Container} onPress={onItemPress}>
       <View style={styles.HeaderContainer}>
         <View style={styles.HeaderIconContainer}>
-          <CustomText style={[styles.MiniGameTypeTag, GameVariantColorPresets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId] || 'NA'}</CustomText>
+          {miniGamesTypeId === 21
+            ? <CustomGradient colors={superHoldemColors} style={styles.SuperHoldemType} useAngle={true} angle={90}>
+          <CustomText style={styles.SuperTag}>{GameVariants[miniGamesTypeId]}</CustomText>
+        </CustomGradient>
+            : <CustomText style={[styles.MiniGameTypeTag, GameVariantColorPresets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId] || 'NA'}</CustomText>}
           {isZoomGame && <CustomImage source={images['image_flash_logo']} style={styles.ZoomTag} />}
           {isAllInFold && <CustomImage source={images['image_aof_tag']} style={styles.AofTag} />}
         </View>

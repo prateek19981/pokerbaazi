@@ -56,6 +56,9 @@ import { supportConfig } from './static-support-config'
 import { handReplayerConfig } from './hand-replayer-config'
 import { rabbitCardsConfig } from './static-rabbit-cards-config'
 import { joinWaitListConfig } from './static-join-waitlist-config'
+import { superHoldemGameConfig } from './super-holdem-game-config'
+import { highlightCardsConfig } from './highlight-cards-config'
+
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
 export const AppStaticConfigData = {
@@ -114,7 +117,9 @@ export const AppStaticConfigData = {
   supportConfig,
   rabbitCardsConfig,
   ngeEnvConfig,
-  joinWaitListConfig
+  joinWaitListConfig,
+  superHoldemGameConfig,
+  highlightCardsConfig
 }
 
 export enum AppTheme {
@@ -222,6 +227,10 @@ const staticConfigActions = (self) => ({
         if (data.ngeEnvConfig) self.ngeEnvConfig = data.ngeEnvConfig
 
         if (data.joinWaitListConfig) self.joinWaitListConfig = data.joinWaitListConfig
+
+        if (data.superHoldemConfig) self.superHoldemGameConfig = data.superHoldemConfig
+
+        if (data.highlightCardsConfig) self.highlightCardsConfig = data.highlightCardsConfig
 
         const homeConfig = data.homeConfig
 
@@ -372,7 +381,9 @@ export const AppStaticConfigModel = types
     handReplayerConfig: types.frozen<any>(AppStaticConfigData.handReplayerConfig),
     rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
     ngeEnvConfig: types.frozen<any>(AppStaticConfigData.ngeEnvConfig),
-    joinWaitListConfig: types.frozen<any>(AppStaticConfigData.joinWaitListConfig)
+    joinWaitListConfig: types.frozen<any>(AppStaticConfigData.joinWaitListConfig),
+    superHoldemGameConfig: types.frozen<any>(AppStaticConfigData.superHoldemGameConfig),
+    highlightCardsConfig: types.frozen<any>(AppStaticConfigData.highlightCardsConfig),
   })
   .volatile(() => ({
     isDefaultConfigFetched: false
@@ -396,6 +407,23 @@ export const AppStaticConfigModel = types
         })
       }
       return tableTags
+    },
+    get cashGameFeatures() {
+      let features = {}
+      if (self.cashGameConfig?.features?.enabled) {
+        self.cashGameConfig?.features?.featureConfig?.forEach(featureItem => {
+          const key = `${featureItem?.gameId}_${featureItem?.bigBlind}`
+          features = {
+            ...features,
+            [key]: {
+              lbPrize: featureItem?.lbPrize,
+              rit: featureItem?.rit,
+              turbo: featureItem?.turbo
+            }
+          }
+        })
+      }
+      return features
     },
     get cashGameBuyInPercent() {
       let buyInData = {}
@@ -466,6 +494,9 @@ export const AppStaticConfigModel = types
       if (!self.biometricsConfig.enabled) {
         self.rootStore.BiometricsStore.toggleBiometrics(false, false)
       }
+    },
+    toggleSuperHoldemGame: () => {
+      self.superHoldemGameConfig = { ...self.superHoldemGameConfig, superHoldemEnabled: !self.superHoldemGameConfig.superHoldemEnabled }
     },
     toggleForceBiometrics: () => {
       self.biometricsConfig = {

@@ -435,11 +435,6 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     if (userStake || userStake === 0) {
       topUpModalRef.current.setBalance(userStake)
     }
-
-    if (userStake < gameMaxBuyIn && userStake > gameMinBuyIn) {
-      _gameMaxBuyIn = Math.floor(userStake)
-    }
-
     topUpModalRef.current.setTopUpData(_gameMinBuyIn, _gameMaxBuyIn, isTopUpAllowed, override, topUpAvailabilityMessage, errorCode)
 
     if (isTopUpAllowed && _gameMaxBuyIn) {

@@ -61,6 +61,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
+  RecommendedStyle: {
+    height: 40,
+    width: 40
+  },
+
   SectionMainTitleNew: {
     fontSize: 16,
     fontFamily: fonts.medium,

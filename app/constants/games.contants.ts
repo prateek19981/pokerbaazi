@@ -16,7 +16,8 @@ export const GameVariantsCards = {
   '2': 4,
   '17': 5,
   '18': 2,
-  '20': 6
+  '20': 6,
+  '21': 3
 }
 
 export const GameVariantsImages = {
@@ -48,6 +49,11 @@ export const GameVariantColorPresets = {
   // 20 - 6 PLO
   '20': {
     backgroundColor: colors.palette.green35,
+  },
+
+  // 21 - Super Hold'em
+  '21': {
+    backgroundColor: colors.palette.orange15,
   },
 }
 

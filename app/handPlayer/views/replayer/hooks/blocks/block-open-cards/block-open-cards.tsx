@@ -43,7 +43,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
     const {
       numberOfCards,
       pointInitial = { y: openCardsCenter.y + 120, x: openCardsCenter.x },
-      pointOpened = { y: openCardsCenter.y - 14, x: openCardsCenter.x },
+      pointOpened = { y: openCardsCenter.y - 18, x: openCardsCenter.x },
       duration: DURATION,
     } = props
 

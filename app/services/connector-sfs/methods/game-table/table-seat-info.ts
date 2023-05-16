@@ -27,13 +27,12 @@ function getUserCards(this: RoomHandler, username) {
 
 function getUserData(this: RoomHandler, username) {
   const userInRoom = this?.sfs?.userManager?.getUserByName(username)
-  const result = { avatarId: null, userId: null, level: null, device: null, location: null }
+  const result = { avatarId: null, level: null, device: null, location: null }
   if (userInRoom) {
     const userThemeSettings = this.getSFSVariable(userInRoom, 'userThemeSettings')
     const sfsUserSpecificData = this.getSFSVariable(userInRoom, 'sfsUserSpecificData')
     if (userThemeSettings) {
       result.avatarId = userThemeSettings.avatarImage
-      result.userId = userThemeSettings.userId
     }
     if (sfsUserSpecificData) {
       result.level = sfsUserSpecificData.level
@@ -431,7 +430,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
     const userData = getUserData.call(this, user.userName)
     result.seats.push({
       seatId: user.seatId - 1,
-      userId: this.parseInt(userData.userId),
+      userId: this.parseInt(user.userId),
       avatarId: this.parseInt(userData.avatarId),
       username: this.parseString(user.userName)?.trim() || 'Anon',
       stake: this.parseFloat(user.userChips),

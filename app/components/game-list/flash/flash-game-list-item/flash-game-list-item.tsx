@@ -2,29 +2,16 @@ import React, { memo, useCallback, useRef } from 'react'
 import { View } from 'react-native'
 
 import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { COIN_TYPE, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
+import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
 import { colors, useTheme } from '@theme'
 import { AnimationType, CustomImage, CustomPressable, CustomText } from '../../../custom-native-components'
 
 import { ListItemProps } from './flash-game-list-item.props'
 import { makeStyles } from './flash-game-list-item.styles'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
-import PlayersIcon from '../../../common-assets/tournament-players-icon.svg'
-import EntryIcon from '../../../common-assets/tournament-entry-icon.svg'
-import { PulsatingDot } from '../../../pulsating-dot'
 
 const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
 const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
-
-const LeaderBoardActiveBadge = () => {
-  const styles = makeStyles(colors, false)
-  return (
-    <View style={styles.ActiveBadge}>
-      <PulsatingDot />
-      <CustomText style={styles.ActiveBadgeText}>Leaderboards Active</CustomText>
-    </View>
-  )
-}
 
 const PracticeBadge = () => {
   const styles = makeStyles(colors, false)
@@ -92,18 +79,17 @@ const DataItem = (props:any) => {
   }
 }
 
-const GameTypeBadge = (props:any) => {
-  const { styles, gameId } = props
+const GameTypeBadge = ({ gameId = 1, styles }) => {
 
   return (
-    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
+    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId], gameId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}>
       <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomText>
     </View>
   )
 }
 
 const FlashExtraBadge = (props:any) => {
-  const { styles, showCustomPracticeBadge = false, isActiveLeaderBoard = false } = props
+  const { styles, showCustomPracticeBadge = false, lbPrize = false } = props
   const helperText = showCustomPracticeBadge
     ? "Play for free & practice your skills"
     : "Fold & Switch To New Table Instantly"
@@ -112,7 +98,13 @@ const FlashExtraBadge = (props:any) => {
       <CustomText style={styles.PracticeGameBadgeHelperText}>{helperText}</CustomText>
       { showCustomPracticeBadge
         ? <PracticeBadge />
-        : isActiveLeaderBoard ? <LeaderBoardActiveBadge /> : null
+        : lbPrize
+          ? <View style={styles.LeaderboardInfoContainer}>
+                <View style={styles.LeaderboardEdge} />
+                <CustomImage source={images.image_cash_item_leaderboard} style={styles.LeaderboardPrizeIcon} />
+                <CustomText style={styles.LeaderboardPrizeText}>{`Win ${convertNumberToCommasKLC(lbPrize)} Daily`}</CustomText>
+              </View>
+          : null
       }
     </View>
   )
@@ -128,9 +120,10 @@ const ZoomBadge = (props:any) => {
 }
 
 const RITBadge = (props:any) => {
-  const { styles } = props
+  const { styles, gameId } = props
+  const position = gameId === 21 ? { left: 108 } : { left: 86 }
   return (
-    <View style={styles.RITBadge}>
+    <View style={{ ...styles.RITBadge, ...position }}>
       <CustomImage source={images['rit_icon']} height={10} width={27}/>
     </View>
   )
@@ -143,7 +136,7 @@ const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (prop
 
   const { item, onPress, onLongPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, isRit, roomName, configId, isActiveLeaderBoard } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, isRit, roomName, configId, lbPrize } = item
 
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
 
@@ -162,7 +155,7 @@ const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (prop
       key: 'blinds',
       type: 'default',
       iconType: 'image',
-      ImageSource: images['image_games_chip'],
+      ImageSource: images.image_games_chip,
       value: getBlindsText(item),
       label: 'Blinds',
       containerStyle: styles.TopContent,
@@ -171,8 +164,8 @@ const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (prop
     {
       key: 'playing',
       type: 'default',
-      iconType: 'svg',
-      ImageSource: PlayersIcon,
+      iconType: 'image',
+      ImageSource: images.image_games_tournament_players,
       value: playersCount || 0,
       label: 'Playing',
       containerStyle: styles.MiddleContent,
@@ -188,8 +181,8 @@ const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (prop
     } : {
       key: 'min-buy-in',
       type: 'default',
-      iconType: 'svg',
-      ImageSource: EntryIcon,
+      iconType: 'image',
+      ImageSource: images.image_games_tournament_entry,
       value: convertNumberToCommasKLC(minBuyIn, true, false, false),
       label: 'Min Buy-in',
       containerStyle: styles.BottomContent,
@@ -224,9 +217,9 @@ const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (prop
 
         <ZoomBadge styles={styles}/>
 
-        { isRit ? <RITBadge styles={styles}/> : null}
+        { isRit ? <RITBadge styles={styles} gameId={gameId} /> : null}
 
-        <FlashExtraBadge styles={styles} showCustomPracticeBadge={showCustomPracticeBadge} isActiveLeaderBoard={isActiveLeaderBoard} />
+        <FlashExtraBadge styles={styles} showCustomPracticeBadge={showCustomPracticeBadge} lbPrize={lbPrize} />
 
         <GameTypeBadge gameId={gameId} styles={styles}/>
 

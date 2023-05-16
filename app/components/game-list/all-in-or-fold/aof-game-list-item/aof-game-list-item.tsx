@@ -2,7 +2,7 @@ import React, { memo, useRef } from 'react'
 import { View } from 'react-native'
 
 import { CustomImage, CustomPressable, CustomText } from '@components'
-import { COIN_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
+import { COIN_TYPE, GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
 import { useTheme } from '@theme'
 import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
 
@@ -58,7 +58,7 @@ const DataItem = (props: any) => {
 const GameTypeBadge = (props: any) => {
   const { styles, gameId } = props
   return (
-    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
+    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId], gameId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}>
       <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomText>
     </View>
   )
@@ -92,7 +92,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     {
       key: 'blinds',
       type: 'default',
-      imageSource: images['image_cash_games_blinds_icon'],
+      imageSource: images.image_games_chip,
       value: getBlindsText(item),
       label: 'Blinds',
       containerStyle: styles.TopContent,
@@ -101,7 +101,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     {
       key: 'playing',
       type: 'default',
-      imageSource: images['image_cash_games_players_icon'],
+      imageSource: images.image_games_tournament_players,
       value: playersCount || 0,
       label: 'Playing',
       containerStyle: styles.MiddleContent,
@@ -110,7 +110,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     {
       key: 'min-buy-in',
       type: 'default',
-      imageSource: images['image_cash_games_buy_in_icon'],
+      imageSource: images.image_games_tournament_entry,
       value: convertNumberToCommasKLC(minBuyIn, true, false, false),
       label: 'Buy-in',
       containerStyle: styles.BottomContent,

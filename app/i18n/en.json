@@ -555,7 +555,16 @@
     "aofHeader": "WELCOME TO ALL-IN OR FOLD",
     "aofInfo": "Game Rules:\n\n• Your chip-stack will be 'RESET' to the initial buy-in of the table before the start of every hand\n\n• If its less, we will automatically top it up from your cash balance\n\n• If its more, extra chips will be automatically credited to your cash balance\n\n• You can change this behaviour by going to the 'Remove Chips' option in the menu",
     "aofStackResetHeader": "STACK RESET & AUTO TOP UP",
-    "aofStackResetInfo": "In every hand your stack will be automatically topped up from your Balance.\nAs you win you can either choose to continue playing with your BUY-IN + WINNING AMOUNT\nOR\nYou can choose to automatically Remove your winnings from your Stack by clicking on the MENU on the top left corner of the table and check “Auto Remove Chips”"
+    "aofStackResetInfo": "In every hand your stack will be automatically topped up from your Balance.\nAs you win you can either choose to continue playing with your BUY-IN + WINNING AMOUNT\nOR\nYou can choose to automatically Remove your winnings from your Stack by clicking on the MENU on the top left corner of the table and check “Auto Remove Chips”",
+    "superHoldemHeader": "Super Hold’em Rules",
+    "superHoldemInfo": "• You will be dealt 3 hole cards to start with\n\n• All players must use at least one of their hole cards (at max 3 hole cards) along with the other community cards to make the best 5 card combination.\n\n• Similar to Texas Hold'em, Super Hold'em game follows the same process of bettings and hand rankings.",
+    "superRule1": "You will be dealt 3 hole cards to start with",
+    "superRule2":"In addition to the 5 community cards, players have to use at least 1 or up-to 3 hole cards to make their best 5 card combination",
+    "superNote": "Similar to Texas Hold’em, Super Hold’em follows the same rules of bettings and hand rankings.",
+    "aofRule1": "Your chip-stack will be ‘RESET’ to the initial buy-in of the table before the start of every hand",
+    "aofRule2": "If its less, we will automatically top it up from your cash balance.",
+    "aofRule3": "If its more, extra chips will be automatically credited to your cash balance.",
+    "aofRule4": "You can change this behaviour by going to the ‘Remove chips’ option in the menu."
   },
 
   "privateTable": {
@@ -582,7 +591,27 @@
   },
 
   "homeCashGame": {
-    "thisIsPrivateTable": "This is a private table please try to open some other table."
+    "thisIsPrivateTable": "This is a private table please try to open some other table.",
+    "rabbitHeader": "Rabbit Hunting",
+    "rabbitDescription": "Peek at the upcoming cards in the deck following the completion of a hand.",
+    "rabbitDescriptionLong": "Allows active players to see the upcoming cards in the deck upon completing their hand. Players generally choose to rabbit hunt to see how their hands would have likely turned out if they had not folded.",
+    "rabbitShowMoreText": "Know More",
+    "turboHeader": "Turbo Tables",
+    "turboDescription": "Super fast tables with shorter turn times",
+    "turboDescriptionLong": "",
+    "turboShowMoreText": "",
+    "ritHeader": "RIT (Run It Twice)",
+    "ritDescription": "Remaining cards are dealt twice when two or more players are all-in before the river.",
+    "ritDescriptionLong": "If 2 or more players are ALL-IN before the river card has been dealt, the players involved can agree to \"Run It Twice\" which means dealing the remaining set of cards 2 times, with half the pot in each instance going to the player making the best hand.",
+    "ritShowMoreText": "Know More",
+    "replayerHeader": "Hand Replayer",
+    "replayerDescription": "Replay your hand by clicking on the hand history icon on the bottom left of your table",
+    "replayerDescriptionLong": "",
+    "replayerShowMoreText": "",
+    "leaderboardsHeader": "Leaderboards",
+    "leaderboardsDescription": "Win from a prize pool of __LB_PRIZE__ in daily leaderboards.",
+    "leaderboardsDescriptionLong": "",
+    "leaderboardsShowMoreText": "View all leaderboards"
   },
 
   "tdsCertificate": {

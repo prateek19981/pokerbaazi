@@ -173,6 +173,7 @@ const pokerTableModelHooks = (self) => ({
     if (self.gameId === GAME_ID.PLO_4) gameNumberOfCards = NUMBER_OF_CARDS.PLO_4
     if (self.gameId === GAME_ID.PLO_5) gameNumberOfCards = NUMBER_OF_CARDS.PLO_5
     if (self.gameId === GAME_ID.PLO_6) gameNumberOfCards = NUMBER_OF_CARDS.PLO_6
+    if (self.gameId === GAME_ID.SUPER_HOLD_EM) gameNumberOfCards = NUMBER_OF_CARDS.SUPER_HOLD_EM
 
     gameState.gameNumberOfSeats = zoomLobbyProperties.gameNumberOfSeats
     gameState.gameNumberOfCards = gameNumberOfCards
@@ -1063,6 +1064,10 @@ const pokerTableViews = (self) => ({
   get isTutorial() {
     return LOBBY_ID.TUTORIAL === self.lobbyId
   },
+
+  get isSuperHoldem() {
+    return self.gameId === GAME_ID.SUPER_HOLD_EM
+  }
 })
 
 export const PokerTableViewNewModel = types

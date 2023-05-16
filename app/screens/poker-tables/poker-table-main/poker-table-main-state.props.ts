@@ -41,6 +41,8 @@ export interface PokerTableHandHistoryItemModel {
   playerDetails: PokerTableHandHistoryPlayerDetails[],
   roundDetails: PokerTableHandHistoryRoundDetails,
   totalPot: number
+  bigBlind?: number
+  smallBlind?: number
 }
 
 export interface PokerTableUserNoteModel {

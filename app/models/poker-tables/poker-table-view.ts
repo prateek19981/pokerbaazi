@@ -1,7 +1,7 @@
 import { Instance, flow, isAlive, types, destroy } from 'mobx-state-tree'
 
 import { Logger, TableConnector } from '@services'
-import { CONNECT_STATUS, CONNECTION_ERROR, GameVariantsCards, LOBBY_ID, COIN_TYPE } from '@constants'
+import { CONNECT_STATUS, CONNECTION_ERROR, GameVariantsCards, LOBBY_ID, COIN_TYPE, GAME_ID } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -418,6 +418,10 @@ const pokerTableViews = (self) => ({
   get isTutorial() {
     return LOBBY_ID.TUTORIAL === self.lobbyId
   },
+
+  get isSuperHoldem() {
+    return self.gameId === GAME_ID.SUPER_HOLD_EM
+  }
 })
 
 export const PokerTableViewModel = types

@@ -55,8 +55,9 @@ const appStaticActions = self => ({
 
         homeBanners.homeLobbyBanners = data.homeLobbyBanners || self.homeBanners.homeLobbyBanners || []
         homeBanners.homePopularFormats = data.homePopularFormats || self.homeBanners.homePopularFormats || []
+        homeBanners.homePopularExtraFormats = data.homePopularExtraFormats || self.homeBanners.homePopularExtraFormats || []
         homeBanners.homeFreeGameFormats = data.homeFreeGameFormats || self.homeBanners.homeFreeGameFormats || []
-        homeBanners.homeFunFormats = data.homeFunFormats || self.homeBanners.homeFunFormats || []
+        homeBanners.homeFunFormats = data.homeFunFormatsV2 || self.homeBanners.homeFunFormats || []
         homeBanners.homeSpecialHighlight = data.homeSpecialHighlight || self.homeBanners.homeSpecialHighlight || []
         homeBanners.homeFeatured = data.homeFeatured || self.homeBanners.homeFeatured || []
         homeBanners.homeOffers = data.homeOffers || self.homeBanners.homeOffers || []
@@ -158,6 +159,7 @@ export const AppConfigData = {
   homeBanners: {
     homeLobbyBanners: [],
     homePopularFormats: [],
+    homePopularExtraFormats: [],
     homeFreeGameFormats: [],
     homeFunFormats: [],
     homeSpecialHighlight: [],

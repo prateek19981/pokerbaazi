@@ -5,14 +5,13 @@ import { observer } from 'mobx-react-lite'
 
 import { GAME_LIST_TYPE } from '@constants'
 import { useStores } from '@models'
-import { countOccurrences, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { countOccurrences, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
 import { CashGameListItem } from '../../cash-games/cash-game-list-item/cash-game-list-item'
 import { CustomHorizontalList } from '../../../custom-horizontal-list'
-import { CustomText } from '../../../custom-native-components'
+import { CustomImage, CustomText } from '../../../custom-native-components'
 
 import { makeStyles } from './cash-game-list-compact.styles'
-import RecommendedIcon from '../../../common-assets/recommended.svg'
 
 interface CashGameListCompactProps {
   showCustomScrollbar?: boolean
@@ -100,7 +99,7 @@ export const CashGameListCompact: FunctionComponent<CashGameListCompactProps> = 
   return (
     <View style={styles.SectionContainer}>
       <Animated.View style={[styles.AnimatedDescription, opacityStyle]}>
-        <RecommendedIcon height={40} width={40} />
+        <CustomImage source={images.image_games_recommended} style={styles.RecommendedStyle}/>
         <CustomText style={styles.SectionMainTitleNew}>Recommended{`\n`}for beginners</CustomText>
       </Animated.View>
       <CustomHorizontalList

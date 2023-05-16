@@ -100,7 +100,7 @@ const Tab = forwardRef((props : any, ref) => {
     } else {
       isZoomGame.value = 0
       tabInfo.gameId = gameId
-      tabTitleRef.current?.setNativeProps({ text: GameVariants[gameId].toUpperCase() })
+      tabTitleRef.current?.setNativeProps({ text: gameId === 21 ? 'SUPER' : GameVariants[gameId].toUpperCase() })
     }
     tabCardsRef.forEach(card => {
       card?.setNativeProps({

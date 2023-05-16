@@ -54,7 +54,7 @@ interface DialogData {
   backdropPressDisabled?: boolean
 }
 
-interface DialogOptions {
+export interface DialogOptions {
   translate?: boolean,
   priority?: string
 }

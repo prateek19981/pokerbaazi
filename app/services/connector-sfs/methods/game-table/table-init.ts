@@ -112,6 +112,7 @@ function getGameNumberOfCards(this:RoomHandler) {
   if (gameId === GAME_ID.PLO_4) gameNumberOfCards = NUMBER_OF_CARDS.PLO_4
   if (gameId === GAME_ID.PLO_5) gameNumberOfCards = NUMBER_OF_CARDS.PLO_5
   if (gameId === GAME_ID.PLO_6) gameNumberOfCards = NUMBER_OF_CARDS.PLO_6
+  if (gameId === GAME_ID.SUPER_HOLD_EM) gameNumberOfCards = NUMBER_OF_CARDS.SUPER_HOLD_EM
 
   return gameNumberOfCards
 
@@ -119,14 +120,13 @@ function getGameNumberOfCards(this:RoomHandler) {
 
 function getUserData(this: RoomHandler, username) {
   const userInRoom = this?.sfs?.userManager?.getUserByName(username)
-  const result = { avatarId: null, userId: null, level: null, device: null, location: null }
+  const result = { avatarId: null, level: null, device: null, location: null }
   if (userInRoom) {
     const userThemeSettings = this.getSFSVariable(userInRoom, 'userThemeSettings')
     const sfsUserSpecificData = this.getSFSVariable(userInRoom, 'sfsUserSpecificData')
 
     if (userThemeSettings) {
       result.avatarId = userThemeSettings.avatarImage
-      result.userId = userThemeSettings.userId
     }
     if (sfsUserSpecificData) {
       result.level = sfsUserSpecificData.level
@@ -184,7 +184,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
 
       result.seats.push({
         seatId: user.seatId - 1,
-        userId: this.parseInt(userData.userId),
+        userId: this.parseInt(user.userId),
         avatarId: this.parseInt(userData.avatarId),
         username: this.parseString(user.userName)?.trim() || 'Anon',
         stake: this.parseFloat(user.userChips),
@@ -217,7 +217,7 @@ function getUserNotesInfo(this: RoomHandler, params: any) {
     for (const user of userNotesInfo) {
       result.push({
         userName: this.parseString(user.opponentUsername),
-        color: this.parseString(user.color),
+        color: this.decodeBase64(this.parseString(user.color)),
         message: this.decodeBase64(this.parseString(user.message))
       })
     }
@@ -234,7 +234,7 @@ function getUserNotes(this: RoomHandler, params: any) {
     for (const player of players) {
       result[this.parseString(player.opponentUsername)] = {
         userName: this.parseString(player.opponentUsername),
-        color: this.parseString(player.color),
+        color: this.decodeBase64(this.parseString(player.color)),
         message: this.decodeBase64(this.parseString(player.message))
       }
     }
@@ -417,6 +417,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const isCashGame = this.parseInt(this.roomProperties.coinType) === COIN_TYPE.CASH
   const isZoomGame = this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME
   const isAllInFold = this.roomProperties.gameType === GAME_TYPE.All_IN_OR_FOLD
+  const isSuperHoldem = this.roomProperties.miniGameTypeId === GAME_ID.SUPER_HOLD_EM
 
   const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === sfsLoginDetails.username) ?? []
   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
@@ -452,6 +453,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     gameOptionRitChecked,
     gameOptionStraddleChecked,
     isAllInFold,
+    isSuperHoldem,
     gameMinBuyIn: this.parseFloat(this.roomProperties.minBuyIn),
     gameMaxBuyIn: this.parseFloat(this.roomProperties.maxBuyIn),
     gameType: this.roomProperties.gameType,
@@ -480,6 +482,19 @@ function getHandStrengthInfo(this: RoomHandler, params: any) {
 
   if (params.playerInfoResponseData?.userBestHand) {
     result.handStrength = this.parseString(HAND_RANK[params.playerInfoResponseData.userBestHand.handRank])
+  }
+
+  result.timestamp = params.timestamp
+
+  return result
+}
+
+function getUserBestHandInfo(this: RoomHandler, params: any) {
+
+  const result: any = {}
+
+  if (params.playerInfoResponseData?.userBestHand) {
+    result.bestHandCards = getFormattedCards.call(this, params.playerInfoResponseData.userBestHand?.bestHandCards)
   }
 
   result.timestamp = params.timestamp
@@ -593,6 +608,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const betChips = getBetChipsInfo.call(this, params)
     const removeChipsData = getRemoveChipsData.call(this, params)
     const waitingListDetails = getWaitingListInfo.call(this, params)
+    const userBestHandInfo = getUserBestHandInfo.call(this, params)
 
     const { isJoinSimilarTableAllowed, maxTablesPerUser } = getJoinSimilarData.call(this, params)
 
@@ -623,6 +639,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       isCashGame,
       isZoomGame,
       isAllInFold,
+      isSuperHoldem,
       anteAmount,
       gameHandId,
       gameMaxBuyIn,
@@ -680,6 +697,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.isZoomGame = isZoomGame
     gameState.isTutorial = isTutorial
     gameState.isAllInFold = isAllInFold
+    gameState.isSuperHoldem = isSuperHoldem
     gameState.anteAmount = anteAmount
     gameState.isProgressiveBounty = isProgressiveBounty
     gameState.gameHandId = gameHandId
@@ -689,6 +707,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.gameType = gameType
 
     gameState.handStrength = handStrengthInfo
+    gameState.userBestHand = userBestHandInfo.bestHandCards
     gameState.isInit = isInit
 
     gameState.gameLevel = gameLevel
@@ -829,6 +848,11 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     if (!params?.seatInfoRsponseData) {
       this.fireAnimationEvent('table-closed', {})
+    }
+
+    // Highlight user best hand cards
+    if (userBestHandInfo.bestHandCards) {
+      this.fireAnimationEvent('table-player-highlight-cards', userBestHandInfo)
     }
 
   } catch (e) {

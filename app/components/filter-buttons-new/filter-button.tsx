@@ -1,11 +1,12 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 
-import { AnimationType, CustomAnimatedText, CustomPressable, CustomText, Icon } from '@components'
+import { AnimationType, CustomAnimatedText, CustomImage, CustomPressable, CustomText, Icon } from '@components'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './filter-buttons-new.styles'
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
 import { Animated, View } from 'react-native'
+import { images } from '@utils'
 
 export interface ButtonChildProps {
   onPress: any
@@ -116,6 +117,7 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
       style={[styles.ButtonBorder, styles.ButtonBorderNormal, borderColorStyle]}
       onPress={() => !!onPress && onPress(index, animatedValueRef.current)}
     >
+      {/* {title === ' HOLD\'EM' && <CustomImage source={images['image_super_holdem_logo']} width={16} height={16} />} */}
       <CustomAnimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{title}</CustomAnimatedText>
       <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
         <Icon

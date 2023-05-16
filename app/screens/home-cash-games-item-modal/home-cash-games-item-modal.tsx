@@ -83,7 +83,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           straddle: item.straddle,
           isPrivate: item.isPrivate,
           isAnonymous: item.isAnonymous,
-          gameType: GameVariants[item.gameType],
+          gameType: item.gameId ? GameVariants[item.gameId] : GameVariants[item.gameType],
           listType,
           screenName: store.NavigationState.currentRouteName || ""
         },

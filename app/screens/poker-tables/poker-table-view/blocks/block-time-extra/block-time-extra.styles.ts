@@ -2,37 +2,38 @@ import { StyleSheet } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
+import { BADGE_HEIGHT, PLAYER_WIDTH } from '../block-player/block-player.styles'
+import { TOP_UP_MARGIN, TOP_UP_SIZE } from '../../components/table-top-up-button/table-top-up-button.styles'
+
+const EXTRA_TIME_ICON_SIZE = 26 * Device.tableScale
+const EXTRA_TIME_ICON_MARGIN = TOP_UP_MARGIN + TOP_UP_SIZE + (8 * Device.tableScale)
 
 export const styles = StyleSheet.create({
 
   Container: {
     position: 'absolute',
-    bottom: 8 * Device.tableScale,
-    left: 70 * Device.tableScale,
-    height: 28 * Device.tableScale,
-    width: 28 * Device.tableScale,
+    bottom: 2,
+    left: -Device.tableShiftHorizontal + (Device.screenWidth / 2) - (PLAYER_WIDTH / 2) - EXTRA_TIME_ICON_SIZE - EXTRA_TIME_ICON_MARGIN,
+    height: BADGE_HEIGHT,
+    width: EXTRA_TIME_ICON_SIZE,
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: Z_INDEX_BLOCKS.TIMING_EXTRA_TIMER,
   },
 
   Icon: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    right: 0,
-    bottom: 0,
+    height: EXTRA_TIME_ICON_SIZE,
+    width: EXTRA_TIME_ICON_SIZE,
+    alignItems: 'center',
+    justifyContent: 'center'
   },
 
   Text: {
-    left: 0,
-    top: 2.5 * Device.tableScale,
-    right: 0,
-    bottom: 0,
+    top: 2 * Device.tableScale,
     padding: 0,
     color: colors.palette.black,
     includeFontPadding: false,
-    fontSize: 10,
+    fontSize: 10 * Device.tableScale,
     textAlign: 'center',
   },
 

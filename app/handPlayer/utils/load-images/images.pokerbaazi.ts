@@ -98,8 +98,7 @@ export const images = {
 
   // winner
   image_winner_top_glow: getImageSource(require('../../views/replayer/hooks/blocks/block-winner/assets/winner-top-glow.png')),
-  image_winner_divider: getImageSource(require('../../views/replayer/hooks/blocks/block-winner/assets/divider.png')),
-  image_winner_background: getImageSource(require('../../views/replayer/hooks/blocks/block-winner/assets/background.png')),
+  image_winner_background: getImageSource(require('../../views/replayer/hooks/blocks/block-winner/assets/background.webp')),
 
   // hand player
   play: getImageSource(require('../../views/replayer/assets/play.webp')),

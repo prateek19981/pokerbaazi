@@ -64,7 +64,7 @@ const Loader = () => (
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards, funBanners } = props
 
-  const showFunBanners = gameListType === GAME_LIST_TYPE.CASH_GAME && !filterDetails.flash
+  const showFunBanners = gameListType === GAME_LIST_TYPE.CASH_GAME && !filterDetails.flash && !filterDetails.superHoldem
 
   const data = useMemo(() => {
     const mergedData = list
@@ -92,7 +92,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
       return <FlashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     }
     if (Device.isFull) {
-      return <CashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
+      return <CashGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0} />
     } else {
       return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     }

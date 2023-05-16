@@ -50,7 +50,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
     points,
     blocksNotInitialized,
     pointInitial = { y: openCardsCenter.y + 120, x: openCardsCenter.x },
-    pointOpened = { y: openCardsCenter.y - 14, x: openCardsCenter.x },
+    pointOpened = { y: openCardsCenter.y - 18, x: openCardsCenter.x },
     duration: DURATION,
   } = props
 
@@ -213,6 +213,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
     await Promise.all([
       cardRefs.current.map(async card => {
         card.setCard('CB')
+        card?.setBezel(0)
         await card.setVisibility(false, false)
         await card.setPosition({ x: 0, y: 0 }, false)
       })
@@ -234,6 +235,12 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
     updateCards: (deck: DeckType) => {
       cardRefs.current.forEach((card) => card.setDeck(deck, deck))
     },
+    highlightCards: (highlightCards: CardType[]) => {
+      cardRefs.current.forEach((cardRef) => {
+        const card = cardRef.getCard()
+        cardRef.setBezel(highlightCards.includes(card))
+      })
+    }
 
   }))
 
@@ -250,8 +257,9 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
         size={size}
         visibility={false}
         supportFlip={true}
-        supportBezel={false}
+        supportBezel={true}
         supportShade={false}
+        bezel={false}
         style={{ zIndex: -10 + (index <= 2 ? key : -key) }}
         blocksNotInitialized={blocksNotInitialized}
         ref={(ref) => { cardRefs.current[key] = Object.assign({}, { index, rit, type }, ref) }}

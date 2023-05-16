@@ -228,4 +228,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 6,
     display: 'none',
   } as ViewStyle,
+
+  Flex: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'flex-end',
+  },
+
+  Image: {
+    marginRight: -6
+  }
 })

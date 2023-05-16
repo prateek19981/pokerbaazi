@@ -1,7 +1,8 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { ImageStyle, Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
 
 export const CARD_HEIGHT = 84
+export const CARD_HEIGHT_WITH_FOOTER = 116
 const CARD_HEIGHT_CUSTOM_PRACTICE = 116
 const CARD_MARGIN_HORIZONTAL = 16
 const CARD_BORDER_RADIUS = 12
@@ -11,6 +12,79 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 8,
     height: CARD_HEIGHT,
   } as ViewStyle,
+
+  CardViewWithFooter: {
+    height: CARD_HEIGHT_WITH_FOOTER,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.blue1CF2 : colors.palette.greyEC,
+  } as ViewStyle,
+
+  CardViewFooter: {
+    height: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
+    marginHorizontal: 1.5,
+    bottom: 1,
+    backgroundColor: isDark ? colors.palette.blue1CF2 : colors.palette.blue2SK,
+    borderBottomLeftRadius: 10,
+    borderBottomRightRadius: 10,
+    alignItems: 'center',
+    paddingLeft: 8,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  } as ViewStyle,
+
+  FeatureContainer: {
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  LeaderboardInfoContainer: {
+    width: 130,
+    backgroundColor: colors.palette.orangeFB30,
+    height: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderBottomRightRadius: 10,
+    justifyContent: 'center',
+    paddingRight: 8,
+  } as ViewStyle,
+
+  LeaderboardEdge: {
+    width: 0,
+    height: 0,
+    backgroundColor: colors.palette.transparent,
+    borderStyle: "solid",
+    borderRightWidth: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
+    borderTopWidth: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
+    borderRightColor: colors.palette.transparent,
+    borderTopColor: colors.palette.orangeFB30,
+    transform: [{ rotate: "180deg" }],
+    left: -30,
+    position: 'absolute',
+  } as ViewStyle,
+
+  LeaderboardPrizeIcon: {
+    width: 14,
+    height: 14,
+    marginHorizontal: 4,
+  } as ImageStyle,
+
+  LeaderboardPrizeText: {
+    fontSize: 12,
+    color: colors.palette.orange43,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  FeatureIconContainer: {
+
+  } as ViewStyle,
+
+  FeatureIconContainerHitSlop: {
+    top: 10,
+    bottom: 10,
+  } as Insets,
+
+  FeatureIcon: {
+    marginHorizontal: 8,
+  },
 
   PlaceholderGameTypeBadge: {
     width: 75,
@@ -41,6 +115,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 2,
     overflow: 'hidden',
     elevation: 1000,
+  } as ViewStyle,
+
+  GameTypeBadgeSuperHoldem: {
+    minWidth: 84,
   } as ViewStyle,
 
   ActiveBadge: {
@@ -196,7 +274,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 46,
     height: 20,
     top: -10,
-    left: 86,
     elevation: 1000,
     paddingHorizontal: 10,
     paddingVertical: 1,
@@ -353,4 +430,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 12,
   } as TextStyle,
+
+  SuperCardViewGradient: {
+    borderWidth: 0.2,
+    borderColor: colors.palette.yellow232,
+    backgroundColor: isDark ? colors.palette.black1C : colors.palette.orangeF4,
+  } as ViewStyle,
+
 })

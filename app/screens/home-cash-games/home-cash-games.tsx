@@ -1,4 +1,4 @@
-import React, { Fragment, FunctionComponent, useCallback, useEffect, useRef, useState } from 'react'
+import React, { Fragment, FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, View } from 'react-native'
 import { CommonActions, StackActions, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -16,6 +16,7 @@ import { LobbyBuyInModal, AOFModalBuyIn } from './components'
 import { HomeCashGamesSortModal } from '../home-cash-games-sort-modal/home-cash-games-sort-modal'
 
 import { makeStyles } from './home-cash-games.styles'
+import { DialogOptions } from '../../models/toaster'
 
 const screenId = 'CashGameListing'
 export interface HomeCashGamesProps {
@@ -127,9 +128,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const BuyInContainer: any = Device.isAndroid && isPracticeGames ? Portal : Fragment
   const buyInContainerProps: any = Device.isAndroid && isPracticeGames ? { hostName: 'PracticeGames' } : {}
 
-  const openDialog = (header, message, note = '', status = DIALOG_STATE.SORRY, buttons = []) => {
-    store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons })
-  }
+  const openDialog = useRef((header, message, note = '', status = DIALOG_STATE.SORRY, buttons = [], options: DialogOptions = {}) => {
+    store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons }, options)
+  }).current
 
   const showServerFullDialog = useRef(() => {
     openDialog('accountApi.warning', 'accountApi.allTablesOccupied')
@@ -190,7 +191,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }).current
 
   const onLongPress = useRef((item) => {
-    if (item.lobbyId === LOBBY_ID.ZOOM_GAME) {
+    if (item.lobbyId === LOBBY_ID.ZOOM_GAME || (item.lobbyId === LOBBY_ID.RING_GAME && item.newGameEngine && !item.isAutoJoinEnabled)) {
       handleJoinGame(item)
     } else {
       navigation.navigate('HomeCashGamesItemModal', { item })
@@ -311,6 +312,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
       </Tooltip>
     </View>
   )
+
+  const filters = useMemo(() => {
+    return isAof ? AOF_FILTERS : CASH_GAME_FILTERS.filter((item) => !(item.key === 'superHoldem' && !store.AppStaticConfigStore.superHoldemGameConfig.superHoldemEnabled))
+  }, [isAof])
   return (
     <View style={styles.Container}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
@@ -324,11 +329,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
                 onBackButtonPress={onBackButtonPress}
               />
               <FilterButtonsNew
-                filters={isAof ? AOF_FILTERS : CASH_GAME_FILTERS}
+                filters={filters}
                 filterDetails={filterDetails}
                 onPress={store.isNewServerFull ? showServerFullDialog : null}
                 onViewAllFiltersPress={onViewAllFiltersPress}
-                eventName={TRACK_EVENTS.CASH_FILTER_APPLIED}
+                eventName={isAof ? TRACK_EVENTS.ALLIN_OR_FOLD_FILTER_APPLIED : TRACK_EVENTS.CASH_FILTER_APPLIED}
                 mainFilterTitle={'Sort'}
               />
             </>

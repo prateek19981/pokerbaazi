@@ -313,6 +313,7 @@ export const TRACK_EVENTS = {
   NOTES_POP_UP_CLOSED: 'notes_pop_up_closed',
   NOTES_POP_UP_CANCELLED: 'notes_pop_up_cancelled',
   COLOR_TAGGED: 'color_tagged',
+  SUPER_HOLDEM_INFO_BUTTON: 'super_holdem_info_button',
 
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,

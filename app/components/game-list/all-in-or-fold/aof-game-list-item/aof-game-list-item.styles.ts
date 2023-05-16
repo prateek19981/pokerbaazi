@@ -55,6 +55,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       elevation: 1000,
     } as ViewStyle,
 
+    GameTypeBadgeSuperHoldem: {
+      minWidth: 84,
+    } as ViewStyle,
+
     CardView: {
       marginHorizontal: CARD_MARGIN_HORIZONTAL,
       marginVertical: 12,

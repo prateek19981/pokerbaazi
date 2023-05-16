@@ -568,6 +568,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
     let roundedMinBuyIn = Math.ceil(gameMinBuyIn)
     let roundedMaxBuyIn = Math.floor(gameMaxBuyIn)
+    let actualInitialBuyIn = initialBuyIn
 
     if (gameMinBuyIn === gameMaxBuyIn) {
       roundedMinBuyIn = gameMinBuyIn
@@ -577,6 +578,8 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     if (userStake < gameMaxBuyIn && userStake > gameMinBuyIn) {
       roundedMaxBuyIn = Math.floor(userStake)
     }
+
+    if (actualInitialBuyIn > roundedMaxBuyIn) actualInitialBuyIn = roundedMaxBuyIn
 
     buyInModalRef.current?.setMessageCode(messageCode)
 
@@ -591,9 +594,9 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     if (reserveSeatTimer) {
       buyInModalRef.current?.setMinBuyInRef(roundedMinBuyIn)
       buyInModalRef.current?.setMaxBuyInRef(roundedMaxBuyIn)
-      buyInModalRef.current?.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn, initialBuyIn)
-      buyInModalRef.current?.setSliderContent(initialBuyIn)
-      buyInModalRef.current?.setBuyInInput(initialBuyIn)
+      buyInModalRef.current?.setBuyInData(roundedMinBuyIn, roundedMaxBuyIn, actualInitialBuyIn)
+      buyInModalRef.current?.setSliderContent(actualInitialBuyIn)
+      buyInModalRef.current?.setBuyInInput(actualInitialBuyIn)
 
       let count = reserveSeatTimer
       buyInModalRef.current?.setCountDown(count)

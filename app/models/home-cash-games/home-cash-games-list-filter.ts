@@ -1,7 +1,7 @@
 import { types } from 'mobx-state-tree'
 import { COIN_TYPE, GAME_LIST_TYPE } from '@constants'
 
-export const filters = ['Texas', 'PLO', 'Low', 'Mid', 'High']
+export const filters = ['Texas', 'PLO', 'Super Hold\'em', 'Low', 'Mid', 'High']
 
 const lowBlinds = { small: 5, big: 10 }
 const midLowerBlinds = { small: 10, big: 20 }
@@ -19,6 +19,7 @@ export const defaultFilterValues = {
   sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
   gameTypeTexas: false,
   gameTypePlo: false,
+  superHoldem: false,
   flash: false,
   vip: false,
   blindsLow: false,
@@ -32,6 +33,7 @@ export const HomeCashGamesListFilterModel = types
     sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
     gameTypeTexas: false,
     gameTypePlo: false,
+    superHoldem: false,
     vip: false,
     blindsLow: false,
     blindsMid: false,
@@ -46,6 +48,7 @@ export const HomeCashGamesListFilterModel = types
       self.gameTypeTexas && counter++
       self.gameTypePlo && counter++
       self.flash && counter++
+      self.superHoldem && counter++
       return counter
     },
 
@@ -89,9 +92,11 @@ export const HomeCashGamesListFilterModel = types
 
     getGameTypeFilteredResult(item) {
       return (
-        (!self.gameTypePlo && !self.gameTypeTexas) ||
+        (!self.gameTypePlo && !self.gameTypeTexas && !self.superHoldem) ||
         (self.gameTypeTexas && (item.gameId === 1 || item.gameId === 18)) ||
-        (self.gameTypePlo && (item.gameId === 17 || item.gameId === 20 || item.gameId === 2))
+        (self.gameTypePlo && (item.gameId === 17 || item.gameId === 20 || item.gameId === 2)) ||
+        (self.superHoldem && item.gameId === 21)
+
       )
     },
 

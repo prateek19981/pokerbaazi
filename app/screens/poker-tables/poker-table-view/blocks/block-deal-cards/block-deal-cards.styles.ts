@@ -7,7 +7,7 @@ export const CARD_WIDTH = 34 * Device.tableScale
 export const CARD_HEIGHT = 48 * Device.tableScale
 
 export const DEAL_CARD_SCALE = 0.4
-export const DEAL_CARD_SCALE_OPEN = 0.85
+export const DEAL_CARD_SCALE_OPEN = 0.95
 export const DEAL_CARD_SCALE_OPEN_USER_CURRENT = 1
 export const DEAL_CARD_OFFSET_HORIZONTAL = (CARD_WIDTH / 2)
 export const DEAL_CARD_PLAYER_OFFSET_HORIZONTAL = 20 * Device.tableScale
@@ -60,7 +60,7 @@ export const styles = StyleSheet.create({
     borderColor: colors.palette.orange20,
     backgroundColor: colors.transparent,
     borderRadius: 4,
-    borderWidth: 2 * Device.tableScale,
+    borderWidth: 1.5 * Device.tableScale,
   },
 
   BorderStyle: {
@@ -102,7 +102,7 @@ export const styles = StyleSheet.create({
     paddingTop: 0,
     paddingBottom: 0,
     includeFontPadding: false,
-    top: PERCENTAGE_HEIGHT / 2,
+    top: 2,
     left: 0
   },
 
@@ -113,5 +113,11 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     elevation: 20,
   },
+
+  Highlight: {
+    position: 'absolute',
+    bottom: 0,
+    left: -3
+  }
 
 })

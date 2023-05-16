@@ -102,6 +102,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DataItemIcon: {
     paddingHorizontal: 2
-  } as ViewStyle
+  } as ViewStyle,
+
+  SuperHoldemType: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 8,
+    paddingVertical: 1,
+    borderRadius: 2,
+  } as ViewStyle,
+
+  SuperTag: {
+    fontSize: 10,
+    lineHeight: 15,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    textTransform: 'uppercase',
+  } as TextStyle
 
 })
