@@ -31,8 +31,8 @@ const MovingPointer = forwardRef((props:any, ref) => {
     }
   })
 
-  const hide = async () => {
-    containerRef.current.setNativeProps({ display: 'none' })
+  const hide = () => {
+    containerRef.current?.setNativeProps({ display: 'none' })
   }
   const show = async () => {
     containerRef.current.setNativeProps({ display: 'flex' })
@@ -306,13 +306,6 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                 <CustomText style={styles.RaiseButtonTitle}>Raise</CustomText>
               </CustomPressable>
             </View>
-            {/* {table?.isTutorial ? ( */}
-            {/*  <Animated.View ref={movingPointerRef} style={[styles.LottieContainer, movingPointerStyle]}> */}
-            {/*    <CustomLottieView style={styles.pulseLottie} source={pulseLottie} resizeMode={'contain'} loop={true} autoPlay={true} /> */}
-            {/*    <CustomLottieView style={styles.pointerLottie} source={pointerLottie} resizeMode={'contain'} loop={true} autoPlay={true} /> */}
-            {/*  </Animated.View> */}
-            {/* ) : null} */}
-
             {table.isTutorial ? <MovingPointer ref={movingPointerRef}/> : null}
             <View style={styles.SliderButtonContainer}>
               <SliderButton title={'+'} onPress={onSliderIncrease} customStyle={styles.AddButtonContainer} />

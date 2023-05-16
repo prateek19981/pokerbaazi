@@ -3,13 +3,13 @@ import { Animated, View } from 'react-native'
 
 import { Button, CustomLottieView, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
+import { Device } from '@utils'
 
 import { styles } from './poker-modal-player-action-tutorial.styles'
 import { PokerModalPlayerActionTutorialProps } from './poker-modal-player-action-tutorial.props'
 
 import pointerLottie from './assets/finger-gesture.json'
 import pulseLottie from './assets/pulse.json'
-import { Device } from '@utils'
 
 export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalPlayerActionTutorialProps> = memo(
   forwardRef((props, ref) => {
@@ -28,14 +28,12 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
         duration: 0,
         useNativeDriver: true,
       }).start()
-      actionsContainerRef.current &&
-        actionsContainerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
+      actionsContainerRef.current?.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
     }).current
 
     const show = useRef((data) => {
       data && setData(data)
-      actionsContainerRef.current &&
-        actionsContainerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
+      actionsContainerRef.current?.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
 
       Animated.timing(opacity, {
         toValue: 1,
@@ -89,16 +87,19 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
       LOTTIE_POSITION[actionData?.actionButton]?.callback()
     }
 
+    const pointerStyle = {
+      left: LOTTIE_POSITION[actionData?.actionButton]?.value,
+      opacity: actionData ? 1 : 0
+    }
+
     return (
       <>
         <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
-          <View style={[styles.LottieContainer, { left: LOTTIE_POSITION[actionData?.actionButton]?.value }]}>
-            <View>
-              <CustomLottieView style={styles.pulseLottie} source={pulseLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-              <CustomLottieView style={styles.pointerLottie} source={pointerLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-            </View>
+          <View style={[styles.LottieContainer, pointerStyle]}>
+            <CustomLottieView style={styles.pulseLottie} source={pulseLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
+            <CustomLottieView style={styles.pointerLottie} source={pointerLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
           </View>
-          <View style={[styles.TransparentContainer, { left: LOTTIE_POSITION[actionData?.actionButton]?.value }]}>
+          <View style={[styles.TransparentContainer, pointerStyle]}>
             <CustomTouchableOpacity style={styles.Transparent} activeOpacity={1} onPress={handleOnPressButton}></CustomTouchableOpacity>
           </View>
 
