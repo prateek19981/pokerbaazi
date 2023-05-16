@@ -24,6 +24,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const { table, onCloseModal } = props
     const store = useStores()
     const movingPointer = useSharedValue(-1)
+    const movingPointerRef = useRef(null)
 
     const isPLO = () => {
       return (table?.gameId === 2 || table?.gameId === 17 || table?.gameId === 20)
@@ -38,11 +39,9 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const userBalance = user[0]?.stake
     const isRaiseVisible = useRef(false)
 
-    const [raiseValue, setRaiseValue] = useState<number>(0)
-    const [callAmount, setCallAmount] = useState<number>(0)
-    const [reload, forceReload] = useState<boolean>(false)
-    const [showRaiseAction, setShowRaiseAction] = useState<boolean>(false)
-    const [showMovingPointer, setShowMovingPointer] = useState<boolean>(false)
+    const [raiseValue, setRaiseValue] = useState(0)
+    const [callAmount, setCallAmount] = useState(0)
+    const [reload, forceReload] = useState(false)
 
     const raiseRefValue = useRef(0)
     const step = useRef(0.2 * (gameState?.gameBigBlind || 1))
@@ -54,6 +53,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     }).current
     let prevSliderValue = useRef(0).current
 
+    const raiseActionRef = useRef(null)
     const raiseSliderRef = useRef(null)
     const raiseInputRef = useRef(null)
 
@@ -90,20 +90,20 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const hide = useRef(() => {
       isRaiseVisible.current = false
-      setShowRaiseAction(false)
+      raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative', opacity: 0 } })
       if (table.isTutorial) {
-        setShowMovingPointer(false)
+        movingPointerRef.current.setNativeProps({ display: 'none' })
       }
     }).current
 
     const show = useRef(() => {
       isRaiseVisible.current = true
-      setShowRaiseAction(true)
+      raiseActionRef.current && raiseActionRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute', opacity: 1 } })
 
       if (table.isTutorial) {
-        setShowMovingPointer(true)
+        movingPointerRef.current.setNativeProps({ display: 'flex' })
         animateTiming(movingPointer, 1, { duration: 3200 }).then(() => {
-          setShowMovingPointer(false)
+          movingPointerRef.current.setNativeProps({ display: 'none' })
         })
       }
     }).current
@@ -242,10 +242,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       }
     })
 
-    if (!showRaiseAction) return <></>
-
     return (
-      <View style={styles.Container}>
+      <View ref={raiseActionRef} style={styles.Container}>
         <CustomPressable animated={false} onPress={onCloseModal}>
           <View style={styles.SubContainer}>
             <View style={styles.ButtonContainer}>
@@ -293,12 +291,12 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                 <CustomText style={styles.RaiseButtonTitle}>Raise</CustomText>
               </CustomPressable>
             </View>
-            {table?.isTutorial && showMovingPointer && (
-              <Animated.View style={movingPointerStyle}>
+            {table?.isTutorial ? (
+              <Animated.View ref={movingPointerRef} style={[styles.LottieContainer, movingPointerStyle]}>
                 <CustomLottieView style={styles.pulseLottie} source={pulseLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
                 <CustomLottieView style={styles.pointerLottie} source={pointerLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
               </Animated.View>
-            )}
+            ) : null}
             <View style={styles.SliderButtonContainer}>
               <SliderButton title={"+"} onPress={onSliderIncrease} customStyle={styles.AddButtonContainer} />
               <View style={styles.DividerContainer} />
