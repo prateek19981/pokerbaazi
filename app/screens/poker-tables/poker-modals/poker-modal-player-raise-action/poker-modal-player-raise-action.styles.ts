@@ -11,8 +11,8 @@ export const styles = StyleSheet.create({
     right: 0,
     bottom: actionBottomPlacement,
     zIndex: Z_INDEX_MODALS.PLAYER_RAISE_ACTION,
-    display: 'none',
-    position: 'relative',
+    // display: 'none',
+    // position: 'relative',
     opacity: 0
   } as ViewStyle,
 

@@ -1,10 +1,10 @@
-import React, { forwardRef, useRef, useImperativeHandle, Ref, useReducer } from 'react'
+import React, { forwardRef, useRef, useImperativeHandle, Ref, useState } from 'react'
 import { StyleProp, TextInput, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue } from 'react-native-reanimated'
 import { styles, PLAYER_WIDTH } from './status-labels.styles'
 import { Device, images, animateTiming } from '@utils'
 import { DURATION_TYPE } from '../../../poker-table-view.config'
-import { CustomTextInput, ReanimatedCustomImage } from '@components'
+import { CustomText, ReanimatedCustomImage } from '@components'
 
 export interface StatusLabelsVars {
   playerTurnValue: React.MutableRefObject<string>,
@@ -54,47 +54,28 @@ export interface StatusLabelsProps {
   blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
-const badges = [
-  { value: StatusLabelsType.Call, title: 'Call', style: Object.assign({}, styles.BadgeCall, styles.FontMiddle), },
-  { value: StatusLabelsType.Fold, title: 'Fold', style: Object.assign({}, styles.BadgeFold, styles.FontMiddle), },
-  { value: StatusLabelsType.Raise, title: 'Raise', style: Object.assign({}, styles.BadgeCall, styles.BadgeRaise, styles.FontMiddle), },
-  { value: StatusLabelsType.Check, title: 'Check', style: Object.assign({}, styles.BadgeCheck, styles.FontMiddle), },
-  { value: StatusLabelsType.AllIn, title: 'All in', style: Object.assign({}, styles.BadgeAllIn, styles.FontMiddle), },
-  { value: StatusLabelsType.Straddle, title: 'Straddle', style: Object.assign({}, styles.BadgeStraddle, styles.FontMiddle), },
-  { value: StatusLabelsType.SB, title: 'SB', style: Object.assign({}, styles.BadgeSB, styles.FontMiddle), },
-  { value: StatusLabelsType.BB, title: 'BB', style: Object.assign({}, styles.BadgeBB, styles.FontMiddle), },
-  { value: StatusLabelsType.Muck, title: 'Muck', style: Object.assign({}, styles.BadgeMuck, styles.FontMiddle), },
-  { value: StatusLabelsType.WaitingForBlinds, title: 'Waiting for Blinds', style: Object.assign({}, styles.BadgeWaitingForBlinds, styles.FontSmall), },
-  { value: StatusLabelsType.WaitingForRebuy, title: 'Waiting For Rebuy', style: Object.assign({}, styles.BadgeWaitingForRebuy, styles.FontSmall), },
-  { value: StatusLabelsType.ExtraTime, title: 'Extra Time', style: Object.assign({}, styles.BadgeExtraTime, styles.FontSmall), },
-  { value: StatusLabelsType.DisconnectedTime, title: 'Disconnect Time', style: Object.assign({}, styles.BadgeDisconnectedTime, styles.FontSmall), }
-]
+const badges = {
+  [StatusLabelsType.Call]: { value: StatusLabelsType.Call, title: 'Call', style: Object.assign({}, styles.BadgeCall, styles.FontMiddle), },
+  [StatusLabelsType.Fold]: { value: StatusLabelsType.Fold, title: 'Fold', style: Object.assign({}, styles.BadgeFold, styles.FontMiddle), },
+  [StatusLabelsType.Raise]: { value: StatusLabelsType.Raise, title: 'Raise', style: Object.assign({}, styles.BadgeCall, styles.BadgeRaise, styles.FontMiddle), },
+  [StatusLabelsType.Check]: { value: StatusLabelsType.Check, title: 'Check', style: Object.assign({}, styles.BadgeCheck, styles.FontMiddle), },
+  [StatusLabelsType.AllIn]: { value: StatusLabelsType.AllIn, title: 'All in', style: Object.assign({}, styles.BadgeAllIn, styles.FontMiddle), },
+  [StatusLabelsType.Straddle]: { value: StatusLabelsType.Straddle, title: 'Straddle', style: Object.assign({}, styles.BadgeStraddle, styles.FontMiddle), },
+  [StatusLabelsType.SB]: { value: StatusLabelsType.SB, title: 'SB', style: Object.assign({}, styles.BadgeSB, styles.FontMiddle), },
+  [StatusLabelsType.BB]: { value: StatusLabelsType.BB, title: 'BB', style: Object.assign({}, styles.BadgeBB, styles.FontMiddle), },
+  [StatusLabelsType.Muck]: { value: StatusLabelsType.Muck, title: 'Muck', style: Object.assign({}, styles.BadgeMuck, styles.FontMiddle), },
+  [StatusLabelsType.WaitingForBlinds]: { value: StatusLabelsType.WaitingForBlinds, title: 'Waiting for Blinds', style: Object.assign({}, styles.BadgeWaitingForBlinds, styles.FontSmall), },
+  [StatusLabelsType.WaitingForRebuy]: { value: StatusLabelsType.WaitingForRebuy, title: 'Waiting For Rebuy', style: Object.assign({}, styles.BadgeWaitingForRebuy, styles.FontSmall), },
+  [StatusLabelsType.ExtraTime]: { value: StatusLabelsType.ExtraTime, title: 'Extra Time', style: Object.assign({}, styles.BadgeExtraTime, styles.FontSmall), },
+  [StatusLabelsType.DisconnectedTime]: { value: StatusLabelsType.DisconnectedTime, title: 'Disconnect Time', style: Object.assign({}, styles.BadgeDisconnectedTime, styles.FontSmall), }
+
+}
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
-const BADGE_ACTIONS = {
-  RESET: 'RESET',
-  SET_INFO: 'SET_INFO',
-}
-
-const badgeReducer = (state: any, action: any) => {
-  const { type, payload } = action
-  switch (type) {
-    case BADGE_ACTIONS.RESET:
-      return {
-        ...state,
-        badgeTitle: '',
-        badgeStyle: {},
-      }
-    case BADGE_ACTIONS.SET_INFO:
-      return {
-        ...state,
-        badgeTitle: payload.badgeTitle,
-        badgeStyle: payload.badgeStyle,
-      }
-    default:
-      return state
-  }
+const initialBadgeState = {
+  title: '',
+  style: {},
 }
 
 export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<StatusLabelsRef>) => {
@@ -105,11 +86,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const noteIndicatorValue = useSharedValue(0, true)
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
 
-  const initialBadgeState = {
-    badgeTitle: '',
-    badgeStyle: {},
-  }
-  const [badgeState, dispatchBadge] = useReducer(badgeReducer, initialBadgeState)
+  // const [badgeState, dispatchBadge] = useReducer(badgeReducer, initialBadgeState)
+  const [badgeData, setBadgeData] = useState(initialBadgeState)
 
   const iconContainerStyle = useAnimatedStyle(() => {
     return {
@@ -163,15 +141,13 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
       if (!status || status === 'waitingForBlinds') {
         playerTurnValue.current = null
-        dispatchBadge({ type: BADGE_ACTIONS.RESET })
+        setBadgeData(initialBadgeState)
         return
       }
 
-      const badge = badges.find(val => val.value === status)
-      const title = badge?.title || ''
-
+      const badge = badges[status]
       playerTurnValue.current = status
-      dispatchBadge({ type: BADGE_ACTIONS.SET_INFO, payload: { badgeTitle: title, badgeStyle: badge.style } })
+      setBadgeData(badge || initialBadgeState)
     },
 
     showBlackout: async (animate, visibility = true) => {
@@ -200,7 +176,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
     resetPlayerTurn: async (animate = true) => {
       playerTurnValue.current = null
-      dispatchBadge({ type: BADGE_ACTIONS.RESET })
+      setBadgeData(initialBadgeState)
     },
 
     reset: async (animate = true) => {
@@ -214,7 +190,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       ])
 
       playerTurnValue.current = null
-      dispatchBadge({ type: BADGE_ACTIONS.RESET })
+      setBadgeData(initialBadgeState)
     },
 
     hide: async (animate = true) => {
@@ -228,7 +204,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       ])
 
       playerTurnValue.current = null
-      dispatchBadge({ type: BADGE_ACTIONS.RESET })
+      setBadgeData(initialBadgeState)
     },
 
   }))
@@ -237,7 +213,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
       <ReanimatedCustomImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
       <ReanimatedCustomImage source={images['image_sitting_out']} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
-      {!!badgeState.badgeTitle && <CustomTextInput value={badgeState.badgeTitle} style={[styles.Badge, badgeState.badgeStyle]} underlineColorAndroid={null} textAlignVertical={'center'} editable={false} />}
+      {!!badgeData.title && <CustomText style={[styles.Badge, badgeData.style]}>{badgeData.title}</CustomText>}
       <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
       {props.children}
     </Animated.View>
