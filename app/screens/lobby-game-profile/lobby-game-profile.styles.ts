@@ -8,11 +8,15 @@ const TAB_INDICATOR_MARGIN = (TAB_WIDTH - TAB_INDICATOR_WIDTH) / 2
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
+  ParentScrollContainer: {
+    paddingBottom: 40
+  } as ViewStyle,
+
   IndicatorStyle: {
     backgroundColor: colors.palette.blue04,
     width: TAB_INDICATOR_WIDTH,
     marginHorizontal: TAB_INDICATOR_MARGIN,
-  },
+  } as ViewStyle,
 
   TabBarContentContainerStyle: {
     width: TAB_WIDTH,
@@ -63,5 +67,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     bottom: 0,
     position: 'absolute',
   },
-  ScrollContainer: { backgroundColor: 'transparent', zIndex: -1 }
+  ScrollContainer: {
+    backgroundColor: colors.palette.transparent,
+    zIndex: -1,
+  }
 })

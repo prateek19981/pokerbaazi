@@ -114,7 +114,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const { avatarImage } = store.AuthStore
 
-  const { showSupportButton = false, isCallEnabled = false } = fullHomeConfig?.supportHomeConfig || {}
+  const { showSupportButton = false, isCallEnabled = false } = fullHomeConfig?.homeConfig?.supportHomeConfig || {}
 
   const branchUnsubscribe = useRef(null)
 

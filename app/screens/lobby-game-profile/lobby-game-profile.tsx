@@ -51,6 +51,7 @@ export const LobbyGameProfile: React.FunctionComponent<LobbyGameProfilePropsProp
     <View style={styles.Flex}>
       <ScrollView
         style={[styles.Flex, styles.ScrollContainer]}
+        contentContainerStyle={styles.ParentScrollContainer}
         scrollEventThrottle={16}
         onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false })}
       >

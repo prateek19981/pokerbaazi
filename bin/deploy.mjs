@@ -297,7 +297,9 @@ async function saveChanges() {
     process.stdout.write('\n\n')
 
     clearInterval(progressFeedback)
-    await postDeployProcess()
+    if(isRelease) {
+      await postDeployProcess()
+    }
   }
 
   return true
