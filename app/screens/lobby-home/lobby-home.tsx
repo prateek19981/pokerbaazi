@@ -3,7 +3,7 @@ import { Alert, BackHandler, NativeModules, StatusBar, View } from 'react-native
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AudioPlayerComponent, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
+import { CustomAudio, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
 import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -63,16 +63,18 @@ const HeaderRightComponent = observer(() => {
   )
 })
 
-const HeaderCenterComponent = React.memo(
-  ({ specialThemeAnthemEnabled }: any) => {
-    if (specialThemeAnthemEnabled) {
-      return <AudioPlayerComponent audio={translate('mediaPlayer.audio')} isMainPlayer={true} />
-    } else {
-      return <></>
-    }
-  },
-  () => true,
-)
+const HeaderCenterComponent = React.memo(({ specialThemeAnthemConfig }: any) => {
+  if (specialThemeAnthemConfig?.enabled && specialThemeAnthemConfig.audioUri) {
+    return (
+      <>
+        <CustomAudio.Player audioUri={specialThemeAnthemConfig.audioUri} isLooping={specialThemeAnthemConfig.isLooping}/>
+        <CustomAudio.Progress title={specialThemeAnthemConfig.audioTitle} imageUri={specialThemeAnthemConfig.imageUri}/>
+      </>
+    )
+  } else {
+    return <></>
+  }
+}, () => true)
 
 const UpdatePrompt = React.memo(
   ({ showUpdatePrompt, toggleUpdatePrompt }: any) => {
@@ -243,7 +245,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     return (
       <ScreenHeader
         rightComponent={<HeaderRightComponent />}
-        centerComponent={<HeaderCenterComponent specialThemeAnthemEnabled={specialThemeAnthemConfig?.enabled} />}
+        centerComponent={<HeaderCenterComponent specialThemeAnthemConfig={specialThemeAnthemConfig} />}
         avatarImage={avatarImage}
         containerStyle={styles.HeaderContainer}
         showUsername={!specialThemeAnthemConfig?.enabled}

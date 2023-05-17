@@ -8,12 +8,10 @@ export const AudioPlayerModel = types
   })
   .volatile(() => ({
     isPlaying: false,
-    currentAudioPlaying: '',
     title: '',
     totalDuration: 0,
     currentTime: 0,
     forcePause: false,
-    stop: false
   }))
   .extend(withRootStore)
   .views(self => ({
@@ -21,7 +19,6 @@ export const AudioPlayerModel = types
       return (
         self.isPlaying &&
         !self.forcePause &&
-        !self.stop &&
         !self.rootStore.isAppMinimized &&
         self.rootStore.AppStaticConfigStore.specialThemeAnthemConfig?.enabled
       )
@@ -41,12 +38,6 @@ export const AudioPlayerModel = types
       }
     },
 
-    setCurrentAudioPlaying: (currentAudioPlaying: string) => {
-      if (currentAudioPlaying !== self.currentAudioPlaying) {
-        self.currentAudioPlaying = currentAudioPlaying
-      }
-    },
-
     setTotalDuration: (totalDuration: number) => {
       if (totalDuration !== self.totalDuration) {
         self.totalDuration = totalDuration
@@ -62,12 +53,6 @@ export const AudioPlayerModel = types
     setForcePause: (forcePause: boolean) => {
       if (forcePause !== self.forcePause) {
         self.forcePause = forcePause
-      }
-    },
-
-    setStop: (stop: boolean) => {
-      if (stop !== self.stop) {
-        self.stop = stop
       }
     },
 

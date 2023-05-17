@@ -1,0 +1,34 @@
+import { Audio } from 'expo-av'
+
+const playerInstance = new Audio.Sound()
+
+const AudioPlayer = {
+
+  playerInstance,
+
+  load: async (audioUrl: string, isLooping :boolean) => {
+    return await playerInstance.loadAsync({ uri: audioUrl }, { shouldPlay: false, isLooping })
+  },
+
+  play: () => {
+    playerInstance.playAsync()
+  },
+
+  pause: () => {
+    playerInstance.pauseAsync()
+  },
+
+  stop: () => {
+    playerInstance.stopAsync()
+  },
+
+  setProgressListener: (progressListener) => {
+    playerInstance.setOnPlaybackStatusUpdate(progressListener)
+  },
+
+  removeProgressListener: () => {
+    playerInstance.setOnPlaybackStatusUpdate(null)
+  },
+}
+
+export const ExpoAudioPlayer = AudioPlayer

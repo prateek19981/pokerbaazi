@@ -8,13 +8,12 @@ import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { PortalProvider } from '@gorhom/portal'
 
-import { AudioPlayerComponent, CustomImagePreload, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster } from '@components'
+import { CustomImagePreload, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster } from '@components'
 import { RootNavigator } from '@navigation'
 import { NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
 import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, setRootNavigation, Storage } from '@utils'
 import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, startNetworkLogging } from '@services'
-import { translate } from '@translate'
 import { config } from '@config'
 
 ReactScreens.enableScreens()
@@ -142,7 +141,6 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
               <Toaster navigationRef={appNavRef} />
               <NetworkLogs />
               <FloatingVideo />
-              <AudioPlayerComponent playerType={'hidden'} audio={translate('mediaPlayer.audio')} />
             </CustomSafeAreaAssets.SafeAreaProvider>
           </CustomThemeProvider>
         </RootStoreProvider>
