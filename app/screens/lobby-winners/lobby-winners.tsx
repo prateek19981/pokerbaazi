@@ -3,7 +3,7 @@ import { ActivityIndicator, FlatList, ScrollView, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomPressable, CustomShimmerPlaceholder, CustomText, HeaderAddCashButton, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
+import { CustomImage, CustomPressable, CustomShimmerPlaceholder, CustomText, IconAvatar, LoadProgress, ScreenHeader, Tooltip } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, formatDate, getAvatarIcon, images } from '@utils'
 import { useTheme } from '@theme'
@@ -65,7 +65,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
 
   const onWinnerPress = useRef((winner) => {
     if (Device.isFull) {
-      navigation.navigate('DrawerMyCareer', {
+      navigation.navigate('MyCareer', {
         userId: winner.winnerId,
         userName: winner.userName,
       })
@@ -161,12 +161,12 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
     <View style={styles.Container}>
       <ScreenHeader
         title={Device.isFull ? 'Winners' : ''}
-        titleColor={colors.headerTitleColor}
-        avatarImage={specialSeriesEnabled ? '' : avatarImage}
-        containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
-        rightComponent={Device.isFull ? <HeaderAddCashButton/> : <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />}
-        centerComponent={Device.isFull ? null : <></>}
-        onBackButtonPress={specialSeriesEnabled ? navigation.goBack : () => null}
+        // titleColor={colors.headerTitleColor}
+        // avatarImage={specialSeriesEnabled ? '' : avatarImage}
+        // containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
+        // rightComponent={Device.isFull ? <HeaderAddCashButton/> : <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />}
+        // centerComponent={Device.isFull ? null : <></>}
+        // onBackButtonPress={specialSeriesEnabled ? navigation.goBack : () => null}
       />
       {
         isLoading

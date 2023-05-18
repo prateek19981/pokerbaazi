@@ -1,4 +1,4 @@
-import React, { useCallback, useRef } from 'react'
+import React, { useCallback } from 'react'
 import { Alert, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
@@ -92,7 +92,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
   }, [tourney.tourneyId])
 
   const openCareerProfile = (userId, userName) => {
-    navigation.navigate('DrawerMyCareer', {
+    navigation.navigate('MyCareer', {
       userId,
       userName,
     })

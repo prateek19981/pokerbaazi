@@ -35,7 +35,7 @@ const DetailRow = (props) => {
 
   const handlePress = () => {
     if (Device.isFull) {
-      navigation.navigate('DrawerMyCareer', { userId, userName: username })
+      navigation.navigate('MyCareer', { userId, userName: username })
     } else {
       store.AppBannersStore.showBanner(true)
     }

@@ -1,11 +1,11 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { ActivityIndicator, Animated, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AnimatedCustomImage, CustomAnimatedText, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import { AnimatedCustomImage, CustomAnimatedText, CustomText, CustomTouchableOpacity, IconAvatar } from '@components'
 import { useTheme } from '@theme'
-import { DATE_FORMAT, formatDate, images } from '@utils'
+import { AudioPlayer, DATE_FORMAT, formatDate, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 
 import LocationIcon from '../../assets/location.svg'
@@ -34,6 +34,7 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
   const { location = '-', regDate = '', mobile = '-' } = winnersData[userId] || defaultWinnerData
   const { personalInformation } = store.UserStore
   const { myCareerConfig } = store.AppStaticConfigStore
+  const { avatarImage } = store.AuthStore
 
   const imageOpacity = offset.interpolate({
     inputRange: [0, HEADER_SCROLL_DISTANCE / 2, HEADER_SCROLL_DISTANCE],
@@ -56,10 +57,17 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
     navigation.navigate('BrowserView', { uri: myCareerConfig?.whatAreStatsLink, title: myCareerConfig?.whatAreStatsLinkTitle || 'What Are Stats ?', headerColor: colors.palette.black00 })
   }
 
+  const onAvatarPress = useRef(async () => {
+    AudioPlayer.playClickSound()
+    trackCustomEventFirebase(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
+    store.AppStateStore.openAppDrawer()
+  }).current
+
   return (
     <>
-      <CustomTouchableOpacity onPress={() => navigation && navigation.goBack()} hitSlop={{ top: 40, left: 40, right: 40, bottom: 40 }} style={styles.IconBack}>
-        <Icon name={'header-back'} size={34} color={colors.palette.white} />
+      <CustomTouchableOpacity onPress={onAvatarPress} hitSlop={{ top: 40, left: 40, right: 40, bottom: 40 }} style={styles.IconBack}>
+        {/* <Icon name={'header-back'} size={34} color={colors.palette.white} /> */}
+        <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
       </CustomTouchableOpacity>
       {
         (myCareerConfig?.showWhatAreStats && myCareerConfig?.whatAreStatsLink && myCareerConfig?.whatAreStatsText)

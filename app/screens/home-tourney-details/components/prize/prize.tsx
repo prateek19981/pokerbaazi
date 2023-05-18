@@ -68,7 +68,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
   const currentUser = prizeList?.find(item => item.userId === store.AuthStore.userId)
 
   const onItemPress = useRef((userId, userName) => {
-    navigation.navigate('DrawerMyCareer', { userId, userName })
+    navigation.navigate('MyCareer', { userId, userName })
   }).current
 
   const renderPopover = () => (

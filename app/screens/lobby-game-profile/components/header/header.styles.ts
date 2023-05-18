@@ -2,7 +2,7 @@ import { fonts } from "@theme"
 import { StyleSheet, TextStyle, ViewStyle, ImageStyle } from "react-native"
 import { Device } from '@utils'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: any) => StyleSheet.create({
   Container: {
 
   } as ViewStyle,
@@ -154,5 +154,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     bottom: 0,
     right: 0,
     backgroundColor: colors.palette.black00,
-  }
+  },
+
+  IconAvatar: {
+    height: 36,
+    width: 36,
+    borderColor: colors.palette.white,
+    borderRadius: 20,
+    borderWidth: 1,
+  },
 })
