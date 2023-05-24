@@ -5,8 +5,9 @@ import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 
 import { CustomImage, CustomLottieView } from '@components'
 import { convertNumberToCommasKLC, images, animateTiming } from '@utils'
 import { colors } from '@theme'
-import { GameVariants } from '@constants'
+import { GameVariants, TOURNEY_TYPE } from '@constants'
 import { Sentry } from '@services'
+import { useStores } from '@models'
 
 import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
@@ -19,7 +20,7 @@ import { styles } from './block-details.style'
 export interface BlockDetailsRef {
   setData: (data: ObjectType, animate?: boolean) => Promise<void>
   // handleLeaderboardData: (params: ObjectType) => Promise<void>
-  showHandleLeaderboardData: (params: ObjectType) => Promise<void>
+  showLeaderboardData: (params: ObjectType) => Promise<void>
 }
 
 export interface BlockDetailsProps {
@@ -33,6 +34,8 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardRef((props, ref) => {
   const { duration: DURATION, table } = props
+
+  const store = useStores()
 
   const gameInfoProgress = useSharedValue(0, true)
   const timerInfoProgress = useSharedValue(0, true)
@@ -142,7 +145,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
       await Promise.all(promises)
     },
 
-    showHandleLeaderboardData: async (params) => {
+    showLeaderboardData: async (params) => {
       try {
         if (!table?.isTourney && !Object.keys(params).length) {
           const { gameBigBlind, isAllInFold, isZoomGame } = table?.c?.gameState || {}
