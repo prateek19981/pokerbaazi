@@ -9,7 +9,7 @@ import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, getAvatarIcon, ima
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { SnackbarStatus, ToasterPriority } from '@constants'
+import { GameVariants, GAME_LIST_TYPE, SnackbarStatus, ToasterPriority } from '@constants'
 import { Logger } from '@services'
 
 import { MODAL_WIDTH } from '../constants'
@@ -224,7 +224,16 @@ const PokerModalChatComponent = memo(
           replyToMessage: replyInfo.current.replyMessage,
         }),
       }
-      trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_MESSAGE_SENT, store.AuthStore, { chatMessage: `${inputText.current}` })
+      const table = store.PokerTables.activeTable
+      const gameState = table?.c?.gameState || {}
+      const { isAllInFold = false, isFreeRollTourney = false, isPracticeGame = false, isPrivateTable = false, isSng = false, isTourney = false, isZoomGame = false, gameId } = gameState
+      const listType = isSng ? GAME_LIST_TYPE.SIT_AND_GO : isFreeRollTourney ? GAME_LIST_TYPE.FREE_ROLL : isTourney ? GAME_LIST_TYPE.TOURNAMENT : isAllInFold ? GAME_LIST_TYPE.All_IN_OR_FOLD : isPracticeGame ? GAME_LIST_TYPE.PRACTICE_GAME : isZoomGame ? GAME_LIST_TYPE.ZOOM_GAME : isPrivateTable ? GAME_LIST_TYPE.PRIVATE_GAME : GAME_LIST_TYPE.CASH_GAME
+      trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_MESSAGE_SENT, store.AuthStore, {
+        chatMessage: `${inputText.current}`,
+        list_type: listType,
+        game_type: GameVariants[gameId] || null,
+        table_id: table?.roomId
+      })
       await onSendPress(data)
       Keyboard.dismiss()
       chatInputRef.current.setNativeProps({ text: '' })
