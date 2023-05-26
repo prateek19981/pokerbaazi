@@ -29,6 +29,7 @@ export const ContactSupportButton = observer(({ isCallEnabled = false }: any) =>
       trackEventCleverTap(TRACK_EVENTS.CALL_TO_HELP_BUTTON_CLICKED, store.AuthStore)
     } else {
       deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
+      trackEventCleverTap(TRACK_EVENTS.CHAT_WITH_US_BUTTON_CLICKED, store.AuthStore)
     }
   }, [isCallAllowed])
 

@@ -180,6 +180,7 @@ export const TRACK_EVENTS = {
   KYC_DOCUMENT_TYPE: 'kyc_clicked_document_type',
   KYC_DOCUMENT_SELECTED: 'kyc_document_selected',
   CALL_TO_HELP_BUTTON_CLICKED: 'call_to_help_button_clicked',
+  CHAT_WITH_US_BUTTON_CLICKED: 'chat_with_us_button_clicked',
 
   INVITE_CODE_APPLIED_DEEPLINK: 'invite_code_applied_deeplink',
   INVITE_CODE_CLICKED_CASHIER: 'invite_code_clicked_cashier',
