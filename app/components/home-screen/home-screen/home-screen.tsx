@@ -4,15 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import {
-  AppHaptics,
-  deeplinkNavigate,
-  Device,
-  TRACK_EVENTS,
-  trackCustomBranchEvent,
-  trackCustomEventFirebase,
-  trackEventCleverTap,
-} from '@utils'
+import { AppHaptics, deeplinkNavigate, Device, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 
 import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-button'
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
@@ -25,7 +17,6 @@ export interface HomeScreenProps {
   onRefresh: FunctionType
   showFtdTile?: boolean
   appLanguage?: any
-  isNudgeVisible?: boolean
   isLoading: boolean
 }
 
@@ -36,7 +27,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const navigation = useNavigation()
   const store = useStores()
 
-  const { isRefreshing, onRefresh, isNudgeVisible, isLoading } = props
+  const { isRefreshing, onRefresh, isLoading } = props
 
   const { fullHomeConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
@@ -173,11 +164,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       >
         {fullHomeConfig?.homeConfig?.sections?.map((item, index) => renderItem({ item, index }))}
       </ScrollView>
-      <ScrollToTopButton
-        ref={scrollButtonRef}
-        onPress={onScrollPress}
-        containerStyle={isNudgeVisible ? styles.ScrollToTopButton : {}}
-      />
+      <ScrollToTopButton ref={scrollButtonRef} onPress={onScrollPress} />
     </>
   )
 })

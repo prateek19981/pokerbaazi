@@ -1,4 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -11,6 +12,8 @@ export const styles = StyleSheet.create({
 
   ScrollToTopButton: {
     bottom: 140
-  } as ViewStyle
+  } as ViewStyle,
+
+  ChatContainerStyle: { bottom: 125 + Device.insetBottom / 2 }
 
 })

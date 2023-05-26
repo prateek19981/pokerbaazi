@@ -3,10 +3,10 @@ import { Alert, Linking, ScrollView, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch, ContactSupportButton } from '@components'
 import { palette, useTheme } from '@theme'
 import { config } from '@config'
-import { Device, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, deeplinkNavigate, images, parseBool } from '@utils'
+import { Device, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, images, parseBool } from '@utils'
 import { useStores } from '@models'
 
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
@@ -25,8 +25,8 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   const { isBiometricEnabled } = store.BiometricsStore
 
   const { avatarImage, userNickname } = store.AuthStore
-  const moreConfig = store.AppStaticConfigStore.getMoreOptions()
-  const { biometricsConfig } = store.AppStaticConfigStore
+  const { moreConfig, biometricsConfig } = store.AppStaticConfigStore
+  const { showSupportButton = false, isCallEnabled = false } = moreConfig?.supportMoreConfig || {}
 
   const { personalInformation } = store.UserStore
   let helperText1 = personalInformation?.mobile
@@ -79,10 +79,6 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       store.AudioPlayerStore.setPlayOnLaunch(value)
     }
   }
-
-  const openChatBot = useRef(() => {
-    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
-  }).current
 
   const RenderProfileComponent = ({ item }) => {
     return (
@@ -208,33 +204,26 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       <ScreenHeader
         avatarImage={store.AuthStore.avatarImage}
         containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
-        rightComponent={Device.isFull ? <HeaderAddCashButton/> : <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />}
+        rightComponent={
+          Device.isFull ? (
+            <HeaderAddCashButton />
+          ) : (
+            <HeaderAddCashButton showBalance addChipsButtonStyle={styles.AddCashButtonFree} amountTextStyle={null} />
+          )
+        }
         centerComponent={<></>}
       />
       <ScrollView contentContainerStyle={styles.FlatListContainer} showsVerticalScrollIndicator={false}>
-        {
-          moreConfig.map((optionsCategories) => {
-            if (optionsCategories.key === 'profile-options') {
-              return <RenderProfileComponent item={optionsCategories.items[0]} key={optionsCategories.key} />
-            } else {
-              return <RenderSettings optionsCategories={optionsCategories} key={optionsCategories.key} />
-            }
-          })
-        }
+        {moreConfig.sections.map((optionsCategories) => {
+          if (optionsCategories.key === 'profile-options') {
+            return <RenderProfileComponent item={optionsCategories.items[0]} key={optionsCategories.key} />
+          } else {
+            return <RenderSettings optionsCategories={optionsCategories} key={optionsCategories.key} />
+          }
+        })}
         <View style={styles.PaddingBottom} />
       </ScrollView>
-      {
-        userNickname && Device.isFull ? (
-          <CustomTouchableOpacity
-            hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
-            style={[styles.NeedHelp, styles.NeedHelpContainer]}
-            onPress={openChatBot}
-          >
-            <Icon name={'more-help'} size={14} color={colors.palette.white} />
-            <CustomText style={styles.LabelNeedHelp}>Chat with us</CustomText>
-          </CustomTouchableOpacity>
-        ) : null
-      }
+      {showSupportButton ? <ContactSupportButton isCallEnabled={isCallEnabled} /> : null}
     </View>
   )
 })

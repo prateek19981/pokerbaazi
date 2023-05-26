@@ -23,7 +23,6 @@ import { satelliteDescriptionConfig } from './static-satellite-tourney-config'
 import { kycConfig } from './static-kyc-config'
 import { loaderConfig } from './static-loader-config'
 import { moreConfig } from './static-more-config'
-import { moreFreeConfig } from './static-more-free-config'
 import { leaderboardConfig } from './static-leaderboard-config'
 import { ftdHomeTileConfig } from './ftd-home-tile'
 import { zoomGameConfig } from './static-zoom-game-config'
@@ -36,7 +35,6 @@ import { homeVideoConfig } from './home-video-config'
 import { leaderboardDashboardConfig } from './leaderboard-dashboard-config'
 import { learnVideoConfig } from './learn-video-config'
 import { updateUsernameConfig } from './static-update-username-config'
-import { chatBotConfig } from './static-chat-bot-config'
 import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
 import { freeAppConfig } from './free-app-config'
 import { responsibleGamingConfig } from './responsible-gaming-config'
@@ -54,6 +52,7 @@ import { sessionConfig } from './session-config'
 import { achievementsConfig } from './achievements-config'
 import { specialSeriesConfig } from './special-series-config'
 import { gameTableComponentsConfig } from './game-table-components-config'
+import { supportConfig } from './static-support-config'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
@@ -78,7 +77,6 @@ export const AppStaticConfigData = {
   },
   loaderConfig,
   moreConfig,
-  moreFreeConfig,
   leaderboardConfig,
   ftdHomeTileConfig,
   zoomGameConfig,
@@ -93,7 +91,6 @@ export const AppStaticConfigData = {
   learnVideoConfig,
   updateUsernameConfig,
   howToPlayPokerTileConfig,
-  chatBotConfig,
   freeAppConfig,
   responsibleGamingConfig,
   privateTableConfig,
@@ -110,7 +107,8 @@ export const AppStaticConfigData = {
   homeFaqConfig,
   achievementsConfig,
   specialSeriesConfig,
-  gameTableComponentsConfig
+  gameTableComponentsConfig,
+  supportConfig
 }
 
 export enum AppTheme {
@@ -127,6 +125,7 @@ const staticConfigActions = (self) => ({
       self.tutorialUsersData = AppStaticConfigData.tutorialUsersData
       self.achievementsConfig = AppStaticConfigData.achievementsConfig
       self.specialSeriesConfig = AppStaticConfigData.specialSeriesConfig
+      self.moreConfig = AppStaticConfigData.moreConfig
 
       const response = yield Api.getAppStaticConfig({ segmentKey, isRelease: Device.isRelease })
       const data = response?.msg
@@ -177,7 +176,7 @@ const staticConfigActions = (self) => ({
 
         if (data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
 
-        if (data.chatBotConfig) self.chatBotConfig = data.chatBotConfig
+        if (data.supportConfig) self.supportConfig = data.supportConfig
 
         if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
 
@@ -300,10 +299,6 @@ const staticConfigActions = (self) => ({
     ).replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)
   },
 
-  getMoreOptions: function () {
-    self.moreConfig = Device.isFull ? moreConfig : moreFreeConfig
-    return self.moreConfig
-  },
 })
 
 export const AppStaticConfigModel = types
@@ -338,7 +333,7 @@ export const AppStaticConfigModel = types
     leaderboardDashboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardDashboardConfig),
     learnVideoConfig: types.frozen<any>(AppStaticConfigData.learnVideoConfig),
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
-    chatBotConfig: types.frozen<any>(AppStaticConfigData.chatBotConfig),
+    supportConfig: types.frozen<any>(AppStaticConfigData.supportConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
     optionsOpen: types.optional(types.boolean, true),
     drawerStatus: types.optional(types.string, 'closed'),

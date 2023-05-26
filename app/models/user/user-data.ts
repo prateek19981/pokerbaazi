@@ -28,7 +28,8 @@ export const userInitialData = {
     docUpdatedDate: '',
     facebookId: '',
     googleId: '',
-    avatarImg: 1
+    avatarImg: 1,
+    supportCallAllowed: false
   },
   addressProof: {
     documents: {

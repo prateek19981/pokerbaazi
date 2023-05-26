@@ -3,16 +3,16 @@ import { Alert, BackHandler, NativeModules, StatusBar, View } from 'react-native
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomAudio, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
+import { ContactSupportButton, CustomAudio, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
 import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
 
-import { makeStyles } from './lobby-home.styles'
 import { AppLanguage } from '../../models/app-state'
 import { LeaderboardCongratulations } from '../drawer-leaderboard/components/leaderboard-congratulations/leaderboard-congratulations'
+import { makeStyles } from './lobby-home.styles'
 
 const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']
 
@@ -76,30 +76,27 @@ const HeaderCenterComponent = React.memo(({ specialThemeAnthemConfig }: any) => 
   }
 }, () => true)
 
-const UpdatePrompt = React.memo(
-  ({ showUpdatePrompt, toggleUpdatePrompt }: any) => {
-    const navigation = useNavigation()
+const UpdatePrompt = React.memo(({ showUpdatePrompt, toggleUpdatePrompt }: any) => {
+  const navigation = useNavigation()
 
-    const { colors, isDark } = useTheme()
-    const styles = makeStyles(colors, isDark)
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
-    const onUpdatePromptPress = useRef(() => navigation.navigate('AppSettingsUpdates')).current
+  const onUpdatePromptPress = useRef(() => navigation.navigate('AppSettingsUpdates')).current
 
-    return showUpdatePrompt && (
-      <Nudge
-        title={'A new update is available'}
-        description={`Check out what's new for you this week`}
-        actionText={'VIEW DETAILS'}
-        onContainerPress={onUpdatePromptPress}
-        onActionItemPress={onUpdatePromptPress}
-        onClose={toggleUpdatePrompt}
-        containerStyle={styles.UpdateNudgeContainer}
-        showDismissIcon={false}
-      />
-    )
-  },
-  () => true,
-)
+  return showUpdatePrompt ? (
+    <Nudge
+      title={'A new update is available'}
+      description={`Check out what's new for you this week`}
+      actionText={'VIEW DETAILS'}
+      onContainerPress={onUpdatePromptPress}
+      onActionItemPress={onUpdatePromptPress}
+      onClose={toggleUpdatePrompt}
+      containerStyle={styles.UpdateNudgeContainer}
+      showDismissIcon={false}
+    />
+  ) : null
+}, () => true)
 
 export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const navigation = useNavigation()
@@ -116,6 +113,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
 
   const { avatarImage } = store.AuthStore
+  const { isSupportCallAllowed } = store.UserStore
+
+  const { showSupportButton = false, isCallEnabled = false } = fullHomeConfig?.supportMoreConfig || {}
 
   const branchUnsubscribe = useRef(null)
 
@@ -260,11 +260,10 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       <HomeScreen
         isRefreshing={isRefreshing}
         onRefresh={getAppConfig}
-        isNudgeVisible={showUpdatePrompt}
         isLoading={isInitialConfigLoading}
       />
     )
-  }, [isRefreshing, showUpdatePrompt, isDark, isInitialConfigLoading])
+  }, [isRefreshing, isDark, isInitialConfigLoading])
 
   return (
     <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
@@ -273,11 +272,14 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           <>
             {HeaderComponent}
             {HomeScreenComponent}
+            {(showSupportButton || isSupportCallAllowed) ? <ContactSupportButton isCallEnabled={isCallEnabled || isSupportCallAllowed}/> : null}
             <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} />
           </>
         }
       </CustomImageBackground>
-      {store.UserStore.leaderboardWinningsModals.length ? <LeaderboardCongratulations data={store.UserStore.leaderboardWinningsModals}/> : null}
+      {store.UserStore.leaderboardWinningsModals.length ? (
+        <LeaderboardCongratulations data={store.UserStore.leaderboardWinningsModals} />
+      ) : null}
     </View>
   )
 })

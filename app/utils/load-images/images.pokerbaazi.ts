@@ -503,7 +503,7 @@ export const images = {
 
   'image_play_icon': getSource(require('../../components/audio-player-component/assets/play.png')),
   'image_pause_icon': getSource(require('../../components/audio-player-component/assets/pause.png')),
-  'image_nps_music_icon': getSource(require('../../screens/lobby-home/assets/special-anthem/nps-icon.png')),
+  'image_nps_music_icon': getSource(require('../../screens/lobby-home/assets/special-anthem/nps-icon.webp')),
   'image_stats_total_cashes': getSource(
     require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/stats-total-cashes.png'),
   ),
@@ -583,7 +583,7 @@ export const images = {
   'image_kyc_pending_icon': getSource(require('../../screens/drawer-kyc/assets/pending.png')),
   'image_kyc_pending_next_icon': getSource(require('../../screens/drawer-kyc/assets/pending-next-step.png')),
   'image_kyc_done_icon': getSource(require('../../screens/drawer-kyc/assets/green-tick.png')),
-  'image_payment_nudge_icon': getSource(require('../../screens/lobby-home/assets/transaction-icon/transaction-icon.png')),
+  'image_payment_nudge_icon': getSource(require('../../screens/lobby-home/assets/transaction-icon/transaction-icon.webp')),
   'image_exclusive_ribbon_icon': getSource(require('../../screens/cashier-add-cash/assets/exclusive-ribbon/exclusive_bg.png')),
   'image_gift_card': getSource(require('../../screens/cashier-gift-card/assets/gift-card.webp')),
   'image_redeem_gift_card': getSource(require('../../screens/cashier-main/assets/redeem-gift-card.webp')),
@@ -625,6 +625,8 @@ export const images = {
   'image_placeholder_transparent': getSource(require('../../components/custom-native-components/assets/placeholder-image-transparent.png')),
   'image_placeholder_dark': getSource(require('../../screens/lobby-home/assets/placeholder-image/placeholder-image-dark.webp')),
   'image_placeholder_light': getSource(require('../../screens/lobby-home/assets/placeholder-image/placeholder-image-light.webp')),
+  'call_us_button': getSource(require('../../components/contact-support-button/assets/call-us-button.webp')),
+  'chat_with_us': getSource(require('../../components/contact-support-button/assets/chat-with-us.webp')),
 
   'image_satellite_step_satty': getSource(require('../../screens/home-tourney-satellite-explanation/assets/step-satty.webp')),
   'image_satellite_tickets': getSource(require('../../screens/home-tourney-satellite-explanation/assets/tickets.webp')),
@@ -680,7 +682,7 @@ export const images = {
 
   'secure_check': getSource(require('../../screens/guest-screens/guest-login-credentials/assets/secure_check.png')),
   'signup_brand_logo': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/sign-up-brand-logo.webp')),
-  'username_alert': getSource(require('../../screens/lobby-home/assets/alert.png')),
+  'username_alert': getSource(require('../../screens/lobby-home/assets/alert/alert.webp')),
   'edit_username_home_tile_bg': getSource(require('../../components/update-username-tile-view/assets/edit_username_home_tile_bg.webp')),
   'username_update_success': getSource(require('../../screens/guest-screens/guest-reset-password-success/assets/verified.png')),
   'edit_icon': getSource(require('../../screens/lobby-drawer/assets/edit_icon.png')),

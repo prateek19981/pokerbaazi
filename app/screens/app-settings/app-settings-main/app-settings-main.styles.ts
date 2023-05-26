@@ -197,12 +197,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 6,
   } as ViewStyle,
 
-  ListFooter: {
-    height: 150
-  },
-
   PaddingBottom: {
-    height: 200,
+    height: 100,
   } as ViewStyle,
 
   TabBarNudgeContainer: {

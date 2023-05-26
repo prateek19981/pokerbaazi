@@ -35,9 +35,9 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
   if ([item.redirectionType, item.redirectionParams?.redirectionUrl].includes('CHAT_BOT')) {
     const { personalInformation } = store.UserStore
     const { uuid, username, mobile, email } = personalInformation
-    const { chatBotConfig } = store.AppStaticConfigStore
+    const { supportConfig } = store.AppStaticConfigStore
 
-    if (chatBotConfig?.haptikEnabled) {
+    if (supportConfig?.haptikEnabled) {
       ChatBot.startChat(uuid, username, mobile, email)
     } else {
       const queryString = store.UserStore.getProfileQueryString()

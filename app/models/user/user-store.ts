@@ -1,11 +1,11 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { DATE_FORMAT, fixedToDecimal, formatDate, getQueryString } from '@utils'
+import { GAME_ID, KycDocStatus, KycScreenComponentKey, SNACKBAR_STATUS, STAKE_TYPES, ToasterPriority, TOURNEY_TYPE } from '@constants'
+import { DATE_FORMAT, fixedToDecimal, formatDate, getQueryString, formatHMSToSec, getFormattedCurrentDateTime } from '@utils'
 import { Api, ERROR_CODES, Firestore, Sentry } from '@services'
 
 import { defaultFilterValues, KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
-import { GAME_ID, KycDocStatus, KycScreenComponentKey, SNACKBAR_STATUS, STAKE_TYPES, ToasterPriority, TOURNEY_TYPE } from '@constants'
 import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
@@ -717,6 +717,58 @@ const leaderboardWinningActions = (self) => ({
   }),
 })
 
+const userViews = (self) => ({
+  get isUsernameChangeAllowed() {
+    return !self.userNameDetails?.isChanged && self.userNameDetails?.sessionCount && self.userNameDetails?.sessionCount < 3
+  },
+
+  get isSupportCallAllowed() {
+    const { supportConfig } = self.rootStore.AppStaticConfigStore
+    if (self.personalInformation?.supportCallAllowed && supportConfig?.supportCallTimings) {
+      const startTimeSeconds = formatHMSToSec(supportConfig.supportCallTimings.startTime)
+      const endTimeSeconds = formatHMSToSec(supportConfig.supportCallTimings.endTime)
+      const currentTimeSeconds = formatHMSToSec(getFormattedCurrentDateTime(DATE_FORMAT.HH_mm_ss))
+      return currentTimeSeconds > startTimeSeconds && currentTimeSeconds < endTimeSeconds
+    }
+    return false
+  },
+
+  get filtersCount() {
+    const counts: any = {
+      blinds: 0,
+      gameType: 0,
+      gameFormat: 0,
+      date: 1,
+      total: 1,
+    }
+
+    self.coinEnquiryFiltersEdited.blindsFrom && counts.blinds++
+    self.coinEnquiryFiltersEdited.blindsTo && counts.blinds++
+    counts.total += counts.blinds
+
+    self.coinEnquiryFiltersEdited.gameTypeTexas && counts.gameType++
+    self.coinEnquiryFiltersEdited.gameTypePlo4 && counts.gameType++
+    self.coinEnquiryFiltersEdited.gameTypePlo5 && counts.gameType++
+    self.coinEnquiryFiltersEdited.gameTypePlo6 && counts.gameType++
+    counts.total += counts.gameType
+
+    self.coinEnquiryFiltersEdited.gameFormatCashGame && counts.gameFormat++
+    self.coinEnquiryFiltersEdited.gameFormatZoom && counts.gameFormat++
+    counts.total += counts.gameFormat
+
+    return counts
+  },
+
+  get filtersUpdated() {
+    let areFiltersUnchanged = true
+    Object.keys(self.coinEnquiryFiltersEdited).forEach((filterKey) => {
+      areFiltersUnchanged = areFiltersUnchanged && self.coinEnquiryFiltersEdited[filterKey] === self.coinEnquiryFilters[filterKey]
+    })
+
+    return !areFiltersUnchanged
+  },
+})
+
 export const UserModel = types
   .model('UserDetailsStore')
   .extend(withEnvironment)
@@ -726,42 +778,4 @@ export const UserModel = types
   .actions(coinEnquiryActions)
   .actions(leaderboardWinningActions)
   .volatile(() => ({ ...userInitialData }))
-  .views((self) => ({
-    get isUsernameChangeAllowed() {
-      return !self.userNameDetails?.isChanged && self.userNameDetails?.sessionCount && self.userNameDetails?.sessionCount < 3
-    },
-    get filtersCount() {
-      const counts: any = {
-        blinds: 0,
-        gameType: 0,
-        gameFormat: 0,
-        date: 1,
-        total: 1,
-      }
-
-      self.coinEnquiryFiltersEdited.blindsFrom && counts.blinds++
-      self.coinEnquiryFiltersEdited.blindsTo && counts.blinds++
-      counts.total += counts.blinds
-
-      self.coinEnquiryFiltersEdited.gameTypeTexas && counts.gameType++
-      self.coinEnquiryFiltersEdited.gameTypePlo4 && counts.gameType++
-      self.coinEnquiryFiltersEdited.gameTypePlo5 && counts.gameType++
-      self.coinEnquiryFiltersEdited.gameTypePlo6 && counts.gameType++
-      counts.total += counts.gameType
-
-      self.coinEnquiryFiltersEdited.gameFormatCashGame && counts.gameFormat++
-      self.coinEnquiryFiltersEdited.gameFormatZoom && counts.gameFormat++
-      counts.total += counts.gameFormat
-
-      return counts
-    },
-
-    get filtersUpdated() {
-      let areFiltersUnchanged = true
-      Object.keys(self.coinEnquiryFiltersEdited).forEach((filterKey) => {
-        areFiltersUnchanged = areFiltersUnchanged && self.coinEnquiryFiltersEdited[filterKey] === self.coinEnquiryFilters[filterKey]
-      })
-
-      return !areFiltersUnchanged
-    },
-  }))
+  .views(userViews)
