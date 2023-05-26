@@ -1,10 +1,10 @@
 import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
 
-import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase, getGameListType } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { GAME_LIST_TYPE, SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { GameVariants, GAME_LIST_TYPE, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 
 import { PlayerInfo } from './poker-modal-player-info'
 import { NotesInput } from './poker-modal-player-notes'
@@ -124,6 +124,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const playerNoteTextRef = useRef(null)
   const editNotesEnabled = useRef(true)
   const commonModal = useRef(null)
+  const table = store.PokerTables.activeTable
 
   const setPlayerNote = useRef(note => {
     playerNote.current = note || ''
@@ -192,6 +193,13 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
         initialPlayerNote.current = playerNote.current
         showPlayerInfo()
       }
+      trackCustomEventFirebase(TRACK_EVENTS.NOTES_ADDED, store.AuthStore, {
+        note: playerNote.current,
+        clicked_item_text: 'SAVE',
+        table_id: store.PokerTables.activeTable.roomId,
+        list_type: getGameListType(currGameState?.current),
+        game_type: GameVariants[currGameState?.current?.gameId]
+      })
     } else {
       showPlayerInfo()
     }
@@ -202,6 +210,13 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       setColorActive(index)
       const color = activeColorIndex.current ? colorLiterals[activeColorIndex.current] : ''
       await updatePlayerNotes(null, color)
+      trackCustomEventFirebase(TRACK_EVENTS.COLOR_TAGGED, store.AuthStore, {
+        color_code: color,
+        clicked_item_text: color ? 'select' : 'unselect',
+        table_id: store.PokerTables.activeTable.roomId,
+        list_type: getGameListType(currGameState?.current),
+        game_type: GameVariants[currGameState?.current?.gameId]
+      })
     }
   }).current
 

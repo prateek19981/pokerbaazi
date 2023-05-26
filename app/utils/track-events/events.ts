@@ -279,6 +279,10 @@ export const TRACK_EVENTS = {
   HOME_PAYMENT_RETRY_CLOSE_CLICK: 'home_payment_retry_close_click',
   PRE_KYC_LIMIT_EXCEEDED_POPUP: 'pre_kyc_limit_exceeded_popup',
 
+  // PokerTable events
+  NOTES_ADDED: 'notes_added',
+  COLOR_TAGGED: 'color_tagged',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,
