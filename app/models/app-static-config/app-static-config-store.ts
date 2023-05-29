@@ -417,6 +417,9 @@ export const AppStaticConfigModel = types
     },
     get socialMedia () {
       return self.socialMediaConfig
+    },
+    get isLeaderboardWinningCommission () {
+      return self.leaderboardConfig.leaderboardCommissionDiscontinueTimestamp > Date.now()
     }
   }))
   .actions((self) => ({

@@ -99,7 +99,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
   }
 
   const onWithdrawPress = useRef(() => {
-    if (store.AppStaticConfigStore.leaderboardConfig?.isLeaderboardWinningCommission) {
+    if (store.AppStaticConfigStore.isLeaderboardWinningCommission) {
       navigation.navigate('CashierCommission')
     } else {
       navigation.navigate('CashierWithdrawFunds')

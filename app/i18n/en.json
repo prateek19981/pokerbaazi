@@ -694,7 +694,8 @@
     "depositCash": "Deposit Amount",
     "promoBalance": "Bonus Cash",
     "winnings": "Winnings",
-    "statusMyTransactions": "You can always check the status of your transactions in the My Transactions screen."
+    "statusMyTransactions": "You can always check the status of your transactions in the My Transactions screen",
+    "commissionDisclaimer": "NOTE: As per Government regulations all cash leaderboard prizes will be credited in your Winnings"
   },
 
   "pokerSchoolApi": {

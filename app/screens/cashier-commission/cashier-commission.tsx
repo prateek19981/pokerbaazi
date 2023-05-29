@@ -3,16 +3,7 @@ import { InteractionManager, Keyboard, ScrollView, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  CardView,
-  CustomText,
-  CustomTouchableOpacity,
-  LinearProgress,
-  LoadProgress,
-  OtpModal,
-  ScreenHeader,
-} from '@components'
+import { BetterInput, CardView, CustomText, CustomTouchableOpacity, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, transformDateTime } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
@@ -272,6 +263,11 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
         <LoadProgress visible={true} containerStyle={styles.Loader} />
       ) : (
         <ScrollView keyboardShouldPersistTaps={'handled'}>
+          {
+            store.AppStaticConfigStore.isLeaderboardWinningCommission
+              ? null
+              : <CustomText style={styles.CommissionDisclaimer}>{translate('cashier.commissionDisclaimer')}</CustomText>
+          }
           <View style={styles.ContentContainer}>
             <View style={styles.CommissionBalanceContainer}>
               <CustomText style={styles.CommissionBalanceLabel}>Commission Balance</CustomText>
@@ -290,14 +286,8 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                 value={withdrawalAmount.replace(/\s/g, '')}
                 placeholderY={22}
                 leftIcon={<CustomText style={styles.RupeePrefixStaticText}>{'\u20B9'}</CustomText>}
-                onChangeText={(text) => {
-                  if (/^\d*$/.test(text)) {
-                    setWithdrawalAmount(text)
-                  }
-                }}
-                onSubmitEditing={() => {
-                  Keyboard.dismiss()
-                }}
+                onChangeText={(text) => /^\d*$/.test(text) && setWithdrawalAmount(text)}
+                onSubmitEditing={Keyboard.dismiss}
               />
               <View style={styles.CommissionButtonContainer}>
                 <CustomTouchableOpacity style={styles.TransferButton} onPress={() => onTransaction()}>

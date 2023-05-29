@@ -28,6 +28,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.blue67
   } as TextStyle,
 
+  CommissionDisclaimer: {
+    fontSize: 12,
+    color: colors.palette.redFF,
+    paddingHorizontal: 20,
+    textAlign: 'center',
+    marginTop: 10
+  } as TextStyle,
+
   ContentContainer: {
     paddingTop: 25,
     paddingBottom: 62,

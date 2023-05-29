@@ -3,5 +3,5 @@ export const leaderboardConfig = {
   showBannerOnHome: false,
   showBannerOnCashListing: true,
   key: "DAILY_WINNING",
-  isLeaderboardWinningCommission: true
+  leaderboardCommissionDiscontinueTimestamp: 1685557800000
 }
