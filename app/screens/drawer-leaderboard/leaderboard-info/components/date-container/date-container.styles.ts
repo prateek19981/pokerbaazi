@@ -23,8 +23,9 @@ export const styles = StyleSheet.create({
   },
   title: {
     fontSize: 10,
-    color: colors.dim,
+    color: colors.palette.whiteT80,
     alignSelf: 'flex-start',
+    fontFamily: fonts.regular,
   },
   values: {
     fontSize: 14,

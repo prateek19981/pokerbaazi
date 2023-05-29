@@ -1,13 +1,14 @@
 import * as React from 'react'
 import { View, ViewStyle } from 'react-native'
 
-import { CustomGradient, CustomImage, CustomLottieView, CustomReanimatedText, CustomText, CustomTouchableOpacity, GradientText } from '@components'
+import { CustomGradient, CustomImage, CustomLottieView, CustomReanimatedText, CustomScrollView, CustomText, CustomTouchableOpacity, CustomView, GradientText } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 
 import { styles } from './current-promotion.styles'
 import { useMemo } from 'react'
 import { STAKE_TYPES } from '@constants'
+import Animated from 'react-native-reanimated'
 
 export interface CurrentPromotionProps {
   title: string
@@ -46,15 +47,13 @@ const stakeChipsConfig = {
     name: STAKE_TYPES.HIGH,
     label: 'High',
     imageSrc: images.image_chip_high
+  },
+  vip: {
+    name: STAKE_TYPES.VIP,
+    label: 'VIP',
+    imageSrc: images.image_chip_vip
   }
 }
-
-// const stakeChipsConfig = {
-//   micro: { label: 'Micro', imageSrc: images.image_chip_micro },
-//   low: { label: 'Low', imageSrc: images.image_chip_low },
-//   mid: { label: 'Mid', imageSrc: images.image_chip_mid },
-//   high: { label: 'High', imageSrc: images.image_chip_high },
-// }
 
 const StakeChips = ({ data, animatedStyles, onStakeSelection }) => {
 
@@ -69,7 +68,7 @@ const StakeChips = ({ data, animatedStyles, onStakeSelection }) => {
   if (!Object.keys(stakes)?.length) return null
 
   return (
-    <View style={styles.StakeChipsContainer}>
+    <CustomScrollView style={styles.StakeChipsContainer} horizontal showsHorizontalScrollIndicator={false}>
       {
         Object.keys(stakes).map((stakeKey, index) => {
 
@@ -77,23 +76,35 @@ const StakeChips = ({ data, animatedStyles, onStakeSelection }) => {
 
           if (!stakeChipConfig) return null
 
+          const isVip = stakeChipConfig.name === 'vip'
+
           return (
             <CustomTouchableOpacity key={stakeKey} style={styles.StakeChipsItemContainer} onPress={() => onStakeSelection(stakeChipConfig)}>
-              <CustomImage source={stakeChipConfig.imageSrc} style={styles.ChipImage}/>
-
-              <CustomReanimatedText style={[styles.StakeLabelPrimary, animatedStyles?.label]}>
-                {stakeChipConfig.label}{'\n'}<CustomText style={styles.StakeLabelSecondary}>Stakes</CustomText>
-              </CustomReanimatedText>
+              <CustomImage source={stakeChipConfig.imageSrc} style={styles.ChipImage} />
+              {!isVip ? (
+                <CustomReanimatedText style={[styles.StakeLabelPrimary, animatedStyles?.label]}>
+                  {stakeChipConfig.label}
+                  {'\n'}
+                  <CustomText style={styles.StakeLabelSecondary}>Stakes</CustomText>
+                </CustomReanimatedText>
+              ) : (
+                <CustomReanimatedText style={[styles.StakeLabelPrimary, animatedStyles?.label]}>
+                  <Animated.View style={[styles.VipStakeLabelsContainer, animatedStyles?.label]}>
+                    <GradientText style={styles.VipStakeLabelPrimary}>{stakeChipConfig.label}</GradientText>
+                    <CustomImage source={images.image_shining_star} height={12} width={12} style={styles.VipStar} />
+                    <GradientText style={styles.VipStakeLabelSecondary}>Stakes</GradientText>
+                  </Animated.View>
+                </CustomReanimatedText>
+              )}
 
               <CustomReanimatedText style={[styles.StakeBlinds, animatedStyles?.stake]}>
                 {stakes[stakeKey].replace(',', '\n').replace(' ', '')}
               </CustomReanimatedText>
-
             </CustomTouchableOpacity>
           )
         })
       }
-    </View>
+    </CustomScrollView>
   )
 }
 

@@ -1,15 +1,14 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, StyleSheetProperties, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
 import { STAKES_COLOR_CONFIG } from '@constants'
 
-export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
+export const makeStyles = (colors: any, stake: string) =>
   StyleSheet.create({
     GradientContainer: {
       marginHorizontal: 16,
       marginVertical: 15,
       borderRadius: 10,
-      // shadowColor: colors.white,
       shadowRadius: 2,
       backgroundColor: colors.palette.transparent,
     } as ViewStyle,
@@ -18,7 +17,6 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       marginHorizontal: 16,
       marginVertical: 12,
       borderRadius: 10,
-      // shadowColor: colors.white,
       shadowRadius: 2,
       backgroundColor: colors.palette.transparent,
     } as ViewStyle,
@@ -32,9 +30,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       borderBottomColor: colors.palette.black18,
     },
     TitleContainer: {
-      borderBottomWidth: 2,
       position: 'absolute',
-      borderColor: colors.palette.grey331,
       width: '100%',
       height: 45,
       paddingTop: 18,
@@ -89,7 +85,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       fontSize: 12,
       lineHeight: 17,
       textAlign: 'left',
-      color: isDark ? colors.palette.greyCC : colors.palette.grey70,
+      color: colors.palette.greyCC,
       marginLeft: 8,
       marginTop: 4,
     } as TextStyle,
@@ -238,6 +234,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       alignItems: 'center',
       paddingLeft: '25%',
       borderTopRightRadius: 10,
+      overflow: 'hidden'
     } as ViewStyle,
 
     StatDescriptionText: {
@@ -295,16 +292,23 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       width: 16,
       marginRight: 4,
     } as ImageStyle,
-
+    VipCountDown: {
+      color: colors.palette.black,
+      fontFamily: fonts.medium,
+      fontSize: 12,
+      paddingVertical: 2
+    } as TextStyle,
     CountDown: {
       color: colors.palette.white,
       fontFamily: fonts.medium,
       fontSize: 12,
+      paddingVertical: 2
     } as TextStyle,
 
     StopWatchContainer: {
       flexDirection: 'row',
       justifyContent: 'center',
+      alignItems: 'center',
       position: 'absolute',
       top: 0,
       right: 0,
@@ -313,8 +317,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       backgroundColor: STAKES_COLOR_CONFIG[stake]?.backgroundColor,
       borderTopRightRadius: 10,
       alignSelf: 'stretch',
-      zIndex: 20,
-      overflow: 'visible',
+      overflow: 'hidden',
     } as ViewStyle,
 
     DescriptionContainer: {
@@ -359,5 +362,38 @@ export const makeStyles = (colors: any, isDark: boolean, stake: string) =>
       height: 140,
       width: '50%',
       borderRadius: 10,
+    },
+    VipBorderAnimated: {
+      height: 143,
+      width: '72%',
+      transform: [{ translateY: -1 }, { translateX: -1 }],
+      position: 'absolute',
+      borderRadius: 10,
+    },
+    VipGradientBorder: {
+      flex: 1,
+      borderRadius: 10,
+    },
+    VipBorderChild: {
+      flex: 1,
+      backgroundColor: colors.palette.black24,
+      margin: 4,
+    },
+    TitleBottomBorder: {
+      width: '100%',
+      position: 'absolute',
+      bottom: 0,
+      height: 2
+    },
+    VipTitleBottomBorder: {
+      width: '100%',
+      position: 'absolute',
+      bottom: 0,
+      height: 1
+    },
+    VipBackDrop: {
+      position: 'absolute',
+      top: 1,
+      right: 0
     }
   })

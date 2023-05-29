@@ -2,10 +2,10 @@ import React, { forwardRef, memo, Ref, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, Tooltip } from '@components'
+import { CardView, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, Tooltip } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 import { config } from '@config'
 
 import isLive from '../../../assets/live-game.json'
@@ -16,14 +16,12 @@ import { ListItemProps, UserListProps } from './user-list.props'
 import { makeStyles } from './user-list.styles.v2'
 import { WinnersDefault } from './winners-default'
 import { FlashList } from '@shopify/flash-list'
-import { LEADERBOARD_RANK_TOOLTIP, STAKES_IMAGE_BACKGROUND } from '@constants'
+import { LEADERBOARD_INFO_COLOR_CONFIG, LEADERBOARD_RANK_TOOLTIP, STAKES_IMAGE_BACKGROUND } from '@constants'
 import { translate } from '@translate'
 
-const badgesIndexImages = {
-  3: images.image_leaderboard_badge_one,
-  4: images.image_leaderboard_badge_two,
-  5: images.image_leaderboard_badge_three,
-}
+import GoldMedal from '../../../assets/gold-medal.svg'
+import SilverMedal from '../../../assets/silver-medal.svg'
+import BronzeMedal from '../../../assets/bronze-medal.svg'
 
 const badgesIndex = [3, 4, 5]
 enum LIST_SECTIONS {
@@ -34,11 +32,25 @@ enum LIST_SECTIONS {
   LIC_VIEW = 'LIC_VIEW'
 }
 
+const Badge = ({ rank }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  switch (rank) {
+    case 1 : return <GoldMedal height={30} width={30}/>
+    case 2 : return <SilverMedal height={30} width={30}/>
+    case 3 : return <BronzeMedal height={30} width={30}/>
+    default: return <CustomText style={[styles.TextParagraph, styles.PrizeRankText]}>{rank}</CustomText>
+  }
+
+}
+
 const ListItem = memo((props: ListItemProps) => {
   const { styles, username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress, stakesGroup } = props
 
   const rankContainer = { borderRadius: 15 }
   const rankStyle = { marginHorizontal: 0 }
+  const isVip = stakesGroup === 'vip'
 
   const UserView = () => (
     <>
@@ -51,9 +63,10 @@ const ListItem = memo((props: ListItemProps) => {
             <View
               style={styles.UserInnerContainer}
             >
-              <View style={styles.FistItemRowContent}>
-                <CustomText style={styles.TextParagraph}>#{rank}</CustomText>
-              </View>
+             {isVip ? <CustomImage source={images.image_user_rank_vip_backdrop} height={60} width={'101%'} resizeMode='stretch' style={styles.VipRankBackdrop}/> : null}
+              <CustomGradient style={styles.FistItemRowContent} angle={90} useAngle={true} colors={isVip ? [colors.palette.yellow819, colors.palette.yellowE5D] : [LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userListRankContainer, LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userListRankContainer]}>
+                <CustomText style={isVip ? styles.VipText : styles.TextParagraph}>#{rank}</CustomText>
+              </CustomGradient>
               <View style={styles.SecondItemRowContent}>
                 <CustomText style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>
                   {username || '-'}
@@ -82,25 +95,20 @@ const ListItem = memo((props: ListItemProps) => {
 
   const PrizeView = () => (
     <CardView style={styles.CardContainer}>
-      <View
-        style={[styles.UserInnerContainer, styles.PrizeCardContainer]}>
-      <View>
-        {badgesIndex.includes(index) ? (
-          <CustomImage style={styles.LeaderboardBadgeIcon} source={badgesIndexImages[index]} />
-        ) : (
-          <CustomText style={[styles.TextParagraph, styles.PrizeRankText]}>#{rank}</CustomText>
-        )}
-      </View>
-      <View style={styles.PrizeContainer}>
-        <CustomImage source={images.image_buyIn_icon} style={styles.PrizeIcon} />
-        {prize === '' ? (
-          <CustomText style={styles.TextPrimaryLevel}>{translate('common.rupee')} 0</CustomText>
-        ) : (
-          <CustomText style={styles.TextPrimaryLevel}>
-            {translate('common.rupee')} {isPodium ? prize : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
-          </CustomText>
-        )}
-      </View>
+      <View style={[styles.UserInnerContainer, styles.PrizeCardContainer]}>
+        <View>
+          <Badge rank={rank} />
+        </View>
+        <View style={styles.PrizeContainer}>
+          <CustomImage source={images.image_buyIn_icon} style={styles.PrizeIcon} />
+          {prize === '' ? (
+            <CustomText style={styles.TextPrimaryLevel}>{translate('common.rupee')} 0</CustomText>
+          ) : (
+            <CustomText style={styles.TextPrimaryLevel}>
+              {translate('common.rupee')} {isPodium ? prize : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
+            </CustomText>
+          )}
+        </View>
       </View>
     </CardView>
   )
@@ -312,20 +320,22 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
           </View>
         ) : (
           <View style={styles.CoinsContainer}>
-          <CustomText style={styles.TextCaption}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
-          <Tooltip
-            skipAndroidStatusBar={true}
-            containerStyle={styles.TooltipContainer}
-            backgroundColor={colors.palette.white}
-            overlayColor={colors.palette.transparent}
-            popover={<CustomText style={styles.TooltipText}>{LEADERBOARD_RANK_TOOLTIP}</CustomText>}
-            height={70}
-            width={160}
-          >
-        <View hitSlop={{ top: 8, left: 8, right: 8, bottom: 8 }}>
-          <Icon name="info-icon-big" color={colors.text} size={14} />
-        </View>
-      </Tooltip>
+            <CustomText style={styles.TextCaption}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
+            {gameType !== 'tournament' && (
+              <Tooltip
+                skipAndroidStatusBar={true}
+                containerStyle={styles.TooltipContainer}
+                backgroundColor={colors.palette.white}
+                overlayColor={colors.palette.transparent}
+                popover={<CustomText style={styles.TooltipText}>{LEADERBOARD_RANK_TOOLTIP}</CustomText>}
+                height={70}
+                width={160}
+              >
+                <View hitSlop={{ top: 8, left: 8, right: 8, bottom: 8 }}>
+                  <Icon name="info-icon-big" color={colors.text} size={14} />
+                </View>
+              </Tooltip>
+            )}
           </View>
         )}
       </View>
@@ -405,6 +415,7 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
           topUsers={topUsers}
           stakesGroup={stakesGroup}
           renderInfoIcon={renderInfoIcon}
+          gameType={gameType}
         />
       )
       case LIST_SECTIONS.PRIZE_STRUCTURE: return (

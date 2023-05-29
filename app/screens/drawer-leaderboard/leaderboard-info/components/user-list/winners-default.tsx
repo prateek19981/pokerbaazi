@@ -1,7 +1,7 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { checkIsAfter, convertNumberToCommasKLC, getCountDownTime, getDateInUTC, getFormattedDate } from '@baazi-games/js-common-utils'
 import { CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText, Icon, IconAvatar } from '@components'
-import { ImageBackground, Text, View, ViewStyle } from 'react-native'
+import { AppState, AppStateStatus, ImageBackground, Text, View, ViewStyle } from 'react-native'
 import Podium from '../../../assets/leaderboard-podium.svg'
 
 import SilverRank from '../../../assets/lottie/silver-medal.json'
@@ -27,6 +27,7 @@ interface WinnersDefaultProps {
   onUserPress: (data: any) => void
   stakesGroup: string
   renderInfoIcon?: () => void
+  gameType: string
 }
 
 const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSize, onPress }) => {
@@ -34,11 +35,26 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
   const avatarImage = { height: size, width: size, marginBottom: 15 }
   const lottieStyle = { height: size + (lottieSize || 90), width: size + (lottieSize || 90), position: 'absolute' } as ViewStyle
   const userImage = getAvatarIcon(avatar?.img)
+  const lottieRef = useRef(null)
+
+  function handleAppStateChange(nextAppState: AppStateStatus) {
+    if (nextAppState === 'active') {
+      lottieRef.current?.play()
+    }
+  }
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', handleAppStateChange)
+    return () => {
+      subscription.remove()
+    }
+  }, [])
+
   return (
     <CustomTouchableOpacity activeOpacity={0.8} style={[styles.Avatar, marginStyle]} onPress={() => onPress(avatar)}>
       {winning ? <View style={styles.AvatarInner}>
       <View style={styles.AvatarContainer}>
-        <CustomLottieView style={lottieStyle} source={lottie} autoPlay loop />
+        <CustomLottieView ref={lottieRef} style={lottieStyle} source={lottie} autoPlay loop progress={1}/>
         <CustomImage source={images[userImage]} style={avatarImage} />
       </View>
       <CustomText style={styles.Nametext}>{avatar?.username.toUpperCase()}</CustomText>
@@ -52,7 +68,7 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
 }
 
 export const WinnersDefault = (props: WinnersDefaultProps) => {
-  const { topUsers, isPodium, leaderboardTypeDetails, onUserPress, stakesGroup, renderInfoIcon } = props
+  const { topUsers, isPodium, leaderboardTypeDetails, onUserPress, stakesGroup, renderInfoIcon, gameType } = props
   const { isActive, endDate, startTime, endTime } = leaderboardTypeDetails
   const points = leaderboardTypeDetails.pointCriteria !== 'coins' ? 'POINTS ' : 'COINS '
 
@@ -102,7 +118,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
         <Podium />
       </View>
 
-      {countDownTime && isActive && !isAfterEndDate ? <View style={styles.TimeContainer}>
+      {countDownTime && isActive && !isAfterEndDate && gameType !== 'tournament' ? <View style={styles.TimeContainer}>
         <Text style={styles.TimeText}>ENDS IN </Text>
         <Text style={styles.CountDownTimeText}>{countDownTime}</Text>
       </View> : null

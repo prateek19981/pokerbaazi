@@ -27,6 +27,7 @@ const DateContainer = (props: DateContainerProps) => {
 
   const backgroundDateStyle = { backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.dateContainer }
   const backgroundStyle = { backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.timeContainer }
+  const isVip = stakesGroup === 'vip'
   return (
     <View style={styles.Container}>
       {/* <BackDrop /> */}
@@ -47,7 +48,7 @@ const DateContainer = (props: DateContainerProps) => {
       onPress={time && gameType === 'cash' && onTimePress}
       activeOpacity={onPress ? 0.9 : 1}
       style={[styles.timeContainer, backgroundStyle]}>
-        <CustomImage source={images['image_big_arrow']} height={65} width={65} resizeMode="contain" style={styles.DividerImage}/>
+        <CustomImage source={images[isVip ? 'image_vip_arrow' : 'image_big_arrow']} height={65} width={62} resizeMode="contain" style={styles.DividerImage}/>
 
         {time && gameType === 'cash' && <CustomText style={styles.title}>SELECT TIME SLOT</CustomText>}
         {time && gameType === 'cash' && <CustomText style={styles.values}>

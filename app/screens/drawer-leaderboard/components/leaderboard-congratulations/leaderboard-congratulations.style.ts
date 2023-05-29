@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
   ModalContainer: {
     width: '85%',
     alignSelf: 'center',
-    borderRadius: 10
+    borderRadius: 16
   },
   AvatarLottie: {
     height: 160,
@@ -50,6 +50,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 10,
+    marginHorizontal: 2
   },
   WalletChildContainer: {
     alignItems: 'center',
@@ -165,5 +166,8 @@ export const styles = StyleSheet.create({
     right: 0,
     top: 0,
     padding: 10,
+  },
+  VipBackdrop: {
+    position: 'absolute'
   }
 })

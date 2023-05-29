@@ -10,7 +10,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.containerBack,
     },
     HeaderContainer: {
-      backgroundColor: colors.palette.transparent,
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.headerColor,
     } as ViewStyle,
     LeaderboardInfoSection: {
       alignContent: 'center',

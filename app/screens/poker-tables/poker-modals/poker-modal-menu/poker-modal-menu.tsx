@@ -639,13 +639,14 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const show = useRef(() => {
     const currentlyActiveTable = store.PokerTables.activeTable
     store.CashierStore?.getCashierData(false, false)
-    setGameState({ ...currentlyActiveTable?.c?.gameState })
+    setGameState(currentlyActiveTable?.c?.gameState)
     setActiveTable(currentlyActiveTable)
     gameMenuModalRef.current?.show()
   }).current
 
-  const hide = useRef(() => {
-    gameMenuModalRef.current?.hide()
+  const hide = useRef(async() => {
+    await gameMenuModalRef.current?.hide()
+    setGameState({})
   }).current
 
   const exitZoomTable = useRef(() => {

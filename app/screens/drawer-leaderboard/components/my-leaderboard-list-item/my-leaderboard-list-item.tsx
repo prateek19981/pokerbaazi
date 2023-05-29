@@ -160,8 +160,8 @@ const ShadowMask = ({ styles }) => {
 
 export const MyLeaderboardListItem = ({ item, index, listType, promotionType, selectedPromotionIndex }: any) => {
   const { name = '', prizePool = '', gameType = '', stakesGroup = 'micro', paidPlaces = '' } = item
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark, stakesGroup)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors, stakesGroup)
 
   const store = useStores()
   const { filteredStakes } = store.LeaderboardStore
@@ -179,6 +179,9 @@ export const MyLeaderboardListItem = ({ item, index, listType, promotionType, se
     buttonStyle,
     leaderbordDate
   } = getLeaderboardDetails(item)
+
+  const isVip = stakesGroup === 'vip'
+  const dividerColors = isVip ? [colors.palette.yellow700, colors.palette.yellow97A, colors.palette.yellow700, colors.palette.transparent] : [colors.palette.grey331, colors.palette.grey331]
 
   const stats = [
     {
@@ -209,10 +212,11 @@ export const MyLeaderboardListItem = ({ item, index, listType, promotionType, se
     return {
       right: position.value,
       position: 'absolute',
-      height: 140,
+      height: isVip ? 141 : 140,
       width: '50%',
       borderRadius: 10,
-      opacity
+      opacity,
+      transform: [{ translateY: isVip ? -1 : 0 }]
     }
   })
 
@@ -240,10 +244,20 @@ export const MyLeaderboardListItem = ({ item, index, listType, promotionType, se
 
   return (
     <CustomPressable style={styles.CardContainer} onPress={onPress} activeOpacity={Device.OS === 'ios' ? 0.6 : 0.9}>
+      {/* {Vip Border} */}
+      <Animated.View entering={SlideInLeft.duration(300)} style={styles.VipBorderAnimated}>
+        {isVip ? <CustomGradient colors={[colors.palette.yellow700, colors.palette.yellow97A, colors.palette.yellow700, colors.palette.transparent]} useAngle={true} angle={90} style={styles.VipGradientBorder}>
+          <View style={styles.VipBorderChild}></View>
+        </CustomGradient> : null }
+      </Animated.View>
+      {/* {Vip Border} */}
+
+      {/* {Right View} */}
       <Animated.View style={animatedRight}>
-        <CustomGradient colors={STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.rankContainer}>
+        <CustomGradient colors={isVip ? [colors.transparent, colors.transparent] : STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.rankContainer}>
+          {isVip ? <CustomImage source={images.vip_stake_list_back} height={'130%'} width={'120%'} style={styles.VipBackDrop} /> : null }
           <View style={styles.durationInfo}>
-            <CustomImage source={images.image_sun} height={16} width={16}/>
+            {/* <CustomImage source={images.image_sun} height={16} width={16}/> */}
             <CustomText style={styles.durationText}>{interval}</CustomText>
           </View>
           <CustomText style={styles.StatDescriptionText}>{stats[2].title}</CustomText>
@@ -261,12 +275,18 @@ export const MyLeaderboardListItem = ({ item, index, listType, promotionType, se
         </View>
 
         {countDownTime && (
-          <View style={styles.StopWatchContainer}>
-            <Icon name="stopwatch" color={colors.palette.white} size={15} />
-            <CustomText style={styles.CountDown}>Ends in {countDownTime}</CustomText>
-          </View>
+          isVip ? <CustomGradient colors={STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.StopWatchContainer}>
+          <Icon name="stopwatch" color={colors.palette.black} size={15} />
+          <CustomText style={styles.VipCountDown}>Ends in {countDownTime}</CustomText>
+      </CustomGradient> : <View style={styles.StopWatchContainer}>
+      <Icon name="stopwatch" color={colors.palette.white} size={15} />
+      <CustomText style={styles.CountDown}>Ends in {countDownTime}</CustomText>
+    </View>
         )}
       </Animated.View>
+      {/* {Right View} */}
+
+      {/* {Left View} */}
       <Animated.View
         entering={SlideInLeft.duration(300).withCallback(() => {
           'worklet'
@@ -274,10 +294,9 @@ export const MyLeaderboardListItem = ({ item, index, listType, promotionType, se
         })}
         style={styles.innerContainer1}
       >
-        <ShadowMask styles={styles.ShadowMask}/>
         <View style={styles.TitleContainer}>
           <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
-            {capitalize(gameType) + " (" + capitalize(stakesGroup) + ")  "}
+            {gameType.toUpperCase() + " (" + capitalize(isVip ? stakesGroup.toUpperCase() : stakesGroup) + ")  "}
           </CustomText>
           <Tooltip
             skipAndroidStatusBar={true}
@@ -289,6 +308,7 @@ export const MyLeaderboardListItem = ({ item, index, listType, promotionType, se
               <Icon name="info-icon-big" color={colors.palette.gre7A7} size={14} style={styles.TooltipIcon} />
             </View>
           </Tooltip>
+          <CustomGradient colors={dividerColors} useAngle={true} angle={90} style={isVip ? styles.VipTitleBottomBorder : styles.TitleBottomBorder}></CustomGradient>
         </View>
 
         <View style={styles.InfoContainer}>
@@ -335,6 +355,8 @@ export const MyLeaderboardListItem = ({ item, index, listType, promotionType, se
           <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT['texas']}</CustomText>
         </View>)}
       </Animated.View>
+      {/* {Left View} */}
+
     </CustomPressable>
   )
 }

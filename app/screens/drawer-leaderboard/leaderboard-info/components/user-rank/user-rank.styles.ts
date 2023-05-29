@@ -64,4 +64,10 @@ export const styles = StyleSheet.create({
     height: 16,
     marginRight: 5,
   },
+  VipWinnerBackdrop: {
+    alignSelf: 'center',
+    position: 'absolute',
+    zIndex: -1,
+    top: -3
+  }
 })

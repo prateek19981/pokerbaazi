@@ -5,7 +5,6 @@ export const styles = StyleSheet.create({
   Container: {
     borderTopRightRadius: 30,
     borderBottomRightRadius: 30,
-    marginRight: 15,
     marginTop: 10,
     borderTopWidth: 1.5,
     borderBottomWidth: 0.2,
@@ -15,7 +14,6 @@ export const styles = StyleSheet.create({
 
   GradientContainer: {
     flex: 1,
-    paddingHorizontal: 20,
     paddingVertical: 10,
     borderTopRightRadius: 30,
     borderBottomRightRadius: 30,
@@ -23,6 +21,8 @@ export const styles = StyleSheet.create({
 
   InnerContainer: {
     flex: 1,
+    paddingHorizontal: 10,
+    paddingRight: 15,
     flexDirection: 'row',
     alignItems: 'center',
   } as ViewStyle,
@@ -76,11 +76,12 @@ export const styles = StyleSheet.create({
 
   StakeChipsContainer: {
     flexDirection: 'row',
-    marginTop: 10
+    marginTop: 10,
+    paddingLeft: 5
   } as ViewStyle,
 
   StakeChipsItemContainer: {
-    marginLeft: 15,
+    marginLeft: 5,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
@@ -95,9 +96,31 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.palette.white,
     textAlign: 'center',
-    position: 'absolute',
+    position: 'absolute'
   } as TextStyle,
-
+  VipStakeLabelPrimary: {
+    fontFamily: fonts.semibold,
+    fontSize: 12,
+    color: colors.palette.white,
+    includeFontPadding: false,
+  } as TextStyle,
+  VipStakeLabelSecondary: {
+    fontFamily: fonts.regular,
+    fontSize: 8,
+    color: colors.palette.white,
+    includeFontPadding: false,
+  } as TextStyle,
+  VipStakeLabelsContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingTop: 5
+  } as ViewStyle,
+  VipStar: {
+    position: 'absolute',
+    top: 0,
+    right: -8
+  } as ViewStyle,
   StakeLabelSecondary: {
     fontSize: 8,
     fontFamily: fonts.regular,

@@ -2,7 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { LEADERBOARD_INFO_COLOR_CONFIG } from '@constants'
 
-export const makeStyles = (colors: any, isDark: boolean, stake) =>
+export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
   StyleSheet.create({
     FlatListContentContainer: {
       // marginBottom: 10,
@@ -26,7 +26,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
       height: '50%',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.userListRankContainer,
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG?.[stake]?.userListRankContainer,
       borderTopRightRadius: 15,
       borderBottomRightRadius: 15,
     } as ViewStyle,
@@ -49,7 +49,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
     } as ViewStyle,
 
     FourthItemRowContent: {
-      minWidth: '20%',
+      minWidth: '22%',
       alignItems: 'center',
       paddingEnd: 2,
       justifyContent: 'flex-start',
@@ -60,6 +60,10 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
     TextParagraph: {
       fontSize: 14,
       color: colors.text,
+      fontFamily: fonts.medium,
+    } as TextStyle,
+    VipText: {
+      fontSize: 14,
       fontFamily: fonts.medium,
     } as TextStyle,
 
@@ -85,9 +89,8 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
       flex: 1,
       flexDirection: 'row',
       borderRadius: 6,
-      paddingRight: 10,
       margin: 0.2,
-      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.userContainer || colors.transparent,
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG?.[stake]?.userContainer || colors.transparent,
       justifyContent: 'center',
       alignItems: 'center',
     } as ViewStyle,
@@ -364,7 +367,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
     InsuranceImage: {
       width: 24,
       height: 24,
-      marginRight: 16,
+      marginRight: 6,
     },
     QuestionImage: {
       width: 12,
@@ -422,5 +425,9 @@ export const makeStyles = (colors: any, isDark: boolean, stake) =>
     TooltipText: {
       fontSize: 11,
       color: colors.palette.black18
+    },
+    VipRankBackdrop: {
+      position: 'absolute',
+      zIndex: -1
     }
   })

@@ -65,6 +65,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
       blindsLow: stake.name === STAKE_TYPES.LOW,
       blindsMid: stake.name === STAKE_TYPES.MID,
       blindsHigh: stake.name === STAKE_TYPES.HIGH,
+      blindsVip: stake.name === STAKE_TYPES.VIP,
     }
 
     store.LeaderboardStore.filterDetails.applyFilter(filters)
@@ -86,7 +87,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
   }
 
   const renderItem = useCallback(({ item, index }) => {
-    return (
+    if (item) return (
       <CurrentPromotion
         data={item}
         containerStyle={styles.ItemContainer}
@@ -110,7 +111,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
           <GenericLoader colors={MY_LEADERBOARD_LOADER_COLORS} />
         ) : (
           <>
-            <FlatList data={filteredPromotions} keyExtractor={(item) => item.promotionName} renderItem={renderItem} />
+            <FlatList data={filteredPromotions} keyExtractor={(item, index) => index.toString()} renderItem={renderItem} />
             <FloatingRedirection type={'cash'} animated={true}/>
           </>
         )}

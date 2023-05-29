@@ -28,6 +28,7 @@ const STAKE_TYPE = {
   LOW: 'low',
   MID: 'mid',
   HIGH: 'high',
+  VIP: 'vip'
 }
 
 const STAKE_SORTING_VALUE = {
@@ -35,6 +36,7 @@ const STAKE_SORTING_VALUE = {
   low: 2,
   mid: 3,
   high: 4,
+  vip: 5
 }
 
 const sortComparator = (item1, item2) => {
@@ -67,6 +69,7 @@ export const LeaderboardListFilterModel = types
       blindsLow: false,
       blindsMid: false,
       blindsHigh: false,
+      blindsVip: false,
       all: true,
       timeSlot1: false,
       timeSlot2: false,
@@ -85,14 +88,15 @@ export const LeaderboardListFilterModel = types
       return filterConfig.map((item) => ({ ...item, selected: self.filterData[item.key] }))
     },
     getBlindsFilteredResult(item) {
-      if (!self.filterData.blindsMicro && !self.filterData.blindsLow && !self.filterData.blindsMid && !self.filterData.blindsHigh) {
+      if (!self.filterData.blindsMicro && !self.filterData.blindsLow && !self.filterData.blindsMid && !self.filterData.blindsHigh && !self.filterData.blindsVip) {
         return true
       }
       return (
         (self.filterData.blindsMicro && item.stakesGroup === STAKE_TYPE.MICRO) ||
         (self.filterData.blindsLow && item.stakesGroup === STAKE_TYPE.LOW) ||
         (self.filterData.blindsMid && item.stakesGroup === STAKE_TYPE.MID) ||
-        (self.filterData.blindsHigh && item.stakesGroup === STAKE_TYPE.HIGH)
+        (self.filterData.blindsHigh && item.stakesGroup === STAKE_TYPE.HIGH) ||
+        (self.filterData.blindsVip && item.stakesGroup === STAKE_TYPE.VIP)
       )
     },
 
@@ -159,8 +163,11 @@ export const LeaderboardListFilterModel = types
     },
     filterPromotions: (data: any = []) => {
       const gameType = self.filterData.gameTypeTexas ? GAME_TYPE.TEXAS : GAME_TYPE.PLO
-      return data.filter((item) => {
-        return item.leaderboardGroup.some((element) => element.gameType === gameType)
+      // return data.filter((item) => {
+      //   return item.leaderboardGroup.some((element) => element.gameType === gameType)
+      // })
+      return data.map((item) => {
+        return item.leaderboardGroup.some((element) => element.gameType === gameType) ? item : null
       })
     },
     filterLeaderboards: (data: any = []) => {
@@ -214,6 +221,7 @@ export const LeaderboardListFilterModel = types
         blindsLow: false,
         blindsMid: false,
         blindsHigh: false,
+        blindsVip: false
       }
     },
     clearTimeFilters: () => {
@@ -234,6 +242,7 @@ export const LeaderboardListFilterModel = types
         blindsLow: false,
         blindsMid: false,
         blindsHigh: false,
+        blindsVip: false,
         all: true,
         timeSlot1: false,
         timeSlot2: false,

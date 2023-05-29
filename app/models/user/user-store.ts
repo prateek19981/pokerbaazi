@@ -696,7 +696,8 @@ const leaderboardWinningActions = (self) => ({
               item.stake === STAKE_TYPES.HIGH ||
               item.stake === STAKE_TYPES.MID ||
               item.stake === STAKE_TYPES.LOW ||
-              item.stake === STAKE_TYPES.MICRO,
+              item.stake === STAKE_TYPES.MICRO ||
+              item.stake === STAKE_TYPES.VIP,
           )
           .slice(-3)
       }

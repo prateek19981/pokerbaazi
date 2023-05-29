@@ -34,7 +34,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const navigation = useNavigation()
   const circleRef = useRef(null)
   const [leaderboardData, setLeaderboardData] = useState<any>({})
-  const [progress, setProgress] = useState(0)
+  const [remainingTimeLabel, setRemainingTimeLable] = useState('')
   const interval = useRef({ startTime: '', endTime: '', remainingTime: '', shouldAnimate: true })
 
   const { table, sharedComponents } = props
@@ -90,11 +90,12 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   }
 
   useEffect(() => {
-    const id = setTimeout(() => {
+    const id = setInterval(() => {
       if (leaderboardData?.leaderboardId) {
         const remainingTime = getCountDown(interval.current.startTime, interval.current.endTime)
         interval.current.remainingTime = remainingTime === '59m' ? '60m' : remainingTime
         if (remainingTime === '59m' || remainingTime === '45m' || remainingTime === '30m' || remainingTime === '15m') {
+          setRemainingTimeLable(interval.current.remainingTime)
           interval.current.shouldAnimate && animate()
           interval.current.shouldAnimate = false
         } else {
@@ -109,11 +110,11 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
           const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
           store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, tournamentTypeId, true, table?.id)
         }
-        setProgress(progress)
+        circleRef.current.animate(progress)
       }
     }, 1000)
 
-    return () => clearTimeout(id)
+    return () => clearInterval(id)
   })
 
   useEffect(() => {
@@ -137,7 +138,6 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
       interval.current.startTime = startTime
       interval.current.endTime = endTime
       setLeaderboardData(tableLeaderboardData[table?.id])
-      // setProgress(getProgress())
     }
   }, [tableLeaderboardData])
 
@@ -177,7 +177,6 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
             ref={circleRef}
             size={24}
             width={3}
-            fill={progress}
             maxValue={100}
             style={styles.CircleProgress}
             tintColor={colors.palette.yellowPC}
@@ -192,7 +191,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
             angle={90}
           >
             <CustomText style={styles.timetext} numberOfLines={1}>
-              ENDS IN: {interval.current.remainingTime.toUpperCase()}
+              ENDS IN: {remainingTimeLabel.toUpperCase()}
             </CustomText>
           </CustomGradient>
         </Animated.View> : null
