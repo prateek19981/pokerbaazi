@@ -7,7 +7,7 @@ import { convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@ut
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { PaymentService } from '@services'
-import { PaymentMethodSections, TransactionSuccessRate } from '@constants'
+import { PaymentMethods, PaymentMethodSections, TransactionSuccessRate } from '@constants'
 
 import { makeStyles } from './cashier-net-banking.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
@@ -33,13 +33,13 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
       {
         clicked_item_text: bank.label,
         selected_amount: amount,
-        payment_method: 'netbanking',
+        payment_method: PaymentMethods.NETBANKING,
         deposit_code: appliedDepositCode || ""
       }
     )
     await onDeposit(async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
-      return await PaymentService.payWithNetBanking(orderId, clientAuthToken, bank.value)
+      return await PaymentService.payWithNetBanking(orderId, clientAuthToken, bank.code)
     })
   }
 
