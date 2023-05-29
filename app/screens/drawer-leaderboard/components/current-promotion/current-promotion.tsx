@@ -23,8 +23,8 @@ export interface CurrentPromotionProps {
   containerStyle?: ViewStyle
   animatedStyles?: { label: any; stake: any }
   onPress?: () => void
-  onStakeSelection: (data: any, index: number) => void
-  promotionIndex: number
+  onStakeSelection?: (data: any, index: number) => void
+  promotionIndex?: number
 }
 
 const stakeChipsConfig = {

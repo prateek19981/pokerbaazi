@@ -1,8 +1,8 @@
 import React, { FunctionComponent, useEffect, useRef } from 'react'
-import { View, Animated, Easing } from 'react-native'
+import { Animated, Easing, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, CustomLottieView, Icon } from '@components'
+import { CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { addCommasToNumber, checkDateInBetween, DATE_FORMAT, images, transformDateTime } from '@utils'
 import { useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
@@ -88,15 +88,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
   const styles = makeStyles(colors, isDark)
 
   const { userEarningDetails, cashLeaderboardData } = store.LeaderboardStore
-  const {
-    totalEarnings = 0,
-    currentDayEarnings = '-',
-    currentWeekEarnings = '-',
-    currentMonthEarnings = '-',
-    earningSince = '-',
-    promotionEarnings,
-    promotionWiseEarnings = []
-  } = userEarningDetails
+  const { totalEarnings = 0, currentDayEarnings = '-', currentWeekEarnings = '-', currentMonthEarnings = '-', earningSince = '-', promotionWiseEarnings = [] } = userEarningDetails
 
   const showItemDetails = (type: string) => {
     store.ToasterStore.showDialog({
@@ -107,7 +99,11 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
   }
 
   const onWithdrawPress = useRef(() => {
-    navigation.navigate('CashierCommission')
+    if (store.AppStaticConfigStore.leaderboardConfig?.isLeaderboardWinningCommission) {
+      navigation.navigate('CashierCommission')
+    } else {
+      navigation.navigate('CashierWithdrawFunds')
+    }
   }).current
 
   const onPressLeaderboardGroupItem = (promotionType) => {
@@ -142,77 +138,13 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
         <CurrentStatsItem title={'This Week'} amount={currentWeekEarnings} onPress={() => showItemDetails('Week')}/>
         <CurrentStatsItem title={'This Month'} amount={currentMonthEarnings} onPress={() => showItemDetails('Month')}/>
       </View>
-      {/* {
-        promotionEarnings?.cashAnniversary ? (
-          <LeaderboardGroupItem
-            title={promotionEarnings.cashAnniversary.label || 'Cash Anniversary'}
-            amount={promotionEarnings.cashAnniversary.earnings || '0'}
-            isActive={promotionEarnings.cashAnniversary.isActive}
-            imageSource={promotionEarnings.cashAnniversary.imageUrl }
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.cashAnniversary)}
-          />
-        ) : null
-      }
-      {
-        promotionEarnings?.cashRoyale ? (
-          <LeaderboardGroupItem
-            title={ promotionEarnings.cashRoyale.label || 'Cash Royale' }
-            amount={promotionEarnings.cashRoyale.earnings || '0'}
-            isActive={promotionEarnings.cashRoyale.isActive}
-            imageSource={promotionEarnings.cashRoyale.imageUrl }
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.cashRoyale)}
-          />
-        ) : null
-      }
-      {
-        promotionEarnings?.cashSmash ? (
-          <LeaderboardGroupItem
-            title={promotionEarnings.cashSmash.label || 'Cash Smash'}
-            amount={promotionEarnings.cashSmash.earnings || '0'}
-            isActive={promotionEarnings.cashSmash.isActive}
-            imageSource={promotionEarnings.cashSmash.imageUrl }
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.cashSmash)}
-          />
-        ) : null
-      }
-      {
-        promotionEarnings?.lic ? (
-          <LeaderboardGroupItem
-            title={promotionEarnings.lic.label || 'LIC'}
-            amount={promotionEarnings.lic.earnings || '0' }
-            isActive={promotionEarnings.lic.isActive}
-            imageSource={promotionEarnings.lic.imageUrl}
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.lic)}
-          />
-        ) : null}
-      {
-        promotionEarnings?.aof ? (
-          <LeaderboardGroupItem
-            title={promotionEarnings.aof.label || 'AOF'}
-            amount={promotionEarnings.aof.earnings || '0' }
-            isActive={promotionEarnings.aof.isActive}
-            imageSource={promotionEarnings.aof.imageUrl}
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.aof)}
-          />
-        ) : null}
-      {
-        promotionEarnings?.summerCashCarnival ? (
-          <LeaderboardGroupItem
-            title={promotionEarnings.summerCashCarnival.label || 'Summer Cash Carnival'}
-            amount={promotionEarnings.summerCashCarnival.earnings || '0' }
-            isActive={promotionEarnings.summerCashCarnival.isActive}
-            imageSource={promotionEarnings.summerCashCarnival.imageUrl}
-            onPress={() => onPressLeaderboardGroupItem(promotionEarnings.summerCashCarnival)}
-          />
-        ) : null} */}
-
         {[...promotionWiseEarnings].reverse().map(item => <LeaderboardGroupItem key={item.id}
-            title={item.label || ''}
-            amount={item.earnings || '0' }
-            isActive={item.isActive}
-            imageSource={item.imageUrl}
-            onPress={() => item.isActive && onPressLeaderboardGroupItem(item)}
-          />)}
+          title={item.label || ''}
+          amount={item.earnings || '0' }
+          isActive={item.isActive}
+          imageSource={item.imageUrl}
+          onPress={() => item.isActive && onPressLeaderboardGroupItem(item)}
+        />)}
     </View>
   )
 })
