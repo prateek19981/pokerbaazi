@@ -226,7 +226,6 @@ const TourneyWinRefundConfig = {
         active: true,
         transType: 'unused_refund'
       }
-
     ]
   }
 }
@@ -241,6 +240,35 @@ const CashBackConfig = {
   }
 }
 
+const LeaderboardConfig = {
+  ...DefaultConfig,
+  CREDITED: {
+    ...DefaultConfig.SUCCESS,
+    showDropDown: true,
+    dropDownList: [
+      {
+        label: 'Winnings',
+        subLabel: 'Your Leaderboard Prize has been added to your Winnings in the form of Real Cash',
+        active: true,
+        transType: 'rcc'
+      },
+      {
+        label: 'Promo Balance',
+        subLabel: 'Your Leaderboard Prize has been added to your Promo Balance',
+        active: true,
+        transType: 'rcb'
+      },
+      {
+        label: 'Commission Balance',
+        subLabel: 'Your Leaderboard Prize has been added to your Commission Balance',
+        active: true,
+        transType: 'commission'
+      },
+    ]
+  },
+
+}
+
 export enum TransactionType {
   DEPOSIT = 'DEPOSIT',
   WITHDRAWALS = 'WITHDRAWALS',
@@ -252,6 +280,7 @@ export enum TransactionType {
   FANTASY_CRICKET = 'FANTASY_CRICKET',
   TOURNEY_WIN_REFUND = 'TOURNEY_WIN_REFUND',
   CASHBACK = 'CASHBACK',
+  LEADERBOARD = 'LEADERBOARD',
 }
 
 export const TransactionsConfig = {
@@ -314,6 +343,12 @@ export const TransactionsConfig = {
     requestType: 'cashback',
     requestSubType: 'all',
     ...CashBackConfig
+  },
+  [TransactionType.LEADERBOARD]: {
+    title: 'Leaderboards',
+    requestType: 'leaderboard',
+    requestSubType: 'all',
+    ...LeaderboardConfig
   }
 }
 

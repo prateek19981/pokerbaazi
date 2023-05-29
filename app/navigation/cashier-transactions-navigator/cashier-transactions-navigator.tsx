@@ -3,8 +3,9 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 
 import { useTheme } from '@theme'
 import { TransactionsConfig, TransactionType } from '@constants'
-import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
 import { Device } from '@utils'
+
+import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
 
 const Tab = createMaterialTopTabNavigator()
 
@@ -15,6 +16,7 @@ interface TabType {
 const tabs: TabType[] = [
   { transactionType: TransactionType.DEPOSIT },
   { transactionType: TransactionType.WITHDRAWALS },
+  { transactionType: TransactionType.LEADERBOARD },
   { transactionType: TransactionType.CASHBACK },
   { transactionType: TransactionType.FANTASY_CRICKET },
   { transactionType: TransactionType.COMMISSION },

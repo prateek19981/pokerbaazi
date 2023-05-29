@@ -29,6 +29,7 @@ const getTransformedData = (list = []) => {
       lbWinnings: item.lb_winnings || 0,
       adjustedCashBack: item.adjusted_cash_back || 0,
       netCashBack: item.net_cash_back || 0,
+      creditedAs: String(item.credited_as)?.toLowerCase() || '',
     })
   })
   return dataList

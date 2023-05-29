@@ -58,17 +58,84 @@ const DropDownArrow = ({ label, isVisible, isStatusDetailVisible, onPress }) => 
   }
 }
 
+const TransactionItemFooter = ({ transaction, showBreakup, showCashBreakup, isStatusDetailVisible }) => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const animatedValue = useSharedValue(0)
+
+  useEffect(() => {
+    animateTiming(animatedValue, isStatusDetailVisible ? 1 : 0, { duration: 200 })
+  }, [isStatusDetailVisible])
+
+  const detailsStyle = useAnimatedStyle(() => {
+    return {
+      opacity: animatedValue.value,
+      height: animatedValue.value * (showCashBreakup ? 140 : 64)
+    }
+  })
+
+  return (
+    <Animated.View style={detailsStyle}>
+      {showBreakup ? (
+        <View style={styles.FooterContainer}>
+          <View style={styles.ColumnContainer}>
+            <CustomText style={styles.DeductionTitle}>Fee Deducted</CustomText>
+            <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.feeDeducted) || 0}</CustomText>
+          </View>
+          <View style={styles.ColumnContainer}>
+            <CustomText style={styles.DeductionTitle}>TDS Deducted</CustomText>
+            <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText>
+          </View>
+          <View style={styles.AmountCreditContainer}>
+            <View>
+              <CustomText style={styles.DeductionTitle}>Net Payable</CustomText>
+              <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</CustomText>
+            </View>
+          </View>
+        </View>
+      ) : showCashBreakup ? (
+        <View style={styles.CashbackContainer}>
+          <View style={styles.RowContainer}>
+            <CustomText style={styles.Title}>Coins Made</CustomText>
+            <CustomText style={styles.Value}>₹{addCommasToNumber(transaction.coinsMade) || 0}</CustomText>
+          </View>
+          <View style={styles.RowContainer}>
+            <CustomText style={styles.Title}>Cashback</CustomText>
+            <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.cashBack) || 0}</CustomText>
+          </View>
+          <View style={[styles.RowContainer, styles.MarginTop]}>
+            <CustomText style={styles.Title}>Less:</CustomText>
+          </View>
+          <View style={styles.RowContainer}>
+            <CustomText style={styles.Title}>Leaderboard Winnings</CustomText>
+            <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.lbWinnings) || 0}</CustomText>
+          </View>
+          <View style={styles.RowContainer}>
+            <CustomText style={styles.Title}>Adjusted Cashback</CustomText>
+            <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.adjustedCashBack) || 0}</CustomText>
+          </View>
+          <View style={[styles.RowContainer, styles.MarginTop]}>
+            <CustomText style={[styles.Title, styles.NetTitle]}>Net Cashback</CustomText>
+            <CustomText style={[styles.Value, styles.NetTitle]}>₹{addCommasToNumber(transaction.netCashBack) || 0}</CustomText>
+          </View>
+        </View>
+      ) : null}
+    </Animated.View>
+  )
+}
+
 export const TransactionListItem = (props: TransactionListItemProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
   const { transaction, transactionType, onRevertPress } = props
-
+  // console.log(transaction)
   const [isStatusDetailVisible, setStatusDetailVisible] = useState(false)
 
-  const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType)
-  const animatedValue = useSharedValue(0)
+  const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType || transaction.creditedAs)
 
   const isReward = transactionType === 'REWARDS'
   const showBreakup = statusConfig.showBreakup && (transaction.feeDeducted || transaction.tdsDeducted || transaction.creditedAmount)
@@ -84,87 +151,26 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
     }, { translate: false })
   }).current
 
-  useEffect(() => {
-    animateTiming(animatedValue, isStatusDetailVisible ? 1 : 0, { duration: 200 })
-  }, [isStatusDetailVisible])
-
-  const DetailsStyle = useAnimatedStyle(() => {
-    return {
-      opacity: animatedValue.value,
-      height: animatedValue.value * 64
-    }
-  })
-
-  const cashBackStyle = useAnimatedStyle(() => {
-    return {
-      opacity: animatedValue.value,
-      height: animatedValue.value * 140
-    }
-  })
-
-  const TransactionItemFooter = () => showBreakup ? (
-    <Animated.View style={DetailsStyle}>
-      <View style={styles.FooterContainer}>
-      <View style={styles.ColumnContainer}>
-        <CustomText style={styles.DeductionTitle}>Fee Deducted</CustomText>
-        <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.feeDeducted) || 0}</CustomText>
-      </View>
-      <View style={styles.ColumnContainer}>
-        <CustomText style={styles.DeductionTitle}>TDS Deducted</CustomText>
-        <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText>
-      </View>
-      <View style={styles.AmountCreditContainer}>
-        <View>
-          <CustomText style={styles.DeductionTitle}>Net Payable</CustomText>
-          <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.creditedAmount) || 0}</CustomText>
-        </View>
-      </View>
-    </View>
-    </Animated.View>
-  ) : showCashBreakup ? (
-    <Animated.View style={cashBackStyle}>
-      <View style={styles.CashbackContainer}>
-      <View style={styles.RowContainer}>
-        <CustomText style={styles.Title}>Coins Made</CustomText>
-        <CustomText style={styles.Value}>₹{addCommasToNumber(transaction.coinsMade) || 0}</CustomText>
-      </View>
-      <View style={styles.RowContainer}>
-        <CustomText style={styles.Title}>Cashback</CustomText>
-        <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.cashBack) || 0}</CustomText>
-      </View>
-      <View style={{ ...styles.RowContainer, ...styles.MarginTop }}>
-        <CustomText style={styles.Title}>Less:</CustomText>
-      </View>
-      <View style={styles.RowContainer}>
-        <CustomText style={styles.Title}>Leaderboard Winnings</CustomText>
-        <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.lbWinnings) || 0}</CustomText>
-      </View>
-      <View style={styles.RowContainer}>
-        <CustomText style={styles.Title}>Adjusted Cashback</CustomText>
-        <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.adjustedCashBack) || 0}</CustomText>
-      </View>
-      <View style={{ ...styles.RowContainer, ...styles.MarginTop }}>
-        <CustomText style={{ ...styles.Title, ...styles.NetTitle }}>Net Cashback</CustomText>
-        <CustomText style={{ ...styles.Value, ...styles.NetTitle }}>₹{addCommasToNumber(transaction.netCashBack) || 0}</CustomText>
-      </View>
-    </View>
-    </Animated.View>
-  ) : null
-
   return (
     <CardView key={transaction.transId} style={styles.CardContainer}>
       <View style={styles.ContentContainer}>
         <View style={styles.TextContainer}>
-          <CustomText numberOfLines={1} style={styles.LeftText}>{transaction.transId}</CustomText>
-          <CustomText numberOfLines={1} style={styles.RightText}>{getFormattedDate(transaction.date, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}</CustomText>
+          <CustomText numberOfLines={1} style={styles.LeftText}>
+            {transaction.transId}
+          </CustomText>
+          <CustomText numberOfLines={1} style={styles.RightText}>
+            {getFormattedDate(transaction.date, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}
+          </CustomText>
         </View>
         <View style={styles.CardContent}>
           <View style={styles.TransactionRow}>
-            <CustomText numberOfLines={1} style={styles.LeftTextType}>{transaction.subType}</CustomText>
+            <CustomText numberOfLines={1} style={styles.LeftTextType}>
+              {transaction.subType}
+            </CustomText>
             <View style={styles.AmountContainer}>
               {isReward ? <RewardsStar width={14} height={14} /> : null}
               <CustomText style={isReward ? styles.RewardBalanceText : styles.BalanceText}>
-                 {translate('common.rupee')} {convertNumberToCommasKLC(transaction.netCashBack || transaction.amount, false, true)}
+                {translate('common.rupee')} {convertNumberToCommasKLC(transaction.netCashBack || transaction.amount, false, true)}
               </CustomText>
             </View>
           </View>
@@ -175,39 +181,50 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
               onPress={onStatusPress}
               style={[styles.LeftTextStatusContainer, { backgroundColor: statusConfig.backgroundColor }]}
             >
-              <CustomText numberOfLines={1} style={styles.LeftTextStatus}>{statusConfig.statusLabel || transaction.status}</CustomText>
+              <CustomText numberOfLines={1} style={styles.LeftTextStatus}>
+                {statusConfig.statusLabel || transaction.status}
+              </CustomText>
             </CustomTouchableOpacity>
 
             <View style={styles.DepositCodeContainer}>
-              <DepositCode depositCode={transaction.depositCode}/>
+              <DepositCode depositCode={transaction.depositCode} />
               <DropDownArrow
                 label={statusConfig.dropDownLabel}
-                isVisible={statusConfig.showDropDown || showBreakup || (transaction.subType === 'Deposit' && transaction.status === 'Failed' && transaction.gatewayId)}
+                isVisible={
+                  statusConfig.showDropDown ||
+                  showBreakup ||
+                  (transaction.subType === 'Deposit' && transaction.status === 'Failed' && transaction.gatewayId)
+                }
                 isStatusDetailVisible={isStatusDetailVisible}
                 onPress={() => setStatusDetailVisible(!isStatusDetailVisible)}
               />
             </View>
 
-            {
-              (statusConfig.showRevert && !transaction.isFraud) &&
-              <CustomButton style={styles.RevertContainer} onPress={() => onRevertPress(transaction.transId, transactionType)} title={'Revert'} />
-            }
+            {statusConfig.showRevert && !transaction.isFraud && (
+              <CustomButton
+                style={styles.RevertContainer}
+                onPress={() => onRevertPress(transaction.transId, transactionType)}
+                title={'Revert'}
+              />
+            )}
           </View>
         </View>
-        {
-          isStatusDetailVisible && (transaction.tournament || transaction.isFraud || statusConfig.showDropDown)
-            ? <TransactionStatusBreakup data={statusConfig} transaction={transaction} />
-            : null
-        }
-        {
-          isStatusDetailVisible && (transaction.subType === 'Deposit' && transaction.gatewayId)
-            ? <CustomText style={styles.SubLabelText}>{`Transaction ID: ${transaction.gatewayId}`}</CustomText>
-            : null
-        }
+        {isStatusDetailVisible && (transaction.tournament || transaction.isFraud || statusConfig.showDropDown) ? (
+          <TransactionStatusBreakup data={statusConfig} transaction={transaction} />
+        ) : null}
+        {isStatusDetailVisible && transaction.subType === 'Deposit' && transaction.gatewayId ? (
+          <CustomText style={styles.SubLabelText}>{`Transaction ID: ${transaction.gatewayId}`}</CustomText>
+        ) : null}
       </View>
 
-      <TransactionItemFooter />
-
+      {showBreakup || showCashBreakup ? (
+        <TransactionItemFooter
+          transaction={transaction}
+          showBreakup={showBreakup}
+          showCashBreakup={showCashBreakup}
+          isStatusDetailVisible={isStatusDetailVisible}
+        />
+      ) : null}
     </CardView>
   )
 }
