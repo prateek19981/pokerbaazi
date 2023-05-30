@@ -947,7 +947,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         } else if (params.status === 'fold' && gameState?.isAllInFold && store.PokerTables.isDealerVoiceSelected) {
           play('foldVoice')
         }
-        statusUpdate(shouldAnimate, params.seatId, params.status, params.isSitOut)
+        const status = currentUserSeatedRef.current && params.status === 'none' ? 'empty' : params.status
+        statusUpdate(shouldAnimate, params.seatId, status, params.isSitOut)
 
       } else if (event === 'table-player-hide') {
 
