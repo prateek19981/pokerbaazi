@@ -34,7 +34,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const navigation = useNavigation()
   const circleRef = useRef(null)
   const [leaderboardData, setLeaderboardData] = useState<any>({})
-  const [remainingTimeLabel, setRemainingTimeLable] = useState('')
+  const [remainingTimeLabel, setRemainingTimeLabel] = useState('')
   const interval = useRef({ startTime: '', endTime: '', remainingTime: '', shouldAnimate: true })
 
   const { table, sharedComponents } = props
@@ -67,8 +67,11 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
 
   const getProgress = () => {
     const total = getMillis(interval.current.endTime, DATE_FORMAT.HH_mm_ss) - getMillis(interval.current.startTime, DATE_FORMAT.HH_mm_ss)
-    const progressInMilli = Date.now() - getMillis(interval.current.startTime, DATE_FORMAT.HH_mm_ss)
-    return (progressInMilli / total) * 100
+    if (total) {
+      const progressInMilli = Date.now() - getMillis(interval.current.startTime, DATE_FORMAT.HH_mm_ss)
+      return (progressInMilli / total) * 100
+    }
+    return 0
   }
 
   const getCountDown = (startTime, endTime) => {
@@ -95,7 +98,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
         const remainingTime = getCountDown(interval.current.startTime, interval.current.endTime)
         interval.current.remainingTime = remainingTime === '59m' ? '60m' : remainingTime
         if (remainingTime === '59m' || remainingTime === '45m' || remainingTime === '30m' || remainingTime === '15m') {
-          setRemainingTimeLable(interval.current.remainingTime)
+          setRemainingTimeLabel(interval.current.remainingTime)
           interval.current.shouldAnimate && animate()
           interval.current.shouldAnimate = false
         } else {
@@ -110,7 +113,9 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
           const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
           store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, tournamentTypeId, true, table?.id)
         }
-        circleRef.current.animate(progress)
+        if (progress && progress <= 100) {
+          circleRef.current?.animate(progress)
+        }
       }
     }, 1000)
 
