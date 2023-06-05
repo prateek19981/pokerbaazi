@@ -156,10 +156,9 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
   const { amount, paymentStatusInfo } = store.PaymentStore
   const { totalBalance, pendingDeposits, } = store.CashierStore
 
-  const { updatedDate, totalAmount, depositCode, rcb, tickets, bonusStatus } = paymentStatusInfo || {}
+  const { updatedDate, totalAmount, depositCode, rcb, tickets, isFtd } = paymentStatusInfo || {}
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
   const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, 'DD MMM, YYYY [at] hh:mm A')
-  const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
 
   return (
     <View style={styles.PaymentContainerMain}>
@@ -320,7 +319,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
 
   const paymentStatus = currentPaymentInfo.paymentStatus?.toLowerCase()
 
-  const isFtd = (bonusStatus || '').toLowerCase() === 'pending'
+  const isBonusPending = (bonusStatus || '').toLowerCase() === 'pending'
   const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
 
   const navigateTo = (screenName, params?: any) => {
@@ -435,7 +434,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         {[PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(paymentStatus) ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} navigateTo={navigateTo}/> : null}
         {paymentStatus === PaymentStatus.SUCCESS ? <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute}/> : null}
 
-        {isFtd && isRcbExist ? (
+        {isBonusPending && isRcbExist ? (
           <View>
             <View style={styles.FtdImageContainer}>
               <CustomImage source={images['image_bonus_kyc']} style={styles.FtdImage} />
