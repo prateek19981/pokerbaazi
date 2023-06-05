@@ -113,9 +113,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
 
   const { avatarImage } = store.AuthStore
-  const { isSupportCallAllowed } = store.UserStore
 
-  const { showSupportButton = false, isCallEnabled = false } = fullHomeConfig?.supportMoreConfig || {}
+  const { showSupportButton = false, isCallEnabled = false } = fullHomeConfig?.supportHomeConfig || {}
 
   const branchUnsubscribe = useRef(null)
 
@@ -272,7 +271,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           <>
             {HeaderComponent}
             {HomeScreenComponent}
-            {(showSupportButton || isSupportCallAllowed) ? <ContactSupportButton isCallEnabled={isCallEnabled || isSupportCallAllowed}/> : null}
+            {showSupportButton ? <ContactSupportButton isCallEnabled={isCallEnabled}/> : null}
             <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} />
           </>
         }

@@ -281,6 +281,8 @@ export const TRACK_EVENTS = {
 
   // PokerTable events
   NOTES_ADDED: 'notes_added',
+  NOTES_POP_UP_CLOSED: 'notes_pop_up_closed',
+  NOTES_POP_UP_CANCELLED: 'notes_pop_up_cancelled',
   COLOR_TAGGED: 'color_tagged',
 
   ...PERSONALISED_TARGET_EVENTS,

@@ -124,7 +124,6 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const playerNoteTextRef = useRef(null)
   const editNotesEnabled = useRef(true)
   const commonModal = useRef(null)
-  const table = store.PokerTables.activeTable
 
   const setPlayerNote = useRef(note => {
     playerNote.current = note || ''
