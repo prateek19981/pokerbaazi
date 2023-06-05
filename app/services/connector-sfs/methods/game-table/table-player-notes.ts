@@ -12,12 +12,12 @@ function processPlayerNotes(this: RoomHandler, response) {
       const userName = this.parseString(player.opponentUsername)
       result.userNotes.push({
         userName,
-        color: this.parseString(player.color),
+        color: this.decodeBase64(player.color),
         message: this.decodeBase64(this.parseString(player.message)),
       })
       notes[userName] = {
         userName,
-        color: this.parseString(player.color),
+        color: this.decodeBase64(player.color),
         message: this.decodeBase64(this.parseString(player.message)),
       }
     }
@@ -38,7 +38,7 @@ async function playerNotesRequest(this: RoomHandler, opponentUsername, message, 
       params.message = this.encodeBase64(message)
     }
     if (color || color === '') {
-      params.color = color
+      params.color = this.encodeBase64(color)
     }
     const data = {
       notes: params,
