@@ -94,15 +94,6 @@ const PracticeGameBadge = (props:any) => {
   )
 }
 
-const RITBadge = (props:any) => {
-  const { styles } = props
-  return (
-    <View style={styles.RITBadge}>
-      <CustomImage source={images['rit_icon']} height={10} width={27}/>
-    </View>
-  )
-}
-
 const VipBadge = (props:any) => {
   const { styles, imageUrl, imageWidth = 0, imageHeight = 0 } = props
   return (
@@ -121,7 +112,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
   const { item, onPress, onLongPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false, containerStyle } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, isRit, roomName, newGameEngine, configId } = item
+  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, roomName, newGameEngine, configId } = item
 
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
 
@@ -198,8 +189,6 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
           </View>
 
         </View>
-
-        { isRit && newGameEngine ? <RITBadge styles={styles}/> : null}
 
         { showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null }
 
