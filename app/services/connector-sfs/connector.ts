@@ -385,7 +385,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.ADVANCE_PLAYER_ACTION_REQUEST]: advancePlayerAction,
       [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
       [CONSTANTS.JOIN_GAME_REQUEST]: joinGameAfterSitOut,
-      [CONSTANTS.WAIT_LIST_STATUS_REQUEST]: waitingList,
+      // [CONSTANTS.WAIT_LIST_STATUS_REQUEST]: waitingList,
       [CONSTANTS.PLAYER_INFO_REQUEST]: playerInfo,
       [CONSTANTS.SITOUT_REQUEST]: sitOut,
       [CONSTANTS.TABLE_INIT_REQUEST]: tableInit,
