@@ -5,17 +5,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withDelay, withRepeat, with
 
 import { useStores } from '@models'
 import { CircularProgress, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
-import {
-  AppHaptics,
-  DATE_FORMAT,
-  Device,
-  getCountDownTime,
-  getFormattedDate,
-  getMillis,
-  images,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-} from '@utils'
+import { AppHaptics, DATE_FORMAT, Device, getCountDownTime, getFormattedDate, getMillis, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { colors } from '@theme'
 import { TOURNEY_TYPE } from '@constants'
 
@@ -36,6 +26,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   const [leaderboardData, setLeaderboardData] = useState<any>({})
   const [remainingTimeLabel, setRemainingTimeLabel] = useState('')
   const interval = useRef({ startTime: '', endTime: '', remainingTime: '', shouldAnimate: true })
+  const timeout = useRef(null)
 
   const { table, sharedComponents } = props
   const { gameState } = table.c
@@ -91,36 +82,41 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
     interval.current.remainingTime = ''
     setLeaderboardData({})
   }
+  const updateLeaderBoardStatus = () => {
+    if (leaderboardData?.leaderboardId) {
+      const remainingTime = getCountDown(interval.current.startTime, interval.current.endTime)
+      interval.current.remainingTime = remainingTime === '59m' ? '60m' : remainingTime
+      if (remainingTime === '59m' || remainingTime === '45m' || remainingTime === '30m' || remainingTime === '15m') {
+        setRemainingTimeLabel(interval.current.remainingTime)
+        interval.current.shouldAnimate && animate()
+        interval.current.shouldAnimate = false
+      } else {
+        setRemainingTimeLabel('')
+        interval.current.shouldAnimate = true
+      }
+      let progress = getProgress()
+      if (progress > 101 && previousLeaderboardId.current !== leaderboardData?.leaderboardId) {
+        previousLeaderboardId.current = leaderboardData?.leaderboardId
+        progress = 0
+        clearData()
+        const { gameBigBlind, isAllInFold, isZoomGame } = gameState || {}
+        const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
+        store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, tournamentTypeId, true, table?.id)
+      }
+      if (progress && progress > 0 && progress <= 100) {
+        circleRef.current?.animate(progress)
+      }
+    }
+    setTimeout(updateLeaderBoardStatus, 60000)
+  }
 
   useEffect(() => {
-    const id = setInterval(() => {
-      if (leaderboardData?.leaderboardId) {
-        const remainingTime = getCountDown(interval.current.startTime, interval.current.endTime)
-        interval.current.remainingTime = remainingTime === '59m' ? '60m' : remainingTime
-        if (remainingTime === '59m' || remainingTime === '45m' || remainingTime === '30m' || remainingTime === '15m') {
-          setRemainingTimeLabel(interval.current.remainingTime)
-          interval.current.shouldAnimate && animate()
-          interval.current.shouldAnimate = false
-        } else {
-          interval.current.shouldAnimate = true
-        }
-        let progress = getProgress()
-        if (progress > 101 && previousLeaderboardId.current !== leaderboardData?.leaderboardId) {
-          previousLeaderboardId.current = leaderboardData?.leaderboardId
-          progress = 0
-          clearData()
-          const { gameBigBlind, isAllInFold, isZoomGame } = gameState || {}
-          const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
-          store.LeaderboardStore.fetchTableLeaderBoardData(table?.gameId, gameBigBlind, tournamentTypeId, true, table?.id)
-        }
-        if (progress && progress <= 100) {
-          circleRef.current?.animate(progress)
-        }
-      }
-    }, 1000)
 
-    return () => clearInterval(id)
-  })
+    updateLeaderBoardStatus()
+
+    return () => clearTimeout(timeout.current)
+
+  }, [leaderboardData])
 
   useEffect(() => {
     if (Object.keys(tableLeaderboardData).length && table?.id && tableLeaderboardData?.[table?.id]) {
@@ -176,7 +172,7 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
   } else {
     return (
       <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard} activeOpacity={0.9}>
-        <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} height={26} width={26}/>
+        <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} height={26} width={26} />
         {leaderboardData?.leaderboardId ? (
           <CircularProgress
             ref={circleRef}
@@ -186,21 +182,18 @@ export const TableLeaderboardButton: React.FunctionComponent<TableTopUpProps> = 
             style={styles.CircleProgress}
             tintColor={colors.palette.yellowPC}
             backgroundColor={colors.palette.black18}
+            defaultDuration={0}
           />
         ) : null}
-       {leaderboardData?.leaderboardId ? <Animated.View style={styling}>
-          <CustomGradient
-            style={styles.timeInnerContainer}
-            colors={['#1488CC', '#2B32B2']}
-            useAngle={true}
-            angle={90}
-          >
-            <CustomText style={styles.timetext} numberOfLines={1}>
-              ENDS IN: {remainingTimeLabel.toUpperCase()}
-            </CustomText>
-          </CustomGradient>
-        </Animated.View> : null
-        }
+        {(leaderboardData?.leaderboardId && remainingTimeLabel) ? (
+          <Animated.View style={styling}>
+            <CustomGradient style={styles.timeInnerContainer} colors={['#1488CC', '#2B32B2']} useAngle={true} angle={90}>
+              <CustomText style={styles.timetext} numberOfLines={1}>
+                ENDS IN: {remainingTimeLabel.toUpperCase()}
+              </CustomText>
+            </CustomGradient>
+          </Animated.View>
+        ) : null}
       </CustomTouchableOpacity>
     )
   }

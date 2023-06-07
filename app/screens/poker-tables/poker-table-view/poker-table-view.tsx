@@ -427,7 +427,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       />
 
       <TableRemoveChipsButton sharedComponents={sharedComponents} table={table} />
-      <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
+      {
+        (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable)
+          ? null
+          : <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
+      }
       <TableFTDBonusButton table={table} />
       <TableCoinsPopupButton sharedComponents={sharedComponents} roomId={roomId} table={table} />
       {table.isTutorial ? (
