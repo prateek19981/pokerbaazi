@@ -25,6 +25,7 @@ export const PlayerComponent = observer(forwardRef((props: MusicPlaceholderProps
   const { shouldPlayAudio, playOnLaunch } = store.AudioPlayerStore
 
   const isLoaded = useRef(false)
+  const isPlayingAudio = useRef(false)
 
   const playAudio = useRef(ExpoAudioPlayer.play).current
 
@@ -34,7 +35,7 @@ export const PlayerComponent = observer(forwardRef((props: MusicPlaceholderProps
 
   const loadAudio = async (audioUrl) => {
     const result = await ExpoAudioPlayer.load(audioUrl, isLooping)
-    if (result.isLoaded) {
+    if (result.isLoaded && isPlayingAudio.current) {
       isLoaded.current = true
       store.AudioPlayerStore.setTotalDuration(result.durationMillis)
       playAudio()
@@ -59,9 +60,11 @@ export const PlayerComponent = observer(forwardRef((props: MusicPlaceholderProps
 
   useEffect(() => {
     if (shouldPlayAudio && audioUri) {
+      isPlayingAudio.current = true
       isLoaded.current ? playAudio() : loadAudio(audioUri)
       setProgressListener()
     } else {
+      isPlayingAudio.current = false
       if (isLoaded.current) {
         pauseAudio()
         removeProgressListener()

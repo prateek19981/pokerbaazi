@@ -2,12 +2,16 @@ import { Audio } from 'expo-av'
 
 const playerInstance = new Audio.Sound()
 
+const loadedSounds = {}
 const AudioPlayer = {
 
   playerInstance,
 
   load: async (audioUrl: string, isLooping :boolean) => {
-    return await playerInstance.loadAsync({ uri: audioUrl }, { shouldPlay: false, isLooping })
+    if (!loadedSounds[audioUrl]) {
+      loadedSounds[audioUrl] = await playerInstance.loadAsync({ uri: audioUrl }, { shouldPlay: false, isLooping })
+    }
+    return loadedSounds[audioUrl]
   },
 
   play: () => {
