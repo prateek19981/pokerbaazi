@@ -232,7 +232,9 @@ const PokerModalChatComponent = memo(
         chatMessage: `${inputText.current}`,
         list_type: listType,
         game_type: GameVariants[gameId] || null,
-        table_id: table?.roomId
+        table_id: table?.roomId,
+        big_blind: gameState?.gameBigBlind,
+        min_buy_in: gameState?.gameMinBuyIn
       })
       await onSendPress(data)
       Keyboard.dismiss()

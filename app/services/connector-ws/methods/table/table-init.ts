@@ -578,6 +578,8 @@ function getGameStateInfo(this: TableConnector, response: any) {
     anteAmount: this.parseInt(source.ante),
     gameName: this.parseString(source.tournamentName),
     gameHandId: this.parseInt(source.playGroupId),
+    gameMinBuyIn: this.parseInt(source.maxBuyIn),
+    gameMaxBuyIn: this.parseInt(source.minBuyIn),
     isInit: true,
     isProgressiveBounty,
     gameNumberOfCards,
@@ -800,7 +802,9 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     isCashGame,
     gameName,
     anteAmount,
-    gameHandId
+    gameHandId,
+    gameMinBuyIn,
+    gameMaxBuyIn
   } = getGameStateInfo.call(this, response)
 
   const { timerTournament, timerTournamentRemainingMinutes, timerTournamentRemainingLevel } = getTimerTournamentDetails.call(this, response)
@@ -871,6 +875,8 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.gameAutoReBuyAllowed = gameAutoReBuyAllowed
   gameState.gameBigBlind = gameBigBlind
   gameState.gameSmallBlind = gameSmallBlind
+  gameState.gameMinBuyIn = gameMinBuyIn
+  gameState.gameMaxBuyIn = gameMaxBuyIn
   gameState.gameAntiBankingTime = gameAntiBankingTime
   gameState.tableShifting = isShiftingTable
   gameState.isChatBlocked = this.parseBool(response.classObj.chatBlocked)
