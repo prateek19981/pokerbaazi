@@ -286,8 +286,6 @@
     "redeemGiftCardFailed": "Unable to fetch gift card details. Please try again",
     "rafRCBInfoHeader": "RCB",
     "rafRCBInfoMessage": "Real Cash Bonus are chips that are non-withdrawable, but can be used to play any games. Winnings generated from RCB are completely withdrawable.",
-    "rafCommissionInfoHeader": "Commission Balance",
-    "rafCommissionInfoMessage": "Commission Balance is the commission earned for coins generated. 1 coin = 1 Re.",
     "rafGameplayBonusInfoHeader": "Gameplay Bonus",
     "rafGameplayBonusInfoMessage": "This is the instantly withdrawable money you win as your friend generates coins while playing. The more they win, the more you do!",
     "panNudgeMsg": "Hey __REFERRED_NAME__, __REFERRER__ is reminding you to complete your KYC Verification so you can enjoy an instant 100 RCB bonus! Claim now!",
@@ -740,9 +738,7 @@
     "referAndEarn":{
       "inviteNow": "Invite Now",
       "withdrawNow": "Withdraw Now",
-      "earnMore": "Earn More",
-      "bonusBreakupTitle": "Breakup of Bonus Earned",
-      "bonusEarned": "Bonus Earned"
+      "earnMore": "Earn More"
     },
 
     "inviteBanner":{
@@ -782,7 +778,7 @@
     "banners":{
       "bonusEarnedTitle": "The More, The Merrier",
       "bonusEarnedSubHeading": "Instantly Withdrawable Earnings",
-      "bonusEarned": "Bonus Earned",
+      "referralEarnings": "Referral Earnings",
       "friendsInvitedTitle": "Unlimited Earnings",
       "friendsInvitedSubHeading": "Invite more, unlock more!",
       "friendsInvited": "Friends Invited"
@@ -793,7 +789,7 @@
       "sectionOneHeading": "Sign up Bonus",
       "sectionOneDescription": "Earn 100 when your friends join PokerBaazi*",
       "sectionOneFootNote": "*on Aadhaar Verification",
-      "sectionTwoHeading": "Performance Bonus",
+      "sectionTwoHeading": "Referral Earnings",
       "sectionTwoDescription": "Earn 100 when your friends join PokerBaazi*",
       "gotIt": "Got it",
       "tellMeMore": "Tell Me More"

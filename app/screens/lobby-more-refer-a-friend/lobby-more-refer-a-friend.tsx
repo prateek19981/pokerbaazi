@@ -44,10 +44,6 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
     openDialog('accountApi.rafRCBInfoHeader', 'accountApi.rafRCBInfoMessage')
   }
 
-  const onPressCommissionIcon = () => {
-    openDialog('accountApi.rafCommissionInfoHeader', 'accountApi.rafCommissionInfoMessage')
-  }
-
   const onPressGameplayBonusIcon = () => {
     openDialog('accountApi.rafGameplayBonusInfoHeader', 'accountApi.rafGameplayBonusInfoMessage')
   }
@@ -55,18 +51,11 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
   const onPressBonusInfoIcon = () => {
     store.ToasterStore.showDialog({
       status: DIALOG_STATE.NONE,
-      header: translate('accountApi.bonusInfo'),
-      messageList: [
-        {
-          label: translate('accountApi.rafCommissionInfoHeader'),
-          description: translate('accountApi.rafCommissionInfoMessage'),
-        },
-        {
-          label: translate('accountApi.rafGameplayBonusInfoHeader'),
-          description: translate('accountApi.rafGameplayBonusInfoMessage'),
-        },
-      ],
-    })
+      header: 'Referral Earnings',
+      message: translate('accountApi.rafGameplayBonusInfoMessage'),
+    },
+    { translate: false }
+    )
   }
 
   const onTabChange = (tabName) => {
@@ -82,7 +71,6 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
           tabChange={onTabChange}
           setActiveTab={setActiveTab}
           onPressRCBIcon={onPressRCBIcon}
-          onPressCommissionIcon={onPressCommissionIcon}
           onPressGameplayBonusIcon={onPressGameplayBonusIcon}
           onPressBonusInfoIcon={onPressBonusInfoIcon}
         />
@@ -94,7 +82,6 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
         <Transactions
           activeTab={activeTab}
           onPressRCBIcon={onPressRCBIcon}
-          onPressCommissionIcon={onPressCommissionIcon}
           tabChange={onTabChange}
           setActiveTab={setActiveTab}
         />

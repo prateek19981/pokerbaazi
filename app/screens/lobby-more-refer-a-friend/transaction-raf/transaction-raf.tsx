@@ -74,7 +74,7 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
   const headerComponentData = [{ section: 'topBanner' }, { section: 'tabs' }, { section: 'loader' }, { section: 'emptyList' }]
   const data = [...headerComponentData, ...referralTransaction]
 
-  const { onPressCommissionIcon, onPressRCBIcon, tabChange, activeTab } = props
+  const { onPressRCBIcon, tabChange, activeTab } = props
 
   /**
    * Will show error for given key thrown by API call
@@ -151,12 +151,8 @@ const Transactions: React.FunctionComponent<TransactionsProps> = observer((props
             </View>
 
             <View style={styles.CashBalanceValue}>
-              <CustomText style={styles.BalanceText}>
-                {'\u20B9'} {item.bonusAmount}
-              </CustomText>
-              {item.coinType === 'RCB'
-                ? renderButton('RCB', onPressRCBIcon)
-                : renderButton('Commission Balance', onPressCommissionIcon)}
+              <CustomText style={styles.BalanceText}>{'\u20B9'} {item.bonusAmount}</CustomText>
+              {item.coinType === 'RCB' ? renderButton('RCB', onPressRCBIcon) : null}
             </View>
           </View>
         </CardView>

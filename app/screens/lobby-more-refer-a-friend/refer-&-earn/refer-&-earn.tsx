@@ -23,17 +23,22 @@ import { ReferAndEarnProps } from './refer-&-earn.props'
 import { makeStyles } from './refer-&-earn.styles'
 
 const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props) => {
-  const store = useStores()
+
+  const { activeTab, tabChange, setActiveTab, onPressBonusInfoIcon } = props
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const [isLoading, setIsLoading] = useState(true)
-  const [pageRefresh, setPageRefresh] = useState(false)
-  const modalEarnMoreRef = useRef(null)
-  const { tabChange, setActiveTab, onPressBonusInfoIcon } = props
+
   const navigation = useNavigation()
-  const { activeTab } = props
+  const store = useStores()
+
   const { referralCode } = store.ReferralStore
   const { rafTestimonial = [] } = store.AppConfigStore
+
+  const [isLoading, setIsLoading] = useState(true)
+  const [pageRefresh, setPageRefresh] = useState(false)
+
+  const modalEarnMoreRef = useRef(null)
   const timerRef = useRef(null)
 
   const openEarnMoreModal = () => modalEarnMoreRef.current?.show()
@@ -116,7 +121,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
       <View style={styles.Row}>
         <CustomTouchableButton
           viewStyle={styles.WithdrawNowButton}
-          onPress={() => handleNavigation('CashierCommission')}
+          onPress={() => handleNavigation('CashierWithdrawFunds')}
         >
           <CustomText style={styles.ButtonText}>{translate('inviteAndEarn.referAndEarn.withdrawNow')}</CustomText>
         </CustomTouchableButton>
@@ -182,7 +187,7 @@ const ReferAndEarn: React.FunctionComponent<ReferAndEarnProps> = observer((props
               }
 
               {/* My Coins Card */}
-              <BottomBanner image={'image_withdrawable_earnings'} buttonText={'Check Now'} onPress={() => handleNavigation('CashierCommission')}/>
+              <BottomBanner image={'image_withdrawable_earnings'} buttonText={'Check Now'} onPress={() => tabChange('Transactions')}/>
 
             </View>
           )}

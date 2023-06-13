@@ -32,7 +32,7 @@ const BonusEarnedBanner = observer((props:BonusEarnedBannerProps) => {
             <CustomText style={styles.JourneySectionAmount}>{convertNumberToCommasKLC(referralCode.bonusEarned)}</CustomText>
           </View>
           <CustomTouchableOpacity style={styles.InfoIconContainer} onPress={props.onPressBonusInfoIcon}>
-            <CustomText style={styles.JourneySectionText}>{translate('inviteAndEarn.banners.bonusEarned')}</CustomText>
+            <CustomText style={styles.JourneySectionText}>{translate('inviteAndEarn.banners.referralEarnings')}</CustomText>
             <Icon name="info-icon-big" color={colors.palette.gray8C} size={8} style={styles.InfoIcon} />
           </CustomTouchableOpacity>
         </View>
