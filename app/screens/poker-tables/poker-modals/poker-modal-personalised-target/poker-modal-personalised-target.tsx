@@ -3,7 +3,6 @@ import {
   CustomImageBackground,
   CustomText,
   CustomTouchableOpacity, CustomView,
-  CustomTouchableOpacity, CustomView,
   PersonalisedTargetsPrizeItem,
   PersonalisedTargetsProgressBar,
   SwipeModal,
@@ -21,9 +20,6 @@ interface Milestone {
   prizes: any
 }
 
-export const PokerModalPersonalisedTarget = observer(forwardRef((props: PokerModalPersonalisedTargetProps, ref: any) => {
-  const { colors } = useTheme()
-  const styles = makeStyles(colors)
 export const PokerModalPersonalisedTarget = observer(forwardRef((props: PokerModalPersonalisedTargetProps, ref: any) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
@@ -47,7 +43,6 @@ export const PokerModalPersonalisedTarget = observer(forwardRef((props: PokerMod
     personalisedTargetRef.current?.show()
   }
   const hide = () => {
-    ref?.current.arrowButtonRef?.current()
     ref?.current.arrowButtonRef?.current()
     personalisedTargetRef.current?.hide()
   }
@@ -81,7 +76,7 @@ export const PokerModalPersonalisedTarget = observer(forwardRef((props: PokerMod
                   allMilestonesAchieved ? (
                     <CustomText numberOfLines={2} style={styles.HeaderText}>
                       {translate(`personalisedTarget.allMilestonesAchieved`)}
-                  </CustomText>) : (
+                    </CustomText>) : (
                     <CustomText numberOfLines={2} style={styles.HeaderText}>{`You are just ${coinsToEarn > 0 ? fixedToDecimal(coinsToEarn, 2, false, true) : 0} coins\n`}
                       <CustomText style={styles.SubText}>{translate(`personalisedTarget.awayFromRewards`)}</CustomText>
                     </CustomText>

@@ -4,13 +4,6 @@ import { config } from '@config'
 import { IPubSubService, Sentry } from '@services'
 import { Device } from '@utils'
 import { Logger } from '@baazi-games/rn-services-logger'
-import { Logger } from '@baazi-games/rn-services-logger'
-
-export const CONNECTION_STATES = {
-  CONNECTED: 'CONNECTED',
-  CONNECTING: 'CONNECTING',
-  RECONNECTING: 'RECONNECTING',
-}
 
 export const CONNECTION_STATES = {
   CONNECTED: 'CONNECTED',

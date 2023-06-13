@@ -8,7 +8,6 @@ import { images } from '@utils'
 import { styles } from './winner-default.styles'
 import { useNavigation } from '@react-navigation/native'
 import { getLeaderboardDetails } from 'app/screens/drawer-leaderboard/components/my-leaderboard-list-item'
-import { getLeaderboardDetails } from 'app/screens/drawer-leaderboard/components/my-leaderboard-list-item'
 
 interface WinnersDefaultProps {
   promotion: any
@@ -25,9 +24,8 @@ interface WinnersDefaultProps {
 
 const LeaderboardButton = (props) => {
   return <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={props.onLeaderboardButtonPress}>
-  return <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={props.onLeaderboardButtonPress}>
-  <CustomImage source={images['leaderboard_button']} height={50} width={50} />
-</CustomTouchableOpacity>
+    <CustomImage source={images['leaderboard_button']} height={50} width={50} />
+  </CustomTouchableOpacity>
 }
 
 const getCountDown = (startTime, endTime) => {
@@ -41,7 +39,6 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
   const navigation = useNavigation()
 
   const { rank = '', points = '', prize = '' } = currentUser
-  const { startTime, endTime, promotionIcon, prizePool, paidPlaces, promotionName = '' } = leaderboardTypeDetails
   const { startTime, endTime, promotionIcon, prizePool, paidPlaces, promotionName = '' } = leaderboardTypeDetails
   const countDownTime = getCountDown(startTime, endTime)
 

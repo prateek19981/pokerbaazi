@@ -23,7 +23,6 @@ import { colors } from '@theme'
 import Animated, { useAnimatedStyle, useSharedValue, withDelay, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 import { TOURNEY_TYPE } from '@constants'
 import { ACTIVE_SERVICE, PubSubServiceAdapter, PUSHER_EVENT_CONSTANTS } from '@services'
-import { Logger } from '@baazi-games/rn-services-logger'
 
 interface TableTopUpProps {
   table: PokerTableView
@@ -66,7 +65,6 @@ export const TableLeaderboardButton = observer(forwardRef((props:TableTopUpProps
   })
   const [remainingTimeLabel, setRemainingTimeLabel] = useState('')
   const interval = useRef({ startTime: '', endTime: '', remainingTime: '', shouldAnimate: true })
-  const timeout = useRef(null)
   const timeout = useRef(null)
 
   const { table, sharedComponents } = props
@@ -250,7 +248,6 @@ export const TableLeaderboardButton = observer(forwardRef((props:TableTopUpProps
             style={styles.CircleProgress}
             tintColor={colors.palette.yellowPC}
             backgroundColor={colors.palette.black18}
-            defaultDuration={0}
             defaultDuration={0}
           />
         ) : null}

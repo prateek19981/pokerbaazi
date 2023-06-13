@@ -190,7 +190,6 @@ const userActions = (self) => ({
   getActiveTargetOnTable: (roomId) => {
     self.isLoadingPersonalisedTargetTablePopupData = true
     let targetId = null
-    let targetId = null
     const table = self.rootStore.PokerTables.openTables.find((table) => table?.roomId === roomId)
     if (table) {
       const gameState = table?.c?.gameState
@@ -215,7 +214,6 @@ const userActions = (self) => ({
         targetId = target.targetId
       }
     }
-    return targetId
     return targetId
   },
 

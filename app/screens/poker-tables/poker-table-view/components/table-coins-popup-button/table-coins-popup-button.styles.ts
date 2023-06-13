@@ -3,7 +3,6 @@ import { fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export const makeStyles = (colors: any) => {
-export const makeStyles = (colors: any) => {
   return StyleSheet.create({
     Container: {
       position: 'absolute',
@@ -30,8 +29,6 @@ export const makeStyles = (colors: any) => {
     MoneyBagIcon: {
       height: 24,
       width: 24
-      height: 24,
-      width: 24
     },
     CoinsToEarn: {
       color: colors.palette.blue165,
@@ -49,14 +46,9 @@ export const makeStyles = (colors: any) => {
       height: 34,
       width: 100,
       flexDirection: 'row',
-      marginTop: 3,
-      height: 34,
-      width: 100,
-      flexDirection: 'row',
-      marginTop: 3,
+      marginTop: 3
     },
     ArrowContainer: {
-      height: 34,
       height: 34,
       width: 13,
       backgroundColor: colors.palette.blue165,

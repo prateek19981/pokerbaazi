@@ -31,7 +31,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const store = useStores()
   const userId = store.AuthStore.userId
-  const userId = store.AuthStore.userId
   const navigation = useNavigation()
   const blockerRef = useRef<ScreenBlockerType>(null)
   const tableTabViewRef = useRef(null)

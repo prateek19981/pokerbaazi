@@ -4,7 +4,6 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomView, ScreenHeader } from '@components'
 import { DATE_FORMAT, getFormattedDateInUTC } from '@utils'
-import { DATE_FORMAT, getFormattedDateInUTC } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
@@ -36,10 +35,7 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
     groupId,
     title,
     startDate,
-    title,
-    startDate,
     overrideParams,
-    closeModal
     closeModal
   } = props || {}
 
@@ -48,13 +44,9 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
   const [isLoading, setLoading] = useState(true)
 
   const isLeaderboardActive = leaderboardTypeDetails.current?.isActive
-  const isLeaderboardActive = leaderboardTypeDetails.current?.isActive
 
   const refreshUserList = useRef(async (gameType, groupId, filter) => {
-  const refreshUserList = useRef(async (gameType, groupId, filter) => {
     try {
-      setLoading(true)
-      leaderboardTypeDetails.current = await store.LeaderboardStore.fetchTableLeaderBoardUsers(gameType, filter, groupId)
       setLoading(true)
       leaderboardTypeDetails.current = await store.LeaderboardStore.fetchTableLeaderBoardUsers(gameType, filter, groupId)
       setLoading(false)
@@ -70,16 +62,8 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
     return { date, time }
   }
 
-  const getFilter = () => {
-    const date = getFormattedDateInUTC(startDate, `${DATE_FORMAT.YYYY_MM_DD}`, false)
-    const time = getFormattedDateInUTC(startDate, DATE_FORMAT.HH_mm_ss, false)
-    return { date, time }
-  }
-
   useEffect(() => {
     (async () => {
-      const filter = getFilter()
-      refreshUserList(gameType, groupId, filter)
       const filter = getFilter()
       refreshUserList(gameType, groupId, filter)
     })()
@@ -91,18 +75,16 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
   return (
     <View style={styles.Container}>
       {!leaderboardTypeDetails.current && isLoading ? (
-      {!leaderboardTypeDetails.current && isLoading ? (
         <CustomView style={styles.LoaderContainer}>
-        <ActivityIndicator
-          animating={true}
-          hidesWhenStopped={true}
-          color={colors.palette.white}
-          size="large"
-        />
+          <ActivityIndicator
+            animating={true}
+            hidesWhenStopped={true}
+            color={colors.palette.white}
+            size="large"
+          />
         </CustomView>
       ) : (
         <>
-          <ScreenHeader title={title || `${leaderboardTypeDetails.current?.leaderboardName}`} containerStyle={styles.HeaderContainer} showBackButton={false} />
           <ScreenHeader title={title || `${leaderboardTypeDetails.current?.leaderboardName}`} containerStyle={styles.HeaderContainer} showBackButton={false} />
           <View style={styles.ListHeaderContainer}>
             <UserList
@@ -113,13 +95,8 @@ export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer
               selectedCashPromotion={leaderboardTypeDetails.current}
               stakesGroup={leaderboardTypeDetails.current?.stakesGroup}
               gameFormat={leaderboardTypeDetails.current?.gameFormat}
-              leaderboardTypeDetails={leaderboardTypeDetails.current}
-              selectedCashPromotion={leaderboardTypeDetails.current}
-              stakesGroup={leaderboardTypeDetails.current?.stakesGroup}
-              gameFormat={leaderboardTypeDetails.current?.gameFormat}
               groupId={groupId}
               overrideParams={overrideParams}
-              closeModal={closeModal}
               closeModal={closeModal}
             />
           </View>

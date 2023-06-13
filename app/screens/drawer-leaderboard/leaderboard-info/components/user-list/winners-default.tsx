@@ -49,34 +49,18 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
     }
   }, [])
 
-  const lottieRef = useRef(null)
-
-  function handleAppStateChange(nextAppState: AppStateStatus) {
-    if (nextAppState === 'active') {
-      lottieRef.current?.play()
-    }
-  }
-
-  useEffect(() => {
-    const subscription = AppState.addEventListener('change', handleAppStateChange)
-    return () => {
-      subscription.remove()
-    }
-  }, [])
-
   return (
     <CustomTouchableOpacity activeOpacity={0.8} style={[styles.Avatar, marginStyle]} onPress={() => onPress(avatar)}>
       {winning ? <View style={styles.AvatarInner}>
-      <View style={styles.AvatarContainer}>
-        <CustomLottieView ref={lottieRef} style={lottieStyle} source={lottie} autoPlay loop progress={1}/>
-        <CustomLottieView ref={lottieRef} style={lottieStyle} source={lottie} autoPlay loop progress={1}/>
-        <CustomImage source={images[userImage]} style={avatarImage} />
-      </View>
-      <CustomText style={styles.Nametext}>{avatar?.username.toUpperCase()}</CustomText>
-      <CustomText style={styles.PointsText}>{points}</CustomText>
-      <GradientText style={styles.PrizeText}>
-        {'\u20B9'} {winning}
-      </GradientText>
+        <View style={styles.AvatarContainer}>
+          <CustomLottieView ref={lottieRef} style={lottieStyle} source={lottie} autoPlay loop progress={1}/>
+          <CustomImage source={images[userImage]} style={avatarImage} />
+        </View>
+        <CustomText style={styles.Nametext}>{avatar?.username.toUpperCase()}</CustomText>
+        <CustomText style={styles.PointsText}>{points}</CustomText>
+        <GradientText style={styles.PrizeText}>
+          {'\u20B9'} {winning}
+        </GradientText>
       </View> : null }
     </CustomTouchableOpacity>
   )
@@ -98,16 +82,16 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
       {renderInfoIcon && <View style={styles.InfoIconContainer}>{renderInfoIcon()}</View>}
 
       <View style={styles.AvatarInfo}>
-          <CustomImage source={ images['image_sun_rays']} height={200} width={200} style={styles.GlowContainer}/>
-          <AvatarInfo
-            avatar={topUsers?.rank2}
-            points={points + convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}
-            winning={isPodium ? topUsers?.rank2?.prize : convertNumberToCommasKLC(topUsers?.rank2?.prize.split(' ')[0], true, false)}
-            size={40}
-            marginTop={60}
-            lottie={SilverRank}
-            onPress={onUserPress}
-          />
+        <CustomImage source={ images['image_sun_rays']} height={200} width={200} style={styles.GlowContainer}/>
+        <AvatarInfo
+          avatar={topUsers?.rank2}
+          points={points + convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}
+          winning={isPodium ? topUsers?.rank2?.prize : convertNumberToCommasKLC(topUsers?.rank2?.prize.split(' ')[0], true, false)}
+          size={40}
+          marginTop={60}
+          lottie={SilverRank}
+          onPress={onUserPress}
+        />
 
         <AvatarInfo
           avatar={topUsers?.rank1}
@@ -134,7 +118,6 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
         <Podium />
       </View>
 
-      {countDownTime && isActive && !isAfterEndDate && gameType !== 'tournament' ? <View style={styles.TimeContainer}>
       {countDownTime && isActive && !isAfterEndDate && gameType !== 'tournament' ? <View style={styles.TimeContainer}>
         <Text style={styles.TimeText}>ENDS IN </Text>
         <Text style={styles.CountDownTimeText}>{countDownTime}</Text>

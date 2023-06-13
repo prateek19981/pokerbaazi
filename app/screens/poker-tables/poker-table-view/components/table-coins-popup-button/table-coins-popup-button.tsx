@@ -43,11 +43,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
   // Animated Styles
   const coinsContainerStyle = useAnimatedStyle(() => {
     const opacity = interpolate(coinsContainerTranslate.value, [-30, 0], [0, 1])
-  const coinsContainerStyle = useAnimatedStyle(() => {
-    const opacity = interpolate(coinsContainerTranslate.value, [-30, 0], [0, 1])
     return {
-      opacity,
-      transform: [{ translateX: coinsContainerTranslate.value }]
       opacity,
       transform: [{ translateX: coinsContainerTranslate.value }]
     }

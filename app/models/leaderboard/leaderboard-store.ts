@@ -29,14 +29,7 @@ const leaderboardActions = (self) => ({
   },
   updatePusherTableLeaderboardData: (eventData) => {
     self.tableLeaderboardStatsEventCache = eventData
-    const tableData = { ...self.tableLeaderboardData }
-    delete tableData[key]
-    self.tableLeaderboardData = tableData
   },
-  updatePusherTableLeaderboardData: (eventData) => {
-    self.tableLeaderboardStatsEventCache = eventData
-  },
-
 
   resetLeaderboardUser: () => {
     self.updateNote = ''
@@ -133,7 +126,6 @@ const leaderboardActions = (self) => ({
         }
       }
       self.isLoading = false
-      return { success: true, promotionList: self.cashLeaderboardData }
       return { success: true, promotionList: self.cashLeaderboardData }
     } catch (error) {
       self.isLoading = false
@@ -424,24 +416,6 @@ const leaderboardActions = (self) => ({
   },
 
   fetchTableLeaderBoardData: async (gameId, gameBigBlind, tournamentTypeId, tableId) => {
-
-  transformStatsEventResponse: (event) => {
-    const {
-      leaderboard_group_id: groupId,
-      leaderboard_id: leaderboardId,
-      rank: userRank,
-      paid_places: paidPlaces,
-      created_at: createdAt,
-      end_date: endDate,
-      start_date: startDate,
-      promotion_name: promotionName,
-      user_id: userId,
-      points, timestamp,
-    } = event
-    return { groupId, leaderboardId, userRank, paidPlaces, createdAt, endDate, startDate, promotionName, success: true, points, timestamp, userId }
-  },
-
-  fetchTableLeaderBoardData: async (gameId, gameBigBlind, tournamentTypeId, tableId) => {
     try {
       const data = self.tableLeaderboardStatsEventCache.find(item => {
         const { big_blinds: bigBlinds = [], mini_game_type_ids: miniGameTypeIds = [], tournament_type_ids: tournamentTypeIds = [] } = item
@@ -503,10 +477,6 @@ const leaderboardActions = (self) => ({
   setLeaderboardRankData: (eventData) => {
     self.leaderboardRankData = eventData
   }
-
-  setLeaderboardRankData: (eventData) => {
-    self.leaderboardRankData = eventData
-  }
 })
 
 export const LeaderboardModel = types
@@ -546,10 +516,6 @@ export const LeaderboardModel = types
       cash: 0,
       tournament: 0
     },
-    leaderboardRankData: null,
-    myLeaderboardData: {},
-    tableLeaderboardData: {},
-    tableLeaderboardStatsEventCache: null
     leaderboardRankData: null,
     myLeaderboardData: {},
     tableLeaderboardData: {},

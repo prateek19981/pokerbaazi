@@ -1,5 +1,5 @@
 import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, FlatList, ImageBackground, View } from 'react-native'
+import { FlatList, ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -26,7 +26,7 @@ import { FloatingRedirection } from '../components/floating-redirection'
 import { makeStyles } from './leaderboard-info-v2-styles'
 import DateContainer from './components/date-container/date-container'
 import Arrow from '../assets/gradient-arrow.svg'
-import Animated, { useAnimatedStyle, useSharedValue, withDelay, withSpring, withTiming } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 
 const MAX_SCROLL_ITEMS = 20
 
@@ -115,9 +115,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const navigation = useNavigation()
   const store = useStores()
-  const { avatarImage, userNickname } = store.AuthStore
 
-  const { filteredCashLeaderBoard, cashLeaderboardData, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } =
+  const { cashLeaderboardData, leaderboardUserList, currentUser, updateDate, updateNote, info, lastFilter, isPodium, howItWorks } =
     store.LeaderboardStore
 
   const flatListRef = useRef<FlatList>()
