@@ -154,9 +154,7 @@ const authSessionActions = (self) => ({
   }),
 
   checkUserLocation: flow(function* () {
-    const params = yield getGameLoginLocationCheckParams(
-      self.sessionId,
-    )
+    const params = yield getGameLoginLocationCheckParams(self.sessionId)
     Sentry.addBreadcrumb(`Sending request for location check`)
     const locationResult = yield Api.gameLoginLocationCheck(params)
     if (locationResult?.kind === 'ok') {

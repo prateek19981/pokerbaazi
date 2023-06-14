@@ -181,7 +181,7 @@ const getGameLoginLocationCheckParams = async (userSession): Promise<BaaziLocati
   const commonParams = await getCommonParams()
   return {
     app_type: commonParams.app_type,
-    login_ref_no: userSession.loginRefNo,
+    login_ref_no: userSession,
     organization_name: 'POKERBAAZI',
     user_id_game: await Shield.getSessionId(),
     installed_apps: await AndroidUtils.getApps(),
