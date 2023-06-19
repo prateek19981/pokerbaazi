@@ -41,8 +41,8 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
         deposit_code: appliedDepositCode || ""
       }
     )
-    await onDeposit(async (clientAuthToken, orderId) => {
-      return await PaymentService.payWithUpiIntent(orderId, clientAuthToken, app.packageName)
+    await onDeposit(PaymentMethods.UPI, async (clientAuthToken, orderId) => {
+      return await PaymentService.payWithUpiIntent(orderId, clientAuthToken, app)
     })
   }
 

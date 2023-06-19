@@ -42,7 +42,7 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
       borderRadius: animationTimeline.value * 16,
       paddingBottom: animationTimeline.value * 24,
       paddingTop: animationTimeline.value * 40,
-      bottom: BOTTOM_OFFSET + animationTimeline.value * 150,
+      bottom: BOTTOM_OFFSET + animationTimeline.value * (50 + (Device.screenHeight - 725)),
       height: 56 + animationTimeline.value * 350,
       transform: [
         { translateX: (animationTimeline.value) * 80 / 2 },

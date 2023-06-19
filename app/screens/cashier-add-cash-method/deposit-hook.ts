@@ -1,8 +1,9 @@
+import { useState } from 'react'
 import { Keyboard } from 'react-native'
-import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+
+import { TRACK_EVENTS, trackCustomEventFirebase, getMaskedEmailId } from '@utils'
 import { PaymentModes } from '@constants'
 import { PaymentService } from '@services'
-import { useState } from 'react'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -13,7 +14,7 @@ export const useDeposit = () => {
   const { amount, selectedPaymentMode, customerId, appliedDepositCode } = store.PaymentStore
   const { userId } = store.AuthStore
 
-  const onDeposit = async (cb: (clientAuthToken, orderId) => any) => {
+  const onDeposit = async (paymentMethod, cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositInitiated(true)
     setDepositProcessStatus(true)
@@ -32,10 +33,17 @@ export const useDeposit = () => {
     } else if (selectedPaymentMode === PaymentModes.RAZORPAY) {
       const { orderId = '', customerDetails = {}, amount = 0, txnId = '' } = orderInfo
       // Need customer mobile, email and id for RazorPay payments
-      const { email, mobile = '' } = customerDetails
-      const emailId = email || config.PAYMENT_CONFIG.EMAIL_ID.replace('__USERID__', userId)
-      PaymentService.setAdditionalInfo({ email: emailId, mobile, id: customerId }, { amount, txnId })
+      const { email } = customerDetails
+      const emailId = email ? getMaskedEmailId(email) : config.PAYMENT_CONFIG.EMAIL_ID.replace('__USERID__', userId)
+      PaymentService.setAdditionalInfo({
+        email: emailId,
+        mobile: String(userId).padStart(10, '4'),
+        id: customerId
+      },
+      { amount, txnId })
+
       await cb?.(null, orderId)
+
     } else {
       // PAYU, no need to handle the callback
     }

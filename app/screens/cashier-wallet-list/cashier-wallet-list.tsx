@@ -38,7 +38,7 @@ export const CashierWalletList: React.FunctionComponent<CashierWalletsListProps>
 
       }
     )
-    await onDeposit(async (clientAuthToken, orderId) => {
+    await onDeposit(PaymentMethods.WALLET, async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
       return await PaymentService.payWithWallet(orderId, clientAuthToken, wallet.code)
     })

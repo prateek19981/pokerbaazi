@@ -15,7 +15,7 @@ export const cashierConfig = {
   },
   paymentModesLowSuccessRate: [],
   paymentStatusPollingInterval: 5000,
-  recommendedPaymentMethods: {
+  recommendedDepositMethods: {
     generic: [
       {
         imageId: 'image_pay_gpay',
@@ -37,49 +37,23 @@ export const cashierConfig = {
       },
     ],
     netbanking: [
-      {
-        code: 'NB_AXIS',
-      },
-      {
-        code: 'NB_KOTAK',
-      },
-      {
-        code: 'NB_YESB',
-      },
-      {
-        code: 'NB_FED',
-      },
-      {
-        code: 'NB_INDUS',
-      }
+      { code: 'NB_AXIS' },
+      { code: 'NB_KOTAK|KKBK' },
+      { code: 'NB_YESB|YESB' },
+      { code: 'NB_FED' },
+      { code: 'NB_INDUS|INDB' }
     ],
     wallet: [
-      {
-        code: 'PAYTM',
-      },
-      {
-        code: 'PHONEPE',
-      },
-      {
-        code: 'PAYZAPP',
-      },
-      {
-        code: 'FREECHARGE',
-      },
-      {
-        code: 'JIOMONEY',
-      }
+      { code: 'PAYTM|airtelmoney' },
+      { code: 'PHONEPE|mobikwik' },
+      { code: 'PAYZAPP|olamoney' },
+      { code: 'FREECHARGE' },
+      { code: 'JIOMONEY|jiomoney' },
     ],
     upi: [
-      {
-        code: 'GPay|GooglePay',
-      },
-      {
-        code: 'PhonePe',
-      },
-      {
-        code: 'Paytm',
-      }
+      { code: 'GPay|GooglePay' },
+      { code: 'PhonePe' },
+      { code: 'Paytm' }
     ]
   }
 }

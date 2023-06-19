@@ -72,7 +72,7 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
         </View>
         <Icon name={'more-arrow'} size={12} color={colors.palette.black}/>
         <LinearGradient
-          style={styles.rightCircle}
+          style={styles.RightCircle}
           colors={isDark ? [colors.palette.black] : [colors.palette.grey4E4, colors.palette.white, colors.palette.white]}
           start={{ x: 0, y: 0.6 }}
           end={{ x: 1, y: 1 }}

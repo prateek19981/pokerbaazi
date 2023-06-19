@@ -93,7 +93,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         payment_method: PaymentMethods.CARD,
         deposit_code: appliedDepositCode || '',
       })
-      await onDeposit(async (clientAuthToken, orderId) => {
+      await onDeposit(PaymentMethods.CARD, async (clientAuthToken, orderId) => {
         return await PaymentService.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
       })
     }

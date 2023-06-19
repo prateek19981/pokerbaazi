@@ -154,7 +154,7 @@ const updateDataActions = (self) => ({
 
 const paymentActions = (self) => ({
   getAddCashPayloads: () => {
-    const paymentMethodPayloads = {
+    const paymentMethodPayloads: any = {
       amount: self.amount,
       code: self.appliedDepositCode,
       gateway_code: self.selectedPaymentMode,
@@ -163,22 +163,22 @@ const paymentActions = (self) => ({
     switch (self.selectedPaymentMethod) {
       case 'card': {
         const [expiryMonth, expiryYear] = self.newCard.expiryDate.split('/')
-        paymentMethodPayloads['card_number'] = self.newCard.cardNo
-        paymentMethodPayloads['name'] = self.newCard.name
-        paymentMethodPayloads['expiry_month'] = expiryMonth
-        paymentMethodPayloads['expiry_year'] = expiryYear
+        paymentMethodPayloads.card_number = self.newCard.cardNo
+        paymentMethodPayloads.name = self.newCard.name
+        paymentMethodPayloads.expiry_month = expiryMonth
+        paymentMethodPayloads.expiry_year = expiryYear
         break
       }
       case 'netbanking': {
-        paymentMethodPayloads['nb_code'] = self.selectedNetBankingOption.code
+        paymentMethodPayloads.nb_code = self.selectedNetBankingOption.code
         break
       }
       case 'upi': {
-        paymentMethodPayloads['vpa'] = self.newUPI
+        paymentMethodPayloads.vpa = self.newUPI
         break
       }
       case 'wallet': {
-        paymentMethodPayloads['wallet_code'] = self.selectedWallet.code
+        paymentMethodPayloads.wallet_code = self.selectedWallet.code
         break
       }
     }
@@ -207,6 +207,7 @@ const paymentActions = (self) => ({
       } else {
         self.orderInfo = msg
       }
+      self.orderInfo.txnId && self.updateTransactionId(self.orderInfo?.txnId)
       return self.orderInfo
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'depositCashFailed', sentryLogText: 'postAddCash' })
@@ -370,7 +371,7 @@ const views = self => ({
 
   get recommendedPaymentMethodList() {
     const genericMethods = []
-    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentMethods?.generic.forEach(option => {
+    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedDepositMethods?.generic.forEach(option => {
       const optionCode = option.code
       if (option.type === 'wallet') {
         const wallet = self.walletsList?.find(wallet => wallet.code === optionCode)
@@ -395,12 +396,14 @@ const views = self => ({
 
   get recommendedNetBankingList() {
     const bankList = []
+    const activeNetBankingCodes = []
+    const recommendedConfigNetBanking = self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedDepositMethods?.netbanking || []
     const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
-    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentMethods?.netbanking?.forEach(option => {
-      const bank = self.bankList.find(bank => bank.code === option.code)
+    recommendedConfigNetBanking.forEach(option => {
+      const bank = self.bankList.find(bank => option.code?.includes(bank.code))
       if (bank) bankList.push({
-        ...bank,
         ...option,
+        ...bank,
         isDown: (
           option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
           paymentModesLowSuccessRate.includes(PaymentMethodSections.NETBANKING) ||
@@ -408,39 +411,73 @@ const views = self => ({
         )
       })
     })
+
+    if (bankList.length < recommendedConfigNetBanking.length) {
+      for (const bank of self.bankList) {
+        if (!activeNetBankingCodes.includes(bank.code)) {
+          bankList.push({
+            ...bank,
+            isDown: (
+              paymentModesLowSuccessRate.includes(PaymentMethodSections.NETBANKING) ||
+              paymentModesLowSuccessRate.includes(bank.code)
+            ),
+          })
+        }
+        if (bankList.length === recommendedConfigNetBanking.length) break
+      }
+    }
     return bankList
   },
 
   get recommendedWalletList() {
-    const walletList = []
+    const walletsList = []
+    const activeWalletCodes = []
+    const recommendedConfigWallet = self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedDepositMethods?.wallet || []
     const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
-    self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentMethods?.wallet?.forEach(option => {
-      const wallet = self.walletsList.find(wallet => wallet.code === option.code)
-      if (wallet) walletList.push({
-        ...wallet,
-        ...option,
-        isDown: (
-          option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
-          paymentModesLowSuccessRate.includes(PaymentMethodSections.WALLET) ||
-          paymentModesLowSuccessRate.includes(option.code)
-        )
-      })
+    recommendedConfigWallet.forEach(option => {
+      const wallet = self.walletsList.find(wallet => option.code?.includes(wallet.code))
+      if (wallet) {
+        activeWalletCodes.push(wallet.code)
+        walletsList.push({
+          ...option,
+          ...wallet,
+          isDown: (
+            option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
+            paymentModesLowSuccessRate.includes(PaymentMethodSections.WALLET) ||
+            paymentModesLowSuccessRate.includes(option.code)
+          ),
+        })
+      }
     })
-    return walletList
+    if (walletsList.length < recommendedConfigWallet.length) {
+      for (const wallet of self.walletsList) {
+        if (!activeWalletCodes.includes(wallet.code)) {
+          walletsList.push({
+            ...wallet,
+            isDown: (
+              paymentModesLowSuccessRate.includes(PaymentMethodSections.WALLET) ||
+              paymentModesLowSuccessRate.includes(wallet.code)
+            ),
+          })
+        }
+        if (walletsList.length === recommendedConfigWallet.length) break
+      }
+    }
+    return walletsList
   },
 
   get recommendedUpiList() {
     const upiList = []
-    const installedUpiCodes = []
-    const recommendedConfigUpi = self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedPaymentMethods?.upi || []
+    const activeUpiCodes = []
+    const recommendedConfigUpi = self.rootStore.AppStaticConfigStore.cashierConfig?.recommendedDepositMethods?.upi || []
     const paymentModesLowSuccessRate = self.rootStore.AppStaticConfigStore.cashierConfig?.paymentModesLowSuccessRate || ''
     recommendedConfigUpi.forEach(option => {
       const upi = self.upiList.find(upi => option.code?.includes(upi.code))
       if (upi) {
-        installedUpiCodes.push(upi.code)
+        activeUpiCodes.push(upi.code)
         upiList.push({
-          ...upi,
           ...option,
+          ...upi,
           isDown: (
             option.transactionSuccessRate === TransactionSuccessRate.DOWN ||
             paymentModesLowSuccessRate.includes(PaymentMethodSections.UPI) ||
@@ -451,7 +488,7 @@ const views = self => ({
     })
     if (upiList.length < recommendedConfigUpi.length) {
       for (const upi of self.upiList) {
-        if (!installedUpiCodes.includes(upi.code)) {
+        if (!activeUpiCodes.includes(upi.code)) {
           upiList.push({
             ...upi,
             isDown: (

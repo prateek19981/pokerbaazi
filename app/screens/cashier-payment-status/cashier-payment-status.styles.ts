@@ -676,10 +676,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   FaqContainer: {
-    flex: 1,
     alignItems: 'center',
     justifyContent: 'flex-end',
-    paddingBottom: 30,
+    paddingVertical: 30,
   } as ViewStyle,
 
   FaqText: {
@@ -779,34 +778,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: -26,
   },
   SectionBannerContainer: {
-    // flex: 1,
     paddingLeft: 20,
-    // marginBottom: 19.5,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
-  rightCircle: {
-    height: 20,
-    width: 15,
-    backgroundColor: colors.palette.white,
-    borderTopLeftRadius: 10,
-    borderBottomLeftRadius: 10,
-    position: 'absolute',
-    top: 22,
-    right: -27
-  },
+
   TournamentName: {
     fontFamily: fonts.medium,
     fontSize: 12,
     color: colors.palette.grey21,
     marginBottom: 9,
   } as TextStyle,
+
   TournamentDate: {
     fontFamily: fonts.regular,
     fontSize: 10,
     color: colors.palette.black80,
     marginRight: 8
   } as TextStyle,
+
   TournamentTime: {
     fontFamily: fonts.regular,
     lineHeight: 16,

@@ -63,8 +63,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     return true
   }
 
-  const onPaymentGatewayResponse = async (txnId) => {
-    store.PaymentStore.updateTransactionId(txnId)
+  const onPaymentGatewayResponse = async () => {
     const status = await store.PaymentStore.getCurrentPaymentStatus()
     navigation.dispatch(StackActions.popToTop())
     if (![PaymentStatus.SUCCESS, PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(status)) {
@@ -75,16 +74,16 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     }
   }
 
-  const errorListener = useCallback(async ({ customError, payload }) => {
+  const errorListener = useCallback(async ({ customError }) => {
     Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${customError}`)
     store.PaymentStore.clearPaymentState(false)
-    await onPaymentGatewayResponse(payload?.orderId)
+    await onPaymentGatewayResponse()
   }, [])
 
   const successListener = useCallback(async (response) => {
     Logger.log(`Payment success with - ${selectedPaymentMode}, got response: ${JSON.stringify(response)}`)
     store.PaymentStore.clearPaymentState(true)
-    await onPaymentGatewayResponse(response.orderId)
+    await onPaymentGatewayResponse()
   }, [])
 
   const paymentMethodSections = useMemo(() => {
@@ -109,7 +108,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       payment_method: PaymentMethods.NETBANKING,
       deposit_code: appliedDepositCode || '',
     })
-    await onDeposit(async (clientAuthToken, orderId) => {
+    await onDeposit(PaymentMethods.NETBANKING, async (clientAuthToken, orderId) => {
       return await PaymentService.payWithNetBanking(orderId, clientAuthToken, bank.code)
     })
   }
@@ -123,7 +122,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       payment_method: PaymentMethods.WALLET,
       deposit_code: appliedDepositCode || '',
     })
-    await onDeposit(async (clientAuthToken, orderId) => {
+    await onDeposit(PaymentMethods.WALLET, async (clientAuthToken, orderId) => {
       return await PaymentService.payWithWallet(orderId, clientAuthToken, wallet.code)
     })
   }
@@ -136,7 +135,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       payment_method: PaymentMethods.CARD,
       deposit_code: appliedDepositCode || '',
     })
-    await onDeposit(async (clientAuthToken, orderId) => {
+    await onDeposit(PaymentMethods.CARD, async (clientAuthToken, orderId) => {
       return await PaymentService.payWithCard(orderId, clientAuthToken, card)
     })
   }
@@ -177,8 +176,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       payment_method: PaymentMethods.UPI,
       deposit_code: appliedDepositCode || '',
     })
-    await onDeposit(async (clientAuthToken, orderId) => {
-      return PaymentService.payWithUpiIntent(orderId, clientAuthToken, app.packageName)
+    await onDeposit(PaymentMethods.UPI, async (clientAuthToken, orderId) => {
+      return PaymentService.payWithUpiIntent(orderId, clientAuthToken, app)
     })
   }
 
@@ -189,7 +188,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       payment_method: 'PayTM',
       deposit_code: appliedDepositCode || '',
     })
-    await onDeposit(async (clientAuthToken, orderId) => {
+    await onDeposit(PaymentMethods.WALLET, async (clientAuthToken, orderId) => {
       return await PaymentService.payWithWallet(orderId, clientAuthToken, 'PAYTM')
     })
   }

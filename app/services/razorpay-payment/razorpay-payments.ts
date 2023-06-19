@@ -66,7 +66,7 @@ export const RazorpayPayment = {
       }
       const description = errorMessage?.error?.description || "Something went wrong"
       let aborted = false
-      let customError = ''
+      let customError: string
       if (e?.code === 1 || description === "Payment processing cancelled by user") {
         aborted = true
         customError = 'You have aborted the transaction'

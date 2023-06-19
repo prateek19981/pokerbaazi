@@ -33,10 +33,14 @@ export const PaymentService = {
     if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
       const { availableApps = [] } = await Juspay.getAvailableApps()
       return availableApps.map(app => ({ name: app.appName, code: app.appName, ...app }))
+    } else if (PaymentService.paymentGateway === PaymentModes.RAZORPAY) {
+      const availableApps = await RazorpayPayment.getAvailableApps()
+      return availableApps.map((app) => {
+        if (typeof app.appName === 'object') app = app.appName || {}
+        return { name: app.appName, code: app.appName, ...app, iconBase64: '', packageName: app.packageName || app.appPackageName }
+      })
     }
-    else {
-      return await RazorpayPayment.getAvailableApps()
-    }
+    return []
   },
 
   terminate: () => {
@@ -66,10 +70,10 @@ export const PaymentService = {
 
   payWithUpiIntent: async (orderId, clientAuthToken, app) => {
     if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
-      return Juspay.upiIntent(orderId, clientAuthToken, app)
+      return Juspay.upiIntent(orderId, clientAuthToken, app.packageName)
     } else {
       // RazorPay
-      return RazorpayPayment.upiIntent(orderId, app)
+      return RazorpayPayment.upiIntent(orderId, app.packageName)
     }
   },
 

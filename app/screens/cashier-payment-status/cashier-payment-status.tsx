@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import Clipboard from '@react-native-community/clipboard'
@@ -428,9 +428,8 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
               : <CustomLottieView source={confettiLottie} style={styles.ConfettiLottie} autoPlay={true} loop={true} speed={0.6} />
             : null
         }
-        {
 
-        }
+        <ScrollView>
         {[PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(paymentStatus) ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} navigateTo={navigateTo}/> : null}
         {paymentStatus === PaymentStatus.SUCCESS ? <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute}/> : null}
 
@@ -471,8 +470,8 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
               </CustomTouchableOpacity>
             </View>
           </View>
-        ) : null
-        }
+        ) : null}
+        </ScrollView>
       </View>
     )
   }

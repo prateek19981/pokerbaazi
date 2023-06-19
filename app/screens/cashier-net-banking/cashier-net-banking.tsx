@@ -37,7 +37,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
         deposit_code: appliedDepositCode || ""
       }
     )
-    await onDeposit(async (clientAuthToken, orderId) => {
+    await onDeposit(PaymentMethods.NETBANKING, async (clientAuthToken, orderId) => {
       Keyboard.dismiss()
       return await PaymentService.payWithNetBanking(orderId, clientAuthToken, bank.code)
     })

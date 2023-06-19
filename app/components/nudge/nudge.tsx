@@ -100,7 +100,7 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
               }
               {
                 showDismissIcon ? (
-                  <CustomTouchableOpacity style={styles.CloseIcon} onPress={onClose} disabled={!onClose}>
+                  <CustomTouchableOpacity style={styles.CloseIcon} onPress={onClose} disabled={!onClose} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
                     <Icon name={'header-cross'} size={12} color={colors.palette.greyA2} />
                   </CustomTouchableOpacity>
                 ) : null

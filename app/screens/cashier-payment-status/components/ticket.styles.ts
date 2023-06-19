@@ -1,6 +1,5 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TicketContainer: {
@@ -63,7 +62,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: -26,
   },
 
-  rightCircle: {
+  RightCircle: {
     height: 20,
     width: 15,
     backgroundColor: colors.palette.white,
