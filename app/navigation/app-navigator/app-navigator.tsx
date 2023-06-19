@@ -148,7 +148,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
         ) : (
           <LobbyTabs.Screen name="Referral" component={Screens.Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
         )}
-        <LobbyTabs.Screen name="MyCareer" component={Screens.LobbyGameProfile} options={getTabOptions('footer-career', 'My Career')} />
+        <LobbyTabs.Screen name="MyCareerTab" component={Screens.LobbyGameProfile} options={getTabOptions('footer-career', 'My Career')} />
         <LobbyTabs.Screen name="Cashier" component={Screens.CashierMain} options={getTabOptions('footer-cashier', 'Cashier')} listeners={{ tabPress: e => trackEventCleverTap(TRACK_EVENTS.CASHIER_TAB_CLICK, store.AuthStore) }} />
         <LobbyTabs.Screen name="More" component={Screens.AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
       </LobbyTabs.Navigator>
@@ -367,6 +367,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='CashierAddCard' component={Screens.CashierAddCard} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierAddCashMethod' component={Screens.CashierAddCashMethod} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name="MyCareer" component={Screens.LobbyGameProfile} options={styles.mainScreenConfig} />
         {/* <LobbyStack.Screen name='Leaderboards' component={Screens.Leaderboards} options={styles.mainScreenConfig}/> */}
         <LobbyStack.Screen name="Leaderboards" component={Screens.LeaderboardDashboard.leaderboard} options={styles.mainScreenConfig} />
             <LobbyStack.Screen
@@ -409,7 +410,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='DrawerHandHistorySession' component={Screens.DrawerHandHistorySession} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerHandHistoryItemModal' component={Screens.DrawerHandHistoryItemModal} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerWinners' component={Screens.LobbyWinners} options={styles.mainScreenConfig}/>
-        {/* <LobbyStack.Screen name='DrawerMyCareer' component={Screens.LobbyGameProfile} options={styles.mainScreenConfig}/> */}
         <LobbyStack.Screen name='DrawerAddEmail' component={Screens.DrawerAddEmail} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierPaymentStatus' component={Screens.CashierPaymentStatus} options={styles.fromBottomScreenConfig}/>
         <LobbyStack.Screen name='CashierNetBanking' component={Screens.CashierNetBanking} options={styles.mainScreenConfig}/>

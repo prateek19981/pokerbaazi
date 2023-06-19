@@ -3,9 +3,9 @@ import { ActivityIndicator, Animated, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AnimatedCustomImage, CustomAnimatedText, CustomText, CustomTouchableOpacity, IconAvatar } from '@components'
+import { AnimatedCustomImage, CustomAnimatedText, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { useTheme } from '@theme'
-import { AudioPlayer, DATE_FORMAT, formatDate, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AudioPlayer, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 
 import LocationIcon from '../../assets/location.svg'
@@ -16,8 +16,8 @@ import { HeaderProps } from './header.props'
 import { makeStyles } from './header.styles'
 
 export const Header: React.FunctionComponent<HeaderProps> = observer((props) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
   const navigation = useNavigation()
   const store = useStores()
 
@@ -34,7 +34,6 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
   const { location = '-', regDate = '', mobile = '-' } = winnersData[userId] || defaultWinnerData
   const { personalInformation } = store.UserStore
   const { myCareerConfig } = store.AppStaticConfigStore
-  const { avatarImage } = store.AuthStore
 
   const imageOpacity = offset.interpolate({
     inputRange: [0, HEADER_SCROLL_DISTANCE / 2, HEADER_SCROLL_DISTANCE],
@@ -59,15 +58,13 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
 
   const onAvatarPress = useRef(async () => {
     AudioPlayer.playClickSound()
-    trackCustomEventFirebase(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
-    store.AppStateStore.openAppDrawer()
+    navigation.goBack()
   }).current
 
   return (
     <>
       <CustomTouchableOpacity onPress={onAvatarPress} hitSlop={{ top: 40, left: 40, right: 40, bottom: 40 }} style={styles.IconBack}>
-        {/* <Icon name={'header-back'} size={34} color={colors.palette.white} /> */}
-        <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
+        <Icon name={'header-back'} size={34} color={colors.palette.white} />
       </CustomTouchableOpacity>
       {
         (myCareerConfig?.showWhatAreStats && myCareerConfig?.whatAreStatsLink && myCareerConfig?.whatAreStatsText)
