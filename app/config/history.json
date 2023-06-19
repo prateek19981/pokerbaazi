@@ -1,14 +1,12 @@
 [
   {
-    "time": "2023-06-19T12:22:55.109Z",
-    "version": "3.21.18+staging-prod.hard",
+    "time": "2023-06-19T15:30:21.261Z",
+    "version": "3.22.0+release.hard",
     "changes": [
-      "Razorpay UI updates",
-      "Rabbit Feature",
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.21.18.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.22.0.apk"
   },
   {
     "time": "2023-06-14T09:28:40.587Z",
