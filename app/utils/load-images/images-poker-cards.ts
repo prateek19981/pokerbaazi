@@ -285,4 +285,5 @@ export const cardImages = {
   'image_back_2': getSource(require('../../components/icon-card/assets/back/back-2.webp')),
   'image_back_3': getSource(require('../../components/icon-card/assets/back/back-3.webp')),
   'image_back_4': getSource(require('../../components/icon-card/assets/back/back-4.webp')),
+  'image_rabbit': getSource(require('../../components/icon-card/assets/back/rabbit-image.webp')),
 }

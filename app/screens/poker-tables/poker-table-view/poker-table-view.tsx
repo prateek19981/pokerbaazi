@@ -23,11 +23,12 @@ import { TableRemoveChipsButton } from './/components/table-remove-chips/table-r
 import { TableCloseButton } from './/components/table-close-button/table-close-button'
 import { CustomImage, CustomPressable } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
-import { GameVariants, GAME_LIST_TYPE, LOBBY_ID, TOURNEY_TYPE } from '@constants'
+import { GameVariants, LOBBY_ID, TOURNEY_TYPE } from '@constants'
 import { TableSoundButton } from './components/table-sound-button/table-sound-button'
 import { TableNextButton } from './components/table-next-button/table-next-button'
 import { TablePauseButton } from './components/table-pause-button/table-pause-button'
 import { TableRestartButton } from './components/table-restart-button/table-restart-button'
+import { getGameListType } from '../../../utils/game-list-type'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -59,7 +60,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
     }
     trackCustomEventFB(eventName, store.AuthStore, { roomId: table?.roomId })
-    const listType = gameState?.isAllInFold ? GAME_LIST_TYPE.All_IN_OR_FOLD : gameState?.isPracticeGame ? GAME_LIST_TYPE.PRACTICE_GAME : gameState?.isZoomGame ? GAME_LIST_TYPE.ZOOM_GAME : gameState?.isPrivateTable ? GAME_LIST_TYPE.PRIVATE_GAME : GAME_LIST_TYPE.CASH_GAME
+    const listType = getGameListType(gameState)
     trackEventCleverTap(eventName, store.AuthStore, {
       roomId: table.roomId,
       gameType: GameVariants[table.gameId],

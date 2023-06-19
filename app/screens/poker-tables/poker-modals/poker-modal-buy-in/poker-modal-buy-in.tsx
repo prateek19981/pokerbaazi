@@ -27,12 +27,13 @@ import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 
-import { GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
+import { GameVariants, LOBBY_ID } from '@constants'
 import { Logger, Sentry } from '@services'
 
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { styles } from './poker-modal-buy-in.styles'
 import { PokerGameUtils } from '../../poker-table-main/utils'
+import { getGameListType } from '../../../../utils/game-list-type'
 
 const items = [
   { name: 'Auto Top-up', isActive: false },
@@ -652,8 +653,8 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       StatusBar.setHidden(false)
       currGameState.current = gameState
 
-      const { gameBigBlind, gameSmallBlind, gameId, isCashGame, isZoomGame, isPracticeGame, isPrivateTable } = gameState
-      const listType = isPrivateTable ? GAME_LIST_TYPE.PRIVATE_GAME : isCashGame ? GAME_LIST_TYPE.CASH_GAME : isPracticeGame ? GAME_LIST_TYPE.PRACTICE_GAME : isZoomGame ? GAME_LIST_TYPE.ZOOM_GAME : ''
+      const { gameBigBlind, gameSmallBlind, gameId, isPracticeGame } = gameState
+      const listType = getGameListType(gameState)
       setData({ ...data, gameBigBlind, gameSmallBlind, gameId, listType, isPracticeGame })
 
       buyInModalRef.current?.setIsLoading(true)

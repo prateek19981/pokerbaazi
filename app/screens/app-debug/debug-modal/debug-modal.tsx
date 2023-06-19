@@ -98,6 +98,7 @@ export const DebugModal = observer(() => {
     if (uatConfig.uatEnabled) {
       config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
       apiConfig.POKER_NEW_GAME_BASE_URL = apiConfig.POKER_NEW_GAME_BASE_URL_UAT
+      config.SFS_SERVER.useSSL = true
     }
   }, [])
 

@@ -59,9 +59,11 @@ export const AppDebug = observer(() => {
     if (uatConfig.uatEnabled) {
       config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_QA
       apiConfig.POKER_NEW_GAME_BASE_URL = apiConfig.POKER_NEW_GAME_BASE_URL_QA
+      config.SFS_SERVER.useSSL = false
     } else {
       config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
       apiConfig.POKER_NEW_GAME_BASE_URL = apiConfig.POKER_NEW_GAME_BASE_URL_UAT
+      config.SFS_SERVER.useSSL = true
     }
     store.AppStaticConfigStore.toggleUAT()
   }
@@ -173,6 +175,11 @@ export const AppDebug = observer(() => {
       title: 'Reset AoF Pop Count',
       onPress: onPressMoM3,
       value: isM0M3User
+    },
+    {
+      key: 'rabbit-tap-count',
+      type: 'toggle',
+      title: 'Rabbit Tap Count',
     },
     {
       key: 'rewards',
@@ -419,10 +426,14 @@ export const AppDebug = observer(() => {
     }
   }, [activeTab])
 
+  const resetRabbitTapEmoji = () => {
+    store?.PokerTables?.showRabbitTapEmoji()
+  }
+
   const ResetContent = ({ type }) => {
-    return type === 'aof-info-popup-count' ? (
+    return ['aof-info-popup-count', 'rabbit-tap-count'].includes(type) ? (
       <View style={styles.AppSessionContainer}>
-        <CustomPressable onPress={resetAofPopUpCount} style={styles.AppSessionSave}>
+        <CustomPressable onPress={type === 'rabbit-tap-count' ? resetRabbitTapEmoji : resetAofPopUpCount} style={styles.AppSessionSave}>
           <CustomText style={styles.AppSessionSaveText}>Reset</CustomText>
         </CustomPressable>
       </View>
@@ -481,7 +492,7 @@ export const AppDebug = observer(() => {
                   {menuItem.subTitle ? <CustomText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomText> : null}
                 </View>
                 {
-                  ['app-session-count', 'aof-info-popup-count'].includes(menuItem.key)
+                  ['app-session-count', 'aof-info-popup-count', 'rabbit-tap-count'].includes(menuItem.key)
                     ? <ResetContent type={menuItem.key} />
                     : isToggle
                       ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />

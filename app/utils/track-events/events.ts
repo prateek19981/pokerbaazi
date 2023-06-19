@@ -215,6 +215,9 @@ export const TRACK_EVENTS = {
   POKER_TABLE_SCREEN_NAME: 'PokerTable',
   CAMPAIGN_DETAILS: 'campaign_details',
 
+  // Rabbit Card Events
+  RABBIT_CARD_CLICKED: 'rabbit_clicked',
+
   LEADERBOARD_TILE_CLICKED: 'leaderboard_tile_clicked',
   SNG_COMPACT_LIST_TOURNEY_CLICKED: 'sng_compact_list_tourney_clicked',
   SNG_COMPACT_LIST_VIEW_ALL_CLICKED: 'sng_compact_list_view_all_clicked',

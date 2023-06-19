@@ -9,6 +9,7 @@ import {
   BlockDealers,
   BlockDetails,
   BlockEmojis,
+  BlockRabbitCards,
   BlockOpenCards,
   BlockOpenCardsTutorial,
   BlockPlayers,
@@ -59,6 +60,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
     dealCards: useRef(null),
     bankChips: useRef(null),
     userChips: useRef(null),
+    rabbitCards: useRef(null),
     openCards: useRef(null),
     player: useRef(null),
     timing: useRef(null),
@@ -148,6 +150,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
         {(Device.isRelease || gameTableComponentsConfig.blockTimeExtra) && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />}
         {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
         {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+        {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isTutorial && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table} duration={DURATION_BLOCKS} />}
         {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && !table?.isTutorial && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && table?.isTutorial && <BlockOpenCardsTutorial ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
         <View style={[styles.Container, styles.Seat]}>

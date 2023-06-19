@@ -130,6 +130,8 @@ export class GameState {
 
   isChatBlocked = false
 
+  isCashGame = false
+
   isZoomGame = false
 
   isJoinSimilarTableAllowed = false

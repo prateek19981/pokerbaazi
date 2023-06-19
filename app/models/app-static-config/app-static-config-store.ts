@@ -53,6 +53,7 @@ import { achievementsConfig } from './achievements-config'
 import { specialSeriesConfig } from './special-series-config'
 import { gameTableComponentsConfig } from './game-table-components-config'
 import { supportConfig } from './static-support-config'
+import { rabbitCardsConfig } from './static-rabbit-cards-config'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
@@ -108,7 +109,8 @@ export const AppStaticConfigData = {
   achievementsConfig,
   specialSeriesConfig,
   gameTableComponentsConfig,
-  supportConfig
+  supportConfig,
+  rabbitCardsConfig,
 }
 
 export enum AppTheme {
@@ -205,6 +207,8 @@ const staticConfigActions = (self) => ({
         if (data.achievementsConfig) self.achievementsConfig = data.achievementsConfig
 
         if (data.specialSeriesConfig) self.specialSeriesConfig = data.specialSeriesConfig
+
+        if (data.rabbitCardsConfig) self.rabbitCardsConfig = data.rabbitCardsConfig
 
         const homeConfig = data.homeConfig
 
@@ -352,7 +356,7 @@ export const AppStaticConfigModel = types
     tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
     specialSeriesConfig: types.frozen<any>(AppStaticConfigData.specialSeriesConfig),
     gameTableComponentsConfig: types.frozen<any>(AppStaticConfigData.gameTableComponentsConfig),
-
+    rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
   })
   .volatile(() => ({
     isDefaultConfigFetched: false
@@ -418,8 +422,19 @@ export const AppStaticConfigModel = types
     }
   }))
   .actions((self) => ({
+    validateGameTableComponentsConfig: () => {
+      const newKey = Object.keys(AppStaticConfigData.gameTableComponentsConfig).find((key) => {
+        return !self.gameTableComponentsConfig[key]
+      })
+      if (newKey) {
+        self.gameTableComponentsConfig = AppStaticConfigData.gameTableComponentsConfig
+      }
+    },
     toggleRewards: () => {
       self.rewardsConfig = { ...self.rewardsConfig, rewardsEnabled: !self.rewardsConfig.rewardsEnabled }
+    },
+    toggleRabbitCards: () => {
+      self.rabbitCardsConfig = { ...self.rabbitCardsConfig, rabbitCardsEnabled: !self.rabbitCardsConfig.rabbitCardsEnabled }
     },
     toggleZoomGame: () => {
       self.zoomGameConfig = { ...self.zoomGameConfig, zoomGameEnabled: !self.zoomGameConfig.zoomGameEnabled }

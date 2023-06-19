@@ -453,7 +453,8 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     gameOptionStraddleChecked,
     isAllInFold,
     gameMinBuyIn: this.parseFloat(this.roomProperties.minBuyIn),
-    gameMaxBuyIn: this.parseFloat(this.roomProperties.maxBuyIn)
+    gameMaxBuyIn: this.parseFloat(this.roomProperties.maxBuyIn),
+    gameType: this.roomProperties.gameType,
   }
 }
 
@@ -626,7 +627,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       gameHandId,
       gameMaxBuyIn,
       gameMinBuyIn,
-      isTutorial
+      isTutorial,
+      gameType,
     } = getGameStateInfo.call(this, params)
 
     const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
@@ -684,6 +686,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     gameState.gameMaxBuyIn = gameMaxBuyIn
     gameState.gameMinBuyIn = gameMinBuyIn
     gameState.isHandFinished = false
+    gameState.gameType = gameType
 
     gameState.handStrength = handStrengthInfo
     gameState.isInit = isInit

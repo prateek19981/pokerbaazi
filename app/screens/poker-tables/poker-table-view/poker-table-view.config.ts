@@ -16,6 +16,15 @@ export const DURATION_BLOCKS = {
   DEAL_CARDS_DEALING: 90,
   DEAL_CARDS_DIM: 75,
 
+  RABBIT_BLINK: 300,
+  RABBIT_SPREAD: 180,
+  RABBIT_CLICK: 300,
+  RABBIT_CLICK_DELAY: 0,
+  RABBIT_ICON_HIDE: 300,
+  RABBIT_REVEAL: 300,
+  RABBIT_IDLE_TIMEOUT: 3500,
+  RABBIT_RUN_CARDS: 300,
+
   TIMING_HIDE: 250,
   TIMING_SHOW: 250,
 
@@ -237,6 +246,7 @@ const EVENTS_EXPIRY = {
   'table-deal-cards-deal-cards': DURATION_BLOCKS.DEAL_CARDS_DEALING,
   'table-deal-cards-remove-cards': DURATION_BLOCKS.DEAL_CARDS_REMOVE,
 
+  'table-rabbit-run-cards': DURATION_BLOCKS.RABBIT_RUN_CARDS,
   'table-open-cards-open': DURATION_BLOCKS.OPEN_CARDS_TURN_FLIP,
   'table-open-cards-highlight': 0,
 

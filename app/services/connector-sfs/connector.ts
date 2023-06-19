@@ -22,6 +22,7 @@ import sitOut from './methods/game-table/table-sitout'
 import waitingList from './methods/game-table/table-waiting-list'
 import showCardsRequest from './methods/game-table/table-show-cards'
 import autoPostBB from './methods/game-table/table-auto-post-bbr-state-request'
+import rabbitRunCards from './methods/game-table/table-rabbit-run-cards'
 import userAction from './methods/game-table/table-user-action'
 import runItTwice from './methods/game-table/table-run-it-twice'
 import playerNotes from './methods/game-table/table-player-notes'
@@ -355,6 +356,7 @@ export class RoomHandler extends SfSBaseConnector {
   getProfitLossDetails = userProfitLoss.requestMethod
   getUserStatistics = userStatistics.requestMethod
   removeUserChips = removeUserChips.requestMethod
+  rabbitRunCardsRequest = rabbitRunCards.requestMethod
 
   processExtensionResponse() {
     return {
@@ -364,6 +366,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.GAME_READY_REQUEST]: gameReady,
       [CONSTANTS.POT_INFO_REQUEST]: potInfo,
       [CONSTANTS.AUTO_POST_BB_REQUEST]: autoPostBB,
+      [CONSTANTS.RABBIT_RUN_REQUEST]: rabbitRunCards,
       [CONSTANTS.GAME_START_REQUEST]: gameStart,
       [CONSTANTS.USER_TURN_REQUEST]: userTurn,
       [CONSTANTS.HAND_STRENGTH_REQUEST]: handStrength,

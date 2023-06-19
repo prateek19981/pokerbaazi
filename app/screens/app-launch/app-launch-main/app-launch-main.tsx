@@ -196,6 +196,10 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     pushNotificationPermission()
     store.AppStaticConfigStore.fetchDefaultAppStaticConfig()
 
+    if (!Device.isRelease) {
+      store.AppStaticConfigStore.validateGameTableComponentsConfig()
+    }
+
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.END)
   }
 

@@ -586,7 +586,8 @@ function getGameStateInfo(this: TableConnector, response: any) {
     gameId,
     isPrivateTable,
     isPracticeGame,
-    isCashGame
+    isCashGame,
+    gameType: source.gameType,
   }
 }
 
@@ -804,7 +805,8 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
     anteAmount,
     gameHandId,
     gameMinBuyIn,
-    gameMaxBuyIn
+    gameMaxBuyIn,
+    gameType,
   } = getGameStateInfo.call(this, response)
 
   const { timerTournament, timerTournamentRemainingMinutes, timerTournamentRemainingLevel } = getTimerTournamentDetails.call(this, response)
@@ -864,6 +866,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   gameState.isDealMaking = dealMakingInfo.isDealMaking
   gameState.isSng = sngDetail.isSng
   gameState.isFreeRollTourney = freeRollTourneyDetail.isFreeRollTourney
+  gameState.gameType = gameType
 
   gameState.gameAutoDoubleReBuyAllowed = gameAutoDoubleReBuyAllowed
   gameState.gameAutoAddOnAllowed = gameAutoAddOnAllowed
