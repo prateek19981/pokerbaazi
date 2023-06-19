@@ -123,7 +123,8 @@ export const useGameModals = function(table: PokerTableView, sharedComponents: S
       {(Device.isRelease || gameTableComponentsConfig.modalWinnerModal) && table.isTourney && <PokerModalWinner ref={modals.bounty} />}
       {(Device.isRelease || gameTableComponentsConfig.modalReBuyModal) && table.isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyAddOnAction) && table.isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && (table.isTourney || table.newGameEngine) && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
+      {/* PokerModalTourneyMessage is also used for showing Maintenance Message on Cash Tables */}
+      {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
       {(Device.isRelease || gameTableComponentsConfig.modalMeter) && <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter}/>}
 
       {(Device.isRelease || gameTableComponentsConfig.modalHandId) && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
