@@ -145,7 +145,7 @@ const PokerModalTopupComponent = memo(
               addCashButtonRef.current.setNativeProps({ display: 'flex' })
               emoticonRef.current.setNativeProps({ display: 'none' })
               overrideTopupRef.current.setNativeProps({ display: 'none' })
-              topUpMessageRef.current.setNativeProps({ text: translate('pokerTable.topUpMinBalance') })
+              topUpMessageRef.current.setNativeProps({ text: translate('pokerTable.topUpMinBalance').replace('__MINBUYIN__', topUpData.minBuyIn.toString()) })
             } else if (topUpData.errorCode === 104) {
               addCashButtonRef.current.setNativeProps({ display: 'flex' })
               emoticonRef.current.setNativeProps({ display: 'none' })
@@ -434,7 +434,11 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
       topUpModalRef.current.setBalance(userStake)
     }
 
-    topUpModalRef.current.setTopUpData(_gameMinBuyIn, _gameMaxBuyIn, isTopUpAllowed, override, topUpAvailabilityMessage, errorCode)
+    if (userStake < gameMinBuyIn) {
+      topUpModalRef.current.setTopUpData(_gameMinBuyIn, _gameMaxBuyIn, false, override, topUpAvailabilityMessage, 101)
+    } else {
+      topUpModalRef.current.setTopUpData(_gameMinBuyIn, _gameMaxBuyIn, isTopUpAllowed, override, topUpAvailabilityMessage, errorCode)
+    }
 
     if (isTopUpAllowed && _gameMaxBuyIn) {
       sliderContent.current = `${_gameMaxBuyIn}`
