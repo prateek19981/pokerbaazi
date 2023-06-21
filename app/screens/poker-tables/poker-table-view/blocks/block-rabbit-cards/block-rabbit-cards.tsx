@@ -149,6 +149,8 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
     }
 
     const runCards = () => {
+      if (!isCardHidden.current) return
+
       clearTimeout(hideRabbitTimeout.current)
       store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
       scale.value = withTiming(0.5, { duration: duration.RABBIT_CLICK })
@@ -230,7 +232,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
     return (
       <Animated.View style={[styles.Container, containerAnimatedStyle, { left: rabbitCardsLeft }]}>
         {cards.map((card: string, index: number) => (
-          <CustomPressable animated={false} disabled={!isCardHidden.current} onPressIn={runCards} key={index}>
+          <CustomPressable animated={false} onPressIn={runCards} key={index}>
             <RabbitCard
               ref={ref => { rabbitCardRefs.current[index] = ref }}
               card={card}
