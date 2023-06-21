@@ -56,6 +56,9 @@ export const styles = StyleSheet.create({
     borderWidth: 2,
     width: 80,
     marginBottom: 5,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
   } as TextStyle,
 
   Slider: {
@@ -110,11 +113,10 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 0,
     paddingHorizontal: 0,
     height: 40,
+    fontSize: 16,
+    fontFamily: fonts.regular,
+    color: colors.palette.yellow0B,
   } as ViewStyle,
-
-  InputUnderline: {
-    borderBottomWidth: 0,
-  } as TextStyle,
 
   InputText: {
     fontSize: 16,

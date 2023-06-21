@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useS
 import { TouchableWithoutFeedback, View } from "react-native"
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from "react-native-reanimated"
 
-import { AnimationType, CustomLottieView, CustomPressable, CustomText, Input, RangeSlider } from "@components"
+import { AnimationType, CustomLottieView, CustomPressable, CustomText, CustomTextInput, RangeSlider } from "@components"
 import { AudioPlayer, SoundType, animateTiming } from "@utils"
 import { colors } from "@theme"
 import { useStores } from "@models"
@@ -78,6 +78,8 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const raiseActionRef = useRef(null)
     const raiseSliderRef = useRef(null)
     const raiseInputRef = useRef(null)
+
+    const isStackBB = (store.PokerTables.isBBTourneySelected && gameState.isTourney) || (store.PokerTables.isBBCashGameSelected && !gameState.isTourney)
 
     const updateRaiseValue = (value) => {
       setRaiseValue(table?.isTourney ? parseInt(value) : value)
@@ -176,6 +178,10 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       value = value.replace(/[^0-9]/g, '')
       value = value ? parseInt(value) : ''
 
+      if (value && isStackBB) {
+        value = value * gameState?.gameBigBlind
+      }
+
       if (value && (value > values.max || value === 'All In')) {
         modifiedValues = values.max
       } else {
@@ -255,6 +261,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       ))
     }
 
+    const isValueMax = raiseValue >= values.max && values.max >= Math.floor(userBalance)
     return (
       <View ref={raiseActionRef} style={styles.Container}>
         <CustomPressable animated={false} onPress={onCloseModal}>
@@ -266,21 +273,22 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
               <TouchableWithoutFeedback>
                 <View style={styles.RaiseContainer}>
                   <View style={styles.SliderTextContainer}>
-                    <Input
+                    <CustomTextInput
                       ref={raiseInputRef}
                       keyboardType={'number-pad'}
                       returnKeyType={'done'}
-                      inputContainerStyle={styles.InputUnderline}
-                      containerStyle={styles.InputContainer}
+                      style={styles.InputContainer}
                       value={`${
-                        raiseValue >= values.max && values.max >= Math.floor(userBalance)
+                        isValueMax
                           ? isPLO ? 'Max' : 'All in'
-                          : store.PokerTables.getFormattedBalance(raiseValue, gameState?.gameBigBlind, gameState?.isTourney)
+                          : raiseValue
+                          ? store.PokerTables.getFormattedBalance(raiseValue, gameState?.gameBigBlind, gameState?.isTourney)?.split('BB')[0]
+                          : ''
                       }`}
-                      inputStyle={styles.InputText}
                       onChangeText={onChangeText}
                       underlineColorAndroid={null}
                     />
+                    {isValueMax || !isStackBB ? <></> : <CustomText style={styles.InputText}>BB</CustomText>}
                   </View>
                   <View style={styles.SliderContainer}>
                     <RangeSlider
