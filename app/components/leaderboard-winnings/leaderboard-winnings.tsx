@@ -3,7 +3,7 @@ import { View, Image } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getFormattedDate, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getFormattedDate, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { GAME_LIST_TYPE } from '@constants'
@@ -44,12 +44,15 @@ const ArrowIcon = () => <Icon name={'more-arrow'} size={10} color={colors.palett
 
 const BannerFooter = () => {
   const navigation = useNavigation()
+  const store = useStores()
 
   const onLeftActionPress = () => {
+    trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_HOME_CLICKED, store.AuthStore, { tab: 'coins' }, true)
     navigation.navigate(FooterConfig.leftButton.navigateTo, FooterConfig.leftButton.navigationParams)
   }
 
   const onRightActionPress = () => {
+    trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_HOME_CLICKED, store.AuthStore, { tab: 'leaderboards' }, true)
     navigation.navigate(FooterConfig.rightButton.navigateTo, FooterConfig.rightButton.navigationParams)
   }
 
@@ -92,7 +95,12 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
 
   const { currentLBWinnings } = store.UserStore
 
-  const onContainerPress = () => navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
+  const onContainerPress = () => {
+    const userInPaidPlaces = currentLBWinnings?.rank <= currentLBWinnings?.paidPlaces
+    const type = !currentLBWinnings?.rank ? 'no_rank' : userInPaidPlaces ? 'rank_in_paidplaces' : 'rank_outside_paidplaces'
+    trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_HOME_CLICKED, store.AuthStore, { paid_places: type }, true)
+    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
+  }
 
   const getData = () => {
     const { lbEndTime } = currentLBWinnings

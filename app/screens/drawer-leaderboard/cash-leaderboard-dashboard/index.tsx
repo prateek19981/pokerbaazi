@@ -11,6 +11,7 @@ import { LeaderboardDashboardListingItem } from '../components/leader-dashboard-
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { FloatingRedirection } from '../components/floating-redirection'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -60,13 +61,14 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
     }
   }
 
-  const onTabPress = (type) => {
+  const onTabPress = (tab) => {
+    trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_CASH_DASHBOARD_CLICKED, store.AuthStore, { tab: tab.name }, true)
     store.LeaderboardStore.filterDetails.applyFilter({
       ...filterDetails.filterData,
-      gameTypeTexas: type === CASH_LEADERBOARD_TABS.holdem.name,
-      gameTypePlo: type === CASH_LEADERBOARD_TABS.plo.name,
+      gameTypeTexas: tab.name === CASH_LEADERBOARD_TABS.holdem.name,
+      gameTypePlo: tab.name === CASH_LEADERBOARD_TABS.plo.name,
     })
-    navigation.navigate('AllLeaderboards', { ...route.params, gameType: type })
+    navigation.navigate('AllLeaderboards', { ...route.params, gameType: tab.name })
   }
 
   return (
@@ -74,13 +76,16 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
       <ScreenHeader title={'Cash Leaderboard Dashboard'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
 
       <View style={styles.rowDirection}>
-        <CashLeaderboardDashboardListingItem tab={tabs[0]} onPress={onTabPress} />
-        <CashLeaderboardDashboardListingItem tab={tabs[1]} onPress={onTabPress} />
+        <CashLeaderboardDashboardListingItem tab={tabs[0]} onPress={() => onTabPress(tabs[0])} />
+        <CashLeaderboardDashboardListingItem tab={tabs[1]} onPress={() => onTabPress(tabs[1])} />
       </View>
 
       <LeaderboardDashboardListingItem
         tab={leaderboardDashboardConfig.leaderboardDashboardList[2]}
-        onPress={() => navigation.navigate('MyLeaderboards', { listType: LEADERBOARD_TABS.myLeaderboards })}
+        onPress={() => {
+          trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_CASH_DASHBOARD_CLICKED, store.AuthStore, { tab: LEADERBOARD_TABS.myLeaderboards.eventName }, true)
+          navigation.navigate('MyLeaderboards', { listType: LEADERBOARD_TABS.myLeaderboards })
+        }}
       />
 
       <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} animated={true} />

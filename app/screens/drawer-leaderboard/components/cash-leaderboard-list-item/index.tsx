@@ -14,7 +14,7 @@ type PropsItemsType = {
 }
 interface ItemPropsType {
   tab: PropsItemsType
-  onPress: (type: string) => void
+  onPress: () => void
 }
 
 const getBorderGradient = (color) => {
@@ -23,13 +23,10 @@ const getBorderGradient = (color) => {
 
 export const CashLeaderboardDashboardListingItem = (props: ItemPropsType) => {
   const { name, label, image, borderColor } = props.tab
-  const onPress = () => {
-    props.onPress(name)
-  }
 
   return (
     <GradientBorder style={styles.Container} gradient={getBorderGradient(borderColor)}>
-      <CustomTouchableOpacity onPress={onPress} style={styles.innerContainer}>
+      <CustomTouchableOpacity onPress={props.onPress} style={styles.innerContainer}>
         <CustomImage source={images[image]} height={120} width={120} />
         <Text style={styles.Title}>{label}</Text>
       </CustomTouchableOpacity>

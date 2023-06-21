@@ -3,7 +3,7 @@ import { Animated, Easing, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, Icon } from '@components'
-import { addCommasToNumber, checkDateInBetween, DATE_FORMAT, images, transformDateTime } from '@utils'
+import { addCommasToNumber, checkDateInBetween, DATE_FORMAT, images, TRACK_EVENTS, trackEventCleverTap, transformDateTime } from '@utils'
 import { useTheme } from '@theme'
 import { useNavigation } from '@react-navigation/native'
 
@@ -99,6 +99,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
   }
 
   const onWithdrawPress = useRef(() => {
+    trackEventCleverTap(TRACK_EVENTS.MY_LEADERBOARD_WITHDRAW_WINNINGS_CLICKED, store.AuthStore, { }, true)
     navigation.navigate('CashierWithdrawFunds')
   }).current
 

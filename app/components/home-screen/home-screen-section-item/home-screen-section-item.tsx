@@ -61,7 +61,9 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const onItemPress = useRef(() => { navigateTo(item, section.key) }).current
+  const onItemPress = useRef(() => {
+    navigateTo(item, section.key)
+  }).current
 
   let width = section.itemWidth
   let height = section.itemHeight

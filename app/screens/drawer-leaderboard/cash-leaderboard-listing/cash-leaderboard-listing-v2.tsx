@@ -12,6 +12,7 @@ import { LeaderboardList } from '../components/leaderboard-list/leaderboard-list
 import { makeStyles } from './cash-leaderboard-listing-v2.styles'
 import { FloatingRedirection } from '../components/floating-redirection'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 export const CashLeaderboardListing = observer((props: any) => {
   const { colors, isDark } = useTheme()
@@ -62,7 +63,12 @@ export const CashLeaderboardListing = observer((props: any) => {
         subTitle={promotionDescription}
       />
       <View style={[styles.FilterContainer, banners?.length && styles.FilterContainerBanners]}>
-         <FilterButtons filters={filterDetails.filters} onFilterPress={filterDetails.applyFilters} selectedColor={colors.palette.whiteEA}/>
+         <FilterButtons filters={filterDetails.filters} onFilterPress={(item) => {
+           if (item?.selected) {
+             trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_FILTER_APPLIED, store.AuthStore, { stake: props.route.params.title, time_slot: item.title }, true)
+           }
+           filterDetails.applyFilters(item)
+         }} selectedColor={colors.palette.whiteEA}/>
       </View>
       <View style={styles.FlatListContainer}>
         {isLoading ? (

@@ -13,7 +13,7 @@ import {
   getMillis,
   images,
   TRACK_EVENTS,
-  trackCustomEventFirebase,
+  trackEventCleverTap,
 } from '@utils'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
@@ -208,7 +208,7 @@ export const TableLeaderboardButton = observer(forwardRef((props:TableTopUpProps
   }, [tableLeaderboardStatsEventCache])
 
   const handleOpenLeaderboard = useCallback(async () => {
-    trackCustomEventFirebase(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore, {
+    trackEventCleverTap(TRACK_EVENTS.GAME_LEADERBOARD_SHORTCUT_CLICKED, store.AuthStore, {
       miniGameTypeId: table?.gameId,
       bigBlind: gameState?.gameBigBlind,
       gameNumberOfSeats: gameState?.gameNumberOfSeats,
@@ -217,8 +217,7 @@ export const TableLeaderboardButton = observer(forwardRef((props:TableTopUpProps
       isPrivateTable: gameState?.isPrivateTable,
       isSng: gameState?.isSng,
       isTournament: gameState?.isTourney,
-    })
-
+    }, true)
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     if (leaderboardData?.leaderboardId) {
       sharedComponents?.leaderboard?.current?.show(leaderboardData, gameState)

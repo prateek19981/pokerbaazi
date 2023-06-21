@@ -7,7 +7,7 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { CustomImage, CustomText, CustomTouchableOpacity, Divider, IconAvatar, Icon, SwipeModal, IconFooter } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { deeplinkNavigate, Device, getDisplayVersion, images, isHermes, REDIRECTION_TYPE, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
+import { deeplinkNavigate, Device, getDisplayVersion, images, isHermes, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap, trackPokerSchoolEvent } from '@utils'
 import { config } from '@config'
 
 import HandHistoryIcon from './assets/hand-history.svg'
@@ -159,7 +159,10 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })}>
+            <CustomTouchableOpacity style={styles.Button} onPress={() => {
+              trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_BUTTON_CLICKED, store.AuthStore, { via: 'hamburger' }, true)
+              onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })
+            }}>
               <Icon name={'lobby-drawer-leaderboard'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Leaderboards</CustomText>
             </CustomTouchableOpacity>

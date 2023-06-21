@@ -24,18 +24,22 @@ export const LEADERBOARD_TABS = {
   cashGames: {
     name: 'CashLeaderboard',
     label: 'Cash Games',
+    eventName: 'cash_games'
   },
   tournaments: {
     name: 'TournamentLeaderboard',
     label: 'Tournaments',
+    eventName: 'tournaments'
   },
   myLeaderboards: {
     name: 'myLeaderboard',
     label: 'My Leaderboards',
+    eventName: 'my_leaderboards'
   },
   myWinnings: {
     name: 'lifetimeWinnings',
     label: 'Lifetime Winnings',
+    eventName: 'lifetime_winnings'
   }
 
 }

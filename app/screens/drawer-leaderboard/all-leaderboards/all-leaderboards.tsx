@@ -13,6 +13,7 @@ import { FloatingRedirection } from '../components/floating-redirection'
 import { CurrentPromotion } from '../components/current-promotion/current-promotion'
 import { GenericLoader } from '../components/generic-loader/generic-loader'
 import LeaderboardEmptyComponent from '../components/empty-leaderboard/empty-leaderboard'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 interface AllLeaderboardsProp {
   route:any
@@ -59,7 +60,9 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
   }, [])
 
   const onStakeSelection = (stake, promotionIndex) => {
+    const gameType = props?.route?.params?.gameType || ''
     const promotion = filteredPromotions[promotionIndex]
+    trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_STAKES_CLICKED, store.AuthStore, { stake: stake.name, leaderboard_game_type: gameType, prize: promotion.promotionPrizePool }, true)
     const filters = {
       ...filterDetails.filterData,
       blindsMicro: stake.name === STAKE_TYPES.MICRO,
@@ -71,7 +74,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
 
     store.LeaderboardStore.filterDetails.applyFilter(filters)
 
-    let headerTitle = props?.route?.params?.gameType === CASH_LEADERBOARD_TABS.holdem.name ? `Hold'em - ` : `PLO - `
+    let headerTitle = gameType === CASH_LEADERBOARD_TABS.holdem.name ? `Hold'em - ` : `PLO - `
     headerTitle = headerTitle + stake?.label
 
     store.LeaderboardStore.filterDetails.updateSelectedPromotion(promotionIndex, promotion.promotionType)
@@ -103,6 +106,8 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
       />
     )
   }, [filteredPromotions])
+
+  console.log("PROMO : ", filteredPromotions)
 
   return (
     <View style={styles.Container}>

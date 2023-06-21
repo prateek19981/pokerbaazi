@@ -282,6 +282,17 @@ export const TRACK_EVENTS = {
   HOME_PAYMENT_RETRY_CLOSE_CLICK: 'home_payment_retry_close_click',
   PRE_KYC_LIMIT_EXCEEDED_POPUP: 'pre_kyc_limit_exceeded_popup',
 
+  // Leaderboard Events
+  LEADERBOARD_BUTTON_CLICKED: 'leaderboards_button_clicked',
+  LEADERBOARD_HOME_CLICKED: 'leaderboards_home_clicked',
+  LEADERBOARD_DASHBOARD_CLICKED: 'leaderboards_dashboard_clicked',
+  LEADERBOARD_CASH_DASHBOARD_CLICKED: 'cash_leaderboards_dashboard_clicked',
+  LEADERBOARD_TOURNAMENT_DASHBOARD_CLICKED: 'tour_leaderboards_dashboard_clicked',
+  LEADERBOARD_STAKES_CLICKED: 'leaderboard_stakes_clicked',
+  MY_LEADERBOARD_WITHDRAW_WINNINGS_CLICKED: 'my_lb_winnings_withdraw_clicked',
+  LEADERBOARD_CASH_CLICKED: 'cash_games_leaderboard_button_clicked',
+  LEADERBOARD_FILTER_APPLIED: 'leaderboard_filter_applied',
+
   // PokerTable events
   NOTES_ADDED: 'notes_added',
   NOTES_POP_UP_CLOSED: 'notes_pop_up_closed',

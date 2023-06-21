@@ -46,6 +46,9 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const navigateTo = useRef((data, sectionName = '', isHeader = false) => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
 
+    if (data?.redirectionParams?.redirectionUrl === 'Leaderboards') {
+      trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_BUTTON_CLICKED, store.AuthStore, { via: 'home' }, true)
+    }
     if (sectionName === 'SIT_AND_GO') {
       trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_VIEW_ALL_CLICKED, store.AuthStore, {
         screenName: store.NavigationState.currentRouteName,
