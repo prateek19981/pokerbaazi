@@ -585,7 +585,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PendingPaymentContainerColor: {
     flex: 1,
-    backgroundColor: colors.palette.blueB67,
+    backgroundColor: colors.palette.blue67,
   } as ViewStyle,
 
   Registered: {

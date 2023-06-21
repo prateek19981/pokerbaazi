@@ -115,6 +115,7 @@ export * from './nps-tab-bar-icon'
 export * from './cashier-payment-pending'
 export * from './payment-nudge'
 export * from './contact-support-button'
+export * from './contact-support-menu'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

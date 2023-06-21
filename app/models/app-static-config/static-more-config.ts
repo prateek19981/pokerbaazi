@@ -5,7 +5,7 @@ import { Device } from '@utils'
 export const moreConfig = Device.isFull ? {
   supportMoreConfig: {
     showSupportButton: true,
-    isCallEnabled: false
+    isCallEnabled: true
   },
   sections: [
     {

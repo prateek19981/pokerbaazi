@@ -7,7 +7,7 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { CustomImage, CustomText, CustomTouchableOpacity, Divider, IconAvatar, Icon, SwipeModal, IconFooter } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { deeplinkNavigate, Device, getDisplayVersion, images, isHermes, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
+import { deeplinkNavigate, Device, getDisplayVersion, images, isHermes, REDIRECTION_TYPE, TRACK_EVENTS, trackPokerSchoolEvent } from '@utils'
 import { config } from '@config'
 
 import HandHistoryIcon from './assets/hand-history.svg'
@@ -62,7 +62,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
 
   const onChatWithUsPress = useRef(() => {
     closeDrawer()
-    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
+    deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
   }).current
 
   const openDebugModal = useRef(() => {

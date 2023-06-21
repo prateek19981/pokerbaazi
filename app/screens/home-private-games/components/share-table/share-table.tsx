@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CardView, CustomLottieView, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Header, Icon } from '@components'
-import { generateBranchObjectLink, ScrollView } from '@utils'
+import { generateBranchObjectLink, REDIRECTION_TYPE, ScrollView } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -41,7 +41,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
   const privateTableLinkTitle = translate(`accountApi.privateTableLinkTitle`)
   const privateTableLinkDescription = translate(`accountApi.privateTableLinkDescription`).replace('__PRIVATE_TABLE_CODE__', item.inviteCode)
   const privateTableShareCustomMetadata = {
-    "redirection_type": 'SCREEN',
+    "redirection_type": REDIRECTION_TYPE.SCREEN,
     "redirection_url": 'HomePrivateGamesJoinTableModal',
     "invite_code": String(item?.inviteCode),
   }

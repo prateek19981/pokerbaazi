@@ -6,7 +6,7 @@ import { CustomText, CustomTouchableOpacity } from '@components'
 import { config } from '@config'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { deeplinkNavigate } from '@utils'
+import { deeplinkNavigate, REDIRECTION_TYPE } from '@utils'
 
 import { makeStyles } from './kyc-footer.styles'
 
@@ -25,7 +25,7 @@ export const KycFooter: React.FunctionComponent<KycFooterProps> = () => {
   }
 
   const goToSupport = () => {
-    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
+    deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
   }
 
   return (

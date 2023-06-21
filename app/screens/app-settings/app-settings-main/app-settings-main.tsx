@@ -1,15 +1,16 @@
-import React, { FunctionComponent, useRef } from 'react'
-import { Alert, Linking, ScrollView, View } from 'react-native'
+import React, { FunctionComponent, useRef, useState } from 'react'
+import { Alert, Linking, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch, ContactSupportButton } from '@components'
+import { CardView, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch, ContactSupportMenu } from '@components'
+import { Device, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, images, parseBool } from '@utils'
 import { palette, useTheme } from '@theme'
 import { config } from '@config'
-import { Device, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, images, parseBool } from '@utils'
 import { useStores } from '@models'
 
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
+import Reanimated, { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 
 interface AppSettingsMainProps {}
 
@@ -20,7 +21,10 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   const styles = makeStyles(colors, isDark)
   const isFocused = useIsFocused()
 
+  const [isLargeSupportButtonVisible, setLargeSupportButtonVisible] = useState(true)
+
   const biometricsSwitchRef = useRef(store.BiometricsStore.isBiometricEnabled)
+  const scrollPosition = useSharedValue(0)
 
   const { isBiometricEnabled } = store.BiometricsStore
 
@@ -79,6 +83,22 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       store.AudioPlayerStore.setPlayOnLaunch(value)
     }
   }
+  const onScroll = useAnimatedScrollHandler((nativeEvent) => {
+    const height = nativeEvent.contentSize.height
+    const layoutHeight = nativeEvent.layoutMeasurement.height
+    const positionY = nativeEvent.contentOffset.y
+    const offset = height - layoutHeight
+
+    if (positionY >= 0 && positionY <= offset && Math.abs(positionY - scrollPosition.value) > 50) {
+      if (positionY > scrollPosition.value) {
+        runOnJS(setLargeSupportButtonVisible)(false)
+      } else {
+        runOnJS(setLargeSupportButtonVisible)(true)
+      }
+
+      scrollPosition.value = positionY
+    }
+  })
 
   const RenderProfileComponent = ({ item }) => {
     return (
@@ -213,7 +233,13 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         }
         centerComponent={<></>}
       />
-      <ScrollView contentContainerStyle={styles.FlatListContainer} showsVerticalScrollIndicator={false}>
+      <Reanimated.ScrollView
+        contentContainerStyle={styles.FlatListContainer}
+        showsVerticalScrollIndicator={false}
+        onScroll={onScroll}
+        scrollEventThrottle={100}
+        // bounces={false}
+      >
         {moreConfig.sections.map((optionsCategories) => {
           if (optionsCategories.key === 'profile-options') {
             return <RenderProfileComponent item={optionsCategories.items[0]} key={optionsCategories.key} />
@@ -222,8 +248,8 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
           }
         })}
         <View style={styles.PaddingBottom} />
-      </ScrollView>
-      {showSupportButton ? <ContactSupportButton isCallEnabled={isCallEnabled} /> : null}
+      </Reanimated.ScrollView>
+      {showSupportButton ? <ContactSupportMenu isCallEnabled={isCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible}/> : null}
     </View>
   )
 })

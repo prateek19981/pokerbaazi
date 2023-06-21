@@ -2,7 +2,7 @@ import React, { useCallback } from 'react'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { deeplinkNavigate, Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { deeplinkNavigate, Device, images, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { CustomImage, CustomPressable } from '@components'
 import { useStores } from '@models'
 
@@ -20,7 +20,7 @@ export const ContactSupportButton = observer(({ isCallEnabled = false }: any) =>
     if (isCallAllowed) {
       const { supportConfig } = store.AppStaticConfigStore
       const navigationItem = {
-        redirectionType: 'DIAL_NUMBER',
+        redirectionType: REDIRECTION_TYPE.DIAL_NUMBER,
         redirectionParams: {
           redirectionUrl: supportConfig.supportCallNumber,
         },
@@ -28,7 +28,7 @@ export const ContactSupportButton = observer(({ isCallEnabled = false }: any) =>
       deeplinkNavigate(navigation, navigationItem, store)
       trackEventCleverTap(TRACK_EVENTS.CALL_TO_HELP_BUTTON_CLICKED, store.AuthStore)
     } else {
-      deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
+      deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
       trackEventCleverTap(TRACK_EVENTS.CHAT_WITH_US_BUTTON_CLICKED, store.AuthStore)
     }
   }, [isCallAllowed])

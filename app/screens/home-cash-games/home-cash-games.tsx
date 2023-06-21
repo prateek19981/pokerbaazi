@@ -269,10 +269,10 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (Device.isFree) {
       trackEventCleverTap(TRACK_EVENTS.FREE_GAMES_CLICK, store.AuthStore)
     }
-    store.HomeCashGamesGroupsStore.getActiveLeaderboards()
   }, [route?.params])
 
   useEffect(() => {
+    store.HomeCashGamesGroupsStore.getActiveLeaderboards()
     return () => {
       store.HomeCashGamesGroupsStore.clearList()
     }

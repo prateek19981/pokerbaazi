@@ -65,7 +65,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
 
   const onWinnerPress = useRef((winner) => {
     if (Device.isFull) {
-      navigation.navigate('MyCareer', {
+      navigation.navigate('DrawerMyCareer', {
         userId: winner.winnerId,
         userName: winner.userName,
       })

@@ -3,7 +3,7 @@ import { ImageBackground, Linking, View } from 'react-native'
 import { ShareDialog } from 'react-native-fbsdk-next'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
-import { DATE_FORMAT, formatDate, generateBranchObjectLink, images } from '@utils'
+import { DATE_FORMAT, formatDate, generateBranchObjectLink, images, REDIRECTION_TYPE } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
@@ -29,7 +29,7 @@ export const MemberShipStatusCard: React.FunctionComponent<MemberShipStatusCardP
   const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
   const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referShareCustomMetadata = {
-    'redirection_type': 'SCREEN',
+    'redirection_type': REDIRECTION_TYPE.SCREEN,
     'redirection_url': 'GuestLoginMobileNumber',
     'sign_up_code': referralCode.referralCode,
   }

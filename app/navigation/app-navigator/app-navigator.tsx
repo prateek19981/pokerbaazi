@@ -367,7 +367,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='CashierAddCard' component={Screens.CashierAddCard} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierAddCashMethod' component={Screens.CashierAddCashMethod} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name="MyCareer" component={Screens.LobbyGameProfile} options={styles.mainScreenConfig} />
+        <LobbyStack.Screen name="DrawerMyCareer" component={Screens.LobbyGameProfile} options={styles.mainScreenConfig} />
         {/* <LobbyStack.Screen name='Leaderboards' component={Screens.Leaderboards} options={styles.mainScreenConfig}/> */}
         <LobbyStack.Screen name="Leaderboards" component={Screens.LeaderboardDashboard.leaderboard} options={styles.mainScreenConfig} />
             <LobbyStack.Screen

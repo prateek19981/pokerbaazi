@@ -3,7 +3,7 @@ import { ActivityIndicator, Animated, Easing, StyleSheet, View } from 'react-nat
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { CaptureShot, Device, generateBranchObjectLink, RNShare, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { CaptureShot, Device, generateBranchObjectLink, REDIRECTION_TYPE, RNShare, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
 import { Shorts } from '../shorts'
 import { PokerShuffledOverlay, } from './components'
@@ -12,7 +12,7 @@ import { styles } from './poker-shuffled-modal.styles'
 
 const shareMessage = `Hey, have you checked out #PokerBaaziShuffled2022 yet? Don't miss out on your favourite moments on the felts.\n\nHere's what my #PokerBaaziShuffled2022 looks like! Check out yours on PokerBaazi app now.\n__LINK__`
 const referShareCustomMetadata = {
-  'redirection_type': 'MODAL',
+  'redirection_type': REDIRECTION_TYPE.MODAL,
   'redirection_url': 'PokerShuffledModal'
 }
 export const PokerShuffledModal = observer(() => {

@@ -6,7 +6,7 @@ import Clipboard from '@react-native-community/clipboard'
 import { useIsFocused } from '@react-navigation/native'
 
 import { CustomImage, CustomText, CustomTouchableButton, CustomTouchableOpacity, Switch } from '@components'
-import { Device, generateBranchObjectLink, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase } from '@utils'
+import { Device, generateBranchObjectLink, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase, REDIRECTION_TYPE } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -40,7 +40,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
     referralCode.referralCode,
   )
   const referShareCustomMetadata = {
-    'redirection_type': 'SCREEN',
+    'redirection_type': REDIRECTION_TYPE.SCREEN,
     'redirection_url': 'GuestLoginMobileNumber',
     'sign_up_code': referralCode.referralCode,
   }

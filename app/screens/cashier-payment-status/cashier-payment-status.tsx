@@ -5,7 +5,7 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import Clipboard from '@react-native-community/clipboard'
 
 import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, CashGameListItem, Icon, CustomHorizontalList, GenericErrorLottie, CustomLottieView } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, DATE_FORMAT, trackCustomEventFB, Device, trackEventFirebasePurchase, trackEventCleverTap, transformDateTime, deeplinkNavigate } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, DATE_FORMAT, trackCustomEventFB, Device, trackEventFirebasePurchase, trackEventCleverTap, transformDateTime, deeplinkNavigate, REDIRECTION_TYPE } from '@utils'
 import { DIALOG_STATE, COIN_TYPE, GAME_LIST_TYPE, LOBBY_ID, SnackbarStatus, PaymentStatus } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -241,7 +241,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
 
   const onNeedHelpPress = useRef(() => {
     trackEventCleverTap(TRACK_EVENTS.CLICK_CHAT_SUPPORT, store.AuthStore)
-    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store, 'PaymentFailed')
+    deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store, 'PaymentFailed')
   }).current
 
   const onTryAgainPress = () => {

@@ -1,5 +1,5 @@
 import { AudioPlayer, sounds } from './load-sounds'
-import { deeplinkNavigate } from './deeplink-navigate'
+import { deeplinkNavigate, REDIRECTION_TYPE } from './deeplink-navigate'
 
 const parseData = (stringData) => {
   if (stringData && typeof stringData === 'string') {
@@ -18,7 +18,7 @@ const getRedirectionData = (notificationData) => {
 
       if (data) {
         if (data.wzrk_dl) {
-          redirectionData.redirectionType = 'DEEPLINK'
+          redirectionData.redirectionType = REDIRECTION_TYPE.DEEPLINK
           redirectionData.redirectionParams = { redirectionUrl: data?.wzrk_dl }
         } else {
           redirectionData.redirectionType = data.redirectionType

@@ -14,6 +14,19 @@ import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
 
 const GUEST_SCREENS = ['GuestLoginMobileNumber', 'GuestLoginCredentials', 'GuestRegisterInvite']
 
+export const REDIRECTION_TYPE = {
+  SCREEN: 'SCREEN',
+  DEEPLINK: 'DEEPLINK',
+  WEBLINK: 'WEBLINK',
+  MODAL: 'MODAL',
+  DIAL_NUMBER: 'DIAL_NUMBER',
+  SEND_MAIL: 'SEND_MAIL',
+  CHAT_BOT: 'CHAT_BOT',
+  GAMELISTING: 'GAMELISTING',
+  TOURNAMENT: 'TOURNAMENT',
+  EXIT: 'EXIT',
+}
+
 const isAlert = (item) => {
   if (
     !!parseBool(item?.redirectionParams?.extraParams?.showAlert || false) &&
@@ -32,7 +45,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
     return
   }
 
-  if ([item.redirectionType, item.redirectionParams?.redirectionUrl].includes('CHAT_BOT')) {
+  if ([item.redirectionType, item.redirectionParams?.redirectionUrl].includes(REDIRECTION_TYPE.CHAT_BOT)) {
     const { personalInformation } = store.UserStore
     const { uuid, username, mobile, email } = personalInformation
     const { supportConfig } = store.AppStaticConfigStore
@@ -50,7 +63,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
     return
   }
 
-  if (item.redirectionType && item.redirectionType === 'EXIT') {
+  if (item.redirectionType && item.redirectionType === REDIRECTION_TYPE.EXIT) {
     navigation.goBack()
     return
   }
@@ -66,7 +79,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
       canNavigate = false
     }
   } else {
-    if (item.redirectionType === 'SCREEN' && !GUEST_SCREENS.includes(item.redirectionParams.redirectionUrl)) {
+    if (item.redirectionType === REDIRECTION_TYPE.SCREEN && !GUEST_SCREENS.includes(item.redirectionParams.redirectionUrl)) {
       // Logger.warn('Cannot navigate to a post-login screen since user is not logged in. Will save this and navigate him post login')
       canNavigate = false
       await Storage.save(config.DEEP_LINKING_CONFIG.deepLinkItemStorageKey, item)
@@ -75,7 +88,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
   if (!canNavigate) {
     return
   }
-  if (item.redirectionType === 'SCREEN' && item.redirectionParams.redirectionUrl) {
+  if (item.redirectionType === REDIRECTION_TYPE.SCREEN && item.redirectionParams.redirectionUrl) {
     navigation.navigate(
       item.redirectionParams.redirectionUrl.trim(), {
         source,
@@ -84,7 +97,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
         ...item.redirectionParams.extraParams
       }
     )
-  } else if (item.redirectionType === 'WEBLINK' && item.redirectionParams.redirectionUrl) {
+  } else if (item.redirectionType === REDIRECTION_TYPE.WEBLINK && item.redirectionParams.redirectionUrl) {
     if (item.redirectionParams.browserRedirection && item.redirectionParams.browserRedirection === 'internal') {
       if (item.redirectionParams?.extraParams?.fullBrowser && parseBool(item.redirectionParams?.extraParams?.fullBrowser)) {
         await openFullInternalBrowser(item.redirectionParams.redirectionUrl, (item.redirectionParams?.extraParams?.headerColor ? item.redirectionParams?.extraParams?.headerColor : colors.palette.blue04))
@@ -101,15 +114,19 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
     } else {
       Linking.openURL(item.redirectionParams.redirectionUrl)
     }
-  } else if (item.redirectionType === 'DEEPLINK' && item.redirectionParams.redirectionUrl) {
+  } else if (item.redirectionType === REDIRECTION_TYPE.DEEPLINK && item.redirectionParams.redirectionUrl) {
 
     RNBranch.default.openURL(item.redirectionParams.redirectionUrl)
 
-  } else if (item.redirectionType === 'DIAL_NUMBER' && item.redirectionParams.redirectionUrl) {
+  } else if (item.redirectionType === REDIRECTION_TYPE.DIAL_NUMBER && item.redirectionParams.redirectionUrl) {
 
     dialPhoneNumber(item.redirectionParams.redirectionUrl)
 
-  } else if (item.redirectionType === 'MODAL' && item.redirectionParams.redirectionUrl) {
+  } else if (item.redirectionType === REDIRECTION_TYPE.SEND_MAIL && item.redirectionParams.redirectionUrl) {
+
+    Linking.openURL(`mailto:${item.redirectionParams.redirectionUrl}`)
+
+  } else if (item.redirectionType === REDIRECTION_TYPE.MODAL && item.redirectionParams.redirectionUrl) {
     // Can be used to open any modal in the app
     if (item.redirectionParams.redirectionUrl === 'PokerShuffledModal') {
       const showGeneric = parseBool(item.redirectionParams.extraParams?.showGeneric)
@@ -136,7 +153,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
       }
     }
 
-  } else if (item.redirectionType === 'GAMELISTING') {
+  } else if (item.redirectionType === REDIRECTION_TYPE.GAMELISTING) {
     if (item.redirectionParams.gameType) {
       if (item.redirectionParams.gameType === 'CASH') {
         navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, ...item.redirectionParams.extraParams })
@@ -152,7 +169,7 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
         navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.All_IN_OR_FOLD, ...item.redirectionParams.extraParams })
       }
     }
-  } else if (item.redirectionType === 'TOURNAMENT') {
+  } else if (item.redirectionType === REDIRECTION_TYPE.TOURNAMENT) {
     const tourneyId = item.redirectionParams.tournamentId || item.redirectionParams.extraParams.tournamentId
     const serverId = item.redirectionParams.tournamentServerId || item.redirectionParams.extraParams.tournamentServerId
     const serverUrl = item.redirectionParams.tournamentServerUrl || item.redirectionParams.extraParams.tournamentServerUrl

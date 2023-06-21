@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
 import { useStores } from '@models'
-import { Device, deeplinkNavigate, images, Storage } from '@utils'
+import { Device, deeplinkNavigate, images, Storage, REDIRECTION_TYPE } from '@utils'
 import { CleverTap, config as apiConfig, Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { SnackbarStatus } from '@constants'
@@ -272,29 +272,29 @@ export const AppDebug = observer(() => {
       key: 'storybooks',
       type: 'navigation',
       title: 'Storybooks',
-      redirectionType: 'SCREEN',
+      redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'Storybook' }
     },
     {
       key: 'fantasy-cricket',
       type: 'navigation',
       title: 'Fantasy Cricket',
-      redirectionType: 'SCREEN',
+      redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'FantasyGameView' }
     },
     {
       key: 'poker-school-introduction',
       type: 'navigation',
       title: 'Poker School Introduction',
-      redirectionType: 'SCREEN',
+      redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'PokerSchoolIntro' }
     },
     {
       key: 'chat-bot',
       type: 'navigation',
       title: 'Chat Bot',
-      redirectionType: 'CHAT_BOT',
-      redirectionParams: { redirectionUrl: 'CHAT_BOT' }
+      redirectionType: REDIRECTION_TYPE.CHAT_BOT,
+      redirectionParams: { redirectionUrl: REDIRECTION_TYPE.CHAT_BOT }
     },
     {
       key: 'network-logs',
@@ -306,14 +306,14 @@ export const AppDebug = observer(() => {
       key: 'interactive-tutorial',
       type: 'navigation',
       title: 'Interactive Tutorial',
-      redirectionType: 'SCREEN',
+      redirectionType: REDIRECTION_TYPE.SCREEN,
       onPress: openTutorial
     },
     {
       key: 'national-poker-series',
       type: 'navigation',
       title: 'National Poker Series',
-      redirectionType: 'SCREEN',
+      redirectionType: REDIRECTION_TYPE.SCREEN,
       onPress: openNps
     },
     {
@@ -326,14 +326,14 @@ export const AppDebug = observer(() => {
       key: 'dial-pad',
       type: 'navigation',
       title: 'Dial Pad',
-      redirectionType: 'DIAL_NUMBER',
+      redirectionType: REDIRECTION_TYPE.DIAL_NUMBER,
       redirectionParams: { redirectionUrl: '+919876543210' }
     },
     {
       key: 'pusher-leaderboard',
       type: 'navigation',
       title: 'Pusher Leaderboard Test',
-      redirectionType: 'SCREEN',
+      redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'PusherLeaderboard' }
     }
   ]

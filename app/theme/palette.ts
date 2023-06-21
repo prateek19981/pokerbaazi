@@ -207,6 +207,7 @@ export const palette = {
   black80: '#4D5052',
   black2E: '#2E2E2E',
   black212: '#212427',
+  black212ED: '#212427ED',
   black282: '#282828',
   black267: 'rgba(1, 66, 103, 0.3)',
   black170: 'rgba(23, 3, 3, 0)',
@@ -772,7 +773,6 @@ export const palette = {
   blueBA9: '#1D5BA9',
   blue25A: '#0A325A',
   blue3CE: '#1363CE',
-  blueB67: '#041B67',
 
   royalBlue: '#003775',
   silver: '#5D5D5D',

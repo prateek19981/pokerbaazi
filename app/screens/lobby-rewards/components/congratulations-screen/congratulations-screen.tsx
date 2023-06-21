@@ -3,7 +3,7 @@ import { Linking, View } from 'react-native'
 import { ShareDialog } from 'react-native-fbsdk-next'
 
 import { Button, CustomImage, CustomText, CustomTouchableOpacity, Icon, ProgressBar } from '@components'
-import { CustomSvg, Device, generateBranchObjectLink, images } from '@utils'
+import { CustomSvg, Device, generateBranchObjectLink, images, REDIRECTION_TYPE } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { colors } from '@theme'
@@ -23,7 +23,7 @@ export const CongratulationsScreen: React.FunctionComponent = () => {
   const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
   const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referShareCustomMetadata = {
-    'redirection_type': 'SCREEN',
+    'redirection_type': REDIRECTION_TYPE.SCREEN,
     'redirection_url': 'GuestRegisterInvite',
     'sign_up_code': referralCode.referralCode,
   }

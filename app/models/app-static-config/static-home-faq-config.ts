@@ -1,4 +1,5 @@
 export const homeFaqConfig = {
+  showChatButton: false,
   faq: [
     {
       id: 1,

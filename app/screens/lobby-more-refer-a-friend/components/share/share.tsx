@@ -1,6 +1,6 @@
 import { Sentry } from '@services'
 import { translate } from '@translate'
-import { generateBranchObjectLink, TRACK_EVENTS, trackCustomEventFB, trackCustomEventFirebase } from '@utils'
+import { generateBranchObjectLink, REDIRECTION_TYPE, TRACK_EVENTS, trackCustomEventFB, trackCustomEventFirebase } from '@utils'
 import Share from 'react-native-share'
 import { AppLanguage } from '../../../../models/app-state'
 
@@ -20,7 +20,7 @@ export const onShare = async (store: any, trackEvent = false, text, section) => 
     referralCode.referralCode,
   )
   const referShareCustomMetadata = {
-    redirection_type: 'SCREEN',
+    redirection_type: REDIRECTION_TYPE.SCREEN,
     redirection_url: 'GuestLoginMobileNumber',
     sign_up_code: referralCode.referralCode,
   }

@@ -92,10 +92,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
   }, [tourney.tourneyId])
 
   const openCareerProfile = (userId, userName) => {
-    navigation.navigate('MyCareer', {
-      userId,
-      userName,
-    })
+    navigation.navigate('DrawerMyCareer', { userId, userName })
   }
 
   const renderItem = useCallback(({ item }) => {

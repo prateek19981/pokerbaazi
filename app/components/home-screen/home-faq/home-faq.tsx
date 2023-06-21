@@ -6,7 +6,7 @@ import { palette, useTheme } from '@theme'
 import { makeStyles } from './home-faq.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { deeplinkNavigate, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { deeplinkNavigate, trackEventCleverTap, TRACK_EVENTS, REDIRECTION_TYPE } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { Sentry } from '@services'
 
@@ -28,7 +28,7 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer(() => {
 
   const openChatBot = useRef(() => {
     trackEventCleverTap(TRACK_EVENTS.CHAT_WITH_US_SUPPORT_BUTTON_CLICKED, store.AuthStore)
-    deeplinkNavigate(navigation, { redirectionType: 'CHAT_BOT' }, store)
+    deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
   }).current
 
   const _renderHeader = useCallback((section, index: number, isActive: boolean) => {
@@ -84,13 +84,17 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer(() => {
           renderAsFlatList={false}
         />
       </View>
-      <View style={styles.FAQFooterContainer}>
-        <CustomText style={styles.ChatHelperText}>Still Need Help?</CustomText>
-        <CustomPressable useRn={true} style={styles.ChatButton} onPress={openChatBot}>
-          <Icon name={'more-help'} size={18} color={colors.palette.white} />
-          <CustomText style={styles.ChatText}>CHAT WITH US</CustomText>
-        </CustomPressable>
-      </View>
+      {
+        homeFaqConfig.showChatButton ? (
+          <View style={styles.FAQFooterContainer}>
+            <CustomText style={styles.ChatHelperText}>Still Need Help?</CustomText>
+            <CustomPressable useRn={true} style={styles.ChatButton} onPress={openChatBot}>
+              <Icon name={'more-help'} size={18} color={colors.palette.white} />
+              <CustomText style={styles.ChatText}>CHAT WITH US</CustomText>
+            </CustomPressable>
+          </View>
+        ) : null
+      }
     </>
   )
 })

@@ -6,7 +6,7 @@ import { observer } from "mobx-react-lite"
 import Share from "react-native-share"
 
 import { CardView, Carousel, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, Icon, Pagination } from '@components'
-import { convertNumberToCommasKLC, CustomSvg, Device, generateBranchObjectLink, images } from '@utils'
+import { convertNumberToCommasKLC, CustomSvg, Device, generateBranchObjectLink, images, REDIRECTION_TYPE } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -101,7 +101,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
   const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
   const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace('__REFERRAL_CODE__', referralCode.referralCode)
   const referShareCustomMetadata = {
-    'redirection_type': 'SCREEN',
+    'redirection_type': REDIRECTION_TYPE.SCREEN,
     'redirection_url': 'GuestRegisterInvite',
     'sign_up_code': referralCode.referralCode,
   }

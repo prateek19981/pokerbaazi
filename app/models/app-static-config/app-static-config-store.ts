@@ -210,6 +210,8 @@ const staticConfigActions = (self) => ({
 
         if (data.rabbitCardsConfig) self.rabbitCardsConfig = data.rabbitCardsConfig
 
+        if (data.moreConfig) self.moreConfig = data.moreConfig
+
         const homeConfig = data.homeConfig
 
         if (homeConfig) {
@@ -424,7 +426,7 @@ export const AppStaticConfigModel = types
   .actions((self) => ({
     validateGameTableComponentsConfig: () => {
       const newKey = Object.keys(AppStaticConfigData.gameTableComponentsConfig).find((key) => {
-        return !self.gameTableComponentsConfig[key]
+        return self.gameTableComponentsConfig[key] === undefined
       })
       if (newKey) {
         self.gameTableComponentsConfig = AppStaticConfigData.gameTableComponentsConfig
