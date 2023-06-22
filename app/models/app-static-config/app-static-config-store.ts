@@ -44,7 +44,7 @@ import { tutorialEnableConfig } from './tutorial-enable-config'
 import { sitAndGoConfig } from './static-sit-and-go-config'
 import { myCareerConfig } from './static-my-career-config'
 import { emojiConfig } from './static-emoji-config'
-import { uatConfig } from './static-uat-env-config'
+import { ngeConfig } from './static-nge-env-config'
 import { userAvatarConfig } from './static-user-avatar-config'
 import { personalisedTargetHomeConfig } from './personalised-target-home-config'
 import { snowfallConfig } from './snowfall-config'
@@ -101,7 +101,7 @@ export const AppStaticConfigData = {
   myCareerConfig,
   emojiConfig,
   userAvatarConfig,
-  uatConfig,
+  ngeConfig,
   personalisedTargetHomeConfig,
   snowfallConfig,
   sessionConfig,
@@ -350,7 +350,7 @@ export const AppStaticConfigModel = types
     myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
     emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
-    uatConfig: types.frozen(AppStaticConfigData.uatConfig),
+    ngeConfig: types.frozen(AppStaticConfigData.ngeConfig),
     personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
     sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
     snowfallConfig: types.frozen<any>(AppStaticConfigData.snowfallConfig),
@@ -460,9 +460,9 @@ export const AppStaticConfigModel = types
         force: !self.biometricsConfig.force
       }
     },
-    toggleUAT: () => {
-      self.uatConfig = { ...self.uatConfig, uatEnabled: !self.uatConfig.uatEnabled }
-    },
+    setNgeEnv: (env) => {
+      self.ngeConfig = { ...self.ngeConfig, env }
+    }
   }))
   .actions((self) => ({
     setAppTheme: (theme: AppTheme) => {

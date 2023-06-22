@@ -80,6 +80,41 @@ const DebugButton = React.memo(() => {
   )
 }, () => true)
 
+const ngeEnvItems = [
+  {
+    key: 'qa',
+    title: 'QA',
+    subTitle: '3.6.194.29:8080',
+    address: '3.6.194.29:8080',
+    apiUrl: 'https://nxtgenapiqa.alphabetabox.com/ngv3',
+    useSSL: false
+  },
+  {
+    key: 'uat',
+    title: 'UAT',
+    subTitle: 'pokermainlobby.alphabetabox.com:443',
+    address: 'pokermainlobby.alphabetabox.com:443',
+    apiUrl: 'https://nxtgenapiqa.alphabetabox.com/ngv3-uat',
+    useSSL: true
+  },
+  {
+    key: 'eks-1',
+    title: 'EKS-1',
+    subTitle: 'pokermainlobby-v2.alphabetabox.com:443',
+    address: 'pokermainlobby-v2.alphabetabox.com:443',
+    apiUrl: 'https://poker-api-v2.alphabetabox.com/v3',
+    useSSL: true
+  },
+  {
+    key: 'eks-2',
+    title: 'EKS-2',
+    subTitle: 'pokerbaazi-mainlobby-0.alphabetabox.com',
+    address: 'pokerbaazi-mainlobby-0.alphabetabox.com',
+    apiUrl: 'https://pokerbaazi-listing.alphabetabox.com/',
+    useSSL: true
+  },
+]
+
 export const DebugModal = observer(() => {
 
   const store = useStores()
@@ -88,18 +123,22 @@ export const DebugModal = observer(() => {
   const styles = makeStyles(colors, isDark)
 
   const { showDebugModal, showDebugButton } = store.DebuggerStore
-  const { uatConfig } = store.AppStaticConfigStore
+  const { ngeConfig } = store.AppStaticConfigStore
 
   const onCloseOptions = useRef(() => {
     store.DebuggerStore.setShowDebugModal(false)
   }).current
 
   useEffect(() => {
-    if (uatConfig.uatEnabled) {
-      config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
-      apiConfig.POKER_NEW_GAME_BASE_URL = apiConfig.POKER_NEW_GAME_BASE_URL_UAT
-      config.SFS_SERVER.useSSL = true
+    if (ngeConfig.env) {
+      const envItem = ngeEnvItems.find(item => item.key === ngeConfig.env)
+      if (envItem) {
+        config.SFS_SERVER.address = envItem.address
+        apiConfig.POKER_NEW_GAME_BASE_URL = envItem.apiUrl
+        config.SFS_SERVER.useSSL = envItem.useSSL
+      }
     }
+
   }, [])
 
   if (showDebugModal) {

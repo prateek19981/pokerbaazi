@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
 import { useStores } from '@models'
-import { Device, deeplinkNavigate, images, Storage, REDIRECTION_TYPE } from '@utils'
+import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE } from '@utils'
 import { CleverTap, config as apiConfig, Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { SnackbarStatus } from '@constants'
@@ -28,7 +28,7 @@ export const AppDebug = observer(() => {
 
   const appSessionCountRef = useRef(null)
 
-  const { rewardsConfig, biometricsConfig, uatConfig } = store.AppStaticConfigStore
+  const { rewardsConfig, biometricsConfig } = store.AppStaticConfigStore
   const { isM0M3User, appSessionCount } = store.AppStateStore
   const { displaySegments, userCurrentSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled, selectedTabsType } = store.DebuggerStore
@@ -53,19 +53,6 @@ export const AppDebug = observer(() => {
 
   const onPressWelcomeScreenShow = () => {
     store.AuthStore.setTutorialShow(!store.AuthStore.tutorialShow)
-  }
-
-  const toggleUAT = () => {
-    if (uatConfig.uatEnabled) {
-      config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_QA
-      apiConfig.POKER_NEW_GAME_BASE_URL = apiConfig.POKER_NEW_GAME_BASE_URL_QA
-      config.SFS_SERVER.useSSL = false
-    } else {
-      config.SFS_SERVER.address = config.SFS_SERVER.SFS_ADDRESS_UAT
-      apiConfig.POKER_NEW_GAME_BASE_URL = apiConfig.POKER_NEW_GAME_BASE_URL_UAT
-      config.SFS_SERVER.useSSL = true
-    }
-    store.AppStaticConfigStore.toggleUAT()
   }
 
   const handleResetAsyncStorage = useRef(async () => {
@@ -118,6 +105,13 @@ export const AppDebug = observer(() => {
     setNativeData(response)
   }
 
+  const changeNgeEnv = (item) => {
+    config.SFS_SERVER.address = item.address
+    apiConfig.POKER_NEW_GAME_BASE_URL = item.apiUrl
+    config.SFS_SERVER.useSSL = item.useSSL
+    store.AppStaticConfigStore.setNgeEnv(item.key)
+  }
+
   const toggleItems = [
     {
       key: 'storybook',
@@ -153,14 +147,6 @@ export const AppDebug = observer(() => {
       title: 'Network Logs',
       onPress: store.DebuggerStore.toggleNetworkLogging,
       value: networkLoggingEnabled
-    },
-    {
-      key: 'enable-uat',
-      type: 'toggle',
-      title: 'Enable UAT',
-      onPress: toggleUAT,
-      value: uatConfig.uatEnabled,
-      disabled: Device.isProd && !uatConfig.uatEnabled,
     },
     {
       key: 'app-session-count',
@@ -381,6 +367,45 @@ export const AppDebug = observer(() => {
     }
   ]
 
+  const ngeEnvItems = [
+    {
+      key: 'qa',
+      title: 'QA',
+      subTitle: '3.6.194.29:8080',
+      address: '3.6.194.29:8080',
+      apiUrl: 'https://nxtgenapiqa.alphabetabox.com/ngv3',
+      onPress: changeNgeEnv,
+      useSSL: false
+    },
+    {
+      key: 'uat',
+      title: 'UAT',
+      subTitle: 'pokermainlobby.alphabetabox.com:443',
+      address: 'pokermainlobby.alphabetabox.com:443',
+      apiUrl: 'https://nxtgenapiqa.alphabetabox.com/ngv3-uat',
+      onPress: changeNgeEnv,
+      useSSL: true
+    },
+    {
+      key: 'eks-1',
+      title: 'EKS-1',
+      subTitle: 'pokermainlobby-v2.alphabetabox.com:443',
+      address: 'pokermainlobby-v2.alphabetabox.com:443',
+      apiUrl: 'https://poker-api-v2.alphabetabox.com/v3',
+      onPress: changeNgeEnv,
+      useSSL: true
+    },
+    {
+      key: 'eks-2',
+      title: 'EKS-2',
+      subTitle: 'pokerbaazi-mainlobby-0.alphabetabox.com',
+      address: 'pokerbaazi-mainlobby-0.alphabetabox.com',
+      apiUrl: 'https://pokerbaazi-listing.alphabetabox.com/',
+      onPress: changeNgeEnv,
+      useSSL: true
+    },
+  ]
+
   const gameTableComponents = Object.keys(store.AppStaticConfigStore.gameTableComponentsConfig).map(key => ({
     key,
     type: 'toggle',
@@ -395,6 +420,7 @@ export const AppDebug = observer(() => {
     { key: 'gameTable', title: 'Game Table', selected: activeTab === 'gameTable' },
     { key: 'segment', title: 'Segments', selected: activeTab === 'segment' },
     { key: 'custom', title: 'Custom', selected: activeTab === 'custom' },
+    { key: 'ngeEnv', title: 'NGE env', selected: activeTab === 'NGE Env' }
   ]
 
   const menuItems = {
@@ -402,7 +428,8 @@ export const AppDebug = observer(() => {
     navigation: navigationItems,
     gameTable: gameTableComponents,
     segment: segmentItems,
-    custom: customItems
+    custom: customItems,
+    ngeEnv: ngeEnvItems
   }
 
   const handleValueChange = (text) => {
@@ -480,7 +507,7 @@ export const AppDebug = observer(() => {
                 style={styles.MenuItem}
                 onPress={() => {
                   if (menuItem.onPress) {
-                    menuItem.onPress()
+                    menuItem.onPress(menuItem)
                   } else if (isNavigation) {
                     navigateTo(menuItem)
                   }
