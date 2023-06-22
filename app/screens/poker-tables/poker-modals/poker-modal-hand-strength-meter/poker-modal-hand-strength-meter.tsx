@@ -2,12 +2,14 @@ import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react
 import { View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { Device, images, animateSpring } from '@utils'
+import { Device, images, animateSpring, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { CustomImage, CustomTextInput, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 
 import { ModalHandStrengthMeterProps, ModalHandStrengthMeterRef } from './poker-modal-hand-strength-meter.props'
 import { styles } from './poker-modal-hand-strength-meter.styles'
+import { useStores } from '@models'
+import { GameVariants, TOURNEY_TYPE, TOURNEY_TYPE_LABEL } from '@constants'
 
 export const handStrengthDetails = [
   {
@@ -70,6 +72,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     const prvRankIndex = useRef(null)
 
     const translateY = useSharedValue(0)
+    const store = useStores()
 
     const selectionStyle = useAnimatedStyle(() => {
       return { transform: [{ translateY: translateY.value }] }
@@ -160,6 +163,18 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       if (table?.isTutorial) {
         return handleShowHandRankModal({ show: !isRankModalOpen.current })
       }
+
+      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+      // @ts-ignore
+      const gameState = table?.c?.gameState
+      const { isAllInFold, isZoomGame, gameBigBlind } = gameState
+      const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
+      trackCustomEventFirebase(TRACK_EVENTS.HAND_STRENGTH_METER_CLICKED, store.AuthStore, {
+        big_blind: gameBigBlind,
+        game_type: GameVariants[table.gameId],
+        list_type: TOURNEY_TYPE_LABEL[tournamentTypeId],
+        table_id: table?.id
+      })
 
       modalContainerRef?.current?.setNativeProps(isRankModalOpen.current ? selectionDisabledStyle : selectionEnabledStyle)
       overlayRef?.current?.setNativeProps(isRankModalOpen.current ? selectionDisabledStyle : selectionEnabledStyle)

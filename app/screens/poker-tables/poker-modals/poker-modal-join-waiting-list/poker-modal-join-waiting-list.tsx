@@ -2,15 +2,17 @@ import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useS
 import { View } from 'react-native'
 
 import { CheckboxButtonGlow, CustomTextInput } from '@components'
-import { toPosition } from '@utils'
+import { toPosition, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 import { PokerModalJoinWaitingListProps } from './poker-modal-join-waiting-list.props'
 import { styles } from './poker-modal-join-waiting-list.styles'
+import { useStores } from '@models'
 
 export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWaitingListProps> = memo(
   forwardRef((props, ref) => {
     const { table } = props
     const containerRef = useRef(null)
+    const store = useStores()
 
     const [isChecked, setChecked] = useState(false)
     const waitingListMsgRef = useRef(null)
@@ -59,6 +61,9 @@ export const PokerModalJoinWaitingList: React.FunctionComponent<PokerModalJoinWa
 
     const onJoinWaitListPress = useCallback(() => {
       table.c.joinWaitingList(!isChecked)
+      if (!isChecked) {
+        trackEventCleverTap(TRACK_EVENTS.JOIN_WAIT_LIST, store.AuthStore, { table_id: table?.id, big_blind: table?.c?.gameState?.gameBigBlind })
+      }
       setChecked(!isChecked)
     }, [isChecked])
 

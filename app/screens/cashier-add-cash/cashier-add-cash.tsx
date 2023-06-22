@@ -113,7 +113,7 @@ const AddCashCardView = observer(({ amount, goBackRoute, goBackRouteParams }: an
     } else {
       const isValid = await store.PaymentStore.validateDepositAmount()
       if (isValid) {
-        trackEventCleverTap(TRACK_EVENTS.DEPOSIT_ATTEMPT, store.AuthStore)
+        trackEventCleverTap(TRACK_EVENTS.DEPOSIT_ATTEMPT, store.AuthStore, { amount: store.PaymentStore.amount }, true)
         appliedDepositCode && trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_SUCCESS, store.AuthStore, {
           clicked_item_text: 'Add Cash',
           deposit_code: appliedDepositCode

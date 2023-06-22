@@ -57,17 +57,19 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
     if (Device.isFree) {
       eventName = gameState?.isTourney ? TRACK_EVENTS.FREE_TOURNAMENT_JOINED : TRACK_EVENTS.FREE_CASH_GAME_JOINED
     } else {
-      eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : TRACK_EVENTS.CASH_GAME_JOINED
+      eventName = gameState?.isTourney ? TRACK_EVENTS.TOURNAMENT_JOINED : null
     }
-    trackCustomEventFB(eventName, store.AuthStore, { roomId: table?.roomId })
-    const listType = getGameListType(gameState)
-    trackEventCleverTap(eventName, store.AuthStore, {
-      roomId: table.roomId,
-      gameType: GameVariants[table.gameId],
-      listType,
-      bigBlind: gameState.gameBigBlind,
-      screenName: store.NavigationState.currentRouteName || "",
-    })
+    if (eventName) {
+      trackCustomEventFB(eventName, store.AuthStore, { roomId: table?.roomId })
+      const listType = getGameListType(gameState)
+      trackEventCleverTap(eventName, store.AuthStore, {
+        roomId: table.roomId,
+        gameType: GameVariants[table.gameId],
+        listType,
+        bigBlind: gameState.gameBigBlind,
+        screenName: store.NavigationState.currentRouteName || "",
+      })
+    }
   }, [])
 
   const handleEvent = useCallback((type: string, event: string, params: any) => {

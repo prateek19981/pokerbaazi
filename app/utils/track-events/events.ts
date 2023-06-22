@@ -80,7 +80,6 @@ export const TRACK_EVENTS = {
   ADD_CASH_FAILED: 'add_cash_failed',
   ADD_CASH_PENDING: 'add_cash_pending',
   ADD_CASH_SUCCESS: 'add_cash_success',
-  CASH_GAME_JOINED: 'cash_game_joined',
   TOURNAMENT_JOINED: 'tournament_joined',
   FREE_CASH_GAME_JOINED: 'free_cash_game_joined',
   FREE_TOURNAMENT_JOINED: 'free_tournament_joined',
@@ -134,6 +133,8 @@ export const TRACK_EVENTS = {
   HOME_SCREEN_ITEM_CLICKED: 'HOME_SCREEN_ITEM_CLICKED',
   CASH_FUN_BANNER_CLICKED: 'cash_fun_banner_clicked',
   RECENTLY_PLAYED_CASH_ITEM_CLICKED: 'RECENTLY_PLAYED_CASH_ITEM_CLICKED',
+  HAND_STRENGTH_METER_CLICKED: 'hand_strength_meter_clicked',
+  JOIN_WAIT_LIST: 'join_waitlist',
 
   SOCIAL_MEDIA_ITEM_CLICK: 'social_media__ITEM__click',
   APP_APPEARANCE_CHANGE: 'app_appearance_change',
