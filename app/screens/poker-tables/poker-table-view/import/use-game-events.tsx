@@ -1569,7 +1569,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-details-set-data') {
         blocks.details?.current?.setData(params)?.catch(onCatch)
       } else if (event === 'table-details-set-server-name') {
-        blocks.details?.current?.setServerName(params)
+        blocks.details?.current?.setServerName(params.serverAddress)
       } else if (event === 'table-buy-in-open') {
         modals.buyIn.current.show(gameState, null, true, table.tableIndex)
       } else if (event === 'table-buy-in-hide') {

@@ -802,6 +802,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     // Show/Hide waiting list
     if (!Device.isRelease) {
+      this.fireAnimationEvent('table-details-set-server-name', { serverAddress: this.serverAddress })
       if (!userSeated && waitingListDetails.showCheckbox) {
         this.fireAnimationEvent('table-waiting-list-show', waitingListDetails)
       } else {
@@ -823,8 +824,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
         this.clearFindingOpponentTimeout()
       }
     }
-    console.log(this.serverAddress, '==')
-    this.fireAnimationEvent('table-details-set-server-name', this.serverAddress)
 
     if (!params?.seatInfoRsponseData) {
       this.fireAnimationEvent('table-closed', {})
