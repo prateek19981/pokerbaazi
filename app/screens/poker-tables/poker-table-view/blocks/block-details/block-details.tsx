@@ -5,7 +5,7 @@ import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 
 import { CustomImage, CustomLottieView } from '@components'
 import { convertNumberToCommasKLC, images, animateTiming } from '@utils'
 import { colors } from '@theme'
-import { GameVariants, TOURNEY_TYPE } from '@constants'
+import { GameVariants } from '@constants'
 import { Sentry } from '@services'
 
 import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
@@ -15,6 +15,7 @@ import { DURATION_TYPE } from '../../poker-table-view.config'
 import downArrowLottie from './assets/down-arrow.json'
 
 import { styles } from './block-details.style'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface BlockDetailsRef {
   setData: (data: ObjectType, animate?: boolean) => Promise<void>
@@ -38,6 +39,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
   const timerInfoProgress = useSharedValue(0, true)
   const gameInfoBoolRef = useRef(false)
   const timerInfoBoolRef = useRef(false)
+  const serverNameRef = useRef(null)
 
   const gameNameRef = useRef(null)
   const gameInfoRef = useRef(null)
@@ -142,6 +144,12 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
       await Promise.all(promises)
     },
 
+    setServerName: (serverName:string) => {
+      if (typeof serverName === 'string') {
+        serverNameRef?.current?.setNativeProps({ text: serverName })
+      }
+    },
+
     showLeaderboardData: async (eventData) => {
       try {
         if (!table?.isTourney && Object.keys(eventData).length > 0) {
@@ -191,6 +199,14 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
             underlineColorAndroid={colors.palette.transparent}
             style={[styles.TableName, gameInfoStyle]}
           />
+          {!Device.isRelease &&
+            <AnimatedTextInput
+              ref={serverNameRef}
+              editable={false}
+              underlineColorAndroid={colors.palette.transparent}
+              style={styles.TableName}
+            />
+          }
           <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table} />
           <AnimatedTextInput
             ref={timerInfoRef}

@@ -823,6 +823,8 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
         this.clearFindingOpponentTimeout()
       }
     }
+    console.log(this.serverAddress, '==')
+    this.fireAnimationEvent('table-details-set-server-name', this.serverAddress)
 
     if (!params?.seatInfoRsponseData) {
       this.fireAnimationEvent('table-closed', {})
