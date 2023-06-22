@@ -8,7 +8,7 @@ import { Logger, Sentry } from '@services'
 
 import { CustomImage } from '../custom-native-components'
 
-import { RangeSliderProps } from './range-slider.props'
+import { RangeSliderAnimatedProps } from './range-slider.props'
 import { styles } from './range-slider.styles'
 
 const GESTURE_INACTIVE_STATES = [State.UNDETERMINED, State.CANCELLED, State.FAILED, State.END]
@@ -18,8 +18,8 @@ const normalizeSliderMax = (min, max, step) => {
   return normalisedValue > max ? max : normalisedValue
 }
 
-export const RangeSlider = React.memo(
-  forwardRef((props: RangeSliderProps, ref) => {
+export const RangeSliderAnimated = React.memo(
+  forwardRef((props: RangeSliderAnimatedProps, ref) => {
     const {
       type = 'value',
       horizontal = false,

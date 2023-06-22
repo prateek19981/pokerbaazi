@@ -10,6 +10,7 @@ import {
   CustomText,
   CustomTextInput,
   RangeSlider,
+  SliderType,
   SwipeModal,
 } from '@components'
 import {
@@ -52,6 +53,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
   const navigation = useNavigation()
   const store = useStores()
 
+  const [sliderWidth, setSliderWidth] = useState<number>(0)
   const buyInData = useRef({
     minBuyIn: 0,
     maxBuyIn: 0,
@@ -167,7 +169,6 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
     buyInData.minBuyIn = minBuyIn
     buyInData.maxBuyIn = maxBuyIn
     setSliderContent(initialBuyIn)
-    sliderRef.current?.setSliderRange(minBuyIn, maxBuyIn)
     sliderRef.current?.setValue(initialBuyIn)
   }
 
@@ -398,28 +399,22 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
                 returnKeyType={'done'}
                 underlineColorAndroid={null}
               />
-              <View style={styles.BuyInLabelContainer}>
+              <View style={styles.BuyInLabelContainer} onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width)}>
                 <CustomTextInput ref={minBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
                 <CustomTextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
               </View>
               <View style={styles.SliderContainer}>
-                <RangeSlider
+                {!!sliderWidth && <RangeSlider
                   ref={sliderRef}
-                  horizontal={true}
-                  type={'value'}
                   step={gameBigBlind || 1}
-                  handleSize={24}
-                  barWidth={10}
-                  snapping={true}
-                  activeColor={colors.palette.black27}
-                  inActiveColor={colors.palette.yellow42}
-                  value={+buyInData.sliderContent}
+                  sliderWidth={sliderWidth}
+                  min={buyInData.minBuyIn}
+                  max={buyInData.maxBuyIn}
+                  single={true}
+                  sliderType={SliderType.REANIMATED}
+                  rangeValue={+buyInData.sliderContent}
                   onValueChange={setSliderValue}
-                  debounceDelay={0}
-                  containerStyle={styles.SliderStyle}
-                  sliderMax={buyInData.maxBuyIn}
-                  sliderMin={buyInData.minBuyIn}
-                />
+                />}
               </View>
               <CustomPressable ref={buyInButtonRef} useRn={true} style={styles.BuyInButton} onPress={() => onPressBuyIn(gameId, listType, gameBigBlind)} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>

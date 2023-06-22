@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
+import { CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -37,6 +37,8 @@ const LobbyBuyInModalComponent = memo(
 
     const minBuyInText = useRef(null)
     const maxBuyInText = useRef(null)
+
+    const [sliderWidth, setSliderWidth] = useState<number>(0)
 
     const setBuyInInput = useRef((value) => {
       inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
@@ -74,7 +76,6 @@ const LobbyBuyInModalComponent = memo(
 
     const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
       setSliderContent(maxBuyIn)
-      sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
       sliderRef.current.setValue(maxBuyIn)
     }).current
 
@@ -232,7 +233,7 @@ const LobbyBuyInModalComponent = memo(
                   returnKeyType={'done'}
                   underlineColorAndroid={null}
                 />
-                <View style={styles.BuyInLabelContainer}>
+                <View style={styles.BuyInLabelContainer} onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width)}>
                   <CustomTextInput
                     ref={minBuyInText}
                     style={styles.BuyInLabel}
@@ -247,23 +248,17 @@ const LobbyBuyInModalComponent = memo(
                   />
                 </View>
                 <View style={styles.SliderContainer}>
-                  <RangeSlider
+                  {!!sliderWidth && <RangeSlider
                     ref={sliderRef}
-                    horizontal={true}
-                    type={'value'}
                     step={bigBlind || 1}
-                    handleSize={20}
-                    barWidth={10}
-                    snapping={true}
-                    activeColor={colors.palette.black27}
-                    inActiveColor={colors.palette.yellow42}
-                    value={+buyInData.sliderContent}
+                    sliderWidth={sliderWidth}
+                    min={buyInData.minBuyIn}
+                    max={buyInData.maxBuyIn}
+                    single={true}
+                    sliderType={SliderType.REANIMATED}
+                    rangeValue={+buyInData.sliderContent}
                     onValueChange={setSliderValue}
-                    debounceDelay={0}
-                    sliderMax={buyInData.maxBuyIn}
-                    sliderMin={buyInData.minBuyIn}
-                    containerStyle={styles.SliderStyle}
-                  />
+                  />}
                 </View>
                 <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
                   <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
@@ -469,6 +464,11 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
     store.PokerTables.setZoomBuyInOpen(false)
     const openedLobbyTables = store.PokerTables.openTables.find(table => table?.lobbyRoomName === zoomGameSelected.current?.roomName) ?? false
     handleModal && !openedLobbyTables && store.PokerTables.leaveZoomLobby()
+    handleBuyInData({
+      minBuyIn: 0,
+      maxBuyIn: 0,
+      sliderContent: 0,
+    })
     hideLoader()
     hideModalLoader()
   }).current

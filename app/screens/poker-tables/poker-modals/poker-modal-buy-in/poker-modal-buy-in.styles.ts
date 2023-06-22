@@ -192,9 +192,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   SliderContainer: {
-    width: '100%',
     justifyContent: 'center',
-    paddingHorizontal: 20
   } as ViewStyle,
 
   SliderStyle: {

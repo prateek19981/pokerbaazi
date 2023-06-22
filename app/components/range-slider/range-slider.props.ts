@@ -1,6 +1,6 @@
 import { ViewStyle } from 'react-native'
 
-export interface RangeSliderProps {
+export interface RangeSliderAnimatedProps {
   /**
    * Type of slider.
    */
@@ -142,4 +142,9 @@ export interface RangeSliderProps {
    * To disable the slider
    */
   disabled?: boolean,
+
+  /**
+   * type of the slider i.e. reanimated or animated (old)
+   */
+  sliderType?: string,
 }

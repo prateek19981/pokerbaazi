@@ -44,7 +44,6 @@ export const styles = StyleSheet.create({
     marginTop: 5,
     alignSelf: 'stretch',
     justifyContent: 'space-between',
-    paddingHorizontal: 20,
     marginBottom: 15
   } as ViewStyle,
 

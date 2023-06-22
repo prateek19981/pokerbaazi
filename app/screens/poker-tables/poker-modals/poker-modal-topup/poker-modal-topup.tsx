@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useS
 import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { ButtonType, CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SwipeModal } from '@components'
+import { ButtonType, CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, Device, EVENT_INITIATIONS, images } from '@utils'
 import { translate } from '@translate'
@@ -67,6 +67,7 @@ const PokerModalTopupComponent = memo(
     const balanceTextRef = useRef(null)
     const balanceContainerRef = useRef<View>(null)
 
+    const [sliderWidth, setSliderWidth] = useState<number>(0)
     const topUpData = useRef<TopupDataRef>({
       minBuyIn: 0,
       maxBuyIn: 0,
@@ -174,7 +175,6 @@ const PokerModalTopupComponent = memo(
 
         topUpData.minBuyIn = minBuyIn
         topUpData.maxBuyIn = maxBuyIn
-        sliderRef.current.setSliderRange(minBuyIn, maxBuyIn)
         sliderRef.current && sliderRef.current.setValue(maxBuyIn)
         topUpData.isTopUpAllowed = isTopUpAllowed
         topUpData.override = override
@@ -268,10 +268,10 @@ const PokerModalTopupComponent = memo(
           </View>
           <View style={styles.AddCashBalanceContainer} ref={balanceContainerRef}>
             <View style={styles.BalanceContainer}>
-              <CustomText style={styles.Balance}>Balance : </CustomText>
+              <CustomText style={styles.Balance}>Balance: </CustomText>
               <CustomTextInput
                 ref={balanceTextRef}
-                style={[styles.Balance, styles.fs17]}
+                style={styles.Balance}
                 editable={false}
                 pointerEvents={'none'}
                 underlineColorAndroid={null}
@@ -301,20 +301,16 @@ const PokerModalTopupComponent = memo(
                 />
               </View>
               <View style={styles.SliderContainer}>
-                <RangeSlider
+                {!!sliderWidth && <RangeSlider
                   ref={sliderRef}
-                  horizontal={true}
-                  type={'value'}
+                  sliderWidth={sliderWidth}
                   step={gameBigBlind || 1}
-                  handleSize={20}
-                  barWidth={10}
-                  snapping={true}
-                  activeColor={colors.palette.black27}
-                  inActiveColor={colors.palette.yellow42}
-                  value={+topUpData.sliderContent}
                   onValueChange={setSliderValue}
-                  debounceDelay={0}
-                />
+                  rangeValue={+topUpData.sliderContent}
+                  min={topUpData.minBuyIn}
+                  max={topUpData.maxBuyIn}
+                  sliderType={SliderType.REANIMATED}
+                />}
                 <View style={styles.BuyInLabelContainer}>
                   <CustomTextInput
                     ref={minBuyInText}
@@ -333,7 +329,7 @@ const PokerModalTopupComponent = memo(
                 </View>
               </View>
 
-              <View style={styles.TopUpButtonContainer}>
+              <View style={styles.TopUpButtonContainer} onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width)}>
                 <CustomPressable
                   useRn={true}
                   buttonType={ButtonType.LARGE}
