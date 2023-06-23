@@ -398,8 +398,8 @@ export const AppDebug = observer(() => {
     {
       key: 'eks-2',
       title: 'EKS-2',
-      subTitle: 'pokerbaazi-mainlobby-0.alphabetabox.com',
-      address: 'pokerbaazi-mainlobby-0.alphabetabox.com',
+      subTitle: 'pokerbaazi-mainlobby-0.alphabetabox.com:443',
+      address: 'pokerbaazi-mainlobby-0.alphabetabox.com:443',
       apiUrl: 'https://pokerbaazi-listing.alphabetabox.com/',
       onPress: changeNgeEnv,
       useSSL: true
