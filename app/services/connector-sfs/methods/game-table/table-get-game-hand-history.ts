@@ -15,9 +15,6 @@ function getCardRank(this: SfsConnector, rank: string) {
 }
 
 function getFormattedCards(this: SfsConnector, cards: any, numberOfCards = 5) {
-  if (!cards.length) {
-    return Array(numberOfCards).fill('CB')
-  }
   const result = []
 
   cards.forEach((card) => {
@@ -25,6 +22,11 @@ function getFormattedCards(this: SfsConnector, cards: any, numberOfCards = 5) {
     const cardName = card.slice(cardNo.length, cardNo.length + 1)
     result.push(`${cardNo > 10 ? getCardRank.call(this, cardNo) : cardNo}${cardName}`)
   })
+
+  const numberOfCardBack = numberOfCards - cards.length
+  if (numberOfCardBack) {
+    result.push(...Array(numberOfCardBack).fill('CB'))
+  }
 
   return result
 }
