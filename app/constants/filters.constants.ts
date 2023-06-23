@@ -1,5 +1,5 @@
 export const CASH_GAME_FILTERS = [
-  { title: 'Texas', key: 'gameTypeTexas', enabled: true },
+  { title: 'HOLD\'EM', key: 'gameTypeTexas', enabled: true },
   { title: 'PLO', key: 'gameTypePlo', enabled: true },
   { title: 'Low', key: 'blindsLow', enabled: true },
   { title: 'Mid', key: 'blindsMid', enabled: true },
@@ -9,7 +9,7 @@ export const CASH_GAME_FILTERS = [
 ]
 
 export const AOF_FILTERS = [
-  { title: 'Texas', key: 'gameTypeTexas', enabled: true },
+  { title: 'HOLD\'EM', key: 'gameTypeTexas', enabled: true },
   { title: 'PLO', key: 'gameTypePlo', enabled: true },
   { title: 'Low', key: 'blindsLow', enabled: true },
   { title: 'Mid', key: 'blindsMid', enabled: true },

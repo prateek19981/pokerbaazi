@@ -19,7 +19,7 @@ export const categoryFilterValues = [
 ]
 
 export const gameTypeFilterValues = [
-  { key: 'gameTypeTexas', title: 'Texas' },
+  { key: 'gameTypeTexas', title: 'HOLD\'EM' },
   { key: 'gameTypePlo', title: 'PLO' }
 ]
 
