@@ -95,7 +95,7 @@ export const DebugModal = observer(() => {
   }).current
 
   useEffect(() => {
-    if (ngeSelectedEnvConfig.env && Device.isProd) {
+    if (ngeSelectedEnvConfig.env && !Device.isProd) {
       const envItem = ngeEnvConfig.ngeEnvList.find(item => item.key === ngeSelectedEnvConfig.env)
       if (envItem) {
         config.SFS_SERVER.address = envItem.address

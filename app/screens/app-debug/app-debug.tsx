@@ -447,7 +447,6 @@ export const AppDebug = observer(() => {
       </View>
     )
   }
-  console.log(tabs)
 
   return (
     <View style={styles.Container}>
