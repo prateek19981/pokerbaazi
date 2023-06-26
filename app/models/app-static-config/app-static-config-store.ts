@@ -44,7 +44,7 @@ import { tutorialEnableConfig } from './tutorial-enable-config'
 import { sitAndGoConfig } from './static-sit-and-go-config'
 import { myCareerConfig } from './static-my-career-config'
 import { emojiConfig } from './static-emoji-config'
-import { ngeConfig } from './static-nge-env-config'
+import { ngeSelectedEnvConfig, ngeEnvConfig } from './static-nge-env-config'
 import { userAvatarConfig } from './static-user-avatar-config'
 import { personalisedTargetHomeConfig } from './personalised-target-home-config'
 import { snowfallConfig } from './snowfall-config'
@@ -101,7 +101,7 @@ export const AppStaticConfigData = {
   myCareerConfig,
   emojiConfig,
   userAvatarConfig,
-  ngeConfig,
+  ngeSelectedEnvConfig,
   personalisedTargetHomeConfig,
   snowfallConfig,
   sessionConfig,
@@ -111,6 +111,7 @@ export const AppStaticConfigData = {
   gameTableComponentsConfig,
   supportConfig,
   rabbitCardsConfig,
+  ngeEnvConfig
 }
 
 export enum AppTheme {
@@ -212,6 +213,8 @@ const staticConfigActions = (self) => ({
         if (data.rabbitCardsConfig) self.rabbitCardsConfig = data.rabbitCardsConfig
 
         if (data.moreConfig) self.moreConfig = data.moreConfig
+
+        if (data.ngeEnvConfig) self.ngeEnvConfig = data.ngeEnvConfig
 
         const homeConfig = data.homeConfig
 
@@ -350,7 +353,7 @@ export const AppStaticConfigModel = types
     myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
     emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
-    ngeConfig: types.frozen(AppStaticConfigData.ngeConfig),
+    ngeSelectedEnvConfig: types.frozen(AppStaticConfigData.ngeSelectedEnvConfig),
     personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
     sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
     snowfallConfig: types.frozen<any>(AppStaticConfigData.snowfallConfig),
@@ -360,6 +363,7 @@ export const AppStaticConfigModel = types
     specialSeriesConfig: types.frozen<any>(AppStaticConfigData.specialSeriesConfig),
     gameTableComponentsConfig: types.frozen<any>(AppStaticConfigData.gameTableComponentsConfig),
     rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
+    ngeEnvConfig: types.frozen<any>(AppStaticConfigData.ngeEnvConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false
@@ -461,7 +465,7 @@ export const AppStaticConfigModel = types
       }
     },
     setNgeEnv: (env) => {
-      self.ngeConfig = { ...self.ngeConfig, env }
+      self.ngeSelectedEnvConfig = { ...self.ngeSelectedEnvConfig, env }
     }
   }))
   .actions((self) => ({
