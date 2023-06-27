@@ -97,6 +97,12 @@ public class MainActivity extends ReactActivity {
     RNBranchModule.reInitSession(this);
   }
 
+  @Override
+  protected void onDestroy() {
+    super.onDestroy();
+    android.os.Process.killProcess(android.os.Process.myPid());
+  }
+
   /*
   On Android, the current behavior of the hook is to provide us with the correct color scheme at launch time, but it doesn’t react to the updates.
   Adding below so that android can react to real time updates to app's color scheme (light or dark)
