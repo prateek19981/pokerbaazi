@@ -33,7 +33,7 @@ const buttonsConfig = {
       },
       leftButton: {
         title: 'Withdraw now',
-        navigateTo: 'CashierCommission',
+        navigateTo: 'CashierWithdrawFunds',
         navigationParams: {}
       },
     },
@@ -63,7 +63,7 @@ const buttonsConfig = {
       },
       rightButton: {
         title: 'Withdraw now',
-        navigateTo: 'CashierCommission',
+        navigateTo: 'CashierWithdrawFunds',
         navigationParams: {}
       },
     },

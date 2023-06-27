@@ -155,7 +155,7 @@ export const ExclusiveWeeklyBonusCard: React.FunctionComponent<WeeklyBonusProps>
                 </View>
                 <CustomPressable
                   style={styles.WithdrawButton}
-                  onPress={() => navigation.navigate('CashierCommission')}
+                  onPress={() => navigation.navigate('CashierWithdrawFunds')}
                 >
                   <CustomText style={styles.WithdrawButtonTitle}>Withdraw Now</CustomText>
                 </CustomPressable>

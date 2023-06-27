@@ -14,7 +14,6 @@ import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
 import SummaryIcon from './assets/summary-icon.svg'
 import TDSIcon from './assets/tds-icon.svg'
 import BalanceMechanics from './assets/balance-mechanics-icon.svg'
-import CommissionIcon from '../cashier-main/assets/commission-icon.svg'
 
 import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
 import { makeStyles } from './cashier-withdraw-funds.styles'
@@ -343,10 +342,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     navigation.navigate('BrowserView', { uri: config.TDS_POLICY, title: 'TDS policy' })
   }
 
-  const onCommissionWithdraw = () => {
-    navigation.navigate('CashierCommission')
-  }
-
   const goToBalanceMechanics = () => {
     navigation.navigate('BrowserView', {
       uri: config.BALANCE_MECHANICS,
@@ -558,13 +553,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                   <CustomText style={[styles.TotalCashBalanceText, !kycRemainingSteps.kycRemainingStep ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</CustomText>
                 </View>
               </CardView>
-              {tab({
-                onPress: onCommissionWithdraw,
-                title: 'Transfer/Withdraw Commission',
-                description: 'Transfer to real money or withdraw to bank account',
-                Icon: CommissionIcon,
-                key: 'Commission',
-              })}
               {withdrawalCardView()}
               {tab({
                 onPress: goToTdsPolicy,
