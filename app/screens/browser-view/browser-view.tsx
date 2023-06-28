@@ -127,6 +127,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           androidLayerType={'hardware'}
           onLoadEnd={() => setLoading(false) }
           onLoadError={() => setLoading(false) }
+          allowsFullscreenVideo={true}
           // For media autoplay
           mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
         />
