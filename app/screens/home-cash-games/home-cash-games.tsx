@@ -177,7 +177,9 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         Alert.alert(`Table with number of seats - ${item.tableSize} is not supported in mobile app`)
         return
       }
-      if ([LOBBY_ID.ZOOM_GAME, LOBBY_ID.RING_GAME].includes(item.lobbyId)) {
+      if (item.lobbyId === LOBBY_ID.RING_GAME && !item.isAutoJoinEnabled) {
+        navigation.navigate('HomeCashGamesItemModal', { item })
+      } else if ([LOBBY_ID.ZOOM_GAME, LOBBY_ID.RING_GAME].includes(item.lobbyId)) {
         handleJoinGame(item)
       } else if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
         aofModalRef?.current?.show(item)

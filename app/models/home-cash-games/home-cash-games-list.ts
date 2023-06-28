@@ -185,11 +185,13 @@ export const HomeCashGamesGroupsListModel = types
 
           response.msg.list.forEach((item) => {
             const key = `${item.gameId}_${item.bigBlind}`
+            const isAutoJoinEnabled = !!self.rootStore.AppStaticConfigStore.cashGameConfig.ngeListingConfig.autoJoinTables.find(i => item.gameId === i.gameId && item.bigBlind === i.bigBlind && i.coinTypeId === coinType)
             finalNGECashGameList.push({
               ...item,
               imageUrl: cashGameListTags[key]?.imageUrl || '',
               imageWidth: cashGameListTags[key]?.imageWidth || 0,
               imageHeight: cashGameListTags[key]?.imageHeight || 0,
+              isAutoJoinEnabled
             })
           })
           return finalNGECashGameList

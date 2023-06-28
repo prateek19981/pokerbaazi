@@ -65,5 +65,24 @@ export const cashGameConfig = {
     bigblind: 50,
     miniGameType: 1,
     coinType: 2,
+  },
+  ngeListingConfig: {
+    autoJoinTables: [
+      {
+        gameId: 1,
+        bigBlind: 2,
+        coinTypeId: 1
+      },
+      {
+        gameId: 1,
+        bigBlind: 2,
+        coinTypeId: 2
+      },
+      {
+        gameId: 2,
+        bigBlind: 2,
+        coinTypeId: 1
+      }
+    ],
   }
 }
