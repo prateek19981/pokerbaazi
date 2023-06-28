@@ -382,8 +382,8 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
   }
 
   const loaderShow = () => {
-    loaderContainerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-    loaderRef.current.setNativeProps({ animating: true })
+    loaderContainerRef.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+    loaderRef.current?.setNativeProps({ animating: true })
   }
 
   const putData = useRef(() => {

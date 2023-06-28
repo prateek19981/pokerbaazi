@@ -365,9 +365,9 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
 
     setVisibility: (value:boolean) => {
       if (value) {
-        containerRef.current.setNativeProps({ display: 'flex', position: 'absolute' })
+        containerRef.current?.setNativeProps({ display: 'flex', position: 'absolute' })
       } else {
-        containerRef.current.setNativeProps({ display: 'none', position: 'relative' })
+        containerRef.current?.setNativeProps({ display: 'none', position: 'relative' })
       }
     },
 

@@ -35,9 +35,9 @@ const MovingPointer = forwardRef((props:any, ref) => {
     containerRef.current?.setNativeProps({ display: 'none' })
   }
   const show = async () => {
-    containerRef.current.setNativeProps({ display: 'flex' })
+    containerRef.current?.setNativeProps({ display: 'flex' })
     await animateTiming(movingPointer, 1, { duration: 3200 })
-    containerRef.current.setNativeProps({ display: 'none' })
+    containerRef.current?.setNativeProps({ display: 'none' })
   }
   useImperativeHandle(ref, () => ({ show, hide }))
 

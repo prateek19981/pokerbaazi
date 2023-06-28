@@ -30,10 +30,10 @@ export const CustomisedTabBar: FunctionComponent<TabsProps> = ({ state, tabs, on
         {state.routes.map((route, index) => {
           const label = route.name
           const onPress = (tabIndex: number) => {
-            tabRefs[activeTabIndex.current].setNativeProps({ display: 'none' })
-            activeTabIndicatorRef[activeTabIndex.current].setNativeProps({ backgroundColor: colors.palette.black1C })
-            tabRefs[tabIndex].setNativeProps({ display: 'flex' })
-            activeTabIndicatorRef[tabIndex].setNativeProps({ backgroundColor: colors.palette.blueE7 })
+            tabRefs[activeTabIndex.current]?.setNativeProps({ display: 'none' })
+            activeTabIndicatorRef[activeTabIndex.current]?.setNativeProps({ backgroundColor: colors.palette.black1C })
+            tabRefs[tabIndex]?.setNativeProps({ display: 'flex' })
+            activeTabIndicatorRef[tabIndex]?.setNativeProps({ backgroundColor: colors.palette.blueE7 })
             activeTabIndex.current = tabIndex
             onTabPress(tabIndex)
           }

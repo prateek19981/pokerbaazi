@@ -54,7 +54,7 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
     const show = useRef(async () => {
       if (!isVisible.current) {
         isVisible.current = true
-        containerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+        containerRef.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
         if (store.PokerTables.isSoundSelected && !store.isAppMinimized && config.ENABLE_AUDIO) {
           AudioPlayer.playSoundNew('zoomFastFold', false)
         }
@@ -72,7 +72,7 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
         await animateTiming(animatedValue, 0, {
           duration: DURATION_BLOCKS.FINDING_OPPONENTS_HIDE
         })
-        containerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
+        containerRef.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
         lottieRef.current?.pause()
         lottieRef.current?.reset()
       }

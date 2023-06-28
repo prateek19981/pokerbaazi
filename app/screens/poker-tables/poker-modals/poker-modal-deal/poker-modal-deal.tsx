@@ -51,7 +51,7 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
 
   const hideMovementIcon = useRef(() => {
     rowsData.forEach((row) => {
-      row.bgRef.current.setNativeProps({ style: { backgroundColor: colors.palette.transparent } })
+      row.bgRef.current?.setNativeProps({ style: { backgroundColor: colors.palette.transparent } })
       row.info && row.info.forEach((cell) => {
         cell.iconRef && cell.iconRef.current && cell.iconRef.current.setNativeProps({ display: 'none' })
       })
@@ -61,15 +61,15 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
   const setDealsData = async (deals) => {
     rowsData.forEach((row, index) => {
       if (deals[index]) {
-        row.ref.current.setNativeProps({ display: 'flex' })
+        row.ref.current?.setNativeProps({ display: 'flex' })
         row.info && row.info.forEach((cell) => {
           const isNumberValue = ['chips', 'payout', 'icm'].includes(cell.label)
           let value = deals[index]?.[cell.label]
           if (cell.label === 'icm' && previousDeal.current) {
             const previousValue = (previousDeal.current.find(item => item.userName === deals[index]?.['userName']) || { icm: value })['icm']
             const color = value > previousValue ? colors.palette.green4C : value < previousValue ? colors.palette.red06 : colors.palette.transparent
-            row.bgRef.current.setNativeProps({ style: { backgroundColor: color } })
-            cell.iconRef.current && cell.iconRef.current.setNativeProps({
+            row.bgRef.current?.setNativeProps({ style: { backgroundColor: color } })
+            cell.iconRef.current && cell.iconRef.current?.setNativeProps({
               display: value === previousValue ? 'none' : 'flex',
               source: value > previousValue ? images['image_up_green_icon'] : images['image_down_red_icon'],
               style: { marginBottom: value > previousValue ? 2 : 0 }
@@ -80,21 +80,21 @@ export const PokerModalDeal = memo(forwardRef((props: PokerModalDealProps, ref) 
           }
           if (cell.label === 'dealStatus') {
             if (value) {
-              cell.check.ref.current.setNativeProps({ display: 'flex' })
-              cell.cross.ref.current.setNativeProps({ display: 'none' })
+              cell.check.ref.current?.setNativeProps({ display: 'flex' })
+              cell.cross.ref.current?.setNativeProps({ display: 'none' })
             } else {
-              cell.cross.ref.current.setNativeProps({ display: 'flex' })
-              cell.check.ref.current.setNativeProps({ display: 'none' })
+              cell.cross.ref.current?.setNativeProps({ display: 'flex' })
+              cell.check.ref.current?.setNativeProps({ display: 'none' })
             }
           } else {
-            cell.ref.current.setNativeProps({
+            cell.ref.current?.setNativeProps({
               text: `${value || (isNumberValue ? 0 : '')}`,
               color: deals[index]['isCurrentUser'] ? colors.palette.yellow85 : colors.palette.white
             })
           }
         })
       } else {
-        row.ref.current.setNativeProps({ display: 'none' })
+        row.ref.current?.setNativeProps({ display: 'none' })
       }
     })
     previousDeal.current = deals

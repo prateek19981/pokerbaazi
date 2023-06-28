@@ -183,9 +183,9 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     tabsInfo[index]?.tabCardsRef?.forEach((cardRef, index) => {
       if (cards[index]) {
         cardRef.setIcon(cards[index])
-        cardRef.setNativeProps({ display: 'flex' })
+        cardRef?.setNativeProps({ display: 'flex' })
       } else {
-        cardRef.setNativeProps({ display: 'none' })
+        cardRef?.setNativeProps({ display: 'none' })
       }
     })
     Animated.timing(tabsInfo[index].cardsOpacity, {
@@ -202,14 +202,14 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     if ((index >= 0) && (index < maximumTabs) && tabInfo.gameId !== gameId) {
       if (isZoom) {
         tabInfo.isZoom.setValue(1)
-        tabInfo.tabTitleRef.setNativeProps({ text: '' })
+        tabInfo.tabTitleRef?.setNativeProps({ text: '' })
       } else {
         tabInfo.isZoom.setValue(0)
         tabInfo.gameId = gameId
-        tabInfo.tabTitleRef.setNativeProps({ text: GameVariants[gameId].toUpperCase() })
+        tabInfo.tabTitleRef?.setNativeProps({ text: GameVariants[gameId].toUpperCase() })
       }
       tabInfo?.tabCardsRef?.forEach(card => {
-        card.setNativeProps({
+        card?.setNativeProps({
           style: gameId === GAME_ID.HOLD_EM
             ? styles.TabCard
             : gameId === GAME_ID.PLO_6
@@ -222,7 +222,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
   const setTabTimer = useRef((tableIndex: number, time: number|string) => {
     if (!tabsInfo[tableIndex]) return
-    tabsInfo[tableIndex].tabTimerRef.setNativeProps({ text: `${time}` })
+    tabsInfo[tableIndex].tabTimerRef?.setNativeProps({ text: `${time}` })
   }).current
 
   const updateTotalPotAmount = useRef((tableIndex, amount, hidePot) => {
@@ -233,7 +233,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
 
     if (!tabInfo) return
 
-    tabInfo.totalPotAmountRef.setNativeProps({ text })
+    tabInfo.totalPotAmountRef?.setNativeProps({ text })
 
     if (toValue === tabInfo.totalPotAmountOpacityValue) return
 

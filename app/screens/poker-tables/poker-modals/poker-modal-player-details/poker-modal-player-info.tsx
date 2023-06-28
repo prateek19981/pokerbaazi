@@ -113,8 +113,8 @@ const ProgressBar = memo(forwardRef((props: ProgressBarProps, ref: ForwardedRef<
     const wsdWidth = isData && data.wsd
       ? (data.wsd * data.wtsd / 100) * (PROGRESS_WIDTH / 100)
       : 0
-    wtsdProgress.current.setNativeProps({ width: wtsdWidth })
-    wsdProgress.current.setNativeProps({ width: wsdWidth })
+    wtsdProgress.current?.setNativeProps({ width: wtsdWidth })
+    wsdProgress.current?.setNativeProps({ width: wsdWidth })
   }).current
 
   useImperativeHandle(ref, () => ({ updateShowDownProgress }))
@@ -178,7 +178,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   const navigation = useNavigation()
 
   const setLocation = useRef(location => {
-    userLocationRef.current.setNativeProps({ text: location })
+    userLocationRef.current?.setNativeProps({ text: location })
   }).current
 
   const setIsOpponent = useRef((isOpponent: boolean, isAnonymous: boolean, throwingObjectsEnabled: boolean) => {
@@ -367,41 +367,41 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
 
   const onTabChange = useRef((index) => {
     if (index === 0) {
-      tabRef[3].current.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[2].current.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[1].current.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[0].current.setNativeProps({ backgroundColor: colors.palette.blueE7 })
-      gameStatTabRef.current.setNativeProps({ display: 'flex' })
-      tournamentStatTabRef.current.setNativeProps({ display: 'none' })
-      tournamentTopScoresTabRef.current.setNativeProps({ display: 'none' })
-      tournamentRecentsTabRef.current.setNativeProps({ display: 'none' })
+      tabRef[3].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
+      tabRef[2].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
+      tabRef[1].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
+      tabRef[0].current?.setNativeProps({ backgroundColor: colors.palette.blueE7 })
+      gameStatTabRef.current?.setNativeProps({ display: 'flex' })
+      tournamentStatTabRef.current?.setNativeProps({ display: 'none' })
+      tournamentTopScoresTabRef.current?.setNativeProps({ display: 'none' })
+      tournamentRecentsTabRef.current?.setNativeProps({ display: 'none' })
     } else if (index === 1) {
-      tabRef[3].current.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[2].current.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[0].current.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[1].current.setNativeProps({ backgroundColor: colors.palette.blueE7 })
-      gameStatTabRef.current.setNativeProps({ display: 'none' })
-      tournamentTopScoresTabRef.current.setNativeProps({ display: 'none' })
-      tournamentRecentsTabRef.current.setNativeProps({ display: 'none' })
-      tournamentStatTabRef.current.setNativeProps({ display: 'flex' })
+      tabRef[3].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
+      tabRef[2].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
+      tabRef[0].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
+      tabRef[1].current?.setNativeProps({ backgroundColor: colors.palette.blueE7 })
+      gameStatTabRef.current?.setNativeProps({ display: 'none' })
+      tournamentTopScoresTabRef.current?.setNativeProps({ display: 'none' })
+      tournamentRecentsTabRef.current?.setNativeProps({ display: 'none' })
+      tournamentStatTabRef.current?.setNativeProps({ display: 'flex' })
     } else if (index === 2) {
-      tabRef[3].current.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[0].current.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[1].current.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[2].current.setNativeProps({ backgroundColor: colors.palette.blueE7 })
-      tournamentTopScoresTabRef.current.setNativeProps({ display: 'flex' })
-      gameStatTabRef.current.setNativeProps({ display: 'none' })
-      tournamentRecentsTabRef.current.setNativeProps({ display: 'none' })
-      tournamentStatTabRef.current.setNativeProps({ display: 'none' })
+      tabRef[3].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
+      tabRef[0].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
+      tabRef[1].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
+      tabRef[2].current?.setNativeProps({ backgroundColor: colors.palette.blueE7 })
+      tournamentTopScoresTabRef.current?.setNativeProps({ display: 'flex' })
+      gameStatTabRef.current?.setNativeProps({ display: 'none' })
+      tournamentRecentsTabRef.current?.setNativeProps({ display: 'none' })
+      tournamentStatTabRef.current?.setNativeProps({ display: 'none' })
     } else if (index === 3) {
-      tabRef[3].current.setNativeProps({ backgroundColor: colors.palette.blueE7 })
-      tabRef[0].current.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[1].current.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[2].current.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tournamentRecentsTabRef.current.setNativeProps({ display: 'flex' })
-      gameStatTabRef.current.setNativeProps({ display: 'none' })
-      tournamentTopScoresTabRef.current.setNativeProps({ display: 'none' })
-      tournamentStatTabRef.current.setNativeProps({ display: 'none' })
+      tabRef[3].current?.setNativeProps({ backgroundColor: colors.palette.blueE7 })
+      tabRef[0].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
+      tabRef[1].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
+      tabRef[2].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
+      tournamentRecentsTabRef.current?.setNativeProps({ display: 'flex' })
+      gameStatTabRef.current?.setNativeProps({ display: 'none' })
+      tournamentTopScoresTabRef.current?.setNativeProps({ display: 'none' })
+      tournamentStatTabRef.current?.setNativeProps({ display: 'none' })
     }
   }).current
 
@@ -412,19 +412,19 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
       const topScores = tourneyStats?.topScores || null
       const _formatStatsData = formatStatsData(careerStats)
       statsData.forEach(item => {
-        item.ref.current.setNativeProps({ text: _formatStatsData(item.label) })
+        item.ref.current?.setNativeProps({ text: _formatStatsData(item.label) })
       })
       if (tourneyStats) {
-        tabBarRef.current.setNativeProps({ display: 'flex' })
+        tabBarRef.current?.setNativeProps({ display: 'flex' })
         tournamentStats.forEach(row => {
           row.forEach(item => {
             const text = `${item.preFix}${convertNumberToCommasKLC(tourneyStats[item.label] || 0, false, true)}`
-            item.ref.current.setNativeProps({ text })
+            item.ref.current?.setNativeProps({ text })
           })
         })
         if (topScores) {
           tournamentTopScores.forEach((item) => {
-            item.ref.current.setNativeProps({ display: 'none' })
+            item.ref.current?.setNativeProps({ display: 'none' })
           })
           topScores.forEach((topScore, topScoreIndex) => {
             const tournamentName = String(topScore?.tournamentName)?.length > 28
@@ -439,21 +439,21 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             ]
             tournamentTopScores[topScoreIndex].data.forEach((item, itemIndex) => {
               if (itemIndex <= 3) {
-                item.ref.current.setNativeProps({ text: tournamentTopScore[itemIndex] })
+                item.ref.current?.setNativeProps({ text: tournamentTopScore[itemIndex] })
               } else if (itemIndex === 4) {
-                item.ref.current.setNativeProps({ source: tournamentTopScore[itemIndex] })
+                item.ref.current?.setNativeProps({ source: tournamentTopScore[itemIndex] })
               }
             })
-            tournamentTopScores[topScoreIndex].ref.current.setNativeProps({ display: 'flex' })
+            tournamentTopScores[topScoreIndex].ref.current?.setNativeProps({ display: 'flex' })
           })
         } else {
           tournamentTopScores.forEach((item) => {
-            item.ref.current.setNativeProps({ display: 'none' })
+            item.ref.current?.setNativeProps({ display: 'none' })
           })
         }
         if (recentActivities) {
           tournamentRecentScores.forEach((item) => {
-            item.ref.current.setNativeProps({ display: 'none' })
+            item.ref.current?.setNativeProps({ display: 'none' })
           })
           recentActivities.forEach((recentScore, recentScoreIndex) => {
             const tournamentName = String(recentScore?.tournamentName)?.length > 28
@@ -468,23 +468,23 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             ]
             tournamentRecentScores[recentScoreIndex].data.forEach((item, itemIndex) => {
               if (itemIndex <= 3) {
-                item.ref.current.setNativeProps({ text: tournamentRecentScore[itemIndex] })
+                item.ref.current?.setNativeProps({ text: tournamentRecentScore[itemIndex] })
               } else if (itemIndex === 4) {
-                item.ref.current.setNativeProps({ source: tournamentRecentScore[itemIndex] })
+                item.ref.current?.setNativeProps({ source: tournamentRecentScore[itemIndex] })
               }
             })
-            tournamentRecentScores[recentScoreIndex].ref.current.setNativeProps({ display: 'flex' })
+            tournamentRecentScores[recentScoreIndex].ref.current?.setNativeProps({ display: 'flex' })
           })
         } else {
           tournamentRecentScores.forEach((item) => {
-            item.ref.current.setNativeProps({ display: 'none' })
+            item.ref.current?.setNativeProps({ display: 'none' })
           })
         }
       } else {
-        tabBarRef.current.setNativeProps({ display: 'none' })
+        tabBarRef.current?.setNativeProps({ display: 'none' })
       }
-      wentToShowDownStatRef.current.setNativeProps({ text: _formatStatsData('wtsd') })
-      wonShowDownStatRef.current.setNativeProps({ text: _formatStatsData('wsd') })
+      wentToShowDownStatRef.current?.setNativeProps({ text: _formatStatsData('wtsd') })
+      wonShowDownStatRef.current?.setNativeProps({ text: _formatStatsData('wsd') })
       showDownProgressRef.current.updateShowDownProgress(careerStats)
       !isAllInFold && onTabChange(0)
       isAllInFold && circularCareerStats.current.updateCareerStatisticsData(careerStats)
@@ -495,43 +495,43 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
 
   const setPlayerInfoData = useRef((infoData: PlayerInfoData) => {
     // Setting username
-    userNameRef.current.setNativeProps({ text: infoData.username })
+    userNameRef.current?.setNativeProps({ text: infoData.username })
 
     // Setting whether the user is opponent and anonymous or not
     setIsOpponent(infoData.isOpponent, infoData.isAnonymous, infoData.throwingObjectsEnabled)
 
     // Setting user level
-    userLevelRef.current.setNativeProps({ text: '' }) // ?? Why always empty
+    userLevelRef.current?.setNativeProps({ text: '' }) // ?? Why always empty
 
     // Setting location
     setLocation(infoData.location)
 
     // Setting user device type
     const device = infoData.device ? `Device: ${infoData.device}` : ''
-    userDeviceRef.current.setNativeProps({ text: device })
+    userDeviceRef.current?.setNativeProps({ text: device })
 
     // Setting user avatar id
     avatarRef.current.setIcon(getAvatarIcon(infoData.avatarId, store))
 
     // Setting user stake
-    stakeRef.current.setNativeProps({ text: `₹${infoData.stakeInKLC}` })
-    stakeInBBRef.current.setNativeProps({ text: `(${infoData.stakeInBB})` })
+    stakeRef.current?.setNativeProps({ text: `₹${infoData.stakeInKLC}` })
+    stakeInBBRef.current?.setNativeProps({ text: `(${infoData.stakeInBB})` })
 
-    tournamentStatTabRef.current.setNativeProps({ display: 'none' })
-    tournamentTopScoresTabRef.current.setNativeProps({ display: 'none' })
-    tournamentRecentsTabRef.current.setNativeProps({ display: 'none' })
+    tournamentStatTabRef.current?.setNativeProps({ display: 'none' })
+    tournamentTopScoresTabRef.current?.setNativeProps({ display: 'none' })
+    tournamentRecentsTabRef.current?.setNativeProps({ display: 'none' })
     if (infoData.isTourney) {
-      tabBarRef.current.setNativeProps({ display: 'flex' })
+      tabBarRef.current?.setNativeProps({ display: 'flex' })
     } else {
-      tabBarRef.current.setNativeProps({ display: 'none' })
+      tabBarRef.current?.setNativeProps({ display: 'none' })
     }
 
     if (infoData.isAllInFold) {
-      allInFoldStatRef.current.setNativeProps({ display: 'flex' })
-      gameStatTabRef.current.setNativeProps({ display: 'none' })
+      allInFoldStatRef.current?.setNativeProps({ display: 'flex' })
+      gameStatTabRef.current?.setNativeProps({ display: 'none' })
     } else {
-      allInFoldStatRef.current.setNativeProps({ display: 'none' })
-      gameStatTabRef.current.setNativeProps({ display: 'flex' })
+      allInFoldStatRef.current?.setNativeProps({ display: 'none' })
+      gameStatTabRef.current?.setNativeProps({ display: 'flex' })
     }
   }).current
 

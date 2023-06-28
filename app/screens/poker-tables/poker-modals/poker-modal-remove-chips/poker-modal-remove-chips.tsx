@@ -57,7 +57,7 @@ const RemoveChipsModalComponent = memo(
     }
 
     const setMinBuyInRef = useRef((value) => {
-      minBuyInText.current.setNativeProps({ text: `₹${value}` })
+      minBuyInText.current?.setNativeProps({ text: `₹${value}` })
     }).current
 
     const setGameMinBuyIn = useRef((value) => {
@@ -65,11 +65,11 @@ const RemoveChipsModalComponent = memo(
     }).current
 
     const setUserStakeRef = useRef((value) => {
-      userStakeRef.current.setNativeProps({ text: `₹${value}` })
+      userStakeRef.current?.setNativeProps({ text: `₹${value}` })
     }).current
 
     const setRemoveChipsInputRef = (value) => {
-      inputRef.current.setNativeProps({ text: `${value}` })
+      inputRef.current?.setNativeProps({ text: `${value}` })
     }
 
     const validateRemoveChips = () => {

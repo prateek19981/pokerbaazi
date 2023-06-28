@@ -82,7 +82,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       onPress: () => {
         const isActive = !gameState?.gameOptionAutoReBuyChecked
         store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-        tourneyOptionRef[0].image.setNativeProps({ style: isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+        tourneyOptionRef[0].image?.setNativeProps({ style: isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
         setAutoReBuy(isActive, false)
       },
     },
@@ -91,7 +91,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       onPress: () => {
         const isActive = !gameState?.gameOptionAutoDoubleReBuyChecked
         store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-        tourneyOptionRef[1].image.setNativeProps({ style: isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+        tourneyOptionRef[1].image?.setNativeProps({ style: isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
         setAutoReBuy(isActive, true)
       },
     },
@@ -100,7 +100,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       onPress: () => {
         const isActive = !gameState?.gameOptionAutoAddOnChecked
         store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-        tourneyOptionRef[2].image.setNativeProps({ style: isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+        tourneyOptionRef[2].image?.setNativeProps({ style: isActive ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
         setAutoAddOn(isActive)
       },
     },
@@ -324,7 +324,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const toggleRit = () => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     gameState.setGameState({ gameOptionRitChecked: !gameState?.gameOptionRitChecked })
-    ritImageRef.current.setNativeProps({ style: gameState?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage, })
+    ritImageRef.current?.setNativeProps({ style: gameState?.gameOptionRitChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage, })
     activeTable.c.setRit(gameState?.gameOptionRitChecked)
   }
 
@@ -332,14 +332,14 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     if (gameState?.isSitOut || !gameState?.userInGame) return
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     gameState.setGameState({ gameOptionStraddleChecked: !gameState?.gameOptionStraddleChecked })
-    straddleImageRef.current.setNativeProps({ style: gameState?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+    straddleImageRef.current?.setNativeProps({ style: gameState?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
     activeTable.c.setStraddle(gameState?.gameOptionStraddleChecked)
   }
 
   const updateStepAwayData = () => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const sitOut = !gameState?.sitOutNextHand
-    sitOutImageRef.current.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+    sitOutImageRef.current?.setNativeProps({ style: sitOut ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
     const table = activeTable.newGameEngine ? activeTable : activeTable.c
     table.userSitOut(sitOut, activeTable.newGameEngine ? 2 : 1)
   }

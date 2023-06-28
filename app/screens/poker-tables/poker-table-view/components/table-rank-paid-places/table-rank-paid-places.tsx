@@ -17,24 +17,24 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
   const promotionNameRef = useRef(null)
 
   useEffect(() => {
-    rankRef.current.setNativeProps({ display: 'none' })
+    rankRef.current?.setNativeProps({ display: 'none' })
   }, [])
 
   const showLeaderboardData = useRef((data) => {
     const { userRank, paidPlaces, promotionName } = data || {}
     if (userRank) {
-      rankTextRef.current.setNativeProps({ text: `Rank` })
-      rankValueRef.current.setNativeProps({ text: `${userRank}` })
-      promotionNameRef.current.setNativeProps({ text: `${promotionName?.toUpperCase() || ''}` })
-      rankRef.current.setNativeProps({ display: 'flex' })
+      rankTextRef.current?.setNativeProps({ text: `Rank` })
+      rankValueRef.current?.setNativeProps({ text: `${userRank}` })
+      promotionNameRef.current?.setNativeProps({ text: `${promotionName?.toUpperCase() || ''}` })
+      rankRef.current?.setNativeProps({ display: 'flex' })
     } else {
-      rankRef.current.setNativeProps({ display: 'none' })
+      rankRef.current?.setNativeProps({ display: 'none' })
     }
     if (paidPlaces) {
-      paidPlacesRef.current.setNativeProps({ display: 'flex' })
-      paidPlacesRef.current.setNativeProps({ text: ` | ${paidPlaces} Paid` })
+      paidPlacesRef.current?.setNativeProps({ display: 'flex' })
+      paidPlacesRef.current?.setNativeProps({ text: ` | ${paidPlaces} Paid` })
     } else {
-      paidPlacesRef.current.setNativeProps({ display: 'none' })
+      paidPlacesRef.current?.setNativeProps({ display: 'none' })
     }
   }).current
 

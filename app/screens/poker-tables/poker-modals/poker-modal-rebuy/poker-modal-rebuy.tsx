@@ -76,22 +76,22 @@ export const PokerModalRebuy = memo(forwardRef((props: PokerModalRebuyProps, ref
         timerRef.current = setInterval(() => {
           if (count > 0) { setCountDown(count--) } else { hide() }
         }, 1000)
-        timerContainerRef.current.setNativeProps({ display: 'flex' })
+        timerContainerRef.current?.setNativeProps({ display: 'flex' })
       }
     } else {
-      timerContainerRef.current.setNativeProps({ display: 'none' })
+      timerContainerRef.current?.setNativeProps({ display: 'none' })
     }
-    mainContentRef.current.setNativeProps({ display: 'flex' })
-    balanceInputRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.balance)}` })
-    reBuyAmountRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.reBuyAmount)} (${convertNumberToCommasKLC(data.reBuyChips)} Chips)` })
+    mainContentRef.current?.setNativeProps({ display: 'flex' })
+    balanceInputRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(data.balance)}` })
+    reBuyAmountRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(data.reBuyAmount)} (${convertNumberToCommasKLC(data.reBuyChips)} Chips)` })
 
     if (data.isDoubleRebuy) {
-      doubleRebuyRef.current.setNativeProps({ display: 'flex' })
-      doubleRebuyButtonRef.current.setNativeProps({ display: 'flex' })
-      doubleRebuyAmountRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.doubleReBuyAmount)} (${convertNumberToCommasKLC(data.reBuyChips * 2)} Chips)` })
+      doubleRebuyRef.current?.setNativeProps({ display: 'flex' })
+      doubleRebuyButtonRef.current?.setNativeProps({ display: 'flex' })
+      doubleRebuyAmountRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(data.doubleReBuyAmount)} (${convertNumberToCommasKLC(data.reBuyChips * 2)} Chips)` })
     } else {
-      doubleRebuyRef.current.setNativeProps({ display: 'none' })
-      doubleRebuyButtonRef.current.setNativeProps({ display: 'none' })
+      doubleRebuyRef.current?.setNativeProps({ display: 'none' })
+      doubleRebuyButtonRef.current?.setNativeProps({ display: 'none' })
     }
 
     isAutoRebuy.current = data.isAuto

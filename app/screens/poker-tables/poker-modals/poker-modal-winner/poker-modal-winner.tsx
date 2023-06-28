@@ -57,48 +57,48 @@ export const PokerModalWinner = memo(
     const setData = data => {
       if (data.isBounty) {
 
-        eliminatedPlayersRef.current.setNativeProps({ text: `${data.eliminatedUsersCount}` })
-        bountyAmountRef.current.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.earnedBountyAmount)}` })
+        eliminatedPlayersRef.current?.setNativeProps({ text: `${data.eliminatedUsersCount}` })
+        bountyAmountRef.current?.setNativeProps({ text: `\u20B9 ${convertNumberToCommasKLC(data.earnedBountyAmount)}` })
 
-        bountyContainerRef.current.setNativeProps({ display: 'flex' })
-        winnerContainerRef.current.setNativeProps({ display: 'none' })
-        ticketDetailsContainerRef.current.setNativeProps({ display: 'none' })
-        refundDetailsContainerRef.current.setNativeProps({ display: 'none' })
+        bountyContainerRef.current?.setNativeProps({ display: 'flex' })
+        winnerContainerRef.current?.setNativeProps({ display: 'none' })
+        ticketDetailsContainerRef.current?.setNativeProps({ display: 'none' })
+        refundDetailsContainerRef.current?.setNativeProps({ display: 'none' })
 
       } else {
 
-        rankRef.current.setNativeProps({ text: `${data.rank}` })
-        winnerContainerRef.current.setNativeProps({ display: 'flex' })
-        bountyContainerRef.current.setNativeProps({ display: 'none' })
+        rankRef.current?.setNativeProps({ text: `${data.rank}` })
+        winnerContainerRef.current?.setNativeProps({ display: 'flex' })
+        bountyContainerRef.current?.setNativeProps({ display: 'none' })
 
         if (data.isSattyTicketRefund) {
 
-          ticketDetailsContainerRef.current.setNativeProps({ display: 'none' })
+          ticketDetailsContainerRef.current?.setNativeProps({ display: 'none' })
 
-          winningTextRef.current.setNativeProps({ text: translate('pokerTable.youWon') })
-          winningAmountRef.current.setNativeProps({ text: '' })
-          ticketNameTextRef.current.setNativeProps({ text: '' })
-          ticketTimeTextRef.current.setNativeProps({ text: '' })
+          winningTextRef.current?.setNativeProps({ text: translate('pokerTable.youWon') })
+          winningAmountRef.current?.setNativeProps({ text: '' })
+          ticketNameTextRef.current?.setNativeProps({ text: '' })
+          ticketTimeTextRef.current?.setNativeProps({ text: '' })
 
-          refundAmountTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(data.prize || 0, false, true)}` })
-          ticketRefundTitleRef.current.setNativeProps({ text: translate('pokerTable.refundTitle').replace('__TOURNAMENT_NAME__', data.ticketTournamentName || 'Tournament') })
-          refundDetailsContainerRef.current.setNativeProps({ display: 'flex' })
+          refundAmountTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(data.prize || 0, false, true)}` })
+          ticketRefundTitleRef.current?.setNativeProps({ text: translate('pokerTable.refundTitle').replace('__TOURNAMENT_NAME__', data.ticketTournamentName || 'Tournament') })
+          refundDetailsContainerRef.current?.setNativeProps({ display: 'flex' })
 
-          shareButtonRef.current.setNativeProps({ display: 'none' })
-          downloadRef.current.setNativeProps({ display: 'none' })
-          refundButtonsRef.current.setNativeProps({ display: 'flex' })
+          shareButtonRef.current?.setNativeProps({ display: 'none' })
+          downloadRef.current?.setNativeProps({ display: 'none' })
+          refundButtonsRef.current?.setNativeProps({ display: 'flex' })
 
         } else if (data.isChildTournament && data.isChildTournament && data.ticketTournamentName && data.ticketTournamentStartTime) {
 
           const tourneyDateTime = transformDateTime(data.ticketTournamentStartTime, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.Do_MMMM_HH_mm)
 
-          refundDetailsContainerRef?.current.setNativeProps({ display: 'none' })
+          refundDetailsContainerRef?.current?.setNativeProps({ display: 'none' })
 
-          winningTextRef.current.setNativeProps({ text: translate('pokerTable.youWon') })
-          winningAmountRef.current.setNativeProps({ text: '' })
-          ticketNameTextRef.current.setNativeProps({ text: data.ticketTournamentName })
-          ticketTimeTextRef.current.setNativeProps({ text: `${tourneyDateTime}` })
-          ticketDetailsContainerRef.current.setNativeProps({ display: 'flex' })
+          winningTextRef.current?.setNativeProps({ text: translate('pokerTable.youWon') })
+          winningAmountRef.current?.setNativeProps({ text: '' })
+          ticketNameTextRef.current?.setNativeProps({ text: data.ticketTournamentName })
+          ticketTimeTextRef.current?.setNativeProps({ text: `${tourneyDateTime}` })
+          ticketDetailsContainerRef.current?.setNativeProps({ display: 'flex' })
           if (data.serverId && data.serverUrl && data.ticketTournamentName && data.tournamentId) {
             tourneyNavigationRef.current = ({
               serverId: data.serverId,
@@ -107,28 +107,28 @@ export const PokerModalWinner = memo(
               tourneyId: data.tournamentId
             })
           }
-          shareButtonRef.current.setNativeProps({ display: 'flex' })
-          downloadRef.current.setNativeProps({ display: 'flex' })
-          refundButtonsRef.current.setNativeProps({ display: 'none' })
+          shareButtonRef.current?.setNativeProps({ display: 'flex' })
+          downloadRef.current?.setNativeProps({ display: 'flex' })
+          refundButtonsRef.current?.setNativeProps({ display: 'none' })
 
         } else if (data.prize) {
 
-          winningTextRef.current.setNativeProps({ text: translate('pokerTable.youWon') })
+          winningTextRef.current?.setNativeProps({ text: translate('pokerTable.youWon') })
           const amount = `\u20B9 ${convertNumberToCommasKLC(data.prize)}`
-          winningAmountRef.current.setNativeProps({ text: `${amount}` })
+          winningAmountRef.current?.setNativeProps({ text: `${amount}` })
 
-          shareButtonRef.current.setNativeProps({ display: 'flex' })
-          downloadRef.current.setNativeProps({ display: 'flex' })
-          refundButtonsRef.current.setNativeProps({ display: 'none' })
+          shareButtonRef.current?.setNativeProps({ display: 'flex' })
+          downloadRef.current?.setNativeProps({ display: 'flex' })
+          refundButtonsRef.current?.setNativeProps({ display: 'none' })
 
         } else {
 
-          winningTextRef.current.setNativeProps({ text: translate('pokerTable.thanksForPlaying') })
-          winningAmountRef.current.setNativeProps({ text: '' })
+          winningTextRef.current?.setNativeProps({ text: translate('pokerTable.thanksForPlaying') })
+          winningAmountRef.current?.setNativeProps({ text: '' })
 
-          shareButtonRef.current.setNativeProps({ display: 'none' })
-          downloadRef.current.setNativeProps({ display: 'none' })
-          refundButtonsRef.current.setNativeProps({ display: 'none' })
+          shareButtonRef.current?.setNativeProps({ display: 'none' })
+          downloadRef.current?.setNativeProps({ display: 'none' })
+          refundButtonsRef.current?.setNativeProps({ display: 'none' })
 
         }
 
@@ -142,10 +142,10 @@ export const PokerModalWinner = memo(
 
     const hide = useRef(() => {
       bountyModalRef.current?.hide()
-      winnerContainerRef?.current.setNativeProps({ display: 'none' })
-      bountyContainerRef?.current.setNativeProps({ display: 'none' })
-      ticketDetailsContainerRef?.current.setNativeProps({ display: 'none' })
-      refundDetailsContainerRef?.current.setNativeProps({ display: 'none' })
+      winnerContainerRef?.current?.setNativeProps({ display: 'none' })
+      bountyContainerRef?.current?.setNativeProps({ display: 'none' })
+      ticketDetailsContainerRef?.current?.setNativeProps({ display: 'none' })
+      refundDetailsContainerRef?.current?.setNativeProps({ display: 'none' })
     }).current
 
     const setTournamentName = useRef(name => {
@@ -155,9 +155,9 @@ export const PokerModalWinner = memo(
     useImperativeHandle(ref, () => ({ show, hide, setTournamentName }))
 
     const captureAndShareScreenshot = useRef(async () => {
-      footerRef.current.setNativeProps({ opacity: 0 })
+      footerRef.current?.setNativeProps({ opacity: 0 })
       const imageUri = await CaptureShot.captureScreen()
-      footerRef.current.setNativeProps({ opacity: 1 })
+      footerRef.current?.setNativeProps({ opacity: 1 })
       const options: any = {
         title: 'PokerBaazi.com',
         url: Device.isAndroid ? 'file://' + imageUri : imageUri,
@@ -179,9 +179,9 @@ export const PokerModalWinner = memo(
         store.ToasterStore.showSnackbar({ status: SnackbarStatus.FAILURE, error: 'commonMessages.storagePermissionDenied' }, { priority: ToasterPriority.HIGH })
         return
       }
-      footerRef.current.setNativeProps({ opacity: 0 })
+      footerRef.current?.setNativeProps({ opacity: 0 })
       CaptureShot.captureScreen().then(uri => {
-        footerRef.current.setNativeProps({ opacity: 1 })
+        footerRef.current?.setNativeProps({ opacity: 1 })
         const tag = Device.isAndroid ? 'file://' + uri : uri
         Camera.save(tag)
           .then(() => {

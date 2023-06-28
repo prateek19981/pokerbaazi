@@ -27,7 +27,7 @@ export const NotesInput = memo(forwardRef((props: NotesInputProps, ref: Forwarde
   const notesInputModalRef = useRef(null)
   const userNameRef = useRef(null)
 
-  const setUserName = useRef(setUserName => userNameRef.current.setNativeProps({ text: setUserName })).current
+  const setUserName = useRef(setUserName => userNameRef.current?.setNativeProps({ text: setUserName })).current
 
   const show = useRef(() => {
     StatusBar.setHidden(false)

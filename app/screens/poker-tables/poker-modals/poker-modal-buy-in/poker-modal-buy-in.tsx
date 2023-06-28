@@ -117,47 +117,47 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
   const setIsLoading = useRef((loading) => {
     if (loading) {
       loaderRef.current?.setNativeProps({ animating: true })
-      errorFalseRef.current.setNativeProps({ display: 'none' })
-      errorTrueRef.current.setNativeProps({ display: 'none' })
-      addCashButtonRef.current.setNativeProps({ display: 'none' })
-      closeButtonRef.current.setNativeProps({ display: 'none' })
+      errorFalseRef.current?.setNativeProps({ display: 'none' })
+      errorTrueRef.current?.setNativeProps({ display: 'none' })
+      addCashButtonRef.current?.setNativeProps({ display: 'none' })
+      closeButtonRef.current?.setNativeProps({ display: 'none' })
     } else {
       loaderRef.current?.setNativeProps({ animating: false })
       if (buyInData.reserveTimer) {
-        errorFalseRef.current.setNativeProps({ display: 'flex' })
-        errorTrueRef.current.setNativeProps({ display: 'none' })
-        addCashButtonRef.current.setNativeProps({ display: 'none' })
-        closeButtonRef.current.setNativeProps({ display: 'none' })
+        errorFalseRef.current?.setNativeProps({ display: 'flex' })
+        errorTrueRef.current?.setNativeProps({ display: 'none' })
+        addCashButtonRef.current?.setNativeProps({ display: 'none' })
+        closeButtonRef.current?.setNativeProps({ display: 'none' })
       } else {
-        errorFalseRef.current.setNativeProps({ display: 'none' })
-        errorTrueRef.current.setNativeProps({ display: 'flex' })
+        errorFalseRef.current?.setNativeProps({ display: 'none' })
+        errorTrueRef.current?.setNativeProps({ display: 'flex' })
         if (messageCode.current === BUY_IN_MESSAGE_CODE.INSUFFICIENT_BALANCE) {
-          addCashButtonRef.current.setNativeProps({ display: 'flex' })
-          closeButtonRef.current.setNativeProps({ display: 'none' })
-          reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInInsufficient') })
+          addCashButtonRef.current?.setNativeProps({ display: 'flex' })
+          closeButtonRef.current?.setNativeProps({ display: 'none' })
+          reserveSeatMsgRef.current?.setNativeProps({ text: translate('pokerTable.buyInInsufficient') })
         } else if (messageCode.current === BUY_IN_MESSAGE_CODE.SEAT_RESERVED) {
-          addCashButtonRef.current.setNativeProps({ display: 'none' })
-          closeButtonRef.current.setNativeProps({ display: 'flex' })
-          reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInSeatReserved') })
+          addCashButtonRef.current?.setNativeProps({ display: 'none' })
+          closeButtonRef.current?.setNativeProps({ display: 'flex' })
+          reserveSeatMsgRef.current?.setNativeProps({ text: translate('pokerTable.buyInSeatReserved') })
         } else if (messageCode.current === BUY_IN_MESSAGE_CODE.TABLE_LIMIT_EXCEEDED) {
-          addCashButtonRef.current.setNativeProps({ display: 'none' })
-          closeButtonRef.current.setNativeProps({ display: 'flex' })
-          reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.buyInTableLimitExceeded') })
+          addCashButtonRef.current?.setNativeProps({ display: 'none' })
+          closeButtonRef.current?.setNativeProps({ display: 'flex' })
+          reserveSeatMsgRef.current?.setNativeProps({ text: translate('pokerTable.buyInTableLimitExceeded') })
         } else if (messageCode.current === BUY_IN_MESSAGE_CODE.SOMETHING_WENT_WRONG) {
-          addCashButtonRef.current.setNativeProps({ display: 'none' })
-          closeButtonRef.current.setNativeProps({ display: 'flex' })
-          reserveSeatMsgRef.current.setNativeProps({ text: translate('pokerTable.somethingWentWrong') })
+          addCashButtonRef.current?.setNativeProps({ display: 'none' })
+          closeButtonRef.current?.setNativeProps({ display: 'flex' })
+          reserveSeatMsgRef.current?.setNativeProps({ text: translate('pokerTable.somethingWentWrong') })
         }
       }
     }
   }).current
 
   const setMinBuyInRef = useRef((value) => {
-    minBuyInText.current.setNativeProps({ text: `${value}` })
+    minBuyInText.current?.setNativeProps({ text: `${value}` })
   }).current
 
   const setMaxBuyInRef = useRef((value) => {
-    maxBuyInText.current.setNativeProps({ text: `${value}` })
+    maxBuyInText.current?.setNativeProps({ text: `${value}` })
   }).current
 
   const setPromoBalanceText = useRef((value) => {

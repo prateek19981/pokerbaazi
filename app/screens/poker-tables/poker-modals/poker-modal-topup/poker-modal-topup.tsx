@@ -78,14 +78,14 @@ const PokerModalTopupComponent = memo(
     }).current
 
     const setPromoBalanceText = useRef((value) => {
-      promoBalanceText.current.setNativeProps({ text: `${value}` })
-      promoBalanceTextErrorCase.current.setNativeProps({ text: `${value}` })
+      promoBalanceText.current?.setNativeProps({ text: `${value}` })
+      promoBalanceTextErrorCase.current?.setNativeProps({ text: `${value}` })
     }).current
 
     const setBalance = useRef((balance) => {
       if (balance) {
         balanceContainerRef.current && balanceContainerRef.current.setNativeProps({ display: 'flex' })
-        balanceTextRef.current.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+        balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
       } else {
         balanceContainerRef.current && balanceContainerRef.current.setNativeProps({ display: 'none' })
       }
@@ -102,7 +102,7 @@ const PokerModalTopupComponent = memo(
     const hide = useRef(() => {
       StatusBar.setHidden(true)
       topUpRef.current?.hide()
-      loaderRef.current.setNativeProps({ animating: false })
+      loaderRef.current?.setNativeProps({ animating: false })
       Keyboard.dismiss()
     }).current
 
@@ -115,23 +115,23 @@ const PokerModalTopupComponent = memo(
 
     const setIsLoading = useRef((loading) => {
       if (loading) {
-        loaderContainerRef.current.setNativeProps({ display: 'flex' })
-        loaderRef.current.setNativeProps({ animating: true })
-        errorFalseRef.current.setNativeProps({ display: 'none' })
-        errorTrueRef.current.setNativeProps({ display: 'none' })
-        addCashButtonRef.current.setNativeProps({ display: 'none' })
-        emoticonRef.current.setNativeProps({ display: 'none' })
-        overrideTopupRef.current.setNativeProps({ display: 'none' })
+        loaderContainerRef.current?.setNativeProps({ display: 'flex' })
+        loaderRef.current?.setNativeProps({ animating: true })
+        errorFalseRef.current?.setNativeProps({ display: 'none' })
+        errorTrueRef.current?.setNativeProps({ display: 'none' })
+        addCashButtonRef.current?.setNativeProps({ display: 'none' })
+        emoticonRef.current?.setNativeProps({ display: 'none' })
+        overrideTopupRef.current?.setNativeProps({ display: 'none' })
       } else {
-        loaderContainerRef.current.setNativeProps({ display: 'none' })
-        loaderRef.current.setNativeProps({ animating: false })
+        loaderContainerRef.current?.setNativeProps({ display: 'none' })
+        loaderRef.current?.setNativeProps({ animating: false })
 
         if (topUpData.isTopUpAllowed) {
-          errorFalseRef.current.setNativeProps({ display: 'flex' })
-          errorTrueRef.current.setNativeProps({ display: 'none' })
-          addCashButtonRef.current.setNativeProps({ display: 'none' })
-          emoticonRef.current.setNativeProps({ display: 'none' })
-          overrideTopupRef.current.setNativeProps({ display: 'none' })
+          errorFalseRef.current?.setNativeProps({ display: 'flex' })
+          errorTrueRef.current?.setNativeProps({ display: 'none' })
+          addCashButtonRef.current?.setNativeProps({ display: 'none' })
+          emoticonRef.current?.setNativeProps({ display: 'none' })
+          overrideTopupRef.current?.setNativeProps({ display: 'none' })
         } else {
           if (topUpData.errorCode === 105) {
             closeModal()
@@ -140,28 +140,28 @@ const PokerModalTopupComponent = memo(
               { priority: ToasterPriority.HIGH },
             )
           } else {
-            errorTrueRef.current.setNativeProps({ display: 'flex' })
-            errorFalseRef.current.setNativeProps({ display: 'none' })
+            errorTrueRef.current?.setNativeProps({ display: 'flex' })
+            errorFalseRef.current?.setNativeProps({ display: 'none' })
             if (topUpData.errorCode === 101) {
-              addCashButtonRef.current.setNativeProps({ display: 'flex' })
-              emoticonRef.current.setNativeProps({ display: 'none' })
-              overrideTopupRef.current.setNativeProps({ display: 'none' })
-              topUpMessageRef.current.setNativeProps({ text: translate('pokerTable.topUpMinBalance').replace('__MINBUYIN__', topUpData.minBuyIn.toString()) })
+              addCashButtonRef.current?.setNativeProps({ display: 'flex' })
+              emoticonRef.current?.setNativeProps({ display: 'none' })
+              overrideTopupRef.current?.setNativeProps({ display: 'none' })
+              topUpMessageRef.current?.setNativeProps({ text: translate('pokerTable.topUpMinBalance').replace('__MINBUYIN__', topUpData.minBuyIn.toString()) })
             } else if (topUpData.errorCode === 104) {
-              addCashButtonRef.current.setNativeProps({ display: 'flex' })
-              emoticonRef.current.setNativeProps({ display: 'none' })
-              overrideTopupRef.current.setNativeProps({ display: 'none' })
-              topUpMessageRef.current.setNativeProps({ text: translate('pokerTable.topUpInsufficientFunds') })
+              addCashButtonRef.current?.setNativeProps({ display: 'flex' })
+              emoticonRef.current?.setNativeProps({ display: 'none' })
+              overrideTopupRef.current?.setNativeProps({ display: 'none' })
+              topUpMessageRef.current?.setNativeProps({ text: translate('pokerTable.topUpInsufficientFunds') })
             } else if (topUpData.errorCode === 102) {
-              addCashButtonRef.current.setNativeProps({ display: 'none' })
-              emoticonRef.current.setNativeProps({ display: 'flex' })
-              overrideTopupRef.current.setNativeProps({ display: 'none' })
-              topUpMessageRef.current.setNativeProps({ text: translate('pokerTable.topUpMaxBuyIn') })
+              addCashButtonRef.current?.setNativeProps({ display: 'none' })
+              emoticonRef.current?.setNativeProps({ display: 'flex' })
+              overrideTopupRef.current?.setNativeProps({ display: 'none' })
+              topUpMessageRef.current?.setNativeProps({ text: translate('pokerTable.topUpMaxBuyIn') })
             } else if (topUpData.override) {
-              addCashButtonRef.current.setNativeProps({ display: 'none' })
-              emoticonRef.current.setNativeProps({ display: 'none' })
-              overrideTopupRef.current.setNativeProps({ display: 'flex' })
-              topUpMessageRef.current.setNativeProps({ text: translate('pokerTable.topUpOverride') })
+              addCashButtonRef.current?.setNativeProps({ display: 'none' })
+              emoticonRef.current?.setNativeProps({ display: 'none' })
+              overrideTopupRef.current?.setNativeProps({ display: 'flex' })
+              topUpMessageRef.current?.setNativeProps({ text: translate('pokerTable.topUpOverride') })
             }
           }
         }
@@ -170,8 +170,8 @@ const PokerModalTopupComponent = memo(
 
     const setTopUpData = useRef(
       (minBuyIn: number, maxBuyIn: number, isTopUpAllowed: boolean, override: boolean, topUpMessage: string, errorCode: number) => {
-        minBuyInText.current.setNativeProps({ text: `${minBuyIn}` })
-        maxBuyInText.current.setNativeProps({ text: `${maxBuyIn}` })
+        minBuyInText.current?.setNativeProps({ text: `${minBuyIn}` })
+        maxBuyInText.current?.setNativeProps({ text: `${maxBuyIn}` })
 
         topUpData.minBuyIn = minBuyIn
         topUpData.maxBuyIn = maxBuyIn

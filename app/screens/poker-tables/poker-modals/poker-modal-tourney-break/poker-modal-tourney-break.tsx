@@ -17,7 +17,7 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
   const modalContainerRef = useRef<View>(null)
 
   const hide = () => {
-    modalContainerRef.current.setNativeProps({ display: 'none' })
+    modalContainerRef.current?.setNativeProps({ display: 'none' })
 
     breakModalRef.current?.hide()
   }
@@ -28,14 +28,14 @@ export const PokerModalTourneyBreak = memo(forwardRef((props: PokerModalTourname
 
   const setData = (data) => {
     if (data.isAddOn) {
-      headerRef.current.setNativeProps({ text: 'ADD-ON BREAK' })
+      headerRef.current?.setNativeProps({ text: 'ADD-ON BREAK' })
     } else {
-      headerRef.current.setNativeProps({ text: 'BREAK' })
+      headerRef.current?.setNativeProps({ text: 'BREAK' })
     }
   }
 
   const show = (data) => {
-    modalContainerRef.current.setNativeProps({ display: 'flex' })
+    modalContainerRef.current?.setNativeProps({ display: 'flex' })
     setData(data)
 
     breakModalRef?.current && breakModalRef.current.show()

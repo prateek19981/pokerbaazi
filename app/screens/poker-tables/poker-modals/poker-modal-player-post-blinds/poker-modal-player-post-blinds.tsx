@@ -21,7 +21,7 @@ export const PokerModalPlayerPostBlinds: React.FunctionComponent<PokerModalPlaye
 
   const start = useCallback((show: boolean) => {
     isVisible.current = show
-    containerRef.current.setNativeProps(isVisible.current ? showStyle : hideStyle)
+    containerRef.current?.setNativeProps(isVisible.current ? showStyle : hideStyle)
     if (!isVisible.current) {
       setChecked(false)
     }

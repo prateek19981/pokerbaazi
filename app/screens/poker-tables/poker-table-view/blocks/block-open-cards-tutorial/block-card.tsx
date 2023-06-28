@@ -331,7 +331,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
         }
         cardValueRef.current = card
         if (supportDoubleFace || !flipValueRef.current) {
-          cardImageRef.current.setNativeProps({ source: cards[deckBackValueRef.current][card] })
+          cardImageRef.current?.setNativeProps({ source: cards[deckBackValueRef.current][card] })
         }
       }
     },

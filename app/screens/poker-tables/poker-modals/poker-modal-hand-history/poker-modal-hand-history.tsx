@@ -67,12 +67,12 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   const goToPreviousHand = () => {
     if (currentHandIndex.current < handHistory.length - 1) {
 
-      rightArrowRef.current.setNativeProps({ opacity: 1 })
+      rightArrowRef.current?.setNativeProps({ opacity: 1 })
 
       if (currentHandIndex.current === handHistory.length - 2) {
-        leftArrowRef.current.setNativeProps({ opacity: 0.5 })
+        leftArrowRef.current?.setNativeProps({ opacity: 0.5 })
       } else {
-        leftArrowRef.current.setNativeProps({ opacity: 1 })
+        leftArrowRef.current?.setNativeProps({ opacity: 1 })
       }
 
       const nextIndex = currentHandIndex.current + 1
@@ -84,11 +84,11 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   const goToNextHand = () => {
     if (currentHandIndex.current > 0) {
 
-      leftArrowRef.current.setNativeProps({ opacity: 1 })
+      leftArrowRef.current?.setNativeProps({ opacity: 1 })
       if (currentHandIndex.current === 1) {
-        rightArrowRef.current.setNativeProps({ opacity: 0.5 })
+        rightArrowRef.current?.setNativeProps({ opacity: 0.5 })
       } else {
-        rightArrowRef.current.setNativeProps({ opacity: 1 })
+        rightArrowRef.current?.setNativeProps({ opacity: 1 })
       }
 
       const previousIndex = currentHandIndex.current - 1

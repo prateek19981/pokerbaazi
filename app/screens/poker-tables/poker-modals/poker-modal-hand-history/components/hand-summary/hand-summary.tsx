@@ -33,7 +33,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
   const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [], bigBlind } = props.handHistoryRef.current[handIndex] || { }
   const noRecordAvailable = useRef<Text>(null)
   const updateHandIndex = useRef((index: number) => { setHandIndex(index) }).current
-  const setNoRecordAvailable = (bool: boolean) => { noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' }) }
+  const setNoRecordAvailable = (bool: boolean) => { noRecordAvailable.current?.setNativeProps({ display: bool ? 'flex' : 'none' }) }
 
   useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 

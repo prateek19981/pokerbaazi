@@ -138,7 +138,7 @@ const PokerModalChatComponent = memo(
     const onPressChatOption = (key, index) => {
       const value = !store.PokerTables.pokerTableSettings.chatSettings[key]
       store.PokerTables.setChatSettings(key)
-      checkBoxRef[index].setNativeProps({ style: value ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
+      checkBoxRef[index]?.setNativeProps({ style: value ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
     }
 
     const openOptionSheet = () => {
@@ -238,7 +238,7 @@ const PokerModalChatComponent = memo(
       })
       await onSendPress(data)
       Keyboard.dismiss()
-      chatInputRef.current.setNativeProps({ text: '' })
+      chatInputRef.current?.setNativeProps({ text: '' })
       inputText.current = ''
       replyInfo.current = null
     }
@@ -246,11 +246,11 @@ const PokerModalChatComponent = memo(
     const showChatBlock = useRef((isChatBlocked) => {
       setTimeout(() => {
         if (isChatBlocked) {
-          chatReplySection.current && chatReplySection.current.setNativeProps({ display: 'none' })
-          chatBlockSection.current && chatBlockSection.current.setNativeProps({ display: 'flex' })
+          chatReplySection.current && chatReplySection.current?.setNativeProps({ display: 'none' })
+          chatBlockSection.current && chatBlockSection.current?.setNativeProps({ display: 'flex' })
         } else {
-          chatReplySection.current && chatReplySection.current.setNativeProps({ display: 'flex' })
-          chatBlockSection.current && chatBlockSection.current.setNativeProps({ display: 'none' })
+          chatReplySection.current && chatReplySection.current?.setNativeProps({ display: 'flex' })
+          chatBlockSection.current && chatBlockSection.current?.setNativeProps({ display: 'none' })
         }
       }, 250)
     }).current
@@ -397,9 +397,9 @@ const PokerModalChatComponent = memo(
         inputContainerRef.current && inputContainerRef.current.setNativeProps({ display: 'flex' })
       }
       const msg = Device.isIOS ? message : message?.length > 40 ? `${message?.slice(0, 40)}...` : message
-      replyNameRef.current.setNativeProps({ text: username })
-      messageRef.current.setNativeProps({ text: msg })
-      replyBoxRef.current.setNativeProps({ display: 'flex' })
+      replyNameRef.current?.setNativeProps({ text: username })
+      messageRef.current?.setNativeProps({ text: msg })
+      replyBoxRef.current?.setNativeProps({ display: 'flex' })
       replyInfo.current = {
         replyUsername: username,
         replyMessage: message,
@@ -410,9 +410,9 @@ const PokerModalChatComponent = memo(
       }, 0)
     }
     const closeReplyBox = () => {
-      replyBoxRef.current.setNativeProps({ display: 'none' })
-      replyNameRef.current.setNativeProps({ text: '' })
-      messageRef.current.setNativeProps({ text: '' })
+      replyBoxRef.current?.setNativeProps({ display: 'none' })
+      replyNameRef.current?.setNativeProps({ text: '' })
+      messageRef.current?.setNativeProps({ text: '' })
       replyInfo.current = null
     }
 

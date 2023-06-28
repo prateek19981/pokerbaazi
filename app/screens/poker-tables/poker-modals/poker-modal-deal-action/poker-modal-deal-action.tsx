@@ -18,11 +18,11 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
     const containerRef = useRef(null)
 
     const show = useRef(() => {
-      containerRef.current.setNativeProps({ display: 'flex' })
+      containerRef.current?.setNativeProps({ display: 'flex' })
     }).current
 
     const hide = useRef(() => {
-      containerRef.current.setNativeProps({ display: 'none' })
+      containerRef.current?.setNativeProps({ display: 'none' })
     }).current
 
     const handleDealModal = useCallback(() => {

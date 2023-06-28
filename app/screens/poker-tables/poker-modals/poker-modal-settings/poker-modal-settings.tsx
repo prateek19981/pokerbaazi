@@ -77,8 +77,8 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
     copyItems.forEach((item, idx) => {
       const borderColor = item.isSelected ? colors.palette.blue : colors.palette.grey
       identifier === 'preFlop'
-        ? preFlop[idx].setNativeProps({ style: { borderColor } })
-        : betOptions[idx].setNativeProps({ style: { borderColor } })
+        ? preFlop[idx]?.setNativeProps({ style: { borderColor } })
+        : betOptions[idx]?.setNativeProps({ style: { borderColor } })
     })
     if (identifier === 'preFlop') {
       preFlopSliderRef.current.setValue(copyItems[index].value)
@@ -96,7 +96,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const setSliderValueRaise = (value, items) => {
     preFlopList.current = items.map((item, index) => {
       if (item.isSelected) {
-        preFlopInputRef[index].setNativeProps({ text: `${value}X` })
+        preFlopInputRef[index]?.setNativeProps({ text: `${value}X` })
         return { ...item, value }
       } else return item
     })
@@ -105,7 +105,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   const setSliderValueBet = (value, label, items) => {
     betOptionsList.current = items.map((item, index) => {
       if (item.isSelected) {
-        betOptionsInputRef[index].setNativeProps({ text: `${label}` })
+        betOptionsInputRef[index]?.setNativeProps({ text: `${label}` })
         return { ...item, value, label }
       } else return item
     })
@@ -153,11 +153,11 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         }
 
         if (item.isSelected)
-          preFlop[index].setNativeProps({
+          preFlop[index]?.setNativeProps({
             style: { borderColor: colors.palette.blue },
             pointerEvents: 'auto'
           })
-        else preFlop[index].setNativeProps({
+        else preFlop[index]?.setNativeProps({
           style: { borderColor: colors.palette.grey },
           pointerEvents: 'auto'
         })
@@ -165,11 +165,11 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         let value = `${item.value}X`
         if (isPLO.current && isLastItemIndex) {
           value = 'Pot'
-          preFlop[lastItemIndex].setNativeProps({
+          preFlop[lastItemIndex]?.setNativeProps({
             // pointerEvents: 'none'
           })
         }
-        preFlopInputRef[index].setNativeProps({ text: value })
+        preFlopInputRef[index]?.setNativeProps({ text: value })
 
         // If the last option was selected and game type is PLO then second last option will be the max one and be selected as well
         if (isPLO.current && item.isSelected && isLastItemIndex) {
@@ -189,11 +189,11 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         }
 
         if (item.isSelected)
-          betOptions[index].setNativeProps({
+          betOptions[index]?.setNativeProps({
             style: { borderColor: colors.palette.blue },
             pointerEvents: 'auto'
           })
-        else betOptions[index].setNativeProps({
+        else betOptions[index]?.setNativeProps({
           style: { borderColor: colors.palette.grey },
           pointerEvents: 'auto'
         })
@@ -201,11 +201,11 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
         let value = `${item.label}`
         if (isPLO.current && isLastItemIndex) {
           value = 'Pot'
-          betOptions[lastItemIndex].setNativeProps({
+          betOptions[lastItemIndex]?.setNativeProps({
             // pointerEvents: 'none'
           })
         }
-        betOptionsInputRef[index].setNativeProps({ text: `${value}` })
+        betOptionsInputRef[index]?.setNativeProps({ text: `${value}` })
 
         // If the last option was selected and game type is PLO then second last option will be the max one and be selected as well
         if (isPLO.current && item.isSelected && isLastItemIndex) {
