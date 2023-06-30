@@ -68,6 +68,7 @@ const PokerModalTopupComponent = memo(
     const balanceContainerRef = useRef<View>(null)
 
     const [sliderWidth, setSliderWidth] = useState<number>(0)
+    const [showRangeSlider, setShowRangeSlider] = useState<boolean>(false)
     const topUpData = useRef<TopupDataRef>({
       minBuyIn: 0,
       maxBuyIn: 0,
@@ -111,6 +112,7 @@ const PokerModalTopupComponent = memo(
       setTopUpInput(topUpData.maxBuyIn)
       sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
       setSliderContent(topUpData.maxBuyIn)
+      setShowRangeSlider(false)
     }
 
     const setIsLoading = useRef((loading) => {
@@ -175,7 +177,9 @@ const PokerModalTopupComponent = memo(
 
         topUpData.minBuyIn = minBuyIn
         topUpData.maxBuyIn = maxBuyIn
+        topUpData.sliderContent = `${maxBuyIn}`
         sliderRef.current && sliderRef.current.setValue(maxBuyIn)
+        setShowRangeSlider(true)
         topUpData.isTopUpAllowed = isTopUpAllowed
         topUpData.override = override
         topUpData.errorCode = errorCode
@@ -301,7 +305,7 @@ const PokerModalTopupComponent = memo(
                 />
               </View>
               <View style={styles.SliderContainer}>
-                {!!sliderWidth && <RangeSlider
+                {!!sliderWidth && showRangeSlider && <RangeSlider
                   ref={sliderRef}
                   sliderWidth={sliderWidth}
                   step={gameBigBlind || 1}
@@ -428,6 +432,10 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
 
     if (userStake || userStake === 0) {
       topUpModalRef.current.setBalance(userStake)
+    }
+
+    if (userStake < gameMaxBuyIn && userStake > gameMinBuyIn) {
+      _gameMaxBuyIn = Math.floor(userStake)
     }
 
     if (userStake < gameMinBuyIn) {

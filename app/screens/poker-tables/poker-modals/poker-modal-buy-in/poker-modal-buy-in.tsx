@@ -572,6 +572,10 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
       roundedMaxBuyIn = gameMaxBuyIn
     }
 
+    if (userStake < gameMaxBuyIn && userStake > gameMinBuyIn) {
+      roundedMaxBuyIn = Math.floor(userStake)
+    }
+
     buyInModalRef.current?.setMessageCode(messageCode)
 
     if (userStake || userStake === 0) {

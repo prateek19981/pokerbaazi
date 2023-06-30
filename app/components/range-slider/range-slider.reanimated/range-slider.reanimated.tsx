@@ -1,5 +1,5 @@
 import { TextInput, TextInputProps, View } from 'react-native'
-import React, { FunctionComponent, forwardRef, useEffect, useImperativeHandle } from 'react'
+import React, { FunctionComponent, forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { PanGestureHandler, TouchableHighlight } from 'react-native-gesture-handler'
 import Animated, {
   useSharedValue,
@@ -38,7 +38,7 @@ export interface RangeSliderReanimatedProps {
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 const SLIDER_OFFSET = 24
-const POSITION_OFFSET = 11
+const POSITION_OFFSET = 10
 
 export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps> = forwardRef(
   (
@@ -77,10 +77,11 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
 
     const rangeDiff = max - min || 1
     const positionStep = (sliderWidth / rangeDiff) * step
+    const sliderOffset = validatedRange === max ? 0 : SLIDER_OFFSET
 
     useEffect(() => {
       position.value = withTiming(minIntValue ? initialPosition : 0)
-      position2.value = withTiming(maxIntValue ? initialPosition2 : validatedRange ? (validatedRange / max) * sliderWidth - POSITION_OFFSET : sliderWidth)
+      position2.value = withTiming(maxIntValue ? initialPosition2 : validatedRange ? (validatedRange / max) * sliderWidth - POSITION_OFFSET - sliderOffset : sliderWidth)
       minValue.value = withTiming(minIntValue)
       maxValue.value = withTiming(maxIntValue)
       sliderValue.value = withTiming(validatedRange)
@@ -88,12 +89,16 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
 
     const { colors, isDark } = useTheme()
     const styles = makeStyles(colors, isDarkTheme || isDark)
+    const oldSliderValue = useRef(validatedRange)
 
     const updateSliderValues = (minPosition: number, maxPosition: number) => {
       if (single) {
-        const sValue = maxPosition <= 0 ? min : maxPosition >= sliderWidth ? max : Math.round((min + Math.round(maxPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
-        sliderValue.value = sValue
-        onValueChange && onValueChange(sValue)
+        const newSliderValue = maxPosition <= 0 ? min : maxPosition >= sliderWidth ? max : Math.round((min + Math.round(maxPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
+        sliderValue.value = newSliderValue
+        if (oldSliderValue.current !== newSliderValue) {
+          onValueChange && onValueChange(newSliderValue)
+          oldSliderValue.current = newSliderValue
+        }
       } else {
         minValue.value = minPosition <= 0 ? min : Math.round((min + Math.round(minPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
         maxValue.value = maxPosition >= sliderWidth ? max : Math.round((min + Math.round(maxPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
