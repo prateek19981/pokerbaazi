@@ -866,7 +866,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         (async () => {
           try {
-            if (!params.isExtraTimer) {
+            if (!params.isExtraTimer && gameState.turnSeatId !== params.spinnerInfo.turnSeatId) {
               blocks.player?.current?.getByIndex(params.spinnerInfo.turnSeatId)?.flip(shouldAnimate)?.then(() => {})
             }
             await blocks.timing?.current?.getByIndex()?.show
@@ -949,6 +949,15 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           play('foldVoice')
         }
         const status = currentUserSeatedRef.current && params.status === 'none' ? 'empty' : params.status
+        if (!table.newGameEngine) {
+          // When a user disconnects and reconnects OGE is sending
+          // action: "UserSeatActionResponse", "actionPerformed": "backaction"
+          // the above event normally comes when user is in sitOut state and requests to join back the table
+          // Remove this once it is fixed from server
+          // JIRA Ticket - https://moonshinetechnology.atlassian.net/browse/GPN-109
+          const user = gameState.userSeats.find(u => u.seatId === params.seatId)
+          if (user && ['sb', 'bb', 'none'].includes(user.state) && params.status === 'waitingForBlinds') return
+        }
         statusUpdate(shouldAnimate, params.seatId, status, params.isSitOut)
       } else if (event === 'table-player-hide') {
 
