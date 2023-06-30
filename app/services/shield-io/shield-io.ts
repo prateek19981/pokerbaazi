@@ -43,5 +43,13 @@ export const Shield = {
       // Logger.error('ShieldModule Error sendShieldAttributes', err)
       Sentry.log(`ShieldModule Error sendShieldAttributes: ${err}`)
     }
+  },
+
+  getShieldLatestDeviceResult: async (onSuccess, onError) => {
+    try {
+      await ShieldModule.getDeviceResult(onSuccess, onError)
+    } catch (error) {
+      Sentry.log(`ShieldModule Error getShieldLatestDeviceResult: ${error}`)
+    }
   }
 }

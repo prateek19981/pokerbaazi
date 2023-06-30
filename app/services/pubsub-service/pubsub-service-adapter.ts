@@ -15,7 +15,10 @@ export enum PUSHER_EVENT_CONSTANTS {
   PUSHER_LB_GET_RANK_EVENT = 'join_table',
   PUSHER_LB_GET_ALL_ACTIVE_LB = 'all_active_lb_data',
   PUSHER_LB_STATS = 'current_leaderboard_stats',
-  PUSHER_MY_MISSION_EARNED_COINS = 'my_mission_earned_coins'
+  PUSHER_MY_MISSION_EARNED_COINS = 'my_mission_earned_coins',
+  PUSHER_MISSIONS_PROGRESS = 'user_mission_progress',
+  PUSHER_NEW_MISSION_ASSIGNED = 'user-mission-assigned-task',
+  PUSHER_GET_MISSION_INFO='all-user-mission-info'
 }
 export enum PUSHER_PREFIX {
   CHANNEL_PREFIX = 'private-',

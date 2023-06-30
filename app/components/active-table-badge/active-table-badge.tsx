@@ -46,7 +46,8 @@ const NormalScreens = [
   'CashLeaderboardListing',
   'PersonalisedTargetCoinsLedger', 'PersonalisedTargetsRecentClaims', 'PersonalisedTargetsAllTickets',
   'PersonalisedTargetExpiredTargetsList', 'PersonalisedTargetDetails',
-  'PokerTableReplayer' // poker table replayer
+  'PokerTableReplayer', // poker table replayer,
+  'Missions'
 ]
 
 const showProps = { display: 'flex', style: { position: 'absolute' } }

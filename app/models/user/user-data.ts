@@ -111,6 +111,7 @@ export const userInitialData = {
   isLoadingKYCDetails: false,
   isUpdatingProfileDetails: false,
   isLoadingCoinsEnquiry: false,
+  missionsEnabled: true,
   kycSteps: [
     { title: 'Address', status: 'pending' },
     { title: 'PAN Card', status: 'pending-next' },

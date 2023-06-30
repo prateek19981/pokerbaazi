@@ -34,8 +34,8 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@baazi-games/js-api-services": "0.1.19",
-    "@baazi-games/js-common-utils": "0.2.18",
+    "@baazi-games/js-api-services": "0.1.25",
+    "@baazi-games/js-common-utils": "0.2.19",
     "@baazi-games/rn-components-swipe-modal": "0.2.2",
     "@baazi-games/rn-services-logger": "0.1.4",
     "@baazi-games/rn-services-sentry": "0.2.5",

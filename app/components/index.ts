@@ -113,6 +113,7 @@ export * from './nps-tab-bar-icon'
 export * from './cashier-payment-pending'
 export * from './payment-nudge'
 export * from './contact-support-menu'
+export * from './missions'
 export * from './gradient-border'
 
 // POKER SCHOOL COMPONENTS

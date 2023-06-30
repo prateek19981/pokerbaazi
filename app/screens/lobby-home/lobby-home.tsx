@@ -130,6 +130,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       params.push('personal_info')
     }
     await store.UserStore.getProfileDetails('Home', params)
+    // TODO: Will fetch these details from Profile API once the changes are done in API
+    await store.MissionsStore.fetchActiveMissions()
   }
 
   const getAppConfig = useRef(async () => {

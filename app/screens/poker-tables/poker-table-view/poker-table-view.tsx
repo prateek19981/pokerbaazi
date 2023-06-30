@@ -24,6 +24,7 @@ import { CustomImage, CustomPressable } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
 import { GameVariants, TOURNEY_TYPE } from '@constants'
 import { getGameListType } from '../../../utils/game-list-type'
+import { TableMissionsProgressButton } from './components/table-missions/table-missions-progress-button/table-missions-progress-button'
 import { TableInfoButton } from './components/table-info-button/table-info-button'
 import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
 
@@ -441,6 +442,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       <TableInfoButton table={table} />
       <TableFTDBonusButton table={table} />
       <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
+       <TableMissionsProgressButton table={table} />
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 

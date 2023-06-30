@@ -26,6 +26,7 @@ import { styles } from './poker-table-main.styles'
 import { CustomTabView } from '../../../components/custom-tab-view'
 import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
 import { PubSubServiceAdapter, ACTIVE_SERVICE, PUSHER_EVENT_CONSTANTS } from '@services'
+import { PortalHost } from '@gorhom/portal'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
 
@@ -237,7 +238,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         const { big_blinds: bigBlinds = [], mini_game_type_ids: miniGameTypeIds = [], tournament_type_ids: tournamentTypeIds = [] } = eventData
         const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
         if (miniGameTypeIds?.includes(table.gameId) && bigBlinds?.includes(gameBigBlind) && tournamentTypeIds?.includes(tournamentTypeId)) {
-          const { rank: userRank, paid_places: paidPlaces, promotion_name: promotionName, start_date: startDate, end_date: endDate } = eventData
+          const { rank: userRank, paid_places: paidPlaces, promotion_name: promotionName, end_date: endDate } = eventData
           if (checkIsAfter(endDate * 1000, Date.now() + 5000)) {
             table.c?.fireAnimationEvent('table-details-show-leaderboard-data', { userRank, paidPlaces, promotionName })
           }
@@ -257,20 +258,38 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     }
   }).current
 
+  const processMissionsProgressEvent = useRef((eventData: any) => {
+    store.MissionsStore.updateUserMission(JSON.parse(eventData?.data))
+  }).current
+
+  const processNewMissionsAssigned = useRef((eventData: any) => {
+    store.MissionsStore.updateNewUserMission(JSON.parse(eventData?.data))
+  }).current
+
+  const processPusherMissionInfoEvent = useRef((eventData: any) => {
+    store.MissionsStore.updateUserMissionsInfo(JSON.parse(eventData?.data))
+  }).current
+
   useEffect(() => {
     const service = PubSubServiceAdapter.getInstance(ACTIVE_SERVICE)
-    if (store.PokerTables.openTables.length && !store.PokerTables.activeTable?.isPracticeTable && store.PokerTables.isReady) {
+    if (store.PokerTables.openTables.length && store.PokerTables.isReady) {
       (async () => {
         const isSubscribed = await service.subscribeChannel(userId)
-        if (isSubscribed) {
+        if (isSubscribed && !store.PokerTables.activeTable?.isPracticeTable) {
           service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_LB_RANK_EVENT, processPusherEventAndDisplayRankOnTable)
           service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_LB_STATS, processLeaderboardData)
           service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MY_MISSION_EARNED_COINS, processMyMissionCoinsEvent)
           service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_RANK_EVENT, {})
           service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_ALL_ACTIVE_LB, {})
         }
+        if (isSubscribed && store.AppStateStore.isUserEligibleForMissions) {
+          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MISSIONS_PROGRESS, processMissionsProgressEvent)
+          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_NEW_MISSION_ASSIGNED, processNewMissionsAssigned)
+          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, processPusherMissionInfoEvent)
+          service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, {})
+        }
       })()
-    } else if (store.PokerTables.openTables.length === 0) {
+    } else if (store.PokerTables.openTables.length === 0 || store.PokerTables.isReconnecting) {
       service?.unsubscribeChannel(userId)
     }
   }, [store.PokerTables.openTables.length, store.PokerTables.isReady])
@@ -440,6 +459,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         onButtonPress={onBlockerButtonPress}
         backgroundColor={colors.palette.black00D9}
       />
+        <PortalHost name={"PokerTableMain"} />
     </View>
   )
 })

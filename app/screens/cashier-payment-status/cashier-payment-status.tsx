@@ -20,6 +20,7 @@ import { makeStyles } from './cashier-payment-status.styles'
 import successLottie from './assets/success-lottie.json'
 import failedLottie from './assets/failed-lottie.json'
 import confettiLottie from './assets/confetti-lottie.json'
+import { MissionsFtdSuccess } from '../missions-ftd-success'
 
 const recentlyPlayedCache = {}
 
@@ -309,11 +310,13 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
 
   const navigation = useNavigation()
   const store = useStores()
+  const { activeMissions } = store.MissionsStore
+  const missions = activeMissions?.missions
 
   const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo } = store.PaymentStore
   const { pendingDeposits } = store.CashierStore
-  const { rcb, fppBonus, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
+  const { rcb, fppBonus, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError, isFtd } = paymentStatusInfo || {}
   const { goBackRoute, goBackRouteParams } = route?.params || {}
 
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
@@ -342,6 +345,10 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
 
   const onCashierPress = () => {
     navigateTo('Cashier')
+  }
+
+  const isMissionAvailableForUser = () => {
+    return missions.find(item => item.taskType === 'ftd' && item.targetValue <= amount)
   }
 
   const onVerifyDocPress = () => {
@@ -415,7 +422,14 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         </CustomTouchableOpacity>
       </View>
     )
-  } else {
+  } else if (paymentStatus === PaymentStatus.SUCCESS && isFtd && isMissionAvailableForUser()) {
+    const { maxBonus, maxBonusAmount, bonusAmount } = paymentStatusInfo || {}
+    return <MissionsFtdSuccess amount={amount}
+        bonusAmount={bonusAmount}
+        maxBonus={maxBonus}
+        maxBonusAmount={maxBonusAmount} />
+  }
+  else {
     return (
       <View style={styles.Container}>
         {

@@ -83,6 +83,18 @@ const HAND_REPLAYER_EVENTS = {
   HAND_HISTORY_SESSION_HAND_ID_REPLAYER_CLICKED: 'hand_history_session_hand_id_replayer_clicked',
 }
 
+const MISSIONS_EVENTS = {
+  MILESTONE_BUTTON_CLICKED: 'milestone_button_clicked',
+  MILESTONE_SCREEN_CLOSE: 'milestone_screen_close',
+  GAME_TABLE_MILESTONE_BUTTON_CLICKED: 'game_table_milestone_button_clicked',
+  GAME_TABLE_MILESTONE_COMPLETED: 'game_table_milestone_completed_button_clicked',
+  MISSIONS_FAQ_CLICKED: 'Missions_FAQ_clicked'
+}
+
+const DEV_EVENTS = {
+  REFRESH_MISSIONS_ON_RECONNECTION: 'refresh_missions_on_network_reconnect'
+}
+
 export const TRACK_EVENTS = {
 
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
@@ -323,7 +335,9 @@ export const TRACK_EVENTS = {
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,
   ...TRACK_EVENTS_SCHOOL,
-  ...HAND_REPLAYER_EVENTS
+  ...HAND_REPLAYER_EVENTS,
+  ...MISSIONS_EVENTS,
+  ...DEV_EVENTS
 }
 
 export const EVENT_INITIATIONS = {

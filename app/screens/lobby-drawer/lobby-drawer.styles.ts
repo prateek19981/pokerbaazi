@@ -198,4 +198,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 8,
     alignItems: 'center'
   },
+  MissionIcon: {
+    height: 20,
+    width: 20,
+  },
+  NewLottie: {
+    height: 35,
+    width: 35
+  }
 })

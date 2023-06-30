@@ -59,6 +59,7 @@ import { PokerShuffledModel } from '../poker-shuffle'
 import { CustomAudioPlayerModel } from '../custom-audio-player'
 import { VersionModel } from './version-store'
 import { translate } from '@translate'
+import { MissionsModel } from '../missions'
 
 const rootStoreProps = {
 
@@ -121,6 +122,7 @@ const rootStoreProps = {
   PaymentStore: types.optional(PaymentModel, {}),
   PersonalisedTargetStore: types.optional(PersonalisedTargetModel, {}),
   PokerShuffledStore: types.optional(PokerShuffledModel, {}),
+  MissionsStore: types.optional(MissionsModel, {})
 }
 
 const rootStoreVolatileProps = () => ({

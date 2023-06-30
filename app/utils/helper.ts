@@ -1,5 +1,6 @@
 import { Buffer } from 'buffer'
 import { Sentry } from '@services'
+import { Device } from '@utils'
 
 export const camelize = (str) => {
   return str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase())
@@ -62,5 +63,24 @@ export const debounce = (func, delay = 100) => {
     timeout = setTimeout(() => {
       func(...args)
     }, delay)
+  }
+}
+
+/*
+* This method calculates the approximate height based upon given parameters
+* Considering Font Styles are fixed and no of chars is already calculated
+*
+* */
+export const getTextHeight = (text : string, charsPerLine: number, lineHeight: number) => {
+  try {
+    const sentences = text.split('\n')
+    const lineCount = sentences.reduce((prev, current, index) => {
+      const linesCount = Math.ceil((current.length) / charsPerLine)
+      return prev + (linesCount || 1)
+    }, 0)
+    return lineCount * lineHeight
+  } catch (error) {
+    console.log('Error: Unable to calculate text height')
+    return Device.screenHeight * 0.2
   }
 }

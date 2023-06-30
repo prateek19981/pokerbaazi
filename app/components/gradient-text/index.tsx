@@ -10,13 +10,16 @@ const styles = StyleSheet.create({
   }
 })
 
+const DefaultGradientColors = [colors.palette.yellow923, colors.palette.yellowB41, colors.palette.yellow923]
+
 export const GradientText = (props) => {
+  const { gradientColors = DefaultGradientColors, useAngle = true, angle = 0 } = props
   return (
     <MaskedView maskElement={<Text {...props} />}>
       <LinearGradient
-        colors={[colors.palette.yellow923, colors.palette.yellowB41, colors.palette.yellow923]}
-        useAngle={true}
-        angle={0}
+        colors={gradientColors }
+        useAngle={useAngle}
+        angle={angle}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
       >

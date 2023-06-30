@@ -1,8 +1,6 @@
 package com.baazigames.pokerbaazi.nativemodules.shield;
-
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-
 import com.baazigames.pokerbaazi.BuildConfig;
 import com.baazigames.pokerbaazi.utils.Logger;
 import com.facebook.react.bridge.ReactApplicationContext;
@@ -10,6 +8,7 @@ import com.facebook.react.bridge.ReactContextBaseJavaModule;
 import com.facebook.react.bridge.ReactMethod;
 import com.facebook.react.bridge.ReadableMap;
 import com.facebook.react.modules.core.DeviceEventManagerModule;
+import com.facebook.react.bridge.Callback;
 import com.shield.android.Shield;
 import com.shield.android.ShieldCallback;
 import com.shield.android.ShieldException;
@@ -88,6 +87,21 @@ public class ShieldModule extends ReactContextBaseJavaModule implements ShieldCa
       }
     } catch (IllegalStateException e) {
       Logger.i("ShieldModule - sendAttributes", e.getLocalizedMessage());
+    }
+  }
+
+  @ReactMethod
+  public void getDeviceResult(Callback successCallback, Callback errorCallback) {
+    try {
+        if (isShieldInitialized()) {
+            JSONObject deviceResult = Shield.getInstance().getLatestDeviceResult();
+            if (deviceResult != null) {
+              successCallback.invoke(deviceResult.toString());
+            }
+        }
+    } catch(ShieldException error) {
+        Logger.i("ShieldModule - getDeviceShieldScore - Unable to fetch Device Result", error.getLocalizedMessage());
+        errorCallback.invoke(error);
     }
   }
 

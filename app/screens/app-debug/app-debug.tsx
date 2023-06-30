@@ -322,6 +322,14 @@ export const AppDebug = observer(() => {
       title: 'Dial Pad',
       redirectionType: REDIRECTION_TYPE.DIAL_NUMBER,
       redirectionParams: { redirectionUrl: '+919876543210' }
+    },
+    // TODO: Added for testing, will remove once this screen is integrated in the Payment Status
+    {
+      key: 'missions-ftd',
+      type: 'navigation',
+      title: 'Missions FTD Success Screen',
+      redirectionType: 'SCREEN',
+      redirectionParams: { redirectionUrl: 'MissionsFtdSuccess' }
     }
   ]
 

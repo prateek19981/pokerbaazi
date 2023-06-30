@@ -4,7 +4,17 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ScrollView } from 'react-native-gesture-handler'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, Divider, IconAvatar, Icon, SwipeModal, IconFooter } from '@components'
+import {
+  CustomImage,
+  CustomText,
+  CustomTouchableOpacity,
+  Divider,
+  IconAvatar,
+  Icon,
+  SwipeModal,
+  IconFooter,
+  CustomLottieView, CustomView,
+} from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, PACK_VERSION, images, IS_HERMES, REDIRECTION_TYPE, trackEventCleverTap, TRACK_EVENTS, trackPokerSchoolEvent, trackCustomEventFirebase } from '@utils'
@@ -18,6 +28,7 @@ import { SocialMediaIcons } from './components/social-media-icons'
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
 import { ProfileDrawerTile } from '../../components/personalised-targets-profile-drawer-tile'
+import NewTagLottie from './assets/new-tag-lottie.json'
 
 export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
 
@@ -32,7 +43,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
   const { avatarImage, userNickname } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
   const { rewardsConfig } = store.AppStaticConfigStore
-  const { isDrawerOpen } = store.AppStateStore
+  const { isDrawerOpen, showMissionsNewTag } = store.AppStateStore
 
   const onModalHide = useRef(() => {
     store.AppStateStore.closeAppDrawer()
@@ -157,6 +168,18 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
               <CustomText style={styles.MenuItemText}>My Transactions</CustomText>
             </CustomTouchableOpacity>
           )}
+          {
+            showMissionsNewTag && Device.isFull
+              ? (
+                <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Missions')}>
+                  <CustomImage source={isDark ? images['image_mission_dart_light'] : images['image_mission_dart']} style={styles.MissionIcon} />
+                  <CustomText style={styles.MenuItemText}>Mission Marathon</CustomText>
+                  <CustomView style={styles.NewLottie}>
+                    <CustomLottieView source={NewTagLottie} autoPlay={true} loop={true} />
+                  </CustomView>
+                </CustomTouchableOpacity>
+                ) : null
+          }
           {Device.isFull && (
             <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyTickets')}>
               <Icon name={'lobby-drawer-my-tickets'} size={20} style={styles.MenuIconColor} />

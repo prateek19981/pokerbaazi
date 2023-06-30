@@ -54,6 +54,7 @@ import { gameTableComponentsConfig } from './game-table-components-config'
 import { supportConfig } from './static-support-config'
 import { handReplayerConfig } from './hand-replayer-config'
 import { rabbitCardsConfig } from './static-rabbit-cards-config'
+import { missionsConfig } from './static-missions-config'
 import { joinWaitListConfig } from './static-join-waitlist-config'
 import { superHoldemGameConfig } from './super-holdem-game-config'
 import { highlightCardsConfig } from './highlight-cards-config'
@@ -115,6 +116,7 @@ export const AppStaticConfigData = {
   handReplayerConfig,
   supportConfig,
   rabbitCardsConfig,
+  missionsConfig,
   ngeEnvConfig,
   joinWaitListConfig,
   superHoldemGameConfig,
@@ -220,6 +222,8 @@ const staticConfigActions = (self) => ({
 
         if (data.moreConfig) self.moreConfig = data.moreConfig
 
+        if (data.missionsConfig) self.missionsConfig = data.missionsConfig
+
         if (data.ngeEnvConfig) self.ngeEnvConfig = data.ngeEnvConfig
 
         if (data.joinWaitListConfig) self.joinWaitListConfig = data.joinWaitListConfig
@@ -256,6 +260,9 @@ const staticConfigActions = (self) => ({
           }
           if (self.personalisedTargetHomeConfig) {
             sections.push({ order: self.personalisedTargetHomeConfig.homeBannerOrder, key: self.personalisedTargetHomeConfig.key })
+          }
+          if (self.missionsConfig.homeScreenBanner) {
+            sections.push({ order: self.missionsConfig.homeScreenBanner.homeBannerOrder, key: self.missionsConfig.homeScreenBanner.key })
           }
           sections.sort((a, b) => a.order - b.order)
           self.homeConfig = { ...homeConfig, sections }
@@ -377,6 +384,7 @@ export const AppStaticConfigModel = types
     gameTableComponentsConfig: types.frozen<any>(AppStaticConfigData.gameTableComponentsConfig),
     handReplayerConfig: types.frozen<any>(AppStaticConfigData.handReplayerConfig),
     rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
+    missionsConfig: types.frozen<any>(AppStaticConfigData.missionsConfig),
     ngeEnvConfig: types.frozen<any>(AppStaticConfigData.ngeEnvConfig),
     joinWaitListConfig: types.frozen<any>(AppStaticConfigData.joinWaitListConfig),
     superHoldemGameConfig: types.frozen<any>(AppStaticConfigData.superHoldemGameConfig),

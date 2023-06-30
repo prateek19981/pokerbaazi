@@ -12,7 +12,7 @@ import { PersonalisedTargetsHomeScreenTile } from '../../../components/personali
 import { HomeFAQ } from '../home-faq/home-faq'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import { LeaderboardWinnings } from '@components'
+import { LeaderboardWinnings, MissionsHomeProgressCard } from '@components'
 import HomeScreenNpsVideoSlider from '../home-screen-nps-video-slider/home-screen-nps-video-slider'
 
 export interface HomeScreenSectionProps {
@@ -237,6 +237,13 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
           )
         }
         return null
+
+      case 'MISSIONS_HOME_BANNER':
+        return (
+            <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
+              <MissionsHomeProgressCard />
+            </View>
+        )
 
       case 'UPDATE_USERNAME_HOME_TILE':
         if (isUsernameChangeAllowed && userNickname) {
