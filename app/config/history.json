@@ -1,12 +1,12 @@
 [
   {
-    "time": "2023-07-03T05:54:04.383Z",
-    "version": "3.24.0+release.soft",
+    "time": "2023-07-03T12:46:28.696Z",
+    "version": "3.25.0+release.soft",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.24.0.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.25.0.apk"
   },
   {
     "time": "2023-06-28T09:01:14.184Z",
@@ -33,7 +33,7 @@
   },
   {
     "time": "2023-06-14T09:28:40.587Z",
-    "version": "3.21.0+release.hard",
+    "version": "3.21.0+release.hard.force",
     "changes": [
       "Cash Leaderboard ranks are now being updated in real-time everywhere",
       "Cash Leaderboard prizes to be credited within 5 minutes of leaderboard completion",
@@ -41,93 +41,5 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.21.0.apk"
-  },
-  {
-    "time": "2023-05-24T02:43:15.363Z",
-    "version": "3.16.0+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.16.0.apk"
-  },
-  {
-    "time": "2023-05-16T12:03:18.690Z",
-    "version": "3.15.0+release.hard.force",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.14.0.apk"
-  },
-  {
-    "time": "2023-05-09T13:15:41.002Z",
-    "version": "3.12.0+release.hard",
-    "changes": [
-      "Congratulations to all the 324 NPS medal winners!! 🏅",
-      "A whopping 1,25,195 entries were made in the tournament",
-      "",
-      "What's new in the upgrade?",
-      "A brand new experience for our Cash Leaderboards",
-      "Revamped experience on our Cashier Screen. Find details of all your balances up front",
-      "Did we mention that we upgraded the deposit experience? One click and you reach your recent cash table after completing the deposit",
-      "",
-      "And of course, we are constantly working to get you the best poker experience on mobile hence, sending some critical performance enhancements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.12.0.apk"
-  },
-  {
-    "time": "2023-03-15T13:08:35.708Z",
-    "version": "3.6.0+release.hard",
-    "changes": [
-      "NPS starting from 29th March. Save the date 🗓️",
-      "Minor bugs & issues fixed for the best Poker experience 🛠️"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.6.0.apk"
-  },
-  {
-    "time": "2023-03-01T13:47:56.575Z",
-    "version": "3.5.0+release.hard",
-    "changes": [
-      "We wanted to make March a colourful month for you.",
-      "National Poker Series ‘23 will be bringing in the Gold.",
-      "Add a tint of Glory with the new NPS music.",
-      "Enhanced performance will make the app brighter and cheerful.",
-      "Wishing you a joyful Holi!"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.5.0.apk"
-  },
-  {
-    "time": "2023-02-20T14:44:32.395Z",
-    "version": "3.4.0+release.hard",
-    "changes": [
-      "This isn’t an Upgrade, it’s an UpGreat.",
-      "",
-      "🚀 Performance UpGreats",
-      "200% Faster - Table opening speed",
-      "80% Reduction - Memory consumption",
-      "50% Lesser - CPU consumption",
-      "",
-      "🎭 Design UpGreats",
-      "New Emojis and Throwables",
-      "New Custom Table Themes",
-      "",
-      "🤩 Gameplay UpGreats",
-      "New timer animation",
-      "Winning hand rank display",
-      "One push All-in triangle",
-      "Improved Hand Strength meter",
-      "Cyclic table swipe",
-      "",
-      "🤑😲 Introducing All-In or Fold",
-      "For the first time in India, a quick game format that will test your skill and decision making",
-      "",
-      "Gear up for a new PokerBaazi experience"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.3.0.apk"
   }
 ]

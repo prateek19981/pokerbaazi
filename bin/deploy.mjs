@@ -137,11 +137,13 @@ async function enquireUser() {
 
   const changesList = []
 
+  const isRelease = (currentBranch.includes('master'))
+
   config = await inquirer.prompt([{
     type: 'list',
     name: 'type',
     message: 'Who is this deployment intended for?',
-    choices: (currentBranch.includes('master')) ? [
+    choices: isRelease ? [
       { value: 'release', name: 'Release - Goes to end users, production-ready build', short: chalk.red('Release') },
     ] : [
       { value: 'staging-prod', name: 'Staging (Prod) - Goes to internal testers, debug screen is enabled', short: 'Staging-Prod' },
@@ -160,20 +162,20 @@ async function enquireUser() {
     type: 'list',
     name: 'mode',
     message: 'How would you like to deploy?',
-    choices: (currentBranch.includes('master')) ? [
+    choices: isRelease ? [
       { value: 'hard', name: 'Hard - Updates binary, uploads to S3 and TestFlight', short: 'Hard' },
       { value: 'both', name: 'Soft - Updates app JS-bundle using CodePush and uploads binary to S3 and TestFlight', short: 'Both' },
     ] : [
       { value: 'hard', name: 'Hard - Updates binary, uploads to S3 and TestFlight', short: 'Hard' },
-      { value: 'soft', name: 'Soft - Updates app JS-bundle only using CodePush', short: 'Soft' },
-      { value: 'both', name: 'Both - Updates app JS-bundle using CodePush and uploads binary to S3 and TestFlight', short: 'Both' },
+      // { value: 'soft', name: 'Soft - Updates app JS-bundle only using CodePush', short: 'Soft' },
+      // { value: 'both', name: 'Both - Updates app JS-bundle using CodePush and uploads binary to S3 and TestFlight', short: 'Both' },
     ],
   }, {
     type: 'list',
     name: 'force',
     message: 'Would you like to force this update?',
     choices: [
-      { value: true, name: 'Yes - Users will be forced to install this update', short: 'Yes' },
+      // { value: true, name: 'Yes - Users will be forced to install this update', short: 'Yes' },
       { value: false, name: 'No - Users will have an option to ignore this update', short: 'No' },
     ],
   }, {
