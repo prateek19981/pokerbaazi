@@ -533,29 +533,28 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     }
 
     const isSuccess = await table.c.joinGame(currGameState.current.reservedSeatId, buyIn, extraParam)
-    console.log(isSuccess, '====')
-    // if (isSuccess) {
-    store.PokerTables.setCashGamesRecentlyPlayedFrequency(
-      currGameState.current.gameId || 0,
-      currGameState.current.gameSmallBlind || 0,
-      currGameState.current.gameBigBlind || 0,
-      currGameState.current.isCashGame || true,
-      currGameState.current.isPracticeGame || false,
-      currGameState.current.isPrivateTable || false,
-      currGameState.current.isZoomGame || false,
-      currGameState.current.isAllInFold || false,
-    )
-    let eventName
-    if (Device.isFree) {
-      eventName = table?.isTourney ? TRACK_EVENTS.FREE_CASH_GAME_SEAT_TAKEN : TRACK_EVENTS.FREE_CASH_GAME_SEAT_TAKEN
-    } else {
-      eventName = table?.isTourney ? TRACK_EVENTS.TOURNAMENT_SEAT_TAKEN : TRACK_EVENTS.CASH_GAME_SEAT_TAKEN
+    if (isSuccess) {
+      store.PokerTables.setCashGamesRecentlyPlayedFrequency(
+        currGameState.current.gameId || 0,
+        currGameState.current.gameSmallBlind || 0,
+        currGameState.current.gameBigBlind || 0,
+        currGameState.current.isCashGame || true,
+        currGameState.current.isPracticeGame || false,
+        currGameState.current.isPrivateTable || false,
+        currGameState.current.isZoomGame || false,
+        currGameState.current.isAllInFold || false,
+      )
+      let eventName
+      if (Device.isFree) {
+        eventName = table?.isTourney ? TRACK_EVENTS.FREE_CASH_GAME_SEAT_TAKEN : TRACK_EVENTS.FREE_CASH_GAME_SEAT_TAKEN
+      } else {
+        eventName = table?.isTourney ? TRACK_EVENTS.TOURNAMENT_SEAT_TAKEN : TRACK_EVENTS.CASH_GAME_SEAT_TAKEN
+      }
+      trackCustomEventFB(eventName, store.AuthStore, {
+        roomId: table?.roomId,
+        buyIn,
+      })
     }
-    trackCustomEventFB(eventName, store.AuthStore, {
-      roomId: table?.roomId,
-      buyIn,
-    })
-    // }
     resetTimer()
   }).current
 
