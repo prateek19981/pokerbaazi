@@ -1,12 +1,12 @@
 [
   {
-    "time": "2023-07-06T09:42:23.978Z",
-    "version": "3.25.9+staging-prod.hard",
+    "time": "2023-07-06T11:25:40.013Z",
+    "version": "3.26.0+release.soft",
     "changes": [
-      "Hotfix build - recently game played fixed for nge"
+      "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.25.9.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.26.0.apk"
   },
   {
     "time": "2023-07-03T12:46:28.696Z",
