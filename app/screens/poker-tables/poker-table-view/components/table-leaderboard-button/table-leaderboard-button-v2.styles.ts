@@ -5,8 +5,8 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   TableLeaderboardButton: {
-    height: 44,
-    width: 44,
+    height: 38,
+    width: 38,
     justifyContent: 'center',
     alignItems: 'center',
     position: 'absolute',
@@ -30,7 +30,7 @@ export const styles = StyleSheet.create({
     right: 35,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 3,
+    paddingVertical: 2,
     zIndex: -2,
   },
   timeInnerContainer: {

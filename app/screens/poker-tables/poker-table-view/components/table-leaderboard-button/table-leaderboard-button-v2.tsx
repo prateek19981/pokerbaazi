@@ -237,11 +237,10 @@ export const TableLeaderboardButton = observer(forwardRef((props:TableTopUpProps
   } else {
     return (
       <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={handleOpenLeaderboard} activeOpacity={0.9}>
-        <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} height={26} width={26} />
         {leaderboardData?.leaderboardId ? (
           <CircularProgress
             ref={circleRef}
-            size={24}
+            size={20}
             width={3}
             maxValue={100}
             style={styles.CircleProgress}
@@ -250,6 +249,7 @@ export const TableLeaderboardButton = observer(forwardRef((props:TableTopUpProps
             defaultDuration={0}
           />
         ) : null}
+        <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} height={22} width={22} />
         {leaderboardData?.leaderboardId && remainingTimeLabel ? (
           <Animated.View style={styling}>
             <CustomGradient style={styles.timeInnerContainer} colors={['#1488CC', '#2B32B2']} useAngle={true} angle={90}>
