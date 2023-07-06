@@ -506,7 +506,7 @@
     "topUpPending": "Top-up will be done before the next hand starts",
     "topUpMaxBuyIn": "Your stack is already more than the maximum buy-in allowed",
     "topUpNotSitting": "You can top-up only after you take seat on this table",
-    "topUpMinBalance": "Your balance is less than the minimum top-up amount\n\nMinimum buyin amount: __MINBUYIN__",
+    "topUpMinBalance": "Your balance is less than the minimum top-up amount",
     "topUpInsufficientFunds": "Insufficient funds available",
     "somethingWentWrong": "Something went wrong",
     "topUpOverride": "Your previous top-up request will be cancelled. Are you sure you want to continue?",
