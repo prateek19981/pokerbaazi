@@ -1,13 +1,12 @@
 [
   {
-    "time": "2023-07-05T13:46:32.421Z",
-    "version": "3.25.6+staging-test.hard",
+    "time": "2023-07-06T09:42:23.978Z",
+    "version": "3.25.9+staging-prod.hard",
     "changes": [
-      "Fixed - NGE games not showing in Recently Played Games and Listing not showing for",
-      "recently played games when migrated from oge to nge"
+      "Hotfix build - recently game played fixed for nge"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.25.6.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.25.9.apk"
   },
   {
     "time": "2023-07-03T12:46:28.696Z",
