@@ -176,7 +176,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       let modifiedValues
 
       value = value.replace(/[^0-9]/g, '')
-      value = value ? parseInt(value) : ''
+      value = value ? parseInt(value) : 0
 
       if (value && isStackBB) {
         value = value * gameState?.gameBigBlind
@@ -281,12 +281,11 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                       value={`${
                         isValueMax
                           ? isPLO ? 'Max' : 'All in'
-                          : raiseValue
-                          ? store.PokerTables.getFormattedBalance(raiseValue, gameState?.gameBigBlind, gameState?.isTourney)?.split('BB')[0]
-                          : ''
+                          : store.PokerTables.getFormattedBalance(raiseValue, gameState?.gameBigBlind, gameState?.isTourney)?.split('BB')[0]
                       }`}
                       onChangeText={onChangeText}
                       underlineColorAndroid={null}
+                      editable={true}
                     />
                     {isValueMax || !isStackBB ? <></> : <CustomText style={styles.InputText}>BB</CustomText>}
                   </View>

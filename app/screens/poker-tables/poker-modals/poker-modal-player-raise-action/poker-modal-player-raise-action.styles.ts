@@ -113,6 +113,7 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 0,
     paddingHorizontal: 0,
     height: 40,
+    minWidth: 10,
     fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.palette.yellow0B,
