@@ -3,7 +3,7 @@ import { TouchableWithoutFeedback, View } from "react-native"
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from "react-native-reanimated"
 
 import { AnimationType, CustomLottieView, CustomPressable, CustomText, CustomTextInput, RangeSlider } from "@components"
-import { AudioPlayer, SoundType, animateTiming } from "@utils"
+import { AudioPlayer, SoundType, animateTiming } from '@utils'
 import { colors } from "@theme"
 import { useStores } from "@models"
 import { config } from "@config"
@@ -175,8 +175,9 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const onChangeText = (value) => {
       let modifiedValues
 
-      value = value.replace(/[^0-9]/g, '')
-      value = value ? parseInt(value) : 0
+      const isDecimal = /^[+-]?[0-9]+(\.[0-9]+)?$/.test(value)
+      if (!isDecimal) value = value.replace(/[^0-9]/g, '')
+      value = value ? isDecimal ? parseFloat(value) : parseInt(value) : 0
 
       if (value && isStackBB) {
         value = value * gameState?.gameBigBlind
