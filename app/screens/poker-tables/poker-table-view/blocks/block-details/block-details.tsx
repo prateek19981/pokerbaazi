@@ -199,7 +199,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
             underlineColorAndroid={colors.palette.transparent}
             style={[styles.TableName, gameInfoStyle]}
           />
-          {!Device.isRelease &&
+          {!Device.isRelease && table?.newGameEngine &&
             <AnimatedTextInput
               ref={serverNameRef}
               editable={false}

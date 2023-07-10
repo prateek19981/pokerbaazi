@@ -8,7 +8,7 @@ export const PLAYER_WIDTH = 62 * Device.tableScale
 export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
-    bottom: 170 * Device.tableScale,
+    bottom: 140 * Device.tableScale,
     left: '50%',
     width: 240 * Device.tableScale,
     marginLeft: -120 * Device.tableScale,
