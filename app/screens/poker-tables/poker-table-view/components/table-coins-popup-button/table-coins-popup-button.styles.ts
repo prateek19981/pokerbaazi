@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { StatusBar, StyleSheet } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 
@@ -10,10 +10,10 @@ export const makeStyles = (colors: any) => {
       flexDirection: 'row',
     },
     CashGameContainerPosition: {
-      top: 120
+      top: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) + 60,
     },
     AOFContainerPosition: {
-      top: 168
+      top: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) + 120,
     },
     MoneyBagIconContainer: {
       height: 40,
