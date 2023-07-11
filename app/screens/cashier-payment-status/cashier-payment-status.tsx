@@ -104,6 +104,7 @@ const RecommendedGames = observer<any>(() => {
       smallBlind: cashGamesItem.smallBlind,
       lobbyId: LOBBY_ID.RING_GAME,
       coinTypeId: COIN_TYPE.CASH,
+      newGameEngine: false
     }
 
     const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
@@ -119,6 +120,8 @@ const RecommendedGames = observer<any>(() => {
     recentlyPlayedItem.coinTypeId = realCashGamesItem?.coinTypeId || recentlyPlayedCache[cacheKey]?.coinTypeId || COIN_TYPE.CASH
     recentlyPlayedItem.coinType = realCashGamesItem?.coinType || recentlyPlayedCache[cacheKey]?.coinType || COIN_TYPE.CASH
     recentlyPlayedItem.lobbyId = realCashGamesItem?.lobbyId || recentlyPlayedCache[cacheKey]?.lobbyId || LOBBY_ID.RING_GAME
+    recentlyPlayedItem.newGameEngine = realCashGamesItem?.newGameEngine || recentlyPlayedCache[cacheKey]?.newGameEngine || false
+
     recentlyPlayedCache[cacheKey] = recentlyPlayedItem
 
     return (
