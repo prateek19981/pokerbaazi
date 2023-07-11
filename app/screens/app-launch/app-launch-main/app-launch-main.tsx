@@ -1,34 +1,21 @@
-import React, { FunctionComponent, useRef, useState } from 'react'
+import React, { forwardRef, FunctionComponent, useImperativeHandle, useRef, useState } from 'react'
 import { StatusBar, View } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import RNBootSplash from 'react-native-bootsplash'
+import { useNavigation } from '@react-navigation/native'
 
-import { AppLogo, AppUpdater, CustomLottieView, CustomText, initIcons, ProgressBar } from '@components'
+import { AppLogo, AppUpdater, CustomLottieView, CustomText, CustomVideo, CustomAudio, initIcons, ProgressBar, ResizeMode } from '@components'
+import { AndroidUtils, animateTiming, appTrackingTransparency, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, delay, Device, getCommonParams, getPackVersion, initSounds, pushNotificationPermission, Storage } from '@utils'
 import { initTheme, useTheme } from '@theme'
 import { useStores } from '@models'
-
-import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
-import {
-  AndroidUtils,
-  animateTiming,
-  appTrackingTransparency,
-  Biometrics,
-  BIOMETRICS_RESPONSE,
-  BIOMETRICS_STATUS,
-  delay,
-  Device,
-  getCommonParams,
-  getPackVersion,
-  initSounds,
-  pushNotificationPermission,
-  Storage,
-} from '@utils'
-import { Audio } from 'expo-av'
-import RNBootSplash from 'react-native-bootsplash'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { useNavigation } from '@react-navigation/native'
 import { checkAppMaintenance, MaintenanceDataInterface, Sentry } from '@services'
+
 import Loading from '../../poker-tables/poker-modals/poker-modal-player-details/assets/emoji-lotties/emoji-lottie-13.json'
 
+import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
+
 const APP_VERSION_KEY = 'APP_VERSION'
+const IS_VIDEO_SPLASH = true
 
 const APP_LAUNCH_PROGRESS = {
   NATIVE_SPLASH: { START: 10, END: 20, TEXT: 'Initializing' },
@@ -36,29 +23,19 @@ const APP_LAUNCH_PROGRESS = {
   MAINTENANCE: { START: 40, END: 60, TEXT: 'Initializing..' },
   UPDATES: { START: 60, END: 80, TEXT: 'Checking for updates...' },
   BIOMETRICS: { START: 80, END: 100, TEXT: 'Authenticating Biometrics...' },
-  SESSION: { START: 80, END: 100, TEXT: 'Logging you in...' }
+  SESSION: { START: 80, END: 90, TEXT: 'Logging you in...' },
+  VIDEO: { START: 0, END: 100, TEXT: 'Logging you in...' }
 }
 
 const LOGO_POSITION = (-Device.screenHeight / 2) + (Device.insetTop + 30) + (LOGO_HEIGHT / 2)
 
 interface AppLaunchMainProps {}
 
-export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
-  const store = useStores()
-  const navigation = useNavigation()
+const ImageSplash = forwardRef(({ isLock, queueRef }: any, ref) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const appUpdaterRef = useRef(null)
-  const isLock = useRef<boolean>(false)
-  const queueRef = useRef<((value: unknown) => void)[]>([])
-  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
-
   const animatedLogoValue = useSharedValue(0, true)
-
-  const [progress, setProgress] = useState(0)
-  const [loadingText, setLoadingText] = useState(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
-  const [showUpdateModal, setShowUpdateModal] = useState(false)
 
   const animatedLogoStyle = useAnimatedStyle(() => {
     const translateY = animatedLogoValue.value * LOGO_POSITION
@@ -86,6 +63,60 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     queueRef.current = []
   }
 
+  useImperativeHandle(ref, () => ({ animateLogo }))
+
+  return (
+    <>
+      <Animated.View style={[styles.LogoContainer, animatedLogoStyle]}>
+        <AppLogo pbIcon={isDark ? 'normal' : 'black'} logoStyle={styles.LogoStyle} subTitleStyle={styles.SubLogoText} />
+      </Animated.View>
+      <Animated.View style={animatedLottieStyle}>
+        <CustomLottieView style={styles.LoadingLottie} source={Loading} autoPlay loop />
+      </Animated.View>
+    </>
+  )
+})
+
+const VideoSplash = ({ onVideoCompleted }) => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const onPlaybackStatusUpdate = event => event.didJustFinish && onVideoCompleted()
+
+  return (
+    <CustomVideo
+      source={require('./assets/splash-video.mp4')}
+      style={styles.VideoStyle}
+      resizeMode={ResizeMode.COVER}
+      shouldPlay={true}
+      isMuted={true}
+      isLooping={false}
+      useNativeControls={false}
+      onEnd={onVideoCompleted}
+      onPlaybackStatusUpdate={onPlaybackStatusUpdate}
+      rate={2}
+    />
+  )
+}
+export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
+  const store = useStores()
+  const navigation = useNavigation()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const appUpdaterRef = useRef(null)
+  const isLock = useRef<boolean>(false)
+  const queueRef = useRef<((value: unknown) => void)[]>([])
+  const imageSplashRef = useRef(null)
+  const isVideoCompleted = useRef(false)
+  const isAppLaunchChecksCompleted = useRef(false)
+  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
+
+  const [progress, setProgress] = useState(0)
+  const [loadingText, setLoadingText] = useState(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
+  const [showUpdateModal, setShowUpdateModal] = useState(false)
+
   const checkVersionAssets = async () => {
     if (Device.isAndroid) {
       const previousAppVersion = await Storage.loadString(APP_VERSION_KEY)
@@ -102,6 +133,13 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     await isWait()
     await delay(250)
     navigation.navigate('AppLaunchNetworkError')
+  }).current
+
+  const startApp = useRef(() => {
+    if (isAppLaunchChecksCompleted.current && (!IS_VIDEO_SPLASH || isVideoCompleted.current)) {
+      setProgress(APP_LAUNCH_PROGRESS.VIDEO.END)
+      store.AppStateStore.setAppLaunchChecksComplete(true)
+    }
   }).current
 
   const appCheckSession = async () => {
@@ -167,7 +205,8 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     await delay(250)
     if (checkSessionComplete) {
       setLoadingText('')
-      store.AppStateStore.setAppLaunchChecksComplete(true)
+      isAppLaunchChecksCompleted.current = true
+      startApp()
     }
   }
 
@@ -176,7 +215,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.START)
     StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', true)
     RNBootSplash.hide({ fade: true })
-    animateLogo()
+    imageSplashRef.current?.animateLogo()
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.END)
   }
 
@@ -190,7 +229,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     initSounds()
     getCommonParams(true)
     initTheme()
-    Audio.setAudioModeAsync({ playsInSilentModeIOS: true })
+    CustomAudio.Manager.setAudioModeAsync({ playsInSilentModeIOS: true })
     await store.AuthStore.init()
     appTrackingTransparency()
     pushNotificationPermission()
@@ -259,15 +298,19 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     }
   }
 
+  const onVideoCompleted = useRef(() => {
+    isVideoCompleted.current = true
+    startApp()
+  }).current
+
   return (
     <>
       <View style={styles.Container} onLayout={appLaunchTasks}>
-        <Animated.View style={[styles.LogoContainer, animatedLogoStyle]}>
-          <AppLogo pbIcon={isDark ? 'normal' : 'black'} logoStyle={styles.LogoStyle} subTitleStyle={styles.SubLogoText} />
-        </Animated.View>
-        <Animated.View style={animatedLottieStyle}>
-          <CustomLottieView style={styles.LoadingLottie} source={Loading} autoPlay loop />
-        </Animated.View>
+        {
+          IS_VIDEO_SPLASH
+            ? <VideoSplash onVideoCompleted={onVideoCompleted}/>
+            : <ImageSplash ref={imageSplashRef} isLock={isLock} queueRef={queueRef}/>
+        }
         <View style={styles.ProgressContainer}>
           <CustomText style={styles.ProgressText}>{loadingText}</CustomText>
           <ProgressBar

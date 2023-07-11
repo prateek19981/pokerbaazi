@@ -33,16 +33,3 @@ index 3b07f04..f8bcdf7 100644
 -  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
 +  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES'}
  end
-diff --git a/node_modules/@pusher/pusher-websocket-react-native/src/index.tsx b/node_modules/@pusher/pusher-websocket-react-native/src/index.tsx
-index 29445a0..6b3880a 100644
---- a/node_modules/@pusher/pusher-websocket-react-native/src/index.tsx
-+++ b/node_modules/@pusher/pusher-websocket-react-native/src/index.tsx
-@@ -209,7 +209,7 @@ export class Pusher {
-         default:
-           const pusherEvent = new PusherEvent(event);
-           args.onEvent?.(pusherEvent);
--          channel.onEvent?.(pusherEvent);
-+          channel?.onEvent?.(pusherEvent);
-           break;
-       }
-     });

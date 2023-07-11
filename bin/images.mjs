@@ -136,11 +136,11 @@ async function saveChanges() {
 
     } else {
       process.stdout.write(chalk.bold.green('Converting all the images'))
-
+      execCommand(`mkdir ${config.imagePath.trim()}/converted`)
       files.forEach(file=>{
         console.log('')
         const inputFileName = `${config.imagePath.trim()}/${file.trim()}`
-        const outputFileName = `${config.imagePath.trim()}/${file.trim().replace(/.png|.jpg|.webp/,'')}.${config.outputExtension}`
+        const outputFileName = `${config.imagePath.trim()}/converted/${file.trim().replace(/.png|.jpg|.webp/,'')}.${config.outputExtension}`
         convertImage(inputFileName, outputFileName, config.outputSize)
 
       })

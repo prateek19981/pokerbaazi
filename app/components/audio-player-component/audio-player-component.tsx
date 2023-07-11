@@ -1,6 +1,7 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { Easing, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { Audio } from 'expo-av'
 
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -169,5 +170,6 @@ export const ProgressComponent = observer((props: ProgressComponentProps) => {
 
 export const CustomAudio = {
   Player: PlayerComponent,
-  Progress: ProgressComponent
+  Progress: ProgressComponent,
+  Manager: Audio
 }

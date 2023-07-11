@@ -2,17 +2,16 @@ import React, { useCallback, useEffect, useRef } from 'react'
 import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { BlurView } from '@react-native-community/blur'
-import Video from 'react-native-video'
 
 import { useStores } from '@models'
-import { AppLogo, CustomText, CustomTouchableOpacity } from '@components'
+import { AppLogo, CustomText, CustomTouchableOpacity, CustomVideo, ResizeMode } from '@components'
 import { Device, initBranch } from '@utils'
 import { translate } from '@translate'
 import { config } from '@config'
 
 import { styles } from './guest-welcome.styles'
 
-export interface GuestWelcomeProps { }
+export interface GuestWelcomeProps {}
 
 export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
   const store = useStores()
@@ -51,16 +50,11 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
   const BackgroundComponent = useCallback(() => {
     return isFocused ? (
       <>
-        <Video
+        <CustomVideo
           ref={videoRef}
-          source={require('./assets/guest-video-old.mp4')}
+          source={require('./assets/guest-video.mp4')}
           style={styles.VideoStyle}
-          paused={false}
-          muted={true}
-          repeat={true}
-          resizeMode={'cover'}
-          controls={false}
-          playInBackground={true}
+          resizeMode={ResizeMode.COVER}
           shouldPlay={true}
           isMuted={true}
           isLooping={true}

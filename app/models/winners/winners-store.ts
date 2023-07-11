@@ -47,10 +47,10 @@ const winnersActions = (self) => ({
       return dataRequired
     })
 
-    const params: any[] = [{ key: 'winner_id', value: winnerIdsParam }]
+    const params: any = { winner_id: winnerIdsParam }
 
     if (winnerIdsParam.length) {
-      if (infoParams?.length) params.push({ key: 'info_params', value: infoParams })
+      if (infoParams?.length) params.info_params = infoParams
       try {
         const { msg } = yield Api.getWinnersData(params)
         const winnerUsersData = msg.winnerUsersData

@@ -53,3 +53,4 @@ const CustomVideoAndroid = forwardRef((props:any, ref) => {
 
 // Using 'react-native-video' for Android because of the crash - https://github.com/expo/expo/issues/20852
 export const CustomVideo = Device.isIOS ? Video : CustomVideoAndroid
+export * from 'expo-av'

@@ -28,6 +28,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: SPLASH_IMAGE_HEIGHT,
   },
 
+  VideoStyle: {
+    height: Device.screenHeight,
+    width: Device.screenWidth,
+    position: 'absolute',
+    top: 0,
+    left: 0,
+  },
+
   ProgressContainer: {
     position: 'absolute',
     bottom: Device.insetBottom + 40,
