@@ -404,17 +404,19 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
                 <CustomTextInput ref={maxBuyInText} style={styles.BuyInLabel} editable={false} underlineColorAndroid={null} />
               </View>
               <View style={styles.SliderContainer}>
-                {!!sliderWidth && <RangeSlider
-                  ref={sliderRef}
-                  step={gameBigBlind || 1}
-                  sliderWidth={sliderWidth}
-                  min={buyInData.minBuyIn}
-                  max={buyInData.maxBuyIn}
-                  single={true}
-                  sliderType={SliderType.REANIMATED}
-                  rangeValue={+buyInData.sliderContent}
-                  onValueChange={setSliderValue}
-                />}
+                <View style={styles.Slider}>
+                  {!!sliderWidth && <RangeSlider
+                    ref={sliderRef}
+                    step={gameBigBlind || 1}
+                    sliderWidth={sliderWidth}
+                    min={buyInData.minBuyIn}
+                    max={buyInData.maxBuyIn}
+                    single={true}
+                    sliderType={SliderType.REANIMATED}
+                    rangeValue={+buyInData.sliderContent}
+                    onValueChange={setSliderValue}
+                  />}
+                </View>
               </View>
               <CustomPressable ref={buyInButtonRef} useRn={true} style={styles.BuyInButton} onPress={() => onPressBuyIn(gameId, listType, gameBigBlind)} buttonType={ButtonType.LARGE}>
                 <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>

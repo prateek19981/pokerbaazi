@@ -87,6 +87,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 20,
   } as ViewStyle,
 
+  Slider: {
+    height: 60,
+    justifyContent: 'center',
+  } as ViewStyle,
+
   SliderStyle: {
     width: SLIDER_WIDTH,
   } as ViewStyle,

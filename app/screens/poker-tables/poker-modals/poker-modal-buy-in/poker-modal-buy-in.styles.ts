@@ -368,9 +368,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Slider: {
-    marginTop: 16,
-    width: 350,
-    alignSelf: 'center'
+    height: 60,
+    justifyContent: 'center',
   } as ViewStyle,
 
   H40: {

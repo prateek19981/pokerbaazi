@@ -305,16 +305,18 @@ const PokerModalTopupComponent = memo(
                 />
               </View>
               <View style={styles.SliderContainer}>
-                {!!sliderWidth && showRangeSlider && <RangeSlider
-                  ref={sliderRef}
-                  sliderWidth={sliderWidth}
-                  step={gameBigBlind || 1}
-                  onValueChange={setSliderValue}
-                  rangeValue={+topUpData.sliderContent}
-                  min={topUpData.minBuyIn}
-                  max={topUpData.maxBuyIn}
-                  sliderType={SliderType.REANIMATED}
-                />}
+                <View style={styles.Slider}>
+                  {!!sliderWidth && showRangeSlider && <RangeSlider
+                    ref={sliderRef}
+                    sliderWidth={sliderWidth}
+                    step={gameBigBlind || 1}
+                    onValueChange={setSliderValue}
+                    rangeValue={+topUpData.sliderContent}
+                    min={topUpData.minBuyIn}
+                    max={topUpData.maxBuyIn}
+                    sliderType={SliderType.REANIMATED}
+                  />}
+                </View>
                 <View style={styles.BuyInLabelContainer}>
                   <CustomTextInput
                     ref={minBuyInText}

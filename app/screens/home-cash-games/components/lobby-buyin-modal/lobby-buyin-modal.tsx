@@ -248,17 +248,19 @@ const LobbyBuyInModalComponent = memo(
                   />
                 </View>
                 <View style={styles.SliderContainer}>
-                  {!!sliderWidth && <RangeSlider
-                    ref={sliderRef}
-                    step={bigBlind || 1}
-                    sliderWidth={sliderWidth}
-                    min={buyInData.minBuyIn}
-                    max={buyInData.maxBuyIn}
-                    single={true}
-                    sliderType={SliderType.REANIMATED}
-                    rangeValue={+buyInData.sliderContent}
-                    onValueChange={setSliderValue}
-                  />}
+                  <View style={styles.Slider}>
+                    {!!sliderWidth && <RangeSlider
+                      ref={sliderRef}
+                      step={bigBlind || 1}
+                      sliderWidth={sliderWidth}
+                      min={buyInData.minBuyIn}
+                      max={buyInData.maxBuyIn}
+                      single={true}
+                      sliderType={SliderType.REANIMATED}
+                      rangeValue={+buyInData.sliderContent}
+                      onValueChange={setSliderValue}
+                    />}
+                  </View>
                 </View>
                 <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
                   <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
