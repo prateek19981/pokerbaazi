@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useEffect } from 'react'
-import { Keyboard, Platform, View } from 'react-native'
+import { Keyboard, Linking, Platform, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -20,6 +20,8 @@ import {
 
 import { makeStyles } from './deposit-limit.styles'
 import { PopUpForDepositLimitChanges } from '../deposit-limit-changes-pop-up/deposit-limit-changes-pop-up'
+import { translate } from '@translate'
+import { config } from '@config'
 
 const screenId = 'ResponsibleGaming.DepositLimit'
 
@@ -408,6 +410,14 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     }
   }
 
+  const onClickTermsAndConditions = () => {
+    Linking.canOpenURL(config.RESPONSIBLE_GAMING_URL).then((supported) => {
+      if (supported) {
+        Linking.openURL(config.RESPONSIBLE_GAMING_URL)
+      }
+    })
+  }
+
   return (
     <View style={styles.ScreenContainer}>
       {
@@ -445,9 +455,8 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
                     <CustomText style={styles.ButtonText}>SUBMIT</CustomText>
                   </CustomTouchableOpacity>
                   <CustomText style={styles.FooterText}>
-                    By clicking save, I confirm my self-exclusion and agree to
-                    <CustomText style={styles.TermsText}> PokerBaazi’s Terms & Conditions </CustomText>
-                    of Responsible Gaming
+                      {isDecreaseLimitMode ? translate("responsibleGaming.depositLimitDecreaseMessage") : translate("responsibleGaming.depositLimitIncreaseMessage") }
+                      <CustomText style={styles.TermsText} onPress={onClickTermsAndConditions} suppressHighlighting={true}>{translate("responsibleGaming.termsAndConditions")}</CustomText>
                   </CustomText>
                 </CardView>
               )

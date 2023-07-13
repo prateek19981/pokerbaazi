@@ -163,12 +163,12 @@ const leaderboardActions = (self) => ({
     try {
       const { msg } = yield Api.getMyLeaderboards(params)
       self.myLeaderboardData = msg || {}
-      self.myLeaderboardData.mostLeaderboard.forEach(item => {
+      self.myLeaderboardData.mostLeaderboard?.forEach(item => {
         item.userData.rank = 0
         item.userData.coins = 'N/A'
         item.userData.winnings = 'N/A'
       })
-      self.myLeaderboardData.recentLeaderboard.forEach(item => {
+      self.myLeaderboardData.recentLeaderboard?.forEach(item => {
         item.isActive = false
       })
     } catch (e) {
@@ -216,7 +216,7 @@ const leaderboardActions = (self) => ({
   getUserLeaderboardEarningsDetails: flow(function* () {
     try {
       const userEarningDetails = yield Api.getLeaderBoardEarningDetails()
-      self.userEarningDetails = userEarningDetails?.data
+      self.userEarningDetails = userEarningDetails?.msg
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'getLeaderboardWinnings', sentryLogText: 'getLeaderboardWinnings' })
     }
@@ -230,7 +230,7 @@ const leaderboardActions = (self) => ({
         self.ledgerItemsOffset = 0
       }
       const leaderboardWinningLedger = yield Api.getLeaderboardWinningLedger({ offset: self.ledgerItemsOffset, limit: 20 })
-      const { list = [], totalRecords = 0 }: any = leaderboardWinningLedger?.data || {}
+      const { list = [], totalRecords = 0 }: any = leaderboardWinningLedger?.msg || {}
       if (offset) {
         self.winningLedger = { list: [...self.winningLedger.list, ...list], totalRecords }
       } else {

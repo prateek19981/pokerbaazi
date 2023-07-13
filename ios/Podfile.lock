@@ -1007,7 +1007,7 @@ PODS:
   - PromisesObjC (2.2.0)
   - PromisesSwift (2.2.0):
     - PromisesObjC (= 2.2.0)
-  - pusher-websocket-react-native (1.2.2):
+  - pusher-websocket-react-native (1.2.1):
     - PusherSwift (~> 10.1.1)
     - React
   - PusherSwift (10.1.2):
@@ -2028,7 +2028,7 @@ SPEC CHECKSUMS:
   Permission-Microphone: 48212dd4d28025d9930d583e3c7a56da7268665c
   PromisesObjC: 09985d6d70fbe7878040aa746d78236e6946d2ef
   PromisesSwift: cf9eb58666a43bbe007302226e510b16c1e10959
-  pusher-websocket-react-native: 54901c6013a1ea68526a487db3ce23331f687686
+  pusher-websocket-react-native: e22ebd87d1f9835328b308ed3a924a4325289f62
   PusherSwift: fb30ba1dcbe09a6ca257ccb39dc2f84866e811b4
   razorpay-customui-pod: ad25be5bf0abdb1968783c183107d13d2a29c0c8
   RCT-Folly: 0080d0a6ebf2577475bda044aa59e2ca1f909cda

@@ -201,7 +201,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 18,
     backgroundColor: colors.palette.green22,
     width: '50%',
-    alignSelf: 'center'
+    alignSelf: 'center',
+    marginBottom: 10
   } as ViewStyle,
 
   DisableButton: {
@@ -220,8 +221,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 15,
     color: colors.palette.greyB3,
     textAlign: 'center',
-    paddingHorizontal: 16,
-    paddingTop: 10
+    paddingHorizontal: 16
   } as TextStyle,
 
   TermsText: {
