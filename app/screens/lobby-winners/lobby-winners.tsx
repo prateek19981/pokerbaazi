@@ -28,8 +28,6 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
 
   const store = useStores()
   const { winnersList, totalRecords } = store.WinnersStore
-  const { avatarImage } = store.AuthStore
-  const { specialSeriesEnabled } = store.AppStaticConfigStore.specialSeriesConfig
 
   const flatListRef = useRef(null)
 
@@ -45,7 +43,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
   }
 
   useFocusEffect(useCallback(() => {
-    return () => winnersList?.length && flatListRef.current?.scrollToIndex({ index: 0 })
+    return () => !Device.isFull && winnersList?.length && flatListRef.current?.scrollToIndex({ index: 0 })
   }, [winnersList]))
 
   const onScrollToIndexFailed = () => {
