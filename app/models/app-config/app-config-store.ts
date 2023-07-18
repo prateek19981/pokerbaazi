@@ -66,6 +66,7 @@ const appStaticActions = self => ({
         homeBanners.homeBaaziStore = data.homeBaaziStore || self.homeBanners.homeBaaziStore || []
         homeBanners.homeTinyCarousel = data.homeTinyCarousel || self.homeBanners.homeTinyCarousel || []
         homeBanners.homeVideos = data.homeVideos || self.homeBanners.homeVideos || []
+        homeBanners.homePokerGo = data.homePokerGo || self.homeBanners.homePokerGo || []
         homeBanners.homeLearnVideos = data.homeLearnVideos || self.homeBanners.homeLearnVideos || []
         homeBanners.homeHowToPlay = data.homeHowToPlay || self.homeBanners.homeHowToPlay || []
         homeBanners.homeSpecialHighlight2 = data.homeSpecialHighlight2 || self.homeBanners.homeSpecialHighlight2 || []
@@ -168,6 +169,7 @@ export const AppConfigData = {
     homeBaaziStore: [],
     homeTinyCarousel: [],
     homeVideos: [],
+    homePokerGo: [],
     homeLearnVideos: [],
     homeHowToPlay: [],
     homeSpecialHighlight2: [],
