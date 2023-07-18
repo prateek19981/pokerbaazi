@@ -26,6 +26,7 @@ RCT_EXPORT_METHOD(initShield)
 // get session id from shield sdk
 RCT_EXPORT_BLOCKING_SYNCHRONOUS_METHOD(getSessionId) {
   @try {
+    [self initShield];
     if (isShieldInitialized) {
       return [[Shield shared]sessionId];
     }
