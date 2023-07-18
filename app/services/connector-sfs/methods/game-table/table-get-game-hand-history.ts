@@ -109,7 +109,7 @@ function processGameHandHistoryDetails(this: SfsConnector, response: any) {
 
     for (const hand of reverseHands) {
       const communityCards = getFormattedCards.call(this, hand.communityCards)
-      const communityCardsRIT = (this.parseBool(hand.hasRit) && hand.communityRITCards) && getFormattedCards.call(this, hand.communityRITCards)
+      const communityCardsRIT = (this.parseBool(hand.hasRit) && hand.communityRITCards) && getFormattedCards.call(this, hand.communityRITCards).slice(0, hand.communityRITCards.length)
 
       if (communityCardsRIT && communityCardsRIT.length < 5) {
         communityCardsRIT.unshift(...communityCards.slice(0, 5 - communityCardsRIT.length))
