@@ -10,7 +10,7 @@ export const LOGO_HEIGHT = 44
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.inverseWhiteBlackColor,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
     justifyContent: 'center',
     alignContent: 'center',
     alignItems: 'center'
@@ -43,7 +43,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ProgressText: {
-    color: colors.inverseBlackWhiteColor,
+    color: isDark ? colors.palette.white : colors.palette.black00,
     marginBottom: 10,
     fontSize: 16,
     fontFamily: fonts.regular,
@@ -81,7 +81,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SubLogoText: {
     fontSize: 16,
-    color: colors.inverseBlackWhiteColor,
+    color: isDark ? colors.palette.white : colors.palette.black00,
   } as TextStyle,
 
 })

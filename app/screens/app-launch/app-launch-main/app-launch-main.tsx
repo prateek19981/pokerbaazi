@@ -6,7 +6,7 @@ import { useNavigation } from '@react-navigation/native'
 
 import { AppLogo, AppUpdater, CustomLottieView, CustomText, CustomVideo, CustomAudio, initIcons, ProgressBar, ResizeMode } from '@components'
 import { AndroidUtils, animateTiming, appTrackingTransparency, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, delay, Device, getCommonParams, getPackVersion, initSounds, pushNotificationPermission, Storage } from '@utils'
-import { initTheme, useTheme } from '@theme'
+import { colors, initTheme } from '@theme'
 import { useStores } from '@models'
 import { checkAppMaintenance, MaintenanceDataInterface, Sentry } from '@services'
 
@@ -16,6 +16,7 @@ import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
 
 const APP_VERSION_KEY = 'APP_VERSION'
 const IS_VIDEO_SPLASH = true
+const IS_DARK_THEME = true
 
 const APP_LAUNCH_PROGRESS = {
   NATIVE_SPLASH: { START: 10, END: 20, TEXT: 'Initializing' },
@@ -31,9 +32,7 @@ const LOGO_POSITION = (-Device.screenHeight / 2) + (Device.insetTop + 30) + (LOG
 
 interface AppLaunchMainProps {}
 
-const ImageSplash = forwardRef(({ isLock, queueRef }: any, ref) => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
+const ImageSplash = forwardRef(({ isLock, queueRef, styles, isDark }: any, ref) => {
 
   const animatedLogoValue = useSharedValue(0, true)
 
@@ -77,11 +76,7 @@ const ImageSplash = forwardRef(({ isLock, queueRef }: any, ref) => {
   )
 })
 
-const VideoSplash = ({ onVideoCompleted }) => {
-
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-
+const VideoSplash = ({ onVideoCompleted, styles }) => {
   const onPlaybackStatusUpdate = event => event.didJustFinish && onVideoCompleted()
 
   return (
@@ -102,7 +97,7 @@ const VideoSplash = ({ onVideoCompleted }) => {
 export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const store = useStores()
   const navigation = useNavigation()
-  const { colors, isDark } = useTheme()
+  const isDark = IS_DARK_THEME
   const styles = makeStyles(colors, isDark)
 
   const appUpdaterRef = useRef(null)
@@ -308,8 +303,8 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
       <View style={styles.Container} onLayout={appLaunchTasks}>
         {
           IS_VIDEO_SPLASH
-            ? <VideoSplash onVideoCompleted={onVideoCompleted}/>
-            : <ImageSplash ref={imageSplashRef} isLock={isLock} queueRef={queueRef}/>
+            ? <VideoSplash onVideoCompleted={onVideoCompleted} styles={styles}/>
+            : <ImageSplash ref={imageSplashRef} isLock={isLock} queueRef={queueRef} styles={styles} isDark={isDark}/>
         }
         <View style={styles.ProgressContainer}>
           <CustomText style={styles.ProgressText}>{loadingText}</CustomText>
