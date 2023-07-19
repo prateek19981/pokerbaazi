@@ -23,6 +23,9 @@ export const AppStateModel = types
     isProPlayer: types.optional(types.boolean, false),
     aofBuyInCount: types.optional(types.number, 0),
     aofStackInfoPopUpCount: types.optional(types.number, 0),
+    // states used for hand replayer
+    firstHandPlayed: types.optional(types.boolean, false),
+    animatedHandHistoryIconShown: types.optional(types.boolean, false),
     lastSessionDate: types.optional(types.string, '')
   })
   .volatile(() => ({
@@ -63,6 +66,18 @@ export const AppStateModel = types
     }
   }))
   .actions((self) => ({
+
+    setFirstHandPlayed: () => {
+      if (!self.firstHandPlayed) {
+        self.firstHandPlayed = true
+      }
+    },
+
+    setAnimatedHandHistoryIconShown: () => {
+      if (!self.animatedHandHistoryIconShown) {
+        self.animatedHandHistoryIconShown = true
+      }
+    },
 
     updateLastSessionDate: (newDate) => {
       self.lastSessionDate = newDate

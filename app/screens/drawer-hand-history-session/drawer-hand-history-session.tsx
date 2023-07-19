@@ -1,23 +1,24 @@
-import React, { useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, FlatList, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { ActivityIndicator, FlatList, TouchableOpacity, View } from 'react-native'
 
 import { CardView, CustomImage, CustomText, GenericErrorLottie, Icon, LoadProgress, OverlapCardHolder, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
-import { useTheme } from '@theme'
+import { GameVariantColorPresets, GameVariants } from '@constants'
 import { useStores } from '@models'
-import { GameVariants, GameVariantColorPresets } from '@constants'
+import { useTheme } from '@theme'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 
 import { makeStyles } from './drawer-hand-history-session.styles'
 
 const ITEM_HEIGHT = 127
+const HIT_SLOP = { top: 20, right: 20, bottom: 20, left: 20 }
 
 const covertToBB = (value, bb) => {
   return convertNumberToCommasKLC((value / bb) || 0, false, true, false) + 'BB'
 }
 
-const HandItem = ({ data, onItemPress }) => {
+const HandItem = ({ data, onItemPress, onHandPlayPress, showHandPlayIcon }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -29,14 +30,17 @@ const HandItem = ({ data, onItemPress }) => {
   return (
     <CardView style={styles.ItemContainer} isTouchable={true} onPress={onItemPress}>
       <View style={styles.ItemHeader}>
-        <CustomText style={styles.ItemLeftText}>
-          Hand ID: <CustomText style={styles.HandIdText}>{handId}</CustomText>
-        </CustomText>
-        <View style={styles.TimeContainer}>
-          <Icon size={14} name={'watch'} color={colors.palette.black00} style={styles.Icon}/>
-          <CustomText style={styles.ItemRightText}>
-            {formatDate(startDateTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}
+        <View style={styles.ItemHandIdContainer}>
+          {showHandPlayIcon && <TouchableOpacity hitSlop={HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>
+            <Icon name="media-play" size={8} color={colors.palette.white} />
+          </TouchableOpacity>}
+          <CustomText style={styles.ItemLeftText}>
+            Hand ID: <CustomText style={styles.HandIdText}>{handId}</CustomText>
           </CustomText>
+        </View>
+        <View style={styles.TimeContainer}>
+          <Icon size={14} name={'watch'} color={colors.palette.black00} style={styles.Icon} />
+          <CustomText style={styles.ItemRightText}>{formatDate(startDateTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
         </View>
       </View>
       <View style={styles.ItemBody}>
@@ -81,9 +85,30 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
   const { internalRef, gameType } = props?.route?.params?.item || {}
 
   const { sessionData } = store.GamingHistoryStore
-  const { buyIn, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank, smallBlind, bigBlind, totalRecords } = sessionData[internalRef] || {}
+  const { buyIn, miniGamesTypeId, startDateTime, tournamentName, winLoss, hands, rank, smallBlind, bigBlind, totalRecords, tableId } = sessionData[internalRef] || {}
 
-  const onHandItemPress = useRef((handData) => navigation.navigate('DrawerHandHistoryItemModal', { handData, internalRef })).current
+  const onHandItemPress = (handData: any, index: number) => {
+    trackCustomEventFirebase(TRACK_EVENTS.HAND_HISTORY_SESSION_HAND_CLICKED, store.AuthStore, {
+      big_blind: bigBlind,
+      list_type: gameType,
+      game_type: miniGamesTypeId,
+      table_id: tableId,
+      hand_id: handData.handId
+    })
+    navigation.navigate('DrawerHandHistoryItemModal', { handData, internalRef, hands, index, tableId, miniGamesTypeId })
+  }
+
+  const onHandPlayPress = (index: any) => {
+    const gameName = store.GamingHistoryStore.sessionData?.[internalRef]?.gameName ?? 'tournament'
+    trackCustomEventFirebase(TRACK_EVENTS.HAND_HISTORY_HAND_SESSION_REPLAYER_CLICKED, store.AuthStore, {
+      big_blind: bigBlind,
+      list_type: gameType,
+      game_type: miniGamesTypeId,
+      table_id: tableId,
+      hand_id: hands[index].handId
+    })
+    navigation.navigate('PokerTableReplayer', { index, handHistoryList: hands, isAPIHandHistory: true, tableId, gameName, miniGamesTypeId })
+  }
 
   const stakes = convertNumberToCommasKLC(smallBlind, true) + '/' + convertNumberToCommasKLC(bigBlind, true)
 
@@ -105,7 +130,12 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
 
   const getItemLayout = useRef((data, index) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })).current
 
-  const renderItem = useRef(({ item }) => <HandItem data={item} onItemPress={() => onHandItemPress(item)}/>).current
+  const showHandPlayIcon =
+    store.AppStaticConfigStore?.handReplayerConfig?.enabledForAPI
+
+  const renderItem = useCallback(({ item, index }) => (
+    <HandItem data={item} showHandPlayIcon={showHandPlayIcon} onItemPress={() => onHandItemPress(item, index)} onHandPlayPress={() => onHandPlayPress(index)} />
+  ), [hands, showHandPlayIcon])
 
   const headerItems = tournamentName
     ? [

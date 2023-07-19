@@ -82,7 +82,6 @@ export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef(
       await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
       rotateTranslate.value = 0
     },
-
   }))
 
   return (

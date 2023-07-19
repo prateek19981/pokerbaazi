@@ -13,6 +13,7 @@ import { CashGameItem } from '../cash-game-list-item'
 import { TournamentListItem } from '../tournament-list-item'
 
 import { makeStyles } from './table-history-list.styles'
+import { trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 
 interface TableHistoryListProps {
   gameType: string
@@ -34,6 +35,12 @@ export const TableHistoryList = observer((props: TableHistoryListProps) => {
   const selectedFilter = store.GamingHistoryStore.selectedFilters[gameType]
 
   const onItemPress = useRef((item) => {
+    trackCustomEventFirebase(TRACK_EVENTS.MY_PROFILE_HAND_HISTORY_HAND_SESSION_CLICKED, store.AuthStore, {
+      big_blind: item.blinds?.split?.('/')?.[1],
+      list_type: gameType,
+      game_type: item.miniGamesTypeId,
+      buyin: item.buyIn
+    })
     navigation.navigate('DrawerHandHistorySession', { item })
   }).current
 
@@ -75,12 +82,20 @@ export const TableHistoryList = observer((props: TableHistoryListProps) => {
     return null
   }).current
 
+  const onFilterSelect = useRef((selectedKey) => {
+    trackCustomEventFirebase(TRACK_EVENTS.MY_PROFILE_HAND_HISTORY_FILTER_APPLIED, store.AuthStore, {
+      filters: selectedKey,
+      list_type: gameType
+    })
+    store.GamingHistoryStore.setFilter(gameType, selectedKey)
+  }).current
+
   return (
     <View style={styles.FullFlex}>
       <Filter
         filterList={Object.values(store.GamingHistoryStore.filters)}
         selectedFilter={store.GamingHistoryStore.selectedFilters[gameType]}
-        onChange={(selectedKey) => store.GamingHistoryStore.setFilter(gameType, selectedKey)}
+        onChange={onFilterSelect}
       />
       {isLoading && !isRefreshing ? (
         <LoadProgress visible={true} />

@@ -53,6 +53,7 @@ import { achievementsConfig } from './achievements-config'
 import { specialSeriesConfig } from './special-series-config'
 import { gameTableComponentsConfig } from './game-table-components-config'
 import { supportConfig } from './static-support-config'
+import { handReplayerConfig } from './hand-replayer-config'
 import { rabbitCardsConfig } from './static-rabbit-cards-config'
 import { joinWaitListConfig } from './static-join-waitlist-config'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
@@ -109,6 +110,7 @@ export const AppStaticConfigData = {
   achievementsConfig,
   specialSeriesConfig,
   gameTableComponentsConfig,
+  handReplayerConfig,
   supportConfig,
   rabbitCardsConfig,
   ngeEnvConfig,
@@ -210,6 +212,8 @@ const staticConfigActions = (self) => ({
         if (data.achievementsConfig) self.achievementsConfig = data.achievementsConfig
 
         if (data.specialSeriesConfig) self.specialSeriesConfig = data.specialSeriesConfig
+
+        if (data.handReplayerConfig) self.handReplayerConfig = data.handReplayerConfig
 
         if (data.rabbitCardsConfig) self.rabbitCardsConfig = data.rabbitCardsConfig
 
@@ -365,6 +369,7 @@ export const AppStaticConfigModel = types
     tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
     specialSeriesConfig: types.frozen<any>(AppStaticConfigData.specialSeriesConfig),
     gameTableComponentsConfig: types.frozen<any>(AppStaticConfigData.gameTableComponentsConfig),
+    handReplayerConfig: types.frozen<any>(AppStaticConfigData.handReplayerConfig),
     rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
     ngeEnvConfig: types.frozen<any>(AppStaticConfigData.ngeEnvConfig),
     joinWaitListConfig: types.frozen<any>(AppStaticConfigData.joinWaitListConfig)
@@ -495,5 +500,4 @@ export const AppStaticConfigModel = types
     toggleGameTableComponents: (componentName) => {
       self.gameTableComponentsConfig = { ...self.gameTableComponentsConfig, [componentName]: !self.gameTableComponentsConfig[componentName] }
     },
-
   }))

@@ -1,20 +1,20 @@
-import { useCallback, useRef, useEffect } from 'react'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { useCallback, useEffect, useRef } from 'react'
 
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
+import { config } from '@config'
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { useStores } from '@models'
-import { config } from '@config'
 import { Sentry } from '@services'
 import { translate } from '@translate'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, SoundType } from '@utils'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 
-import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { tableDesks, tableBackgrounds } from '../assets'
 import { autorun } from 'mobx'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
+import { tableBackgrounds, tableDesks } from '../assets'
 
 export const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
 
@@ -520,6 +520,18 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       }
 
       Logger.log(`Frontend - Event - ${event} shouldAnimate - ${shouldAnimate} roomId - ${table.roomId} params - ${JSON.stringify(params)} `)
+
+      // event to show first time handreplayer introducing animation
+      if (event === 'table-user-hand-played') {
+        const { handReplayerConfig } = store.AppStaticConfigStore
+        const handReplayerEnabled =
+          (table.newGameEngine && handReplayerConfig?.enabledForNGE) || (!table.newGameEngine && handReplayerConfig?.enabledForOGE)
+
+        if (handReplayerEnabled && !store.AppStateStore.firstHandPlayed) {
+          store.AppStateStore.setFirstHandPlayed()
+        }
+        return
+      }
 
       if (event === 'table-init') {
         tableInit(params, onCatch)

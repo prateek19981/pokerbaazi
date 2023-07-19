@@ -9,7 +9,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ScrollViewContentContainer: {
-    justifyContent: 'center'
+    justifyContent: 'center',
+    paddingBottom: 70,
   } as ViewStyle,
 
   Center: {
@@ -97,7 +98,7 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     lineHeight: 15,
     color: colors.palette.white,
-    width: 33,
+    width: 40,
     height: 15,
     marginVertical: 2,
     backgroundColor: colors.palette.black46,

@@ -42,7 +42,7 @@ interface Blocks {
   setData: (...args) => void
 }
 
-export const useGameModals = function(table: PokerTableView, sharedComponents: SharedComponentsRef) {
+export const useGameModals = function(table: PokerTableView, sharedComponents?: SharedComponentsRef) {
   const store = useStores()
   const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
 

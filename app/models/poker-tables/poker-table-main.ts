@@ -299,7 +299,6 @@ const pokerTableMainActions = (self) => ({
 })
 
 const pokerTableMainViews = (self) => ({
-
   // IMPORTANT: Reactive updates DOESN'T COUNT VALUES!
   // This means that under the hood MobX will invalidate reactive state
   // everytime hideBlocker of any table changes. Even though resulting
@@ -314,7 +313,7 @@ const pokerTableMainViews = (self) => ({
   },
 
   get openTablesConfigIds() {
-    return self.openTables?.filter(table => table.blocksReady).map((table) => table?.configId || -1) || []
+    return self.openTables?.filter((table) => table.blocksReady).map((table) => table?.configId || -1) || []
   },
 
   get isReady() {
@@ -328,7 +327,7 @@ const pokerTableMainViews = (self) => ({
       return false
     }
 
-    return !self.openTables.map(table => table.isReady).includes(false)
+    return !self.openTables.map((table) => table.isReady).includes(false)
   },
 
   get blocksReady() {
@@ -371,40 +370,57 @@ const pokerTableMainViews = (self) => ({
     return result
   },
 
-  get canJoinTables() { return self.openTables.length < MAX_OPEN_TABLES },
+  get canJoinTables() {
+    return self.openTables.length < MAX_OPEN_TABLES
+  },
 
-  get hasOpenTables() { return self.openTables.length > 0 },
+  get hasOpenTables() {
+    return self.openTables.length > 0
+  },
 
-  get openTableCount() { return self.openTables.length },
+  get openTableCount() {
+    return self.openTables.length
+  },
 
   get isBBTourneySelected() {
-    return self.pokerTableSettings.currentSettings &&
+    return (
+      self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes('Tourney')
+    )
   },
 
   get isBBCashGameSelected() {
-    return self.pokerTableSettings.currentSettings &&
+    return (
+      self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes('CashGame')
+    )
   },
 
   get isSoundSelected() {
-    return self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.sounds].isSelected
+    return (
+      self.pokerTableSettings.currentSettings && self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.sounds].isSelected
+    )
   },
 
   get isDealerVoiceSelected() {
-    return self.pokerTableSettings.currentSettings &&
+    return (
+      self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.dealerVoice].isSelected
+    )
   },
 
   get isShowHandStrengthSelected() {
-    return self.pokerTableSettings.currentSettings &&
+    return (
+      self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
+    )
   },
 
   get isVibrationSelected() {
-    return self.pokerTableSettings.currentSettings &&
+    return (
+      self.pokerTableSettings.currentSettings &&
       self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.vibration].isSelected
+    )
   },
 
   get isSpectatorChatMuted() {
@@ -421,15 +437,12 @@ const pokerTableMainViews = (self) => ({
 
   getFormattedBalance(balance: number, bigBlind: number, isTourney: boolean, force = false) {
     if (balance && bigBlind) {
-      if ((self.isBBTourneySelected && isTourney) || (self.isBBCashGameSelected && !isTourney && self.activeTable?.lobbyId !== LOBBY_ID.TUTORIAL) || force) {
-
-        return convertNumberToCommasKLC(
-          (balance / bigBlind) || 0,
-          false,
-          true,
-          false
-        ) + 'BB'
-
+      if (
+        (self.isBBTourneySelected && isTourney) ||
+        (self.isBBCashGameSelected && !isTourney && self.activeTable?.lobbyId !== LOBBY_ID.TUTORIAL) ||
+        force
+      ) {
+        return convertNumberToCommasKLC(balance / bigBlind || 0, false, true, false) + 'BB'
       } else {
         return convertNumberToCommasKLC(balance, false, true, false)
       }
@@ -447,10 +460,8 @@ const pokerTableMainViews = (self) => ({
       const SETTINGS = SETTINGS_OPTIONS.showStackInBB
       const VALUE = self.activeTable?.isTourney ? 'Tourney' : 'CashGame'
 
-      if (!settingOptions[SETTINGS].values.includes(VALUE))
-        settingOptions[SETTINGS].values.push(VALUE)
-      else
-        settingOptions[SETTINGS].values = settingOptions[SETTINGS].values.filter(value => value !== VALUE)
+      if (!settingOptions[SETTINGS].values.includes(VALUE)) settingOptions[SETTINGS].values.push(VALUE)
+      else settingOptions[SETTINGS].values = settingOptions[SETTINGS].values.filter((value) => value !== VALUE)
 
       self.saveTableSwitchSettings(settingOptions)
     }

@@ -67,6 +67,20 @@ const PERSONALISED_TARGET_EVENTS = {
   MILESTONE_POP_UP_CLAIM_CLICKED: 'milestone_pop_up_claim_clicked'
 }
 
+const HAND_REPLAYER_EVENTS = {
+  REPLAY_HAND_HISTORY_CLICK: 'replay_hand_history_click',
+  HAND_HISTORY_CLOSED: 'hand_history_closed',
+  HAND_HISTORY_BETTING_ROUND_BUTTON_CLICK: 'hand_history_betting_round_button_click',
+  HAND_NAVIGATION_CLICKED: 'hand_navigation_clicked',
+  MY_PROFILE_HAND_HISTORY_CLICK: 'my_profile_hand_history_click',
+  MY_PROFILE_HAND_HISTORY_FILTER_APPLIED: 'my_profile_hand_history_filter_applied',
+  MY_PROFILE_HAND_HISTORY_HAND_SESSION_CLICKED: 'my_profile_hand_history_hand_session_clicked',
+  HAND_SESSION_TABS_CLICKED: 'hand_session_tabs_clicked',
+  HAND_HISTORY_SESSION_HAND_CLICKED: 'hand_history_session_hand_clicked',
+  HAND_HISTORY_HAND_SESSION_REPLAYER_CLICKED: 'hand_history_hand_session_replayer_clicked',
+  HAND_HISTORY_SESSION_HAND_ID_REPLAYER_CLICKED: 'hand_history_session_hand_id_replayer_clicked',
+}
+
 export const TRACK_EVENTS = {
 
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
@@ -303,7 +317,8 @@ export const TRACK_EVENTS = {
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,
-  ...TRACK_EVENTS_SCHOOL
+  ...TRACK_EVENTS_SCHOOL,
+  ...HAND_REPLAYER_EVENTS
 }
 
 export const EVENT_INITIATIONS = {

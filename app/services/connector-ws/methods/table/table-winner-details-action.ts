@@ -291,6 +291,11 @@ function processWinnerDetails(this: TableConnector, response: any) {
 
   this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
 
+  // this event will be used show new feature (hand replayer) animation on game table
+  if (this.gameState.userSeated) {
+    this.fireAnimationEvent('table-user-hand-played', {})
+  }
+
 }
 
 export default {

@@ -135,4 +135,10 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   } as TextStyle,
 
+  HandReplayButton: {
+    position: 'absolute',
+    bottom: 56,
+    left: 16,
+  } as ViewStyle,
+
 })

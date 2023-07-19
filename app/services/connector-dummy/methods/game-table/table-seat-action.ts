@@ -183,7 +183,7 @@ const ACTION_TO_PERFORM = {
   SB: processUserCallAction,
   BB: processUserCallAction,
   Straddle: processUserCallAction,
-  Inuse: processUserInuseCaption
+  Inuse: processUserInuseCaption,
 }
 
 async function processSeatAction(this: DummyRoomHandler, params: any) {

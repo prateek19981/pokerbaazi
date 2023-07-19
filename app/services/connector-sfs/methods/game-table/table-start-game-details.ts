@@ -200,6 +200,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
     if (dealCardsInfo.dealCards) {
       this.fireAnimationEvent('table-deal-cards-deal-cards', dealCardsInfo)
     }
+
   } catch (err) {
     console.error('Error in start details', err)
   }

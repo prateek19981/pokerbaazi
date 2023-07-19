@@ -4,11 +4,11 @@ import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { CardView, CustomText, CustomTouchableOpacity, Icon, OverlapCardHolder } from '@components'
 
 import { makeStyles } from './summary.styles'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
 const ITEM_HEIGHT = 115
 
@@ -173,6 +173,8 @@ const HandRitRecord = props => {
 interface SummaryProps {
   sessionData: any
   handData: any
+  miniGamesTypeId: any
+  tableId: any
 }
 
 export const Summary = observer((props: SummaryProps) => {
@@ -182,7 +184,7 @@ export const Summary = observer((props: SummaryProps) => {
   const store = useStores()
   const { userNickname } = store.AuthStore
 
-  const { sessionData, handData } = props
+  const { sessionData, handData, miniGamesTypeId, tableId } = props
   const { bigBlind, handId } = handData
   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
   const { tableRit } = sessionData
@@ -193,6 +195,17 @@ export const Summary = observer((props: SummaryProps) => {
   const userRitData = summaryData.filter(({ username }) => username === userNickname)
   const roundOne = summaryData.filter(({ round }) => round === 1)
   const roundTwo = summaryData.filter(({ round }) => round === 2)
+
+  useFocusEffect(useCallback(() => {
+    trackCustomEventFirebase(TRACK_EVENTS.HAND_SESSION_TABS_CLICKED, store.AuthStore, {
+      big_blind: bigBlind,
+      list_type: sessionData.gameName || 'tournament',
+      game_type: miniGamesTypeId,
+      table_id: tableId,
+      hand_id: handData.handId,
+      tab: 'Summary'
+    })
+  }, []))
 
   const onPress = selectedRound => {
     if (selectedRound === 1) {

@@ -2,14 +2,17 @@ import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useSta
 import { Pressable, StatusBar, View } from 'react-native'
 
 import { CustomImage, CustomText, CustomTextInput, Icon, SwipeModal } from '@components'
-import { AppHaptics, Device, images } from '@utils'
+import { GameVariants } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { GameVariants } from '@constants'
+import { AppHaptics, Device, images, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 
+import { useNavigation } from '@react-navigation/core'
+import { HandReplayButton, getGameNameFromGameState } from '@screens'
+import { cloneDeep } from 'lodash'
 import { CustomisedTabBar, HandDetail, HandSummary } from './components'
-import { PokerModalHandHistoryComponentProps, PokerModalHandHistoryProps } from './poker-modal-hand-history.props'
 import { styles } from './poker-modal-hand-history-style'
+import { PokerModalHandHistoryComponentProps, PokerModalHandHistoryProps } from './poker-modal-hand-history.props'
 
 const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHistoryComponentProps, ref) => {
   const {
@@ -21,6 +24,8 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     loaderRef,
     onShow
   } = props
+
+  const navigation = useNavigation()
 
   const store = useStores()
 
@@ -110,6 +115,29 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
     activeTabIndex.current = index
   }
 
+  function handleHandHistoryReplay() {
+    const table = store.PokerTables.activeTable
+    const gameState = table.c.gameState
+    const gameName = getGameNameFromGameState(gameState)
+    const miniGamesTypeId = gameState.gameId
+
+    const handHistoryList = cloneDeep(handHistory).reverse()
+    const index = handHistoryList.length - currentHandIndex.current - 1
+    const hand = handHistoryList[index]
+
+    trackCustomEventFirebase(TRACK_EVENTS.REPLAY_HAND_HISTORY_CLICK, store.AuthStore,
+      {
+        big_blind: gameState?.gameBigBlind,
+        list_type: gameName,
+        game_type: miniGamesTypeId,
+        table_id: table.id,
+        hand_id: hand.handId,
+      },
+    )
+
+    navigation.navigate('PokerTableReplayer', { index, handHistoryList, tableId: table.id, gameName, miniGamesTypeId })
+  }
+
   const show = useRef(() => {
     currentHandIndex.current = 0
     swipeModalRef.current?.show()
@@ -127,6 +155,13 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
+
+  const table = store.PokerTables.activeTable
+  const { handReplayerConfig } = store.AppStaticConfigStore
+  const handReplayerEnabled =
+    (table?.newGameEngine && handReplayerConfig?.enabledForNGE) || (!table?.newGameEngine && handReplayerConfig?.enabledForOGE)
+
+  const showHandPlayer = handReplayerEnabled && handHistory.length > 0
 
   return (
     <SwipeModal
@@ -178,6 +213,7 @@ const PokerModalHandHistoryComponent = memo(forwardRef((props: PokerModalHandHis
               { Tab: HandDetail, props: { ref: (ref) => { tabsRef[1] = ref }, handHistoryRef, bigBlind: bigBlindValueRef.current } },
             ]}
           />
+          {showHandPlayer && <HandReplayButton style={styles.HandReplayButton} onPress={handleHandHistoryReplay}/>}
         </View>
 
         <View style={styles.FooterContainer}>

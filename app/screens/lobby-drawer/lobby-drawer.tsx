@@ -7,7 +7,7 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { CustomImage, CustomText, CustomTouchableOpacity, Divider, IconAvatar, Icon, SwipeModal, IconFooter } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { deeplinkNavigate, Device, getDisplayVersion, images, isHermes, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap, trackPokerSchoolEvent } from '@utils'
+import { deeplinkNavigate, Device, getDisplayVersion, images, isHermes, REDIRECTION_TYPE, trackEventCleverTap, TRACK_EVENTS, trackPokerSchoolEvent, trackCustomEventFirebase } from '@utils'
 import { config } from '@config'
 
 import HandHistoryIcon from './assets/hand-history.svg'
@@ -67,6 +67,11 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
 
   const openDebugModal = useRef(() => {
     store.DebuggerStore.setShowDebugModal(true)
+  }).current
+
+  const onHandHistoryPress = useRef(() => {
+    trackCustomEventFirebase(TRACK_EVENTS.MY_PROFILE_HAND_HISTORY_CLICK, store.AuthStore)
+    onPressNavigateToScreen('DrawerHandHistory')
   }).current
 
   if (!isDrawerOpen) {
@@ -174,7 +179,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerHandHistory')}>
+            <CustomTouchableOpacity style={styles.Button} onPress={onHandHistoryPress}>
               <HandHistoryIcon fill={colors.inverseBlackWhiteColor} />
               <CustomText style={styles.MenuItemText}>Hand History</CustomText>
             </CustomTouchableOpacity>

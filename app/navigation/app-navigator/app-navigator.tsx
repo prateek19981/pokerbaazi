@@ -737,7 +737,7 @@ const SwitchTabsNavigator = observer((props) => {
         }
 
         <MainTabs.Screen name='PokerTableMain' component={Screens.PokerTableMain} />
-
+        <MainTabs.Screen name='PokerTableReplayer' component={Screens.PokerTableReplayer} />
       </MainTabs.Navigator>
       {
         Device.isRelease ? null : (

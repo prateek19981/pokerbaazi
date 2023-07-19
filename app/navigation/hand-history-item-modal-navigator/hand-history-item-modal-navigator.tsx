@@ -21,11 +21,13 @@ const tabs: any[] = [
 interface DrawerHandHistoryItemModalTopNavigatorProps {
   sessionData: any
   handData: any
+  miniGamesTypeId: any
+  tableId: any
   isLoading: boolean
 }
 
 export const DrawerHandHistoryItemModalTopNavigator = observer((props: DrawerHandHistoryItemModalTopNavigatorProps) => {
-  const { sessionData, handData, isLoading } = props
+  const { isLoading } = props
   const { colors, isDark } = useTheme()
   const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, false, 2)
 
@@ -37,7 +39,7 @@ export const DrawerHandHistoryItemModalTopNavigator = observer((props: DrawerHan
     >
       {tabs.map(({ name, component: Screen }) => (
         <Tab.Screen key={name} name={name}>
-          {() => isLoading ? <LoadProgress absoluteCenter={true}/> : <Screen sessionData={sessionData} handData={handData}/>}
+          {() => isLoading ? <LoadProgress absoluteCenter={true}/> : <Screen {...props}/>}
         </Tab.Screen>
       ))}
     </Tab.Navigator>

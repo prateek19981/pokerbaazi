@@ -138,3 +138,6 @@ export * from './poker-school-video-player'
 export * from './poker-school-learning'
 export * from './poker-school-intro'
 //* ***************************************************************************************
+
+// Hand Replayer
+export * from './poker-table-replayer'

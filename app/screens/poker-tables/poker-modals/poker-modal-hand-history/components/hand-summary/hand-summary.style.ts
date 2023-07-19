@@ -9,7 +9,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ScrollContentContainer: {
-    flex: 1
+    flex: 1,
+    paddingBottom: 70,
   } as ViewStyle,
 
   Center: {

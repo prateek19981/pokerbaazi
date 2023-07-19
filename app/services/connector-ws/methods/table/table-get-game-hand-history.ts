@@ -1,3 +1,5 @@
+/* eslint-disable eqeqeq */
+import { getUnixTimeStamp } from '@baazi-games/js-common-utils'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { Sentry } from '@baazi-games/rn-services-sentry'
 import { TableConnector } from '../../connector'
@@ -65,7 +67,9 @@ function getPlayerDetails(this: TableConnector, playerDetails: any) {
         holeCards: getFormattedCards.call(this, this.parseString(player.holeCards.join())),
         isFold: this.parseBool(player.isFold),
         isMuck: this.parseBool(player.isMuck),
-        handRank: player.handRank
+        handRank: player.handRank,
+        seatId: this.parseInt(player.playerIndex + 1),
+        startingChips: this.parseFloat(player.startingChips),
       })
     })
   }
@@ -91,6 +95,81 @@ function getUserAction(this: TableConnector, roundDetail: any) {
   return result
 }
 
+function validateRound(round: any[]) {
+  try {
+    if (round.length >= 2) {
+      let shouldUpdateTime = false
+      for (let i = 0; i < round.length - 1; i++) {
+        const HH1 = round[i].TIME?.split('-')[0]
+        const HH2 = round[i + 1].TIME?.split('-')[0]
+
+        if (Number(HH1) === 23 && Number(HH2) === 0) {
+          shouldUpdateTime = true
+          break
+        }
+      }
+
+      // shift time one hour before if the round is played between 23 and 00 hours
+      if (shouldUpdateTime) {
+        round.forEach((r) => {
+          const arr = r.TIME.split('-')
+          let hh = 22
+          if (Number(arr[0]) === 0) {
+            hh = 23
+          }
+          arr.shift()
+          r.TIME = `${hh}${arr.reduce((p: string, a: string) => `${p}-${a}`, '')}`
+        })
+      }
+    }
+  } catch (e) {
+    Sentry.error(e)
+  }
+}
+
+// check for user action OTHER and make it to POST_BB or STRADDLE
+function validateRoundDetails(roundDetails: any, bigBlind: number) {
+  const preflop = []
+
+  // fix for user action is Other
+  if (roundDetails['PRE FLOP']) {
+    roundDetails['PRE FLOP'].forEach((playerAction) => {
+      const userAction = playerAction.ACTION
+      const amount = playerAction.AMOUNT
+
+      // case for straddle, post bb
+      if (userAction === 'OTHER') {
+        if (amount == 0) {
+          return // filter out actions with OTHER and 0 amount
+        }
+
+        if (amount == bigBlind) {
+          playerAction.ACTION = 'POSTBB'
+        } else if (amount == 2 * bigBlind) {
+          playerAction.ACTION = 'STRADDLE'
+        }
+      }
+
+      preflop.push(playerAction)
+    })
+  }
+  roundDetails['PRE FLOP'] = preflop
+
+  try {
+    // fix user action order issue
+    for (const round in roundDetails) {
+      if (Array.isArray(roundDetails[round])) {
+        validateRound(roundDetails[round])
+        roundDetails[round] = roundDetails[round].sort((a, b) => {
+          return getUnixTimeStamp(a.TIME, 'HH-mm-ss-SSS') - getUnixTimeStamp(b.TIME, 'HH-mm-ss-SSS')
+        })
+      }
+    }
+  } catch (e) {
+    Logger.error(e)
+  }
+}
+
 function getRoundDetails(this: TableConnector, roundDetails: any) {
   const result = { preFlop: [], flop: [], turn: [], river: [] }
 
@@ -112,16 +191,16 @@ function processGameHandHistoryDetails(this: TableConnector, response: any) {
     const hands: any = Object.values(source.data.hands)
 
     for (const hand of hands) {
-      const roundDetails = getRoundDetails.call(this, hand.roundDetails)
+      let smallBlind = hand.smallBlind
+      let bigBlind = hand.bigBlind
 
-      let smallBlind = ''
-      let bigBlind = ''
-      roundDetails?.preFlop.forEach(user => {
-        if (user.userAction === 'SB')
-          smallBlind = user.amount
-        if (user.userAction === 'BB')
-          bigBlind = user.amount
-      })
+      if (!smallBlind || !bigBlind) {
+        smallBlind = this.gameState.gameSmallBlind
+        bigBlind = this.gameState.gameBigBlind
+      }
+
+      validateRoundDetails(hand.roundDetails, bigBlind)
+      const roundDetails = getRoundDetails.call(this, hand.roundDetails)
 
       result.handHistory.push({
         handId: this.parseInt(hand.handId),
@@ -134,7 +213,8 @@ function processGameHandHistoryDetails(this: TableConnector, response: any) {
         roundDetails,
         totalPot: this.parseFloat(hand.totalPot),
         bigBlind,
-        smallBlind
+        smallBlind,
+        ante: hand.ante ?? 0
       })
     }
   }

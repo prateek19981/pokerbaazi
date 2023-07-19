@@ -1,19 +1,19 @@
-import { Alert, ScrollView, View } from 'react-native'
-import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
+import { Alert, ScrollView, View } from 'react-native'
 
 import { CustomImage, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
+import { config } from '@config'
+import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device } from '@utils'
 import { CleverTap, config as apiConfig, Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
-import { SnackbarStatus } from '@constants'
-import { config } from '@config'
 import { translate } from '@translate'
 
-import { makeStyles } from './app-debug.styles'
 import { AppTheme } from '../../models/app-static-config'
+import { makeStyles } from './app-debug.styles'
 
 export const AppDebug = observer(() => {
   const store = useStores()
@@ -250,7 +250,7 @@ export const AppDebug = observer(() => {
       title: 'Enable System Theme',
       onPress: () => store.AppStaticConfigStore.setAppTheme(AppTheme.DEFAULT),
       value: store.AppStaticConfigStore.appTheme === AppTheme.DEFAULT
-    }
+    },
   ]
 
   const navigationItems = [

@@ -1,22 +1,27 @@
+import { observer } from 'mobx-react-lite'
 import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
-import { observer } from 'mobx-react-lite'
 
 import { CustomText, Icon, OverlapCardHolder, ScreenHeader } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate } from '@utils'
-import { useTheme } from '@theme'
-import { useStores } from '@models'
 import { API_GAME_NAME_TYPES } from '@constants'
+import { useStores } from '@models'
+import { useTheme } from '@theme'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 
 import { DrawerHandHistoryItemModalTopNavigator } from '../../navigation/hand-history-item-modal-navigator'
 
+import { useNavigation } from '@react-navigation/core'
+import { HandReplayButton } from '../poker-table-replayer'
 import { makeStyles } from './drawer-hand-history-item-modal.styles'
 
 interface DrawerHandHistoryItemModalProps {
   route: {
     params: {
-      handData: any
       internalRef: string
+      hands: any
+      index: number
+      tableId: any
+      miniGamesTypeId: any
     }
   }
 }
@@ -25,21 +30,37 @@ export const DrawerHandHistoryItemModal = observer((props:DrawerHandHistoryItemM
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
+  const navigation = useNavigation()
 
   const [isLoading, setLoading] = useState(true)
-  const { handData, internalRef } = props?.route?.params || {}
+  const { internalRef, hands, index, tableId, miniGamesTypeId } = props?.route?.params || {}
+  const handData = hands?.[index]
   const sessionData = store.GamingHistoryStore.sessionData[internalRef] || {}
 
   const { handId, bigBlind, startDateTime, playerCards, tableCards, tableRitCards, winLoss } = handData
-
+  const gameName = API_GAME_NAME_TYPES[sessionData.gameName] || 'tournament'
   const isWinning = +winLoss > 0
   useEffect(() => {
     (async () => {
       setLoading(true)
-      await store.GamingHistoryStore.getHandHistoryDetail(API_GAME_NAME_TYPES[sessionData.gameName] || 'tournament', handId)
+      await store.GamingHistoryStore.getHandHistoryDetail(gameName, handId)
       setLoading(false)
     })()
   }, [handId])
+
+  function handleHandReplay() {
+    const name = sessionData.gameName || 'tournament'
+    trackCustomEventFirebase(TRACK_EVENTS.HAND_HISTORY_SESSION_HAND_ID_REPLAYER_CLICKED, store.AuthStore, {
+      big_blind: bigBlind,
+      list_type: name,
+      game_type: miniGamesTypeId,
+      table_id: tableId,
+      hand_id: handData.handId
+    })
+    navigation.navigate('PokerTableReplayer', { index, handHistoryList: hands, isAPIHandHistory: true, tableId, gameName: name, miniGamesTypeId })
+  }
+
+  const showHandPlayButton = store.AppStaticConfigStore?.handReplayerConfig?.enabledForAPI
 
   return (
     <View style={styles.Container}>
@@ -71,7 +92,8 @@ export const DrawerHandHistoryItemModal = observer((props:DrawerHandHistoryItemM
           </View>
         </View>
       </View>
-      <DrawerHandHistoryItemModalTopNavigator handData={handData} sessionData={sessionData} isLoading={isLoading}/>
+      <DrawerHandHistoryItemModalTopNavigator handData={handData} sessionData={sessionData} miniGamesTypeId={miniGamesTypeId} tableId={tableId} isLoading={isLoading}/>
+      {showHandPlayButton && <HandReplayButton onPress={handleHandReplay} style={styles.HandReplayButton} shortButton/>}
     </View>
   )
 })

@@ -1,10 +1,10 @@
-import React from 'react'
+import React, { useCallback } from 'react'
 import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
 import { CardView, CustomText, CustomTouchableOpacity, OverlapCardHolder } from '@components'
-import { convertNumberToCommasKLC, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 
@@ -81,6 +81,8 @@ const DetailItem = (props) => {
 interface DetailProps {
   sessionData: any
   handData: any
+  miniGamesTypeId: any
+  tableId: any
 }
 
 export const Detail = observer((props:DetailProps) => {
@@ -88,10 +90,21 @@ export const Detail = observer((props:DetailProps) => {
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const { handData } = props
+  const { handData, sessionData, miniGamesTypeId, tableId } = props
   const { bigBlind, handId } = handData
 
   const { flop, preFlop, river, turn } = store.GamingHistoryStore.handsData[handId]?.detailList || {}
+
+  useFocusEffect(useCallback(() => {
+    trackCustomEventFirebase(TRACK_EVENTS.HAND_SESSION_TABS_CLICKED, store.AuthStore, {
+      big_blind: bigBlind,
+      list_type: sessionData.gameName || 'tournament',
+      game_type: miniGamesTypeId,
+      table_id: tableId,
+      hand_id: handData.handId,
+      tab: 'Details'
+    })
+  }, []))
 
   return (
     <ScrollView style={styles.FullFlex}>

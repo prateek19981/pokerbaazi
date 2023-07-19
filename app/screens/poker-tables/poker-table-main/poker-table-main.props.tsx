@@ -13,6 +13,7 @@ export interface PokerTableMainProps {
         showTutorial?: false
       }[]
       blockerType?: any
+      hideHandHistoryModal?: boolean
     },
   }
 }

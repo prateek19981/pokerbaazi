@@ -153,4 +153,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     width: TAB_WIDTH,
   },
+  HandReplayButton: {
+    position: 'absolute',
+    width: 48,
+    right: 24,
+    bottom: 54,
+  }
 })

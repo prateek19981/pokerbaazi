@@ -2,6 +2,7 @@ import reverse from 'lodash/reverse'
 import { RoomHandler, SfsConnector } from '../../connector'
 import { Sentry } from '@baazi-games/rn-services-sentry'
 import { GAME_HAND_HISTORY, ZOOM_GAME_HAND_HISTORY } from '../sfs-connector-methods'
+import { roomManager } from '../../room-manager'
 
 function getCardRank(this: SfsConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -53,6 +54,8 @@ function getPlayerDetails(this: SfsConnector, playerDetails: any, numberOfHoleCa
         isFold: this.parseBool(player.isFold),
         isMuck: this.parseBool(player.isMuck),
         handRank: player.handRankList.map((item) => ({ rank: item.handRank, isWin: item.isWin })),
+        seatId: this.parseInt(player.seatId),
+        startingChips: this.parseFloat(player.startingChips),
       })
     })
   }
@@ -99,7 +102,7 @@ function getRoundDetails(this: SfsConnector, roundDetails: any, playerDetailsDat
   return result
 }
 
-function processGameHandHistoryDetails(this: SfsConnector, response: any) {
+function processGameHandHistoryDetails(this: RoomHandler, response: any) {
   const source = response
   const result: any = { success: true, handHistory: [] }
 
@@ -117,14 +120,13 @@ function processGameHandHistoryDetails(this: SfsConnector, response: any) {
 
       const roundDetails = getRoundDetails.call(this, hand.playerActionDetailMap, hand.playerDetailsData)
 
-      let smallBlind = ''
-      let bigBlind = ''
-      roundDetails?.preFlop.forEach(user => {
-        if (user.userAction === 'SB')
-          smallBlind = user.amount
-        if (user.userAction === 'BB')
-          bigBlind = user.amount
-      })
+      let smallBlind = hand.smallBlind
+      let bigBlind = hand.bigBlind
+
+      if (!smallBlind || !bigBlind) {
+        smallBlind = this.gameState.gameSmallBlind
+        bigBlind = this.gameState.gameBigBlind
+      }
 
       result.handHistory.push({
         handId: this.parseInt(hand.handId),
@@ -137,7 +139,7 @@ function processGameHandHistoryDetails(this: SfsConnector, response: any) {
         communityCards,
         communityCardsRIT,
         bigBlind,
-        smallBlind
+        smallBlind,
       })
     }
   }
@@ -155,10 +157,12 @@ async function getZoomHandHistory(this:SfsConnector, uniquePlayerId:number, room
       throw (new Error(`${roomName} not connected`))
     }
 
+    const roomHandler = roomManager.getRoomUsingUniquePlayerId(uniquePlayerId).roomHandler
+
     const response: any = await this.emitAsync(ZOOM_GAME_HAND_HISTORY, params, roomName, [
       {
         triggerAction: ZOOM_GAME_HAND_HISTORY,
-        processMethod: processGameHandHistoryDetails,
+        processMethod: processGameHandHistoryDetails.bind(roomHandler),
       },
     ])
     return response[ZOOM_GAME_HAND_HISTORY]

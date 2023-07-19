@@ -28,6 +28,7 @@ import { PubSubServiceAdapter, ACTIVE_SERVICE, PUSHER_EVENT_CONSTANTS } from '@s
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
 
   const isTutorial = props?.route?.params?.openTableIds?.[0]?.showTutorial || false
+  const hideHandHistoryModal = props?.route?.params?.hideHandHistoryModal ?? false
 
   const store = useStores()
   const userId = store.AuthStore.userId
@@ -269,6 +270,16 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       Logger.log(`PokerTableMain - UNMOUNT`)
     }
   }, [])
+
+  // Incase of PokerTable launched from hand player
+  // Hand history modal must be visible, hide it to show poker table
+  useFocusEffect(
+    useCallback(() => {
+      if (hideHandHistoryModal) {
+        sharedComponents?.componentsRef.handHistory?.current?.hide()
+      }
+    }, [hideHandHistoryModal]),
+  )
 
   useFocusEffect(
     useCallback(() => {

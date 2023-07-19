@@ -1,15 +1,16 @@
-import React, { useCallback } from 'react'
 import { observer } from 'mobx-react-lite'
+import React, { useCallback } from 'react'
 
 import { CustomTouchableOpacity, Icon } from '@components'
-import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { colors } from '@theme'
 import { useStores } from '@models'
+import { colors } from '@theme'
+import { trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
-import { styles } from './table-hand-history-button.styles'
+import { getGameNameFromGameState, HandHistoryAnimatedButton } from '@screens'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
+import { styles } from './table-hand-history-button.styles'
 
 interface TableTopUpProps {
   sharedComponents : SharedComponentsRef
@@ -21,6 +22,12 @@ export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = 
   const { sharedComponents, table } = props
 
   const store = useStores()
+  const { firstHandPlayed, animatedHandHistoryIconShown } = store.AppStateStore
+  const { handReplayerConfig } = store.AppStaticConfigStore
+  const handReplayerEnabled =
+    (table?.newGameEngine && handReplayerConfig?.enabledForNGE) || (!table?.newGameEngine && handReplayerConfig?.enabledForOGE)
+
+  const showAnimatedHandHistoryButton = handReplayerEnabled && firstHandPlayed && !animatedHandHistoryIconShown
 
   const handleHandHistory = useCallback(() => {
     const { gameState } = table.c
@@ -33,7 +40,10 @@ export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = 
         isPracticeGame: gameState?.isPracticeGame,
         isPrivateTable: gameState?.isPrivateTable,
         isSng: gameState?.isSng,
-        isTournament: gameState?.isTourney
+        isTournament: gameState?.isTourney,
+        list_type: getGameNameFromGameState(gameState),
+        game_type: table?.gameId,
+        table_id: table.id,
       },
     )
     sharedComponents.handHistory.current && sharedComponents.handHistory.current.show()
@@ -42,7 +52,9 @@ export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = 
   if (table.isTableClosed || table.isTutorial) {
     return null
   } else {
-    return (
+    return showAnimatedHandHistoryButton ? (
+      <HandHistoryAnimatedButton style={styles.ButtonHand} onPress={handleHandHistory} />
+    ) : (
       <CustomTouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
         <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
       </CustomTouchableOpacity>

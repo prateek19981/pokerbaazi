@@ -48,6 +48,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: isDark ? colors.palette.black27 : colors.palette.greyBEB
   } as ViewStyle,
 
+  ItemHandIdContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
   HeaderLeftText: {
     fontSize: 10,
     lineHeight: 15,
@@ -164,5 +169,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Icon: {
     paddingHorizontal: 2
-  } as ViewStyle
+  } as ViewStyle,
+
+  HandPlayButton: {
+    height: 18,
+    aspectRatio: 1,
+    borderRadius: 10,
+    borderWidth: 0.5,
+    borderColor: colors.palette.white,
+    backgroundColor: colors.palette.black46,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingLeft: 2,
+    marginRight: 10,
+  }
 })
