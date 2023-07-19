@@ -51,6 +51,8 @@ const withdrawActions = (self) => ({
     self.commissionTdsPercent = data.commission_tds_percent || 0
     self.minimumWithdrawLimit = data.min_withdrawable_amount_limit ?? 50
     self.minimumCommissionWithdrawLimit = data.min_comm_withdrawable_amount_limit ?? 50
+    self.instantWithdrawalAvailableCount = data.instant_withdrawal_available_count || 0
+    self.instantWithdrawalMaxCount = data.instant_withdrawal_max_count || 0
   },
 
   getWithdrawLimits: flow(function* () {
@@ -223,6 +225,8 @@ export const WithdrawModel = types
     isFraud: false,
     minimumWithdrawLimit: 50,
     minimumCommissionWithdrawLimit: 50,
+    instantWithdrawalAvailableCount: 0,
+    instantWithdrawalMaxCount: 0,
     perTransactionAmountLimit: 0,
     dailyTransactionAmountLimit: 0,
     dailyTransactionAmountLimitUsed: 0,

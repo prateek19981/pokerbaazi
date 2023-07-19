@@ -43,9 +43,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ContentContainer: {
-    paddingTop: 25,
+    paddingTop: 10,
     paddingBottom: 62,
   } as ViewStyle,
+
+  InstantWithdrawAvailable: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 8,
+    paddingHorizontal: 15
+  } as ViewStyle,
+
+  EmptyView: {
+    height: 15
+  } as ViewStyle,
+
+  InstantWithdrawAvailableText: {
+    color: isDark ? colors.palette.whiteEA : colors.palette.black933,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    marginHorizontal: 10,
+    textAlign: 'center'
+  } as TextStyle,
 
   WithdrawalAvailableBalance: {
     flexDirection: 'row',
@@ -451,6 +471,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 17,
     color: colors.palette.greyFC,
   },
+  PopUpText3: {
+    fontSize: 12,
+    lineHeight: 17,
+    color: colors.palette.greyFC,
+    fontWeight: 'bold'
+  },
   PopUpRightContent: { width: '95%', paddingTop: 2 },
 
   DetailsView: { flexDirection: 'row', width: '100%', justifyContent: 'space-between', paddingVertical: 20 },
@@ -487,6 +513,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1,
     // borderRadius: 1,
     // borderRightColor: colors.palette.transparent,
+    borderColor: colors.palette.greyFC,
+    marginLeft: 5,
+  },
+  DashLine3: {
+    width: 1,
+    height: 215,
+    borderStyle: 'dashed',
+    borderWidth: 1,
     borderColor: colors.palette.greyFC,
     marginLeft: 5,
   },

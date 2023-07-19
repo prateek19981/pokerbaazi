@@ -84,6 +84,8 @@
     "wrongOtp": "Incorrect OTP",
     "successWithdraw": "Your withdrawal request was successful",
     "pendingWithdraw":"Your withdrawal request was Pending",
+    "instantWithdrawAvailableMessage": "Upto __COUNT__ instant withdrawal available per day",
+    "instantWithdrawalNote": "Each day, you will be permitted to make only __COUNT__ instant withdrawal transaction.",
     "depositLimitHeader": "Deposit Limits",
     "depositLimitMessage": "Deposit Limit editing is a Responsible Gaming feature introduced by team PokerBaazi which allows you to modify the default deposit limits assigned to your account. Until the completion of your KYC, your lifetime deposit limit is capped at ₹30,000",
     "selfExclusionHeader": "Self Exclusion",

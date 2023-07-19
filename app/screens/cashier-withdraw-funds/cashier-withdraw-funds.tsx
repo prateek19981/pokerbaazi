@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomButton, CustomImage, CustomText, CustomTouchableOpacity, Icon, LinearProgress, LoadProgress, OtpModal, ScreenHeader } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, fixedToDecimal, images, trackCustomEventFirebase, trackEventCleverTap, TRACK_EVENTS, transformDateTime } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, Device, fixedToDecimal, images, trackCustomEventFirebase, trackEventCleverTap, TRACK_EVENTS, transformDateTime, convertNumberToString } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -12,6 +12,7 @@ import { translate } from '@translate'
 import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
 
 import SummaryIcon from './assets/summary-icon.svg'
+import InstantWithdrawIcon from './assets/instant-withdraw-icon.svg'
 import TDSIcon from './assets/tds-icon.svg'
 import BalanceMechanics from './assets/balance-mechanics-icon.svg'
 
@@ -44,6 +45,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     feePercentage,
     winBalance,
     tdsPercentage,
+    instantWithdrawalAvailableCount,
+    instantWithdrawalMaxCount
   } = store.WithDrawStore
   const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = store.OtpStore
   const { kycRemainingSteps, personalInformation } = store.UserStore
@@ -91,10 +94,16 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const renderLimitItem = (item) => {
+    if (item.item.coinsGeneratedMin > 1000000) {
+      return null
+    }
+    const min = item.item.coinsGeneratedMin > 0 ? convertNumberToCommasKLC(item.item.coinsGeneratedMin) : ""
+    const max = item.item.coinsGeneratedMin < 1000000 ? addCommasToNumber(item.item.coinsGeneratedMax) : ""
+    const separator = item.item.coinsGeneratedMin === 0 ? "Upto " : item.item.coinsGeneratedMax > 1000000 ? " & Above" : " - "
     return (
       <View style={styles.PopUpRowView}>
         <View style={styles.PopUpFirstColumnBoxView}>
-          <CustomText style={styles.PopUpFirstColumnText}>{item.item.coinsGeneratedMin > 0 ? item.item.coinsGeneratedMin + '-' : 'Upto '}{item.item.coinsGeneratedMax}</CustomText>
+          <CustomText style={styles.PopUpFirstColumnText}>{min}{separator}{max}</CustomText>
         </View>
         <View style={styles.PopUpSecondColumn}>
           <CustomText style={styles.PopUpSecondColumnText}>{item.item.limit}</CustomText>
@@ -115,7 +124,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <View style={styles.TopOuterCircle}>
               <View style={styles.TopInnerCircle} />
             </View>
-            <View style={styles.DashLine} />
+            {instantWithdrawalMaxCount > 0 ? <View style={styles.DashLine3} />
+              : <View style={styles.DashLine} />}
             <View style={styles.BottomOuterCircle}>
               <View style={styles.BottomInnerCircle} />
             </View>
@@ -125,6 +135,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <CustomText style={styles.PopUpText2}>You can withdraw up
               to {'\u20B9'}{convertNumberToCommasKLC(dailyTransactionAmountLimit, false, true)} instantly every
               day</CustomText>
+            {instantWithdrawalMaxCount > 0 &&
+              <CustomText style={styles.PopUpText3}>{translate("accountApi.instantWithdrawalNote").replace("__COUNT__", convertNumberToString(instantWithdrawalMaxCount))}
+              </CustomText>
+            }
 
             <View style={styles.TableView}>
               <View style={styles.PopUpRowView}>
@@ -164,7 +178,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <View style={styles.TopOuterCircle}>
               <View style={styles.TopInnerCircle} />
             </View>
-            <View style={styles.DashLine} />
+            {instantWithdrawalMaxCount > 0 ? <View style={styles.DashLine3} />
+              : <View style={styles.DashLine} />}
             <View style={styles.BottomOuterCircle}>
               <View style={styles.BottomInnerCircle} />
             </View>
@@ -173,6 +188,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <CustomText style={styles.PopUpText1}>Transaction Limit Exceeded</CustomText>
             <CustomText style={styles.PopUpText2}>Withdrawals more
               than {'\u20B9'}{convertNumberToCommasKLC(perTransactionAmountLimit, false, true)} cannot be instant</CustomText>
+
+            {instantWithdrawalMaxCount > 0 &&
+              <CustomText style={styles.PopUpText3}>{translate("accountApi.instantWithdrawalNote").replace("__COUNT__", instantWithdrawalMaxCount)}
+              </CustomText>
+            }
 
             <View style={styles.TableView}>
               <View style={styles.PopUpRowView}>
@@ -262,7 +282,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       })
       return
     }
-    if (withdrawalAmount && dailyTransactionAmountLimitUsed + Number(withdrawalAmount) > dailyTransactionAmountLimit) {
+    if (withdrawalAmount && (dailyTransactionAmountLimitUsed + Number(withdrawalAmount) > dailyTransactionAmountLimit || (!instantWithdrawalAvailableCount && instantWithdrawalAvailableCount < instantWithdrawalMaxCount))) {
       store.ToasterStore.showDialogWithView({
         status: DIALOG_STATE.REQUESTED,
         header: 'accountApi.dailyLimitExhaustHeading',
@@ -473,6 +493,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
           )}
           <ScrollView style={styles.Container} keyboardShouldPersistTaps={'handled'}>
+              {instantWithdrawalAvailableCount > 0 ? <CardView style={styles.InstantWithdrawAvailable}>
+                <InstantWithdrawIcon/>
+                <CustomText style={styles.InstantWithdrawAvailableText}>{translate("accountApi.instantWithdrawAvailableMessage").replace("__COUNT__", instantWithdrawalAvailableCount)}</CustomText>
+              </CardView>
+                : <View style={styles.EmptyView} />
+              }
             <View style={styles.ContentContainer}>
               <View style={styles.WithdrawalAvailableBalance}>
                 <CustomText style={styles.WithdrawalAvailableBalanceText1}>Withdrawable Balance</CustomText>
