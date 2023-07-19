@@ -1540,6 +1540,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.postBlinds?.current?.hide()
       } else if (event === 'table-waiting-list-show') {
         // Sometime BE is not handling this case
+        if (table?.newGameEngine && !store.AppStaticConfigStore.joinWaitListConfig?.enabledForNGE) {
+          return
+        }
+
         if (!gameState?.userSeated && (gameState?.userSeatId === -1 || gameState?.userSeatId === null) && gameState?.userSeats.length === gameState?.gameNumberOfSeats) {
           modals.joinWaitingList?.current?.show(params)
         }

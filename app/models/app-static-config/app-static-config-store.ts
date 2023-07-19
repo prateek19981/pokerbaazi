@@ -54,7 +54,7 @@ import { specialSeriesConfig } from './special-series-config'
 import { gameTableComponentsConfig } from './game-table-components-config'
 import { supportConfig } from './static-support-config'
 import { rabbitCardsConfig } from './static-rabbit-cards-config'
-
+import { joinWaitListConfig } from './static-join-waitlist-config'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
 export const AppStaticConfigData = {
@@ -111,7 +111,8 @@ export const AppStaticConfigData = {
   gameTableComponentsConfig,
   supportConfig,
   rabbitCardsConfig,
-  ngeEnvConfig
+  ngeEnvConfig,
+  joinWaitListConfig
 }
 
 export enum AppTheme {
@@ -215,6 +216,8 @@ const staticConfigActions = (self) => ({
         if (data.moreConfig) self.moreConfig = data.moreConfig
 
         if (data.ngeEnvConfig) self.ngeEnvConfig = data.ngeEnvConfig
+
+        if (data.joinWaitListConfig) self.joinWaitListConfig = data.joinWaitListConfig
 
         const homeConfig = data.homeConfig
 
@@ -363,7 +366,8 @@ export const AppStaticConfigModel = types
     specialSeriesConfig: types.frozen<any>(AppStaticConfigData.specialSeriesConfig),
     gameTableComponentsConfig: types.frozen<any>(AppStaticConfigData.gameTableComponentsConfig),
     rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
-    ngeEnvConfig: types.frozen<any>(AppStaticConfigData.ngeEnvConfig)
+    ngeEnvConfig: types.frozen<any>(AppStaticConfigData.ngeEnvConfig),
+    joinWaitListConfig: types.frozen<any>(AppStaticConfigData.joinWaitListConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false
