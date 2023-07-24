@@ -8,7 +8,7 @@ import { config } from '@config'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device } from '@utils'
-import { CleverTap, config as apiConfig, Logger, UpdateAppIcon } from '@services'
+import { ApiService, CleverTap, config as apiConfig, Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 
@@ -36,6 +36,11 @@ export const AppDebug = observer(() => {
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
   const navigateTo = useRef((item) => {
+    if (item.redirectionParams?.redirectionUrl === config.POKER_SHOTS) {
+      item.redirectionParams.redirectionUrl = item.redirectionParams.redirectionUrl
+        .replace('__USER_ID_', store.AuthStore.userId)
+        .replace('__AUTH_TOKEN__', ApiService.getInstance().getAuthToken())
+    }
     deeplinkNavigate(navigation, item, store)
     store.DebuggerStore.setShowDebugModal(false)
   }).current
@@ -76,11 +81,6 @@ export const AppDebug = observer(() => {
     }
     // }
   }).current
-
-  const openNps = () => {
-    store.DebuggerStore.setShowDebugModal(false)
-    navigation.navigate('NpsHomeScreen')
-  }
 
   const openVideoPlayer = () => {
     const { learnVideoConfig } = store.AppStaticConfigStore
@@ -262,6 +262,19 @@ export const AppDebug = observer(() => {
       redirectionParams: { redirectionUrl: 'Storybook' }
     },
     {
+      key: 'network-logs',
+      type: 'navigation',
+      title: 'Network Logs',
+      onPress: handleOpenNetworkLogs,
+    },
+    {
+      key: 'poker-shots',
+      type: 'navigation',
+      title: 'PokerShots',
+      redirectionType: REDIRECTION_TYPE.WEBLINK,
+      redirectionParams: { redirectionUrl: config.POKER_SHOTS, browserRedirection: 'internal' }
+    },
+    {
       key: 'fantasy-cricket',
       type: 'navigation',
       title: 'Fantasy Cricket',
@@ -283,24 +296,11 @@ export const AppDebug = observer(() => {
       redirectionParams: { redirectionUrl: REDIRECTION_TYPE.CHAT_BOT }
     },
     {
-      key: 'network-logs',
-      type: 'navigation',
-      title: 'Network Logs',
-      onPress: handleOpenNetworkLogs,
-    },
-    {
       key: 'interactive-tutorial',
       type: 'navigation',
       title: 'Interactive Tutorial',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       onPress: openTutorial
-    },
-    {
-      key: 'national-poker-series',
-      type: 'navigation',
-      title: 'National Poker Series',
-      redirectionType: REDIRECTION_TYPE.SCREEN,
-      onPress: openNps
     },
     {
       key: 'open-floating-player',
@@ -314,13 +314,6 @@ export const AppDebug = observer(() => {
       title: 'Dial Pad',
       redirectionType: REDIRECTION_TYPE.DIAL_NUMBER,
       redirectionParams: { redirectionUrl: '+919876543210' }
-    },
-    {
-      key: 'pusher-leaderboard',
-      type: 'navigation',
-      title: 'Pusher Leaderboard Test',
-      redirectionType: REDIRECTION_TYPE.SCREEN,
-      redirectionParams: { redirectionUrl: 'PusherLeaderboard' }
     }
   ]
 

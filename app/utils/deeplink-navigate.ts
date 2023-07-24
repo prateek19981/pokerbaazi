@@ -102,7 +102,8 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
       if (item.redirectionParams?.extraParams?.fullBrowser && parseBool(item.redirectionParams?.extraParams?.fullBrowser)) {
         await openFullInternalBrowser(item.redirectionParams.redirectionUrl, (item.redirectionParams?.extraParams?.headerColor ? item.redirectionParams?.extraParams?.headerColor : colors.palette.blue04))
       } else {
-        navigation.push(isLoggedIn ? 'BrowserView' : 'GuestBrowserView', {
+        const navigationMethod = navigation.push || navigation.navigate
+        navigationMethod(isLoggedIn ? 'BrowserView' : 'GuestBrowserView', {
           source,
           uri: item.redirectionParams.redirectionUrl,
           title: item.redirectionParams.browserHeaderName ? item.redirectionParams.browserHeaderName : 'PokerBaazi',

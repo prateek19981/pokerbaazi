@@ -3,7 +3,7 @@ import { flow, Instance, types } from 'mobx-state-tree'
 
 import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent, RootNavigation } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
-import { Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, setAuthToken } from '@services'
+import { ApiService, Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 
@@ -185,7 +185,7 @@ const rootAppStateActions = (self) => {
             const isNewGameTableOpened = self.PokerTables.openTables.find(table => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
             if (reason === 'reconnect') {
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(true)
-              setAuthToken(firebaseIdToken)
+              ApiService.getInstance().setAuthToken(firebaseIdToken)
               if (firebaseIdToken) {
                 self.sfsMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }

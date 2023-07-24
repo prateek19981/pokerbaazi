@@ -3,7 +3,7 @@ import includes from 'lodash/includes'
 
 import { Device, Storage, getCommonParams, addLoginEvent, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt, getAvatarIcon, getGameLoginParams, getAppInstanceId, getGameLoginLocationCheckParams } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
-import { ChatBot, Firestore, Logger, Sentry, SfsConnector, Api, ERROR_CODES, API_OK, setAuthToken, updateFirebaseConfig } from '@services'
+import { ApiService, ChatBot, Firestore, Logger, Sentry, SfsConnector, Api, ERROR_CODES, API_OK, updateFirebaseConfig } from '@services'
 import { config } from '@config'
 import { translate } from '@translate'
 
@@ -98,7 +98,7 @@ const authSessionActions = (self) => ({
         // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
         const firebaseIdToken = yield user.getIdToken(force)
         // ApiService.getInstance(firebaseIdToken) // Initialize ApiService
-        setAuthToken(firebaseIdToken)
+        ApiService.getInstance().setAuthToken(firebaseIdToken)
         updateFirebaseConfig()
         // const params = { key: 'info_params', value: ['personal_info'] }
         // const profileResponse = yield Api.getProfileDetails(params)
@@ -262,7 +262,7 @@ const authSessionActions = (self) => ({
           try {
             // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
             const firebaseIdToken = yield user.getIdToken(force)
-            setAuthToken(firebaseIdToken) // Initialize ApiService
+            ApiService.getInstance().setAuthToken(firebaseIdToken) // Initialize ApiService
             updateFirebaseConfig()
             let userSessionData = null
             let gameAuthToken = ''
@@ -475,7 +475,7 @@ const authSessionActions = (self) => ({
     if (Device.isSchool) {
       yield self.clearUserSchoolSessionData()
     }
-    setAuthToken('')
+    ApiService.getInstance().setAuthToken('')
     yield Api.gameLogout()
     // Logout from firebase
     yield signOutFirebase()
