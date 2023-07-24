@@ -404,8 +404,10 @@ async function processGameSeatInfo(this:RoomHandler, params) {
       }
     })
   } else {
+    // When user reserves seat, user's original name is coming in game.seat_info
+    // once take seat is successful, user's name is coming as "Anon"
     const leftUsers = this.userList.filter(
-      ({ username: id1 }) => !seatDataList.find(({ userName: id2 }) => id2 === id1),
+      (user) => !seatDataList.find((_user) => _user.userName === user.username || (_user.userName.includes('Anon') && (_user.seatId - 1) === user.seatId)),
     )
     if (leftUsers.length) {
       leftUsers.forEach(user => {
