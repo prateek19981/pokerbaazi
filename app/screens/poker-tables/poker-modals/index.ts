@@ -44,3 +44,5 @@ export * from './poker-modal-hand-strength-meter/poker-modal-hand-strength-meter
 export * from './poker-modal-hand-strength/poker-modal-hand-strength'
 export * from './poker-modal-straddle/poker-modal-straddle'
 export * from './poker-modal-missions/poker-modal-missions'
+export * from './poker-modal-ev-chop-action/poker-modal-ev-chop-action'
+export * from './poker-modal-game-message/poker-modal-game-message'

@@ -51,6 +51,7 @@ async function processSeatInfo(this: Connector, params: any, animate: boolean) {
       stake: this.parseFloat(user.userChips),
       state,
       cards: getUserCards.call(this, user.userName),
+      // opted For EV Chop
     })
   })
 

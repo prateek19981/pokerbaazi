@@ -1498,4 +1498,13 @@ export const images = {
   'image_bad_beat_blur_bg': getSource(require('../../screens/bad-beat-counter/components/my-bad-beats/assets/my-bad-beats-blur-bg.webp')),
   'image_no_bad_beat_given': getSource(require('../../screens/bad-beat-counter/assets/no-bad-beat-given.webp')),
   'image_no_bad_beat_received': getSource(require('../../screens/bad-beat-counter/assets/no-bad-beat-received.webp')),
+  'image_timer': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-ev-chop-action/assets/timer.webp')),
+  'image_message_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-game-message/assets/table-message-bg.webp')),
+  'image_ev_timer_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-game-message/assets/table-ev-pot-bg.webp')),
+  'image_no_ev_cta_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-game-message/assets/no-ev-cta-bg.webp')),
+  'image_ev_cta_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-game-message/assets/ev-cta-bg.webp')),
+  'image_ev_line_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-history/assets/ev-line-bg.webp')),
+  'image_ev_used_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-history/assets/ev-used-bg.webp')),
+  'image_drawer_ev_line_bg': getSource(require('../../screens/drawer-hand-history-item-modal/assets/ev-chop-line-bg.webp')),
+  'image_drawer_ev_line_bg_dark': getSource(require('../../screens/drawer-hand-history-item-modal/assets/ev-chop-line-bg-dark.webp')),
 }

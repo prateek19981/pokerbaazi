@@ -45,7 +45,8 @@ export enum TABLE_EVENT {
   RESET_TABLE = 'game.reset_data',
   JOIN_SIMILAR_TABLE = 'game.join_similar_table',
   MESSAGE = 'game.message',
-  AOF_REMOVE_CHIPS = 'afgame.hand_end_buyout'
+  AOF_REMOVE_CHIPS = 'afgame.hand_end_buyout',
+  EV_CHOP_ACTION = 'game.ev_chop_action'
 }
 
 export enum ZOOM_LOBBY_EVENT {

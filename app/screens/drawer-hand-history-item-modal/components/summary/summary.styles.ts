@@ -17,6 +17,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.greyEB,
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  HeaderLeft: {
+    flexDirection: 'row'
   } as ViewStyle,
 
   BodyContainer: {
@@ -107,5 +112,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   Icon: {
     paddingHorizontal: 2
-  } as ViewStyle
+  } as ViewStyle,
+
+  EVBadge: {
+    borderColor: isDark ? colors.palette.grey16 : colors.palette.orange32,
+    borderWidth: 0.3,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.orange04,
+    borderRadius: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'flex-end',
+    marginRight: 6
+  } as ViewStyle,
+
+  EVUsed: {
+    color: colors.palette.redF27,
+    fontFamily: fonts.medium,
+    fontSize: 10,
+    lineHeight: 12,
+    paddingVertical: 2,
+    paddingHorizontal: 4
+  } as TextStyle
 })

@@ -1386,6 +1386,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.advanceAction?.current?.reset()
       } else if (event === 'table-maintenance-message-show') {
         modals.tourneyMessage?.current?.show(params.gameTableMessagesDetails)
+      } else if (event === 'table-player-ev-chop-action-show') {
+        modals.evChopAction?.current?.show(params)
+      } else if (event === 'table-player-ev-chop-action-hide') {
+        modals.evChopAction?.current?.hide(params)
+      } else if (event === 'table-game-message-show') {
+        modals.gameMessage?.current?.show(params)
+      } else if (event === 'table-game-message-hide') {
+        modals.gameMessage?.current?.hide(params)
       } else if (event === 'table-tourney-message-show') {
         const isSng = gameState?.isSng
         if (isSng && params.gameTableMessagesDetails) {

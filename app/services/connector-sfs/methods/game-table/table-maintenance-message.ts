@@ -7,6 +7,11 @@ const AUTO_HIDE_MESSAGE_TIME = 3000
 async function processTableMaintenanceMessage(this: SfsConnector, response) {
   const messageId = this.parseInt(response.messageID)
   const maintenanceData: any = { }
+  const gameMessage = {
+    messageID: 0,
+    message: '',
+    isShowMessage: false
+  }
 
   maintenanceData.gameTableMessagesDetails = {
     id: messageId,
@@ -22,6 +27,16 @@ async function processTableMaintenanceMessage(this: SfsConnector, response) {
     maintenanceData.showTableMessages = true
 
     this.fireAnimationEvent('table-maintenance-message-show', maintenanceData)
+  } else if (messageId === 6) {
+    gameMessage.isShowMessage = response.isShowMessage
+    gameMessage.messageID = response?.messageID
+    gameMessage.message = response?.message
+
+    if (gameMessage.isShowMessage) {
+      this.fireAnimationEvent('table-game-message-show', gameMessage)
+    } else {
+      this.fireAnimationEvent('table-game-message-hide', gameMessage)
+    }
   }
 }
 

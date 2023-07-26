@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { Text, View } from 'react-native'
 
-import { CustomText, GenericErrorLottie, IconCard } from '@components'
+import { CustomImageBackground, CustomText, GenericErrorLottie, IconCard } from '@components'
 import { convertNumberToCommasKLC, images, ScrollView } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -12,6 +12,7 @@ import { styles } from './hand-summary.style'
 export interface HandSummaryProps {
   handHistoryRef?: any
   bigBlind?: number
+  showEvChop?: boolean
 }
 
 const HoleCards = (props) => {
@@ -30,7 +31,7 @@ const HoleCards = (props) => {
 export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
   const store = useStores()
   const [handIndex, setHandIndex] = useState(-1)
-  const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [], bigBlind } = props.handHistoryRef.current[handIndex] || { }
+  const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [], bigBlind, showEvChop = true, totalEVChop = 0 } = props.handHistoryRef.current[handIndex] || { }
   const noRecordAvailable = useRef<Text>(null)
   const updateHandIndex = useRef((index: number) => { setHandIndex(index) }).current
   const setNoRecordAvailable = (bool: boolean) => { noRecordAvailable.current?.setNativeProps({ display: bool ? 'flex' : 'none' }) }
@@ -105,7 +106,8 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
               <HoleCards holeCards={item.holeCards} />
             </View>
             <View style={styles.ItemRightBox}>
-              <CustomText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
+              {item?.evChopDetails?.isAvailed && <CustomImageBackground source={images['image_ev_used_bg']} style={styles.EVBorder} resizeMode={'contain'}><CustomText style={styles.EVText}>EV Used</CustomText></CustomImageBackground>}
+              <CustomText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText, item?.evChopDetails?.isAvailed ? {} : styles.MarginTop]}>
                 {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({store.PokerTables.getFormattedBalance(item.winningAmount, bigBlind || props.bigBlind, false, true)})
               </CustomText>
               {renderHandText(item)}

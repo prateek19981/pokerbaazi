@@ -41,6 +41,7 @@ export const gameTableComponentsConfig = {
   modalGameInfo: true,
   modalStraddleTable: true,
   modalHandId: true,
+  modalEvChopAction: true,
 
   // Tutorial specific modals
   modalUserTutorialAction: true,

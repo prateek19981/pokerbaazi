@@ -16,7 +16,7 @@ const HandRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false, bigBlind } = props
+  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false, bigBlind, evUsed } = props
   const isWinning = winLoss > 0
   const store = useStores()
 
@@ -47,12 +47,17 @@ const HandRecord = props => {
   return (
     <CardView style={[styles.CardContainer, rit && { ...styles.RITCard, ...(lastItem && styles.RITLastCard) }]}>
       <View style={styles.HeaderContainer}>
+        <View style={styles.HeaderLeft}>
         <View style={styles.ActionTextContainer}>
           <CustomText style={styles.ActionText}>{position}</CustomText>
         </View>
         <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePlayerInfo}>
           <CustomText style={styles.HeaderText}>{username}</CustomText>
         </CustomTouchableOpacity>
+        </View>
+        {evUsed && <View style={styles.EVBadge}>
+            <CustomText style={styles.EVUsed}>EV Used</CustomText>
+        </View>}
       </View>
       <View style={styles.BodyContainer}>
         <OverlapCardHolder cards={[playerCards]} />

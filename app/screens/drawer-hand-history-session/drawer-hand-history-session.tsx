@@ -22,7 +22,7 @@ const HandItem = ({ data, onItemPress, onHandPlayPress, showHandPlayIcon }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, bigBlind } = data
+  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, bigBlind, evUsed = false } = data
 
   const isWinning = winLoss > 0
   const isOverlappedCard = tableRitCards && tableRitCards.length > 0
@@ -39,6 +39,9 @@ const HandItem = ({ data, onItemPress, onHandPlayPress, showHandPlayIcon }) => {
           </CustomText>
         </View>
         <View style={styles.TimeContainer}>
+          {evUsed && <View style={styles.EVBadge}>
+            <CustomText style={styles.EVUsed}>EV Used</CustomText>
+          </View>}
           <Icon size={14} name={'watch'} color={colors.palette.black00} style={styles.Icon} />
           <CustomText style={styles.ItemRightText}>{formatDate(startDateTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
         </View>

@@ -12,6 +12,7 @@ function getUserExtraTimer(this: RoomHandler, params:any) {
 async function processPlayerInfo(this: RoomHandler, params) {
   try {
     const extraTime: any = { }
+
     extraTime.availableExtraTime = getUserExtraTimer.call(this, params)
     extraTime.timestamp = null
 

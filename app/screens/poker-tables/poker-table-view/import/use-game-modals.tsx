@@ -26,9 +26,10 @@ import {
   PokerModalHandStrengthMeter,
   PokerModalFindingOpponents,
   PokerModalGameInfo,
-  PokerModalStraddle
+  PokerModalStraddle,
+  PokerModalEVChopAction,
+  PokerModalGameMessage
 } from '../../poker-modals'
-import { LobbyBuyInModal } from '../../../home-cash-games/components/lobby-buyin-modal/lobby-buyin-modal'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { useStores } from '@models'
 import { GameVariants } from '@constants'
@@ -68,7 +69,9 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     narratorText: useRef(null),
     reviewHandRanking: useRef(null),
     tooltip: useRef(null),
-    tableInfo: useRef<Blocks>(null)
+    tableInfo: useRef<Blocks>(null),
+    evChopAction: useRef<Blocks>(null),
+    gameMessage: useRef<Blocks>(null),
   }
 
   const showRaiseActions = useRef(() => {
@@ -123,6 +126,8 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalWinnerModal) && table.isTourney && <PokerModalWinner ref={modals.bounty} />}
       {(Device.isRelease || gameTableComponentsConfig.modalReBuyModal) && table.isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyAddOnAction) && table.isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalEvChopAction) && <PokerModalEVChopAction ref={modals.evChopAction} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalEvChopAction) && <PokerModalGameMessage ref={modals.gameMessage} />}
       {/* PokerModalTourneyMessage is also used for showing Maintenance Message on Cash Tables */}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && <PokerModalTourneyMessage ref={modals.tourneyMessage} sharedComponents={sharedComponents} />}
       {(Device.isRelease || gameTableComponentsConfig.modalMeter) && (

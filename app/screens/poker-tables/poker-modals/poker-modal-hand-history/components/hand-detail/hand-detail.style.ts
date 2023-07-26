@@ -161,12 +161,45 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end',
   } as ViewStyle,
 
+  EVText: {
+    color: colors.palette.redF27,
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    textAlign: 'right',
+  } as TextStyle,
+
+  EVBorder: {
+    borderRadius: 4,
+    paddingVertical: 3,
+    paddingHorizontal: 5,
+    marginBottom: 4
+  } as ViewStyle,
+
+  RoundsEVBorder: {
+    borderRadius: 4,
+    paddingVertical: 3,
+    paddingHorizontal: 5,
+    marginBottom: 4,
+    position: 'absolute',
+    right: 10
+  } as ViewStyle,
+
   PointText: {
-    marginTop: 18,
     fontFamily: fonts.regular,
     fontSize: 14,
     lineHeight: 20,
     color: colors.palette.green78
+  } as TextStyle,
+
+  EVPointText: {
+    fontFamily: fonts.regular,
+    fontSize: 11,
+    lineHeight: 20,
+    color: colors.palette.white
+  } as TextStyle,
+
+  MarginTop: {
+    marginTop: 18,
   } as TextStyle,
 
   RedText: {
@@ -282,4 +315,79 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black,
     marginRight: 0
   } as TextStyle,
+
+  EVStatsContainer: {
+    paddingHorizontal: 10,
+    position: 'relative',
+    top: -10,
+    minHeight: 32
+  },
+
+  EVHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+    top: -10,
+  },
+
+  EVValue: {
+    color: colors.palette.greyBDB
+  },
+
+  EVHeading: {
+    fontFamily: fonts.semibold,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.palette.green78
+  } as TextStyle,
+
+  EVBackground: {
+    flexDirection: 'column',
+    marginTop: 20,
+    marginBottom: -4
+  },
+
+  EVContainer: {
+    // backgroundColor: colors.palette.red,
+    // borderBottomWidth: 5,
+    // borderColor: colors.black
+    paddingBottom: 4,
+  } as ViewStyle,
+
+  EVUserRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingTop: 8
+  } as ViewStyle,
+
+  EVStatsRow: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  EVStatsText: {
+    color: colors.palette.grey909,
+    fontSize: 11,
+    marginTop: 2
+  } as TextStyle,
+
+  EVStatsDivider: {
+    color: colors.palette.grey646,
+    fontSize: 11,
+    marginTop: 2
+  } as TextStyle,
+
+  EVStatsBoldText: {
+    color: colors.palette.greyBDB,
+    fontSize: 11,
+    marginTop: 2
+  } as TextStyle,
+
+  EVDetailContainer: {
+    marginHorizontal: 8,
+    paddingTop: 4,
+    borderBottomStartRadius: 8,
+    borderBottomEndRadius: 8,
+  } as ViewStyle,
 })

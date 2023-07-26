@@ -70,6 +70,7 @@ import { GameState } from '../../screens/poker-tables/poker-table-main/poker-tab
 import { v4 as uuid } from 'uuid'
 import { GAME_TYPE, LOBBY_ID } from '@constants'
 import { ErrorHandler } from '../error-handler'
+import tableEvChopAction from './methods/game-table/table-ev-chop-action'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -344,6 +345,7 @@ export class RoomHandler extends SfSBaseConnector {
   getUserStatistics = userStatistics.requestMethod
   removeUserChips = removeUserChips.requestMethod
   rabbitRunCardsRequest = rabbitRunCards.requestMethod
+  evChopActionRequest = tableEvChopAction.requestMethod
 
   processExtensionResponse() {
     return {
@@ -386,7 +388,8 @@ export class RoomHandler extends SfSBaseConnector {
       [ZOOM_LOBBY_EVENT.PLAYER_STATUS]: zoomLobbyPlayerStatus,
       [TABLE_EVENT.AOF_REMOVE_CHIPS]: removeUserChips,
       [TABLE_EVENT.STRADDLE]: straddle,
-      [TABLE_EVENT.MESSAGE]: tableMaintenanceMessage
+      [TABLE_EVENT.MESSAGE]: tableMaintenanceMessage,
+      [TABLE_EVENT.EV_CHOP_ACTION]: tableEvChopAction,
     }
   }
 
@@ -503,6 +506,10 @@ export class RoomHandler extends SfSBaseConnector {
 
   setUserAdvanceAction(actionId) {
     this.advancePlayerActionRequest(actionId)
+  }
+
+  gameEvChopAction(optedForEVChop) {
+    this.evChopActionRequest(optedForEVChop)
   }
 
   leaveSeat() {

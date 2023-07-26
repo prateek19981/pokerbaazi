@@ -97,4 +97,106 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     marginLeft: 3
   } as TextStyle,
+
+  EVChopBackgroundImage: {
+    width: 360,
+    height: 'auto'
+    // height: 199
+  },
+
+  EVStatsContainer: {
+    paddingHorizontal: 10,
+    position: 'relative',
+    top: -10,
+    minHeight: 32
+  },
+
+  EVHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+    top: -10,
+  },
+
+  EVValue: {
+    color: colors.palette.greyBDB
+  },
+
+  EVHeading: {
+    fontFamily: fonts.semibold,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.palette.green78
+  } as TextStyle,
+
+  EVBackground: {
+    flexDirection: 'column',
+    marginTop: 20,
+    marginBottom: -4
+  },
+
+  EVContainer: {
+    paddingBottom: 4,
+    marginHorizontal: 8
+  } as ViewStyle,
+
+  EVUserRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingTop: 8,
+  } as ViewStyle,
+
+  EVStatsRow: {
+    flexDirection: 'row',
+    paddingBottom: 4
+  } as ViewStyle,
+
+  EVStatsText: {
+    color: colors.palette.greyA6A,
+    fontSize: 11,
+    marginTop: 2
+  } as TextStyle,
+
+  EVStatsDivider: {
+    color: colors.palette.grey646,
+    fontSize: 11,
+    marginTop: 2
+  } as TextStyle,
+
+  EVStatsBoldText: {
+    color: colors.palette.grey909,
+    fontSize: 11,
+    marginTop: 2
+  } as TextStyle,
+
+  EVDetailContainer: {
+    marginHorizontal: 8,
+    paddingTop: 4,
+    borderBottomStartRadius: 8,
+    borderBottomEndRadius: 8,
+  } as ViewStyle,
+
+  EVPointText: {
+    fontFamily: fonts.regular,
+    fontSize: 11,
+    lineHeight: 16,
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.grey373,
+    marginRight: 25
+  } as TextStyle,
+
+  ItemSelfText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 16,
+    color: isDark ? colors.palette.yellow85 : colors.palette.redF27
+  } as TextStyle,
+
+  ItemText: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 16,
+    color: isDark ? colors.palette.white : colors.palette.black212,
+  } as TextStyle,
 })

@@ -148,12 +148,29 @@ export const styles = StyleSheet.create({
     color: colors.palette.green8B
   } as TextStyle,
 
+  EVText: {
+    color: colors.palette.redF27,
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    textAlign: 'right',
+  } as TextStyle,
+
+  EVBorder: {
+    borderRadius: 4,
+    paddingVertical: 3,
+    paddingHorizontal: 5,
+    marginBottom: 4
+  } as ViewStyle,
+
   PointText: {
-    marginTop: 18,
     fontFamily: fonts.regular,
     fontSize: 14,
     lineHeight: 20,
     color: colors.palette.green78
+  } as TextStyle,
+
+  MarginTop: {
+    marginTop: 18,
   } as TextStyle,
 
   WinTypeText: {
@@ -217,5 +234,35 @@ export const styles = StyleSheet.create({
   HandTextView: {
     flexDirection: 'row',
     justifyContent: 'center'
-  } as ViewStyle
+  } as ViewStyle,
+
+  EVStatsContainer: {
+    paddingHorizontal: 10,
+    position: 'relative',
+    top: -10,
+    minHeight: 32
+  },
+
+  EVHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'relative',
+    top: -10,
+  },
+
+  EVValue: {
+    color: colors.palette.greyBDB
+  },
+
+  EVHeading: {
+    fontFamily: fonts.semibold,
+    fontSize: 14,
+    lineHeight: 20,
+    color: colors.palette.green78
+  },
+
+  EVBackground: {
+    flexDirection: 'column',
+  },
 })

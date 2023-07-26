@@ -3,8 +3,8 @@ import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomText, CustomTouchableOpacity, OverlapCardHolder } from '@components'
-import { convertNumberToCommasKLC, Device, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { CardView, CustomImageBackground, CustomText, CustomTouchableOpacity, OverlapCardHolder } from '@components'
+import { convertNumberToCommasKLC, Device, trackCustomEventFirebase, TRACK_EVENTS, images } from '@utils'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 
@@ -64,7 +64,7 @@ const DetailItem = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { type, tableCards, usersAction, bigBlind } = props
+  const { type, tableCards, usersAction, bigBlind, summaryData = null, store } = props
   return (
     <CardView style={styles.CardContainer}>
       <View style={styles.ItemHeaderContainer}>
@@ -74,6 +74,29 @@ const DetailItem = (props) => {
       <View style={styles.ItemBodyContainer}>
         {(usersAction || []).map((item, index) => <DetailRow key={index} {...item} bigBlind={bigBlind}/>)}
       </View>
+          {summaryData && summaryData.length > 0 && summaryData.map(playerDetail => {
+            const { amountWon, evUsed, potAmount, equityPercentage, userId, username } = playerDetail
+            const isSelf = username === store.AuthStore.userNickname
+            if (!evUsed) {
+              return null
+            }
+            return <CustomImageBackground source={isDark ? images['image_drawer_ev_line_bg_dark'] : images['image_drawer_ev_line_bg']} key={userId} style={styles.EVContainer} >
+            <View style={styles.EVUserRow}>
+              <CustomText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{username}</CustomText>
+              <CustomText style={styles.EVPointText}>
+                {convertNumberToCommasKLC(amountWon, true, false, parseFloat(amountWon) >= 100)} ({store.PokerTables.getFormattedBalance(amountWon, bigBlind || props.bigBlind, false, true)})
+              </CustomText>
+            </View>
+            <View style={styles.EVStatsRow}>
+              <CustomText style={styles.EVStatsText}>Pot: </CustomText>
+              <CustomText style={styles.EVStatsBoldText}>{potAmount}</CustomText>
+              <CustomText style={styles.EVStatsDivider}>     </CustomText>
+              <CustomText style={styles.EVStatsText}>Equity: </CustomText>
+              <CustomText style={styles.EVStatsBoldText}>{equityPercentage}%</CustomText>
+            </View>
+          </CustomImageBackground>
+          })
+        }
     </CardView>
   )
 }
@@ -94,6 +117,8 @@ export const Detail = observer((props:DetailProps) => {
   const { bigBlind, handId } = handData
 
   const { flop, preFlop, river, turn } = store.GamingHistoryStore.handsData[handId]?.detailList || {}
+  const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
+  const { evRoundName = null } = summaryData.length > 0 && summaryData[0]
 
   useFocusEffect(useCallback(() => {
     trackCustomEventFirebase(TRACK_EVENTS.HAND_SESSION_TABS_CLICKED, store.AuthStore, {
@@ -108,10 +133,10 @@ export const Detail = observer((props:DetailProps) => {
 
   return (
     <ScrollView style={styles.FullFlex}>
-      {preFlop?.usersAction && <DetailItem type={'PRE FLOP'} {...preFlop} bigBlind={bigBlind}/>}
-      {flop?.usersAction && <DetailItem type={'FLOP'} {...flop} bigBlind={bigBlind} />}
-      {turn?.usersAction && <DetailItem type={'TURN'} {...turn} bigBlind={bigBlind}/>}
-      {river?.usersAction && <DetailItem type={'RIVER'} {...river} bigBlind={bigBlind}/>}
+      {preFlop?.usersAction && <DetailItem type={'PRE FLOP'} {...preFlop} bigBlind={bigBlind} summaryData={evRoundName === 'PREFLOP' ? summaryData : null} store={store} />}
+      {flop?.usersAction && <DetailItem type={'FLOP'} {...flop} bigBlind={bigBlind} summaryData={evRoundName === 'FLOP' ? summaryData : null} store={store} />}
+      {turn?.usersAction && <DetailItem type={'TURN'} {...turn} bigBlind={bigBlind}summaryData={evRoundName === 'TURN' ? summaryData : null} store={store} />}
+      {river?.usersAction && <DetailItem type={'RIVER'} {...river} bigBlind={bigBlind} summaryData={evRoundName === 'RIVER' ? summaryData : null} store={store} />}
     </ScrollView>
   )
 })

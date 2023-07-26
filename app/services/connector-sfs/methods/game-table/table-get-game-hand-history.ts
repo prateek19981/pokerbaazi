@@ -5,6 +5,31 @@ import { roomManager } from '../../room-manager'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { ErrorHandler } from '@services'
 
+interface evDetails {
+  equity_pot_details: any,
+  is_availed: boolean,
+  profit_loss: number,
+  round_name: string,
+  amount_won: number
+}
+
+interface PlayerDetailResponse {
+  handRankList: Array<any>,
+  holeCards: Array<string>,
+  isCardFlip: boolean,
+  isFold: boolean,
+  isMuck: boolean,
+  playerAnonymousName: string | null,
+  playerId: number,
+  playerName: string,
+  playerPosition: string,
+  seatId: number,
+  startingChips: number,
+  winAmount: number,
+  winType: string
+  evChopDetails?: evDetails,
+}
+
 function getCardRank(this: SfsConnector, rank: string) {
   if (rank === '11') return 'J'
   else if (rank === '12') return 'Q'
@@ -40,7 +65,21 @@ function getHoleCards(this: SfsConnector, cards: any, numberOfHoleCards: number)
   return getFormattedCards.call(this, cards, numberOfHoleCards)
 }
 
-function getPlayerDetails(this: SfsConnector, playerDetails: any, numberOfHoleCards: number) {
+function getEvChopDetails(this: SfsConnector, evChopDetails: evDetails) {
+
+  const result = {
+    isAvailed: this.parseBool(evChopDetails?.is_availed) || false,
+    profitLoss: this.parseFloat(evChopDetails?.profit_loss) || 0,
+    potAmount: this.parseFloat(evChopDetails?.equity_pot_details?.pot_amount) || 0,
+    equity: this.parseFloat(evChopDetails?.equity_pot_details?.equity_percentage) || 0,
+    roundName: evChopDetails?.round_name,
+    amountWon: this.parseFloat(evChopDetails?.amount_won) || 0
+  }
+
+  return result
+}
+
+function getPlayerDetails(this: SfsConnector, playerDetails: Array<PlayerDetailResponse>, numberOfHoleCards: number) {
   const result = []
 
   if (playerDetails) {
@@ -57,6 +96,7 @@ function getPlayerDetails(this: SfsConnector, playerDetails: any, numberOfHoleCa
         handRank: player.handRankList.map((item) => ({ rank: item.handRank, isWin: item.isWin })),
         seatId: this.parseInt(player.seatId),
         startingChips: this.parseFloat(player.startingChips),
+        evChopDetails: getEvChopDetails.call(this, player.evChopDetails)
       })
     })
   }
@@ -98,7 +138,7 @@ function validateRoundDetails(roundDetails: any) {
   }
 }
 
-function getRoundDetails(this: SfsConnector, roundDetails: any, playerDetailsData: any) {
+function getRoundDetails(this: SfsConnector, roundDetails: any, playerDetailsData: Array<PlayerDetailResponse>) {
   const result = { preFlop: [], flop: [], turn: [], river: [] }
 
   const playerPositionMap = playerDetailsData.reduce(
@@ -117,6 +157,14 @@ function getRoundDetails(this: SfsConnector, roundDetails: any, playerDetailsDat
   }
 
   return result
+}
+
+function getTotalEVChop (this: SfsConnector, playerDetailsData: Array<PlayerDetailResponse>) {
+  const amount = playerDetailsData.reduce(
+    (acc, player) => acc + this.parseFloat(player?.evChopDetails?.profit_loss || 0), 0
+  )
+
+  return amount
 }
 
 function processGameHandHistoryDetails(this: RoomHandler, response: any) {
@@ -158,6 +206,7 @@ function processGameHandHistoryDetails(this: RoomHandler, response: any) {
         communityCardsRIT,
         bigBlind,
         smallBlind,
+        totalEVChop: getTotalEVChop.call(this, hand.playerDetailsData)
       })
     }
   }

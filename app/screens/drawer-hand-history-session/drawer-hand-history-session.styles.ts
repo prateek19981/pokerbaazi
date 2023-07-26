@@ -29,12 +29,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderContainer: {
     paddingHorizontal: 10,
     paddingTop: 14,
-    backgroundColor: colors.cardViewBackgroundColor
+    backgroundColor: colors.inverseWhiteBlackColor
   } as ViewStyle,
 
   ItemContainer: {
     marginHorizontal: 8,
     marginTop: 14,
+    backgroundColor: colors.inverseWhiteBlackColor
   } as ViewStyle,
 
   ItemHeader: {
@@ -182,5 +183,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     paddingLeft: 2,
     marginRight: 10,
-  }
+  } as ViewStyle,
+
+  EVBadge: {
+    borderColor: isDark ? colors.palette.grey16 : colors.palette.orange32,
+    borderWidth: 0.3,
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.orange04,
+    borderRadius: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 6
+  } as ViewStyle,
+
+  EVUsed: {
+    color: colors.palette.redF27,
+    fontFamily: fonts.medium,
+    fontSize: 10,
+    lineHeight: 12,
+    paddingVertical: 2,
+    paddingHorizontal: 4
+  } as TextStyle
 })

@@ -128,6 +128,7 @@ interface CircularProgressProps {
   onAnimationComplete?: FunctionType
   style?: ViewStyle
   renderCap?: () => Element
+  initialValue?: number
 }
 
 const AnimatedCircularProgress = Animated.createAnimatedComponent(CircularProgressComponent)
@@ -141,10 +142,11 @@ export const CircularProgress = forwardRef((props: CircularProgressProps, ref: F
     defaultDuration = 1000,
     defaultEasing = Easing.linear,
     onAnimationComplete,
+    initialValue = 0,
     ...rest
   } = props
 
-  const animatedProgress = useRef(new Animated.Value(0)).current
+  const animatedProgress = useRef(new Animated.Value(initialValue)).current
 
   const animate = useRef((toValue: number, duration = defaultDuration, easing = defaultEasing) => {
     if (!toValue || !isNumber(toValue) || isNaN(toValue) || toValue < 0 || toValue > 100) toValue = value
