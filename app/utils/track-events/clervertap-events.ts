@@ -4,6 +4,7 @@ import { parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { setFireBaseUserProperty, trackCustomEventFirebase } from './firebase-events'
 import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
+import { trackPlotlineEvent } from './plotline-events'
 
 export const trackEventCleverTapOnBoard = async (userId: string|number, username: string, user: any, deviceParams?) => {
   const onBoardData: any = {
@@ -22,7 +23,7 @@ export const trackEventCleverTapOnBoard = async (userId: string|number, username
   })
 }
 
-export const trackEventCleverTap = async(eventName, authDetails: any, extraParams:any = {}, firebaseEvent = true) => {
+export const trackEventCleverTap = async(eventName, authDetails: any, extraParams:any = {}, firebaseEvent = true, plotlineEvent = false) => {
   const deviceParams = await getCommonParams()
 
   CleverTap.recordEvent(eventName,
@@ -36,6 +37,7 @@ export const trackEventCleverTap = async(eventName, authDetails: any, extraParam
   )
 
   firebaseEvent && trackCustomEventFirebase(eventName, authDetails, extraParams)
+  plotlineEvent && trackPlotlineEvent(eventName, extraParams)
 }
 
 export const trackClevertapScreenViewedEvent = async(eventName, authDetails: any, extraParams: any = {}, firebaseEvent = true) => {

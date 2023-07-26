@@ -364,6 +364,8 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='PanVerifySuccessBonus' component={Screens.PanVerifySuccessBonus} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerKycDetailsModal' component={Screens.DrawerKycDetailsModal} options={styles.baseModalConfig} />
         <LobbyStack.Screen name='CashierWithdrawFunds' component={Screens.CashierWithdrawFunds} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='CashierWithdrawPaymentMode' component={Screens.CashierWithdrawPaymentMode} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='CashierEditPaymentMode' component={Screens.CashierEditPaymentMode} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierAddCard' component={Screens.CashierAddCard} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierAddCashMethod' component={Screens.CashierAddCashMethod} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
@@ -393,6 +395,9 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='CashierTdsCertificate' component={Screens.CashierTdsCertificate} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='UserNotifications' component={Screens.HomeNotifications} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='CashierBalanceDetails' component={Screens.CashierBalanceDetails} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='CashierBankAccount' component={Screens.CashierBankAccount} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='CashierWithdrawTransactionSummary' component={Screens.WithdrawTransactionSummary} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='AccountLedger' component={Screens.AccountLedger} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerHandHistory' component={Screens.DrawerHandHistory} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerHandHistorySession' component={Screens.DrawerHandHistorySession} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerHandHistoryItemModal' component={Screens.DrawerHandHistoryItemModal} options={styles.mainScreenConfig}/>

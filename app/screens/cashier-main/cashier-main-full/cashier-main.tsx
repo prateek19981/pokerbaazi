@@ -16,6 +16,17 @@ import { CashierBalanceItem, CashierOtherItem, CashierSectionHeader, Loader } fr
 
 import { makeStyles } from './cashier-main.styles'
 
+import CoinEnquiry from '../assets/other-sections/coin-enquiry.svg'
+import MyTransactionIcon from '../assets/other-sections/my-transactions.svg'
+import OffersIcon from '../assets/other-sections/offers.svg'
+import ResponsibleGamingIcon from '../assets/other-sections/responsible-gaming.svg'
+import TdsIcon from '../assets/other-sections/tds-certificate.svg'
+import RedeemIcon from '../assets/other-sections/redeem.svg'
+import ReferralIcon from '../assets/other-sections/referral.svg'
+import AccountSecurity from '../assets/other-sections/account-security.svg'
+import BonusEnquiry from '../assets/other-sections/bonus-enquiry.svg'
+import FaqIcon from '../assets/other-sections/faq.svg'
+
 export interface CashierMainFullProps {}
 
 const otherSectionItems = [
@@ -23,6 +34,7 @@ const otherSectionItems = [
     title: translate('accountApi.cashierFAQ'),
     description: translate('accountApi.cashierFaqDescription'),
     icon: 'image_cashier_faq',
+    Icon1: FaqIcon,
     navigateTo: 'BrowserView',
     options: {
       title: 'Helpdesk',
@@ -36,54 +48,63 @@ const otherSectionItems = [
     title: translate('accountApi.cashierMyTransactionsTitle'),
     description: translate('accountApi.cashierMyTransactionsSubText'),
     icon: 'image_transactions',
+    Icon1: MyTransactionIcon,
     navigateTo: 'CashierTransactions'
   },
   {
     title: translate('accountApi.ftdBonusTitle'),
     description: translate('accountApi.ftdBonusSubText'),
     icon: 'image_bonus',
+    Icon1: BonusEnquiry,
     navigateTo: 'FTDBonusDetails'
   },
   {
     title: translate('accountApi.cashierOffersTitle'),
     description: translate('accountApi.cashierOffersSubText'),
     icon: 'image_offers',
+    Icon1: OffersIcon,
     navigateTo: 'CashierOffers'
   },
   {
     title: translate('accountApi.cashierCoinsEnquiryTitle'),
     description: translate('accountApi.cashierCoinsEnquirySubText'),
     icon: 'image_coins_summary',
+    Icon1: CoinEnquiry,
     navigateTo: 'CashierCoinsEnquiry'
   },
   {
     title: translate('accountApi.cashierAccountSecurity'),
     description: translate('accountApi.cashierAccountSecuritySubText'),
     icon: 'image_account_security',
+    Icon1: AccountSecurity,
     navigateTo: 'DrawerAccountSecurity'
   },
   {
     title: translate('accountApi.cashierResponsibleGamingTitle'),
     description: translate('accountApi.cashierResponsibleGamingSubText'),
     icon: 'image_lock',
+    Icon1: ResponsibleGamingIcon,
     navigateTo: 'ResponsibleGaming'
   },
   {
     title: translate('accountApi.cashierTdsCertificateDownload'),
     description: translate('accountApi.cashierTdsCertificateDownloadSubtext'),
     icon: 'image_tds_certificate',
+    Icon1: TdsIcon,
     navigateTo: 'CashierTdsCertificate'
   },
   {
     title: translate('accountApi.postSignupBonusCodeHeader'),
     description: translate('accountApi.postSignupBonusCodeMsg'),
     icon: 'post_signup_bonus_icon',
+    Icon1: ReferralIcon,
     navigateTo: 'PostSignupBonus'
   },
   {
     title: translate('accountApi.cashierGiftCardTitle'),
     description: translate('accountApi.cashierGiftCardSubText'),
     icon: 'image_redeem_gift_card',
+    Icon1: RedeemIcon,
     navigateTo: 'CashierGiftCard'
   },
 ]
@@ -240,6 +261,25 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         clicked_item_section: section
       }
     )
+
+    // openDialog(
+    //   'accountApi.kycPendingHeader',
+    //   'accountApi.kycPendingMessage',
+    //   null,
+    //   DIALOG_STATE.FAILURE,
+    //   [
+    //     {
+    //       actionText: 'PROCEED',
+    //       action: onNavigation,
+    //     },
+    //     {
+    //       actionText: 'CANCEL',
+    //       action: () => trackEventCleverTap(TRACK_EVENTS.KYC_POPUP_CLICK, store.AuthStore, { clicked_item_text: 'CANCEL' }),
+    //       style: { button: styles.CancelKYCButton, text: styles.CancelKYCText },
+    //     },
+    //   ],
+    // )
+    // return
     if (isCommission) {
       navigation.navigate('CashierCommission', { fetchData: false })
     } else if (!kycRemainingStep) {
@@ -504,6 +544,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               navigateTo={item.navigateTo}
               timer={ item.navigateTo === 'PostSignupBonus' ? timer : 0}
               options={item.options}
+              Icon1={item?.Icon1}
             />
           ))
       }

@@ -98,40 +98,53 @@ const DefaultConfig = {
   }
 }
 
+export const WithdrawDropdownType = {
+  NORMAL: 'NORMAL',
+  PENDING: 'PENDING',
+  SUCCESS: 'SUCCESS',
+  FAILED: 'FAILED'
+}
+
 const WithdrawalConfig = {
 
   ...DefaultConfig,
 
   INITIATED: {
     ...DefaultConfig.INITIATED,
+    statusLabel: 'Processing',
     showDropDown: true,
     showBreakup: true,
     dropDownList: [
       {
-        label: 'Gateway Response Awaited',
-        subLabel: 'Withdrawal process may be stuck at gateway or bank',
-        active: true
+        label: 'Withdrawal type',
+        subLabel: '__WITHDRAWAL_TYPE__',
+        type: WithdrawDropdownType.PENDING
+        // active: true
       },
       {
-        label: 'Estimated Resolution Time',
-        subLabel: 'Next 3 Banking Days'
+        label: 'Processing Time',
+        subLabel: '12-36 hours',
+        type: WithdrawDropdownType.NORMAL
       }
     ]
   },
 
   IN_PROCESS: {
     ...DefaultConfig.IN_PROCESS,
+    statusLabel: 'Processing',
     showDropDown: true,
     showBreakup: true,
     dropDownList: [
       {
-        label: 'Gateway Response Awaited',
-        subLabel: 'Withdrawal process may be stuck at gateway or bank',
-        active: true
+        label: 'Withdrawal type',
+        subLabel: '__WITHDRAWAL_TYPE__',
+        type: WithdrawDropdownType.PENDING
+        // active: true
       },
       {
-        label: 'Estimated Resolution Time',
-        subLabel: 'Next 3 Banking Days'
+        label: 'Processing Time',
+        subLabel: '12-36 hours',
+        type: WithdrawDropdownType.NORMAL
       }
     ]
   },
@@ -144,13 +157,15 @@ const WithdrawalConfig = {
     showRevert: true,
     dropDownList: [
       {
-        label: 'Internal Verification Pending',
-        subLabel: 'Withdrawal subject to internal checks',
-        active: true
+        label: 'Withdrawal type',
+        subLabel: '__WITHDRAWAL_TYPE__',
+        type: WithdrawDropdownType.PENDING
+        // active: true
       },
       {
-        label: 'Estimated Resolution Time',
-        subLabel: 'Next calendar day'
+        label: 'Processing Time',
+        subLabel: '12-36 hours',
+        type: WithdrawDropdownType.NORMAL
       }
     ]
 
@@ -168,12 +183,19 @@ const WithdrawalConfig = {
 
   REJECTED: {
     ...DefaultConfig.REJECTED,
+    statusLabel: 'Failed',
     showDropDown: true,
     dropDownList: [
       {
-        label: 'Withdrawal Request Rejected',
-        subLabel: 'The amount is still in your wallet',
-        active: true
+        label: 'Bank Error',
+        subLabel: 'Bank server unresponsive',
+        // active: true,
+        type: WithdrawDropdownType.FAILED
+      },
+      {
+        label: 'Amount Reverted',
+        subLabel: 'Amount reverted to your PokerBaazi wallet',
+        type: WithdrawDropdownType.SUCCESS
       }
     ]
   },
@@ -183,13 +205,15 @@ const WithdrawalConfig = {
     showDropDown: true,
     dropDownList: [
       {
-        label: 'Third Party Error',
-        subLabel: 'The system will try to process withdrawal again',
-        active: true
+        label: 'Bank Error',
+        subLabel: 'Bank server unresponsive',
+        // active: true,
+        type: WithdrawDropdownType.FAILED
       },
       {
-        label: 'Estimated Resolution Time',
-        subLabel: 'Next Calendar Day',
+        label: 'Amount Reverted',
+        subLabel: 'Amount reverted to your PokerBaazi wallet',
+        type: WithdrawDropdownType.SUCCESS
       }
     ]
   },

@@ -15,6 +15,7 @@ import { makeStyles } from './transaction-list.styles'
 export interface TransactionListProps{
   transactionType: TransactionType
   onRevert?: FunctionType
+  shouldFetchLastTransaction: boolean
 }
 
 const ITEM_HEIGHT = 103
@@ -30,7 +31,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
 
   const { lastWithdrawTxnId } = store.WithDrawStore
 
-  const { transactionType, onRevert } = props
+  const { transactionType, onRevert, shouldFetchLastTransaction } = props
 
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [isRefreshingFromBottom, setIsRefreshingFromBottom] = useState(false)
@@ -43,8 +44,9 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
       setIsLoading(true)
       await store.WalletTransactionStore.fetchTransactions(transactionType, 0)
 
-      if (transactionType === 'WITHDRAWALS') {
-        const paymentStatus = lastWithdrawTxnId ? await store.PaymentStore.getWithdrawPaymentStatus(lastWithdrawTxnId) : ''
+      if (transactionType === 'WITHDRAWALS' && shouldFetchLastTransaction) {
+        const result = lastWithdrawTxnId ? await store.PaymentStore.getWithdrawPaymentStatus(lastWithdrawTxnId) : {}
+        const paymentStatus = result?.paymentStatus
         store.WithDrawStore.toggleShowCashierRafModal(paymentStatus === 'success')
       }
 
@@ -104,7 +106,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
     return (
       <View style={styles.Container}>
         <FlatList
-          keyExtractor={(item) => item.transId}
+          keyExtractor={(item) => `${item.transId}-${item.subType}`}
           data={transactions[transactionType]}
           renderItem={renderItem}
           onEndReached={onEndReached}

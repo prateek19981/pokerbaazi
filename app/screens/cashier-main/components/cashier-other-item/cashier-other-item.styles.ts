@@ -1,7 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
-export const makeStyles = (colors: any) => StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SmallCardView: {
     marginBottom: 10,
@@ -27,6 +27,10 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   CardIconOffsetContainer: {
     marginLeft: 4,
+    borderRadius: 8,
+    backgroundColor: isDark ? colors.palette.greyF3C : colors.palette.grey9FD,
+    padding: 10,
+    paddingHorizontal: 12
   } as ViewStyle,
 
   CardIconOffset: {

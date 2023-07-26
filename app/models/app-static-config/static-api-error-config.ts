@@ -469,6 +469,18 @@ export const apiErrorConfig = {
   '422180': {
     'fallbackMessage': 'Unable to verify document! Please check that the document ID entered matches with the uploaded document',
   },
+  '422343': {
+    'fallbackMessage': 'You have exceeded your instant withdrawal count. Contact playerrelations@pokerbaazi.com for further queries',
+  },
+  '422344': {
+    'fallbackMessage': 'You have exceeded your normal withdrawal count. Contact playerrelations@pokerbaazi.com for further queries',
+  },
+  '422342': {
+    'fallbackMessage': 'Ledger is not properly configured. Contact playerrelations@pokerbaazi.com for further queries',
+  },
+  '422341': {
+    'fallbackMessage': 'Your Bank Details are incorrect. Please update your bank details.',
+  },
   '401000': { 'fallbackMessage': 'Unauthorized to access' },
   '401001': { 'fallbackMessage': 'The password you have entered is incorrect. Please recheck your password and try again' },
   '401002': { 'fallbackMessage': 'Invalid Token' },

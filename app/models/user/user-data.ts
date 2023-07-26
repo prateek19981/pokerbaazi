@@ -89,7 +89,10 @@ export const userInitialData = {
         accountNumber: '',
         ifscCode: '',
         documentStatus: '',
-        documentComment: ''
+        documentComment: '',
+        upi: '',
+        defaultMethod: '',
+        bankName: ''
       }
     },
     message: '',

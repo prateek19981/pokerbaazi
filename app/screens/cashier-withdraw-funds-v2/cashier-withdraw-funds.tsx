@@ -1,0 +1,836 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { Animated, Easing, InteractionManager, Keyboard, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+
+import {
+  BetterInput,
+  CardView,
+  CustomButton,
+  CustomGradient,
+  CustomImage,
+  CustomLottieView,
+  CustomScrollView,
+  CustomText,
+  CustomTouchableOpacity,
+  CustomView,
+  Icon,
+  LinkUpiTile,
+  LoadProgress,
+  ScreenHeader,
+} from '@components'
+import {
+  addCommasToNumber,
+  convertNumberToCommasKLC,
+  fixedToDecimal,
+  images,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+  TRACK_EVENTS,
+  debounce,
+  secureMobileNo,
+} from '@utils'
+import { useTheme } from '@theme'
+import { useStores } from '@models'
+import { config } from '@config'
+import { DIALOG_STATE, KycDocStatus, KycPaymentMethods, WithdrawConfig, WithdrawType } from '@constants'
+
+import SummaryIcon from './assets/withdraw-summary.svg'
+import InstantWithdrawIcon from './assets/instant-withdraw-icon.svg'
+import TDSIcon from './assets/tds-icon.svg'
+import AccountLedgerIcon from './assets/account-ledger.svg'
+
+import { CashierWithdrawFundsProps } from './cashier-withdraw-funds.props'
+import { makeStyles } from './cashier-withdraw-funds.styles'
+import PulsingCircle from './assets/pulsing-circle.json'
+import { Summary } from '../cashier-balance-details/components/summary/summary'
+import Verified from './assets/verified-icon.svg'
+import { WithdrawTypeModal } from './components/withrawal-type'
+import UpiWhiteIcon from '../../components/link-upi-tile/assets/upi.svg'
+import BankIcon from './assets/bank.svg'
+import UpiBlackIcon from '../../components/link-upi-tile/assets/upi-black.svg'
+
+import AirtelPaymentsIcon from './assets/airtel-payments-icon.svg'
+import AndhraBankIcon from './assets/andhra-icon.svg'
+import AxisBankIcon from './assets/axis-icon.svg'
+import BandhanBankIcon from './assets/bandhan-icon.svg'
+import BankOfBarodaIcon from './assets/bob-icon.svg'
+import BankOfMaharashtraIcon from './assets/bom-icon.svg'
+import CentralBankIcon from './assets/cbi-icon.svg'
+import CanaraBankIcon from './assets/canara-icon.svg'
+import DBSBankIcon from './assets/dbs-icon.svg'
+import DhanlaxmiBankIcon from './assets/dhanlakshmi-icon.svg'
+import FederalBankIcon from './assets/federal-icon.svg'
+import HDFCBankIcon from './assets/hdfc-icon.svg'
+import HSBCBankIcon from './assets/hsbc-icon.svg'
+import ICICIBankIcon from './assets/icici-icon.svg'
+import IDBIBankIcon from './assets/idbi-icon.svg'
+import IDFCFirstBankIcon from './assets/idfc-icon.svg'
+import IndianBankIcon from './assets/indian-bank-icon.svg'
+import IndianOverseasBankIcon from './assets/indian-overseas-icon.svg'
+import IndusIndBankIcon from './assets/indusind-icon.svg'
+import JammuKashmirBankIcon from './assets/jammu-and-kashmir-bank-icon.svg'
+import JioPaymentsBankIcon from './assets/jio-payments-bank-icon.svg'
+import KarnatakaBankIcon from './assets/karnataka-icon.svg'
+import KarurVysyaBankIcon from './assets/kvb-icon.svg'
+import KotakMahindraBankIcon from './assets/kotak-mahindra-bank.svg'
+import LakshmiVilasBankIcon from './assets/lakshmi-vilas-bank.svg'
+import PaytmPaymentsBankIcon from './assets/paytm-bank.svg'
+import PunjabSindBankIcon from './assets/psb-bank.svg'
+import PunjabNationalBankIcon from './assets/pnb-bank.svg'
+import RBLBankIcon from './assets/rbl-bank.svg'
+import SBIIcon from './assets/sbi-icon.svg'
+import SouthIndianBankIcon from './assets/south-india-bank.svg'
+import StandardCharteredBankIcon from './assets/scbl-icon.svg'
+import UCOBankIcon from './assets/uco-bank.svg'
+import UjjivanSmallFinanceBankIcon from './assets/usfb-icon.svg'
+import UnionBankofIndiaIcon from './assets/union-bank.svg'
+
+const screenId = 'Withdraw.main'
+
+const getIcon = (value) => {
+  switch (value) {
+    case 'AIRP':
+      return AirtelPaymentsIcon
+    case 'ANDB':
+      return AndhraBankIcon
+    case 'UTIB':
+      return AxisBankIcon
+    case 'BDBL':
+      return BandhanBankIcon
+    case 'BARB':
+      return BankOfBarodaIcon
+    case 'MAHB':
+      return BankOfMaharashtraIcon
+    case 'CNRB':
+      return CanaraBankIcon
+    case 'CBIN':
+      return CentralBankIcon
+    case 'DBSS':
+      return DBSBankIcon
+    case 'DLXB':
+      return DhanlaxmiBankIcon
+    case 'FDRL':
+      return FederalBankIcon
+    case 'HDFC':
+      return HDFCBankIcon
+    case 'HSBC':
+      return HSBCBankIcon
+    case 'ICIC':
+      return ICICIBankIcon
+    case 'IBKL':
+      return IDBIBankIcon
+    case 'IDFB':
+      return IDFCFirstBankIcon
+    case 'IDIB':
+      return IndianBankIcon
+    case 'IOBA':
+      return IndianOverseasBankIcon
+    case 'INDB':
+      return IndusIndBankIcon
+    case 'JAKA':
+      return JammuKashmirBankIcon
+    case 'JIOP':
+      return JioPaymentsBankIcon
+    case 'KARB':
+      return KarnatakaBankIcon
+    case 'KVBL':
+      return KarurVysyaBankIcon
+    case 'KKBK':
+      return KotakMahindraBankIcon
+    case 'LAVB':
+      return LakshmiVilasBankIcon
+    case 'PYTM':
+      return PaytmPaymentsBankIcon
+    case 'PSIB':
+      return PunjabSindBankIcon
+    case 'PUNB':
+      return PunjabNationalBankIcon
+    case 'RATN':
+      return RBLBankIcon
+    case 'SBIN':
+      return SBIIcon
+    case 'SIBL':
+      return SouthIndianBankIcon
+    case 'SCBL':
+      return StandardCharteredBankIcon
+    case 'UCBA':
+      return UCOBankIcon
+    case 'UJVN':
+      return UjjivanSmallFinanceBankIcon
+    case 'UBIN':
+      return UnionBankofIndiaIcon
+    default:
+      return BankIcon
+  }
+}
+
+export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsProps> = observer((props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const store = useStores()
+  const navigation = useNavigation()
+  const { fetchData = true } = props?.route?.params || {}
+  const { withdrawableAmount } = store.CashierStore
+  const {
+    withdrawDone,
+    isPostWithdrawAmountLoading,
+    isWithdrawAmountLoading,
+    isTDSDialogOpen,
+    tdsDetails,
+    perTransactionAmountLimit,
+    dailyTransactionAmountLimit,
+    dailyTransactionAmountLimitUsed,
+    withdrawLimits,
+    winBalance,
+    tdsPercentage,
+    instantWithdrawalAvailableCount,
+    instantWithdrawalMaxCount,
+    userFlag,
+    minimumWithdrawLimit: minimumWithdrawAllowed,
+    upiTransactionAmountLimit,
+    isEligibleForDailyFirstFreeWithdrawal
+  } = store.WithDrawStore
+  const { sendingOTP, isOtpRequesting } = store.OtpStore
+  const { kycRemainingSteps, personalInformation } = store.UserStore
+
+  const showWithdrawUpiBadge = store.AppStaticConfigStore?.cashierConfig?.showWithdrawUpiBadge || false
+
+  const bankDetails = kycRemainingSteps.docDetails.bankDetails
+  const verifiedUpi = bankDetails?.upiStatus === KycDocStatus.SUCCESS ? bankDetails?.upi : ''
+
+  const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, instant = {}, normal = {} } = tdsDetails
+
+  const [withdrawalAmount, setWithdrawalAmount] = useState('')
+  const [withdrawState, setWithdrawState] = useState(WithdrawConfig[WithdrawType.EMPTY])
+  const [isLoading, setLoading] = useState(true)
+  // const [isFetchedWithdrawLimits, setIsFetchedWithdrawLimits] = useState(false)
+  const timeoutRef = useRef(null)
+  // const [instantWithdraw, setInstantWithdraw] = useState(false)
+
+  const animatedValue = useRef(new Animated.Value(0)).current
+  const showAlert = Number(withdrawalAmount) > Number(winBalance) && Number(withdrawalAmount) <= Number(withdrawableAmount)
+
+  const fullName =
+    personalInformation.firstName &&
+    `${personalInformation.firstName !== 'none' ? personalInformation.firstName : ''} ${
+      personalInformation.lastName !== 'none' ? personalInformation.lastName : ''
+    }`
+
+  useEffect(() => {
+    (async () => {
+      setLoading(true)
+      if (fetchData) {
+        await store.UserStore.getCashierRelatedData()
+      }
+      await store.CashierStore.getCashierData(true)
+      await store.WithDrawStore.getWithdrawLimits()
+      setLoading(false)
+    })()
+    return closeWithdrawTypeModal
+  }, [])
+
+  // useEffect(() => {
+  //   (async () => {
+  //     await store.WithDrawStore.getWithdrawLimits()
+  //     setIsFetchedWithdrawLimits(true)
+  //   })()
+  //   return clearTimeout(timeoutRef.current)
+  // }, [])
+
+  useEffect(() => {
+    Animated.timing(animatedValue, {
+      toValue: showAlert ? 1 : 0,
+      duration: 300,
+      easing: Easing.out(Easing.ease),
+      useNativeDriver: false,
+    }).start()
+  }, [showAlert])
+
+  useEffect(() => {
+    if (!isLoading) {
+      validateWithdrawAmount(withdrawalAmount)
+    }
+  }, [withdrawalAmount, isLoading, bankDetails])
+
+  useEffect(() => {
+    store.LockedAmountStore.getWithDrawableBalance(screenId)
+  }, [])
+
+  const withdrawAmount = async () => {
+    await store.WithDrawStore.postWithdrawAmount(withdrawalAmount, withdrawableAmount)
+  }
+
+  const isUPIDefault = () => {
+    return bankDetails.defaultMethod === 'upi'
+  }
+
+  const closeWithdrawTypeModal = () => {
+    store.WithDrawStore.toggleTDSDialog(false)
+  }
+
+  const isInstantWithdrawLimitExhausted = (intAmount) => {
+    return (
+      !instantWithdrawalAvailableCount ||
+      intAmount > perTransactionAmountLimit ||
+      intAmount > dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
+    )
+  }
+
+  const isInstantWithdrawLimitExhaustedInitially = () => {
+    return (
+      !instantWithdrawalAvailableCount ||
+      perTransactionAmountLimit < minimumWithdrawAllowed ||
+      dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed < minimumWithdrawAllowed
+    )
+  }
+
+  const getPerTransactionAmountLimitText = () => {
+    const dailyTransactionAmountLimitRemaining = dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
+    // if (dailyTransactionAmountLimitRemaining > perTransactionAmountLimit) {
+    //   return convertNumberToCommasKLC(perTransactionAmountLimit, false, true) + ' per transaction'
+    // } else {
+    return convertNumberToCommasKLC(dailyTransactionAmountLimitRemaining, false, true)
+    // }
+  }
+
+  const isUpiLimitExceeded = () => {
+    return Number(withdrawalAmount) > upiTransactionAmountLimit
+  }
+
+  function updateDynamicValues(config, dynamicValuesObject) {
+    const result = { ...config }
+    for (const key in dynamicValuesObject) {
+      const dynamicValues = dynamicValuesObject[key]
+      const values = Object.keys(dynamicValues || {})
+      if (values.length > 0) {
+        const regex = new RegExp(values.join('|'), 'g')
+        result[key] = result[key]?.replace(regex, (matched) => dynamicValues && dynamicValues[matched])
+      }
+    }
+    return result
+  }
+
+  const validateWithdrawAmount = useCallback(
+    debounce((withdrawalAmount) => {
+      const strToNum = parseInt(withdrawalAmount)
+      const intAmount = isNaN(strToNum) ? 0 : strToNum
+      if (!intAmount) {
+        if (isInstantWithdrawLimitExhaustedInitially()) {
+          setWithdrawState(WithdrawConfig[WithdrawType.INSTANT_WITHDRAW_LIMIT_EXHAUST_INITIAL])
+        } else {
+          setWithdrawState(
+            updateDynamicValues(WithdrawConfig[WithdrawType.INITIAL], { note: { __AMOUNT__: getPerTransactionAmountLimitText() } }),
+          )
+        }
+      } else if (intAmount > withdrawableAmount) {
+        setWithdrawState(WithdrawConfig[WithdrawType.EXCEED])
+      } else if (intAmount < minimumWithdrawAllowed) {
+        setWithdrawState(updateDynamicValues(WithdrawConfig[WithdrawType.INSUFFICIENT], { error: { __AMOUNT__: minimumWithdrawAllowed } }))
+      } else if (intAmount > upiTransactionAmountLimit && isUPIDefault()) {
+        setWithdrawState(
+          updateDynamicValues(WithdrawConfig[WithdrawType.UPI_LIMIT_EXCEED], {
+            note: { __AMOUNT__: convertNumberToCommasKLC(upiTransactionAmountLimit, true) },
+          }),
+        )
+      } else if (isInstantWithdrawLimitExhausted(intAmount)) {
+        setWithdrawState(
+          updateDynamicValues(WithdrawConfig[WithdrawType.INSTANT_WITHDRAW_LIMIT_EXHAUST], {
+            note: { __AMOUNT__: getPerTransactionAmountLimitText() },
+          }),
+        )
+      } else {
+        setWithdrawState(
+          updateDynamicValues(WithdrawConfig[WithdrawType.NO_ERROR], { note: { __AMOUNT__: getPerTransactionAmountLimitText() } }),
+        )
+      }
+    }, 300),
+    [isLoading, bankDetails],
+  )
+
+  const onWithdraw = async () => {
+    Keyboard.dismiss()
+    trackEventCleverTap(TRACK_EVENTS.WITHDRAWAL_ATTEMPT, store.AuthStore, { payment_mode: isUPIDefault() ? 'upi' : 'bank', amount: Number(withdrawalAmount) }, true, true)
+    withdrawAmount()
+  }
+
+  const otpRequest = () => {
+    const payload = { send_for: 'withdraw' }
+    !sendingOTP && store.OtpStore.requestOtp(screenId, payload)
+  }
+
+  useEffect(() => {
+    if (isOtpRequesting[screenId]) {
+      otpRequest()
+    }
+  }, [isOtpRequesting[screenId]])
+
+  const onWithdrawDone = () => {
+    trackCustomEventFirebase(TRACK_EVENTS.WITHDRAW_OTP_VERIFIED, store.AuthStore, {
+      clicked_item_text: 'SUBMIT',
+      selected_amount: withdrawalAmount,
+    })
+    const task = InteractionManager.runAfterInteractions(() => {
+      // if (isFraud) {
+      //   store.ToasterStore.showDialog(
+      //     {
+      //       id: screenId,
+      //       status: DIALOG_STATE.REQUESTED,
+      //       header: translate('accountApi.fraudWithdrawHeader'),
+      //       message: translate('accountApi.fraudWithdrawMessage').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID),
+      //       style: styles.SupportMailText,
+      //     },
+      //     { translate: false },
+      //   )
+      // }
+      timeoutRef.current = setTimeout(() => {
+        setWithdrawalAmount('')
+        navigation.navigate('CashierWithdrawTransactionSummary')
+        store.WithDrawStore.toggleWithdrawDoneStatus(false)
+      }, 1000)
+    })
+    return () => {
+      task.cancel()
+    }
+  }
+
+  useEffect(() => {
+    if (withdrawDone) {
+      onWithdrawDone()
+    }
+  }, [withdrawDone])
+
+  const onTdsProceed = (isInstantWithdraw, isTaxesBreakupExpanded) => {
+    trackEventCleverTap(
+      TRACK_EVENTS.WITHDRAWAL_MODE_SELECTED,
+      store.AuthStore,
+      {
+        withdrawal_mode: isInstantWithdraw ? 'instant' : 'standard',
+        amount: isInstantWithdraw ? instant.amount : normal.amount,
+        tds: fixedToDecimal(tds, 2, true, true),
+        withdrawal_fee: isInstantWithdraw ? instant.discountAmountApplicableOnFee : normal.discountAmountApplicableOnFee,
+        taxes_breakup: isTaxesBreakupExpanded ? 'yes' : 'no',
+      },
+      true,
+      true
+    )
+    closeWithdrawTypeModal()
+    // otpRequest()
+    store.WithDrawStore.withdrawMoney(screenId, '', false, false, bankDetails.defaultMethod, isInstantWithdraw)
+  }
+
+  // const goToTdsPolicy = () => {
+  //   navigation.navigate('BrowserView', { uri: config.TDS_POLICY, title: 'TDS policy' })
+  // }
+
+  const goToWithdrawalSummary = () => {
+    trackEventCleverTap(TRACK_EVENTS.WITHDRAWAL_SCREEN_TABS_CLICKED, store.AuthStore, { tabs: 'withdrawal_summary' }, true, true)
+    navigation.navigate('CashierTransactions', { tab: 'Withdrawals' })
+  }
+
+  const goToAccountLedger = () => {
+    trackEventCleverTap(TRACK_EVENTS.WITHDRAWAL_SCREEN_TABS_CLICKED, store.AuthStore, { tabs: 'tax_ledger' }, true, true)
+    navigation.navigate('AccountLedger')
+  }
+
+  const goToBalanceMechanics = () => {
+    trackEventCleverTap(TRACK_EVENTS.WITHDRAWAL_SCREEN_TABS_CLICKED, store.AuthStore, { tabs: 'faq' }, true, true)
+    navigation.navigate('BrowserView', {
+      uri: config.BALANCE_MECHANICS,
+      title: 'Balance Mechanics',
+      showHeader: false,
+    })
+  }
+
+  const openBalanceSummary = () => {
+    trackEventCleverTap(TRACK_EVENTS.WITHDRAWAL_BALANCE_BUTTON_INFO, store.AuthStore, {}, true, true)
+    store.ToasterStore.showDialogWithView({
+      id: screenId,
+      status: DIALOG_STATE.NONE,
+      header: 'accountApi.balanceSummaryInfoHeader',
+      renderCustomView: renderBalanceSummary,
+    })
+  }
+
+  const openDeductionInfo = () => {
+    store.ToasterStore.showDialogWithView({
+      id: screenId,
+      status: DIALOG_STATE.NONE,
+      header: 'accountApi.DeductionsInfoHeader',
+      style: styles.SupportMailText,
+      renderCustomView: renderPopUpForTransactionLimitExceed,
+    })
+    // store.ToasterStore.showDialog({
+    //   id: screenId,
+    //   status: DIALOG_STATE.NONE,
+    //   header: 'accountApi.DeductionsInfoHeader',
+    //   message: 'accountApi.DeductionsInfoMessage',
+    // })
+  }
+
+  const renderBalanceSummary = () => {
+    return <Summary />
+  }
+
+  const renderLimitItem = (item, index) => {
+    if (item.coinsGeneratedMin > 1000000) {
+      return null
+    }
+    const min = item.coinsGeneratedMin > 0 ? convertNumberToCommasKLC(item.coinsGeneratedMin) : ""
+    const max = item.coinsGeneratedMin < 1000000 ? addCommasToNumber(item.coinsGeneratedMax) : ""
+    const separator = item.coinsGeneratedMin === 0 ? "Upto " : item.coinsGeneratedMax > 1000000 ? " & Above" : " - "
+    return (
+      <View key={index} style={styles.PopUpRowView}>
+        <View style={styles.PopUpFirstColumnBoxView}>
+          <CustomText style={styles.PopUpFirstColumnText}>{min}{separator}{max}</CustomText>
+        </View>
+        <View style={styles.PopUpSecondColumn}>
+          <CustomText style={styles.PopUpSecondColumnText}>{item.limit}</CustomText>
+        </View>
+      </View>
+    )
+  }
+
+  const renderPopUpForTransactionLimitExceed = () => {
+    return (
+      <View style={styles.PopUpContent}>
+        <CustomScrollView showsVerticalScrollIndicator={false} style={styles.DeductionScrollView}>
+          <View>
+            <CustomText style={styles.LeftTextStatus}>{`Deductions include a withdrawal fee and TDS:\n\n`}
+            <CustomText style={styles.BoldText}>{''}</CustomText>
+            {/* {` As per section 194BA of the Income Tax Act, 1961, TDS is deducted at the rate of 30% on the net winnings and deposited to the Government.\n\n`} */}
+            <CustomText style={styles.BoldText}>{'Withdrawal fee: '}</CustomText>
+            {`A small fee helps us facilitate safe & secure transactions where you can enjoy seamless, on-demand withdrawals any time.\n\n`}
+            <CustomText style={styles.BoldText}>{'Fee structure:\n'}</CustomText>
+            <CustomText style={styles.DeductionSubtitle}>{'1. Instant: '}</CustomText>{`${instant?.rateOfFee || 2.25}% of withdrawal amount (1st instant withdrawal of the day FREE). You can check your instant withdrawal limit in the table below-`}
+            </CustomText>
+          </View>
+          <View style={styles.DetailsView}>
+            <View style={styles.PopUpRightContent}>
+
+              <View style={styles.TableView}>
+                <View style={styles.PopUpRowView}>
+                  <View style={styles.PopUpFirstColumnHeader}>
+                    <CustomText style={styles.PopUpHeaderText}>Coins Generated</CustomText>
+                  </View>
+                  <View style={styles.PopUpSecondColumnHeader}>
+                    <CustomText style={styles.PopUpHeaderText}>Limit</CustomText>
+                  </View>
+                </View>
+                {withdrawLimits && (
+                  withdrawLimits.map(renderLimitItem)
+                  // <FlatList data={withdrawLimits}
+                  //   renderItem={renderLimitItem}
+                  //   showsVerticalScrollIndicator={false}
+                  //   accessible={false} />
+                )}
+              </View>
+            </View>
+          </View>
+          <CustomText style={styles.LeftTextStatus}>
+            <CustomText style={styles.DeductionSubtitle}>{'2. Standard: '}</CustomText>
+            {'Currently, fee is not applicable on standard withdrawals.\n\n'}
+            <CustomText style={styles.BoldText}>{'TDS:'}</CustomText>{` As per law, it is calculated @${tdsPercentage || 30}% of net winnings.\n`}
+          </CustomText>
+        </CustomScrollView>
+      </View>
+    )
+  }
+
+  const tab = (params) => {
+    const {
+      onPress = () => {},
+      title = '',
+      description = '',
+      Icon,
+      key = +new Date(),
+    } = params || {}
+    return (
+      <CardView key={key} isTouchable={true} style={styles.SmallCardView} onPress={onPress}>
+        <View style={styles.Wrapper}>
+          <View style={styles.CenteredRowWithFlex}>
+            <CustomView style={styles.OtherSectionsIconContainer}>
+              <Icon fill={isDark ? colors.palette.white : colors.palette.blue67}/>
+            </CustomView>
+            <View style={styles.ButtonTextContainer}>
+              <CustomText style={styles.OtherGreyStaticText}>{title}</CustomText>
+              <CustomText style={styles.OtherGreySubText}>{description}</CustomText>
+            </View>
+          </View>
+          <View style={styles.ArrowContainer}>
+            <View style={styles.Arrow} />
+          </View>
+        </View>
+      </CardView>
+    )
+  }
+
+  const DailyTransactionLimitProgress = () => {
+    if (!dailyTransactionAmountLimitUsed || !instantWithdrawalAvailableCount || dailyTransactionAmountLimit === perTransactionAmountLimit || dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed <= 0)
+      return null
+    // const dailyLimitUsedPercent = Math.min(100, (dailyTransactionAmountLimitUsed * 100) / dailyTransactionAmountLimit)
+    return (
+      <CustomView testID='cashier-withdraw-funds-daily-transaction-progress'>
+        <CustomView style={[styles.DailyLimitContainer, styles.CenteredRow]}>
+          <CustomText style={styles.SectionHeading}>{'Instant withdrawal amount left for today'}</CustomText>
+          <CustomText style={styles.SectionBoldText}>
+            ₹{convertNumberToCommasKLC(dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed, false, true)} out of ₹
+            {convertNumberToCommasKLC(dailyTransactionAmountLimit, false, true)}
+          </CustomText>
+        </CustomView>
+
+        {/* <ProgressBar
+          progress={dailyLimitUsedPercent}
+          width={Device.screenWidth * 0.92}
+          style={styles.ProgressContainer}
+          progressStyle={styles.Progress}
+        /> */}
+
+        {/* <Divider style={styles.DividerMargin}/> */}
+      </CustomView>
+    )
+  }
+
+  const onChangeWithdrawalAmount = (text) => {
+    if (/^\d*$/.test(text)) {
+      setWithdrawalAmount(text)
+    }
+  }
+
+  if (isLoading) {
+    return (
+      <View style={styles.Flex}>
+        <ScreenHeader title={'Withdraw'} containerStyle={styles.HeaderStyle} />
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
+      </View>
+    )
+  }
+
+  const Divider = ({ style = {} }) => {
+    return <CustomView style={[styles.Divider, style]} />
+  }
+
+  const introducingGradient = isDark ? [colors.palette.blueA48, colors.palette.blueA48] : [colors.palette.blue4A, colors.palette.blue3A0]
+  const upiDisableOpacityStyle = { opacity: 0.2 }
+
+  const CustomBankIcon = getIcon(String(bankDetails?.ifscCode).substring(0, 4))
+
+  return (
+    <CustomView style={styles.Flex}>
+      <ScreenHeader title={'Withdraw'} />
+      {isLoading ? (
+        <LoadProgress visible={true} />
+      ) : (
+        <>
+          {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
+            <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
+          )}
+          <CustomScrollView showsVerticalScrollIndicator={false}>
+            {isEligibleForDailyFirstFreeWithdrawal && instantWithdrawalAvailableCount > 0 && (
+              <CustomGradient colors={introducingGradient} style={styles.IntroducingContainer} useAngle={true} angle={90}>
+                <InstantWithdrawIcon width={9} height={15} />
+                <CustomText style={styles.IntroducingText}>
+                  {/* {'You get '}<CustomText style={styles.IntroducingSubText}>{'FIRST FREE'}</CustomText> {' instant withdrawal per day'} */}
+                  {'Your first instant withdrawal of the day is '}
+                  <CustomText style={styles.IntroducingSubText}>{'FREE!'}</CustomText>
+                </CustomText>
+              </CustomGradient>
+            )}
+
+            <CustomView style={styles.CommonPadding}>
+              <CustomView style={styles.WithdrawableBalanceContainer} testID="cashier-withdraw-funds-withdrawable-balance">
+                <View style={styles.WithdrawalAvailableBalance}>
+                  <CustomText style={styles.WithdrawalAvailableBalanceText3}>Withdrawable Balance</CustomText>
+                  <CustomTouchableOpacity onPress={openBalanceSummary}>
+                    <Icon name={'info-icon-cashier'} size={16} style={styles.InfoIcon} />
+                  </CustomTouchableOpacity>
+                </View>
+                <CustomText style={styles.WithdrawableBalance}>₹{convertNumberToCommasKLC(withdrawableAmount, false, true)}</CustomText>
+              </CustomView>
+
+              <CustomView style={styles.WithdrawalInputBoxContainer}>
+                <CustomView testID="cashier-withdraw-funds-enter-amount" style={styles.WithdrawInputContainer}>
+                  <BetterInput
+                    maxLength={Math.max(String(withdrawableAmount || '').length, 6)}
+                    onChangeText={onChangeWithdrawalAmount}
+                    onSubmitEditing={() => {
+                      Keyboard.dismiss()
+                    }}
+                    placeholderStyle={styles.placeHolderStyle}
+                    value={withdrawalAmount.replace(/\s/g, '')}
+                    containerStyle={styles.WithdrawInput}
+                    style={styles.InputStyle}
+                    isUnderline={false}
+                    placeholder={`₹ Min. Amount ${minimumWithdrawAllowed}`}
+                    isAnimationRequired={false}
+                    keyboardType="number-pad"
+                  />
+                  {withdrawState.error ? (
+                    <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawErrorText}>
+                      {withdrawState.error}
+                    </CustomText>
+                  ) : (
+                    withdrawState.note &&
+                    !(withdrawState.type === WithdrawType.INSTANT_WITHDRAW_LIMIT_EXHAUST && isInstantWithdrawLimitExhaustedInitially()) && (
+                      <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawNoteText}>
+                        {withdrawState.note}
+                      </CustomText>
+                    )
+                  )}
+                </CustomView>
+
+                <Divider />
+
+                <CustomButton
+                  testID="cashier-withdraw-funds-withdraw-button"
+                  onPress={onWithdraw}
+                  title={'WITHDRAW'}
+                  type="solid"
+                  style={styles.ProceedButton}
+                  titleStyle={styles.ProceedButtonText}
+                  disabled={!(withdrawState.instantWithdraw || withdrawState.normalWithdraw)}
+                  disabledContainerStyle={styles.DisabledProceedButton}
+                  disabledTitleStyle={styles.DisabledProceedButtonText}
+                />
+              </CustomView>
+
+              {DailyTransactionLimitProgress()}
+            </CustomView>
+
+            {/* <Divider /> */}
+
+            <CustomView style={styles.PaymentModeContainer} testID="cashier-withdrawal-funds-default-payment-mode">
+              <CustomView style={[styles.CommonPadding, styles.SectionUnderlined]}>
+                <CustomText style={styles.SectionHeading}>{'Linked Account'}</CustomText>
+              </CustomView>
+
+              <CustomView style={[styles.CommonPadding, styles.CenteredRow, styles.SectionContainer]}>
+                {isUPIDefault() ? <CustomView style={styles.UpiIconContainer}>{isDark ? <UpiWhiteIcon /> : <UpiBlackIcon />}</CustomView>
+                  : <CustomView style={styles.BankIconContainer}><CustomBankIcon fill={isDark ? 'white' : colors.palette.black212}/></CustomView> }
+                <CustomText style={[styles.ModeTitle, withdrawState.type === WithdrawType.UPI_LIMIT_EXCEED && upiDisableOpacityStyle]}>
+                  {(isUPIDefault() ? fullName : bankDetails.bankName) + '\n'}
+                  <CustomView style={styles.FlexDirectionRow}>
+                    <CustomText style={styles.AccountNo}>
+                      {isUPIDefault() ? bankDetails.upi : secureMobileNo(bankDetails.accountNumber, 0, 4)}
+                    </CustomText>
+                    <Verified height={18} width={18} />
+                  </CustomView>
+                </CustomText>
+                <CustomTouchableOpacity
+                  onPress={() => navigation.navigate('CashierWithdrawPaymentMode', { upiDisabled: isUpiLimitExceeded() })}
+                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                  style={styles.CenteredRow}
+                >
+                  {withdrawState.type === WithdrawType.UPI_LIMIT_EXCEED && (
+                    <CustomLottieView style={styles.LottieContainer} source={PulsingCircle} autoPlay={true} loop={false} />
+                  )}
+                  <CustomText style={styles.ChangeText}>Change</CustomText>
+                </CustomTouchableOpacity>
+              </CustomView>
+            </CustomView>
+
+            {showWithdrawUpiBadge && !verifiedUpi && (
+              <CustomView>
+                <Divider />
+                <LinkUpiTile
+                  containerStyle={styles.LinkUpiTileContianer}
+                  onActionPress={() =>
+                    navigation.navigate('CashierEditPaymentMode', { selectedMode: KycPaymentMethods.UPI, editing: false })
+                  }
+                  animated={true}
+                />
+              </CustomView>
+            )}
+
+            {/* <Divider /> */}
+
+            {/* <CustomView style={styles.CommonPadding}>
+            <CustomTouchableOpacity onPress={goToWithdrawalSummary} style={[styles.OthersSectionContainer, styles.FlexDirectionRow]}>
+              <CustomText style={styles.SimpleText}>{'Withdrawal Summary '}</CustomText>
+              <Icon name={'ios-arrow-forward'} color={isDark ? colors.palette.white : colors.palette.black212} size={14} />
+            </CustomTouchableOpacity>
+
+            <CustomTouchableOpacity onPress={goToAccountLedger} style={[styles.OthersSectionContainer, styles.FlexDirectionRow]}>
+              <CustomText style={styles.SimpleText}>{'Tax Ledger '}</CustomText>
+              <Icon name={'ios-arrow-forward'} color={isDark ? colors.palette.white : colors.palette.black212} size={14} />
+            </CustomTouchableOpacity>
+
+            <CustomTouchableOpacity onPress={goToBalanceMechanics} style={[styles.OthersSectionContainer, styles.FlexDirectionRow]}>
+              <CustomText style={styles.SimpleText}>{'FAQs '}</CustomText>
+              <Icon name={'ios-arrow-forward'} color={isDark ? colors.palette.white : colors.palette.black212} size={14} />
+            </CustomTouchableOpacity>
+          </CustomView> */}
+            <CustomView style={styles.OthersSection}>
+              {/* {withdrawalCardView()} */}
+              {tab({
+                onPress: goToWithdrawalSummary,
+                title: 'Withdrawal Summary',
+                description: 'View all withdrawal transactions',
+                Icon: SummaryIcon,
+                key: 'withdraw_summary',
+              })}
+              {tab({
+                onPress: goToAccountLedger,
+                title: 'Tax Ledger',
+                description: 'View all account ledger details',
+                Icon: AccountLedgerIcon,
+                key: 'tax_ledger',
+              })}
+              {tab({
+                onPress: goToBalanceMechanics,
+                title: 'Frequently Asked Questions',
+                description: 'All withdrawal related queries answered',
+                Icon: TDSIcon,
+                key: 'faqs',
+              })}
+            </CustomView>
+
+            <CustomImage source={images.image_cashier_footer} style={styles.FooterImage} />
+            {/* <View style={styles.PaddingBottom} /> */}
+
+            {/* <OtpModal
+        enabled={isOTPDialogOpen[screenId]}
+        phoneNo={String(personalInformation.mobile)}
+        email={personalInformation.email}
+        onOTPSubmit={onOTPSubmit}
+        onResend={otpRequest}
+        onClose={() => store.OtpStore.toggleOTPDialog(screenId, false)}
+        isIncorrectOtp={otpError}
+      /> */}
+          </CustomScrollView>
+        </>
+      )}
+
+      <WithdrawTypeModal
+        isVisible={isTDSDialogOpen}
+        onClose={closeWithdrawTypeModal}
+        onConfirm={onTdsProceed}
+        openDeductionInfo={openDeductionInfo}
+        instantMaxCount={instantWithdrawalMaxCount}
+        instantAvailableCount={instantWithdrawalAvailableCount}
+        isInstantWithdrawLimitExhausted={isInstantWithdrawLimitExhausted(Number(withdrawalAmount))}
+        isInstantWithdrawLimitUnavailable={userFlag === 3}
+        taxes={fixedToDecimal(tds, 2, true, true)}
+        taxBreakup={[
+          {
+            info: 'TDS Exempted Limit',
+            value: addCommasToNumber(fixedToDecimal(nonTaxableAmount, 2, true, true)),
+          },
+          {
+            info: 'Taxable Amount',
+            value: addCommasToNumber(fixedToDecimal(taxableAmount, 2, true, true)),
+          },
+          {
+            info: `TDS on winnings @${tdsPercentage || 30}%`,
+            value: addCommasToNumber(fixedToDecimal(tds, 2, true, true)),
+          },
+        ]}
+        instantWithdraw={instant}
+        normalWithdraw={normal}
+        selectedMethod={isInstantWithdrawLimitExhausted(Number(withdrawalAmount)) ? 'normal' : 'instant'}
+      />
+      {/* <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/> */}
+    </CustomView>
+  )
+})

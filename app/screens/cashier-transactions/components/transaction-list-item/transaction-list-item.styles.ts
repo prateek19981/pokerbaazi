@@ -69,6 +69,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   RevertContainer: {
     width: 60,
+    marginTop: 8
   } as ViewStyle,
 
   ScissorIcon: {
@@ -132,13 +133,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   FooterContainer: {
-    height: 64,
     flexDirection: 'row',
     borderTopWidth: 1,
-    borderColor: colors.palette.greyEB,
+    borderColor: isDark ? colors.palette.black27 : colors.palette.greyEB,
     justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingHorizontal: 16
+    // alignItems: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 10
   } as ViewStyle,
 
   ColumnContainer: {
@@ -160,11 +161,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   AmountCreditContainer: {
-    borderLeftWidth: 1,
-    borderColor: colors.palette.greyD3D,
-    flex: 0.34,
+    // borderLeftWidth: 1,
+    // borderColor: colors.palette.greyD3D,
+    flex: 0.33,
     paddingLeft: 16,
     alignItems: 'center'
+  } as TextStyle,
+
+  AmountDetailSeparator: {
+    borderLeftWidth: 1,
+    borderColor: colors.palette.greyD3D,
   } as TextStyle,
 
   ContentContainer: {

@@ -12,6 +12,7 @@ import { CashierRafModal, TransactionList } from './components'
 import { makeStyles } from './cashier-transactions.styles'
 import { useTheme } from '@theme'
 import { trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { DIALOG_STATE } from '@constants'
 
 const screenId = 'MyTransaction'
 
@@ -21,6 +22,7 @@ export interface CashierTransactionsProps {
       tab?: string
       goBackRoute?: string
       goBackRouteParams?: any
+      shouldFetchLastTransaction?: boolean
     }
   }
 }
@@ -55,11 +57,36 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
     store.OtpStore.toggleOTPDialog(screenId, false)
   }).current
 
+  const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
+    store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons }, { translate: false })
+  }
+
+  const onClickRevert = useRef((transId, transactionType, type = 'cash') => {
+    openDialog(
+      'Revert Transaction',
+      'Are you sure you want to revert this transaction?',
+      null,
+      DIALOG_STATE.REQUESTED,
+      [
+        {
+          actionText: 'CANCEl',
+          action: () => {},
+          style: { button: styles.CancelRevertButton, text: styles.CancelRevertText },
+        },
+        {
+          actionText: 'Proceed',
+          action: () => onRevert(transId, transactionType, type)
+        },
+      ],
+    )
+  }).current
+
   const onRevert = useRef((transId, transactionType, type = 'cash') => {
     revertData.type = type
     revertData.transactionId = transId
     revertData.transactionType = transactionType
-    sendOtpRequest()
+    // sendOtpRequest()
+    onOtpSubmit('')
   }).current
 
   const onOtpSubmit = useRef((otp) => {
@@ -86,7 +113,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
       <View style={styles.NavigationContainer}>
         <CashierTransactionsTopNavigator
           {...props}
-          onRevert={onRevert}
+          onRevert={onClickRevert}
           ListComponent={TransactionList}
         />
       </View>

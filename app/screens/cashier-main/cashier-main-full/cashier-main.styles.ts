@@ -118,12 +118,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   LeftButton: {
-    backgroundColor: colors.palette.green04,
+    backgroundColor: colors.palette.lightblue,
     marginRight: 10,
   },
 
   RightButton: {
-    backgroundColor: colors.palette.lightblue,
+    backgroundColor: colors.palette.green0F,
     marginLeft: 10,
   },
 

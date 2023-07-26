@@ -11,8 +11,8 @@ import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
 import Ticket from '../../assets/ticket-icon.svg'
-
-import { styles } from './dialog-with-view.style'
+import { useTheme } from '@theme'
+import { makeStyles } from './dialog-with-view.style'
 
 interface DialogWithViewMessageItem {
   label: string,
@@ -45,6 +45,9 @@ const getInfoIcon = (status) => {
 }
 
 export const DialogWithView: React.FunctionComponent<DialogWithViewProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const { header, status, note, remove, renderCustomView } = props
   const buttons = props.buttons?.length > 0 ? props.buttons : DEFAULT_BUTTON
   const store = useStores()

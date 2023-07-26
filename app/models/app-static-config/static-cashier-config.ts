@@ -9,9 +9,6 @@ export const cashierConfig = {
   },
   paymentModesLowSuccessRate: [],
   paymentStatusPollingInterval: 5000,
-  withdrawStatusPollingInterval: 2000,
-  withdrawTimeout: 10000,
-  showWithdrawUpiBadge: true,
   recommendedDepositMethods: {
     generic: [
       {
@@ -53,20 +50,23 @@ export const cashierConfig = {
       { code: 'Paytm' }
     ],
   },
+  withdrawStatusPollingInterval: 2000,
+  withdrawTimeout: 30000,
+  showWithdrawUpiBadge: true,
   withdrawStatusFinalPollingInterval: 5000,
   withdrawFinalTimeout: 60000,
   didYouKnowFacts: [
-    'PokerBaazi processes more than 5,000 withdrawals every day.',
-    'The fastest withdrawals on PokerBaazi take less than 1 second.',
-    'Information regarding your withdrawals is stored in a secure operating environment and is kept strictly confidential.',
-    'Every month more than 20,000 players make withdrawals on PokerBaazi.',
-    'You can check your withdrawal history in 3 quick steps: Cashier > My Transactions > Withdrawals',
+    "PokerBaazi processes more than 5,000 withdrawals every day.",
+    "The fastest withdrawals on PokerBaazi take less than 1 second.",
+    "Information regarding your withdrawals is stored in a secure operating environment and is kept strictly confidential.",
+    "Every month more than 20,000 players make withdrawals on PokerBaazi.",
+    "You can check your withdrawal history in 3 quick steps: Cashier > My Transactions > Withdrawals"
   ],
-  withdrawPlacedHeadingTitle: 'Good things takes time...',
-  withdrawPlacedHeadingSubtitle: 'Amount will be credited in 12 - 36 hrs',
-  withdrawFailedMessage: 'Sorry, the transaction failed as your bank server is not responding. Please retry after sometime or try withdrawing to a different bank account by clicking on "Edit Bank Details" given below.',
-  withdrawProcessingMessage: 'This usually takes less than 10 seconds',
-  withdrawPendingMessage: 'Please allow us some time as your bank server is not responding. If the amount does not get credited to your bank account in 30 minutes, we will return the withdrawal fee to your PokerBaazi wallet.',
-  withdrawalsUptoMessage: 'Verified withdrawals upto ₹1Lakh per transaction',
-  noBankAddedMessage: 'Currently there are no bank account details\nlinked to your PokerBaazi account',
+  withdrawPlacedHeadingTitle: "Yay! You're all set.",
+  withdrawPlacedHeadingSubtitle: "Amount will be credited to your bank account by the end of next calendar day.",
+  withdrawFailedMessage: 'Sorry, the transaction failed as your bank server is not responding. Please retry after sometime or try withdrawing to a different bank account.',
+  withdrawProcessingMessage: "This usually takes less than 10 seconds.",
+  withdrawPendingMessage: "Please allow us some time as your bank server is not responding. If the amount does not get credited to your bank account in 30 minutes, we will return the withdrawal fee to your PokerBaazi wallet.",
+  withdrawalsUptoMessage: 'Up to ₹1Lac per transaction',
+  noBankAddedMessage: 'Currently there are no bank account details\nlinked to your PokerBaazi account.'
 }

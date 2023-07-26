@@ -10,6 +10,7 @@ import { useStores } from '@models'
 import { KycScreenComponentKey, KycDocStatus } from '@constants'
 
 import { makeStyles } from './kyc-header.styles'
+import { DocumentDirectoryPath } from 'react-native-fs'
 
 interface KycHeaderProps {
   activeIndex: number
@@ -19,7 +20,7 @@ interface KycHeaderProps {
 const HeaderStaticData = {
   [KycScreenComponentKey.PAN]: { icon: 'image_kyc_header_pan_icon', text: ['PAN', 'Card'] },
   [KycScreenComponentKey.ADDRESS]: { icon: 'image_kyc_header_address_icon', text: ['Address', 'Proof'] },
-  [KycScreenComponentKey.BANK]: { icon: 'image_kyc_header_bank_icon', text: ['Bank', 'Account'] }
+  [KycScreenComponentKey.BANK]: { icon: 'image_kyc_header_bank_icon', text: ['Payment', 'Method'] }
 }
 
 const getStatusInfo = (status) => {
@@ -67,7 +68,16 @@ export const KycHeader: React.FunctionComponent<KycHeaderProps> = observer((prop
     <View style={styles.Container}>
       {
         headerData.map((headerCard, index) => {
-          const { backgroundColor, text } = getStatusInfo(headerCard.documentStatus)
+          /**
+          * docStatus check for payment method
+          */
+          const docStatus = headerCard?.upiStatus === KycDocStatus.SUCCESS ? headerCard?.upiStatus : headerCard?.documentStatus
+
+          const isPaymentVerified = headerCard.documentStatus === KycDocStatus.SUCCESS || headerCard.upiStatus === KycDocStatus.SUCCESS
+          if (isPaymentVerified) {
+
+          }
+          const { backgroundColor, text } = getStatusInfo(docStatus)
 
           const cardStyle = {
             shadowOpacity: index === activeIndex ? 0.2 : 0.0,

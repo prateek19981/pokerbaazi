@@ -1,45 +1,53 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  Container: {
-    flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
-  } as ViewStyle,
+export const makeStyles = (colors: any, isDark: boolean) =>
+  StyleSheet.create({
+    Container: {
+      // flex: 1,
+      backgroundColor: isDark ? colors.palette.black1C : colors.palette.white,
+      paddingVertical: 20,
+      width: 300,
+    } as ViewStyle,
 
-  CardViewContainer: {
-    marginTop: 8,
-    marginHorizontal: 15,
-    paddingHorizontal: 18,
-    paddingTop: 15,
-    backgroundColor: colors.cardViewBackgroundColor,
-  } as ViewStyle,
+    SeparatorStyle: {
+      height: 1,
+      width: '100%',
+      backgroundColor: isDark ? colors.palette.whiteO1 : colors.palette.black10,
+      marginVertical: 10,
+    },
 
-  FieldRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 18
-  } as ViewStyle,
+    FieldRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      // marginBottom: 18
+    } as ViewStyle,
 
-  TitleText: {
-    fontSize: 14,
-    lineHeight: 20,
-    fontFamily: fonts.regular,
-    color: colors.cardViewPrimaryLabelColor
-  } as TextStyle,
+    TitleText: {
+      fontSize: 14,
+      lineHeight: 20,
+      fontFamily: fonts.regular,
+      color: isDark ? colors.palette.white : colors.palette.black212,
+    } as TextStyle,
 
-  DescriptionText: {
-    fontSize: 10,
-    lineHeight: 15,
-    fontFamily: fonts.regular,
-    color: colors.palette.greyB3
-  } as TextStyle,
+    DescriptionText: {
+      fontSize: 12,
+      lineHeight: 15,
+      fontFamily: fonts.regular,
+      color: colors.palette.greyB3,
+    } as TextStyle,
 
-  AmountText: {
-    fontSize: 18,
-    lineHeight: 25,
-    fontFamily: fonts.medium,
-    color: colors.cardViewPrimaryLabelColor
-  } as TextStyle
-})
+    AmountText: {
+      fontSize: 14,
+      lineHeight: 25,
+      fontFamily: fonts.medium,
+      color: isDark ? colors.palette.white : colors.palette.black212,
+    } as TextStyle,
+
+    SubHeadingText: {
+      color: isDark ? colors.palette.greyBDB : colors.palette.grey646,
+      textAlign: 'center',
+      marginBottom: 24
+    } as TextStyle
+  })

@@ -539,9 +539,46 @@ const userActions = (self) => ({
           return error
         }
       }
-      self.rootStore.onApiError({ error, defaultError: 'getInitiateKycFailed', sentryLogText: 'initiateKyc' })
+      self.rootStore.ToasterStore.showSnackbar(
+        {
+          status: SNACKBAR_STATUS.ERROR,
+          error: error?.message,
+        },
+        {
+          translate: false,
+        },
+      )
+      // self.rootStore.onApiError({ error, defaultError: 'getInitiateKycFailed', sentryLogText: 'initiateKyc' })
       return false
     }
+  }),
+
+  verifyUpi: flow(function* (screenId: string, payload: any) {
+    try {
+      const kycResponse = yield self.initKyc(screenId, payload)
+      if (kycResponse) {
+        if (kycResponse.message) {
+          self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
+          return true
+        }
+      }
+      return false
+    } catch (error) {
+      return { }
+    }
+  }),
+
+  getUpiId: flow(function* () {
+    try {
+      const result = yield Api.getUpiId()
+      const { upi, message = '' } = result?.msg?.data || {}
+
+      self.associatedUpi = upi
+      return result?.msg?.data || {}
+    } catch (error) {
+      self.rootStore.onApiError({ error, defaultError: 'getAssociatedUpiIdFailed', sentryLogText: 'getUpiId' })
+    }
+    return null
   }),
 
   isUsernameAvailable: flow(function* (username: string) {

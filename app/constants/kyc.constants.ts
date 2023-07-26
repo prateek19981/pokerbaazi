@@ -241,7 +241,7 @@ export const bankAccountConstraints = {
       message: '^Invalid bank name',
     },
     format: {
-      pattern: "^[a-zA-Z]+$",
+      pattern: "^[a-zA-Z ]+$",
       message: "^Invalid bank name"
     }
   },
@@ -255,4 +255,9 @@ export const uploadDocConstraints = {
 export const formErrors = {
   biggerSizeImage: `File size is greater than ${uploadDocConstraints.maxSize} MB`,
   invalidFileType: 'File type is not supported'
+}
+
+export enum KycPaymentMethods {
+  UPI = 'upi',
+  BANK = 'bank',
 }

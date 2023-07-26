@@ -608,6 +608,7 @@ export const images = {
   'image_kyc_header_pan_icon': getSource(require('../../screens/drawer-kyc-stepwise/assets/kyc-header-pan.png')),
   'image_kyc_form_pan_address_icon': getSource(require('../../screens/drawer-kyc-stepwise/assets/kyc-form-pan-address.png')),
   'image_kyc_form_bank_icon': getSource(require('../../screens/drawer-kyc-stepwise/assets/kyc-form-bank.png')),
+  'image_payment_verified': getSource(require('../../screens/drawer-kyc-stepwise/assets/verified.webp')),
 
   'image_refer_invite_banner': getSource(require('../../screens/lobby-more-refer-a-friend/invite-banner/assets/refer-invite-banner.png')),
   'image_code_copy': getSource(require('../../screens/lobby-more-refer-a-friend/invite-banner/assets/Copy.png')),
@@ -629,6 +630,7 @@ export const images = {
   'image_withdrawable_earnings': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/withdrawable-earnings.webp'),),
   'image_refer_nudge_icon': getSource(require('../../screens/lobby-more-refer-a-friend/friends-invited/assets/nudge-icon.png')),
   'image_reward_icon': getSource(require('../../screens/lobby-rewards/assets/refer-a-friend.png')),
+  'image_flash_icon': getSource(require('../../screens/cashier-withdraw-funds-v2/assets/flash-icon.webp')),
 
   'image_placeholder': getSource(require('../../components/custom-native-components/assets/placeholder-image.jpg')),
   'image_placeholder_transparent': getSource(require('../../components/custom-native-components/assets/placeholder-image-transparent.png')),

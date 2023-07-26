@@ -32,6 +32,7 @@ export interface CashierTransactionsTopNavigatorProps {
   route: {
     params: {
       tab?: string
+      shouldFetchLastTransaction?: boolean
     }
   }
 }
@@ -41,7 +42,7 @@ export const CashierTransactionsTopNavigator: React.FunctionComponent<CashierTra
   const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 2.9)
 
   const { route, onRevert, ListComponent } = props
-  const { tab } = route?.params || {}
+  const { tab, shouldFetchLastTransaction } = route?.params || {}
 
   return (
     <Tab.Navigator
@@ -58,7 +59,7 @@ export const CashierTransactionsTopNavigator: React.FunctionComponent<CashierTra
           return (
             <Tab.Screen key={name} name={name}>
               {
-                () => <ListComponent transactionType={transactionType} onRevert={onRevert} />
+                () => <ListComponent transactionType={transactionType} onRevert={onRevert} shouldFetchLastTransaction={shouldFetchLastTransaction} />
               }
             </Tab.Screen>
           )

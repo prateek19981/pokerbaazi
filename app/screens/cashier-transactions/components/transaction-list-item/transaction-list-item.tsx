@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CardView, CustomButton, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import { CardView, CustomButton, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { addCommasToNumber, animateTiming, convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@utils'
 import { DIALOG_STATE, getTransactionStatusConfig, TransactionType } from '@constants'
 import { useTheme } from '@theme'
@@ -16,6 +16,7 @@ import ArrowDown from '../../assets/status-arrow-down.svg'
 import RewardsStar from './assets/rewards-star.svg'
 
 import { makeStyles } from './transaction-list-item.styles'
+import { WithdrawTransactionStatusBreakup } from '../withdraw-transaction-status-breakup/withdraw-transaction-status-breakup'
 
 export interface TransactionListItemProps {
   transaction: any
@@ -58,7 +59,7 @@ const DropDownArrow = ({ label, isVisible, isStatusDetailVisible, onPress }) => 
   }
 }
 
-const TransactionItemFooter = ({ transaction, showBreakup, showCashBreakup, isStatusDetailVisible }) => {
+const TransactionItemFooter = ({ transaction, showBreakup, showCashBreakup, isStatusDetailVisible, feeType }) => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -72,7 +73,7 @@ const TransactionItemFooter = ({ transaction, showBreakup, showCashBreakup, isSt
   const detailsStyle = useAnimatedStyle(() => {
     return {
       opacity: animatedValue.value,
-      height: animatedValue.value * (showCashBreakup ? 140 : 64)
+      height: animatedValue.value * (showCashBreakup ? 140 : 72)
     }
   })
 
@@ -80,14 +81,15 @@ const TransactionItemFooter = ({ transaction, showBreakup, showCashBreakup, isSt
     <Animated.View style={detailsStyle}>
       {showBreakup ? (
         <View style={styles.FooterContainer}>
-          <View style={styles.ColumnContainer}>
-            <CustomText style={styles.DeductionTitle}>Fee Deducted</CustomText>
+          {transaction.feeDeducted > 0 && <View style={styles.ColumnContainer}>
+            <CustomText style={styles.DeductionTitle}>{feeType || 'Fee Deducted'}</CustomText>
             <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.feeDeducted) || 0}</CustomText>
-          </View>
+          </View>}
           <View style={styles.ColumnContainer}>
             <CustomText style={styles.DeductionTitle}>TDS Deducted</CustomText>
             <CustomText style={styles.DeductionValue}>₹{addCommasToNumber(transaction.tdsDeducted) || 0}</CustomText>
           </View>
+          <View style={styles.AmountDetailSeparator} />
           <View style={styles.AmountCreditContainer}>
             <View>
               <CustomText style={styles.DeductionTitle}>Net Payable</CustomText>
@@ -132,7 +134,6 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
   const store = useStores()
 
   const { transaction, transactionType, onRevertPress } = props
-  // console.log(transaction)
   const [isStatusDetailVisible, setStatusDetailVisible] = useState(false)
 
   const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType || transaction.creditedAs)
@@ -150,6 +151,19 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
       style: styles.SupportMailText,
     }, { translate: false })
   }).current
+
+  const showBreakupIncaseOfWithdraw = (status) => {
+    status = status.trim().toUpperCase().replaceAll(/[ -]/g, '_')
+    return status === 'SUCCESS' || status === 'APPROVED'
+  }
+
+  const getFeeType = () => {
+    if (transactionType !== TransactionType.WITHDRAWALS) return ''
+    if (transaction.isRefunded) {
+      return 'Withdrawal Fee Refunded'
+    }
+    return transaction.feeType === 'instant_withdraw_fee' ? 'Instant Withdraw Fee' : transaction.feeType === 'normal_withdraw_fee' ? 'Standard Withdraw Fee' : transaction.feeType === 'deposit_fee' ? 'Deposit Fee' : ''
+  }
 
   return (
     <CardView key={transaction.transId} style={styles.CardContainer}>
@@ -200,29 +214,31 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
               />
             </View>
 
-            {statusConfig.showRevert && !transaction.isFraud && (
+            {(statusConfig.showRevert && !transaction.isFraud) ? (
               <CustomButton
                 style={styles.RevertContainer}
                 onPress={() => onRevertPress(transaction.transId, transactionType)}
                 title={'Revert'}
               />
-            )}
+            ) : <CustomView style={styles.RevertContainer} />}
           </View>
         </View>
-        {isStatusDetailVisible && (transaction.tournament || transaction.isFraud || statusConfig.showDropDown) ? (
-          <TransactionStatusBreakup data={statusConfig} transaction={transaction} />
+        {isStatusDetailVisible && (transaction.tournament || (transaction.isFraud && transactionType !== TransactionType.WITHDRAWALS) || statusConfig.showDropDown) ? (
+          transactionType === TransactionType.WITHDRAWALS ? <WithdrawTransactionStatusBreakup data={statusConfig} transaction={transaction} />
+            : <TransactionStatusBreakup data={statusConfig} transaction={transaction} />
         ) : null}
         {isStatusDetailVisible && transaction.subType === 'Deposit' && transaction.gatewayId ? (
           <CustomText style={styles.SubLabelText}>{`Transaction ID: ${transaction.gatewayId}`}</CustomText>
         ) : null}
       </View>
 
-      {showBreakup || showCashBreakup ? (
+      {(showBreakup || showCashBreakup) && (!(transactionType === TransactionType.WITHDRAWALS) || (transactionType === TransactionType.WITHDRAWALS && showBreakupIncaseOfWithdraw(transaction.status))) ? (
         <TransactionItemFooter
           transaction={transaction}
           showBreakup={showBreakup}
           showCashBreakup={showCashBreakup}
           isStatusDetailVisible={isStatusDetailVisible}
+          feeType={getFeeType()}
         />
       ) : null}
     </CardView>

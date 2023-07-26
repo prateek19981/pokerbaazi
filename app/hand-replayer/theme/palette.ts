@@ -90,6 +90,7 @@ export const palette = {
   white25: 'rgba(109, 110, 113, 0.25)',
   whiteF5: '#F5F5D3',
   white357: '#1AF357',
+  whiteF9: '#F8F8F9',
 
   grayF7: '#F6F6F7',
   grayD1: '#D1D1D1',

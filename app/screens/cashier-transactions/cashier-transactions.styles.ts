@@ -1,4 +1,4 @@
-import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 const TAB_WIDTH = 80
@@ -107,6 +107,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TextContainer: {
     marginTop: 15
     // marginLeft: 5
-  }
+  },
+
+  CancelRevertButton: {
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white,
+    borderWidth: isDark ? 0 : 2,
+    borderColor: colors.palette.blue67
+  } as ViewStyle,
+
+  CancelRevertText: {
+    color: isDark ? colors.palette.whiteEA : colors.palette.blue67
+  } as TextStyle,
 
 })

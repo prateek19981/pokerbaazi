@@ -2,7 +2,7 @@ import React, { FunctionComponent, useCallback } from 'react'
 import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomText } from '@components'
+import { CardView, CustomText, ScreenHeader } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -69,6 +69,7 @@ export const AccountLedger: FunctionComponent = observer(() => {
 
   return (
     <View style={styles.ScreenContainer}>
+      <ScreenHeader title={'Tax Ledger'} />
       {withdrawableDeposit.length === 0 ? (
         <View style={[styles.FullFlex, styles.Center]}>
           <CustomText style={styles.NoDataText}>No Data Available</CustomText>

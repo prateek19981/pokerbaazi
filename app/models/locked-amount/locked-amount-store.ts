@@ -31,7 +31,7 @@ export const LockedAmountModel = types
         { key: 'offset', value: 0 }
       ]
       try {
-        const data = yield Api.getLockedAmount(payload)
+        const data = yield Api.getLockedAmountV2(payload)
         const { msg = {} } = data
         self.totalCashBal = msg?.totalCashBal
         self.realCashBonus = msg?.realCashBonus
@@ -49,7 +49,7 @@ export const LockedAmountModel = types
     getWithDrawableBalance: flow(function* () {
       self.isWithdrawableBalanceLoading = true
       try {
-        const data = yield Api.getWithDrawableBalance()
+        const data = yield Api.getWithDrawableBalanceV2()
         const { msg = {} } = data
 
         self.depositAmount = msg?.depositAmount

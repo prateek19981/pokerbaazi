@@ -4,7 +4,7 @@ import { createMaterialTopTabNavigator } from '@react-navigation/material-top-ta
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
-import { AccountLedger } from '../../screens/cashier-balance-details/components/account-ledger/account-ledger'
+import { AccountLedger } from '../../screens/account-ledger/account-ledger'
 import { Summary } from '../../screens/cashier-balance-details/components/summary/summary'
 import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
 import { Device } from '@utils'

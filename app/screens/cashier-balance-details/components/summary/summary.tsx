@@ -34,20 +34,19 @@ export const Summary: FunctionComponent = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const rootStore = useStores()
-  const { depositAmount, winnings, lockedAmount, withdrawableBalance, nonTaxableWithdrawalAmount, isWithdrawableBalanceLoading } = rootStore.LockedAmountStore
+  const { winnings, nonTaxableWithdrawalAmount, isWithdrawableBalanceLoading } = rootStore.LockedAmountStore
 
   return (
     <View style={styles.Container}>
       {isWithdrawableBalanceLoading ? (
-        <LoadProgress visible={true}/>
+        <LoadProgress visible={true} />
       ) : (
-        <CardView style={styles.CardViewContainer}>
-          <Field title={'Deposit Balance'} amount={+depositAmount} />
-          <Field title={'Win Balance'} amount={+winnings} />
-          <Field title={'Locked Amount'} amount={+lockedAmount} />
-          <Field title={'Withdrawable'} description={'(Deposit + Win - Locked)'} amount={+withdrawableBalance} />
-          <Field title={'Non taxable withdrawal allowed'} amount={+nonTaxableWithdrawalAmount} />
-        </CardView>
+        <View>
+          <CustomText style={styles.SubHeadingText}>{'This is the amount that you can withdraw from your PokerBaazi wallet to your bank account.'}</CustomText>
+          <Field title={'Winnings'} amount={+winnings} />
+          <View style={styles.SeparatorStyle} />
+          <Field title={'TDS Exempted Limit'} amount={+nonTaxableWithdrawalAmount} />
+        </View>
       )}
     </View>
   )

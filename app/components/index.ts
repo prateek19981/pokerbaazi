@@ -115,6 +115,7 @@ export * from './payment-nudge'
 export * from './contact-support-menu'
 export * from './missions'
 export * from './gradient-border'
+export * from './three-dot-animation/three-dot-animation'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'
@@ -136,5 +137,6 @@ export * from './poker-school-learning-button'
 export * from './poker-school-welcome-modal'
 export * from './poker-school-badge-earned-modal'
 export * from './poker-school-earned-badge-card'
+export * from './link-upi-tile'
 // Only add poker school components here
 // Add main poker app components above

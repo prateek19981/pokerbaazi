@@ -6,4 +6,5 @@ export interface SectionCardProps {
   options?: any
   timer?: number
   testID?: string
+  Icon1?: any
 }

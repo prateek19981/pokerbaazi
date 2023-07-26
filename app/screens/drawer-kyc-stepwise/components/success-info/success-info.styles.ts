@@ -21,8 +21,7 @@ export const styles = StyleSheet.create({
   TitleText: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.black00,
-    textAlign: 'center',
+    color: colors.palette.black00
   } as TextStyle,
 
   LabelText: {

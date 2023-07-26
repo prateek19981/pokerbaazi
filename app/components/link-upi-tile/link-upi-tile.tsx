@@ -1,0 +1,69 @@
+import React, { useCallback } from 'react'
+import { CustomText, CustomTouchableOpacity, CustomView } from '@components'
+import UpiWhiteIcon from './assets/upi.svg'
+import UpiBlackIcon from './assets/upi-black.svg'
+import NewTagicon from './assets/new-tag-icon.svg'
+import { useTheme } from '@theme'
+import { makeStyles } from './link-upi-tile.styles'
+import { ViewStyle } from 'react-native'
+import Animated, { SlideInLeft, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { Device } from '@baazi-games/rn-utils-device'
+
+const ANIMATION_WIDTH = Device.screenWidth + 60
+export const LinkUpiTile = ({ containerStyle = {}, onActionPress, animated = false } : {containerStyle?: ViewStyle, onActionPress: () => void, animated?: boolean}) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const width = useSharedValue(ANIMATION_WIDTH)
+
+  const animateStyle = useAnimatedStyle(() => {
+    return {
+      height: '180%',
+      width: width.value,
+      position: 'absolute',
+      alignItems: 'flex-end',
+      overflow: 'hidden'
+    }
+  })
+
+  const animateAgain = () => {
+    'worklet'
+    width.value = 0
+    width.value = withTiming(ANIMATION_WIDTH, { duration: 1000 })
+  }
+
+  const SlideAnimation = useCallback(() => {
+    return (
+      <Animated.View entering={SlideInLeft.duration(1000).withCallback(animateAgain)} style={animateStyle}>
+
+      <CustomView style={styles.SlideAnimation}></CustomView>
+
+    </Animated.View>
+    )
+  }, [])
+
+  return (
+    <CustomView style={[styles.Container, containerStyle]}>
+      {animated && <SlideAnimation/> }
+
+      <CustomView style={styles.FlexDirectionRow}>
+        <CustomView style={styles.UpiIconContainer}>{isDark ? <UpiWhiteIcon /> : <UpiBlackIcon />}</CustomView>
+        <CustomView style={styles.UpiHeadingContainer}>
+          <CustomView style={styles.FlexDirectionRow}>
+            <CustomText style={styles.UpiTitle}>{'UPI Withdrawals '}</CustomText>
+            <NewTagicon />
+          </CustomView>
+          <CustomView style={styles.FlexDirectionRow}>
+            <CustomText style={styles.UpiSubTitle}>{'Up to ₹1Lakh per transaction'}</CustomText>
+          </CustomView>
+        </CustomView>
+      </CustomView>
+      <CustomTouchableOpacity
+        onPress={onActionPress}
+        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        style={styles.CenteredRow}
+      >
+        <CustomText style={styles.ChangeText}>Link UPI</CustomText>
+      </CustomTouchableOpacity>
+    </CustomView>
+  )
+}

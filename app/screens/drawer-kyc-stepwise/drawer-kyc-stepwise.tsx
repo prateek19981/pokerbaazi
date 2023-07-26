@@ -4,11 +4,11 @@ import { observer } from 'mobx-react-lite'
 import { capitalize } from 'lodash'
 
 import { useStores } from '@models'
-import { LoadProgress, ScreenHeader } from '@components'
+import { CustomKeyboardAvoidingView, LoadProgress, ScreenHeader } from '@components'
 import { BonusReleaseDocType, KycDocStatus, KycScreenComponentKey, SnackbarStatus } from '@constants'
 import { stringifyArray } from '@utils'
 
-import { AddressProof, BankAccount, KycHeader, PanCard } from './components'
+import { AddressProof, BankAccount, KycHeader, PanCard, PaymentMethods } from './components'
 
 import { makeStyles } from './drawer-kyc-stepwise.styles'
 import { useTheme } from '@theme'
@@ -16,7 +16,7 @@ import { useTheme } from '@theme'
 const ScreenComponent = {
   [KycScreenComponentKey.PAN]: PanCard,
   [KycScreenComponentKey.ADDRESS]: AddressProof,
-  [KycScreenComponentKey.BANK]: BankAccount,
+  [KycScreenComponentKey.BANK]: PaymentMethods,
 }
 
 const screenId = 'DrawerKycStepwise'
@@ -99,9 +99,9 @@ export const DrawerKycStepwise: React.FunctionComponent<DrawerKycStepwiseProps> 
               onPress={onChangeHeader}
             />
           )}
-          <View style={styles.Container}>
+          <CustomKeyboardAvoidingView keyboardVerticalOffset={80} behavior='padding' style={styles.Container}>
             {getComponents(currentIndex)}
-          </View>
+          </CustomKeyboardAvoidingView>
         </View>
       )}
     </View>

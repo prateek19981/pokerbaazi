@@ -29,7 +29,10 @@ const getTransformedData = (list = []) => {
       lbWinnings: item.lb_winnings || 0,
       adjustedCashBack: item.adjusted_cash_back || 0,
       netCashBack: item.net_cash_back || 0,
-      creditedAs: String(item.credited_as)?.toLowerCase() || '',
+      creditedAs: item.credited_as ? String(item.credited_as)?.toLowerCase() : '',
+      feeType: item.fee_type || '',
+      withdrawType: item.withdraw_type || '',
+      isRefunded: Number(item.is_refunded) || 0
     })
   })
   return dataList
@@ -108,13 +111,13 @@ export const WalletTransactionModel = types
   .actions((self) => ({
     revertTransaction: flow(function* (screenId: string, transactionType: string, transactionId: string, type: string, otp: number) {
       self.toggleRevertStatus(true)
-      const payload = { txn_id: transactionId, otp, type: type || 'cash' }
+      const payload = { txn_id: transactionId, type: type || 'cash' }
 
       self.rootStore.OtpStore.setOtpError(false)
       self.isRevertWalletTransactionLoading = true
       self.rootStore.ToasterStore.showSnackbar({ id: screenId, status: SNACKBAR_STATUS.PENDING, error: '' })
       try {
-        yield Api.revertWalletTransaction(payload)
+        yield Api.revertWalletTransactionV2(payload)
         self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
         yield self.fetchTransactions(transactionType)
         self.isRevertWalletTransactionLoading = false

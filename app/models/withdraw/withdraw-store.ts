@@ -5,6 +5,7 @@ import { formatNumber } from '@utils'
 import { Logger, Api, ERROR_CODES } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { translate } from '@translate'
 
 const withdrawActions = (self) => ({
   toggleShowCashierRafModal: (status: boolean) => {
@@ -53,11 +54,15 @@ const withdrawActions = (self) => ({
     self.minimumCommissionWithdrawLimit = data.min_comm_withdrawable_amount_limit ?? 50
     self.instantWithdrawalAvailableCount = data.instant_withdrawal_available_count || 0
     self.instantWithdrawalMaxCount = data.instant_withdrawal_max_count || 0
+    self.upiTransactionAmountLimit = data.upi_transaction_amount_limit || 100000
+    self.isExemptedFromInstantWithdrawalFee = data.is_exempted_from_instant_withdrawal_fee || false
+    self.isEligibleForDailyFirstFreeWithdrawal = data.is_eligible_for_daily_first_free_withdrawal || false
+    self.userFlag = data.userFlag || 0
   },
 
   getWithdrawLimits: flow(function* () {
     try {
-      const result = yield Api.withdrawLimits()
+      const result = yield Api.withdrawLimitsV2()
       self.updateWithdrawLimits(result.msg.response.data)
     } catch (error) {
       Logger.log(error)
@@ -75,22 +80,29 @@ const withdrawActions = (self) => ({
   },
 
   /** account-api-invokes call for withdraw money */
-  withdrawMoney: flow(function* (screenId: string, otp: string, isCommission = false, isTransfer = false) {
+  withdrawMoney: flow(function* (screenId: string, otp: string, isCommission = false, isTransfer = false, mode = '', isInstantWithdraw = false) {
     const payload = {
       amount: self.intAmount,
       type: isCommission ? 'commission' : 'cash',
       txn_type: isTransfer ? 'transfer' : 'withdraw',
+      process_type: isInstantWithdraw ? 'instant' : 'normal',
+      mode
     }
-    if (!isTransfer) {
-      payload['otp'] = otp
-    }
+    // if (!isTransfer) {
+    //   payload['otp'] = otp
+    // }
     // to hold the error message which is to be used in catch block
     self.toggleWithdrawDoneStatus(false)
     self.toggleShowCashierRafModal(false)
     self.rootStore.OtpStore.setOtpError(false)
     try {
       self.isWithdrawAmountLoading = true
-      const result = yield Api.withdrawAmount(payload)
+      self.isInstantWithdraw = isInstantWithdraw
+      // throw {
+      //   code: 422341,
+      //   ref_no: `1131716435718230823163427139692966`
+      // }
+      const result = yield Api.withdrawAmountV2(payload)
       self.isWithdrawAmountLoading = false
       const { msg } = result
       self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
@@ -104,7 +116,7 @@ const withdrawActions = (self) => ({
       if (isCommission && isTransfer) {
         self.toggleTransferSuccessModal(true)
       } else {
-        self.intAmount = 0
+        // self.intAmount = 0
         self.toggleWithdrawDoneStatus(true)
       }
       // if (!isTransfer && !self.isFraud) {
@@ -156,19 +168,19 @@ const withdrawActions = (self) => ({
   /**
    * make post withdraw check account-api-invokes call
    */
-  postWithdrawAmount: flow(function* (withdrawalAmount: string | number, withdrawableAmount: string | number, isCommission = false, isTransfer = false) {
+  postWithdrawAmount: flow(function* (withdrawalAmount: string | number, withdrawableAmount: string | number) {
     self.updateAmountToWithDraw(withdrawalAmount)
-    const minimumWithdrawAllowed = isCommission ? self.minimumCommissionWithdrawLimit : self.minimumWithdrawLimit
-    if (isTransfer && self.intAmount < 1) {
-      self.rootStore.ToasterStore.showSnackbar({
-        status: SNACKBAR_STATUS.ERROR,
-        error: 'accountApi.postWithdrawAmountAtLeastFailed',
-      })
-    } else if (!isTransfer && ((self.intAmount < minimumWithdrawAllowed))) {
+    const minimumWithdrawAllowed = self.minimumWithdrawLimit
+    if (((self.intAmount < minimumWithdrawAllowed) && (withdrawableAmount >= minimumWithdrawAllowed))) {
       self.rootStore.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.ERROR,
         error: 'accountApi.postWithdrawAmountInsufficientAmount',
         dynamicValues: { '__AMOUNT__': minimumWithdrawAllowed }
+      })
+    } else if (((self.intAmount < minimumWithdrawAllowed) && (withdrawableAmount < minimumWithdrawAllowed))) {
+      self.rootStore.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.ERROR,
+        error: 'accountApi.postWithdrawAmountInsufficient',
       })
     } else if (withdrawalAmount > withdrawableAmount) {
       self.rootStore.ToasterStore.showSnackbar({
@@ -180,17 +192,13 @@ const withdrawActions = (self) => ({
       try {
         const payload = {
           amount: self.intAmount,
-          type: isCommission ? 'commission' : 'cash',
-          txn_type: isTransfer ? 'transfer' : 'withdraw',
+          type: 'cash',
+          txn_type: 'withdraw',
         }
         self.isPostWithdrawAmountLoading = true
-        const result = yield Api.postWithdrawAmount(payload)
+        const result = yield Api.postWithdrawAmountV2(payload)
         const { msg } = result
-        if (isCommission && isTransfer) {
-          self.toggleTransferConfirmDialog(true)
-        } else {
-          self.toggleTDSDialog(true)
-        }
+        self.toggleTDSDialog(true)
 
         self.updateTdsDetails(msg)
         self.amount = ''
@@ -218,7 +226,7 @@ export const WithdrawModel = types
     withdrawDone: false,
     isAmountTransferred: false,
     isFraud: false,
-    minimumWithdrawLimit: 50,
+    minimumWithdrawLimit: 100,
     minimumCommissionWithdrawLimit: 50,
     instantWithdrawalAvailableCount: 0,
     instantWithdrawalMaxCount: 0,
@@ -236,12 +244,33 @@ export const WithdrawModel = types
     winBalance: 0,
     tdsPercentage: 0,
     tdsDetails: {
-      amount: 0,
       taxableAmount: 0,
       nonTaxableAmount: 0,
       tds: 0,
       fee: 0,
       feeApplicableAmount: 0,
       intAmount: 0,
+      instant: {
+        discountRateApplicableOnFee: 0,
+        rateOfFee: 0,
+        feeAmount: 0,
+        isFeeWaived: false,
+        amount: 0,
+        discountAmountApplicableOnFee: 0,
+        isEligibleForFtw: false,
+      },
+      normal: {
+        discountRateApplicableOnFee: 0,
+        rateOfFee: 0,
+        feeAmount: 0,
+        isFeeWaived: false,
+        amount: 0,
+        discountAmountApplicableOnFee: 0,
+      }
     },
+    isInstantWithdraw: false,
+    upiTransactionAmountLimit: 100000,
+    isExemptedFromInstantWithdrawalFee: false,
+    isEligibleForDailyFirstFreeWithdrawal: false,
+    userFlag: 0
   }))
