@@ -100,6 +100,14 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
       headerColor: (homeScreenBanner.redirectionParams.headerColor ? homeScreenBanner.redirectionParams.headerColor : colors.palette.blue04),
       ...homeScreenBanner.redirectionParams.extraParams
     })
+
+    // common banner clicked event
+    trackEventCleverTap(TRACK_EVENTS.BANNER_CLICKED, store.AuthStore, {
+      banner_name: 'Join VIP',
+      lobby_name: 'Home Screen',
+      redirection: homeScreenBanner.redirectionParams.redirectionUrl,
+      banner_type: 'Header',
+    })
   }
 
   const getFreeUserAvatarComponent = () => (

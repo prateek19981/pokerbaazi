@@ -68,8 +68,19 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         VIDEO_URL: data?.redirectionParams?.redirectionUrl,
       })
     }
+
+    const bannerName = isHeader ? 'Section header' : data.name || ''
+
+    // common banner clicked event
+    trackEventCleverTap(TRACK_EVENTS.BANNER_CLICKED, store.AuthStore, {
+      banner_name: bannerName,
+      lobby_name: 'Home Screen',
+      redirection: data,
+      banner_type: sectionName,
+    })
+
     trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
-      bannerName: isHeader ? 'Section header' : data.name || '',
+      bannerName,
       bannerText: isHeader ? 'View All' : data.buttonText || '',
       bannerType: sectionName,
     })

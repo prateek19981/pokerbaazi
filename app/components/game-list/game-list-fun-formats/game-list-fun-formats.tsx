@@ -2,7 +2,7 @@ import React, { FunctionComponent, useCallback, useRef } from 'react'
 import { Animated, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { deeplinkNavigate, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { deeplinkNavigate, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { CustomHorizontalList } from '../../custom-horizontal-list'
 import { CustomImage, CustomPressable, CustomText } from '../../custom-native-components'
@@ -37,6 +37,13 @@ export const GameListFunFormats: FunctionComponent<GameListFunFormatsProps> = (p
           bannerType: ""
         }
       )
+      // common banner clicked event
+      trackEventCleverTap(TRACK_EVENTS.BANNER_CLICKED, store.AuthStore, {
+        banner_name: item.name,
+        lobby_name: 'Game list fun formats',
+        redirection: item,
+        banner_type: 'Fun Formats',
+      })
     }
 
     return (

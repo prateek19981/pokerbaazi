@@ -60,6 +60,7 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
           isMuted={true}
           isLooping={true}
           useNativeControls={false}
+          name="Guest Welcome Screen"
         />
         <View style={styles.VideoOverlay} />
       </>

@@ -114,6 +114,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
         <View style={styles.IframeContainer}>
           <CustomYoutubeIframe
               videoId={item.videoId}
+              title={screenId}
               onChangeStateCustom={(event) => onChange(event, index, item)}
               play={index === playing}
               onErrorCustom = {onErrorCustom}

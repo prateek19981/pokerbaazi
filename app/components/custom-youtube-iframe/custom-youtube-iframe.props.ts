@@ -5,6 +5,11 @@ export interface CustomYoutubeIframeProps {
   videoId: string;
 
   /**
+   * Specifies video title.
+   */
+  title?: string;
+
+  /**
    * Flag to tell the player to play or pause the video.
    */
   play?: boolean;

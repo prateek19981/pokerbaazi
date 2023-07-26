@@ -128,17 +128,18 @@ const FloatingVideoComponent = observer(() => {
     <PanGestureHandler onGestureEvent={onGestureEvent} onHandlerStateChange={handleGestureStateChange}>
       <Animated.View style={[styles.GestureHandlerStyle, animatedStyle, dimensions]}>
         <View style={[styles.VideoContainer, dimensions]}>
-          <CustomVideo
-            ref={videoRef}
-            style={[styles.VideoStyle, dimensions]}
-            source={{ uri: floatingVideoPlayerDetails.videoUrl }}
-            isLooping={false}
-            useNativeControls={true}
-            onError={onError}
-            shouldPlay={true}
-          />
-          <TopButtons onClose={onClose} onFullScreen={onFullScreen} />
-        </View>
+        <CustomVideo
+          ref={videoRef}
+          style={[styles.VideoStyle, dimensions]}
+          source={{ uri: floatingVideoPlayerDetails.videoUrl }}
+          isLooping={false}
+          useNativeControls={true}
+          onError={onError}
+          shouldPlay={true}
+          name="Floating Video"
+        />
+        <TopButtons onClose={onClose} onFullScreen={onFullScreen} />
+      </View>
       </Animated.View>
     </PanGestureHandler>
   )

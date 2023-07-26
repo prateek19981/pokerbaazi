@@ -36,6 +36,15 @@ export const BannerModal: FunctionComponent = observer(() => {
   }).current
 
   const onBannerPress = () => {
+
+    // common banner clicked event
+    trackEventCleverTap(TRACK_EVENTS.BANNER_CLICKED, store.AuthStore, {
+      banner_name: homeScreenBanner.name,
+      lobby_name: 'BannerModal',
+      redirection: store.AppBannersStore.homeScreenBanner,
+      banner_type: 'POP_UP',
+    })
+
     trackEventCleverTap(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
       bannerType: 'POP_UP',
       bannerName: homeScreenBanner.name,
@@ -61,24 +70,32 @@ export const BannerModal: FunctionComponent = observer(() => {
       isVisible={imageLoaded}
       inOutAnimation={ModalAnimation.SLIDE}
       slideDirection={'right'}
-      tag={"BannerModal"}
+      tag={'BannerModal'}
       modalStyle={!isMinimised ? styles.Modal : styles.ModalMini}
     >
       <CustomTouchableOpacity activeOpacity={0.9} style={!isMinimised ? styles.Container : styles.ContainerMini} onPress={onBannerPress}>
-        {
-          homeScreenBanner?.imageUri && (
-            <CustomImage
-              source={{ uri: homeScreenBanner.imageUri }}
-              style={styles.BannerImage}
-              resizeMode={'contain'}
-              onLoadEnd={onLoad}
-              onLoadStart={Device.isAndroid ? onLoad : undefined}
-              placeholder={null}
-            />
-          )}
+        {homeScreenBanner?.imageUri && (
+          <CustomImage
+            source={{ uri: homeScreenBanner.imageUri }}
+            style={styles.BannerImage}
+            resizeMode={'contain'}
+            onLoadEnd={onLoad}
+            onLoadStart={Device.isAndroid ? onLoad : undefined}
+            placeholder={null}
+          />
+        )}
       </CustomTouchableOpacity>
-      <CustomTouchableOpacity hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} onPress={closeBannerModal} style={!isMinimised ? styles.CrossIconStyle : styles.CrossIconStyleMini}>
-        <Icon name={'header-cross-filled-sharp'} size={!isMinimised ? CROSS_ICON_SIZE : CROSS_ICON_MINI_SIZE} color={colors.palette.white} style={!isMinimised ? styles.CrossIconStyle : styles.CrossIconStyleMini}/>
+      <CustomTouchableOpacity
+        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+        onPress={closeBannerModal}
+        style={!isMinimised ? styles.CrossIconStyle : styles.CrossIconStyleMini}
+      >
+        <Icon
+          name={'header-cross-filled-sharp'}
+          size={!isMinimised ? CROSS_ICON_SIZE : CROSS_ICON_MINI_SIZE}
+          color={colors.palette.white}
+          style={!isMinimised ? styles.CrossIconStyle : styles.CrossIconStyleMini}
+        />
       </CustomTouchableOpacity>
     </SwipeModal>
   )

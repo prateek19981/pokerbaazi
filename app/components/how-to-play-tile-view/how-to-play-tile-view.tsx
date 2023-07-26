@@ -31,6 +31,15 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
     if (onPress) {
       onPress()
     } else {
+
+      // common banner clicked event
+      trackEventCleverTap(TRACK_EVENTS.BANNER_CLICKED, store.AuthStore, {
+        banner_name: 'How to play tile',
+        lobby_name: source,
+        redirection: 'Interactive Tutorial Screen',
+        banner_type: 'Interactive tutorial',
+      })
+
       trackCustomEventFirebase(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { source })
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { source })
       if (store.PokerTables.openTables?.length < 1) {

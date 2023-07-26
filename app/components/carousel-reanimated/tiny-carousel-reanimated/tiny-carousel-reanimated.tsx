@@ -3,7 +3,7 @@ import { View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { useTheme } from '@theme'
-import { deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 import { CustomImage, CustomPressable } from '../../custom-native-components'
@@ -107,6 +107,14 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
           bannerType: from || ""
         }
       )
+
+      // common banner clicked event
+      trackEventCleverTap(TRACK_EVENTS.BANNER_CLICKED, store.AuthStore, {
+        banner_name: item.name,
+        lobby_name: from,
+        redirection: item,
+        banner_type: from,
+      })
     }
 
     if (LEADERBOARD_TYPE.includes(item?.itemType)) {

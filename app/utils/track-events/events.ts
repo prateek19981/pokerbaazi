@@ -164,6 +164,7 @@ export const TRACK_EVENTS = {
   RECENTLY_PLAYED_CASH_ITEM_CLICKED: 'RECENTLY_PLAYED_CASH_ITEM_CLICKED',
   HAND_STRENGTH_METER_CLICKED: 'hand_strength_meter_clicked',
   JOIN_WAIT_LIST: 'join_waitlist',
+  BANNER_CLICKED: 'banner_clicked',
 
   SOCIAL_MEDIA_ITEM_CLICK: 'social_media__ITEM__click',
   APP_APPEARANCE_CHANGE: 'app_appearance_change',

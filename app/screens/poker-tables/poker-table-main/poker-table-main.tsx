@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, Icon, ScreenBlocker, StatusBar, TABS_TYPE } from '@components'
-import { AppHaptics, Device, Logger, TRACK_EVENTS, checkIsAfter, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, Device, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -163,7 +163,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           store.PokerTables.setActiveTable(table)
         }
       }
-      trackCustomEventFirebase(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore, {
+      trackEventCleverTap(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore, {
         miniGameTypeId: store.PokerTables.activeTable?.gameId,
         bigBlind: gameState?.gameBigBlind,
         gameNumberOfSeats: gameState?.gameNumberOfSeats,

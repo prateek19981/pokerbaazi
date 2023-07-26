@@ -91,6 +91,7 @@ const VideoSplash = ({ onVideoCompleted, styles }) => {
       onEnd={onVideoCompleted}
       onPlaybackStatusUpdate={onPlaybackStatusUpdate}
       rate={2}
+      name="App Launch"
     />
   )
 }

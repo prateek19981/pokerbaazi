@@ -187,6 +187,13 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
                   trackEventCleverTap(TRACK_EVENTS.DEPOSIT_CODE_BANNER_CLICKED, store.AuthStore, {
                     banner_name: section.key,
                   })
+                  // common banner clicked event
+                  trackEventCleverTap(TRACK_EVENTS.BANNER_CLICKED, store.AuthStore, {
+                    banner_name: section.key,
+                    lobby_name: 'Home Screen',
+                    redirection: 'CashierAddCash',
+                    banner_type: 'Deposit code',
+                  })
                   onFtdPress()
                 }}
                 appLanguage={appLanguage}
@@ -217,6 +224,13 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
                 navigateTo={() => {
                   trackEventCleverTap(TRACK_EVENTS.UPDATE_YOUR_KYC_BANNER_CLICKED, store.AuthStore, {
                     banner_name: section.key,
+                  })
+                  // common banner clicked event
+                  trackEventCleverTap(TRACK_EVENTS.BANNER_CLICKED, store.AuthStore, {
+                    banner_name: section.key,
+                    lobby_name: 'Home Screen',
+                    redirection: 'DrawerKycWrapper',
+                    banner_type: 'Update KYC',
                   })
                   onKycPress()
                 }}

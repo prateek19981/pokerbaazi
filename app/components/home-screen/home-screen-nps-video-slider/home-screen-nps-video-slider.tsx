@@ -119,7 +119,7 @@ const HomeScreenNpsVideoSlider: React.FunctionComponent = observer(() => {
               isMuted={muted}
               shouldPlay={playingVideo}
               onPlaybackStatusUpdate={handleVideoPlaybackUpdate}
-              onProgress={handleVideoPlaybackUpdate}
+              name="Home NPS Video Slider"
             />
             <TouchableOpacity style={styles.IconMute} onPress={handleMutePress}>
               <Icon name={muted ? 'sound-off' : 'sound-on'} size={16} color={colors.palette.white} />

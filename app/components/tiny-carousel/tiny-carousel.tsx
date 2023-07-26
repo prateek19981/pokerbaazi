@@ -3,7 +3,7 @@ import { View, ViewStyle } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 
 import { colors } from '@theme'
-import { AudioPlayer, deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AudioPlayer, deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 import { Carousel, Pagination } from '../carousel'
@@ -89,6 +89,13 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
                       bannerType: from || ""
                     }
                   )
+                  // common banner clicked event
+                  trackEventCleverTap(TRACK_EVENTS.BANNER_CLICKED, store.AuthStore, {
+                    banner_name: item.name,
+                    lobby_name: from,
+                    redirection: item,
+                    banner_type: from,
+                  })
                 }}
                 style={[styles.CardViewImage, { height: itemHeight, width }]}
               >

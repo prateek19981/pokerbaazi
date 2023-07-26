@@ -244,6 +244,7 @@ export const PokerSchoolVideoPlayer: FunctionComponent<PokerSchoolVideoProps> = 
             {onVideoError ? <View style={styles.VideoErrorMessage}>{onVideoErrorComponent()}</View>
               : <CustomYoutubeIframe
                 videoId={currentItem.videoId}
+                title={screenId}
                 onVideoProgress={onVideoProgress}
                 onChangeStateCustom={onChangeStateCustom}
                 onErrorCustom={onErrorCustom}

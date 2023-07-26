@@ -54,6 +54,7 @@ export const VideoPlayer: FunctionComponent<VideoPlayerProps> = observer((props)
     <ScreenHeader title={'Video'} />
     {!id || onVideoError ? <View style={styles.VideoErrorMessage}>{onVideoErrorComponent()}</View>
       : <CustomYoutubeIframe
+      title={title}
       videoId={id}
       onChangeStateCustom={onStateChange}
       onErrorCustom={onErrorCustom}

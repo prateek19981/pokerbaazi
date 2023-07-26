@@ -51,6 +51,7 @@ export const LearningVideos = observer((props: LearningVideosProps) => {
           isLooping={false}
           useNativeControls={true}
           shouldPlay={true}
+          name={learnVideoConfig?.videoTitle}
         />
       )}
       <View>

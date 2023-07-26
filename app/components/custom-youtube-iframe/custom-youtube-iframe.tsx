@@ -3,19 +3,24 @@ import React, { useEffect, useRef } from 'react'
 import YoutubeIframe from 'react-native-youtube-iframe'
 import { WebViewProps } from 'react-native-webview'
 
-import { Device, formatSecToHMS } from '@utils'
+import { Device, formatSecToHMS, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
 import { CustomYoutubeIframeProps } from './custom-youtube-iframe.props'
 import { styles } from './custom-youtube-iframe.styles'
 import { LogBox } from 'react-native'
 import { useIsFocused } from '@react-navigation/native'
+import { useStores } from '@models'
+
+const TRACK_EVENT_PROGRESS = [100, 75, 50, 25, 0]
 
 export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
 
-  const { onChangeStateCustom, onVideoProgress, onErrorCustom, videoProgress, ...rest } = props
+  const { onChangeStateCustom, onVideoProgress, onErrorCustom, videoProgress, videoId, title, ...rest } = props
   const playerRef = useRef(null)
   const intervalRef = useRef({ interval: null }).current
   const seekToRef = useRef(true)
+  const lastVideoProgress = useRef(-1)
+  const store = useStores()
 
   const isFocused = useIsFocused()
 
@@ -38,7 +43,20 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
       const videoDurationPercentage = Math.round(videoDuration) / 100
       const eventElapsedSec = Math.round(elapsedSec)
       const currentVideoProgress = formatSecToHMS(Math.floor(elapsedSec))
-      onVideoProgress({ currentVideoProgress, eventElapsedSec, videoDurationPercentage })
+
+      // calculate video progress percentage
+      const videoProgress = (eventElapsedSec * 100) / (videoDuration ?? 1) + 2 // margin of 2 is added for rounding off at 100% position
+      const trackProgress = TRACK_EVENT_PROGRESS.find(e => e <= videoProgress)
+      if (trackProgress !== undefined && lastVideoProgress.current !== trackProgress) {
+        lastVideoProgress.current = trackProgress
+        trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+          VIDEO_COMPLETED: `${trackProgress}%`,
+          VIDEO_NAME: title,
+          YOUTUBE_VIDEO_ID: videoId,
+        })
+      }
+
+      onVideoProgress?.({ currentVideoProgress, eventElapsedSec, videoDurationPercentage })
     }, 1000)
   }
 
@@ -69,19 +87,18 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
   }, [props.videoId])
 
   const onStateChange = async (state) => {
-    if (onVideoProgress) {
-      if (state === 'playing') {
-        if (!intervalRef.interval) {
-          addVideoProgressListener()
-        }
-      } else {
-        intervalRef.interval && removeVideoProgressListener()
+    if (state === 'playing') {
+      if (!intervalRef.interval) {
+        addVideoProgressListener()
       }
+    } else {
+      intervalRef.interval && removeVideoProgressListener()
     }
     onChangeStateCustom(state)
   }
 
   return <YoutubeIframe
+    videoId={videoId}
     webViewStyle={[styles.WebView, styles.WebViewContent]}
     webViewProps={webViewConfig}
     volume={100}

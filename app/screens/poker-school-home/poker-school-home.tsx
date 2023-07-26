@@ -35,6 +35,7 @@ import {
   trackPokerSchoolEvent,
   trackScreenView,
   transformDateTime,
+  trackEventCleverTap,
 } from '@utils'
 import { DialogStatus, SchoolItemType, SchoolQuizVideoFinalStatus } from '@constants'
 import { useTheme } from '@theme'
@@ -174,13 +175,20 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
 
   const navigateTo = (data, sectionName = "") => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
-    trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore,
-      {
-        bannerName: data.name || "",
-        bannerText: data.buttonText || "",
-        bannerType: sectionName
-      }
-    )
+
+    // common banner clicked event
+    trackEventCleverTap(TRACK_EVENTS.BANNER_CLICKED, store.AuthStore, {
+      banner_name: data.name,
+      lobby_name: 'School Home Screen',
+      redirection: data,
+      banner_type: sectionName,
+    })
+
+    trackCustomEventFirebase(TRACK_EVENTS.HOME_SCREEN_ITEM_CLICKED, store.AuthStore, {
+      bannerName: data.name || '',
+      bannerText: data.buttonText || '',
+      bannerType: sectionName,
+    })
     deeplinkNavigate(navigation, data, store, sectionName)
   }
 
