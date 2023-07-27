@@ -56,7 +56,7 @@ export const getDateFromTimer = (time) => {
 const transformDateTime = (inputDateTime, inputFormat, outputFormat) => {
   const dateTime = inputFormat ? moment(inputDateTime, inputFormat) : moment(new Date(inputDateTime))
   const roundUp =
-    dateTime.minute() || dateTime.second() || dateTime.millisecond() ? dateTime.add(1, 'hour').startOf('hour') : dateTime.startOf('hour')
+    dateTime.minute() > 30 ? dateTime.add(1, 'hour').startOf('hour') : dateTime.startOf('minute')
   return roundUp.format(outputFormat)
 }
 
@@ -83,8 +83,8 @@ export const getLeaderboardDetails = (item) => {
     .filter((i) => i.diff > 0)
     .reduce((prev, curr) => (prev?.diff < curr?.diff ? prev : curr), null)
 
-  const _startTime = transformDateTime(item.startTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.hA)
-  const _endTime = transformDateTime(item.endTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.hA)
+  const _startTime = transformDateTime(item.startTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.h_mm_A)
+  const _endTime = transformDateTime(item.endTime, DATE_FORMAT.HH_mm_ss, DATE_FORMAT.h_mm_A)
   if (item.isActive || isIntervalActive) {
     const endDate = Date.now() + (item.startTime > item.endTime ? 86400000 : 0)
     const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${item.endTime}`)
@@ -145,6 +145,7 @@ export const getLeaderboardDetails = (item) => {
     } else {
       leaderbordDate = getDateFromTimer(time || '')
     }
+
     return {
       buttonStyle: { backgroundColor: colors.palette.blueC9, borderWidth: 1, borderColor: colors.palette.whiteEA },
       textStyle: { color: colors.palette.whiteEA },

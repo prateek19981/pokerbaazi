@@ -55,6 +55,8 @@ const stakeChipsConfig = {
   }
 }
 
+const stakesOrder = [stakeChipsConfig.micro.name, stakeChipsConfig.low.name, stakeChipsConfig.mid.name, stakeChipsConfig.high.name, stakeChipsConfig.vip.name]
+
 const StakeChips = ({ data, animatedStyles, onStakeSelection }) => {
 
   const stakes = useMemo(() => {
@@ -70,11 +72,11 @@ const StakeChips = ({ data, animatedStyles, onStakeSelection }) => {
   return (
     <CustomScrollView style={styles.StakeChipsContainer} horizontal showsHorizontalScrollIndicator={false}>
       {
-        Object.keys(stakes).map((stakeKey, index) => {
+        stakesOrder.map((stakeKey, index) => {
 
           const stakeChipConfig = stakeChipsConfig[stakeKey]
 
-          if (!stakeChipConfig) return null
+          if (!stakeChipConfig || !stakes[stakeKey]) return null
 
           const isVip = stakeChipConfig.name === 'vip'
 

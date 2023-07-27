@@ -33,3 +33,32 @@ index 3b07f04..f8bcdf7 100644
 -  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
 +  s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES'}
  end
+diff --git a/node_modules/@pusher/pusher-websocket-react-native/src/index.tsx b/node_modules/@pusher/pusher-websocket-react-native/src/index.tsx
+index 29445a0..e07aed9 100644
+--- a/node_modules/@pusher/pusher-websocket-react-native/src/index.tsx
++++ b/node_modules/@pusher/pusher-websocket-react-native/src/index.tsx
+@@ -188,7 +188,7 @@ export class Pusher {
+           for (const _userId in decodedData?.presence?.hash) {
+             const userInfo = decodedData?.presence?.hash[_userId];
+             var member = new PusherMember(_userId, userInfo);
+-            channel.members.set(member.userId, member);
++            channel?.members?.set(member.userId, member);
+             if (_userId === userId) {
+               channel.me = member;
+             }
+@@ -204,12 +204,12 @@ export class Pusher {
+             channelName,
+             decodedData.subscription_count
+           );
+-          channel.onSubscriptionCount?.(decodedData.subscription_count);
++          channel?.onSubscriptionCount?.(decodedData.subscription_count);
+           break;
+         default:
+           const pusherEvent = new PusherEvent(event);
+-          args.onEvent?.(pusherEvent);
+-          channel.onEvent?.(pusherEvent);
++          args?.onEvent?.(pusherEvent);
++          channel?.onEvent?.(pusherEvent);
+           break;
+       }
+     });

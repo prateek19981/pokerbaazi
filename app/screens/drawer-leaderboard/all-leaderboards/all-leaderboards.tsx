@@ -107,8 +107,6 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
     )
   }, [filteredPromotions])
 
-  console.log("PROMO : ", filteredPromotions)
-
   return (
     <View style={styles.Container}>
       <ScreenHeader title="All Leaderboards" containerStyle={styles.HeaderContainer} />

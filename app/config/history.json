@@ -1,5 +1,14 @@
 [
   {
+    "time": "2023-07-28T08:05:27.784Z",
+    "version": "3.30.19+staging-test.hard",
+    "changes": [
+      "Leaderboard Promotion fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.30.19.apk"
+  },
+  {
     "time": "2023-07-24T13:31:45.064Z",
     "version": "3.30.0+release.soft",
     "changes": [
