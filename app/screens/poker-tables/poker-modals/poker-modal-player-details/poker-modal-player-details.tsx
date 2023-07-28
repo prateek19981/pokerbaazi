@@ -1,6 +1,6 @@
 import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
 
-import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase, getGameListType } from '@utils'
+import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase, getGameListType, trackEventCleverTap, Device } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -12,6 +12,7 @@ import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { EmojiPreset } from './poker-modal-player-details.presets'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
+import { AppLanguage } from '../../../../models/app-state'
 
 const colorLiterals = [
   colors.palette.white,
@@ -196,8 +197,8 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
         note: playerNote.current,
         clicked_item_text: 'SAVE',
         table_id: store.PokerTables.activeTable.roomId,
-        list_type: getGameListType(currGameState?.current),
-        game_type: GameVariants[currGameState?.current?.gameId]
+        listType: getGameListType(currGameState?.current),
+        gameType: GameVariants[currGameState?.current?.gameId]
       })
     } else {
       showPlayerInfo()
@@ -213,8 +214,8 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
         color_code: color,
         clicked_item_text: color ? 'select' : 'unselect',
         table_id: store.PokerTables.activeTable.roomId,
-        list_type: getGameListType(currGameState?.current),
-        game_type: GameVariants[currGameState?.current?.gameId]
+        listType: getGameListType(currGameState?.current),
+        gameType: GameVariants[currGameState?.current?.gameId]
       })
     }
   }).current
@@ -244,6 +245,24 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     const userSeatId = currGameState.current.userSeatId
     store.PokerTables.activeTable.c.throwObject(userSeatId, currentUserSeatId.current, objectId)
   }, [store.PokerTables.activeTable])
+
+  const onPressWhatAreStats = () => {
+    const { uriEn, uriHi, videoWidthDeviceRatio = 0.95, videoAspectRatio = 1.25 } = store.AppStaticConfigStore.myCareerConfig
+    const { appLanguage } = store.AppStateStore
+    const uri = appLanguage === AppLanguage.HINDI ? uriHi : uriEn
+    hide()
+
+    const width = Device.windowWidth * videoWidthDeviceRatio
+    const height = width / videoAspectRatio
+
+    store.AppStateStore.showFloatingVideoPlayer(true, uri, width, height)
+
+    trackEventCleverTap(TRACK_EVENTS.UNDERSTAND_STATS_CLICKED, store.AuthStore, {
+      screen_name: 'game_table',
+      listType: getGameListType(currGameState?.current),
+      gameType: GameVariants[currGameState?.current?.gameId]
+    })
+  }
 
   const setData = async (seatId) => {
     const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous, isZoomGame = false } = currGameState.current
@@ -356,6 +375,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
           colorRefs={colorRefs}
           onInfoIconPress={onInfoIconPress}
           throwingObjects={throwableData}
+          onPressWhatAreStats={onPressWhatAreStats}
         />
         <NotesInput
           ref={notesInputModalRef}

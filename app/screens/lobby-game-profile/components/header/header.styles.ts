@@ -33,14 +33,28 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     zIndex: 12,
     justifyContent: 'center',
     backgroundColor: colors.palette.black75,
-    paddingHorizontal: 12,
+    paddingHorizontal: 6,
     borderRadius: 100,
+    flexDirection: 'row',
+    alignItems: 'center',
   } as ViewStyle,
+
+  WhatAreStatsPlayContainer: {
+    height: 16,
+    width: 16,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.palette.blueFD5,
+    paddingLeft: 2,
+  },
 
   WhatAreStatsText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 14,
+    fontSize: 12,
+    marginHorizontal: 5,
+    marginTop: 1,
   } as TextStyle,
 
   BackgroundImage: {

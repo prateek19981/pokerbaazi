@@ -74,7 +74,7 @@ export const debounce = (func, delay = 100) => {
 export const getTextHeight = (text : string, charsPerLine: number, lineHeight: number) => {
   try {
     const sentences = text.split('\n')
-    const lineCount = sentences.reduce((prev, current, index) => {
+    const lineCount = sentences.reduce((prev, current) => {
       const linesCount = Math.ceil((current.length) / charsPerLine)
       return prev + (linesCount || 1)
     }, 0)

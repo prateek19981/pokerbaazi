@@ -62,7 +62,7 @@ export class PubSubServiceAdapter implements IPubSubService {
   }
 
   public async subscribeChannel(userId: string) {
-    return new Promise ((resolve, reject) => {
+    return new Promise ((resolve) => {
       PubSubServiceAdapter.service.subscribeChannel(`${PUSHER_PREFIX.CHANNEL_PREFIX}${userId}`, () => resolve(true), () => resolve(false))
     })
   }

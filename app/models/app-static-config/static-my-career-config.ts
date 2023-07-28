@@ -3,5 +3,9 @@ export const myCareerConfig = {
   "whatAreStatsText": "What Are Stats?",
   "whatAreStatsLink": "https://www.pokerbaazi.com",
   "whatAreStatsLinkTitle": "What Are Stats?",
-  "headerImageUri": "https://mobile.alphabetabox.com/config/assets/game-profile/career-header-image.webp"
+  "headerImageUri": "https://mobile.alphabetabox.com/config/assets/game-profile/career-header-image.webp",
+  "uriEn": "https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/player-stats-en.mp4",
+  "uriHi": "https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/player-stats-hi.mp4",
+  "videoWidthDeviceRatio": 0.95,
+  "videoAspectRatio": 1.25
 }

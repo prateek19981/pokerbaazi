@@ -51,14 +51,14 @@ const FloatingVideoComponent = observer(() => {
     }
   }).current
 
-  const onGestureEvent = useRef((event: GestureEvent<PanGestureHandlerEventPayload>) => {
+  const onGestureEvent = (event: GestureEvent<PanGestureHandlerEventPayload>) => {
     translateX.setValue(
       Math.min(Math.max(startX.current + event.nativeEvent.translationX, MIN_TRANSLATE_X), MAX_TRANSLATE_X)
     )
     translateY.setValue(
       Math.min(Math.max(startY.current + event.nativeEvent.translationY, MIN_TRANSLATE_Y), MAX_TRANSLATE_Y)
     )
-  }).current
+  }
 
   const animatedStyle = useRef({
     transform: [
@@ -104,6 +104,17 @@ const FloatingVideoComponent = observer(() => {
 
   }, [floatingVideoPlayerDetails])
 
+  // update video position on player visible
+  useEffect(() => {
+    if (floatingVideoPlayerDetails.isVisible) {
+      startX.current = MAX_TRANSLATE_X
+      startY.current = (Device.screenHeight - floatingVideoPlayerDetails.videoHeight) / 2
+
+      translateX.setValue(startX.current)
+      translateY.setValue(startY.current)
+    }
+  }, [floatingVideoPlayerDetails])
+
   if (!floatingVideoPlayerDetails.isVisible || !floatingVideoPlayerDetails.videoUrl || AndroidUtils.isDeprecatedAndroid()) {
     return null
   }
@@ -117,17 +128,17 @@ const FloatingVideoComponent = observer(() => {
     <PanGestureHandler onGestureEvent={onGestureEvent} onHandlerStateChange={handleGestureStateChange}>
       <Animated.View style={[styles.GestureHandlerStyle, animatedStyle, dimensions]}>
         <View style={[styles.VideoContainer, dimensions]}>
-        <CustomVideo
-          ref={videoRef}
-          style={[styles.VideoStyle, dimensions]}
-          source={{ uri: floatingVideoPlayerDetails.videoUrl }}
-          isLooping={false}
-          useNativeControls={true}
-          onError={onError}
-          shouldPlay={true}
-        />
-        <TopButtons onClose={onClose} onFullScreen={onFullScreen} />
-      </View>
+          <CustomVideo
+            ref={videoRef}
+            style={[styles.VideoStyle, dimensions]}
+            source={{ uri: floatingVideoPlayerDetails.videoUrl }}
+            isLooping={false}
+            useNativeControls={true}
+            onError={onError}
+            shouldPlay={true}
+          />
+          <TopButtons onClose={onClose} onFullScreen={onFullScreen} />
+        </View>
       </Animated.View>
     </PanGestureHandler>
   )

@@ -14,7 +14,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     overflow: 'hidden',
     bottom: 90,
-    right: 10,
+    right: 10 * Device.tableScale,
     borderRadius: BORDER_RADIUS,
     backgroundColor: colors.palette.black00,
     justifyContent: 'flex-start',

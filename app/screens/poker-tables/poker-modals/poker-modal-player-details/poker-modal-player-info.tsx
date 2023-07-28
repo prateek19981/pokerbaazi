@@ -37,6 +37,7 @@ interface PlayerInfoProps {
   onInfoIconPress: any
   emojiData: any
   throwingObjects: any[]
+  onPressWhatAreStats: () => void
 }
 
 interface PlayerInfoData {
@@ -140,7 +141,8 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     emojiData,
     throwingObjects,
     onInfoIconPress,
-    onThrowingObjectPress
+    onThrowingObjectPress,
+    onPressWhatAreStats
   } = props
 
   const store = useStores()
@@ -174,6 +176,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   const tabBarRef = useRef(null)
   const allInFoldStatRef = useRef(null)
   const circularCareerStats = useRef(null)
+  const { myCareerConfig } = store.AppStaticConfigStore
 
   const navigation = useNavigation()
 
@@ -574,19 +577,30 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
 
   const ShowDownProgress = useRef(() => (
       <View style={styles.ProgressBarContainer}>
-        <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
-          <Icon name={'info-icon-big'} color={colors.palette.yellow42} size={10} />
-          <CustomText style={styles.OrangeProgressBarText}>WTSD</CustomText>
-        </CustomTouchableOpacity>
         <ProgressBar ref={showDownProgressRef}/>
-        <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
-          <CustomText style={styles.BlueProgressBarText}>WSD</CustomText>
-          <Icon name={'info-icon-big'} color={colors.palette.blueE3} size={10} />
-        </CustomTouchableOpacity>
         <View style={styles.ShowDownProgressContainer}>
-          <CustomTextInput ref={wentToShowDownStatRef} style={styles.OrangePercentageText} editable={false} underlineColorAndroid={null}/>
-          <CustomTextInput ref={wonShowDownStatRef} style={styles.BluePercentageText} editable={false} underlineColorAndroid={null}/>
+          <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WTSD') }}>
+            <Icon name={'info-icon-big'} color={colors.palette.yellow42} size={10} />
+            <CustomText style={styles.OrangeProgressBarText}>WTSD</CustomText>
+            <CustomTextInput ref={wentToShowDownStatRef} style={styles.OrangePercentageText} editable={false} underlineColorAndroid={null}/>
+          </CustomTouchableOpacity>
+            <CustomTouchableOpacity style={styles.RowAlignedText} onPress={() => { onInfoIconPress('WSD') }}>
+            <Icon name={'info-icon-big'} color={colors.palette.blueE3} size={10} />
+            <CustomText style={styles.BlueProgressBarText}>WSD</CustomText>
+            <CustomTextInput ref={wonShowDownStatRef} style={styles.BluePercentageText} editable={false} underlineColorAndroid={null}/>
+          </CustomTouchableOpacity>
         </View>
+        {
+        (myCareerConfig?.showWhatAreStats && myCareerConfig?.whatAreStatsLink && myCareerConfig?.whatAreStatsText)
+          ? <CustomTouchableOpacity onPress={onPressWhatAreStats} style={styles.WhatAreStats}>
+              <View style={styles.WhatAreStatsPlayContainer}>
+                <Icon name='media-play' size={8} color={colors.palette.white} />
+              </View>
+              <CustomText style={styles.WhatAreStatsText}>{myCareerConfig?.whatAreStatsText}</CustomText>
+              <Icon name='ios-arrow-forward' size={15} color={colors.palette.grey9A} />
+            </CustomTouchableOpacity>
+          : null
+      }
       </View>
   )).current
 

@@ -3,7 +3,7 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { POPUP_WIDTH } from '../constants'
 
-export const PROGRESS_WIDTH = POPUP_WIDTH - 105
+export const PROGRESS_WIDTH = POPUP_WIDTH - 155
 
 export const NO_OF_EMOJIS_PER_ROW = 4
 const EMOJI_CONTAINER_PADDING_HORIZONTAL = 8
@@ -301,9 +301,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ProgressBarContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 64,
+    alignItems: 'flex-end',
+    justifyContent: 'space-evenly',
+    height: 44,
     flexDirection: 'row',
   } as ViewStyle,
 
@@ -337,7 +337,7 @@ export const styles = StyleSheet.create({
 
   BluePercentageText: {
     width: 50,
-    textAlign: 'right',
+    textAlign: 'left',
     color: colors.palette.blueE3,
     lineHeight: 17,
     fontSize: 14,
@@ -348,7 +348,7 @@ export const styles = StyleSheet.create({
   ShowDownProgressContainer: {
     position: 'absolute',
     top: 0,
-    width: POPUP_WIDTH - 105,
+    width: POPUP_WIDTH - 125,
     height: 40,
     justifyContent: 'space-between',
     flexDirection: 'row',
@@ -643,4 +643,31 @@ export const styles = StyleSheet.create({
     height: 20,
   } as ImageStyle,
 
+  WhatAreStats: {
+    height: 32,
+    justifyContent: 'center',
+    backgroundColor: colors.palette.black75,
+    paddingHorizontal: 6,
+    borderRadius: 100,
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  WhatAreStatsPlayContainer: {
+    height: 16,
+    width: 16,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: colors.palette.blueFD5,
+    paddingLeft: 2,
+  },
+
+  WhatAreStatsText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    marginHorizontal: 5,
+    marginTop: 1,
+  } as TextStyle,
 })

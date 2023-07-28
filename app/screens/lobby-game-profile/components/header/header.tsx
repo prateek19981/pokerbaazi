@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { AnimatedCustomImage, CustomAnimatedText, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { useTheme } from '@theme'
-import { AudioPlayer, DATE_FORMAT, formatDate, images } from '@utils'
+import { AudioPlayer, DATE_FORMAT, Device, formatDate, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 
 import LocationIcon from '../../assets/location.svg'
@@ -14,6 +14,7 @@ import MobileIcon from '../../assets/mobile.svg'
 
 import { HeaderProps } from './header.props'
 import { makeStyles } from './header.styles'
+import { AppLanguage } from '../../../../models/app-state'
 
 export const Header: React.FunctionComponent<HeaderProps> = observer((props) => {
   const { colors } = useTheme()
@@ -53,7 +54,16 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
   }
 
   const onPressWhatAreStats = () => {
-    navigation.navigate('BrowserView', { uri: myCareerConfig?.whatAreStatsLink, title: myCareerConfig?.whatAreStatsLinkTitle || 'What Are Stats ?', headerColor: colors.palette.black00 })
+    const { uriEn, uriHi, videoWidthDeviceRatio = 0.95, videoAspectRatio = 1.25 } = myCareerConfig
+    const { appLanguage } = store.AppStateStore
+    const uri = appLanguage === AppLanguage.HINDI ? uriHi : uriEn
+
+    const width = Device.windowWidth * videoWidthDeviceRatio
+    const height = width / videoAspectRatio
+
+    store.AppStateStore.showFloatingVideoPlayer(true, uri, width, height)
+
+    trackEventCleverTap(TRACK_EVENTS.UNDERSTAND_STATS_CLICKED, store.AuthStore, { screen_name: 'Career' })
   }
 
   const onAvatarPress = useRef(async () => {
@@ -69,7 +79,11 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
       {
         (myCareerConfig?.showWhatAreStats && myCareerConfig?.whatAreStatsLink && myCareerConfig?.whatAreStatsText)
           ? <CustomTouchableOpacity onPress={onPressWhatAreStats} style={styles.WhatAreStats}>
+              <View style={styles.WhatAreStatsPlayContainer}>
+                <Icon name='media-play' size={8} color={colors.palette.white} />
+              </View>
               <CustomText style={styles.WhatAreStatsText}>{myCareerConfig?.whatAreStatsText}</CustomText>
+              <Icon name='ios-arrow-forward' size={15} color={colors.palette.grey9A} />
             </CustomTouchableOpacity>
           : null
       }

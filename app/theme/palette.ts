@@ -654,6 +654,8 @@ export const palette = {
   blueC2B: '#2E2C2B',
   blue04B: '#2C304B',
   blue45F: '#11245F',
+  blueF31: '#0F1F31',
+  blueA72: '#023A72',
 
   red: '#FF0000',
   red242: 'rgba(242, 118, 24, 0.39)',
