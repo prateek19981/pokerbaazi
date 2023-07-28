@@ -5,6 +5,7 @@ import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Parcel;
+import android.view.Display;
 import android.view.View;
 import android.view.WindowManager;
 
@@ -80,7 +81,7 @@ public class MainActivity extends ReactActivity {
     CleverTapAPI.enableXiaomiPushOn(PushConstants.XIAOMI_MIUI_DEVICES );
 
     hideNavigationBar();
-    enableNotch();
+    setupDisplay();
   }
 
   // Override onStart, onNewIntent:
@@ -161,15 +162,39 @@ public class MainActivity extends ReactActivity {
     });
   }
 
-  private void enableNotch() {
+  private void setupDisplay() {
     // Enable cutout/notch mode
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
       WindowManager.LayoutParams layoutParams = new WindowManager.LayoutParams();
       layoutParams.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+
+      // Setup screen refresh rate
+      Integer displayModeId = getPreferredDisplayModeId();
+      if(displayModeId != null) {
+        layoutParams.preferredDisplayModeId = getPreferredDisplayModeId();
+      }
+
       getWindow().setAttributes(layoutParams);
       getWindow().addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS);
       getWindow().addFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
     }
+  }
+
+  private Integer getPreferredDisplayModeId() {
+    Integer displayModeId = null;
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+      float refreshRateDiff = 100F;
+      for (Display.Mode supportedMode : getDisplay().getSupportedModes()) {
+        Logger.d("DISPLAY_MODES_FR", supportedMode.toString());
+        float currentRefreshRateDiff = Math.abs(supportedMode.getRefreshRate() - 60);
+        if (currentRefreshRateDiff < refreshRateDiff) {
+          refreshRateDiff = currentRefreshRateDiff;
+          displayModeId = supportedMode.getModeId();
+        }
+      }
+    }
+    Logger.d("DISPLAY_MODE_ID_FR", String.valueOf(displayModeId));
+    return displayModeId;
   }
 
   public static class MainActivityDelegate extends ReactActivityDelegate {
