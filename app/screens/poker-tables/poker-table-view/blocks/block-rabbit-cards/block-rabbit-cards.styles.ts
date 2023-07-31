@@ -9,7 +9,7 @@ export const styles = StyleSheet.create({
   Container: {
     flexDirection: 'row',
     position: 'absolute',
-    bottom: Device.tableHeight / 2 + cardStyles[BlockCardSize.Larger].height + 14,
+    bottom: Device.tableHeight / 2 + cardStyles[BlockCardSize.Larger].height + 18,
     zIndex: 5,
   } as ViewStyle,
   LottieContainer: {
