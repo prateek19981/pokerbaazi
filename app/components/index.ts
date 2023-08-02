@@ -112,7 +112,6 @@ export * from './custom-animated-tab'
 export * from './nps-tab-bar-icon'
 export * from './cashier-payment-pending'
 export * from './payment-nudge'
-export * from './contact-support-button'
 export * from './contact-support-menu'
 export * from './gradient-border'
 

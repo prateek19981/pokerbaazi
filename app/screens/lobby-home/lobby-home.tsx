@@ -3,8 +3,8 @@ import { Alert, BackHandler, NativeEventSubscription, NativeModules, StatusBar, 
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { ContactSupportButton, CustomAudio, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
 import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS, initPlotline, logoutPlotline, } from '@utils'
+import { CustomAudio, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -114,8 +114,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
 
   const { avatarImage } = store.AuthStore
-
-  const { showSupportButton = false, isCallEnabled = false } = fullHomeConfig?.homeConfig?.supportHomeConfig || {}
 
   const branchUnsubscribe = useRef(null)
 
@@ -287,7 +285,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           <>
             {HeaderComponent}
             {HomeScreenComponent}
-            {showSupportButton ? <ContactSupportButton isCallEnabled={isCallEnabled}/> : null}
             <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} />
           </>
         }

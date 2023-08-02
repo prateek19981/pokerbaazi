@@ -1,4 +1,4 @@
-import React, { FunctionComponent, memo, useCallback, useRef } from 'react'
+import React, { FunctionComponent, memo, useCallback, useRef, useState } from 'react'
 import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
@@ -11,6 +11,7 @@ import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { styles } from './home-screen.styles'
 import { HomeScreenLoader } from '../home-screen-loader/home-screen-loader'
+import { ContactSupportMenu } from '@components'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -42,6 +43,9 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const homeScrollRef = useRef(null)
   const isScrollToTopVisible = useRef(false)
   const scrollButtonRef = useRef<ScrollToTopButtonRef>()
+
+  const { showSupportButton = false, isCallEnabled = false } = fullHomeConfig?.homeConfig?.supportHomeConfig || {}
+  const [isLargeSupportButtonVisible, setLargeSupportButtonVisible] = useState(true)
 
   const navigateTo = useRef((data, sectionName = '', isHeader = false) => {
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
@@ -144,6 +148,11 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       } else {
         scrollButtonRef.current?.hide()
       }
+
+      // handle contact us button size if available
+      if (showSupportButton) {
+        setLargeSupportButtonVisible(!showScrollToTop)
+      }
     }
 
     // nps video slider playback check
@@ -169,6 +178,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         {fullHomeConfig?.homeConfig?.sections?.map((item, index) => renderItem({ item, index }))}
       </ScrollView>
       <ScrollToTopButton ref={scrollButtonRef} onPress={onScrollPress} />
+      {showSupportButton ? <ContactSupportMenu isCallEnabled={isCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible} /> : null}
     </>
   )
 })

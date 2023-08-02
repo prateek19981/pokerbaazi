@@ -634,8 +634,6 @@ export const images = {
   'image_placeholder_transparent': getSource(require('../../components/custom-native-components/assets/placeholder-image-transparent.png')),
   'image_placeholder_dark': getSource(require('../../screens/lobby-home/assets/placeholder-image/placeholder-image-dark.webp')),
   'image_placeholder_light': getSource(require('../../screens/lobby-home/assets/placeholder-image/placeholder-image-light.webp')),
-  'call_us_button': getSource(require('../../components/contact-support-button/assets/call-us-button.webp')),
-  'chat_with_us': getSource(require('../../components/contact-support-button/assets/chat-with-us.webp')),
 
   'image_satellite_step_satty': getSource(require('../../screens/home-tourney-satellite-explanation/assets/step-satty.webp')),
   'image_satellite_tickets': getSource(require('../../screens/home-tourney-satellite-explanation/assets/tickets.webp')),
