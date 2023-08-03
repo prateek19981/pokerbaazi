@@ -66,7 +66,8 @@ function getSpinnerInfo(this: TableConnector, response: any) {
       timerName: null,
       timerTime: null,
       turnSeatId: null,
-      availableExtraTime: null
+      availableExtraTime: null,
+      flipUser: true
     },
     gameHandId: null,
     timestamp: 0
@@ -76,6 +77,7 @@ function getSpinnerInfo(this: TableConnector, response: any) {
   result.spinnerInfo.timerTime = this.parseInt(source.timeCounter)
   result.spinnerInfo.turnSeatId = this.parseInt(source.tableIndex)
   result.spinnerInfo.availableExtraTime = this.parseInt(source.availableExtraTime)
+  result.spinnerInfo.flipUser = this.parseInt(source.timeCounter) === this.parseInt(source.totalTimerValue)
 
   result.gameHandId = this.parseInt(source.playGroupId)
   result.timestamp = source.timestamp

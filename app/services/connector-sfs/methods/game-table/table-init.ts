@@ -310,6 +310,7 @@ function getSpinnerInfo(this: RoomHandler, params: any) {
       timerName: getTimerName.call(this, turnData),
       timerTime: this.parseInt(turnData.turnTime),
       turnSeatId: this.parseInt(params.gameInitResponseData.whoseTurnSeatId) - 1,
+      flipUser: false
     }
   }
 

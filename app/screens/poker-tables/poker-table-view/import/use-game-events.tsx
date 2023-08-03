@@ -903,7 +903,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         (async () => {
           try {
-            if (!params.isExtraTimer && gameState.turnSeatId !== params.spinnerInfo.turnSeatId) {
+            // To not flip user in case of reconnecttion
+            if (!params.isExtraTimer && params.spinnerInfo?.flipUser) {
               blocks.player?.current?.getByIndex(params.spinnerInfo.turnSeatId)?.flip(shouldAnimate)?.then(() => {})
             }
             await blocks.timing?.current?.getByIndex()?.show

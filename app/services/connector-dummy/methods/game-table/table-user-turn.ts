@@ -78,6 +78,7 @@ function getSpinnerInfo(this: DummyRoomHandler, response: any) {
       timerTime: null,
       turnSeatId: null,
       availableExtraTime: null,
+      flipUser: true
     },
     gameHandId: null,
     timestamp: 0,

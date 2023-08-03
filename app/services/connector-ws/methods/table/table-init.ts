@@ -282,6 +282,7 @@ function getSpinnerInfo(this: TableConnector, response: any) {
       timerName: getTimerName.call(this, response),
       timerTime: this.parseInt(source.timerResponse.timeCounter),
       turnSeatId: this.parseInt(source.timerResponse.tableIndex),
+      flipUser: false
     }
   }
 
