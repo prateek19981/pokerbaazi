@@ -152,7 +152,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
 
     showLeaderboardData: async (eventData) => {
       try {
-        if (!table?.isTourney && Object.keys(eventData).length > 0 && !table.c?.gameState?.isPracticeGame) {
+        if (!table?.isTourney && Object.keys(eventData).length > 0 && !table?.isPracticeTable) {
           const { userRank, paidPlaces, promotionName } = eventData
           rankAndPaidPlacesRef.current?.showLeaderboardData({ userRank, paidPlaces, promotionName })
         }
