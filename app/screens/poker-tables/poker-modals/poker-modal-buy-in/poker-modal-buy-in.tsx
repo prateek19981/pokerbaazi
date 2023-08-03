@@ -263,7 +263,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
       buyinAmount: buyInData.sliderContent,
       roomId
     })
-    await joinGame(parseInt(buyInData.sliderContent), buyInData.itemsList[1].isActive)
+    await joinGame(buyInData.sliderContent, buyInData.itemsList[1].isActive)
   }).current
 
   const onPressAddCash = useCallback(async (gameId, listType, gameBigBlind) => {

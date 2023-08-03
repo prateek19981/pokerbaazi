@@ -6,7 +6,7 @@ async function processTakeSeat(this:RoomHandler) {
 async function takeSeatRequest(this:RoomHandler, seatId, buyinAmount) {
   const params = {
     seatId: this.parseInt(seatId) + 1,
-    buyinAmount: this.parseInt(buyinAmount)
+    buyinAmount: this.parseFloat(buyinAmount)
   }
   try {
     await this.emitAsync(
