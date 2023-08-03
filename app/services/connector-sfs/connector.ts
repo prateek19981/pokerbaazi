@@ -419,7 +419,7 @@ export class RoomHandler extends SfSBaseConnector {
   setGameHandId(evtParams: any) {
     const activeGameInfo = this.getSFSVariable(evtParams.room, 'activeGameInfo')
     const gameHandId = activeGameInfo?.gameId
-    if (gameHandId && gameHandId !== -1 && !this.gameHandId && this.gameHandId !== gameHandId) {
+    if (gameHandId && gameHandId !== -1 && this.gameHandId !== gameHandId) {
       this.gameHandId = gameHandId
     }
   }
