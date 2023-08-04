@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -9,14 +9,19 @@ import {
   CustomTouchableOpacity,
   LoadProgress,
   ScreenHeader,
+  ProcessingFeeStrip,
+  TotalAmountBottomSheet,
+  TotalAmountBottomSheetGst,
 } from '@components'
-import { convertNumberToCommasKLC, Device, images, payOptionImageName, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Device, images, payOptionImageNameUpiList, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { PaymentService } from '@services'
 
-import { makeStyles } from '../cashier-add-card/cashier-add-card.styles'
-import { PaymentMethods } from '@constants'
+import { makeStyles } from '../cashier-add-upi/cashier-add-upi.styles'
+import { BottomSpace, PaymentMethodModes, PaymentMethods } from '@constants'
 import { useTheme } from '@theme'
+import Checked from './assets/checked.svg'
+import { BreakupInfoModal } from '../cashier-add-cash-method/compoennts'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 
 export interface AddUpiProps {
@@ -29,54 +34,82 @@ export const CashierAddUpi: React.FunctionComponent<AddUpiProps> = observer(() =
 
   const store = useStores()
   const { depositInProcess, onDeposit } = useDeposit()
-  const { amount, upiList, appliedDepositCode } = store.PaymentStore
+  const { amount, upiList, appliedDepositCode, gstApplicableOnDeposit } = store.PaymentStore
+  const [bottomSpace, setBottomSpace] = useState<BottomSpace>(BottomSpace.SheetClosed)
+  const [showDepositBreakupModal, setShowDepositBreakupModal] = useState(false)
 
-  const onAvailableAppUpiPress = async (app) => {
-    store.PaymentStore.updateSelectedPaymentMethod('upi')
+  const [selectedUpi, setSelectedUpi] = useState(null)
+  const showDepositButton = !!(selectedUpi) && !showDepositBreakupModal
+
+  const evaluateBottomSpace = useMemo (() => {
+    switch (bottomSpace) {
+      case BottomSpace.SheetClosed: return styles.BottomSpaceSheetClosed
+      case BottomSpace.SheetOpenAllBreakupClosed: return gstApplicableOnDeposit ? styles.BottomSpaceSheetOpenAllBreakupClosedWithGst : styles.BottomSpaceSheetOpenAllBreakupClosed
+      case BottomSpace.SheetOpenOnlyProcessingBreakupClosed: return gstApplicableOnDeposit ? styles.BottomSpaceSheetOpenOnlyProcessingBreakupClosedWithGst : styles.BottomSpaceSheetOpenOnlyProcessingBreakupClosed
+      case BottomSpace.SheetAllOpen: return gstApplicableOnDeposit ? styles.BottomSpaceSheetAllOpenWithGst : styles.BottomSpaceSheetAllOpen
+      default: return styles.BottomSpaceSheetAllOpen
+    }
+  }, [bottomSpace, gstApplicableOnDeposit])
+
+  const onAvailableAppUpiPress = (upiApp) => {
+    setSelectedUpi((previousSelectedUpi) => (previousSelectedUpi && previousSelectedUpi?.code === upiApp?.code ? null : upiApp))
+  }
+
+  const handleDeposit = async () => {
+    store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.UPI)
     trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore,
       {
-        clicked_item_text: app?.name || PaymentMethods.UPI,
+        clicked_item_text: selectedUpi?.name || PaymentMethods.UPI,
         selected_amount: amount,
         payment_method: PaymentMethods.UPI,
         deposit_code: appliedDepositCode || ""
       }
     )
-    await onDeposit(PaymentMethods.UPI, async (clientAuthToken, orderId) => {
-      return await PaymentService.payWithUpiIntent(orderId, clientAuthToken, app)
+    await onDeposit(PaymentMethodModes.UPI, async (clientAuthToken, orderId) => {
+      return await PaymentService.payWithUpiIntent(orderId, clientAuthToken, selectedUpi)
     })
   }
 
   const renderUpiApps = useCallback((item) => {
     const { appName } = item
-    const imgName = payOptionImageName(appName)
+    const imgName = payOptionImageNameUpiList(appName)
     return (
-      <View key={appName} style={styles.RecommendedContainer}>
+        <CustomTouchableOpacity key={appName} style={item.code === selectedUpi?.code ? styles.UpiNameContainerSelected : styles.UpiNameContainer} onPress={() => onAvailableAppUpiPress(item)}>
         <View style={styles.MoreOptionWrapper}>
           <View style={styles.RecommendedImageContainer}>
             <View style={styles.PaytmLogoContainer}>
               <CustomImage source={images[imgName]} style={styles.PaytmLogo}/>
             </View>
             <CustomText style={styles.UpiAppName}>{appName}</CustomText>
+            <View style={styles.FlexGap} />
+            {item.code === selectedUpi?.code ? <Checked /> : null}
           </View>
-          <CustomTouchableOpacity style={styles.QuickPayButton} onPress={() => onAvailableAppUpiPress(item)}>
-            <CustomText style={styles.QuickPayButtonText}>Pay</CustomText>
-          </CustomTouchableOpacity>
         </View>
-      </View>
+        </CustomTouchableOpacity>
     )
-  }, [isDark])
+  }, [isDark, selectedUpi])
 
+  const onInfoIconPress = () => {
+    setShowDepositBreakupModal(true)
+  }
+  const onBreakupModalHide = () => {
+    setShowDepositBreakupModal(false)
+  }
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       <ScreenHeader title={'Add UPI'} />
       {depositInProcess && (<LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>)}
-      <View style={styles.AddAmountContainer}>
-        <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
-        <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</CustomText>
-      </View>
+      <ProcessingFeeStrip containerStyle={styles.StripContainer} onInfoIconPress={onInfoIconPress} cashMethod={PaymentMethodModes.UPI}/>
       <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
         <View style={styles.UpiList}>{upiList?.map(renderUpiApps)}</View>
+        <View style={evaluateBottomSpace} />
       </ScrollView>
+      {
+          gstApplicableOnDeposit
+            ? <TotalAmountBottomSheetGst paymentMethod={PaymentMethodModes.UPI} show={showDepositButton } onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
+            : <TotalAmountBottomSheet paymentMethod={PaymentMethodModes.UPI} show={showDepositButton } onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
+      }
+      <BreakupInfoModal isVisible={showDepositBreakupModal} onHide={onBreakupModalHide} />
     </CustomSafeAreaView>
   )
 })

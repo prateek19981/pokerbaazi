@@ -32,7 +32,12 @@ const getTransformedData = (list = []) => {
       creditedAs: item.credited_as ? String(item.credited_as)?.toLowerCase() : '',
       feeType: item.fee_type || '',
       withdrawType: item.withdraw_type || '',
-      isRefunded: Number(item.is_refunded) || 0
+      isRefunded: Number(item.is_refunded) || 0,
+      gatewayFees: item.gatewayFees || {},
+      paymentMethod: item.paymentMethod || '',
+      gstApplicableOnDeposit: item?.gstApplicableOnDeposit || false,
+      amountToBeCredited: item?.amountToBeCredited || 0,
+      gst: item?.gst || {}
     })
   })
   return dataList
@@ -97,7 +102,6 @@ export const WalletTransactionModel = types
       try {
         const { msg } = yield Api.getWalletTransaction(params)
         const { data } = msg.response
-
         self.isWalletTransactionLoading = false
         self.updateTransactionData(transactionType, getTransformedData(data?.list || []))
         self.updateTotalPages(transactionType, data?.total_records || 0)

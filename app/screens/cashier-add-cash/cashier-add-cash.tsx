@@ -115,6 +115,7 @@ const AddCashCardView = observer(({ amount, goBackRoute, goBackRouteParams }: an
   const onAddCash = async () => {
     Keyboard.dismiss()
     store.PaymentStore.updateDepositAmount(parseInt(value))
+    // await Storage.save('SHOULD_NOT_SHOW_GST_POPUP', false)
     if (+value < minimumDeposit || +value < minDepositForAppliedCode) {
       store.ToasterStore.showSnackbar({
         id: ScreenId,
@@ -155,7 +156,11 @@ const AddCashCardView = observer(({ amount, goBackRoute, goBackRouteParams }: an
           leftIcon={<CustomText style={styles.MobilePrefixStaticText}>{'\u20B9'}</CustomText>}
           onChangeText={text => {
             if (/^\d*$/.test(text)) {
-              onChangeText(text)
+              if (text[0] === '0' && text.length > 1) {
+                onChangeText(String(Number(text)))
+              } else {
+                onChangeText(text)
+              }
             }
           }}
           setValue={onChangeText}
@@ -280,7 +285,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams }: any) =
   const banners = store?.AppConfigStore?.cashierAddCashBanners
 
   return (
-    <ScrollView style={styles.ContentContainer} showsVerticalScrollIndicator={false}>
+    <ScrollView style={styles.ContentContainer} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps='handled'>
       <View style={styles.CashBalanceHeader}>
         <View style={styles.CashBalanceTitle}>
           <CustomText style={styles.StaticText}>Cash Balance</CustomText>

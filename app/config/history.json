@@ -1,5 +1,14 @@
 [
   {
+    "time": "2023-09-30T07:54:20.835Z",
+    "version": "3.39.1+staging-prod.hard",
+    "changes": [
+      "Deposit Flow with Gst"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.39.1.apk"
+  },
+  {
     "time": "2023-09-29T02:44:54.978Z",
     "version": "3.39.0+release.soft",
     "changes": [

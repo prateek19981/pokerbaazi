@@ -375,7 +375,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
     fontSize: 14,
-    lineHeight: 14,
+    lineHeight: 16,
   } as TextStyle,
 
   CouponCodeText: {

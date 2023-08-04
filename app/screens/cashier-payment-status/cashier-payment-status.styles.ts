@@ -5,7 +5,7 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorLow,
   } as ViewStyle,
 
   OfferContainer: {
@@ -361,13 +361,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PaymentContainerMain: {
     flex: 1,
-    // paddingHorizontal: 26,
+    paddingHorizontal: 26,
     paddingTop: 62,
     marginTop: 10
   } as ViewStyle,
 
   PrimaryCard: {
-    // backgroundColor: colors.cardViewBackgroundColor,
+    backgroundColor: colors.cardViewBackgroundColor,
     paddingBottom: 24,
     borderRadius: 16,
   } as ViewStyle,
@@ -449,7 +449,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   SuccessButton: {
-    backgroundColor: colors.palette.green04,
+    backgroundColor: colors.palette.green0F,
   } as ViewStyle,
 
   ButtonText: {
@@ -524,13 +524,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DepositText: {
     color: colors.palette.green65,
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '400',
     marginTop: 8,
   } as TextStyle,
 
   DepositTextBold: {
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: fonts.semibold
   } as TextStyle,
 
@@ -969,5 +969,55 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 20,
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
+  DownloadInvoiceButton: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 4,
+    minWidth: 175,
+    backgroundColor: isDark ? colors.palette.black212 : colors.palette.whiteF9
+  },
+
+  DownloadInvoiceText: {
+    marginHorizontal: 4,
+    color: isDark ? colors.palette.white : colors.palette.blue67,
+    fontSize: 14,
+    fontFamily: fonts.medium
+  },
+
+  DownloadInvoiceContainer: {
+    alignItems: 'center',
+    marginTop: 12
+  },
+
+  ViewDetailContainer: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', padding: 4, paddingTop: 12 },
+  ViewDetailText: {
+    color: isDark ? colors.palette.white : colors.palette.grey909,
+    fontSize: 12,
+    lineHeight: 15,
+    fontFamily: fonts.medium,
+    marginHorizontal: 5
+  },
+  NewGstContainer: {
+    borderRadius: 4,
+    marginTop: 12,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    marginHorizontal: -24,
+    alignSelf: 'center',
+    backgroundColor: isDark ? colors.palette.green101 : colors.palette.whiteF9
+  },
+  GstTextStyle: {
+    color: isDark ? colors.palette.white : colors.palette.black80,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+  },
+  GstTestDescriptionStyle: {
+    color: isDark ? colors.palette.white : colors.palette.grey909,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+  }
 
 })

@@ -116,6 +116,11 @@ export * from './contact-support-menu'
 export * from './missions'
 export * from './gradient-border'
 export * from './three-dot-animation/three-dot-animation'
+export * from './total-amount-bottom-sheet'
+export * from './total-amount-bottom-sheet-gst'
+export * from './deposit-breakup'
+export * from './deposit-breakup-gst'
+export * from './processing-fee-strip'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

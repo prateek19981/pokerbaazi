@@ -314,7 +314,10 @@ export enum TransactionType {
   CASHBACK = 'CASHBACK',
   LEADERBOARD = 'LEADERBOARD',
 }
-
+export enum TransactionSubType{
+  DEPOSIT = 'Deposit',
+  ADJUSTMENT ='Adjustment'
+}
 export const TransactionsConfig = {
   [TransactionType.DEPOSIT]: {
     title: 'Deposits',

@@ -1,35 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ScrollView, View } from 'react-native'
+import { ScrollView, View, ActivityIndicator, Linking } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import Clipboard from '@react-native-community/clipboard'
 
-import {
-  CustomHorizontalList,
-  CustomImage,
-  CustomLottieView,
-  CustomText,
-  CustomTouchableOpacity,
-  GenericErrorLottie,
-  Icon,
-  LoadProgress,
-  RecentlyPlayedGames,
-  ScreenHeader,
-} from '@components'
-import {
-  convertNumberToCommasKLC,
-  DATE_FORMAT,
-  deeplinkNavigate,
-  Device,
-  images,
-  REDIRECTION_TYPE,
-  TRACK_EVENTS,
-  trackCustomEventFB,
-  trackEventCleverTap,
-  trackEventFirebasePurchase,
-  transformDateTime,
-} from '@utils'
-import { DIALOG_STATE, PaymentStatus, SnackbarStatus } from '@constants'
+import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, Icon, CustomHorizontalList, GenericErrorLottie, CustomLottieView, DepositBreakup, DepositBreakupGst, CustomView, RecentlyPlayedGames } from '@components'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, DATE_FORMAT, trackCustomEventFB, Device, trackEventFirebasePurchase, trackEventCleverTap, transformDateTime, deeplinkNavigate, REDIRECTION_TYPE, downloadFile, fixedToDecimal } from '@utils'
+import { DIALOG_STATE, SnackbarStatus, PaymentStatus, SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'
@@ -40,11 +17,12 @@ import { Ticket } from './components/ticket'
 
 import { makeStyles } from './cashier-payment-status.styles'
 
+import { DownloadIcon, DownloadIconDark } from '../../components/deposit-breakup-gst/assets'
+
 import successLottie from './assets/success-lottie.json'
 import failedLottie from './assets/failed-lottie.json'
 import confettiLottie from './assets/confetti-lottie.json'
-
-const recentlyPlayedCache = {}
+import Collapsible from 'react-native-collapsible'
 
 const SUCCESS_BUTTONS = {
   HomeCashGames: 'PLAY CASH GAMES',
@@ -105,21 +83,74 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
+  const [showTotalSummary, setShowTotalSummary] = useState<boolean>(false)
+  const [downloadPrecentage, setDownloadPrecentage] = useState(0)
+  const [downloading, setDownloading] = useState(false)
 
   const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo } = store.PaymentStore
   const { totalBalance, pendingDeposits, } = store.CashierStore
   const { activeMissions } = store.MissionsStore
   const missions = activeMissions?.missions
-  const { recentlyPlayedCashGames } = store.PokerTables
 
   const { updatedDate, totalAmount, depositCode, rcb, tickets, isFtd, maxBonus, maxBonusAmount, bonusAmount } = paymentStatusInfo || {}
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
-  const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MMM_YYY_HH_MM_A)
+
+  const { gst, amountToBeCredited = 0, gstApplicableOnDeposit = false } = currentPaymentInfo
+  const { amountToBeRefunded = 0 } = gst || {}
+  const { recentlyPlayedCashGames } = store.PokerTables
 
   const isMissionAvailableForUser = () => {
     return missions?.find(item => item.taskType === 'ftd' && item.targetValue <= amount)
   }
+  const showBreakup = () => { setShowTotalSummary(true) }
+  const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MMM_YYYY)
+  const transactionTime = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hh_mm_A)
+  const transactionDateAndTime = `${transactionDate} at ${transactionTime}`
+  const currencySymbol = '₹'
+
+  const showDownloadSuccess = () => {
+    const snackbarData = { id: 'paymentSuccess', status: SNACKBAR_STATUS.SUCCESS, error: 'invoice.downloadSuccess' }
+    store.ToasterStore.showSnackbar(snackbarData)
+  }
+
+  const showDownloadFailed = () => {
+    const snackbarData = { id: 'paymentSuccess', status: SNACKBAR_STATUS.ERROR, error: 'invoice.downloadFailed' }
+    store.ToasterStore.showSnackbar(snackbarData)
+  }
+
+  const progressCallback = (res) => {
+    const downloadPrecentage = res.bytesWritten * 100 / res.contentLength
+    setDownloadPrecentage(fixedToDecimal(downloadPrecentage, 0, false, false))
+  }
+
+  const downloadInvoice = () => {
+    (async() => {
+      setDownloadPrecentage(0)
+      setDownloading(true)
+      const url = await store.PaymentStore.getGstInvoiceUrl(paymentStatusInfo.txnId)
+      if (!url) {
+        showDownloadFailed()
+        setDownloading(false)
+        return
+      }
+      const supported = await Linking.canOpenURL(url)
+      if (supported) {
+        Linking.openURL(url)
+      } else {
+        (async() => {
+          const isDownloadSuccessful = await downloadFile(url, progressCallback)
+          if (isDownloadSuccessful) {
+            showDownloadSuccess()
+          } else {
+            showDownloadFailed()
+          }
+        })()
+      }
+      setDownloading(false)
+    })()
+  }
+  const isBonusZero = maxBonus ? Number(maxBonusAmount) === 0 : Number(bonusAmount) === 0
 
   return (
     <View style={styles.PaymentContainerMain}>
@@ -139,37 +170,71 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
           />
         ) : null}
       </View>
-      <View style={styles.PrimaryCard}>
+      <CardView style={styles.PrimaryCard}>
         {isAppMinimized ? <View style={styles.SuccessLottie} /> : <CustomLottieView source={successLottie} style={styles.SuccessLottie} autoPlay={true} loop={true} />}
         <View style={styles.PaymentStatusContainer}>
           <View style={styles.PaymentStatusTextContainer}>
             <CustomImage source={images['image_deposit_success']} style={styles.PaymentSuccess} />
-            <CustomText style={styles.PaymentStatusText}>Payment Success</CustomText>
+            <CustomText style={styles.PaymentStatusText}>Payment Successful</CustomText>
           </View>
-          <CustomText style={styles.PaymentDate}>{transactionDate}</CustomText>
+          <CustomText style={styles.PaymentDate}>{transactionDateAndTime}</CustomText>
           {!!depositCode && (
             <View style={styles.DepositCodeContainer}>
               <CustomText style={styles.DepositCodeLabel}>Offer Code Applied:</CustomText>
               <CustomText style={styles.DepositCode}>{depositCode}</CustomText>
             </View>
           )}
-          <CustomText style={styles.PaymentLabel}>You’ve deposited</CustomText>
+          <CustomText style={styles.PaymentLabel}>Credited to PokerBaazi wallet</CustomText>
           <CustomText style={styles.Amount}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
+
+          {
+            gstApplicableOnDeposit
+              ? <View style={styles.NewGstContainer}>
+                  <CustomText style={styles.GstTextStyle}>
+                    {currencySymbol}{amountToBeCredited}{' '}
+                    <CustomText style={styles.GstTestDescriptionStyle}>(Deposit Amount) + </CustomText>
+                    {currencySymbol}{amountToBeRefunded}{' '}
+                    <CustomText style={styles.GstTestDescriptionStyle}>(GST Bonus) </CustomText>
+                  </CustomText>
+            </View>
+              : null
+          }
+
           {!!rcb && (
             <CustomText style={styles.DepositText}>
-              <CustomText style={styles.DepositTextBold}>+{Math.round((rcb / (totalAmount - rcb)) * 100)}% Bonus: </CustomText>₹
-              {Math.round(rcb)} Added
+              <CustomText style={styles.DepositTextBold}>(+) ₹{Math.round(rcb)} added as {Math.round((rcb / (totalAmount - rcb)) * 100)}% Bonus Cash </CustomText>
             </CustomText>
-          )}
+          )
+          }
           {<CustomText style={styles.BalanceHeader}>
             Total Balance <CustomText style={styles.TotalBalance}>= {`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
           </CustomText> }
           {
-            isFtd && isMissionAvailableForUser && (
+            isFtd && isMissionAvailableForUser && !isBonusZero && (
               <CustomText style={styles.MissionsBonusText}>{`\u20B9${maxBonus ? maxBonusAmount : bonusAmount} Bonus Added`}</CustomText>
             )
           }
         </View>
+
+        {
+          gstApplicableOnDeposit
+            ? <View>
+                {
+                !showTotalSummary && <CustomTouchableOpacity style={styles.ViewDetailContainer} onPress={showBreakup}>
+                  <CustomText style={styles.ViewDetailText}>View Details</CustomText>
+                  <Icon name={'table-arrow-down'} size={12} color={colors.palette.greyA2} />
+                </CustomTouchableOpacity>
+                }
+                <Collapsible collapsed={!showTotalSummary}>
+                  <View style={styles.DepositContainerMargin}>
+                    <DepositBreakupGst data={currentPaymentInfo} />
+                  </View>
+                </Collapsible>
+            </View>
+            : <View style={styles.DepositContainerMargin}>
+                <DepositBreakup data={currentPaymentInfo} />
+            </View>
+}
 
         <Tickets />
 
@@ -179,13 +244,21 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
             <Icon name={'more-arrow'} size={12} color={colors.palette.white}/>
           </CustomTouchableOpacity>
         </View>
+        {gstApplicableOnDeposit && <CustomView style={styles.DownloadInvoiceContainer}>
+          <CustomTouchableOpacity disabled={downloading} onPress={downloadInvoice} style={styles.DownloadInvoiceButton}>
+            {downloading && <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />}
+            <CustomText style={styles.DownloadInvoiceText}>{downloading ? (downloadPrecentage > 0 && (downloadPrecentage + '%')) : 'Download Invoice'}</CustomText>
+            { !downloading && (isDark ? <DownloadIconDark /> : <DownloadIcon />)}
+          </CustomTouchableOpacity>
+        </CustomView>}
         {!tickets.length && recentlyPlayedCashGames?.length
           ? <View style={styles.RecentlyPlayedContainer}>
               <CustomText style={styles.RecentlyPlayedText}>Recommended For You</CustomText>
               <RecentlyPlayedGames from={'CASHIER_ADD_CASH_SUCCESS'} />
             </View>
           : null }
-      </View>
+
+      </CardView>
       <View style={styles.SecondaryCard}/>
     </View>
   )
@@ -203,7 +276,9 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
   const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo, selectedPaymentMethod } = store.PaymentStore
   const { depositCode, minDepositForAppliedCode, txnid, updatedDate } = paymentStatusInfo || {}
-  const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MMM_YYY_HH_MM_A)
+  const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MMM_YYYY)
+  const transactionTime = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hh_mm_A)
+  const transactionDateAndTime = `${transactionDate} at ${transactionTime}`
 
   const onCopyTransactionIdPress = useRef(() => {
     Clipboard.setString(txnid)
@@ -226,7 +301,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
 
   return (
     <View style={styles.PaymentContainerMain}>
-      <View style={styles.PrimaryCard}>
+      <CardView style={styles.PrimaryCard}>
         {isAppMinimized ? <View style={styles.FailedLottie}/> : <CustomLottieView source={failedLottie} style={styles.FailedLottie} autoPlay={true} loop={true} />}
         <View style={styles.PaymentStatusContainer}>
           <View style={styles.PaymentStatusTextContainer}>
@@ -234,7 +309,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
             <CustomText style={styles.PaymentStatusText}>Payment Failed</CustomText>
           </View>
           <CustomText style={styles.PaymentDescription}>
-            If money was deducted from your bank account, kindly contact your bank with the Transaction ID
+            If money was deducted from your bank account, kindly contact your bank with the Transaction ID.
           </CustomText>
           <CustomText style={styles.Amount}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
         </View>
@@ -244,10 +319,10 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
             <Icon name={'more-arrow'} size={12} color={colors.palette.white} />
           </CustomTouchableOpacity>
         </View>
-      </View>
+      </CardView>
       <View style={styles.SecondaryCard}>
         <CustomText style={styles.TransactionHeader}>Transaction Summary</CustomText>
-        <CustomText style={styles.TransactionDesc}>Your transaction summary mentioned below</CustomText>
+        <CustomText style={styles.TransactionDesc}>Your transaction summary is mentioned below:</CustomText>
         <View style={styles.TransactionCard}>
           <View style={[styles.Row, styles.BottomBorder]}>
             <CustomText style={styles.TransactionCellLabel}>Transaction ID</CustomText>
@@ -259,13 +334,13 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
           </View>
           <View style={styles.Row}>
             <CustomText style={styles.TransactionCellLabel}>Date and Time</CustomText>
-            <CustomText style={styles.TransactionCellValue}>{transactionDate}</CustomText>
+            <CustomText style={styles.TransactionCellValue}>{transactionDateAndTime}</CustomText>
           </View>
         </View>
       </View>
 
       <View style={styles.FaqContainer}>
-        <CustomText style={styles.FaqText}> Need more help?  <CustomText onPress={onNeedHelpPress} style={styles.ClickHere}>Chat with us</CustomText></CustomText>
+        <CustomText style={styles.FaqText}> Need help? <CustomText onPress={onNeedHelpPress} style={styles.ClickHere}>Contact chat support</CustomText></CustomText>
       </View>
     </View>
   )

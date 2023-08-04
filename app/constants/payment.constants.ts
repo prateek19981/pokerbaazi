@@ -1,3 +1,18 @@
+export enum SelectionPaymentType{
+  WALLET = 'wallet',
+  NETBANKING = 'netbanking',
+  CREDIT = 'CREDIT',
+  UPI = 'upi',
+  DEBIT = 'DEBIT'
+}
+export enum PaymentMethodModes {
+  CC = 'CC',
+  DC = 'DC',
+  WALLET = 'WALLET',
+  UPI = 'UPI',
+  NETBANKING = 'NETBANKING',
+}
+
 export enum PaymentMethods {
   CARD = 'card',
   UPI = 'upi',
@@ -74,4 +89,11 @@ export const PaymentNudgeConfig = {
     action: 'Retry',
     triggerAction: true,
   }
+}
+
+export enum BottomSpace {
+  SheetClosed = 'SheetClosed',
+  SheetOpenAllBreakupClosed = 'SheetOpenAllBreakupClosed',
+  SheetOpenOnlyProcessingBreakupClosed = 'SheetOpenOnlyProcessingBreakupClosed',
+  SheetAllOpen = 'SheetAllOpen'
 }

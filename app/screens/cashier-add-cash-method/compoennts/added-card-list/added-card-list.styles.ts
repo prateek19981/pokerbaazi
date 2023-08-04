@@ -6,8 +6,8 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   AddedCardCVVContainer: {
     flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'flex-end'
+    // justifyContent: 'center',
+    // alignItems: 'flex-end'
   } as ViewStyle,
 
   DeleteButton: {
@@ -49,8 +49,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 20,
   } as TextStyle,
 
-  AddedCardContainer: {
-    paddingVertical: 5,
+  AddedCardContainerSelected: {
+    // padding: 4,
+    borderWidth: 1.5,
+    borderRadius: 8,
+    borderColor: colors.palette.blue100,
+    backgroundColor: colors.palette.blue100 + '10',
+    paddingVertical: 16,
+    paddingHorizontal: 16,
+  } as ViewStyle,
+
+  AddedCardContainerNotSelected: {
+    paddingVertical: 16,
     paddingHorizontal: 16,
   } as ViewStyle,
 
@@ -131,4 +141,47 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 35,
     width: Device.horizontalScale(65)
   } as TextStyle,
+
+  CvvBetterContainer: {
+    width: 160,
+    marginTop: 16
+  },
+  BetterInputStyle: {
+    marginTop: 5,
+    color: isDark ? colors.palette.white : colors.palette.black1D1
+  },
+
+  BetterPlaceholderStyle: {
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.bluef2f0,
+    fontSize: 14,
+    paddingHorizontal: 6,
+    marginTop: Device.isAndroid ? 10 : 14,
+    marginHorizontal: 10,
+    color: colors.palette.blue208
+  },
+
+  BetterPlaceholderStyleSelected: {
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.bluef2f,
+    fontSize: 14,
+    paddingHorizontal: 6,
+    marginTop: Device.isAndroid ? 10 : 14,
+    marginHorizontal: 10,
+    color: colors.palette.blue208
+  },
+  BetterContainer: {
+    margin: 0,
+    paddingVertical: 10,
+    borderWidth: 1,
+    borderColor: colors.palette.blue208,
+    backgroundColor: colors.cardViewBackgroundColor,
+    borderRadius: 8,
+    paddingLeft: 16,
+  },
+  ErrorText: {
+    marginLeft: Device.isAndroid ? 20 : 28,
+    marginTop: Device.isAndroid ? -10 : -5,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.redFF,
+  },
 })

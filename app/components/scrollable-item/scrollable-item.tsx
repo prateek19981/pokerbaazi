@@ -21,8 +21,8 @@ export const ScrollableItem: React.FunctionComponent<ScrollableItemProps> = (pro
   const translateX = useRef(new Animated.Value(0)).current
 
   const onReleaseOrTerminate = useRef((evt, gestureState) => {
-    const { dx } = gestureState
-    if (Math.abs(dx) <= 5) {
+    const { dx, dy } = gestureState
+    if (Math.abs(dx) <= 5 && Math.abs(dy) <= 5) {
       props?.onTouch()
     }
     let toValue = 0
@@ -61,7 +61,7 @@ export const ScrollableItem: React.FunctionComponent<ScrollableItemProps> = (pro
 
   const panResponder = React.useMemo(() => PanResponder.create({
     onStartShouldSetPanResponderCapture: () => false,
-    onMoveShouldSetPanResponderCapture: () => true,
+    onMoveShouldSetPanResponderCapture: () => false,
     onShouldBlockNativeResponder: () => false,
     onMoveShouldSetPanResponder: () => false,
     onPanResponderTerminationRequest: () => true,
@@ -70,10 +70,9 @@ export const ScrollableItem: React.FunctionComponent<ScrollableItemProps> = (pro
     onPanResponderRelease: onReleaseOrTerminate,
     onPanResponderTerminate: onReleaseOrTerminate,
   }), [])
-
   return (
     <View>
-      <Animated.View{...panResponder.panHandlers} style={[styles.Container, { transform: [{ translateX }] }]}>
+      <Animated.View {...panResponder.panHandlers} style={[styles.Container, { transform: [{ translateX }] }]}>
         {props.children}
       </Animated.View>
       <View style={[styles.BelowButton, { width: maxScrollWidth }]}>

@@ -1,0 +1,126 @@
+import { StyleSheet } from 'react-native'
+import { fonts } from '@theme'
+
+export const makeStyles = (colors: any, isDark: boolean) =>
+  StyleSheet.create({
+    // breakup styles
+    DepositContainerMargin: {
+      marginHorizontal: -15,
+      marginTop: 10,
+      marginBottom: -13,
+      borderRadius: 8,
+      overflow: 'hidden',
+    },
+    DepositContainer: { backgroundColor: isDark ? colors.palette.black : colors.palette.whiteFAF, width: '100%', paddingtop: 5 },
+    DepositRequestedContainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 15, marginVertical: 10 },
+    ProcessingFeeContiainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 15, marginBottom: 10 },
+    GreenGradientContainer: { width: '100%', paddingHorizontal: 15, paddingVertical: 10 },
+    LimitedOfferContainer: { flexDirection: 'row', alignItems: 'center', width: '100%' },
+    PaddingGapHorizontal: { paddingHorizontal: 15 },
+    TotalDebitedContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      width: '100%',
+      paddingHorizontal: 15,
+      marginTop: 10,
+      marginBottom: 12,
+    },
+    ShowProcessingContainer: {
+      height: 24,
+      borderRadius: 4,
+      paddingHorizontal: 11,
+      marginBottom: 9,
+      marginLeft: 13,
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      backgroundColor: isDark ? colors.palette.black00 : colors.palette.black212 + '08',
+    },
+    CaretIcon: { color: isDark ? colors.palette.gre7A7 : colors.palette.greyA2 },
+    ShowProcessingText: { color: isDark ? colors.palette.white : colors.palette.black212, fontSize: 12, fontFamily: fonts.regular, lineHeight: 16, marginRight: 3 },
+    ProcessingBreakupMargins: { marginHorizontal: 13, marginBottom: 8, borderRadius: 7, overflow: 'hidden' },
+    ProcessingBreakupContainer: {
+      width: '100%',
+      paddingHorizontal: 8,
+      paddingVertical: 8,
+      backgroundColor: isDark ? colors.palette.black00 : colors.palette.black212 + '08',
+    },
+    ProcessingFeeInsideContainer: { width: '100%', flexDirection: 'row', alignItems: 'center', marginBottom: 5 },
+    GreyLine: { width: '100%', height: 1, backgroundColor: isDark ? colors.palette.white1A : colors.palette.black0D },
+    FlexGap: { flex: 1 },
+    ProcessingMode: {
+      color: isDark ? colors.palette.gre7A7 : colors.palette.greyBDB,
+      fontSize: 10,
+      fontFamily: fonts.regular,
+      lineHeight: 13,
+    },
+    ProcessingFeeInsideHeading: { color: colors.palette.gre7A7, fontSize: 12, fontFamily: fonts.regular, lineHeight: 15 },
+    ProcessingFeeInsideActual: {
+      color: colors.palette.grey909,
+      fontSize: 14,
+      fontFamily: fonts.regular,
+      lineHeight: 18,
+      textDecorationLine: 'line-through',
+    },
+    ProcessingFeeInside: { color: colors.palette.gre7A7, fontSize: 14, fontFamily: fonts.regular, lineHeight: 18 },
+    GstContainer: { width: '100%', flexDirection: 'row', alignItems: 'center', marginTop: 10 },
+    GstHeading: { color: colors.palette.grey7A, fontSize: 12, fontFamily: fonts.regular, lineHeight: 15 },
+    Gst: { color: colors.palette.grey7A, fontSize: 14, fontFamily: fonts.regular, lineHeight: 18 },
+    TotalDebited: { color: colors.palette.green4E, fontSize: 14, fontFamily: fonts.medium, lineHeight: 18 },
+    TotalDebitedActual: {
+      color: colors.palette.grey909,
+      fontSize: 12,
+      fontFamily: fonts.regular,
+      lineHeight: 15,
+      textDecorationLine: 'line-through',
+    },
+    TotalDebitedHeading: {
+      color: isDark ? colors.palette.white : colors.palette.black212,
+      fontSize: 14,
+      fontFamily: fonts.medium,
+      lineHeight: 17,
+    },
+
+    LimitedOffer: { color: colors.palette.green4E, fontSize: 14, fontFamily: fonts.medium, lineHeight: 16 },
+    LimitedOfferHeading: {
+      color: colors.palette.green4E, // isDark ? colors.palette.white : colors.palette.green4E,
+      fontSize: 12,
+      fontFamily: fonts.medium,
+      lineHeight: 16,
+    },
+
+    ProcessingFeesActual: {
+      color: colors.palette.grey909,
+      fontSize: 14,
+      fontFamily: fonts.regular,
+      lineHeight: 18,
+      textDecorationLine: 'line-through',
+    },
+    ProcessingFees: {
+      color: isDark ? colors.palette.white : colors.palette.black212,
+      fontSize: 14,
+      fontFamily: fonts.regular,
+      lineHeight: 18,
+    },
+    ProcessingFeesHeading: {
+      color: isDark ? colors.palette.white : colors.palette.black212,
+      fontSize: 12,
+      fontFamily: fonts.regular,
+      lineHeight: 16,
+      marginRight: 5,
+    },
+
+    DepositRequestedHeading: {
+      color: isDark ? colors.palette.white : colors.palette.black212,
+      fontSize: 12,
+      fontFamily: fonts.regular,
+      lineHeight: 16,
+    },
+    DepositRequested: {
+      color: isDark ? colors.palette.white : colors.palette.black212,
+      fontSize: 14,
+      fontFamily: fonts.regular,
+      lineHeight: 18,
+    },
+    FreeText: { color: colors.palette.green4E, fontSize: 14, fontFamily: fonts.medium, lineHeight: 16 },
+  })

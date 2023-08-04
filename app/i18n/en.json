@@ -120,13 +120,14 @@
     "withdrawableBalanceInfoMessage": "This represents the amount of real money that you can withdraw. In case you have used one of our deposit codes, there might be a coin criteria restriction on this withdrawable balance.",
     "withdrawableBalanceInfoNote": "You may withdraw your winnings anytime",
     "depositBalanceInfoHeader": "Deposit Cash",
-    "depositBalanceInfoMessage": "Deposit amounts on PokerBaazi are non-withdrawable. For more info, please send an email at playerrelations@pokerbaazi.com",
+    "depositBalanceInfoMessage": "This is the amount that you deposit in your PokerBaazi wallet. It is non-withdrawable. However, you can use it to play all game formats & win real money (winnings) that is withdrawable.",
     "practiceChipInfoHeader": "Practice Chips",
     "practiceChipInfoMessage": "Practice chips can be used to play on practice tables and do not have any monetary value.\nYou can log in and claim __DAILY_CLAIM_PRACTICE_CHIPS__ practice chips daily.",
     "lockedAmountInfoHeader": "Locked Balance",
     "DeductionsInfoHeader": "Deductions",
     "DeductionsInfoMessage": "Dorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis.",
     "balanceSummaryInfoHeader": "Withdrawable Balance",
+    "GstFreePopUpHeader": "Congratulations",
     "lockedAmountInfoMessage": "The amount that will be available to withdraw as the coin criteria associated with bonus code used is met",
     "lockedAmountInfoNote": "You cannot withdraw your locked amount",
     "getTableHistoryFailed": "Unable to fetch your game sessions. Please try again or contact support",
@@ -322,7 +323,8 @@
     "TournamentPopupHeader": "All Tickets",
     "registeredViaPhone": "Please login using your registered phone number and OTP.",
     "cashierFAQ": "Frequently Asked Questions",
-    "cashierFaqDescription": "Deposit and Withdrawal queries answered"
+    "cashierFaqDescription": "Deposit and Withdrawal queries answered",
+    "alreadyHaveTournamentTicket":"The ticket is available exclusively for the first entry in this tournament"
   },
 
   "authApi": {
@@ -636,6 +638,11 @@
     "downloadSuccess": "TDS Certificate successfully downloaded",
     "downloadFailed": "TDS Certificate download failed",
     "loadFailed": "TDS Certificate loading failed"
+  },
+
+  "invoice": {
+    "downloadSuccess": "Invoice successfully downloaded",
+    "downloadFailed": "Invoice download failed"
   },
 
   "commonMessages": {

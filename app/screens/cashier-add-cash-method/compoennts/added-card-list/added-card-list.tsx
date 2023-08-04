@@ -1,72 +1,67 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Animated, Easing, View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTextInput, CustomTouchableOpacity, ScrollableItem } from '@components'
+import { BetterInput, CustomImage, CustomText, CustomTouchableOpacity, ScrollableItem } from '@components'
 import { getCardImage, getCardType, getCardTypeFormLogo, images } from '@utils'
 import { useTheme } from '@theme'
-import { useStores } from '@models'
-import { SNACKBAR_STATUS } from '@constants'
 
 import { makeStyles } from './added-card-list.styles'
+import Checked from '../pay-option-new/assets/checked.svg'
 
-const AnimatedCVVInputBox = ({ shouldShow, onPayPress }) => {
+const BetterCVVInput = ({ shouldShowCVV, updateCvv } :{ shouldShowCVV:boolean, updateCvv:(cvv:string)=>void }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
-  const animatedValue = useRef(new Animated.Value(0)).current
   const [cvv, setCvv] = useState('')
-  const rootStore = useStores()
-  const { showSnackbar } = rootStore.ToasterStore
+  const animatedValue = useRef(new Animated.Value(0)).current
+  const [focused, setFocused] = useState(false)
+  const onBlur = () => setFocused(false)
+  const onFocus = () => setFocused(true)
 
+  const handleCvv = (cvv:string) => {
+    setCvv(cvv)
+    updateCvv(cvv)
+  }
   useEffect(() => {
+    if (shouldShowCVV === false) { setCvv('') }
     Animated.timing(animatedValue, {
-      toValue: shouldShow ? 1 : 0,
+      toValue: shouldShowCVV ? 1 : 0,
       duration: 250,
       easing: Easing.linear,
       useNativeDriver: false,
     }).start()
-  }, [shouldShow])
+  }, [shouldShowCVV])
 
-  const onPay = () => {
-    if (/^[0-9]{3,4}$/.test(cvv)) {
-      onPayPress(cvv)
-    } else {
-      onPayPress()
-      showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidCvv' })
+  return <Animated.View
+  style={[
+    styles.AddedCardCVVContainer,
+    { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 60] }) },
+    { opacity: animatedValue },
+  ]}
+  >
+    {
+    shouldShowCVV
+      ? <BetterInput
+        containerStyle={[styles.BetterContainer, styles.CvvBetterContainer]}
+        placeholder={'Enter CVV'}
+        placeholderStyle={(focused || cvv.length > 0) ? styles.BetterPlaceholderStyleSelected : styles.BetterPlaceholderStyle}
+        style={styles.BetterInputStyle}
+        isUnderline={false}
+        keyboardType={'number-pad'}
+        value={cvv}
+        returnKeyType={'done'}
+        secureTextEntry={true}
+        rightIcon={<></>}
+        onChangeText={handleCvv}
+        autoFocus={false}
+        maxLength={4}
+        contextMenuHidden={true}
+        onFocus={ onFocus}
+        onBlur={ onBlur}
+      />
+      : null
     }
-  }
-
-  return (
-    <Animated.View style={[
-      styles.AddedCardCVVContainer,
-      { height: animatedValue.interpolate({ inputRange: [0, 1], outputRange: [0, 50] }) },
-      { opacity: animatedValue },
-    ]}>
-      {shouldShow && (
-        <>
-          <View style={styles.CVVTextContainer}>
-            <CustomTextInput
-              autoFocus={true}
-              underlineColorAndroid={colors.palette.transparent}
-              secureTextEntry={true}
-              maxLength={4}
-              keyboardType={'number-pad'}
-              value={cvv}
-              placeholder={'CVV'}
-              style={styles.CVVText}
-              onChangeText={setCvv}
-              placeholderTextColor={colors.palette.greyBF}
-            />
-          </View>
-          <CustomTouchableOpacity style={styles.PayButton} onPressIn={onPay}>
-            <CustomText style={styles.PayButtonText}>PAY</CustomText>
-          </CustomTouchableOpacity>
-        </>
-      )}
-    </Animated.View>
-  )
+      </Animated.View >
 }
-
 const DashLine = () => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -80,66 +75,61 @@ const DashLine = () => {
 
 interface AddedCardListProps {
   cards: any
-  onPayPress: (info) => void
-  onDeleteCard: (info) => void
+  onCardCvvChange: (card) => void
+  onPayPress: (card) => void
+  onDeleteCard: (card) => void
+  selectedCashMethod:any
 }
 
 export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+  const { cards, selectedCashMethod, onPayPress, onCardCvvChange, onDeleteCard } = props
 
-  const { cards, onPayPress, onDeleteCard } = props
   const [selectedCard, setSelectedCard] = useState('')
-  const expendedCard = useRef('')
-  const isPayPressed = useRef(false)
-  const onTouch = (cardNumber) => {
-    if (!isPayPressed.current) {
-      expendedCard.current = expendedCard.current === cardNumber ? '' : cardNumber
-      setSelectedCard(expendedCard.current)
-    }
-    isPayPressed.current = false
+  const updateCvv = (card, cvv) => {
+    onCardCvvChange({ ...card, cvv })
+  }
+  const onTouch = (card) => {
+    setSelectedCard(card?.cardNo)
+    onPayPress({ ...card, cvv: '' })
   }
 
   return (
     <>
       {(cards || []).map((card, index) => {
         const SVG = getCardImage(getCardType(card.cardNo) || getCardTypeFormLogo(card.logo))
-        let shouldShow = false
-        if (card.cardNo !== "" && card.cardNo === selectedCard) {
-          shouldShow = true
-        }
+
+        const isSelected = selectedCashMethod?.cardNo === card?.cardNo
+        const shouldShowCVV = (isSelected && card.cardNo !== "" && card.cardNo === selectedCard)
+
         return (
           <View key={`card-${index}`}>
+            {index !== 0 ? <DashLine /> : null}
             <ScrollableItem
               optionElement={
                 <CustomTouchableOpacity style={styles.DeleteButton} onPress={() => onDeleteCard(card)}>
                   <CustomImage style={styles.DeleteIcon} source={images['image_delete_icon']} />
                 </CustomTouchableOpacity>
               }
-              onTouch={() => onTouch(card.cardNo)}>
-              <View style={styles.AddedCardContainer}>
+              onTouch={() => onTouch(card)}
+            >
+              <View style={isSelected ? styles.AddedCardContainerSelected : styles.AddedCardContainerNotSelected}>
                 <View style={styles.AddedCardInfoContainer}>
                   <View style={styles.CardNumberContainer}>
                     <View style={styles.RecommendedIconContainer}>
                       <SVG style={styles.MasterCardImage} />
                     </View>
                     <View style={styles.Flex}>
-                      <CustomText style={styles.CardNumberText}>{card.cardNo.replace(/^.{4}/g, 'XXXX')}</CustomText>
+                      <CustomText style={styles.CardNumberText}>{card.cardNo.replace(/^.{8}/g, '•••• •••• ')}</CustomText>
                     </View>
+                    {isSelected ? <Checked /> : null}
                   </View>
                 </View>
-                <AnimatedCVVInputBox
-                  onPayPress={(cvv) => {
-                    isPayPressed.current = true
-                    if (cvv) {
-                      onPayPress({ ...card, cvv })
-                    }
-                  }}
-                  shouldShow={shouldShow}
-                />
+                <BetterCVVInput shouldShowCVV={shouldShowCVV} updateCvv={(cvv) => updateCvv(card, cvv)} />
+
               </View>
             </ScrollableItem>
-            <DashLine/>
           </View>
         )
       })}

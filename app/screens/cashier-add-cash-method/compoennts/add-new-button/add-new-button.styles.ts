@@ -2,12 +2,24 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  DashContainer: {
+    flexDirection: 'row',
+    overflow: 'hidden',
+  } as ViewStyle,
+
+  Dash: {
+    height: 1,
+    width: 5,
+    backgroundColor: isDark ? colors.palette.grey41 : colors.palette.whiteD3,
+    marginRight: 3
+  } as ViewStyle,
+
   AddNewCardContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: colors.cardViewBackgroundColor,
-    paddingVertical: 5
+    paddingVertical: 16
   } as ViewStyle,
 
   AddNewCardWrapper: {

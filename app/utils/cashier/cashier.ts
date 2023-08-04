@@ -1,6 +1,9 @@
 import cardType from 'credit-card-type'
 import * as CARDS from './assets'
 import { PaymentMethodSections } from '@constants'
+import { RNShare } from '@utils'
+import RNFileSystem from 'react-native-fs'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const payOptionImageName = (name = '', method = '') => {
   name = (name || '').toLowerCase().replace(' ', '')
@@ -41,6 +44,35 @@ export const payOptionImageName = (name = '', method = '') => {
     }
   }
   return null
+}
+export const payOptionImageNameUpiList = (name = '',) => {
+  name = (name || '').toLowerCase().replace(' ', '')
+  if (name.includes('axis')) return 'image_axis'
+  else if (name.includes('icici')) return 'image_icici'
+  else if (name.includes('kotak')) return 'image_kotak'
+  else if (name.includes('sbi') || name.includes('state bank of india')) return 'image_sbi'
+  else if (name.includes('yes')) return 'image_yes'
+  else if (name.includes('amazon')) return 'image_pay_amazon'
+  else if (name.includes('bhim')) return 'image_pay_bhim'
+  else if (name.includes('airtel')) return 'image_pay_airtel'
+  else if (name.includes('freecharge')) return 'image_pay_freecharge'
+  else if (name.includes('mobikwik')) return 'image_mobikwik'
+  else if (name.includes('gpay') || name.includes('googlepay')) return 'image_pay_gpay'
+  else if (name.includes('jio')) return 'image_pay_jio'
+  else if (name.includes('ola')) return 'image_pay_ola'
+  else if (name.includes('payzapp')) return 'image_pay_payzapp'
+  else if (name.includes('phonepe')) return 'image_pay_phonepe'
+  else if (name.includes('yespay')) return 'image_pay_yespay'
+  else if (name.includes('whatsapp')) return 'image_pay_whatsapp'
+  else if (name.includes('paytm')) return 'image_pay_paytm'
+  else if (name.includes('federal')) return 'image_pay_federal'
+  else if (name.includes('indusind')) return 'image_indusind'
+  else if (name.includes('indian')) return 'image_indian'
+  else if (name.includes('cred')) return 'image_pay_cred'
+  else if (name.includes('imobile')) return 'image_pay_imobile'
+  else {
+    return 'image_pay_generic_upi'
+  }
 }
 
 export const getCardType = (cardNo = '') => {
@@ -84,4 +116,89 @@ export function convertNumberToString(num: number) : string {
     9: "nine"
   }
   return numberStringMap[num]
+}
+
+function getFileNameFromUrl(url) {
+  // Split the URL on the '/' character.
+  const splitUrl = url.split('/')
+
+  // The last part of the split URL will be the file name.
+  const fileName = splitUrl[splitUrl.length - 1]
+
+  // Return the file name.
+  return fileName.split("?")[0]
+}
+
+const getFilePath = (fileName: string, toCache?: boolean) => {
+  const basePath = toCache ? RNFileSystem.CachesDirectoryPath : RNFileSystem.DownloadDirectoryPath
+  return `${basePath}/${fileName}`
+}
+
+const downloadInvoice = async (fromUrl: string, toFile?: string, progressCallback?: FunctionType) => {
+  try {
+    const result = await RNFileSystem.downloadFile({
+      fromUrl,
+      toFile,
+      background: true,
+      progress: progressCallback,
+      progressInterval: 1
+    }).promise
+    return { ...result, toFile }
+  } catch (error) {
+    console.log(`Invoice download - ${error}`)
+  }
+  return null
+}
+
+const saveFile = async (filePath: string) => {
+  const regex = /(?:\.([^.]+))?$/
+  const fileType = regex.exec(filePath)[1]
+  const options = {
+    message: 'Save',
+    title: 'Invoice',
+    url: filePath,
+    type: fileType,
+    saveToFiles: true
+  }
+  await RNShare.open(options)
+}
+
+const openDownloadedFile = async (filePath) => {
+  try {
+    // const statResult = await RNFileSystem.stat(filePath)
+    // console.log('statResult', statResult, statResult.isDirectory(), filePath)
+    await RNShare.open({
+      url: `file://${filePath}`,
+      type: 'application/*',
+      title: 'Open with',
+      saveToFiles: true
+    })
+  } catch (error) {
+    console.error('Error opening Downloads directory:', error)
+  }
+}
+
+export const downloadFile = async (url: string, progressCallback: FunctionType = () => {}) => {
+  const toFile = getFilePath(getFileNameFromUrl(url), Device.isIOS)
+  const downloadedResponse = await downloadInvoice(url, toFile, progressCallback)
+
+  if (downloadedResponse?.statusCode === 200) {
+    if (Device.isAndroid) {
+      openDownloadedFile(toFile)
+      return true
+    } else {
+      try {
+        await saveFile(toFile)
+        await RNFileSystem.unlink(toFile)
+        return true
+      } catch ({ error }) {
+        if (error?.domain === 'CANCELLED') {
+          return false
+        }
+      }
+      return false
+    }
+  } else {
+    return false
+  }
 }

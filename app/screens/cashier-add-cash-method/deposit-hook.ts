@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Keyboard } from 'react-native'
 
 import { TRACK_EVENTS, trackCustomEventFirebase, getMaskedEmailId } from '@utils'
-import { PaymentModes } from '@constants'
+import { PaymentMethodModes, PaymentModes } from '@constants'
 import { PaymentService } from '@services'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -14,7 +14,7 @@ export const useDeposit = () => {
   const { amount, selectedPaymentMode, customerId, appliedDepositCode } = store.PaymentStore
   const { userId } = store.AuthStore
 
-  const onDeposit = async (paymentMethod, cb: (clientAuthToken, orderId) => any) => {
+  const onDeposit = async (paymentMethod: string, cb: (clientAuthToken, orderId) => any) => {
     Keyboard.dismiss()
     setDepositInitiated(true)
     setDepositProcessStatus(true)
@@ -23,7 +23,8 @@ export const useDeposit = () => {
       selected_amount: amount,
       deposit_code: appliedDepositCode || ''
     })
-    const orderInfo = await store.PaymentStore.depositCash()
+    paymentMethod = (paymentMethod === PaymentMethodModes.NETBANKING) ? 'nb' : paymentMethod.toLowerCase()
+    const orderInfo = await store.PaymentStore.depositCash(paymentMethod)
     if (selectedPaymentMode === PaymentModes.JUSPAY) {
       // Order info is different for different payment gateway
       const { clientAuthToken = '', clientTokenExpiry = '', orderId = '' } = orderInfo

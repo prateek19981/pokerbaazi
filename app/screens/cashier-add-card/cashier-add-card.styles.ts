@@ -3,6 +3,101 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  UpiNameContainer: {
+    paddingHorizontal: 20,
+    backgroundColor: colors.inverseWhiteBlackColor,
+    borderBottomWidth: 1,
+    borderBottomColor: isDark ? colors.palette.grey41 : colors.palette.greyEB,
+  } as ViewStyle,
+
+  UpiNameContainerSelected: {
+    borderColor: colors.palette.blue100,
+    borderWidth: 1.5,
+    backgroundColor: colors.palette.blue100 + '10',
+    paddingHorizontal: 20,
+    borderRadius: 8,
+  } as ViewStyle,
+
+  BottomSheetContianer: { zIndex: 0 },
+  StripContainer: {
+    backgroundColor: isDark ? colors.palette.black : colors.palette.whiteF8F,
+    paddingHorizontal: 16,
+    marginHorizontal: -10,
+    borderRadius: 4,
+    paddingVertical: 4
+  },
+  KeyAvoidingContainer: {
+    flex: 1
+  },
+  ErrorText: {
+    marginLeft: Device.isAndroid ? 20 : 28,
+    marginTop: Device.isAndroid ? -10 : -5,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.redFF,
+  },
+  ExpiryContainer: {
+    width: 132
+  },
+  CvvBetterContainer: {
+    width: 130,
+    marginBottom: 4
+  },
+  BetterInputStyle: {
+    marginTop: 5,
+    color: isDark ? colors.palette.white : colors.palette.black1D1
+  },
+
+  BetterPlaceholderStyle: {
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.white,
+    fontSize: 14,
+    paddingHorizontal: 6,
+    marginTop: Device.isAndroid ? 10 : 14,
+    marginHorizontal: 10,
+    color: isDark ? colors.palette.grey7b : colors.palette.black1D1
+  },
+  BetterContainer: {
+    marginTop: 0,
+    paddingVertical: 10,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.grey7b : colors.palette.black494,
+    borderRadius: 8,
+    paddingLeft: 16,
+  },
+  FlexGap: {
+    flex: 1,
+  },
+  HeaderContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: colors.headerColor,
+    padding: 10,
+  } as ViewStyle,
+  HeaderText: {
+    fontSize: 14,
+    color: colors.text,
+    marginHorizontal: 6,
+  } as TextStyle,
+  HeaderPaymentText: {
+    fontSize: 18,
+    color: colors.text,
+    fontFamily: fonts.medium,
+    marginHorizontal: 6,
+  } as TextStyle,
+  SubTitle: {
+    fontSize: 10,
+    color: colors.text,
+    marginHorizontal: 6,
+  } as TextStyle,
+  RowCenter: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  InfoIconContainer: {
+    height: 14,
+    width: 14,
+  },
   AddAmountContainer: {
     height: 50,
     backgroundColor: colors.headerColor,
@@ -27,6 +122,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardImageContainer: {
     alignItems: 'center',
+    marginTop: 5,
   } as ViewStyle,
 
   AddAmountValue: {
@@ -65,13 +161,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Form: {
     borderRadius: 6,
-    marginHorizontal: 20,
-    marginTop: 14,
-    paddingTop: 16
+    margin: 16,
+    paddingTop: 21,
+    paddingHorizontal: 10
   } as ViewStyle,
 
   UpiList: {
     marginTop: 24,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    overflow: 'hidden'
   } as ViewStyle,
 
   ExpiryInputContainer: {
@@ -121,9 +220,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CVVSecureText: {
     fontFamily: fonts.regular,
     fontSize: 10,
-    textAlign: 'left',
-    color: colors.palette.grey7C,
-    marginLeft: 9
+    color: isDark ? colors.palette.grey7C : colors.palette.black494 + '66',
+    marginLeft: 9,
+    textAlign: 'center'
   } as TextStyle,
 
   CheckBoxContainerStyle: {
@@ -131,14 +230,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 0,
     margin: 0,
     padding: 0,
-    marginTop: 5,
+    marginTop: 14,
+    marginBottom: 18,
   } as ViewStyle,
 
   CheckBoxText: {
     fontFamily: fonts.regular,
     fontSize: 10,
     textAlign: 'left',
-    color: colors.palette.grey7C,
+    color: isDark ? colors.palette.grey7C : colors.palette.grey909,
   } as ViewStyle,
 
   RecommendedContainer: {
@@ -190,5 +290,28 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     height: 60
+  } as ViewStyle,
+
+  BottomSpaceSheetClosed: {
+    height: 0
+  } as ViewStyle,
+  BottomSpaceSheetOpenAllBreakupClosed: {
+    height: 148
+  } as ViewStyle,
+  BottomSpaceSheetOpenOnlyProcessingBreakupClosed: {
+    height: 246
+  } as ViewStyle,
+  BottomSpaceSheetAllOpen: {
+    height: 324
+  } as ViewStyle,
+
+  BottomSpaceSheetOpenAllBreakupClosedWithGst: {
+    height: 180
+  } as ViewStyle,
+  BottomSpaceSheetOpenOnlyProcessingBreakupClosedWithGst: {
+    height: 360
+  } as ViewStyle,
+  BottomSpaceSheetAllOpenWithGst: {
+    height: 440
   } as ViewStyle,
 })

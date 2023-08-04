@@ -65,13 +65,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   DepositCodeContainer: {
-    flex: 1.2,
-    marginHorizontal: 15,
+    // flex: 1.2,
+    marginLeft: 5,
+    marginRight: 2,
   } as ViewStyle,
 
   RevertContainer: {
     width: 60,
-    marginTop: 8
+    marginTop: 8,
+    marginLeft: 15,
   } as ViewStyle,
 
   ScissorIcon: {
@@ -119,7 +121,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ViewStatusButton: {
     flexDirection: 'row',
     marginTop: 10,
-    padding: 6
+    padding: 6,
   } as ViewStyle,
 
   ViewStatusText: {
@@ -223,8 +225,122 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TransactionRow: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'center'
   } as ViewStyle,
+  ViewDetailContainer: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', padding: 4, paddingTop: 12 },
+  ViewDetailText: {
+    color: isDark ? colors.palette.white : colors.palette.blue04,
+    fontSize: 12,
+    lineHeight: 15,
+    fontFamily: fonts.medium,
+    marginHorizontal: 5
+  },
 
+  // breakup styles
+  DepositContainerMargin: {
+    marginHorizontal: -15,
+    marginTop: 10,
+    marginBottom: -13,
+    borderRadius: 8,
+    overflow: 'hidden'
+  },
+  DepositContainer: { backgroundColor: isDark ? colors.palette.black : colors.palette.whiteFAF, width: '100%', paddingtop: 5 },
+  DepositRequestedContainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 15, marginVertical: 10 },
+  ProcessingFeeContiainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 15, marginBottom: 10 },
+  GreenGradientContainer: { width: '100%', paddingHorizontal: 15, paddingVertical: 10 },
+  LimitedOfferContainer: { flexDirection: 'row', alignItems: 'center', width: '100%' },
+  PaddingGapHorizontal: { paddingHorizontal: 15 },
+  TotalDebitedContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    paddingHorizontal: 15,
+    marginTop: 10,
+    marginBottom: 12,
+  },
+  ProcessingBreakupContainer: {
+    width: '100%',
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    backgroundColor: isDark ? colors.palette.black141 : colors.palette.black212 + '08',
+  },
+  ProcessingFeeInsideContainer: { width: '100%', flexDirection: 'row', alignItems: 'center', marginBottom: 5 },
+  GreyLine: { width: '100%', height: 1, backgroundColor: colors.palette.black0D },
+  FlexGap: { flex: 1 },
+  ProcessingMode: {
+    color: isDark ? colors.palette.gre7A7 : colors.palette.greyBDB,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    lineHeight: 13,
+  },
+  ProcessingFeeInsideHeading: { color: colors.palette.gre7A7, fontSize: 12, fontFamily: fonts.regular, lineHeight: 15 },
+  ProcessingFeeInsideActual: {
+    color: colors.palette.grey909,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    lineHeight: 18,
+    textDecorationLine: 'line-through',
+  },
+  ProcessingFeeInside: { color: colors.palette.gre7A7, fontSize: 14, fontFamily: fonts.regular, lineHeight: 18 },
+  GstContainer: { width: '100%', flexDirection: 'row', alignItems: 'center', marginTop: 10 },
+  GstHeading: { color: colors.palette.grey7A, fontSize: 12, fontFamily: fonts.regular, lineHeight: 15 },
+  Gst: { color: colors.palette.grey7A, fontSize: 14, fontFamily: fonts.regular, lineHeight: 18 },
+  TotalDebited: { color: colors.palette.green4E, fontSize: 14, fontFamily: fonts.medium, lineHeight: 18 },
+  TotalDebitedActual: {
+    color: colors.palette.grey909,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    lineHeight: 15,
+    textDecorationLine: 'line-through',
+  },
+  TotalDebitedHeading: {
+    color: isDark ? colors.palette.white : colors.palette.black212,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    lineHeight: 17,
+  },
+
+  LimitedOffer: { color: colors.palette.green4E, fontSize: 12, fontFamily: fonts.regular, lineHeight: 16 },
+  LimitedOfferHeading: {
+    color: isDark ? colors.palette.white : colors.palette.green4E,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    lineHeight: 16,
+  },
+
+  ProcessingFeesActual: {
+    color: colors.palette.grey909,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    lineHeight: 18,
+    textDecorationLine: 'line-through',
+  },
+  ProcessingFees: {
+    color: isDark ? colors.palette.gre7A7 : colors.palette.black212,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    lineHeight: 18,
+  },
+  ProcessingFeesHeading: {
+    color: isDark ? colors.palette.white : colors.palette.black212,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    lineHeight: 16,
+    marginRight: 5,
+  },
+
+  DepositRequestedHeading: {
+    color: isDark ? colors.palette.white : colors.palette.black212,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    lineHeight: 16,
+  },
+  DepositRequested: {
+    color: isDark ? colors.palette.gre7A7 : colors.palette.black212,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    lineHeight: 18,
+  },
 })

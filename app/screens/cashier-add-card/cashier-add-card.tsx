@@ -1,20 +1,19 @@
-import React, { useCallback, useState } from 'react'
+import React, { useCallback, useMemo, useRef, useState } from 'react'
 import { Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CheckBox, CustomSafeAreaView, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
+import { BetterInput, CardView, CheckBox, CustomKeyboardAvoidingView, CustomSafeAreaView, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ProcessingFeeStrip, ScreenHeader, TotalAmountBottomSheet, TotalAmountBottomSheetGst } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, Device, getCardType, trackEventCleverTap, TRACK_EVENTS, getCardImage } from '@utils'
-import { DIALOG_STATE, PaymentMethods, PaymentModes } from '@constants'
+import { convertNumberToCommasKLC, Device, getCardType, trackEventCleverTap, TRACK_EVENTS, getCardImage, debounce } from '@utils'
+import { BottomSpace, DIALOG_STATE, PaymentMethodModes, PaymentMethods, PaymentModes } from '@constants'
 import { PaymentService } from '@services'
 
 import InfoIcon from './assets/info.svg'
-import Lock from './assets/lock.svg'
 
 import { makeStyles } from './cashier-add-card.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
-
+import { BreakupInfoModal } from '../cashier-add-cash-method/compoennts'
 const MAX_CARD_NUMBER_LENGTH = 23
 
 const ScreenId = 'Cashier.AddCard'
@@ -37,6 +36,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
 
   const store = useStores()
 
+  const [showDepositBreakupModal, setShowDepositBreakupModal] = useState(false)
   const [cardNumber, setCardNumber] = useState('')
   const [expiry, setExpiry] = useState('')
   const [cvv, setCVV] = useState('')
@@ -46,15 +46,31 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const [errorMsgForExpiry, setErrorMsgForExpiry] = useState('')
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
   const { depositInProcess, onDeposit } = useDeposit()
-
-  const { amount, selectedPaymentMode, appliedDepositCode } = store.PaymentStore
+  const [cardType, setCardType] = useState<PaymentMethodModes | ''>('')
+  const [isExpandible, setIsExpandible] = useState(false)
+  const [bottomSpace, setBottomSpace] = useState<BottomSpace>(BottomSpace.SheetClosed)
+  const prevSixDigit = useRef('')
+  const memoisedCard = useRef({})
+  const enableErrorHandle = useRef(false) // needed this ref for resolving glitch in error message.
+  const { amount, selectedPaymentMode, appliedDepositCode, getCardInfo, gst, amountToBeCredited = 0, gstApplicableOnDeposit } = store.PaymentStore
+  const { amountToBeRefunded = 0, } = gst || {}
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
   const isRazorPay = selectedPaymentMode === PaymentModes.RAZORPAY
+  const showProcessingFeeStrip = cardNumber.length > 6 && (cardType === PaymentMethodModes.CC || cardType === PaymentMethodModes.DC)
+  const showTotalAmountBottomSheet = (cardNumber.replace(/\W/gi, '').length > 6 && cardType !== '')
+  const isPaymentEnabled = (cardNumber.replace(/\W/gi, '').length > 12 && expiry.length > 4 && !errorMsgForExpiry && cvv.length > 2 && (cardType === PaymentMethodModes.CC || cardType === PaymentMethodModes.DC))
+  const evaluateBottomSpace = useMemo (() => {
+    switch (bottomSpace) {
+      case BottomSpace.SheetClosed: return styles.BottomSpaceSheetClosed
+      case BottomSpace.SheetOpenAllBreakupClosed: return gstApplicableOnDeposit ? styles.BottomSpaceSheetOpenAllBreakupClosedWithGst : styles.BottomSpaceSheetOpenAllBreakupClosed
+      case BottomSpace.SheetOpenOnlyProcessingBreakupClosed: return gstApplicableOnDeposit ? styles.BottomSpaceSheetOpenOnlyProcessingBreakupClosedWithGst : styles.BottomSpaceSheetOpenOnlyProcessingBreakupClosed
+      case BottomSpace.SheetAllOpen: return gstApplicableOnDeposit ? styles.BottomSpaceSheetAllOpenWithGst : styles.BottomSpaceSheetAllOpen
+      default: return styles.BottomSpaceSheetAllOpen
+    }
+  }, [bottomSpace, gstApplicableOnDeposit])
 
-  const onSubmit = async () => {
-    Keyboard.dismiss()
-    const cardNo = cardNumber.replace(/\W/gi, '')
+  const isExpiryInvalid = (expiry:string) : boolean => {
     let hasError = false
     const expiryRegex = isPayU || isRazorPay ? REGEX.EXPIRY_DATE_WITH_FULL_YEAR : REGEX.EXPIRY_DATE
     if (!expiryRegex.test(expiry)) {
@@ -66,7 +82,38 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
           setErrorMsgForExpiry('Invalid year')
         }
       }
+    } else {
+      const enteredExpiryParts = expiry.split('/')
+      if (enteredExpiryParts.length !== 2) {
+        hasError = true
+        setErrorMsgForExpiry('Invalid expiry date')
+      } else {
+        const enteredMonth = Number(enteredExpiryParts?.[0])
+        const enteredYear = Number(enteredExpiryParts?.[1])
+
+        const currentYear = isRazorPay ? new Date().getFullYear() : new Date().getFullYear() % 100 // Get the last two digits of the current year
+        const currentMonth = new Date().getMonth() + 1 // Get the current month (1-based index)
+
+        const enteredMonthNotValid = (enteredMonth < 1 || enteredMonth > 12)
+        const enteredYearPassed = (enteredYear < currentYear)
+        const enreredMonthPassedInCurrentYear = (enteredYear === currentYear && enteredMonth < currentMonth)
+
+        if (enteredMonthNotValid || enteredYearPassed || enreredMonthPassedInCurrentYear) {
+          hasError = true
+          setErrorMsgForExpiry('Invalid expiry date')
+        }
+      }
     }
+    return hasError
+  }
+  const onSubmit = async () => {
+    Keyboard.dismiss()
+    const cardNo = cardNumber.replace(/\W/gi, '')
+    let hasError = false
+    // const expiryRegex = isPayU || isRazorPay ? REGEX.EXPIRY_DATE_WITH_FULL_YEAR : REGEX.EXPIRY_DATE
+    // expiry check validation extracted
+    hasError = isExpiryInvalid(expiry)
+    enableErrorHandle.current = false
 
     if (!REGEX.CVV.test(cvv)) {
       hasError = true
@@ -93,11 +140,17 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         payment_method: PaymentMethods.CARD,
         deposit_code: appliedDepositCode || '',
       })
-      await onDeposit(PaymentMethods.CARD, async (clientAuthToken, orderId) => {
-        return await PaymentService.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
-      })
+      await onDeposit(
+        cardType,
+        async (clientAuthToken, orderId) => {
+          return await PaymentService.addNewCard(orderId, clientAuthToken, String(cvv), String(cardNo), expiry, saveCard)
+        },
+      )
     }
   }
+
+  const enableExpand = () => setIsExpandible(true)
+  const disableExpand = () => setIsExpandible(false)
 
   const setFormattedExpiry = (text) => {
     const length = text.length
@@ -107,7 +160,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
       if (length === 1 && +text > 1) {
         setExpiry(`0${text}/`)
       } else if (length === 2) {
-        if (+text > 12) {
+        if (+text > 12 || +text < 1) {
           return null
         } else if (expiry.includes('/') && !text.includes('/')) {
           setExpiry(text)
@@ -124,6 +177,10 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         setExpiry(textArray.join(''))
       } else {
         setExpiry(text)
+        if (text.length > 4) {
+          const hasExpiryError = isExpiryInvalid(text)
+          if (hasExpiryError) { enableErrorHandle.current = false }
+        }
       }
     }
   }
@@ -134,15 +191,53 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     return cardNo.replace(/(.{4})/g, '$1 ').trim()
   }
 
+  const setCardTypeWithType = (type) => {
+    if (type) {
+      if (type === 'unknown') {
+        setCardType(type)
+        setErrorMsgForCardNumber('Invalid card number')
+      }
+      if (type === PaymentMethodModes.CC || type === PaymentMethodModes.DC) {
+        setErrorMsgForCardNumber('')
+        setCardType(type)
+      }
+    } else {
+      setErrorMsgForCardNumber('Invalid card number')
+    }
+  }
+
+  const debounceAndSetCardType = debounce(async (text) => {
+    const type : PaymentMethodModes.CC | PaymentMethodModes.DC | 'unknown' | undefined = await getCardInfo(Number(text.replaceAll(' ', '')))
+    setCardTypeWithType (type)
+    if (type === PaymentMethodModes.CC || type === PaymentMethodModes.DC) {
+      memoisedCard.current[text] = type
+    } else {
+      memoisedCard.current[text] = 'unknown'
+    }
+  }, 2000)
+
   const handleCardNumberTextChange = (text) => {
     if (/^[\d ]*$/.test(text)) {
       setCardNumber(getFormattedCardNo(text))
+      const trimmed = text.replaceAll(' ', '')
+      if (trimmed.length === 6) {
+        prevSixDigit.current = trimmed
+        if (memoisedCard.current[text]) {
+          setCardTypeWithType(memoisedCard.current[text])
+        } else {
+          debounceAndSetCardType(text)
+        }
+      } else if (trimmed.length < 6) {
+        setCardType('')
+      }
     }
-    setErrorMsgForCardNumber('')
+    memoisedCard.current[text?.slice(0, 7)] !== 'unknown' && setErrorMsgForCardNumber('')
   }
+
   const handleExpiryTextChanges = (text) => {
     setFormattedExpiry(text)
-    setErrorMsgForExpiry('')
+    if (enableErrorHandle.current) { setErrorMsgForExpiry('') }
+    enableErrorHandle.current = true
   }
   const handleCVVChanges = (text) => {
     if (/^\d*$/.test(text)) {
@@ -171,94 +266,140 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     return null
   }, [SVG, isDark, cardNumber])
 
+  const onInfoIconPress = () => {
+    Keyboard.dismiss()
+    setShowDepositBreakupModal(true)
+  }
+  const onBreakupModalHide = () => {
+    setShowDepositBreakupModal(false)
+  }
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
-      <ScreenHeader title={'Add Card'} />
-      {depositInProcess && <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />}
-      <View style={styles.AddAmountContainer}>
+      <CustomKeyboardAvoidingView style={styles.KeyAvoidingContainer} behavior="padding">
+        <ScreenHeader title={'Add Card'} />
+        {depositInProcess && <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />}
+        <View style={styles.HeaderContainer}>
+          <CustomText style={styles.HeaderText}>Amount to be added</CustomText>
+          <View style={styles.FlexGap} />
+          <CustomText style={styles.HeaderPaymentText}>₹{ convertNumberToCommasKLC((amountToBeRefunded + amountToBeCredited), false, true)}</CustomText>
+        </View>
+        {/* <View style={styles.AddAmountContainer}>
         <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
         <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</CustomText>
-      </View>
-      <ScrollView style={styles.ContentContainer}>
-        <CardView style={styles.Form}>
-          <BetterInput
-            placeholder={'Card Number'}
-            keyboardType={'number-pad'}
-            maxLength={MAX_CARD_NUMBER_LENGTH}
-            returnKeyType={'done'}
-            descriptiveText="Enter your credit/debit card number"
-            isError={errorMsgForCardNumber}
-            errorText={errorMsgForCardNumber}
-            allowSpacedValue={true}
-            value={cardNumber}
-            autoFocus={true}
-            onChangeText={handleCardNumberTextChange}
-            contextMenuHidden={true}
-            rightIcon={renderCardImage}
-          />
-          <View style={styles.CVVContainer}>
-            <View style={styles.ExpiryInputContainer}>
-              <BetterInput
-                placeholder={'Expiry'}
-                placeholderStyle={styles.PlaceholderStyle}
-                keyboardType={'numbers-and-punctuation'}
-                value={expiry}
-                returnKeyType={'next'}
-                descriptiveText={`MM/${isPayU || isRazorPay ? 'YYYY' : 'YY'}`}
-                isError={errorMsgForExpiry}
-                errorText={errorMsgForExpiry}
-                autoFocus={false}
-                maxLength={isPayU || isRazorPay ? 7 : 5}
-                onChangeText={handleExpiryTextChanges}
-                contextMenuHidden={true}
-              />
-            </View>
-            <View style={styles.CVVInputContainer}>
-              <BetterInput
-                placeholder={'CVV'}
-                placeholderStyle={styles.PlaceholderStyle}
-                keyboardType={'number-pad'}
-                value={cvv}
-                returnKeyType={'done'}
-                isError={errorMsgForCVV}
-                secureTextEntry={true}
-                rightIcon={
-                  <CustomTouchableOpacity onPress={openCvvInfoDialog}>
-                    <InfoIcon height={14} width={14} />
-                  </CustomTouchableOpacity>
-                }
-                errorText={errorMsgForCVV}
-                onChangeText={handleCVVChanges}
-                autoFocus={false}
-                maxLength={4}
-                contextMenuHidden={true}
-              />
-            </View>
-          </View>
-          <View style={styles.CVVSecureTextContainer}>
-            <Lock height={18} width={18} />
-            <CustomText style={styles.CVVSecureText}>Your CVV will not be saved</CustomText>
-          </View>
-          {!isPayU && (
-            <CheckBox
-              title={'Save this card for faster payments'}
-              textStyle={styles.CheckBoxText}
-              checkedIcon={<Icon name={'checkbox-checked'} size={18} color={colors.palette.green22} />}
-              uncheckedIcon={<Icon name={'checkbox-unchecked'} size={18} color={colors.palette.green22} />}
-              checkedColor={colors.palette.green22}
-              uncheckedColor={colors.palette.green22}
-              checked={saveCard}
-              containerStyle={styles.CheckBoxContainerStyle}
-              onPress={() => {
-                setSaveCard(!saveCard)
-              }}
+      </View> */}
+        <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps='handled'>
+          <CardView style={styles.Form}>
+            <BetterInput
+              placeholder={'Enter Card Number'}
+              keyboardType={'number-pad'}
+              maxLength={MAX_CARD_NUMBER_LENGTH}
+              returnKeyType={'done'}
+              placeholderStyle={styles.BetterPlaceholderStyle}
+              containerStyle={styles.BetterContainer}
+              style={styles.BetterInputStyle}
+              isUnderline={false}
+              allowSpacedValue={true}
+              value={cardNumber}
+              autoFocus={true}
+              onFocus={disableExpand}
+              onBlur={enableExpand}
+              onChangeText={handleCardNumberTextChange}
+              contextMenuHidden={true}
+              rightIcon={renderCardImage}
             />
-          )}
-          <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
+            {errorMsgForCardNumber ? (
+              <CustomText numberOfLines={1} style={styles.ErrorText}>
+                {errorMsgForCardNumber}
+              </CustomText>
+            ) : null}
+            <View style={styles.CVVContainer}>
+              <View style={styles.ExpiryInputContainer}>
+                <BetterInput
+                  placeholder={`Expiry (MM/${isPayU || isRazorPay ? 'YYYY' : 'YY'})`}
+                  placeholderStyle={styles.BetterPlaceholderStyle}
+                  containerStyle={[styles.BetterContainer, styles.ExpiryContainer]}
+                  style={styles.BetterInputStyle}
+                  isUnderline={false}
+                  keyboardType={'number-pad'}
+                  value={expiry}
+                  returnKeyType={'next'}
+                  autoFocus={false}
+                  onFocus={disableExpand}
+                  onBlur={enableExpand}
+                  maxLength={isPayU || isRazorPay ? 7 : 5}
+                  onChangeText={handleExpiryTextChanges}
+                  contextMenuHidden={true}
+                />
+                {errorMsgForExpiry ? (
+                  <CustomText numberOfLines={1} style={styles.ErrorText}>
+                    {errorMsgForExpiry}
+                  </CustomText>
+                ) : null}
+              </View>
+              <View style={styles.CVVInputContainer}>
+                <BetterInput
+                  placeholder={'CVV'}
+                  placeholderStyle={styles.BetterPlaceholderStyle}
+                  containerStyle={[styles.BetterContainer, styles.CvvBetterContainer]}
+                  style={styles.BetterInputStyle}
+                  isUnderline={false}
+                  keyboardType={'number-pad'}
+                  value={cvv}
+                  returnKeyType={'done'}
+                  secureTextEntry={true}
+                  rightIcon={
+                    <CustomTouchableOpacity onPress={openCvvInfoDialog}>
+                      <InfoIcon height={14} width={14} />
+                    </CustomTouchableOpacity>
+                  }
+                  onChangeText={handleCVVChanges}
+                  autoFocus={false}
+                  onFocus={disableExpand}
+                  onBlur={enableExpand}
+                  maxLength={4}
+                  contextMenuHidden={true}
+                />
+                {errorMsgForCVV ? (
+                  <CustomText numberOfLines={1} style={styles.ErrorText}>
+                    {errorMsgForCVV}
+                  </CustomText>
+                ) : null}
+                <CustomText style={styles.CVVSecureText}>Your CVV will not be saved</CustomText>
+              </View>
+            </View>
+            {!isPayU && (
+              <CheckBox
+                title={'Save this card for future payments'}
+                textStyle={styles.CheckBoxText}
+                checkedIcon={<Icon name={'checkbox-checked'} size={18} color={colors.palette.green22} />}
+                uncheckedIcon={<Icon name={'checkbox-unchecked'} size={18} color={colors.palette.green22} />}
+                checkedColor={colors.palette.green22}
+                uncheckedColor={colors.palette.green22}
+                checked={saveCard}
+                containerStyle={styles.CheckBoxContainerStyle}
+                onPress={() => {
+                  setSaveCard(!saveCard)
+                }}
+              />
+            )}
+            {/* <CustomTouchableOpacity style={styles.Button} onPress={onSubmit}>
             <CustomText style={styles.ButtonText}>PROCEED</CustomText>
-          </CustomTouchableOpacity>
-        </CardView>
-      </ScrollView>
+          </CustomTouchableOpacity> */}
+            {showProcessingFeeStrip ? (
+                <ProcessingFeeStrip containerStyle={styles.StripContainer} cashMethod={cardType} onInfoIconPress={onInfoIconPress} />
+            ) : null}
+          </CardView>
+          <View style={evaluateBottomSpace} />
+        </ScrollView>
+        <View style={styles.BottomSheetContianer}>
+        {
+          gstApplicableOnDeposit
+            ? <TotalAmountBottomSheetGst isExpandible={isExpandible} paymentMethod={cardType as PaymentMethodModes} onDepositPress={onSubmit} show={showTotalAmountBottomSheet} setBottomSpace={setBottomSpace} isPaymentEnabled={isPaymentEnabled} onInfoIconPress={onInfoIconPress}/>
+            : <TotalAmountBottomSheet isExpandible={isExpandible} paymentMethod={cardType as PaymentMethodModes} onDepositPress={onSubmit} show={showTotalAmountBottomSheet} setBottomSpace={setBottomSpace} isPaymentEnabled={isPaymentEnabled} onInfoIconPress={onInfoIconPress}/>
+        }
+        </View>
+        <BreakupInfoModal isVisible={showDepositBreakupModal} onHide={onBreakupModalHide} />
+      </CustomKeyboardAvoidingView>
     </CustomSafeAreaView>
   )
 })

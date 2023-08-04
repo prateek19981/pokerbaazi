@@ -1,20 +1,22 @@
 import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
-import { ScrollView, View } from 'react-native'
+import { Keyboard, ScrollView, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
+import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader, TotalAmountBottomSheetGst, ProcessingFeeStrip, CustomView, TotalAmountBottomSheet } from '@components'
 import { AppHaptics, convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { DialogStatus, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, UserActions } from '@constants'
+import { BottomSpace, DIALOG_STATE, DialogStatus, PaymentMethodModes, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SelectionPaymentType, SNACKBAR_STATUS, UserActions } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { PaymentService, Logger } from '@services'
 import { useTheme } from '@theme'
 
-import { AddedCardList, AddNewButton, Loader, PayOption } from './compoennts'
+import { AddedCardList, AddNewButton, BreakupInfoModal, Loader, PayOption } from './compoennts'
 
 import { makeStyles } from './cashier-add-cash-method.styles'
 import { useDeposit } from './deposit-hook'
+
+import GstFreeIcon from './assets/gst-free-icon.svg'
 
 const ScreenId = 'Cashier.AddCashMethod'
 
@@ -30,10 +32,19 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const navigation = useNavigation()
   const store = useStores()
+  const { showSnackbar } = store.ToasterStore
   const { goBackRoute, goBackRouteParams } = route?.params || {}
 
+  const { gstApplicableOnDeposit } = store.PaymentStore
+
   const [isLoading, setLoading] = useState(false)
+  const [bottomSpace, setBottomSpace] = useState<BottomSpace>(BottomSpace.SheetClosed)
   const [isPaymentInitiateFailed, setPaymentInitiateFailedStatus] = useState(false)
+
+  const [selectedCashMethod, setSelectedCashMethod] = useState(null)
+  const [selectedPaymentType, setSelectedPaymentType] = useState<PaymentMethodSections|''>('')
+  const [showDepositBreakupModal, setShowDepositBreakupModal] = useState(false)
+  const showTotalPaybleAmount = !!selectedCashMethod && !showDepositBreakupModal
   const {
     amount,
     paymentUrl,
@@ -49,8 +60,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     recommendedWalletList,
     recommendedUpiList,
     recommendedPaymentMethodList,
+    shouldShowGstFreePopup,
+    gst,
+    amountToBeCredited = 0
   } = store.PaymentStore
 
+  const { rate = 0, refundRate = 0, amountToBeRefunded = 0, } = gst || {}
   const { depositInProcess, isDepositInitiated, onDeposit } = useDeposit()
 
   const isPayU = selectedPaymentMode === PaymentModes.PAYU
@@ -90,6 +105,58 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     await onPaymentGatewayResponse()
   }, [])
 
+  const onInfoIconPress = () => {
+    Keyboard.dismiss()
+    // setSelectedCashMethod(null)
+    setShowDepositBreakupModal(true)
+  }
+
+  const isRecommendedSelected = () => {
+    if (recommendedPaymentMethodList?.length) {
+      const isSelected = recommendedPaymentMethodList.some(item => item?.code === selectedCashMethod?.code)
+      return isSelected
+    }
+    return false
+  }
+
+  const evaluateBottomSpace = useMemo (() => {
+    switch (bottomSpace) {
+      case BottomSpace.SheetClosed: return styles.BottomSpaceSheetClosed
+      case BottomSpace.SheetOpenAllBreakupClosed: return gstApplicableOnDeposit ? styles.BottomSpaceSheetOpenAllBreakupClosedWithGst : styles.BottomSpaceSheetOpenAllBreakupClosed
+      case BottomSpace.SheetOpenOnlyProcessingBreakupClosed: return gstApplicableOnDeposit ? styles.BottomSpaceSheetOpenOnlyProcessingBreakupClosedWithGst : styles.BottomSpaceSheetOpenOnlyProcessingBreakupClosed
+      case BottomSpace.SheetAllOpen: return gstApplicableOnDeposit ? styles.BottomSpaceSheetAllOpenWithGst : styles.BottomSpaceSheetAllOpen
+      default: return styles.BottomSpaceSheetAllOpen
+    }
+  }, [bottomSpace, gstApplicableOnDeposit])
+
+  /**
+   * selectedpayment == recommended ==> further check for payment method
+   * selectedpaymeent == card ==> further check for cc or dc
+   */
+  const paymentMethodForBottomSheet: PaymentMethodModes =
+    selectedPaymentType === PaymentMethodSections.RECOMMENDED
+      ? selectedCashMethod?.type === SelectionPaymentType.WALLET
+        ? PaymentMethodModes.WALLET
+        : selectedCashMethod?.type === SelectionPaymentType.NETBANKING
+          ? PaymentMethodModes.NETBANKING
+          : PaymentMethodModes.UPI
+      : selectedPaymentType === PaymentMethodSections.CARD
+        ? selectedCashMethod?.cardType === SelectionPaymentType.CREDIT ? PaymentMethodModes.CC : PaymentMethodModes.DC
+        : selectedPaymentType as PaymentMethodModes
+
+  const processingPaymentMethodForRecommended : PaymentMethodModes | '' =
+  selectedPaymentType === PaymentMethodSections.RECOMMENDED || isRecommendedSelected()
+    ? selectedCashMethod?.type === SelectionPaymentType.WALLET
+      ? PaymentMethodModes.WALLET
+      : selectedCashMethod?.type === SelectionPaymentType.NETBANKING
+        ? PaymentMethodModes.NETBANKING
+        : PaymentMethodModes.UPI
+    : ''
+
+  const processingPaymentMethodForCards : PaymentMethodModes | '' = selectedPaymentType === PaymentMethodSections.CARD
+    ? selectedCashMethod?.cardType === SelectionPaymentType.CREDIT ? PaymentMethodModes.CC : PaymentMethodModes.DC
+    : ''
+
   const paymentMethodSections = useMemo(() => {
     const sections = []
 
@@ -102,47 +169,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
     return sections
   }, [savedCardsList])
-
-  const onNetBankingPress = async (bank) => {
-    if (isPayU) store.PaymentStore.updateSelectedNetBankingOption(bank)
-    store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
-    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
-      clicked_item_text: bank?.name || PaymentMethods.NETBANKING,
-      selected_amount: amount,
-      payment_method: PaymentMethods.NETBANKING,
-      deposit_code: appliedDepositCode || '',
-    })
-    await onDeposit(PaymentMethods.NETBANKING, async (clientAuthToken, orderId) => {
-      return await PaymentService.payWithNetBanking(orderId, clientAuthToken, bank.code)
-    })
-  }
-
-  const onWalletPress = async (wallet) => {
-    if (isPayU) store.PaymentStore.updateSelectedWallet(wallet)
-    store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.WALLET)
-    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
-      clicked_item_text: wallet?.name || PaymentMethods.WALLET,
-      selected_amount: amount,
-      payment_method: PaymentMethods.WALLET,
-      deposit_code: appliedDepositCode || '',
-    })
-    await onDeposit(PaymentMethods.WALLET, async (clientAuthToken, orderId) => {
-      return await PaymentService.payWithWallet(orderId, clientAuthToken, wallet.code)
-    })
-  }
-
-  const onSavedCardPay = async (card) => {
-    store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.CARD)
-    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
-      clicked_item_text: card?.name || PaymentMethods.CARD,
-      selected_amount: amount,
-      payment_method: PaymentMethods.CARD,
-      deposit_code: appliedDepositCode || '',
-    })
-    await onDeposit(PaymentMethods.CARD, async (clientAuthToken, orderId) => {
-      return await PaymentService.payWithCard(orderId, clientAuthToken, card)
-    })
-  }
 
   const onDeleteCard = (card) => {
     const { paymentOptionId } = card
@@ -162,6 +188,9 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         {
           actionText: 'YES',
           action: async () => {
+            // reseting state on card deletion
+            setSelectedCashMethod(null)
+            setSelectedPaymentType('')
             const deleted = await store.PaymentStore.deleteCard(paymentOptionId)
             if (deleted) {
               await store.PaymentStore.getPaymentStoreData()
@@ -172,17 +201,56 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     })
   }
 
-  const onAvailableAppUpiPress = async (app) => {
-    store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.UPI)
-    trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
-      clicked_item_text: app?.name || PaymentMethods.UPI,
-      selected_amount: amount,
-      payment_method: PaymentMethods.UPI,
-      deposit_code: appliedDepositCode || '',
-    })
-    await onDeposit(PaymentMethods.UPI, async (clientAuthToken, orderId) => {
-      return PaymentService.payWithUpiIntent(orderId, clientAuthToken, app)
-    })
+  const renderGstFreeDetails = () => {
+    const isAllGstRefunded = refundRate === 100
+    const toBeRefundedAmountInKLC = convertNumberToCommasKLC(amountToBeRefunded, false, true)
+    const totalRequestedAmountInKLC = convertNumberToCommasKLC((amountToBeRefunded + amountToBeCredited), false, true)
+
+    return (
+      <CustomView style={styles.GstFreeContainer}>
+        <CustomView style={styles.PositionCenter}>
+          <CustomText style={styles.GstFreeSubText}>{'You get' }</CustomText>
+          <CustomView style={styles.RowCenter}>
+            <GstFreeIcon />
+            <CustomText style={styles.GstFreeText}>{isAllGstRefunded ? 'GST Free Deposits' : `${refundRate}% Off on GST`}</CustomText>
+            <GstFreeIcon />
+          </CustomView>
+        </CustomView>
+        <CustomView style={styles.GstAmountContainer}>
+          <CustomText style={styles.GstAmountText}>{`You will save ₹${toBeRefundedAmountInKLC}`}</CustomText>
+          <CustomText style={styles.GstAmountSubText}>{`on your deposit request of ₹${totalRequestedAmountInKLC}`}</CustomText>
+        </CustomView>
+        <CustomView style={styles.GstNoteContainer}>
+          <CustomText style={styles.GstNoteText}>
+            {`${rate}% GST will be `}
+            <CustomText style={styles.GstNoteSubText}>{'paid by PokerBaazi on your behalf'}</CustomText>
+          </CustomText>
+        </CustomView>
+        {/* <CustomTouchableOpacity key={'Continue To Deposit'} onPress={ () => store.ToasterStore.removeDialogWithView(ScreenId)} style={styles.GstPopupButtonContainer}>
+          <CustomText style={styles.GstPopupButtonText}>{'Continue To Deposit'}</CustomText>
+          <Icon name={'table-arrow-down'} />
+        </CustomTouchableOpacity> */}
+      </CustomView>
+    )
+  }
+
+  const openGstFreePopUp = () => {
+    // console.log ('shouldShowGstFreePopup', shouldShowGstFreePopup)
+    if (shouldShowGstFreePopup) {
+      store.ToasterStore.showDialogWithView({
+        id: ScreenId,
+        status: DIALOG_STATE.NONE,
+        header: 'accountApi.GstFreePopUpHeader',
+        renderCustomView: renderGstFreeDetails,
+        buttons: [
+          {
+            actionText: 'Continue To Deposit',
+            action: () => {},
+            style: { button: {}, text: {} },
+          },
+        ]
+      })
+    }
   }
 
   const onPaytmAllInOne = async () => {
@@ -192,7 +260,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       payment_method: 'PayTM',
       deposit_code: appliedDepositCode || '',
     })
-    await onDeposit(PaymentMethods.WALLET, async (clientAuthToken, orderId) => {
+    await onDeposit(PaymentMethodModes.WALLET, async (clientAuthToken, orderId) => {
       return await PaymentService.payWithWallet(orderId, clientAuthToken, 'PAYTM')
     })
   }
@@ -240,18 +308,175 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     return paymentMethodOptions
   }
 
-  const onRecommendedPress = (recommendedItem) => {
-    if (recommendedItem.type === 'wallet') {
-      if (recommendedItem.code.to === 'PAYTM') {
-        onPaytmAllInOne()
-      } else {
-        onWalletPress(recommendedItem)
-      }
-    } else if (recommendedItem.type === 'netbanking') {
-      onNetBankingPress(recommendedItem)
-    } else if (recommendedItem.type === 'upi') {
-      onAvailableAppUpiPress(recommendedItem)
+  const handleDeposit = async () => {
+    switch (selectedPaymentType) {
+      case PaymentMethodSections.RECOMMENDED:
+        if (selectedCashMethod.type === SelectionPaymentType.WALLET) {
+          if (selectedCashMethod.code.to === 'PAYTM') {
+            onPaytmAllInOne()
+            break
+          } else {
+            if (isPayU) store.PaymentStore.updateSelectedWallet(selectedCashMethod)
+            store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.WALLET)
+            trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+              clicked_item_text: selectedCashMethod?.name || PaymentMethods.WALLET,
+              selected_amount: amount,
+              payment_method: PaymentMethods.WALLET,
+              deposit_code: appliedDepositCode || '',
+            })
+            await onDeposit(PaymentMethodModes.WALLET, async (clientAuthToken, orderId) => {
+              return await PaymentService.payWithWallet(orderId, clientAuthToken, selectedCashMethod.code)
+            })
+            break
+          }
+        } else if (selectedCashMethod.type === SelectionPaymentType.NETBANKING) {
+          if (isPayU) store.PaymentStore.updateSelectedNetBankingOption(selectedCashMethod)
+          store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
+          trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+            clicked_item_text: selectedCashMethod?.name || PaymentMethods.NETBANKING,
+            selected_amount: amount,
+            payment_method: PaymentMethods.NETBANKING,
+            deposit_code: appliedDepositCode || '',
+          })
+          await onDeposit(PaymentMethodModes.NETBANKING, async (clientAuthToken, orderId) => {
+            return await PaymentService.payWithNetBanking(orderId, clientAuthToken, selectedCashMethod.code)
+          })
+          break
+        } else if (selectedCashMethod.type === SelectionPaymentType.UPI) {
+          store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.UPI)
+          trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+            clicked_item_text: selectedCashMethod?.name || PaymentMethods.UPI,
+            selected_amount: amount,
+            payment_method: PaymentMethods.UPI,
+            deposit_code: appliedDepositCode || '',
+          })
+          await onDeposit(PaymentMethodModes.UPI, async (clientAuthToken, orderId) => {
+            return PaymentService.payWithUpiIntent(orderId, clientAuthToken, selectedCashMethod)
+          })
+          break
+        }
+        break
+      case PaymentMethodSections.UPI:
+        store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.UPI)
+        trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+          clicked_item_text: selectedCashMethod?.name || PaymentMethods.UPI,
+          selected_amount: amount,
+          payment_method: PaymentMethods.UPI,
+          deposit_code: appliedDepositCode || '',
+        })
+        await onDeposit(PaymentMethodModes.UPI, async (clientAuthToken, orderId) => {
+          return PaymentService.payWithUpiIntent(orderId, clientAuthToken, selectedCashMethod)
+        })
+        break
+      case PaymentMethodSections.NETBANKING:
+        if (isPayU) store.PaymentStore.updateSelectedNetBankingOption(selectedCashMethod)
+        store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.NETBANKING)
+        trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+          clicked_item_text: selectedCashMethod?.name || PaymentMethods.NETBANKING,
+          selected_amount: amount,
+          payment_method: PaymentMethods.NETBANKING,
+          deposit_code: appliedDepositCode || '',
+        })
+        await onDeposit(PaymentMethodModes.NETBANKING, async (clientAuthToken, orderId) => {
+          return await PaymentService.payWithNetBanking(orderId, clientAuthToken, selectedCashMethod.code)
+        })
+        break
+      case PaymentMethodSections.WALLET:
+        if (isPayU) store.PaymentStore.updateSelectedWallet(selectedCashMethod)
+        store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.WALLET)
+        trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+          clicked_item_text: selectedCashMethod?.name || PaymentMethods.WALLET,
+          selected_amount: amount,
+          payment_method: PaymentMethods.WALLET,
+          deposit_code: appliedDepositCode || '',
+        })
+        await onDeposit(PaymentMethodModes.WALLET, async (clientAuthToken, orderId) => {
+          return await PaymentService.payWithWallet(orderId, clientAuthToken, selectedCashMethod.code)
+        })
+        break
+      case PaymentMethodSections.CARD:
+        if (/^[0-9]{3,4}$/.test(selectedCashMethod?.cvv)) {
+          store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.CARD)
+          trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
+            clicked_item_text: selectedCashMethod?.name || PaymentMethods.CARD,
+            selected_amount: amount,
+            payment_method: PaymentMethods.CARD,
+            deposit_code: appliedDepositCode || '',
+          })
+          await onDeposit(
+            selectedCashMethod?.cardType === SelectionPaymentType.CREDIT ? PaymentMethodModes.CC : PaymentMethodModes.DC,
+            async (clientAuthToken, orderId) => {
+              return await PaymentService.payWithCard(orderId, clientAuthToken, selectedCashMethod)
+            },
+          )
+        } else {
+          showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: 'accountApi.invalidCvv' })
+        }
+        break
+
+      default:
+        return null
     }
+  }
+
+  // recommended section
+  const onRecommendedPress = (recommendedItem) => {
+    if (selectedCashMethod && selectedCashMethod?.code === recommendedItem?.code) {
+      setSelectedCashMethod(null)
+      setSelectedPaymentType('')
+    } else {
+      setSelectedCashMethod(recommendedItem)
+      setSelectedPaymentType(PaymentMethodSections.RECOMMENDED)
+    }
+  }
+
+  // upi section
+  const onAvailableAppUpiPress = (app) => {
+    if (selectedCashMethod && selectedCashMethod?.code === app?.code) {
+      setSelectedCashMethod(null)
+      setSelectedPaymentType('')
+    } else {
+      setSelectedCashMethod(app)
+      setSelectedPaymentType(PaymentMethodSections.UPI)
+    }
+  }
+
+  // internet banking section
+  const onNetBankingPress = async (bank) => {
+    if (selectedCashMethod && selectedCashMethod?.code === bank?.code) {
+      setSelectedCashMethod(null)
+      setSelectedPaymentType('')
+    } else {
+      setSelectedCashMethod(bank)
+      setSelectedPaymentType(PaymentMethodSections.NETBANKING)
+    }
+  }
+
+  // wallet section
+  const onWalletPress = (wallet) => {
+    if (selectedCashMethod && selectedCashMethod?.code === wallet?.code) {
+      setSelectedCashMethod(null)
+      setSelectedPaymentType('')
+    } else {
+      setSelectedCashMethod(wallet)
+      setSelectedPaymentType(PaymentMethodSections.WALLET)
+    }
+  }
+
+  // card section
+  const onSavedCardPress = (card) => {
+    if (selectedCashMethod && selectedCashMethod?.code === card?.code) {
+      // setSelectedCashMethod(null)
+      // setSelectedPaymentType('')
+    } else {
+      setSelectedCashMethod(card)
+      setSelectedPaymentType(PaymentMethodSections.CARD)
+    }
+  }
+
+  const onCardCvvChange = (card) => {
+    setSelectedCashMethod(card)
+    setSelectedPaymentType(PaymentMethodSections.CARD)
   }
 
   useEffect(() => {
@@ -288,9 +513,13 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         optionList={recommendedPaymentMethodList}
         onOptionPress={onRecommendedPress}
         type={PaymentMethodSections.RECOMMENDED}
+        selectedCashMethod={selectedCashMethod}
+        onInfoIconPress={onInfoIconPress}
+        showProcessingFees={ selectedPaymentType !== PaymentMethodSections.CARD && isRecommendedSelected()}
+        recommendedPaymentType={processingPaymentMethodForRecommended}
       />
     ) : null
-  }, [recommendedPaymentMethodList, isDark])
+  }, [recommendedPaymentMethodList, isDark, selectedCashMethod])
 
   const UpiSection = useMemo(() => {
     const onMorePress = () => {
@@ -308,9 +537,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         type={PaymentMethodSections.UPI}
         blockedOption={getBlockedOptions(recommendedUpiList)}
         showViewAll={upiList.length > recommendedUpiList.length}
+        selectedCashMethod={selectedCashMethod}
+        onInfoIconPress={onInfoIconPress}
+        showProcessingFees={selectedPaymentType === PaymentMethodSections.UPI || processingPaymentMethodForRecommended === PaymentMethodModes.UPI }
       />
     ) : null
-  }, [upiList, isDark])
+  }, [upiList, isDark, selectedCashMethod])
 
   const InternetBankingSection = useMemo(() => {
 
@@ -329,9 +561,12 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         type={PaymentMethodSections.NETBANKING}
         blockedOption={getBlockedOptions(recommendedNetBankingList)}
         showViewAll={bankList.length > recommendedNetBankingList.length}
+        selectedCashMethod={selectedCashMethod}
+        onInfoIconPress={onInfoIconPress}
+        showProcessingFees={selectedPaymentType === PaymentMethodSections.NETBANKING || processingPaymentMethodForRecommended === PaymentMethodModes.NETBANKING }
       />
     ) : null
-  }, [recommendedNetBankingList, isDark])
+  }, [recommendedNetBankingList, isDark, selectedCashMethod])
 
   const WalletSection = useMemo(() => {
     const onMorePress = () => {
@@ -348,25 +583,32 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         type={PaymentMethodSections.WALLET}
         blockedOption={getBlockedOptions(recommendedWalletList)}
         showViewAll={walletsList.length > recommendedWalletList.length}
+        selectedCashMethod={selectedCashMethod}
+        onInfoIconPress={onInfoIconPress}
+        showProcessingFees={selectedPaymentType === PaymentMethodSections.WALLET || processingPaymentMethodForRecommended === PaymentMethodModes.WALLET}
       />
     ) : null
-  }, [walletsList, isDark])
+  }, [walletsList, isDark, selectedCashMethod])
 
   const CardSection = useMemo(() => {
     return (
       <Fragment key={'CardSection'}>
         <CustomText style={styles.CommonTitle}>{`Credit & Debit Cards`}</CustomText>
         <View style={styles.SaveCardSectionContainer}>
-          {savedCardsList?.length ? <AddedCardList onPayPress={onSavedCardPay} cards={savedCardsList} onDeleteCard={onDeleteCard} /> : null}
+          {(savedCardsList?.length) ? <AddedCardList onPayPress={onSavedCardPress} cards={savedCardsList} onDeleteCard={onDeleteCard} onCardCvvChange={onCardCvvChange} selectedCashMethod={selectedCashMethod} /> : null}
+          { processingPaymentMethodForCards && selectedCashMethod ? (
+              <ProcessingFeeStrip containerStyle={styles.StripContainer} cashMethod={processingPaymentMethodForCards} onInfoIconPress={onInfoIconPress} />
+          ) : null}
           <AddNewButton
-            onPress={() => navigation.navigate('CashierAddCard')}
+            onPress={() => navigation.navigate('CashierAddCard') }
             title={isPayU ? 'PAY VIA CARD' : 'Add Credit & Debit Cards'}
-            subTitle={isPayU ? 'Pay via credit / debit card' : 'Visa master card, Rupay, Diners Club'}
+            subTitle={isPayU ? 'Pay via credit / debit card' : 'Visa, Master Card, Rupay, Diners Club'}
+            showDashLine={savedCardsList?.length > 0}
           />
         </View>
       </Fragment>
     )
-  }, [savedCardsList, isDark])
+  }, [savedCardsList, isDark, selectedCashMethod])
 
   const renderPaymentMethodSections = (section) => {
     switch (section.type) {
@@ -403,26 +645,37 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     )
   }
 
+  const onBreakupModalHide = () => {
+    setShowDepositBreakupModal(false)
+  }
+
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={isDepositInitiated ? 'Payment Status' : 'Payment Method' } />
+      <ScreenHeader title={isDepositInitiated ? 'Payment Status' : 'Payment Method'} />
       {isLoading ? (
         <Loader />
       ) : (
         <>
-          {(depositInProcess || isDepositInitiated) ? (
+          {depositInProcess || isDepositInitiated ? (
             <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
           ) : (
             <>
-              <View style={styles.headerContainer}>
+              <View onLayout={openGstFreePopUp} style={styles.headerContainer}>
                 <CustomText style={styles.HeaderText}>Amount to be added</CustomText>
-                <CustomText style={styles.HeaderText}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
+                <View style={styles.FlexGap}/>
+                <CustomText style={styles.HeaderPaymentText}>₹{ convertNumberToCommasKLC((amountToBeRefunded + amountToBeCredited), false, true)}</CustomText>
               </View>
 
-              <ScrollView style={styles.InnerContainer}>
+              <ScrollView style={styles.InnerContainer} keyboardShouldPersistTaps='handled'>
                 {paymentMethodSections.map((item) => renderPaymentMethodSections(item))}
-                <View style={styles.BottomSpace} />
+                <View style={evaluateBottomSpace} />
               </ScrollView>
+              {
+                gstApplicableOnDeposit
+                  ? <TotalAmountBottomSheetGst paymentMethod = {paymentMethodForBottomSheet} show={showTotalPaybleAmount} onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
+                  : <TotalAmountBottomSheet paymentMethod = {paymentMethodForBottomSheet} show={showTotalPaybleAmount} onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
+              }
+              <BreakupInfoModal isVisible={showDepositBreakupModal} onHide={onBreakupModalHide} />
             </>
           )}
         </>

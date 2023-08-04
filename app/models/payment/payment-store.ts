@@ -10,10 +10,9 @@ import {
   TransactionSuccessRate,
   UserActions,
 } from '@constants'
-import { Sentry, Api, ERROR_CODES } from '@services'
-
+import { Sentry, Api, ERROR_CODES, ValidateDepositAmountResponse } from '@services'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { trackEventCleverTap, TRACK_EVENTS, Storage } from '@utils'
 import { translate } from '@translate'
 
 const defaultPaymentStatusInfo = {
@@ -187,7 +186,7 @@ const paymentActions = (self) => ({
     return paymentMethodPayloads
   },
 
-  depositCash: flow(function* () {
+  depositCash: flow(function* (paymentMode:string) {
     try {
       let payload: any
       if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
@@ -198,7 +197,8 @@ const paymentActions = (self) => ({
           payload['vpa'] = self.newUPI
         }
       }
-      const { msg } = yield Api.postAddCash(payload)
+      payload.payment_mode = paymentMode
+      const { msg } = yield Api.postAddCashV2(payload)
       if (self.selectedPaymentMode === PaymentModes.PAYU) {
         if (self.selectedPaymentMethod === PaymentMethods.CARD) {
           self.paymentParameters = { ...msg.paymentParams, ccvv: self.newCard.cvv, txnId: msg.paymentParams.txnid }
@@ -224,10 +224,16 @@ const paymentActions = (self) => ({
       const { msg } = response
       const { paymentModes, walletsList, cardsList, bankList, savedCardsList } = msg
 
+      const sortedBanklist = bankList.sort((a, b) => {
+        const nameA = a?.name?.toUpperCase()
+        const nameB = b?.name?.toUpperCase()
+        return (nameA < nameB) ? -1 : (nameA > nameB) ? 1 : 0
+      })
+
       self.paymentModes = paymentModes
       self.cardsList = cardsList
       self.walletsList = walletsList
-      self.bankList = bankList
+      self.bankList = sortedBanklist
       self.savedCardsList = savedCardsList
 
       if (paymentModes.includes(PaymentModes.JUSPAY)) {
@@ -252,10 +258,18 @@ const paymentActions = (self) => ({
   validateDepositAmount: flow(function* () {
     const payload = { amount: self.amount, deposit_code: self.appliedDepositCode }
     self.isValidateDepositAmountLoading = true
+    let isValidDepositAmount = false
     try {
-      const { msg } = yield Api.validateDepositAmount(payload)
+      const { msg }: {msg:ValidateDepositAmountResponse} = yield Api.validateDepositAmount(payload)
+      self.gatewayFees = msg.gatewayFees
       self.customerId = msg.customerId
+
+      self.gstApplicableOnDeposit = msg.gstApplicableOnDeposit || false
+      self.amountToBeCredited = msg.amountToBeCredited || 0
+      self.gst = msg.gst || {}
+
       self.isValidateDepositAmountLoading = false
+      isValidDepositAmount = true
       return true
     } catch (error) {
       self.isValidateDepositAmountLoading = false
@@ -287,9 +301,29 @@ const paymentActions = (self) => ({
         default:
           return self.rootStore.onApiError({ error, dynamicValues, defaultError: 'validateDepositAmountFailed', sentryLogText: 'validateDepositAmount' })
       }
+    } finally {
+      // console.log("isValidDepositAmount", isValidDepositAmount, self.gstApplicableOnDeposit, !self.shouldShowGstFreePopup)
+      if (isValidDepositAmount && self.gstApplicableOnDeposit && !self.shouldShowGstFreePopup) {
+        const shouldNotShowGstFreePopup = yield Storage.load('SHOULD_NOT_SHOW_GST_POPUP')
+        // console.log('shouldNotShowGstFreePopup', shouldNotShowGstFreePopup)
+        if (!shouldNotShowGstFreePopup) {
+          self.shouldShowGstFreePopup = true
+          yield Storage.save('SHOULD_NOT_SHOW_GST_POPUP', true)
+        }
+      } else {
+        self.shouldShowGstFreePopup = false
+      }
     }
   }),
-
+  getCardInfo: flow(function* (cardNumber) {
+    try {
+      const payload = { card_digit: cardNumber }
+      const { msg } = yield Api.getCardInfo(payload)
+      return msg?.cardType
+    } catch (error) {
+      console.log("Error: ", error)
+    }
+  }),
   getCurrentPaymentStatus: flow(function* (juspayResponse) {
     try {
       const txnId = self.paymentParameters.txnId
@@ -313,6 +347,18 @@ const paymentActions = (self) => ({
       self.paymentStatusInfo = { ...self.paymentStatusInfo, error: true, paymentStatus: 'NA' }
       self.rootStore.onApiError({ error, defaultError: 'fetchPaymentStatusFailed', sentryLogText: 'getPaymentStatus' })
       return 'NA'
+    }
+  }),
+
+  getGstInvoiceUrl: flow(function* (txnId) {
+    try {
+      const payload = { txn_id: txnId }
+      const result = yield Api.getGstInvoiceUrl(payload)
+      // console.log(result)
+      const { url } = result?.msg || {}
+      return url
+    } catch (error) {
+      Sentry.log(`Get gst invoice error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
     }
   }),
 
@@ -525,6 +571,7 @@ export const PaymentModel = types
   .views(views)
   .volatile(() => ({
     amount: 0,
+    gatewayFees: {},
     minDepositForAppliedCode: 0,
     paymentUrl: '',
     newUPI: '',
@@ -563,4 +610,8 @@ export const PaymentModel = types
     bankList: [],
     searchedBankText: '',
     redirectionParams: null,
+    gstApplicableOnDeposit: false,
+    shouldShowGstFreePopup: false,
+    amountToBeCredited: 0,
+    gst: {},
   }))

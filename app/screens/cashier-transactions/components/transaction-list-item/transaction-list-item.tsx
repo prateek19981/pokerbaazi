@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { Linking, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CustomButton, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
-import { addCommasToNumber, animateTiming, convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@utils'
-import { DIALOG_STATE, getTransactionStatusConfig, TransactionStatus, TransactionType } from '@constants'
+import { CustomButton, CustomText, CustomTouchableOpacity, Icon, CustomView, DepositBreakup, DepositBreakupGst, CardView } from '@components'
+import { addCommasToNumber, animateTiming, convertNumberToCommasKLC, DATE_FORMAT, downloadFile, getFormattedDate } from '@utils'
+import { DIALOG_STATE, getTransactionStatusConfig, SNACKBAR_STATUS, TransactionStatus, TransactionSubType, TransactionType } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
@@ -17,6 +17,7 @@ import RewardsStar from './assets/rewards-star.svg'
 
 import { makeStyles } from './transaction-list-item.styles'
 import { WithdrawTransactionStatusBreakup } from '../withdraw-transaction-status-breakup/withdraw-transaction-status-breakup'
+import Collapsible from 'react-native-collapsible'
 
 export interface TransactionListItemProps {
   transaction: any
@@ -135,13 +136,17 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
 
   const { transaction, transactionType, onRevertPress } = props
   const [isStatusDetailVisible, setStatusDetailVisible] = useState(false)
-
+  const [showDepositBreakup, setShowDepositBreakup] = useState(false)
   const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType || transaction.creditedAs)
 
+  const { gstApplicableOnDeposit = false, } = transaction
+  const isSubTypeDeposit = transaction.subType === TransactionSubType.DEPOSIT
   const isReward = transactionType === TransactionType.REWARDS
+  const isDeposit = transactionType === TransactionType.DEPOSIT
+  const isDepositNeft = isDeposit && transaction?.gatewayFees?.totalAmountWithFeeGst === 0 // gateway breakup null case.
+
   const showBreakup = statusConfig.showBreakup && (transaction.feeDeducted || transaction.tdsDeducted || transaction.creditedAmount)
   const showCashBreakup = statusConfig.showCashBreakup && (transaction.coinsMade || transaction.cashBack || transaction.lbWinnings || transaction.netCashBack)
-  const isDeposit = transactionType === TransactionType.DEPOSIT
 
   const onStatusPress = useRef(() => {
     store.ToasterStore.showDialog({
@@ -158,6 +163,37 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
     return status === TransactionStatus.SUCCESS || status === TransactionStatus.APPROVED
   }
 
+  const showDownloadSuccess = () => {
+    const snackbarData = { id: 'depositTransactionListItem', status: SNACKBAR_STATUS.SUCCESS, error: 'invoice.downloadSuccess' }
+    store.ToasterStore.showSnackbar(snackbarData)
+  }
+
+  const showDownloadFailed = () => {
+    const snackbarData = { id: 'depositTransactionListItem', status: SNACKBAR_STATUS.ERROR, error: 'invoice.downloadFailed' }
+    store.ToasterStore.showSnackbar(snackbarData)
+  }
+
+  const downloadInvoice = async (txnId, progressCallback) => {
+    const url = await store.PaymentStore.getGstInvoiceUrl(txnId)
+    if (!url) {
+      showDownloadFailed()
+      return
+    }
+    const supported = await Linking.canOpenURL(url)
+    if (supported) {
+      Linking.openURL(url)
+    } else {
+      (async () => {
+        const isDownloadSuccessful = await downloadFile(url, progressCallback)
+        if (isDownloadSuccessful) {
+          showDownloadSuccess()
+        } else {
+          showDownloadFailed()
+        }
+      })()
+    }
+  }
+
   const getFeeType = () => {
     if (transactionType !== TransactionType.WITHDRAWALS) return ''
     if (transaction.isRefunded) {
@@ -166,8 +202,10 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
     return transaction.feeType === 'instant_withdraw_fee' ? 'Fee' : transaction.feeType === 'normal_withdraw_fee' ? 'Fee' : transaction.feeType === 'deposit_fee' ? 'Deposit Fee' : ''
   }
 
+  const toggleBreakupVisiblity = () => setShowDepositBreakup((val) => !val)
+
   return (
-    <CustomShadowedView key={transaction.transId} style={styles.CardContainer}>
+    <CardView key={transaction.transId} style={styles.CardContainer}>
       <View style={styles.ContentContainer}>
         <View style={styles.TextContainer}>
           <CustomText numberOfLines={1} style={styles.LeftText}>
@@ -189,7 +227,6 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
               </CustomText>
             </View>
           </View>
-
           <View style={styles.TransactionRow}>
             <CustomTouchableOpacity
               disabled={!statusConfig.isStatusTouchable || !transaction.isFraud}
@@ -201,15 +238,26 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
               </CustomText>
             </CustomTouchableOpacity>
 
+            {isDeposit && isSubTypeDeposit && !isDepositNeft ? (
+              <CustomTouchableOpacity style={styles.ViewDetailContainer} onPress={toggleBreakupVisiblity}>
+                <CustomText style={styles.ViewDetailText}>{showDepositBreakup ? 'Hide Details' : 'View Details'}</CustomText>
+                {showDepositBreakup ? (
+                  <Icon name={'table-arrow-up'} size={12} color={colors.palette.greyA2} />
+                ) : (
+                  <Icon name={'table-arrow-down'} size={12} color={colors.palette.greyA2} />
+                )}
+              </CustomTouchableOpacity>
+            ) : null}
+            <View style={styles.FlexGap} />
             <View style={styles.DepositCodeContainer}>
               <DepositCode depositCode={transaction.depositCode} />
               <DropDownArrow
                 label={statusConfig.dropDownLabel}
                 isVisible={
-                  !(isDeposit && transaction.subType === TransactionType.DEPOSIT) &&
+                  !(isDeposit && isSubTypeDeposit) &&
                   (statusConfig.showDropDown ||
                     showBreakup ||
-                    (transaction.subType === TransactionType.DEPOSIT && transaction.status === TransactionStatus.FAILED && transaction.gatewayId))
+                    (isSubTypeDeposit && transaction.status === TransactionStatus.FAILED && transaction.gatewayId))
                 }
                 isStatusDetailVisible={isStatusDetailVisible}
                 onPress={() => setStatusDetailVisible(!isStatusDetailVisible)}
@@ -224,17 +272,28 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
               />
             ) : <CustomView style={styles.RevertContainer} />)}
           </View>
+          <View style={styles.DepositContainerMargin}>
+            <Collapsible collapsed={!(isDeposit && showDepositBreakup)}>
+            {
+              gstApplicableOnDeposit
+                ? <DepositBreakupGst data={transaction} isDownloadInvoice={true} downloadInvoice={downloadInvoice} />
+                : <DepositBreakup data={transaction} />
+              }
+            </Collapsible>
+          </View>
         </View>
         {isStatusDetailVisible && (transaction.tournament || (transaction.isFraud && transactionType !== TransactionType.WITHDRAWALS) || statusConfig.showDropDown) ? (
           transactionType === TransactionType.WITHDRAWALS ? <WithdrawTransactionStatusBreakup data={statusConfig} transaction={transaction} />
             : <TransactionStatusBreakup data={statusConfig} transaction={transaction} />
         ) : null}
-        {isStatusDetailVisible && transaction.subType === TransactionType.DEPOSIT && transaction.gatewayId ? (
+        {isStatusDetailVisible && isSubTypeDeposit && transaction.gatewayId ? (
           <CustomText style={styles.SubLabelText}>{`Transaction ID: ${transaction.gatewayId}`}</CustomText>
         ) : null}
       </View>
 
-      {(showBreakup || showCashBreakup) && (!(transactionType === TransactionType.WITHDRAWALS) || (transactionType === TransactionType.WITHDRAWALS && showBreakupIncaseOfWithdraw(transaction.status))) ? (
+      {(showBreakup || showCashBreakup) &&
+      (!(transactionType === TransactionType.WITHDRAWALS) ||
+        (transactionType === TransactionType.WITHDRAWALS && showBreakupIncaseOfWithdraw(transaction.status))) ? (
         <TransactionItemFooter
           transaction={transaction}
           showBreakup={showBreakup}
@@ -242,7 +301,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
           isStatusDetailVisible={isStatusDetailVisible}
           feeType={getFeeType()}
         />
-      ) : null}
-    </CustomShadowedView>
+          ) : null}
+    </CardView>
   )
 }
