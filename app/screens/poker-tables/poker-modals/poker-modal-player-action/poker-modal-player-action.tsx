@@ -138,7 +138,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     return (
       <>
         <PokerModalCommon ref={commonModalRef} />
-        <View ref={actionsContainerRef} style={styles.Container}>
+        <View testID='game-table-action-buttons-container' ref={actionsContainerRef} style={styles.Container}>
           {actionData?.fold ? (
             <ActionButton title={'Fold'} onPress={onFoldPress} customStyle={styles.ButtonFold} />
           ) : null}

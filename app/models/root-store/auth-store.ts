@@ -496,6 +496,7 @@ const authSessionActions = (self) => ({
     Object.keys(self.env?.sfsConnector).forEach((port) => {
       delete self.env.sfsConnector[port]
     })
+
     return true
   }),
 

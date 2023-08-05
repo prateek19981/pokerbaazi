@@ -275,6 +275,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                 <View style={styles.RaiseContainer}>
                   <View style={styles.SliderTextContainer}>
                     <CustomTextInput
+                      testID='game-table-raise-bar-input'
                       ref={raiseInputRef}
                       keyboardType={'number-pad'}
                       returnKeyType={'done'}

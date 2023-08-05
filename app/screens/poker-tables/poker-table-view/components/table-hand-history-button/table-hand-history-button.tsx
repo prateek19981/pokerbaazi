@@ -53,12 +53,11 @@ export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = 
     return null
   } else {
     return showAnimatedHandHistoryButton ? (
-      <HandHistoryAnimatedButton style={styles.ButtonHand} onPress={handleHandHistory} />
+      <HandHistoryAnimatedButton testID='game-table-hand-history-button' style={styles.ButtonHand} onPress={handleHandHistory} />
     ) : (
-      <CustomTouchableOpacity style={styles.ButtonHand} onPress={handleHandHistory}>
+      <CustomTouchableOpacity testID='game-table-hand-history-button' style={styles.ButtonHand} onPress={handleHandHistory}>
         <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
       </CustomTouchableOpacity>
     )
   }
-
 })

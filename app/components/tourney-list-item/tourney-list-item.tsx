@@ -88,7 +88,7 @@ const FirstPrizeTicket = (props:any) => {
 }
 
 const BottomContainerData = (props:any) => {
-  const { styles, firstRankPrize, isPrizeTicket, prize, isMultiDay, completionTime, status } = props
+  const { styles, firstRankPrize, isPrizeTicket, prize, isMultiDay, completionTime, status, testID } = props
 
   let completionTimeText = ''
   if (completionTime) {
@@ -101,18 +101,19 @@ const BottomContainerData = (props:any) => {
 
   return (
     <View style={styles.CardBottomContainer}>
-      <View style={styles.CardBottomFirstPrize}>
-        {
-          isPrizeTicket
-            ? <FirstPrizeTicket styles={styles} prize={prize} isMultiDay={isMultiDay} />
-            : <FirstPrizeAmount styles={styles} firstRankPrize={firstRankPrize} />
-        }
+      <View testID={`${testID}-footer-left`} style={styles.CardBottomFirstPrize}>
+        {isPrizeTicket ? (
+          <FirstPrizeTicket styles={styles} prize={prize} isMultiDay={isMultiDay} />
+        ) : (
+          <FirstPrizeAmount styles={styles} firstRankPrize={firstRankPrize} />
+        )}
       </View>
-      {
-        completionTime && [TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(Number(status))
-          ? <CustomText style={styles.TournamentEndText}>{`Takes ~ ${completionTimeText} to complete`}</CustomText>
-          : null
-      }
+      {completionTime && [TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(Number(status)) ? (
+        <CustomText
+          testID={`${testID}-footer-right`}
+          style={styles.TournamentEndText}
+        >{`Takes ~ ${completionTimeText} to complete`}</CustomText>
+      ) : null}
     </View>
   )
 }
@@ -190,8 +191,11 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
     }
   }
 
+  const testID = `games-lobby-tournaments-list-item-${startTime}`
+
   return (
     <CustomPressable
+      testID={testID}
       useRn={true}
       animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
       cardView={true}
@@ -202,18 +206,18 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       <View style={styles.CardTopContainer}>
         <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
         <View style={styles.CardTopRightContainer}>
-          <CustomText numberOfLines={1} style={styles.TournamentNameText}>{tourneyShortName || tourneyName}</CustomText>
+          <CustomText testID={`${testID}-title`} numberOfLines={1} style={styles.TournamentNameText}>{tourneyShortName || tourneyName}</CustomText>
           <View style={styles.TournamentInfoContainer}>
-            <View style={styles.TournamentPrizeContainer}>
+            <View testID={`${testID}-prize`} style={styles.TournamentPrizeContainer}>
               <PrizeIcon width={16} height={16} style={styles.TournamentPrizeIcon} />
               <CustomText style={[styles.TournamentInfoText, styles.TournamentPrizeText]}>{(isPrizeTicket && !isMultiDay) ? prize : `₹${prize}`}</CustomText>
               {isPrizeTicket && !isMultiDay && <CustomImage source={images['image_ticket_icon']} style={styles.PrizeTicketIcon}/>}
             </View>
-            <View style={styles.TournamentPlayersContainer}>
+            <View testID={`${testID}-player`} style={styles.TournamentPlayersContainer}>
               <PlayersIcon width={16} height={16} style={styles.TournamentPlayersIcon} />
               <CustomText style={[styles.TournamentInfoText, styles.TournamentPlayersText]}>{playerCount}</CustomText>
             </View>
-            <View style={styles.TournamentEntryContainer}>
+            <View testID={`${testID}-entry`} style={styles.TournamentEntryContainer}>
               {
                 isEntryTicket
                   ? <CustomImage style={styles.TournamentEntryIcon} source={images['image_ticket_icon']} />
@@ -231,10 +235,10 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               { backgroundColor: TourneyPresets[status]?.backgroundColorAlternate }
             ]}
           >
-            <CustomText style={styles.TournamentDateText} numberOfLines={1}>
+            <CustomText testID={`${testID}-date`} style={styles.TournamentDateText} numberOfLines={1}>
               {date}<CustomText style={styles.TournamentTimeText}> {time}</CustomText>
             </CustomText>
-            <View style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor }]}>
+            <View testID={`${testID}-register`} style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor }]}>
               <CustomText style={styles.TournamentStatusText}>{TourneyPresets[status]?.label || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomText>
               <View style={styles.TournamentStatusArrow}/>
             </View>
@@ -244,6 +248,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
       {
         showBottomContainer
           ? <BottomContainerData
+              testID={testID}
               styles={styles}
               firstRankPrize={firstRankPrize}
               isPrizeTicket={isPrizeTicket}

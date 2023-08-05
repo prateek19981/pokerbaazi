@@ -74,7 +74,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
 
   const MainTitle = () => (
     !(section.mainTitle === '')
-      ? <CustomPressable useRn={true} onPress={onTitlePress} animationType={AnimationType.OPACITY} style={styles.SectionMainTitleContainer}>
+      ? <CustomPressable testID={section.mainTitle} useRn={true} onPress={onTitlePress} animationType={AnimationType.OPACITY} style={styles.SectionMainTitleContainer}>
           <CustomText style={headerMainTitleStyle}>{section.mainTitle}</CustomText>
           { showHelper
             ? <Icon
@@ -92,6 +92,7 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
   const Redirection = () => (
     section.sectionRedirection?.redirectionAvailable ? (
         <CustomPressable
+          testID={section.sectionRedirection?.redirectionText}
           useRn={true}
           animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
           onPress={onItemPress}

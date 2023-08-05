@@ -120,7 +120,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
         <Divider />
         <ScrollView showsVerticalScrollIndicator={false} {...props}>
           <ProfileDrawerTile onPress={() => onPressNavigateToScreen('PersonalisedTargetSummary', { goBackRoute: null })}/>
-          <CustomTouchableOpacity style={styles.Button} onPress={() => {
+          <CustomTouchableOpacity testID='lobby-drawer-my-profile' style={styles.Button} onPress={() => {
             onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
             Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.HAMBURGER_MENU_CLICKED, store.AuthStore, { hamburger_menu_options: 'my_profile' })
           }}>
@@ -134,7 +134,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('CashierOffers')}>
+            <CustomTouchableOpacity testID='lobby-drawer-deposit-offers' style={styles.Button} onPress={() => onPressNavigateToScreen('CashierOffers')}>
               <Icon name={'lobby-drawer-promotion'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Deposit Offers</CustomText>
             </CustomTouchableOpacity>
@@ -164,7 +164,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity style={styles.Button} onPress={() => {
+            <CustomTouchableOpacity testID='lobby-drawer-leaderboards' style={styles.Button} onPress={() => {
               trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_BUTTON_CLICKED, store.AuthStore, { via: 'hamburger' }, true)
               onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })
             }}>
@@ -179,7 +179,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity style={styles.Button} onPress={onHandHistoryPress}>
+            <CustomTouchableOpacity testID='lobby-drawer-hand-history' style={styles.Button} onPress={onHandHistoryPress}>
               <HandHistoryIcon fill={colors.inverseBlackWhiteColor} />
               <CustomText style={styles.MenuItemText}>Hand History</CustomText>
             </CustomTouchableOpacity>
@@ -282,7 +282,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
         <SocialMediaIcons/>
 
         <CustomTouchableOpacity style={styles.HelpContainer} onPress={onChatWithUsPress}>
-          <View style={styles.HelpIconText}>
+          <View testID='lobby-drawer-chat-with-us' style={styles.HelpIconText}>
             <Icon name={'lobby-drawer-help-desk'} size={20} style={styles.MenuIconColor} />
             <CustomText style={styles.HelpText}>Chat with us</CustomText>
             <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />

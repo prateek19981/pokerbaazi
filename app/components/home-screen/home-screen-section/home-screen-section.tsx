@@ -29,6 +29,7 @@ export interface HomeScreenSectionProps {
   ftdFeaturedCode?: string
   showKycTile: boolean
   appLanguage: any
+  appSessionCount: any
   activeTargets: Array<any>
 }
 
@@ -47,6 +48,7 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
     ftdFeaturedCode = '',
     showKycTile = false,
     appLanguage,
+    appSessionCount,
     activeTargets = [],
   } = props
 
@@ -249,9 +251,12 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
       case 'NPS_VIDEO_SLIDER' :
         return <HomeScreenNpsVideoSlider />
       case 'CURRENT_LEADERBOARD_WINNING' :
-        return <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
-        <LeaderboardWinnings type={'home'} />
-      </View>
+        if (appSessionCount > 2) {
+          return <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
+            <LeaderboardWinnings type={'home'} />
+          </View>
+        }
+        return null
       default:
         if (section.itemsKey && homeBanners[section.itemsKey]?.length) {
           return (

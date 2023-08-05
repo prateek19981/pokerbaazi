@@ -33,13 +33,13 @@ const getBlindsText = (item) => {
 }
 
 const DataItem = (props:any) => {
-  const { type, ImageSource, label, value, containerStyle, styles, activeTableCount = 0, isLoading = false, isDark = false, iconType = 'image' } = props
+  const { type, ImageSource, label, value, containerStyle, styles, activeTableCount = 0, isLoading = false, isDark = false, iconType = 'image', roomName } = props
   const showActiveTableBadge: boolean = (label === 'Blinds' && activeTableCount)
   const isDataLoading = isLoading && ['Min Buy-in', 'Playing'].includes(label)
   const shimmerColors = isDark ? darkShimmerColors : lightShimmerColors
   if (type === 'big-label') {
     return (
-      <View style={containerStyle}>
+      <View testID={`games-lobby-flash-item-${roomName}-${label}-big-label`} style={containerStyle}>
         <View style={styles.BigLabelContainer}>
           <CustomText style={styles.BigLabelContentValue}>{value}</CustomText>
         </View>
@@ -49,7 +49,7 @@ const DataItem = (props:any) => {
   } else {
     return (
       <View style={containerStyle}>
-        <View style={styles.ContentIconContainer}>
+        <View testID={`games-lobby-flash-item-${roomName}-${label}-image`} style={styles.ContentIconContainer}>
           {
             iconType === 'image'
               ? <CustomImage style={styles.ContentIcon} source={ImageSource} />
@@ -59,13 +59,13 @@ const DataItem = (props:any) => {
         <View style={styles.PlayingCountContainer}>
           {
             !isDataLoading
-              ? <CustomText style={styles.ContentValue}>{value}</CustomText>
+              ? <CustomText testID={`games-lobby-flash-item-${roomName}-${label}-${value}`} style={styles.ContentValue}>{value}</CustomText>
               : <CustomShimmerPlaceholder style={styles.ShimmerValuePlaceholder} shimmerColors={shimmerColors} />
           }
           {
             showActiveTableBadge
               ? (
-                <View style={styles.PlayingIconWrapper} >
+                <View testID={`games-lobby-flash-item-${roomName}-${label}-active-badge`} style={styles.PlayingIconWrapper} >
                   <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
                   <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
                 </View>
@@ -73,7 +73,7 @@ const DataItem = (props:any) => {
               : null
           }
         </View>
-        <CustomText style={styles.ContentText}>{label}</CustomText>
+        <CustomText testID={`games-lobby-flash-item-${roomName}-${label}`} style={styles.ContentText}>{label}</CustomText>
       </View>
     )
   }
@@ -192,6 +192,7 @@ const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (prop
 
   return (
       <CustomPressable
+        testID={`games-lobby-flash-item-${roomName}`}
         unstable_pressDelay={150}
         useRn={true}
         animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
@@ -210,7 +211,7 @@ const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (prop
           { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
 
           <View style={styles.ContentContainer}>
-            { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} />) }
+            { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} roomName={roomName}/>) }
           </View>
 
         </View>

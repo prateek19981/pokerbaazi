@@ -456,7 +456,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         {gameState?.userSeated &&
         !gameState?.isTourney &&
         !activeTable?.isTableAllInFold ? (
-          <CustomTouchableOpacity onPress={onTopUpPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+          <CustomTouchableOpacity testID='game-table-menu-top-up-button' onPress={onTopUpPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'table-rebuy'} color={colors.palette.white} size={20} />
             <CustomText style={styles.MenuItemText}>Top up</CustomText>
           </CustomTouchableOpacity>
@@ -489,12 +489,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         ) : null}
         {store.PokerTables.openTables.length ? (
           <>
-            <CustomTouchableOpacity onPress={onTableSettingsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+            <CustomTouchableOpacity testID='game-table-menu-table-settings-button' onPress={onTableSettingsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
               <Icon name={'table-drawer-table-settings'} color={colors.palette.white} size={20} />
               <CustomText style={styles.MenuItemText}>Table Settings</CustomText>
             </CustomTouchableOpacity>
 
-            <CustomTouchableOpacity onPress={onThemeSettingsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
+            <CustomTouchableOpacity testID='game-table-menu-table-themes-button' onPress={onThemeSettingsPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
               <Icon name={'table-drawer-table-themes'} color={colors.palette.white} size={20} />
               <CustomText style={styles.MenuItemText}>Table Themes</CustomText>
             </CustomTouchableOpacity>

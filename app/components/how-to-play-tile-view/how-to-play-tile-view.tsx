@@ -46,7 +46,7 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
   }
 
   return (
-    <CustomPressable onPress={onContainerPress} style={[styles.Container, containerStyle]}>
+    <CustomPressable testID='how-to-play-banner' onPress={onContainerPress} style={[styles.Container, containerStyle]}>
       <CustomImage
         source={images['how_to_play_tile_background']}
         resizeMode={'contain'}

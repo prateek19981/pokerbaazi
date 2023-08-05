@@ -8,7 +8,7 @@ const ActionButtonComponent: FunctionComponent<ActionButtonProps> = (props) => {
   const { title, onPress, customStyle } = props
 
   return (
-    <CustomTouchableOpacity style={[styles.ButtonCommon, customStyle]} onPress={onPress}>
+    <CustomTouchableOpacity testID={`game-table-action-button-${title.toLocaleLowerCase()}`} style={[styles.ButtonCommon, customStyle]} onPress={onPress}>
       <CustomText style={styles.TableButtonTitle}>{title}</CustomText>
     </CustomTouchableOpacity>
   )

@@ -98,6 +98,7 @@
 
         <data android:host="@string/BranchDomain" android:scheme="https"/>
       </intent-filter>
+
     </activity>
 
 		<activity-alias
@@ -189,6 +190,18 @@
       </intent-filter>
     </service>
     <profileable android:shell="true" />
+
+    <!-- Plotline activity for capture screen-->
+    <activity android:name="so.plotline.insights.Activities.PlotlineActivity" android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+        <data
+            android:host="connect"
+            android:scheme="plotline-a1048" />
+      </intent-filter>
+    </activity>
   </application>
   <queries>
     <intent>

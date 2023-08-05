@@ -124,6 +124,11 @@ static NSString *const kRNConcurrentRoot = @"concurrentRoot";
 }
 
 - (BOOL)application:(UIApplication *)app openURL:(NSURL *)url options:(NSDictionary<UIApplicationOpenURLOptionsKey,id> *)options {
+  if ([url.scheme rangeOfString:@"plotline"].location != NSNotFound) {
+    [Plotline initAlong:url];
+    return YES;
+  }
+
   [RNBranch application:app openURL:url options:options];
   [[CleverTap sharedInstance] handleOpenURL:url sourceApplication:nil];
   return YES;

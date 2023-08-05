@@ -148,7 +148,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
   }, [filters, filterDetails])
 
   return (
-    <View style={styles.Container}>
+    <View testID='games-lobby-filter' style={styles.Container}>
       <FilterButton
         ref={mainButtonRef}
         key={'button-filter'}

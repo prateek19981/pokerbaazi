@@ -95,14 +95,14 @@ const SngListComponent = observer((props: any) => {
   return (
     <View style={styles.SectionContainer}>
       <View style={styles.SectionHeader}>
-        <View style={styles.SectionHeaderTextContainer}>
+        <View testID="games-lobby-tournaments-sng-title" style={styles.SectionHeaderTextContainer}>
           <CustomText style={styles.SectionMainTitle}>Sit & Go</CustomText>
           <CustomText style={styles.SectionSubTitle}>⚡ Try this quick tournament format</CustomText>
         </View>
-        <CustomTouchableOpacity onPress={onHeaderPress}>
+        <CustomTouchableOpacity testID="games-lobby-tournaments-sng-view-all" onPress={onHeaderPress}>
           <View style={styles.SectionHeaderRedirectionContainer}>
             <CustomText style={styles.SectionRedirectionText}>View All</CustomText>
-            <SectionRedirection fill={colors.inverseBlackWhiteColor} width={20}/>
+            <SectionRedirection fill={colors.inverseBlackWhiteColor} width={20} />
           </View>
         </CustomTouchableOpacity>
       </View>
@@ -197,6 +197,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   const getSectionTitle = (title) => (
     titleDetails[title]
       ? <CustomGradient
+          testID={`games-lobby-tournaments-section-header-${title}`}
           colors={isDark ? titleDetails[title].darkStyle.background : titleDetails[title].lightStyle.background}
           useAngle={true}
           angle={90}

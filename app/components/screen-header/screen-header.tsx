@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { commonStyles, useTheme } from '@theme'
-import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent, PLOTLINE_EVENTS } from '@utils'
 import { useStores } from '@models'
 
 import { Header } from '../rn-elements/rn-elements'
@@ -62,6 +62,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
 
   const onAvatarPress = useRef(async () => {
     AudioPlayer.playClickSound()
+    trackPlotlineEvent(PLOTLINE_EVENTS.PROFILE_ICON_CLICKED)
     trackCustomEventFirebase(TRACK_EVENTS.DRAWER_AVATAR_ICON_CLICKED, store.AuthStore)
     if (onUserAvatarPress) {
       onUserAvatarPress()
@@ -71,7 +72,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   }).current
 
   const getUserAvatarComponent = () => (
-    <CustomTouchableOpacity style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
+    <CustomTouchableOpacity testID='left-drawer-avatar' style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
       <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
       {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       {showUsername &&

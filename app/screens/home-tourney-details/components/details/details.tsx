@@ -237,7 +237,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
       ) : (
         <View style={styles.TimeContentContainer}>
           <CustomText style={styles.TimeTitle}>{getTimeHeading(status)}</CustomText>
-          <View style={styles.RowContainer}>
+          <View testID={`games-lobby-tournaments-details-time-starts-in`} style={styles.RowContainer}>
             <View style={styles.TimeItem}>
               <CustomText style={styles.TimeDaysText}>{getInFormat(remainsDays)}</CustomText>
               <CustomText style={styles.TimeName}>DAYS</CustomText>
@@ -289,6 +289,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
               {renderTime()}
               <CardView style={styles.FirstCardContainer}>
                 <CustomTouchableOpacity
+                  testID='games-lobby-tournaments-buy-in'
                   style={styles.ContainerItemsFlexStart}
                   onPress={toggleBuyInToolTip}
                   disabled={isEntryTicket}>
@@ -316,16 +317,16 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                     }
                   </View>
                 </CustomTouchableOpacity>
-                <BuyInBreakup/>
+                {/* <BuyInBreakup/> */}
 
-                <View style={styles.ContainerItemsCenter}>
+                <View testID='games-lobby-tournaments-prize' style={styles.ContainerItemsCenter}>
                   <View style={styles.RowContainerCentered}>
                     <PrizeIcon width={16} height={16} style={styles.IconStyle} />
                     <CustomText style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</CustomText>
                   </View>
                   <CustomText style={styles.TextMinion}>{translate('tourney.prize')}</CustomText>
                 </View>
-                <View style={styles.ContainerItemsFlexEnd}>
+                <View testID='games-lobby-tournaments-entries' style={styles.ContainerItemsFlexEnd}>
                   <View style={styles.RowContainerCentered}>
                     <PlayersIcon width={16} height={16} style={styles.IconStyle} />
                     <CustomText style={styles.TextHeadline}>{entrants}</CustomText>

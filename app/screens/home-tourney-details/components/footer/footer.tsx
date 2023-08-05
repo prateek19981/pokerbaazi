@@ -37,6 +37,7 @@ export const Footer: React.FunctionComponent<FooterProps> = (props: FooterProps)
       <View style={styles.FooterRightContainer}>
         {buttonDetails ? (
           <CustomPressable
+            testID='games-lobby-tournaments-detail-footer-right-button'
             animated={true}
             style={[styles.ButtonTriggerTableContainer, { backgroundColor: buttonDetails.backgroundColor }]}
             onPress={onButtonPress}

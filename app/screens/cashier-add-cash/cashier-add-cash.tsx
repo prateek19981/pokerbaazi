@@ -284,9 +284,9 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams }: any) =
           <>
             <View style={styles.SectionHeader}>
               <View style={styles.SectionHeaderTextContainer}>
-                <CustomText style={styles.SectionMainTitle}>Featured Offers</CustomText>
+                <CustomText testID='cashier-add-cash-featured-offers-text' style={styles.SectionMainTitle}>Featured Offers</CustomText>
               </View>
-              <CustomTouchableOpacity onPress={() => navigation.navigate('CashierOffers')}>
+              <CustomTouchableOpacity testID='cashier-add-cash-featured-offers-view-all' onPress={() => navigation.navigate('CashierOffers')}>
                 <View style={styles.SectionHeaderRedirectionContainer}>
                   <CustomText style={styles.SectionRedirectionText}>View All</CustomText>
                   <SectionRedirection fill={isDark ? '#FFF' : '#000'} width={20} />
@@ -294,6 +294,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams }: any) =
               </CustomTouchableOpacity>
             </View>
             <CustomHorizontalList
+              testID='cashier-add-cash-featured-offers-list'
               data={featuredPromoCards}
               renderItem={renderWelcomeCarousel}
               containerStyle={styles.FeaturedCarouselContainer}

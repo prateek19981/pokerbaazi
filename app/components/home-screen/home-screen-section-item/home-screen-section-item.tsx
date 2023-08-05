@@ -96,6 +96,8 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
     return null
   }
 
+  const testID = `${item.name ?? ''}_${item?.redirectionParams?.gameType ?? ''}_${item?.redirectionParams?.subGameType ?? ''}`
+
   return (
     <CustomPressable
       useRn={true}
@@ -108,6 +110,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
       ]}
     >
       <CustomImage
+        testID={testID}
         style={{ width, height, borderRadius }}
         resizeMode={'cover'}
         source={{ uri: item.imageUri }}

@@ -25,6 +25,7 @@ export const LangToggle = observer(() => {
 
   return (
     <CustomTouchableOpacity
+      testID={text}
       style={styles.LangToggleContainer}
       onPress={store?.AppStateStore?.toggleAppLanguage}
     >

@@ -113,11 +113,11 @@ const getBonusText = (bonusType) => {
   }
 }
 
-const RightContainer = ({ amount, description, onPress }) => {
+const RightContainer = ({ amount, description, onPress, testID }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   return (
-    <CustomPressable useRn={false} style={styles.BlueBox} onPress={onPress}>
+    <CustomPressable testID={testID} useRn={false} style={styles.BlueBox} onPress={onPress}>
       <CustomText style={styles.Amount}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(amount, false, true)}`}</CustomText>
       <View style={styles.DescriptionContainer}>
         <CustomText style={styles.Description}>{description}</CustomText>
@@ -350,20 +350,20 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           </CustomImageBackground>
 
           <View style={styles.RightFlex}>
-            <RightContainer amount={depositAmount} description={translate('cashier.depositCash')} onPress={openDepositModal} />
-            <RightContainer amount={bonus} description={translate('cashier.promoBalance')} onPress={openRealCashBonusModal} />
-            <RightContainer amount={winAmount} description={translate('cashier.winnings')} onPress={openWithdrawableModal} />
+            <RightContainer testID='cashier-main-deposit-amount' amount={depositAmount} description={translate('cashier.depositCash')} onPress={openDepositModal} />
+            <RightContainer testID='cashier-main-bonus-cash-amount' amount={bonus} description={translate('cashier.promoBalance')} onPress={openRealCashBonusModal} />
+            <RightContainer testID='cashier-main-winnings-amount' amount={winAmount} description={translate('cashier.winnings')} onPress={openWithdrawableModal} />
           </View>
 
         </CardView>
         <View style={styles.TableTopButtons}>
 
-          <CustomPressable animated={true} onPress={() => onAddCashPress(translate('cashier.addCash'), "Cash Balance Section")} style={[styles.Button, styles.LeftButton]}>
+          <CustomPressable testID='cashier-main-add-cash-button' animated={true} onPress={() => onAddCashPress(translate('cashier.addCash'), "Cash Balance Section")} style={[styles.Button, styles.LeftButton]}>
             <Icon name={'plus'} color={colors.palette.whiteFF} size={20} style={styles.Icon} />
             <CustomText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomText>
           </CustomPressable>
 
-          <CustomPressable animated={true} onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), "Cash Balance Section")} style={[styles.Button, styles.RightButton]}>
+          <CustomPressable testID='cashier-main-withdraw-button' animated={true} onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), "Cash Balance Section")} style={[styles.Button, styles.RightButton]}>
               <Icon name={'minus'} color={colors.palette.whiteFF} size={20} style={styles.Icon} />
             <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
           </CustomPressable>
@@ -496,6 +496,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           })
           .map((item, index) => (
             <CashierOtherItem
+              testID={item.title}
               key={`${item.title}-${index}`}
               title={item.title}
               description={item.description}

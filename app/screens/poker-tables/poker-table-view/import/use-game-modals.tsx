@@ -35,8 +35,9 @@ import {
   PokerModalTableInfo
 } from '../../poker-modals'
 import { LobbyBuyInModal } from '../../../home-cash-games/components/lobby-buyin-modal/lobby-buyin-modal'
-import { Device } from '@utils'
+import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { useStores } from '@models'
+import { GameVariants } from '@constants'
 interface Blocks {
   show: (...args) => void
   hide: (...args) => void
@@ -80,6 +81,14 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
   }
 
   const showRaiseActions = useRef(() => {
+    const gameState = table.c.gameState
+    trackPlotlineEvent(PLOTLINE_EVENTS.GAME_TABLE_RAISE_BAR_SHOWN, {
+      table_id: table?.roomId,
+      list_type: getGameListType(gameState),
+      game_type: GameVariants[gameState?.gameId],
+      big_blind: gameState.gameBigBlind,
+      room_id: table.roomId
+    })
     modals.raiseAction?.current?.show()
     modals.playerAction?.current?.hide()
     modals.playerTutorialAction?.current?.hide()

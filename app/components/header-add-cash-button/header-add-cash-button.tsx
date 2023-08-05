@@ -63,7 +63,7 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
 
   if (Device.isFull) {
     return (
-      <CustomTouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddCashButton, addChipsButtonStyle]} onPress={onPressAddCash}>
+      <CustomTouchableOpacity testID='header-add-cash' disabled={!isBalanceInitiallyFetched} style={[styles.AddCashButton, addChipsButtonStyle]} onPress={onPressAddCash}>
         {isBalanceInitiallyFetched ? (
           totalBalance > 10
             ? <CustomText style={[styles.AmountText, amountTextStyle]}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</CustomText>

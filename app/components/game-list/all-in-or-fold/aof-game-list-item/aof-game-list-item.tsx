@@ -23,11 +23,11 @@ const getBlindsText = (item) => {
 }
 
 const DataItem = (props: any) => {
-  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0 } = props
+  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0, roomName } = props
   const showActiveTableBadge: boolean = label === 'Playing' && activeTableCount
   if (type === 'big-label') {
     return (
-      <View style={containerStyle}>
+      <View testID={`games-lobby-aof-item-${roomName}-${label}-big-label`} style={containerStyle}>
         <View style={styles.BigLabelContainer}>
           <CustomText style={styles.BigLabelContentValue}>{value}</CustomText>
         </View>
@@ -38,18 +38,18 @@ const DataItem = (props: any) => {
     return (
       <View style={containerStyle}>
         <View style={styles.ContentIconContainer}>
-          <CustomImage style={styles.ContentIcon} source={imageSource} />
+          <CustomImage testID={`games-lobby-aof-item-${roomName}-${label}-image`} style={styles.ContentIcon} source={imageSource} />
         </View>
         <View style={styles.Row}>
-          <CustomText style={styles.ContentValue}>{value}</CustomText>
+          <CustomText testID={`games-lobby-aof-item-${roomName}-${label}-${value}`} style={styles.ContentValue}>{value}</CustomText>
           {showActiveTableBadge ? (
-            <View style={styles.PlayingIconWrapper}>
+            <View testID={`games-lobby-aof-item-${roomName}-${label}-active-badge`} style={styles.PlayingIconWrapper}>
               <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
               <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
             </View>
           ) : null}
         </View>
-        <CustomText style={styles.ContentText}>{label}</CustomText>
+        <CustomText testID={`games-lobby-aof-item-${roomName}-${label}`} style={styles.ContentText}>{label}</CustomText>
       </View>
     )
   }
@@ -119,7 +119,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
   ]
 
   return (
-    <CustomPressable animated={true} style={[styles.Container, styles.CardView]} onPress={onItemPress} onLongPress={onItemLongPress}>
+    <CustomPressable testID={`games-lobby-aof-item-${roomName}`} animated={true} style={[styles.Container, styles.CardView]} onPress={onItemPress} onLongPress={onItemLongPress}>
       { isDark
         ? <AofDarkBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
         : <AofBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
@@ -130,7 +130,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
       <View style={styles.Row}>
         <View style={styles.ContentContainer}>
           {dataItems.map((dataItem) => (
-            <DataItem key={dataItem.key} {...dataItem} styles={styles} />
+            <DataItem key={dataItem.key} {...dataItem} styles={styles} roomName={roomName}/>
           ))}
         </View>
       </View>

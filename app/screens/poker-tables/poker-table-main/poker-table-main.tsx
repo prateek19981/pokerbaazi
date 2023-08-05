@@ -400,12 +400,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {!isTutorial ? (
         <>
-          <CustomTouchableOpacity style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
+          <CustomTouchableOpacity testID='game-table-menu-icon' style={styles.TableTopMenuButtonMenu} onPress={handleOpenMenu}>
             <Icon name={'table-menu'} size={26} color={colors.palette.whiteFF} />
           </CustomTouchableOpacity>
 
           {store.PokerTables.openTables.length ? (
-            <CustomTouchableOpacity style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
+            <CustomTouchableOpacity testID='game-table-stats-icon' style={styles.TableTopMenuButtonStat} onPress={handleOpenStat}>
               <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
             </CustomTouchableOpacity>
           ) : null}

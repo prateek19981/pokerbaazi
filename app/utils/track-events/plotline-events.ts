@@ -1,0 +1,83 @@
+import { Logger } from '@baazi-games/rn-services-logger'
+import { config } from '@config'
+import Plotline from 'plotline-engage'
+import { deeplinkNavigate } from '../deeplink-navigate'
+import { trackEventCleverTap } from './clervertap-events'
+
+export const PLOTLINE_EVENTS = {
+  PROFILE_ICON_CLICKED: 'profile_icon_clicked',
+  BUYIN_MODAL_SHOWN: 'buyin-modal-shown',
+  GAME_TABLE_ACTION_BUTTONS_SHOWN: 'game_table_action_buttons_shown',
+  GAME_TABLE_RAISE_BAR_SHOWN: 'game_table_raise_bar_shown',
+}
+
+const handlePlotlineDeeplink = (navigation, store, params) => {
+  if (Object.keys(params).length > 0) {
+    const plotlineDeepLinkItem = {
+      redirectionType: '',
+      redirectionParams: {
+        browserHeaderName: '',
+        redirectionUrl: '',
+        browserRedirection: '',
+        tournamentId: '',
+        tournamentServerId: '',
+        tournamentServerUrl: '',
+        tournamentName: '',
+        gameType: '',
+        subGameType: '',
+        signUpCode: '',
+        inviteCode: '',
+        showHeader: true,
+        extraParams: {}
+      }
+    }
+    plotlineDeepLinkItem.redirectionType = params.redirection_type
+    plotlineDeepLinkItem.redirectionParams.redirectionUrl = params.redirection_url || ''
+    plotlineDeepLinkItem.redirectionParams.browserHeaderName = params.browser_header_name || 'PokerBaazi'
+    plotlineDeepLinkItem.redirectionParams.browserRedirection = params.external_url === '0' ? 'internal' : 'external'
+    plotlineDeepLinkItem.redirectionParams.tournamentName = params.tournament_name || 'Tournament'
+    plotlineDeepLinkItem.redirectionParams.tournamentId = params.tournament_id || ''
+    plotlineDeepLinkItem.redirectionParams.tournamentServerId = params.server_id || ''
+    plotlineDeepLinkItem.redirectionParams.tournamentServerUrl = params.server_url || ''
+    plotlineDeepLinkItem.redirectionParams.gameType = params.game_type || 'CASH'
+    plotlineDeepLinkItem.redirectionParams.subGameType = params.sub_game_type || '1'
+    plotlineDeepLinkItem.redirectionParams.signUpCode = params.sign_up_code || ''
+    plotlineDeepLinkItem.redirectionParams.inviteCode = params.invite_code || ''
+    plotlineDeepLinkItem.redirectionParams.showHeader = params.show_header !== '0'
+    try {
+      plotlineDeepLinkItem.redirectionParams.extraParams = params.extra_params ? JSON.parse(params.extra_params) : {}
+    } catch (error) {
+      Logger.warn(error, params.extra_params)
+    }
+    if (plotlineDeepLinkItem.redirectionType) {
+      // pendingDeeplink.navigationData = plotlineDeepLinkItem
+      deeplinkNavigate(navigation, plotlineDeepLinkItem, store)
+    } else {
+      // Do nothing as this kind of redirection, our app does not support
+      Logger.warn('This kind of redirection, our app currently does not support', params)
+    }
+  }
+}
+
+export const initPlotline = async (navigation, store) => {
+  Plotline.init(config.PLOTLINE_API_KEY, String(store.AuthStore.userId))
+  Plotline.setPlotlineRedirectListener((keyValuePairs) => {
+    handlePlotlineDeeplink(navigation, store, keyValuePairs)
+  })
+
+  Plotline.setPlotlineEventsListener((eventName, properties) => {
+    trackEventCleverTap(eventName, store.AuthStore, properties)
+  })
+}
+
+export const logoutPlotline = () => {
+  Plotline.logout()
+}
+
+export const trackPlotlineScreenViewedEvent = (eventName: string) => {
+  Plotline.trackPage(eventName)
+}
+
+export const trackPlotlineEvent = (eventName: string, params = {}) => {
+  Plotline.track(eventName, params)
+}

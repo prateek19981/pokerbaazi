@@ -22,11 +22,11 @@ const getBlindsText = (item) => {
 }
 
 const DataItem = (props:any) => {
-  const { imageSource, label, value, containerStyle, styles, activeTableCount = 0, type } = props
+  const { imageSource, label, value, containerStyle, styles, activeTableCount = 0, type, testID } = props
   const showActiveTableBadge: boolean = (label === 'Playing' && activeTableCount)
   if (type === 'big-label') {
     return (
-      <View style={containerStyle}>
+      <View testID={`${testID}-${label}-big-label`} style={containerStyle}>
         <View style={styles.BigLabelContainer}>
           <CustomText style={styles.BigLabelContentValue}>{value}</CustomText>
         </View>
@@ -36,20 +36,19 @@ const DataItem = (props:any) => {
   }
   return (
     <View style={containerStyle}>
-      <View style={styles.ContentIconContainer}><CustomImage style={styles.ContentIcon} source={imageSource} /></View>
-      <View style={styles.DataContainer}>
-        <CustomText style={styles.ContentValue}>{value}</CustomText>
-        { showActiveTableBadge
-          ? (
-            <View style={styles.PlayingIconWrapper} >
-              <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
-              <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
-            </View>
-            )
-          : null
-        }
+      <View style={styles.ContentIconContainer}>
+        <CustomImage testID={`${testID}-${label}-image`} style={styles.ContentIcon} source={imageSource} />
       </View>
-      <CustomText style={styles.ContentText}>{label}</CustomText>
+      <View style={styles.DataContainer}>
+        <CustomText testID={`${testID}-${label}-${value}`} style={styles.ContentValue}>{value}</CustomText>
+        {showActiveTableBadge ? (
+          <View testID={`${testID}-${label}-active-badge`} style={styles.PlayingIconWrapper}>
+            <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
+            <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
+          </View>
+        ) : null}
+      </View>
+      <CustomText testID={`${testID}-${label}`} style={styles.ContentText}>{label}</CustomText>
     </View>
   )
 }
@@ -120,8 +119,11 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     }
   ]
 
+  const testID = `games-lobby-cash-item-${gameId}-${getBlindsText(item)}`
+
   return (
     <CardView
+      testID={testID}
       isTouchable={true}
       shadowRatio={0.1}
       onPress={onItemPress}
@@ -131,7 +133,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       <GameTypeBadge gameId={gameId} styles={styles}/>
       <View style={styles.GameDetailsContainer}>
         <View style={styles.ContentContainer}>
-          { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles}/>) }
+          { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} testID={testID} />) }
         </View>
       </View>
     </CardView>

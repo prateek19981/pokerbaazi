@@ -8,9 +8,9 @@ import { CashGameList, CustomImageBackground, CustomText, CustomTouchableOpacity
 import { translate } from '@translate'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { Device, images, TRACK_EVENTS, parseBool, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { Device, images, TRACK_EVENTS, parseBool, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent, PLOTLINE_EVENTS } from '@utils'
 import { config } from '@config'
-import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GAME_LIST_TYPE, LEADERBOARD_TABS, LOBBY_ID } from '@constants'
+import { AOF_FILTERS, CASH_GAME_FILTERS, COIN_TYPE, DIALOG_STATE, GameVariants, GAME_LIST_TYPE, LEADERBOARD_TABS, LOBBY_ID } from '@constants'
 
 import { LobbyBuyInModal, AOFModalBuyIn } from './components'
 import { HomeCashGamesSortModal } from '../home-cash-games-sort-modal/home-cash-games-sort-modal'
@@ -163,6 +163,12 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     }
     gameSelected.current = item
     buyInModalRef.current.show(item)
+    trackPlotlineEvent(PLOTLINE_EVENTS.BUYIN_MODAL_SHOWN, {
+      list_type: item.listType,
+      game_type: GameVariants[item.gameId],
+      big_blind: item.bigBlind,
+      room_id: item.roomName
+    })
   }
 
   const onPress = useRef((item) => {

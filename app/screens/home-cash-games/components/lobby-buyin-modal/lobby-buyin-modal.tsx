@@ -206,7 +206,7 @@ const LobbyBuyInModalComponent = memo(
           <View>
             <View style={styles.ContentContainer}>
               <View style={styles.AddCashProgressContainer} ref={addCashContainerRef}>
-                <View style={styles.BalanceContainer}>
+                <View testID='lobby-buyin-modal-balance' style={styles.BalanceContainer}>
                   <CustomText style={styles.Balance}>{translate('pokerTable.balance')}: </CustomText>
                   <CustomTextInput
                     ref={balanceTextRef}
@@ -216,7 +216,7 @@ const LobbyBuyInModalComponent = memo(
                     underlineColorAndroid={null}
                   />
                 </View>
-                <CustomPressable animated={true} style={[styles.AddCashButton, { width: addCashButtonWidth }]} onPress={goToAddCash}>
+                <CustomPressable testID='lobby-buyin-modal-add-cash-button' animated={true} style={[styles.AddCashButton, { width: addCashButtonWidth }]} onPress={goToAddCash}>
                   <CustomText style={styles.SmallText}>
                     {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                   </CustomText>
@@ -225,6 +225,7 @@ const LobbyBuyInModalComponent = memo(
               <View ref={errorFalseRef}>
                 <CustomText style={styles.BuyInText}>{translate('pokerTable.buyIn')}</CustomText>
                 <CustomTextInput
+                  testID='lobby-buyin-modal-buyin-input'
                   ref={inputRef}
                   style={styles.BuyInInput}
                   onChangeText={changeText}
@@ -236,12 +237,14 @@ const LobbyBuyInModalComponent = memo(
                 />
                 <View style={styles.BuyInLabelContainer} onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width)}>
                   <CustomTextInput
+                    testID='lobby-buyin-modal-min-buyin'
                     ref={minBuyInText}
                     style={styles.BuyInLabel}
                     editable={false}
                     underlineColorAndroid={null}
                   />
                   <CustomTextInput
+                    testID='lobby-buyin-modal-max-buyin'
                     ref={maxBuyInText}
                     style={styles.BuyInLabel}
                     editable={false}
@@ -263,7 +266,7 @@ const LobbyBuyInModalComponent = memo(
                     />}
                   </View>
                 </View>
-                <CustomPressable animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
+                <CustomPressable testID='lobby-buyin-modal-buyin-button' animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
                   <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
                   <View style={styles.BuyInLoaderContainer} ref={loaderContainerRef}>
                     <ActivityIndicator ref={loaderRef} size={'small'} color={colors.palette.white} animating={false}/>

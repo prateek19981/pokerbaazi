@@ -17,7 +17,7 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const store = useStores()
-  const { navigateTo, icon, title, description, options, timer } = props
+  const { navigateTo, icon, title, description, options, timer, testID } = props
 
   const onPress = useRef(() => {
     navigateTo === 'PostSignupBonus' && trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_CLICKED_CASHIER, store.AuthStore)
@@ -29,7 +29,7 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
   ).current
 
   return (
-    <CustomPressable cardView={true} useRn={true} style={styles.SmallCardView} onPress={navigateTo && onPress}>
+    <CustomPressable testID={testID} cardView={true} useRn={true} style={styles.SmallCardView} onPress={navigateTo && onPress}>
       <View style={styles.Row}>
         <View style={styles.CardIconOffsetContainer}>
           <CustomImage source={images[icon]} style={styles.CardIconOffset} />

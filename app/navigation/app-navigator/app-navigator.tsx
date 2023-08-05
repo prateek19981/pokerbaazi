@@ -115,6 +115,7 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
     const tabBarStyle = label ? { position: 'absolute' } : { display: 'none' }
 
     return {
+      tabBarTestID: icon,
       tabBarStyle,
       tabBarIcon: ({ focused }) => getTabIcon(focused),
       tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,

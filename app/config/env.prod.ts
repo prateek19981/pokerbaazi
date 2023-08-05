@@ -112,6 +112,8 @@ export const coreEnv = {
   PUSHER_CONFIG: {
     CLUSTER: 'ap2',
     AUTH_ENDPOINT: 'https://026mrnma9i.execute-api.ap-south-1.amazonaws.com/PB-PROD-PUB-SUB-CHANNEL-AUTHORIZOR-LAMBDA'
-  }
+  },
+
+  PLOTLINE_API_KEY: 'MDJjMDUzZGMtNTc0Yi00YzRiLTlmZmYtMDc5ZWFkMjMzNGZl',
 
 }

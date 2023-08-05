@@ -10,11 +10,12 @@ import { styles } from './hand-history-animated-button.styles'
 interface Props {
     style?: any
     onPress: () => void
+    testID?: string
 }
 
 const AnimatedIcon = Animated.createAnimatedComponent(Icon)
 
-export const HandHistoryAnimatedButton: React.FC<Props> = ({ style, onPress }) => {
+export const HandHistoryAnimatedButton: React.FC<Props> = ({ testID, style, onPress }) => {
   const [playIconVisible, setPlayIconVisible] = useState(false)
 
   const iconSize = useSharedValue(10)
@@ -70,7 +71,7 @@ export const HandHistoryAnimatedButton: React.FC<Props> = ({ style, onPress }) =
   }, [])
 
   return (
-    <View style={[style, styles.Container, playIconVisible && styles.PlayIconContainer]}>
+    <View testID={testID} style={[style, styles.Container, playIconVisible && styles.PlayIconContainer]}>
       <TouchableOpacity onPress={onPress}>
         <AnimatedIcon name={playIconVisible ? 'media-play' : 'table-hands'} style={animatedIconStyle} color={colors.palette.whiteFF} />
       </TouchableOpacity>

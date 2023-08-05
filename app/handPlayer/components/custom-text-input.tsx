@@ -1,4 +1,4 @@
-import { ForwardedRef, forwardRef } from 'react'
+import React, { ForwardedRef, forwardRef } from 'react'
 import { Animated, StyleSheet, TextInput, TextInputProps } from 'react-native'
 
 import { fonts } from '../theme'

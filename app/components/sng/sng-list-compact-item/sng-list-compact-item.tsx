@@ -67,8 +67,11 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
     return null
   }
 
+  const testID = `games-lobby-tournaments-sng-horizontal-list-item-${gameId}-${buyIn}`
+
   return (
     <CustomPressable
+      testID={testID}
       style={styles.ShadowWrapper}
       cardView={true}
       useRn={true}
@@ -82,7 +85,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
           <CustomText style={styles.EntryTitle}>Entry</CustomText>
         </View>
         <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
-          <View style={styles.IconRowWrapper}>
+          <View testID={`${testID}-prize`} style={styles.IconRowWrapper}>
             <CustomImage source={images['image_small_cup_icon']} style={styles.ContentIcon}/>
             {isPrizeTicket ? (
               <View style={styles.CenterRow}>
@@ -94,12 +97,12 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
             )}
           </View>
           {isEntryTicket ? (
-            <View style={styles.IconRowWrapper}>
+            <View testID={`${testID}-entry-ticket`} style={styles.IconRowWrapper}>
               <CustomImage style={styles.CashIcon} source={images['image_ticket_icon']} />
               <CustomText style={styles.BuyInTicketValue}>(Ticket)</CustomText>
             </View>
           ) : (
-            <View style={styles.IconRowWrapperEntry}>
+            <View testID={`${testID}-buy-in`} style={styles.IconRowWrapperEntry}>
               <CustomText style={styles.BuyInValue}>
                 ₹{convertNumberToCommasKLC(buyIn, true, false, true)}
               </CustomText>
@@ -123,7 +126,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
         <View style={styles.FooterInfoContainer}>
           <View style={[styles.IconRowWrapper, styles.FirstPrizeContainer]}>
             {toolTip(() => (
-              <View style={styles.Row}>
+              <View testID={`${testID}-footer-left`} style={styles.Row}>
                 <CustomImage
                   style={styles.PlayerIcon}
                   source={images[timerTournament ? 'image_time_bomb' : 'image_first_position_win']}
@@ -138,7 +141,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
           </View>
         </View>
         <View style={[styles.GameTypeBadge, Presets[gameId]]}>
-          <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId] : GameVariants[0]}</CustomText>
+          <CustomText testID={`${testID}-mini-game`} style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId] : GameVariants[0]}</CustomText>
         </View>
       </View>
     </CustomPressable>

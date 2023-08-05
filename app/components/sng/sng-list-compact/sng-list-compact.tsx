@@ -106,6 +106,7 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
 
   return (
       <CustomHorizontalList
+        testID='games-lobby-tournaments-sng-horizontal-list'
         keyExtractor={(item, index) => (`SIT_AND_GO-${String(index)}`)}
         containerStyle={styles.SectionBannerContainer}
         contentContainerStyle={styles.SngScrollableView}

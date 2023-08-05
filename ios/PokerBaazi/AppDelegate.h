@@ -12,6 +12,7 @@
 #import <UserNotifications/UserNotifications.h>
 #import <CleverTap.h>
 #import <CleverTap+InAppNotifications.h>
+#import <Plotline/Plotline.h>
 
 #import <RNBootSplash.h>
 #import <Firebase.h>

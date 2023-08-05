@@ -197,7 +197,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
             editable={false}
             underlineColorAndroid={null}
           />
-          <View style={styles.MeterContainer}>
+          <View testID='game-table-hand-strength-meter' style={styles.MeterContainer}>
           {
             handStrengthDetails.map((handStrength, index) => (
               <View key={handStrength.rank} ref={barColorRefs[index]} style={styles.Bars} />

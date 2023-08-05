@@ -1,7 +1,7 @@
 import { Alert } from 'react-native'
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent, RootNavigation } from '@utils'
+import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent, RootNavigation, trackPlotlineScreenViewedEvent } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { ApiService, Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION } from '@services'
 
@@ -321,6 +321,8 @@ const rootNavStateActions = (self) => {
           trackScreenView(currentRouteName)
           trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName }).then(() => {})
         }
+
+        trackPlotlineScreenViewedEvent(currentRouteName)
         Device.isDebug && Logger.tron.log(currentRouteName)
       }
       routeName.current = currentRouteName

@@ -5,4 +5,5 @@ export interface SectionCardProps {
   navigateTo?: string,
   options?: any
   timer?: number
+  testID?: string
 }

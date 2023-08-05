@@ -73,6 +73,16 @@
 				<string>$(BRANCH_URI_SCHEME)</string>
 			</array>
 		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>plotline-a1048</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>plotline-a1048</string>
+			</array>
+		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>

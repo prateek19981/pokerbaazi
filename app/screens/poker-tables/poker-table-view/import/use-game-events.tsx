@@ -1,10 +1,10 @@
 import { Logger } from '@baazi-games/rn-services-logger'
 import { useCallback, useEffect, useRef } from 'react'
 
-import { config } from '@config'
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images, SoundType } from '@utils'
-import { GAME_ID, SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images, getGameListType, PLOTLINE_EVENTS, SoundType, trackPlotlineEvent } from '@utils'
+import { GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { useStores } from '@models'
+import { config } from '@config'
 import { Sentry } from '@services'
 import { translate } from '@translate'
 
@@ -1536,6 +1536,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           modals.postBlinds.current?.hide()
           modals.playerAction?.current?.show(params)
           modals.raiseAction?.current?.setData(params)
+          trackPlotlineEvent(PLOTLINE_EVENTS.GAME_TABLE_ACTION_BUTTONS_SHOWN, {
+            table_id: table?.roomId,
+            list_type: getGameListType(gameState),
+            game_type: GameVariants[gameState?.gameId],
+            big_blind: gameState.gameBigBlind,
+            room_id: table.roomId
+          })
         }
       } else if (event === 'table-player-tutorial-action-show') {
         if (params.userStatus === 'none') {

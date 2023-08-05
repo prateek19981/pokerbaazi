@@ -869,11 +869,11 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             </View>
           </View>
 
-          <View ref={playerStatsViewRef} style={styles.PlayerStatsContainer}>
+          <View testID='game-table-player-info-player-stats' ref={playerStatsViewRef} style={styles.PlayerStatsContainer}>
             <PlayerStats/>
           </View>
 
-          <View ref={opponentViewRef}>
+          <View testID='game-table-player-info-opponents-details' ref={opponentViewRef}>
             <OpponentDetails/>
           </View>
 
@@ -881,7 +881,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             <ThrowingObjects/>
           </View>
 
-          <View ref={lottiesViewRef} style={styles.LottieContainer}>
+          <View testID='game-table-player-info-emoji' ref={lottiesViewRef} style={styles.LottieContainer}>
             <Emojis/>
           </View>
 

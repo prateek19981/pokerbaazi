@@ -78,7 +78,7 @@ export const GameListFunFormats: FunctionComponent<GameListFunFormatsProps> = (p
   }
 
   return (
-    <View style={styles.SectionContainer}>
+    <View testID='game-list-fun-format-item' style={styles.SectionContainer}>
       <Animated.View style={[styles.AnimatedDescription, opacityStyle]}>
         <CustomImage source={images['emoji_image_14']} style={styles.FunImage}/>
         <CustomText style={styles.SectionMainTitle}>Try these{`\n`}fun formats</CustomText>

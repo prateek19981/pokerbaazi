@@ -277,7 +277,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
   return (
     <>
-      <AnimatedPress style={[styles.Container, style, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance}>
+      <AnimatedPress testID={`game-table-block-player-${seatIndex}`} style={[styles.Container, style, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance}>
         <SeatButton duration={DURATION} ref={seatRef} blocksNotInitialized={blocksNotInitialized} />
         <Animated.View style={[styles.TypesContainer, typesStyle]}>
           <CustomImage style={styles.TypesBackground} resizeMode={'stretch'} source={backgroundSource} />
@@ -372,7 +372,7 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
   }))
 
   return (
-    <View ref={containerRef} pointerEvents={'none'} style={[styles.Players, containerStyle]}>
+    <View testID='game-table-block-player-placeholder' ref={containerRef} pointerEvents={'none'} style={[styles.Players, containerStyle]}>
       <View style={[styles.Avatar, { transform: [{ translateY: -0.0125 }] }]}>
         <CustomImage style={styles.Flare} resizeMode={'contain'} source={flareSource} />
         <CustomImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />

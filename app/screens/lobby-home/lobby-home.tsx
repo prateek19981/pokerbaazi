@@ -4,7 +4,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { ContactSupportButton, CustomAudio, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
-import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS, initPlotline, logoutPlotline } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -45,7 +45,7 @@ const HeaderRightComponent = observer(() => {
         }}
       />
       {Device.isFull && (
-        <CustomTouchableOpacity onPress={navigateToNotifications}>
+        <CustomTouchableOpacity testID='header-notification' onPress={navigateToNotifications}>
           <IconHeader
             icon="header-notification"
             color={isDark ? colors.palette.white : colors.palette.black}
@@ -231,12 +231,16 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
         handleDeviceLanguage()
 
+        // Init plotline
+        initPlotline(navigation, store)
+
       } catch (err) {
         console.log('ERROR', err)
       }
     })()
     return () => {
       branchUnsubscribe.current && branchUnsubscribe.current()
+      logoutPlotline()
     }
   }, [])
 

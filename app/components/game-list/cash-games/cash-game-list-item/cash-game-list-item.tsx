@@ -29,7 +29,7 @@ const featuredInfoData = {
     showMore: false,
     showMoreText: 'homeCashGame.rabbitShowMoreText',
     height: 70,
-    width: 230
+    width: 230,
   },
   turbo: {
     iconName: 'turbo',
@@ -39,7 +39,7 @@ const featuredInfoData = {
     showMore: false,
     showMoreText: 'homeCashGame.turboShowMoreText',
     height: 56,
-    width: 220
+    width: 220,
   },
   rit: {
     iconName: 'rit',
@@ -49,7 +49,7 @@ const featuredInfoData = {
     showMore: false,
     showMoreText: 'homeCashGame.ritShowMoreText',
     height: 70,
-    width: 230
+    width: 230,
   },
   replayer: {
     iconName: 'replay',
@@ -59,7 +59,7 @@ const featuredInfoData = {
     showMore: false,
     showMoreText: 'homeCashGame.replayerShowMoreText',
     height: 70,
-    width: 230
+    width: 230,
   },
   leaderboard: {
     iconName: '',
@@ -69,7 +69,7 @@ const featuredInfoData = {
     showMore: false,
     showMoreText: 'homeCashGame.leaderboardsShowMoreText',
     height: 60,
-    width: 230
+    width: 230,
   },
 }
 
@@ -89,14 +89,26 @@ const getBlindsText = (item) => {
   }
 }
 
-const DataItem = (props:any) => {
-  const { type, ImageSource, label, value, containerStyle, styles, activeTableCount = 0, isLoading = false, isDark = false, iconType = 'image' } = props
-  const showActiveTableBadge: boolean = (label === 'Blinds' && activeTableCount)
+const DataItem = (props: any) => {
+  const {
+    type,
+    ImageSource,
+    label,
+    value,
+    containerStyle,
+    styles,
+    activeTableCount = 0,
+    isLoading = false,
+    isDark = false,
+    iconType = 'image',
+    testID,
+  } = props
+  const showActiveTableBadge: boolean = label === 'Blinds' && activeTableCount
   const isDataLoading = isLoading && ['Min Buy-in', 'Playing'].includes(label)
   const shimmerColors = isDark ? darkShimmerColors : lightShimmerColors
   if (type === 'big-label') {
     return (
-      <View style={containerStyle}>
+      <View testID={`${testID}-${label}-big-label`} style={containerStyle}>
         <View style={styles.BigLabelContainer}>
           <CustomText style={styles.BigLabelContentValue}>{value}</CustomText>
         </View>
@@ -106,47 +118,48 @@ const DataItem = (props:any) => {
   } else {
     return (
       <View style={containerStyle}>
-        <View style={styles.ContentIconContainer}>
-          {
-            iconType === 'image'
-              ? <CustomImage style={styles.ContentIcon} source={ImageSource} />
-              : <ImageSource width={14} height={14} style={styles.ContentIconSvg} />
-          }
+        <View testID={`${testID}-${label}-image`} style={styles.ContentIconContainer}>
+          {iconType === 'image' ? (
+            <CustomImage style={styles.ContentIcon} source={ImageSource} />
+          ) : (
+            <ImageSource width={14} height={14} style={styles.ContentIconSvg} />
+          )}
         </View>
         <View style={styles.PlayingCountContainer}>
-          {
-            !isDataLoading
-              ? <CustomText style={styles.ContentValue}>{value}</CustomText>
-              : <CustomShimmerPlaceholder style={styles.ShimmerValuePlaceholder} shimmerColors={shimmerColors} />
-          }
-          {
-            showActiveTableBadge
-              ? (
-                <View style={styles.PlayingIconWrapper} >
-                  <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
-                  <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
-                </View>
-                )
-              : null
-          }
+          {!isDataLoading ? (
+            <CustomText testID={`${testID}-${label}-${value}`} style={styles.ContentValue}>
+              {value}
+            </CustomText>
+          ) : (
+            <CustomShimmerPlaceholder style={styles.ShimmerValuePlaceholder} shimmerColors={shimmerColors} />
+          )}
+          {showActiveTableBadge ? (
+            <View testID={`${testID}-${label}-active-badge`} style={styles.PlayingIconWrapper}>
+              <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
+              <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
+            </View>
+          ) : null}
         </View>
-        <CustomText style={styles.ContentText}>{label}</CustomText>
+        <CustomText testID={`${testID}-${label}`} style={styles.ContentText}>
+          {label}
+        </CustomText>
       </View>
     )
   }
 }
 
-const GameTypeBadge = ({ gameId = 1, styles }) => {
-
+const GameTypeBadge = ({ gameId = 1, styles, testID }) => {
   return (
-    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId], gameId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}>
+    <View
+      testID={`${testID}-game-type-badge`}
+      style={[styles.GameTypeBadge, GameVariantColorPresets[gameId], gameId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}
+    >
       <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomText>
     </View>
   )
 }
 
 const FeaturedIcon = ({ styles, isDark, name, featureTooltipRef }) => {
-
   const onPress = useRef((e) => {
     const data = {
       visible: true,
@@ -158,8 +171,13 @@ const FeaturedIcon = ({ styles, isDark, name, featureTooltipRef }) => {
       showMoreText: featuredInfoData[name]?.showMoreText,
       height: featuredInfoData[name]?.height,
       width: featuredInfoData[name]?.width,
-      top: e.nativeEvent.pageY - featuredInfoData[name]?.height - e.nativeEvent.locationY - (CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT) - TOOLTIP_ADJ,
-      left: e.nativeEvent.pageX - e.nativeEvent.locationX - 16
+      top:
+        e.nativeEvent.pageY -
+        featuredInfoData[name]?.height -
+        e.nativeEvent.locationY -
+        (CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT) -
+        TOOLTIP_ADJ,
+      left: e.nativeEvent.pageX - e.nativeEvent.locationX - 16,
     } as FEATURE_TOOL_TIP
     featureTooltipRef.current.setTooltipData(data)
   }).current
@@ -177,8 +195,9 @@ const FeaturedIcon = ({ styles, isDark, name, featureTooltipRef }) => {
 }
 
 const InformationFooter = ({ styles, isDark, rabbit, replayer, turbo, lbPrize, rit, featureTooltipRef }) => {
-
-  const leaderboardDescription = lbPrize ? getTranslation(featuredInfoData['leaderboard']?.description).replace('__LB_PRIZE__', `${convertNumberToCommasKLC(lbPrize)}`) : ''
+  const leaderboardDescription = lbPrize
+    ? getTranslation(featuredInfoData['leaderboard']?.description).replace('__LB_PRIZE__', `${convertNumberToCommasKLC(lbPrize)}`)
+    : ''
 
   const onLeaderboardPress = useRef((e) => {
     const data = {
@@ -191,8 +210,13 @@ const InformationFooter = ({ styles, isDark, rabbit, replayer, turbo, lbPrize, r
       showMoreText: featuredInfoData['leaderboard']?.showMoreText,
       height: featuredInfoData['leaderboard']?.height,
       width: featuredInfoData['leaderboard']?.width,
-      top: e.nativeEvent.pageY - featuredInfoData['leaderboard']?.height - e.nativeEvent.locationY - (CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT) - TOOLTIP_ADJ,
-      left: e.nativeEvent.pageX - e.nativeEvent.locationX
+      top:
+        e.nativeEvent.pageY -
+        featuredInfoData['leaderboard']?.height -
+        e.nativeEvent.locationY -
+        (CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT) -
+        TOOLTIP_ADJ,
+      left: e.nativeEvent.pageX - e.nativeEvent.locationX,
     } as FEATURE_TOOL_TIP
     featureTooltipRef.current.setTooltipData(data)
   }).current
@@ -200,25 +224,23 @@ const InformationFooter = ({ styles, isDark, rabbit, replayer, turbo, lbPrize, r
   return (
     <View style={styles.CardViewFooter}>
       <View style={styles.FeatureContainer}>
-        { rabbit ? <FeaturedIcon name={'rabbit'} styles={styles} isDark={isDark} featureTooltipRef={featureTooltipRef} /> : null}
-        { replayer ? <FeaturedIcon name={'replayer'} styles={styles} isDark={isDark} featureTooltipRef={featureTooltipRef} /> : null}
-        { rit ? <FeaturedIcon name={'rit'} styles={styles} isDark={isDark} featureTooltipRef={featureTooltipRef} /> : null}
-        { turbo ? <FeaturedIcon name={'turbo'} styles={styles} isDark={isDark} featureTooltipRef={featureTooltipRef} /> : null}
+        {rabbit ? <FeaturedIcon name={'rabbit'} styles={styles} isDark={isDark} featureTooltipRef={featureTooltipRef} /> : null}
+        {replayer ? <FeaturedIcon name={'replayer'} styles={styles} isDark={isDark} featureTooltipRef={featureTooltipRef} /> : null}
+        {rit ? <FeaturedIcon name={'rit'} styles={styles} isDark={isDark} featureTooltipRef={featureTooltipRef} /> : null}
+        {turbo ? <FeaturedIcon name={'turbo'} styles={styles} isDark={isDark} featureTooltipRef={featureTooltipRef} /> : null}
       </View>
-      {
-        lbPrize
-          ? <CustomPressable animated={false} style={styles.LeaderboardInfoContainer} onPress={onLeaderboardPress}>
-              <View style={styles.LeaderboardEdge} />
-              <CustomImage source={images.image_cash_item_leaderboard} style={styles.LeaderboardPrizeIcon} />
-              <CustomText style={styles.LeaderboardPrizeText}>{`Win ${convertNumberToCommasKLC(lbPrize)} Daily`}</CustomText>
-            </CustomPressable>
-          : null
-      }
+      {lbPrize ? (
+        <CustomPressable animated={false} style={styles.LeaderboardInfoContainer} onPress={onLeaderboardPress}>
+          <View style={styles.LeaderboardEdge} />
+          <CustomImage source={images.image_cash_item_leaderboard} style={styles.LeaderboardPrizeIcon} />
+          <CustomText style={styles.LeaderboardPrizeText}>{`Win ${convertNumberToCommasKLC(lbPrize)} Daily`}</CustomText>
+        </CustomPressable>
+      ) : null}
     </View>
   )
 }
 
-const PracticeGameBadge = (props:any) => {
+const PracticeGameBadge = (props: any) => {
   const { styles } = props
   return (
     <View style={styles.PracticeGameContainer}>
@@ -230,10 +252,10 @@ const PracticeGameBadge = (props:any) => {
   )
 }
 
-const VipBadge = (props:any) => {
+const VipBadge = (props: any) => {
   const { styles, imageUrl, imageWidth = 0, imageHeight = 0 } = props
   return (
-    <View style={styles.CardViewGradient} >
+    <View style={styles.CardViewGradient}>
       <View style={styles.VipTagView}>
         <CustomImage resizeMode={'contain'} style={{ width: imageWidth, height: imageHeight }} source={{ uri: imageUrl }} />
       </View>
@@ -242,13 +264,38 @@ const VipBadge = (props:any) => {
 }
 
 const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
-
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, onLongPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false, containerStyle } = props
+  const {
+    item,
+    onPress,
+    onLongPress,
+    gameListType = GAME_LIST_TYPE.CASH_GAME,
+    activeTableCount = 0,
+    isLoading = false,
+    isRecentlyPlayed = false,
+    containerStyle,
+  } = props
 
-  const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, imageUrl, imageWidth, imageHeight, listType, roomName, newGameEngine, configId, lbPrize, turbo, rit, rabbit, replayer } = item
+  const {
+    gameId = 0,
+    playersCount = 0,
+    minBuyIn = 0,
+    coinType = COIN_TYPE.CASH,
+    imageUrl,
+    imageWidth,
+    imageHeight,
+    listType,
+    roomName,
+    newGameEngine,
+    configId,
+    lbPrize,
+    turbo,
+    rit,
+    rabbit,
+    replayer,
+  } = item
 
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
 
@@ -275,7 +322,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: getBlindsText(item),
       label: 'Blinds',
       containerStyle: styles.TopContent,
-      activeTableCount
+      activeTableCount,
     },
     {
       key: 'playing',
@@ -285,71 +332,87 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       value: playersCount || 0,
       label: 'Playing',
       containerStyle: styles.MiddleContent,
-      activeTableCount
+      activeTableCount,
     },
-    isPracticeGame ? {
-      key: 'min-buy-in',
-      type: 'big-label',
-      value: 'FREE',
-      label: 'Buy-in',
-      containerStyle: styles.BottomContentFree,
-      activeTableCount
-    } : {
-      key: 'min-buy-in',
-      type: 'default',
-      iconType: 'image',
-      ImageSource: images.image_games_tournament_entry,
-      value: convertNumberToCommasKLC(minBuyIn, true, false, false),
-      label: 'Min Buy-in',
-      containerStyle: styles.BottomContent,
-      activeTableCount
-    }
+    isPracticeGame
+      ? {
+          key: 'min-buy-in',
+          type: 'big-label',
+          value: 'FREE',
+          label: 'Buy-in',
+          containerStyle: styles.BottomContentFree,
+          activeTableCount,
+        }
+      : {
+          key: 'min-buy-in',
+          type: 'default',
+          iconType: 'image',
+          ImageSource: images.image_games_tournament_entry,
+          value: convertNumberToCommasKLC(minBuyIn, true, false, false),
+          label: 'Min Buy-in',
+          containerStyle: styles.BottomContent,
+          activeTableCount,
+        },
   ]
+
+  const testID = `games-lobby-cash-item-${gameId}-${getBlindsText(item)}`
 
   return (
     <CustomPressable
-    unstable_pressDelay={150}
-    useRn={true}
-    animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-    cardView={true}
-    onPress={onItemPress}
-    onLongPress={onItemLongPress}
-    style={[
-      styles.Container,
-      styles.CardView,
-      showCustomPracticeBadge && styles.CardViewCustomPractice,
-      containerStyle,
-      showFooter && styles.CardViewWithFooter,
-      gameId === GAME_ID.SUPER_HOLD_EM && styles.SuperCardViewGradient
-    ]}
+      testID={testID}
+      unstable_pressDelay={150}
+      useRn={true}
+      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
+      cardView={true}
+      onPress={onItemPress}
+      onLongPress={onItemLongPress}
+      style={[
+        styles.Container,
+        styles.CardView,
+        showCustomPracticeBadge && styles.CardViewCustomPractice,
+        containerStyle,
+        showFooter && styles.CardViewWithFooter,
+        gameId === GAME_ID.SUPER_HOLD_EM && styles.SuperCardViewGradient,
+      ]}
     >
-      { imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null }
+      {imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null}
 
-      { newGameEngine && !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null }
+      {newGameEngine && !Device.isRelease ? (
+        <CustomText style={styles.TestLabel}>
+          {roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}
+        </CustomText>
+      ) : null}
 
       <View style={styles.DetailsContainer}>
-
-        { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
+        {showCustomPracticeBadge && <View style={styles.PracticeIndicator} />}
 
         <View style={styles.ContentContainer}>
-        { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} />) }
+          {dataItems.map((dataItem) => (
+            <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} testID={testID} />
+          ))}
         </View>
-
       </View>
 
-      { showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null }
+      {showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null}
 
-      <GameTypeBadge gameId={gameId} styles={styles}/>
+      <GameTypeBadge testID={testID} gameId={gameId} styles={styles} />
 
-      {showFooter
-        ? <>
-            <InformationFooter styles={styles} isDark={isDark} lbPrize={lbPrize} rit={rit} turbo={turbo} rabbit={rabbit} replayer={replayer} featureTooltipRef={featureTooltipRef}/>
-            <CashGameListItemFeatureTooltip ref={featureTooltipRef} />
-          </>
-        : null
-      }
+      {showFooter ? (
+        <>
+          <InformationFooter
+            styles={styles}
+            isDark={isDark}
+            lbPrize={lbPrize}
+            rit={rit}
+            turbo={turbo}
+            rabbit={rabbit}
+            replayer={replayer}
+            featureTooltipRef={featureTooltipRef}
+          />
+          <CashGameListItemFeatureTooltip ref={featureTooltipRef} />
+        </>
+      ) : null}
     </CustomPressable>
-
   )
 }
 

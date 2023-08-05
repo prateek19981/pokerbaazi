@@ -111,11 +111,12 @@ export interface BlockCardsFanProps {
   ref?: Ref<BlockDealCardRef>
   numberOfCards: number
   fanCardOpen: Animated.SharedValue<number>,
+  seatId: number
 }
 
 export const BlockCardsFan = forwardRef((props: BlockCardsFanProps, ref :ForwardedRef<BlockCardsFanRef>) => {
 
-  const { numberOfCards, fanCardOpen } = props
+  const { numberOfCards, fanCardOpen, seatId } = props
 
   const [source, setSource] = useState(cardFans['classic'][numberOfCards])
 
@@ -133,7 +134,7 @@ export const BlockCardsFan = forwardRef((props: BlockCardsFanProps, ref :Forward
   }))
 
   return (
-    <Animated.View style={[styles.CardFan, cardStyle]} pointerEvents={'none'}>
+    <Animated.View testID={`game-table-block-deal-cards-fan-${seatId}`} style={[styles.CardFan, cardStyle]} pointerEvents={'none'}>
       <CustomImage style={styles.CardFan} resizeMode={'contain'} source={source} />
     </Animated.View>
   )
@@ -322,7 +323,7 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
   }, [])
 
   return (
-    <AnimatedPress style={[styles.Container, styles.Shadow, containerStyle]} onPress={onHandlerPress}>
+    <AnimatedPress testID={`game-table-block-deal-cards-${seatId}`} style={[styles.Container, styles.Shadow, containerStyle]} onPress={onHandlerPress}>
       <ReanimatedCustomImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
       <ReanimatedCustomImage source={SHOW_CARD_ICON} style={[styles.ShowCardIcon, ShowCardIconStyle]}/>
       {showBezel && <Animated.View style={[styles.BorderStyle, styles.Bezel, BezelStyle]} >
@@ -832,6 +833,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
           ref={ref => { cardFanRefs.current[seatId] = ref }}
           numberOfCards={points.numberOfCards}
           fanCardOpen={values.fanCardOpen}
+          seatId={seatId}
         />
       )
     }

@@ -57,17 +57,17 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
         <Tab.Screen
           key={name}
           name={name}
-          options={{ tabBarIcon: () => renderIcon(icon, isSvg, name) }}
+          options={{ tabBarIcon: () => renderIcon(icon, isSvg, name), tabBarTestID: `games-lobby-tournaments-details-tab-${name}` }}
           listeners={{
-            tabPress: e => {
+            tabPress: (e) => {
               trackCustomEventFirebase(TRACK_EVENTS.TOUR_TAB_CHANGED, store.AuthStore, {
-                screenName: store.NavigationState.currentRouteName || "",
-                tabName: name
+                screenName: store.NavigationState.currentRouteName || '',
+                tabName: name,
               })
-            }
+            },
           }}
         >
-          {props => <Screen {...props} tourney={tourney} />}
+          {(props) => <Screen {...props} tourney={tourney} />}
         </Tab.Screen>
       ))}
     </Tab.Navigator>

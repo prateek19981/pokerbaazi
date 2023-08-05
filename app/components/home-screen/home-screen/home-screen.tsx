@@ -31,7 +31,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const { fullHomeConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
-  const { isM0M3User, appLanguage } = store.AppStateStore
+  const { isM0M3User, appLanguage, appSessionCount } = store.AppStateStore
   const { isUsernameChangeAllowed, personalisedTargets, kycRemainingSteps } = store.UserStore
   const { userNickname = '' } = store.AuthStore
   const { ftdBonus } = store.UserStore
@@ -88,6 +88,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         ftdFeaturedCode={ftdBonus.ftdFeaturedCode}
         showKycTile={showKycTile}
         appLanguage={appLanguage}
+        appSessionCount={appSessionCount}
         key={`section-${item.key}-${index}`}
         activeTargets={personalisedTargets?.activeTargets || []}
       />

@@ -11,4 +11,5 @@ export interface CardViewProps {
   shadowRatio?: number
   isShowAnimation?: boolean,
   isTouchable?: boolean,
+  testID?: string
 }
