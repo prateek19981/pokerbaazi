@@ -35,10 +35,10 @@ export const AppDebug = observer(() => {
 
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
-  const navigateTo = useRef((item) => {
+  const navigateTo = useRef((item: { redirectionParams: { redirectionUrl: string } }) => {
     if (item.redirectionParams?.redirectionUrl === config.POKER_SHOTS) {
       item.redirectionParams.redirectionUrl = item.redirectionParams.redirectionUrl
-        .replace('__USER_ID_', store.AuthStore.userId)
+        .replace('__USER_ID__', store.AuthStore.userId)
         .replace('__AUTH_TOKEN__', ApiService.getInstance().getAuthToken())
     }
     deeplinkNavigate(navigation, item, store)

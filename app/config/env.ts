@@ -92,7 +92,7 @@ export default {
   PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',
 
   RESPONSIBLE_GAMING_URL: "https://www.pokerbaazi.com/responsible-gaming",
-  POKER_SHOTS: "https://pokershots-ui-pb-qa.alphabetabox.com?authToken=__AUTH_TOKEN__&userId=__USER_ID__",
+  POKER_SHOTS: "https://psf.pokerbaazi.com/?authToken=__AUTH_TOKEN__&userId=__USER_ID__",
 
   // APP DEEP-LINKS
   HOW_TO_PLAY_SNG: 'https://pokerbaazi.app.link/e/sit-go-mobile',

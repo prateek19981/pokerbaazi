@@ -129,6 +129,7 @@ export const coreEnv = {
   // M-SITE PAGES
   LEADERBOARD_COIN_MSITE: 'https://mobile.alphabetabox.com/static-web/coins-msite.html',
   CASHIER_FAQ_MSITE: 'https://mobile.alphabetabox.com/static-web/faq-deposit.html',
+  POKER_SHOTS: "https://pokershots-ui-pb-qa.alphabetabox.com?authToken=__AUTH_TOKEN__&userId=__USER_ID__",
 
   PUSHER_CONFIG: {
     CLUSTER: 'ap2',
