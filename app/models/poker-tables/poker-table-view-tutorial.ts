@@ -75,8 +75,6 @@ const pokerTableGameState = (self) => ({
   isJoiningSimilarTable: false,
 
   replacingTableData: null,
-
-  playersVisibleOnTable: true
 })
 
 const pokerTableModelHooks = (self) => ({
@@ -490,10 +488,6 @@ const pokerTableSetActions = (self) => ({
   setTableExited(value: boolean) {
     self.tableExited = value
   },
-
-  setPlayersVisibility(value:boolean) {
-    if (value !== self.playersVisibleOnTable) self.playersVisibleOnTable = value
-  }
 
 })
 

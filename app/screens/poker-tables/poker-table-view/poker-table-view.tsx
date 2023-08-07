@@ -145,10 +145,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         table.eventQueueManager.executeEventQueue(true)
       }
 
-      if (!table.isTutorial && table.isReady && !table.playersVisibleOnTable) {
-        table.showInvisiblePlayers()
-      }
-
       // Case - When game started event comes after Table is Ready and before executing Event queue
       // this causes invisible player issue, so adding events table-zoom-players-show and table-hide-finding-opponents
       // in event queue if event queue is not executed

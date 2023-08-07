@@ -83,8 +83,6 @@ const pokerTableGameState = (self) => ({
   isJoiningSimilarTable: false,
 
   replacingTableData: null,
-
-  playersVisibleOnTable: true
 })
 
 const pokerTableModelHooks = (self) => ({
@@ -812,10 +810,6 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
 
-  setPlayersVisibility(value:boolean) {
-    if (value !== self.playersVisibleOnTable) self.playersVisibleOnTable = value
-  }
-
 })
 
 const pokerTableEventActions = (self) => ({
@@ -961,15 +955,6 @@ const pokerTableEventActions = (self) => ({
       return await self.c.topUpUserChips(topupAmount, null, self.roomId)
     }
   },
-
-  showInvisiblePlayers() {
-    if (!self.playersVisibleOnTable) {
-      const gameState = {
-        seats: self.c.gameState.userSeats
-      }
-      self.eventQueueManager.emit('model', 'table-player-init', gameState)
-    }
-  }
 
 })
 
