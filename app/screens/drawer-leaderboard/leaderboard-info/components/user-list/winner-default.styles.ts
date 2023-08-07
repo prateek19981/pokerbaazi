@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
     height: 30,
     transform: [{ rotate: '180deg' }],
   } as ViewStyle,
-  buttonsContainer: {
+  ButtonsContainer: {
     position: 'absolute',
     flexDirection: 'row',
     justifyContent: 'space-between',

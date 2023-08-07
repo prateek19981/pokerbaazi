@@ -60,9 +60,7 @@ export interface SharedComponentsRef {
   commonModal: MutableRefObject<any>
   buyIn: MutableRefObject<any>
   removeChips: MutableRefObject<any>
-
   personalisedTarget: MutableRefObject<any>
-  leaderboardButton: MutableRefObject<any>
 }
 
 export const useGameSharedComponents = function() {
@@ -88,7 +86,6 @@ export const useGameSharedComponents = function() {
     background: useRef(new Array(3).fill(null)),
     removeChips: useRef<Modal>(null),
     personalisedTarget: useRef<Modal>(null),
-    leaderboardButton: useRef<any>(null)
   }
 
   const modals = useMemo(() => (

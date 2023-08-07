@@ -32,7 +32,6 @@ import { biometricsConfig } from './static-biometrics-config'
 import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameConfig } from './cash-game-config'
 import { homeVideoConfig } from './home-video-config'
-import { leaderboardDashboardConfig } from './leaderboard-dashboard-config'
 import { learnVideoConfig } from './learn-video-config'
 import { updateUsernameConfig } from './static-update-username-config'
 import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
@@ -92,7 +91,6 @@ export const AppStaticConfigData = {
   sitAndGoConfig,
   cashGameConfig,
   homeVideoConfig,
-  leaderboardDashboardConfig,
   learnVideoConfig,
   updateUsernameConfig,
   howToPlayPokerTileConfig,
@@ -161,6 +159,7 @@ const staticConfigActions = (self) => ({
         if (data.satelliteDescriptionConfig) self.satelliteDescriptionConfig = data.satelliteDescriptionConfig
 
         if (data.leaderboardConfig) self.leaderboardConfig = data.leaderboardConfig
+        self.leaderboardConfig = AppStaticConfigData.leaderboardConfig
 
         if (data.ftdHomeTileConfig) self.ftdHomeTileConfig = data.ftdHomeTileConfig
 
@@ -191,8 +190,6 @@ const staticConfigActions = (self) => ({
         if (data.supportConfig) self.supportConfig = data.supportConfig
 
         if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
-
-        if (data.leaderboardDashboardConfig) self.leaderboardDashboardConfig = data.leaderboardDashboardConfig
 
         if (data.learnVideoConfig) self.learnVideoConfig = data.learnVideoConfig
 
@@ -356,7 +353,6 @@ export const AppStaticConfigModel = types
     sitAndGoConfig: types.frozen<any>(AppStaticConfigData.sitAndGoConfig),
     cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
     homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
-    leaderboardDashboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardDashboardConfig),
     learnVideoConfig: types.frozen<any>(AppStaticConfigData.learnVideoConfig),
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     supportConfig: types.frozen<any>(AppStaticConfigData.supportConfig),

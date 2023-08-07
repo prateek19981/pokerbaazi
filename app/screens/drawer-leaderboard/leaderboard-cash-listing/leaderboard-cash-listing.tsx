@@ -1,0 +1,94 @@
+import React, { useEffect, useState } from 'react'
+import { View } from 'react-native'
+import { observer } from 'mobx-react-lite'
+
+import { ScreenHeader, FilterButtons, LoadProgress } from '@components'
+import { useStores } from '@models'
+import { useTheme } from '@theme'
+import { LeaderboardGameType } from '@constants'
+
+import { LeaderboardList, FloatingRedirection, CurrentPromotion } from '../leaderboard-components'
+
+import { styles } from './leaderboard-cash-listing.styles'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+
+export const CashLeaderboardListing = observer((props: any) => {
+  const { colors } = useTheme()
+
+  const { title, promotionTitle, promotionIcon, promotionPrize, promotionType, promotionDescription, selectedPromotionIndex, prizeTitle } = props.route.params
+
+  const store = useStores()
+
+  const [isLoading, setLoading] = useState(false)
+
+  const { cashLeaderboardData, filteredCashLeaderBoard, filterDetails } = store.LeaderboardStore
+
+  const banners = promotionType === 'lic' ? store?.AppConfigStore?.licBanners : store?.AppConfigStore?.cashSmashBanners
+
+  const loadData = async () => {
+    try {
+      setLoading(true)
+      await store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard)
+      setLoading(false)
+    } catch (error) {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    (async () => {
+      if (!cashLeaderboardData.length) {
+        loadData()
+      }
+    })()
+
+    return () => {
+      store.LeaderboardStore.filterDetails.clearTimeFilters()
+    }
+  }, [])
+
+  return (
+    <View style={styles.Container}>
+      <ScreenHeader title={title} containerStyle={styles.HeaderContainer} />
+
+      <CurrentPromotion
+        containerStyle={styles.Promotion}
+        title={promotionTitle}
+        icon={promotionIcon}
+        prize={promotionPrize}
+        prizeTitle={prizeTitle}
+        subTitle={promotionDescription}
+      />
+      <View style={[styles.FilterContainer, banners?.length && styles.FilterContainerBanners]}>
+        <FilterButtons
+          filters={filterDetails.filters}
+          onFilterPress={(item) => {
+            if (item?.selected) {
+              trackEventCleverTap(
+                TRACK_EVENTS.LEADERBOARD_FILTER_APPLIED,
+                store.AuthStore,
+                { stake: props.route.params?.title, time_slot: item?.title },
+                true,
+              )
+            }
+            filterDetails.applyFilters(item)
+          }}
+          selectedColor={colors.palette.whiteEA}
+        />
+      </View>
+      <View style={styles.FlatListContainer}>
+        {isLoading ? (
+          <LoadProgress />
+        ) : (
+          <LeaderboardList
+            listData={filteredCashLeaderBoard}
+            listType={'cash'}
+            promotionType={promotionType}
+            selectedPromotionIndex={selectedPromotionIndex}
+          />
+        )}
+      </View>
+      <FloatingRedirection type={'cash'} goBackRoute={'Leaderboards'} animated={true} />
+    </View>
+  )
+})

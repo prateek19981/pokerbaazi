@@ -13,7 +13,7 @@ import notStarted from '../../../assets//lottie/leaderboard-not-started.json'
 import { UserRank } from '../user-rank/user-rank'
 
 import { ListItemProps, UserListProps } from './user-list.props'
-import { makeStyles } from './user-list.styles.v2'
+import { makeStyles } from './user-list.styles'
 import { WinnersDefault } from './winners-default'
 import { FlashList } from '@shopify/flash-list'
 import { LEADERBOARD_INFO_COLOR_CONFIG, LEADERBOARD_RANK_TOOLTIP, STAKES_IMAGE_BACKGROUND } from '@constants'
@@ -23,7 +23,6 @@ import GoldMedal from '../../../assets/gold-medal.svg'
 import SilverMedal from '../../../assets/silver-medal.svg'
 import BronzeMedal from '../../../assets/bronze-medal.svg'
 
-const badgesIndex = [3, 4, 5]
 enum LIST_SECTIONS {
   EMPTY_VIEW = 'EMPTY_VIEW',
   PRIZE_STRUCTURE = 'PRIZE_STRUCTURE',

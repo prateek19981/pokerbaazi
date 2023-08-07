@@ -1,1 +1,1 @@
-export * from './leaderboard-user-stats-v2'
+export * from './leaderboard-user-stats'

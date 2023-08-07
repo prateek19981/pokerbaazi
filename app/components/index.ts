@@ -116,6 +116,7 @@ export * from './cashier-payment-pending'
 export * from './payment-nudge'
 export * from './contact-support-button'
 export * from './contact-support-menu'
+export * from './gradient-border'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

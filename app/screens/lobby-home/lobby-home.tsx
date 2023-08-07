@@ -11,7 +11,7 @@ import { translate } from '@translate'
 import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
 
 import { AppLanguage } from '../../models/app-state'
-import { LeaderboardCongratulations } from '../drawer-leaderboard/components/leaderboard-congratulations/leaderboard-congratulations'
+import { LeaderboardCongratulations } from '../drawer-leaderboard/leaderboard-components'
 import { makeStyles } from './lobby-home.styles'
 
 const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']

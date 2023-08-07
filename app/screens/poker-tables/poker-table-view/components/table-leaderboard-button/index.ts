@@ -1,1 +1,1 @@
-export * from './table-leaderboard-button-v2'
+export * from './table-leaderboard-button'

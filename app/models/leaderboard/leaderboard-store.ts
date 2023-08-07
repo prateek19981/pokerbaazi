@@ -161,6 +161,7 @@ const leaderboardActions = (self) => ({
   fetchMyLeaderboards: flow(function* () {
     const params = { filter_type: 'recently,currently,mostly' }
     try {
+      self.isLoading = true
       const { msg } = yield Api.getMyLeaderboards(params)
       self.myLeaderboardData = msg || {}
       self.myLeaderboardData.mostLeaderboard?.forEach(item => {
@@ -171,7 +172,9 @@ const leaderboardActions = (self) => ({
       self.myLeaderboardData.recentLeaderboard?.forEach(item => {
         item.isActive = false
       })
+      self.isLoading = false
     } catch (e) {
+      self.isLoading = false
       return null
     }
   }),
@@ -517,7 +520,7 @@ export const LeaderboardModel = types
       tournament: 0
     },
     leaderboardRankData: null,
-    myLeaderboardData: {},
+    myLeaderboardData: {} as { recentLeaderboard: Array<any>, currentLeaderboard: Array<any>, mostLeaderboard: Array<any> },
     tableLeaderboardData: {},
     tableLeaderboardStatsEventCache: null
   }))

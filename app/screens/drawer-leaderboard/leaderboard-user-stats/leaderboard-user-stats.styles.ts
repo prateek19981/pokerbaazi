@@ -1,29 +1,30 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const styles = StyleSheet.create({
   Container: {
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.palette.black24,
     height: '100%',
     width: '100%'
   } as ViewStyle,
-
+  HeaderContainer: {
+    backgroundColor: colors.palette.grey28
+  },
   LoaderContainer: StyleSheet.absoluteFill as ViewStyle,
 
   ListFooter: {
     top: -1,
-    height: 100,
-    backgroundColor: colors.inverseWhiteBlackColor,
+    height: 400,
+    backgroundColor: colors.palette.black24,
   } as ViewStyle,
 
   LedgerHeaderContainer: {
-    backgroundColor: colors.inverseWhiteBlackColor,
+    backgroundColor: colors.palette.grey845,
     paddingVertical: 10,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     paddingTop: 25,
     paddingHorizontal: 20,
-    bottom: -1
   } as ViewStyle,
 
   LedgerHeaderTitleContainer: {
@@ -40,11 +41,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HeaderTitle: {
     fontSize: 16,
     fontFamily: fonts.medium,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black
+    color: colors.palette.whiteEA
   } as TextStyle,
 
   Divider: {
-    backgroundColor: isDark ? colors.palette.white : colors.palette.grey70,
+    backgroundColor: colors.palette.white,
     height: 1,
     width: '100%',
     marginTop: 5,
@@ -79,7 +80,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ColumnHeaderText: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black
+    color: colors.palette.whiteEA
   } as TextStyle,
 
   ColumnHeaderImage: {
@@ -89,7 +90,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   LedgerItemContainer: {
-    backgroundColor: colors.inverseWhiteBlackColor,
+    backgroundColor: colors.palette.grey845,
     paddingTop: 10,
     paddingHorizontal: 20,
   } as ViewStyle,
@@ -110,13 +111,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   PrizeText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black
+    color: colors.palette.whiteEA
   } as TextStyle,
 
   RankText: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black
+    color: colors.palette.whiteEA
   } as TextStyle,
 
   LeaderboardNameContainer: {
@@ -126,13 +127,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LeaderboardName: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black
+    color: colors.palette.whiteEA
   } as TextStyle,
 
   LeaderboardDateTime: {
     fontSize: 10,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.whiteEA : colors.palette.black,
+    color: colors.palette.whiteEA,
     opacity: 0.6,
     marginTop: 5
   } as TextStyle,
@@ -146,7 +147,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CashLeaderboardTag: {
     fontSize: 10,
-    backgroundColor: colors.palette.greenA1,
+    backgroundColor: colors.palette.green04,
     textAlign: 'center',
     color: colors.palette.white,
     paddingVertical: 2,
@@ -163,10 +164,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   EmptyViewContainer: {
-    backgroundColor: colors.inverseWhiteBlackColor,
+    backgroundColor: colors.palette.grey845,
     borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    // height: 250,
+    borderTopRightRadius: 20
   } as ViewStyle,
 
 })

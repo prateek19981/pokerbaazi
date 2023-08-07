@@ -51,7 +51,7 @@ export class PusherService implements IPubSubService {
         }
       }
     } catch (error) {
-      console.log(error)
+      Logger.log(error)
     }
   }
 

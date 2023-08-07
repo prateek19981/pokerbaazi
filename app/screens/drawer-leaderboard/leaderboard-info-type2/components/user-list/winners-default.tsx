@@ -7,7 +7,6 @@ import { images } from '@utils'
 
 import { styles } from './winner-default.styles'
 import { useNavigation } from '@react-navigation/native'
-import { getLeaderboardDetails } from 'app/screens/drawer-leaderboard/components/my-leaderboard-list-item'
 
 interface WinnersDefaultProps {
   promotion: any
@@ -85,11 +84,10 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
           </View>
         </View>
       </View>
-      <View style={styles.TimeContainer}>
+      {countDownTime ? <View style={styles.TimeContainer}>
         <Text style={styles.TimeText}>ENDS IN </Text>
         <Text style={styles.CountDownTimeText}>{countDownTime}</Text>
-      </View>
-
+      </View> : null}
       <CustomGradient colors={['#21D9BD', '#44A527']} useAngle={true} angle={45} style={[styles.rowDirection, styles.activeBadge]}>
         <CustomImage source={images['image_is_active']} height={10} width={20} resizeMode="contain" />
         <CustomText style={styles.TimeText}>LIVE</CustomText>

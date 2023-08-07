@@ -8,10 +8,9 @@ import { ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { CASH_LEADERBOARD_TABS, LeaderboardGameType, MY_LEADERBOARD_LOADER_COLORS, STAKE_TYPES } from '@constants'
 
+import { FloatingRedirection, CurrentPromotion, GenericLoader } from '../leaderboard-components'
+
 import { styles } from './all-leaderboards.styles'
-import { FloatingRedirection } from '../components/floating-redirection'
-import { CurrentPromotion } from '../components/current-promotion/current-promotion'
-import { GenericLoader } from '../components/generic-loader/generic-loader'
 import LeaderboardEmptyComponent from '../components/empty-leaderboard/empty-leaderboard'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
@@ -74,19 +73,18 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
 
     store.LeaderboardStore.filterDetails.applyFilter(filters)
 
-    let headerTitle = gameType === CASH_LEADERBOARD_TABS.holdem.name ? `Hold'em - ` : `PLO - `
-    headerTitle = headerTitle + stake?.label
+    const headerTitle = props.route.params?.gameType === CASH_LEADERBOARD_TABS.holdem.name ? `Hold'em -` : `PLO - `
 
     store.LeaderboardStore.filterDetails.updateSelectedPromotion(promotionIndex, promotion.promotionType)
     navigation.navigate('CashLeaderboardListing', {
-      ...props?.route.params,
+      ...props.route.params,
       promotionIcon: promotion.promotionIcon,
       promotionPrize: promotion.promotionPrizePool,
       promotionTitle: promotion.promotionName,
       promotionType: promotion.promotionType,
       promotionDescription: promotion?.promotionDesc,
       selectedPromotionIndex: promotionIndex,
-      title: headerTitle
+      title: `${headerTitle} ${stake?.label}`,
     })
   }
 
@@ -105,6 +103,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
         promotionIndex={index}
       />
     )
+    return null
   }, [filteredPromotions])
 
   return (

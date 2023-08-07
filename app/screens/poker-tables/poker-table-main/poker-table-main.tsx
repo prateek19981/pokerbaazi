@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, Icon, ScreenBlocker, StatusBar, TABS_TYPE } from '@components'
-import { AppHaptics, Device, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, Device, Logger, TRACK_EVENTS, checkIsAfter, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -228,8 +228,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         const { big_blinds: bigBlinds = [], mini_game_type_ids: miniGameTypeIds = [], tournament_type_ids: tournamentTypeIds = [] } = eventData
         const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
         if (miniGameTypeIds?.includes(table.gameId) && bigBlinds?.includes(gameBigBlind) && tournamentTypeIds?.includes(tournamentTypeId)) {
-          const { rank: userRank, paid_places: paidPlaces, promotion_name: promotionName } = eventData
-          table.c?.fireAnimationEvent('table-details-show-leaderboard-data', { userRank, paidPlaces, promotionName })
+          const { rank: userRank, paid_places: paidPlaces, promotion_name: promotionName, start_date: startDate, end_date: endDate } = eventData
+          if (checkIsAfter(endDate * 1000, Date.now() + 5000)) {
+            table.c?.fireAnimationEvent('table-details-show-leaderboard-data', { userRank, paidPlaces, promotionName })
+          }
         }
       })
     }

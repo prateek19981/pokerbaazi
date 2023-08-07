@@ -3,6 +3,7 @@ import { flow, types } from 'mobx-state-tree'
 import { Api, Sentry } from '@services'
 import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID, LOBBY_TYPE } from '@constants'
 
+import { checkIsAfter, DATE_FORMAT, getDateFromTime, getFormattedCurrentDateTime, setDate } from '@utils'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -54,6 +55,7 @@ export const HomeCashGamesGroupsListModel = types
     zoomOnlinePlayers: 0,
     activeLeaderboards: {},
     isFilterModalVisible: false,
+    leaderboardLastUpdated: null
   }))
   .views((self) => ({
     get cashGameList() {
@@ -127,8 +129,23 @@ export const HomeCashGamesGroupsListModel = types
         { key: 'contains_type', value: 'all' }
       ]
       try {
-        const response = yield Api.getActiveLeaderboards(payload)
-        self.activeLeaderboards = response?.msg?.result
+        // const date = getDateFromTime()
+        // const hour = date.hour()
+        // const buffer = date.minute() === 0 && date.second() < 5
+        // if (self.leaderboardLastUpdated === null || (hour !== self.leaderboardLastUpdated && !buffer)) {
+        //   const response = yield Api.getActiveLeaderboards(payload)
+        //   self.leaderboardLastUpdated = hour
+        //   self.activeLeaderboards = response?.msg?.result
+        // }
+
+        const currentDateTime = getDateFromTime()
+        if (self.leaderboardLastUpdated === null || checkIsAfter(currentDateTime, self.leaderboardLastUpdated)) {
+          const response = yield Api.getActiveLeaderboards(payload)
+          const hour = getFormattedCurrentDateTime(DATE_FORMAT.HH)
+          const nextDateToRefreshAt = setDate(new Date(), { hours: parseInt(hour) + 1, minutes: 0, seconds: 5 })
+          self.leaderboardLastUpdated = nextDateToRefreshAt
+          self.activeLeaderboards = response?.msg?.result
+        }
       } catch (e) {
         console.log(e)
         Sentry.log(`Error in fetching active leaderboards -${e}`)

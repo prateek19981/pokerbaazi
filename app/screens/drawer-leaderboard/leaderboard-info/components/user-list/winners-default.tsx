@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react'
+import React, { ReactElement, useEffect, useRef } from 'react'
 import { checkIsAfter, convertNumberToCommasKLC, getCountDownTime, getDateInUTC, getFormattedDate } from '@baazi-games/js-common-utils'
 import { CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText, Icon, IconAvatar } from '@components'
 import { AppState, AppStateStatus, ImageBackground, Text, View, ViewStyle } from 'react-native'
@@ -25,14 +25,14 @@ interface WinnersDefaultProps {
   leaderboardTypeDetails: any
   onUserPress: (data: any) => void
   stakesGroup: string
-  renderInfoIcon?: () => void
+  renderInfoIcon?: () => ReactElement
   gameType: string
 }
 
-const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSize, onPress }) => {
+const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSize = 90, onPress }) => {
   const marginStyle = { marginBottom: -marginTop }
   const avatarImage = { height: size, width: size, marginBottom: 15 }
-  const lottieStyle = { height: size + (lottieSize || 90), width: size + (lottieSize || 90), position: 'absolute' } as ViewStyle
+  const lottieStyle = { height: size + lottieSize, width: size + lottieSize, position: 'absolute' } as ViewStyle
   const userImage = getAvatarIcon(avatar?.img)
   const lottieRef = useRef(null)
 

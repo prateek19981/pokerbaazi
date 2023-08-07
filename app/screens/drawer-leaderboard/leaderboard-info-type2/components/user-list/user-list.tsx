@@ -184,24 +184,18 @@ const ListEmptyComponent = ({ gameType, isActive, updateNote, promotionUri }) =>
 
   return (
     <GenericErrorLottie
-      detail={'Leaderboard is live'}
-      lottieSource={isActive ? images.image_is_live_in : images.image_leaderboard_not_started}
-      style={styles.ErrorMessageImageSize}
-      isLottie={false}
-      isImage={true}
-      info={updateNote || (gameType !== 'cash' ? 'Rankings will be updated at 7 AM daily' : 'Rankings will be updated within 20 minutes')}
-      actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
-      onPress={async() => {
-        navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })
-      }}
-    />
+    detail={'Leaderboard is live'}
+    lottieSource={isActive ? images.image_is_live_in : images.image_leaderboard_not_started}
+    style={styles.ErrorMessageImageSize}
+    isLottie={false}
+    isImage={true}
+    info={updateNote || (gameType !== 'cash' ? 'Rankings will be updated at 7 AM daily' : 'Rankings will be updated within 20 minutes')}
+    actionText={gameType === 'cash' ? 'VIEW CASH PROMOTIONS' : 'VIEW TOURNAMENT PROMOTIONS'}
+    onPress={async() => {
+      navigation.navigate('BrowserView', { uri: promotionUri, title: 'Promotions' })
+    }}
+  />
   )
-}
-
-const badgesIndexImages = {
-  2: () => <GoldMedal height={30} width={30}/>,
-  3: () => <SilverMedal height={30} width={30}/>,
-  4: () => <BronzeMedal height={30} width={30}/>,
 }
 
 const ListItem = memo((props: ListItemProps) => {
@@ -213,10 +207,7 @@ const ListItem = memo((props: ListItemProps) => {
     <>
       <View style={styles.CardContainer}>
         <View style={styles.RankColumn}>
-          {
-            badgesIndexImages[index]?.() ||
-            <CustomText style={styles.TextParagraph}>{rank}</CustomText>
-          }
+          <Badge rank={rank}/>
         </View>
         <View style={styles.PlayerColumn}>
           <CustomText style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>{username || '-'}</CustomText>
@@ -264,12 +255,12 @@ const UserListComponent = (props: UserListProps) => {
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { cashLeaderboardData, currentUser, leaderboardUserList, topUsers, isPodium, isDummyList, isErrorUserList, howItWorks, updateNote } =
+  const { currentUser, leaderboardUserList, topUsers, isPodium, isDummyList, isErrorUserList, howItWorks, updateNote } =
     store.LeaderboardStore
 
   const showEmptyComponentInList = gameType === 'tournament' && (isDummyList || isErrorUserList)
   const promotionUri =
-    leaderboardTypeDetails.promotionLink || (gameType === 'cash' ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS)
+    leaderboardTypeDetails?.promotionLink || (gameType === 'cash' ? config.CASH_PROMOTIONS_OFFERS : config.TOURNAMENT_PROMOTIONS_OFFERS)
 
   const listItems = useMemo(() => {
     const data = []

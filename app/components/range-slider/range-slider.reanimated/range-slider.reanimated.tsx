@@ -313,7 +313,6 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
       },
     }))
 
-    console.log('REEEENDDERERERERE-RANGE')
     return (
       <TouchableHighlight>
         <View style={[styles.SliderContainer, { width: sliderWidth }]}>

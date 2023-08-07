@@ -11,7 +11,7 @@ import { useStores } from '@models'
 import { DIALOG_STATE } from '@constants'
 
 import { makeStyles } from './leaderboard-winning-details.styles'
-import { CurrentPromotion } from '../../../components/current-promotion/current-promotion'
+import { CurrentPromotion } from '../../../leaderboard-components/current-promotion/current-promotion'
 
 interface LeaderboardUserStatsProps {}
 

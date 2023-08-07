@@ -12,7 +12,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.grey28
   },
   LeaderboardInfoSection: {
-    // paddingVertical: 16,
     alignContent: 'center',
     borderBottomWidth: 0.5,
     borderColor: isDark ? colors.palette.transparent : colors.palette.grey

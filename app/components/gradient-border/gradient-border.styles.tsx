@@ -1,5 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -7,9 +7,11 @@ export const styles = StyleSheet.create({
     borderRadius: 10,
     padding: 4,
   } as ViewStyle,
-  innerContainer: {
+
+  InnerContainer: {
     backgroundColor: colors.palette.transparent,
     borderRadius: 10,
     borderWidth: 5,
   } as ViewStyle,
+
 })

@@ -6,8 +6,6 @@ import { convertNumberToCommasKLC, images } from '@utils'
 
 import { styles } from './user-rank.styles'
 import { LEADERBOARD_INFO_COLOR_CONFIG, STAKES_IMAGE_BACKGROUND } from '@constants'
-import { Text } from 'react-native-svg'
-
 interface UserRankProps {
   rank: number
   username: string

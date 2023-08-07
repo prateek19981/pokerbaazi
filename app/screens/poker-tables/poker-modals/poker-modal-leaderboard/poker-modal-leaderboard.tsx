@@ -14,8 +14,8 @@ export const PokerModalLeaderboard = forwardRef((props: PokerModalLeaderboardPro
 
   const leaderboardModalRef = useRef(null)
 
-  const [leaderboardData, setLeaderboardData] = useState({})
-  const [gameStateData, setGameState] = useState({})
+  const [leaderboardData, setLeaderboardData] = useState<any>({})
+  const [gameStateData, setGameState] = useState<any>({})
 
   const { leaderboardId, groupId } = leaderboardData || {}
 

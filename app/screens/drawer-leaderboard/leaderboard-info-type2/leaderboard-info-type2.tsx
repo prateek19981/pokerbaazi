@@ -11,7 +11,7 @@ import { UserList } from './components/user-list/user-list'
 
 import { makeStyles } from './leaderboard-info-type2.styles'
 
-type InfoTypes = {
+export interface LeaderboardInfoType2Props {
   gameType: string
   selectedPromotionIndex?: number
   groupId: string
@@ -24,7 +24,7 @@ type InfoTypes = {
   closeModal: () => void
 }
 
-export const LeaderboardInfoType2: React.FunctionComponent<InfoTypes> = observer((props) => {
+export const LeaderboardInfoType2: React.FunctionComponent<LeaderboardInfoType2Props> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 

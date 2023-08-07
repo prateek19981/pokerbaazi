@@ -371,22 +371,9 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name="DrawerMyCareer" component={Screens.LobbyGameProfile} options={styles.mainScreenConfig} />
         {/* <LobbyStack.Screen name='Leaderboards' component={Screens.Leaderboards} options={styles.mainScreenConfig}/> */}
         <LobbyStack.Screen name="Leaderboards" component={Screens.LeaderboardDashboard.leaderboard} options={styles.mainScreenConfig} />
-            <LobbyStack.Screen
-              name="CashLeaderboards"
-              component={Screens.LeaderboardDashboard.cashLeaderboard}
-              options={styles.mainScreenConfig}
-            />
+        <LobbyStack.Screen name="CashLeaderboards" component={Screens.LeaderboardDashboard.cashLeaderboard} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name="AllLeaderboards" component={Screens.AllLeaderboards} options={styles.mainScreenConfig} />
-            <LobbyStack.Screen
-              name="MyLeaderboards"
-              component={Screens.LeaderboardDashboard.myLeaderBoard}
-              options={styles.mainScreenConfig}
-            />
-            <LobbyStack.Screen
-              name="StakesSelection"
-              component={Screens.LeaderboardDashboard.stakesSelection}
-              options={styles.mainScreenConfig}
-            />
+        <LobbyStack.Screen name="MyLeaderboards" component={Screens.LeaderboardDashboard.myLeaderBoard} options={styles.mainScreenConfig} />
         <LobbyStack.Screen name='TournamentLeaderboard' component={Screens.TournamentLeaderboardTab} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LeaderboardInfo' component={Screens.LeaderboardInfo} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='LeaderboardUserStats' component={Screens.LeaderboardUserStats} options={styles.mainScreenConfig}/>
@@ -444,7 +431,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='NpsSchedule' component={Screens.NpsSchedule} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='NpsLeaderboard' component={Screens.NpsLeaderboard} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='NpsTermsAndConditions' component={Screens.NpsTermsAndConditions} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='PusherLeaderboard' component={Screens.PusherLeaderboard} options={styles.mainScreenConfig}/>
 
         {store.AppStaticConfigStore.specialSeriesConfig?.specialSeriesEnabled && (
           <LobbyStack.Screen name="LobbyWinners" component={Screens.LobbyWinners} options={styles.mainScreenConfig} />

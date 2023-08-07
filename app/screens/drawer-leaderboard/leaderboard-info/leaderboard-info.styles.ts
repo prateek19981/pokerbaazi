@@ -1,238 +1,275 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
+import { LEADERBOARD_INFO_COLOR_CONFIG } from '@constants'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
+  StyleSheet.create({
+    Container: {
+      flex: 1,
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.containerBack,
+    },
+    HeaderContainer: {
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.headerColor,
+    } as ViewStyle,
+    LeaderboardInfoSection: {
+      alignContent: 'center',
+      borderBottomWidth: 0.5,
+      borderColor: isDark ? colors.palette.transparent : colors.palette.grey,
+    } as ViewStyle,
 
-  Container: {
-    flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
-  },
+    LeaderboardInfoText: {
+      fontSize: 12,
+      color: colors.palette.whiteEA,
+      textAlign: 'center'
+    } as TextStyle,
 
-  LeaderboardInfoSection: {
-    paddingVertical: 16,
-    alignContent: 'center',
-    borderBottomWidth: 0.5,
-    borderColor: isDark ? colors.palette.transparent : colors.palette.grey
-  } as ViewStyle,
+    LeaderboardInfoTextDate: {
+      fontFamily: fonts.medium,
+      textAlign: 'center',
+      fontSize: 13,
+      lineHeight: 18,
+      color: isDark ? colors.palette.green22 : colors.palette.green04,
+    } as TextStyle,
 
-  LeaderboardInfoText: {
-    textAlign: 'center',
-    fontSize: 12,
-    lineHeight: 17,
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey70
-  } as TextStyle,
+    LeaderboardUpdateView: {
+      justifyContent: 'center',
+      alignItems: 'center',
+      alignSelf: 'baseline',
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.infoBack,
+      height: 24,
+      width: 24,
+      borderRadius: 12,
+    },
+    IosInfoContainer: {
+      flexDirection: 'row',
+      justifyContent: 'center',
+      alignItems: 'center',
+      backgroundColor: LEADERBOARD_INFO_COLOR_CONFIG[stake]?.infoBack,
+      height: 24,
+      width: 24,
+      borderRadius: 12,
+      alignSelf: 'baseline'
+    },
+    InfoAndButtonsContainer: {
+      position: 'absolute',
+      top: (Device.isIOS ? 44 : 50) + Device.statusBarHeight + 5,
+      left: 5,
+      width: '100%',
+      zIndex: 1,
+    },
+    LeaderboardUpdateText: {
+      textAlign: 'center',
+      fontSize: 10,
+      lineHeight: 15,
+      color: isDark ? colors.palette.greyB3 : colors.palette.black5F,
+      marginRight: 6,
+    } as TextStyle,
 
-  LeaderboardInfoTextDate: {
-    fontFamily: fonts.medium,
-    textAlign: 'center',
-    fontSize: 13,
-    lineHeight: 18,
-    color: isDark ? colors.palette.green22 : colors.palette.green04
-  } as TextStyle,
+    SelectLeaderboard: {
+      textAlign: 'center',
+      fontSize: 12,
+      lineHeight: 17,
+      fontFamily: fonts.medium,
+      color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
+    } as TextStyle,
 
-  LeaderboardUpdateView: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center'
-  },
+    SelectLeaderboardNext: {
+      textAlign: 'right',
+      fontSize: 12,
+      width: 60,
+      fontFamily: fonts.medium,
+      color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
+    } as TextStyle,
 
-  LeaderboardUpdateText: {
-    textAlign: 'center',
-    fontSize: 10,
-    lineHeight: 15,
-    color: isDark ? colors.palette.greyB3 : colors.palette.black5F,
-    marginRight: 6,
-  } as TextStyle,
+    SelectLeaderboardPrevious: {
+      textAlign: 'left',
+      fontSize: 12,
+      fontFamily: fonts.medium,
+      color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
+      width: 60,
+    } as TextStyle,
 
-  SelectLeaderboard: {
-    textAlign: 'center',
-    fontSize: 12,
-    lineHeight: 17,
-    fontFamily: fonts.medium,
-    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
-  } as TextStyle,
+    ListHeaderContainer: {
+      flex: 1,
+      marginBottom: 15,
+    } as ViewStyle,
 
-  SelectLeaderboardNext: {
-    textAlign: 'right',
-    fontSize: 12,
-    width: 60,
-    fontFamily: fonts.medium,
-    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
-  } as TextStyle,
+    floatView: {
+      height: 56,
+      borderRadius: 6,
+      justifyContent: 'center',
+      alignItems: 'center',
+      alignContent: 'center'
+    } as ViewStyle,
 
-  SelectLeaderboardPrevious: {
-    textAlign: 'left',
-    fontSize: 12,
-    fontFamily: fonts.medium,
-    color: isDark ? colors.palette.whiteEA : colors.palette.blue04,
-    width: 60,
-  } as TextStyle,
+    ModalIcon: {
+      alignItems: 'center',
+      position: 'absolute',
+      right: 0,
+      left: 0,
+      zIndex: 1,
+    } as ViewStyle,
 
-  ListHeaderContainer: {
-    flex: 1,
-    marginBottom: 15
-  } as ViewStyle,
+    ModalInfoContainer: {
+      marginTop: 38,
+      backgroundColor: colors.palette.white,
+      marginHorizontal: 16,
+      borderRadius: 16,
+    } as ViewStyle,
 
-  floatView: {
-    height: 56,
-    borderRadius: 6,
-    alignSelf: 'center',
-  } as ViewStyle,
+    ModalInfoInnerContainer: {
+      marginTop: 50,
+      marginBottom: 30,
+      marginHorizontal: 24,
+      minHeight: Device.verticalScale(100),
+      justifyContent: 'space-between',
+    } as ViewStyle,
 
-  ModalIcon: {
-    alignItems: 'center',
-    position: 'absolute',
-    right: 0,
-    left: 0,
-    zIndex: 1
-  } as ViewStyle,
+    ModalHeading: {
+      fontFamily: fonts.medium,
+      color: colors.palette.black00,
+      fontSize: 18,
+      lineHeight: 21,
+      marginBottom: 12,
+      textAlign: 'center',
+    } as TextStyle,
 
-  ModalInfoContainer: {
-    marginTop: 38,
-    backgroundColor: colors.palette.white,
-    marginHorizontal: 16,
-    borderRadius: 16
-  } as ViewStyle,
+    ModalFD: {
+      flexDirection: 'row',
+    },
 
-  ModalInfoInnerContainer: {
-    marginTop: 50,
-    marginBottom: 30,
-    marginHorizontal: 24,
-    minHeight: Device.verticalScale(100),
-    justifyContent: 'space-between'
-  } as ViewStyle,
+    ButtonContainer: {
+      marginTop: 24,
+      height: 41,
+      borderRadius: 5,
+      justifyContent: 'center',
+      alignItems: 'center',
+      flex: 1,
+      backgroundColor: colors.palette.blue04,
+    } as ViewStyle,
 
-  ModalHeading: {
-    fontFamily: fonts.medium,
-    color: colors.palette.black00,
-    fontSize: 18,
-    lineHeight: 21,
-    marginBottom: 12,
-    textAlign: 'center'
-  } as TextStyle,
+    OkText: {
+      fontFamily: fonts.regular,
+      color: colors.palette.white,
+      fontSize: 16,
+    } as TextStyle,
 
-  ModalFD: {
-    flexDirection: 'row'
-  },
+    infoTextView: {
+      marginTop: 16,
+      width: 268,
+    } as ViewStyle,
 
-  ButtonContainer: {
-    marginTop: 24,
-    height: 41,
-    borderRadius: 5,
-    justifyContent: 'center',
-    alignItems: 'center',
-    flex: 1,
-    backgroundColor: colors.palette.blue04
-  } as ViewStyle,
+    ModalLabel: {
+      fontSize: 12,
+      lineHeight: 17,
+      color: colors.palette.greyB3,
+      fontFamily: fonts.regular,
+      textAlign: 'left',
+    } as TextStyle,
 
-  OkText: {
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    fontSize: 16,
-  } as TextStyle,
+    ModalValue: {
+      fontSize: 15,
+      lineHeight: 21,
+      color: colors.palette.greyFC,
+      fontFamily: fonts.regular,
+      textAlign: 'left',
+    } as TextStyle,
 
-  infoTextView: {
-    marginTop: 16,
-    width: 268
-  } as ViewStyle,
+    IosPickerContainer: {
+      backgroundColor: colors.palette.white,
+      position: 'absolute',
+      bottom: 0,
+      width: '100%',
+    } as ViewStyle,
 
-  ModalLabel: {
-    fontSize: 12,
-    lineHeight: 17,
-    color: colors.palette.greyB3,
-    fontFamily: fonts.regular,
-    textAlign: 'left'
-  } as TextStyle,
+    IosPickerHeaderContainer: {
+      backgroundColor: colors.palette.whiteF8,
+      height: 44,
+      justifyContent: 'space-between',
+      padding: 9,
+      flexDirection: 'row',
+    } as ViewStyle,
 
-  ModalValue: {
-    fontSize: 15,
-    lineHeight: 21,
-    color: colors.palette.greyFC,
-    fontFamily: fonts.regular,
-    textAlign: 'left'
-  } as TextStyle,
+    PickerType: {
+      fontSize: 15,
+      color: colors.palette.grey8B,
+      paddingLeft: 11,
+    } as TextStyle,
 
-  IosPickerContainer: {
-    backgroundColor: colors.palette.white,
-    position: 'absolute',
-    bottom: 0,
-    width: '100%'
-  } as ViewStyle,
+    DoneButton: {
+      fontSize: 15,
+      color: colors.palette.blueAFF,
+    } as TextStyle,
 
-  IosPickerHeaderContainer: {
-    backgroundColor: colors.palette.whiteF8,
-    height: 44,
-    justifyContent: 'space-between',
-    padding: 9,
-    flexDirection: 'row',
-  } as ViewStyle,
+    DatePickerContainer: {
+      padding: 15,
+      paddingBottom: 0,
+    } as ViewStyle,
 
-  PickerType: {
-    fontSize: 15,
-    color: colors.palette.grey8B,
-    paddingLeft: 11,
-  } as TextStyle,
+    DatePickerModalStyle: {
+      justifyContent: 'center',
+    } as ViewStyle,
 
-  DoneButton: {
-    fontSize: 15,
-    color: colors.palette.blueAFF
-  } as TextStyle,
+    ErrorMessageImageSize: {
+      height: 72,
+      width: 72,
+    } as ViewStyle,
 
-  DatePickerContainer: {
-    padding: 15,
-    paddingBottom: 0
-  } as ViewStyle,
+    PickerStyle: {
+      width: 230,
+    },
 
-  DatePickerModalStyle: {
-    justifyContent: 'center'
-  } as ViewStyle,
+    PromptStyle: {
+      fontSize: 14,
+    },
 
-  ErrorMessageImageSize: {
-    height: 72,
-    width: 72
-  } as ViewStyle,
+    PickerItemStyle: {
+      fontSize: 16,
+    },
 
-  PickerStyle: {
-    width: 230
-  },
+    FilterContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+    } as ViewStyle,
 
-  PromptStyle: {
-    fontSize: 14
-  },
-
-  PickerItemStyle: {
-    fontSize: 16
-  },
-
-  FilterContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginTop: 13
-  } as ViewStyle,
-
-  FilterButtonContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  PreviousIconContainer: {
-    padding: 3,
-    backgroundColor: isDark ? colors.palette.whiteEA : colors.palette.blue67,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    transform: [{ rotate: '180deg' }],
-    marginHorizontal: 5
-  } as ViewStyle,
-
-  NextIconContainer: {
-    padding: 3,
-    backgroundColor: isDark ? colors.palette.whiteEA : colors.palette.blue67,
-    borderRadius: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginHorizontal: 5
-  } as ViewStyle
-
-})
+    FilterButtonContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    } as ViewStyle,
+    PreviousIconContainer: {
+      padding: 3,
+      backgroundColor: colors.background,
+      borderRadius: 15,
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: 30,
+      height: 30,
+      marginHorizontal: 5,
+    } as ViewStyle,
+    NextIconContainer: {
+      padding: 3,
+      backgroundColor: colors.background,
+      borderRadius: 15,
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: 30,
+      height: 30,
+      transform: [{ rotate: '180deg' }],
+    } as ViewStyle,
+    buttonsContainer: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      paddingHorizontal: 5,
+      paddingRight: 10,
+      position: 'absolute',
+      marginTop: 220,
+      width: '100%'
+    },
+    DateContainer: {
+      width: '100%',
+    },
+    InfoAndButtonsContainerMargin: {
+      marginTop: 100
+    }
+  })

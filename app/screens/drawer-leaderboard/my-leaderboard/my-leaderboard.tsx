@@ -1,11 +1,9 @@
-import React, { useEffect, useState } from 'react'
-
-import { MyLeaderboardCurrent } from './my-leaderboard-current'
-import { MyLeaderboardRecent } from './my-leaderboard-recent'
+import React from 'react'
+import { MyLeaderboardTab } from './my-leaderboard-tab'
 import { useStores } from '@models'
-import { MyLeaderboardMost } from './my-leaderboard-most'
 import { MY_LEADERBOARD_LOADER_COLORS } from '@constants'
-import { GenericLoader } from '../components/generic-loader/generic-loader'
+import { GenericLoader } from '../leaderboard-components/generic-loader/generic-loader'
+import { observer } from 'mobx-react-lite'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -19,33 +17,31 @@ export interface LeaderboardsProps {
   }
 }
 
-export const MyLeaderboard: React.FunctionComponent = (props:LeaderboardsProps) => {
+export const MyLeaderboard: React.FunctionComponent = observer((props:LeaderboardsProps) => {
   const store = useStores()
 
-  const [isLoading, setLoading] = useState(true)
+  const { isLoading, myRecentLeaderboards, myMostLeaderboards, myCurrentLeaderboards } = store.LeaderboardStore
 
-  const loadData = async () => {
-    setLoading(true)
+  const refreshData = async () => {
     await store.LeaderboardStore.fetchMyLeaderboards()
-    setLoading(false)
   }
 
-  useEffect(() => {
-    loadData()
-  }, [])
+  const getLeaderboards = () => {
+    switch (props?.route?.name) {
+      case 'recent':
+        return myRecentLeaderboards
+      case 'current':
+        return myCurrentLeaderboards
+      case 'most':
+        return myMostLeaderboards
+      default:
+        return []
+    }
+  }
 
   if (isLoading) {
     return <GenericLoader colors={MY_LEADERBOARD_LOADER_COLORS} />
   }
 
-  switch (props?.route?.name) {
-    case 'recent':
-      return <MyLeaderboardRecent onRefresh={loadData}/>
-    case 'current':
-      return <MyLeaderboardCurrent onRefresh={loadData}/>
-    case 'most':
-      return <MyLeaderboardMost onRefresh={loadData}/>
-    default:
-      return null
-  }
-}
+  return <MyLeaderboardTab data={getLeaderboards()} onRefresh={refreshData}/>
+})

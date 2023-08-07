@@ -3,10 +3,9 @@ import { View } from 'react-native'
 import { ScreenHeader } from '@components'
 import { styles } from './leaderboards.styles'
 import { useNavigation } from '@react-navigation/core'
-import { LeaderboardsTopNavigator } from '../../navigation/drawer-leaderboard-navigator'
-import { LeaderboardDashboardListing } from './leaderboard-dashboard-list'
-import { CashLeaderboardDashboardListing } from './cash-leaderboard-dashboard'
-import { StakesSelection } from './stakes-selection'
+import { MyLeaderboardTabNavigator } from '../../navigation/my-leaderboard-tab-navigator'
+import { LeaderboardDashboardListing } from './leaderboard-dashboard'
+import { CashLeaderboardDashboardListing } from './leaderboard-cash-dashboard'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -34,7 +33,7 @@ export const MyLeaderboards: React.FunctionComponent<LeaderboardsProps> = ({ rou
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'My Leaderboards'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer}/>
-      <LeaderboardsTopNavigator />
+      <MyLeaderboardTabNavigator />
     </View>
   )
 }
@@ -42,6 +41,5 @@ export const MyLeaderboards: React.FunctionComponent<LeaderboardsProps> = ({ rou
 export const LeaderboardDashboard = {
   leaderboard: LeaderboardDashboardListing,
   cashLeaderboard: CashLeaderboardDashboardListing,
-  stakesSelection: StakesSelection,
   myLeaderBoard: MyLeaderboards,
 }
