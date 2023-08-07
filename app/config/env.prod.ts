@@ -31,6 +31,9 @@ export const coreEnv = {
   REMOTE_ASSETS_URL: 'https://mobile.pokerbaazi.com/assets/release',
   REMOTE_ASSETS_URL_STAGING: 'https://mobile.alphabetabox.com/assets/staging-prod',
 
+  // Responsible Gaming Url
+  RESPONSIBLE_GAMING_URL: "https://www.pokerbaazi.com/responsible-gaming",
+
   // Sentry configuration
   SENTRY_CONFIG: {
     environment: 'prod',

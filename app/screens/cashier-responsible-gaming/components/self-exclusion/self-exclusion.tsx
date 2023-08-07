@@ -5,8 +5,8 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomPicker, CustomText, CustomTouchableOpacity, DatePicker, LoadProgress, OtpModal, PickerText, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
-import { addWithDate, DATE_FORMAT, Device, formatDate } from '@utils'
-import { DIALOG_STATE } from '@constants'
+import { addWithDate, DATE_FORMAT, Device, formatDate, openResponsibleGamingTermsAndConditions } from '@utils'
+import { DIALOG_STATE, RESPONSIBLE_GAMING_URL_CONSTANTS } from '@constants'
 
 import { makeStyles } from './self-exclusion.styles'
 
@@ -166,7 +166,7 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
         </CustomTouchableOpacity>
         <CustomText style={styles.FooterText}>
         {`By clicking ${deleteAccount ? `delete account, I` : `self exclude, I confirm my self-exclusion and`} agree to`}
-          <CustomText style={styles.TermsText}> PokerBaazi’s Terms & Conditions </CustomText>
+          <CustomText style={styles.TermsText} onPress = {() => openResponsibleGamingTermsAndConditions(RESPONSIBLE_GAMING_URL_CONSTANTS.pokerBreak)} suppressHighlighting = {true}> PokerBaazi’s Terms & Conditions </CustomText>
         of Responsible Gaming
         </CustomText>
       </CardView>

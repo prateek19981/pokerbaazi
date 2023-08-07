@@ -33,6 +33,9 @@ export const coreEnv = {
   REMOTE_ASSETS_URL: 'https://mobile.alphabetabox.com/assets/staging-test',
   REMOTE_ASSETS_URL_STAGING: 'https://mobile.alphabetabox.com/assets/staging-test',
 
+  // Responsible Gaming Url
+  RESPONSIBLE_GAMING_URL: "https://devnewweb.alphabetabox.com/responsible-gaming",
+
   // Sentry configuration
   SENTRY_CONFIG: {
     environment: 'test',

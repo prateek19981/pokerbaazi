@@ -1,10 +1,10 @@
 import React, { memo, useCallback, useEffect } from 'react'
-import { Keyboard, Linking, Platform, View } from 'react-native'
+import { Keyboard, Platform, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomKeyboardAvoidingView, CustomText, CustomTouchableOpacity, Icon, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, cooldownDaysCalculator, Device, ScrollView, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, cooldownDaysCalculator, Device, openResponsibleGamingTermsAndConditions, ScrollView, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import {
@@ -16,12 +16,12 @@ import {
   DEPOSIT_LIMIT_TYPES,
   DIALOG_STATE,
   PLAYER_CATEGORY,
+  RESPONSIBLE_GAMING_URL_CONSTANTS,
 } from '@constants'
 
 import { makeStyles } from './deposit-limit.styles'
 import { PopUpForDepositLimitChanges } from '../deposit-limit-changes-pop-up/deposit-limit-changes-pop-up'
 import { translate } from '@translate'
-import { config } from '@config'
 
 const screenId = 'ResponsibleGaming.DepositLimit'
 
@@ -410,14 +410,6 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     }
   }
 
-  const onClickTermsAndConditions = () => {
-    Linking.canOpenURL(config.RESPONSIBLE_GAMING_URL).then((supported) => {
-      if (supported) {
-        Linking.openURL(config.RESPONSIBLE_GAMING_URL)
-      }
-    })
-  }
-
   return (
     <View style={styles.ScreenContainer}>
       {
@@ -456,7 +448,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
                   </CustomTouchableOpacity>
                   <CustomText style={styles.FooterText}>
                       {isDecreaseLimitMode ? translate("responsibleGaming.depositLimitDecreaseMessage") : translate("responsibleGaming.depositLimitIncreaseMessage") }
-                      <CustomText style={styles.TermsText} onPress={onClickTermsAndConditions} suppressHighlighting={true}>{translate("responsibleGaming.termsAndConditions")}</CustomText>
+                      <CustomText style={styles.TermsText} onPress={() => openResponsibleGamingTermsAndConditions(RESPONSIBLE_GAMING_URL_CONSTANTS.depositLimit)} suppressHighlighting={true}>{translate("responsibleGaming.termsAndConditions")}</CustomText>
                   </CustomText>
                 </CardView>
               )

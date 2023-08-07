@@ -221,7 +221,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 15,
     color: colors.palette.greyB3,
     textAlign: 'center',
-    paddingHorizontal: 16
+    marginHorizontal: 16
   } as TextStyle,
 
   TermsText: {

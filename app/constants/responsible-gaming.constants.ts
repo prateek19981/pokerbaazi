@@ -71,3 +71,18 @@ export const DEPOSIT_LIMIT_FIELD_ERRORS = {
     }
   }
 }
+
+export const RESPONSIBLE_GAMING_URL_CONSTANTS = {
+  depositLimit: {
+    slideNum: 1,
+    rgtabs: "tDepositLimits"
+  },
+  tableLimit: {
+    slideNum: 2,
+    rgtabs: "tTableLimit"
+  },
+  pokerBreak: {
+    slideNum: 3,
+    rgtabs: "tPokerBreak"
+  },
+}

@@ -354,7 +354,7 @@ android {
       buildConfigField 'String', 'BUILD_TYPE', '"debug"'
       buildConfigField 'String', 'APP_TYPE', '"full"'
       buildConfigField 'String', "PUSHER_APP_KEY", '"fa97c5d105c7b2219424"'
-      buildConfigField 'String', "RAZORPAY_KEY", '"rzp_test_RGvkEgXNXTOU24"'
+      buildConfigField 'String', "RAZORPAY_KEY", '"rzp_test_4ggWwEACv8O2u2"'
       resValue "string", "app_name", "PokerBaazi"
       resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
       resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'
@@ -423,7 +423,7 @@ android {
       buildConfigField 'String', 'BUILD_TYPE', '"staging"'
       buildConfigField 'String', 'APP_TYPE', '"full"'
       buildConfigField 'String', "PUSHER_APP_KEY", '"fa97c5d105c7b2219424"'
-      buildConfigField 'String', "RAZORPAY_KEY", '"rzp_test_RGvkEgXNXTOU24"'
+      buildConfigField 'String', "RAZORPAY_KEY", '"rzp_test_4ggWwEACv8O2u2"'
       resValue "string", "app_name", "PokerBaazi"
       resValue "string", "CodePushDeploymentKey", '"AF3uTc0wbWyr634ihBDdz22PvrkU-CNNre_V1"'
       resValue "string", "BranchKey", '"key_test_bhF1d4etXKUa9pdaVSfgOgckABn6j6Vp"'

@@ -5,9 +5,10 @@ import { observer } from 'mobx-react-lite'
 import { CardView, CustomPicker, CustomText, CustomTouchableOpacity, LoadProgress, PickerText } from '@components'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
-import { Device } from '@utils'
+import { Device, openResponsibleGamingTermsAndConditions } from '@utils'
 
 import { makeStyles } from './cash-limit.styles'
+import { RESPONSIBLE_GAMING_URL_CONSTANTS } from '@constants'
 
 const DEFAULT_OPTION = { label: 'Max Stakes', value: 'default', color: colors.palette.grey57 }
 const screenId = 'ResponsibleGaming.CashLimit'
@@ -58,7 +59,7 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
           </CustomTouchableOpacity>
           <CustomText style={styles.FooterText}>
             By clicking SET LIMIT, I confirm the change in my stake preferences and agree to
-            <CustomText style={styles.TermsText}> PokerBaazi’s Terms & Conditions </CustomText>
+            <CustomText style={styles.TermsText} onPress = {() => openResponsibleGamingTermsAndConditions(RESPONSIBLE_GAMING_URL_CONSTANTS.tableLimit)} suppressHighlighting = {true}> PokerBaazi’s Terms & Conditions </CustomText>
             of Responsible Gaming
           </CustomText>
         </View>

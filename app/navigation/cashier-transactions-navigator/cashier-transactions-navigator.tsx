@@ -18,7 +18,7 @@ const tabs: TabType[] = [
   { transactionType: TransactionType.WITHDRAWALS },
   { transactionType: TransactionType.LEADERBOARD },
   { transactionType: TransactionType.CASHBACK },
-  { transactionType: TransactionType.FANTASY_CRICKET },
+  // { transactionType: TransactionType.FANTASY_CRICKET },
   { transactionType: TransactionType.COMMISSION },
   { transactionType: TransactionType.TDS },
   { transactionType: TransactionType.BONUS },
