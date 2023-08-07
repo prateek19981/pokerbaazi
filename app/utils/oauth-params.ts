@@ -5,7 +5,7 @@ import { Device } from '@baazi-games/rn-utils-device'
 import { BaaziLocationCheck, GameLoginApiRequest, getFirebaseNotificationToken, Sentry, Shield } from '@services'
 
 import { AndroidUtils } from './device-native-utils.android'
-import { getBuildVersion, getPackVersion } from './version'
+import { BUILD_VERSION, PACK_VERSION } from './version'
 
 interface CommonDeviceParamsInterface {
   device_fingerprint: string
@@ -97,8 +97,8 @@ const getCommonParams = async (forceRefresh = false) => {
       device_model: getDeviceModel(),
       device_unique_id: getDeviceId(),
       device_ad_identifier: await getDeviceAdId(),
-      pack_version: getPackVersion(),
-      build_version: getBuildVersion(),
+      pack_version: PACK_VERSION,
+      build_version: BUILD_VERSION,
       device_token: firebaseData.deviceToken,
       user_id_game: await Shield.getSessionId(),
     }

@@ -1,37 +1,29 @@
-import { Platform, NativeModules } from 'react-native'
+import { NativeModules } from 'react-native'
 import clean from 'semver/functions/clean'
-import { Sentry } from '@services'
+import satisfies from 'semver/functions/satisfies'
+import semverParse from 'semver/functions/parse'
+
 const { BuildConfig } = NativeModules
 
-const VERSION = clean(require('./../../package.json').version)
+export const VERSION = clean(require('./../../package.json').version)
 
-export const getVersion = () => {
-  return `${Platform.OS.toLowerCase()}${global['HermesInternal'] ? '-hermes' : ''}-${VERSION}`
-}
+export const PACK_VERSION = `${VERSION?.split('+')[0]}`
 
-export const getDisplayVersion = () => {
-  return `${VERSION}`
-}
+export const BUILD_VERSION = BuildConfig.getConstants()?.VERSION_NAME
 
-export const isHermes = () => {
-  return !!global['HermesInternal']
-}
+export const IS_HERMES = !!global['HermesInternal']
 
-export const getPackVersion = () => {
-  try {
-    return `${VERSION.split('+')[0]}`
-  } catch (e) {
-    Sentry.log(`getPackVersion: NOT_FOUND`)
-    return 'NOT_FOUND'
+export const isVersionGreaterThanCurrent = (version: string, equalAllowed = true) => {
+  if (equalAllowed) {
+    return satisfies(semverParse(VERSION).version, `>= ${semverParse(version).version}`)
+  } else {
+    return satisfies(semverParse(VERSION).version, `> ${semverParse(version).version}`)
   }
 }
-
-export const getBuildVersion = () => {
-  try {
-    const { VERSION_NAME } = BuildConfig.getConstants()
-    return VERSION_NAME
-  } catch (e) {
-    Sentry.log(`getBuildVersion: NOT_FOUND`)
-    return 'NOT_FOUND'
+export const isVersionLessThanCurrent = (version: string, equalAllowed = true) => {
+  if (equalAllowed) {
+    return satisfies(semverParse(VERSION).version, `<= ${semverParse(version).version}`)
+  } else {
+    return satisfies(semverParse(VERSION).version, `< ${semverParse(version).version}`)
   }
 }

@@ -7,7 +7,7 @@ import { ScrollView } from 'react-native-gesture-handler'
 import { CustomImage, CustomText, CustomTouchableOpacity, Divider, IconAvatar, Icon, SwipeModal, IconFooter } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { deeplinkNavigate, Device, getDisplayVersion, images, isHermes, REDIRECTION_TYPE, trackEventCleverTap, TRACK_EVENTS, trackPokerSchoolEvent, trackCustomEventFirebase } from '@utils'
+import { deeplinkNavigate, Device, PACK_VERSION, images, IS_HERMES, REDIRECTION_TYPE, trackEventCleverTap, TRACK_EVENTS, trackPokerSchoolEvent, trackCustomEventFirebase } from '@utils'
 import { config } from '@config'
 
 import HandHistoryIcon from './assets/hand-history.svg'
@@ -288,7 +288,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             <Icon style={styles.HelpArrow} name={'more-arrow'} size={10} />
           </View>
           <CustomTouchableOpacity style={styles.AppVersionContainer} onPress={openDebugModal} disabled={Device.isRelease}>
-            <CustomText style={styles.AppVersionText}>App Version: {getDisplayVersion()}</CustomText>
+            <CustomText style={styles.AppVersionText}>App Version: {PACK_VERSION}</CustomText>
             {Device.isIOS &&
               <View style={styles.AppVersionLogoContainer}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_ios_logo']} />
@@ -299,7 +299,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
                 <CustomImage style={styles.AppVersionLogo} source={images['image_android_logo']} />
               </View>
             }
-            {!Device.isRelease && isHermes && (
+            {!Device.isRelease && IS_HERMES && (
               <View style={styles.AppVersionLogoContainer}>
                 <CustomImage style={styles.AppVersionLogo} source={images['image_hermes_logo']} />
               </View>

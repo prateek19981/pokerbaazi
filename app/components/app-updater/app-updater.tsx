@@ -4,7 +4,7 @@ import RNBootSplash from 'react-native-bootsplash'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
-import { DATE_FORMAT, Device, FlatList, formatDate, getPackVersion } from '@utils'
+import { DATE_FORMAT, Device, FlatList, formatDate, PACK_VERSION } from '@utils'
 import { config } from '@config'
 import { CodePush, Sentry, Updater } from '@services'
 import { useStores } from '@models'
@@ -156,7 +156,7 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
 
   const EmptyChangeLogItem = useMemo(() => {
     const versionData = {
-      version: getPackVersion(),
+      version: PACK_VERSION,
       changes: ['Bug fixes and improvements']
     }
     return renderChangeLogItem({ item: versionData })
@@ -169,7 +169,7 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
           <CustomLottieView style={styles.ImageAvailable} source={LottieUpdate} autoPlay={true} loop={true} />
         </CustomTouchableOpacity>
         <CustomText style={styles.VersionChangelogTitle}>What's New</CustomText>
-        <CustomText style={styles.VersionChangelogSubTitle}>(Current Version - {getPackVersion()})</CustomText>
+        <CustomText style={styles.VersionChangelogSubTitle}>(Current Version - {PACK_VERSION})</CustomText>
       </>
     )
   }, [isDark])

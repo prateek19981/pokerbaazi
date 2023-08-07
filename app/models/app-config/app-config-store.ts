@@ -1,28 +1,44 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api, Sentry } from '@services'
-import { Device, getMillis } from '@utils'
+import { Device, getMillis, isVersionGreaterThanCurrent, isVersionLessThanCurrent } from '@utils'
 import { CustomImagePreload, CustomImageSource } from '@components'
 
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : ''
 
-const getActiveBanners = (banners) => {
-  return banners.filter(banner => {
-    if (!banner.startTime || !banner.endTime) return true
+const getActiveBanners = (banners: any[]) => {
+  return banners.filter((banner) => {
 
-    const startTime = getMillis(banner.startTime)
-    const endTime = getMillis(banner.endTime)
+    const bannerStartTime = banner.startTime
+    const bannerEndTime = banner.endTime
+
+    const bannerMinVersion = banner.minVersion || banner.redirectionParams?.extraParams?.minVersion
+    const bannerMaxVersion = banner.maxVersion || banner.redirectionParams?.extraParams?.maxVersion
+
+    if (!bannerStartTime && !bannerEndTime && !bannerMinVersion && !bannerMaxVersion) return true
+
+    // Checking is banner active using start and end time
+    const startTime = getMillis(bannerStartTime)
+    const endTime = getMillis(bannerEndTime)
     const currentTime = Date.now()
 
-    return currentTime >= startTime && currentTime <= endTime
+    const isBannerActive = (!startTime || currentTime >= startTime) && (!endTime || currentTime <= endTime)
+
+    // Checking is banner active using app min and max versions
+
+    const isBannerActiveForCurrentVersion = (
+      (!bannerMinVersion || isVersionGreaterThanCurrent(bannerMinVersion)) &&
+      (!bannerMaxVersion || isVersionLessThanCurrent(bannerMaxVersion))
+    )
+    return isBannerActive && isBannerActiveForCurrentVersion
   })
 }
-const appStaticActions = self => ({
+const appStaticActions = (self: any) => ({
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
       const response = yield Api.getAppConfig(segmentKey)
-      const data = response.msg
+      const data: any = response.msg
 
       if (data) {
 
@@ -53,32 +69,32 @@ const appStaticActions = self => ({
 
         const homeBanners: any = {}
 
-        homeBanners.homeLobbyBanners = data.homeLobbyBanners || self.homeBanners.homeLobbyBanners || []
-        homeBanners.homePopularFormats = data.homePopularFormats || self.homeBanners.homePopularFormats || []
-        homeBanners.homePopularExtraFormats = data.homePopularExtraFormats || self.homeBanners.homePopularExtraFormats || []
-        homeBanners.homeFreeGameFormats = data.homeFreeGameFormats || self.homeBanners.homeFreeGameFormats || []
-        homeBanners.homeFunFormats = data.homeFunFormatsV2 || self.homeBanners.homeFunFormats || []
-        homeBanners.homeSpecialHighlight = data.homeSpecialHighlight || self.homeBanners.homeSpecialHighlight || []
-        homeBanners.homeFeatured = data.homeFeatured || self.homeBanners.homeFeatured || []
-        homeBanners.homeOffers = data.homeOffers || self.homeBanners.homeOffers || []
-        homeBanners.homeAllGames = data.homeAllGames || self.homeBanners.homeAllGames || []
-        homeBanners.homeFooterImage = data.homeFooterImage || self.homeBanners.homeFooterImage || []
-        homeBanners.homeSocialIcons = data.homeSocialIcons || self.homeBanners.homeSocialIcons || []
-        homeBanners.homeBaaziStore = data.homeBaaziStore || self.homeBanners.homeBaaziStore || []
-        homeBanners.homeTinyCarousel = data.homeTinyCarousel || self.homeBanners.homeTinyCarousel || []
-        homeBanners.homeVideos = data.homeVideos || self.homeBanners.homeVideos || []
-        homeBanners.homePokerGo = data.homePokerGo || self.homeBanners.homePokerGo || []
-        homeBanners.homeLearnVideos = data.homeLearnVideos || self.homeBanners.homeLearnVideos || []
-        homeBanners.homeHowToPlay = data.homeHowToPlay || self.homeBanners.homeHowToPlay || []
-        homeBanners.homeSpecialHighlight2 = data.homeSpecialHighlight2 || self.homeBanners.homeSpecialHighlight2 || []
-        homeBanners.homeSpecialHighlight3 = data.homeSpecialHighlight3 || self.homeBanners.homeSpecialHighlight3 || []
-        homeBanners.homePokerShuffled = data.homePokerShuffled || self.homeBanners.homePokerShuffled || []
-        homeBanners.homeFtd = data.homeFtd || self.homeBanners.homeFtd || []
-        homeBanners.homeKyc = data.homeKyc || self.homeBanners.homeKyc || []
+        homeBanners.homeLobbyBanners = getActiveBanners(data.homeLobbyBanners || self.homeBanners.homeLobbyBanners || [])
+        homeBanners.homePopularFormats = getActiveBanners(data.homePopularFormats || self.homeBanners.homePopularFormats || [])
+        homeBanners.homePopularExtraFormats = getActiveBanners(data.homePopularExtraFormats || self.homeBanners.homePopularExtraFormats || [])
+        homeBanners.homeFreeGameFormats = getActiveBanners(data.homeFreeGameFormats || self.homeBanners.homeFreeGameFormats || [])
+        homeBanners.homeFunFormats = getActiveBanners(data.homeFunFormatsV2 || self.homeBanners.homeFunFormats || [])
+        homeBanners.homeSpecialHighlight = getActiveBanners(data.homeSpecialHighlight || self.homeBanners.homeSpecialHighlight || [])
+        homeBanners.homeFeatured = getActiveBanners(data.homeFeatured || self.homeBanners.homeFeatured || [])
+        homeBanners.homeOffers = getActiveBanners(data.homeOffers || self.homeBanners.homeOffers || [])
+        homeBanners.homeAllGames = getActiveBanners(data.homeAllGames || self.homeBanners.homeAllGames || [])
+        homeBanners.homeFooterImage = getActiveBanners(data.homeFooterImage || self.homeBanners.homeFooterImage || [])
+        homeBanners.homeSocialIcons = getActiveBanners(data.homeSocialIcons || self.homeBanners.homeSocialIcons || [])
+        homeBanners.homeBaaziStore = getActiveBanners(data.homeBaaziStore || self.homeBanners.homeBaaziStore || [])
+        homeBanners.homeTinyCarousel = getActiveBanners(data.homeTinyCarousel || self.homeBanners.homeTinyCarousel || [])
+        homeBanners.homeVideos = getActiveBanners(data.homeVideos || self.homeBanners.homeVideos || [])
+        homeBanners.homePokerGo = getActiveBanners(data.homePokerGo || self.homeBanners.homePokerGo || [])
+        homeBanners.homeLearnVideos = getActiveBanners(data.homeLearnVideos || self.homeBanners.homeLearnVideos || [])
+        homeBanners.homeHowToPlay = getActiveBanners(data.homeHowToPlay || self.homeBanners.homeHowToPlay || [])
+        homeBanners.homeSpecialHighlight2 = getActiveBanners(data.homeSpecialHighlight2 || self.homeBanners.homeSpecialHighlight2 || [])
+        homeBanners.homeSpecialHighlight3 = getActiveBanners(data.homeSpecialHighlight3 || self.homeBanners.homeSpecialHighlight3 || [])
+        homeBanners.homePokerShuffled = getActiveBanners(data.homePokerShuffled || self.homeBanners.homePokerShuffled || [])
+        homeBanners.homeFtd = getActiveBanners(data.homeFtd || self.homeBanners.homeFtd || [])
+        homeBanners.homeKyc = getActiveBanners(data.homeKyc || self.homeBanners.homeKyc || [])
 
         Object.keys(homeBanners).forEach(bannerCategory => {
           homeBanners[bannerCategory] = getActiveBanners(homeBanners[bannerCategory])
-          homeBanners[bannerCategory]?.forEach(banner => {
+          homeBanners[bannerCategory]?.forEach((banner: { imageUri: string }) => {
             if (banner.imageUri) {
               const uri = banner.imageUri
               bannersToPreload.push({ uri, priority: 'high', cache: 'immutable' })
@@ -86,7 +102,7 @@ const appStaticActions = self => ({
           })
         })
 
-        self.appAllGames?.forEach(banner => {
+        self.appAllGames?.forEach((banner: { imageUri: string }) => {
           if (banner.imageUri) {
             const uri = banner.imageUri
             bannersToPreload.push({ uri, priority: 'high', cache: 'immutable' })
@@ -132,14 +148,14 @@ const appStaticActions = self => ({
   }
 })
 
-const appStaticViews = (self) => ({
+const appStaticViews = (self: any) => ({
   get userSegmentKey() {
     if (typeof self.userCurrentSegment?.segmentKey === 'string') {
       return self.userCurrentSegment.segmentKey
     } else {
-      return ""
+      return ''
     }
-  }
+  },
 })
 
 export const AppConfigData = {

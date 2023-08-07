@@ -5,7 +5,7 @@ import RNBootSplash from 'react-native-bootsplash'
 import { useNavigation } from '@react-navigation/native'
 
 import { AppLogo, AppUpdater, CustomLottieView, CustomText, CustomVideo, CustomAudio, initIcons, ProgressBar, ResizeMode } from '@components'
-import { AndroidUtils, animateTiming, appTrackingTransparency, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, delay, Device, getCommonParams, getPackVersion, initSounds, pushNotificationPermission, Storage } from '@utils'
+import { AndroidUtils, animateTiming, appTrackingTransparency, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, delay, Device, getCommonParams, PACK_VERSION, initSounds, pushNotificationPermission, Storage } from '@utils'
 import { colors, initTheme } from '@theme'
 import { useStores } from '@models'
 import { checkAppMaintenance, MaintenanceDataInterface, Sentry } from '@services'
@@ -115,10 +115,9 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const checkVersionAssets = async () => {
     if (Device.isAndroid) {
       const previousAppVersion = await Storage.loadString(APP_VERSION_KEY)
-      const currentAppVersion = getPackVersion()
-      if (currentAppVersion !== previousAppVersion) {
+      if (PACK_VERSION !== previousAppVersion) {
         await AndroidUtils.clearCache()
-        await Storage.saveString(APP_VERSION_KEY, currentAppVersion)
+        await Storage.saveString(APP_VERSION_KEY, PACK_VERSION)
       }
     }
     store.AppAssetsConfigStore.fetchAppAssetsConfig()
