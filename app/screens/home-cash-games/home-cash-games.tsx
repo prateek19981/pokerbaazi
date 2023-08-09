@@ -84,7 +84,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const { isLoading, isFailed, cashGameList, flashGameList, aofGameList, filterDetails: cashFilterDetails, zoomFilterDetails, aofFilterDetails, isFilterModalVisible, activeLeaderboards } = store.HomeCashGamesGroupsStore
   const { route } = props
-  const gameListType = route?.params?.gameListType
+  const gameListType = route?.params?.gameListType || GAME_LIST_TYPE.CASH_GAME
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME

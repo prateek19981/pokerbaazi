@@ -40,27 +40,31 @@ export const PokerGameUtils = {
 
   goBackFromTable: (navigation, gameState) => {
     const navigationParams: any = {
-      from: 'PokerTable',
+      disableAnimation: true,
+      from: 'PokerTable'
     }
     let screen = 'HomeCashGames'
-    if (gameState?.isFreeRollTourney) {
-      screen = 'HomePracticeGames'
-    } else if (gameState?.isSng) {
-      screen = 'HomeSitAndGo'
-    } else if (gameState?.isTourney) {
-      screen = 'HomeTourney'
-    } else if (gameState?.isPrivateTable) {
-      screen = 'HomePrivateGames'
-    } else if (gameState?.isPracticeGame) {
-      screen = 'HomePracticeGames'
-      navigationParams.tab = FREEROLL_PRACTICE_TABS.practice.name
-    } else if (gameState?.isAllInFold) {
-      screen = 'HomeCashGames'
-      navigationParams.gameListType = GAME_LIST_TYPE.All_IN_OR_FOLD
-    } else {
-      navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
+    if (gameState) {
+      if (gameState.isFreeRollTourney) {
+        screen = 'HomePracticeGames'
+      } else if (gameState.isSng) {
+        screen = 'HomeSitAndGo'
+      } else if (gameState.isTourney) {
+        screen = 'HomeTourney'
+      } else if (gameState.isPrivateTable) {
+        screen = 'HomePrivateGames'
+      } else if (gameState.isPracticeGame) {
+        screen = 'HomePracticeGames'
+        navigationParams.screen = FREEROLL_PRACTICE_TABS.practice.name
+      } else if (gameState.isAllInFold) {
+        screen = 'HomeCashGames'
+        navigationParams.gameListType = GAME_LIST_TYPE.All_IN_OR_FOLD
+      } else {
+        navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
+      }
     }
-    navigation.navigate('HomeNavigator', { screen, params: navigationParams, disableAnimation: true })
+
+    navigation.navigate(screen, navigationParams)
   },
 
   showMenuLeaderboard: (gameState) => {
