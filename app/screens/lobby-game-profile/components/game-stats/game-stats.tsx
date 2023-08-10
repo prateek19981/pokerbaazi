@@ -2,24 +2,24 @@ import React, { useMemo, useRef } from 'react'
 import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CareerProgressBar, CircleProgress, CircleProgressLabelValue, CustomImage, CustomText, CustomTouchableOpacity, Filter, IconCard, LoadProgress, UserHandStats, Icon } from '@components'
+import { CardView, CareerProgressBar, CircleProgress, CircleProgressLabelValue, CustomImage, CustomText, CustomTouchableOpacity, Filter, Icon, IconCard, LoadProgress, UserHandStats } from '@components'
 import { colors, useTheme } from '@theme'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
-import { DIALOG_STATE, GameVariantColorPresets, GameVariants } from '@constants'
+import { DIALOG_STATE, GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
 
 import { makeStyles } from './game-stats.styles'
 import { GameStatsProps } from './game-stats.props'
 
 const filters = [
   // { name: 'All', id: 0 },
-  { name: 'Texas', id: 1 },
-  { name: '4 PLO', id: 2 },
-  { name: '5 PLO', id: 17 },
-  { name: '6 PLO', id: 20 },
-  { name: 'Super Hold\'em', id: 21 }
+  { name: 'Texas', id: GAME_ID.HOLD_EM },
+  { name: '4 PLO', id: GAME_ID.PLO_4 },
+  { name: '5 PLO', id: GAME_ID.PLO_5 },
+  { name: '6 PLO', id: GAME_ID.PLO_6 },
+  { name: "Super Hold'em", id: GAME_ID.SUPER_HOLD_EM },
 ]
-const miniGameType = ['1', '2', '17', '20']
+const miniGameType = [GAME_ID.HOLD_EM, GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6, GAME_ID.SUPER_HOLD_EM]
 const BAR_WIDTH = 87
 
 const HoleCards = (props) => {
