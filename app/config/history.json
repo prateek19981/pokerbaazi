@@ -1,108 +1,25 @@
 [
   {
-    "time": "2023-08-04T07:56:28.473Z",
-    "version": "3.31.23+staging-test.hard",
+    "time": "2023-08-10T06:08:33.595Z",
+    "version": "3.32.0+release.hard",
     "changes": [
-      "Plotline build"
+      "Performance improvements & bug fixes"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.31.23.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.32.0.apk"
   },
   {
     "time": "2023-07-31T11:31:23.330Z",
     "version": "3.31.0+release.soft",
     "changes": [
-      "Performance improvements & bug fixes"
+      "Introducing the all-new 🦸‍♂️SUPER HOLDEM🦸, the game that elevates poker to a whole new level of fun!",
+      "Experience the thrill of the new poker variant that adds an extra card to every hand 🃏🃏🃏",
+      "Revamped cash game lobby listing, designed for easy understanding of available table features and daily real money giveaways",
+      "Get better rewards with our revamped Cash Battle Royale 2.0",
+      "Experience an enhanced cash game experience with an easy to reach top-up ingress and buy-in bug fixes",
+      "Other performance improvements for a seamless and enriching gaming experience"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.31.0.apk"
-  },
-  {
-    "time": "2023-07-24T13:31:45.064Z",
-    "version": "3.30.0+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.30.0.apk"
-  },
-  {
-    "time": "2023-07-19T15:11:35.448Z",
-    "version": "3.29.0+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.29.0.apk"
-  },
-  {
-    "time": "2023-07-17T06:24:13.968Z",
-    "version": "3.28.0+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.28.0.apk"
-  },
-  {
-    "time": "2023-07-13T02:58:04.562Z",
-    "version": "3.27.0+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.27.0.apk"
-  },
-  {
-    "time": "2023-07-06T11:25:40.013Z",
-    "version": "3.26.0+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.26.0.apk"
-  },
-  {
-    "time": "2023-07-03T12:46:28.696Z",
-    "version": "3.25.0+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.25.0.apk"
-  },
-  {
-    "time": "2023-06-28T09:01:14.184Z",
-    "version": "3.23.0+release.soft",
-    "changes": [
-      "NOTICE:",
-      "As per Government regulations we will be removing all Commission balances of users on 29th June.",
-      "Your commission balance will be transferred to your Win balance.",
-      "Transfer/Withdraw your commission before 29th June.",
-      "",
-      "This update also includes critical bug fixes and improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.23.0.apk"
-  },
-  {
-    "time": "2023-06-19T15:30:21.261Z",
-    "version": "3.22.0+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.22.0.apk"
-  },
-  {
-    "time": "2023-06-14T09:28:40.587Z",
-    "version": "3.21.0+release.hard.force",
-    "changes": [
-      "Cash Leaderboard ranks are now being updated in real-time everywhere",
-      "Cash Leaderboard prizes to be credited within 5 minutes of leaderboard completion",
-      "Now your earnings from referral programme will be credited directly to your win balance instead of Commission balance"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.21.0.apk"
   }
 ]
