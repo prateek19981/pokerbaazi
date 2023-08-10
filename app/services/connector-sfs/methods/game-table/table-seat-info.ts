@@ -51,7 +51,7 @@ function getJoinSeatInfo(this: RoomHandler, user) {
   const userData = getUserData.call(this, user.userName)
   result.joinSeat = {
     seatId: user.seatId - 1,
-    userId: this.parseInt(userData.userId),
+    userId: this.parseInt(user.userId),
     avatarId: this.parseInt(userData.avatarId),
     username: this.parseString(user.userName)?.trim() || 'Anon',
     stake: this.parseFloat(user.userChips),
@@ -299,7 +299,7 @@ async function processZoomSeatsInfo(this:RoomHandler, params) {
     const userData = getUserData.call(this, user.userName)
     result.seats.push({
       seatId: user.seatId - 1,
-      userId: this.parseInt(userData.userId),
+      userId: this.parseInt(user.userId),
       avatarId: this.parseInt(userData.avatarId),
       username: this.parseString(user.userName)?.trim() || 'Anon',
       stake: this.parseFloat(user.userChips),
