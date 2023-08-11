@@ -3,7 +3,7 @@ import EventEmitter from 'events'
 import { isEqualWith } from 'lodash'
 import { Buffer } from 'buffer'
 
-import { Logger, Device, hash } from '@utils'
+import { Logger, Device, hash, RequestTrace } from '@utils'
 
 import lobbyLogout from './methods/lobby/lobby-logout'
 import lobbyGetGroupTableList from './methods/lobby/lobby-get-group-table-list'
@@ -93,6 +93,7 @@ import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
+import { Sentry } from '@baazi-games/rn-services-sentry'
 
 export const RESPONSE_TIMEOUT = 15000
 
@@ -143,8 +144,89 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
     return this._socket && this._socket.connected
   }
 
-  protected socketOpen(url, params): SocketClient {
+  protected async socketOpen(url, params): SocketClient {
+    const tourneyId = params?.tourneyId
+    const requestTrace = new RequestTrace()
+    let socketAttributes = {} // this changes on the fact wether the params have tourney id.
+    let socketUrl = ''
+
+    if (tourneyId) {
+      socketUrl = url.split('1:')[0]
+      socketAttributes = { tourneyId: String(params?.tourneyId) ?? '' }
+    } else {
+      socketUrl = url
+      socketAttributes = {
+        cookie: params?.query?.cookie ?? '',
+        userid: String(params?.userId) ?? '',
+      }
+    }
+
     return new Promise((resolve, reject) => {
+
+      const socketConnectCallback = async (data) => {
+        try {
+          await requestTrace.logTrace(socketUrl + " :connected", socketAttributes)
+          this.log('connect', data)
+          this.clearResponseTimers()
+          this.emit('connected', data)
+          resolve(this._socket)
+        } catch (e) {
+          Logger.error(this.getTag(), 'socketConnectCallback', data, e)
+        }
+      }
+
+      const socketConnectErrorCallback = async (error) => {
+        try {
+          const errorReason = JSON.stringify(error?.description)
+          const errorAttribute = { error: errorReason.length >= 100 ? errorReason.slice(0, 99) : errorReason }
+          const errorTraceIdentifier = socketUrl + `:${error.type}`
+          await requestTrace.logTrace(errorTraceIdentifier, errorAttribute)
+          this.log('connect_error', error)
+          this.emit('connect_error', error)
+          reject(error)
+        } catch (e) {
+          Sentry.error(e)
+          Logger.error(this.getTag(), 'socketConnectCallback', error, e)
+        }
+      }
+
+      const socketDisconnectCallback = (data) => {
+        this.log('disconnect', data)
+        this.clearResponseTimers()
+        this.emit('disconnect', data)
+      }
+
+      const socketReconnectCallback = async (data:number) => {
+        this.log('reconnect_attempt', data)
+        this.emit('reconnect_attempt', data)
+      }
+
+      const socketReconnectFailedCallback = (data:number) => {
+        this.log('reconnect_failed', data)
+        this.emit('reconnect_failed', data)
+      }
+
+      const socketErrorCallback = async (error) => {
+        this.log('error', error)
+        this.clearResponseTimers()
+        this.emit('error', error)
+        try {
+          const errorAttribute = {
+            type: error?.name ?? error?.type ?? '',
+            message: error?.message ?? '',
+            stack: error?.stack ?? '',
+          }
+          const errorTraceIdentifier = socketUrl + `:${errorAttribute.type}`
+          await requestTrace.logTrace(errorTraceIdentifier, errorAttribute)
+        } catch (e) {
+          Sentry.error(e)
+        }
+      }
+
+      const socketResponseCallback = (data) => {
+        this.log('response', data)
+        this.handleAutoResponse(data)
+      }
 
       if (!this._socket) {
 
@@ -162,67 +244,15 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           ...this._config.LOBBY_SOCKET_CONFIG,
           ...params,
         })
-
         this._socket = socket
-        socket.on('connect', (data: any) => {
-          try {
-            this.log('connect', data)
-            this.clearResponseTimers()
-            this.emit('connected', data)
-          } catch (error) {
-            Logger.log(error)
-          } finally {
-            resolve(socket)
-          }
-        })
-        socket.on('connect_error', (data: any) => {
-          try {
-            this.log('connect_error', data)
-            this.emit('connect_error', data)
-          } catch (error) {
-            Logger.log(error)
-          } finally {
-            reject(data)
-          }
-        })
-        socket.on('reconnect_attempt', (data: any) => {
-          try {
-            this.log('reconnect_attempt', data)
-            this.emit('reconnect_attempt', data)
-          } catch (error) {
-            Logger.log(error)
-          }
-        })
-        socket.on('reconnect_failed', (data: any) => {
-          try {
-            this.log('reconnect_failed', data)
-            this.emit('reconnect_failed', data)
-          } catch (error) {
-            Logger.log(error)
-          }
-        })
-        socket.on('disconnect', (data: any) => {
-          try {
-            this.log('disconnect', data)
-            this.clearResponseTimers()
-            this.emit('disconnect', data)
-          } catch (error) {
-            Logger.log(error)
-          }
-        })
-        socket.on('error', (data: any) => {
-          try {
-            this.log('error', data)
-            this.clearResponseTimers()
-            this.emit('error', data)
-          } catch (error) {
-            Logger.log(error)
-          }
-        })
-        socket.on('response', (data: any) => {
-          this.log('response', data)
-          this.handleAutoResponse(data)
-        })
+        socket.on('connect', socketConnectCallback)
+        socket.on('connect_error', socketConnectErrorCallback)
+        socket.on('disconnect', socketDisconnectCallback)
+        socket.on('reconnect_attempt', socketReconnectCallback)
+        socket.on('reconnect_failed', socketReconnectFailedCallback)
+        socket.on('error', socketErrorCallback)
+        socket.on('response', socketResponseCallback)
+
       } else if (!this._socket.connected) {
         this._socket.connect()
       } else {
@@ -581,7 +611,7 @@ export class LobbyConnector extends BaseConnector {
   connect(): SocketClient {
     const config = this.getConfig()
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
-    const params = { ...config.LOBBY_SOCKET_CONFIG, query: { cookie: 'authToken=' + this._session.SESSION_ID } }
+    const params = { ...config.LOBBY_SOCKET_CONFIG, query: { cookie: 'authToken=' + this._session.SESSION_ID }, userId: this._session.USER_ID }
 
     return this.socketOpen(url, params)
   }
@@ -789,7 +819,7 @@ export class TourneyConnector extends BaseConnector {
 
   connect() {
     const url = 'wss://' + this._serverUrl + '/ws/' + `${this._serverId}:${this._tourneyId}TD`
-    const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID } }
+    const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID }, tourneyId: this.tourneyId }
     return this.socketOpen(url, params)
   }
 

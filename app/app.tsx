@@ -12,13 +12,11 @@ import { CustomImagePreload, CustomSafeAreaAssets, CustomThemeProvider, Floating
 import { RootNavigator } from '@navigation'
 import { NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
-import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, setRootNavigation, Storage } from '@utils'
+import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, PACK_VERSION, setRootNavigation, Storage, RequestTrace } from '@utils'
 import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, startNetworkLogging } from '@services'
 import { config } from '@config'
-
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
-
 interface AppProps {
   UIApplicationLaunchOptionsRemoteNotificationKey?: any
 }
@@ -28,10 +26,7 @@ interface AppProps {
 // https://stackoverflow.com/questions/69538962/new-nativeeventemitter-was-called-with-a-non-null-argument-without-the-requir
 LogBox.ignoreLogs(['new NativeEventEmitter'])
 
-const apiLogger = {
-  log: (message) => Sentry.addBreadcrumb(message),
-  error: (message) => Sentry.log(message),
-}
+const apiTraces = new RequestTrace()
 
 const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
@@ -94,6 +89,48 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     Biometrics.initBiometrics(true)
     Logger.init()
     const commonRequestParams = await getCommonRequestPayload()
+
+    const apiLogger = {
+      log: (message) => {
+        Sentry.addBreadcrumb(message)
+      },
+      error: (message) => {
+        Sentry.log(message)
+      },
+      onRequest: async (request) => {
+        try {
+          const requestUrlWithoutQuery = apiTraces.getRequestUrlFromRequestInterceptor(request?.baseURL, request?.url)
+          const userAttributes = {
+            userId: store?.AuthStore?.userId ?? '',
+            packVersion: PACK_VERSION ?? '',
+          }
+          const requestTrace = await apiTraces.startTrace(requestUrlWithoutQuery, userAttributes)
+          request.metadata = { requestTrace }
+        } catch (e) {
+          Sentry.log(e.message)
+        }
+      },
+      onResponse: async (response) => {
+        try {
+          const extraParams = {
+            metadata: true,
+            appType: String(Device.appType) ?? '',
+            userName: store?.AuthStore?.userNickname ?? '',
+            buildType: Device.buildType ?? '',
+            errorMessage: response?.data?.errMessage ?? "",
+          }
+          const responseAttributes = {
+            status: response?.status ?? "",
+            errorCode: response?.data?.errCode ?? '',
+            extraParams: JSON.stringify(extraParams)
+          }
+          const { requestTrace } = response.config.metadata
+          await apiTraces.endTrace(requestTrace, responseAttributes)
+        } catch (e) {
+          Sentry.log(e.message)
+        }
+      }
+    }
     ApiService.getInstance().init({ configType: Device.isProd ? 'prod' : 'qa', config, commonRequestParams, logger: apiLogger })
     CustomImagePreload([images['image_nps_default_video_banner'], images['image_nps_video_error'], images['pro_user_bg'], images['beg_user_bg']])
     ApiService.getInstance().logoutHandler(logout)

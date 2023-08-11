@@ -4,7 +4,7 @@ import EventEmitter from 'events'
 
 import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
-import { hash } from '@utils'
+import { hash, RequestTrace } from '@utils'
 
 import * as CONSTANTS from './methods/sfs-connector-methods'
 import loginRequest from './methods/login/login'
@@ -543,7 +543,7 @@ export class SfsConnector extends SfSBaseConnector {
   protected isConnectionInProgress = false
   private reconnectAttemptCount = 0
   private willReconnect = false
-
+  private requestTrace = new RequestTrace()
   constructor(address) {
     super()
     this.address = address
@@ -619,6 +619,11 @@ export class SfsConnector extends SfSBaseConnector {
       // Connect to SFS2X
       this.sfs.connect()
     }
+  }
+
+  async logTrace (logMessage?:string, attributes?: {[k:string]:string}) {
+    const disconnectSocketUrl = logMessage ? this.address + `: ${logMessage}` : this.address
+    await this.requestTrace.logTrace(disconnectSocketUrl, attributes)
   }
 
   async makeConnectionToServer(username = null, firebaseToken = null) {
@@ -774,9 +779,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.isLoginInProgress = false
     this.isConnectionInProgress = false
     Logger.log(`Disconnected ${reason} address - ${this.address}`)
-
     this.emit('disconnected', this.willReconnect ? 'reconnect' : reason)
-
     if (reason !== SFS2X.ClientDisconnectionReason.MANUAL) {
       let autoLogout = false
       if (reason === SFS2X.ClientDisconnectionReason.IDLE) {
@@ -805,7 +808,9 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  getConnection(evtParams: any) {
+  async getConnection(evtParams: any) {
+    await this.logTrace('connected', { ...sfsLoginDetails })
+
     if (evtParams?.success) {
       this.emit('connected', evtParams)
       this.isLoginInProgress = true
@@ -952,7 +957,9 @@ export class SfsConnector extends SfSBaseConnector {
     })
   }
 
-  async onSocketError() {
+  async onSocketError(e) {
+    const message = e?.message ? `${e.message} socket error` : `unknown socket error`
+    await this.logTrace(message, { ...sfsLoginDetails })
     Logger.error(`Socket error from ${this.address}`)
   }
 
