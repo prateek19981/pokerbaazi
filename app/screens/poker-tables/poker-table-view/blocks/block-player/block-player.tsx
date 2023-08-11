@@ -15,6 +15,7 @@ import { StatusLabels, StatusLabelsRef, BlockPlayerTurnsBadge } from './status-l
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { BountyChips, BountyChipsRef } from './bounty-chips/bounty-chips'
 import { LayoutType } from '../../import/use-game-points-layout'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export interface BlockPlayerProps {
   username?: string
@@ -213,8 +214,9 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     },
 
     setAvatar: (avatarId: number) => {
+      Logger.log(`block-player setAvatar fn avatarId ${avatarId} current avatar id - ${avatarValueRef.current}`)
       if (imageRef.current && (avatarId !== avatarValueRef.current)) {
-
+        Logger.log(`setting avatar`)
         const source = images[getAvatarIcon(avatarId, store)]
         avatarValueRef.current = avatarId
         imageRef.current?.setNativeProps({ source })
@@ -226,6 +228,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
     },
 
     setVisibility: async (animate, value: boolean | typeof TOGGLE) => {
+      Logger.log(`block-player setVisibility fn animate - ${animate} value - ${value} toggle - ${value === TOGGLE}`)
       if (visibilityValueRef.current !== value || value === TOGGLE) {
         visibilityValueRef.current = value = (value === TOGGLE) ? !visibilityValueRef.current : value
         await animateTiming(visibilityProgress, value ? 1 : 0, animate && { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })
