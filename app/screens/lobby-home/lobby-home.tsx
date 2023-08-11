@@ -1,10 +1,10 @@
 import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, BackHandler, NativeModules, StatusBar, View } from 'react-native'
+import { Alert, BackHandler, NativeEventSubscription, NativeModules, StatusBar, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { ContactSupportButton, CustomAudio, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
-import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS, initPlotline, logoutPlotline } from '@utils'
+import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS, initPlotline, logoutPlotline, } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -45,7 +45,7 @@ const HeaderRightComponent = observer(() => {
         }}
       />
       {Device.isFull && (
-        <CustomTouchableOpacity testID='header-notification' onPress={navigateToNotifications}>
+        <CustomTouchableOpacity testID={'header-notification'} onPress={navigateToNotifications}>
           <IconHeader
             icon="header-notification"
             color={isDark ? colors.palette.white : colors.palette.black}
@@ -107,6 +107,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const [isInitialConfigLoading, setIsInitialConfigLoading] = useState(true)
   const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
   const isInitialDataFetched = useRef(false)
+  const isExitingApp = useRef(false)
   const isFocused = useIsFocused()
 
   const { fullHomeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
@@ -118,7 +119,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const branchUnsubscribe = useRef(null)
 
-  const getRequiredDetails = async (isInitialDataFetched) => {
+  const getRequiredDetails = async (isInitialDataFetched: boolean) => {
     store.CashierStore.getCashierData(false, false)
     const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'personalized_target', 'current_lb_stats']
     if (ftdHomeTileConfig?.showBannerOnHome) {
@@ -152,20 +153,31 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
   }
 
-  useEffect(() => {
-    const onBackPress = () => {
-      if (store.PokerShuffledStore.isShuffleModalVisible) {
-        store.PokerShuffledStore.setShuffleModalVisible(false)
-      } else {
-        Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
-          { text: 'Cancel', onPress: () => null, style: 'cancel' },
-          { text: 'YES', onPress: () => BackHandler.exitApp() },
-        ])
-      }
+  const onBackPress = useRef(() => {
+    if (isExitingApp.current) {
+      BackHandler.exitApp()
       return true
     }
 
-    let hardwareBackListener
+    if (store.PokerShuffledStore.isShuffleModalVisible) {
+      store.PokerShuffledStore.setShuffleModalVisible(false)
+    } else {
+      Alert.alert('Hold on!', translate('commonMessages.exitPokerbaazi'), [
+        { text: 'Cancel', onPress: () => null, style: 'cancel' },
+        {
+          text: 'YES',
+          onPress: () => {
+            isExitingApp.current = true
+            BackHandler.exitApp()
+          },
+        },
+      ])
+    }
+    return true
+  }).current
+
+  useEffect(() => {
+    let hardwareBackListener: NativeEventSubscription
     if (isFocused) {
       store.UserStore.fetchLeaderboardWinnings()
       getRequiredDetails(isInitialDataFetched.current)
