@@ -3,7 +3,7 @@ import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackPlotlineEvent, PLOTLINE_EVENTS } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -479,7 +479,17 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
     hideModalLoader()
   }).current
 
-  const onBuyInPress = useRef(async (buyInAmount) => {
+  const handlePlotLineEvent = () => {
+    const { listType, bigBlind, gameId } = data
+
+    trackPlotlineEvent(PLOTLINE_EVENTS.GAME_TABLE_BUY_IN, {
+      listType,
+      gameType: GameVariants[gameId],
+      bigBlind
+    })
+  }
+
+  const onBuyInPress = async (buyInAmount) => {
     showLoader()
     if (buyInEnabledRef.current) {
       const { roomName, serverAddress, sitOutRefId, prevUniquePlayerId, bigBlind, miniGameTypeId, coinType, configId } = zoomGameSelected?.current || {}
@@ -501,9 +511,9 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
         await store.PokerTables.joinGameRequest(configId, buyInAmount, GAME_TYPE.RING_GAME, bigBlind, miniGameTypeId, coinType)
       }
     }
+    handlePlotLineEvent()
     hide(false)
-
-  }).current
+  }
 
   useImperativeHandle(ref, () => ({ show, hide }))
 

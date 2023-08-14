@@ -6,7 +6,7 @@ import React, { observer } from 'mobx-react-lite'
 import { CustomImage, CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity } from '@components'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { translate } from '@translate'
-import { Device, images, trackEventCleverTap, TRACK_EVENTS, animateTiming } from '@utils'
+import { Device, images, trackEventCleverTap, TRACK_EVENTS, animateTiming, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { useStores } from '@models'
 
 import mainArrowLottie from './assets/main-arrow.json'
@@ -68,11 +68,18 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer(() => {
     store.UserStore.postUpdateExperiencedUser({ isExperiencedUser })
   }
 
+  const handleEvents = (level: string) => {
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_POKER_LEVEL_SELECTED, store.AuthStore, {
+      level,
+    })
+    trackPlotlineEvent(PLOTLINE_EVENTS.TUTORIAL_POKER_LEVEL_SELECTED, {
+      level,
+    })
+  }
+
   const handleProUserStatus = async () => {
     updateUserExperience(true)
-    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_POKER_LEVEL_SELECTED, store.AuthStore, {
-      level: 'pro',
-    })
+    handleEvents('pro')
     animateTiming(buttonTextOpacity, 0, { duration: 100 })
     animateTiming(begAvatarOpacity, 0, { duration: 100 })
     animateTiming(begButtonContainerOpacity, 0, { duration: 100 })
@@ -83,9 +90,7 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer(() => {
 
   const handleBegUserStatus = async () => {
     updateUserExperience(false)
-    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_POKER_LEVEL_SELECTED, store.AuthStore, {
-      level: 'new',
-    })
+    handleEvents('new')
 
     animateTiming(buttonTextOpacity, 0, { duration: 100 })
     await animateTiming(begButtonScaleBackground, 8, { duration: 500 })
