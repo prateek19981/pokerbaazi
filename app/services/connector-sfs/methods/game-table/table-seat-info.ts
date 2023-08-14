@@ -96,7 +96,6 @@ function showSeatStatus(this:RoomHandler, list, params) {
 
       // Data event
       this.gameState.updateGameState('table-join-seat', joinSeatDetails)
-      // this.gameState.updateGameState('table-update-user-notes', userNotes)
 
       // Animation events
       this.fireAnimationEvent('table-player-show', joinSeatDetails)

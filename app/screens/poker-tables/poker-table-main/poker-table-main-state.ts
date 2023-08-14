@@ -1,5 +1,10 @@
 import { Logger } from '@baazi-games/rn-services-logger'
 
+interface Notes {
+  _userNotes?,
+  playerUserNotes
+}
+
 export class GameState {
 
   playerUserNotes = {}
@@ -149,10 +154,14 @@ export class GameState {
   userBestHand = []
 
   setGameState = this.setState
-
-  updatePlayerUserNotes(params) {
-    Object.keys(params).forEach((key) => {
-      this.playerUserNotes[key] = params[key]
+  // TODO - Handle notes using only one variable either userNotes or playerUserNotes
+  updatePlayerUserNotes({ _userNotes, playerUserNotes } : Notes) {
+    // Handling for NGE
+    if (_userNotes) {
+      this.userNotes = [...this.userNotes, ..._userNotes]
+    }
+    Object.keys(playerUserNotes).forEach((key) => {
+      this.playerUserNotes[key] = playerUserNotes[key]
     })
   }
 
