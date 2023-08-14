@@ -78,6 +78,13 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
   }, [])
 
   const _open = async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, onOpenCardsAnimationFinished) => {
+    // Resetting community cards before opening new cards
+    // Case - previous card not getting reset in some cases
+    // GPN - 117 https://moonshinetechnology.atlassian.net/browse/GPN-117
+    if (cardLength.current >= newCards.length) {
+      _reset()
+      await delay(100)
+    }
     wrap.value = 1
 
     const isPLO6 = points.numberOfCards === 6
