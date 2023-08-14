@@ -233,15 +233,28 @@ export const CashierPaymentPending = observer(() => {
     })()
   }, [showPendingTransactionModal])
 
+  // useEffect(() => {
+  //   if ([PaymentStatus.FAILED, PaymentStatus.SUCCESS, PaymentStatus.REFUND_INITIATED].includes(currentPaymentStatus?.toLowerCase())) {
+  //     if (showPendingTransactionModal) {
+  //       navigation.navigate('CashierPaymentStatus', store.PaymentStore.redirectionParams)
+  //       store.AppStateStore.setShowPendingTransactionModal(false)
+  //       store.CashierStore.addClosedTransactionId(paymentParameters.txnId)
+  //     }
+  //     animationTimeline.value = 0
+  //   }
+  // }, [currentPaymentStatus, paymentParameters])
+
   useEffect(() => {
-    if ([PaymentStatus.FAILED, PaymentStatus.SUCCESS, PaymentStatus.REFUND_INITIATED].includes(currentPaymentStatus?.toLowerCase())) {
+    (async () => { if ([PaymentStatus.FAILED, PaymentStatus.SUCCESS, PaymentStatus.REFUND_INITIATED].includes(currentPaymentStatus?.toLowerCase())) {
       if (showPendingTransactionModal) {
+        const status = await store.PaymentStore.getCurrentPaymentStatus()
         navigation.navigate('CashierPaymentStatus', store.PaymentStore.redirectionParams)
         store.AppStateStore.setShowPendingTransactionModal(false)
         store.CashierStore.addClosedTransactionId(paymentParameters.txnId)
       }
       animationTimeline.value = 0
     }
+    })()
   }, [currentPaymentStatus, paymentParameters])
 
   useEffect(() => {

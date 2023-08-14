@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader } from '@components'
 import { AppHaptics, convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { DialogStatus, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS } from '@constants'
+import { DialogStatus, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, UserActions } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { PaymentService, Logger } from '@services'
@@ -63,9 +63,13 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     return true
   }
 
-  const onPaymentGatewayResponse = async () => {
-    const status = await store.PaymentStore.getCurrentPaymentStatus()
-    navigation.dispatch(StackActions.popToTop())
+  const onPaymentGatewayResponse = async (juspayResponse?: any) => {
+    const status = await store.PaymentStore.getCurrentPaymentStatus(juspayResponse)
+    if (juspayResponse?.errorMessage === UserActions.USER_ABORTED) {
+      navigation.dispatch(StackActions.pop())
+    } else {
+      navigation.dispatch(StackActions.popToTop())
+    }
     if (![PaymentStatus.SUCCESS, PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(status)) {
       store.PaymentStore.updateRedirectionParams({ goBackRoute, goBackRouteParams })
       navigation.navigate('Home')
@@ -74,10 +78,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     }
   }
 
-  const errorListener = useCallback(async ({ customError }) => {
-    Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${customError}`)
-    store.PaymentStore.clearPaymentState(false)
-    await onPaymentGatewayResponse()
+  const errorListener = useCallback(async (error) => {
+    Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${error?.customError}`)
+    await store.PaymentStore.clearPaymentState(false)
+    await onPaymentGatewayResponse(error)
   }, [])
 
   const successListener = useCallback(async (response) => {

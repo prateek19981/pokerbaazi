@@ -35,6 +35,10 @@ export enum PaymentStatus {
   REFUND_INITIATED = 'refund initiated'
 }
 
+export enum UserActions {
+  USER_ABORTED = 'USER_ABORTED',
+}
+
 export const DEPOSIT_TIMEOUT = ((15 * 60) + 1) * 1000 // 5 minutes 1 second
 export const STATUS_POLLING_INTERVAL = 5 * 1000 // 5 second
 

@@ -258,10 +258,10 @@ export const CashierModel = types
       }
     }),
 
-    forceFailPayment: flow(function* (txnId: string) {
+    forceFailPayment: flow(function* (txnId: string, extraPayload: any = {}) {
       try {
         if (txnId) {
-          const result = yield Api.forceFailPayment({ txn_id: txnId })
+          const result = yield Api.forceFailPayment({ txn_id: txnId, ...extraPayload })
           if (self.pendingDeposits[txnId]) {
             self.pendingDeposits = {
               ...self.pendingDeposits,

@@ -391,7 +391,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   }, [currentPaymentInfo])
 
   useEffect(() => {
-    store.PaymentStore.getCurrentPaymentStatus()
+    // store.PaymentStore.getCurrentPaymentStatus()
     return () => {
       store.PaymentStore.clearPaymentData()
     }

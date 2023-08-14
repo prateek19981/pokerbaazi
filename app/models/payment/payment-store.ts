@@ -8,6 +8,7 @@ import {
   SNACKBAR_STATUS,
   ToasterPriority,
   TransactionSuccessRate,
+  UserActions,
 } from '@constants'
 import { Sentry, Api, ERROR_CODES } from '@services'
 
@@ -288,12 +289,16 @@ const paymentActions = (self) => ({
     }
   }),
 
-  getCurrentPaymentStatus: flow(function* () {
+  getCurrentPaymentStatus: flow(function* (juspayResponse) {
     try {
       const txnId = self.paymentParameters.txnId
       const payload = { txn_id: txnId }
       const result = yield Api.getPaymentStatus(payload)
       self.paymentStatusInfo = { ...result.msg[0], txnId, error: false }
+      if (juspayResponse && juspayResponse?.errorMessage === UserActions.USER_ABORTED) {
+        self.paymentStatusInfo = { ...result.msg[0], txnId, error: false, paymentStatus: PaymentStatus.FAILED, status: PaymentStatus.FAILED }
+        self.rootStore.CashierStore.forceFailPayment(txnId, { skip_threshold: true })
+      }
       const paymentStatus = self.paymentStatusInfo?.paymentStatus?.toLowerCase()
       if (paymentStatus === PaymentStatus.PENDING) {
         self.rootStore.AppStateStore.setShowPendingTransactionModal(true)
