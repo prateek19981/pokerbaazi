@@ -108,7 +108,7 @@ function processUserJoinGame(this: TableConnector, response: any) {
 
     this.gameState.setState(gameState)
     this.gameState.updateGameState('table-join-seat', joinSeat)
-    this.gameState.updateGameState('table-update-user-notes', { playerUserNotes: userNotes })
+    this.gameState.updateGameState('table-update-user-notes', { _playerUserNotes: userNotes })
 
     // Animation events
     this.fireAnimationEvent('table-shift-seats', shiftSeats)
@@ -147,7 +147,7 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
 
   // Data event
   this.gameState.updateGameState('table-join-seat', joinSeatDetails)
-  this.gameState.updateGameState('table-update-user-notes', { playerUserNotes: userNotes })
+  this.gameState.updateGameState('table-update-user-notes', { _playerUserNotes: userNotes })
 
   // Animation events
   this.fireAnimationEvent('table-player-show', joinSeatDetails)

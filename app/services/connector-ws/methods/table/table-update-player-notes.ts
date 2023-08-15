@@ -22,7 +22,7 @@ function processPlayerNotes(this: TableConnector, response: any) {
 
     result.userId = source.opponentUserId
     result.timestamp = response.timestamp
-    this.gameState.updateGameState('table-update-user-notes', { playerUserNotes: notes })
+    this.gameState.updateGameState('table-update-user-notes', { _playerUserNotes: notes })
     this.gameState.setState(result)
     this.fireAnimationEvent('table-user-update-player-notes', result)
   }

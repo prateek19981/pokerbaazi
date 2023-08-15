@@ -2,7 +2,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 
 interface Notes {
   _userNotes?,
-  playerUserNotes
+  _playerUserNotes
 }
 
 export class GameState {
@@ -155,13 +155,18 @@ export class GameState {
 
   setGameState = this.setState
   // TODO - Handle notes using only one variable either userNotes or playerUserNotes
-  updatePlayerUserNotes({ _userNotes, playerUserNotes } : Notes) {
+  updatePlayerUserNotes({ _userNotes, _playerUserNotes } : Notes) {
     // Handling for NGE
-    if (_userNotes) {
-      this.userNotes = [...this.userNotes, ..._userNotes]
+    if (_userNotes?.length) {
+      const existingNoteIndex = this.userNotes.findIndex(note => note.userName === _userNotes[0].userName)
+      if (existingNoteIndex > -1) {
+        this.userNotes.splice(existingNoteIndex, 1, _userNotes[0])
+      } else {
+        this.userNotes = [...this.userNotes, ..._userNotes]
+      }
     }
-    Object.keys(playerUserNotes).forEach((key) => {
-      this.playerUserNotes[key] = playerUserNotes[key]
+    Object.keys(_playerUserNotes).forEach((key) => {
+      this.playerUserNotes[key] = _playerUserNotes[key]
     })
   }
 

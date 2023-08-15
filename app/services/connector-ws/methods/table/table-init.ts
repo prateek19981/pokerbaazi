@@ -912,7 +912,7 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   handId.message = userSeats.gameHandId ? `New Hand: ${userSeats.gameHandId}` : ''
 
   this.gameState.setState(gameState)
-  this.gameState.updateGameState('table-update-user-notes', { playerUserNotes: allUserNotes })
+  this.gameState.updateGameState('table-update-user-notes', { _playerUserNotes: allUserNotes })
   this.gameState.updateGameState('table-bet-chips', { betChipsInfo: gameChips })
 
   // Animation events

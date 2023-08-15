@@ -740,7 +740,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     findingOpponents.timestamp = params.timestamp
 
     this.gameState.setState(gameState)
-    this.gameState.updateGameState('table-update-user-notes', { playerUserNotes: allUserNotes })
+    this.gameState.updateGameState('table-update-user-notes', { _playerUserNotes: allUserNotes })
     this.gameState.updateGameState('table-bet-chips', betChips)
 
     // Animation events

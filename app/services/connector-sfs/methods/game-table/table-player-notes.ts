@@ -23,7 +23,7 @@ function processPlayerNotes(this: RoomHandler, response) {
     }
     result.userName = response?.userName || get(players, '[0].opponentUsername', null)
     result.timestamp = response.timestamp
-    this.gameState.updateGameState('table-update-user-notes', { _userNotes: result.userNotes, playerUserNotes: notes })
+    this.gameState.updateGameState('table-update-user-notes', { _userNotes: result.userNotes, _playerUserNotes: notes })
     this.fireAnimationEvent('table-user-update-player-notes', result)
   }
 
