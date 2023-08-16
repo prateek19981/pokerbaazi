@@ -317,7 +317,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                     }
                   </View>
                 </CustomTouchableOpacity>
-                {/* <BuyInBreakup/> */}
+                 <BuyInBreakup/>
 
                 <View testID='games-lobby-tournaments-prize' style={styles.ContainerItemsCenter}>
                   <View style={styles.RowContainerCentered}>
