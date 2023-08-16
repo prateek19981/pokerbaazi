@@ -11,6 +11,7 @@ export const CASH_GAME_FILTERS = [
 
 export const AOF_FILTERS = [
   { title: 'HOLD\'EM', key: 'gameTypeTexas', enabled: true },
+  { title: 'SUPER HOLD\'EM', key: 'superHoldem', enabled: true },
   { title: 'PLO', key: 'gameTypePlo', enabled: true },
   { title: 'Low', key: 'blindsLow', enabled: true },
   { title: 'Mid', key: 'blindsMid', enabled: true },
