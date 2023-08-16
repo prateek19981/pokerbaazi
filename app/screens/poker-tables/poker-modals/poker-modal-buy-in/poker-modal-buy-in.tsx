@@ -23,6 +23,8 @@ import {
   trackCustomEventFB,
   trackCustomEventFirebase,
   trackEventCleverTap,
+  PLOTLINE_EVENTS,
+  trackPlotlineEvent,
 } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -263,6 +265,12 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
       buyinAmount: buyInData.sliderContent,
       roomId
     })
+    trackPlotlineEvent(PLOTLINE_EVENTS.GAME_TABLE_BUY_IN, {
+      listType,
+      gameType: GameVariants[gameId],
+      bigBlind: gameBigBlind
+    })
+
     await joinGame(buyInData.sliderContent, buyInData.itemsList[1].isActive)
   }).current
 
