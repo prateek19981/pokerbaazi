@@ -20,8 +20,8 @@ async function processReserveSeat(this: RoomHandler, response: any) {
   gameState.gameMinBuyIn = this.parseFloat(response.minBuyIn || response.minBuyin)
   gameState.gameMaxBuyIn = this.parseFloat(response.maxBuyIn || response.maxBuyin)
   gameState.reservedSeatId = this.parseInt(response.seatId) - 1
-  gameState.messageCode = this.parseInt(response.header) // not available
-  buyInState.messageCode = this.parseInt(response.header)
+  gameState.messageCode = this.parseInt(response.header || response.errorCode) // not available
+  buyInState.messageCode = this.parseInt(response.header || response.errorCode)
 
   if (!response.calledFromWaitList) {
     // not available

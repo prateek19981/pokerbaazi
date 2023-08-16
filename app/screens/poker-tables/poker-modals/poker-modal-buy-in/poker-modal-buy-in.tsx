@@ -48,6 +48,7 @@ enum BUY_IN_MESSAGE_CODE {
   INSUFFICIENT_BALANCE = 101,
   SEAT_RESERVED,
   TABLE_LIMIT_EXCEEDED,
+  INSUFFICIENT_BALANCE_NGE = 5008
 }
 
 const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponentProps, ref) => {
@@ -133,7 +134,7 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
       } else {
         errorFalseRef.current?.setNativeProps({ display: 'none' })
         errorTrueRef.current?.setNativeProps({ display: 'flex' })
-        if (messageCode.current === BUY_IN_MESSAGE_CODE.INSUFFICIENT_BALANCE) {
+        if ([BUY_IN_MESSAGE_CODE.INSUFFICIENT_BALANCE, BUY_IN_MESSAGE_CODE.INSUFFICIENT_BALANCE_NGE].includes(messageCode.current)) {
           addCashButtonRef.current?.setNativeProps({ display: 'flex' })
           closeButtonRef.current?.setNativeProps({ display: 'none' })
           reserveSeatMsgRef.current?.setNativeProps({ text: translate('pokerTable.buyInInsufficient') })
