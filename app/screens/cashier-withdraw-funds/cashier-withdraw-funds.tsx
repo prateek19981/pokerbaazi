@@ -567,8 +567,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 </View>
                 <View style={styles.WithdrawLimitSlider}>
                   <LinearProgress
-                    width={Device.screenWidth - 50}
-                    progress={getPerTransactionAmountLimitUsed() / perTransactionAmountLimit}
+                    width={Device.screenWidth - 60}
+                    progress={getPerTransactionAmountLimitUsed() === 0 ? 0 : getPerTransactionAmountLimitUsed() / perTransactionAmountLimit}
                     startColor={colors.palette.green0F}
                     endColor={colors.palette.greyEB}
                     limit={getPerTransactionAmountLimitUsed()}
@@ -581,7 +581,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 </View>
                 <View style={styles.WithdrawLimitSlider}>
                   <LinearProgress
-                    width={Device.screenWidth - 50}
+                    width={Device.screenWidth - 60}
                     progress={(dailyTransactionAmountLimitUsed === 0) ? dailyTransactionAmountLimitUsed : (dailyTransactionAmountLimitUsed / dailyTransactionAmountLimit)}
                     startColor={colors.palette.green0F}
                     endColor={colors.palette.greyEB}
