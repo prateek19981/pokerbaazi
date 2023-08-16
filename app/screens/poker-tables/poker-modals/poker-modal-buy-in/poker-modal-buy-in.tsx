@@ -628,7 +628,8 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
     ** where both users click 'take seat' button simultaneously
     */
     buyInModalRef.current?.setReserveTimer(reserveSeatTimer || 0)
-    if ((reserveSeatTimer || reserveSeatMessage) && reservedSeatId >= 0) {
+    // Getting reserveSeatId as negative in case of Responsible Gaming in NGE
+    if ((reserveSeatTimer || reserveSeatMessage) && (reservedSeatId >= 0 || (table?.newGameEngine && reservedSeatId))) {
       vibrate()
       joinGameInPressed.current = false
       updateModalUI(data)
