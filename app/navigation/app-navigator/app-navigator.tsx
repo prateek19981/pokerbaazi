@@ -360,6 +360,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='DrawerKyc' component={Screens.DrawerKyc} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerKycPb' component={Screens.DrawerKycPb} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerKycStepwise' component={Screens.DrawerKycStepwise} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='CashierWithdrawLoading' component={Screens.CashierWithdrawLoading} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerKycWrapper' component={Screens.DrawerKycWrapper} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='PanVerifySuccessBonus' component={Screens.PanVerifySuccessBonus} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='DrawerKycDetailsModal' component={Screens.DrawerKycDetailsModal} options={styles.baseModalConfig} />

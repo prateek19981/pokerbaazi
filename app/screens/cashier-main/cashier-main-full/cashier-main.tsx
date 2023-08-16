@@ -170,7 +170,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const initCashierInfo = useRef(async () => {
     await store.UserStore.getCashierRelatedData()
-    await store.CashierStore.getCashierData(true)
+    await store.CashierStore.getCashierData(false)
     if (store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier) {
       store.UserStore.getProfileDetails("Cashier", ['ftd_details'])
     }

@@ -374,7 +374,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   useEffect(() => {
     if (currentPaymentInfo?.paymentStatus) {
       if (paymentStatus === PaymentStatus.SUCCESS) {
-        store.CashierStore.getCashierData(true)
+        store.CashierStore.getCashierData(false)
         trackEventFirebasePurchase(store.AuthStore, currentPaymentInfo.txnid, amount, currentPaymentInfo.appliedDepositCode)
         trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
         if (fppBonus) {

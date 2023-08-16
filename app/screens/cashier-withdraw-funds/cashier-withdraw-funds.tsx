@@ -9,7 +9,7 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'
-import { DIALOG_STATE, GAME_LIST_TYPE } from '@constants'
+import { DIALOG_STATE, GAME_LIST_TYPE, SNACKBAR_STATUS } from '@constants'
 
 import SummaryIcon from './assets/summary-icon.svg'
 import InstantWithdrawIcon from './assets/instant-withdraw-icon.svg'
@@ -46,7 +46,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     winBalance,
     tdsPercentage,
     instantWithdrawalAvailableCount,
-    instantWithdrawalMaxCount
+    instantWithdrawalMaxCount,
+    minimumWithdrawLimit
   } = store.WithDrawStore
   const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = store.OtpStore
   const { kycRemainingSteps, personalInformation } = store.UserStore
@@ -261,6 +262,21 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       })
       return
     }
+    const intAmount = Number(withdrawalAmount)
+    if (intAmount < minimumWithdrawLimit) {
+      store.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.ERROR,
+        error: 'accountApi.postWithdrawAmountInsufficientAmount',
+        dynamicValues: { '__AMOUNT__': minimumWithdrawLimit }
+      })
+      return
+    } else if (intAmount > withdrawableAmount) {
+      store.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.ERROR,
+        error: 'accountApi.postWithdrawAmountInsufficient',
+      })
+      return
+    }
     if (withdrawalAmount && Number(withdrawalAmount) > perTransactionAmountLimit) {
       store.ToasterStore.showDialogWithView({
         status: DIALOG_STATE.REQUESTED,
@@ -336,7 +352,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       }
       timeoutRef.current = setTimeout(() => {
         setWithdrawalAmount('')
-        navigation.navigate('CashierTransactions', { 'tab': 'Withdrawals' })
+        navigation.navigate('CashierWithdrawLoading')
         store.WithDrawStore.toggleWithdrawDoneStatus(false)
       }, 1000)
     })
@@ -482,6 +498,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     </View>
   )
 
+  const getPerTransactionAmountLimitUsed = () => {
+    const perTransactionAmountLimitUsed = perTransactionAmountLimit - (dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed)
+    return perTransactionAmountLimitUsed > 0 ? perTransactionAmountLimitUsed : 0
+  }
+
   return (
     <View style={styles.Container}>
       <ScreenHeader title={'Withdraw'} />
@@ -495,7 +516,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           <ScrollView style={styles.Container} keyboardShouldPersistTaps={'handled'}>
               {instantWithdrawalAvailableCount > 0 ? <CardView style={styles.InstantWithdrawAvailable}>
                 <InstantWithdrawIcon/>
-                <CustomText style={styles.InstantWithdrawAvailableText}>{translate("accountApi.instantWithdrawAvailableMessage").replace("__COUNT__", instantWithdrawalAvailableCount)}</CustomText>
+                <CustomText style={styles.InstantWithdrawAvailableText}>{translate("accountApi.instantWithdrawAvailableMessage").replace("__COUNT__", instantWithdrawalAvailableCount).replace("__WITHDRAWAL__", instantWithdrawalAvailableCount > 1 ? 'withdrawals' : 'withdrawal')}</CustomText>
               </CardView>
                 : <View style={styles.EmptyView} />
               }
@@ -541,21 +562,21 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
               </CardView>
               <CardView style={styles.WithdrawLimitContainer}>
                 <View style={styles.WithdrawLimitHeaderView}>
-                  <CustomText style={styles.WithdrawLimitHeadingText}>Per Transaction Limit</CustomText>
+                  <CustomText style={styles.WithdrawLimitHeadingText}>Per Transaction Instant Withdrawal Limit</CustomText>
                   <CustomText style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(perTransactionAmountLimit, false, true)}</CustomText>
                 </View>
                 <View style={styles.WithdrawLimitSlider}>
                   <LinearProgress
                     width={Device.screenWidth - 50}
-                    progress={0}
+                    progress={getPerTransactionAmountLimitUsed() / perTransactionAmountLimit}
                     startColor={colors.palette.green0F}
                     endColor={colors.palette.greyEB}
-                    limit={0}
+                    limit={getPerTransactionAmountLimitUsed()}
                   />
                 </View>
                 <View style={styles.WithdrawLimitDivider} />
                 <View style={styles.WithdrawLimitHeaderView}>
-                  <CustomText style={styles.WithdrawLimitHeadingText}>Daily Limit</CustomText>
+                  <CustomText style={styles.WithdrawLimitHeadingText}>Daily Instant Withdrawal Limit</CustomText>
                   <CustomText style={styles.WithdrawLimitText}>{convertNumberToCommasKLC(dailyTransactionAmountLimit, false, true)}</CustomText>
                 </View>
                 <View style={styles.WithdrawLimitSlider}>

@@ -107,26 +107,26 @@ const withdrawActions = (self) => ({
         self.intAmount = 0
         self.toggleWithdrawDoneStatus(true)
       }
-      if (!isTransfer && !self.isFraud) {
-        const { status } = response.data
-        let errorMessage
-        let snackbarStatus
-        if (status === 'failed') {
-          errorMessage = 'accountApi.withdrawMoneyFailed'
-          snackbarStatus = SNACKBAR_STATUS.FAILURE
-        } else if (status === 'approved') {
-          errorMessage = 'accountApi.successWithdraw'
-          snackbarStatus = SNACKBAR_STATUS.SUCCESS
-        } else {
-          errorMessage = 'accountApi.pendingWithdraw'
-          snackbarStatus = SNACKBAR_STATUS.ERROR
-        }
-        self.rootStore.ToasterStore.showSnackbar({
-          id: screenId,
-          status: snackbarStatus,
-          error: errorMessage,
-        })
-      }
+      // if (!isTransfer && !self.isFraud) {
+      //   const { status } = response.data
+      //   let errorMessage
+      //   let snackbarStatus
+      //   if (status === 'failed') {
+      //     errorMessage = 'accountApi.withdrawMoneyFailed'
+      //     snackbarStatus = SNACKBAR_STATUS.FAILURE
+      //   } else if (status === 'approved') {
+      //     errorMessage = 'accountApi.successWithdraw'
+      //     snackbarStatus = SNACKBAR_STATUS.SUCCESS
+      //   } else {
+      //     errorMessage = 'accountApi.pendingWithdraw'
+      //     snackbarStatus = SNACKBAR_STATUS.ERROR
+      //   }
+      //   self.rootStore.ToasterStore.showSnackbar({
+      //     id: screenId,
+      //     status: snackbarStatus,
+      //     error: errorMessage,
+      //   })
+      // }
     } catch (error) {
       const dynamicValues = {}
       self.isWithdrawAmountLoading = false
@@ -164,16 +164,11 @@ const withdrawActions = (self) => ({
         status: SNACKBAR_STATUS.ERROR,
         error: 'accountApi.postWithdrawAmountAtLeastFailed',
       })
-    } else if (!isTransfer && ((self.intAmount < minimumWithdrawAllowed) && (withdrawableAmount >= minimumWithdrawAllowed))) {
+    } else if (!isTransfer && ((self.intAmount < minimumWithdrawAllowed))) {
       self.rootStore.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.ERROR,
         error: 'accountApi.postWithdrawAmountInsufficientAmount',
         dynamicValues: { '__AMOUNT__': minimumWithdrawAllowed }
-      })
-    } else if (!isTransfer && ((self.intAmount < minimumWithdrawAllowed) && (withdrawableAmount < minimumWithdrawAllowed))) {
-      self.rootStore.ToasterStore.showSnackbar({
-        status: SNACKBAR_STATUS.ERROR,
-        error: 'accountApi.postWithdrawAmountInsufficient',
       })
     } else if (withdrawalAmount > withdrawableAmount) {
       self.rootStore.ToasterStore.showSnackbar({

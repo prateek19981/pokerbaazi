@@ -45,7 +45,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
   const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
 
   const initCashierInfo = async () => {
-    await store.CashierStore.getCashierData(true)
+    await store.CashierStore.getCashierData(false)
   }
 
   useEffect(() => {
@@ -76,7 +76,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
       store.ToasterStore.showSnackbar(
         {
           status: SNACKBAR_STATUS.ERROR,
-          error: 'accountApi.postWithdrawAmountInsufficient',
+          error: 'accountApi.postWithdrawAmountInsufficientAmount',
           dynamicValues: { '__AMOUNT__': store.WithDrawStore.minimumWithdrawLimit }
         })
     } else {

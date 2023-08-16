@@ -55,5 +55,7 @@ export const cashierConfig = {
       { code: 'PhonePe' },
       { code: 'Paytm' }
     ]
-  }
+  },
+  "withdrawStatusPollingInterval": 2000,
+  "withdrawTimeout": 10000,
 }

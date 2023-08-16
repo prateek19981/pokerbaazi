@@ -33,6 +33,8 @@ export const CashierRafModal: React.FunctionComponent<CashierRafModalProps> = (p
       enableSwipe={true}
       animationDuration={150}
       onModalClosing={onModalClose}
+      onModalHide={onModalClose}
+      onBackdropPress={onModalClose}
     >
       <View style={styles.ModalContainer}>
         <View style={styles.DragButton} />

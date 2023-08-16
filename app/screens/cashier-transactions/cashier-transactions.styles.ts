@@ -44,11 +44,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   SwipeContentStyle: {
-    paddingTop: 580,
+    // paddingTop: 580,
   },
 
   SwipeContainerStyle: {
     flex: 1,
+    justifyContent: 'flex-end'
   } as ViewStyle,
 
   ModalContainer: {
