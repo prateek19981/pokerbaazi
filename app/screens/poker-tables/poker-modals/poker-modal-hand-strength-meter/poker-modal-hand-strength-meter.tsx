@@ -1,15 +1,20 @@
-import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
-import { View } from 'react-native'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
+import { ImageBackground, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { Device, images, animateSpring, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
-import { CustomImage, CustomTextInput, CustomTouchableOpacity } from '@components'
+import { Device, images, animateSpring } from '@utils'
+import { CustomImage, CustomLottieView, CustomText, CustomTextInput, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 
 import { ModalHandStrengthMeterProps, ModalHandStrengthMeterRef } from './poker-modal-hand-strength-meter.props'
 import { styles } from './poker-modal-hand-strength-meter.styles'
-import { useStores } from '@models'
-import { GameVariants, TOURNEY_TYPE, TOURNEY_TYPE_LABEL } from '@constants'
+
+import ArrowRanking from './assets/ArrowRanking.json'
+
+const selectionEnabledStyle = { display: 'flex', style: { position: 'absolute', borderWidth: Device.tableScale } }
+const selectionDisabledStyle = { display: 'none', style: { position: 'relative', borderWidth: 0 } }
+
+const AnimatedView = Animated.createAnimatedComponent(View)
 
 export const handStrengthDetails = [
   {
@@ -54,10 +59,28 @@ export const handStrengthDetails = [
   },
 ]
 
-const selectionEnabledStyle = { display: 'flex', style: { position: 'absolute', borderWidth: Device.tableScale } }
-const selectionDisabledStyle = { display: 'none', style: { position: 'relative', borderWidth: 0 } }
-
-const AnimatedView = Animated.createAnimatedComponent(View)
+const POSITION = {
+  0: {
+    top: Device.tableHeight + Device.tableShift,
+    left: Device.screenWidth / 2 + 5 * Device.tableScale,
+  },
+  1: {
+    top: Device.tableHeight - 18 * Device.tableScale,
+    left: 0 * Device.tableScale,
+  },
+  2: {
+    top: Device.tableShift + (Device.isAndroid ? 18 : 25) * Device.tableScale,
+    left: 50 * Device.tableScale,
+  },
+  3: {
+    top: Device.tableShift + 25 * Device.tableScale,
+    right: 50 * Device.tableScale,
+  },
+  4: {
+    top: Device.tableHeight - (Device.isAndroid ? 10 : 18) * Device.tableScale,
+    right: 0 * Device.tableScale,
+  },
+}
 
 export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
   forwardRef((props: ModalHandStrengthMeterProps, ref: Ref<ModalHandStrengthMeterRef>) => {
@@ -70,28 +93,35 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     const overlayRef = useRef<any>(null)
     const isRankModalOpen = useRef(false)
     const prvRankIndex = useRef(null)
+    const arrowRankingRef = useRef(null)
 
     const translateY = useSharedValue(0)
-    const store = useStores()
+    const border = useSharedValue(0)
+
+    const [handRanking, setHandRanking] = useState({
+      strength: '',
+      sequence: '',
+      seatId: 0,
+    })
 
     const selectionStyle = useAnimatedStyle(() => {
       return { transform: [{ translateY: translateY.value }] }
     }, [])
 
+    const borderWidth = useAnimatedStyle(() => {
+      return { borderWidth: border.value }
+    }, [])
+
     const { table, modals } = props
 
     const updateHandStrengthSelection = async (index) => {
-      const value = (
-        ((9 - index) * 30 * Device.tableScale) +
-        (2 * Device.tableScale)
-      )
+      const value = (9 - index) * 43.7 * Device.tableScale + 8 * Device.tableScale
       handStrengthTextRef?.current?.setNativeProps({ text: `${handStrengthDetails[index]?.rank}` })
       await animateSpring(translateY, value)
     }
 
     const update = useRef((rank: string, forceShowSelection = true) => {
       if (rank) {
-
         let handIndex = null
 
         handStrengthDetails.forEach((handStrength, index) => {
@@ -159,55 +189,114 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       isRankModalOpen.current = !isRankModalOpen.current
     }).current
 
-    const toggleRankModal = () => {
-      if (table?.isTutorial) {
-        return handleShowHandRankModal({ show: !isRankModalOpen.current })
-      }
-
-      // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-      // @ts-ignore
-      const gameState = table?.c?.gameState
-      const { isAllInFold, isZoomGame, gameBigBlind } = gameState
-      const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
-      trackCustomEventFirebase(TRACK_EVENTS.HAND_STRENGTH_METER_CLICKED, store.AuthStore, {
-        big_blind: gameBigBlind,
-        game_type: GameVariants[table.gameId],
-        list_type: TOURNEY_TYPE_LABEL[tournamentTypeId],
-        table_id: table?.id
-      })
-
-      modalContainerRef?.current?.setNativeProps(isRankModalOpen.current ? selectionDisabledStyle : selectionEnabledStyle)
-      overlayRef?.current?.setNativeProps(isRankModalOpen.current ? selectionDisabledStyle : selectionEnabledStyle)
-
-      if (prvRankIndex.current || prvRankIndex.current === 0) {
-        selectionRef?.current?.setNativeProps(isRankModalOpen.current ? selectionDisabledStyle : selectionEnabledStyle)
-      }
-
-      isRankModalOpen.current = !isRankModalOpen.current
+    const showBorder = (show) => {
+      const toValue = show ? 3 : 0
+      border.value = toValue
     }
 
-    useImperativeHandle(ref, () => ({ show, hide, update, reset, toggleRankModal, handleShowHandRankModal }))
+    const showOverlay = (show: boolean) => {
+      overlayRef?.current?.setNativeProps(show ? selectionEnabledStyle : selectionDisabledStyle)
+    }
+
+    const showRankingArrow = () => {
+      arrowRankingRef?.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
+      arrowRankingRef?.current.play()
+    }
+
+    const hideRankingArrow = () => {
+      arrowRankingRef?.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
+      arrowRankingRef?.current.reset()
+    }
+
+    const toggleRankModal = (hideModal = false) => {
+      if (table.isTutorial) {
+        if (isRankModalOpen.current) {
+          hideRankingArrow()
+        }
+        return table.c.userActionPerformed(
+          'userHandStrengthClicked',
+          handleShowHandRankModal({ show: hideModal ? !hideModal : !isRankModalOpen.current }),
+        )
+      } else {
+        handleShowHandRankModal({ show: hideModal ? !hideModal : !isRankModalOpen.current })
+      }
+    }
+
+    const disableStrengthMeter = useRef((params) => {
+      barContainerRef?.current?.setNativeProps({ style: { opacity: params.disabled ? 0.2 : 1 } })
+    }).current
+
+    const showHandRanking = (params) => {
+      const { show, seatId, sequence, ranking } = params
+      if (show) {
+        setHandRanking({
+          seatId,
+          sequence,
+          strength: ranking,
+        })
+      } else {
+        setHandRanking({
+          seatId: 0,
+          sequence: '',
+          strength: '',
+        })
+      }
+    }
+
+    const highlightStrengthMeter = useRef((params) => {
+      handStrengthTextRef?.current?.setNativeProps({ display: params.highlight ? 'none' : 'flex' })
+    }).current
+
+    useImperativeHandle(ref, () => ({
+      show,
+      hide,
+      update,
+      reset,
+      toggleRankModal,
+      handleShowHandRankModal,
+      showRankingArrow,
+      hideRankingArrow,
+      showOverlay,
+      showBorder,
+      showHandRanking,
+      highlightStrengthMeter,
+      disableStrengthMeter,
+    }))
 
     return (
       <>
-        <CustomTouchableOpacity ref={barContainerRef} style={styles.Container} onPress={toggleRankModal}>
-          <CustomTextInput
-            ref={handStrengthTextRef}
-            style={styles.HandStrengthInput}
-            editable={false}
-            underlineColorAndroid={null}
-          />
-          <View testID='game-table-hand-strength-meter' style={styles.MeterContainer}>
-          {
-            handStrengthDetails.map((handStrength, index) => (
+        <CustomTouchableOpacity ref={barContainerRef} style={styles.Container} onPress={() => toggleRankModal()}>
+          <CustomTextInput ref={handStrengthTextRef} style={styles.HandStrengthInput} editable={false} underlineColorAndroid={null} />
+          <Animated.View testID="game-table-hand-strength-meter" style={[styles.MeterContainer, borderWidth]}>
+            {handStrengthDetails.map((handStrength, index) => (
               <View key={handStrength.rank} ref={barColorRefs[index]} style={styles.Bars} />
             ))}
-          </View>
+          </Animated.View>
         </CustomTouchableOpacity>
         <CustomImage ref={modalContainerRef} source={images['image_hand_strength_meter']} style={styles.ModalContainer} />
-        <AnimatedView ref={selectionRef} style={[styles.Selection, selectionStyle]}/>
-        <CustomTouchableOpacity ref={overlayRef} style={styles.Overlay} activeOpacity={1} onPress={toggleRankModal}/>
+        <AnimatedView ref={selectionRef} style={[styles.Selection, selectionStyle]} />
+        <CustomTouchableOpacity ref={overlayRef} style={styles.Overlay} activeOpacity={1} onPress={() => toggleRankModal(true)} />
+        {handRanking.strength && (
+          <ImageBackground
+            source={images['image_hand_strength_bg']}
+            style={[styles.HandRankingTextContainer, POSITION[handRanking.seatId]]}
+          >
+            <CustomText style={styles.HandRankingText}>{'- ' + handRanking.strength + ' -'}</CustomText>
+            <CustomText style={styles.HandRankingSequence}>{handRanking.sequence}</CustomText>
+            <CustomImage source={images['image_highlighter']} style={styles.Highlighter} resizeMode={'contain'} />
+          </ImageBackground>
+        )}
+        {table.isTutorial && (
+          <CustomLottieView
+            ref={arrowRankingRef}
+            style={styles.ArrowRanking}
+            source={ArrowRanking}
+            resizeMode={'contain'}
+            loop={false}
+            autoPlay={false}
+          />
+        )}
       </>
     )
-  })
+  }),
 )

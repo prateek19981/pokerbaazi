@@ -907,7 +907,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         const currentUserData = seats.find(user => user.seatId === params.userSeatId)
 
-        if (!table.isTutorial && currentUserData) await blocks.player?.current?.showPlaceholder(currentUserData)
+        if (!table.isTutorial && currentUserData) { blocks.player?.current?.showPlaceholder(currentUserData) }
 
         shiftSeats(false, params.userSeatId)
 
@@ -1307,7 +1307,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
       } else if (event === 'table-player-action-hide') {
         modals.playerAction?.current?.hide()
-        modals.playerTutorialAction.current?.hide()
         modals.raiseAction?.current?.hide()
       } else if (event === 'table-player-advance-action-show') {
         const stake = gameState?.userSeats.find(user => user.seatId === gameState?.userSeatId)?.stake || 0

@@ -6,9 +6,9 @@ const barHeight = Math.ceil(12 * Device.tableScale)
 
 export const styles = StyleSheet.create({
   Modal: {
-    top: Device.tableHeight + Device.tableShift + 2 * Device.tableScale - barHeight,
+    top: Device.tableHeight + Device.tableShift + 4 * Device.tableScale - barHeight,
     position: 'absolute',
-    left: Device.screenWidth / 4,
+    left: Device.screenWidth / 5,
   } as ViewStyle,
 
   Container: {
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth / 2.1,
     height: Device.screenHeight / 10,
     paddingTop: 5,
-    paddingHorizontal: 10,
+    paddingHorizontal: 15,
     marginLeft: 15,
     alignItems: 'center',
     justifyContent: 'center',
@@ -27,9 +27,9 @@ export const styles = StyleSheet.create({
 
   HandRankingText: {
     color: colors.palette.white,
-    fontSize: 16,
+    fontSize: 15 * Device.tableScale,
     fontFamily: fonts.regular,
-    marginTop: 5,
+    marginTop: 5 * Device.tableScale,
     textAlignVertical: 'center',
   },
 

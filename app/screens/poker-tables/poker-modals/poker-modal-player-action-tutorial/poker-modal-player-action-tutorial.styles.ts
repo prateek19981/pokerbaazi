@@ -2,7 +2,7 @@ import { colors, fonts } from '@theme'
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { actionBottomPlacement } from './../constants'
-import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { Z_INDEX_MODALS } from '../../poker-table-view-tutorial/poker-table-view-tutorial.config'
 
 const CONTAINER_PADDING_H = 10 * Device.tableScale
 const LOTTIE_PADDING = 20 * Device.tableScale
@@ -31,6 +31,7 @@ export const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.palette.yellow365,
     padding: 2.5,
+    borderRadius: 6
   },
 
   ButtonFold: {
@@ -92,16 +93,16 @@ export const styles = StyleSheet.create({
     top: 0,
     left: 0,
     zIndex: 20,
-    paddingLeft: 2 * LOTTIE_PADDING,
+    paddingLeft: (Device.isAndroid ? 1.2 : 2) * LOTTIE_PADDING,
   },
 
   TransparentContainer: {
     position: 'absolute',
     top: 18,
-    left: 0,
+    marginLeft: -30 * Device.tableScale,
     width: Device.screenWidth / 3.1,
     height: 55,
-    zIndex: 40,
+    zIndex: 20,
   },
 
   Transparent: {
@@ -111,15 +112,13 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.transparent,
   },
 
-  pulseLottie: {
+  PulseLottie: {
     top: Device.isAndroid ? 8 : 9.5,
-    width: Device.isAndroid ? 60 : 30,
     height: Device.isAndroid ? 60 : 30,
-    paddingLeft: Device.isAndroid ? LOTTIE_PADDING / 0.8 : LOTTIE_PADDING / 1.1,
     marginBottom: LOTTIE_PADDING,
   },
 
-  pointerLottie: {
+  PointerLottie: {
     position: 'absolute',
     top: 0,
     width: 135,

@@ -1,11 +1,12 @@
-import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
-import Animated from 'react-native-reanimated'
-import { DeckType, CardType, BlockCardSize, BlockCardStyle, BlockCardRef, BlockCard, BlockCardVisibilityAnimationType } from './block-card'
+import React, { forwardRef, useRef, useImperativeHandle, Ref, Fragment } from 'react'
+import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { DeckType, CardType, BlockCardSize, BlockCardStyle, BlockCardRef, BlockCardTutorial, BlockCardVisibilityAnimationType } from './block-card'
 import { DURATION_TYPE } from '../../poker-table-view.config'
 import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
-import { delay, Device } from '@utils'
+import { animateTiming, delay, Device } from '@utils'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
+import { styles } from './block-open-cards-tutorial.styles'
 
 export interface BlockOpenCardsTutorialRef {
   open: (animate: boolean, cards: CardType[], frontDeckType?: string, backDeckType?: string, onOpenCardsAnimationFinished?: () => void) => Promise<void>
@@ -54,6 +55,7 @@ export const BlockOpenCardsTutorial: React.FunctionComponent<BlockOpenCardsTutor
     blocksNotInitialized,
     table
   } = props
+  const overlayOpacity = useSharedValue(0, true)
 
   const template = [
     CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Flop, CardOpenAnimationType.Turn, CardOpenAnimationType.Turn,
@@ -63,6 +65,10 @@ export const BlockOpenCardsTutorial: React.FunctionComponent<BlockOpenCardsTutor
   const cardLength = useRef<number>(0)
   const cardRefs = useRef<BlockOpenCardsTutorialCard[]>([])
 
+  const showOverlay = useAnimatedStyle(() => {
+    return { opacity: interpolate(overlayOpacity.value, [0, 1], [0, 1]) }
+  })
+
   useImperativeHandle(ref, () => ({
     open: async (
       animate: boolean,
@@ -70,15 +76,17 @@ export const BlockOpenCardsTutorial: React.FunctionComponent<BlockOpenCardsTutor
       frontDeckType: DeckType,
       backDeckType: DeckType,
       onOpenCardsAnimationFinished,
-      highlightCards = []) => {
+      cards = []) => {
 
       if (!newCards.length) return null
 
       const isPLO6 = points.numberOfCards === 6
+      const oldCardLength = cardLength.current
+      cardLength.current = newCards.length // cardLength should be updated first to handle hideCards case
 
-      const blocks = newCards.slice(cardLength.current)
+      const blocks = newCards.slice(oldCardLength)
         .reduce((previous, front: CardType, index) => {
-          const id = cardLength.current + index
+          const id = oldCardLength + index
           const cardRef = cardRefs.current[id]
           const blocks = previous[previous.length - 1]
           if (
@@ -87,7 +95,7 @@ export const BlockOpenCardsTutorial: React.FunctionComponent<BlockOpenCardsTutor
           ) {
             previous.push([])
           }
-          previous[previous.length - 1].push({ cardRef, front, highlight: highlightCards?.includes(front) })
+          previous[previous.length - 1].push({ cardRef, front, highlight: cards?.includes(front) })
           return previous
         }, [[]])
 
@@ -197,9 +205,9 @@ export const BlockOpenCardsTutorial: React.FunctionComponent<BlockOpenCardsTutor
       }
 
       if (table.isTutorial) {
-        const oldCards = newCards.slice(0, cardLength.current).reduce((previous, front: CardType, index) => {
+        const oldCards = newCards.slice(0, oldCardLength).reduce((previous, front: CardType, index) => {
           const cardRef = cardRefs.current[index]
-          previous.push({ cardRef, front, highlight: highlightCards.includes(front) })
+          previous.push({ cardRef, front, highlight: cards.includes(front) })
           return previous
         }, [])
 
@@ -210,12 +218,26 @@ export const BlockOpenCardsTutorial: React.FunctionComponent<BlockOpenCardsTutor
         }
       }
 
-      cardLength.current = newCards.length
       onOpenCardsAnimationFinished && onOpenCardsAnimationFinished()
     },
 
     updateCards: (deck: DeckType) => {
       cardRefs.current.forEach((card) => card.setDeck(deck, deck))
+    },
+
+    hideCards: (index: number) => {
+      cardLength.current = index
+      Promise.all([
+        cardRefs.current.map(async (card: any, i: number) => {
+          if (i >= index) {
+            await card.setCard('CB')
+            await card.setVisibility(false, false)
+            await card.setPosition({ x: 0, y: 0 }, false)
+            card.setShadowCard(0)
+            card.setHighlight(0)
+          }
+        }),
+      ])
     },
 
     reset: async (animate = true) => {
@@ -233,6 +255,20 @@ export const BlockOpenCardsTutorial: React.FunctionComponent<BlockOpenCardsTutor
       ])
     },
 
+    setOverlayOpacity: async (params): Promise<void> => {
+      const toValue = params.show ? 1 : 0
+      animateTiming(overlayOpacity, toValue, { duration: 400 })
+      cardRefs.current.map(async card => {
+        if (params.highlights.includes(card.getCard())) {
+          card.focusHighlightCards(6)
+          card.setHighlight(1)
+        } else {
+          card.focusHighlightCards(1)
+          card.setHighlight(0)
+        }
+      })
+    }
+
   }))
 
   const components = template.map((type: CardOpenAnimationType, key) => {
@@ -242,21 +278,24 @@ export const BlockOpenCardsTutorial: React.FunctionComponent<BlockOpenCardsTutor
     const size = rit ? BlockCardSize.Smaller : BlockCardSize.Larger
 
     return (
-      <BlockCard
-        id={id}
-        key={id}
-        size={size}
-        visibility={false}
-        supportFlip={true}
-        supportBezel={false}
-        supportShade={false}
-        bezel={true}
-        highlight={true}
-        showShadowCard={key === 0}
-        style={{ zIndex: -10 + (index <= 2 ? key : -key) }}
-        blocksNotInitialized={blocksNotInitialized}
-        ref={(ref) => { cardRefs.current[key] = Object.assign({}, { index, rit, type }, ref) }}
-      />
+      <Fragment key={id}>
+        <Animated.View style={[styles.Overlay, showOverlay]}></Animated.View>
+        <BlockCardTutorial
+          id={id}
+          size={size}
+          visibility={false}
+          supportFlip={true}
+          supportBezel={false}
+          supportShade={false}
+          bezel={true}
+          highlight={true}
+          showShadowCard={key === 0}
+          blocksNotInitialized={blocksNotInitialized}
+          ref={(ref) => {
+            cardRefs.current[key] = Object.assign({}, { index, rit, type }, ref)
+          }}
+        />
+      </Fragment>
     )
   })
 

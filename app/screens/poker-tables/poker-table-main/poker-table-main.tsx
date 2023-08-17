@@ -11,11 +11,13 @@ import { translate } from '@translate'
 import {
   FREEROLL_PRACTICE_TABS,
   GAME_LIST_TYPE,
+  LOBBY_ID,
   MAX_OPEN_TABLES,
   TOURNEY_TYPE,
 } from '@constants'
 
 import { PokerTableView } from '../poker-table-view/poker-table-view'
+import { PokerTableViewTutorial } from '../poker-table-view-tutorial/poker-table-view-tutorial'
 import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
 
@@ -178,6 +180,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   const onBlockerButtonPress = useRef(() => {
+    const activeTable = store.PokerTables?.activeTable
+    if (activeTable?.isTutorial) {
+      store.AppStateStore.setTutorialCompleted(false)
+      activeTable.setTableExiting(true)
+      store.PokerTables.exitTable(activeTable, false)
+      activeTable.toggleTutorialPlay(false)
+    }
     store.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
     store.PokerTables.setLoadUserTables(true)
     store.PokerTables.clearNotReadyTables()
@@ -311,7 +320,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           navigation.navigate('HomePrivateGames')
         } else if (gameState?.isPracticeGame) {
           navigation.navigate('HomePracticeGames', { tab: FREEROLL_PRACTICE_TABS.practice.name, from: 'PokerTable' })
-        } else {
+        } else if (gameState?.isTutorial) {
+          table.c?.fireAnimationEvent('table-open-close-tutorial-modal')
+        }
+        else {
           navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
         }
         return true
@@ -359,14 +371,17 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   useEffect(() => {
     const activeTable = store.PokerTables.activeTable
 
-    if (activeTable?.isTutorial && activeTable?.resettingTable) {
+    if (activeTable?.isTutorial && activeTable?.showingBlocker) {
       blockerRef.current?.show('Initializing...')
-    } else if (activeTable?.isTutorial && !activeTable?.resettingTable) {
+    } else if (activeTable?.isTutorial && !activeTable?.showingBlocker) {
       blockerRef.current?.hide()
     }
-  }, [store.PokerTables.activeTable?.resettingTable])
+  }, [store.PokerTables.activeTable?.showingBlocker])
 
   const renderTable = useRef(({ item }) => {
+    if (item.lobbyId === LOBBY_ID.TUTORIAL) {
+      return <PokerTableViewTutorial key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
+    }
     return <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
   }).current
 

@@ -64,15 +64,16 @@ export const CustomAudioPlayerComponent = observer(
     const addProgressListener = () => {
       if (!progressInterval.current) {
         progressInterval.current = setInterval(async () => {
-          const progress = Math.floor((await getProgress()) as number)
+          const progress = (await getProgress()) as number
           store.CustomAudioPlayerStore.setCurrentTime(progress)
-        }, 500)
+        }, 100)
       }
     }
 
     const loadLocalAudio = useRef(async (sound) => {
       let isLoaded = false
       try {
+        await resetAudio()
         isLoaded = await new Promise((resolve, reject) => {
           audioAdapter = new RNSound(sound, RNSound.MAIN_BUNDLE, (error) => {
             if (error) {
@@ -103,7 +104,7 @@ export const CustomAudioPlayerComponent = observer(
       if (!audioAdapter) return
       audioAdapter.play(resetAudio)
       store.CustomAudioPlayerStore.setPlaying(true)
-      store.CustomAudioPlayerStore.setTotalDuration(Math.floor(getTotalDuration()))
+      store.CustomAudioPlayerStore.setTotalDuration(getTotalDuration())
     }).current
 
     const pauseAudio = useRef(async () => {
@@ -115,7 +116,7 @@ export const CustomAudioPlayerComponent = observer(
     }).current
 
     useEffect(() => {
-      animatedCircularRef.current?.animate((currentTime / totalDuration) * 100, 1, Easing.linear)
+      animatedCircularRef.current?.animate((currentTime / totalDuration) * 100, 40, Easing.linear)
     }, [currentTime, totalDuration])
 
     useEffect(() => {

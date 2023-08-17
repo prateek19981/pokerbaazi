@@ -1,7 +1,7 @@
 import { Alert } from 'react-native'
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent, RootNavigation, trackPlotlineScreenViewedEvent } from '@utils'
+import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent, RootNavigation, TUTORIAL_TABLE_JOINED, trackPlotlineScreenViewedEvent } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { ApiService, Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION } from '@services'
 
@@ -133,7 +133,8 @@ const rootStoreVolatileProps = () => ({
   zoomLobbyCount: 0,
   isZoomLobbyConnected: {},
   isNewServerFull: false,
-  restoredZoomLobby: {}
+  restoredZoomLobby: {},
+  forceHideAppModals: false
 })
 
 const rootAppStateActions = (self) => {
@@ -236,7 +237,7 @@ const rootAppStateActions = (self) => {
               const { showTutorialErrorMessage } = self.PokerTables
 
               if (showTutorialErrorMessage) {
-                tableToExit.c.fireAnimationEvent('table-close-tutorial', { tutorialClosedManually: true, navigateToHome: showTutorialErrorMessage })
+                tableToExit.c.fireAnimationEvent('table-close-tutorial', { navigateToHome: showTutorialErrorMessage })
                 Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
                   {
                     text: translate(`commonMessages.continue`),
@@ -297,6 +298,15 @@ const rootAppStateActions = (self) => {
         }
       }
     },
+    setForceHideAppModals: (status: boolean) => {
+      self.forceHideAppModals = status
+    },
+    setShowPendingAppModals: () => {
+      if (self.forceHideAppModals) {
+        self.CashierStore.setShowBonusModal(true, null, false)
+        self.setForceHideAppModals(false)
+      }
+    },
     setZoomServerFull: (value) => {
       if (self.isNewServerFull !== value) self.isNewServerFull = value
     },
@@ -308,13 +318,14 @@ const rootNavStateActions = (self) => {
   return {
     onNavStateChange: (navState) => {
       const previousRouteName = routeName.current
-      const currentRouteName = getActiveRouteName(navState)
+      let currentRouteName = getActiveRouteName(navState)
       if (currentRouteName && (previousRouteName !== currentRouteName)) {
         if (currentRouteName.includes('PokerTableMain')) {
           // const tableInfo = self.PokerTables.openTables.find(table => table.id === currentRouteName)
           // const gameType = GameVariants[tableInfo?.gameId]?.toUpperCase().replace(' ', '_')
           const gameType = ''
           self.AppStateStore.setShowVideoPlayer(false, "")
+          currentRouteName = self.PokerTables.activeTable?.isTutorial ? TUTORIAL_TABLE_JOINED : currentRouteName
           trackScreenView(TRACK_EVENTS.POKER_TABLE_SCREEN_NAME + (gameType ? `_${gameType}` : ''))
           trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName }).then(() => {})
         } else {
@@ -325,6 +336,7 @@ const rootNavStateActions = (self) => {
         trackPlotlineScreenViewedEvent(currentRouteName)
         Device.isDebug && Logger.tron.log(currentRouteName)
       }
+      if (currentRouteName === TUTORIAL_TABLE_JOINED) currentRouteName = 'PokerTableMain'
       routeName.current = currentRouteName
       self.NavigationState = {
         state: navState,

@@ -21,7 +21,7 @@ function processUserTourneyTableList(this: LobbyConnector, response: any) {
 
   result.timestamp = source.timestamp
 
-  this.fireDataEvent('table-close-tutorial', { tutorialClosedManually: true })
+  this.fireDataEvent('table-close-tutorial', {})
   this.fireDataEvent('lobby-user-tourney-table-list', result)
 }
 

@@ -72,14 +72,6 @@ export const PokerSetTables = observer(() => {
     } else if (event === 'zoom-go-to-table') {
       try {
         const { zoomTable } = data
-        const { isStartTutorialVisible } = store.AppStateStore
-
-        /**
-         * isStartTutorialVisible check is added in case if user opens start tutorial modal and then table is auto opened
-         */
-        if (isStartTutorialVisible) {
-          store.AppStateStore.setStartTutorialVisible(false)
-        }
 
         const alreadyOpenTable = zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME ? store.PokerTables.openTables?.find(table => table.uniquePlayerId === zoomTable.uniquePlayerId)
           : store.PokerTables.openTables?.find(table => table.roomId === zoomTable.roomId)
@@ -151,7 +143,7 @@ export const PokerSetTables = observer(() => {
     else if (event === 'table-close-tutorial') {
       const tableToExit = store.PokerTables.activeTable
       if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL) {
-        tableToExit.c.fireAnimationEvent('table-close-tutorial', { tutorialClosedManually: true })
+        tableToExit.c.fireAnimationEvent('table-close-tutorial', { })
         Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
           {
             text: translate(`commonMessages.continue`),

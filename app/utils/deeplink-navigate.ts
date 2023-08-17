@@ -38,6 +38,14 @@ const isAlert = (item) => {
   return false
 }
 
+const isTutorialScreen = (item) => {
+  return item.redirectionParams?.redirectionUrl === 'InteractiveTutorial' || item.redirectionParams?.redirectionUrl === 'TutorialStartScreen'
+}
+
+const handleCleverTapEvent = (store: any, source: string) => {
+  trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { source, screenName: store.NavigationState?.currentRouteName })
+}
+
 export const deeplinkNavigate = async (navigation, item, store, source = '') => {
   const isLoggedIn = store.AuthStore.isLoggedIn
 
@@ -89,6 +97,9 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
     return
   }
   if (item.redirectionType === REDIRECTION_TYPE.SCREEN && item.redirectionParams.redirectionUrl) {
+    if (isTutorialScreen(item)) {
+      handleCleverTapEvent(store, source)
+    }
     navigation.navigate(
       item.redirectionParams.redirectionUrl.trim(), {
         source,
@@ -139,10 +150,11 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
         const videoHeight = Number(item.redirectionParams.extraParams?.videoHeight || 300)
         store.AppStateStore.showFloatingVideoPlayer(true, videoUrl, videoWidth, videoHeight)
       }
-    } else if (item.redirectionParams.redirectionUrl === 'InteractiveTutorial') {
-      trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { })
+    } else if (isTutorialScreen(item)) {
+      handleCleverTapEvent(store, source)
+
       if (store.PokerTables.openTables?.length < 1) {
-        store.AppStateStore.setStartTutorialVisible(true)
+        navigation.navigate('TutorialStartScreen')
       } else {
         Alert.alert(
           translate(`tutorial.alreadyJoined`),

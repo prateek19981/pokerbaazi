@@ -9,8 +9,8 @@ const barHeight = Math.ceil(12 * Device.tableScale)
 const barRadius = Math.ceil(3 * Device.tableScale)
 const textHeight = Math.ceil(15 * Device.tableScale)
 const barMargin = 0.8 * Device.tableScale
-const MODAL_HEIGHT = 304 * Device.tableScale
-const MODAL_WIDTH = 172 * Device.tableScale
+const MODAL_HEIGHT = 450 * Device.tableScale
+const MODAL_WIDTH = 268 * Device.tableScale
 
 const containerHeight = barHeight + textHeight
 export const styles = StyleSheet.create({
@@ -22,23 +22,29 @@ export const styles = StyleSheet.create({
     marginLeft: 4 * Device.tableScale,
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
     justifyContent: 'flex-end',
-    height: containerHeight
+    height: containerHeight,
   } as ViewStyle,
 
   MeterContainer: {
     flexDirection: 'row',
+    borderWidth: 0,
+    borderColor: colors.palette.orange,
+    borderRadius: 2,
+    padding: 2
   } as ViewStyle,
 
   ModalContainer: {
     display: 'none',
-    top: Device.tableHeight + Device.tableShift - MODAL_HEIGHT - (4 * Device.tableScale),
+    top: Device.tableHeight + Device.tableShift - MODAL_HEIGHT - (4 * Device.tableScale) - (PLAYER_WIDTH / 2),
     position: 'relative',
-    left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2) - MODAL_WIDTH,
+    left: (Device.screenWidth / 2) - (MODAL_WIDTH / 2) - (PLAYER_WIDTH / 2),
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
     height: MODAL_HEIGHT,
     width: MODAL_WIDTH,
     backgroundColor: colors.palette.black1C,
     paddingVertical: Device.tableScale,
+    borderRadius: 10,
+    borderColor: colors.palette.transparent,
     // Need to set elevation here,
     // because we have set elevation in block-open-cards and that will cause zIndex to misbehave on android. And modal will open under the table cards.
     elevation: 30,
@@ -53,24 +59,25 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Overlay: {
-    position: 'relative',
-    zIndex: 11,
     display: 'none',
+    position: 'absolute',
+    zIndex: 10,
     height: Device.screenHeight,
     width: Device.screenWidth,
+    backgroundColor: colors.palette.black50
   } as ViewStyle,
 
   Selection: {
     display: 'none',
     position: 'relative',
-    top: Device.tableHeight + Device.tableShift - MODAL_HEIGHT - (4 * Device.tableScale),
-    left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2) - MODAL_WIDTH - (2 * Device.tableScale),
+    top: Device.tableHeight + Device.tableShift - MODAL_HEIGHT - (4 * Device.tableScale) - (PLAYER_WIDTH / 2),
+    left: (Device.screenWidth / 2) - (MODAL_WIDTH / 2) - (PLAYER_WIDTH / 2) - (2 * Device.tableScale),
     marginLeft: 4 * Device.tableScale,
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
-    height: 30 * Device.tableScale,
+    height: 40 * Device.tableScale,
     width: MODAL_WIDTH,
     backgroundColor: colors.transparent,
-    paddingVertical: Device.tableScale,
+    paddingVertical: 10 * Device.tableScale,
     borderWidth: Device.tableScale,
     borderColor: colors.palette.orange59,
     borderRadius: 4 * Device.tableScale,
@@ -90,5 +97,37 @@ export const styles = StyleSheet.create({
     borderRadius: 10,
     paddingHorizontal: 5,
     paddingVertical: 2
-  } as TextStyle
+  } as TextStyle,
+
+  ArrowRanking: {
+    position: 'absolute',
+    top: Device.isIOS ? Device.screenHeight / 11 : Device.screenHeight / 7,
+    right: Device.isIOS ? -8 * Device.tableScale : -10 * Device.tableScale,
+    height: Device.screenHeight / 1.9,
+    width: 2 * Device.screenWidth,
+    zIndex: 17
+  },
+
+  Highlighter: {
+    width: 100 * Device.tableScale,
+    height: 8,
+  },
+
+  HandRankingTextContainer: {
+    position: 'absolute',
+    alignItems: 'center',
+    alignSelf: 'center'
+  },
+
+  HandRankingText: {
+    color: colors.palette.orange951,
+    fontSize: 13,
+    fontFamily: fonts.medium,
+  },
+
+  HandRankingSequence: {
+    color: colors.palette.orange951,
+    fontSize: 13,
+    fontFamily: fonts.medium
+  }
 })

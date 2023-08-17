@@ -6,7 +6,7 @@ import * as CONSTANTS from './methods/dummy-connector-methods'
 import leaveSeat from './methods/game-table/table-leave-seat'
 import topUpLoad from './methods/game-table/table-top-up-load'
 import topUp from './methods/game-table/table-top-up'
-import sendEmoji from './methods/game-table/table-send-emoji'
+import sendEmoji, { processSendEmoji } from './methods/game-table/table-send-emoji'
 import sitOut from './methods/game-table/table-sitout'
 import autoPostBB from './methods/game-table/table-auto-post-bbr-state-request'
 import playerNotes from './methods/game-table/table-player-notes'
@@ -26,15 +26,17 @@ import holeCards from './methods/game-table/table-user-hole-cards-details'
 import cumulativeWinnerInfo from './methods/game-table/table-game-cumulative-winner-info'
 import playerInfo from './methods/game-table/table-player-info'
 import tableQuit from './methods/game-table/table-quit'
-import throwObject from './methods/game-table/table-throw-object'
+import throwObject, { processThrowObject } from './methods/game-table/table-throw-object'
 import handStrength from './methods/game-table/table-hand-strength'
 import resetTableData from './methods/game-table/table-reset'
+import sendChatMessage from './methods/game-table/table-chat-request'
 import tableGetWinningPercentage from './methods/game-table/table-get-winning-percentage'
 import tableDealerChat from './methods/game-table/table-dealer-chat'
 import zoomLobbyPlayerStatus from './methods/game-table/table-zoom-lobby-player-status'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { processGameRaiseAction } from './methods/game-table/table-game-raise'
 
+export const DEFAULT_RAISED_VALUE = 20
 export abstract class DummyBaseConnector extends EventEmitter.EventEmitter {
 
   protected _pendingResponses = {}
@@ -104,35 +106,19 @@ export abstract class DummyBaseConnector extends EventEmitter.EventEmitter {
     }
   }
 
-  public attachClickEventHandler(resolve) {
+  public attachClickEventHandler(listenerName, resolve) {
     const listener = () => {
       resolve()
     }
-    this.on('userClicked', listener)
-    return () => this.detachClickEventHandler(listener)
+    this.on(listenerName, listener)
+    return () => this.detachClickEventHandler(listenerName, listener)
   }
 
-  public attachNextEventHandler(resolve) {
-    const listener = () => {
-      resolve()
-    }
-    this.on('nextButtonClicked', listener)
-    return () => this.detachClickEventHandler(listener)
-  }
-
-  public detachClickEventHandler(listener?: (...args: any[]) => void) {
+  public detachClickEventHandler(detachListener, listener?: (...args: any[]) => void) {
     if (listener) {
-      this.removeListener('userClicked', listener)
+      this.removeListener(detachListener, listener)
     } else {
-      this.removeAllListeners('userClicked')
-    }
-  }
-
-  public detachNextEventHandler(listener?: (...args: any[]) => void) {
-    if (listener) {
-      this.removeListener('nextButtonClicked', listener)
-    } else {
-      this.removeAllListeners('nextButtonClicked')
+      this.removeAllListeners(detachListener)
     }
   }
 
@@ -167,6 +153,8 @@ export class DummyRoomHandler extends DummyBaseConnector {
   protected gameState = new GameState()
 
   handleRaiseAmount = processGameRaiseAction
+  sendEmoji = processSendEmoji
+  throwObject = processThrowObject
 
   get roomProperties(): any {
     return this._roomProperties
@@ -202,6 +190,7 @@ export class DummyRoomHandler extends DummyBaseConnector {
       [CONSTANTS.THROW_OBJECT]: throwObject,
       [CONSTANTS.POKER_ODDS]: tableGetWinningPercentage,
       [CONSTANTS.DEALER_CHAT]: tableDealerChat,
+      [CONSTANTS.CHATING_REQUEST]: sendChatMessage,
       [CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS]: zoomLobbyPlayerStatus,
     }
   }
@@ -238,33 +227,30 @@ export class DummyRoomHandler extends DummyBaseConnector {
     }
   }
 
+  userActionPerformed(eventName: string, cb: any) {
+    this.emit(eventName)
+    cb?.()
+  }
+
   gameCallAction() {
-    this.emit('userClicked')
+    this.emit('userTurn')
   }
 
   gameCheckAction() {
-    this.emit('userClicked')
+    this.emit('userTurn')
   }
 
   gameRaiseAction(raisedAmount) {
     this.handleRaiseAmount(raisedAmount)
-    this.emit('userClicked')
+    this.emit('userTurn')
   }
 
   gameFoldAction() {
-    this.emit('userClicked')
-  }
-
-  onPressNextButton() {
-    this.emit('nextButtonClicked')
-  }
-
-  onPressFirstHandModalButtonClick() {
-    this.emit('userClicked')
+    this.emit('userTurn')
   }
 
   onPressPlay() {
-    this.emit('userClicked')
+    this.emit('userTurn')
   }
 
   public handleExtensionResponse = (evtParams: any) => {

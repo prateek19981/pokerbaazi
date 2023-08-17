@@ -2,14 +2,16 @@ import { StyleSheet } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
+const BUTTON_HEIGHT = 48 * Device.tableScale
+
 export const styles = StyleSheet.create({
   ButtonContainer: {
     width: '82%',
+    height: BUTTON_HEIGHT,
     backgroundColor: colors.palette.green536,
     borderRadius: 4,
-    paddingVertical: 15,
+    paddingVertical: (Device.isAndroid ? 13 : 15) * Device.tableScale,
     alignSelf: 'center',
-    marginTop: 40,
   },
 
   ButtonText: {
@@ -21,23 +23,22 @@ export const styles = StyleSheet.create({
 
   RibbonImage: {
     position: 'absolute',
-    top: -4,
-    right: 10,
-    width: 25,
-    height: 30,
+    right: 10 * Device.tableScale,
+    width: 25 * Device.tableScale,
+    height: 30 * Device.tableScale,
   },
 
   DownArrowLottie: {
-    marginTop: 10,
-    width: 85,
-    height: 85,
+    width: 85 * Device.tableScale,
+    height: 85 * Device.tableScale,
+    marginTop: Device.isAndroid ? 10 : 8 * Device.tableScale,
     alignSelf: 'center',
   },
 
   Progress: {
     position: 'absolute',
     width: 0,
-    height: Device.isAndroid ? 54 : 48,
+    height: BUTTON_HEIGHT,
     backgroundColor: colors.palette.green623,
     borderRadius: 4,
   },
@@ -53,6 +54,6 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.palette.white,
     textAlign: 'center',
-    marginRight: 5
+    marginRight: 5 * Device.tableScale
   }
 })

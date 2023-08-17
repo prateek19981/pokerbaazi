@@ -22,12 +22,10 @@ import {
   CustomImage,
   CustomLottieView,
   CustomText,
-  HeadToPracticeTableModal,
   IconFooter,
   PersonalisedTargetsBottomModal,
   PersonalisedTargetsMilestoneAchievedModal,
   ScreenBlocker,
-  StartTutorialModal,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
   VideoHome,
@@ -436,6 +434,8 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
           <LobbyStack.Screen name="LobbyWinners" component={Screens.LobbyWinners} options={styles.mainScreenConfig} />
         )}
         {!Device.isRelease && store.DebuggerStore.storyBookEnabled && (<LobbyStack.Screen name={'Storybook'} component={Storybook}/>)}
+
+        <LobbyStack.Screen name='TutorialStartScreen' component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
       <ActiveTableBadge/>
       <AppBlockModal />
@@ -444,8 +444,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <PersonalisedTargetsBottomModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
-      <HeadToPracticeTableModal />
-      <StartTutorialModal />
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <Screens.PokerSetTables />
       <Screens.AuthorizationGame />
@@ -515,13 +513,12 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
         <LobbyFreeStack.Screen name='AppSettingsTheme' component={Screens.AppSettingsTheme} options={styles.baseModalConfig}/>
         <LobbyFreeStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/>
         <LobbyFreeStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='TutorialStartScreen' component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
       </LobbyFreeStack.Navigator>
       <ActiveTableBadge/>
       <AppBlockModal />
       <BannerModal />
       <UsernameUpdateModal />
-      <HeadToPracticeTableModal />
-      <StartTutorialModal />
       <UsernameUpdateConfirmationModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
       <Screens.PokerSetTables />
@@ -597,13 +594,13 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='Cashier' component={Screens.CashierMain} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='CashierVerifyAccount' component={Screens.CashierVerifyAccount} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='TutorialStartScreen' component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
       </LobbySchoolStack.Navigator>
       <ActiveTableBadge/>
       {/* Uncomment next line for badge module */}
       {/* <PokerSchoolWelcomeModal/> */}
       <AppBlockModal />
       <BannerModal />
-      <StartTutorialModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
       <ScreenBlocker defaultVisible={false} ref={blockerRef}/>

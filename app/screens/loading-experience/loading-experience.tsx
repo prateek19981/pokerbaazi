@@ -14,10 +14,10 @@ interface LoadingExperienceProps {
   route?: any
 }
 
-export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = observer(() => {
+export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = observer((props) => {
   const store = useStores()
   const navigation = useNavigation()
-  const { isProPlayer } = store.AppStateStore
+  const { isProPlayer } = props.route.params
   const progress = useSharedValue(0)
   const { achievementsConfig } = store.AppStaticConfigStore
   const listing = achievementsConfig.map(() => useSharedValue(0))
@@ -49,14 +49,11 @@ export const LoadingExperience: FunctionComponent<LoadingExperienceProps> = obse
   useEffect(() => {
     (async () => {
       if (!isProPlayer) {
-        CustomImagePreload([images['image_background_tutorial_1'], images['image_desk_tutorial_1']])
+        CustomImagePreload([images['image_start_tutorial_background']])
       }
       animateTiming(progress, 1, { duration: 5000 }).then(() => {
         store.AuthStore.setTutorialShow(false)
-        navigation.navigate('LobbyNavigator')
-        if (!isProPlayer) {
-          store.AppStateStore.setStartTutorialVisible(true)
-        }
+        navigation.navigate(isProPlayer ? 'LobbyNavigator' : 'TutorialStartScreen')
       })
       for (const listItem in achievementsConfig) {
         await new Promise((resolve) => {

@@ -5,6 +5,7 @@ import { Api, ERROR_CODES, Sentry } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { TUTORIAL_START_SCREEN } from '@screens'
 
 export const CashierModel = types
   .model('CashierStore')
@@ -45,7 +46,7 @@ export const CashierModel = types
     showFailedDeposit: true,
     winAmount: 0,
     depositAmount: 0,
-    availableCount: 0
+    availableCount: 0,
   }))
   .actions((self) => ({
     updateCashierDetails: (balances) => {
@@ -100,13 +101,14 @@ export const CashierModel = types
       self.aadharDigilockerUrl = aadharDigilockerUrl
     },
 
-    setShowBonusModal: (value: boolean, bonusModalData?: any) => {
+    setShowBonusModal: (value: boolean, bonusModalData?: any, checkCurrentRouteName = true) => {
       if (self.showBonusModal !== value) {
-        self.showBonusModal = value && !self.neverShowBonusModal
+        self.showBonusModal = value && !self.neverShowBonusModal && (self.rootStore.NavigationState.currentRouteName !== TUTORIAL_START_SCREEN || !checkCurrentRouteName)
       }
-      if (value) {
+      if (value && bonusModalData) {
         self.bonusModalData = bonusModalData
       }
+      self.rootStore.setForceHideAppModals(value)
     },
 
     addClosedTransactionId: (txnId: string) => {

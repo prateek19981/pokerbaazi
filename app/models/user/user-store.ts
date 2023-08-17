@@ -250,10 +250,6 @@ const userActions = (self) => ({
     self.usernameErrorMessage = error
   },
 
-  setHeadToPracticeGamesModalVisible: (status: boolean) => {
-    self.headToPracticeGamesModalVisible = status
-  },
-
   setTutorialScreenNum(screenNo: number) {
     self.tutorialScreenNo = screenNo
   },

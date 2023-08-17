@@ -22,6 +22,7 @@ export const BonusModal: FunctionComponent = observer(() => {
   const { showBonusModal, neverShowBonusModal, bonusModalData } = store.CashierStore
   const { releaseDocument, bonusAmount, bonusType } = bonusModalData || {}
   const bonusReleaseDocType = (releaseDocument || 'KYC').toUpperCase()
+
   const closeBannerModal = useRef(() => {
     store.CashierStore.setShowBonusModal(false)
   }).current

@@ -22,12 +22,12 @@ function getUserStatusInfo(this: DummyRoomHandler, params: any) {
 
 function getBetChipsInfo(this: DummyRoomHandler, params: any) {
   const result = { betChipsInfo: [], timestamp: 0 }
-
   const seatId = this.parseInt(params.seatId)
   const amount = this.parseFloat(params.betAmout)
   const balance = this.parseFloat(params.userChips)
+  const numOfChips = this.parseFloat(params.numOfChips || 1)
 
-  result.betChipsInfo.push({ seatId, amount, balance })
+  result.betChipsInfo.push({ seatId, amount, balance, numOfChips })
   result.timestamp = params.timestamp
 
   return result
@@ -174,6 +174,30 @@ function processUserInuseCaption(this:DummyRoomHandler, params:any) {
   this.fireAnimationEvent('table-player-balance', betChips)
 }
 
+function processUndoAction(this: DummyRoomHandler, params: any) {
+  const { lastAction, seatId, betAmout, previousBetAmount, userChips, _caption } = params
+  const status = lastAction.toLowerCase()
+  const betChips = { betChipsInfo: [] }
+  const amount = this.parseFloat(previousBetAmount)
+  const balance = this.parseFloat(userChips) + this.parseFloat(betAmout)
+
+  betChips.betChipsInfo.push({ seatId, amount, balance })
+
+  this.fireAnimationEvent('table-player-status-update-tutorial', { ...params, status, caption: _caption.toLowerCase() })
+
+  this.gameState.updateGameState('table-bet-chips', betChips)
+  this.fireAnimationEvent('table-player-balance', betChips)
+  this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
+
+  // Animation events
+  if (this.parseString(params.userName) === this.currentUser) {
+    // username to be changed to userId later
+    this.fireAnimationEvent('table-player-tab-timer-hide', params)
+    this.fireAnimationEvent('table-player-advance-action-reset-checkbox', params)
+  }
+  this.fireAnimationEvent('table-spinner-timing-hide', params)
+}
+
 const ACTION_TO_PERFORM = {
   Call: processUserCallAction,
   AllIn: processUserAllInAction,
@@ -184,6 +208,7 @@ const ACTION_TO_PERFORM = {
   BB: processUserCallAction,
   Straddle: processUserCallAction,
   Inuse: processUserInuseCaption,
+  Undo: processUndoAction
 }
 
 async function processSeatAction(this: DummyRoomHandler, params: any) {

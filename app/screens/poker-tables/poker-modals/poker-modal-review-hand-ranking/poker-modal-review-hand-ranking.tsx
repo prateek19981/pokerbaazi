@@ -1,4 +1,4 @@
-import React, { forwardRef, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { Text } from 'react-native'
 
 import { CustomImageBackground, SwipeModal } from '@components'
@@ -14,14 +14,28 @@ import { AppLanguage } from '../../../../models/app-state'
 interface ReviewHandRankingProps {
 }
 
+const TOOLTIP_TEXT = {
+  reviewRanking: {
+    hi: 'tutorial.reviewHandRankingInHindi',
+    en: 'tutorial.reviewHandRankingInEnglish'
+  },
+  observeHandStrenth: {
+    hi: 'tutorial.observeHandStrengthInHindi',
+    en: 'tutorial.observeHandStrengthInEnglish'
+  }
+}
+
 export const PokerModalReviewHandRanking = observer(
   forwardRef((props: ReviewHandRankingProps, ref) => {
     const store = useStores()
+    const [text, showText] = useState('')
 
     const { appLanguage } = store.AppStateStore
     const reviewHandRankingRef = useRef(null)
 
-    const show = useRef(() => {
+    const show = useRef((params) => {
+      const text = params.text
+      showText(text)
       reviewHandRankingRef.current?.show()
     }).current
 
@@ -47,7 +61,7 @@ export const PokerModalReviewHandRanking = observer(
       >
         <CustomImageBackground source={images['image_review_hand_ranking']} resizeMode={'contain'} style={styles.TextContainer}>
           <Text style={styles.HandRankingText}>
-            {translate(appLanguage === AppLanguage.HINDI ? 'tutorial.reviewHandRankingInHindi' : 'tutorial.reviewHandRankingInEnglish')}
+            {translate(appLanguage === AppLanguage.HINDI ? TOOLTIP_TEXT[text]?.hi : TOOLTIP_TEXT[text]?.en)}
           </Text>
         </CustomImageBackground>
       </SwipeModal>

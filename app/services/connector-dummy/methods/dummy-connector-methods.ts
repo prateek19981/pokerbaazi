@@ -14,6 +14,7 @@ export const ZOOM_LEAVE_GAME_REQUEST = 'zoomgame.leave_game'
 export const THROW_OBJECT = 'game.throw_object'
 export const POKER_ODDS = 'game.poker_odds'
 export const DEALER_CHAT = 'game.dealer_chat'
+export const CHATING_REQUEST = 'game.chating'
 
 /** Auto responses from server **/
 

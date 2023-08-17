@@ -47,6 +47,7 @@ export const gameTableComponentsConfig = {
   modalCloseTutorial: true,
   modalTooltip: true,
   modalTableTutorialAnimations: true,
+  modalTutorialFirstHand: true,
   modalTutorialSecondHand: true,
 
   // Common Modals
@@ -62,4 +63,5 @@ export const gameTableComponentsConfig = {
   modalCommon: true,
   modalRemoveChips: true,
   modalPersonalisedTarget: true,
+  modalTutorialPlayerDetails: true
 }

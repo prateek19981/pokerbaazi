@@ -95,7 +95,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     Logger.init()
     const commonRequestParams = await getCommonRequestPayload()
     ApiService.getInstance().init({ configType: Device.isProd ? 'prod' : 'qa', config, commonRequestParams, logger: apiLogger })
-    CustomImagePreload([images['image_nps_default_video_banner'], images['image_nps_video_error']])
+    CustomImagePreload([images['image_nps_default_video_banner'], images['image_nps_video_error'], images['pro_user_bg'], images['beg_user_bg']])
     ApiService.getInstance().logoutHandler(logout)
 
     setCanRenderApp(true)

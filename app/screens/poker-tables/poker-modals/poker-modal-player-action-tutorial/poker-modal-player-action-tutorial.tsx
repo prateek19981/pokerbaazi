@@ -18,6 +18,7 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
     const gameState = table?.c?.gameState || {}
     const opacity = useRef(new Animated.Value(0)).current
     const [actionData, setActionData] = useState<any>(null)
+    const [highlight, setHighlight] = useState<any>(false)
     const actionsContainerRef = useRef<View>(null)
 
     const setData = useRef((userActions) => setActionData(userActions)).current
@@ -29,10 +30,12 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
         useNativeDriver: true,
       }).start()
       actionsContainerRef.current?.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
+      setHighlight(false)
     }).current
 
     const show = useRef((data) => {
       data && setData(data)
+      data?.highlight && setHighlight(true)
       actionsContainerRef.current?.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
 
       Animated.timing(opacity, {
@@ -43,8 +46,7 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
     }).current
 
     const showTutorialActionButtons = () => {
-      store.PokerTables.activeTable?.setShowPauseButton?.(true)
-      store.PokerTables.activeTable?.setShowNextButton?.(true)
+      store.PokerTables.activeTable?.setShowControllerButton?.(true)
     }
 
     useImperativeHandle(ref, () => ({ show, hide, setData }))
@@ -55,10 +57,12 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
     }
 
     const onFoldPress = async () => {
+      if (highlight) return
       fold()
     }
 
     const onCallPress = async () => {
+      if (highlight) return
       /** added only in case of call action because of a single case where
        * we need to wait for narrator to complete even if user has clicked on action button  */
       showTutorialActionButtons()
@@ -68,8 +72,14 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
     }
 
     const onCheckPress = async () => {
+      if (highlight) return
       hide()
       await table.c.gameCheckAction()
+    }
+
+    const handleOnRaisePress = () => {
+      if (highlight) return
+      onRaisePress()
     }
 
     const buttonDisabledStatus = (button) => {
@@ -77,10 +87,10 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
     }
 
     const LOTTIE_POSITION = {
-      Fold: { value: 5, callback: onFoldPress },
-      Call: { value: Device.screenWidth / 3, callback: onCallPress },
-      Check: { value: Device.screenWidth / 3, callback: onCheckPress },
-      Raise: { value: Device.screenWidth / 1.58, callback: onRaisePress },
+      Fold: { value: 35 * Device.tableScale, callback: onFoldPress },
+      Call: { value: Device.screenWidth / 2.3, callback: onCallPress },
+      Check: { value: Device.screenWidth / 2.3, callback: onCheckPress },
+      Raise: { value: Device.screenWidth / 1.35, callback: onRaisePress },
     }
 
     const handleOnPressButton = () => {
@@ -89,24 +99,29 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
 
     const pointerStyle = {
       left: LOTTIE_POSITION[actionData?.actionButton]?.value,
-      opacity: actionData ? 1 : 0
+      opacity: actionData ? 1 : 0,
     }
 
     return (
       <>
         <Animated.View ref={actionsContainerRef} style={[styles.Container, { opacity }]}>
-          <View style={[styles.LottieContainer, pointerStyle]}>
-            <CustomLottieView style={styles.pulseLottie} source={pulseLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-            <CustomLottieView style={styles.pointerLottie} source={pointerLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-          </View>
-          <View style={[styles.TransparentContainer, pointerStyle]}>
-            <CustomTouchableOpacity style={styles.Transparent} activeOpacity={1} onPress={handleOnPressButton}></CustomTouchableOpacity>
-          </View>
+          {!highlight && (
+            <>
+              <View style={[styles.LottieContainer, pointerStyle]}>
+                <CustomLottieView style={styles.PulseLottie} source={pulseLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
+                <CustomLottieView style={styles.PointerLottie} source={pointerLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
+              </View>
+              <View style={[styles.TransparentContainer, pointerStyle]}>
+                <CustomTouchableOpacity style={styles.Transparent} activeOpacity={1} onPress={handleOnPressButton}></CustomTouchableOpacity>
+              </View>
+            </>
+          )}
 
           {actionData?.fold ? (
             <View style={buttonDisabledStatus('Fold') ? styles.CommonButtonDisabled : styles.CommonButtonActive}>
               <Button
                 disabled={buttonDisabledStatus('Fold')}
+                activeOpacity={!highlight ? 0.3 : 1}
                 disabledStyle={styles.FoldDisabled}
                 disabledTitleStyle={styles.TableButtonTitleDisabled}
                 title={'Fold'}
@@ -120,6 +135,7 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
             <View style={buttonDisabledStatus('Call') ? styles.CommonButtonDisabled : styles.CommonButtonActive}>
               <Button
                 disabled={buttonDisabledStatus('Call')}
+                activeOpacity={!highlight ? 0.3 : 1}
                 disabledStyle={styles.ButtonDisabled}
                 disabledTitleStyle={styles.TableButtonTitleDisabled}
                 title={`Call ${store.PokerTables.getFormattedBalance(
@@ -138,6 +154,7 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
               <Button
                 disabled={buttonDisabledStatus('Check')}
                 disabledStyle={styles.ButtonDisabled}
+                activeOpacity={!highlight ? 0.3 : 1}
                 disabledTitleStyle={styles.TableButtonTitleDisabled}
                 title={'Check'}
                 buttonStyle={styles.CommonButton}
@@ -151,12 +168,13 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
             <View style={buttonDisabledStatus('Raise') ? styles.CommonButtonDisabled : styles.CommonButtonActive}>
               <Button
                 disabled={buttonDisabledStatus('Raise')}
+                activeOpacity={!highlight ? 0.3 : 1}
                 disabledStyle={styles.ButtonRaiseDisabled}
                 disabledTitleStyle={styles.TableButtonTitleDisabled}
                 title={'Raise'}
                 buttonStyle={styles.ButtonRaise}
                 titleStyle={styles.TableButtonTitle}
-                onPress={onRaisePress}
+                onPress={handleOnRaisePress}
               />
             </View>
           ) : null}

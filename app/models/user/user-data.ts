@@ -170,7 +170,6 @@ export const userInitialData = {
   coinsFetched: false,
   personalisedModalTargetIdToBeSeen: 0,
   isCongratulationsModalVisible: false,
-  headToPracticeGamesModalVisible: false,
   tutorialScreenNo: 0,
   skipTutorial: false,
   currentLBWinnings: null,

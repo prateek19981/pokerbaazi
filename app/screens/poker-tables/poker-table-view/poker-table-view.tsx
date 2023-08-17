@@ -19,15 +19,10 @@ import { TableChatButton } from './components/table-chat-button/table-chat-butto
 import { TableLeaderboardButton } from './components/table-leaderboard-button'
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
 import { Logger } from '@baazi-games/rn-services-logger'
-import { TableRemoveChipsButton } from './/components/table-remove-chips/table-remove-chips'
-import { TableCloseButton } from './/components/table-close-button/table-close-button'
+import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
 import { CustomImage, CustomPressable } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
 import { GameVariants, LOBBY_ID, TOURNEY_TYPE } from '@constants'
-import { TableSoundButton } from './components/table-sound-button/table-sound-button'
-import { TableNextButton } from './components/table-next-button/table-next-button'
-import { TablePauseButton } from './components/table-pause-button/table-pause-button'
-import { TableRestartButton } from './components/table-restart-button/table-restart-button'
 import { getGameListType } from '../../../utils/game-list-type'
 import { TableInfoButton } from './components/table-info-button/table-info-button'
 import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
@@ -94,11 +89,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       // and will only execute in the end of table
       // initialization.
       if (event === 'table-init' && !table.initialized) {
-      // hiding the placeholders in case of tutorial
-        if (table.isTutorial) {
-          modals.tableTutorialAnimations?.current.hidePlaceholders()
-          modals.narratorText?.current?.show()
-        }
+
         table.setInitialized(true)
         if (table.newGameEngine) {
           table.setShiftingTable(false)
@@ -198,7 +189,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
   useEffect(() => {
     let appStateListener
-    if (table.newGameEngine && !table.isZoom && !table.isTutorial) {
+    if (table.newGameEngine && !table.isZoom) {
       appStateListener = AppState.addEventListener('change', appStateHandler)
     }
 
@@ -272,10 +263,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
           if (!isEventSent.current) {
             isEventSent.current = true
             trackTableOpened()
-          }
-
-          if (table.lobbyId === LOBBY_ID.TUTORIAL && !table.playingTutorial) {
-            await table.playTutorial()
           }
 
         }
@@ -435,15 +422,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       <TableInfoButton table={table} />
       <TableFTDBonusButton table={table} />
       <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
-      {table.isTutorial ? (
-          <>
-            <TableCloseButton modals={modals} />
-            <TableNextButton table={table} />
-            <TableSoundButton table={table} />
-            <TablePauseButton table={table} />
-            <TableRestartButton modals={modals} table={table} blocks={blocks} />
-          </>
-      ) : null}
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 

@@ -75,7 +75,7 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
     if (audio && audioPlayerRef.current) {
       const isLoaded = await audioPlayerRef.current.load(audio + '.mp3')
       if (isLoaded) {
-        if (!store.PokerTables.activeTable?.pauseGameplay) {
+        if (store.PokerTables.activeTable?.playingTutorial) {
           audioPlayerRef.current.play()
         }
         audioPlayerRef.current.setAudioVolume(muteTutorialAudio ? 0 : 1)
@@ -106,8 +106,10 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
               {text.replace('<yellow>', '')}
             </Text>,
         )
+      } else if (text === 'dealer-icon') {
+        updatedText.push(<CustomImage key={text} source={images['image_dealer_button_icon']} style={styles.ChipsIcon} resizeMode={'contain'}/>)
       } else if (text === 'chip-icon') {
-        updatedText.push(<CustomImage key={text} source={images['image_narrator_text_chip']} style={styles.ChipsIcon} />)
+        updatedText.push(<CustomImage key={text} source={images['image_narrator_text_chip']} style={styles.ChipsIcon} resizeMode={'contain'}/>)
       } else {
         updatedText.push(text)
       }

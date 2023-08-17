@@ -54,5 +54,10 @@ export const getAvatarIcon = (avatarId = 1, store: any = null) => {
     }
   }
 
-  return images[`image_avatar_${avatarId}`] ? `image_avatar_${avatarId}` : 'image_avatar_1'
+  if (images[`image_avatar_${avatarId}`]) {
+    return `image_avatar_${avatarId}`
+  } else if (images[`tutorial_image_avatar_${avatarId}`]) {
+    return `tutorial_image_avatar_${avatarId}`
+  }
+  return 'image_avatar_1'
 }

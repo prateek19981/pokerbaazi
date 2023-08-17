@@ -47,8 +47,8 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer(() => {
     }
   })
 
-  const navigateTo = () => {
-    navigation.navigate('LoadingExperience', { disableAnimation: true })
+  const navigateTo = (isProPlayer: boolean) => {
+    navigation.navigate('LoadingExperience', { isProPlayer })
   }
 
   useEffect(() => {
@@ -85,17 +85,17 @@ export const WelcomeUser: FunctionComponent<WelcomeUserProps> = observer(() => {
     animateTiming(begButtonContainerOpacity, 0, { duration: 100 })
     await animateTiming(proButtonScaleBackground, 8, { duration: 500 })
     setProPlayerStatus(true)
-    navigateTo()
+    navigateTo(true)
   }
 
   const handleBegUserStatus = async () => {
+    setProPlayerStatus(false)
     updateUserExperience(false)
     handleEvents('new')
 
     animateTiming(buttonTextOpacity, 0, { duration: 100 })
     await animateTiming(begButtonScaleBackground, 8, { duration: 500 })
-    setProPlayerStatus(false)
-    navigateTo()
+    navigateTo(false)
   }
 
   const ProButtonContainerStyle = useAnimatedStyle(() => {

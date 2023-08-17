@@ -115,6 +115,7 @@ export * from './nps-home-screen'
 export * from './nps-schedule'
 export * from './nps-leaderboard'
 export * from './nps-terms-and-conditions'
+export * from './start-tutorial'
 
 //* ***************************************************************************************
 // APP LAUNCH SCREENS

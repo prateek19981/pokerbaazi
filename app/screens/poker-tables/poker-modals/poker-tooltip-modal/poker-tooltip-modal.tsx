@@ -8,12 +8,13 @@ import { styles } from './poker-tooltip-modal.styles'
 import { observer } from 'mobx-react-lite'
 import { images } from '@utils'
 import { useStores } from '@models'
+import { TOOLTIP_CONFIG } from './poker-modal-tooltip.config'
 
 const INITIAL_STATE = {
   customImageName: '',
-  slideInDirection: 'right',
   modalContainerStyle: {},
   title: '',
+  imageContainerStyle: {},
 }
 
 interface PokerToolTipModalProps {}
@@ -22,18 +23,18 @@ export const PokerToolTipModal = observer(
   forwardRef((props: PokerToolTipModalProps, ref) => {
     const store = useStores()
     const [state, setState] = useState(INITIAL_STATE)
-    const { customImageName, slideInDirection, modalContainerStyle, title } = state
+    const { customImageName, modalContainerStyle, title, imageContainerStyle } = state
     const tooltipModalRef = useRef(null)
     const { muteTutorialAudio } = store.AppStateStore
 
     const show = (data) => {
-      const { pauseGameplay } = store.PokerTables.activeTable
+      const { playingTutorial } = store.PokerTables.activeTable
 
       if (data.title === 'sound') {
         data.title = muteTutorialAudio ? 'Unmute  ' : 'Mute  '
       }
       if (data.title === 'pause') {
-        data.title = pauseGameplay ? '  Play' : '  Pause'
+        data.title = !playingTutorial ? 'Play' : 'Pause'
       }
       setState(() => {
         return { ...state, ...data }
@@ -41,11 +42,21 @@ export const PokerToolTipModal = observer(
       tooltipModalRef.current?.show()
     }
 
-    const hide = () => {
-      tooltipModalRef.current?.hide()
+    const showCustomToolTip = (params) => {
+      if (!params?.key) return
+      const data = TOOLTIP_CONFIG[params.key]
+      setState(() => {
+        return { ...state, ...data }
+      })
+      tooltipModalRef.current?.show()
     }
 
-    useImperativeHandle(ref, () => ({ show, hide }))
+    const hide = async () => {
+      await tooltipModalRef.current?.hide()
+      setState(INITIAL_STATE)
+    }
+
+    useImperativeHandle(ref, () => ({ show, showCustomToolTip, hide }))
 
     return (
       <SwipeModal
@@ -59,9 +70,8 @@ export const PokerToolTipModal = observer(
         enableSwipe={false}
         backdropColor={colors.transparent}
         containerStyle={styles.Container}
-        slideDirection={slideInDirection as any}
       >
-        <CustomImageBackground source={images[customImageName]} resizeMode={'contain'} style={styles.TextContainer}>
+        <CustomImageBackground source={images[customImageName]} resizeMode={'contain'} style={[styles.TextContainer, imageContainerStyle]}>
           <Text style={styles.ToolTipText}>{title}</Text>
         </CustomImageBackground>
       </SwipeModal>

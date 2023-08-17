@@ -6,7 +6,6 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 
 import {
   PokerModalPlayerAction,
-  PokerModalPlayerActionTutorial,
   PokerModalPlayerRaiseAction,
   PokerModalPlayerAdvanceAction,
   PokerModalCommon,
@@ -26,12 +25,6 @@ import {
   PokerModalHandStrengthMeter,
   PokerModalFindingOpponents,
   PokerModalHandId,
-  PokerModalNarratorText,
-  PokerModalReviewHandRanking,
-  PokerModalCloseTutorial,
-  PokerToolTipModal,
-  PokerTableTutorialAnimations,
-  PokerTutorialSecondHandModal,
   PokerModalTableInfo
 } from '../../poker-modals'
 import { LobbyBuyInModal } from '../../../home-cash-games/components/lobby-buyin-modal/lobby-buyin-modal'
@@ -70,13 +63,9 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     zoomBuyIn: useRef(null),
     findingOpponents: useRef<Blocks>(null),
     handId: useRef(null),
-    playerTutorialAction: useRef(null),
     narratorText: useRef(null),
     reviewHandRanking: useRef(null),
-    closeTutorial: useRef(null),
     tooltip: useRef(null),
-    tableTutorialAnimations: useRef(null),
-    tutorialSecondHand: useRef(null),
     tableInfo: useRef<Blocks>(null)
   }
 
@@ -91,12 +80,10 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     })
     modals.raiseAction?.current?.show()
     modals.playerAction?.current?.hide()
-    modals.playerTutorialAction?.current?.hide()
   }).current
 
   const showMainActions = useRef(() => {
     modals.playerAction?.current?.show()
-    modals.playerTutorialAction?.current?.show()
     modals.raiseAction?.current?.hide()
     Keyboard.dismiss()
   }).current
@@ -109,7 +96,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     modals.advanceAction?.current?.hide()
     modals.playerAction?.current?.hide()
     modals.raiseAction?.current?.hide()
-    modals.playerTutorialAction?.current?.hide()
   }).current
 
   const cachedModals = useMemo(() => (
@@ -140,15 +126,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalMeter) && <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter}/>}
 
       {(Device.isRelease || gameTableComponentsConfig.modalHandId) && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
-
-      {/* Tutorial specific modals */}
-      {(Device.isRelease || gameTableComponentsConfig.modalUserTutorialAction) && table?.isTutorial && <PokerModalPlayerActionTutorial ref={modals.playerTutorialAction} table={table} onRaisePress={showRaiseActions} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalNarratorText) && table?.isTutorial && <PokerModalNarratorText ref={modals.narratorText}/>}
-      {(Device.isRelease || gameTableComponentsConfig.modalReviewHandRanking) && table?.isTutorial && <PokerModalReviewHandRanking ref={modals.reviewHandRanking}/>}
-      {(Device.isRelease || gameTableComponentsConfig.modalCloseTutorial) && table?.isTutorial && <PokerModalCloseTutorial ref={modals.closeTutorial} table={table}/>}
-      {(Device.isRelease || gameTableComponentsConfig.modalTooltip) && table?.isTutorial && <PokerToolTipModal ref={modals.tooltip}/>}
-      {(Device.isRelease || gameTableComponentsConfig.modalTableTutorialAnimations) && table?.isTutorial && <PokerTableTutorialAnimations ref={modals.tableTutorialAnimations} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalTutorialSecondHand) && table?.isTutorial && <PokerTutorialSecondHandModal ref={modals.tutorialSecondHand} table={table} modals={modals}/>}
 
     </>
   ), [])

@@ -9,6 +9,7 @@ export const styles = StyleSheet.create({
     top: Device.tableHeight + 1.25 * Device.tableShift + 4 * Device.tableScale - barHeight,
     left: Device.screenWidth - 162,
     position: 'absolute',
+    height: 50 * Device.tableScale,
   } as ViewStyle,
 
   Container: {

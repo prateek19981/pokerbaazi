@@ -15,7 +15,7 @@ export const AppStateModel = types
   .model('AppStateModel', {
     appSessionCount: types.optional(types.number, 0),
     lastSessionTimeStamp: types.optional(types.number, 0),
-    lastPlayedVideoUrl: types.optional(types.string, ""),
+    lastPlayedVideoUrl: types.optional(types.string, ''),
     videoPlayedCount: types.optional(types.number, 0),
     appLanguage: types.optional(types.enumeration<AppLanguage>(Object.values(AppLanguage)), AppLanguage.ENGLISH),
     showHowToUnlockFtd: types.optional(types.boolean, true),
@@ -36,19 +36,20 @@ export const AppStateModel = types
     showVideoPlayer: false,
     floatingVideoPlayerDetails: {
       isVisible: false,
-      videoUrl: "",
+      videoUrl: '',
       videoWidth: 200,
       videoHeight: 300
     },
     achievedMilestone: null,
     isDrawerOpen: false,
-    isStartTutorialVisible: false,
     tutorialCompleted: false,
     showNpsShortVideo: false,
     appLaunchChecksComplete: false,
     homeScreenNpsVideoSliderPlaying: false,
     homeScreenNpsVideoSliderLayout: {},
     homeScreenFocused: false,
+    currentlyActiveListenerTutorial: '',
+    tutorialMiniJourneyEvent: ''
   }))
   .extend(withRootStore)
   .views((self) => ({
@@ -288,10 +289,6 @@ export const AppStateModel = types
       }
     },
 
-    setStartTutorialVisible: (status: boolean) => {
-      self.isStartTutorialVisible = status
-    },
-
     setMuteTutorialAudio: (status: boolean) => {
       self.muteTutorialAudio = status
     },
@@ -332,6 +329,11 @@ export const AppStateModel = types
     },
     setHomeScreenFocused: (value: any) => {
       self.homeScreenFocused = value
+    },
+    setCurrentlyActiveListenerTutorial: (value: string) => {
+      self.currentlyActiveListenerTutorial = value
+    },
+    setTutorialMiniJourneyEvent: (value: string) => {
+      self.tutorialMiniJourneyEvent = value
     }
-
   }))

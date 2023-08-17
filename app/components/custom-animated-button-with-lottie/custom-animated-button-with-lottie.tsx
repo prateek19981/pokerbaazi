@@ -17,11 +17,13 @@ interface CustomAnimatedButtonProps {
   containerStyle?: any
   onPress?: (userClicked?: boolean) => any
   animationDuration?: number
+  customDownArrowStyle?: any
+  buttonStyle?: any
 }
 
 export const CustomAnimatedButtonWithLottie = memo(
   forwardRef((props: CustomAnimatedButtonProps, ref) => {
-    const { title, containerStyle, animationDuration, onPress, loading } = props
+    const { title, containerStyle, animationDuration, onPress, loading, customDownArrowStyle, showLottie = true, buttonStyle } = props
     const progress = useSharedValue(0)
 
     const progressStyle = useAnimatedStyle(() => {
@@ -35,8 +37,10 @@ export const CustomAnimatedButtonWithLottie = memo(
     }
 
     const animateButton = () => {
-      animateTiming(progress, 1, { duration: animationDuration || 10000, easing: Easing.linear }).then(() => {
-        onPress(false)
+      animateTiming(progress, 1, { duration: animationDuration || 10000, easing: Easing.linear }).then((finished) => {
+        if (finished) {
+          onPress(false)
+        }
       })
     }
 
@@ -48,8 +52,8 @@ export const CustomAnimatedButtonWithLottie = memo(
 
     return (
       <View style={containerStyle}>
-        <CustomLottieView style={styles.DownArrowLottie} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-        <CustomTouchableOpacity style={styles.ButtonContainer} onPress={handleOnPress} activeOpacity={0.7}>
+        {showLottie && <CustomLottieView style={[styles.DownArrowLottie, customDownArrowStyle]} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />}
+        <CustomTouchableOpacity style={[styles.ButtonContainer, buttonStyle]} onPress={handleOnPress} activeOpacity={0.7}>
           {loading ? (
             <View style={styles.LoadingContainer}>
               <CustomText style={styles.LoadingText}>{translate('tutorial.loading')}</CustomText>

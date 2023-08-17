@@ -8,6 +8,7 @@ import { CustomImage, CustomPressable } from '../custom-native-components'
 import { styles } from './how-to-play-tile-view.styles'
 import { useStores } from '@models'
 import { translate } from '@translate'
+import { useNavigation } from '@react-navigation/core'
 
 interface HowToPlayTileProps {
   containerStyle?: any
@@ -24,6 +25,7 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
     source = 'UNKNOWN',
   } = props
   const store = useStores()
+  const navigation = useNavigation()
   const height = width * (210 / 990)
   const onContainerPress = () => {
     if (onPress) {
@@ -32,7 +34,7 @@ export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props
       trackCustomEventFirebase(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { source })
       trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { source })
       if (store.PokerTables.openTables?.length < 1) {
-        store.AppStateStore.setStartTutorialVisible(true)
+        navigation.navigate('TutorialStartScreen')
       } else {
         Alert.alert(
           translate(`tutorial.alreadyJoined`),

@@ -17,7 +17,6 @@ export const PERCENTAGE_WIDTH = 38 * Device.tableScale
 export const PERCENTAGE_HEIGHT = 14 * Device.tableScale
 
 export const styles = StyleSheet.create({
-
   Wrapper: {
     position: 'absolute',
     zIndex: Z_INDEX_BLOCKS.DEAL_CARDS,
@@ -34,7 +33,6 @@ export const styles = StyleSheet.create({
     borderRadius: 2.5 * Device.tableScale,
     margin: 1.75 * Device.tableScale,
     zIndex: Z_INDEX_BLOCKS.DEAL_CARDS,
-
   },
 
   Card: {
@@ -113,5 +111,4 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     elevation: 20,
   },
-
 })

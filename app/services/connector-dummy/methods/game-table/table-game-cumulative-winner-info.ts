@@ -1,8 +1,9 @@
 import { DummyRoomHandler } from '../../connector'
-import { CUMULATIVE_WINNER_INFO } from '../dummy-connector-methods'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { SfsConnector } from '@services'
+import { CUMULATIVE_WINNER_INFO } from '../dummy-connector-methods'
 
-function getUserInfo(this:DummyRoomHandler, username:string) {
+function getUserInfo(this: DummyRoomHandler, username:string) {
   const user = this.userList.find(_user => _user.username === username)
   return {
     seatId: user.seatId,
@@ -10,7 +11,7 @@ function getUserInfo(this:DummyRoomHandler, username:string) {
     userCards: user.cards
   }
 }
-function getWinnerInfo(this:DummyRoomHandler, response:any) {
+function getWinnerInfo(this: DummyRoomHandler, response:any) {
   const result = { winnerInfo: [], timestamp: 0, betChipsInfo: [] }
 
   const winnerUserList = response.winnersData
@@ -34,17 +35,34 @@ function getWinnerInfo(this:DummyRoomHandler, response:any) {
 
 }
 
-async function processCumulativeWinnerInfo(this:DummyRoomHandler, response: any) {
+function getWinTypeInfo(this: SfsConnector, response: any) {
+  const result = { winTypeInfo: [], timestamp: 0 }
+  response.winnersData.forEach(winner => {
+    const { seatId } = getUserInfo.call(this, this.parseString(winner.userName))
+    result.winTypeInfo.push({
+      seatId,
+      winType: this.parseString(winner.winType),
+      winTypeRIT: this.parseString(winner.winTypeRit)
+    })
+  })
+
+  result.timestamp = response.timestamp
+  return result
+}
+
+async function processCumulativeWinnerInfo(this: DummyRoomHandler, response: any) {
   try {
     const gameState: any = {}
     const collectChips: any = {}
     const stopSpinner: any = {}
     const hideState: any = {}
 
+    const winTypeInfo = getWinTypeInfo.call(this, response)
     const winnerInfo = getWinnerInfo.call(this, response)
 
     gameState.currentBetAmount = 0
     gameState.timestamp = null
+    gameState.isHandFinished = true
 
     hideState.gameHandId = this.parseInt(this.gameHandId)
     hideState.timestamp = null
@@ -64,6 +82,7 @@ async function processCumulativeWinnerInfo(this:DummyRoomHandler, response: any)
 
     this.fireAnimationEvent('table-player-balance', winnerInfo)
     this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)
+    this.fireAnimationEvent('table-win-type-show', winTypeInfo)
     this.fireAnimationEvent('table-winner-show', winnerInfo)
 
     this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
