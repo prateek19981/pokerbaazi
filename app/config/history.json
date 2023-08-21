@@ -1,5 +1,14 @@
 [
   {
+    "time": "2023-08-21T10:06:53.048Z",
+    "version": "3.34.5+staging-test.hard",
+    "changes": [
+      "SuperHoldem Leaderboard Icon"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.34.5.apk"
+  },
+  {
     "time": "2023-08-17T13:37:43.485Z",
     "version": "3.34.0+release.hard",
     "changes": [
