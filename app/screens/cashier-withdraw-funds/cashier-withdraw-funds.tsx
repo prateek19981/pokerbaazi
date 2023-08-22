@@ -63,11 +63,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   useFocusEffect(useCallback(() => {
     (async () => {
+      setLoading(true)
       if (fetchData) {
-        setLoading(true)
         await store.UserStore.getCashierRelatedData()
-        await store.CashierStore.getCashierData(true)
       }
+      await store.CashierStore.getCashierData(true)
       setLoading(false)
     })()
   }, []))
