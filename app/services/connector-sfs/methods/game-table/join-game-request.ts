@@ -4,39 +4,45 @@ import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { GAME_TYPE } from '@constants'
 
+let joinGameResult = {
+  errorCode: null,
+  message: null,
+  isSuccess: false
+}
 async function processJoinTable(this: SfsConnector, response, buyInAmount) {
-  try {
-    if (response.tablesToJoin.length) {
-      response.tablesToJoin.forEach(table => {
-        const result = {
-          zoomTable: null,
-          error: null,
-        }
-        const uniquePlayerId = Date.now()
+  if (response.tablesToJoin.length) {
+    let _table = {}
 
-        result.zoomTable = {
-          uniquePlayerId: table.uniquePlayerId || uniquePlayerId,
-          isSuccess: true,
-          lobbyId: table.roomProperties.lobbyId,
-          isZoom: false,
-          id: String(uniquePlayerId) + uuid(),
-          roomId: table.tableName,
-          serverAddress: table.serverAddress || '',
-          newGameEngine: true,
-          gameId: table.roomProperties.miniGameTypeId || 1,
-          numberOfSeats: table.roomProperties.tableSize,
-          coinTypeId: table.roomProperties.coinTypeId,
-          bigBlind: table.roomProperties.bigBlind,
-          buyInAmount: buyInAmount || table.roomProperties.minbuyin || 0
-          // min buyin in case of Join similar
-        }
-        this.fireLobbyDataEvent('zoom-go-to-table', result)
-      })
+    response.tablesToJoin.forEach(table => {
+      const result = {
+        zoomTable: null,
+        error: null,
+      }
+      const uniquePlayerId = Date.now()
 
-    }
-  } catch (e) {
-    console.error(e, 'Join Game Request')
+      result.zoomTable = {
+        uniquePlayerId: table.uniquePlayerId || uniquePlayerId,
+        isSuccess: true,
+        lobbyId: table.roomProperties.lobbyId,
+        isZoom: false,
+        id: String(uniquePlayerId) + uuid(),
+        roomId: table.tableName,
+        serverAddress: table.serverAddress || '',
+        newGameEngine: true,
+        gameId: table.roomProperties.miniGameTypeId || 1,
+        numberOfSeats: table.roomProperties.tableSize,
+        coinTypeId: table.roomProperties.coinTypeId,
+        bigBlind: table.roomProperties.bigBlind,
+        buyInAmount: buyInAmount || table.roomProperties.minbuyin || 0
+        // min buyin in case of Join similar
+      }
+      this.fireLobbyDataEvent('zoom-go-to-table', result)
+      _table = result.zoomTable
+    })
+
+    return { ..._table, ...joinGameResult }
   }
+  return {}
 
 }
 
@@ -53,6 +59,8 @@ async function processJoinGame(this: SfsConnector, response) {
     this.fireLobbyDataEvent('join-zoom-game', result)
   }
 
+  joinGameResult = { ...result }
+
   return result
 }
 interface JoinGameRequestParams {
@@ -63,7 +71,8 @@ interface JoinGameRequestParams {
   sendRequest?:boolean
   bigblind: number,
   miniGameType: number,
-  coinType: number
+  coinType: number,
+  isJoinSimilar?:boolean
 }
 async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams) {
   try {
@@ -76,8 +85,9 @@ async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams
       miniGameType,
       coinType
     }
+    const { isJoinSimilar } = params
     const response: any = await this.emitAsync(
-      LOBBY_JOIN_GAME,
+      isJoinSimilar ? LOBBY_JOIN_GAME_TABLE : LOBBY_JOIN_GAME,
       data,
       roomName,
       [
@@ -95,7 +105,8 @@ async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams
       params.sendRequest ?? true
     )
 
-    return response[LOBBY_JOIN_GAME]
+    return isJoinSimilar ? response[LOBBY_JOIN_GAME_TABLE] : response[LOBBY_JOIN_GAME]
+
   } catch (err) {
     Logger.error(err)
     return { success: false }

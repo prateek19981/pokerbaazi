@@ -168,6 +168,8 @@ async function processGameStartDetails(this: RoomHandler, params) {
 
     const userSeats = cloneDeep(this.userList)
 
+    const seatInfo = { seats: userSeats.filter(user => user.state !== 'reserved'), gameHandId: params.gameHandId, timestamp: params.timestamp }
+
     // const reJoinState = { isAutoSitout, timestamp: null }
 
     gameState.userSeatId = userSeatId
@@ -194,7 +196,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
     this.gameState.setState(gameState)
     this.fireAnimationEvent('table-details-show-leaderboard-data', {})
     this.fireAnimationEvent('table-dealer-show', dealerState)
-    this.fireAnimationEvent('table-player-init', { seats: userSeats.filter(user => user.state !== 'reserved') })
+    this.fireAnimationEvent('table-player-init', seatInfo)
 
     // If current user is seating on table
     // firing deal cards when we get table player info event

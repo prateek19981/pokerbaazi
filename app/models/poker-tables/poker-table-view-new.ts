@@ -589,7 +589,9 @@ const pokerTableModelHooks = (self) => ({
         self.roomId = data.roomId
       }
 
-      if (data.serverAddress !== self.serverAddress) {
+      const serverAddress = data.serverAddress.split(';')[0]
+
+      if (serverAddress !== self.serverAddress) {
         Logger.log(`changeToNewTable CHANGING_SERVERS - ${self.serverAddress} -> ${data.serverAddress} `)
         const prevSeatId = self.room.previousUserSeatId ?? 0
         self.serverAddress && self.destroyConnector()
@@ -893,7 +895,13 @@ const pokerTableEventActions = (self) => ({
       }
     } else {
       self.c.joinSimilar()
-      return await self.rootStore.sfsMainLobbyConnector.joinGameRequest({ sendRequest: false })
+      const result = await self.rootStore.sfsMainLobbyConnector.joinGameRequest({ sendRequest: false, isJoinSimilar: true })
+      if (result.roomId === self.roomId) {
+        // If user gets a seat on same table on which user was spectator
+        // then not showing join similar blocker
+        result.isSuccess = false
+      }
+      return result
     }
   },
 

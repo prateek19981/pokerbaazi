@@ -271,14 +271,6 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
         }
 
         try {
-          if (type === CONSTANTS.ZOOM_TOPUP_LOAD_REQUEST) {
-            const roomObject = this.sfs.getRoomByName(roomName)
-            Logger.log(roomObject, 'roomObject')
-            Logger.log('User in room', roomObject?.containsUser(this.sfs?.mySelf))
-          }
-          // if (!roomObject?.containsUser(this.sfs.mySelf)) {
-          //   reject(new Error(`${roomName} not connected`))
-          // }
           sendRequest && this.sendExtensionRequest(type, params, this.sfs.getRoomByName(roomName))
         } catch (err) {
           Logger.error(err)
@@ -440,9 +432,11 @@ export class RoomHandler extends SfSBaseConnector {
   }
 
   handleExtensionResponse(evtParams: any) {
+    Logger.info(`RoomHandler - 1 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name}`)
+
     if (
       !this.tableInitialized &&
-      ![CONSTANTS.TABLE_INIT_REQUEST, CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS].includes(evtParams.cmd)
+      ![CONSTANTS.TABLE_INIT_REQUEST, CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS, CONSTANTS.TABLE_RESET].includes(evtParams.cmd)
     ) {
       return
     }
@@ -456,7 +450,7 @@ export class RoomHandler extends SfSBaseConnector {
       } else if (evtParams.cmd === CONSTANTS.TABLE_INIT_REQUEST) {
         this.tableInitialized = !!parsedResult?.seatInfoRsponseData
       }
-      Logger.info(`Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} params - ${JSON.stringify(parsedResult) || {}}`)
+      Logger.info(`RoomHandler - 2 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} params - ${JSON.stringify(parsedResult) || {}}`)
 
       this.setGameHandId(evtParams)
       const eventName = evtParams.cmd
@@ -464,6 +458,7 @@ export class RoomHandler extends SfSBaseConnector {
       const handlerMethod = autoResponseModules[eventName]
       if (parsedResult) {
         parsedResult.timestamp = Date.now()
+        parsedResult.gameHandId = this.gameHandId
       }
       if (this._pendingResponses[eventName]) {
         this.emit(eventName, parsedResult)
@@ -706,6 +701,8 @@ export class SfsConnector extends SfSBaseConnector {
         return
       }
 
+      Logger.info(`SFSConnector - 1 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} params - ${JSON.stringify(data) || {}}`)
+
       // For Sit-out users
       if (evtParams.cmd === CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS) {
         const data = JSON.parse(evtParams.params.getUtfString('data'))
@@ -725,7 +722,7 @@ export class SfsConnector extends SfSBaseConnector {
         room.roomHandler.handleExtensionResponse(evtParams)
       } else {
         const data = JSON.parse(evtParams.params.getUtfString('data'))
-        Logger.info(`Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} params - ${JSON.stringify(data) || {}}`)
+        Logger.info(`SFSConnector -2 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} params - ${JSON.stringify(data) || {}}`)
         const eventName = evtParams.cmd
         if ([CONSTANTS.ZOOM_JOIN_GAME_REQUEST, CONSTANTS.ZOOM_LOBBY_USER_INFO].includes(eventName)) {
           const { configId, miniGameTypeId, maxSize } = this.getSFSVariable(evtParams.room, 'GameRoomProperties')

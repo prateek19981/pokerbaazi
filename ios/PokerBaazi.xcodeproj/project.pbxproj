@@ -1053,6 +1053,7 @@
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/Plotline/Plotline.framework/Plotline",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/Salvator/Salvator.framework/Salvator",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/ShieldFraud/ShieldFraud.framework/ShieldFraud",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/hermes.framework/hermes",
 				"${PODS_XCFRAMEWORKS_BUILD_DIR}/razorpay-customui-pod/Razorpay.framework/Razorpay",
 			);
 			name = "[CP] Embed Pods Frameworks";
@@ -1090,6 +1091,7 @@
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Plotline.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Salvator.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/ShieldFraud.framework",
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Razorpay.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;

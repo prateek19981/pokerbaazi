@@ -12,7 +12,7 @@ async function processReserveSeat(this: RoomHandler, response: any) {
   buyInState.timestamp = null
   result.seatId = this.parseInt(response.seatId) - 1
   result.status = response.isReserved ? 'reserved' : 'none'
-  result.gameHandId = this.parseInt(response.handId)
+  result.gameHandId = this.parseInt(response.gameHandId)
   result.timestamp = response.timestamp
 
   gameState.reserveSeatMessage = this.parseString(response.message)

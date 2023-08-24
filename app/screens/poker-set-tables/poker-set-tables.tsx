@@ -78,7 +78,11 @@ export const PokerSetTables = observer(() => {
         Logger.log(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
 
         if (alreadyOpenTable) {
-          alreadyOpenTable.changeToNewTable(zoomTable)
+          if (store.PokerTables.isJoinSimilarInProgress && zoomTable.lobbyId === LOBBY_ID.RING_GAME) {
+            store.PokerTables.setJoinSimilarInProgress(false)
+          } else {
+            alreadyOpenTable.changeToNewTable(zoomTable)
+          }
         } else {
           if (store.PokerTables.isSoundSelected && zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME) {
             AudioPlayer.playSoundNew('zoomTableOpen', false)

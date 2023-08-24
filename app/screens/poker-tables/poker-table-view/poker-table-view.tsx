@@ -22,7 +22,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
 import { CustomImage, CustomPressable } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
-import { GameVariants, LOBBY_ID, TOURNEY_TYPE } from '@constants'
+import { GameVariants, TOURNEY_TYPE } from '@constants'
 import { getGameListType } from '../../../utils/game-list-type'
 import { TableInfoButton } from './components/table-info-button/table-info-button'
 import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
@@ -34,7 +34,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
   const { roomId, sharedComponents } = props
   const store = useStores()
   const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
-  const userId = store.AuthStore.userId
 
   const prevRoomId = useRef<number>(null)
 
@@ -81,7 +80,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
     } else if (type === 'animation') {
 
       if (event === 'table-init') {
-        table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
+
+        if (!(table.newGameEngine && table.eventQueueManager.checkResetEvent())) {
+          table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
+        }
+      }
+
+      // Adding "table-reset" in eventQueue if it comes before table-init
+      // Happening in the case of NGE tables
+      if (event === 'table-reset' && !table.initialized && table.newGameEngine) {
+        table.eventQueueManager.addEventToQueue(event, params)
       }
 
       // After handling tale-init, we're initialized.
@@ -133,6 +141,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         !table.c?.gameState?.isTableActive &&
         !store.PokerTables.isJoinSimilarInProgress
       ) {
+        // TODO - Is this code block working?
         table.eventQueueManager.executeEventQueue(true)
       }
 
@@ -153,6 +162,9 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
         table.eventQueueManager.emit('model', event, params)
+        if (event === 'table-init' && table.eventQueueManager.checkResetEvent()) {
+          table.eventQueueManager.executeResetEvent()
+        }
       }
     }
   }, [])
@@ -250,7 +262,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
             blocks.showBlocks()
             table.setBlocksVisible(true)
-            table.eventQueueManager.executeEventQueue(false)
+
+            if (table.eventQueueManager.checkResetEvent() && table.eventQueueManager.checkInitEvent()) {
+              table.eventQueueManager.executeInitEvent()
+              table.eventQueueManager.executeResetEvent()
+              table.c?.initRequest()
+            } else {
+              table.eventQueueManager.executeEventQueue(false)
+            }
 
           }
 

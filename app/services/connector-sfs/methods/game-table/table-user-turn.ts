@@ -85,7 +85,7 @@ function getSpinnerInfo(this: RoomHandler, response: any) {
   result.spinnerInfo.turnSeatId = this.parseInt(seatId)
   result.spinnerInfo.availableExtraTime = this.parseInt(response.availableExtraTime)
 
-  result.gameHandId = this.parseInt(response.handId)
+  result.gameHandId = this.parseInt(response.gameHandId)
   result.timestamp = response.timestamp
 
   return result
