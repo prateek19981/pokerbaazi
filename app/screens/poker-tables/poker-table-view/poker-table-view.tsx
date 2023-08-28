@@ -415,7 +415,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
       <TableRemoveChipsButton sharedComponents={sharedComponents} table={table} />
       {
-        (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable)
+        (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable || table.isSuperHoldem)
           ? null
           : <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
       }
