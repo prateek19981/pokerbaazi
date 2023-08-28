@@ -7,7 +7,7 @@ import { images, trackEventCleverTap, TRACK_EVENTS, getGameListType } from '@uti
 import { styles } from './table-info-button.styles'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { translate } from '@translate'
-import { GameVariants, GAME_ID } from '@constants'
+import { GameVariants, GAME_ID, LOBBY_ID } from '@constants'
 import { PokerModalTableInfo } from '../../../poker-modals/poker-modal-table-info/poker-modal-table-info'
 import { useStores } from '@models'
 
@@ -67,7 +67,7 @@ export const TableInfoButton: React.FunctionComponent<TableInfoButtonProps> = ob
     }
   }, [personalisedTargets, table.userSeated])
 
-  if (table.gameId === GAME_ID.SUPER_HOLD_EM) {
+  if (table.gameId === GAME_ID.SUPER_HOLD_EM && table.lobbyId !== LOBBY_ID.ALL_IN_OR_FOLD) {
     return (<>
         <PokerModalTableInfo ref={commonModalRef} />
       <CustomTouchableOpacity style={[styles.TableInfoButton, showTarget ? styles.BottomPosition : styles.TopPosition]} onPress={handleOpenInfoButtonModal}>
