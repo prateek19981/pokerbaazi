@@ -701,7 +701,7 @@ export class SfsConnector extends SfSBaseConnector {
         return
       }
 
-      Logger.info(`SFSConnector - 1 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} params - ${JSON.stringify(data) || {}}`)
+      Logger.info(`SFSConnector - 1 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} `)
 
       // For Sit-out users
       if (evtParams.cmd === CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS) {
