@@ -1,23 +1,26 @@
+import React, { useCallback, useEffect, useState } from 'react'
+import { ActivityIndicator, View } from 'react-native'
+import { useFocusEffect, useNavigation } from '@react-navigation/core'
 import { Device } from '@baazi-games/rn-utils-device'
+
 import { ActiveTableBadge, CustomText, Icon, StatusBar } from '@components'
 import { API_GAME_NAME_TYPES } from '@constants'
 import { useStores } from '@models'
-import { useFocusEffect, useNavigation } from '@react-navigation/core'
 import { Logger } from '@services'
 import { colors } from '@theme'
 import { trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
-import React, { useCallback, useEffect, useState } from 'react'
-import { ActivityIndicator, View } from 'react-native'
-import { parseAPIHandHistory, PokerTableReplayer as PTReplayer, transformHandHistory } from '../../handPlayer'
-import { CrossIconSize, styles } from './poker-table-replayer.styles'
+
+import { parseAPIHandHistory, PokerTableReplayer as PTReplayer, transformHandHistory } from '../../hand-replayer'
 import { getGameListName, getGameNameType, getUserAvatar } from './utils'
+
+import { CrossIconSize, styles } from './poker-table-replayer.styles'
 
 const Config: any = {
   Device,
   Logger
 }
 
-interface Props {
+interface PokerTableReplayerProps {
   route: {
     params: {
       index?: number
@@ -30,9 +33,8 @@ interface Props {
   }
 }
 
-export const PokerTableReplayer: React.FC<Props> = ({
-  route
-}) => {
+export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route }) => {
+
   const index = route?.params?.index ?? -1
   const handHistoryList = route?.params?.handHistoryList ?? []
   const isAPIHandHistory = route?.params?.isAPIHandHistory ?? false

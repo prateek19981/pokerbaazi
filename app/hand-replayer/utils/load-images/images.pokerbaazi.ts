@@ -1,12 +1,14 @@
 import { Platform } from 'react-native'
 
-const getImageSource = (image) => {
+const getImageSource = (image: any) => {
   if (['android', 'ios'].includes(Platform.OS)) {
     return image
   } else {
     return { uri: image }
   }
 }
+
+const getRemoteSource = (image) => ({ uri: image })
 
 const cardImages = {
   image_deck_1_10c: getImageSource(require('./assets/deck/10C.webp')),
@@ -74,13 +76,13 @@ export const images = {
   image_desk_1: getImageSource(require('./assets/desk-1.webp')),
   image_aof_1: getImageSource(require('./assets/desk-aof-1.webp')),
   image_zoom_1: getImageSource(require('./assets/desk-zoom-1.webp')),
-  image_avatar_0: getImageSource(require('./assets/avatar-6.png')),
-  image_avatar_1: getImageSource(require('./assets/avatar-1.png')),
-  image_avatar_2: getImageSource(require('./assets/avatar-2.png')),
-  image_avatar_3: getImageSource(require('./assets/avatar-3.png')),
-  image_avatar_4: getImageSource(require('./assets/avatar-4.png')),
-  image_avatar_5: getImageSource(require('./assets/avatar-5.png')),
-  image_avatar_6: getImageSource(require('./assets/avatar-6.png')),
+  image_avatar_0: getImageSource(require('./assets/avatar/avatar-6.webp')),
+  image_avatar_1: getImageSource(require('./assets/avatar/avatar-1.webp')),
+  image_avatar_2: getImageSource(require('./assets/avatar/avatar-2.webp')),
+  image_avatar_3: getImageSource(require('./assets/avatar/avatar-3.webp')),
+  image_avatar_4: getImageSource(require('./assets/avatar/avatar-4.webp')),
+  image_avatar_5: getImageSource(require('./assets/avatar/avatar-5.webp')),
+  image_avatar_6: getImageSource(require('./assets/avatar/avatar-6.webp')),
 
   image_sun_flare: getImageSource(require('../../views/replayer/hooks/blocks/block-player/assets/sun-flare.png')),
   image_divider: getImageSource(require('../../views/replayer/hooks/blocks/block-player/assets/divider.png')),

@@ -1,7 +1,7 @@
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { StyleSheet } from 'react-native'
-import { Device as HandPlayerDevice } from '../../handPlayer'
+import { Device as HandPlayerDevice } from '../../hand-replayer'
 
 const PADDING_BOTTOM = 20
 const HandPlayerPaddingBottom = Device.insetBottom > PADDING_BOTTOM ? Device.insetBottom : PADDING_BOTTOM

@@ -1,13 +1,15 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { FlatList, TouchableOpacity, View } from 'react-native'
 import Animated, { cancelAnimation, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+
 import { CustomImage, CustomText } from '../../components'
 import { Config, HandHistory } from '../../typings'
 import { Device, images } from '../../utils'
 import { useGameBlocks, useGameEvents, useGamePoints } from './hooks/import'
 import { useGameControls } from './hooks/import/use-game-controls'
-import { styles } from './replayer.styles'
 import { setConfig, validateHandHistory } from './utils'
+
+import { styles } from './replayer.styles'
 
 type ActionType = 'backward' | 'forward' | 'play' | 'pause'
 
