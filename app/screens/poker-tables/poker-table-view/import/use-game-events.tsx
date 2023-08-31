@@ -260,7 +260,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           },
           {
             image: images['image_aof_rule_4'],
-            text: translate('pokerTable.aofRule3')
+            text: translate('pokerTable.aofRule4')
           }
         ],
         imageRatio: 3,
@@ -712,7 +712,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
                 },
                 {
                   image: images['image_aof_rule_4'],
-                  text: translate('pokerTable.aofRule3')
+                  text: translate('pokerTable.aofRule4')
                 }
               ],
               imageRatio: 3,
