@@ -68,7 +68,7 @@ export const initPlotline = async (navigation, store) => {
   })
 
   Plotline.setPlotlineEventsListener((eventName, properties) => {
-    trackEventCleverTap(eventName, store.AuthStore, properties)
+    trackEventCleverTap(eventName, store.AuthStore, properties, false)
   })
 }
 
