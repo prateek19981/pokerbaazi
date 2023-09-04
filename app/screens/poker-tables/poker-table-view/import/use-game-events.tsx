@@ -1323,6 +1323,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.advanceAction?.current?.hideAdvanceActions()
       } else if (event === 'table-player-advance-action-reset-checkbox') {
         modals.advanceAction?.current?.reset()
+      } else if (event === 'table-maintenance-message-show') {
+        modals.tourneyMessage?.current?.show(params.gameTableMessagesDetails)
       } else if (event === 'table-tourney-message-show') {
         const isSng = gameState?.isSng
         if (isSng && params.gameTableMessagesDetails) {
