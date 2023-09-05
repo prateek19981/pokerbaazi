@@ -1008,8 +1008,8 @@ PODS:
     - RNPermissions
   - Permission-Microphone (3.6.1):
     - RNPermissions
-  - Plotline (3.0.1)
-  - plotline-engage (4.0.7):
+  - Plotline (3.1.6)
+  - plotline-engage (4.1.0):
     - Plotline
     - React-Core
   - PromisesObjC (2.2.0)
@@ -2040,8 +2040,8 @@ SPEC CHECKSUMS:
   PayUIndia-UPICore: 5b1e5e4acbfff3fc5fa253c9219b7e1deb89bd41
   Permission-AppTrackingTransparency: 9eedbc3b5a2907b8cb2c971461754616eac1661d
   Permission-Microphone: 48212dd4d28025d9930d583e3c7a56da7268665c
-  Plotline: 0040846ffea52bff53f4af9bca03a528696d7c34
-  plotline-engage: 6c783ae6c750ee48cd0d8da4d23f074a35eb8fb0
+  Plotline: 05738deaa926afaf9e4c6c67870a096e90026e5e
+  plotline-engage: 7f40417c9b250c9de7fa0b49f7a8bd18789b7df2
   PromisesObjC: 09985d6d70fbe7878040aa746d78236e6946d2ef
   PromisesSwift: cf9eb58666a43bbe007302226e510b16c1e10959
   pusher-websocket-react-native: 54901c6013a1ea68526a487db3ce23331f687686
