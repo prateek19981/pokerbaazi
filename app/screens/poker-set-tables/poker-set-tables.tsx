@@ -132,6 +132,7 @@ export const PokerSetTables = observer(() => {
         }
       } else if (!data.isJoinSimilar) {
         Alert.alert('Information', data?.message || 'Sorry! could not process your Buy-In request')
+        store.PokerTables.setJoinSimilarInProgress(false)
       }
     } else if (event === 'zoom-lobby-quit-game') {
       const openedTable = store.PokerTables.openTables?.find(table => table.uniquePlayerId === data.uniquePlayerId)
