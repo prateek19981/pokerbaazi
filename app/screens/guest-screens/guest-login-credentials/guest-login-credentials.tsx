@@ -66,6 +66,11 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
     })()
   }, [authDetails])
 
+  const onForgotPassword = () => {
+    trackCustomEventFirebase(TRACK_EVENTS.FORGOT_PASSWORD_CLICKED, store.AuthStore)
+    navigation.navigate('GuestForgotPassword')
+  }
+
   const onSubmit = async () => {
     Keyboard.dismiss()
     const error = validate(usernamePasswordConstraints, { emailUsername, password })
@@ -141,7 +146,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
                 errorTextStyle={styles.ErrorText}
               />
             </View>
-            <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={() => navigation.navigate('GuestForgotPassword')}>
+            <CustomTouchableOpacity style={styles.ContactTextContainer} onPress={onForgotPassword}>
               <CustomText style={styles.ContactTextOne}>Forgot Password?</CustomText>
               <CustomText style={styles.ContactTextTwo}>RESET</CustomText>
             </CustomTouchableOpacity>

@@ -5,7 +5,7 @@ import { BlurView } from '@react-native-community/blur'
 
 import { useStores } from '@models'
 import { AppLogo, CustomText, CustomTouchableOpacity, CustomVideo, ResizeMode } from '@components'
-import { Device, initBranch } from '@utils'
+import { Device, initBranch, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 import { translate } from '@translate'
 import { config } from '@config'
 
@@ -28,6 +28,7 @@ export const GuestWelcome: React.FunctionComponent<GuestWelcomeProps> = () => {
   }).current
 
   const goToContactUs = useRef(() => {
+    trackCustomEventFirebase(TRACK_EVENTS.PRE_LOGIN_FAQ_CLICKED, store.AuthStore)
     navigation.navigate('GuestBrowserView', {
       uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
       title: translate("auth.contactUs"),

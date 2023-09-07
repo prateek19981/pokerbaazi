@@ -151,6 +151,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
   }).current
 
   const goToContactUs = useRef(() => {
+    trackCustomEventFirebase(TRACK_EVENTS.PRE_LOGIN_FAQ_CLICKED, store.AuthStore)
     navigation.navigate('GuestBrowserView', {
       uri: Device.isFull ? config.SUPPORT_PRE_LOGIN : config.SUPPORT_FREE,
       title: translate("auth.contactUs"),

@@ -127,20 +127,29 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     navigation.dispatch(StackActions.popToTop())
   }
 
+  const sendFirebaseEvent = (eventName) => {
+    trackCustomEventFirebase(eventName, store.AuthStore, {
+      screenName: store.NavigationState.currentRouteName || "",
+      gameType: GameVariants[tourney.gameId] || GameVariants[tourney.gameType],
+      listType: LOBBY_TYPE[tourney.lobbyId] || tourney?.listType,
+      isLateReg: tourneyStatus === TOURNEY_DETAILS_STATUS.LATE_REG
+    })
+    tourneyDetailsModalRef.current && tourneyDetailsModalRef.current.show()
+  }
+
   const onButtonPress = useCallback(async () => {
     switch (tourneyStatus) {
       case TOURNEY_DETAILS_STATUS.REGISTER:
-      case TOURNEY_DETAILS_STATUS.UNREGISTER:
       case TOURNEY_DETAILS_STATUS.LATE_REG: {
-        trackCustomEventFirebase(TRACK_EVENTS.TOUR_REGISTER_CLICK, store.AuthStore, {
-          screenName: store.NavigationState.currentRouteName || "",
-          gameType: GameVariants[tourney.gameId] || GameVariants[tourney.gameType],
-          listType: LOBBY_TYPE[tourney.lobbyId] || tourney?.listType,
-          isLateReg: tourneyStatus === TOURNEY_DETAILS_STATUS.LATE_REG
-        })
-        tourneyDetailsModalRef.current && tourneyDetailsModalRef.current.show()
+        sendFirebaseEvent(TRACK_EVENTS.TOUR_REGISTER_CLICK)
         break
       }
+
+      case TOURNEY_DETAILS_STATUS.UNREGISTER: {
+        sendFirebaseEvent(TRACK_EVENTS.TOUR_UNREGISTER_CLICK)
+        break
+      }
+
       case TOURNEY_DETAILS_STATUS.JOIN_MY_TABLE: {
         const tableInfo = await store.HomeTourneysDetails.joinMyTable(tourney.tourneyId, tourney.gameType, store.AuthStore.userNickname)
         if (tableInfo) navigateToTableNavigator(tableInfo)
