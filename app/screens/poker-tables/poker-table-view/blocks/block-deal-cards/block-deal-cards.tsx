@@ -147,7 +147,7 @@ export interface BlockDealCardRef {
   setShowCardIcon: (value: number) => void
   setDeck: (backDeck: DeckType, frontDeck?: DeckType) => void
   setPosition: (point: StaticPoint) => void
-  setBezel: (value: number) => void
+  setBezel: (value: number | boolean) => void
 }
 
 export interface BlockDealCardProps {
@@ -703,6 +703,14 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
   }
 
+  const _highlight = (highlightCards: CardType[]) => {
+    cardRefs.current.forEach((cardRef) => {
+      const card = cardRef.getCard()
+      cardRef.setBezel(highlightCards.includes(card))
+    })
+    animQueue.acknowledgement('Deal Cards - highlightCards')
+  }
+
   useImperativeHandle(ref, () => ({
 
     dealCards: async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, onFinished) => {
@@ -772,13 +780,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     },
 
     highlightCards: async (highlightCards) => {
-      cardRefs.current.forEach((cardRef) => {
-        const card = cardRef.getCard()
-
-        if (card) {
-          cardRef.setBezel(highlightCards.includes(card))
-        }
-      })
+      animQueue.enqueue(_highlight.bind(null, highlightCards))
     }
 
   }))

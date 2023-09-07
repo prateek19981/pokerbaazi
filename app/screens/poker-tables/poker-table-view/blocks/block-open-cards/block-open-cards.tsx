@@ -229,6 +229,14 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
     animQueue.acknowledgement('Reset OpenCards')
   }
 
+  const _highlight = (highlightCards: CardType[]) => {
+    cardRefs.current.forEach((cardRef) => {
+      const card = cardRef.getCard()
+      cardRef.setBezel(highlightCards.includes(card))
+    })
+    animQueue.acknowledgement('Highlight OpenCards')
+  }
+
   useImperativeHandle(ref, () => ({
 
     open: async (animate: boolean, newCards: CardType[], frontDeckType: DeckType, backDeckType: DeckType, onOpenCardsAnimationFinished) => {
@@ -243,10 +251,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
       cardRefs.current.forEach((card) => card.setDeck(deck, deck))
     },
     highlightCards: (highlightCards: CardType[]) => {
-      cardRefs.current.forEach((cardRef) => {
-        const card = cardRef.getCard()
-        cardRef.setBezel(highlightCards.includes(card))
-      })
+      animQueue.enqueue(_highlight.bind(null, highlightCards))
     }
 
   }))
