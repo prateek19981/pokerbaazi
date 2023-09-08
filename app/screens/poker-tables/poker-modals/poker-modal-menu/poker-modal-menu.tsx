@@ -31,11 +31,11 @@ interface PokerModalMenuComponentProps {
   activeTable: any
   hide: () => void
   settingsRef: MutableRefObject<{ show: () => void }>
-  themeRef: MutableRefObject<{ show: (themeConfig) => void }>
-  topUpRef: MutableRefObject<{ show: (arg?) => void }>
-  commonModalRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
-  removeChipsRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
-  tabsRef: MutableRefObject<{ onTabPress: (arg) => void }>
+  themeRef: MutableRefObject<{ show: (themeConfig: any) => void }>
+  topUpRef: MutableRefObject<{ show: (arg?: any) => void }>
+  commonModalRef: MutableRefObject<{ show: (arg?: any) => void; hide: () => void }>
+  removeChipsRef: MutableRefObject<{ show: (arg?: any) => void; hide: () => void }>
+  tabsRef: MutableRefObject<{ onTabPress: (arg: any) => void }>
   gameState: any
 }
 
@@ -50,7 +50,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const authDetails = store.AuthStore
   const [itemsList, setActiveItems] = useState([])
 
-  const { learnVideoConfig } = store.AppStaticConfigStore
+  const { learnVideoConfig, gameTableConfig } = store.AppStaticConfigStore
 
   const sitOutImageRef = useRef<CustomImageRef>(null)
   const straddleImageRef = useRef<CustomImageRef>(null)
@@ -106,7 +106,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     },
   ]
 
-  const updateActiveItems = (index) => {
+  const updateActiveItems = (index: number) => {
     const copyList = [...itemsList]
     copyList[index].isActive = !itemsList[index].isActive
     setActiveItems(copyList)
@@ -151,14 +151,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     commonModalRef.current?.hide()
   }
 
-  const onInfoIconPress = (messageKey, headerKey) => {
+  const onInfoIconPress = (messageKey: string, headerKey: string) => {
     if (commonModalRef?.current) {
       commonModalRef.current.show({
         message: translate(messageKey),
         header: translate(headerKey),
-        buttons: [
-          { label: 'Okay', handler: hideCommonModal },
-        ],
+        buttons: [{ label: 'Okay', handler: hideCommonModal }],
       })
     }
   }
@@ -538,11 +536,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
             )
           })}
 
-        {gameState?.userSeated &&
+        {gameTableConfig.showStraddleInMenu &&
+          gameState?.userSeated &&
           gameState?.gameStraddleAllowed &&
           !gameState?.isSitOut &&
-          gameState?.userInGame &&
-          !activeTable?.isTableAllInFold && (
+          gameState?.userInGame && (
             <CustomTouchableOpacity onPress={toggleStraddle} style={styles.DrawerRowContainer}>
               <View style={styles.RightRowContainer}>
                 <Icon name={'table-drawer-re-buy'} color={colors.palette.white} size={20} />

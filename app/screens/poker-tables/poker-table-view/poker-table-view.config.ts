@@ -98,6 +98,8 @@ export const DURATION_BLOCKS = {
   PLAYER_STATUS_HIDE: 400,
 
   RESET: 350,
+
+  STRADDLE_IDLE_TIMEOUT: 3500
 }
 
 export const Z_INDEX_BLOCKS = {
@@ -172,6 +174,8 @@ export const Z_INDEX_MODALS = {
   TOURNEY_MESSAGE: 14,
 
   REJOIN: 15,
+
+  STRADDLE: 15,
 
   ADD_ON_ACTION: 15,
 

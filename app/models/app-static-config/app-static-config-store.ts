@@ -57,6 +57,7 @@ import { rabbitCardsConfig } from './static-rabbit-cards-config'
 import { joinWaitListConfig } from './static-join-waitlist-config'
 import { superHoldemGameConfig } from './super-holdem-game-config'
 import { highlightCardsConfig } from './highlight-cards-config'
+import { gameTableConfig } from './game-table-config'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
@@ -117,7 +118,8 @@ export const AppStaticConfigData = {
   ngeEnvConfig,
   joinWaitListConfig,
   superHoldemGameConfig,
-  highlightCardsConfig
+  highlightCardsConfig,
+  gameTableConfig
 }
 
 export enum AppTheme {
@@ -144,13 +146,11 @@ const staticConfigActions = (self) => ({
 
         self.apiErrorMessages = data.apiErrorConfig || AppStaticConfigData.apiErrorConfig
 
-        self.sessionConfig = data.sessionConfig || AppStaticConfigData.sessionConfig
+        if (data.sessionConfig) self.sessionConfig = data.sessionConfig
 
         if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
 
         if (data.chatConfig) self.chatConfig = data.chatConfig
-
-        if (data.socialLinkConfig) self.socialLinkConfig = data.socialLinkConfig
 
         if (data.cashierConfig) self.cashierConfig = data.cashierConfig
 
@@ -159,7 +159,6 @@ const staticConfigActions = (self) => ({
         if (data.satelliteDescriptionConfig) self.satelliteDescriptionConfig = data.satelliteDescriptionConfig
 
         if (data.leaderboardConfig) self.leaderboardConfig = data.leaderboardConfig
-        self.leaderboardConfig = AppStaticConfigData.leaderboardConfig
 
         if (data.ftdHomeTileConfig) self.ftdHomeTileConfig = data.ftdHomeTileConfig
 
@@ -225,7 +224,9 @@ const staticConfigActions = (self) => ({
 
         if (data.joinWaitListConfig) self.joinWaitListConfig = data.joinWaitListConfig
 
-        if (data.superHoldemConfig) self.superHoldemGameConfig = data.superHoldemConfig
+        if (data.superHoldemGameConfig) self.superHoldemGameConfig = data.superHoldemGameConfig
+
+        if (data.gameTableConfig) self.gameTableConfig = data.gameTableConfig
 
         if (data.highlightCardsConfig) self.highlightCardsConfig = data.highlightCardsConfig
 
@@ -380,6 +381,7 @@ export const AppStaticConfigModel = types
     joinWaitListConfig: types.frozen<any>(AppStaticConfigData.joinWaitListConfig),
     superHoldemGameConfig: types.frozen<any>(AppStaticConfigData.superHoldemGameConfig),
     highlightCardsConfig: types.frozen<any>(AppStaticConfigData.highlightCardsConfig),
+    gameTableConfig: types.frozen<any>(AppStaticConfigData.gameTableConfig),
   })
   .volatile(() => ({
     isDefaultConfigFetched: false

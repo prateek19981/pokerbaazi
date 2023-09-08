@@ -1,29 +1,32 @@
 import { STRADDLE_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
-import { Logger } from '@baazi-games/rn-services-logger'
 
-function processStraddle(this: RoomHandler, response) {
-  return response
+function processStraddle(this: RoomHandler, response: { straddle?: any }) {
+  // Server is sending params as null for showing Straddle option
+  // this check is for timestamp key as it will be the only key
+  // once the event get processed in handleExtensionResponse
+  // TODO - Ask server to send a key for showing straddle option instead of null
+
+  if (response.straddle) {
+    this.fireAnimationEvent('table-hide-straddle-button', response)
+  } else if (Object.keys(response).length) {
+    this.fireAnimationEvent('table-show-straddle-button', response)
+  }
 }
 
-async function setStraddle(this:RoomHandler, straddle) {
-  try {
-    const data = {
-      isStraddle: this.parseBool(straddle),
-    }
-    const response: any = await this.emitAsync(
-      STRADDLE_REQUEST, data, this.room.name, [{
-        triggerAction: STRADDLE_REQUEST,
-        processMethod: processStraddle,
-      }],
-      10000,
-    )
-    return response[STRADDLE_REQUEST]
-  } catch (err) {
-    Logger.error(err)
+async function setStraddle(this: RoomHandler, straddle: any) {
+  const data = {
+    isStraddle: this.parseBool(straddle),
   }
+  this.sendExtensionRequest(STRADDLE_REQUEST, data, this.room)
 }
 
 export default {
   requestMethod: setStraddle,
+  responseHandlers: [
+    {
+      triggerAction: STRADDLE_REQUEST,
+      processMethod: processStraddle,
+    },
+  ],
 }

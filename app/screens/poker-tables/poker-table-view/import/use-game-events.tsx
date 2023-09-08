@@ -1538,6 +1538,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.commonMessage?.current?.hide()
       } else if (event === 'table-details-show-leaderboard-data') {
         blocks.details.current?.showLeaderboardData(params)
+      } else if (event === 'table-show-straddle-button') {
+        modals.straddle?.current.show()
+      } else if (event === 'table-hide-straddle-button') {
+        modals.straddle?.current.hide()
       } else if (event === 'table-show-narrator-modal') {
         modals.narratorText?.current?.show()
       }

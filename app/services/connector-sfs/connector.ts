@@ -395,6 +395,7 @@ export class RoomHandler extends SfSBaseConnector {
       [CONSTANTS.GAME_USER_BALANCE]: tableGameBalance,
       [CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS]: zoomLobbyPlayerStatus,
       [CONSTANTS.REMOVE_CHIPS_REQUEST]: removeUserChips,
+      [CONSTANTS.STRADDLE_REQUEST]: straddle,
       [CONSTANTS.TABLE_MAINTENANCE_MESSAGE]: tableMaintenanceMessage
     }
   }
