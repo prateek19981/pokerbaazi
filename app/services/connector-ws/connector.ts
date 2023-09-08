@@ -164,15 +164,65 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         })
 
         this._socket = socket
-
-        socket.on('connect', data => { this.log('connect', data); this.clearResponseTimers(); this.emit('connected', data); resolve(socket) })
-        socket.on('connect_error', data => { this.log('connect_error', data); this.emit('connect_error', data); reject(data) })
-        socket.on('reconnect_attempt', data => { this.log('reconnect_attempt', data); this.emit('reconnect_attempt', data) })
-        socket.on('reconnect_failed', data => { this.log('reconnect_failed', data); this.emit('reconnect_failed', data) })
-        socket.on('disconnect', data => { this.log('disconnect', data); this.clearResponseTimers(); this.emit('disconnect', data) })
-        socket.on('error', data => { this.log('error', data); this.clearResponseTimers(); this.emit('error', data) })
-        socket.on('response', data => { this.log('response', data); this.handleAutoResponse(data) })
-
+        socket.on('connect', (data: any) => {
+          try {
+            this.log('connect', data)
+            this.clearResponseTimers()
+            this.emit('connected', data)
+          } catch (error) {
+            Logger.log(error)
+          } finally {
+            resolve(socket)
+          }
+        })
+        socket.on('connect_error', (data: any) => {
+          try {
+            this.log('connect_error', data)
+            this.emit('connect_error', data)
+          } catch (error) {
+            Logger.log(error)
+          } finally {
+            reject(data)
+          }
+        })
+        socket.on('reconnect_attempt', (data: any) => {
+          try {
+            this.log('reconnect_attempt', data)
+            this.emit('reconnect_attempt', data)
+          } catch (error) {
+            Logger.log(error)
+          }
+        })
+        socket.on('reconnect_failed', (data: any) => {
+          try {
+            this.log('reconnect_failed', data)
+            this.emit('reconnect_failed', data)
+          } catch (error) {
+            Logger.log(error)
+          }
+        })
+        socket.on('disconnect', (data: any) => {
+          try {
+            this.log('disconnect', data)
+            this.clearResponseTimers()
+            this.emit('disconnect', data)
+          } catch (error) {
+            Logger.log(error)
+          }
+        })
+        socket.on('error', (data: any) => {
+          try {
+            this.log('error', data)
+            this.clearResponseTimers()
+            this.emit('error', data)
+          } catch (error) {
+            Logger.log(error)
+          }
+        })
+        socket.on('response', (data: any) => {
+          this.log('response', data)
+          this.handleAutoResponse(data)
+        })
       } else if (!this._socket.connected) {
         this._socket.connect()
       } else {
