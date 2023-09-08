@@ -108,28 +108,26 @@ export const GamingHistoryModel = types
   .actions((self) => ({
     getHandHistory: flow(function* (gameType: string, internalRef: string, increaseOffset = false) {
       try {
-        if (!self.sessionData[internalRef] || increaseOffset) {
-          if (increaseOffset && self.offsets[internalRef]) {
-            self.offsets[internalRef] = self.offsets[internalRef] + 1
-          } else {
-            self.offsets[internalRef] = 0
-          }
+        if (increaseOffset && self.offsets[internalRef]) {
+          self.offsets[internalRef] = self.offsets[internalRef] + 1
+        } else {
+          self.offsets[internalRef] = 0
+        }
 
-          const payload = {
-            game_type: gameType,
-            internal_ref_no: internalRef,
-            offset: self.offsets.session,
+        const payload = {
+          game_type: gameType,
+          internal_ref_no: internalRef,
+          offset: self.offsets.session,
+        }
+        const data = yield Api.getHandHistory(payload)
+        if (increaseOffset) {
+          self.sessionData[internalRef] = {
+            gameName: gameType,
+            ...data.msg,
+            hands: [...self.sessionData[internalRef].hands, ...data.msg.hands],
           }
-          const data = yield Api.getHandHistory(payload)
-          if (increaseOffset) {
-            self.sessionData[internalRef] = {
-              gameName: gameType,
-              ...data.msg,
-              hands: [...self.sessionData[internalRef].hands, ...data.msg.hands],
-            }
-          } else {
-            self.sessionData[internalRef] = { ...initialSessionData, gameName: gameType, ...data.msg }
-          }
+        } else {
+          self.sessionData[internalRef] = { ...initialSessionData, gameName: gameType, ...data.msg }
         }
       } catch (error) {
         self.rootStore.onApiError({ error, defaultError: 'getHandHistoryFailed', sentryLogText: 'getHandHistory' })
