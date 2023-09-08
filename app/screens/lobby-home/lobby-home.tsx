@@ -105,7 +105,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const styles = makeStyles(colors, isDark)
   const [isRefreshing, setRefreshing] = useState(false)
   const [isInitialConfigLoading, setIsInitialConfigLoading] = useState(true)
-  const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store?.AppUpdateStore?.updateInfo?.enabled))
+  const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store.AppUpdateStore.showUpdateNudge))
   const isInitialDataFetched = useRef(false)
   const isExitingApp = useRef(false)
   const isFocused = useIsFocused()

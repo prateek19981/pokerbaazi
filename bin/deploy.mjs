@@ -139,7 +139,7 @@ async function enquireUser() {
 
   const isRelease = (currentBranch.includes('master'))
 
-  config = await inquirer.prompt([{
+  const updateInfo1 = await inquirer.prompt([{
     type: 'list',
     name: 'type',
     message: 'Who is this deployment intended for?',
@@ -167,10 +167,38 @@ async function enquireUser() {
       { value: 'both', name: 'Soft - Updates app JS-bundle using CodePush and uploads binary to S3 and TestFlight', short: 'Both' },
     ] : [
       { value: 'hard', name: 'Hard - Updates binary, uploads to S3 and TestFlight', short: 'Hard' },
-      // { value: 'soft', name: 'Soft - Updates app JS-bundle only using CodePush', short: 'Soft' },
+      { value: 'soft', name: 'Soft - Updates app JS-bundle only using CodePush', short: 'Soft' },
       // { value: 'both', name: 'Both - Updates app JS-bundle using CodePush and uploads binary to S3 and TestFlight', short: 'Both' },
     ],
-  }, {
+  }])
+
+  config = {...config, ...updateInfo1}
+
+  if(updateInfo1.type !== 'release' && updateInfo1.mode === 'soft'){
+    const updateInfo2 = await inquirer.prompt({
+      type: 'input',
+      name: 'targetVersion',
+      message: 'What will be the target version for this update?',
+      default: () => semver.parse(packageJson.version).version,
+    })
+    config = {...config, ...updateInfo2}
+  }
+
+  if(updateInfo1.mode === 'soft'){
+    const updateInfo3 = await inquirer.prompt({
+      type: 'list',
+      name: 'showUpdateNudge',
+      message: 'Do you want to show the nudge to the user?',
+      choices: [
+        { value: true, name: 'Yes - Users will see nudge install this update', short: 'Yes' },
+        { value: false, name: 'No - Users will not see nudge install this update', short: 'No' },
+      ],
+    })
+    config = {...config, ...updateInfo3}
+  }
+
+
+  const updateMeta = await inquirer.prompt([{
     type: 'list',
     name: 'force',
     message: 'Would you like to force this update?',
@@ -206,6 +234,8 @@ async function enquireUser() {
     },
     message: chalk.red.bold('ATTENTION!') + ' Everything is ready to start deployment! Confirm?',
   }])
+
+  config = {...config, ...updateMeta }
 
   console.log('')
 
@@ -268,6 +298,8 @@ async function saveChanges() {
     const update = {
       time,
       version: deployedVersion,
+      targetVersion: config.targetVersion,
+      showUpdateNudge: config.showUpdateNudge,
       changes: config.changes,
     }
 
