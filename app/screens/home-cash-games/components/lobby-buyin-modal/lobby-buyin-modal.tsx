@@ -354,10 +354,25 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
     }
   }
 
+  const getInitialBuyIn = (buyInData, buyInPercent) => {
+    return Math.floor(buyInData.gameMinBuyIn + (buyInData.gameMaxBuyIn - buyInData.gameMinBuyIn) * (buyInPercent / 100))
+  }
+
   const updateModalUI = useRef((data) => {
-    const { minBuyIn, maxBuyIn, balance } = data
+    const { minBuyIn, maxBuyIn, balance, bigBlind, gameId } = data
+
     const roundedMinBuyIn = Math.ceil(minBuyIn)
     let roundedMaxBuyIn = Math.floor(maxBuyIn)
+    let roundedBuyIn = Math.floor(maxBuyIn)
+
+    const cashGameBuyInPercent = store.AppStaticConfigStore.cashGameBuyInPercent
+    const key = `${gameId}_${bigBlind}`
+    const buyInPercent = cashGameBuyInPercent[key] ?? 100
+    const buyInData = {
+      gameMinBuyIn: minBuyIn,
+      gameMaxBuyIn: maxBuyIn,
+    }
+    roundedBuyIn = getInitialBuyIn(buyInData, buyInPercent)
 
     if (balance || balance === 0) {
       zoomGameBuyIn.current?.setBalance(balance)
@@ -367,6 +382,7 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
 
     if (balance < maxBuyIn && balance > minBuyIn) {
       roundedMaxBuyIn = Math.floor(balance)
+      roundedBuyIn = Math.floor(balance)
     }
 
     if (maxBuyIn < minBuyIn) {
@@ -375,11 +391,11 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
 
     zoomGameBuyIn.current?.setMinBuyInRef(roundedMinBuyIn)
     zoomGameBuyIn.current?.setMaxBuyInRef(roundedMaxBuyIn)
-    zoomGameBuyIn.current?.setBuyInInput(roundedMaxBuyIn)
+    zoomGameBuyIn.current?.setBuyInInput(roundedBuyIn)
     handleBuyInData({
       minBuyIn: roundedMinBuyIn,
       maxBuyIn: roundedMaxBuyIn,
-      sliderContent: `${roundedMaxBuyIn}`,
+      sliderContent: `${roundedBuyIn}`,
     })
   }).current
 
