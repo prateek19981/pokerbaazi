@@ -5,6 +5,10 @@ import HPWebKit
 @objc(HaptikChatBot)
 class HaptikChatBotModule : NSObject {
 
+  override init() {
+    HPKit.sharedSDK.setup()
+  }
+
   @objc
   func startChatGuest() -> Void {
     do{
