@@ -552,7 +552,7 @@
     "unfairPolicyHeader": "Unfair gameplay policies",
     "unfairPolicyInfo": "If any user is found Colluding, dumping chips or getting involved in any other form of Unfair gameplay their account will be blocked immediately. To know more about our Unfair gameplay policies, please visit the FAQ Page.",
     "rakeInfo": "Rake deducted on this table is inclusive of 18% GST as applicable.",
-    "aofHeader": "WELCOME TO ALL-IN OR FOLD",
+    "aofHeader": "All-In or Fold Rules",
     "aofInfo": "Game Rules:\n\n• Your chip-stack will be 'RESET' to the initial buy-in of the table before the start of every hand\n\n• If its less, we will automatically top it up from your cash balance\n\n• If its more, all the extra chips will be automatically credited to your cash balance\n\n• If you want to manually offload some chips then go to 'Remove Chips' option in the menu",
     "aofStackResetHeader": "STACK RESET & AUTO TOP UP",
     "aofStackResetInfo": "In every hand your stack will be automatically topped up from your Balance.\nAs you win you can either choose to continue playing with your BUY-IN + WINNING AMOUNT\nOR\nYou can choose to automatically Remove your winnings from your Stack by clicking on the MENU on the top left corner of the table and check “Auto Remove Chips”",
@@ -560,10 +560,10 @@
     "superHoldemInfo": "• You will be dealt 3 hole cards to start with\n\n• All players must use at least one of their hole cards (at max 3 hole cards) along with the other community cards to make the best 5 card combination.\n\n• Similar to Texas Hold'em, Super Hold'em game follows the same process of bettings and hand rankings.",
     "superRule1": "You will be dealt 3 hole cards to start with",
     "superRule2":"In addition to the 5 community cards, players have to use at least 1 or up-to 3 hole cards to make their best 5 card combination",
-    "superNote": "Similar to Texas Hold’em, Super Hold’em follows the same rules of bettings and hand rankings.",
-    "aofRule1": "Your chip-stack will be ‘RESET’ to the initial buy-in of the table before the start of every hand",
-    "aofRule2": "If its less, we will automatically top it up from your cash balance.",
-    "aofRule3": "If its more, extra chips will be automatically credited to your cash balance.",
+    "superNote": "Similar to Texas Hold’em, Super Hold’em follows the same rules of bettings and hand rankings",
+    "aofRule1": "Your chip-stack will ‘RESET’ to the initial buy-in of the table before the start of every hand",
+    "aofRule2": "If its less, we will automatically top it up from your cash balance",
+    "aofRule3": "If its more, extra chips will be automatically credited to your cash balance",
     "aofRule4": "If you want to manually offload some chips then go to 'Remove Chips' option in the menu"
   },
 

@@ -1,11 +1,11 @@
 export const kycConfig = {
-  PAN: {
-    orderIndex: 1,
-    dependencyDoc: ['ADDRESS']
-  },
   ADDRESS: {
     orderIndex: 0,
     dependencyDoc: []
+  },
+  PAN: {
+    orderIndex: 1,
+    dependencyDoc: ['ADDRESS'],
   },
   BANK: {
     orderIndex: 2,

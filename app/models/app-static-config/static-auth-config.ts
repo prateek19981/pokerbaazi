@@ -1,6 +1,4 @@
-import { translate } from '@translate'
-
 export const registerScreenConfig = {
-  title: translate('auth.signUpAndEarnBonus'),
-  subTitle: translate('auth.claimYourBonusOnRegistration')
+  title: 'Sign Up & Start Playing Poker',
+  subTitle: 'Your first game is less than a minute away',
 }

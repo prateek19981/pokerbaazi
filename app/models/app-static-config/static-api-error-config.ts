@@ -20,7 +20,7 @@ export const apiErrorConfig = {
   '124': { 'fallbackMessage': 'Verify your phone number by entering the verification code before going forward' },
   '125': { 'fallbackMessage': 'Please verify your email address. Your email, once verified, cannot be changed' },
   '130': { 'fallbackMessage': 'The entered mobile number is already in use. Either try with a new number or reach out to us at playerrelations@pokerbaazi.com' },
-  '403': { 'fallbackMessage': 'You are restricted from playing poker. For more info, please contact support' },
+  '403': { 'fallbackMessage': 'Pokerbaazi app usage is restricted at your current location' },
   '500': { 'fallbackMessage': 'We are facing issues while connecting to our servers. Please try again' },
   '1000': { 'fallbackMessage': 'SDK_ERROR_CODE' },
   '1001': { 'fallbackMessage': 'SDK API VERSION NOT SUPPORTED' },
