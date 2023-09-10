@@ -4,7 +4,6 @@ import { Device } from '@baazi-games/rn-utils-device'
 
 import { BaaziLocationCheck, GameLoginApiRequest, getFirebaseNotificationToken, Sentry, Shield } from '@services'
 
-import { AndroidUtils } from './device-native-utils.android'
 import { BUILD_VERSION, PACK_VERSION } from './version'
 
 interface CommonDeviceParamsInterface {
@@ -177,14 +176,13 @@ const getGameLoginParams = async (): Promise<GameLoginApiRequest> => {
   }
 }
 
-const getGameLoginLocationCheckParams = async (userSession): Promise<BaaziLocationCheck> => {
+const getGameLoginLocationCheckParams = async (userSession: any): Promise<BaaziLocationCheck> => {
   const commonParams = await getCommonParams()
   return {
     app_type: commonParams.app_type,
     login_ref_no: userSession,
     organization_name: 'POKERBAAZI',
     user_id_game: await Shield.getSessionId(),
-    installed_apps: await AndroidUtils.getApps(),
   }
 }
 
