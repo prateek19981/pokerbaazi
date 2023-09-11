@@ -266,7 +266,7 @@ const PokerModalTopupComponent = memo(
             <View style={styles.TitleContainer}>
               <CustomImage style={styles.Chips} source={images['image_chips']} />
               <CustomText style={styles.Title}>
-                {gameSmallBlind}/{gameBigBlind}({gameId ? GameVariants[gameId].toUpperCase() : ''})
+                {gameSmallBlind}/{gameBigBlind} ({gameId ? GameVariants[gameId].toUpperCase() : ''})
               </CustomText>
             </View>
           </View>
