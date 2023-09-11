@@ -141,7 +141,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     const kycResponse = await store.UserStore.initKyc(screenId, payload)
     if (kycResponse) {
       if (kycResponse.message) {
-        store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: kycResponse.message }, { translate: false })
+        store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
       }
       const { account: data = {} } = await store.UserStore.getProfileDetails(screenId, ['account_detail'])
       if (accountNumber === data?.accountNumber && bankName === data?.bankName && ifscNumber === data?.ifscCode) {
@@ -179,7 +179,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     const kycResponse = await store.UserStore.initKyc(screenId, payload)
     if (kycResponse) {
       if (kycResponse.message) {
-        store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: kycResponse.message }, { translate: false })
+        store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
       }
       await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
       resetForm()
