@@ -3,14 +3,15 @@ import { View } from 'react-native'
 
 import { CheckboxButtonGlow, CustomImage, CustomPressable } from '@components'
 import { useStores } from '@models'
-
-import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
-import { styles } from './poker-modal-player-advance-action.styles'
-import { ACTION_ID } from '../../../../services/connector-sfs/constants'
 import { AudioPlayer, images, SoundType } from '@utils'
 import { config } from '@config'
 import { Sentry } from '@services'
+
+import { ACTION_ID } from '../../../../services/connector-sfs/constants'
 import { ActionButton } from '../poker-modal-player-action/components'
+
+import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
+import { styles } from './poker-modal-player-advance-action.styles'
 
 const ADVANCE_OPTIONS = {
   FOLD: { key: 1, title: 'Fold', amount: 0, isSelected: false },
@@ -113,7 +114,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     }
     else {
       if (!table?.isZoom) {
-        buttons.push(advanceOptions.FOLD_ANY)
+        buttons.push(advanceOptions.CHECK_AND_FOLD)
       }
       if (advanceBet) {
         advanceOptions.CALL.amount = advanceBet
@@ -131,7 +132,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     setButtonsData(buttons)
   }).current
 
-  const show = useRef((data) => {
+  const show = useRef((data: any) => {
     setData(data)
     start(true)
   }).current
