@@ -86,7 +86,8 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
     fetchUpi()
   }, [])
 
-  const onTextChange = (upi) => {
+  const onTextChange = (text) => {
+    const upi = text?.replace(/\s/g, '')
     const isValid = validateUPI(upi)
     if (!isValid) {
       setUpiError('Enter correct UPI ID')

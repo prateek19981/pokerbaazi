@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useRef, useState } from 'react'
 import { Keyboard, View } from 'react-native'
 import { makeStyles } from './withdraw-payment-mode.styles'
 import { useTheme } from '@theme'
@@ -21,8 +21,6 @@ import Verified from './assets/verified.svg'
 import { useStores } from '@models'
 import { DIALOG_STATE, KycDocStatus, KycPaymentMethods, KycScreenComponentKey, SNACKBAR_STATUS } from '@constants'
 import { Device, TRACK_EVENTS, getAppInstanceId, trackEventCleverTap } from '@utils'
-
-import { cashierConfig } from '../../models/app-static-config/static-cashier-config'
 
 interface CashierWithdrawPaymentModeProps {
   navigation: any
@@ -153,9 +151,6 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
   const onEditSubmit = async (payload) => {
     Keyboard.dismiss()
     setIsLoading(true)
-    // trackEventCleverTap(TRACK_EVENTS.KYC_BANK_DETAILS_SUBMITTED, store.AuthStore, {
-    //   status: documentStatus,
-    // })
     const kycResponse = await store.UserStore.verifyUpi(screenId, payload)
     if (kycResponse) {
       await store.UserStore.getKycRemainingSteps()
@@ -266,7 +261,6 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
                   onCancelUpiEdit()
                 }
               }}
-              editable={!isUpiCollapsed}
               disabled={upiDisabled}
               selected={selectedMode === KycPaymentMethods.UPI}
               defaultMode={defaultMethod === KycPaymentMethods.UPI}
@@ -281,11 +275,11 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
           <Mode
             testId={`withdraw-payment-mode-bank-${verifiedBankAccount ? 'default' : 'add'}`}
             mode={verifiedBankAccount ? 'default' : 'new'}
-            title={!isBankCollapsed ? `${accountNumber ? 'Edit' : 'Enter'} Bank Details` : bankName || '+ Add Bank Account Details'}
-            subtitle={!isBankCollapsed ? '' : accountNumber || noBankAddedMessage}
+            title={verifiedBankAccount ? bankName : '+ Add Bank Account Details'}
+            subtitle={verifiedBankAccount || noBankAddedMessage}
             borderColor={colors.palette.black212 + '1A'}
             onPress={() => {
-              if (accountNumber) {
+              if (verifiedBankAccount) {
                 setSelectedMode(KycPaymentMethods.BANK)
               } else {
                 // setSelectedMode(KycPaymentMethods.BANK)

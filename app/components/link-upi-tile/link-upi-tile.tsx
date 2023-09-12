@@ -6,7 +6,7 @@ import NewTagicon from './assets/new-tag-icon.svg'
 import { useTheme } from '@theme'
 import { makeStyles } from './link-upi-tile.styles'
 import { ViewStyle } from 'react-native'
-import Animated, { SlideInLeft, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import Animated, { SlideInLeft, useAnimatedStyle, useSharedValue, withTiming, withRepeat } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
 
 const ANIMATION_WIDTH = Device.screenWidth + 60
@@ -28,7 +28,7 @@ export const LinkUpiTile = ({ containerStyle = {}, onActionPress, animated = fal
   const animateAgain = () => {
     'worklet'
     width.value = 0
-    width.value = withTiming(ANIMATION_WIDTH, { duration: 1000 })
+    width.value = withRepeat(withTiming(ANIMATION_WIDTH, { duration: 1000 }), 2)
   }
 
   const SlideAnimation = useCallback(() => {

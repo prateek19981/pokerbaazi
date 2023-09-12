@@ -153,9 +153,10 @@ export const WithdrawTransactionSummary = observer(() => {
   const [withdrawStatus, setWithdrawStatus] = useState(WithdrawStatusConfig[WithdrawPaymentStatus.PROCESSING])
 
   const timer = useRef(null)
+  const funFactTimer = useRef(null)
   const counter = useRef(withdrawStatusPollingInterval)
   const [enablePullDownToRefresh, setEnablePullDownToRefresh] = useState(false)
-  const [rndInt, setRndInt] = useState(0)
+  const [rndInt, setRndInt] = useState(randomIntFromInterval(0, didYouKnowFacts.length - 1))
 
   const fullName =
     personalInformation.firstName &&
@@ -184,7 +185,6 @@ export const WithdrawTransactionSummary = observer(() => {
   const startPaymentStatusPolling = useRef(async (pollingInterval, timeout, shouldStartFinalPollingInterval) => {
     if (timer.current) return null
     timer.current = setInterval(async () => {
-      setRndInt(randomIntFromInterval(0, didYouKnowFacts.length - 1))
       const result: WithdrawStatusResponseType = await store.PaymentStore.getWithdrawPaymentStatus(lastWithdrawTxnId)
       result && setWithdrawStatusData(result)
       counter.current += pollingInterval
@@ -197,6 +197,8 @@ export const WithdrawTransactionSummary = observer(() => {
 
   const stopPaymentStatusPolling = useRef((shouldStartFinalPollingInterval = false) => {
     clearInterval(timer.current)
+    clearInterval(funFactTimer.current)
+    funFactTimer.current = null
     timer.current = null
     counter.current = 0
     if (shouldStartFinalPollingInterval) {
@@ -204,6 +206,12 @@ export const WithdrawTransactionSummary = observer(() => {
     } else {
       setEnablePullDownToRefresh(true)
     }
+  }).current
+
+  const startFunFactTimer = useRef(() => {
+    funFactTimer.current = setInterval(() => {
+      setRndInt(randomIntFromInterval(0, didYouKnowFacts.length - 1))
+    }, 4000)
   }).current
 
   useEffect(() => {
@@ -220,6 +228,7 @@ export const WithdrawTransactionSummary = observer(() => {
         } else {
           setWithdrawStatus(WithdrawStatusConfig[WithdrawPaymentStatus.PROCESSING])
           startPaymentStatusPolling(withdrawStatusPollingInterval, withdrawTimeout, true)
+          startFunFactTimer()
         }
       }
     })()
@@ -405,6 +414,7 @@ export const WithdrawTransactionSummary = observer(() => {
         {
           info: `TDS on winnings @${tdsPercentage || 30}%`,
           value: addCommasToNumber(fixedToDecimal(withdrawStatusData.tds_amount || tds, 2, true, true)),
+          isNegative: true
         },
       ]}
       modeType={withdrawStatusData.process_type || (isInstantWithdraw ? 'instant' : 'normal')}

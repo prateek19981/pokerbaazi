@@ -2,28 +2,18 @@ import React, { Fragment, useCallback, useEffect, useRef, useState } from 'react
 
 import { makeStyles } from './transaction-summary.styles'
 import {
-  CardView,
   CustomButton,
-  CustomGradient,
-  CustomImage,
   CustomLottieView,
   CustomScrollView,
   CustomText,
   CustomTouchableOpacity,
   CustomView,
-  Dot,
   Dots,
-  GenericErrorLottie,
   Icon,
-  LoadProgress,
   ScreenHeader,
 } from '@components'
-// import notStarted from '../drawer-leaderboard/assets/lottie/leaderboard-not-started.json'
-import Animated, { Easing, FadeIn, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
-import { images, secureMobileNo } from '@utils'
 import { useTheme } from '@theme'
-import { useStores } from '@models'
 import { SourcePropType } from 'app/components/custom-lottie-view/custom-lottie-view.props'
 import { useNavigation } from '@react-navigation/native'
 import Collapsible from 'react-native-collapsible'
@@ -96,7 +86,6 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
   const [showBreakup, setShowBreakup] = useState(false)
   const scrollViewRef = useRef()
   const [isCopied, setCopied] = useState(false)
-  const [isLottieAnimationFinished, setIsLottieAnimationFinished] = useState(false)
   const [isTaxCollapsed, setTaxCollapsed] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
   const isViewDetailsClicked = useRef(false)
@@ -104,8 +93,6 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
   const lottieRef = useRef(null)
 
   const navigation = useNavigation()
-
-  const opacity = useSharedValue(1)
 
   function handleAppStateChange(nextAppState: AppStateStatus) {
     if (nextAppState === 'active') {
@@ -120,16 +107,6 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
     }
   }, [])
 
-  // useEffect(() => {
-  //   if (isLottieAnimationFinished) {
-  //     console.log({ isLottieAnimationFinished })
-  //     opacity.value = withTiming(0, {
-  //       duration: 1000,
-  //       easing: Easing.linear,
-  //     })
-  //   }
-  // }, [isLottieAnimationFinished])
-
   const onClickBackToHome = useCallback(() => {
     sendEventsOnTap?.({ tabs: 'home' })
     navigation.navigate('Home')
@@ -140,7 +117,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
       navigation.navigate('CashierWithdrawPaymentMode')
     } else {
       sendEventsOnTap?.({ tabs: 'my_transactions' })
-      navigation.navigate('CashierTransactions', { tab: 'Withdrawals', shouldFetchLastTransaction: true })
+      navigation.navigate('CashierTransactions', { tab: 'Withdrawals', shouldFetchLastTransaction: true, goBackRoute: 'Home' })
     }
   }, [isFailedTransaction])
 
@@ -210,7 +187,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
           <CustomView style={[styles.RowCentered, styles.JustifyBetween, styles.TaxContainer]}>
               <CustomText style={styles.BreakupTexts}>Taxes </CustomText>
               <CustomText style={styles.BreakupTexts}>
-                {taxes ? '\u20B9' : ''}
+                {taxes ? '-' + '\u20B9' : ''}
                 {taxes}
               </CustomText>
             </CustomView>
@@ -222,12 +199,12 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
         </CustomView>
 
         <Collapsible collapsed={isTaxCollapsed} style={styles.TaxesContainer}>
-          {breakup.map(({ info, value }, index) => (
+          {breakup.map(({ info, value, isNegative }, index) => (
             <Fragment key={`info-${index}`}>
               <CustomView style={styles.TaxesItemContainer}>
                 <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
                 <CustomText style={styles.BreakupDetailTexts}>
-                  {value ? '\u20B9' : ''}
+                  {isNegative ? '-' : ''}{value ? '\u20B9' : ''}
                   {value}
                 </CustomText>
               </CustomView>
@@ -244,13 +221,13 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
             </CustomText>
             <CustomView style={styles.RowCentered}>
               {withdrawBreakupDetails.applicableFeeAmount > withdrawBreakupDetails.finalFeeAmount && (
-                <CustomText style={[styles.LineThrough, styles.LightGreySmallText]}>₹{withdrawBreakupDetails.applicableFeeAmount}</CustomText>
+                <CustomText style={[styles.LineThrough, styles.LightGreySmallText]}>-₹{withdrawBreakupDetails.applicableFeeAmount}</CustomText>
               )}
               {/* <CustomText style={styles.BlueText}>
                 {withdrawBreakupDetails.finalFeeAmount > 0 ? '\u20B9' + withdrawBreakupDetails.finalFeeAmount : 'FREE'}
               </CustomText> */}
               {withdrawBreakupDetails?.finalFeeAmount > 0 ? <CustomText style={styles.RedText}>
-                {'\u20B9' + withdrawBreakupDetails?.finalFeeAmount}
+                {'-' + '\u20B9' + withdrawBreakupDetails?.finalFeeAmount}
               </CustomText> : <CustomText style={styles.GreenText}>
                 FREE
               </CustomText>}
@@ -368,11 +345,11 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
                   ref = {lottieRef}
                   style={styles.LottieView}
                   source={lottieSource}
-                  autoPlay
-                  loop={false}
+                  autoPlay={true}
+                  loop={true}
                   // onAnimationFinish={() => isSuccessLottie() && setIsLottieAnimationFinished(true)}
                 />
-                : <ActivityIndicator size={'large'} style={styles.ImageView} color={Device.isAndroid && (isDark ? colors.palette.lightblue : colors.palette.blue67)} />
+                : <ActivityIndicator size={'large'} style={styles.ImageView} color={Device.isAndroid ? (isDark ? colors.palette.lightblue : colors.palette.blue67) : colors.palette.grey999 } />
               ) : ImageSource && <ImageSource />}
             </CustomView>
           )}

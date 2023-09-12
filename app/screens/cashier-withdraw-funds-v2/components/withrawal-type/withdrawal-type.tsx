@@ -1,38 +1,27 @@
-import React, { Fragment, useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, ActivityIndicatorComponent, View } from 'react-native'
+import React, { Fragment, useRef, useState } from 'react'
 import Collapsible from 'react-native-collapsible'
 
 import {
-  CheckBox,
   CustomButton,
-  CustomFlashList,
   CustomGradient,
-  CustomImage,
-  CustomLottieView,
-  CustomScrollView,
   CustomText,
-  CustomTextInput,
   CustomTouchableOpacity,
   CustomView,
-  GradientBorder,
   Icon,
-  ModalType,
   SwipeModal,
 } from '@components'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './withdrawal-type.styles'
 import { observer } from 'mobx-react-lite'
-import { TRACK_EVENTS, images } from '@utils'
 
-import ThunderBolt from '../../assets/thunder-bolt.json'
 import ArrowDownIcon from '../../assets/arrow-down.svg'
 import ArrowDownWhiteIcon from '../../assets/arrow-down-white.svg'
 import ThunderboltIcon from '../../assets/thurnder-bolt-icon.svg'
 
 type WithdrawTypeModalProps = {
   isVisible: boolean
-  taxBreakup: Array<{ [info: string]: string | number }>
+  taxBreakup: Array<{ [info: string]: string | number | boolean }>
   onConfirm: FunctionType
   onClose: FunctionType
   selectedMethod: string
@@ -73,13 +62,9 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const [isExpandedWithdrawBreakupDetails, setIsExpandedWithdrawBreakupDetails] = useState(true)
-  const [isUPIDefault, setIsUPIDefault] = useState(false)
-  const [upi, setUpi] = useState('')
   const [mode, setMode] = useState(selectedMethod)
   const [isTaxCollapsed, setTaxCollapsed] = useState(true)
   const isTaxesBreakupExpanded = useRef(false)
-  const lottieRef = useRef()
 
   const getInstantWithdrawDetails = () => {
     const applicableFeeRate = instantWithdraw.rateOfFee
@@ -156,7 +141,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
         )}
         <CustomGradient colors={borderColors} style={styles.WithdrawModeContainer} useAngle={true} angle={90}>
           <CustomTouchableOpacity disabled={disabled} onPress={onPress} activeOpacity={1} style={styles.UpiContainer}>
-            <View style={styles.UpiMainRow}>
+            <CustomView style={styles.UpiMainRow}>
               {selected ? (
                 <Icon name={'radio-checked'} style={styles.CheckedIcon} />
               ) : (
@@ -195,7 +180,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
                 </CustomView>
                 {feeText && <CustomText style={[styles.LightGreySmallText, styles.FeeText]}>{feeText}</CustomText>}
               </CustomView>
-            </View>
+            </CustomView>
           </CustomTouchableOpacity>
         </CustomGradient>
         {renderFooter && renderFooter(instantAvailableCount, instantMaxCount)}
@@ -275,7 +260,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
             <CustomView style={[styles.RowCentered, styles.JustifyBetween, styles.TaxContainer]}>
               <CustomText style={styles.BreakupTexts}>Taxes </CustomText>
               <CustomText style={styles.BreakupTexts}>
-                {taxes ? '\u20B9' : ''}
+                {taxes ? '-' + '\u20B9' : ''}
                 {taxes}
               </CustomText>
             </CustomView>
@@ -287,12 +272,12 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
           </CustomView>
 
           <Collapsible collapsed={isTaxCollapsed} style={styles.TaxesContainer}>
-            {taxBreakup.map(({ info, value }, index) => (
+            {taxBreakup.map(({ info, value, isNegative }, index) => (
               <Fragment key={`info-${index}`}>
                 <CustomView style={styles.TaxesItemContainer}>
                   <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
                   <CustomText style={styles.BreakupDetailTexts}>
-                    {value ? '\u20B9' : ''}
+                    {isNegative ? '-' : ''}{value ? '\u20B9' : ''}
                     {value}
                   </CustomText>
                 </CustomView>
@@ -309,9 +294,9 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
               </CustomText>
               <CustomView style={styles.RowCentered}>
                 {withdrawDetails.applicableFeeAmount > withdrawDetails.finalFeeAmount && (
-                  <CustomText style={[styles.LineThroughBreakupDetail, styles.LightGreySmallText]}>₹{withdrawDetails.applicableFeeAmount}</CustomText>
+                  <CustomText style={[styles.LineThroughBreakupDetail, styles.LightGreySmallText]}>-₹{withdrawDetails.applicableFeeAmount}</CustomText>
                 )}
-                {withdrawDetails.finalFeeAmount > 0 ? <CustomText style={styles.RedText}>{'\u20B9' + withdrawDetails.finalFeeAmount}</CustomText>
+                {withdrawDetails.finalFeeAmount > 0 ? <CustomText style={styles.RedText}>{'-' + '\u20B9' + withdrawDetails.finalFeeAmount}</CustomText>
                   : <CustomText style={styles.GreenText}>{'FREE'}</CustomText>
                 }
               </CustomView>

@@ -17,7 +17,7 @@ import {
 } from '@constants'
 import { useStores } from '@models'
 import { makeStyles } from './cashier-bank-account.styles'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 const screenId = 'KycBankAccount'
 interface BankAccountProps {
   props: {
@@ -28,7 +28,7 @@ interface BankAccountProps {
   },
   route
 }
-export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = observer(({route, props}) => {
+export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = observer(({ route, props }) => {
   const navigation = useNavigation()
   const store = useStores()
   const { colors, isDark } = useTheme()
@@ -41,7 +41,7 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
   const bankNameRef = useRef(null)
   const [isLoading, setIsLoading] = useState(false)
   const [confirmAccountError, setConfirmAccountError] = useState('')
-  const {bankAccountForm} = route.params || {}
+  const { bankAccountForm } = route.params || {}
   const [formState, dispatch] = useReducer(formReducer, bankAccountForm ?? bankAccountDefaultForm)
   const [defaultMethod, setDefaultMethod] = useState(false)
   useEffect(() => {
@@ -84,7 +84,7 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
   const { buttonText, errorText } = BankButtonAndErrorText(isEditable ? KycDocStatus.UPDATE : documentStatus)
   const onSuccess = () => {
     console.log("onSuccess")
-    navigation.goBack();
+    navigation.goBack()
     // openDialog(
     //   'Update Bank Success',
     //   'All your pending withdrawal requests will be credited to your previous bank account unless reverted',
@@ -121,7 +121,6 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
       }
       console.log('calling')
       const { account: data = {} } = await store.UserStore.getProfileDetails(screenId, ['account_detail'])
-      console.log({data})
       if (accountNumber === data?.accountNumber && bankName === data?.bankName && ifscNumber === data?.ifscCode) {
         onSuccess()
       } else {

@@ -51,7 +51,7 @@ export const cashierConfig = {
     ],
   },
   withdrawStatusPollingInterval: 2000,
-  withdrawTimeout: 30000,
+  withdrawTimeout: 10000,
   showWithdrawUpiBadge: true,
   withdrawStatusFinalPollingInterval: 5000,
   withdrawFinalTimeout: 60000,

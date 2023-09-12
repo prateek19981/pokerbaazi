@@ -108,7 +108,8 @@ export const UpiMethod: React.FunctionComponent<KycHeaderProps> = observer((prop
     return !upiValue || !!upiError || isLoading
   }
 
-  const onTextChange = (upi) => {
+  const onTextChange = (text) => {
+    const upi = text?.replace(/\s/g, '')
     if (!validateUPI(upi)) {
       setUpiError('Enter correct UPI')
     } else {

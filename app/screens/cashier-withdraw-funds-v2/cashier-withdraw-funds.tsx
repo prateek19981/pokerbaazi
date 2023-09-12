@@ -291,7 +291,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     // if (dailyTransactionAmountLimitRemaining > perTransactionAmountLimit) {
     //   return convertNumberToCommasKLC(perTransactionAmountLimit, false, true) + ' per transaction'
     // } else {
-    return convertNumberToCommasKLC(dailyTransactionAmountLimitRemaining, false, true)
+    return addCommasToNumber(Math.min(perTransactionAmountLimit, dailyTransactionAmountLimitRemaining))
     // }
   }
 
@@ -665,6 +665,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                     placeholder={`₹ Min. Amount ${minimumWithdrawAllowed}`}
                     isAnimationRequired={false}
                     keyboardType="number-pad"
+                    leftIcon={withdrawalAmount ? '₹' : ''}
                   />
                   {withdrawState.error ? (
                     <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawErrorText}>
@@ -824,6 +825,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           {
             info: `TDS on winnings @${tdsPercentage || 30}%`,
             value: addCommasToNumber(fixedToDecimal(tds, 2, true, true)),
+            isNegative: true
           },
         ]}
         instantWithdraw={instant}

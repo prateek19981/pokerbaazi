@@ -155,6 +155,7 @@ export const palette = {
   black18: '#182932',
   black10: 'rgba(0, 0, 0, 0.10)',
   black15: 'rgba(0, 0, 0, 0.15)',
+  black020: 'rgba(0, 0, 0, 0.20)',
   black25: 'rgba(0, 0, 0, 0.25)',
   black35: 'rgba(0, 0, 0, 0.35)',
   black42: 'rgba(0, 0, 0, 0.42)',
@@ -234,6 +235,7 @@ export const palette = {
   black101: '#10161A',
   black81C: '#10181C',
   outerSpace838: '#353838',
+  black1D1: '#1D1B20',
 
   white: '#ffffff',
   whiteO1: 'rgba(255, 255, 255, 0.1)',
