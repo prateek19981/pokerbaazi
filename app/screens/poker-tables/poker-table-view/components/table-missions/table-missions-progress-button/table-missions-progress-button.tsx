@@ -69,12 +69,15 @@ export const TableMissionsProgressButton: React.FunctionComponent<TableMissionsP
         setMissionData(activeMission)
         setMissionAchieved(true)
         showProgressView(true)
-        if (circleRef?.current)
-          circleRef?.current?.animate(100)
+        circleRef?.current?.animate(100)
       } else {
+        if (missionAchieved) {
+          setMissionAchieved(false)
+          circleRef?.current?.animate(0.00001)
+        }
         setShowButton(true)
         setMissionData(activeMission)
-        if (circleRef?.current && progress !== 0) {
+        if (progress !== 0) {
           circleRef?.current?.animate(progress)
         }
         if (progress === 0 || progress === 33 || progress === 66) {
@@ -84,17 +87,14 @@ export const TableMissionsProgressButton: React.FunctionComponent<TableMissionsP
     } else if (totalBalance > 10 && !ftdBonus.ftdStatus) {
       if (table.isPracticeTable)
         setShowButton(true)
-      else
+      else {
         setShowButton(false)
-      setIsMissionActive(false)
-      if (circleRef?.current) {
-        circleRef?.current?.animate(0.00001)
       }
+      setIsMissionActive(false)
+      circleRef?.current?.animate(0.00001)
     } else {
       setShowButton(false)
-      if (circleRef?.current) {
-        circleRef?.current?.animate(0.00001)
-      }
+      circleRef?.current?.animate(0.00001)
     }
   }
 
@@ -148,13 +148,13 @@ export const TableMissionsProgressButton: React.FunctionComponent<TableMissionsP
   function showProgressView (missionAchieved?: boolean) {
     setIsVisible(true)
     if (missionAchieved) {
-      progressViewSharedValue.value = withSequence(withTiming(0, { duration: 400 }), withDelay(2000, withTiming(-30, { duration: 400 }, (finished) => {
+      progressViewSharedValue.value = withSequence(withTiming(0, { duration: 400 }), withDelay(3000, withTiming(-30, { duration: 400 }, (finished) => {
         if (finished) {
           runOnJS(updateMissionAchieved)()
         }
       })))
     } else {
-      progressViewSharedValue.value = withSequence(withTiming(0, { duration: 400 }), withDelay(2000, withTiming(-30, { duration: 400 }, (finished) => {
+      progressViewSharedValue.value = withSequence(withTiming(0, { duration: 400 }), withDelay(3000, withTiming(-30, { duration: 400 }, (finished) => {
         if (finished) {
           runOnJS(updateMissionToggle)()
         }

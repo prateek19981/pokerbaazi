@@ -121,7 +121,6 @@ export * from './nps-schedule'
 export * from './nps-leaderboard'
 export * from './nps-terms-and-conditions'
 export * from './missions'
-export * from './missions-ftd-success'
 export * from './start-tutorial'
 
 //* ***************************************************************************************

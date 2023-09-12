@@ -848,6 +848,113 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginVertical: 10,
     marginBottom: 30,
     alignSelf: 'center'
-  } as ViewStyle
+  } as ViewStyle,
+
+  // breakup styles
+  DepositContainerMargin: {
+    marginTop: 32
+  },
+  DepositContainer: { backgroundColor: isDark ? colors.palette.black : colors.palette.whiteFAF, width: '100%', paddingtop: 5 },
+  DepositRequestedContainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 13, marginVertical: 10 },
+  ProcessingFeeContiainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 13, marginBottom: 10 },
+  GreenGradientContainer: { width: '100%', paddingHorizontal: 13, paddingVertical: 10 },
+  LimitedOfferContainer: { flexDirection: 'row', alignItems: 'center', width: '100%' },
+  PaddingGapHorizontal: { paddingHorizontal: 13 },
+  TotalDebitedContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '100%',
+    paddingHorizontal: 13,
+    marginTop: 10,
+    marginBottom: 12,
+  },
+  ProcessingBreakupContainer: {
+    width: '100%',
+    paddingHorizontal: 13,
+    paddingVertical: 8,
+    backgroundColor: isDark ? colors.palette.black141 : colors.palette.black212 + '08',
+  },
+  ProcessingFeeInsideContainer: { width: '100%', flexDirection: 'row', alignItems: 'center', marginBottom: 5 },
+  GreyLine: { width: '100%', height: 1, backgroundColor: colors.palette.black0D },
+  FlexGap: { flex: 1 },
+  ProcessingMode: {
+    color: isDark ? colors.palette.gre7A7 : colors.palette.greyBDB,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    lineHeight: 13,
+  },
+  ProcessingFeeInsideHeading: { color: colors.palette.gre7A7, fontSize: 12, fontFamily: fonts.regular, lineHeight: 15 },
+  ProcessingFeeInsideActual: {
+    color: colors.palette.grey909,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    lineHeight: 18,
+    textDecorationLine: 'line-through',
+  },
+  ProcessingFeeInside: { color: colors.palette.gre7A7, fontSize: 14, fontFamily: fonts.regular, lineHeight: 18 },
+  GstContainer: { width: '100%', flexDirection: 'row', alignItems: 'center', marginTop: 10 },
+  GstHeading: { color: colors.palette.grey7A, fontSize: 12, fontFamily: fonts.regular, lineHeight: 15 },
+  Gst: { color: colors.palette.grey7A, fontSize: 14, fontFamily: fonts.regular, lineHeight: 18 },
+  TotalDebited: { color: colors.palette.green4E, fontSize: 14, fontFamily: fonts.medium, lineHeight: 18 },
+  TotalDebitedActual: {
+    color: colors.palette.grey909,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    lineHeight: 15,
+    textDecorationLine: 'line-through',
+  },
+  TotalDebitedHeading: {
+    color: isDark ? colors.palette.white : colors.palette.black212,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    lineHeight: 17,
+  },
+
+  LimitedOffer: { color: colors.palette.green4E, fontSize: 12, fontFamily: fonts.regular, lineHeight: 16 },
+  LimitedOfferHeading: {
+    color: isDark ? colors.palette.white : colors.palette.green4E,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    lineHeight: 16,
+  },
+
+  ProcessingFeesActual: {
+    color: colors.palette.grey909,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    lineHeight: 18,
+    textDecorationLine: 'line-through',
+  },
+  ProcessingFees: {
+    color: isDark ? colors.palette.gre7A7 : colors.palette.black212,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    lineHeight: 18,
+  },
+  ProcessingFeesHeading: {
+    color: isDark ? colors.palette.white : colors.palette.black212,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    lineHeight: 16,
+  },
+
+  DepositRequestedHeading: {
+    color: isDark ? colors.palette.white : colors.palette.black212,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    lineHeight: 16,
+  },
+  DepositRequested: {
+    color: isDark ? colors.palette.gre7A7 : colors.palette.black212,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    lineHeight: 18,
+  },
+  MissionsBonusText: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.green65,
+    marginTop: 5
+  }
 
 })

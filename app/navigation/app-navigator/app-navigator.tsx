@@ -436,7 +436,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         <LobbyStack.Screen name='NpsLeaderboard' component={Screens.NpsLeaderboard} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='NpsTermsAndConditions' component={Screens.NpsTermsAndConditions} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='Missions' component={Screens.Missions} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='MissionsFtdSuccess' component={Screens.MissionsFtdSuccess} options={styles.mainScreenConfig}/>
 
         {store.AppStaticConfigStore.specialSeriesConfig?.specialSeriesEnabled && (
           <LobbyStack.Screen name="LobbyWinners" component={Screens.LobbyWinners} options={styles.mainScreenConfig} />

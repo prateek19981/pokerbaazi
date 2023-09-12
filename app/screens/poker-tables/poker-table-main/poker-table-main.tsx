@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, Icon, ScreenBlocker, StatusBar, TABS_TYPE } from '@components'
-import { AppHaptics, Device, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { AppHaptics, Device, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, checkIsAfter } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -232,7 +232,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (Object.keys(eventData).length > 0 && eventData.eventName === PUSHER_EVENT_CONSTANTS.PUSHER_LB_RANK_EVENT) {
       eventData = JSON.parse(eventData?.data)
       store.LeaderboardStore.setLeaderboardRankData(eventData)
-      store.PokerTables.openTables.forEach(table => {
+      store.PokerTables?.openTables.forEach(table => {
         const gameState = table.c?.gameState
         const { isAllInFold, isZoomGame, gameBigBlind } = gameState
         const { big_blinds: bigBlinds = [], mini_game_type_ids: miniGameTypeIds = [], tournament_type_ids: tournamentTypeIds = [] } = eventData
@@ -272,7 +272,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useEffect(() => {
     const service = PubSubServiceAdapter.getInstance(ACTIVE_SERVICE)
-    if (store.PokerTables.openTables.length && store.PokerTables.isReady) {
+    if (store.PokerTables?.openTables.length && store.PokerTables.isReady) {
       (async () => {
         const isSubscribed = await service.subscribeChannel(userId)
         if (isSubscribed && !store.PokerTables.activeTable?.isPracticeTable) {
@@ -289,10 +289,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, {})
         }
       })()
-    } else if (store.PokerTables.openTables.length === 0 || store.PokerTables.isReconnecting) {
+    } else if (store.PokerTables?.openTables.length === 0 || store.PokerTables.isReconnecting) {
       service?.unsubscribeChannel(userId)
     }
-  }, [store.PokerTables.openTables.length, store.PokerTables.isReady])
+  }, [store.PokerTables?.openTables.length, store.PokerTables.isReady])
 
   useEffect(() => {
     Logger.log(`PokerTableMain - MOUNT`)

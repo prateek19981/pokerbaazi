@@ -59,7 +59,6 @@ export const MissionsHomeProgressCard = observer(() => {
     if (progress) {
       circleRef?.current?.animate(+progress)
     } else {
-
       circleRef?.current?.animate(0.00001)
     }
   }

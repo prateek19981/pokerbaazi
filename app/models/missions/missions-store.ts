@@ -76,7 +76,7 @@ const missionsActions = (self) => ({
   updateNewUserMission: (data: any[]) => {
     if (data.length) {
       data.forEach((item) => {
-        self.activeMissions.missions.push({
+        self.activeMissions?.missions.push({
           id: item.id,
           title: item.title,
           description: item.description,
@@ -152,7 +152,7 @@ const missionsActions = (self) => ({
       }
     })
     self.handleReconnectionClevertapEvent(self.activeMissions.missions, newData)
-    if (data.length) {
+    if (data?.length) {
       self.activeMissions.missions = newData
     }
     self.activeMissions?.missions.sort(self.sortMissionsList)
@@ -162,7 +162,7 @@ const missionsActions = (self) => ({
   getActiveMissionForTable: (roomId : any, nextMission: boolean) => {
     let mission = null
     let active = []
-    const table = self.rootStore.PokerTables.openTables.find((table) => table?.roomId === roomId)
+    const table = self.rootStore.PokerTables?.openTables.find((table) => table?.roomId === roomId)
     if (table) {
       const gameState = table?.c?.gameState
       const { gameBigBlind } = gameState
@@ -172,7 +172,7 @@ const missionsActions = (self) => ({
       } else {
         active = missions?.filter(item => item.taskType !== 'ftd' && item.miniGamesTypeId === table.gameId && item.bigBlind === gameBigBlind && item.cashGameTypeId === table.coinTypeId && item.currentProgress !== item.targetValue)
       }
-      if (active.length) {
+      if (active?.length) {
         mission = active.reduce(function (prev, curr) {
           return prev.targetValue < curr.targetValue ? prev : curr
         })

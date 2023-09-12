@@ -20,7 +20,6 @@ import { makeStyles } from './cashier-payment-status.styles'
 import successLottie from './assets/success-lottie.json'
 import failedLottie from './assets/failed-lottie.json'
 import confettiLottie from './assets/confetti-lottie.json'
-import { MissionsFtdSuccess } from '../missions-ftd-success'
 
 const recentlyPlayedCache = {}
 
@@ -159,10 +158,16 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
   const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo } = store.PaymentStore
   const { totalBalance, pendingDeposits, } = store.CashierStore
+  const { activeMissions } = store.MissionsStore
+  const missions = activeMissions?.missions
 
-  const { updatedDate, totalAmount, depositCode, rcb, tickets, isFtd } = paymentStatusInfo || {}
+  const { updatedDate, totalAmount, depositCode, rcb, tickets, isFtd, maxBonus, maxBonusAmount, bonusAmount } = paymentStatusInfo || {}
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
   const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, 'DD MMM, YYYY [at] hh:mm A')
+
+  const isMissionAvailableForUser = () => {
+    return missions?.find(item => item.taskType === 'ftd' && item.targetValue <= amount)
+  }
 
   return (
     <View style={styles.PaymentContainerMain}>
@@ -207,6 +212,11 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
           {<CustomText style={styles.BalanceHeader}>
             Total Balance <CustomText style={styles.TotalBalance}>= {`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
           </CustomText> }
+          {
+            isFtd && isMissionAvailableForUser && (
+              <CustomText style={styles.MissionsBonusText}>{`\u20B9${maxBonus ? maxBonusAmount : bonusAmount} Added`}</CustomText>
+            )
+          }
         </View>
 
         <Tickets />
@@ -310,13 +320,11 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
 
   const navigation = useNavigation()
   const store = useStores()
-  const { activeMissions } = store.MissionsStore
-  const missions = activeMissions?.missions
 
   const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo } = store.PaymentStore
   const { pendingDeposits } = store.CashierStore
-  const { rcb, fppBonus, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError, isFtd } = paymentStatusInfo || {}
+  const { rcb, fppBonus, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
   const { goBackRoute, goBackRouteParams } = route?.params || {}
 
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
@@ -345,10 +353,6 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
 
   const onCashierPress = () => {
     navigateTo('Cashier')
-  }
-
-  const isMissionAvailableForUser = () => {
-    return missions.find(item => item.taskType === 'ftd' && item.targetValue <= amount)
   }
 
   const onVerifyDocPress = () => {
@@ -422,12 +426,6 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         </CustomTouchableOpacity>
       </View>
     )
-  } else if (paymentStatus === PaymentStatus.SUCCESS && isFtd && isMissionAvailableForUser()) {
-    const { maxBonus, maxBonusAmount, bonusAmount } = paymentStatusInfo || {}
-    return <MissionsFtdSuccess amount={amount}
-        bonusAmount={bonusAmount}
-        maxBonus={maxBonus}
-        maxBonusAmount={maxBonusAmount} />
   }
   else {
     return (
