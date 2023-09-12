@@ -5,7 +5,7 @@ import { sfsLoginDetails } from '../../sfs-login-details'
 import { GAME_TYPE, LOBBY_ID } from '@constants'
 
 function getUserCaption(this: RoomHandler, user) {
-  if (user.caption === 'Sitout') {
+  if (['Sitout', 'Disconnected'].includes(user.caption)) {
     return 'sitOut'
   } else if (user.lastAction === 'Fold') {
     return 'fold'
