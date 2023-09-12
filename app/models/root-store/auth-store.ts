@@ -46,8 +46,8 @@ const authInstance = () => ({
   autoLogout: false,
   userBalance: 0,
   userLevel: 'Bronze',
-  totalPlayers: 0,
-  totalTournaments: 0,
+  totalPlayersOGE: 0,
+  totalPlayersNGE: 0,
   userPromoBalance: 0,
   isLocationAllowed: true,
   isDeviceParamsAllowed: true,
@@ -55,20 +55,24 @@ const authInstance = () => ({
   autoOpenTrueCallerModal: true,
 })
 
-const authViews = (self) => ({
+const authViews = (self: any) => ({
   get avatarImage() {
     return getAvatarIcon(self.avatarId, self.rootStore)
   },
   get user() {
     return getFirebaseInstance()?.auth()?.currentUser
   },
+
+  get totalPlayers() {
+    return self.totalPlayersOGE + self.totalPlayersNGE
+  },
+
 })
 
 // An example of switching auth methods
-const authSessionActions = (self) => ({
+const authSessionActions = (self: any) => ({
   init: flow(function* () {
     yield initFirebase()
-    // apiInit(self.rootStore) // Initialize ApiService
     Firestore.init(self.rootStore) // Initialize FirestoreService
   }),
 
@@ -97,13 +101,8 @@ const authSessionActions = (self) => ({
       try {
         // Might throw error [auth/user-token-expired], in case of backend invalidate the auth token
         const firebaseIdToken = yield user.getIdToken(force)
-        // ApiService.getInstance(firebaseIdToken) // Initialize ApiService
         ApiService.getInstance().setAuthToken(firebaseIdToken)
         updateFirebaseConfig()
-        // const params = { key: 'info_params', value: ['personal_info'] }
-        // const profileResponse = yield Api.getProfileDetails(params)
-        // self.avatarId = profileResponse?.msg?.personalInformation?.avatarImg || 1
-
         if (autoLogin) addLoginEvent(SignInMethods.AutoLogin)
         self.userId = Number(user.uid)
         self.isLoggedIn = true
@@ -147,9 +146,16 @@ const authSessionActions = (self) => ({
     return { success: false }
   }),
 
-  updateTotalPlayersCount: flow(function* (totalPlayersData) {
-    if (totalPlayersData?.totalPlayers) {
-      self.totalPlayers = totalPlayersData?.totalPlayers
+  updateTotalPlayersOGE: (value:number) => {
+    if (self.totalPlayersOGE !== value) {
+      self.totalPlayersOGE = value
+    }
+  },
+
+  getTotalPlayersNGE: flow(function* () {
+    const gameData = yield Firestore.getGlobalGameData()
+    if (gameData) {
+      self.totalPlayersNGE = gameData.total_players || 0
     }
   }),
 
@@ -289,7 +295,6 @@ const authSessionActions = (self) => ({
                 self.isGameLoggedIn = false
                 yield self.clearUserSession()
                 yield self.reset(true, false)
-                // yield signOutFirebase()
                 return { success: false, message: translate('authApi.getGameTokenNotPresent') }
               }
             } else {
@@ -306,7 +311,7 @@ const authSessionActions = (self) => ({
               self.rootStore.setLobbyConnector(lobbyConnector)
 
               lobbyConnector.removeAllListeners('error')
-              lobbyConnector.on('error', async (data) => {
+              lobbyConnector.on('error', async (data: any) => {
                 if (data?.type === 'TransportError') {
                   lobbyConnector.connect()
                 } else {
@@ -318,7 +323,6 @@ const authSessionActions = (self) => ({
                     return await self.checkPokerSession(false, true)
                   } else {
                     self.reset(true, false)
-                    // await signOutFirebase()
                     Sentry.log(`Error in connecting lobby: ${gameUserId}, error: ${data}`)
                     return { success: false, message: translate('authApi.lobbyConnectionError') }
                   }
@@ -326,12 +330,14 @@ const authSessionActions = (self) => ({
               })
 
               lobbyConnector.detachEventHandler()
-              lobbyConnector.attachEventHandler((type, event, data) => {
+              lobbyConnector.attachEventHandler((_type: any, event: string, data: any) => {
                 if (event === 'lobby-auto-logout') {
                   self.eject()
                 } else if (event === 'update-total-players-count') {
-                  if (data) {
-                    self.updateTotalPlayersCount(data)
+                  try {
+                    self.updateTotalPlayersOGE(data?.totalPlayers || 0)
+                  } catch (error) {
+                    Logger.log(error)
                   }
                 }
               })
@@ -360,8 +366,7 @@ const authSessionActions = (self) => ({
                 const userInfo = yield lobbyConnector.getUserInfo(Device.appType, gameAuthToken, 2, 1, gameAuthToken, 1)
                 if (userInfo.success) {
                   self.userBalance = userInfo.userBalance
-                  self.totalPlayers = userInfo.totalPlayers
-                  self.totalTournaments = userInfo.totalTournaments
+                  self.totalPlayersOGE = userInfo.totalPlayers
                   self.rootStore.PokerTables.setData(userInfo)
                   Sentry.addBreadcrumb(`Got user info from lobby for user : ${gameUserId}, response : ${JSON.stringify(userInfo)} `)
                 } else {
@@ -375,7 +380,6 @@ const authSessionActions = (self) => ({
 
               self.userId = Number(gameUserId)
               self.sessionId = gameAuthToken
-              // self.isLoggedIn = true
               self.autoLogout = false
               self.isVerified = true
 
@@ -384,7 +388,7 @@ const authSessionActions = (self) => ({
               return { success: true }
             }
           } catch (error) {
-            let errorMessage
+            let errorMessage: string
             let networkError = false
             Sentry.log(`Get game token failed for user: ${gameUserId} error: ${error}`)
             if (error?.code === ERROR_CODES.CUSTOM_API_TIMEOUT_ERROR) {
@@ -398,10 +402,6 @@ const authSessionActions = (self) => ({
             } else {
               errorMessage = translate('authApi.getGameTokenFailed')
             }
-            // self.isLoggedIn = false
-            // yield self.clearUserSession()
-            // yield self.reset(true, false)
-            // yield signOutFirebase()
             return { success: false, errorMessage, networkError }
           }
         }
@@ -423,7 +423,7 @@ const authSessionActions = (self) => ({
   }),
 
   getUserBalance: flow(function* () {
-    const listener = (type, event, data) => self.setUserBalance(data.realTotalBalance, data.realPromoBalance)
+    const listener = (_type: any, _event: any, data: { realTotalBalance: any; realPromoBalance: any }) => self.setUserBalance(data.realTotalBalance, data.realPromoBalance)
     const unsubscribe = self.env.lobbyConnector.attachEventHandler(listener, 'lobby-refresh-balance')
     yield self.env.lobbyConnector.getUserBalance(1)
     return unsubscribe
@@ -455,7 +455,7 @@ const authSessionActions = (self) => ({
       self.rootStore.HomeSitAndGoListStore.clearSelectedSngFilters()
       self.rootStore.PokerShuffledStore.clearPokerShuffleData()
     } catch (error) {
-      console.log(error)
+      Logger.log(error)
     }
   },
 
@@ -562,7 +562,7 @@ const authSessionActions = (self) => ({
     }
   }),
 
-  updateFirebaseDeviceToken: (data) => {
+  updateFirebaseDeviceToken: (data: any) => {
     Api.updateFirebaseDeviceToken({
       device_token: data.deviceToken,
       firebase_token: data.firebaseToken,
@@ -570,20 +570,11 @@ const authSessionActions = (self) => ({
   },
 })
 
-const gameLoginActions = (self) => ({
-  setLocationAllowed: (isLocationAllowed: boolean) => {
-    self.isLocationAllowed = isLocationAllowed
-  },
-  setDeviceParamsAllowed: (isDeviceParamsAllowed: boolean) => {
-    self.isDeviceParamsAllowed = isDeviceParamsAllowed
-  },
-})
-
 const SECURE_STORAGE_USER_CREDENTIALS = 'USER_CREDENTIALS'
 const SECURE_STORAGE_USER_MOBILE = 'USER_MOBILE'
 const SECURE_STORAGE_USER_SESSION_DATA = 'USER_SESSION_DATA'
 
-const authUserDataActions = (self) => ({
+const authUserDataActions = (self: any) => ({
   saveCredentials: async (username: string, password: string) => {
     const userCredentials = {
       username,
@@ -592,7 +583,7 @@ const authUserDataActions = (self) => ({
     const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)) || []
     const credentialListToSave = [
       userCredentials,
-      ...credentialListFromStorage.filter((item) => item.username.toLowerCase() !== username.toLowerCase()),
+      ...credentialListFromStorage.filter((item: any) => item.username.toLowerCase() !== username.toLowerCase()),
     ]
     await Storage.save(SECURE_STORAGE_USER_CREDENTIALS, credentialListToSave, Device.isRelease)
   },
@@ -604,7 +595,7 @@ const authUserDataActions = (self) => ({
     const credentialListFromStorage = (await Storage.load(SECURE_STORAGE_USER_MOBILE, Device.isRelease)) || []
     const credentialListToSave = [
       userMobile,
-      ...credentialListFromStorage.filter((item) => item.mobile.toLowerCase() !== mobile.toLowerCase()),
+      ...credentialListFromStorage.filter((item: any) => item.mobile.toLowerCase() !== mobile.toLowerCase()),
     ]
     await Storage.save(SECURE_STORAGE_USER_MOBILE, credentialListToSave, Device.isRelease)
   },
@@ -620,11 +611,11 @@ const authUserDataActions = (self) => ({
 
   getLastPassword: async (username: string): Promise<string> => {
     const credentialList = await Storage.load(SECURE_STORAGE_USER_CREDENTIALS, Device.isRelease)
-    const userCredentials = credentialList && credentialList.find((item) => item.username.toLowerCase() === username.toLowerCase())
+    const userCredentials = credentialList && credentialList.find((item: any) => item.username.toLowerCase() === username.toLowerCase())
     return userCredentials ? userCredentials.password : ''
   },
 
-  saveUserSession: async (userSessionData) => {
+  saveUserSession: async (userSessionData: any) => {
     await Storage.save(SECURE_STORAGE_USER_SESSION_DATA, JSON.stringify(userSessionData), Device.isRelease)
   },
 
@@ -661,7 +652,7 @@ const authUserDataActions = (self) => ({
   },
 })
 
-const authUtil = (self) => ({
+const authUtil = (self: any) => ({
   makeFirebaseSession: flow(function* (customToken: string) {
     Sentry.addBreadcrumb(`Trying to create firebase session`)
     const session = yield getFirebaseInstance().auth().signInWithCustomToken(customToken)
@@ -669,7 +660,7 @@ const authUtil = (self) => ({
     return !!session?.user
   }),
 
-  validateResponse: (resp) => {
+  validateResponse: (resp: any) => {
     // check for the api version
     if (!(resp.api_code <= SUPPORTED_API_CODE_MAX && resp.api_code >= SUPPORTED_API_CODE_MIN)) {
       self.rootStore.ToasterStore.showSnackbar(
@@ -685,13 +676,13 @@ const authUtil = (self) => ({
     return resp?.status === API_OK ? resp : { error: resp }
   },
 
-  handleError: (apiError, defaultError, sentryLogText = '') => {
-    const code = 'code' in apiError ? apiError?.code : apiError?.errCode
+  handleError: (apiError: { code: any; errCode: any; errMessage: any }, defaultError: any, sentryLogText = '') => {
+    const code = apiError?.code ?? apiError?.errCode
     const dynamicValues = {}
-    dynamicValues['API_MESSAGE_OTP'] = apiError?.errMessage
+    dynamicValues['API_MESSAGE_OTP'] = apiError?.errMessage || ''
     self.rootStore.onApiError({
       error: {
-        code: typeof code !== 'undefined' ? code : ERROR_CODES.SDK_API_UNKNOWN_SERVER_ERROR,
+        code: code ?? ERROR_CODES.SDK_API_UNKNOWN_SERVER_ERROR,
         message: apiError?.errMessage || '',
       },
       dynamicValues,
@@ -722,7 +713,7 @@ const authUtil = (self) => ({
   }),
 })
 
-const authSignupInCreds = (self) => ({
+const authSignupInCreds = (self: any) => ({
   /**
    * Signs in the user with the credentials
    * Makes the Firebase session
@@ -811,7 +802,7 @@ const authSignupInCreds = (self) => ({
   }),
 })
 
-const authSignUpInOTP = (self) => ({
+const authSignUpInOTP = (self: any) => ({
   signInOtp: flow(function* (signInOtp: SignInOtp) {
     try {
       // check the server support for MFA
@@ -1071,7 +1062,7 @@ const authSignUpInOTP = (self) => ({
   }),
 })
 
-const activateLegacyUser = (self) => ({
+const activateLegacyUser = (self: any) => ({
   sendOtpLegacyUser: flow(function* (creds: ActivateSendOtp) {
     if ((SERVER_MFA_SUPPORT === 'custom' || SERVER_MFA_SUPPORT === 'both') && DEFAULT_MFA === 'custom') {
       try {
@@ -1164,7 +1155,7 @@ const activateLegacyUser = (self) => ({
   }),
 })
 
-const userPassword = (self) => ({
+const userPassword = (self: any) => ({
   updatePassword: flow(function* (creds: UpdatePass) {
     try {
       const result = yield Api.postUpdatePassword(creds)
@@ -1378,7 +1369,6 @@ export const AuthStoreModel = types
   .views(authViews)
   .actions(authSessionActions)
   .actions(authUserDataActions)
-  .actions(gameLoginActions)
   .actions(authUtil)
   .actions(authSignupInCreds)
   .actions(userPassword)

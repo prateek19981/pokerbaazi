@@ -73,7 +73,7 @@ export const AppStateModel = types
     },
 
     get showSuperHoldemInfoStackPopUp() {
-      return self.superHoldemStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.superHoldemConfig?.maxInfoPopUpCount || 3)
+      return self.superHoldemStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.superHoldemGameConfig?.maxInfoPopUpCount || 3)
     }
   }))
   .actions((self) => ({

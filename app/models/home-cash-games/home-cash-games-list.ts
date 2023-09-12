@@ -52,7 +52,6 @@ export const HomeCashGamesGroupsListModel = types
     isFailed: false,
     zoomLobbyServerAddress: '',
     openSelectedTable: {},
-    zoomOnlinePlayers: 0,
     activeLeaderboards: {},
     isFilterModalVisible: false,
     leaderboardLastUpdated: null
@@ -251,7 +250,6 @@ export const HomeCashGamesGroupsListModel = types
           }
           if (lobbyId.length) {
             const response = yield Api.getLobbyList({ lobbyId })
-            self.zoomOnlinePlayers = response?.msg?.onlinePlayers || 0
             return transformZoomGameList(response?.msg?.list, listType, self.rootStore.AppStaticConfigStore.practiceGamesConfig)
           }
         } catch (e) {

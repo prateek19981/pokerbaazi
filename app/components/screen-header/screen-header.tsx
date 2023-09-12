@@ -45,11 +45,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   const { isUsernameChangeAllowed } = store.UserStore
   const { homeScreenBanner } = store.AppBannersStore
 
-  const { zoomOnlinePlayers } = store.HomeCashGamesGroupsStore
-
-  const totalOnlinePlayers = totalPlayers + zoomOnlinePlayers
-
-  const getBackButtonComponent = (backButtonColor) => (
+  const getBackButtonComponent = (backButtonColor: string) => (
     <IconHeader
       onPress={onBackButtonPress || (() => navigation && navigation.goBack())}
       icon={isModal && Device.isIOS ? 'header-cross' : 'header-back'}
@@ -78,10 +74,10 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
       {showUsername &&
         <View style={styles.UserNameContainer}>
           <CustomText style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</CustomText>
-          {!Device.isSchool && totalOnlinePlayers && totalOnlinePlayers > 100
+          {!Device.isSchool && totalPlayers && totalPlayers > 100
             ? <View style={styles.OnlinePlayerCountContainer}>
             <View style={styles.OnlineIcon}/>
-            <CustomText style={styles.OnlinePlayerCount} numberOfLines={1}>{totalOnlinePlayers} Online</CustomText>
+            <CustomText style={styles.OnlinePlayerCount} numberOfLines={1}>{totalPlayers} Online</CustomText>
           </View> : <></>
           }
         </View>
@@ -122,7 +118,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     </View>
   )
 
-  const getTitleComponent = (titleColor) => ({
+  const getTitleComponent = (titleColor: any) => ({
     text: title,
     style: [commonStyles.HeaderTitle, styles.HeaderTitleWidth, { color: titleColor }],
   })
