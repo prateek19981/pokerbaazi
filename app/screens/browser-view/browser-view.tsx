@@ -5,9 +5,9 @@ import ProgressWebView from 'react-native-progress-webview'
 import tinycolor from 'tinycolor2'
 
 import { CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader, StatusBar } from '@components'
-import { deeplinkNavigate, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { deeplinkNavigate, Device, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
-import { Sentry } from '@services'
+import { Sentry, Logger } from '@services'
 import { useStores } from '@models'
 
 import { makeStyles } from './browser-view.styles'
@@ -15,6 +15,12 @@ import { config } from '@config'
 
 interface BrowserViewProps {
   route?: any
+}
+
+const MESSAGE_TYPE = {
+  NAVIGATION: 'NAVIGATION',
+  GA_EVENT: 'GA_EVENT',
+  CT_EVENT: 'CT_EVENT'
 }
 
 export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }) => {
@@ -41,13 +47,6 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
   const [isLoading, setLoading] = useState(true)
   const store = useStores()
 
-  const parseBool = (value): boolean => {
-    if (typeof value === 'string') {
-      return value !== 'false'
-    }
-    return value
-  }
-
   const navigation = useNavigation()
 
   const ContainerView = avoidKeyboard ? KeyboardAvoidingView : View
@@ -55,17 +54,26 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
   const isDarkBg = tinycolor(headerColor).getBrightness() <= 128
 
   const handleBrowserMessage = ({ nativeEvent: { data: message } }) => {
+    Logger.log('handleBrowserMessage ==> ', uri, message)
     try {
-      const params = JSON.parse(message)
+      const params: any = JSON.parse(message)
 
-      if ('videoIsPlaying' in params) {
-        store.AudioPlayerStore.setForcePause(params.videoIsPlaying)
+      if (params.type === MESSAGE_TYPE.GA_EVENT) {
+        if (params.eventName) {
+          trackCustomEventFirebase(params.eventName, store.AuthStore, params.eventParams || {})
+        }
+      } else if (params.type === MESSAGE_TYPE.CT_EVENT) {
+        if (params.eventName) {
+          trackEventCleverTap(params.eventName, store.AuthStore, params.eventParams || {})
+        }
       }
+
+      store.AudioPlayerStore.setForcePause(params.videoIsPlaying)
 
       if (params.redirectionType) {
         deeplinkNavigate(navigation, params, store)
-
       }
+
     } catch (error) {
       Sentry.log(`Error in handling webview post message: ${error}`)
     }

@@ -112,6 +112,8 @@ export const coreEnv = {
   },
 
   CASHIER_FAQ_MSITE: 'https://mobile.alphabetabox.com/static-web/faq-deposit.html',
+  POKER_SHOTS: "https://pokershots-ui-pb-qa.alphabetabox.com/?authToken=__AUTH_TOKEN__&userId=__USER_ID__",
+
   PUSHER_CONFIG: {
     CLUSTER: 'ap2',
     AUTH_ENDPOINT: 'https://026mrnma9i.execute-api.ap-south-1.amazonaws.com/PB-PROD-PUB-SUB-CHANNEL-AUTHORIZOR-LAMBDA'
