@@ -163,7 +163,7 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
 
   const { updatedDate, totalAmount, depositCode, rcb, tickets, isFtd, maxBonus, maxBonusAmount, bonusAmount } = paymentStatusInfo || {}
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
-  const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, 'DD MMM, YYYY [at] hh:mm A')
+  const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MMM_YYY_HH_MM_A)
 
   const isMissionAvailableForUser = () => {
     return missions?.find(item => item.taskType === 'ftd' && item.targetValue <= amount)
@@ -214,7 +214,7 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
           </CustomText> }
           {
             isFtd && isMissionAvailableForUser && (
-              <CustomText style={styles.MissionsBonusText}>{`\u20B9${maxBonus ? maxBonusAmount : bonusAmount} Added`}</CustomText>
+              <CustomText style={styles.MissionsBonusText}>{`\u20B9${maxBonus ? maxBonusAmount : bonusAmount} Bonus Added`}</CustomText>
             )
           }
         </View>
@@ -246,7 +246,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
   const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo, selectedPaymentMethod } = store.PaymentStore
   const { depositCode, minDepositForAppliedCode, txnid, updatedDate } = paymentStatusInfo || {}
-  const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, 'DD MMM, YYYY [at] hh:mm A')
+  const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MMM_YYY_HH_MM_A)
 
   const onCopyTransactionIdPress = useRef(() => {
     Clipboard.setString(txnid)
