@@ -1381,7 +1381,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           return
         }
 
-        if (!gameState?.userSeated && (gameState?.userSeatId === -1 || gameState?.userSeatId === null) && gameState?.userSeats.length === gameState?.gameNumberOfSeats) {
+        // Removing the userSeats.length check because of race condition in taking seat. this logic should be handled at backend anyway
+        if (!gameState?.userSeated && (gameState?.userSeatId === -1 || gameState?.userSeatId === null)) {
           modals.joinWaitingList?.current?.show(params)
         }
       } else if (event === 'table-waiting-list-hide') {
