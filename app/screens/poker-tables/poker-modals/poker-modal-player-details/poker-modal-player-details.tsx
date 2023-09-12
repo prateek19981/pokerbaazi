@@ -22,6 +22,7 @@ const colorLiterals = [
   colors.palette.pink87,
   colors.palette.blueBF,
   colors.palette.turquoiseBF,
+  colors.palette.green4F,
 ]
 
 const screenId = 'PokerModal.PlayerDetails'
