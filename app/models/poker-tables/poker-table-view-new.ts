@@ -686,13 +686,16 @@ const pokerTableModelHooks = (self) => ({
 
   exit: flow(function*() {
     try {
-      if (self.sitOutRefId) {
-        self.quitLobby()
-      } else {
-        self.c.leaveSeat()
-        self.lobbyId !== LOBBY_ID.ZOOM_GAME && self.connector.leaveRoomRequest(self.roomId)
+      if (self.isZoom) {
+        if (self.sitOutRefId) {
+          self.quitLobby()
+        } else {
+          self.c.leaveSeat()
+        }
       }
-
+      else {
+        self.c.quit()
+      }
     } catch (err) {}
   }),
 
