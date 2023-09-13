@@ -169,8 +169,8 @@ export const BlockTiming = forwardRef((props: BlockTimingProps, ref: ForwardedRe
 
       }, 50)
 
-      await animateTiming(visibility, 1, animate && { duration: DURATION.TIMING_SHOW })
       visibilityRef.current = true
+      await animateTiming(visibility, 1, animate && { duration: DURATION.TIMING_SHOW })
 
       queueRef.current.forEach(resolve => resolve(true))
       queueRef.current = []
