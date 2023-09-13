@@ -13,7 +13,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.blueE1E,
-    zIndex: Z_INDEX_BLOCKS.TOP_UP,
   },
   CircularProgress: {
     height: 40,
@@ -27,7 +26,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   ProgressViewContainer: {
     position: 'absolute',
     left: 55,
-    zIndex: 10,
+    zIndex: 3,
     top: Device.isAndroid ? 47 : 65
   },
   Confetti: {

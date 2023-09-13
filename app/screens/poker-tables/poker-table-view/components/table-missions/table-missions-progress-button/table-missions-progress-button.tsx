@@ -37,13 +37,15 @@ interface MissionData {
   miniGamesTypeId: number
   description: string
 }
-export const TableMissionsProgressButton: React.FunctionComponent<TableMissionsProgressButtonProps> = observer((props) => {
+
+const TableMissionsProgressButtonComponent = observer((props:any) => {
+
   const { table } = props
+  const store = useStores()
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const circleRef = useRef(null)
   const lottiePlayed = useRef(false)
-  const store = useStores()
   const { totalBalance } = store.CashierStore
   const { activeMissions } = store.MissionsStore
   const { ftdBonus } = store.UserStore
@@ -77,7 +79,7 @@ export const TableMissionsProgressButton: React.FunctionComponent<TableMissionsP
         }
         setShowButton(true)
         setMissionData(activeMission)
-        if (progress !== 0) {
+        if (progress && progress > 0) {
           circleRef?.current?.animate(progress)
         }
         if (progress === 0 || progress === 33 || progress === 66) {
@@ -200,7 +202,7 @@ export const TableMissionsProgressButton: React.FunctionComponent<TableMissionsP
   }
 
   const ProgressView = () => (
-   <Animated.View style={[styles.ProgressViewContainer, progressViewStyle]}>
+    <Animated.View style={[styles.ProgressViewContainer, progressViewStyle]}>
       {
         getActiveView()
       }
@@ -209,7 +211,7 @@ export const TableMissionsProgressButton: React.FunctionComponent<TableMissionsP
 
   return (
     <>
-    <CustomPressable onPress={onMissionButtonPress} animated={true} style={styles.Container} >
+      <CustomPressable onPress={onMissionButtonPress} animated={true} style={styles.Container} >
         <CircularProgress
           ref={circleRef}
           size={21}
@@ -221,11 +223,23 @@ export const TableMissionsProgressButton: React.FunctionComponent<TableMissionsP
           defaultDuration={0}
         />
         <CustomImage style={styles.ButtonIcon} resizeMode={'cover'} source={!isMissionActive && totalBalance > 10 ? images['image_missions_money_bag'] : images['image_missions_trophy_icon']} />
-    </CustomPressable>
+      </CustomPressable>
       <Portal hostName={"PokerTableMain"} >
         {isVisible ? <ProgressView /> : <></>}
         {<CongratulationsViewLottie/>}
       </Portal>
     </>
   )
+})
+
+export const TableMissionsProgressButton: React.FunctionComponent<TableMissionsProgressButtonProps> = observer((props) => {
+
+  const { table } = props
+
+  if (table.isTableAllInFold || table.isZoom) {
+    return <></>
+  } else {
+    return <TableMissionsProgressButtonComponent {...props} />
+  }
+
 })

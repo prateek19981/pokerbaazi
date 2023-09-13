@@ -87,7 +87,7 @@ const MISSIONS_EVENTS = {
   MILESTONE_BUTTON_CLICKED: 'milestone_button_clicked',
   MILESTONE_SCREEN_CLOSE: 'milestone_screen_close',
   GAME_TABLE_MILESTONE_BUTTON_CLICKED: 'game_table_milestone_button_clicked',
-  GAME_TABLE_MILESTONE_COMPLETED: 'game_table_milestone_completed_button_clicked',
+  GAME_TABLE_MILESTONE_COMPLETED: 'game_table_milestone_completed',
   MISSIONS_FAQ_CLICKED: 'Missions_FAQ_clicked'
 }
 

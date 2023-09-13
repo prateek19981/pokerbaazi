@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.transparent,
-    zIndex: 1,
+    zIndex: 2,
   },
   Button: {
     flex: 1,
