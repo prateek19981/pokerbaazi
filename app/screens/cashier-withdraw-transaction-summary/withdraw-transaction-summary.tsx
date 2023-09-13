@@ -16,7 +16,7 @@ import ProcessingLottie from './assets/in-progress.json'
 import FailedIcon from './assets/failed-icon.svg'
 
 import { SourcePropType } from 'app/components/custom-lottie-view/custom-lottie-view.props'
-import { REDIRECTION_TYPE, TRACK_EVENTS, deeplinkNavigate, secureMobileNo, trackEventCleverTap } from '@utils'
+import { REDIRECTION_TYPE, TRACK_EVENTS, addCommasToNumber, convertNumberToCommasKLC, deeplinkNavigate, secureMobileNo, trackEventCleverTap } from '@utils'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { makeStyles } from './withdraw-transaction-summary.styles'

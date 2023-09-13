@@ -175,7 +175,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: colors.palette.greyA6A,
     } as TextStyle,
     FeeText: {
-      fontSize: 8
+      fontSize: 8,
+      alignSelf: 'flex-end'
     },
     LineThrough: {
       textDecorationLine: 'line-through',
