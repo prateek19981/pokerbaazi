@@ -164,19 +164,22 @@ class Sound {
 const assets: { [name: string]: Promise<void | Sound> | Sound } = {}
 
 const loadSound = async (id: SoundType, source?: string | number, title?: string, icon?: string, count = 1): Promise<void | Sound> => {
-  if (!config.ENABLE_AUDIO) return null
-  if (assets[id]) {
+  try {
+    if (!config.ENABLE_AUDIO) return null
+    if (assets[id]) {
+      return assets[id]
+    }
+    assets[id] = new Sound()
+    await (assets[id] as Sound).load(source, title, icon, count)
     return assets[id]
+  } catch (err) {
+    Sentry.log(`Error in loading sounds: id-${id} source- ${source} - ${JSON.stringify(err)}`)
   }
-  assets[id] = new Sound()
-  await (assets[id] as Sound).load(source, title, icon, count)
-  return assets[id]
 }
 
 export const initSounds = async () => {
   const keys = Object.keys(sounds)
   await Promise.all(keys.map((id: SoundType) => loadSound(id, sounds[id].file, sounds[id].title, sounds[id].icon, sounds[id].count)))
-
 }
 
 export const playSound = async (id: SoundType, force = false): Promise<Sound | void> => {
