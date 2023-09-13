@@ -1,6 +1,9 @@
-import { Logger } from '@baazi-games/rn-services-logger'
-import { config } from '@config'
 import Plotline from 'plotline-engage'
+import { Logger } from '@baazi-games/rn-services-logger'
+import { Device } from '@baazi-games/rn-utils-device'
+
+import { config } from '@config'
+
 import { deeplinkNavigate } from '../deeplink-navigate'
 import { trackEventCleverTap } from './clervertap-events'
 
@@ -13,8 +16,8 @@ export const PLOTLINE_EVENTS = {
   GAME_TABLE_BUY_IN: 'buyin'
 }
 
-const handlePlotlineDeeplink = (navigation, store, params) => {
-  if (Object.keys(params).length > 0) {
+const handlePlotlineDeeplink = (navigation: any, store: any, params: any) => {
+  if (Object.keys(params).length) {
     const plotlineDeepLinkItem = {
       redirectionType: '',
       redirectionParams: {
@@ -30,8 +33,8 @@ const handlePlotlineDeeplink = (navigation, store, params) => {
         signUpCode: '',
         inviteCode: '',
         showHeader: true,
-        extraParams: {}
-      }
+        extraParams: {},
+      },
     }
     plotlineDeepLinkItem.redirectionType = params.redirection_type
     plotlineDeepLinkItem.redirectionParams.redirectionUrl = params.redirection_url || ''
@@ -61,25 +64,27 @@ const handlePlotlineDeeplink = (navigation, store, params) => {
   }
 }
 
-export const initPlotline = async (navigation, store) => {
-  Plotline.init(config.PLOTLINE_API_KEY, String(store.AuthStore.userId))
-  Plotline.setPlotlineRedirectListener((keyValuePairs) => {
-    handlePlotlineDeeplink(navigation, store, keyValuePairs)
-  })
+export const initPlotline = async (navigation: any, store: any) => {
+  if (Device.isFull) {
+    Plotline.init(config.PLOTLINE_API_KEY, String(store.AuthStore.userId))
+    Plotline.setPlotlineRedirectListener((keyValuePairs) => {
+      handlePlotlineDeeplink(navigation, store, keyValuePairs)
+    })
 
-  Plotline.setPlotlineEventsListener((eventName, properties) => {
-    trackEventCleverTap(eventName, store.AuthStore, properties, false)
-  })
+    Plotline.setPlotlineEventsListener((eventName, properties) => {
+      trackEventCleverTap(eventName, store.AuthStore, properties, false)
+    })
+  }
 }
 
 export const logoutPlotline = () => {
-  Plotline.logout()
+  Device.isFull && Plotline.logout()
 }
 
 export const trackPlotlineScreenViewedEvent = (eventName: string) => {
-  Plotline.trackPage(eventName)
+  Device.isFull && Plotline.trackPage(eventName)
 }
 
 export const trackPlotlineEvent = (eventName: string, params = {}) => {
-  Plotline.track(eventName, params)
+  Device.isFull && Plotline.track(eventName, params)
 }
