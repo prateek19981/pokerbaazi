@@ -27,6 +27,7 @@ import { ActivityIndicator, AppState, AppStateStatus, RefreshControl } from 'rea
 
 import ArrowDownIcon from '../../../cashier-withdraw-funds-v2/assets/arrow-down.svg'
 import ArrowDownWhiteIcon from '../../../cashier-withdraw-funds-v2/assets/arrow-down-white.svg'
+import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
 
 interface TransactionSummaryProps {
   statusTitle: string
@@ -187,7 +188,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
           <CustomView style={[styles.RowCentered, styles.JustifyBetween, styles.TaxContainer]}>
               <CustomText style={styles.BreakupTexts}>Taxes </CustomText>
               <CustomText style={styles.BreakupTexts}>
-                {taxes ? '-' + '\u20B9' : ''}
+                {(Number(taxes) > 0 ? '-' : '') + '\u20B9' }
                 {taxes}
               </CustomText>
             </CustomView>
@@ -204,8 +205,8 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
               <CustomView style={styles.TaxesItemContainer}>
                 <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
                 <CustomText style={styles.BreakupDetailTexts}>
-                  {isNegative ? '-' : ''}{value ? '\u20B9' : ''}
-                  {value}
+                  {isNegative ? '-' : ''}{'\u20B9'}
+                  {addCommasToNumber(fixedToDecimal(value, 2, true, true))}
                 </CustomText>
               </CustomView>
             </Fragment>
@@ -220,7 +221,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
               }`}
             </CustomText>
             <CustomView style={styles.RowCentered}>
-              {withdrawBreakupDetails.applicableFeeAmount > withdrawBreakupDetails.finalFeeAmount && (
+              {withdrawBreakupDetails.applicableFeeAmount > withdrawBreakupDetails.finalFeeAmount && withdrawBreakupDetails.applicableFeeAmount > 0 && (
                 <CustomText style={[styles.LineThrough, styles.LightGreySmallText]}>-₹{withdrawBreakupDetails.applicableFeeAmount}</CustomText>
               )}
               {/* <CustomText style={styles.BlueText}>
@@ -309,7 +310,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
   }
   return (
     <CustomView style={styles.DetailContainer}>
-      <ScreenHeader title={'Withdrawal'} onBackButtonPress={onBackButtonPress} />
+      <ScreenHeader title={'Withdraw'} onBackButtonPress={onBackButtonPress} />
       <CustomScrollView
         ref={scrollViewRef}
         refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefreshScrollView} />}

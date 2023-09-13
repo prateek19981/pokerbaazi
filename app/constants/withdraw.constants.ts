@@ -21,7 +21,7 @@ export const WithdrawConfig = {
   },
   [WithdrawType.INITIAL]: {
     type: WithdrawType.INITIAL,
-    note: 'Insant withdrawals up to ₹__AMOUNT__.',
+    note: 'Instant withdrawals up to ₹__AMOUNT__.',
     error: '',
     instantWithdraw: false,
     normalWithdraw: false
@@ -63,7 +63,7 @@ export const WithdrawConfig = {
   },
   [WithdrawType.NO_ERROR]: {
     type: WithdrawType.NO_ERROR,
-    note: 'Insant withdrawals up to ₹__AMOUNT__.',
+    note: 'Instant withdrawals up to ₹__AMOUNT__.',
     error: '',
     instantWithdraw: true,
     normalWithdraw: true

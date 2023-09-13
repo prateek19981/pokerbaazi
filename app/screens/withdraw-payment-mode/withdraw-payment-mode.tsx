@@ -317,7 +317,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
         <CustomButton
           testID={'withdraw-payment-mode-change-default-button'}
           onPress={onProceed}
-          title={'Proceed to Withdraw'}
+          title={'PROCEED TO WITHDRAW'}
           type="solid"
           isLoading={isLoading}
           style={styles.WithdrawButton}

@@ -112,6 +112,7 @@ export const makeStyles = (colors, isDark) =>
     WithdrawButtonText: {
       color: colors.palette.white,
       fontFamily: fonts.medium,
+      fontSize: 14
     } as TextStyle,
     DefaultTag: {
       paddingHorizontal: 5,

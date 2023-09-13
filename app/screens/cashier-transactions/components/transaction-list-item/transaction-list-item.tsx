@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 
 import { CardView, CustomButton, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { addCommasToNumber, animateTiming, convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@utils'
-import { DIALOG_STATE, getTransactionStatusConfig, TransactionType } from '@constants'
+import { DIALOG_STATE, getTransactionStatusConfig, TransactionStatus, TransactionType } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { config } from '@config'
@@ -138,9 +138,10 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
 
   const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType || transaction.creditedAs)
 
-  const isReward = transactionType === 'REWARDS'
+  const isReward = transactionType === TransactionType.REWARDS
   const showBreakup = statusConfig.showBreakup && (transaction.feeDeducted || transaction.tdsDeducted || transaction.creditedAmount)
   const showCashBreakup = statusConfig.showCashBreakup && (transaction.coinsMade || transaction.cashBack || transaction.lbWinnings || transaction.netCashBack)
+  const isDeposit = transactionType === TransactionType.DEPOSIT
 
   const onStatusPress = useRef(() => {
     store.ToasterStore.showDialog({
@@ -154,7 +155,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
 
   const showBreakupIncaseOfWithdraw = (status) => {
     status = status.trim().toUpperCase().replaceAll(/[ -]/g, '_')
-    return status === 'SUCCESS' || status === 'APPROVED'
+    return status === TransactionStatus.SUCCESS || status === TransactionStatus.APPROVED
   }
 
   const getFeeType = () => {
@@ -205,29 +206,30 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
               <DropDownArrow
                 label={statusConfig.dropDownLabel}
                 isVisible={
-                  statusConfig.showDropDown ||
-                  showBreakup ||
-                  (transaction.subType === 'Deposit' && transaction.status === 'Failed' && transaction.gatewayId)
+                  !(isDeposit && transaction.subType === TransactionType.DEPOSIT) &&
+                  (statusConfig.showDropDown ||
+                    showBreakup ||
+                    (transaction.subType === TransactionType.DEPOSIT && transaction.status === TransactionStatus.FAILED && transaction.gatewayId))
                 }
                 isStatusDetailVisible={isStatusDetailVisible}
                 onPress={() => setStatusDetailVisible(!isStatusDetailVisible)}
               />
             </View>
 
-            {(statusConfig.showRevert && !transaction.isFraud) ? (
+            {!isDeposit && ((statusConfig.showRevert && !transaction.isFraud) ? (
               <CustomButton
                 style={styles.RevertContainer}
                 onPress={() => onRevertPress(transaction.transId, transactionType)}
                 title={'Revert'}
               />
-            ) : <CustomView style={styles.RevertContainer} />}
+            ) : <CustomView style={styles.RevertContainer} />)}
           </View>
         </View>
         {isStatusDetailVisible && (transaction.tournament || (transaction.isFraud && transactionType !== TransactionType.WITHDRAWALS) || statusConfig.showDropDown) ? (
           transactionType === TransactionType.WITHDRAWALS ? <WithdrawTransactionStatusBreakup data={statusConfig} transaction={transaction} />
             : <TransactionStatusBreakup data={statusConfig} transaction={transaction} />
         ) : null}
-        {isStatusDetailVisible && transaction.subType === 'Deposit' && transaction.gatewayId ? (
+        {isStatusDetailVisible && transaction.subType === TransactionType.DEPOSIT && transaction.gatewayId ? (
           <CustomText style={styles.SubLabelText}>{`Transaction ID: ${transaction.gatewayId}`}</CustomText>
         ) : null}
       </View>

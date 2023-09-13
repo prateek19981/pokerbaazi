@@ -28,7 +28,7 @@ export const LinkUpiTile = ({ containerStyle = {}, onActionPress, animated = fal
   const animateAgain = () => {
     'worklet'
     width.value = 0
-    width.value = withRepeat(withTiming(ANIMATION_WIDTH, { duration: 1000 }), 2)
+    width.value = withRepeat(withTiming(ANIMATION_WIDTH, { duration: 1000 }), 4)
   }
 
   const SlideAnimation = useCallback(() => {

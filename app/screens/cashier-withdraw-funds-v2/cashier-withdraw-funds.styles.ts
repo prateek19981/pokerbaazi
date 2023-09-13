@@ -5,6 +5,9 @@ import { CustomImageStyle } from '@components'
 
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
+    Flex1: {
+      flex: 1,
+    } as ViewStyle,
     Flex: {
       flex: 1,
       backgroundColor: isDark ? colors.palette.black81C : colors.palette.white,

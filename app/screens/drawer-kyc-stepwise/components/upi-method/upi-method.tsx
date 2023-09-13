@@ -34,7 +34,7 @@ interface KycHeaderProps {
 function validateUPI(upi) {
   // UPI format: alphanumeric characters, dots, and @ symbol allowed
   // const upiRegex = /[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z]{2,64}/
-  const upiRegex = /^[a-zA-Z0-9.-_]{2,80}@[a-zA-Z._]{2,20}$/
+  const upiRegex = /^[a-zA-Z0-9._-]{2,80}@[a-zA-Z._]{2,20}$/
 
   // Length should be between 5 and 50 characters
   // if (upi.length < 5 || upi.length > 50) {

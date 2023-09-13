@@ -56,7 +56,7 @@ export default {
   ENABLE_AUDIO: true,
 
   // M-SITE PAGES
-  BALANCE_MECHANICS: 'https://mobile.pokerbaazi.com/static-web/faq.html',
+  BALANCE_MECHANICS: 'https://msite.pokerbaazi.com/depositwithdrawfaq',
   HOW_TO_PLAY_POKER: 'https://mobile.pokerbaazi.com/static-web/how-to-play.html',
   HELP_DESK: 'https://mobile.pokerbaazi.com/static-web/faq.html',
   FAQ: 'https://mobile.pokerbaazi.com/static-web/faq.html',

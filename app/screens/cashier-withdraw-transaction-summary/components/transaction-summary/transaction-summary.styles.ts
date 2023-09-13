@@ -388,7 +388,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       marginVertical: 16,
       height: 1,
       width: '100%',
-      borderColor: colors.palette.black10,
+      borderColor: isDark ? colors.palette.white20 : colors.palette.black10,
       borderStyle: 'dashed',
       borderWidth: 1,
     },

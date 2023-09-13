@@ -18,6 +18,7 @@ import { observer } from 'mobx-react-lite'
 import ArrowDownIcon from '../../assets/arrow-down.svg'
 import ArrowDownWhiteIcon from '../../assets/arrow-down-white.svg'
 import ThunderboltIcon from '../../assets/thurnder-bolt-icon.svg'
+import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
 
 type WithdrawTypeModalProps = {
   isVisible: boolean
@@ -260,7 +261,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
             <CustomView style={[styles.RowCentered, styles.JustifyBetween, styles.TaxContainer]}>
               <CustomText style={styles.BreakupTexts}>Taxes </CustomText>
               <CustomText style={styles.BreakupTexts}>
-                {taxes ? '-' + '\u20B9' : ''}
+                {(Number(taxes) > 0 ? '-' : '') + '\u20B9'}
                 {taxes}
               </CustomText>
             </CustomView>
@@ -277,8 +278,8 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
                 <CustomView style={styles.TaxesItemContainer}>
                   <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
                   <CustomText style={styles.BreakupDetailTexts}>
-                    {isNegative ? '-' : ''}{value ? '\u20B9' : ''}
-                    {value}
+                    {isNegative ? '-' : ''}{'\u20B9'}
+                    {addCommasToNumber(fixedToDecimal(value, 2, true, true))}
                   </CustomText>
                 </CustomView>
               </Fragment>
@@ -293,7 +294,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
                 }`}
               </CustomText>
               <CustomView style={styles.RowCentered}>
-                {withdrawDetails.applicableFeeAmount > withdrawDetails.finalFeeAmount && (
+                {withdrawDetails.applicableFeeAmount > withdrawDetails.finalFeeAmount && withdrawDetails.applicableFeeAmount > 0 && (
                   <CustomText style={[styles.LineThroughBreakupDetail, styles.LightGreySmallText]}>-₹{withdrawDetails.applicableFeeAmount}</CustomText>
                 )}
                 {withdrawDetails.finalFeeAmount > 0 ? <CustomText style={styles.RedText}>{'-' + '\u20B9' + withdrawDetails.finalFeeAmount}</CustomText>

@@ -573,9 +573,11 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     return (
       <CustomView testID='cashier-withdraw-funds-daily-transaction-progress'>
         <CustomView style={[styles.DailyLimitContainer, styles.CenteredRow]}>
-          <CustomText style={styles.SectionHeading}>{'Instant withdrawal amount left for today'}</CustomText>
+          <CustomView style={styles.Flex1}>
+            <CustomText style={styles.SectionHeading}>{'Instant withdrawal amount left for today'}</CustomText>
+          </CustomView>
           <CustomText style={styles.SectionBoldText}>
-            ₹{convertNumberToCommasKLC(dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed, false, true)} out of ₹
+            {'  '}₹{convertNumberToCommasKLC(dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed, false, true)} out of ₹
             {convertNumberToCommasKLC(dailyTransactionAmountLimit, false, true)}
           </CustomText>
         </CustomView>
@@ -816,16 +818,16 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         taxBreakup={[
           {
             info: 'TDS Exempted Limit',
-            value: addCommasToNumber(fixedToDecimal(nonTaxableAmount, 2, true, true)),
+            value: nonTaxableAmount
           },
           {
             info: 'Taxable Amount',
-            value: addCommasToNumber(fixedToDecimal(taxableAmount, 2, true, true)),
+            value: taxableAmount
           },
           {
             info: `TDS on winnings @${tdsPercentage || 30}%`,
-            value: addCommasToNumber(fixedToDecimal(tds, 2, true, true)),
-            isNegative: true
+            value: tds,
+            isNegative: tds > 0
           },
         ]}
         instantWithdraw={instant}

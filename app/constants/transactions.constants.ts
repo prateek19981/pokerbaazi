@@ -105,6 +105,14 @@ export const WithdrawDropdownType = {
   FAILED: 'FAILED'
 }
 
+export const TransactionStatus = {
+  NORMAL: 'NORMAL',
+  PENDING: 'PENDING',
+  SUCCESS: 'SUCCESS',
+  FAILED: 'FAILED',
+  APPROVED: 'APPROVED'
+}
+
 const WithdrawalConfig = {
 
   ...DefaultConfig,

@@ -15,7 +15,6 @@ import SuccessLottie from './assets/success-lottie.json'
 import ProcessingLottie from './assets/in-progress.json'
 import FailedIcon from './assets/failed-icon.svg'
 
-import { addCommasToNumber, convertNumberToCommasKLC, fixedToDecimal } from '@baazi-games/js-common-utils'
 import { SourcePropType } from 'app/components/custom-lottie-view/custom-lottie-view.props'
 import { REDIRECTION_TYPE, TRACK_EVENTS, deeplinkNavigate, secureMobileNo, trackEventCleverTap } from '@utils'
 import { StackActions, useNavigation } from '@react-navigation/native'
@@ -405,16 +404,16 @@ export const WithdrawTransactionSummary = observer(() => {
       breakup={[
         {
           info: 'TDS Exempted Limit',
-          value: addCommasToNumber(fixedToDecimal(nonTaxableAmount, 2, true, true)),
+          value: nonTaxableAmount
         },
         {
           info: 'Taxable Amount',
-          value: addCommasToNumber(fixedToDecimal(taxableAmount, 2, true, true)),
+          value: taxableAmount
         },
         {
           info: `TDS on winnings @${tdsPercentage || 30}%`,
-          value: addCommasToNumber(fixedToDecimal(withdrawStatusData.tds_amount || tds, 2, true, true)),
-          isNegative: true
+          value: withdrawStatusData.tds_amount || tds,
+          isNegative: tds > 0 || withdrawStatusData.tds_amount > 0
         },
       ]}
       modeType={withdrawStatusData.process_type || (isInstantWithdraw ? 'instant' : 'normal')}

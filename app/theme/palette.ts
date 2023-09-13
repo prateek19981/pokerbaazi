@@ -241,6 +241,7 @@ export const palette = {
   whiteO1: 'rgba(255, 255, 255, 0.1)',
   white02: 'rgba(255, 255, 255, 0.02)',
   white15: 'rgba(255, 255, 255, 0.15)',
+  white20: 'rgba(255, 255, 255, 0.20)',
   white31: '#FFFFFF31',
   whiteA0: '#A3A0A0',
   whiteAD: '#ADADAD',

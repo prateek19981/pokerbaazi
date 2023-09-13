@@ -120,5 +120,4 @@ export const coreEnv = {
   },
 
   PLOTLINE_API_KEY: 'MDJjMDUzZGMtNTc0Yi00YzRiLTlmZmYtMDc5ZWFkMjMzNGZl',
-
 }
