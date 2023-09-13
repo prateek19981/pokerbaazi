@@ -11,7 +11,7 @@ import { styles, PLAYER_WIDTH } from './status-labels.styles'
 export interface StatusLabelsVars {
   playerTurnValue: React.MutableRefObject<string>,
   blackoutProgress: SharedValue<number>,
-  sitoutProgress: SharedValue<number>,
+  badgeProgress: SharedValue<number>,
 }
 
 export enum StatusLabelsType {
@@ -32,6 +32,11 @@ export enum StatusLabelsType {
   DisconnectedTime = 'disconnectedTime',
 }
 
+const ICON_SIT_OUT = 'image_sitting_out'
+const ICON_DICONNECT = 'image_disconnected'
+
+type BadgeType = 'sitOut' | 'disconnect'
+
 export type BlockPlayerTurnsBadge = `${StatusLabelsType}`
 
 export interface StatusLabelsRef {
@@ -39,10 +44,10 @@ export interface StatusLabelsRef {
   getVariables?: () => StatusLabelsVars,
   showPlayerTurn: (animate: boolean, status: BlockPlayerTurnsBadge) => void,
   showBlackout: (visibility?: boolean, animate?: boolean) => void
-  showSitout: (animate: boolean, visibility: boolean) => void
+  showBadge: (animate: boolean, visibility: boolean, type?: BadgeType) => void
   setNoteVisibility: (animate: boolean, visibility: boolean) => void
   resetNote: (animate?: boolean) => Promise<void>
-  resetSitout: (animate?: boolean) => Promise<void>
+  resetBadge: (animate?: boolean) => Promise<void>
   resetPlayerTurn: (animate?: boolean) => Promise<void>
   reset: (animate?: boolean) => Promise<void>
   hide: (animate?: boolean)=> Promise<void>
@@ -80,15 +85,17 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const { style, blocksNotInitialized, duration: DURATION } = props
 
   const blackoutProgress = useSharedValue(0, true)
-  const sitoutProgress = useSharedValue(0, true)
+  const badgeProgress = useSharedValue(0, true)
   const noteIndicatorValue = useSharedValue(0, true)
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
 
   const [badgeData, setBadgeData] = useState(badges[StatusLabelsType.None])
 
+  const [statusIcon, setStatusIcon] = useState(images[ICON_SIT_OUT])
+
   const iconContainerStyle = useAnimatedStyle(() => {
     return {
-      opacity: sitoutProgress.value
+      opacity: badgeProgress.value
     }
   })
 
@@ -130,7 +137,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       return {
         playerTurnValue,
         blackoutProgress,
-        sitoutProgress,
+        badgeProgress,
       }
     },
 
@@ -149,8 +156,9 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       await animateTiming(blackoutProgress, visibility ? 1 : 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
     },
 
-    showSitout: async (animate = true, visibility = true) => {
-      await animateTiming(sitoutProgress, visibility ? 1 : 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
+    showBadge: async (animate = true, visibility = true, type = 'sitOut') => {
+      setStatusIcon(images[type === 'disconnect' ? ICON_DICONNECT : ICON_SIT_OUT])
+      await animateTiming(badgeProgress, visibility ? 1 : 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
     },
 
     setNoteVisibility: async (animate, value = false) => {
@@ -161,8 +169,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       await animateTiming(noteIndicatorValue, 0, animate && { duration: DURATION.RESET })
     },
 
-    resetSitout: async (animate = true) => {
-      await animateTiming(sitoutProgress, 0, animate && { duration: DURATION.RESET })
+    resetBadge: async (animate = true) => {
+      await animateTiming(badgeProgress, 0, animate && { duration: DURATION.RESET })
     },
 
     resetBlackout: async (animate = true) => {
@@ -180,7 +188,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
       await Promise.all([
         animateTiming(blackoutProgress, 0, timingConfig),
-        animateTiming(sitoutProgress, 0, timingConfig),
+        animateTiming(badgeProgress, 0, timingConfig),
         animateTiming(noteIndicatorValue, 0, timingConfig)
       ])
 
@@ -194,7 +202,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
       await Promise.all([
         animateTiming(blackoutProgress, 0, timingConfig),
-        animateTiming(sitoutProgress, 0, timingConfig),
+        animateTiming(badgeProgress, 0, timingConfig),
         animateTiming(noteIndicatorValue, 0, timingConfig)
       ])
 
@@ -207,7 +215,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   return (
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
       <ReanimatedCustomImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
-      <ReanimatedCustomImage source={images['image_sitting_out']} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
+      <ReanimatedCustomImage source={statusIcon} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
       {!!badgeData.title && <CustomText style={[styles.Badge, badgeData.style]} numberOfLines={1}>{badgeData.title}</CustomText>}
       <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
       {props.children}

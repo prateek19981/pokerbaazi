@@ -61,7 +61,7 @@ function getBetChipsInfo(this: RoomHandler, params: any) {
 
 function getUserStateInfo(this:RoomHandler, params:any) {
   const user = this.userList.find(user => user.seatId === (params.seatId - 1))
-  if (user?.state === 'sitOut') {
+  if (['sitOut', 'disconnectedNotPlaying'].includes(user.state)) {
     const currentUser = !!user && user.username === sfsLoginDetails.username
     return {
       seatId: this.parseInt(params.seatId) - 1,

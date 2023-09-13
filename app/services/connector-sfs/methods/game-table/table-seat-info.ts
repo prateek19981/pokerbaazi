@@ -5,10 +5,12 @@ import { sfsLoginDetails } from '../../sfs-login-details'
 import { GAME_TYPE, LOBBY_ID } from '@constants'
 
 function getUserCaption(this: RoomHandler, user) {
-  if (['Sitout', 'Disconnected'].includes(user.caption)) {
+  if (user.caption === 'Sitout') {
     return 'sitOut'
   } else if (user.lastAction === 'Fold') {
     return 'fold'
+  } else if (user.caption === 'Disconnected' && !user.isPlaying) {
+    return 'disconnectedNotPlaying'
   } else if (user.caption === 'Inuse') {
     return this.roomProperties?.gameType === GAME_TYPE.ZOOM_GAME ? 'none' : user.isPlaying ? 'none' : 'waitingForBlinds'
   } else {

@@ -144,7 +144,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         await playerSeat.setVisibility(animate, true)
       }
 
-      if (['fold', 'waitingForBlinds', 'sitOut'].includes(status) || isSitOut) {
+      if (['fold', 'waitingForBlinds', 'sitOut', 'disconnectedNotPlaying'].includes(status) || isSitOut) {
         player.getVisibility() && await playerStatus.showBlackout(animate, true)
       } else {
         await playerStatus.showBlackout(animate, false)
@@ -166,11 +166,16 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       }
 
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy', 'none'].includes(status)) {
-        await playerStatus.showSitout(animate, false)
+        await playerStatus.showBadge(animate, false)
       }
       if ((['sitOut'].includes(status) || isSitOut) && player.getVisibility()) {
-        await playerStatus.showSitout(animate, true)
+        await playerStatus.showBadge(animate, true)
       }
+
+      if (status === 'disconnectedNotPlaying' && player.getVisibility()) {
+        await playerStatus.showBadge(animate, true, 'disconnect')
+      }
+
     } catch (error) {
       console.log('Error Status Update', error)
     }
@@ -592,7 +597,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             const status = player.getStatus()
             await Promise.all([
               player.handStrength(shouldAnimate, []),
-              status.resetSitout(shouldAnimateOnReset),
+              status.resetBadge(shouldAnimateOnReset),
               status.resetPlayerTurn(shouldAnimateOnReset),
               status.resetBlackout(shouldAnimateOnReset),
             ])
@@ -894,7 +899,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             const player = blocks.player?.current?.getByIndex(user.seatId)
             if (!player) return
             player?.setBalance(user.stake)
-            if (['muck', 'sitOut'].includes(user.state) || user.isSitOut) {
+            if (['muck', 'sitOut', 'disconnectedNotPlaying'].includes(user.state) || user.isSitOut) {
               await statusUpdate(shouldAnimate, user.seatId, user.state, user.isSitOut)
             }
           })
