@@ -331,7 +331,8 @@ export class RoomHandler extends SfSBaseConnector {
   setWaitForBigBlindState = autoPostBB.requestMethod
   userActionRequest = userAction.requestMethod
   setRit = runItTwice.requestMethod
-  updatePlayerNotes = playerNotes.requestMethod
+  updatePlayerNotes = playerNotes.updateRequestMethod
+  getPlayerNotes = playerNotes.getRequestMethod
   advancePlayerActionRequest = advancePlayerAction.requestMethod
   joinGameRequestAfterSitOut = joinGameAfterSitOut.requestMethod
   lobbyDummyRequest = lobbyDummyRequest

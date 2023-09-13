@@ -1,8 +1,7 @@
-import get from 'lodash/get'
 import { PLAYER_NOTES_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-function processPlayerNotes(this: RoomHandler, response) {
+function processPlayerNotes(this: RoomHandler, response: any) {
   const result = { userNotes: [], timestamp: 0, userName: null }
   const notes = {}
 
@@ -21,7 +20,7 @@ function processPlayerNotes(this: RoomHandler, response) {
         message: this.decodeBase64(this.parseString(player.message)),
       }
     }
-    result.userName = response?.userName || get(players, '[0].opponentUsername', null)
+    result.userName = response?.userName || players[0]?.opponentUsername
     result.timestamp = response.timestamp
     this.gameState.updateGameState('table-update-user-notes', { _userNotes: result.userNotes, _playerUserNotes: notes })
     this.fireAnimationEvent('table-user-update-player-notes', result)
@@ -30,7 +29,7 @@ function processPlayerNotes(this: RoomHandler, response) {
   return result
 }
 
-async function playerNotesRequest(this: RoomHandler, opponentUsername, message, color) {
+async function updatePlayerNotesRequest(this: RoomHandler, opponentUsername: any, message: string, color: string) {
   try {
     const params: any = { opponentUsername }
     if (message || message === '') {
@@ -39,10 +38,8 @@ async function playerNotesRequest(this: RoomHandler, opponentUsername, message, 
     if (color || color === '') {
       params.color = this.encodeBase64(color)
     }
-    const data = {
-      notes: params,
-      type: 'addOrUpdate',
-    }
+    const data = { notes: params, type: 'addOrUpdate' }
+
     const responseObj: any = await this.emitAsync(
       PLAYER_NOTES_REQUEST,
       data,
@@ -50,7 +47,7 @@ async function playerNotesRequest(this: RoomHandler, opponentUsername, message, 
       [
         {
           triggerAction: PLAYER_NOTES_REQUEST,
-          processMethod: (res) => res,
+          processMethod: (res: any) => res,
         },
       ],
       10000,
@@ -70,8 +67,37 @@ async function playerNotesRequest(this: RoomHandler, opponentUsername, message, 
   }
 }
 
+async function getPlayerNotesRequest(this: RoomHandler) {
+  try {
+    const data = { type: 'fetch' }
+
+    const responseObj: any = await this.emitAsync(
+      PLAYER_NOTES_REQUEST,
+      data,
+      this.room.name,
+      [
+        {
+          triggerAction: PLAYER_NOTES_REQUEST,
+          processMethod: (res: any) => res,
+        }
+      ]
+    )
+    const response = responseObj[PLAYER_NOTES_REQUEST]
+
+    if (response?.isSuccess) {
+      processPlayerNotes.call(this, response)
+      return { success: true }
+    } else {
+      return { success: false }
+    }
+  } catch (err) {
+    return { success: false }
+  }
+}
+
 export default {
-  requestMethod: playerNotesRequest,
+  updateRequestMethod: updatePlayerNotesRequest,
+  getRequestMethod: getPlayerNotesRequest,
   responseHandlers: [{
     triggerAction: PLAYER_NOTES_REQUEST,
     processMethod: processPlayerNotes,

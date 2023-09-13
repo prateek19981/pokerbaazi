@@ -424,7 +424,11 @@ async function processGameSeatInfo(this:RoomHandler, params) {
     }
   }
 
-  seatDataList.forEach((user) => {
+  let refreshNotes = false
+
+  seatDataList.forEach((user: any) => {
+    refreshNotes = refreshNotes || !!this.userList.find(existingUser => existingUser.userName === user.username && existingUser.caption !== user.caption && user.caption === 'Inuse')
+
     const state = getUserCaption.call(this, user)
     const userData = getUserData.call(this, user.userName)
     result.seats.push({
@@ -436,11 +440,14 @@ async function processGameSeatInfo(this:RoomHandler, params) {
       level: this.parseString(userData.level),
       device: this.parseString(userData.device || 'Mobile'),
       location: this.parseString(userData.location),
-      state,
       cards: getUserCards.call(this, user.userName),
+      caption: user.caption,
+      state,
     })
   })
-
+  if (refreshNotes) {
+    this.getPlayerNotes()
+  }
   result.seats = [...result.seats]
 
   result.timestamp = params.timestamp
