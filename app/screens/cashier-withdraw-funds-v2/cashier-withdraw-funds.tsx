@@ -438,8 +438,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     trackEventCleverTap(TRACK_EVENTS.WITHDRAWAL_SCREEN_TABS_CLICKED, store.AuthStore, { tabs: 'faq' }, true, true)
     navigation.navigate('BrowserView', {
       uri: config.BALANCE_MECHANICS,
-      title: 'Balance Mechanics',
-      showHeader: false,
+      title: 'FAQ',
+      showHeader: true,
     })
   }
 
