@@ -1,4 +1,4 @@
-import React, { forwardRef, FunctionComponent, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, FunctionComponent, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { StatusBar, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import RNBootSplash from 'react-native-bootsplash'
@@ -17,6 +17,7 @@ import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
 const APP_VERSION_KEY = 'APP_VERSION'
 const IS_VIDEO_SPLASH = true
 const IS_DARK_THEME = true
+const VIDEO_SPLASH_DURATION = 4 * 1000 // for the splash video of duration of 7.106 sec running on 2x
 
 const APP_LAUNCH_PROGRESS = {
   NATIVE_SPLASH: { START: 10, END: 20, TEXT: 'Initializing' },
@@ -77,6 +78,15 @@ const ImageSplash = forwardRef(({ isLock, queueRef, styles, isDark }: any, ref) 
 })
 
 const VideoSplash = ({ onVideoCompleted, styles }) => {
+  const timeout = useRef(null)
+
+  // Splash Video doesn't work during a phone call (on Android only)
+  // this marks the video as complete in such a case after the duration of current video
+  useEffect(() => {
+    timeout.current = setTimeout(() => onVideoCompleted(), VIDEO_SPLASH_DURATION)
+    return () => clearTimeout(timeout.current)
+  }, [])
+
   const onPlaybackStatusUpdate = event => event.didJustFinish && onVideoCompleted()
 
   return (
