@@ -355,7 +355,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   const CardSection = useMemo(() => {
     return (
       <Fragment key={'CardSection'}>
-        <CustomText style={styles.CommonTitle}>{`Cards & Debit Cards`}</CustomText>
+        <CustomText style={styles.CommonTitle}>{`Credit & Debit Cards`}</CustomText>
         <View style={styles.SaveCardSectionContainer}>
           {savedCardsList?.length ? <AddedCardList onPayPress={onSavedCardPay} cards={savedCardsList} onDeleteCard={onDeleteCard} /> : null}
           <AddNewButton

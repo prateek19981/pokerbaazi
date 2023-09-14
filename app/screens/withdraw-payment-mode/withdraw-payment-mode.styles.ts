@@ -1,3 +1,4 @@
+import { Device } from '@baazi-games/rn-utils-device'
 import { fonts } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
@@ -105,7 +106,7 @@ export const makeStyles = (colors, isDark) =>
     WithdrawButton: {
       padding: 14,
       margin: 14,
-      marginVertical: 20,
+      marginBottom: (Device.insetBottom || 10),
       borderRadius: 8,
       backgroundColor: colors.palette.green0F,
     } as ViewStyle,

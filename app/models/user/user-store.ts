@@ -558,6 +558,7 @@ const userActions = (self) => ({
       const kycResponse = yield self.initKyc(screenId, payload)
       if (kycResponse) {
         if (kycResponse.message) {
+          yield self.getKycRemainingSteps()
           self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
           return true
         }

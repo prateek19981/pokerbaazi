@@ -101,16 +101,16 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
     const checkedIcon = selected ? 'radio-checked' : 'radio-unchecked'
     const isDisabled = isLoading || disabled
     return (
-      <CustomView testID={testId} style={!isDisabled ? styles.ModeContainer : styles.DisabledModeContainer}>
+      <CustomTouchableOpacity testID={testId} style={!isDisabled ? styles.ModeContainer : styles.DisabledModeContainer} onPress={!isDisabled ? onPress : null} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
         <View style={styles.UpiMainRow}>
-          <CustomTouchableOpacity onPress={!isDisabled ? onPress : null} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+          <View>
             <Icon name={checkedIcon} style={selected ? styles.CheckedIcon : styles.UncheckedIcon} />
-          </CustomTouchableOpacity>
+          </View>
 
           <CustomView style={styles.TitlesContainer}>
             <CustomText style={styles.ModeTitle}>
               {title}
-              {'  '}
+              {/* {'  '} */}
               {defaultMode && (
                 <CustomView style={styles.DefaultTag}>
                   <CustomText style={styles.DefaultTagText}>DEFAULT</CustomText>
@@ -140,7 +140,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
             </CustomTouchableOpacity>
           )}
         </View>
-      </CustomView>
+      </CustomTouchableOpacity>
     )
   }
 
@@ -153,9 +153,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
     setIsLoading(true)
     const kycResponse = await store.UserStore.verifyUpi(screenId, payload)
     if (kycResponse) {
-      await store.UserStore.getKycRemainingSteps()
-      store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
-      navigation.pop()
+      navigation.goBack()
     }
     setIsLoading(false)
   }
@@ -214,11 +212,11 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
   }
 
   const UpiSubtitle = verifiedUpi || withdrawalsUptoMessage
+  const bankModeTitle = verifiedBankAccount ? bankName ? (bankName + ' ') : '' : '+ Add Bank Account Details'
   return (
     <CustomView style={styles.Container}>
       <ScreenHeader title={'Select Payment Mode'} />
 
-      {/* <CustomText style={styles.Heading}>Select Default Payment Mode</CustomText> */}
       {/* { UPI } */}
       <CustomView style={styles.ContentContainer}>
         <CustomView style={styles.ParentContainer}>
@@ -238,7 +236,6 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
                 if (verifiedUpi) {
                   setSelectedMode(KycPaymentMethods.UPI)
                 } else {
-                  // setSelectedMode(KycPaymentMethods.UPI)
                   navigation.navigate('CashierEditPaymentMode', { selectedMode: KycPaymentMethods.UPI, editing: false })
                 }
                 setButtonDisabled(false)
@@ -275,14 +272,14 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
           <Mode
             testId={`withdraw-payment-mode-bank-${verifiedBankAccount ? 'default' : 'add'}`}
             mode={verifiedBankAccount ? 'default' : 'new'}
-            title={verifiedBankAccount ? bankName : '+ Add Bank Account Details'}
+            // title={verifiedBankAccount ? bankName : '+ Add Bank Account Details'}
+            title={bankModeTitle}
             subtitle={verifiedBankAccount || noBankAddedMessage}
             borderColor={colors.palette.black212 + '1A'}
             onPress={() => {
               if (verifiedBankAccount) {
                 setSelectedMode(KycPaymentMethods.BANK)
               } else {
-                // setSelectedMode(KycPaymentMethods.BANK)
                 navigation.navigate('CashierEditPaymentMode', { selectedMode: KycPaymentMethods.BANK, editing: false })
               }
               setButtonDisabled(false)

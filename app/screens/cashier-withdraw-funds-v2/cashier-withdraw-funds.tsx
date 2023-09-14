@@ -620,6 +620,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const CustomBankIcon = getIcon(String(bankDetails?.ifscCode).substring(0, 4))
 
+  const bankName = bankDetails?.bankName ? bankDetails?.bankName + '\n' : ''
+
   return (
     <CustomView style={styles.Flex}>
       <ScreenHeader title={'Withdraw'} />
@@ -714,7 +716,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 {isUPIDefault() ? <CustomView style={styles.UpiIconContainer}>{isDark ? <UpiWhiteIcon /> : <UpiBlackIcon />}</CustomView>
                   : <CustomView style={styles.BankIconContainer}><CustomBankIcon fill={isDark ? 'white' : colors.palette.black212}/></CustomView> }
                 <CustomText style={[styles.ModeTitle, withdrawState.type === WithdrawType.UPI_LIMIT_EXCEED && upiDisableOpacityStyle]}>
-                  {(isUPIDefault() ? fullName : bankDetails.bankName) + '\n'}
+                  {(isUPIDefault() ? fullName + '\n' : bankName)}
                   <CustomView style={styles.FlexDirectionRow}>
                     <CustomText style={styles.AccountNo}>
                       {isUPIDefault() ? bankDetails.upi : secureMobileNo(bankDetails.accountNumber, 0, 4)}

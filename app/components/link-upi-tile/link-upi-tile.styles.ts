@@ -54,7 +54,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       width: 15,
       height: '120%',
       overflow: 'hidden',
-      backgroundColor: isDark ? colors.palette.black1D1 : colors.palette.whiteF9,
+      backgroundColor: isDark ? colors.palette.black1D1 : colors.palette.whiteT90,
       transform: [{ rotateZ: '-160deg' }, { translateX: 22 }]
     }
   })

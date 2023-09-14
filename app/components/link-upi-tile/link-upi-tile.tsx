@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useEffect } from 'react'
 import { CustomText, CustomTouchableOpacity, CustomView } from '@components'
 import UpiWhiteIcon from './assets/upi.svg'
 import UpiBlackIcon from './assets/upi-black.svg'
@@ -25,15 +25,19 @@ export const LinkUpiTile = ({ containerStyle = {}, onActionPress, animated = fal
     }
   })
 
-  const animateAgain = () => {
+  const animateAgain = useCallback(() => {
     'worklet'
     width.value = 0
-    width.value = withRepeat(withTiming(ANIMATION_WIDTH, { duration: 1000 }), 4)
-  }
+    width.value = withRepeat(withTiming(ANIMATION_WIDTH, { duration: 1000 }), 3)
+  }, [])
+
+  useEffect(() => {
+    animateAgain()
+  }, [])
 
   const SlideAnimation = useCallback(() => {
     return (
-      <Animated.View entering={SlideInLeft.duration(1000).withCallback(animateAgain)} style={animateStyle}>
+      <Animated.View style={animateStyle}>
 
       <CustomView style={styles.SlideAnimation}></CustomView>
 
