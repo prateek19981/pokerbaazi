@@ -73,7 +73,7 @@ const TransactionItemFooter = ({ transaction, showBreakup, showCashBreakup, isSt
   const detailsStyle = useAnimatedStyle(() => {
     return {
       opacity: animatedValue.value,
-      height: animatedValue.value * (showCashBreakup ? 140 : 72)
+      height: animatedValue.value * (showCashBreakup ? 140 : 60)
     }
   })
 
@@ -161,9 +161,9 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
   const getFeeType = () => {
     if (transactionType !== TransactionType.WITHDRAWALS) return ''
     if (transaction.isRefunded) {
-      return 'Withdrawal Fee Refunded'
+      return 'Fee Refunded'
     }
-    return transaction.feeType === 'instant_withdraw_fee' ? 'Instant Withdraw Fee' : transaction.feeType === 'normal_withdraw_fee' ? 'Standard Withdraw Fee' : transaction.feeType === 'deposit_fee' ? 'Deposit Fee' : ''
+    return transaction.feeType === 'instant_withdraw_fee' ? 'Fee' : transaction.feeType === 'normal_withdraw_fee' ? 'Fee' : transaction.feeType === 'deposit_fee' ? 'Deposit Fee' : ''
   }
 
   return (

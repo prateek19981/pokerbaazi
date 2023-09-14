@@ -474,12 +474,12 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const renderLimitItem = (item, index) => {
-    if (item.coinsGeneratedMin > 1000000) {
-      return null
-    }
+    // if (item.coinsGeneratedMin > 1000000) {
+    //   return null
+    // }
     const min = item.coinsGeneratedMin > 0 ? convertNumberToCommasKLC(item.coinsGeneratedMin) : ""
-    const max = item.coinsGeneratedMin < 1000000 ? addCommasToNumber(item.coinsGeneratedMax) : ""
-    const separator = item.coinsGeneratedMin === 0 ? "Upto " : item.coinsGeneratedMax > 1000000 ? " & Above" : " - "
+    const max = index !== withdrawLimits.length - 1 ? addCommasToNumber(item.coinsGeneratedMax) : ""
+    const separator = item.coinsGeneratedMin === 0 ? "Upto " : index === withdrawLimits.length - 1 ? " & Above" : " - "
     return (
       <View key={index} style={styles.PopUpRowView}>
         <View style={styles.PopUpFirstColumnBoxView}>
@@ -596,7 +596,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const onChangeWithdrawalAmount = (text) => {
     if (/^\d*$/.test(text)) {
-      setWithdrawalAmount(text)
+      const strToNum = parseInt(text)
+      const value = (isNaN(strToNum) || strToNum === 0) ? '' : String(strToNum)
+      setWithdrawalAmount(value)
     }
   }
 
@@ -664,7 +666,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                     containerStyle={styles.WithdrawInput}
                     style={styles.InputStyle}
                     isUnderline={false}
-                    placeholder={`₹ Min. Amount ${minimumWithdrawAllowed}`}
+                    placeholder={`Min. Amount ₹${minimumWithdrawAllowed}`}
                     isAnimationRequired={false}
                     keyboardType="number-pad"
                     leftIcon={withdrawalAmount ? '₹' : ''}
@@ -825,7 +827,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             value: taxableAmount
           },
           {
-            info: `TDS on winnings @${tdsPercentage || 30}%`,
+            info: `TDS on Winnings @${tdsPercentage || 30}%`,
             value: tds,
             isNegative: tds > 0
           },

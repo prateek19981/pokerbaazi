@@ -69,7 +69,7 @@ export const CashierTransactions: React.FunctionComponent<CashierTransactionsPro
       DIALOG_STATE.REQUESTED,
       [
         {
-          actionText: 'CANCEl',
+          actionText: 'Cancel',
           action: () => {},
           style: { button: styles.CancelRevertButton, text: styles.CancelRevertText },
         },

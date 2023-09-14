@@ -274,12 +274,12 @@ export const WithdrawTransactionSummary = observer(() => {
   }
 
   const renderLimitItem = (item, index) => {
-    if (item.coinsGeneratedMin > 1000000) {
-      return null
-    }
+    // if (item.coinsGeneratedMin > 1000000) {
+    //   return null
+    // }
     const min = item.coinsGeneratedMin > 0 ? convertNumberToCommasKLC(item.coinsGeneratedMin) : ""
-    const max = item.coinsGeneratedMin < 1000000 ? addCommasToNumber(item.coinsGeneratedMax) : ""
-    const separator = item.coinsGeneratedMin === 0 ? "Upto " : item.coinsGeneratedMax > 1000000 ? " & Above" : " - "
+    const max = index !== withdrawLimits.length - 1 ? addCommasToNumber(item.coinsGeneratedMax) : ""
+    const separator = item.coinsGeneratedMin === 0 ? "Upto " : index === withdrawLimits.length - 1 ? " & Above" : " - "
     return (
       <CustomView key={index} style={styles.PopUpRowView}>
         <CustomView style={styles.PopUpFirstColumnBoxView}>
@@ -411,7 +411,7 @@ export const WithdrawTransactionSummary = observer(() => {
           value: taxableAmount
         },
         {
-          info: `TDS on winnings @${tdsPercentage || 30}%`,
+          info: `TDS on Winnings @${tdsPercentage || 30}%`,
           value: withdrawStatusData.tds_amount || tds,
           isNegative: tds > 0 || withdrawStatusData.tds_amount > 0
         },

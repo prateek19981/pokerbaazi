@@ -124,7 +124,7 @@ const WithdrawalConfig = {
     showBreakup: true,
     dropDownList: [
       {
-        label: 'Withdrawal type',
+        label: 'Withdrawal Type',
         subLabel: '__WITHDRAWAL_TYPE__',
         type: WithdrawDropdownType.PENDING
         // active: true
@@ -144,7 +144,7 @@ const WithdrawalConfig = {
     showBreakup: true,
     dropDownList: [
       {
-        label: 'Withdrawal type',
+        label: 'Withdrawal Type',
         subLabel: '__WITHDRAWAL_TYPE__',
         type: WithdrawDropdownType.PENDING
         // active: true
@@ -165,7 +165,7 @@ const WithdrawalConfig = {
     showRevert: true,
     dropDownList: [
       {
-        label: 'Withdrawal type',
+        label: 'Withdrawal Type',
         subLabel: '__WITHDRAWAL_TYPE__',
         type: WithdrawDropdownType.PENDING
         // active: true
