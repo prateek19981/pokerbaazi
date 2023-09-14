@@ -13,6 +13,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.blueE1E,
+    zIndex: 2
   },
   CircularProgress: {
     height: 40,
@@ -32,7 +33,10 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   Confetti: {
     position: 'absolute',
     alignSelf: 'center',
-    width: 500,
+    width: Device.screenWidth,
     height: Device.screenHeight * 0.7,
   },
+  MainContainer: {
+    zIndex: 1
+  }
 })

@@ -1,5 +1,6 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any) => StyleSheet.create({
   Container: {
@@ -122,7 +123,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   InnerContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 5,
+    marginTop: Device.isAndroid ? 0 : 5,
   },
   Shimmer: {
     height: 20,

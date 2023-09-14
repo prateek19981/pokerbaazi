@@ -1,5 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any) => StyleSheet.create({
   Container: {
@@ -38,7 +39,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   TotalReward: {
     fontFamily: fonts.bold,
-    fontSize: 24
+    fontSize: 24,
   },
   MissionsContainer: {
     marginHorizontal: 16,
@@ -54,10 +55,10 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   MissionsButton: {
     height: 32,
-    width: 118
+    width: 110
   },
   MissionsPrizeHint: {
-    paddingTop: 8
+    paddingTop: Device.isAndroid ? 0 : 5
   },
   HomeContainer: {
     height: 100,
@@ -68,9 +69,10 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   HomeMoneyBag: {
     height: 72,
     width: 72,
-    marginRight: 5
+    marginRight: 0,
+    marginTop: Device.isAndroid ? 5 : 0
   },
   HomeTotalReward: {
-    fontSize: 32
+    fontSize: 30
   },
 })

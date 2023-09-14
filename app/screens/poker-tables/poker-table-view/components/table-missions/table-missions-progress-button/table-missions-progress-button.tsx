@@ -38,6 +38,14 @@ interface MissionData {
   description: string
 }
 
+const CongratulationsViewLottie = ({ styles }) => {
+  return (
+    <CustomView style={styles.Confetti}>
+      <CustomLottieView source={MissionsCongratulationsLottie} autoPlay={true} loop={true} />
+    </CustomView>
+  )
+}
+
 const TableMissionsProgressButtonComponent = observer((props:any) => {
 
   const { table } = props
@@ -179,14 +187,6 @@ const TableMissionsProgressButtonComponent = observer((props:any) => {
     setIsVisible(false)
   }
 
-  const CongratulationsViewLottie = () => (
-    !lottiePlayed?.current && missionAchieved ? (
-      <CustomView style={styles.Confetti}>
-        <CustomLottieView source={MissionsCongratulationsLottie} autoPlay={true} loop={false} />
-      </CustomView>
-    ) : <></>
-  )
-
   const getActiveView = () => {
     if (isMissionActive) {
       if (missionAchieved) {
@@ -210,7 +210,7 @@ const TableMissionsProgressButtonComponent = observer((props:any) => {
   )
 
   return (
-    <>
+    <CustomView style={styles.MainContainer}>
       <CustomPressable onPress={onMissionButtonPress} animated={true} style={styles.Container} >
         <CircularProgress
           ref={circleRef}
@@ -224,11 +224,11 @@ const TableMissionsProgressButtonComponent = observer((props:any) => {
         />
         <CustomImage style={styles.ButtonIcon} resizeMode={'cover'} source={!isMissionActive && totalBalance > 10 ? images['image_missions_money_bag'] : images['image_missions_trophy_icon']} />
       </CustomPressable>
-      <Portal hostName={"PokerTableMain"} >
-        {isVisible ? <ProgressView /> : <></>}
-        {<CongratulationsViewLottie/>}
-      </Portal>
-    </>
+       <Portal hostName={"PokerTableMain"} >
+        {isVisible ? <ProgressView /> : null}
+       </Portal>
+      {missionAchieved && !lottiePlayed.current ? <CongratulationsViewLottie styles={styles} /> : null}
+    </CustomView>
   )
 })
 
