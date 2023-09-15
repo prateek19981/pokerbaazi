@@ -20,13 +20,13 @@ export interface HomeCashGamesItemInterface {
   imageUrl?: string
   imageWidth?: number
   imageHeight?: number
-  isActiveLeaderBoard?: boolean
   gameType?:string
   lbPrize?: number
   rit?: boolean
   turbo?: boolean
   rabbit?: boolean
   replayer?: boolean
+  anonymous?: boolean
 }
 
 export interface ListItemProps {

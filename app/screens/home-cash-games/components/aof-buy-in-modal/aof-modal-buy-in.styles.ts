@@ -4,8 +4,8 @@ import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../../poker-tables/poker-table-view/poker-table-view.config'
 
 const MODAL_BORDER_RADIUS = 46
-const MODAL_MARGIN_HORIZONTAL = 8
-const MODAL_MARGIN_BOTTOM = 16
+const MODAL_MARGIN_HORIZONTAL = 0
+const MODAL_MARGIN_BOTTOM = 0
 const MODAL_MAX_WIDTH = Device.screenWidth > 500 ? 500 : Device.screenWidth
 const MODAL_WIDTH = MODAL_MAX_WIDTH - (2 * MODAL_MARGIN_HORIZONTAL)
 const MODAL_HEIGHT = MODAL_WIDTH * 900 / 1456
@@ -59,7 +59,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContentContainer: {
     flex: 1,
     height: (MODAL_HEIGHT - 6) * 0.45,
-    backgroundColor: colors.palette.black75,
+    // backgroundColor: colors.palette.black75,
     justifyContent: 'center',
   } as ViewStyle,
 
@@ -151,7 +151,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ContainerImage: {
-    borderRadius: MODAL_BORDER_RADIUS,
+    borderTopLeftRadius: MODAL_BORDER_RADIUS,
+    borderTopRightRadius: MODAL_BORDER_RADIUS,
     height: MODAL_HEIGHT,
     width: MODAL_WIDTH,
     marginBottom: MODAL_MARGIN_BOTTOM,
@@ -162,6 +163,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     height: MODAL_HEIGHT,
+    paddingBottom: Device.insetBottom || 14,
   } as ViewStyle,
 
   ModalContainer: {
@@ -204,7 +206,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     alignSelf: 'center',
     alignItems: 'center',
-    borderRadius: MODAL_BORDER_RADIUS,
+    borderTopLeftRadius: MODAL_BORDER_RADIUS,
+    borderTopRightRadius: MODAL_BORDER_RADIUS,
     height: MODAL_HEIGHT,
     width: MODAL_WIDTH,
     marginBottom: MODAL_MARGIN_BOTTOM,

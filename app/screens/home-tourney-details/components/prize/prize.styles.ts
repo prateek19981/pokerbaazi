@@ -72,8 +72,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   TextPrimaryPercent: {
-    marginLeft: 4,
-    fontSize: 13,
+    marginLeft: 2,
+    marginTop: 2,
+    fontSize: 11,
     color: isDark ? colors.palette.whiteA0 : colors.palette.grey47,
     fontFamily: fonts.regular,
   } as TextStyle,

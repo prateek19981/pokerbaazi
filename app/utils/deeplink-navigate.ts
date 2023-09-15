@@ -11,8 +11,10 @@ import { openFullInternalBrowser } from './in-app-browser'
 import { dialPhoneNumber } from './phone-number'
 import { translate } from '@translate'
 import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
+import { StackActions } from '@react-navigation/native'
 
 const GUEST_SCREENS = ['GuestLoginMobileNumber', 'GuestLoginCredentials', 'GuestRegisterInvite']
+const LOBBY_LISTING_SCREENS = ['HomeCashGames', 'HomeCashGamesAof', 'HomeCashGamesSuperHoldem', 'HomeCashGamesFlash', 'HomePracticeGames', 'HomeTourney', 'HomePrivateGames', 'HomeSitAndGo']
 
 export const REDIRECTION_TYPE = {
   SCREEN: 'SCREEN',
@@ -44,6 +46,14 @@ const isTutorialScreen = (item) => {
 
 const handleCleverTapEvent = (store: any, source: string) => {
   trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { source, screenName: store.NavigationState?.currentRouteName })
+}
+
+const handleLobbyListingNavigation = (route, params, navigation, replace = false) => {
+  if (replace) {
+    navigation.dispatch(StackActions.replace(route, params))
+  } else {
+    navigation.navigate(route, params)
+  }
 }
 
 export const deeplinkNavigate = async (navigation, item, store, source = '') => {
@@ -168,18 +178,23 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
 
   } else if (item.redirectionType === REDIRECTION_TYPE.GAMELISTING) {
     if (item.redirectionParams.gameType) {
-      if (item.redirectionParams.gameType === 'CASH') {
-        navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, ...item.redirectionParams.extraParams })
-      } else if (item.redirectionParams.gameType === 'TOURNAMENT') {
-        navigation.navigate('HomeTourney', { screen: item.redirectionParams.subGameType, ...item.redirectionParams.extraParams })
-      } else if (item.redirectionParams.gameType === 'FREEROLL') {
-        navigation.navigate('HomePracticeGames', { screen: item?.redirectionParams?.subGameType === 'TAB2' ? FREEROLL_PRACTICE_TABS.practice.name : FREEROLL_PRACTICE_TABS.freeroll.name, ...item.redirectionParams.extraParams })
-      } else if (item.redirectionParams.gameType === 'PRIVATE_GAMES') {
-        navigation.navigate('HomePrivateGames', item.redirectionParams.extraParams)
-      } else if (item.redirectionParams.gameType === 'SIT_AND_GO') {
-        navigation.navigate('HomeSitAndGo', item.redirectionParams.extraParams)
+      const replace = LOBBY_LISTING_SCREENS.includes(store.NavigationState.currentRouteName)
+      if (item.redirectionParams.gameType === 'SUPERHOLDEM' || (item.redirectionParams.gameType === 'CASH' && parseBool(item.redirectionParams?.extraParams?.superHoldem))) {
+        handleLobbyListingNavigation('HomeCashGamesSuperHoldem', { gameListType: GAME_LIST_TYPE.SUPER_HOLDEM, ...item.redirectionParams.extraParams }, navigation, replace)
+      } else if (item.redirectionParams.gameType === 'FAST' || (item.redirectionParams.gameType === 'CASH' && parseBool(item.redirectionParams?.extraParams?.flash))) {
+        handleLobbyListingNavigation('HomeCashGamesFlash', { gameListType: GAME_LIST_TYPE.ZOOM_GAME, ...item.redirectionParams.extraParams }, navigation, replace)
       } else if (item.redirectionParams.gameType === 'AOF') {
-        navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.All_IN_OR_FOLD, ...item.redirectionParams.extraParams })
+        handleLobbyListingNavigation('HomeCashGamesAof', { gameListType: GAME_LIST_TYPE.All_IN_OR_FOLD, ...item.redirectionParams.extraParams }, navigation, replace)
+      } else if (item.redirectionParams.gameType === 'CASH') {
+        handleLobbyListingNavigation('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, ...item.redirectionParams.extraParams }, navigation, replace)
+      } else if (item.redirectionParams.gameType === 'TOURNAMENT') {
+        handleLobbyListingNavigation('HomeTourney', { screen: item.redirectionParams.subGameType, ...item.redirectionParams.extraParams }, navigation, replace)
+      } else if (item.redirectionParams.gameType === 'FREEROLL') {
+        handleLobbyListingNavigation('HomePracticeGames', { screen: item?.redirectionParams?.subGameType === 'TAB2' ? FREEROLL_PRACTICE_TABS.practice.name : FREEROLL_PRACTICE_TABS.freeroll.name, ...item.redirectionParams.extraParams }, navigation, replace)
+      } else if (item.redirectionParams.gameType === 'PRIVATE_GAMES') {
+        handleLobbyListingNavigation('HomePrivateGames', item.redirectionParams.extraParams, navigation, replace)
+      } else if (item.redirectionParams.gameType === 'SIT_AND_GO') {
+        handleLobbyListingNavigation('HomeSitAndGo', item.redirectionParams.extraParams, navigation, replace)
       }
     }
   } else if (item.redirectionType === REDIRECTION_TYPE.TOURNAMENT) {

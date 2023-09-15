@@ -2,7 +2,7 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const CARD_HEIGHT = 84
-const CARD_HEIGHT_WITH_FOOTER = 116
+export const CARD_HEIGHT_WITH_FOOTER_FLASH = 116
 const CARD_MARGIN_HORIZONTAL = 16
 const CARD_BORDER_RADIUS = 12
 
@@ -211,8 +211,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardViewFlash: {
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
-    height: CARD_HEIGHT_WITH_FOOTER,
-    borderWidth: isDark ? 0.5 : 0,
+    height: CARD_HEIGHT_WITH_FOOTER_FLASH,
+    borderWidth: isDark ? 0.5 : 1,
     borderColor: colors.palette.green0F,
     marginHorizontal: CARD_MARGIN_HORIZONTAL,
     marginVertical: 12,
@@ -258,7 +258,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   PracticeGameContainer: {
-    height: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
+    height: CARD_HEIGHT_WITH_FOOTER_FLASH - CARD_HEIGHT - 2,
     backgroundColor: isDark ? colors.palette.blue1CF2 : colors.palette.white,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -366,7 +366,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LeaderboardInfoContainer: {
     width: 130,
     backgroundColor: colors.palette.orangeFB30,
-    height: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
+    height: CARD_HEIGHT_WITH_FOOTER_FLASH - CARD_HEIGHT - 2,
     flexDirection: 'row',
     alignItems: 'center',
     borderBottomRightRadius: 10,
@@ -379,8 +379,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 0,
     backgroundColor: colors.palette.transparent,
     borderStyle: "solid",
-    borderRightWidth: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
-    borderTopWidth: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
+    borderRightWidth: CARD_HEIGHT_WITH_FOOTER_FLASH - CARD_HEIGHT - 2,
+    borderTopWidth: CARD_HEIGHT_WITH_FOOTER_FLASH - CARD_HEIGHT - 2,
     borderRightColor: colors.palette.transparent,
     borderTopColor: colors.palette.orangeFB30,
     transform: [{ rotate: "180deg" }],

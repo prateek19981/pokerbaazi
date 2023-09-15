@@ -1,5 +1,4 @@
-import React, { memo, useCallback, useMemo } from 'react'
-import { FlatList } from 'react-native'
+import React, { memo, useCallback, useMemo, useRef } from 'react'
 
 import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
 import { LoadProgress } from '../../../load-progress/load-progress'
@@ -11,29 +10,31 @@ import { CashGameListItem } from '../cash-game-list-item/cash-game-list-item'
 import { styles } from './cash-game-list.styles'
 import { GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 import { CashGameListItemFree } from '../cash-game-list-item-free/cash-game-list-item-free'
-import { FlashGameListCompact, FlashGameListItem } from '../../flash'
+import { FlashGameListItem } from '../../flash'
 import { config } from '@config'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
 import { AofGameListItem } from '../../all-in-or-fold'
 import { CashGameListCompact } from '../cash-game-list-compact/cash-game-list-compact'
 import { GameListFunFormats } from '../../game-list-fun-formats'
+import { CARD_HEIGHT_WITH_FOOTER } from '../cash-game-list-item/cash-game-list-item.styles'
+import { FlashList } from '@shopify/flash-list'
 
 export interface GameListProps {
   isLoading: boolean
   isRefreshing: boolean
-  list
-  onRefresh
-  onItemPress
-  onLongPress
+  list: any
+  onRefresh: any
+  onItemPress: any
+  onLongPress: any
   showEmptyFooter: boolean
-  gameListType?: GAME_LIST_TYPE,
-  keyExtractor?
-  openTablesConfigIds?
-  filterDetails?
+  gameListType?: GAME_LIST_TYPE
+  keyExtractor?: any
+  openTablesConfigIds?: any
+  filterDetails?: any
   banners?: any
   funBanners?: any
-  activeLeaderboards?
+  estimatedItemSize?: number
 }
 
 const EmptyComponent = () => (
@@ -45,9 +46,10 @@ const EmptyComponent = () => (
   />
 )
 
-const FooterComponent = () => (
-  Device.isFull ? null : <HowToPlayTile containerStyle={styles.FreeHowToPlayPoker} source={'FREE_APP_GAME_LIST'}/>
-)
+const keyExtractor = (item: { itemType: string; gameId: any; bigBlind: any; lobbyId: any; coinTypeId: any; newGameEngine: any }) =>
+  item.itemType === 'FUN_FORMATS'
+    ? `FUN_FORMATS`
+    : `cash-item-${item.gameId}-${item.bigBlind}-${item.lobbyId}-${item.coinTypeId}-${item.newGameEngine ? 'NGE' : 'OGE'}`
 
 const Loader = () => (
   config.ENABLE_SHIMMER_PLACEHOLDER
@@ -62,29 +64,26 @@ const Loader = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners, activeLeaderboards, funBanners } = props
+  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners, funBanners, estimatedItemSize = CARD_HEIGHT_WITH_FOOTER } = props
 
-  const showFunBanners = gameListType === GAME_LIST_TYPE.CASH_GAME && !filterDetails.flash && !filterDetails.superHoldem
+  const flashListRef = useRef<FlashList<number> | null>(null)
+
+  const showFunBanners = gameListType === GAME_LIST_TYPE.CASH_GAME && !filterDetails?.flash && !filterDetails?.superHoldem
 
   const data = useMemo(() => {
     const mergedData = list
     if (showFunBanners) {
-      mergedData.splice(3, 0, { itemType: 'FUN_FORMATS' })
+      mergedData.splice(3, 0, { lobbyId: 'FUN_FORMATS' })
     }
     return mergedData
   }, [list, showFunBanners])
 
   const renderItem = useCallback(({ item }) => {
 
-    if (item.itemType === 'FUN_FORMATS') {
+    if (item.lobbyId === 'FUN_FORMATS') {
       return <GameListFunFormats funBanners={funBanners} />
     }
 
-    const isActiveLeaderBoard = typeof activeLeaderboards !== 'undefined' ? activeLeaderboards[`${item.gameId}_${item.bigBlind}`] : false
-    item = {
-      ...item,
-      isActiveLeaderBoard
-    }
     if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
       return <AofGameListItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     }
@@ -96,38 +95,37 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
     } else {
       return <CashGameListItemFree item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.configId) : 0}/>
     }
-  }, [onItemPress, activeLeaderboards, openTablesConfigIds.length])
+  }, [openTablesConfigIds.length])
 
   const HeaderComponent = useMemo(() => {
     return (
       <>
         {banners ? <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.CASH_GAME} showHowToPlay={true} showLb={gameListType === GAME_LIST_TYPE.CASH_GAME} /> : null}
-        <FlashGameListCompact onPress={onItemPress} filterDetails={filterDetails} gameListType={gameListType} />
         <CashGameListCompact onPress={onItemPress} onLongPress={onLongPress} gameListType={gameListType} />
       </>
     )
   }, [banners])
-
-  const keyExtractor = (item, i) => `cash-item-${i}-${item.id}`
 
   return (
     <>
       {
         (isLoading && !isRefreshing)
           ? <Loader />
-          : <FlatList
+          : <FlashList
+              ref={flashListRef}
               data={data}
-              initialNumToRender={8}
+              estimatedItemSize={estimatedItemSize}
               renderItem={renderItem}
               refreshing={isRefreshing}
               onRefresh={onRefresh}
               keyExtractor={keyExtractor}
               ListEmptyComponent={EmptyComponent}
               ListHeaderComponent={HeaderComponent as any}
-              ListFooterComponent={<FooterComponent/> as any}
+              ListFooterComponent={Device.isFull ? null : <HowToPlayTile containerStyle={styles.FreeHowToPlayPoker} source={'FREE_APP_GAME_LIST'}/> as any}
               scrollEventThrottle={16}
               contentContainerStyle={styles.FlatList}
               showsVerticalScrollIndicator={false}
+              getItemType={(item) => item.lobbyId}
             />
       }
     </>

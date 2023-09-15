@@ -12,4 +12,6 @@ export interface ScreenHeaderProps extends HeaderProps {
   titleColor?: string
   barStyle?: any
   isModal?: boolean
+  isLinearGradient?: boolean
+  linearGradientProps?: object
 }

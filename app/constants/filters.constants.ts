@@ -1,34 +1,73 @@
+import { images } from '@utils'
+
 export const CASH_GAME_FILTERS = [
-  { title: 'HOLD\'EM', key: 'gameTypeTexas', enabled: true },
-  { title: 'PLO', key: 'gameTypePlo', enabled: true },
-  { title: 'SUPER HOLD\'EM', key: 'superHoldem', enabled: true },
-  { title: 'Low', key: 'blindsLow', enabled: true },
-  { title: 'Mid', key: 'blindsMid', enabled: true },
-  { title: 'High', key: 'blindsHigh', enabled: true },
-  { title: '⭐ VIP Games', key: 'vip', enabled: false },
-  { title: '⚡FAST', key: 'flash', enabled: false },
+  { title: 'Holdem', key: 'gameTypeTexas', enabled: true, order: 1 },
+  { title: 'PLO', key: 'gameTypePlo', enabled: true, order: 2 },
+  { title: 'Super Holdem', key: 'superHoldem', enabled: true, order: 3 },
+  { title: 'Low', key: 'blindsLow', enabled: true, order: 4 },
+  { title: 'Mid', key: 'blindsMid', enabled: true, order: 5 },
+  { title: 'High', key: 'blindsHigh', enabled: true, order: 6 },
+  { title: 'VIP Games', key: 'vip', enabled: false, icon: images.image_filter_featured, iconStyle: { height: 18, width: 18 }, order: 7 },
+  { title: 'FAST', key: 'flash', enabled: false, icon: images.image_filter_fast, iconStyle: { height: 18, width: 18 }, order: 8 }
 ]
 
 export const AOF_FILTERS = [
-  { title: 'HOLD\'EM', key: 'gameTypeTexas', enabled: true },
-  { title: 'SUPER HOLD\'EM', key: 'superHoldem', enabled: true },
-  { title: 'PLO', key: 'gameTypePlo', enabled: true },
-  { title: 'Low', key: 'blindsLow', enabled: true },
-  { title: 'Mid', key: 'blindsMid', enabled: true },
-  { title: 'High', key: 'blindsHigh', enabled: true },
+  { title: 'Holdem', key: 'gameTypeTexas', enabled: true, order: 1 },
+  { title: 'PLO', key: 'gameTypePlo', enabled: true, order: 2 },
+  { title: 'Super Holdem', key: 'superHoldem', enabled: true, order: 3 },
+  { title: 'Low', key: 'blindsLow', enabled: true, order: 4 },
+  { title: 'Mid', key: 'blindsMid', enabled: true, order: 5 },
+  { title: 'High', key: 'blindsHigh', enabled: true, order: 6 }
+]
+
+export const SUPER_HOLDEM_FILTERS = [
+  { title: 'Low', key: 'blindsLow', enabled: true, order: 1 },
+  { title: 'Mid', key: 'blindsMid', enabled: true, order: 2 },
+  { title: 'High', key: 'blindsHigh', enabled: true, order: 3 },
+  { title: 'All In Or Fold', key: 'aof', enabled: true, icon: images.image_filter_aof, iconStyle: { height: 18, width: 21 }, order: 4 },
+]
+
+export const FLASH_FILTERS = [
+  { title: 'Holdem', key: 'gameTypeTexas', enabled: true, order: 1 },
+  { title: 'PLO', key: 'gameTypePlo', enabled: true, order: 2 },
+  { title: 'Super Holdem', key: 'superHoldem', enabled: true, order: 3 },
+  { title: 'Low', key: 'blindsLow', enabled: true, order: 4 },
+  { title: 'Mid', key: 'blindsMid', enabled: true, order: 5 },
+  { title: 'High', key: 'blindsHigh', enabled: true, order: 6 }
+]
+
+export const CASH_TABLES_FILTERS = [
+  // { title: 'Heads Up', key: 'headsUp' },
+  { title: '🔥 Turbo', key: 'turbo' },
+  { title: 'Compulsory Run It Twice', key: 'runItTwice' },
+  { title: 'Hide Full', key: 'hideFullTables' }
 ]
 
 export const TOURNEY_FILTERS = [
-  { title: 'Buy In', key: 'buyIn', enabled: true },
-  { title: 'My Tourneys', key: 'categoryMyTourneys', enabled: true },
-  { title: 'Featured', key: 'categoryFeatured', enabled: true },
-  { title: 'Upcoming', key: 'categoryUpcoming', enabled: true },
-  { title: 'Hide Satellites', key: 'categoryHideSatellites', enabled: true },
-  { title: 'Started', key: 'categoryStarted', enabled: true },
-  { title: 'Finished', key: 'categoryFinished', enabled: true },
+  { title: 'Buy In', key: 'buyIn', enabled: true, order: 1 },
+  { title: 'My Tourneys', key: 'categoryMyTourneys', enabled: true, order: 2 },
+  { title: 'Featured', key: 'categoryFeatured', enabled: true, icon: images.image_filter_featured, iconStyle: { height: 18, width: 18 }, order: 3 },
+  { title: 'Upcoming', key: 'categoryUpcoming', enabled: true, order: 4 },
+  { title: 'Hide Satellites', key: 'categoryHideSatellites', enabled: true, order: 5 },
+  { title: 'Started', key: 'categoryStarted', enabled: true, order: 6 },
+  { title: 'Finished', key: 'categoryFinished', enabled: true, order: 7 },
 ]
 export const buyInDropDownFilters = [
   { key: 'buyInLow', title: 'Low (<₹100)' },
   { key: 'buyInMid', title: 'Mid (₹100-₹1,000)' },
   { key: 'buyInHigh', title: 'High (>₹1,000)' },
+]
+
+export enum CASH_SORT_BY_ENUM {
+  PLAYERS_HIGH_TO_LOW = 'Players: High to Low',
+  PLAYERS_LOW_TO_HIGH = 'Players: Low to High',
+  STAKES_HIGH_TO_LOW = 'Stakes: High to Low',
+  STAKES_LOW_TO_HIGH = 'Stakes: Low to High',
+}
+
+export const CASH_SORT_BY = [
+  { label: CASH_SORT_BY_ENUM.PLAYERS_LOW_TO_HIGH, value: 0, enabled: true },
+  { label: CASH_SORT_BY_ENUM.PLAYERS_HIGH_TO_LOW, value: 1, enabled: true },
+  { label: CASH_SORT_BY_ENUM.STAKES_LOW_TO_HIGH, value: 2, enabled: true },
+  { label: CASH_SORT_BY_ENUM.STAKES_HIGH_TO_LOW, value: 3, enabled: true },
 ]

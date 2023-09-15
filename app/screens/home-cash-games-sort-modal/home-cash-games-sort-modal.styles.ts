@@ -5,8 +5,8 @@ import { Device } from '@baazi-games/rn-utils-device'
 export const MENU_ITEM_HEIGHT = 48
 const MODAL_BORDER_RADIUS = 46
 const MODAL_HEIGHT = 360
-const MODAL_MARGIN_HORIZONTAL = 8
-const MODAL_MARGIN_BOTTOM = 16
+const MODAL_MARGIN_HORIZONTAL = 0
+const MODAL_MARGIN_BOTTOM = 0
 const MODAL_MAX_WIDTH = Device.screenWidth > 500 ? 500 : Device.screenWidth
 const MODAL_WIDTH = MODAL_MAX_WIDTH - (2 * MODAL_MARGIN_HORIZONTAL)
 
@@ -83,11 +83,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ContentContainer: {
     backgroundColor: colors.screenBackgroundColorHigh,
-    borderTopLeftRadius: 32,
-    borderTopRightRadius: 32,
+    borderTopLeftRadius: MODAL_BORDER_RADIUS,
+    borderTopRightRadius: MODAL_BORDER_RADIUS,
     paddingBottom: 10,
-    borderRadius: MODAL_BORDER_RADIUS,
-    height: MODAL_HEIGHT,
     width: MODAL_WIDTH,
     marginBottom: MODAL_MARGIN_BOTTOM,
   } as ViewStyle,
@@ -228,7 +226,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ModalButtonContainer: {
     flexDirection: 'row',
-    height: 60,
     justifyContent: 'space-around',
     alignItems: 'center',
     borderTopWidth: 1,

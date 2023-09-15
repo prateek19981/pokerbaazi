@@ -11,7 +11,7 @@ import {
   Icon,
   IconHeader,
   ScreenHeader,
-  TinyCarousel,
+  TinyCarouselReanimated,
   Tooltip,
 } from '@components'
 import { images } from '@utils'
@@ -68,7 +68,7 @@ const dropDownData = [
   }
 ]
 
-export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer(props => {
+export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
   const tooltipRef = useRef(null)
@@ -88,6 +88,15 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     const isSuccess = await store.HomeSitAndGoListStore.fetchSngList(LOBBY_TYPE.SNG)
     if (isSuccess) {
       loaderSetter(false)
+    }
+  }).current
+
+  const onToolTipItemPress = useRef((navigateTo: string, title: any, navigationParams: any) => {
+    tooltipRef.current.toggleTooltip()
+    if (navigateTo) {
+      setTimeout(() => {
+        navigation.navigate(navigateTo, { title, ...navigationParams })
+      }, 10)
     }
   }).current
 
@@ -125,13 +134,10 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
-        <CustomTouchableOpacity key={`key-${index}`}
+        <CustomTouchableOpacity
+          key={`key-${index}`}
           style={styles.DropDownItem}
-          onPress={() => {
-            navigateTo &&
-            navigation.navigate(navigateTo, { title, ...navigationParams })
-            tooltipRef.current.toggleTooltip()
-          }}
+          onPress={() => onToolTipItemPress(navigateTo, title, navigationParams)}
         >
           <Icon style={styles.IconStyleDropDown} name={IconName} size={16} />
           <CustomText style={styles.DropDownText}>{title}</CustomText>
@@ -172,7 +178,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
         />
         <FilterButtons filterDetails={filterDetails} />
       </>
-      {sngBanners && <TinyCarousel items={sngBanners} from={GAME_LIST_TYPE.SIT_AND_GO} />}
+      {sngBanners && <TinyCarouselReanimated items={sngBanners} from={GAME_LIST_TYPE.SIT_AND_GO} />}
       <>
         {isFailed
           ? <GenericErrorLottie

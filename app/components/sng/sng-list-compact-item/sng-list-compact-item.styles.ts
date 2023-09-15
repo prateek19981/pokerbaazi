@@ -12,7 +12,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    flex: 1,
+    marginHorizontal: 16,
+    marginVertical: 8,
+    height: 130,
+    width: 200,
+    backgroundColor: colors.cardViewBackgroundColor,
+    marginBottom: 16,
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
   CenterSpacedRow: {
@@ -55,18 +63,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   FirstPrizeContainer: {
     minWidth: '40%'
-  } as ViewStyle,
-
-  ShadowWrapper: {
-    marginHorizontal: 16,
-    marginVertical: 8,
-    height: 130,
-    width: 200,
-    backgroundColor: colors.cardViewBackgroundColor,
-    marginBottom: 16,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
   } as ViewStyle,
 
   ContentPadding: {
@@ -324,64 +320,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     color: colors.palette.white,
   } as TextStyle,
-
-  Arrow: {
-    borderColor: colors.palette.white,
-    borderTopWidth: 0,
-    borderRightWidth: 1,
-    borderBottomWidth: 1,
-    borderLeftWidth: 0,
-    padding: 3,
-    transform: [{ rotate: '-45deg' }],
-  } as TextStyle,
-
-  ToolTipContainer: {
-    display: 'none',
-    position: 'absolute',
-    top: 17,
-    left: -5,
-    width: 130,
-    borderRadius: 5,
-    justifyContent: 'flex-end',
-    backgroundColor: colors.palette.black,
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 2.84,
-    elevation: 4.5,
-    padding: 6,
-    paddingBottom: 0,
-    zIndex: 999,
-  },
-
-  ToolTipContent: {
-    width: '100%',
-    alignSelf: 'flex-start',
-  },
-
-  ToolTipArrow: {
-    display: 'none',
-    position: 'relative',
-    top: 10,
-    left: 9,
-    borderLeftWidth: 7,
-    borderRightWidth: 7,
-    borderBottomWidth: 7,
-    borderLeftColor: colors.palette.transparent,
-    borderRightColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.black,
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: -2,
-    },
-    shadowOpacity: 0.10,
-    shadowRadius: 1.84,
-    // elevation: 4.5,
-  },
 
   Row: {
     flexDirection: 'row'

@@ -3,7 +3,6 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardContainerWrapper: {
-    // borderTopWidth: 0.5,
     marginHorizontal: 8,
     marginVertical: 6,
     backgroundColor: colors.cardViewBackgroundColor,
@@ -95,4 +94,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: -6,
     left: 2,
   } as ViewStyle,
+
+  AnonymousIcon: {
+    width: 26,
+    height: 26,
+    marginTop: -4,
+  }
 })

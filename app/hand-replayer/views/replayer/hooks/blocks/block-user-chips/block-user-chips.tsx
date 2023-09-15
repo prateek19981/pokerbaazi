@@ -132,8 +132,7 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
 
           chipRef.setAmount(amount)
 
-          // eslint-disable-next-line eqeqeq
-          if (amount == 0) {
+          if (Number(amount) === 0) {
             chipRef.betProgress.value = 0
             return
           }

@@ -15,9 +15,13 @@ const AOF_TILE_WIDTH = AOF_TILE_HEIGHT * AOF_TILE_ASPECT_RATIO
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     Container: {
-      flex: 1,
       borderRadius: CARD_BORDER_RADIUS,
-      maxWidth: 500,
+      width: AOF_SVG_WIDTH,
+      height: AOF_SVG_HEIGHT,
+      marginHorizontal: CARD_MARGIN_HORIZONTAL,
+      marginVertical: 12,
+      backgroundColor: colors.palette.transparent,
+      flexDirection: 'column',
     } as ViewStyle,
 
     Row: {
@@ -57,24 +61,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     GameTypeBadgeSuperHoldem: {
       minWidth: 84,
-    } as ViewStyle,
-
-    CardView: {
-      marginHorizontal: CARD_MARGIN_HORIZONTAL,
-      marginVertical: 12,
-      backgroundColor: colors.palette.transparent,
-      flexDirection: 'column',
-      borderRadius: CARD_BORDER_RADIUS,
-      height: AOF_SVG_HEIGHT,
-      shadowColor: isDark ? colors.palette.red4E : colors.palette.shadowColor,
-      shadowOffset: {
-        width: 0,
-        height: 4,
-      },
-      shadowOpacity: isDark ? 0.15 : 0.1,
-      shadowRadius: 14,
-
-      elevation: 20,
     } as ViewStyle,
 
     ContentContainer: {

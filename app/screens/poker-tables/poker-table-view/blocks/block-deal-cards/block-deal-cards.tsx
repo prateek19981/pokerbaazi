@@ -1,9 +1,9 @@
 import React, { forwardRef, useRef, useImperativeHandle, Ref, useCallback, useState, ForwardedRef } from 'react'
-import { TextInput, Pressable } from 'react-native'
+import { TextInput } from 'react-native'
 import Animated, { SharedValue, useSharedValue, useAnimatedStyle, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
 
 import { Device, animateTiming, AsyncQueue, images } from '@utils'
-import { CustomImage, ReanimatedCustomImage } from '@components'
+import { CustomImage, CustomReanimatedShadowedView, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
 
 import { DURATION_TYPE } from '../../poker-table-view.config'
@@ -18,7 +18,6 @@ import { styles, PERCENTAGE_WIDTH, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFF
 export { ALL_DECKS, ALL_CARDS, DeckType, CardType, CARD_HEIGHT, CARD_WIDTH }
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
-const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
 export interface BlockHandStrengthRef {
   reset: (animate?: boolean) => Promise<void>
@@ -323,13 +322,13 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
   }, [])
 
   return (
-    <AnimatedPress testID={`game-table-block-deal-cards-${seatId}`} style={[styles.Container, styles.Shadow, containerStyle]} onPress={onHandlerPress}>
+    <CustomReanimatedShadowedView testID={`game-table-block-deal-cards-${seatId}`} style={[styles.Container, styles.ShadowView, containerStyle]} onTouchStart={onHandlerPress}>
       <ReanimatedCustomImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
       <ReanimatedCustomImage source={SHOW_CARD_ICON} style={[styles.ShowCardIcon, ShowCardIconStyle]}/>
       {showBezel && <Animated.View style={[styles.BorderStyle, styles.Bezel, BezelStyle]} >
       <ReanimatedCustomImage style={[styles.BorderStyle, styles.Highlight]} source={images['image_highlight_overlay']} resizeMode="contain" />
       </Animated.View>}
-    </AnimatedPress>
+    </CustomReanimatedShadowedView>
   )
 })
 

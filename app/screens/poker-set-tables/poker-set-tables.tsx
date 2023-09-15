@@ -5,9 +5,16 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { AudioPlayer, RootNavigation, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { translate } from '@translate'
-import { GameVariants, GAME_LIST_TYPE, LOBBY_ID, MAX_OPEN_TABLES } from '@constants'
+import { GameVariants, GAME_LIST_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, SnackbarDuration } from '@constants'
 import { Sentry, Logger } from '@services'
 import { StackActions } from '@react-navigation/native'
+import { SnackbarOptions } from '../../models/toaster'
+
+const ERROR_TOASTER_OPTIONS: SnackbarOptions = {
+  priority: ToasterPriority.HIGH,
+  duration: SnackbarDuration.MEDIUM,
+  translate: false
+}
 
 export const PokerSetTables = observer(() => {
   const store = useStores()
@@ -131,7 +138,13 @@ export const PokerSetTables = observer(() => {
           openPokerTable(data.zoomTable)
         }
       } else if (!data.isJoinSimilar) {
-        Alert.alert('Information', data?.message || 'Sorry! could not process your Buy-In request')
+        if (store.PokerTables.isJoinSimilarInProgress) {
+          store.PokerTables.setJoinSimilarInProgress(false)
+        }
+        store.ToasterStore.showSnackbar({
+          status: SNACKBAR_STATUS.ERROR,
+          error: data?.message || 'Sorry! could not process your Buy-In request'
+        }, ERROR_TOASTER_OPTIONS)
         store.PokerTables.setJoinSimilarInProgress(false)
       }
     } else if (event === 'zoom-lobby-quit-game') {

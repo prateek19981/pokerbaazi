@@ -12,7 +12,6 @@ import {
   FREEROLL_PRACTICE_TABS,
   GAME_LIST_TYPE,
   LOBBY_ID,
-  MAX_OPEN_TABLES,
   TOURNEY_TYPE,
 } from '@constants'
 
@@ -27,6 +26,7 @@ import { CustomTabView } from '../../../components/custom-tab-view'
 import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
 import { PubSubServiceAdapter, ACTIVE_SERVICE, PUSHER_EVENT_CONSTANTS } from '@services'
 import { PortalHost } from '@gorhom/portal'
+import { PokerGameUtils } from './utils'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
 
@@ -98,83 +98,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     })
   }, [])
 
-  const showJoinSimilarError = useRef((errorMessage?:string) => {
-    Alert.alert(
-      'Information',
-      errorMessage || 'No similar table found!',
-      [
-        {
-          text: "Cancel",
-          style: "cancel"
-        },
-        {
-          text: "Lobby",
-          style: "default",
-          onPress: () => {
-            const table = store.PokerTables.activeTable
-            const gameState = table?.c?.gameState
-            if (gameState?.isPracticeGame) {
-              navigation.navigate('HomePracticeGames', { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: 'PokerTable' })
-            } else {
-              navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
-            }
-          }
-        }
-      ]
-    )
-  }).current
-
-  const handleJoinTable = useRef(async () => {
-    const table = store.PokerTables.activeTable
-    if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
-      const gameState = table?.c?.gameState
-      if (gameState?.isFreeRollTourney) {
-        navigation.navigate('HomePracticeGames', { from: 'PokerTable' })
-      } else if (gameState?.isSng) {
-        navigation.navigate('HomeSitAndGo', { from: 'PokerTable' })
-      } else if (gameState?.isTourney) {
-        navigation.navigate('HomeTourney', { from: 'PokerTable' })
-      } else if (gameState?.isPrivateTable) {
-        navigation.navigate('HomePrivateGames')
-      } else if (table?.newGameEngine) {
-        store.PokerTables.setJoinSimilarInProgress(true)
-        const joinSimilarResponse = await store.PokerTables.activeTable.joinSimilarTable()
-        if (joinSimilarResponse.isSuccess && !table.isZoom && blockerRef.current) {
-          if (table.isTableAllInFold) {
-            store.AppStateStore.updateAoFBuyInCount()
-          }
-          await blockerRef.current.show('Joining a table...')
-        }
-        store.PokerTables.setJoinSimilarInProgress(false)
-        if (joinSimilarResponse?.errorCode) {
-          showJoinSimilarError(joinSimilarResponse?.message)
-        } else if (joinSimilarResponse?.navigateToLobby) {
-          navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
-        }
-      }
-      else {
-        store.PokerTables.setJoinSimilarInProgress(true)
-        const table = await store.PokerTables.joinTable()
-        if (!table) {
-          store.PokerTables.setJoinSimilarInProgress(false)
-          showJoinSimilarError()
-        } else {
-          blockerRef.current?.show('Joining a table...')
-          store.PokerTables.setJoinSimilarInProgress(false)
-          store.PokerTables.setActiveTable(table)
-        }
-      }
-      trackEventCleverTap(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore, {
-        miniGameTypeId: store.PokerTables.activeTable?.gameId,
-        bigBlind: gameState?.gameBigBlind,
-        gameNumberOfSeats: gameState?.gameNumberOfSeats,
-        isFreeRollTourney: gameState?.isFreeRollTourney,
-        isPracticeGame: gameState?.isPracticeGame,
-        isPrivateTable: gameState?.isPrivateTable,
-        isSng: gameState?.isSng,
-        isTournament: gameState?.isTourney,
-      })
-    }
+  const handleJoinSimilarTable = useRef(async () => {
+    await PokerGameUtils.handleJoinSimilar(store, navigation, blockerRef)
   }).current
 
   const onBlockerTimeout = useRef(() => {
@@ -202,6 +127,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   useFocusEffect(
     useCallback(() => {
+      store.setIsTableOpening(false)
       store.PokerTables.setOpenTablesInProgress(true)
 
       store.AudioPlayerStore.setForcePause(true)
@@ -402,7 +328,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (item.lobbyId === LOBBY_ID.TUTORIAL) {
       return <PokerTableViewTutorial key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
     }
-    return <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
+    return <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} handleJoinSimilarTable={handleJoinSimilarTable} />
   }).current
 
   const tables = useMemo(() => {
@@ -422,7 +348,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         renderTabs={
         isTutorial
           ? () => null
-          : props => sharedComponents.tableTabs({ ...props, handleOpenTable, onActiveScreenChange, handleJoinSimilarTable: handleJoinTable })
+          : props => sharedComponents.tableTabs({ ...props, handleOpenTable, onActiveScreenChange, handleJoinSimilarTable })
         }
       />
     )

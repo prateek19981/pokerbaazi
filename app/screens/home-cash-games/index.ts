@@ -1,1 +1,1 @@
-export * from './home-cash-games'
+export * from './screens'

@@ -6,7 +6,6 @@ import { observer } from 'mobx-react-lite'
 import { CashGameTableListItem, CustomImage, CustomText, ScreenHeader } from '@components'
 import {
   AppHaptics,
-  AudioPlayer,
   convertNumberToCommasKLC,
   Device,
   images,
@@ -17,40 +16,31 @@ import {
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { GameVariants, LOBBY_ID } from '@constants'
+import { CASH_TABLES_FILTERS, GameVariants, LOBBY_ID } from '@constants'
 
 import { CashGamesModalProps } from './home-cash-games-item-modal.props'
 import { makeStyles } from './home-cash-games-item-modal.styles'
 import PlayersIcon from '../../components/common-assets/tournament-players-icon.svg'
 import EntryIcon from '../../components/common-assets/tournament-entry-icon.svg'
 import { FilterButton } from '../../components/filter-buttons-new/filter-button'
-
-const arrFiltersOldGame = [
-  // { title: 'Heads Up', key: 'headsUp' },
-  { title: '🔥 Turbo', key: 'turbo' },
-  { title: 'Compulsory Run It Twice', key: 'runItTwice' },
-  { title: 'Hide Full', key: 'hideFullTables' }
-]
-
-const arrFiltersNewGame = [
-]
+import { QuickJoin } from './components/quick-join/quick-join'
 
 const ITEM_HEIGHT = 65
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
-  const { item, gameType = 1 } = props.route.params
+  const { item, gameType = 1, aofModalRef, buyInModalRef } = props.route.params
   const { gameId, newGameEngine, listType } = item || {}
   const store = useStores()
+
+  const arrFilters = CASH_TABLES_FILTERS
+
+  const { filteredList, filterDetails: filters, isLoading } = store.HomeCashGamesTables
+
   const navigation = useNavigation()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const arrFilters = newGameEngine ? arrFiltersNewGame : arrFiltersOldGame
-
-  const itemTables = newGameEngine ? store.HomeCashGamesTables.filteredListNewGame : store.HomeCashGamesTables.filteredList
-  const filters = store.HomeCashGamesTables.filterDetails
-  const loading = store.HomeCashGamesTables.isLoading
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
   const [isFetchingData, setFetchingData] = useState(true)
@@ -60,12 +50,12 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const gameTitle = gameId ? GameVariants[gameId].toUpperCase() : ''
 
   const navigateToTableNavigator = async (item?) => {
-    // Go back to HomeCashGames to close model/popup.
-    // Otherwise, it's it will display over the game table!
-    AudioPlayer.playClickSound()
+
+    store.setIsTableOpening(true)
 
     if (item?.isPrivate) {
       Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
+      store.setIsTableOpening(false)
       return
     }
 
@@ -116,20 +106,16 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
     }
 
-    if (Device.isIOS) {
-      navigation.goBack()
-    }
-
-    navigation.navigate('PokerTableMain', { openTableIds, disableAnimation: true })
+    navigation.navigate('PokerTableMain', { openTableIds, disableAnimation: false })
     if (store.NavigationState.currentRouteName !== 'Home') {
       navigation.dispatch(StackActions.popToTop())
     }
-
   }
 
   useEffect(() => {
     if (item.newGameEngine) {
       (async () => {
+        store.AuthStore.joinMainLobby()
         if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
           await store.HomeCashGamesTables.getTableList(item.configId, item.lobbyId)
         } else {
@@ -158,7 +144,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const getRightComponent = () => (
     <CustomText style={styles.RightComponent}>
-      {itemTables?.length ? `${itemTables.length} table${itemTables.length > 1 ? 's' : ''}` : ``}
+      {filteredList?.length ? `${filteredList.length} table${filteredList.length > 1 ? 's' : ''}` : ``}
     </CustomText>
   )
 
@@ -234,13 +220,13 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   ), [])
 
   const TableListing = useMemo(() => {
-    if (!loading && !isFetchingData) {
+    if (!isLoading && !isFetchingData) {
       return (
         <FlatList
-          contentContainerStyle={[styles.FlatListContainer, !itemTables?.length && styles.FlatListContainerHeight]}
-          data={itemTables}
+          contentContainerStyle={[styles.FlatListContainer, !filteredList?.length && styles.FlatListContainerHeight]}
+          data={filteredList}
           bounces={true}
-          scrollEnabled={!loading}
+          scrollEnabled={!isLoading}
           showsVerticalScrollIndicator={false}
           overScrollMode={'always'}
           renderItem={renderItem}
@@ -255,7 +241,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       )
     }
     return <ActivityIndicator size="large" animating={true} color={colors.inverseLoaderColor} />
-  }, [itemTables, loading, isFetchingData])
+  }, [filteredList, isLoading, isFetchingData])
 
   const handleFilterButtonPress = useRef(async (key, index) => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -273,7 +259,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
               ref={buttonsRef[index]}
               key={'button-' + index}
               title={title}
-              index={index}
+              filterKey={key}
               onPress={() => { handleFilterButtonPress(key, index) }}
               totalFilterCount={0}
               iconPosition={'right'}
@@ -287,7 +273,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const ModalHeader = useMemo(() => {
     return (
       <View style={styles.ModalHeader}>
-        <View style={[styles.ModalHeaderContainer, newGameEngine && styles.ModalHeaderContainerNewGame]}>
+        <View style={styles.ModalHeaderContainer}>
           <View style={styles.ModalHeaderContent}>
             <View style={styles.ModalHeaderContentValues}>
               <CustomImage source={images['image_games_chip']} height={14} width={14} style={styles.ContentIconSvg}/>
@@ -325,9 +311,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         rightComponent={getRightComponent()}
         centerComponent={getTitleComponent()}
         containerStyle={styles.HeaderContainer}
-        isModal={true}
       />
       {ModalHeader}
+      <QuickJoin item={item} aofModalRef={aofModalRef} buyInModalRef={buyInModalRef} />
       {TableListing}
     </View>
   )

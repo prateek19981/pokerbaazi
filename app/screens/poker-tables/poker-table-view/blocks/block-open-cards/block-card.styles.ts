@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { Device } from '@utils'
 
@@ -68,12 +68,6 @@ export const styles = StyleSheet.create({
     left: 0,
     // Used in flip animation
     backfaceVisibility: 'hidden',
-    // Shadow
-    shadowColor: colors.palette.black,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.23,
-    shadowRadius: 2.62,
-    elevation: 4,
   },
 
   Shade: {

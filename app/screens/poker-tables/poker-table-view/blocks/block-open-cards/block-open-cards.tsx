@@ -47,7 +47,6 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
   const animQueue = new AsyncQueue()
 
   const {
-    points,
     blocksNotInitialized,
     pointInitial = { y: openCardsCenter.y + 120, x: openCardsCenter.x },
     pointOpened = { y: openCardsCenter.y - 18, x: openCardsCenter.x },
@@ -87,8 +86,6 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
     }
     wrap.value = 1
 
-    const isPLO6 = points.numberOfCards === 6
-
     const blocks = newCards.slice(cardLength.current)
       .reduce((previous, front: CardType, index) => {
         const id = cardLength.current + index
@@ -105,7 +102,6 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
       }, [[]])
 
     for (let blockIndex = 0; blockIndex < blocks.length; blockIndex++) {
-      const enableElevation = blockIndex !== 9 && !isPLO6
 
       await Promise.all(blocks[blockIndex].map(async ({ cardRef, front }) => {
 
@@ -133,7 +129,6 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
             cardRef.setVisibility(true, false),
             cardRef.setPosition({ x, y }, false),
             cardRef.setScale(1, false),
-            cardRef.setShadow(0.5, enableElevation, false),
           ])
           return
         }
@@ -150,9 +145,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
               cardRef.setFlip(true, false),
               cardRef.setVisibility(true, flopConfig),
               cardRef.setPosition({ x: firstX, y }, flopConfig),
-              cardRef.setShadow(1, enableElevation, flopConfig),
               cardRef.setScale(1, flopConfig),
-              cardRef.setShadow(0.5, enableElevation, flopConfig),
             ])
 
             await delay((DURATION.OPEN_CARDS_FLIP_FLOP_MOVE_DELAY * 3) - flopConfig.delay)
@@ -175,23 +168,13 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
             break
 
           case CardOpenAnimationType.Turn:
-            await cardRef.setShadow(1, false)
             await Promise.all([
               cardRef.setFlip(true, false),
               cardRef.setVisibility(true, { duration: DURATION.OPEN_CARDS_TURN_MOVE }),
               cardRef.setPosition({ x, y }, { duration: DURATION.OPEN_CARDS_TURN_MOVE }),
-              cardRef.setShadow(0.5, enableElevation, { duration: DURATION.OPEN_CARDS_TURN_MOVE }),
               cardRef.setScale(1, { duration: DURATION.OPEN_CARDS_TURN_MOVE })
             ])
-            // await Promise.all([
-            //   cardRef.setShadow(1, enableElevation, { duration: DURATION.OPEN_CARDS_TURN_DROP }),
-            //   cardRef.setScale(1.20, { duration: DURATION.OPEN_CARDS_TURN_DROP })
-            // ])
             await cardRef.setFlip(false, { duration: DURATION.OPEN_CARDS_TURN_FLIP })
-            // await Promise.all([
-            //   cardRef.setShadow(0.5, enableElevation, { duration: DURATION.OPEN_CARDS_TURN_DROP }),
-            //   cardRef.setScale(1, { duration: DURATION.OPEN_CARDS_TURN_DROP })
-            // ])
             break
         }
 

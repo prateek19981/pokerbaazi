@@ -1,5 +1,5 @@
 import React, { FunctionComponent, memo, useCallback, useRef, useState } from 'react'
-import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl, ScrollView } from 'react-native'
+import { FlatList, NativeScrollEvent, NativeSyntheticEvent, RefreshControl } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -23,6 +23,8 @@ export interface HomeScreenProps {
 
 const SCROLL_THRESHOLD = 300
 const NPS_VIDEO_SLIDER_THRESHOLD = 300
+
+const keyExtractor = (item, index) => `section-${item.key}-${index}`
 
 const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props) => {
   const navigation = useNavigation()
@@ -48,7 +50,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const [isLargeSupportButtonVisible, setLargeSupportButtonVisible] = useState(true)
 
   const navigateTo = useRef((data, sectionName = '', isHeader = false) => {
-    store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
 
     if (data?.redirectionParams?.redirectionUrl === 'Leaderboards') {
       trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_BUTTON_CLICKED, store.AuthStore, { via: 'home' }, true)
@@ -104,14 +106,14 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         showKycTile={showKycTile}
         appLanguage={appLanguage}
         appSessionCount={appSessionCount}
-        key={`section-${item.key}-${index}`}
+        // key={`section-${item.key}-${index}`}
         activeTargets={personalisedTargets?.activeTargets || []}
       />
     )
   }, [fullHomeConfig, showKycTile, appLanguage, showFtdTile, isM0M3User, isUsernameChangeAllowed, userNickname, ftdBonus.ftdFeaturedCode])
 
   const onScrollPress = useRef(() => {
-    homeScrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
+    homeScrollRef?.current?.scrollToIndex({ index: 0 })
   }).current
 
   // update home screen focus state
@@ -176,7 +178,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   return (
     <>
-      <ScrollView
+      <FlatList
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
@@ -185,9 +187,11 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         onScroll={onScrollListener}
         contentContainerStyle={styles.SectionParentContainer}
         horizontal={false}
-      >
-        {fullHomeConfig?.homeConfig?.sections?.map((item, index) => renderItem({ item, index }))}
-      </ScrollView>
+        initialNumToRender={4}
+        data={fullHomeConfig?.homeConfig?.sections || []}
+        renderItem={renderItem}
+        keyExtractor={keyExtractor}
+      />
       <ScrollToTopButton ref={scrollButtonRef} onPress={onScrollPress} />
       {showSupportButton ? <ContactSupportMenu isCallEnabled={isCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible} /> : null}
     </>

@@ -5,18 +5,22 @@ import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { COIN_TYPE, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
+import { GameLobbyUtils } from '@utils'
+import { GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 
-import { CustomTouchableOpacity, CustomText } from '../custom-native-components'
+import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { CustomHorizontalList } from '../custom-horizontal-list'
 import { CashGameListItem } from '../game-list/cash-games/cash-game-list-item/cash-game-list-item'
 
 import { makeStyles } from './recently-played-games.styles'
+import { AofGameListItem, FlashGameListItem } from '../game-list'
+import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
+import { AOFModalBuyIn, LobbyBuyInModal } from '../../screens/home-cash-games/components'
+import { Portal } from '@gorhom/portal'
 
-interface SngListCompactProps {
+interface RecentlyPlayedGamesProps {
   showCustomScrollbar?: boolean
-  sngList?: any
+  from?: string
 }
 
 const FooterComponent = (props: any) => {
@@ -34,7 +38,7 @@ const FooterComponent = (props: any) => {
 
 const recentlyPlayedCache = {}
 
-export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = observer((props) => {
+export const RecentlyPlayedGames: FunctionComponent<RecentlyPlayedGamesProps> = observer((props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
@@ -43,12 +47,13 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
   const [isFetching, setIsFetching] = useState(true)
   const isInitialDataFetched = useRef(false)
 
-  const { ringList } = store.HomeCashGamesGroupsStore
+  const buyInModalRef = useRef(null)
+  const aofModalRef = useRef(null)
+
+  const { ringList, aofGameList, flashGameList } = store.HomeCashGamesGroupsStore
   const { recentlyPlayedCashGames } = store.PokerTables
 
-  const {
-    showCustomScrollbar = true,
-  } = props
+  const { showCustomScrollbar = true, from = 'HOME_SCREEN' } = props
 
   useEffect(() => {
     (async () => {
@@ -56,7 +61,7 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
         if (!isInitialDataFetched.current) {
           setIsFetching(true)
         }
-        await store.HomeCashGamesGroupsStore.fetch(GAME_LIST_TYPE.CASH_GAME)
+        await store.HomeCashGamesGroupsStore.fetch(GAME_LIST_TYPE.RECENTLY_PLAYED, true)
         if (!isInitialDataFetched.current) {
           setIsFetching(false)
           isInitialDataFetched.current = true
@@ -70,80 +75,109 @@ export const RecentlyPlayedGames: FunctionComponent<SngListCompactProps> = obser
   }
 
   const onPress = useRef((item) => {
-    trackCustomEventFirebase(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore,
-      {
-        ...item
-      },
-    )
-    navigation.navigate('HomeCashGamesItemModal', { item })
+    GameLobbyUtils.onCashItemPress(item, navigation, store, buyInModalRef, aofModalRef, GAME_LIST_TYPE.RECENTLY_PLAYED, from)
   }).current
 
-  const renderRecentlyPlayedItem = useCallback(({ item: cashGamesItem }) => {
-    const recentlyPlayedItem = {
-      bigBlind: cashGamesItem.bigBlind,
-      coinType: COIN_TYPE.CASH,
-      id: 0,
-      gameId: cashGamesItem.gameType,
-      listType: GAME_LIST_TYPE.CASH_GAME,
-      minBuyIn: 0,
-      playersCount: 0,
-      smallBlind: cashGamesItem.smallBlind,
-      lobbyId: LOBBY_ID.RING_GAME,
-      coinTypeId: COIN_TYPE.CASH,
-      newGameEngine: false
-    }
-    const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
+  const onLongPress = useRef((item) => {
+    GameLobbyUtils.onCashItemLongPress(item, navigation, store, buyInModalRef, aofModalRef, GAME_LIST_TYPE.RECENTLY_PLAYED, from)
+  }).current
 
-    const realCashGamesItem = ringList?.find(item => {
+  const renderRecentlyPlayedItem = useCallback(({ item: recentlyPlayedItem }) => {
+    const isAof = recentlyPlayedItem.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
+    const isFlash = recentlyPlayedItem.lobbyId === LOBBY_ID.ZOOM_GAME
+    const cacheKey = `${recentlyPlayedItem.gameType}-${recentlyPlayedItem.smallBlind}-${recentlyPlayedItem.bigBlind}`
+    const list = isAof ? aofGameList : (isFlash ? flashGameList : ringList)
+    const GameListItem = isAof
+      ? AofGameListItem
+      : isFlash ? FlashGameListItem : CashGameListItem
+
+    const realCashGamesItem = list?.find(item => {
       return (
-        (item.gameId === cashGamesItem.gameType) &&
-        (item.smallBlind === cashGamesItem.smallBlind) &&
-        (item.bigBlind === cashGamesItem.bigBlind)
+        (item.gameId === recentlyPlayedItem.gameType) &&
+        (item.smallBlind === recentlyPlayedItem.smallBlind) &&
+        (item.bigBlind === recentlyPlayedItem.bigBlind) &&
+        (item.lobbyId === recentlyPlayedItem.lobbyId)
       )
     })
 
-    recentlyPlayedItem.minBuyIn = realCashGamesItem?.minBuyIn || recentlyPlayedCache[cacheKey]?.minBuyIn || 0
-    recentlyPlayedItem.playersCount = realCashGamesItem?.playersCount || recentlyPlayedCache[cacheKey]?.playersCount || 0
-    recentlyPlayedItem.coinTypeId = realCashGamesItem?.coinTypeId || recentlyPlayedCache[cacheKey]?.coinTypeId || COIN_TYPE.CASH
-    recentlyPlayedItem.coinType = realCashGamesItem?.coinType || recentlyPlayedCache[cacheKey]?.coinType || COIN_TYPE.CASH
-    recentlyPlayedItem.lobbyId = realCashGamesItem?.lobbyId || recentlyPlayedCache[cacheKey]?.lobbyId || LOBBY_ID.RING_GAME
-    recentlyPlayedItem.newGameEngine = realCashGamesItem?.newGameEngine || recentlyPlayedCache[cacheKey]?.newGameEngine || false
+    if (realCashGamesItem) {
+      recentlyPlayedCache[cacheKey] = realCashGamesItem
+    }
 
-    recentlyPlayedCache[cacheKey] = recentlyPlayedItem
+    const item = realCashGamesItem || recentlyPlayedCache[cacheKey]
+
+    if (!item) {
+      return null
+    }
 
     return (
-      <CashGameListItem
-        key={`${recentlyPlayedItem.gameId}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.smallBlind}`}
-        item={recentlyPlayedItem}
+      <GameListItem
+        key={`${item.gameId}-${item.bigBlind}-${item.smallBlind}`}
+        item={item}
         isPlaceholder={false}
         onPress={onPress}
-        onLongPress={() => {}}
-        isLoading={isFetching && !recentlyPlayedItem.minBuyIn}
+        onLongPress={onLongPress}
+        isLoading={isFetching}
         isRecentlyPlayed={true}
-        containerStyle={styles.CashGameItemContainer}
+        containerStyle={isAof ? null : styles.CashGameItemContainer}
       />
     )
-  }, [ringList, isFetching])
+  }, [ringList, aofGameList, flashGameList, isFetching])
 
   const slicedRecentlyPlayedCashGames = recentlyPlayedCashGames?.slice(0, 5) || []
   if (!slicedRecentlyPlayedCashGames.length)
     return null
   else if (slicedRecentlyPlayedCashGames.length === 1) {
     return (
-      renderRecentlyPlayedItem({ item: slicedRecentlyPlayedCashGames[0] })
+      <>
+        {renderRecentlyPlayedItem({ item: slicedRecentlyPlayedCashGames[0] })}
+        <Portal hostName={'LobbyBuyinModals'}>
+          {isFocused
+            ? <>
+                <LobbyBuyInModal ref={buyInModalRef} />
+                <AOFModalBuyIn ref={aofModalRef} />
+              </>
+            : null
+          }
+        </Portal>
+      </>
+    )
+  }
+
+  if (isFetching && !isInitialDataFetched.current) {
+    return (
+      <View style={styles.ShimmerPlaceholderContainer}>
+        <CustomShimmerPlaceholder
+          count={1}
+          style={styles.ShimmerPlaceholder}
+          incrementalDelay={0}
+          duration={1500}
+        />
+      </View>
     )
   }
 
   return (
-    <CustomHorizontalList
-      keyExtractor={(item, index) => (`${String('RECENTLY_PLAYED')}-${String(index)}`)}
-      containerStyle={styles.SectionBannerContainer}
-      contentContainerStyle={styles.RecentlyPlayedScrollableView}
-      scrollEnabled={slicedRecentlyPlayedCashGames.length > 1}
-      data={slicedRecentlyPlayedCashGames}
-      renderItem={renderRecentlyPlayedItem}
-      ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAll}/>}
-      showIndicator={showCustomScrollbar}
-    />
+    <>
+      <CustomHorizontalList
+        keyExtractor={(item, index) => (`${String('RECENTLY_PLAYED')}-${String(index)}`)}
+        containerStyle={styles.SectionBannerContainer}
+        contentContainerStyle={styles.RecentlyPlayedScrollableView}
+        scrollEnabled={slicedRecentlyPlayedCashGames.length > 1}
+        data={slicedRecentlyPlayedCashGames}
+        renderItem={renderRecentlyPlayedItem}
+        ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAll}/>}
+        showIndicator={showCustomScrollbar}
+      />
+      <Portal hostName={'LobbyBuyinModals'}>
+        {isFocused
+          ? <>
+              <LobbyBuyInModal ref={buyInModalRef} />
+              <AOFModalBuyIn ref={aofModalRef} />
+            </>
+          : null
+        }
+      </Portal>
+    </>
   )
 })

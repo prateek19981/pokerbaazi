@@ -42,7 +42,7 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const getSectionTitle = title =>
+  const getSectionTitle = (title: string | number) =>
     titleDetails[title] ? (
       <View style={styles.Content}>
         <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={colors.palette.gray52} />

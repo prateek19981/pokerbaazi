@@ -2,7 +2,19 @@ import React, { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { AnimatedNumber, CustomImage, CustomSafeAreaView, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, LoadProgress, RNDateTimePickerModal, ScreenHeader } from '@components'
+import {
+  AnimatedNumber,
+  CustomImage,
+  CustomPressable,
+  CustomSafeAreaView,
+  CustomText,
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  Icon,
+  LoadProgress,
+  RNDateTimePickerModal,
+  ScreenHeader,
+} from '@components'
 import { addCommasToNumber, DATE_FORMAT, Device, fixedToDecimal, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -13,11 +25,14 @@ import { DATE_FILTERS } from '../cashier-coins-enquiry-filter-modal/filters'
 import { CashierCoinsEnquiryFilterModal } from '../cashier-coins-enquiry-filter-modal'
 
 import { makeStyles } from './cashier-coins-enquiry.styles'
+import { config } from '@config'
+import { useNavigation } from '@react-navigation/native'
 
 const CashierCoinsEnquiryComponent = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const navigation = useNavigation()
   const store = useStores()
   const { totalCoins, coinEnquiryFiltersEdited, isLoadingCoinsEnquiry } = store.UserStore
 
@@ -119,6 +134,11 @@ const CashierCoinsEnquiryComponent = observer(() => {
               )
           }
         </View>
+        <CustomPressable style={styles.HowContainer} onPress={() => {
+          navigation.navigate('BrowserView', { uri: config.LEADERBOARD_COIN_MSITE, showHeader: false })
+        }}>
+          <CustomText style={styles.HowText}>What Are Coins ?</CustomText>
+        </CustomPressable>
       </View>
       <CashierCoinsEnquiryFilterModal isVisible={showAllFilters} onModalClose={onHideAllFilters}/>
       <RNDateTimePickerModal

@@ -14,7 +14,7 @@ import paymentPending from '../../screens/cashier-payment-status/assets/payment-
 
 import { makeStyles, TIMER_WIDTH } from './cashier-payment-pending.styles'
 
-const ANIMATION_CONFIG = { damping: 8, mass: 0.5, stiffness: 80, duration: 5000 }
+const ANIMATION_CONFIG = { damping: 8, mass: 0.5, stiffness: 80 }
 
 const BOTTOM_OFFSET = (Device.isIOS ? Device.insetBottom + 44 : 58)
 

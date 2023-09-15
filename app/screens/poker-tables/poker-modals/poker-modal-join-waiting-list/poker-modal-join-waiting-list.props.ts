@@ -6,4 +6,5 @@ export interface PokerModalJoinWaitingListProps {
   table: PokerTableView
   onCloseModal?: () => void
   onStateChange?: (state: boolean) => void
+  handleJoinSimilarTable?: FunctionType
 }

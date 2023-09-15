@@ -88,7 +88,7 @@ export const cashGameConfig = {
   features: {
     enabled: false,
     featureConfig: [
-      { gameId: 1, bigBlind: 150, lbPrize: 245000, rit: true, turbo: true }
+      { gameId: 20, bigBlind: 100, lbPrize: 245000, rit: true, turbo: true, anonymous: true }
     ]
   }
 }

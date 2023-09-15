@@ -424,12 +424,16 @@ export const AppStaticConfigModel = types
             [key]: {
               lbPrize: featureItem?.lbPrize,
               rit: featureItem?.rit,
-              turbo: featureItem?.turbo
+              turbo: featureItem?.turbo,
+              anonymous: featureItem?.anonymous,
             }
           }
         })
       }
       return features
+    },
+    get isCashGameFeaturesEnabled() {
+      return self.cashGameConfig?.features?.enabled
     },
     get cashGameBuyInPercent() {
       let buyInData = {}

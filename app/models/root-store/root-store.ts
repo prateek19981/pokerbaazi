@@ -136,7 +136,8 @@ const rootStoreVolatileProps = () => ({
   isZoomLobbyConnected: {},
   isNewServerFull: false,
   restoredZoomLobby: {},
-  forceHideAppModals: false
+  forceHideAppModals: false,
+  isTableOpening: false
 })
 
 const rootAppStateActions = (self) => {
@@ -158,6 +159,9 @@ const rootAppStateActions = (self) => {
     },
     setLobbyConnected: (value) => {
       if (self.isLobbyConnected !== value) self.isLobbyConnected = value
+    },
+    setIsTableOpening: (value) => {
+      if (self.isTableOpening !== value) self.isTableOpening = value
     },
     reInitializeZoomLobby: () => {
       self.zoomLobbyConnector = {}

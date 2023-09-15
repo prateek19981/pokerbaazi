@@ -272,7 +272,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
          <FilterSearchInput onSearchFilter={onSearchFilter} />
       </Animated.View>
     </View>
-  ), [])
+  ), [isDark])
 
   const showFilters = useRef(() => {
     if (!isFiltersVisible.current) {

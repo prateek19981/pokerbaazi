@@ -8,13 +8,8 @@ import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './home-cash-games-sort-modal.styles'
-
-const sortByValues = [
-  { label: 'Players: Low to High', value: 0, enabled: true },
-  { label: 'Players: High to Low', value: 1, enabled: true },
-  { label: 'Stakes: Low to High', value: 2, enabled: true },
-  { label: 'Stakes: High to Low', value: 3, enabled: true },
-]
+import { CASH_SORT_BY } from '@constants'
+import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
 
 interface SortSectionProps {
   sortBy: any
@@ -27,7 +22,7 @@ const SortSection = (props: SortSectionProps) => {
   const styles = makeStyles(colors, isDark)
   return (
     <View style={styles.RadioGroupContainer}>
-      {sortByValues.map((el, i) => {
+      {CASH_SORT_BY.map((el, i) => {
         const checked = el.label === sortBy
         const onItemPress = () => {
           onPress(el.label)
@@ -52,6 +47,7 @@ const SortSection = (props: SortSectionProps) => {
 interface HomeCashGamesFilterModalProps {
   isVisible: boolean
   onModalClose: () => void
+  filterDetails: any
 }
 
 export const HomeCashGamesSortModal = observer((props:HomeCashGamesFilterModalProps) => {
@@ -60,19 +56,25 @@ export const HomeCashGamesSortModal = observer((props:HomeCashGamesFilterModalPr
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { isVisible, onModalClose } = props
+  const { isVisible, onModalClose, filterDetails } = props
 
-  const filter = store.HomeCashGamesGroupsStore.filterDetails
+  const filter = filterDetails
 
   const [form, setForm] = useState(cloneDeep(filter))
 
   const onSubmit = () => {
     store.HomeCashGamesGroupsStore.filterDetails.applyFilter(form)
+    store.HomeCashGamesGroupsStore.aofFilterDetails.applyFilter(form)
+    store.HomeCashGamesGroupsStore.superHoldemFilterDetails.applyFilter(form)
+    store.HomeCashGamesGroupsStore.zoomFilterDetails.applyFilter(form)
     onModalClose?.()
   }
 
   const onClear = useRef(() => {
     store.HomeCashGamesGroupsStore.filterDetails.resetFilter()
+    store.HomeCashGamesGroupsStore.aofFilterDetails.resetFilter()
+    store.HomeCashGamesGroupsStore.superHoldemFilterDetails.resetFilter()
+    store.HomeCashGamesGroupsStore.zoomFilterDetails.applyFilter(form)
     setForm(cloneDeep(filter))
   }).current
 
@@ -115,6 +117,9 @@ export const HomeCashGamesSortModal = observer((props:HomeCashGamesFilterModalPr
       showHeader={false}
       containerStyle={styles.Container}
       tag={'CashGamesFilterModal'}
+      modalType={ModalType.REANIMATED}
+      inOutAnimation={ModalAnimation.SPRING}
+      springConfig={{ damping: 12, mass: 0.55 }}
     >
       <View style={styles.ContentContainer}>
         <ScreenHeader

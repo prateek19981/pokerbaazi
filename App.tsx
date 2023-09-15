@@ -3,7 +3,7 @@ import App from './app/app'
 import { Device } from '@utils'
 import { Sentry, Logger, CodePush } from '@services'
 import { config } from '@config'
-import { enableFreeze } from "react-native-screens"
+import { enableFreeze } from 'react-native-screens'
 
 enableFreeze(true)
 

@@ -1,9 +1,21 @@
-import React, { useRef, useState } from 'react'
-import { ScrollView, View } from 'react-native'
+import React, { useMemo, useRef, useState } from 'react'
+import { ScrollView, View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, IconHeader, Icon, LinearGradientProgress, Nudge, Tooltip } from '@components'
+import {
+  CardView,
+  CustomImage,
+  CustomText,
+  CustomTouchableOpacity,
+  IconHeader,
+  Icon,
+  LinearGradientProgress,
+  Nudge,
+  Tooltip,
+  CustomPressable,
+  ReactNativeModal,
+} from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, getDateDiffInMilliseconds, getMillis, getSplitDateTime, getTimeInHMS, images } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -15,7 +27,7 @@ import PrizeIcon from '../../../../components/common-assets/tournament-prize-ico
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
 import { Loader } from '../loader/loader'
 
-import { makeStyles } from './details.styles'
+import { ARROW_SIZE, makeStyles, TOOLTIP_HEIGHT, TOOLTIP_WIDTH } from './details.styles'
 
 export interface DetailsScreenProps {
   tourney: TourneyType
@@ -25,6 +37,8 @@ const customProps = {
   dropDownHeight: 79,
   dropDownWidth: 205,
 }
+
+const TOOLTIP_ADJ = Device.isAndroid ? 140 : 100
 
 const getInFormat = (value) => [String(value).length === 1 ? `0${value}` : value]
 
@@ -101,6 +115,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
 
   const [satelliteNudgeStatus, setSatelliteNudgeStatus] = useState(showSatelliteNudge && (satelliteTourneyCount > 0 || parentTourneyDetails.length > 0))
   const [isBuyInToolTipVisible, setBuyInToolTipVisible] = useState(false)
+  const [buyInToolTipPosition, setBuyInToolTipPosition] = useState({ top: 0, left: 0 })
 
   const isTourneyFinished = [5].includes(status)
   let timeDifference = getDateDiffInMilliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm))
@@ -124,7 +139,17 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
 
   const dealMakingBadgeVisible = dealMakingEnabled && (!isTourneyFinished || dealDone)
 
-  const toggleBuyInToolTip = () => {
+  const toggleBuyInToolTip = (e?: { nativeEvent: { pageY: number; locationY: number; pageX: number; locationX: number }}) => {
+    console.log(e.nativeEvent)
+
+    setBuyInToolTipPosition({
+      top:
+        e.nativeEvent.pageY -
+        TOOLTIP_HEIGHT -
+        e.nativeEvent.locationY +
+        TOOLTIP_ADJ,
+      left: e.nativeEvent.pageX - e.nativeEvent.locationX - 16,
+    })
     setBuyInToolTipVisible(!isBuyInToolTipVisible)
   }
 
@@ -142,22 +167,45 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     })
   }).current
 
+  const tooltipContentStyle = useMemo(() => {
+    let left = 0
+    if (buyInToolTipPosition.left + TOOLTIP_WIDTH > Device.screenWidth) {
+      left = -(Device.screenWidth - TOOLTIP_WIDTH) + 10
+    }
+    return {
+      height: TOOLTIP_HEIGHT,
+      width: TOOLTIP_WIDTH,
+      left
+    } as ViewStyle
+  }, [buyInToolTipPosition])
+
   const BuyInBreakup = () => isBuyInToolTipVisible ? (
-    <CustomTouchableOpacity style={styles.ToolTipContainer}>
-      <View style={styles.ToolTipArrow} />
-      <View style={styles.ToolTipContentContainer}>
-         <View style={styles.ToolTipContent}>
-          {buyInDetails.map(({ value, type }, index) => {
-            const valueKLC = index === 4 ? `${value}%` : `₹${convertNumberToCommasKLC(Number(value), true, false, true)}`
-            return (
-              <View style={styles.RowContainerSpaced} key={type}>
-                <CustomText style={styles.ToolTipTextType}>{type}</CustomText>
-                <CustomText style={styles.ToolTipTextValue}>{valueKLC}</CustomText>
-              </View>
-            ) })}
+    <ReactNativeModal isVisible={true} onBackdropPress={toggleBuyInToolTip} animationOutTiming={0} animationInTiming={300} animationIn={'fadeIn'} backdropColor={colors.palette.transparent} useNativeDriver={true}>
+      <CustomPressable
+        animated={false}
+        useRn={false}
+        style={[
+          styles.ToolTipContainer,
+          {
+            top: buyInToolTipPosition.top - (ARROW_SIZE / 2),
+            left: buyInToolTipPosition.left - ARROW_SIZE,
+          }
+        ]} onPress={toggleBuyInToolTip}>
+        <View style={styles.ToolTipArrow} />
+        <View style={[styles.ToolTipContentContainer, tooltipContentStyle]}>
+          <View style={styles.ToolTipContent}>
+            {buyInDetails.map(({ value, type }, index) => {
+              const valueKLC = index === 4 ? `${value}%` : `₹${convertNumberToCommasKLC(Number(value), true, false, true)}`
+              return (
+                <View style={styles.RowContainerSpaced} key={type}>
+                  <CustomText style={styles.ToolTipTextType}>{type}</CustomText>
+                  <CustomText style={styles.ToolTipTextValue}>{valueKLC}</CustomText>
+                </View>
+              ) })}
+          </View>
         </View>
-       </View>
-    </CustomTouchableOpacity>
+      </CustomPressable>
+    </ReactNativeModal>
   ) : null
 
   let timeTitle = ''

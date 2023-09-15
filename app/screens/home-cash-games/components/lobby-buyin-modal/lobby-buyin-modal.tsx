@@ -12,6 +12,7 @@ import { useStores } from '@models'
 
 import { LobbyBuyInModalComponentProps } from './lobby-buyin-modal.props'
 import { makeStyles } from './lobby-buyin-modal.styles'
+import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
 
 const LobbyBuyInModalComponent = memo(
   forwardRef((props: LobbyBuyInModalComponentProps, ref) => {
@@ -191,6 +192,9 @@ const LobbyBuyInModalComponent = memo(
         enableSwipe={false}
         loaderRef={modalLoaderRef}
         loaderContainerRef={modalLoaderContainerRef}
+        modalType={ModalType.REANIMATED}
+        inOutAnimation={ModalAnimation.SPRING}
+        springConfig={{ damping: 12, mass: 0.55 }}
       >
         <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
           <View style={styles.Header}>
@@ -507,6 +511,14 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
 
   const onBuyInPress = async (buyInAmount) => {
     showLoader()
+    store.PokerTables.setCashGamesRecentlyPlayedFrequency(
+      zoomGameSelected?.current?.gameId || 0,
+      zoomGameSelected?.current?.smallBlind || 0,
+      zoomGameSelected?.current?.bigBlind || 0,
+      zoomGameSelected?.current?.coinTypeId === COIN_TYPE.CASH,
+      zoomGameSelected?.current?.coinTypeId === COIN_TYPE.PRACTICE,
+      zoomGameSelected?.current?.lobbyId
+    )
     if (buyInEnabledRef.current) {
       const { roomName, serverAddress, sitOutRefId, prevUniquePlayerId, bigBlind, miniGameTypeId, coinType, configId } = zoomGameSelected?.current || {}
       buyInEnabledRef.current = false

@@ -14,7 +14,14 @@ import { translate } from '@translate'
 import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
 import { useTheme } from '@theme'
 
-import { AnimationType, CustomImage, CustomPressable, CustomText } from '../custom-native-components'
+import {
+  AnimationType,
+  CustomImage,
+  CustomShadowedView,
+  CustomText,
+  CustomTouchable,
+  CustomTouchableOpacity,
+} from '../custom-native-components'
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_TOP_HEIGHT } from './tourney-list-item.styles'
@@ -118,6 +125,8 @@ const BottomContainerData = (props:any) => {
   )
 }
 
+const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
+
 const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props) => {
   const { tourney, onPress } = props
   const {
@@ -194,73 +203,74 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
   const testID = `games-lobby-tournaments-list-item-${startTime}`
 
   return (
-    <CustomPressable
-      testID={testID}
-      useRn={true}
-      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-      cardView={true}
-      style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]}
-      onPress={() => onPress(tourney)}
-      unstable_pressDelay={150}
-    >
-      <View style={styles.CardTopContainer}>
-        <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
-        <View style={styles.CardTopRightContainer}>
-          <CustomText testID={`${testID}-title`} numberOfLines={1} style={styles.TournamentNameText}>{tourneyShortName || tourneyName}</CustomText>
-          <View style={styles.TournamentInfoContainer}>
-            <View testID={`${testID}-prize`} style={styles.TournamentPrizeContainer}>
-              <PrizeIcon width={16} height={16} style={styles.TournamentPrizeIcon} />
-              <CustomText style={[styles.TournamentInfoText, styles.TournamentPrizeText]}>{(isPrizeTicket && !isMultiDay) ? prize : `₹${prize}`}</CustomText>
-              {isPrizeTicket && !isMultiDay && <CustomImage source={images['image_ticket_icon']} style={styles.PrizeTicketIcon}/>}
+    <CustomShadowedView>
+      <Container
+        testID={testID}
+        useRn={true}
+        animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
+        style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]}
+        onPress={() => onPress(tourney)}
+        // unstable_pressDelay={150}
+      >
+        <View style={styles.CardTopContainer}>
+          <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
+          <View style={styles.CardTopRightContainer}>
+            <CustomText testID={`${testID}-title`} numberOfLines={1} style={styles.TournamentNameText}>{tourneyShortName || tourneyName}</CustomText>
+            <View style={styles.TournamentInfoContainer}>
+              <View testID={`${testID}-prize`} style={styles.TournamentPrizeContainer}>
+                <PrizeIcon width={16} height={16} style={styles.TournamentPrizeIcon} />
+                <CustomText style={[styles.TournamentInfoText, styles.TournamentPrizeText]}>{(isPrizeTicket && !isMultiDay) ? prize : `₹${prize}`}</CustomText>
+                {isPrizeTicket && !isMultiDay && <CustomImage source={images['image_ticket_icon']} style={styles.PrizeTicketIcon}/>}
+              </View>
+              <View testID={`${testID}-player`} style={styles.TournamentPlayersContainer}>
+                <PlayersIcon width={16} height={16} style={styles.TournamentPlayersIcon} />
+                <CustomText style={[styles.TournamentInfoText, styles.TournamentPlayersText]}>{playerCount}</CustomText>
+              </View>
+              <View testID={`${testID}-entry`} style={styles.TournamentEntryContainer}>
+                {
+                  isEntryTicket
+                    ? <CustomImage style={styles.TournamentEntryIcon} source={images['image_ticket_icon']} />
+                    : <EntryIcon width={16} height={16} style={styles.TournamentEntryIcon} />
+                }
+                <CustomText style={[styles.TournamentInfoText, isEntryTicket ? styles.TournamentEntryTicketText : styles.TournamentEntryText]}>
+                  {isEntryTicket ? `(${translate('tourney.ticket')})` : `₹${convertNumberToCommasKLC(buyIn, true, false, true)}`}
+                </CustomText>
+              </View>
             </View>
-            <View testID={`${testID}-player`} style={styles.TournamentPlayersContainer}>
-              <PlayersIcon width={16} height={16} style={styles.TournamentPlayersIcon} />
-              <CustomText style={[styles.TournamentInfoText, styles.TournamentPlayersText]}>{playerCount}</CustomText>
-            </View>
-            <View testID={`${testID}-entry`} style={styles.TournamentEntryContainer}>
-              {
-                isEntryTicket
-                  ? <CustomImage style={styles.TournamentEntryIcon} source={images['image_ticket_icon']} />
-                  : <EntryIcon width={16} height={16} style={styles.TournamentEntryIcon} />
-              }
-              <CustomText style={[styles.TournamentInfoText, isEntryTicket ? styles.TournamentEntryTicketText : styles.TournamentEntryText]}>
-                {isEntryTicket ? `(${translate('tourney.ticket')})` : `₹${convertNumberToCommasKLC(buyIn, true, false, true)}`}
+            <View
+              style={[
+                styles.TournamentTimeStatusView,
+                { borderColor: TourneyPresets[status]?.borderColor },
+                { backgroundColor: TourneyPresets[status]?.backgroundColorAlternate }
+              ]}
+            >
+              <CustomText testID={`${testID}-date`} style={styles.TournamentDateText} numberOfLines={1}>
+                {date}<CustomText style={styles.TournamentTimeText}> {time}</CustomText>
               </CustomText>
-            </View>
-          </View>
-          <View
-            style={[
-              styles.TournamentTimeStatusView,
-              { borderColor: TourneyPresets[status]?.borderColor },
-              { backgroundColor: TourneyPresets[status]?.backgroundColorAlternate }
-            ]}
-          >
-            <CustomText testID={`${testID}-date`} style={styles.TournamentDateText} numberOfLines={1}>
-              {date}<CustomText style={styles.TournamentTimeText}> {time}</CustomText>
-            </CustomText>
-            <View testID={`${testID}-register`} style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor }]}>
-              <CustomText style={styles.TournamentStatusText}>{TourneyPresets[status]?.label || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomText>
-              <View style={styles.TournamentStatusArrow}/>
+              <View testID={`${testID}-register`} style={[styles.TournamentStatusView, { backgroundColor: TourneyPresets[status]?.backgroundColor || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor }]}>
+                <CustomText style={styles.TournamentStatusText}>{TourneyPresets[status]?.label || TourneyPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomText>
+                <View style={styles.TournamentStatusArrow}/>
+              </View>
             </View>
           </View>
         </View>
-      </View>
-      {
-        showBottomContainer
-          ? <BottomContainerData
-              testID={testID}
-              styles={styles}
-              firstRankPrize={firstRankPrize}
-              isPrizeTicket={isPrizeTicket}
-              prize={prize}
-              isMultiDay={isMultiDay}
-              completionTime={completionTime}
-              status={status}
-            />
-          : null
-      }
-      {featured ? <FeaturedIcon styles={styles}/> : null}
-    </CustomPressable>
+        {
+          showBottomContainer
+            ? <BottomContainerData
+                testID={testID}
+                styles={styles}
+                firstRankPrize={firstRankPrize}
+                isPrizeTicket={isPrizeTicket}
+                prize={prize}
+                isMultiDay={isMultiDay}
+                completionTime={completionTime}
+                status={status}
+              />
+            : null
+        }
+        {featured ? <FeaturedIcon styles={styles}/> : null}
+      </Container>
+    </CustomShadowedView>
   )
 }
 

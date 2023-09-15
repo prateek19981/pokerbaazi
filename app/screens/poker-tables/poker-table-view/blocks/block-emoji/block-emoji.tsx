@@ -113,10 +113,12 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
       }
 
       lottieRef.current?.setNativeProps({ sourceJson: JSON.stringify(getLottieSource(objectId, true)) })
+      lottieRef.current?.reset()
 
-      lottieRef.current?.play()
       await animateTiming(visibility, 1, { duration: DURATION.THROW_OBJECT_SHOW })
       await animateTiming(movement, 1, { duration: DURATION.THROW_OBJECT_TRAVEL })
+      // await animateTiming(visibility, 1, { duration: DURATION.THROW_OBJECT_WAIT })
+      lottieRef.current?.play()
       await animateTiming(visibility, 0, { delay: DURATION.THROW_OBJECT_ANIMATION, duration: DURATION.THROW_OBJECT_HIDE }, (finished) => {
         finished && lottieRef.current?.reset()
       })

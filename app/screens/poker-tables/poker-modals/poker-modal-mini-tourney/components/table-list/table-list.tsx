@@ -12,8 +12,8 @@ import { styles } from './table-list.styles'
 const ListHeader = () => (
   <View style={[styles.HeaderContainer, styles.H30]}>
     <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Table</CustomText>
-    <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Players</CustomText>
-    <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Min/Max</CustomText>
+    <CustomText style={[styles.TableDetails, styles.TableHeaderTextPlayers]}>Players</CustomText>
+    <CustomText style={[styles.TableDetails, styles.TableHeaderTextMinMax]}>Min/Max</CustomText>
   </View>
 )
 
@@ -40,13 +40,13 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
             <CustomText style={styles.TableDetails}>{tableNumber}</CustomText>
           </View>
         </View>
-        <View style={styles.TableDetailsContainer}>
+        <View style={styles.TableDetailsContainerPlayers}>
           <View style={styles.TableContentIcon}>
             <Icon name={'player-icon'} color={colors.palette.white} size={10} style={styles.MR5}/>
             <CustomText style={styles.TableDetails}>{item.playerCount}</CustomText>
           </View>
         </View>
-        <View style={styles.TableDetailsContainer}>
+        <View style={styles.TableDetailsContainerMinMax}>
           <View style={styles.TableContentIcon}>
             <CustomImage source={images['image_chips']} style={styles.MR5} />
             <CustomText style={styles.TableDetails}>

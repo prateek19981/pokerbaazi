@@ -4,9 +4,8 @@ import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../../poker-tables/poker-table-view/poker-table-view.config'
 
 const MODAL_BORDER_RADIUS = 46
-const MODAL_HEIGHT = 360
-const MODAL_MARGIN_HORIZONTAL = 8
-const MODAL_MARGIN_BOTTOM = 16
+const MODAL_MARGIN_HORIZONTAL = 0
+const MODAL_MARGIN_BOTTOM = 0
 const MODAL_MAX_WIDTH = Device.screenWidth > 500 ? 500 : Device.screenWidth
 const MODAL_WIDTH = MODAL_MAX_WIDTH - (2 * MODAL_MARGIN_HORIZONTAL)
 const SLIDER_WIDTH = MODAL_WIDTH - 40
@@ -170,10 +169,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     backgroundColor: isDark ? colors.palette.black18 : colors.palette.white,
-    borderRadius: MODAL_BORDER_RADIUS,
-    height: MODAL_HEIGHT,
+    borderTopLeftRadius: MODAL_BORDER_RADIUS,
+    borderTopRightRadius: MODAL_BORDER_RADIUS,
     width: MODAL_WIDTH,
     marginBottom: MODAL_MARGIN_BOTTOM,
+    paddingBottom: Device.insetBottom || 14,
   } as ViewStyle,
 
   ModalContainer: {
@@ -217,8 +217,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     alignSelf: 'center',
     alignItems: 'center',
-    borderRadius: MODAL_BORDER_RADIUS,
-    height: MODAL_HEIGHT,
+    borderTopLeftRadius: MODAL_BORDER_RADIUS,
+    borderTopRightRadius: MODAL_BORDER_RADIUS,
+    // height: MODAL_HEIGHT,
     width: MODAL_WIDTH,
     marginBottom: MODAL_MARGIN_BOTTOM,
     backgroundColor: isDark ? colors.palette.black18 : colors.palette.white

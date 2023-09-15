@@ -1,14 +1,15 @@
-import React, { memo, useCallback, useRef } from 'react'
+import React, { memo, useCallback } from 'react'
 import { View } from 'react-native'
 
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
 import { colors, useTheme } from '@theme'
-import { AnimationType, CustomImage, CustomPressable, CustomText } from '../../../custom-native-components'
+import { AnimationType, CustomImage, CustomText, CustomTouchable, CustomTouchableOpacity } from '../../../custom-native-components'
 
-import { ListItemProps } from './flash-game-list-item.props'
+import { HomeCashGamesItemInterface, ListItemProps } from './flash-game-list-item.props'
 import { makeStyles } from './flash-game-list-item.styles'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
+import { FadeInLeft } from 'react-native-reanimated'
 
 const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
 const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
@@ -22,7 +23,7 @@ const PracticeBadge = () => {
   )
 }
 
-const getBlindsText = (item) => {
+const getBlindsText = (item: HomeCashGamesItemInterface) => {
   if (item) {
     const smallBlindText = convertNumberToCommasKLC(item.smallBlind || 1, true, false, false, false)
     const bigBlindText = convertNumberToCommasKLC(item.bigBlind || 1, true, false, false, false)
@@ -129,12 +130,14 @@ const RITBadge = (props:any) => {
   )
 }
 
+const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
+
 const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, onLongPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, isRecentlyPlayed = false } = props
+  const { item, onPress, onLongPress, gameListType = GAME_LIST_TYPE.CASH_GAME, activeTableCount = 0, isLoading = false, containerStyle } = props
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, isRit, roomName, configId, lbPrize } = item
 
@@ -146,9 +149,9 @@ const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (prop
     onPress(item)
   }, [item])
 
-  const onItemLongPress = useRef(() => {
+  const onItemLongPress = useCallback(() => {
     onLongPress(item)
-  }).current
+  }, [item])
 
   const dataItems = [
     {
@@ -191,41 +194,42 @@ const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (prop
   ]
 
   return (
-      <CustomPressable
-        testID={`games-lobby-flash-item-${roomName}`}
-        unstable_pressDelay={150}
-        useRn={true}
-        animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-        cardView={true}
-        onPress={onItemPress}
-        onLongPress={onItemLongPress}
-        style={styles.CardViewFlash}
-      >
+    <Container
+      testID={`games-lobby-flash-item-${roomName}`}
+      useRn={false}
+      entering={FadeInLeft.springify()}
+      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
+      cardView={true}
+      onPress={onItemPress}
+      onLongPress={onItemLongPress}
+      style={[styles.CardViewFlash, containerStyle]}
+    >
+      <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} />
 
-       <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} />
+      {!Device.isRelease ? (
+        <CustomText style={styles.TestLabel}>
+          {roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}
+        </CustomText>
+      ) : null}
 
-        { !Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null }
+      <View style={styles.DetailsContainer}>
+        {showCustomPracticeBadge && <View style={styles.PracticeIndicator} />}
 
-        <View style={styles.DetailsContainer}>
-
-          { showCustomPracticeBadge && <View style={styles.PracticeIndicator} /> }
-
-          <View style={styles.ContentContainer}>
-            { dataItems.map((dataItem) => <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} roomName={roomName}/>) }
-          </View>
-
+        <View style={styles.ContentContainer}>
+          {dataItems.map((dataItem) => (
+            <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} roomName={roomName} />
+          ))}
         </View>
+      </View>
 
-        <ZoomBadge styles={styles}/>
+      <ZoomBadge styles={styles} />
 
-        { isRit ? <RITBadge styles={styles} gameId={gameId} /> : null}
+      {isRit ? <RITBadge styles={styles} gameId={gameId} /> : null}
 
-        <FlashExtraBadge styles={styles} showCustomPracticeBadge={showCustomPracticeBadge} lbPrize={lbPrize} />
+      <FlashExtraBadge styles={styles} showCustomPracticeBadge={showCustomPracticeBadge} lbPrize={lbPrize} />
 
-        <GameTypeBadge gameId={gameId} styles={styles}/>
-
-      </CustomPressable>
-
+      <GameTypeBadge gameId={gameId} styles={styles} />
+    </Container>
   )
 }
 

@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getFormattedDate, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { GAME_LIST_TYPE } from '@constants'
+import { GAME_LIST_TYPE, LEADERBOARD_TABS } from '@constants'
 import { config } from '@config'
 
 import { CardView } from '../card-view'
@@ -24,15 +24,13 @@ type DailyWinningsProps = {
 const FooterConfig = {
   rightButton: {
     title: 'What are LBs?',
-    navigateTo: 'BrowserView',
+    navigateTo: 'CashLeaderboards',
     navigationParams: {
-      uri: config.LEADERBOARD_DETAILS,
-      title: 'What are LBs?',
-      showHeader: true,
-    },
+      listType: LEADERBOARD_TABS.cashGames.name
+    }
   },
   leftButton: {
-    navigateTo: 'BrowserView',
+    navigateTo: 'CashierCoinsEnquiry',
     navigationParams: {
       uri: config.LEADERBOARD_COIN_MSITE,
       showHeader: false,
@@ -99,11 +97,20 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
     const userInPaidPlaces = currentLBWinnings?.rank <= currentLBWinnings?.paidPlaces
     const type = !currentLBWinnings?.rank ? 'no_rank' : userInPaidPlaces ? 'rank_in_paidplaces' : 'rank_outside_paidplaces'
     trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_HOME_CLICKED, store.AuthStore, { paid_places: type }, true)
-    navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
+
+    if (!currentLBWinnings?.rank) {
+      navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
+    } else if (currentLBWinnings?.rank && currentLBWinnings?.rank <= currentLBWinnings?.paidPlaces) {
+      navigation.navigate('MyLeaderboards', { screen: 'current' })
+    } else if (currentLBWinnings?.rank && currentLBWinnings?.rank > currentLBWinnings?.paidPlaces) {
+      navigation.navigate('MyLeaderboards', { screen: 'current' })
+    } else {
+      navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
+    }
   }
 
   const getData = () => {
-    const { lbEndTime } = currentLBWinnings
+    const { lbEndTime } = currentLBWinnings || {}
     const countDownTime = getCountDownTime(lbEndTime)
     return { ...currentLBWinnings, countDownTime }
   }

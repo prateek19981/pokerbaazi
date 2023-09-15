@@ -41,6 +41,7 @@ import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg
 import FreeGamesLottie from './assets/school-free-game-footer.json'
 import * as styles from './app-navigator.styles'
 import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
+import { PortalHost } from '@gorhom/portal'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -300,13 +301,13 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
   const blockerRef = useRef<ScreenBlockerType>(null)
 
-  const show = useCallback(() => {
+  const show = useRef(() => {
     blockerRef.current && blockerRef.current.show('Reconnecting...')
-  }, [blockerRef])
+  }).current
 
-  const hide = useCallback(() => {
+  const hide = useRef(() => {
     blockerRef.current && blockerRef.current.hide()
-  }, [blockerRef])
+  }).current
 
   useEffect(() => {
     if (store.lobbyConnector) {
@@ -324,6 +325,14 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
 
   }, [store.lobbyConnector])
 
+  useEffect(() => {
+    if (store.isTableOpening && store.lobbyConnector?.isConnected) {
+      blockerRef.current && blockerRef.current.show('Opening Table...')
+    } else if (!store.isTableOpening && store.lobbyConnector?.isConnected) {
+      hide()
+    }
+  }, [store.isTableOpening])
+
   return (
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
@@ -336,7 +345,10 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
         ) : null}
         <LobbyStack.Screen name='LobbyNavigator' component={LobbyTabsNavigator} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
-        <LobbyStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
+        <LobbyStack.Screen name='HomeCashGamesSuperHoldem' component={Screens.HomeCashGamesSuperHoldem} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='HomeCashGamesAof' component={Screens.HomeCashGamesAof} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='HomeCashGamesFlash' component={Screens.HomeCashGamesFlash} options={styles.mainScreenConfig}/>
+        <LobbyStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomePrivateGames' component={Screens.HomePrivateGames} options={styles.mainScreenConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesJoinTableModal' component={Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig}/>
         <LobbyStack.Screen name='HomePrivateGamesCreateTableModal' component={Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig}/>
@@ -444,6 +456,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
 
         <LobbyStack.Screen name='TutorialStartScreen' component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
+      <PortalHost name={'LobbyBuyinModals'} />
       <ActiveTableBadge/>
       <AppBlockModal />
       <BannerModal />
@@ -503,7 +516,10 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
       ) : null}
         <LobbyFreeStack.Screen name='LobbyNavigator' component={LobbyFreeTabsNavigator} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
-        <LobbyFreeStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
+        <LobbyFreeStack.Screen name='HomeCashGamesSuperHoldem' component={Screens.HomeCashGamesSuperHoldem} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HomeCashGamesAof' component={Screens.HomeCashGamesAof} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HomeCashGamesFlash' component={Screens.HomeCashGamesFlash} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeTourneyBlindsModal' component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
         <LobbyFreeStack.Screen name='HomeTourney' component={Screens.HomeTourney} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='HomeTourneyDetails' component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig}/>
@@ -523,6 +539,7 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
         <LobbyFreeStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='TutorialStartScreen' component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
       </LobbyFreeStack.Navigator>
+      <PortalHost name={'LobbyBuyinModals'} />
       <ActiveTableBadge/>
       <AppBlockModal />
       <BannerModal />
@@ -589,9 +606,12 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='PokerSchoolThankYou' component={Screens.PokerSchoolThankYou} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='BrowserView' component={Screens.BrowserView} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='FantasyGameView' component={Screens.FantasyGameView} options={styles.mainScreenConfig} />
-        <LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.baseModalConfig}/>
+        <LobbySchoolStack.Screen name='HomeCashGamesItemModal' component={Screens.HomeCashGamesItemModal} options={styles.mainScreenConfig} />
         <LobbySchoolStack.Screen name='HomeTourneyBlindsModal' component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig}/>
         <LobbySchoolStack.Screen name='HomeCashGames' component={Screens.HomeCashGames} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='HomeCashGamesSuperHoldem' component={Screens.HomeCashGamesSuperHoldem} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='HomeCashGamesAof' component={Screens.HomeCashGamesAof} options={styles.mainScreenConfig}/>
+        <LobbySchoolStack.Screen name='HomeCashGamesFlash' component={Screens.HomeCashGamesFlash} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='HomeTourney' component={Screens.HomeTourney} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='HomeTourneyDetails' component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='TourneySatelliteListing' component={Screens.TourneySatelliteListing} options={styles.mainScreenConfig}/>
@@ -604,6 +624,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='CashierVerifyAccount' component={Screens.CashierVerifyAccount} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='TutorialStartScreen' component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
       </LobbySchoolStack.Navigator>
+      <PortalHost name={'LobbyBuyinModals'} />
       <ActiveTableBadge/>
       {/* Uncomment next line for badge module */}
       {/* <PokerSchoolWelcomeModal/> */}

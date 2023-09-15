@@ -5,21 +5,22 @@ import { useTheme } from '@theme'
 
 import { makeStyles } from './filter-buttons-new.styles'
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
-import { Animated, View } from 'react-native'
-import { images } from '@utils'
+import { Animated, View, ViewStyle } from 'react-native'
 
 export interface ButtonChildProps {
   onPress: any
-  index: any
   title: any
   totalFilterCount?: number
   iconPosition: 'left' | 'right'
+  icon?: any
+  iconStyle?: ViewStyle
+  filterKey?: string
 }
 
 const ANIMATION_DURATION = 200
 
 const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
-  const { onPress, index, title, iconPosition, totalFilterCount } = props
+  const { onPress, title, iconPosition, totalFilterCount, icon, iconStyle, filterKey } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -85,8 +86,8 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
       <CustomPressable
         useRn={true}
         animationType={AnimationType.OPACITY}
-        key={'button-' + index}
-        onPress={() => !!onPress && onPress(index, animatedValueRef.current)}
+        key={filterKey}
+        onPress={() => !!onPress && onPress(filterKey, animatedValueRef.current)}
         style={styles.ButtonContainer}
       >
         <View style={styles.ButtonLeft}>
@@ -98,7 +99,7 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
               height={14}
               width={14}
               style={styles.FilterOverlayIcon}
-              fill={colors.filterInactiveBorderColor}
+              fill={colors.filterIconColor}
             />
           </Animated.View>
           <CustomAnimatedText style={[styles.TableButtonTitleMain, titleColorStyle]}>{title}</CustomAnimatedText>
@@ -113,18 +114,18 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
     <CustomPressable
       useRn={true}
       animationType={AnimationType.OPACITY}
-      key={'button-' + index}
+      key={filterKey}
       style={[styles.ButtonBorder, styles.ButtonBorderNormal, borderColorStyle]}
-      onPress={() => !!onPress && onPress(index, animatedValueRef.current)}
+      onPress={() => !!onPress && onPress(filterKey, animatedValueRef.current)}
     >
-      {/* {title === ' HOLD\'EM' && <CustomImage source={images['image_super_holdem_logo']} width={16} height={16} />} */}
+      {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
       <CustomAnimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{title}</CustomAnimatedText>
       <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
         <Icon
-          name={'header-cross-filled'}
+          name={'header-cross'}
           style={styles.TableRoundButton}
           color={colors.filterCrossColor}
-          size={14}
+          size={16}
         />
       </Animated.View>
     </CustomPressable>

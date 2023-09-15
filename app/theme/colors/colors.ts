@@ -103,7 +103,7 @@ export const colors = {
 
   inverseBlackWhiteColor: palette.black00,
   inverseWhiteBlackColor: palette.white,
-  shadowColor: Device.isAndroid ? palette.black35 : palette.black00,
+  shadowColor: palette.black00,
 
   toolTipContainerBackgroundColor: palette.white,
   toolTipPointerColor: palette.white,
@@ -113,16 +113,17 @@ export const colors = {
   genericErrorComponentInfoColor: palette.grey70,
 
   filterBackgroundColor: palette.transparent,
-  filterInactiveBorderColor: palette.greyD6,
-  filterActiveBorderColor: palette.blue04,
+  filterInactiveBorderColor: palette.greyD2,
+  filterActiveBorderColor: palette.blue5A,
   numberOfFiltersBackgroundColor: palette.blue04,
   numberOfFiltersTextColor: palette.white,
   filtersButtonBackgroundColor: palette.transparent,
-  filtersButtonActiveBackgroundColor: palette.blueF5,
-  filtersButtonInactiveBackgroundColor: palette.transparent,
-  filterInactiveTextColor: palette.grey36,
-  filterActiveTextColor: palette.blue04,
-  filterCrossColor: palette.blue04,
+  filtersButtonActiveBackgroundColor: palette.greyEDF,
+  filtersButtonInactiveBackgroundColor: palette.white,
+  filterInactiveTextColor: palette.black2A3,
+  filterActiveTextColor: palette.black2A3,
+  filterCrossColor: palette.black2A3,
+  filterIconColor: palette.grey70,
   filterActiveBackgroundColor: palette.blueF5,
 
   tabBarBackgroundColor: palette.white,

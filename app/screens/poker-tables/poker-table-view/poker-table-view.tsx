@@ -32,14 +32,14 @@ const PERIMETER_POINTS_COUNT = 100
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo(props => {
 
-  const { roomId, sharedComponents } = props
+  const { roomId, sharedComponents, handleJoinSimilarTable } = props
   const store = useStores()
   const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
 
   const prevRoomId = useRef<number>(null)
 
   const points = useGamePoints(table.id, table.numberOfSeats || 6, table.numberOfCards || 2, PERIMETER_POINTS_COUNT)
-  const modals = useGameModals(table, sharedComponents)
+  const modals = useGameModals(table, sharedComponents, handleJoinSimilarTable)
   const blocks = useGameBlocks(table, points, modals, sharedComponents)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents)
   // const tests = useGameTests(points, blocks, modals, table)
@@ -218,6 +218,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       // console.log('testing: ', table.connected, table.initialized, table.blocksReady, table.hideBlocker);
 
       (async (_) => {
+
+        // Added setTimeout so that we navigate first and then render the blocks
+        if (table.connected) {
+          setTimeout(() => {
+            blocks.setAreBlocksVisible(true)
+          }, 60)
+        }
 
         if (store.isAppMinimized) {}
 
@@ -420,7 +427,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
     const gameState = table?.c?.gameState
 
     const themeConfig = {
-      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState?.isAllInFold && !gameState?.isZoomGame && !gameState?.isSuperHoldem,
+      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState?.isAllInFold && !gameState?.isZoomGame,
       cardEnabled: true,
       cardBackEnabled: true,
     }

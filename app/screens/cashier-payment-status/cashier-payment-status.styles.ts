@@ -5,7 +5,7 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   OfferContainer: {
@@ -361,13 +361,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PaymentContainerMain: {
     flex: 1,
-    paddingHorizontal: 26,
+    // paddingHorizontal: 26,
     paddingTop: 62,
     marginTop: 10
   } as ViewStyle,
 
   PrimaryCard: {
-    backgroundColor: colors.cardViewBackgroundColor,
+    // backgroundColor: colors.cardViewBackgroundColor,
     paddingBottom: 24,
     borderRadius: 16,
   } as ViewStyle,
@@ -438,8 +438,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Button: {
     flexDirection: 'row',
-    borderRadius: 4,
-    height: 48,
+    borderRadius: 10,
+    height: 54,
     alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
@@ -449,7 +449,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   SuccessButton: {
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green04,
   } as ViewStyle,
 
   ButtonText: {
@@ -955,6 +955,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
     color: colors.palette.green65,
     marginTop: 5
-  }
+  } as ViewStyle,
+
+  RecentlyPlayedContainer: {
+    marginTop: 24,
+    backgroundColor: isDark ? colors.palette.black25 : colors.palette.blue2SK,
+    paddingVertical: 16,
+  } as ViewStyle,
+
+  RecentlyPlayedText: {
+    fontFamily: fonts.medium,
+    fontSize: 20,
+    marginLeft: 20,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
 
 })

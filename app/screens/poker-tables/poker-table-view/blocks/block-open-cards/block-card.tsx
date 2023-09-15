@@ -2,15 +2,10 @@ import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref } fro
 import { StyleProp, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolate, cancelAnimation } from 'react-native-reanimated'
 import { cards, DeckType, CardType } from './block-card.assets'
-import { colors } from '@theme'
 import { Device, TOGGLE, RANDOM, AnimationConfig, animateTiming, images } from '@utils'
 import { styles } from './block-card.styles'
 import { StaticPoint } from '../../import/use-game-points'
 import { CustomImage, ReanimatedCustomImage } from '@components'
-
-// Explicitly allow shadowOffset.
-// https://github.com/nandorojo/moti/issues/155#issuecomment-1018630111
-Animated.addWhitelistedUIProps({ shadowOffset: true })
 
 const VISIBILITY_SCALE = 0.5
 const SHADE_OPACITY = 0.35
@@ -88,8 +83,6 @@ export interface BlockCardRef {
   setShade?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
   getBezel?: () => boolean
   setBezel?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
-  getShadow: () => number
-  setShadow: (value: number, animationConfig?: AnimationConfig) => Promise<void>
   pauseAnimation: () => void
 }
 
@@ -111,8 +104,6 @@ export interface BlockCardProps {
   supportShade?: boolean
   supportBezel?: boolean
   supportDoubleFace?: boolean
-  supportShadowAnimation?: boolean
-  supportShadow?: boolean
   blocksNotInitialized: Animated.SharedValue<boolean>,
   ref: Ref<BlockCardRef>
 }
@@ -122,7 +113,6 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   const { id, size = BlockCardSize.Large, card = 'CB', deck = 'classic', style } = props
   const { supportFlip = true, supportShade = true, supportBezel = true, supportDoubleFace = false } = props
   const { emergence, position = { x: 0, y: 0 }, visibility = true, angle = 0, scale = 1.00, flip = false, shade = false, bezel = false } = props
-  const { supportShadow = true, supportShadowAnimation = true } = props
 
   const sizeStyle = {
     width: styles[size].width,
@@ -156,18 +146,11 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const bezelProgress = supportBezel && useSharedValue(bezel ? 1 : 0, true)
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const shadowProgress = supportShadowAnimation && useSharedValue(0, true)
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const enableElevation = supportShadowAnimation && useSharedValue(1, true)
-
   const cardValueRef = useRef<CardType>(card as CardType)
   const deckBackValueRef = useRef<DeckType>(deck as DeckType)
   const deckFrontValueRef = useRef<DeckType>(deck as DeckType)
   const positionValueRef = useRef<StaticPoint>(position)
   const visibilityValueRef = useRef<boolean>(visibility)
-  const shadowValueRef = useRef<number>(0)
   const angleValueRef = useRef<number>(angle)
   const scaleValueRef = useRef<number>(scale)
   const flipValueRef = useRef<boolean>(flip)
@@ -234,32 +217,6 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   // eslint-disable-next-line react-hooks/rules-of-hooks
   const bezelStyle = supportBezel ? useAnimatedStyle(() => {
     return { opacity: interpolate(bezelProgress.value, [0, 1], [0, BEZEL_OPACITY]) }
-  }) : {}
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const shadowStyle = supportShadow ? (supportShadowAnimation ? useAnimatedStyle(() => {
-    const _emergence = emergence ? emergence.value : 1
-    const shadowOpacity = _emergence * (shadowProgress.value * 0.58)
-    const shadowRadius = _emergence * (shadowProgress.value * 16)
-    const height = _emergence * (shadowProgress.value * 12)
-    const elevation = enableElevation.value * _emergence * (shadowProgress.value * 24)
-
-    return {
-      backgroundColor: 'transparent',
-      elevation,
-      shadowRadius,
-      shadowOpacity,
-      shadowColor: colors.palette.shadowColor,
-      shadowOffset: { width: 0, height },
-    }
-  }
-  ) : {
-    backgroundColor: 'transparent',
-    shadowColor: colors.palette.shadowColor,
-    shadowOpacity: 0.58,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 12 },
-    elevation: enableElevation.value ? 24 : 0,
   }) : {}
 
   // Externally exposed methods
@@ -460,28 +417,8 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
       await animateTiming(bezelProgress, toValue, animationConfig)
     },
 
-    getShadow: () => {
-      return shadowValueRef.current
-    },
-
-    setShadow: async (value: number, elevation?: boolean, animationConfig?: AnimationConfig): Promise<void> => {
-      if (!supportShadowAnimation) {
-        throw new Error('Card component doesn\'t support shade animation. Please set `supportShadowAnimation` prop to true.')
-      }
-
-      if (shadowValueRef.current === value) {
-        return
-      }
-
-      enableElevation.value = elevation ? 1 : 0
-      shadowValueRef.current = value
-
-      //  animationConfig = { duration: SHADE_DURATION }
-      await animateTiming(shadowProgress, value, animationConfig)
-    },
-
     pauseAnimation: () => {
-      const sharedValueArray:Array<SharedValue<any>|false> = [positionX, positionY, visibilityType, visibilityProgress, angleType, angleProgress, scaleProgress, flipProgress, flipType, shadeProgress, bezelProgress, shadeProgress, enableElevation]
+      const sharedValueArray:Array<SharedValue<any>|false> = [positionX, positionY, visibilityType, visibilityProgress, angleType, angleProgress, scaleProgress, flipProgress, flipType, shadeProgress, bezelProgress, shadeProgress]
       sharedValueArray.forEach((sharedVal) => {
         if (sharedVal) {
           cancelAnimation(sharedVal)
@@ -492,14 +429,14 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   }))
 
   return (
-    <Animated.View style={[styles.Container, style, sizeStyle, cardContainerStyle, !supportFlip && shadowStyle]}>
+    <Animated.View style={[styles.Container, style, sizeStyle, cardContainerStyle]}>
       {supportFlip ? <>
         {
           supportDoubleFace && (
-            <ReanimatedCustomImage style={[styles.CardSide, backFlipStyle, shadowStyle, sizeStyle, styles.Backer]} resizeMode={'contain'} ref={backImageRef} source={backImageSource} />
+            <ReanimatedCustomImage style={[styles.CardSide, backFlipStyle, sizeStyle, styles.Backer]} resizeMode={'contain'} ref={backImageRef} source={backImageSource} />
           )
         }
-        <Animated.View style={[styles.CardSide, cardFlipStyle, shadowStyle]}>
+        <Animated.View style={[styles.CardSide, cardFlipStyle]}>
           {cardImageSource && <CustomImage style={[sizeStyle, styles.Backer]} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
           {supportBezel && <Animated.View style={[sizeStyle, styles.Bezel, bezelStyle]}>
             <ReanimatedCustomImage style={[sizeStyle, styles.Highlight]} source={images['image_highlight_overlay']} resizeMode="contain" />

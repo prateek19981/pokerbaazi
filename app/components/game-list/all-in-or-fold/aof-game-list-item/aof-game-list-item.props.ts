@@ -4,7 +4,6 @@ export interface HomeAllInOrFoldGamesItemInterface {
   coinTypeId: COIN_TYPE
   newGameEngine?: boolean
   lobbyId?: number
-  isActiveLeaderBoard?: boolean
   gameType?:string
   roomName?: string
   isRit?: boolean
@@ -21,6 +20,13 @@ export interface HomeAllInOrFoldGamesItemInterface {
   imageUrl?: string
   imageWidth?: number
   imageHeight?: number
+
+  lbPrize?: number
+  rit?: boolean
+  turbo?: boolean
+  rabbit?: boolean
+  replayer?: boolean
+  anonymous?: boolean
 }
 
 export interface AofListItemProps {

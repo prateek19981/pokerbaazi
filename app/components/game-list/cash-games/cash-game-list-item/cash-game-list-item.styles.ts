@@ -1,16 +1,32 @@
 import { ImageStyle, Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
 export const CARD_HEIGHT = 84
 export const CARD_HEIGHT_WITH_FOOTER = 116
 const CARD_HEIGHT_CUSTOM_PRACTICE = 116
 const CARD_MARGIN_HORIZONTAL = 16
-const CARD_BORDER_RADIUS = 12
+const CARD_BORDER_RADIUS = 16
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+
   Container: {
-    borderRadius: 8,
+    borderRadius: CARD_BORDER_RADIUS,
     height: CARD_HEIGHT,
+    marginHorizontal: CARD_MARGIN_HORIZONTAL,
+    marginVertical: 12,
+    backgroundColor: colors.cardViewBackgroundColor,
+    flexDirection: 'column',
+  } as ViewStyle,
+
+  CardViewCustomPractice: {
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+    height: CARD_HEIGHT_CUSTOM_PRACTICE,
+  } as ViewStyle,
+
+  CardViewZoom: {
+    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+    borderWidth: isDark ? 0.5 : 0,
+    borderColor: colors.palette.green0F,
   } as ViewStyle,
 
   CardViewWithFooter: {
@@ -23,9 +39,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
     marginHorizontal: 1.5,
     bottom: 1,
-    backgroundColor: isDark ? colors.palette.blue1CF2 : colors.palette.blue2SK,
-    borderBottomLeftRadius: 10,
-    borderBottomRightRadius: 10,
+    backgroundColor: isDark ? colors.palette.black2EE6 : colors.palette.greyEDF,
+    borderBottomLeftRadius: CARD_BORDER_RADIUS,
+    borderBottomRightRadius: CARD_BORDER_RADIUS,
     alignItems: 'center',
     paddingLeft: 8,
     flexDirection: 'row',
@@ -42,7 +58,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: CARD_HEIGHT_WITH_FOOTER - CARD_HEIGHT - 2,
     flexDirection: 'row',
     alignItems: 'center',
-    borderBottomRightRadius: 10,
+    borderBottomRightRadius: CARD_BORDER_RADIUS,
     justifyContent: 'center',
     paddingRight: 8,
   } as ViewStyle,
@@ -134,14 +150,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center'
   } as ViewStyle,
 
-  CardView: {
-    marginHorizontal: CARD_MARGIN_HORIZONTAL,
-    marginVertical: 12,
-    backgroundColor: colors.cardViewBackgroundColor,
-    flexDirection: 'column',
-    borderRadius: CARD_BORDER_RADIUS,
-  } as ViewStyle,
-
   DetailsContainer: {
     flexDirection: 'row',
     height: CARD_HEIGHT,
@@ -155,7 +163,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: '100%',
     height: CARD_HEIGHT,
     overflow: 'visible',
-    borderRadius: 8,
   } as ViewStyle,
 
   TopContent: {
@@ -295,17 +302,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
-  CardViewCustomPractice: {
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
-    height: CARD_HEIGHT_CUSTOM_PRACTICE,
-  } as ViewStyle,
-
-  CardViewZoom: {
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
-    borderWidth: isDark ? 0.5 : 0,
-    borderColor: colors.palette.green0F,
-  } as ViewStyle,
-
   PracticeIndicator: {
     backgroundColor: colors.palette.red4E,
     width: 8,
@@ -389,8 +385,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     width: '100%',
     height: '100%',
-    borderWidth: 1,
-    borderColor: colors.palette.yellowC5,
     backgroundColor: isDark ? colors.palette.black1C : colors.palette.blueE8,
   } as ViewStyle,
 
@@ -431,8 +425,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
   } as TextStyle,
 
-  SuperCardViewGradient: {
-    borderWidth: 0.2,
+  SuperVIPCardView: {
+    borderWidth: 1,
     borderColor: colors.palette.yellow232,
     backgroundColor: isDark ? colors.palette.black1C : colors.palette.orangeF4,
   } as ViewStyle,

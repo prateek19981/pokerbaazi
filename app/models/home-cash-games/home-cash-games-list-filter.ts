@@ -1,5 +1,5 @@
 import { types } from 'mobx-state-tree'
-import { COIN_TYPE, GAME_LIST_TYPE } from '@constants'
+import { CASH_SORT_BY_ENUM, COIN_TYPE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID } from '@constants'
 
 export const filters = ['Texas', 'PLO', 'Super Hold\'em', 'Low', 'Mid', 'High']
 
@@ -8,18 +8,12 @@ const midLowerBlinds = { small: 10, big: 20 }
 const midUpperBlinds = { small: 100, big: 200 }
 const highBlinds = { small: 200, big: 400 }
 
-export enum SortByEnum {
-  PLAYERS_HIGH_TO_LOW = 'Players: High to Low',
-  PLAYERS_LOW_TO_HIGH = 'Players: Low to High',
-  STAKES_HIGH_TO_LOW = 'Stakes: High to Low',
-  STAKES_LOW_TO_HIGH = 'Stakes: Low to High',
-}
-
 export const defaultFilterValues = {
-  sortBy: SortByEnum.PLAYERS_HIGH_TO_LOW,
+  sortBy: CASH_SORT_BY_ENUM.PLAYERS_HIGH_TO_LOW,
   gameTypeTexas: false,
   gameTypePlo: false,
   superHoldem: false,
+  aof: false,
   flash: false,
   vip: false,
   blindsLow: false,
@@ -30,10 +24,11 @@ export const defaultFilterValues = {
 
 export const HomeCashGamesListFilterModel = types
   .model('CashGamesGroupFilter', {
-    sortBy: types.enumeration<SortByEnum>(Object.values(SortByEnum)),
+    sortBy: types.enumeration<CASH_SORT_BY_ENUM>(Object.values(CASH_SORT_BY_ENUM)),
     gameTypeTexas: false,
     gameTypePlo: false,
     superHoldem: false,
+    aof: false,
     vip: false,
     blindsLow: false,
     blindsMid: false,
@@ -49,6 +44,7 @@ export const HomeCashGamesListFilterModel = types
       self.gameTypePlo && counter++
       self.flash && counter++
       self.superHoldem && counter++
+      self.aof && counter++
       return counter
     },
 
@@ -79,23 +75,24 @@ export const HomeCashGamesListFilterModel = types
     },
 
     sortList(filteredArray) {
-      if (self.sortBy === 'Players: Low to High') {
+      if (self.sortBy === CASH_SORT_BY_ENUM.PLAYERS_LOW_TO_HIGH) {
         return filteredArray.sort((a, b) => a.playersCount - b.playersCount)
-      } else if (self.sortBy === 'Players: High to Low') {
+      } else if (self.sortBy === CASH_SORT_BY_ENUM.PLAYERS_HIGH_TO_LOW) {
         return filteredArray.sort((a, b) => b.playersCount - a.playersCount)
-      } else if (self.sortBy === 'Stakes: Low to High') {
-        return filteredArray.sort((a, b) => a.minBuyIn - b.minBuyIn)
-      } else if (self.sortBy === 'Stakes: High to Low') {
-        return filteredArray.sort((a, b) => b.minBuyIn - a.minBuyIn)
+      } else if (self.sortBy === CASH_SORT_BY_ENUM.STAKES_LOW_TO_HIGH) {
+        return filteredArray.sort((a, b) => a.bigBlind - b.bigBlind)
+      } else if (self.sortBy === CASH_SORT_BY_ENUM.STAKES_HIGH_TO_LOW) {
+        return filteredArray.sort((a, b) => b.bigBlind - a.bigBlind)
       }
     },
 
     getGameTypeFilteredResult(item) {
       return (
-        (!self.gameTypePlo && !self.gameTypeTexas && !self.superHoldem) ||
-        (self.gameTypeTexas && (item.gameId === 1 || item.gameId === 18)) ||
-        (self.gameTypePlo && (item.gameId === 17 || item.gameId === 20 || item.gameId === 2)) ||
-        (self.superHoldem && item.gameId === 21)
+        (!self.gameTypePlo && !self.gameTypeTexas && !self.superHoldem && !self.aof) ||
+        (self.gameTypeTexas && (item.gameId === GAME_ID.HOLD_EM || item.gameId === GAME_ID.TEXAS_SIX_PLUS)) ||
+        (self.gameTypePlo && (item.gameId === GAME_ID.PLO_4 || item.gameId === GAME_ID.PLO_5 || item.gameId === GAME_ID.PLO_6)) ||
+        (self.superHoldem && item.gameId === GAME_ID.SUPER_HOLD_EM) ||
+        (self.aof && item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD)
 
       )
     },
@@ -105,8 +102,8 @@ export const HomeCashGamesListFilterModel = types
     get numberOfFilters() {
       return self.gameTypeCounter + self.blindsCounter
     },
-    filter: (list = [], flashList = []) => {
-      return [...flashList, ...list].filter(item => {
+    filter: (list = [], flashList = [], aofList) => {
+      return [...flashList, ...aofList, ...list].filter(item => {
         // what is use case of isAllowed?
         let isAllowed = self.getBlindsFilteredResult(item)
         if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)

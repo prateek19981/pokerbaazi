@@ -72,7 +72,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const setData = useRef((data) => {
     if (data.id === MESSAGE_ID.NO_BALANCE) {
       const buttons = [
-        { label: Device.isFull ? 'Buy chips' : 'Claim Chips', handler: buyChips },
+        { label: Device.isFull ? 'Add Cash' : 'Claim Chips', handler: buyChips },
         { label: 'Leave seat', handler: data.leaveSeatAction },
       ]
 
@@ -152,7 +152,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
           ? buttons.map((item, index) => (
             <CustomPressable
               key={index}
-              style={[styles.ButtonContainer, item?.customStyle]}
+              style={[styles.ButtonContainer, buttons.length > 2 && styles.ButtonContainerMore, item?.customStyle]}
               onPress={item.handler}
               useRn={true}
               debounceDelay={item.debounceDelay}

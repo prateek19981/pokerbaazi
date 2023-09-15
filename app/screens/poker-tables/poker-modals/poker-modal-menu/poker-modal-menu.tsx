@@ -126,7 +126,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const onThemeSettingsPress = () => {
     hide()
     const themeConfig = {
-      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState.isAllInFold && !gameState.isZoomGame && !gameState?.isSuperHoldem,
+      themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState.isAllInFold && !gameState.isZoomGame,
       cardEnabled: true,
       cardBackEnabled: true,
     }
@@ -251,7 +251,10 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         goBack()
       }
 
-      store.PokerTables.exitTable(activeTable, true)
+      // Added setTimeout so that we navigate first and then exit the table
+      setTimeout(() => {
+        store.PokerTables.exitTable(activeTable, true)
+      }, 60)
     }
   }
 

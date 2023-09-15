@@ -69,6 +69,18 @@ export const styles = StyleSheet.create({
     flex: 0.3,
   } as ViewStyle,
 
+  TableDetailsContainerPlayers: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 0.2,
+  } as ViewStyle,
+
+  TableDetailsContainerMinMax: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    flex: 0.4,
+  } as ViewStyle,
+
   TableDetails: {
     fontSize: 12,
     fontFamily: fonts.regular,
@@ -127,7 +139,19 @@ export const styles = StyleSheet.create({
   TableHeaderText: {
     flex: 0.3,
     alignSelf: 'center',
-    marginLeft: 18
+    marginLeft: 18,
+  } as TextStyle,
+
+  TableHeaderTextPlayers: {
+    flex: 0.2,
+    alignSelf: 'center',
+    // marginLeft: 18,
+  } as TextStyle,
+
+  TableHeaderTextMinMax: {
+    flex: 0.4,
+    alignSelf: 'center',
+    marginLeft: 18,
   } as TextStyle
 
 })

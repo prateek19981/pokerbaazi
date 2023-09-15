@@ -1,12 +1,35 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import Clipboard from '@react-native-community/clipboard'
 
-import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, CashGameListItem, Icon, CustomHorizontalList, GenericErrorLottie, CustomLottieView } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, DATE_FORMAT, trackCustomEventFB, Device, trackEventFirebasePurchase, trackEventCleverTap, transformDateTime, deeplinkNavigate, REDIRECTION_TYPE } from '@utils'
-import { DIALOG_STATE, COIN_TYPE, GAME_LIST_TYPE, LOBBY_ID, SnackbarStatus, PaymentStatus } from '@constants'
+import {
+  CustomHorizontalList,
+  CustomImage,
+  CustomLottieView,
+  CustomText,
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  Icon,
+  LoadProgress,
+  RecentlyPlayedGames,
+  ScreenHeader,
+} from '@components'
+import {
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  deeplinkNavigate,
+  Device,
+  images,
+  REDIRECTION_TYPE,
+  TRACK_EVENTS,
+  trackCustomEventFB,
+  trackEventCleverTap,
+  trackEventFirebasePurchase,
+  transformDateTime,
+} from '@utils'
+import { DIALOG_STATE, PaymentStatus, SnackbarStatus } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'
@@ -77,78 +100,6 @@ const Tickets = observer<any>(() => {
   )
 })
 
-const RecommendedGames = observer<any>(() => {
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-  const store = useStores()
-  const navigation = useNavigation()
-
-  const { ringList } = store.HomeCashGamesGroupsStore
-  const { recentlyPlayedCashGames } = store.PokerTables
-  const recentlyPlayedCashGame = recentlyPlayedCashGames?.[0]
-
-  const onPressRecommendedGame = useRef((item) => {
-    trackEventCleverTap(TRACK_EVENTS.RECENTLY_PLAYED_CASH_ITEM_CLICKED, store.AuthStore, { ...item })
-    navigation.navigate('HomeCashGamesItemModal', { item })
-  }).current
-
-  const renderRecentlyPlayedItem = useCallback((cashGamesItem) => {
-    const recentlyPlayedItem = {
-      bigBlind: cashGamesItem.bigBlind,
-      coinType: COIN_TYPE.CASH,
-      id: 0,
-      gameId: cashGamesItem.gameType,
-      listType: GAME_LIST_TYPE.CASH_GAME,
-      minBuyIn: 0,
-      playersCount: 0,
-      smallBlind: cashGamesItem.smallBlind,
-      lobbyId: LOBBY_ID.RING_GAME,
-      coinTypeId: COIN_TYPE.CASH,
-      newGameEngine: false
-    }
-
-    const cacheKey = `${cashGamesItem.gameType}-${cashGamesItem.smallBlind}-${cashGamesItem.bigBlind}`
-    const realCashGamesItem = ringList?.find(item => {
-      return (
-        (item.gameId === cashGamesItem.gameType) &&
-        (item.smallBlind === cashGamesItem.smallBlind) &&
-        (item.bigBlind === cashGamesItem.bigBlind)
-      )
-    })
-    recentlyPlayedItem.minBuyIn = realCashGamesItem?.minBuyIn || recentlyPlayedCache[cacheKey]?.minBuyIn || 0
-    recentlyPlayedItem.playersCount = realCashGamesItem?.playersCount || recentlyPlayedCache[cacheKey]?.playersCount || 0
-    recentlyPlayedItem.coinTypeId = realCashGamesItem?.coinTypeId || recentlyPlayedCache[cacheKey]?.coinTypeId || COIN_TYPE.CASH
-    recentlyPlayedItem.coinType = realCashGamesItem?.coinType || recentlyPlayedCache[cacheKey]?.coinType || COIN_TYPE.CASH
-    recentlyPlayedItem.lobbyId = realCashGamesItem?.lobbyId || recentlyPlayedCache[cacheKey]?.lobbyId || LOBBY_ID.RING_GAME
-    recentlyPlayedItem.newGameEngine = realCashGamesItem?.newGameEngine || recentlyPlayedCache[cacheKey]?.newGameEngine || false
-
-    recentlyPlayedCache[cacheKey] = recentlyPlayedItem
-
-    return (
-      <CashGameListItem
-        key={`${recentlyPlayedItem.gameId}-${recentlyPlayedItem.bigBlind}-${recentlyPlayedItem.smallBlind}`}
-        item={recentlyPlayedItem}
-        isPlaceholder={false}
-        onPress={() => onPressRecommendedGame(recentlyPlayedItem)}
-        onLongPress={() => {}}
-        isLoading={false}
-        containerStyle={styles.CashGameListItem}
-      />
-    )
-  }, [ringList, isDark])
-
-  if (recentlyPlayedCashGame) {
-    return (
-      <>
-        <CustomText style={styles.RecommendedGameHeader}>Recently Played Game</CustomText>
-        <View style={[styles.DashedBorder, styles.MarginBottom]} />
-        {renderRecentlyPlayedItem(recentlyPlayedCashGame)}
-      </>
-    )
-  }
-  return null
-})
-
 const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -160,6 +111,7 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
   const { totalBalance, pendingDeposits, } = store.CashierStore
   const { activeMissions } = store.MissionsStore
   const missions = activeMissions?.missions
+  const { recentlyPlayedCashGames } = store.PokerTables
 
   const { updatedDate, totalAmount, depositCode, rcb, tickets, isFtd, maxBonus, maxBonusAmount, bonusAmount } = paymentStatusInfo || {}
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
@@ -187,7 +139,7 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
           />
         ) : null}
       </View>
-      <CardView style={styles.PrimaryCard}>
+      <View style={styles.PrimaryCard}>
         {isAppMinimized ? <View style={styles.SuccessLottie} /> : <CustomLottieView source={successLottie} style={styles.SuccessLottie} autoPlay={true} loop={true} />}
         <View style={styles.PaymentStatusContainer}>
           <View style={styles.PaymentStatusTextContainer}>
@@ -227,8 +179,13 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
             <Icon name={'more-arrow'} size={12} color={colors.palette.white}/>
           </CustomTouchableOpacity>
         </View>
-        {!tickets.length ? <RecommendedGames /> : null }
-      </CardView>
+        {!tickets.length && recentlyPlayedCashGames?.length
+          ? <View style={styles.RecentlyPlayedContainer}>
+              <CustomText style={styles.RecentlyPlayedText}>Recommended For You</CustomText>
+              <RecentlyPlayedGames from={'CASHIER_ADD_CASH_SUCCESS'} />
+            </View>
+          : null }
+      </View>
       <View style={styles.SecondaryCard}/>
     </View>
   )
@@ -269,7 +226,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
 
   return (
     <View style={styles.PaymentContainerMain}>
-      <CardView style={styles.PrimaryCard}>
+      <View style={styles.PrimaryCard}>
         {isAppMinimized ? <View style={styles.FailedLottie}/> : <CustomLottieView source={failedLottie} style={styles.FailedLottie} autoPlay={true} loop={true} />}
         <View style={styles.PaymentStatusContainer}>
           <View style={styles.PaymentStatusTextContainer}>
@@ -287,7 +244,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
             <Icon name={'more-arrow'} size={12} color={colors.palette.white} />
           </CustomTouchableOpacity>
         </View>
-      </CardView>
+      </View>
       <View style={styles.SecondaryCard}>
         <CustomText style={styles.TransactionHeader}>Transaction Summary</CustomText>
         <CustomText style={styles.TransactionDesc}>Your transaction summary mentioned below</CustomText>

@@ -154,7 +154,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
         useNativeDriver: true,
       }).start()
     }
-  }, [isBottomTab, isAllowedScreen])
+  }, [isBottomTab, isAllowedScreen, isZoomBuyInOpen, isAofBuyInOpen])
 
   useEffect(() => {
     if (isUserTurn && isVibrationSelected) {

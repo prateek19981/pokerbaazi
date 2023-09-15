@@ -65,7 +65,9 @@ export enum GAME_LIST_TYPE {
   TOURNAMENT = 'tournament',
   SIT_AND_GO = 'sitAndGo',
   ZOOM_GAME = 'Zoom',
-  All_IN_OR_FOLD = 'Allinfold'
+  All_IN_OR_FOLD = 'Allinfold',
+  SUPER_HOLDEM = 'superHoldem',
+  RECENTLY_PLAYED = 'recentlyPlayed',
 }
 
 export enum GAME_TYPE {
@@ -88,6 +90,7 @@ export enum GAME_ID {
   HOLD_EM = 1,
   PLO_4 = 2,
   PLO_5 = 17,
+  TEXAS_SIX_PLUS = 18,
   PLO_6 = 20,
   SUPER_HOLD_EM = 21
 }

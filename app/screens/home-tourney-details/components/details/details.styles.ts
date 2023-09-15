@@ -1,9 +1,12 @@
 import { ImageStyle, Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
 
 const BADGE_WIDTH = 120
 const BADGE_HEIGHT = 24
 const BORDER_RADIUS = 16
+export const ARROW_SIZE = 12
+export const TOOLTIP_HEIGHT = 100
+export const TOOLTIP_WIDTH = 150
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TimeContainer: {
@@ -267,24 +270,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ToolTipContainer: {
     position: 'absolute',
-    top: 70,
-    left: 45,
   },
 
   ToolTipContentContainer: {
-    width: 130,
-    borderRadius: 5,
-    backgroundColor: colors.palette.white,
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 2.84,
-    elevation: 4.5,
-    padding: 6,
-    paddingBottom: 0,
+    borderRadius: 12,
+    backgroundColor: colors.palette.green04,
+    zIndex: 99,
+    padding: 12,
+    justifyContent: 'center'
   },
 
   ToolTipContent: {
@@ -293,34 +286,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ToolTipTextType: {
-    fontSize: 11,
-    color: colors.palette.grey9D,
+    fontSize: 12,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
   },
   ToolTipTextValue: {
-    fontSize: 13,
-    fontFamily: fonts.regular,
-    color: colors.palette.black00,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
   },
 
   ToolTipArrow: {
-    position: 'absolute',
-    top: -6,
-    left: 9,
-    height: 12,
-    width: 12,
-    backgroundColor: colors.palette.white,
+    top: ARROW_SIZE / 2,
+    left: 12,
+    height: ARROW_SIZE,
+    width: ARROW_SIZE,
+    backgroundColor: colors.palette.green04,
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderBottomColor: colors.palette.white,
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4,
     transform: [{ rotate: '45deg' }],
   },
 

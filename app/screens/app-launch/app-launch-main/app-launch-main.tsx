@@ -23,8 +23,8 @@ const APP_LAUNCH_PROGRESS = {
   INITIALIZE: { START: 20, END: 40, TEXT: 'Initializing.' },
   MAINTENANCE: { START: 40, END: 60, TEXT: 'Initializing..' },
   UPDATES: { START: 60, END: 80, TEXT: 'Checking for updates...' },
-  BIOMETRICS: { START: 80, END: 100, TEXT: 'Authenticating Biometrics...' },
-  SESSION: { START: 80, END: 90, TEXT: 'Logging you in...' },
+  BIOMETRICS: { START: 80, END: 95, TEXT: 'Authenticating Biometrics...' },
+  SESSION: { START: 80, END: 95, TEXT: 'Logging you in...' },
   VIDEO: { START: 0, END: 100, TEXT: 'Logging you in...' }
 }
 
@@ -90,7 +90,7 @@ const VideoSplash = ({ onVideoCompleted, styles }) => {
       useNativeControls={false}
       onEnd={onVideoCompleted}
       onPlaybackStatusUpdate={onPlaybackStatusUpdate}
-      rate={2}
+      rate={1}
       name="App Launch"
     />
   )
@@ -112,6 +112,14 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const [progress, setProgress] = useState(0)
   const [loadingText, setLoadingText] = useState(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
   const [showUpdateModal, setShowUpdateModal] = useState(false)
+
+  const progressContainerValue = useSharedValue(0, true)
+
+  const progressContainerStyle = useAnimatedStyle(() => {
+    return {
+      opacity: progressContainerValue.value
+    }
+  }, [])
 
   const checkVersionAssets = async () => {
     if (Device.isAndroid) {
@@ -294,6 +302,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   }
 
   const onVideoCompleted = useRef(() => {
+    animateTiming(progressContainerValue, 1, { duration: 500 })
     isVideoCompleted.current = true
     startApp()
   }).current
@@ -306,7 +315,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
             ? <VideoSplash onVideoCompleted={onVideoCompleted} styles={styles}/>
             : <ImageSplash ref={imageSplashRef} isLock={isLock} queueRef={queueRef} styles={styles} isDark={isDark}/>
         }
-        <View style={styles.ProgressContainer}>
+        <Animated.View style={[styles.ProgressContainer, progressContainerStyle]}>
           <CustomText style={styles.ProgressText}>{loadingText}</CustomText>
           <ProgressBar
             progress={progress}
@@ -315,7 +324,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
             progressStyle={styles.Progress}
             duration={500}
           />
-        </View>
+        </Animated.View>
       </View>
       <AppUpdater type={'modal'} onUpdateLaterPress={onUpdateLaterPress} ref={appUpdaterRef} enabled={showUpdateModal}/>
     </>

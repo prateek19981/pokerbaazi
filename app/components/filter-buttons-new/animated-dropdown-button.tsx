@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
-import { CheckBox, CustomAnimatedText, CustomText, Icon, Tooltip } from '@components'
-import { Animated, StyleSheet, View } from 'react-native'
+import { CheckBox, CustomAnimatedText, CustomImage, CustomText, Icon, Tooltip } from '@components'
+import { Animated, StyleSheet, View, ViewStyle } from 'react-native'
 import { makeStyles } from './filter-buttons-new.styles'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -15,22 +15,25 @@ interface FilterData {
   title: string
 }
 interface AnimatedDropdownButtonProps {
-    displayTitle: string
-    dropDownData: FilterData[]
-    index: number
+  displayTitle: string
+  dropDownData: FilterData[]
+  index: number
+  icon?: any
+  iconStyle?: ViewStyle
 }
 
 const customProps = {
-  dropDownHeight: 120,
+  dropDownHeight: 140,
   dropDownWidth: 200
 }
 
 const ANIMATION_DURATION = 350
+const FILTER_WIDTH = 76
 
 export const AnimatedDropdownButton = observer((props: AnimatedDropdownButtonProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { index, displayTitle, dropDownData } = props
+  const { index, displayTitle, dropDownData, icon, iconStyle } = props
   const store = useStores()
   const filter = store.HomeTourneysListStore.filterDetails
   const [form, setForm] = useState<any>(cloneDeep(filter))
@@ -91,8 +94,18 @@ export const AnimatedDropdownButton = observer((props: AnimatedDropdownButtonPro
     }),
   }
 
+  const backgroundColorStyle = {
+    backgroundColor: animatedValue.interpolate({
+      inputRange: [0, 1],
+      outputRange: [colors.filtersButtonInactiveBackgroundColor, colors.filterActiveBackgroundColor],
+      extrapolate: 'clamp',
+    }),
+  }
+
+  const width = icon && iconStyle?.width ? (FILTER_WIDTH + Number(iconStyle?.width) + 6) : FILTER_WIDTH
+
   const widthStyle = {
-    width: Animated.add(Animated.multiply(animatedValue, 15), 70)
+    width: Animated.add(Animated.multiply(animatedValue, 15), width)
   }
 
   const renderPopover = () => (
@@ -125,7 +138,8 @@ export const AnimatedDropdownButton = observer((props: AnimatedDropdownButtonPro
         height={customProps.dropDownHeight}
         width={customProps.dropDownWidth}
       >
-        <Animated.View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, borderColorStyle, widthStyle]}>
+        <Animated.View key={'button-' + index} style={[styles.ButtonBorder, styles.ButtonBorderNormal, borderColorStyle, widthStyle, backgroundColorStyle]}>
+            {icon ? <CustomImage source={icon} style={[styles.FilterIconStyle, iconStyle]} /> : null}
             <CustomAnimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{displayTitle}</CustomAnimatedText>
             {getNumSelectedFilters(buyInFilterValues, form) > 0 && <Animated.View style={styles.DropdownNumberOfFilters}>
                 <CustomText style={styles.NumberOfFiltersText}>{getNumSelectedFilters(buyInFilterValues)}</CustomText>

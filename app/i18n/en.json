@@ -570,7 +570,8 @@
     "aofRule1": "Your chip-stack will be ‘RESET’ to the initial buy-in of the table before the start of every hand",
     "aofRule2": "If its less, we will automatically top it up from your cash balance.",
     "aofRule3": "If its more, extra chips will be automatically credited to your cash balance.",
-    "aofRule4": "You can change this behaviour by going to the ‘Offload chips’ option in the menu."
+    "aofRule4": "You can change this behaviour by going to the ‘Offload chips’ option in the menu.",
+    "stacksConverted": "Chips have been converted to Big Blinds. You can change this behaviour by long pressing your avatar"
   },
 
   "privateTable": {
@@ -614,6 +615,10 @@
     "replayerDescription": "Replay your hand by clicking on the hand history icon on the bottom left of your table",
     "replayerDescriptionLong": "",
     "replayerShowMoreText": "",
+    "anonymousHeader": "Anonymous Tables",
+    "anonymousDescription": "Hide your identity and play as an anonymous player",
+    "anonymousDescriptionLong": "",
+    "anonymousShowMoreText": "",
     "leaderboardsHeader": "Leaderboards",
     "leaderboardsDescription": "Win from a prize pool of __LB_PRIZE__ in daily leaderboards.",
     "leaderboardsDescriptionLong": "",

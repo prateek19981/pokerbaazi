@@ -1,7 +1,7 @@
 import { Instance, detach, flow, types } from 'mobx-state-tree'
 
 import { AppHaptics, convertNumberToCommasKLC } from '@utils'
-import { GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES } from '@constants'
+import { GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { config } from '@config'
 import { Logger } from '@services'
 
@@ -10,6 +10,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { PokerTableViewNewModel } from './poker-table-view-new'
 import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
+import { translate } from '@translate'
 
 interface BetOptionValue {numerator:number, denominator:number}
 
@@ -128,7 +129,8 @@ const ThrowableUsedModel = types.model({
 const RecentlyPlayedCashGamesModel = types.model({
   gameType: types.number,
   smallBlind: types.number,
-  bigBlind: types.number
+  bigBlind: types.number,
+  lobbyId: types.number,
 })
 
 const PokerTableSettingsModel = types.model({
@@ -457,6 +459,14 @@ const pokerTableMainViews = (self) => ({
     self.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
     const settingOptions = self.pokerTableSettings.currentSettings.settingOptions
     if (settingOptions) {
+      const isBBSelected = self.activeTable?.isTourney ? self.isBBTourneySelected : self.isBBCashGameSelected
+      if (!isBBSelected) {
+        self.rootStore.ToasterStore.showSnackbar({
+          status: SNACKBAR_STATUS.SUCCESS,
+          error: 'pokerTable.stacksConverted'
+        }, { priority: ToasterPriority.HIGH })
+      }
+
       const SETTINGS = SETTINGS_OPTIONS.showStackInBB
       const VALUE = self.activeTable?.isTourney ? 'Tourney' : 'CashGame'
 
@@ -587,8 +597,8 @@ const pokerTableSettingsActions = self => ({
 
   setCashGamesRecentlyPlayedFrequency: (
     gameType, smallBlind, bigBlind,
-    isCashGame = true, isPracticeGame = false, isPrivateTable = false,
-    isZoomGame = false, isAllInFold = false
+    isCashGame = true, isPracticeGame = false,
+    lobbyId = LOBBY_ID.RING_GAME
   ) => {
     if (isCashGame && !isPracticeGame) {
       const cashGamesItemIndex = self.recentlyPlayedCashGames.findIndex(item => (
@@ -597,7 +607,7 @@ const pokerTableSettingsActions = self => ({
       if (cashGamesItemIndex > -1) {
         self.recentlyPlayedCashGames.splice(cashGamesItemIndex, 1)
       }
-      self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind })
+      self.recentlyPlayedCashGames.unshift({ gameType, smallBlind, bigBlind, lobbyId })
     }
   },
   setSelectedEmojiSectionId: (selectedId) => {

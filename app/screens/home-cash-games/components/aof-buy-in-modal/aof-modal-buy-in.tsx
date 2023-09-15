@@ -12,6 +12,7 @@ import { useStores } from '@models'
 
 import { AOFModalBuyInComponentProps } from './aof-modal-buy-in.props'
 import { makeStyles } from './aof-modal-buy-in.styles'
+import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
 
 const AOFModalBuyInComponent = memo(
   forwardRef((props: AOFModalBuyInComponentProps, ref) => {
@@ -130,6 +131,9 @@ const AOFModalBuyInComponent = memo(
         loaderRef={modalLoaderRef}
         loaderContainerRef={modalLoaderContainerRef}
         backdropColor={colors.palette.black35}
+        modalType={ModalType.REANIMATED}
+        inOutAnimation={ModalAnimation.SPRING}
+        springConfig={{ damping: 12, mass: 0.55 }}
       >
         <CustomImageBackground
           source={images['image_aof_buyin_bg']}
@@ -324,6 +328,14 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
 
   const onBuyInPress = useRef(async () => {
     showLoader()
+    store.PokerTables.setCashGamesRecentlyPlayedFrequency(
+      aofGameSelected?.current?.gameId || 0,
+      aofGameSelected?.current?.smallBlind || 0,
+      aofGameSelected?.current?.bigBlind || 0,
+      aofGameSelected?.current?.coinTypeId === COIN_TYPE.CASH,
+      aofGameSelected?.current?.coinTypeId === COIN_TYPE.PRACTICE,
+      aofGameSelected?.current?.lobbyId
+    )
     if (buyInEnabledRef.current) {
       buyInEnabledRef.current = false
       await store.PokerTables.joinGameRequest(aofGameSelected.current.configId, null, 'Allinfold')

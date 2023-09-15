@@ -45,7 +45,7 @@ export const HomeCashGamesTablesFilterModel = types
     },
 
     getRunItTwiceFilteredResult: (item) => {
-      return item.runItTwice
+      return item.runItTwice || item.isRit
     },
 
     getHideFullTablesFilteredResult: (item) => {

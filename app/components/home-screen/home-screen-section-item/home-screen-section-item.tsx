@@ -2,7 +2,7 @@ import React, { memo, useRef } from 'react'
 import { Device, getDateDifferenceWithInputFormat, secondsToDhms, TIME_HANDS, DATE_FORMAT } from '@utils'
 import { useTheme } from '@theme'
 
-import { AnimationType, CustomImage, CustomPressable, CustomText } from '../../custom-native-components'
+import { AnimationType, CustomImage, CustomText, CustomTouchable, CustomTouchableOpacity } from '../../custom-native-components'
 import { makeStyles } from './home-screen-section-item.styles'
 import { View } from 'react-native'
 
@@ -55,6 +55,9 @@ const Timer = ({ styles, timestamp }) => {
     </View>
   )
 }
+
+const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
+
 const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionItemProps> = (props) => {
   const { item, section, appLanguage, screenMargin, customButtonTextStyle, navigateTo } = props
 
@@ -99,7 +102,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   const testID = `${item.name ?? ''}_${item?.redirectionParams?.gameType ?? ''}_${item?.redirectionParams?.subGameType ?? ''}`
 
   return (
-    <CustomPressable
+    <Container
       useRn={true}
       animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
       onPress={onItemPress}
@@ -126,7 +129,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
           ? <Timer timestamp={item.redirectionParams?.extraParams?.startTime} styles={styles}/>
           : null
       }
-    </CustomPressable>
+    </Container>
   )
 }
 

@@ -262,6 +262,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
   }
 
   const statusClean = async (animate, roundResp = false, flipResp = false) => {
+
+    // Hide all-in triangle
+    blocks.status?.current?.getAll()?.forEach((status) => {
+      status.reset(animate)
+    })
+
     const player = blocks.player?.current?.getAll()
     if (!player || !player.length) return Promise.resolve()
     const promises = player?.map(async (player) => {
@@ -463,9 +469,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             } else if (table.isTutorial) {
               backgroundType = 'tutorialBackground1'
               deskType = 'tutorialDesk1'
-            } else if (table.gameId === 21) {
-              backgroundType = 'tourneyBackgroundSuperHoldem'
-              deskType = 'tourneyDeskSuperHoldem'
             }
 
             if (!isFinalGame && !tableThemeId) {

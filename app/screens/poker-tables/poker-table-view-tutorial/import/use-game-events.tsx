@@ -406,9 +406,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             } else if (table.isTutorial) {
               backgroundType = 'tutorialBackground1'
               deskType = 'tutorialDesk1'
-            } else if (table.gameId === 21) {
-              backgroundType = 'tourneyBackgroundSuperHoldem'
-              deskType = 'tourneyDeskSuperHoldem'
             }
 
             if (!isFinalGame && !tableThemeId) {

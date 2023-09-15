@@ -6,7 +6,7 @@ import { useTheme } from '@theme'
 import { deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
-import { CustomImage, CustomPressable } from '../../custom-native-components'
+import { CustomImage, CustomTouchable, CustomTouchableOpacity } from '../../custom-native-components'
 import { LeaderboardDailyWinningsCashList } from '../../leaderboard-daily-winnings'
 import { CustomHorizontalList } from '../../custom-horizontal-list'
 
@@ -48,12 +48,14 @@ const LeaderboardView = (props: any) => {
   )
 }
 
+const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
+
 const Banner = (props: any) => {
   const { styles, onItemPress, imageUri, height, width } = props
   return (
-    <CustomPressable pressInScale={0.97} useRn={true} onPress={onItemPress} style={[styles.BannerContainer, { height, width }]}>
+    <Container useRn={true} onPress={onItemPress} style={[styles.BannerContainer, { height, width }]}>
       <CustomImage resizeMode={'cover'} source={{ uri: imageUri, isLocal: true }} style={[styles.BannerImage, { height, width }]} />
-    </CustomPressable>
+    </Container>
   )
 }
 

@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useRef } from 'react'
+import React, { useCallback, useMemo, useRef, useState } from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
 import { useSharedValue } from 'react-native-reanimated'
 
@@ -51,6 +51,8 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
   const blocksRef = useRef(null)
   // const blocksVisibility = useSharedValue(0, true)
   const blocksNotInitialized = useSharedValue(true, true)
+
+  const [areBlocksVisible, setAreBlocksVisible] = useState(false)
 
   const store = useStores()
 
@@ -137,6 +139,11 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
   // }))
 
   const cachedBlocks = useMemo(() => {
+
+    if (!areBlocksVisible) {
+      return null
+    }
+
     const gameState = table?.c?.gameState
     const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
 
@@ -161,12 +168,13 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
         {(Device.isRelease || gameTableComponentsConfig.blockStatuses) && <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
       </View>
     )
-  }, [])
+  }, [areBlocksVisible])
 
   return {
     ...blocks,
     showBlocks,
     hideBlocks,
+    setAreBlocksVisible,
     renderBlocks: () => cachedBlocks
   }
 

@@ -546,9 +546,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         currGameState.current.gameBigBlind || 0,
         currGameState.current.isCashGame || true,
         currGameState.current.isPracticeGame || false,
-        currGameState.current.isPrivateTable || false,
-        currGameState.current.isZoomGame || false,
-        currGameState.current.isAllInFold || false,
+        LOBBY_ID.RING_GAME
       )
       let eventName
       if (Device.isFree) {
@@ -658,6 +656,14 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         if (gameState.userStake > maxBuyIn) {
           table.c.joinGame(seatId, maxBuyIn, false)
           store.AppStateStore.updateAoFBuyInCount()
+          store.PokerTables.setCashGamesRecentlyPlayedFrequency(
+            gameState.gameId || 0,
+            gameState.gameSmallBlind || 0,
+            gameState.gameBigBlind || 0,
+            gameState.isCashGame || true,
+            gameState.isPracticeGame || false,
+            LOBBY_ID.ALL_IN_OR_FOLD
+          )
           return
         }
       }

@@ -1,6 +1,9 @@
-import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE } from '@constants'
+import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
+import { HomeCashGamesFlash } from '@screens'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Alert } from 'react-native'
 
 export const PokerGameUtils = {
 
@@ -57,8 +60,14 @@ export const PokerGameUtils = {
         screen = 'HomePracticeGames'
         navigationParams.screen = FREEROLL_PRACTICE_TABS.practice.name
       } else if (gameState.isAllInFold) {
-        screen = 'HomeCashGames'
+        screen = 'HomeCashGamesAof'
         navigationParams.gameListType = GAME_LIST_TYPE.All_IN_OR_FOLD
+      } else if (gameState?.isSuperHoldem) {
+        screen = 'HomeCashGamesSuperHoldem'
+        navigationParams.gameListType = GAME_LIST_TYPE.SUPER_HOLDEM
+      } else if (gameState?.isZoomGame) {
+        screen = 'HomeCashGamesFlash'
+        navigationParams.gameListType = GAME_LIST_TYPE.ZOOM_GAME
       } else {
         navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
       }
@@ -69,6 +78,85 @@ export const PokerGameUtils = {
 
   showMenuLeaderboard: (gameState) => {
     return Device.isFull && !gameState?.isTourney
+  },
+
+  handleJoinSimilarError: async (store, navigation, errorMessage?: string) => {
+    Alert.alert(
+      'Information',
+      errorMessage || 'No similar table found!',
+      [
+        {
+          text: "Cancel",
+          style: "cancel"
+        },
+        {
+          text: "Lobby",
+          style: "default",
+          onPress: () => {
+            const table = store.PokerTables.activeTable
+            const gameState = table?.c?.gameState
+            if (gameState?.isPracticeGame) {
+              navigation.navigate('HomePracticeGames', { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: 'PokerTable' })
+            } else {
+              navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
+            }
+          }
+        }
+      ]
+    )
+  },
+
+  handleJoinSimilar: async (store, navigation, blockerRef) => {
+    const table = store.PokerTables.activeTable
+    if (store.PokerTables.openTables.length < MAX_OPEN_TABLES) {
+      const gameState = table?.c?.gameState
+      if (gameState?.isFreeRollTourney) {
+        navigation.navigate('HomePracticeGames', { from: 'PokerTable' })
+      } else if (gameState?.isSng) {
+        navigation.navigate('HomeSitAndGo', { from: 'PokerTable' })
+      } else if (gameState?.isTourney) {
+        navigation.navigate('HomeTourney', { from: 'PokerTable' })
+      } else if (gameState?.isPrivateTable) {
+        navigation.navigate('HomePrivateGames')
+      } else if (table?.newGameEngine) {
+        store.PokerTables.setJoinSimilarInProgress(true)
+        const joinSimilarResponse = await store.PokerTables.activeTable.joinSimilarTable()
+        if (joinSimilarResponse.isSuccess && !table.isZoom && blockerRef.current) {
+          if (table.isTableAllInFold) {
+            store.AppStateStore.updateAoFBuyInCount()
+          }
+          await blockerRef.current.show('Joining a table...')
+        }
+        store.PokerTables.setJoinSimilarInProgress(false)
+        if (joinSimilarResponse?.errorCode) {
+          PokerGameUtils.handleJoinSimilarError(store, navigation, joinSimilarResponse?.message)
+        } else if (joinSimilarResponse?.navigateToLobby) {
+          navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
+        }
+      }
+      else {
+        store.PokerTables.setJoinSimilarInProgress(true)
+        const table = await store.PokerTables.joinTable()
+        if (!table) {
+          store.PokerTables.setJoinSimilarInProgress(false)
+          PokerGameUtils.handleJoinSimilarError(store, navigation, '')
+        } else {
+          blockerRef.current?.show('Joining a table...')
+          store.PokerTables.setJoinSimilarInProgress(false)
+          store.PokerTables.setActiveTable(table)
+        }
+      }
+      trackEventCleverTap(TRACK_EVENTS.GAME_JOIN_SIMILAR_CLICKED, store.AuthStore, {
+        miniGameTypeId: store.PokerTables.activeTable?.gameId,
+        bigBlind: gameState?.gameBigBlind,
+        gameNumberOfSeats: gameState?.gameNumberOfSeats,
+        isFreeRollTourney: gameState?.isFreeRollTourney,
+        isPracticeGame: gameState?.isPracticeGame,
+        isPrivateTable: gameState?.isPrivateTable,
+        isSng: gameState?.isSng,
+        isTournament: gameState?.isTourney,
+      })
+    }
   }
 
 }

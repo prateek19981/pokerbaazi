@@ -12,7 +12,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: FOOTER_PADDING_BOTTOM,
     paddingTop: FOOTER_PADDING_TOP,
     backgroundColor: colors.cardViewBackgroundColor,
-    shadowColor: colors.palette.shadowColor,
     justifyContent: 'space-between',
     alignItems: 'center',
     alignContent: 'center',

@@ -704,7 +704,6 @@ const pokerTableModelHooks = (self) => ({
   },
 
   dummyTableInit: () => {
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const gameState: any = {}
     self.setShowScreenBlocker(true)
     const seatId = self.room.previousUserSeatId ?? 0

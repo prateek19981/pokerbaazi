@@ -1,18 +1,19 @@
-import React, { memo, useRef } from 'react'
+import React, { memo, useCallback } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomPressable, CustomText } from '@components'
+import { CustomImage, CustomText, CustomTouchable, CustomTouchableOpacity } from '../../../custom-native-components'
 import { COIN_TYPE, GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
 import { useTheme } from '@theme'
-import { AudioPlayer, convertNumberToCommasKLC, Device, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import AofBg from './assets/aof-bg.svg'
 import AofDarkBg from './assets/aof-dark-bg.svg'
 
-import { AofListItemProps } from './aof-game-list-item.props'
+import { AofListItemProps, HomeAllInOrFoldGamesItemInterface } from './aof-game-list-item.props'
 import { AOF_SVG_HEIGHT, AOF_SVG_WIDTH, makeStyles } from './aof-game-list-item.styles'
+import { FadeInLeft } from 'react-native-reanimated'
 
-const getBlindsText = (item) => {
+const getBlindsText = (item: HomeAllInOrFoldGamesItemInterface) => {
   if (item) {
     const smallBlindText = convertNumberToCommasKLC(item.smallBlind || 1, true, false, false, false)
     const bigBlindText = convertNumberToCommasKLC(item.bigBlind || 1, true, false, false, false)
@@ -64,6 +65,8 @@ const GameTypeBadge = (props: any) => {
   )
 }
 
+const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
+
 const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -79,14 +82,13 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     roomName,
   } = item
 
-  const onItemPress = useRef(() => {
-    AudioPlayer.playClickSound()
+  const onItemPress = useCallback(() => {
     onPress(item)
-  }).current
+  }, [item])
 
-  const onItemLongPress = useRef(() => {
+  const onItemLongPress = useCallback(() => {
     onLongPress(item)
-  }).current
+  }, [item])
 
   const dataItems = [
     {
@@ -119,7 +121,14 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
   ]
 
   return (
-    <CustomPressable testID={`games-lobby-aof-item-${roomName}`} animated={true} style={[styles.Container, styles.CardView]} onPress={onItemPress} onLongPress={onItemLongPress}>
+    <Container
+      testID={`games-lobby-aof-item-${roomName}`}
+      useRn={false}
+      entering={FadeInLeft.springify()}
+      onPress={onItemPress}
+      onLongPress={onItemLongPress}
+      style={styles.Container}
+    >
       { isDark
         ? <AofDarkBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
         : <AofBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
@@ -135,7 +144,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
         </View>
       </View>
       <GameTypeBadge gameId={gameId} styles={styles} />
-    </CustomPressable>
+    </Container>
   )
 }
 

@@ -11,7 +11,7 @@ import { makeStyles } from './load-progress.styles'
 export const LoadProgress: React.FunctionComponent<LoadProgressProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { visible, absoluteCenter, containerStyle } = props
+  const { visible, absoluteCenter, containerStyle, message = 'Loading...' } = props
 
   return (
     <View style={[absoluteCenter ? styles.AbsoluteCenter : styles.Container, containerStyle]}>
@@ -24,7 +24,7 @@ export const LoadProgress: React.FunctionComponent<LoadProgressProps> = (props) 
           size="large"
         />
         <View style={styles.LoadingTextContainer}>
-          <CustomText style={styles.LoadingText}>Loading...</CustomText>
+          <CustomText style={styles.LoadingText}>{message}</CustomText>
         </View>
       </CardView>
     </View>

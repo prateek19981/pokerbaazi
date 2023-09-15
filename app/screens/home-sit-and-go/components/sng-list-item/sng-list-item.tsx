@@ -1,13 +1,23 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { AnimationType, CustomImage, CustomPressable, CustomText, LinearGradientProgress, Tooltip } from '@components'
+import {
+  AnimationType,
+  CustomImage, CustomShadowedView,
+  CustomText,
+  CustomTouchable,
+  CustomTouchableOpacity,
+  LinearGradientProgress,
+  Tooltip,
+} from '@components'
 import { convertNumberToCommasKLC, Device, getSplitDateTime, images } from '@utils'
 import { useTheme } from '@theme'
 import { GAME_ID, GameVariantColorPresets, GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
 
 import { SngListItemProps } from './sng-list-item.props'
 import { makeStyles } from './sng-list-item.styles'
+
+const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
 const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
   const { tourney, onViewTapped, onPress, } = props
@@ -39,7 +49,7 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
   const timeDifference = +startTime - +new Date()
   const [, remainsHours, remainsMinutes] = startTime ? getSplitDateTime(timeDifference * (timeDifference > 0 ? 1 : -1)) : []
 
-  const singularCheck = (check) => (check ? 's' : '')
+  const singularCheck = (check: boolean) => (check ? 's' : '')
 
   const getSpotText = () => {
     if (+status === 8) {
@@ -59,7 +69,7 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
     return ''
   }
 
-  const toolTip = (child = () => (<View/>), data) => {
+  const toolTip = (child = () => <View />, data: { text: any; height: any; width: any }) => {
     const { text, height, width } = data
     return (
       <Tooltip
@@ -79,119 +89,119 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
   }
 
   return (
-    <CustomPressable
-      style={styles.ShadowWrapper}
-      useRn={true}
-      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-      cardView={true}
-      onPress={() => onPress(tourney)}
-      unstable_pressDelay={150}
-    >
-      {[GAME_ID.HOLD_EM, GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(gameId) && (
-        <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
-          <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</CustomText>
-        </View>
-      )}
-      <View style={styles.UserInfoContainer}>
-        <View style={styles.CenterSpacedRow}>
-          <CustomText numberOfLines={1} style={styles.EntryTitle}>{tourneyShortName || tourneyName}</CustomText>
-          <CustomText style={styles.EntryTitle}>Entry</CustomText>
-        </View>
-        <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
-          <View style={styles.IconRowWrapper}>
-            <CustomImage source={images['image_small_cup_icon']} style={styles.ContentIcon}/>
-            {isPrizeTicket ? (
-              <View style={styles.CenterRow}>
-                <CustomText style={styles.ContentValue}>{prizeTicketsCount || ''}</CustomText>
-                <CustomImage source={images['image_prize_ticket_icon']} style={[styles.ContentIcon, styles.TicketAlignment]}/>
+    <CustomShadowedView>
+      <Container
+        useRn={true}
+        animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
+        onPress={() => onPress(tourney)}
+        style={styles.Container}
+      >
+        {[GAME_ID.HOLD_EM, GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(gameId) && (
+          <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
+            <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</CustomText>
+          </View>
+        )}
+        <View style={styles.UserInfoContainer}>
+          <View style={styles.CenterSpacedRow}>
+            <CustomText numberOfLines={1} style={styles.EntryTitle}>{tourneyShortName || tourneyName}</CustomText>
+            <CustomText style={styles.EntryTitle}>Entry</CustomText>
+          </View>
+          <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
+            <View style={styles.IconRowWrapper}>
+              <CustomImage source={images['image_small_cup_icon']} style={styles.ContentIcon}/>
+              {isPrizeTicket ? (
+                <View style={styles.CenterRow}>
+                  <CustomText style={styles.ContentValue}>{prizeTicketsCount || ''}</CustomText>
+                  <CustomImage source={images['image_prize_ticket_icon']} style={[styles.ContentIcon, styles.TicketAlignment]}/>
+                </View>
+              ) : (
+                <CustomText style={styles.ContentValue}>₹{convertNumberToCommasKLC(winAmount, true, false, true)}</CustomText>
+              )}
+            </View>
+            {isEntryTicket ? (
+              <View style={styles.IconRowWrapper}>
+                <CustomImage style={styles.CashIcon} source={images['image_ticket_icon']} />
+                <CustomText style={styles.BuyInTicketValue}>(Ticket)</CustomText>
               </View>
             ) : (
-              <CustomText style={styles.ContentValue}>₹{convertNumberToCommasKLC(winAmount, true, false, true)}</CustomText>
+              <View style={styles.IconRowWrapper}>
+                <CustomImage
+                  style={styles.CashIcon}
+                  source={images['image_cash_games_buyIn_icon']}
+                />
+                <CustomText style={styles.BuyInValue}>
+                  ₹{convertNumberToCommasKLC(buyIn, true, false, true)}
+                </CustomText>
+              </View>
             )}
           </View>
-          {isEntryTicket ? (
-            <View style={styles.IconRowWrapper}>
-              <CustomImage style={styles.CashIcon} source={images['image_ticket_icon']} />
-              <CustomText style={styles.BuyInTicketValue}>(Ticket)</CustomText>
+          <View style={styles.ProgressContainer}>
+            <LinearGradientProgress
+              width={Device.screenWidth - 60}
+              progress={progress}
+              startColor={colors.palette.orangeE62}
+              endColor={colors.palette.red103}
+            />
+            <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
+              <CustomText style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</CustomText>
+              <CustomText style={styles.EntryTitle}>{`${playerCount}/${tourneyMaxPlayers}`}</CustomText>
             </View>
-          ) : (
-            <View style={styles.IconRowWrapper}>
-              <CustomImage
-                style={styles.CashIcon}
-                source={images['image_cash_games_buyIn_icon']}
-              />
-              <CustomText style={styles.BuyInValue}>
-                ₹{convertNumberToCommasKLC(buyIn, true, false, true)}
-              </CustomText>
-            </View>
-          )}
-        </View>
-        <View style={styles.ProgressContainer}>
-          <LinearGradientProgress
-            width={Device.screenWidth - 60}
-            progress={progress}
-            startColor={colors.palette.orangeE62}
-            endColor={colors.palette.red103}
-          />
-          <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
-            <CustomText style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</CustomText>
-            <CustomText style={styles.EntryTitle}>{`${playerCount}/${tourneyMaxPlayers}`}</CustomText>
           </View>
         </View>
-      </View>
-      <View style={[styles.CenterSpacedRow, styles.Footer]}>
-        <View style={styles.FooterInfoContainer}>
-          <View style={[styles.IconRowWrapper, styles.FirstPrizeContainer]}>
-            {toolTip(() => (
-              <View style={styles.Row}>
-                <CustomImage
-                  style={styles.PlayerIcon}
-                  source={images[timerTournament ? 'image_time_bomb' : 'image_first_position_win']}
-                />
-                <CustomText style={styles.FooterValueText}>{timerTournament ? 'Time Bomb' : `₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</CustomText>
-              </View>
-            ), {
-              text: timerTournament ? `Tournament ends after ${timerTournamentEndLevel}th level` : `First Prize = ₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`,
-              height: 40,
-              width: 190
-            })}
-          </View>
-          <View style={[styles.IconRowWrapper, styles.Flex]}>
-            {toolTip(() => {
-              return (<View style={styles.Row}>
-                {blindIncrementInterval < 5 && blindIncrementInterval > 0 && (
+        <View style={[styles.CenterSpacedRow, styles.Footer]}>
+          <View style={styles.FooterInfoContainer}>
+            <View style={[styles.IconRowWrapper, styles.FirstPrizeContainer]}>
+              {toolTip(() => (
+                <View style={styles.Row}>
+                  <CustomImage
+                    style={styles.PlayerIcon}
+                    source={images[timerTournament ? 'image_time_bomb' : 'image_first_position_win']}
+                  />
+                  <CustomText style={styles.FooterValueText}>{timerTournament ? 'Time Bomb' : `₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</CustomText>
+                </View>
+              ), {
+                text: timerTournament ? `Tournament ends after ${timerTournamentEndLevel}th level` : `First Prize = ₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`,
+                height: 40,
+                width: 190
+              })}
+            </View>
+            <View style={[styles.IconRowWrapper, styles.Flex]}>
+              {toolTip(() => {
+                return (<View style={styles.Row}>
+                  {blindIncrementInterval < 5 && blindIncrementInterval > 0 && (
+                    <CustomImage
+                      style={styles.SpeedIcon}
+                      source={images['image_sng_turbo_speed']}
+                    />
+                  )}
                   <CustomImage
                     style={styles.SpeedIcon}
-                    source={images['image_sng_turbo_speed']}
+                    source={
+                      images[blindIncrementInterval >= 7 || blindIncrementInterval === 0 ? 'image_sng_regular_speed' : 'image_sng_turbo_speed']
+                    }
                   />
-                )}
-                <CustomImage
-                  style={styles.SpeedIcon}
-                  source={
-                    images[blindIncrementInterval >= 7 || blindIncrementInterval === 0 ? 'image_sng_regular_speed' : 'image_sng_turbo_speed']
-                  }
-                />
-              </View>)
-            }, {
-              text: `Blinds increase every ${blindIncrementInterval} mins`,
-              height: 40,
-              width: 170
-            })}
+                </View>)
+              }, {
+                text: `Blinds increase every ${blindIncrementInterval} mins`,
+                height: 40,
+                width: 170
+              })}
+            </View>
+          </View>
+          <View
+            style={[
+              styles.RegistrationTextContainer,
+              { backgroundColor: TourneyListPresets[status]?.backgroundColor || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor },
+            ]}
+          >
+            <CustomText style={styles.RegistrationText}>{TourneyListPresets[status]?.label || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomText>
+            <View style={styles.ArrowWrapper}>
+              <View style={styles.Arrow} hitSlop={styles.ArrowPosition} onStartShouldSetResponder={onViewTapped} />
+            </View>
           </View>
         </View>
-        <View
-          style={[
-            styles.RegistrationTextContainer,
-            { backgroundColor: TourneyListPresets[status]?.backgroundColor || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor },
-          ]}
-        >
-          <CustomText style={styles.RegistrationText}>{TourneyListPresets[status]?.label || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomText>
-          <View style={styles.ArrowWrapper}>
-            <View style={styles.Arrow} hitSlop={styles.ArrowPosition} onStartShouldSetResponder={onViewTapped} />
-          </View>
-        </View>
-      </View>
-    </CustomPressable>
+      </Container>
+    </CustomShadowedView>
   )
 }
 

@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
@@ -34,8 +34,19 @@ export const styles = StyleSheet.create({
     borderRadius: 2.5 * Device.tableScale,
     margin: 1.75 * Device.tableScale,
     zIndex: Z_INDEX_BLOCKS.DEAL_CARDS,
+    aspectRatio: CARD_HEIGHT / CARD_WIDTH,
+    justifyContent: 'center'
+  } as ViewStyle,
 
-  },
+  ShadowView: {
+    shadowColor: colors.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 7,
+    },
+    shadowOpacity: 0.4,
+    shadowRadius: Device.isIOS ? 8 : 16,
+  } as ViewStyle,
 
   Card: {
     width: CARD_WIDTH,
@@ -75,19 +86,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black00,
   },
 
-  Shadow: {
-    aspectRatio: CARD_HEIGHT / CARD_WIDTH,
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 7,
-    },
-    shadowOpacity: 0.43,
-    shadowRadius: 9.51,
-    elevation: 15,
-    justifyContent: 'center'
-  },
-
   Percentage: {
     position: 'absolute',
     zIndex: Z_INDEX_BLOCKS.PERCENTAGE,
@@ -111,7 +109,6 @@ export const styles = StyleSheet.create({
     width: 16,
     alignSelf: 'flex-start',
     position: 'absolute',
-    elevation: 20,
   },
 
   Highlight: {

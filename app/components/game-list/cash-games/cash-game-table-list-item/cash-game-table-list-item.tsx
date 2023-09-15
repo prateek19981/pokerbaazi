@@ -1,10 +1,10 @@
 import React, { memo } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC, Device, images } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { useTheme } from '@theme'
 
-import { AnimationType, CustomImage, CustomPressable, CustomText } from '../../../custom-native-components'
+import { CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity } from '../../../custom-native-components'
 import { IconHighlightActiveTable } from '../../../icon-highlight-active-table'
 import { Icon } from '../../../icon'
 
@@ -59,51 +59,47 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
   } = props
 
   return (
-    <CustomPressable
-      useRn={true}
-      animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-      cardView={true}
-      onPress={onPress}
-      style={styles.CardContainerWrapper}
-    >
-      <View style={styles.CardContainer}>
-        {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection={'right'} />}
-        <GameTag styles={styles} isDark={isDark} isTurbo={isTurbo} maxPlayersCount={maxPlayersCount} />
-        <View style={styles.TableDetailsContainer}>
-          <CustomText style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</CustomText>
-          <CustomText style={styles.TableDetailsValues}>Avg Stack</CustomText>
-        </View>
-        <View style={styles.TableDetailsContainer}>
-          <View style={styles.TableContentIcon}>
-            {runItTwice && (<CustomImage source={images['rit_icon']} height={13} width={32}/>)}
+    <CustomShadowedView>
+      <CustomTouchableOpacity onPress={onPress} style={styles.CardContainerWrapper}>
+        <View style={styles.CardContainer}>
+          {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection={'right'} />}
+          <GameTag styles={styles} isDark={isDark} isTurbo={isTurbo} maxPlayersCount={maxPlayersCount} />
+          <View style={styles.TableDetailsContainer}>
+            <CustomText style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</CustomText>
+            <CustomText style={styles.TableDetailsValues}>Avg Stack</CustomText>
           </View>
-          <CustomText style={styles.TableDetailsValuesRit}>{runItTwice ? 'Run it Twice' : '' }</CustomText>
-        </View>
-        <View style={styles.TableDetailsContainer}>
-          <View style={styles.TableContentIcon}>
-            {isAnonymous && (<CustomImage source={images['anonymous_available_icon']} height={17} width={16}/>)}
+          <View style={styles.TableDetailsContainer}>
+            <View style={styles.TableContentIcon}>
+              {runItTwice && (<CustomImage source={images['rit_icon']} height={13} width={32}/>)}
+            </View>
+            <CustomText style={styles.TableDetailsValuesRit}>{runItTwice ? 'Run it Twice' : '' }</CustomText>
           </View>
-          <CustomText style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</CustomText>
-        </View>
-        <View style={styles.TableDetailsContainer}>
-          <View style={styles.MinBuyinContainer}>
-            <EntryIcon width={16} height={16} style={styles.ContentIconSvgRow}/>
-            <CustomText style={styles.TableDetails}>{minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomText>
+          <View style={styles.TableDetailsContainer}>
+            <View style={styles.TableContentIcon}>
+              {isAnonymous && (<CustomImage source={images['anonymous_available_icon']} style={styles.AnonymousIcon} />)}
+            </View>
+            <CustomText style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</CustomText>
           </View>
-          <CustomText style={styles.TableDetailsValues}>Min Buy-in</CustomText>
+          <View style={styles.TableDetailsContainer}>
+            <View style={styles.MinBuyinContainer}>
+              <EntryIcon width={16} height={16} style={styles.ContentIconSvgRow}/>
+              <CustomText style={styles.TableDetails}>{minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomText>
+            </View>
+            <CustomText style={styles.TableDetailsValues}>Min Buy-in</CustomText>
+          </View>
+          <View style={styles.TableDetailsContainer}>
+            <CustomText style={styles.TableDetails}>
+              {currentPlayersCount}/{maxPlayersCount}
+            </CustomText>
+            <CustomText style={styles.TableDetailsValues}>Players</CustomText>
+          </View>
+          <View style={styles.BottomTableDetailsContainer}>
+            <Icon name={'more-arrow'} size={10} color={isDark ? colors.palette.white : colors.palette.black00}/>
+          </View>
+          <GameTagBg styles={styles} isTurbo={isTurbo} />
         </View>
-        <View style={styles.TableDetailsContainer}>
-          <CustomText style={styles.TableDetails}>
-            {currentPlayersCount}/{maxPlayersCount}
-          </CustomText>
-          <CustomText style={styles.TableDetailsValues}>Players</CustomText>
-        </View>
-        <View style={styles.BottomTableDetailsContainer}>
-          <Icon name={'more-arrow'} size={10} color={isDark ? colors.palette.white : colors.palette.black00}/>
-        </View>
-        <GameTagBg styles={styles} isTurbo={isTurbo} />
-      </View>
-    </CustomPressable>
+      </CustomTouchableOpacity>
+    </CustomShadowedView>
   )
 }
 

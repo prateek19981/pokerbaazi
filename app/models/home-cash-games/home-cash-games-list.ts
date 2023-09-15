@@ -10,18 +10,17 @@ import { withRootStore } from '../../models/extensions/with-root-store'
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
 import { Logger } from '@baazi-games/rn-services-logger'
 
-const transformZoomGameList = (list, originalListType, practiceGamesConfig) => {
+const transformNGELobbyList = (list, lobbyId, coinTypeId, listType, practiceGamesConfig) => {
   const finalList = []
-  const activeMiniGameTypes = originalListType === GAME_LIST_TYPE.PRACTICE_GAME ? practiceGamesConfig?.newServerActiveMiniGameTypes : []
-  const coinTypeId = originalListType === GAME_LIST_TYPE.PRACTICE_GAME ? COIN_TYPE.PRACTICE : COIN_TYPE.CASH
+  const activeMiniGameTypes = coinTypeId === COIN_TYPE.PRACTICE ? practiceGamesConfig?.newServerActiveMiniGameTypes : []
   list.forEach((item) => {
-    if (coinTypeId === item.coinTypeId && (!activeMiniGameTypes?.length || activeMiniGameTypes.includes(Number(item.miniGameTypeId)))) {
+    if (coinTypeId.includes(item.coinTypeId) && (!activeMiniGameTypes?.length || activeMiniGameTypes.includes(Number(item.miniGameTypeId)))) {
       const [address] = item.serverAddress.split(';')
       finalList.push({
         ...item,
         playersCount: item.joinedUserCount,
         gameId: item.miniGameTypeId,
-        listType: originalListType,
+        listType,
         coinType: item.coinTypeId,
         coinTypeId: item.coinTypeId,
         id: item.roomName + '_' + item.configId,
@@ -41,6 +40,7 @@ export const HomeCashGamesGroupsListModel = types
     filterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     zoomFilterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     aofFilterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
+    superHoldemFilterDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
     cashGameDetails: types.optional(HomeCashGamesListFilterModel, defaultFilterValues),
   })
   .volatile(() => ({
@@ -58,24 +58,24 @@ export const HomeCashGamesGroupsListModel = types
   }))
   .views((self) => ({
     get cashGameList() {
-      const filteredListData = self.filterDetails.filter(self.ringList, self.flashList)
-      self.filterDetails.sortList(filteredListData)
-      return filteredListData
-    },
-    get ringGameList() {
-      const filteredListData = self.filterDetails.filter(self.ringList)
+      const filteredListData = self.filterDetails.filter(self.ringList, self.flashList, self.aofList)
       self.filterDetails.sortList(filteredListData)
       return filteredListData
     },
     get flashGameList() {
-      const filteredListData = self.zoomFilterDetails.filter(self.ringList, self.flashList)
+      const filteredListData = self.zoomFilterDetails.filter([], self.flashList, [])
       self.zoomFilterDetails.sortList(filteredListData)
       return filteredListData
     },
     get aofGameList() {
-      const filteredListData = self.aofFilterDetails.filter(self.aofList, self.flashList)
+      const filteredListData = self.aofFilterDetails.filter([], [], self.aofList)
       self.aofFilterDetails.sortList(filteredListData)
       return filteredListData
+    },
+    get superHoldemGameList() {
+      const filteredListData = self.superHoldemFilterDetails.filter(self.ringList, self.flashList, self.aofList)
+      self.superHoldemFilterDetails.sortList(filteredListData)
+      return filteredListData.filter(item => item.gameId === GAME_ID.SUPER_HOLD_EM)
     },
     get beginnerGameList() {
       const beginnerGameList = self.ringList.filter(item => {
@@ -152,7 +152,7 @@ export const HomeCashGamesGroupsListModel = types
     }),
   }))
   .actions((self) => ({
-    fetchCashGameList: flow(function* (listType: GAME_LIST_TYPE) {
+    fetchOGECashGameList: flow(function* (listType: GAME_LIST_TYPE) {
       if (listType === GAME_LIST_TYPE.PRACTICE_GAME && !self.rootStore.AppStaticConfigStore.practiceGamesConfig?.oldServerEnabled) {
         return []
       }
@@ -170,7 +170,7 @@ export const HomeCashGamesGroupsListModel = types
         const activeMiniGameTypes = listType === GAME_LIST_TYPE.PRACTICE_GAME ? self.rootStore.AppStaticConfigStore.practiceGamesConfig?.oldServerActiveMiniGameTypes : []
         const finalList = []
         response.list.forEach((item) => {
-          if (!self.rootStore.AppStaticConfigStore.superHoldemGameConfig.superHoldemEnabled && item.gameId === 21)
+          if (!self.rootStore.AppStaticConfigStore.superHoldemGameConfig.superHoldemEnabled && item.gameId === GAME_ID.SUPER_HOLD_EM)
             return
           if (coinTypeIds.includes(item.coinType) && (!activeMiniGameTypes?.length || activeMiniGameTypes.includes(Number(item.gameId)))) {
             const key = `${item.gameId}_${item.bigBlind}`
@@ -185,6 +185,7 @@ export const HomeCashGamesGroupsListModel = types
               lbPrize: cashGameFeatures[key]?.lbPrize || 0,
               rit: cashGameFeatures[key]?.rit || false,
               turbo: cashGameFeatures[key]?.turbo || false,
+              anonymous: cashGameFeatures[key]?.anonymous || false,
               rabbit: false,
               replayer: self.rootStore.AppStaticConfigStore?.handReplayerConfig?.enabledForOGE
             })
@@ -197,34 +198,30 @@ export const HomeCashGamesGroupsListModel = types
       }
       return []
     }),
-    fetchNGECashGameList: flow(function* (listType: GAME_LIST_TYPE) {
+    fetchNGECashGameList: flow(function* (lobbyId: Array<number>, coinTypeId: Array<number>, listType: string) {
       try {
-        if (listType === GAME_LIST_TYPE.CASH_GAME || listType === GAME_LIST_TYPE.PRACTICE_GAME) {
-          const { cashGameListTags, cashGameFeatures } = self.rootStore.AppStaticConfigStore
+        const { cashGameListTags, cashGameFeatures, isCashGameFeaturesEnabled } = self.rootStore.AppStaticConfigStore
+        const response = yield Api.getCashGames({ coinTypeId })
+        const finalNGECashGameList = []
 
-          const coinType = listType === GAME_LIST_TYPE.CASH_GAME ? COIN_TYPE.CASH : COIN_TYPE.PRACTICE
-          const coinTypeId = [coinType]
-          const response = yield Api.getCashGames({ coinTypeId })
-          const finalNGECashGameList = []
-
-          response.msg.list.forEach((item) => {
-            const key = `${item.gameId}_${item.bigBlind}`
-            const isAutoJoinEnabled = !!self.rootStore.AppStaticConfigStore.cashGameConfig.ngeListingConfig.autoJoinTables.find(i => item.gameId === i.gameId && item.bigBlind === i.bigBlind && i.coinTypeId === coinType)
-            finalNGECashGameList.push({
-              ...item,
-              imageUrl: cashGameListTags[key]?.imageUrl || '',
-              imageWidth: cashGameListTags[key]?.imageWidth || 0,
-              imageHeight: cashGameListTags[key]?.imageHeight || 0,
-              isAutoJoinEnabled,
-              lbPrize: cashGameFeatures[key]?.lbPrize || 0,
-              rit: cashGameFeatures[key]?.rit || false,
-              turbo: cashGameFeatures[key]?.turbo || false,
-              rabbit: self.rootStore.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled,
-              replayer: self.rootStore.AppStaticConfigStore?.handReplayerConfig?.enabledForNGE
-            })
+        response.msg.list.forEach((item) => {
+          const key = `${item.gameId}_${item.bigBlind}`
+          const isAutoJoinEnabled = !!self.rootStore.AppStaticConfigStore.cashGameConfig.ngeListingConfig.autoJoinTables.find(i => item.gameId === i.gameId && item.bigBlind === i.bigBlind && coinTypeId.includes(i.coinTypeId))
+          finalNGECashGameList.push({
+            ...item,
+            imageUrl: cashGameListTags[key]?.imageUrl || '',
+            imageWidth: cashGameListTags[key]?.imageWidth || 0,
+            imageHeight: cashGameListTags[key]?.imageHeight || 0,
+            isAutoJoinEnabled,
+            lbPrize: cashGameFeatures[key]?.lbPrize || 0,
+            rit: cashGameFeatures[key]?.rit || false,
+            turbo: cashGameFeatures[key]?.turbo || false,
+            anonymous: cashGameFeatures[key]?.anonymous || false,
+            rabbit: isCashGameFeaturesEnabled && self.rootStore.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled,
+            replayer: isCashGameFeaturesEnabled && self.rootStore.AppStaticConfigStore?.handReplayerConfig?.enabledForNGE
           })
-          return finalNGECashGameList
-        }
+        })
+        return finalNGECashGameList
       } catch (error) {
         console.log(error)
         Sentry.log(`fetchNGECashGameList listType: ${listType}, ERROR ${error}`)
@@ -232,60 +229,85 @@ export const HomeCashGamesGroupsListModel = types
       }
       return []
     }),
-    fetchZoomList: flow(function* (listType: GAME_LIST_TYPE) {
-      if (self.rootStore.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
-        try {
-          const lobbyId = []
-          if (listType === GAME_LIST_TYPE.CASH_GAME) {
-            lobbyId.push(LOBBY_ID.ZOOM_GAME)
-          } else if (listType === GAME_LIST_TYPE.All_IN_OR_FOLD) {
-            lobbyId.push(LOBBY_ID.ALL_IN_OR_FOLD)
-          } else if (listType === GAME_LIST_TYPE.PRACTICE_GAME) {
-            if (!self.rootStore.AppStaticConfigStore.practiceGamesConfig?.newServerEnabled) {
-              return []
-            }
-            else {
-              lobbyId.push(LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD)
-            }
-          }
-          if (lobbyId.length) {
-            const response = yield Api.getLobbyList({ lobbyId })
-            return transformZoomGameList(response?.msg?.list, listType, self.rootStore.AppStaticConfigStore.practiceGamesConfig)
-          }
-        } catch (e) {
-          Logger.error(`Error in fetchZoomList -${e}`)
-          Sentry.log(`Error in fetchZoomList -${e}`)
+    fetchNGELobbyList: flow(function* (lobbyId: Array<number>, coinTypeId: Array<number>, listType: string) {
+      try {
+        if (lobbyId.length) {
+          const response = yield Api.getLobbyList({ lobbyId })
+          return transformNGELobbyList(response?.msg?.list, lobbyId, coinTypeId, listType, self.rootStore.AppStaticConfigStore.practiceGamesConfig)
         }
+      } catch (e) {
+        Logger.error(`Error in fetchZoomList -${e}`)
+        Sentry.log(`Error in fetchZoomList -${e}`)
       }
       return []
     })
   }))
   .actions((self) => ({
-    fetch: flow(function* (listType: GAME_LIST_TYPE) {
+    fetch: flow(function* (listType = GAME_LIST_TYPE.CASH_GAME, isRecentlyPlayed = false) {
       self.isLoading = true
       self.isFailed = false
       try {
-        const fetchListArr = [new Promise((resolve) => self.fetchZoomList(listType).then(resolve))]
-        if (listType !== GAME_LIST_TYPE.All_IN_OR_FOLD) {
-          fetchListArr.push(new Promise((resolve) => self.fetchNGECashGameList(listType).then(resolve)))
-          fetchListArr.push(new Promise((resolve) => self.fetchCashGameList(listType).then(resolve)))
+        const lobbyId: Array<number> = []
+        const coinTypeId: Array<number> = []
+        let fetchOGE = false
+        let fetchNGE = false
+        const fetchListArr = []
+        if (listType === GAME_LIST_TYPE.CASH_GAME) {
+          coinTypeId.push(COIN_TYPE.CASH)
+          lobbyId.push(LOBBY_ID.ZOOM_GAME)
+          fetchOGE = true
+          fetchNGE = true
+        } else if (listType === GAME_LIST_TYPE.RECENTLY_PLAYED) {
+          coinTypeId.push(COIN_TYPE.CASH)
+          lobbyId.push(LOBBY_ID.ZOOM_GAME)
+          lobbyId.push(LOBBY_ID.ALL_IN_OR_FOLD)
+          fetchOGE = true
+          fetchNGE = true
+        } else if (listType === GAME_LIST_TYPE.All_IN_OR_FOLD) {
+          coinTypeId.push(COIN_TYPE.CASH)
+          lobbyId.push(LOBBY_ID.ALL_IN_OR_FOLD)
+        } else if (listType === GAME_LIST_TYPE.ZOOM_GAME) {
+          coinTypeId.push(COIN_TYPE.CASH)
+          lobbyId.push(LOBBY_ID.ZOOM_GAME)
+        } else if (listType === GAME_LIST_TYPE.PRACTICE_GAME) {
+          coinTypeId.push(COIN_TYPE.PRACTICE)
+          lobbyId.push(LOBBY_ID.ALL_IN_OR_FOLD)
+          lobbyId.push(LOBBY_ID.ZOOM_GAME)
+          fetchOGE = true
+          fetchNGE = true
+        } else if (listType === GAME_LIST_TYPE.SUPER_HOLDEM) {
+          coinTypeId.push(COIN_TYPE.CASH)
+          lobbyId.push(LOBBY_ID.ZOOM_GAME)
+          lobbyId.push(LOBBY_ID.ALL_IN_OR_FOLD)
+          fetchOGE = false
+          fetchNGE = true
         }
+
+        if (lobbyId.length && coinTypeId.length) {
+          fetchListArr.push(new Promise((resolve) => self.fetchNGELobbyList(lobbyId, coinTypeId, listType).then(resolve)))
+        }
+
+        if (fetchNGE) {
+          fetchListArr.push(new Promise((resolve) => self.fetchNGECashGameList(lobbyId, coinTypeId, listType).then(resolve)))
+        }
+
+        if (fetchOGE && self.rootStore.isLobbyConnected) {
+          fetchListArr.push(new Promise((resolve) => self.fetchOGECashGameList(listType).then(resolve)))
+        }
+
+        if (!fetchListArr.length) return
+
         const result = yield Promise.all(fetchListArr)
 
-        const [flashGameList, cashGameNGEList, gameList] = result || []
+        const [ngeLobbyList, ngeCashGameList, ogeCashGameList] = result || []
 
-        const filteredFlashGameList = flashGameList.filter((item) => !(item?.gameId === 21 && !self.rootStore.AppStaticConfigStore?.superHoldemGameConfig?.superHoldemEnabled)) || []
+        const filteredNGELobbyList = ngeLobbyList?.filter((item) => !(item?.gameId === GAME_ID.SUPER_HOLD_EM && !self.rootStore.AppStaticConfigStore?.superHoldemGameConfig?.superHoldemEnabled)) || []
 
-        if (listType === GAME_LIST_TYPE.CASH_GAME) {
-          self.flashList = filteredFlashGameList
-        }
+        self.flashList = filteredNGELobbyList?.filter((item) => (item?.lobbyId === LOBBY_ID.ZOOM_GAME)) || []
+        self.aofList = filteredNGELobbyList?.filter((item) => (item?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD)) || []
 
-        if (listType === GAME_LIST_TYPE.All_IN_OR_FOLD) {
-          self.aofList = filteredFlashGameList
-        }
-
-        if (gameList?.length || cashGameNGEList?.length) {
-          self.ringList = [...cashGameNGEList, ...gameList].filter((item) => !(item?.gameId === 21 && !self.rootStore.AppStaticConfigStore?.superHoldemGameConfig?.superHoldemEnabled))
+        if (ngeCashGameList?.length || ogeCashGameList?.length) {
+          self.ringList = [...ngeCashGameList || [], ...ogeCashGameList || []].filter((item) => !(item?.gameId === 21 && !self.rootStore.AppStaticConfigStore?.superHoldemGameConfig?.superHoldemEnabled))
         }
       } catch (error) {
         Logger.error(`fetch listType: ${listType}, ERROR ${error}`)

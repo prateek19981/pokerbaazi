@@ -62,6 +62,10 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  ButtonContainerMore: {
+    minWidth: 90,
+  } as ViewStyle,
+
   ButtonText: {
     color: colors.modalButtonTextColor,
     fontFamily: fonts.regular,

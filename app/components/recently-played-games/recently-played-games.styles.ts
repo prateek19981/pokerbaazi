@@ -1,6 +1,9 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
+import { CARD_HEIGHT_WITH_FOOTER } from '../game-list/cash-games/cash-game-list-item/cash-game-list-item.styles'
+
+const CONTAINER_WIDTH = 320
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SectionBannerContainer: {
@@ -16,7 +19,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   CashGameItemContainer: {
-    width: Device.screenWidth * 0.8
+    width: CONTAINER_WIDTH
   } as ViewStyle,
 
   FooterContainer: {
@@ -48,5 +51,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 8,
     paddingHorizontal: 16,
     paddingVertical: 4,
+  } as ViewStyle,
+
+  ShimmerPlaceholderContainer: {
+    marginTop: 22,
+    marginBottom: 22,
+  } as ViewStyle,
+
+  ShimmerPlaceholder: {
+    width: Device.screenWidth - 40,
+    height: CARD_HEIGHT_WITH_FOOTER,
+    borderRadius: 16,
+    marginHorizontal: 20,
   } as ViewStyle,
 })

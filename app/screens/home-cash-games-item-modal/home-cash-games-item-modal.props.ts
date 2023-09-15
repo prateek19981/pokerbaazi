@@ -4,6 +4,8 @@ export interface CashGamesModalProps {
   route: {
     params: {
       item?: HomeCashGamesItemInterface
+      buyInModalRef?: any
+      aofModalRef?: any
       gameType?: number
     }
   }

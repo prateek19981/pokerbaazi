@@ -132,5 +132,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 16,
     color: isDark ? colors.palette.grey9E : colors.palette.blue04,
     fontFamily: fonts.regular,
-  }
+  },
+
+  HowContainer: {
+    height: 54,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 10,
+  } as ViewStyle,
+
+  HowText: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    textDecorationLine: 'underline',
+    color: colors.palette.blueA2,
+  } as TextStyle,
 })

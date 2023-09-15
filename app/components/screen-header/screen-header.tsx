@@ -14,6 +14,7 @@ import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-nativ
 
 import { ScreenHeaderProps } from './screen-header.props'
 import { makeStyles } from './screen-header.styles'
+import LinearGradient from 'react-native-linear-gradient'
 
 const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = observer((props) => {
 
@@ -36,7 +37,9 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = observ
     backButtonColor = colors.headerTitleColor,
     titleColor = colors.headerTitleColor,
     barStyle = Device.isSchool ? 'dark-content' : 'light-content',
-    isModal = false
+    isModal = false,
+    isLinearGradient = false,
+    linearGradientProps = {},
   } = props
 
   const navigation = useNavigation()
@@ -143,6 +146,8 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = observ
 
   return (
     <Header
+      ViewComponent={isLinearGradient ? LinearGradient : View}
+      linearGradientProps={isLinearGradient ? linearGradientProps : {}}
       barStyle={barStyle}
       containerStyle={[
         styles.Container,

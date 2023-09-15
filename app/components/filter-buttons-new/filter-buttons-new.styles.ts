@@ -97,20 +97,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 10,
-    height: 32,
+    height: 36,
     justifyContent: 'center'
   } as ViewStyle,
 
   ButtonBorderNormal: {
-    marginRight: 12
+    marginRight: 12,
   } as ViewStyle,
 
   TableButtonTitle: {
     color: colors.filterInactiveTextColor,
     lineHeight: 17,
-    fontSize: 12,
+    fontSize: 14,
     marginVertical: 5,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   TableButtonTitleMain: {
@@ -119,7 +119,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 17,
     fontSize: 12,
     marginVertical: 5,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   IconContainer: {
@@ -152,7 +152,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DropDownContentContainer: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
-    paddingVertical: 10,
+    paddingVertical: 16,
   } as ViewStyle,
   DropDownText: {
     fontSize: 12,
@@ -164,7 +164,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    paddingVertical: 2,
+    paddingVertical: 6,
   } as ViewStyle,
   CheckBoxContainerStyle: {
     backgroundColor: colors.palette.transparent,
@@ -175,15 +175,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SelectionTitle: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey70
+    color: colors.filterInactiveTextColor,
   } as TextStyle,
   RadioButtonTitleSelected: {
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey70,
+    color: colors.filterActiveTextColor,
   } as TextStyle,
 
   DownArrowIcon: {
     marginLeft: 5,
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey70
+    color: colors.filterIconColor
   },
 
   SearchInputContainer: {
@@ -199,6 +199,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   InputContainer: {
     flex: 1
+  },
+
+  FilterIconStyle: {
+    marginRight: 6
   },
 
 })
