@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { images, randomNumberGenerator } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -10,12 +10,14 @@ import { AnimationType, CustomImage, CustomPressable, CustomText, CustomTextInpu
 import { AppLogo } from '../app-logo'
 
 import { ScreenBlockerProps, ScreenBlockerRef } from './screen-blocker.props'
-import { styles } from './screen-blocker.styles'
+import { makeStyles } from './screen-blocker.styles'
 
 const MESSAGE_DEBOUNCE = 5000
 export const ScreenBlocker = memo(forwardRef((props: ScreenBlockerProps, ref:Ref<ScreenBlockerRef>) => {
 
   const store = useStores()
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const {
     backgroundColor = colors.palette.black60,

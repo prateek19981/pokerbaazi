@@ -1,10 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useRef } from 'react'
-import { Alert, BackHandler, View } from 'react-native'
+import { BackHandler, View } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomTouchableOpacity, Icon, ScreenBlocker, StatusBar, TABS_TYPE } from '@components'
-import { AppHaptics, Device, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, checkIsAfter } from '@utils'
+import { CustomTouchableOpacity, Icon, ScreenBlockerNew, StatusBar, TABS_TYPE } from '@components'
+import { AppHaptics, Device, Logger, TRACK_EVENTS, trackCustomEventFirebase, checkIsAfter } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -377,7 +377,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       {sharedComponents.modals}
 
-      <ScreenBlocker
+      <ScreenBlockerNew
         ref={blockerRef}
         onOpen={sharedComponents.hideAllModals}
         timeout={15000}

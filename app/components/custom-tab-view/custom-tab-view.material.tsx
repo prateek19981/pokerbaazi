@@ -35,14 +35,9 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   }, [tabsData])
 
   useEffect(() => {
-
-    if (tabPositionData.currentTabsLength > tabsData.length) {
-      setActiveTabIndex(Math.min(tabPositionData.activeIndex, tabsData.length - 1), false, true)
-    } else {
+    setTimeout(() => {
       setActiveTabIndex(tabsData.length - 1, false, false)
-    }
-    tabPositionData.currentTabsLength = tabsData.length
-
+    }, 200)
   }, [tabsData.length])
 
   useImperativeHandle(ref, () => ({ setActiveTabIndex }))

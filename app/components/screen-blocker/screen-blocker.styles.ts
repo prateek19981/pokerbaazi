@@ -1,13 +1,12 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
-    display: 'none',
-    position: 'relative',
+    position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
@@ -17,6 +16,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     zIndex: 20,
     opacity: 1,
+  } as ViewStyle,
+
+  BlurView: {
+    width: '100%',
+    height: '100%',
+    position: 'absolute'
   } as ViewStyle,
 
   AppLogoContainer: {
@@ -37,7 +42,6 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Button: {
-    display: 'none',
     margin: 10,
     paddingTop: 5,
     paddingBottom: 5,

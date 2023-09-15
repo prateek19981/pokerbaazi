@@ -25,7 +25,7 @@ import {
   IconFooter,
   PersonalisedTargetsBottomModal,
   PersonalisedTargetsMilestoneAchievedModal,
-  ScreenBlocker,
+  ScreenBlockerNew,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
   VideoHome,
@@ -464,7 +464,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <PersonalisedTargetsBottomModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
-      <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
+      <ScreenBlockerNew defaultVisible={false} ref={blockerRef}/>
       <Screens.PokerSetTables />
       <Screens.AuthorizationGame />
       <VideoHome />
@@ -545,7 +545,7 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
       <BannerModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
-      <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
+      <ScreenBlockerNew defaultVisible={false} ref={blockerRef}/>
       <Screens.PokerSetTables />
       <Screens.AuthorizationGame />
       <VideoHome />
@@ -632,7 +632,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
       <BannerModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
-      <ScreenBlocker defaultVisible={false} ref={blockerRef}/>
+      <ScreenBlockerNew defaultVisible={false} ref={blockerRef}/>
       <Screens.PokerSetTables />
       <Screens.AuthorizationGame/>
       <VideoHome />
