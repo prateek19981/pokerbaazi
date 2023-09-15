@@ -1,20 +1,21 @@
 import React, { FunctionComponent, memo } from 'react'
 
 import { ActionButtonAofProps } from './action-button-aof.props'
-import { CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomImage } from '@components'
 import { styles } from './action-button-aof.styles'
+import { Pressable } from 'react-native'
 
 const ActionButtonAofComponent: FunctionComponent<ActionButtonAofProps> = (props) => {
   const { onPress, imageSource, customStyle } = props
 
   return (
-    <CustomTouchableOpacity withoutFeedback={true} style={styles.AofSubContainer} onPress={onPress}>
+    <Pressable style={styles.AofSubContainer} onPress={onPress}>
       <CustomImage
         resizeMode={'contain'}
         source={imageSource}
         style={[styles.ButtonCommonAof, customStyle]}
       />
-    </CustomTouchableOpacity>
+    </Pressable>
   )
 }
 

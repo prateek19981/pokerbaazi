@@ -44,7 +44,8 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
   const [zoomGameActions, setZoomGameActions] = useState([])
 
   const actionContainerPosition = useSharedValue(HIDE_ACTION_POSITION, true)
-  const [isVisible, setIsVisible] = useState<boolean>(false)
+  // const [isVisible, setIsVisible] = useState<boolean>(false)
+  const isVisible = useRef<boolean>(false)
 
   const actionButtonPositionStyle = useAnimatedStyle(() => {
     return {
@@ -94,27 +95,29 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     setButtonsData(buttons)
   }).current
 
-  const show = useCallback(async (data) => {
+  const show = useRef((data) => {
     setData(data)
     hideZoomAction()
-    if (!isVisible) {
+    if (!isVisible.current) {
       actionContainerPosition.value = HIDE_ACTION_POSITION
-      setIsVisible(true)
-      await animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION, delay: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DELAY })
+      // setIsVisible(true)
+      animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION, delay: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DELAY })
+      isVisible.current = true
     } else {
       actionContainerPosition.value = SHOW_ACTION_POSITION
     }
-  }, [isVisible])
+  }).current
 
-  const hide = useCallback(async () => {
-    if (isVisible) {
-      await animateTiming(actionContainerPosition, HIDE_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
-      setIsVisible(false)
+  const hide = useRef(() => {
+    if (isVisible.current) {
+      animateTiming(actionContainerPosition, HIDE_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
+      // setIsVisible(false)
+      isVisible.current = false
     }
     setZoomGameActions([])
     setButtonsData([])
     setSelectedKey(-1)
-  }, [isVisible])
+  }).current
 
   const reset = useCallback(() => {
     const actionIds = table?.newGameEngine ? [-1, 8] : [-1, 2]
@@ -142,7 +145,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     return `${title}${amountText}`
   }
 
-  if (table?.isTableAllInFold || !isVisible || (!buttonsData.length && !zoomGameActions?.includes(1))) {
+  if (table?.isTableAllInFold || (!buttonsData.length && !zoomGameActions?.includes(1))) {
     return null
   }
 

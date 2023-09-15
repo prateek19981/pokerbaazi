@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
@@ -15,11 +15,11 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import { HIDE_ACTION_POSITION, SHOW_ACTION_POSITION } from '../constants'
 import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
 
-enum VISIBLE_STATE {
-  HIDE,
-  SHOW,
-  SHOW_NO_ANIM
-}
+// enum VISIBLE_STATE {
+//   HIDE,
+//   SHOW,
+//   SHOW_NO_ANIM
+// }
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
@@ -31,8 +31,9 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const [reload, forceReload] = useState<boolean>(false)
 
     const actionContainerPosition = useSharedValue(HIDE_ACTION_POSITION, true)
-    const [visibleState, setVisibleState] = useState<VISIBLE_STATE>(VISIBLE_STATE.HIDE)
-    const isVisible = [VISIBLE_STATE.SHOW, VISIBLE_STATE.SHOW_NO_ANIM].includes(visibleState)
+    // const [visibleState, setVisibleState] = useState<VISIBLE_STATE>(VISIBLE_STATE.HIDE)
+    // const isVisible = [VISIBLE_STATE.SHOW, VISIBLE_STATE.SHOW_NO_ANIM].includes(visibleState)
+    const isVisible = useRef<boolean>(false)
 
     const actionButtonPositionStyle = useAnimatedStyle(() => {
       return {
@@ -44,24 +45,25 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     const setData = useRef(userActions => setActionData(userActions)).current
 
-    const hide = useCallback(async (animate = true) => {
+    const hide = useRef((animate = true) => {
       commonModalRef.current?.hide()
-      if (isVisible) {
-        await animateTiming(actionContainerPosition, HIDE_ACTION_POSITION, animate && { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
-        setVisibleState(VISIBLE_STATE.HIDE)
+      if (isVisible.current) {
+        animateTiming(actionContainerPosition, HIDE_ACTION_POSITION, animate && { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
+        isVisible.current = false
+        // setVisibleState(VISIBLE_STATE.HIDE)
       }
-    }, [isVisible])
+    }).current
 
-    const show = useCallback(async (data, animate = true) => {
+    const show = useRef((data, animate = true) => {
       commonModalRef.current?.hide()
       data && setData(data)
-
-      if (!isVisible) {
+      if (!isVisible.current) {
         actionContainerPosition.value = HIDE_ACTION_POSITION
-        setVisibleState(animate ? VISIBLE_STATE.SHOW : VISIBLE_STATE.SHOW_NO_ANIM)
+        animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, animate && { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
+        isVisible.current = true
+        // setVisibleState(animate ? VISIBLE_STATE.SHOW : VISIBLE_STATE.SHOW_NO_ANIM)
       }
-
-    }, [isVisible])
+    }).current
 
     useImperativeHandle(ref, () => ({ show, hide, setData, updateCallAmountText }))
 
@@ -120,17 +122,17 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       await table.c.gameAllInAction()
     }
 
-    useEffect(() => {
-      if (visibleState === VISIBLE_STATE.SHOW) {
-        animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
-      } else if (visibleState === VISIBLE_STATE.SHOW_NO_ANIM) {
-        actionContainerPosition.value = SHOW_ACTION_POSITION
-      }
-    }, [isVisible])
+    // useEffect(() => {
+    //   if (visibleState === VISIBLE_STATE.SHOW) {
+    //     animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
+    //   } else if (visibleState === VISIBLE_STATE.SHOW_NO_ANIM) {
+    //     actionContainerPosition.value = SHOW_ACTION_POSITION
+    //   }
+    // }, [isVisible])
 
-    if (!isVisible) {
-      return null
-    }
+    // if (!isVisible) {
+    //   return null
+    // }
 
     if (table?.isTableAllInFold) {
       return (
