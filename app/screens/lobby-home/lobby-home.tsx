@@ -87,19 +87,19 @@ const HeaderCenterComponent = React.memo(({ specialThemeAnthemConfig }: any) => 
   }
 }, () => true)
 
-const UpdatePrompt = React.memo(({ showUpdatePrompt, toggleUpdatePrompt, isAppMinimized }: any) => {
+const LeftIconComponent = ({ isFocused, styles }) => {
+  if (isFocused) {
+    return <CustomLottieView style={styles.LottieView} source={updateLottie} loop={true} autoPlay={true} />
+  } else {
+    return <View style={styles.LottieView} />
+  }
+}
+
+const UpdatePrompt = React.memo(({ showUpdatePrompt, toggleUpdatePrompt, isFocused }: any) => {
   const navigation = useNavigation()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
-  const LeftIconComponent = useCallback(() => {
-    if (isAppMinimized) {
-      return <View style={styles.LottieView} />
-    } else {
-      return <CustomLottieView style={styles.LottieView} source={updateLottie} loop={true} autoPlay={true} />
-    }
-  }, [isAppMinimized])
 
   const onUpdatePromptPress = useRef(() => navigation.navigate('AppSettingsUpdates')).current
 
@@ -113,10 +113,10 @@ const UpdatePrompt = React.memo(({ showUpdatePrompt, toggleUpdatePrompt, isAppMi
       onClose={toggleUpdatePrompt}
       containerStyle={styles.UpdateNudgeContainer}
       showDismissIcon={false}
-      LeftIconComponent={LeftIconComponent}
+      LeftIconComponent={() => <LeftIconComponent styles={styles} isFocused={isFocused} />}
     />
   ) : null
-}, () => true)
+})
 
 export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const navigation = useNavigation()
@@ -308,7 +308,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           <>
             {HeaderComponent}
             {HomeScreenComponent}
-            <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} isAppMinimized={store.isAppMinimized || store.isTableFocused} />
+            <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} isFocused={isFocused} />
           </>
         }
       </CustomImageBackground>
