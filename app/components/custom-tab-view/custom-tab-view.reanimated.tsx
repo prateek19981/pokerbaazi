@@ -130,38 +130,39 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
     return (
       <>
+        <View style={styles.ScenesContainer}>
+          <Animated.ScrollView
+            ref={sceneViewContainerRef}
+            style={styles.ScenesContainer}
+            horizontal={true}
+            showsHorizontalScrollIndicator={false}
+            snapToInterval={width}
+            disableIntervalMomentum={true}
+            keyboardDismissMode="on-drag"
+            onScroll={onScrollEvent}
+            scrollEventThrottle={16}
+            decelerationRate={'fast'}
+            bounces={false}
+          >
+            {isCircularRequired ? <View style={styles.EmptyView} /> : null}
+            {tabsData.map((item, index) => {
+              return (
+                <TabScreen key={`tab-view-${item.id || index}`}
+                  item={item}
+                  index={index}
+                  isCircular={isCircular}
+                  renderScreen={renderScreen}
+                  isFirstTab={index === 0}
+                  isLastTab={index === tabsData.length - 1}
+                  currentTabsLength= { currentTabsLength }
+                  firstTab={firstTab}
+                  lastTab={lastTab}
+              />)
+            })}
+            {isCircularRequired ? <View style={styles.EmptyView} /> : null}
+          </Animated.ScrollView>
+        </View>
         {renderTabs({ position, animationType: 'REANIMATED' })}
-
-        <Animated.ScrollView
-          ref={sceneViewContainerRef}
-          style={styles.ScenesContainer}
-          horizontal={true}
-          showsHorizontalScrollIndicator={false}
-          snapToInterval={width}
-          disableIntervalMomentum={true}
-          keyboardDismissMode="on-drag"
-          onScroll={onScrollEvent}
-          scrollEventThrottle={16}
-          decelerationRate={'fast'}
-          bounces={false}
-        >
-          {isCircularRequired ? <View style={styles.EmptyView} /> : null}
-          {tabsData.map((item, index) => {
-            return (
-              <TabScreen key={`tab-view-${item.id || index}`}
-                item={item}
-                index={index}
-                isCircular={isCircular}
-                renderScreen={renderScreen}
-                isFirstTab={index === 0}
-                isLastTab={index === tabsData.length - 1}
-                currentTabsLength= { currentTabsLength }
-                firstTab={firstTab}
-                lastTab={lastTab}
-            />)
-          })}
-          {isCircularRequired ? <View style={styles.EmptyView} /> : null}
-        </Animated.ScrollView>
       </>
     )
   }, [tabsData.length])
