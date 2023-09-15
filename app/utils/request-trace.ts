@@ -2,7 +2,7 @@ import perf, { FirebasePerformanceTypes } from '@react-native-firebase/perf'
 import { Sentry } from '@services'
 class RequestTrace {
   _maxAttributeValueLength = 99
-  _addAttributesToTrace = (requestTrace: FirebasePerformanceTypes.Trace, attributes: { [k: string]: string }) => {
+  _addAttributesToTrace = (requestTrace: FirebasePerformanceTypes.Trace | FirebasePerformanceTypes.HttpMetric, attributes: { [k: string]: string }) => {
     for (const key in attributes) {
       let value = attributes[key]
       if (value) {
@@ -24,17 +24,29 @@ class RequestTrace {
       this._addAttributesToTrace(requestTrace, attributes)
       return requestTrace
     } catch (e) {
-      Sentry.log(`Error in starting trace for api ${requestUrlWithoutQuery}`)
+      Sentry.log(`Error in starting trace for api, ${e}`)
     }
     return null
   }
 
-  endTrace = async (requestTrace: FirebasePerformanceTypes.Trace, attributes: { [k: string]: string } = {}) => {
+  startNetworkTrace = async (requestUrlWithoutQuery: string, httpMethod: FirebasePerformanceTypes.HttpMethod, attributes: { [k: string]: string } = {}) => {
+    try {
+      const requestTrace = perf().newHttpMetric(requestUrlWithoutQuery, httpMethod)
+      await requestTrace.start()
+      this._addAttributesToTrace(requestTrace, attributes)
+      return requestTrace
+    } catch (e) {
+      Sentry.log(`Error in starting network trace for api, ${e}`)
+    }
+    return null
+  }
+
+  endTrace = async (requestTrace: FirebasePerformanceTypes.Trace | FirebasePerformanceTypes.HttpMetric, attributes: { [k: string]: string } = {}) => {
     try {
       this._addAttributesToTrace(requestTrace, attributes)
       await requestTrace.stop()
     } catch (e) {
-      Sentry.log(`Error in stopping trace`)
+      Sentry.log(`Error in stopping trace, ${e}`)
     }
   }
 
@@ -51,9 +63,24 @@ class RequestTrace {
     return requestUrlWithoutQuery
   }
 
-  logTrace = async (requestUrlWithoutQuery: string, attributes: { [k: string]: string } = {}) => {
+  logTrace = async (requestUrlWithoutQuery: string, connectionStatus?: string, attributes: { [k: string]: string } = {}) => {
     try {
-      const requestTrace = perf().newTrace(requestUrlWithoutQuery)
+      // following are URLs for socket connection
+      // pokerbaazi-cash-1.pokerbaazi.com:443: connected
+      // pokermainlobby.pokerbaazi.com:443: unknown socket error
+      // wss://prodtour7.pokerbaazi.com:443/ws/7:1505287TD :connected
+      // wss://prodmain.pokerbaazi.com/ws/mainLobby:
+      // wss://prodmain.pokerbaazi.com/ws/mainLobby:Error
+      // wss://prodmain.pokerbaazi.com/ws/mainLobby:TransportError
+      const socketPortNumber = "443"
+      if (requestUrlWithoutQuery.includes(socketPortNumber)) {
+        var requestParts = requestUrlWithoutQuery.split(socketPortNumber)
+        if (requestParts.length > 0) {
+          requestUrlWithoutQuery = requestParts[0]
+        }
+      }
+      const socketUrlWithStatus = requestUrlWithoutQuery + connectionStatus
+      const requestTrace = perf().newHttpMetric(socketUrlWithStatus, "GET")
       await requestTrace.start()
       this._addAttributesToTrace(requestTrace, attributes)
       await requestTrace.stop()

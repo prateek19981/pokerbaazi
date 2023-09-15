@@ -110,7 +110,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             userId: store?.AuthStore?.userId ?? '',
             packVersion: PACK_VERSION ?? '',
           }
-          const requestTrace = await apiTraces.startTrace(requestUrlWithoutQuery, userAttributes)
+          const requestTrace = await apiTraces.startNetworkTrace(requestUrlWithoutQuery, request.method, userAttributes)
           request.metadata = { requestTrace }
         } catch (e) {
           Sentry.log(e.message)

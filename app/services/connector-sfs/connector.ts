@@ -623,8 +623,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   async logTrace (logMessage?:string, attributes?: {[k:string]:string}) {
-    const disconnectSocketUrl = logMessage ? this.address + `: ${logMessage}` : this.address
-    await this.requestTrace.logTrace(disconnectSocketUrl, attributes)
+    await this.requestTrace.logTrace(this.address, `:${logMessage}`, attributes)
   }
 
   async makeConnectionToServer(username = null, firebaseToken = null) {

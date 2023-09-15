@@ -165,7 +165,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
       const socketConnectCallback = async (data) => {
         try {
-          await requestTrace.logTrace(socketUrl + " :connected", socketAttributes)
+          await requestTrace.logTrace(socketUrl, ":connected", socketAttributes)
           this.log('connect', data)
           this.clearResponseTimers()
           this.emit('connected', data)
@@ -179,8 +179,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         try {
           const errorReason = JSON.stringify(error?.description)
           const errorAttribute = { error: errorReason.length >= 100 ? errorReason.slice(0, 99) : errorReason }
-          const errorTraceIdentifier = socketUrl + `:${error.type}`
-          await requestTrace.logTrace(errorTraceIdentifier, errorAttribute)
+          await requestTrace.logTrace(socketUrl, `:${error.type}`, errorAttribute)
           this.log('connect_error', error)
           this.emit('connect_error', error)
           reject(error)
@@ -216,8 +215,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
             message: error?.message ?? '',
             stack: error?.stack ?? '',
           }
-          const errorTraceIdentifier = socketUrl + `:${errorAttribute.type}`
-          await requestTrace.logTrace(errorTraceIdentifier, errorAttribute)
+          await requestTrace.logTrace(socketUrl, `:${errorAttribute.type}`, errorAttribute)
         } catch (e) {
           Sentry.error(e)
         }
