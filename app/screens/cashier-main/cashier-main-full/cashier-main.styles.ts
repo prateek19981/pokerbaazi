@@ -11,7 +11,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   OtherBalanceCardView: {
     paddingHorizontal: 10,
     justifyContent: 'center',
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blueD6,
+    backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
     borderRadius: 12,
     marginTop: 2
@@ -43,7 +43,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   CardView: {
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blueD6,
+    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 16,
     marginHorizontal: 16,
     marginTop: 38,
@@ -154,7 +154,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   BlueBox: {
-    backgroundColor: isDark ? colors.palette.black212 : colors.palette.grey037,
+    backgroundColor: isDark ? colors.palette.black212 : colors.palette.greyD2,
     borderRadius: 8,
     marginRight: 12,
     paddingLeft: 16,

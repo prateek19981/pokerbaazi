@@ -103,7 +103,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ModalHeader: {
-    backgroundColor: isDark ? colors.palette.black42 : colors.palette.blue2SK,
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK,
   } as ViewStyle,
 
   ModalHeaderContainer: {

@@ -327,9 +327,9 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
 
   useEffect(() => {
     if (store.isTableOpening && store.lobbyConnector?.isConnected) {
-      blockerRef.current && blockerRef.current.show('Opening Table...')
+      blockerRef.current && blockerRef.current.show('Initializing...')
     } else if (!store.isTableOpening && store.lobbyConnector?.isConnected) {
-      hide()
+      setTimeout(hide, 200)
     }
   }, [store.isTableOpening])
 
@@ -504,6 +504,14 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
 
   }, [store.lobbyConnector])
 
+  useEffect(() => {
+    if (store.isTableOpening && store.lobbyConnector?.isConnected) {
+      blockerRef.current && blockerRef.current.show('Initializing...')
+    } else if (!store.isTableOpening && store.lobbyConnector?.isConnected) {
+      setTimeout(hide, 200)
+    }
+  }, [store.isTableOpening])
+
   return (
     <>
       <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
@@ -580,6 +588,14 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
     }
 
   }, [store.lobbyConnector])
+
+  useEffect(() => {
+    if (store.isTableOpening && store.lobbyConnector?.isConnected) {
+      blockerRef.current && blockerRef.current.show('Initializing...')
+    } else if (!store.isTableOpening && store.lobbyConnector?.isConnected) {
+      setTimeout(hide, 200)
+    }
+  }, [store.isTableOpening])
 
   return (
     <>

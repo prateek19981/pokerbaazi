@@ -210,7 +210,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   CardViewFlash: {
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
+    backgroundColor: colors.cardViewBackgroundColor,
     height: CARD_HEIGHT_WITH_FOOTER_FLASH,
     borderWidth: isDark ? 0.5 : 1,
     borderColor: colors.palette.green0F,

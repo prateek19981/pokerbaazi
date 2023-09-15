@@ -14,6 +14,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.white
   } as ViewStyle,
 
+  ContainerBackground: {
+    backgroundColor: colors.screenBackgroundColorHigh
+  } as ViewStyle,
+
   HeaderContainer: {
     backgroundColor: isDark ? colors.headerColor : colors.palette.white,
     borderBottomWidth: isDark ? 0 : 1,
@@ -135,8 +139,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   UpdateNudgeContainer: {
     paddingRight: 10,
-    backgroundColor: isDark ? colors.palette.blackT85 : colors.palette.whiteT90,
-    bottom: Device.isIOS ? Device.insetBottom + 44 : 58
+    bottom: Device.isIOS ? Device.insetBottom + 54 : 68
+  } as ViewStyle,
+
+  LottieView: {
+    height: 60,
+    width: 60,
+    transform: [{ scale: 0.85 }]
   } as ViewStyle,
 
   Timer: {

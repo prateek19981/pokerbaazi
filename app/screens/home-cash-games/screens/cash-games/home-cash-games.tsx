@@ -187,58 +187,56 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   return (
     <View style={styles.Container}>
-      <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
+      {
+        isCashGames ? (
+          <>
+            <ScreenHeader
+              rightComponent={getRightComponent()}
+              title={customProps.title}
+              showTitleDropDown
+              onBackButtonPress={onBackButtonPress}
+            />
+            <FilterButtonsNew
+              filters={CASH_GAME_FILTERS}
+              filterDetails={cashFilterDetails}
+              onViewAllFiltersPress={onViewAllFiltersPress}
+              eventName={TRACK_EVENTS.CASH_FILTER_APPLIED}
+              mainFilterTitle={'Sort'}
+            />
+          </>
+        ) : null
+      }
+      <View style={styles.ListContainer}>
         {
-          isCashGames ? (
-            <>
-              <ScreenHeader
-                rightComponent={getRightComponent()}
-                title={customProps.title}
-                showTitleDropDown
-                onBackButtonPress={onBackButtonPress}
-              />
-              <FilterButtonsNew
-                filters={CASH_GAME_FILTERS}
-                filterDetails={cashFilterDetails}
-                onViewAllFiltersPress={onViewAllFiltersPress}
-                eventName={TRACK_EVENTS.CASH_FILTER_APPLIED}
-                mainFilterTitle={'Sort'}
-              />
-            </>
-          ) : null
+          isFailed ? (
+            <GenericErrorLottie
+              detail={translate(`emptyStateMessages.noInternetAvailable`)}
+              actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+              lottieSource={images['image_no_internet']}
+              isLottie={false}
+              isImage={true}
+              onPress={() => GameLobbyUtils.fetchCashListing(false, store, gameListType)}
+            />
+          ) : (
+            <CashGameList
+              isLoading={isFetchingData || isLoading}
+              isRefreshing={isRefreshing}
+              list={cashGameList}
+              onRefresh={onRefresh}
+              onItemPress={onPress}
+              onLongPress={onLongPress}
+              showEmptyFooter={gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
+              gameListType={gameListType}
+              openTablesConfigIds={store.PokerTables.openTablesConfigIds}
+              filterDetails={cashFilterDetails}
+              banners={(listBanners && showBanners) ? listBanners : null}
+              funBanners={funBanners}
+              estimatedItemSize={estimatedItemSize}
+            />
+          )
         }
-        <View style={styles.ListContainer}>
-          {
-            isFailed ? (
-              <GenericErrorLottie
-                detail={translate(`emptyStateMessages.noInternetAvailable`)}
-                actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-                lottieSource={images['image_no_internet']}
-                isLottie={false}
-                isImage={true}
-                onPress={() => GameLobbyUtils.fetchCashListing(false, store, gameListType)}
-              />
-            ) : (
-              <CashGameList
-                isLoading={isFetchingData || isLoading}
-                isRefreshing={isRefreshing}
-                list={cashGameList}
-                onRefresh={onRefresh}
-                onItemPress={onPress}
-                onLongPress={onLongPress}
-                showEmptyFooter={gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
-                gameListType={gameListType}
-                openTablesConfigIds={store.PokerTables.openTablesConfigIds}
-                filterDetails={cashFilterDetails}
-                banners={(listBanners && showBanners) ? listBanners : null}
-                funBanners={funBanners}
-                estimatedItemSize={estimatedItemSize}
-              />
-            )
-          }
-        </View>
-        <HomeCashGamesSortModal filterDetails={cashFilterDetails} isVisible={isFilterModalVisible} onModalClose={onHideAllFilters} />
-      </CustomImageBackground>
+      </View>
+      <HomeCashGamesSortModal filterDetails={cashFilterDetails} isVisible={isFilterModalVisible} onModalClose={onHideAllFilters} />
       <Portal hostName={'LobbyBuyinModals'}>
         {!isFetchingData
           ? <>

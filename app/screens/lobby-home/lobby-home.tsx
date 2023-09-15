@@ -1,10 +1,20 @@
-import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, BackHandler, NativeEventSubscription, NativeModules, StatusBar, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
+import {
+  CustomAudio,
+  CustomImageBackground,
+  CustomLottieView,
+  CustomTouchableOpacity,
+  HeaderAddCashButton,
+  HomeScreen,
+  IconHeader,
+  Nudge,
+  ScreenHeader,
+} from '@components'
 import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS, initPlotline, logoutPlotline, } from '@utils'
-import { CustomAudio, CustomImageBackground, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -13,6 +23,7 @@ import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
 import { AppLanguage } from '../../models/app-state'
 import { LeaderboardCongratulations } from '../drawer-leaderboard/leaderboard-components'
 import { makeStyles } from './lobby-home.styles'
+import updateLottie from './assets/notification-lottie.json'
 
 const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']
 
@@ -76,24 +87,33 @@ const HeaderCenterComponent = React.memo(({ specialThemeAnthemConfig }: any) => 
   }
 }, () => true)
 
-const UpdatePrompt = React.memo(({ showUpdatePrompt, toggleUpdatePrompt }: any) => {
+const UpdatePrompt = React.memo(({ showUpdatePrompt, toggleUpdatePrompt, isAppMinimized }: any) => {
   const navigation = useNavigation()
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const LeftIconComponent = useCallback(() => {
+    if (isAppMinimized) {
+      return <View style={styles.LottieView} />
+    } else {
+      return <CustomLottieView style={styles.LottieView} source={updateLottie} loop={true} autoPlay={true} />
+    }
+  }, [isAppMinimized])
+
   const onUpdatePromptPress = useRef(() => navigation.navigate('AppSettingsUpdates')).current
 
   return showUpdatePrompt ? (
     <Nudge
-      title={'A new update is available'}
-      description={`Check out what's new for you this week`}
-      actionText={'VIEW DETAILS'}
+      title={'New Update Available'}
+      description={`Check out what's new`}
+      actionText={'View Details'}
       onContainerPress={onUpdatePromptPress}
       onActionItemPress={onUpdatePromptPress}
       onClose={toggleUpdatePrompt}
       containerStyle={styles.UpdateNudgeContainer}
       showDismissIcon={false}
+      LeftIconComponent={LeftIconComponent}
     />
   ) : null
 }, () => true)
@@ -282,13 +302,13 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isRefreshing, isDark, isInitialConfigLoading])
 
   return (
-    <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
+    <View style={[styles.Container, homeConfigTheme.homeContainerStyle, styles.ContainerBackground]}>
       <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
         {
           <>
             {HeaderComponent}
             {HomeScreenComponent}
-            <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} />
+            <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} isAppMinimized={store.isAppMinimized || store.isTableFocused} />
           </>
         }
       </CustomImageBackground>

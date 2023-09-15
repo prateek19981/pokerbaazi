@@ -7,6 +7,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ShimmerContainerView: {
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyEC
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.greyEC
   } as ViewStyle
 })

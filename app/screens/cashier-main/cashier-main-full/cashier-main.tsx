@@ -4,7 +4,18 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CardView, CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTouchableOpacity, FTDBonusTileView, Icon, ScreenHeader } from '@components'
+import {
+  CardView,
+  CustomImage,
+  CustomImageBackground,
+  CustomPressable,
+  CustomShadowedView,
+  CustomText,
+  CustomTouchableOpacity,
+  FTDBonusTileView,
+  Icon,
+  ScreenHeader,
+} from '@components'
 import { Device, convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, animateTiming } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -370,7 +381,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const CashBalanceSection = () => {
     return (
-      <>
+      <CustomShadowedView>
         <CardView style={styles.CardView}>
           <CustomImageBackground
             source={images.image_blue_bg}
@@ -409,14 +420,14 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           </CustomPressable>
 
         </View>
-      </>
+      </CustomShadowedView>
     )
   }
 
   const OtherBalanceSection = () => {
     return (
-      <>
-        <CardView style={styles.OtherBalanceCardView}>
+      <CustomShadowedView>
+        <View style={styles.OtherBalanceCardView}>
 
         {
           commission
@@ -483,8 +494,8 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               containerStyle={styles.BorderTop}
               />
           }
-        </CardView>
-      </>
+        </View>
+      </CustomShadowedView>
     )
   }
 

@@ -6,10 +6,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CarousalContainer: {
     position: 'absolute',
-    bottom: Device.isIOS ? Device.insetBottom + 44 : 58,
-    height: 56,
-    backgroundColor: isDark ? colors.palette.blackT90 : colors.palette.whiteT90,
-    borderBottomWidth: 0.5
+    bottom: Device.isIOS ? Device.insetBottom + 54 : 68,
   } as ViewStyle,
 
   PaginationDots: {
@@ -26,8 +23,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   UpdateNudgeContainer: {
-    width: Device.screenWidth,
-    backgroundColor: colors.palette.transparent,
+    // backgroundColor: colors.palette.transparent,
+    bottom: 0,
   } as ViewStyle,
 
   CancelButton: {
@@ -41,9 +38,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   LottieView: {
-    height: 50,
-    width: 50,
-    marginRight: 4
+    height: 60,
+    width: 60,
+    marginRight: 4,
+    transform: [{ scale: 0.8 }]
   } as ViewStyle,
 
 })

@@ -5,7 +5,7 @@ const TAB_WIDTH = 80
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
     flex: 1,
   } as ViewStyle,
 

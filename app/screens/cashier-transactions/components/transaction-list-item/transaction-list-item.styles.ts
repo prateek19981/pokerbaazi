@@ -7,6 +7,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 15,
     marginTop: 7,
     marginBottom: 10,
+    borderRadius: 16,
+    backgroundColor: colors.cardViewBackgroundColor
   } as ViewStyle,
 
   TextContainer: {

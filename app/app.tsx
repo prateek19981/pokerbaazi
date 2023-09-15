@@ -24,7 +24,7 @@ interface AppProps {
 // `new NativeEventEmitter()` was called with a non-null argument without the required `addListener` method.
 // react-native-sound, hyper-sdk-react, TruecallerAuthPackage
 // https://stackoverflow.com/questions/69538962/new-nativeeventemitter-was-called-with-a-non-null-argument-without-the-requir
-LogBox.ignoreLogs(['new NativeEventEmitter'])
+LogBox.ignoreLogs(['new NativeEventEmitter', 'Non-serializable values were found in the navigation state'])
 
 const apiTraces = new RequestTrace()
 

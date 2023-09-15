@@ -10,17 +10,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     height: Device.screenHeight,
-    backgroundColor: isDark ? colors.palette.black00 : colors.palette.white, // Should match the color of StatusBar icons
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   Divider: {
-    height: 0.5,
+    backgroundColor: colors.palette.grey3E,
+    height: 0.5
   } as ViewStyle,
 
   UserInfoContainer: {
     paddingTop: Device.statusBarHeight + 10,
     paddingBottom: 10,
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.palette.black1618,
   } as ViewStyle,
 
   UserInfoContainerTouchable: {

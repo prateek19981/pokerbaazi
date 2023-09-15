@@ -60,7 +60,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
               key={data.id}
               listeners={{
                 state: e => {
-                  onActiveIndexChange(e.data.state.index)
+                  onActiveIndexChange(e?.data?.state?.index || 0)
                 }
               }}
             >

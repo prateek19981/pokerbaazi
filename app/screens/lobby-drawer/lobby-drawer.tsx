@@ -8,12 +8,12 @@ import {
   CustomImage,
   CustomText,
   CustomTouchableOpacity,
-  Divider,
   IconAvatar,
   Icon,
   SwipeModal,
   IconFooter,
-  CustomLottieView, CustomView,
+  CustomLottieView,
+  CustomView,
 } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -128,7 +128,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </View>
           </CustomTouchableOpacity>
         </View>
-        <Divider />
+        <View style={styles.Divider}/>
         <ScrollView showsVerticalScrollIndicator={false} {...props}>
           <ProfileDrawerTile onPress={() => onPressNavigateToScreen('PersonalisedTargetSummary', { goBackRoute: null })}/>
           <CustomTouchableOpacity testID='lobby-drawer-my-profile' style={styles.Button} onPress={() => {

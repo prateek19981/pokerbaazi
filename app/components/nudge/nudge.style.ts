@@ -1,19 +1,23 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 
+const NUDGE_WIDTH = Device.screenWidth - 32
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NudgeContainer: {
-    height: 56,
-    width: '100%',
-    borderColor: colors.palette.black,
+    height: 60,
+    width: NUDGE_WIDTH,
+    marginLeft: 16,
+    backgroundColor: colors.cardViewBackgroundColor,
+    borderColor: isDark ? colors.palette.black00 : colors.palette.greyC9,
+    borderWidth: 0.8,
+    borderRadius: 16,
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
-  ContainerShadow: {
-    elevation: 1,
-    shadowColor: colors.palette.black,
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.5,
-    shadowRadius: 5,
+  ShadowStyle: {
+    shadowOpacity: Device.isIOS ? 0.1 : 0.05,
   } as ViewStyle,
 
   NudgeWrapper: {
@@ -37,22 +41,28 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ActionButtonContainer: {
-    paddingHorizontal: 4,
+    paddingHorizontal: 10,
+    minWidth: 60,
     paddingVertical: 6,
-    marginRight: 8
+    marginRight: 10,
+    backgroundColor: colors.palette.green04,
+    borderRadius: 10,
+    height: 36,
+    justifyContent: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   ActionButtonText: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: isDark ? colors.palette.whiteEA : colors.palette.blue67
+    color: colors.palette.white
   } as TextStyle,
 
   PaymentNudgeTitle: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: isDark ? colors.palette.whiteEA : colors.palette.greyD4D,
-    marginBottom: 2
+    color: isDark ? colors.palette.whiteEA : colors.palette.black00,
+    marginBottom: 4
   } as TextStyle,
 
   NudgeTitlePlaceholder: {
@@ -67,17 +77,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   PaymentNudgeDesc: {
-    fontSize: 10,
+    fontSize: 11,
     fontFamily: fonts.regular,
-    color: isDark ? colors.palette.whiteEA : colors.palette.grey
+    color: isDark ? colors.palette.whiteEA : colors.palette.grey33
   } as TextStyle,
 
   CloseIcon: {
-    height: 20,
-    width: 20,
+    height: 24,
+    width: 24,
     marginRight: 8,
     justifyContent: 'center',
     alignItems: 'center',
+    backgroundColor: isDark ? colors.palette.grey : colors.palette.greyD2,
+    borderRadius: 20,
   } as ViewStyle,
 
   IconContainer: {

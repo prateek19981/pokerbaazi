@@ -2,7 +2,7 @@ import React, { useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { BonusTimer, CustomPressable, CustomText, Icon } from '@components'
+import { BonusTimer, CustomShadowedView, CustomText, CustomTouchable, CustomTouchableOpacity, Icon } from '@components'
 
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
@@ -11,6 +11,9 @@ import { useStores } from '@models'
 import { SectionCardProps } from './cashier-other-item.props'
 import { makeStyles } from './cashier-other-item.styles'
 import { config } from '@config'
+import { Device } from '@baazi-games/rn-utils-device'
+
+const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
 export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (props) => {
   const navigation = useNavigation()
@@ -29,10 +32,11 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
   ).current
 
   return (
-    <CustomPressable testID={testID} cardView={true} useRn={true} style={styles.SmallCardView} onPress={navigateTo && onPress}>
-      <View style={styles.Row}>
-        <View style={styles.CardIconOffsetContainer}>
-          {/* <CustomImage source={images[icon]} style={styles.CardIconOffset} /> */}
+    <CustomShadowedView>
+      <Container testID={testID} useRn={true} style={styles.SmallCardView} onPress={navigateTo && onPress}>
+        <View style={styles.Row}>
+          <View style={styles.CardIconOffsetContainer}>
+            {/* <CustomImage source={images[icon]} style={styles.CardIconOffset} /> */}
           {Icon1 && <Icon1 stroke={isDark ? colors.palette.white : colors.palette.blue67} />}
         </View>
 
@@ -42,6 +46,7 @@ export const CashierOtherItem: React.FunctionComponent<SectionCardProps> = (prop
         </View>
       </View>
       <Icon name={'ios-arrow-forward'} color={colors.palette.grey646} size={16} />
-    </CustomPressable>
+    </Container>
+    </CustomShadowedView>
   )
 }

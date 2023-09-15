@@ -50,7 +50,7 @@ export const CashierTransactionsTopNavigator: React.FunctionComponent<CashierTra
       screenOptions={topTabBarScreenOptions}
       initialLayout={{ width: Device.screenWidth, height: 100 }}
       sceneContainerStyle={{
-        backgroundColor: colors.screenBackgroundColorLow
+        backgroundColor: colors.screenBackgroundColorHigh
       }}
     >
       {

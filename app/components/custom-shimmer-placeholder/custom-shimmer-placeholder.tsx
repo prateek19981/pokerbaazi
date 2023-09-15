@@ -157,7 +157,7 @@ export const CustomShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholde
   const {
     style,
     shimmerColors = isDark
-      ? [colors.palette.black00, colors.palette.black, colors.palette.black00]
+      ? [colors.cardViewBackgroundColor, colors.palette.black, colors.cardViewBackgroundColor]
       : [colors.palette.greyEC, colors.palette.greyE2, colors.palette.greyEC],
     count = 1,
     containerStyle,

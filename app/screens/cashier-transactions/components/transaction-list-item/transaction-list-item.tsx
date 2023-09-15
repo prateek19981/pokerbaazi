@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CardView, CustomButton, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { CustomButton, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { addCommasToNumber, animateTiming, convertNumberToCommasKLC, DATE_FORMAT, getFormattedDate } from '@utils'
 import { DIALOG_STATE, getTransactionStatusConfig, TransactionStatus, TransactionType } from '@constants'
 import { useTheme } from '@theme'
@@ -167,7 +167,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
   }
 
   return (
-    <CardView key={transaction.transId} style={styles.CardContainer}>
+    <CustomShadowedView key={transaction.transId} style={styles.CardContainer}>
       <View style={styles.ContentContainer}>
         <View style={styles.TextContainer}>
           <CustomText numberOfLines={1} style={styles.LeftText}>
@@ -243,6 +243,6 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
           feeType={getFeeType()}
         />
       ) : null}
-    </CardView>
+    </CustomShadowedView>
   )
 }
