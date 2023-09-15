@@ -406,6 +406,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   }, [JSON.stringify(gameState)])
 
   const handleOpenRemoveChipsModal = () => {
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     hide()
     removeChipsRef?.current && removeChipsRef?.current.show(gameState)
   }
@@ -570,8 +571,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         {gameState?.userSeated && activeTable?.isTableAllInFold && (
           <CustomTouchableOpacity onPress={handleOpenRemoveChipsModal} style={styles.DrawerRowContainer} debounceDelay={DEBOUNCE_DELAY}>
             <View style={styles.RightRowContainer}>
-              <Icon name={'table-drawer-remove-chip'} color={colors.palette.white} size={20} />
-              <CustomText style={styles.MenuItemText}>Remove Chips</CustomText>
+              <CustomImage source={images['image_remove_chips']} style={styles.RemoveChipsImage} />
+              <CustomText style={styles.MenuItemText}>Offload Chips</CustomText>
             </View>
           </CustomTouchableOpacity>
         )}

@@ -59,7 +59,7 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   ButtonGreen: {
-    backgroundColor: colors.palette.green4E,
+    backgroundColor: colors.palette.green04,
     marginLeft: 23,
   },
   ButtonRed: {
@@ -103,12 +103,10 @@ export const styles = StyleSheet.create({
     fontSize: 12
   },
   Header: {
-    borderBottomColor: colors.palette.black15,
-    borderBottomWidth: 1,
     justifyContent: 'center',
     paddingBottom: 11,
     paddingTop: 8,
-    backgroundColor: colors.palette.black11,
+    backgroundColor: colors.modalHeaderBackgroundColor,
     borderTopLeftRadius: 100,
     borderTopRightRadius: 100,
   },
@@ -147,11 +145,11 @@ export const styles = StyleSheet.create({
     marginTop: 5,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: colors.palette.white02,
   },
   ThemeImage: {
     width: 180,
     height: 300,
+    borderRadius: 16,
   },
   CardPreviewImage: {
     resizeMode: 'cover',
@@ -162,7 +160,7 @@ export const styles = StyleSheet.create({
   TabContainer: {
     flexDirection: 'row',
     height: 43,
-    backgroundColor: colors.palette.black1C,
+    backgroundColor: colors.modalHeaderBackgroundColor,
   },
   Tabs: {
     flex: 1,
@@ -206,7 +204,6 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black,
   },
   ThemesSmallImageContainer: {
-    // backgroundColor: colors.palette.black38,
     height: 100,
     justifyContent: 'center',
   },
@@ -233,36 +230,12 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  TopUpButtonContainer: {
-    marginBottom: 51,
-  },
-  TopUpButtonText: {
-    color: colors.palette.white,
-    fontSize: 16,
-    fontFamily: fonts.regular,
-  },
-  TopUpInput: {
-    height: 35,
-    width: 130,
-    backgroundColor: colors.palette.black15,
-    color: colors.palette.yellow42,
-    textAlign: 'center',
-    borderRadius: 4,
-    fontSize: 30,
-    padding: 0,
-  },
-  TopUpText: {
-    fontSize: 16,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    marginVertical: 7,
-  },
   TopUpContainer: {
     justifyContent: 'center',
     alignItems: 'center',
   },
   Container: {
-    backgroundColor: colors.palette.black18,
+    backgroundColor: colors.modalBackgroundColor,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
   },

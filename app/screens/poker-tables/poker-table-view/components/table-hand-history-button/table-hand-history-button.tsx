@@ -4,7 +4,7 @@ import React, { useCallback } from 'react'
 import { CustomTouchableOpacity, Icon } from '@components'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { trackCustomEventFirebase, TRACK_EVENTS, AppHaptics } from '@utils'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
@@ -30,6 +30,7 @@ export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = 
   const showAnimatedHandHistoryButton = handReplayerEnabled && firstHandPlayed && !animatedHandHistoryIconShown
 
   const handleHandHistory = useCallback(() => {
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const { gameState } = table.c
     trackCustomEventFirebase(TRACK_EVENTS.GAME_HAND_HISTORY_CLICKED, store.AuthStore,
       {

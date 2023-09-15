@@ -339,6 +339,7 @@ export const TRACK_EVENTS = {
   NOTES_POP_UP_CANCELLED: 'notes_pop_up_cancelled',
   COLOR_TAGGED: 'color_tagged',
   SUPER_HOLDEM_INFO_BUTTON: 'super_holdem_info_button',
+  AOF_INFO_BUTTON: 'aof_info_button',
   STRADDLE_EVENT: 'straddle_clicked',
 
   // my career

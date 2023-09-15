@@ -71,6 +71,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleOpenStat = useCallback(() => {
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const table = store.PokerTables.activeTable
     const gameState = table?.c?.gameState
     if (gameState?.isTourney) {

@@ -436,17 +436,15 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         source={tableBackgrounds['classic']}
         style={StyleSheet.absoluteFill}
       />
-
-      <TableRemoveChipsButton sharedComponents={sharedComponents} table={table} />
       {
         (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable || table.isSuperHoldem)
           ? null
           : <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
       }
-      <TableInfoButton table={table} />
       <TableFTDBonusButton table={table} />
       <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
       <TableMissionsProgressButton table={table} />
+      <TableInfoButton sharedComponents={sharedComponents} table={table} />
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 
@@ -462,6 +460,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         <TableHandHistoryButton sharedComponents={sharedComponents} table={table}/>
         <TableChatButton sharedComponents={sharedComponents} table={table}/>
         <TableTopUpButton sharedComponents={sharedComponents} table={table} />
+        <TableRemoveChipsButton sharedComponents={sharedComponents} table={table} />
 
         {/* {Device.isDebug ? tests.renderButtons() : null} */}
 

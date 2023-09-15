@@ -189,4 +189,10 @@ export const styles = StyleSheet.create({
     marginTop: 12
   } as ViewStyle,
 
+  RemoveChipsImage: {
+    marginLeft: 2,
+    width: 20,
+    height: 20,
+  }
+
 })

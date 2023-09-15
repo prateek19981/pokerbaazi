@@ -1,34 +1,40 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-import { Device } from '@utils'
 import { POPUP_WIDTH } from '../constants'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Modal: {
-    zIndex: Z_INDEX_MODALS.COMMON_MODAL
+    zIndex: Z_INDEX_MODALS.COMMON_MODAL,
+    alignItems: 'center',
   } as ViewStyle,
 
   Container: {
     backgroundColor: colors.palette.black18,
     borderColor: colors.palette.black1A,
-    width: POPUP_WIDTH - 60,
-    marginHorizontal: (Device.screenWidth - (POPUP_WIDTH - 60)) / 2,
-    borderRadius: 16,
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
+    width: POPUP_WIDTH,
+    borderTopLeftRadius: 30,
+    borderTopRightRadius: 30,
+    paddingBottom: Device.insetBottom || 14
+  } as ViewStyle,
+
+  ModalContainer: {
+    justifyContent: 'flex-end',
   } as ViewStyle,
 
   Header: {
     paddingHorizontal: 15,
-    paddingVertical: 5
+    paddingVertical: 5,
+    alignItems: 'center',
+    backgroundColor: colors.palette.orange15
   } as ViewStyle,
 
   HeaderText: {
     color: colors.palette.white,
     fontFamily: fonts.medium,
     fontSize: 18,
-    textAlign: 'left',
+    textAlign: 'center',
     marginVertical: 10,
     lineHeight: 24,
     includeFontPadding: false
@@ -40,24 +46,25 @@ export const styles = StyleSheet.create({
     fontSize: 14,
     textAlign: 'left',
     marginVertical: 10,
-    // marginHorizontal: 24,
     includeFontPadding: false,
     lineHeight: 20,
   } as TextStyle,
 
   ButtonContainer: {
-    backgroundColor: colors.palette.white15,
-    width: 119,
-    height: 36,
-    borderRadius: 8,
+    backgroundColor: colors.palette.green04,
+    minWidth: 140,
+    height: 44,
+    marginHorizontal: 4,
+    paddingHorizontal: 10,
+    borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
   ButtonText: {
-    color: colors.palette.greyE9E,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 16,
+    fontSize: 14,
     textAlign: 'center',
     padding: 0,
     includeFontPadding: false,
@@ -106,9 +113,8 @@ export const styles = StyleSheet.create({
   ButtonsContainer: {
     flexDirection: 'row',
     marginHorizontal: 15,
-    justifyContent: 'space-around',
+    justifyContent: 'center',
     alignItems: 'center',
-    marginBottom: 24
   } as ViewStyle,
 
 })

@@ -18,6 +18,7 @@ import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
 import MilestoneAchievedConfetti from './assets/milestone-achieved-confetti.json'
 import { DATE_FORMAT, formatDate } from '@baazi-games/js-common-utils'
+import { GAME_ID, LOBBY_ID } from '@constants'
 
 interface TableCoinsPopupProps {
   sharedComponents: SharedComponentsRef
@@ -27,13 +28,13 @@ interface TableCoinsPopupProps {
 export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps> = observer(props => {
   const { colors } = useTheme()
   const { sharedComponents, table } = props
-  const gameState = table.c?.gameState
-  const { isAllInFold } = gameState
   const styles = makeStyles(colors)
   const store = useStores()
   const { personalisedTargets } = store.UserStore
   const [showPersonalisedTargetTableCoinsPopup, setShowPersonalisedTargetTableCoinsPopup] = useState(false)
   const { lastSessionDate } = store.AppStateStore
+
+  const isInfoButtonVisible = (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD || table.gameId === GAME_ID.SUPER_HOLD_EM)
 
   const [coinsToEarnMore, setCoinsToEarnMore] = useState(0)
   const [milestoneProgress, setMilestoneProgress] = useState(0)
@@ -170,7 +171,7 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
           !table.isPracticeTable &&
         !AndroidUtils.isDeprecatedAndroid()
           ? (
-            <CustomView style={isAllInFold ? [styles.Container, styles.AOFContainerPosition] : [styles.Container, styles.CashGameContainerPosition]}>
+            <CustomView style={[styles.Container, isInfoButtonVisible && styles.InfoContainerPosition]}>
               {
                 milestoneAchieved ? (<>
                   <CustomTouchableOpacity onPress={renderModal} style={[styles.MoneyBagIconContainer, { borderColor: colors.palette.yellowFFC0 }]}>

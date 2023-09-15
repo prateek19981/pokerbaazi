@@ -25,7 +25,6 @@ import {
   PokerModalHandStrengthMeter,
   PokerModalFindingOpponents,
   PokerModalHandId,
-  PokerModalTableInfo,
   PokerModalStraddle
 } from '../../poker-modals'
 import { LobbyBuyInModal } from '../../../home-cash-games/components/lobby-buyin-modal/lobby-buyin-modal'
@@ -107,7 +106,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalUserActionRaise) && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} onCloseModal={showMainActions} />}
       {(Device.isRelease || gameTableComponentsConfig.modalUserActionAdvance) && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} onCloseModal={hideAdvanceActions} />}
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalTableInfo ref={modals.tableInfo} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalReJoinTable) && <PokerModalRejoin ref={modals.reJoin} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalStraddleTable) && <PokerModalStraddle ref={modals.straddle} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalFindingOpponents) && table.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}

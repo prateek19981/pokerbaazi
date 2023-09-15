@@ -2,9 +2,11 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { Device } from '@utils'
+import { POPUP_WIDTH } from '../constants'
 
 const COMMON_HORIZONTAL_PADDING = 20
 const COMMON_VERTICL_PADDING = 20
+const BORDER_RADIUS_TOP = 30
 
 export const styles = StyleSheet.create({
   BuyInLabelContainer: {
@@ -35,8 +37,8 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   ContentContainer: {
-    backgroundColor: colors.palette.white02,
-    minHeight: 150,
+    justifyContent: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   Header: {
@@ -45,9 +47,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingBottom: 11,
     paddingTop: 8,
-    backgroundColor: colors.palette.black11,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
+    backgroundColor: colors.modalHeaderBackgroundColor,
   } as ViewStyle,
 
   Bar: {
@@ -88,10 +88,12 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    backgroundColor: colors.palette.black18,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
-    height: 386,
+    backgroundColor: colors.modalBackgroundColor,
+    borderColor: colors.palette.black1A,
+    width: POPUP_WIDTH,
+    borderTopLeftRadius: BORDER_RADIUS_TOP,
+    borderTopRightRadius: BORDER_RADIUS_TOP,
+    paddingBottom: Device.insetBottom || 14
   } as ViewStyle,
 
   ModalContainer: {
@@ -218,17 +220,16 @@ export const styles = StyleSheet.create({
   },
 
   ActionButton: {
-    maxWidth: 150,
-    width: 150,
+    width: 140,
     height: 44,
     borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
-    marginLeft: 10,
-  },
+    marginTop: 20,
+  } as ViewStyle,
 
   ButtonText: {
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.white,
   },
@@ -247,7 +248,7 @@ export const styles = StyleSheet.create({
     top: 0,
     left: 0,
     height: 146,
-    width: Device.screenWidth,
+    width: POPUP_WIDTH,
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,

@@ -8,27 +8,27 @@ export const makeStyles = (colors: any) => {
       position: 'absolute',
       zIndex: 1,
       flexDirection: 'row',
-    },
-    CashGameContainerPosition: {
       top: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) + 60,
+      left: 12,
+      height: 40,
+      width: 40,
     },
-    AOFContainerPosition: {
-      top: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) + 120,
+    InfoContainerPosition: {
+      top: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) + 110,
     },
     MoneyBagIconContainer: {
       height: 40,
       width: 40,
-      left: 14,
       borderWidth: 1,
       zIndex: 1,
-      backgroundColor: colors.palette.black,
+      backgroundColor: colors.palette.black00,
       borderRadius: 100,
       alignItems: 'center',
       justifyContent: 'center',
     },
     MoneyBagIcon: {
-      height: 24,
-      width: 24
+      height: 20,
+      width: 20
     },
     CoinsToEarn: {
       color: colors.palette.blue165,

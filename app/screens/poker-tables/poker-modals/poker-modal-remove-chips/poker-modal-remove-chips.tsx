@@ -8,6 +8,8 @@ import {
   CustomText,
   CustomTextInput,
   CustomTouchableOpacity,
+  ModalAnimation,
+  ModalType,
   RangeSlider,
   SwipeModal,
 } from '@components'
@@ -18,13 +20,19 @@ import { GameVariants } from '@constants'
 import { sfsLoginDetails } from '@services'
 import { translate } from '@translate'
 
-import { RemoveChipsModalProps, PokerModalRemoveChipsProps } from './poker-modal-remove-chips.props'
+import { PokerModalRemoveChipsProps, RemoveChipsModalProps } from './poker-modal-remove-chips.props'
 import { styles } from './poker-modal-remove-chips.styles'
 
-const DisabledOverlay = () => {
+const DisabledOverlay = ({ isEligible = false, autoOffloadEnabled = false }) => {
+  if (!autoOffloadEnabled && !isEligible) {
+    return null
+  }
+  const displayText = autoOffloadEnabled
+    ? `Your chip-stack will be auto-reset\nto the initial buy-in after every hand`
+    : 'You cannot offload chips since your\ncurrent stack is less than the buy-in amount'
   return (
     <View style={styles.DisabledOverlayContainer}>
-      <CustomText style={styles.DisabledOverlayText}>Your chip-stack will be auto-reset{'\n'}to the initial buy-in after every hand</CustomText>
+      <CustomText style={styles.DisabledOverlayText}>{displayText}</CustomText>
     </View>
   )
 }
@@ -148,23 +156,33 @@ const RemoveChipsModalComponent = memo(
         showHeader={false}
         animationOffset={-500}
         containerStyle={styles.ModalContainer}
+        contentContainerStyle={styles.Container}
         modalStyle={styles.Modal}
         avoidKeyboard={true}
         keyboardVerticalOffset={-140}
         enableSwipe={true}
+        modalType={ModalType.REANIMATED}
+        inOutAnimation={ModalAnimation.SPRING}
+        springConfig={{ mass: 0.4 }}
       >
-        <CustomTouchableOpacity style={styles.Container} activeOpacity={1} onPress={Keyboard.dismiss}>
+        <CustomTouchableOpacity activeOpacity={1} onPress={Keyboard.dismiss}>
           <View style={styles.Header}>
             <View style={styles.Bar} />
             <View style={styles.TitleContainer}>
-              <CustomImage style={styles.Chips} source={images['image_chips']} />
-              <CustomText style={styles.Title}>{gameSmallBlind}/{gameBigBlind} ({gameId ? GameVariants[gameId].toUpperCase() : ''})</CustomText>
+              <CustomImage style={styles.Chips} source={images['image_remove_chips']} />
+              <CustomText style={styles.Title}>Offload Chips - {gameSmallBlind}/{gameBigBlind} ({gameId ? GameVariants[gameId].toUpperCase() : ''})</CustomText>
             </View>
           </View>
           <View style={styles.ContentContainer}>
             <View style={styles.CurrentChipsContainer}>
-              <CustomText style={styles.CurrentChipsText}>{translate('pokerTable.currentChips')}</CustomText>
-              <CustomText style={styles.CurrentChipsValue}>{translate('common.rupee')}{currentChips}</CustomText>
+              <CustomText style={styles.CurrentChipsText}>{translate('pokerTable.currentChips')}: <CustomText style={styles.CurrentChipsValue}>{translate('common.rupee')}{currentChips}</CustomText></CustomText>
+              <CheckboxButtonGlow
+                isChecked={removeChips}
+                title={translate('pokerTable.removeChipsCheckboxLabel')}
+                onPress={handleRemoveChips}
+                containerStyle={styles.CheckBoxContainer}
+                titleStyle={styles.CheckboxLabel}
+              />
             </View>
             <View style={styles.Divider} />
             <View style={styles.SliderContainer}>
@@ -215,23 +233,12 @@ const RemoveChipsModalComponent = memo(
                   underlineColorAndroid={null}
                 />
               </View>
-              {removeChips ? <DisabledOverlay /> : null}
+              <DisabledOverlay isEligible={getRemoveChipsStatus()} autoOffloadEnabled={removeChips} />
             </View>
             <View style={styles.Divider} />
-            <View style={styles.PaddingContainer}>
-              <View style={styles.ButtonsContainer}>
-                <CheckboxButtonGlow
-                  isChecked={removeChips}
-                  title={translate('pokerTable.removeChipsCheckboxLabel')}
-                  onPress={handleRemoveChips}
-                  containerStyle={styles.CheckBoxContainer}
-                  titleStyle={styles.CheckboxLabel}
-                />
-                <CustomPressable useRn={true} style={[styles.ActionButton, styles.ButtonOkay]} onPress={handleOkButton}>
-                  <CustomText style={styles.ButtonText}>{translate('pokerTable.ok')}</CustomText>
-                </CustomPressable>
-              </View>
-            </View>
+            <CustomPressable useRn={true} style={[styles.ActionButton, styles.ButtonOkay]} onPress={handleOkButton}>
+              <CustomText style={styles.ButtonText}>{translate('pokerTable.ok')}</CustomText>
+            </CustomPressable>
           </View>
         </CustomTouchableOpacity>
       </SwipeModal>

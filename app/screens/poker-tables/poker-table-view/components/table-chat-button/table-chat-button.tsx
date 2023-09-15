@@ -3,7 +3,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, Icon } from '@components'
 import { colors } from '@theme'
-import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
@@ -22,6 +22,7 @@ export const TableChatButton: React.FunctionComponent<TableTopUpProps> = observe
   const { sharedComponents, table } = props
 
   const handleChatSidebar = useRef(() => {
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const gameState = table?.c?.gameState
 
     trackCustomEventFirebase(TRACK_EVENTS.GAME_CHAT_CLICKED, store.AuthStore,

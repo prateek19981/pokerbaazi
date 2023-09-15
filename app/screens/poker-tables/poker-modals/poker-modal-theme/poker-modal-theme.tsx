@@ -9,6 +9,7 @@ import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-theme.styles'
+import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
 
 const tabPreviews = {
   classic: images['image_table_preview_1'],
@@ -369,9 +370,12 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
       onBackdropPress={hide}
       onModalHide={hide}
       showHeader={false}
-      animationOffset={-300}
+      // animationOffset={-300}
       modalStyle={styles.ModalStyle}
       containerStyle={styles.Modal}
+      modalType={ModalType.REANIMATED}
+      inOutAnimation={ModalAnimation.SPRING}
+      springConfig={{ mass: 0.45 }}
       tag={'PokerModalTheme'}
       onModalOpening={getValue}
     >

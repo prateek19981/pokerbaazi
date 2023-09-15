@@ -1,33 +1,28 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
 
-import { CustomGradient, CustomImage, CustomImageBackground, CustomPressable, CustomText, ModalType, SwipeModal } from '@components'
+import { CustomImage, CustomImageBackground, CustomPressable, CustomText, ModalType, SwipeModal } from '@components'
 
 import { styles } from './poker-modal-table-info.styles'
-import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { colors } from '@theme'
+import { ModalAnimation } from '@baazi-games/rn-components-swipe-modal'
 
 interface PokerModalTableInfoComponentProps {
-  state?: PokerTableState
-  tableIndex?: number
-  table?: PokerTableView
+
 }
 
 const initialModalData = {
   header: '',
   description: [],
-  note: ''
+  note: '',
+  loaded: false,
+  buttons: [],
+  headerBackground: '',
+  imageWidth: 50,
+  imageHeight: 50,
+  imageRatio: 1,
 }
 
 export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoComponentProps, ref) => {
-
-  const [buttons, setButtons] = useState([])
-  const [background, setBackground] = useState('')
-  const [imageWidth, setWidth] = useState(50)
-  const [imageHeight, setHeight] = useState(50)
-  const [imageRatio, setRatio] = useState(1)
 
   const infoModalRef = useRef(null)
   const [modalData, setModalData] = useState(initialModalData)
@@ -36,33 +31,29 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
     infoModalRef.current?.hide()
   }).current
 
+  const onHide = useRef(() => {
+    setModalData(initialModalData)
+  }).current
+
   const setData = useRef((data) => {
     data = {
-      buttons: data.buttons?.length ? data.buttons : [{ label: 'Okay', handler: hide }],
-      description: data.message,
       header: data.header || 'Info',
-      secondDescription: data.secondDescription,
-      footerText: data.footerText,
-      leftAlign: data.leftAlign || false,
+      description: data.message || [],
       note: data.note || '',
       headerBackground: data.headerBackground || '',
+      buttons: data.buttons?.length ? data.buttons : [{ label: 'Okay', handler: hide }],
       imageWidth: data.imageWidth || 50,
       imageHeight: data.imageHeight || 50,
-      imageRatio: data.imageRatio || 1
+      imageRatio: data.imageRatio || 1,
+      loaded: true
     }
 
-    setModalData({ header: data.header || '', description: data.description || '', note: data.note || '' })
-
-    setBackground(data.headerBackground)
-    setButtons(data.buttons)
-    setWidth(data.imageWidth)
-    setHeight(data.imageHeight)
-    setRatio(data.imageRatio)
+    setModalData(data)
   }).current
 
   const show = useRef((data) => {
     setData(data)
-    infoModalRef?.current && infoModalRef.current.show()
+    infoModalRef?.current && infoModalRef?.current?.show()
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -72,50 +63,59 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
       ref={infoModalRef}
       tag={'PokerModalTableInfo'}
       onBackdropPress={hide}
-      onModalHide={hide}
+      onModalHide={onHide}
       showHeader={false}
+      renderContent={modalData?.loaded}
+      lazy={true}
       contentContainerStyle={styles.Container}
+      containerStyle={styles.ModalContainer}
       modalStyle={styles.Modal}
+      enableSwipe={true}
       modalType={ModalType.REANIMATED}
+      inOutAnimation={ModalAnimation.SPRING}
+      springConfig={{ mass: 0.45 }}
     >
-      <CustomGradient colors={[colors.palette.black2F, colors.palette.grey11]} >
-        {
-          background ? <CustomImageBackground source={background} style={styles.Header}>
-            <CustomText style={styles.HeaderText}>{modalData.header}</CustomText>
-          </CustomImageBackground>
-            : <CustomGradient colors={[colors.palette.orange25, colors.palette.orangeE8]} useAngle={true} angle={90} style={styles.Header} >
-            <CustomText style={styles.HeaderText}>{modalData.header}</CustomText>
-          </CustomGradient>
+      <View>
+        { modalData.headerBackground
+          ? <CustomImageBackground source={modalData.headerBackground} style={styles.Header}>
+              <CustomText style={styles.HeaderText}>{modalData.header}</CustomText>
+            </CustomImageBackground>
+          : <View style={styles.Header} >
+              <CustomText style={styles.HeaderText}>{modalData.header}</CustomText>
+            </View>
         }
         <View style={styles.Description}>
-        {modalData?.description?.map(({ image, text }) =>
-        <View key={text} style={styles.ContentContainer}>
-          <CustomImage source={image} width={imageWidth} height={imageHeight} style={styles.Image} />
-          <CustomText style={[styles.ContentText, { flex: imageRatio }]} >{text}</CustomText>
+          {modalData?.description?.map(({ image, text }) =>
+            <View key={text} style={styles.ContentContainer}>
+              <CustomImage source={image} width={modalData.imageWidth} height={modalData.imageHeight} style={styles.Image} />
+              <CustomText style={[styles.ContentText, { flex: modalData.imageRatio }]} >{text}</CustomText>
+            </View>
+          )}
         </View>
-        )}
-        </View>
-        {modalData?.note && <View style={styles.NoteContainer}>
-          <CustomText style={styles.NoteHeading}>Note: </CustomText>
-          <CustomText style={styles.Note}>{modalData.note}</CustomText>
-          </View>}
+        {modalData?.note
+          ? <View style={styles.NoteContainer}>
+              <CustomText style={styles.NoteHeading}>Note: </CustomText>
+              <CustomText style={styles.Note}>{modalData.note}</CustomText>
+            </View>
+          : null
+        }
         <View style={styles.ButtonsContainer}>
-            {buttons.length ? buttons.map((item, index) => (
-            <CustomPressable
+          {modalData.buttons.length
+            ? modalData.buttons.map((item, index) => (
+              <CustomPressable
                 key={index}
-                style={styles.ButtonContainer}
+                style={[styles.ButtonContainer, item?.customStyle]}
                 onPress={item.handler}
                 useRn={true}
                 debounceDelay={item.debounceDelay}
-            >
-                <CustomText style={styles.ButtonText}>{item.label}</CustomText>
-            </CustomPressable>
-            )) : null}
+              >
+                <CustomText style={[styles.ButtonText, item?.customTextStyle]}>{item.label}</CustomText>
+              </CustomPressable>
+            ))
+            : null
+          }
+        </View>
       </View>
-      </CustomGradient>
-
     </SwipeModal>
   )
-}),
-() => true
-)
+}), () => true)
