@@ -140,8 +140,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   const dealMakingBadgeVisible = dealMakingEnabled && (!isTourneyFinished || dealDone)
 
   const toggleBuyInToolTip = (e?: { nativeEvent: { pageY: number; locationY: number; pageX: number; locationX: number }}) => {
-    console.log(e.nativeEvent)
-
     setBuyInToolTipPosition({
       top:
         e.nativeEvent.pageY -

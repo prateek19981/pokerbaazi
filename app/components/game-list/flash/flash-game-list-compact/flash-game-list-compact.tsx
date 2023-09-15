@@ -75,7 +75,7 @@ export const FlashGameListCompact: FunctionComponent<SngListCompactProps> = obse
     )
   }, [flashGameList])
 
-  if (!zoomGameConfig?.zoomGameEnabled || !flashGameList.length || flashGameList.length === 1 || filterDetails?.flash)
+  if (!flashGameList.length || flashGameList.length === 1 || filterDetails?.flash)
     return null
 
   if (

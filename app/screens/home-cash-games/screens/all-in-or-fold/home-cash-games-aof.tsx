@@ -7,7 +7,7 @@ import { CashGameList, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton
 import { translate } from '@translate'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
-import { GameLobbyUtils, images, TRACK_EVENTS } from '@utils'
+import { delay, GameLobbyUtils, images, TRACK_EVENTS } from '@utils'
 import { AOF_FILTERS, GAME_LIST_TYPE } from '@constants'
 
 import { AOFModalBuyIn, LobbyBuyInModal } from '../../components'
@@ -91,6 +91,7 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
 
   useEffect(() => {
     (async () => {
+      await delay(300)
       await GameLobbyUtils.fetchCashListing(false, store, GAME_LIST_TYPE.All_IN_OR_FOLD)
       setFetchingData(false)
     }) ()
@@ -157,7 +158,6 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
               showEmptyFooter={false}
               gameListType={GAME_LIST_TYPE.All_IN_OR_FOLD}
               openTablesConfigIds={store.PokerTables.openTablesConfigIds}
-              filterDetails={aofFilterDetails}
               banners={(listBanners && showBanners) ? listBanners : null}
               estimatedItemSize={AOF_SVG_HEIGHT}
             />

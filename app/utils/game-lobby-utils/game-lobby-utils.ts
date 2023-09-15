@@ -108,7 +108,7 @@ export const GameLobbyUtils = {
 
   fetchCashListing: async (isRefreshing = false, store, gameListType) => {
     try {
-      !isRefreshing && store.HomeCashGamesGroupsStore.clearList()
+      // !isRefreshing && store.HomeCashGamesGroupsStore.clearList()
       await store.HomeCashGamesGroupsStore.fetch(gameListType)
     } catch (err) {
       console.log('fetchCashListing', err)
@@ -123,6 +123,7 @@ export const GameLobbyUtils = {
       navigation.dispatch((state) => (CommonActions.reset({ ...state, history: [] })))
       navigation.navigate('LobbyNavigator')
     }
+    return true
   },
 
 }

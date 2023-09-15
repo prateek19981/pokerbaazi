@@ -27,7 +27,7 @@ const getTranslation = (key = '') => {
   return translate(key) || key
 }
 
-interface SnackbarData {
+export interface SnackbarData {
   id?: string,
   status: string,
   error: string,

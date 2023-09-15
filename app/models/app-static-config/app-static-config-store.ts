@@ -453,9 +453,6 @@ export const AppStaticConfigModel = types
       const approvedVersion = Device.isIOS ? self.freeAppConfig?.approvedVersionIOS : self.freeAppConfig?.approvedVersion
       return !Device.isFull && Device.isRelease && satisfies(semverParse(config.VERSION_ROW).version, `> ${semverParse(approvedVersion).version}`)
     },
-    get newGameServerEnabled () {
-      return self.zoomGameConfig.zoomGameEnabled || self.allinOrFoldGameConfig.allinOrFoldGameEnabled
-    },
     get bannedState () {
       return self.cashierConfig?.bannedState || AppStaticConfigData.cashierConfig.bannedState
     },

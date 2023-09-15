@@ -34,6 +34,7 @@ import { translate } from '@translate'
 import { useLoginMobile } from './guest-login-mobile-number-hook'
 
 import { styles } from './guest-login-mobile-number.styles'
+import { useIsFocused } from '@react-navigation/native'
 
 interface Props {
   navigation: any,
@@ -58,6 +59,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
   const { navigation, route } = props
 
   const store = useStores()
+  const isFocused = useIsFocused()
 
   const { isLoading, submitLoginDetails } = useLoginMobile()
   const [mobile, setMobile] = useState('')
@@ -87,6 +89,8 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
 
   useEffect(() => {
     (async () => {
+
+      Keyboard.dismiss()
 
       StatusBar.setBarStyle('light-content', true)
 
@@ -118,7 +122,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
       listeners.keyboardShowListener?.remove()
       listeners.keyboardHideListener?.remove()
     }
-  }, [])
+  }, [isFocused])
 
   useEffect(() => {
     (async () => {

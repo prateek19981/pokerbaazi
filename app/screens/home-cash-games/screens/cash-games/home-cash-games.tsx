@@ -20,7 +20,7 @@ import {
 import { translate } from '@translate'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { Device, GameLobbyUtils, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { delay, Device, GameLobbyUtils, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { config } from '@config'
 import { CASH_GAME_FILTERS, GAME_LIST_TYPE, LEADERBOARD_TABS } from '@constants'
 
@@ -136,6 +136,7 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     (async () => {
+      await delay(300)
       await GameLobbyUtils.fetchCashListing(false, store, gameListType)
       setFetchingData(false)
     }) ()
@@ -228,7 +229,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
               showEmptyFooter={gameListType === GAME_LIST_TYPE.PRACTICE_GAME}
               gameListType={gameListType}
               openTablesConfigIds={store.PokerTables.openTablesConfigIds}
-              filterDetails={cashFilterDetails}
               banners={(listBanners && showBanners) ? listBanners : null}
               funBanners={funBanners}
               estimatedItemSize={estimatedItemSize}

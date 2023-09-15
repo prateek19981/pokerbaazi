@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useMemo, useRef } from 'react'
+import React, { memo, useCallback, useMemo } from 'react'
 
 import { GenericErrorLottie } from '../../../generic-error-lottie/generic-error-lottie'
 import { LoadProgress } from '../../../load-progress/load-progress'
@@ -18,7 +18,7 @@ import { AofGameListItem } from '../../all-in-or-fold'
 import { CashGameListCompact } from '../cash-game-list-compact/cash-game-list-compact'
 import { GameListFunFormats } from '../../game-list-fun-formats'
 import { CARD_HEIGHT_WITH_FOOTER } from '../cash-game-list-item/cash-game-list-item.styles'
-import { FlashList } from '@shopify/flash-list'
+import { FlatList } from 'react-native'
 
 export interface GameListProps {
   isLoading: boolean
@@ -31,7 +31,6 @@ export interface GameListProps {
   gameListType?: GAME_LIST_TYPE
   keyExtractor?: any
   openTablesConfigIds?: any
-  filterDetails?: any
   banners?: any
   funBanners?: any
   estimatedItemSize?: number
@@ -64,19 +63,13 @@ const Loader = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, filterDetails, banners, funBanners, estimatedItemSize = CARD_HEIGHT_WITH_FOOTER } = props
-
-  const flashListRef = useRef<FlashList<number> | null>(null)
-
-  const showFunBanners = gameListType === GAME_LIST_TYPE.CASH_GAME && !filterDetails?.flash && !filterDetails?.superHoldem
+  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, banners, funBanners, estimatedItemSize = CARD_HEIGHT_WITH_FOOTER } = props
 
   const data = useMemo(() => {
-    const mergedData = list
-    if (showFunBanners) {
-      mergedData.splice(3, 0, { lobbyId: 'FUN_FORMATS' })
-    }
+    const mergedData = [...list]
+    mergedData.splice(3, 0, { lobbyId: 'FUN_FORMATS' })
     return mergedData
-  }, [list, showFunBanners])
+  }, [list])
 
   const renderItem = useCallback(({ item }) => {
 
@@ -111,10 +104,9 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
       {
         (isLoading && !isRefreshing)
           ? <Loader />
-          : <FlashList
-              ref={flashListRef}
+          : <FlatList
               data={data}
-              estimatedItemSize={estimatedItemSize}
+              // estimatedItemSize={estimatedItemSize}
               renderItem={renderItem}
               refreshing={isRefreshing}
               onRefresh={onRefresh}
@@ -125,7 +117,7 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
               scrollEventThrottle={16}
               contentContainerStyle={styles.FlatList}
               showsVerticalScrollIndicator={false}
-              getItemType={(item) => item.lobbyId}
+              // getItemType={(item) => item.lobbyId}
             />
       }
     </>

@@ -1,7 +1,7 @@
 export const allinOrFoldGameConfig = {
   maxInfoPopUpCount: 3,
   allinOrFoldGameEnabled: true,
-  tagsEnabled: false,
+  tagsEnabled: true,
   tagInfo: [
     {
       gameId: 0,

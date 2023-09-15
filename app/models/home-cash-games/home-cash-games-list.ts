@@ -307,7 +307,7 @@ export const HomeCashGamesGroupsListModel = types
         self.aofList = filteredNGELobbyList?.filter((item) => (item?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD)) || []
 
         if (ngeCashGameList?.length || ogeCashGameList?.length) {
-          self.ringList = [...ngeCashGameList || [], ...ogeCashGameList || []].filter((item) => !(item?.gameId === 21 && !self.rootStore.AppStaticConfigStore?.superHoldemGameConfig?.superHoldemEnabled))
+          self.ringList = [...(ngeCashGameList || []), ...(ogeCashGameList || [])]
         }
       } catch (error) {
         Logger.error(`fetch listType: ${listType}, ERROR ${error}`)

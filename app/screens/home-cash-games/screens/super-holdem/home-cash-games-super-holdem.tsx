@@ -7,7 +7,7 @@ import { CashGameList, FilterButtonsNew, GenericErrorLottie, HeaderAddCashButton
 import { translate } from '@translate'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
-import { GameLobbyUtils, images, TRACK_EVENTS } from '@utils'
+import { delay, GameLobbyUtils, images, TRACK_EVENTS } from '@utils'
 import { GAME_LIST_TYPE, SUPER_HOLDEM_FILTERS } from '@constants'
 
 import { AOFModalBuyIn, LobbyBuyInModal } from '../../components'
@@ -96,6 +96,7 @@ export const HomeCashGamesSuperHoldem: FunctionComponent<HomeCashGamesSuperHolde
 
   useEffect(() => {
     (async () => {
+      await delay(300)
       await GameLobbyUtils.fetchCashListing(false, store, GAME_LIST_TYPE.SUPER_HOLDEM)
       setFetchingData(false)
     }) ()
@@ -162,7 +163,6 @@ export const HomeCashGamesSuperHoldem: FunctionComponent<HomeCashGamesSuperHolde
               showEmptyFooter={false}
               gameListType={GAME_LIST_TYPE.SUPER_HOLDEM}
               openTablesConfigIds={store.PokerTables.openTablesConfigIds}
-              filterDetails={superHoldemFilterDetails}
               banners={(listBanners && showBanners) ? listBanners : null}
               estimatedItemSize={estimatedItemSize}
             />

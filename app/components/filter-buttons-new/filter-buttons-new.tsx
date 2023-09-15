@@ -2,14 +2,14 @@ import React, { FunctionComponent, useEffect, useMemo, useRef } from "react"
 import { ScrollView, View } from "react-native"
 import { observer } from "mobx-react-lite"
 
-import { FilterButton } from "./filter-button.reanimated"
+import { FilterButton } from "./filter-button.nonanimated"
 import { useTheme } from "@theme"
 import { useStores } from "@models"
 import { AppHaptics, trackCustomEventFirebase } from '@utils'
 import { buyInDropDownFilters, LOBBY_TYPE } from "@constants"
 import { makeStyles } from "./filter-buttons-new.styles"
 import { useNavigation } from "@react-navigation/native"
-import { AnimatedDropdownButton } from "./animated-dropdown-button"
+import { DropdownButton } from './dropdown-button'
 
 export interface FilterButtonsProps {
   filters: any
@@ -32,15 +32,6 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
   const mainButtonRef = useRef(null)
   const childButtonsRef = useRef<any>({}).current
   const scrollRef = useRef(null)
-
-  filters.forEach((filter, index) => {
-    if (filter.key === 'flash') {
-      filters[index].enabled = store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled
-    }
-    if (filter.key === 'vip') {
-      filters[index].enabled = store.AppStaticConfigStore.cashGameConfig.tagsEnabled
-    }
-  })
 
   const getFilterPrams = (filter) => ({ ...filter, value: !!filterDetails[filter.key] })
 
@@ -67,18 +58,6 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
       childButtonsRef[el.key]?.toggleFilter(el.value ? 1 : 0)
     })
   }, [filterValues])
-
-  useEffect(() => {
-    if (!store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled) {
-      filterDetails.applyFilter({ flash: false })
-    }
-  }, [store.AppStaticConfigStore.zoomGameConfig.zoomGameEnabled])
-
-  useEffect(() => {
-    if (!store.AppStaticConfigStore.cashGameConfig.tagsEnabled) {
-      filterDetails.applyFilter({ vip: false })
-    }
-  }, [store.AppStaticConfigStore.cashGameConfig.tagsEnabled])
 
   const onPressButtonFilter = async (filterKey, value) => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -111,7 +90,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
         { filterValues.map((filter, index) => {
           if (filter.key === 'buyIn')
             return (
-              <AnimatedDropdownButton
+              <DropdownButton
                 key={'button-' + index}
                 index={index}
                 displayTitle={filter.title}

@@ -1,7 +1,7 @@
 import { Instance, detach, flow, types } from 'mobx-state-tree'
 
 import { AppHaptics, convertNumberToCommasKLC } from '@utils'
-import { GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, SnackbarDuration, ToasterPriority } from '@constants'
 import { config } from '@config'
 import { Logger } from '@services'
 
@@ -10,7 +10,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { PokerTableViewNewModel } from './poker-table-view-new'
 import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
-import { translate } from '@translate'
+import { SnackbarData, SnackbarOptions } from '../toaster'
 
 interface BetOptionValue {numerator:number, denominator:number}
 
@@ -152,6 +152,16 @@ const PokerTableSettingsModel = types.model({
     muteAll: false
   })
 })
+
+const FORMAT_BALANCE_TOASTER_DATA: SnackbarData = {
+  status: SNACKBAR_STATUS.SUCCESS,
+  error: 'pokerTable.stacksConverted'
+}
+
+const FORMAT_BALANCE_TOASTER_OPTIONS: SnackbarOptions = {
+  priority: ToasterPriority.HIGH,
+  duration: SnackbarDuration.LONG
+}
 
 const pokerTableMainActions = (self) => ({
 
@@ -461,10 +471,7 @@ const pokerTableMainViews = (self) => ({
     if (settingOptions) {
       const isBBSelected = self.activeTable?.isTourney ? self.isBBTourneySelected : self.isBBCashGameSelected
       if (!isBBSelected) {
-        self.rootStore.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.SUCCESS,
-          error: 'pokerTable.stacksConverted'
-        }, { priority: ToasterPriority.HIGH })
+        self.rootStore.ToasterStore.showSnackbar(FORMAT_BALANCE_TOASTER_DATA, FORMAT_BALANCE_TOASTER_OPTIONS)
       }
 
       const SETTINGS = SETTINGS_OPTIONS.showStackInBB
@@ -525,7 +532,7 @@ const pokerTableSettingsActions = self => ({
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId
     )
-    self.rootStore.AppStaticConfigStore.newGameServerEnabled && self.env.sfsMainLobbyConnector?.setTableSettings(
+    self.env.sfsMainLobbyConnector?.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId,
@@ -644,17 +651,14 @@ const newServerTableMainActions = (self) => ({
   }),
 
   joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
-    if (self.rootStore.AppStaticConfigStore.newGameServerEnabled) {
-      Logger.info('going to call joinZoomLobbyServer')
-      const lobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
-      Logger.info('joinZoomLobbyServer joined')
-      Logger.info('going to call joinRoomRequest')
-      const joinRoomResponse = yield lobbyConnector.joinRoomRequest(zoomLobbyName)
-      Logger.log(`${joinRoomResponse} -joinZoomLobby function`)
-      Logger.info('joinRoomRequest called successfully')
-      return { lobbyConnector, joinRoomResponse }
-    }
-    return null
+    Logger.info('going to call joinZoomLobbyServer')
+    const lobbyConnector = yield self.joinZoomLobbyServer(zoomLobbyAddress)
+    Logger.info('joinZoomLobbyServer joined')
+    Logger.info('going to call joinRoomRequest')
+    const joinRoomResponse = yield lobbyConnector.joinRoomRequest(zoomLobbyName)
+    Logger.log(`${joinRoomResponse} -joinZoomLobby function`)
+    Logger.info('joinRoomRequest called successfully')
+    return { lobbyConnector, joinRoomResponse }
   }),
 
   leaveZoomLobby: flow(function* () {

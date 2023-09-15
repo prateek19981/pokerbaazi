@@ -119,7 +119,13 @@ export const HomeTourneyFilterModel = types
       )
     },
     get isCategoryFilterEnabled() {
-      return self.categoryFeatured || self.categoryUpcoming || self.categoryStarted || self.categoryFinished || self.categoryHideSatellites
+      return self.categoryUpcoming || self.categoryStarted || self.categoryFinished
+    },
+    get isFeaturedFilterEnabled() {
+      return self.categoryFeatured
+    },
+    get isHideSatellitesFilterEnabled() {
+      return self.categoryHideSatellites
     },
     get isBuyInFilterEnabled() {
       return self.buyInLow || self.buyInMid || self.buyInHigh
@@ -162,15 +168,28 @@ export const HomeTourneyFilterModel = types
     },
 
     getCategoryFilteredResult(item) {
-      const isCategorySelected = self.categoryFeatured || self.categoryUpcoming || self.categoryStarted || self.categoryFinished
+      const isCategorySelected = self.categoryUpcoming || self.categoryStarted || self.categoryFinished
       return (
         (!isCategorySelected ||
-          (self.categoryFeatured && item.featured) ||
           (self.categoryUpcoming && checkUpcomingTourney(item)) ||
           (self.categoryStarted && item.status === TOURNEY_LIST_STATUS.STARTED) ||
-          (self.categoryFinished && item.status === TOURNEY_LIST_STATUS.FINISHED)) &&
-        (!self.categoryHideSatellites || !item.isSatellite)
+          (self.categoryFinished && item.status === TOURNEY_LIST_STATUS.FINISHED)
+        )
       )
+    },
+
+    getFeaturedFilteredResult(item) {
+      if (self.categoryFeatured) {
+        return item.featured
+      }
+      return true
+    },
+
+    getHideSatellitesFilteredResult(item) {
+      if (self.categoryHideSatellites) {
+        return !item.isSatellite
+      }
+      return true
     },
 
     getGameTypeFilteredResult(item) {
@@ -234,6 +253,8 @@ export const HomeTourneyFilterModel = types
       const isGameTypeFilterEnabled = self.isGameTypeFilterEnabled
       const isFormatFilterEnabled = self.isFormatFilterEnabled
       const isCategoryFilterEnabled = self.isCategoryFilterEnabled
+      const isFeaturedFilterEnabled = self.isFeaturedFilterEnabled
+      const isHideSatellitesFilterEnabled = self.isHideSatellitesFilterEnabled
       const isBuyInFilterEnabled = self.isBuyInFilterEnabled
       const isSearchFilterEnabled = self.isSearchFilterEnabled
 
@@ -242,6 +263,8 @@ export const HomeTourneyFilterModel = types
         if (isAllowed && isGameTypeFilterEnabled) isAllowed = self.getGameTypeFilteredResult(item)
         if (isAllowed && isFormatFilterEnabled) isAllowed = self.getFormatFilteredResult(item)
         if (isAllowed && isCategoryFilterEnabled) isAllowed = self.getCategoryFilteredResult(item)
+        if (isAllowed && isFeaturedFilterEnabled) isAllowed = self.getFeaturedFilteredResult(item)
+        if (isAllowed && isHideSatellitesFilterEnabled) isAllowed = self.getHideSatellitesFilteredResult(item)
         if (isAllowed && isBuyInFilterEnabled) isAllowed = self.getBuyInFilteredResult(item)
         if (isAllowed && isSearchFilterEnabled) isAllowed = self.getSearchFilteredResult(item)
         return isAllowed

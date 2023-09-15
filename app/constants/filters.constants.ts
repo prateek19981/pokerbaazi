@@ -7,8 +7,8 @@ export const CASH_GAME_FILTERS = [
   { title: 'Low', key: 'blindsLow', enabled: true, order: 4 },
   { title: 'Mid', key: 'blindsMid', enabled: true, order: 5 },
   { title: 'High', key: 'blindsHigh', enabled: true, order: 6 },
-  { title: 'VIP Games', key: 'vip', enabled: false, icon: images.image_filter_featured, iconStyle: { height: 18, width: 18 }, order: 7 },
-  { title: 'FAST', key: 'flash', enabled: false, icon: images.image_filter_fast, iconStyle: { height: 18, width: 18 }, order: 8 }
+  { title: 'VIP Games', key: 'vip', enabled: true, icon: images.image_filter_featured, iconStyle: { height: 18, width: 18 }, order: 7 },
+  { title: 'FAST', key: 'flash', enabled: true, icon: images.image_filter_fast, iconStyle: { height: 18, width: 18 }, order: 8 }
 ]
 
 export const AOF_FILTERS = [

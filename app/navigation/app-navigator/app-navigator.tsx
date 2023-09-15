@@ -10,7 +10,7 @@ import RNBootSplash from 'react-native-bootsplash'
 
 import { useStores } from '@models'
 import { Device, getBranchInstallParams, images, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackPokerSchoolEvent, trackEventCleverTap } from '@utils'
-import { useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 import { Sentry } from '@services'
 import * as Screens from '@screens'
 
@@ -700,7 +700,6 @@ const GuestStackNavigator = observer((props) => {
 
 const SwitchTabsNavigator = observer((props) => {
   const store = useStores()
-  const { colors } = useTheme()
 
   const appOpenScript = async () => {
     const installParams = await getBranchInstallParams()
@@ -745,7 +744,7 @@ const SwitchTabsNavigator = observer((props) => {
   else if (Device.isSchool) stackNavigatorComponent = LobbySchoolStackNavigator
 
   const SceneContainerStyle = {
-    backgroundColor: colors.headerColor
+    backgroundColor: colors.palette.transparent
   }
 
   return (

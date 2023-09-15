@@ -7,7 +7,7 @@ import { CashGameList, GenericErrorLottie, HeaderAddCashButton, IconHeader, Scre
 import { translate } from '@translate'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
-import { GameLobbyUtils, images } from '@utils'
+import { delay, GameLobbyUtils, images } from '@utils'
 import { GAME_LIST_TYPE } from '@constants'
 
 import { AOFModalBuyIn, LobbyBuyInModal } from '../../components'
@@ -90,6 +90,7 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
 
   useEffect(() => {
     (async () => {
+      await delay(300)
       await GameLobbyUtils.fetchCashListing(false, store, GAME_LIST_TYPE.ZOOM_GAME)
       setFetchingData(false)
     }) ()
@@ -108,12 +109,6 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton/>
-      <IconHeader icon="header-question"
-        color={colors.palette.white}
-        size={24}
-        style={[styles.TableRoundButton, styles.IconMore]}
-        onPress={onHelpPress}
-      />
     </View>
   )
 

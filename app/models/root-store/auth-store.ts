@@ -173,19 +173,17 @@ const authSessionActions = (self: any) => ({
   }),
 
   joinMainLobby: flow(function* () {
-    if (self.rootStore.AppStaticConfigStore.newGameServerEnabled) {
-      const sfsConnector = self.env.getSfsLobbyConnector()
-      self.rootStore.setSfsMainLobbyConnector(sfsConnector)
-      try {
-        yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
-        if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
-          sfsConnector.on('lobby-auto-logout', self.eject)
-        }
-        return sfsConnector
-      } catch (e) {
-        Logger.log('MAIN LOBBY CONNECTION EXCEPTION', e)
-        throw e
+    const sfsConnector = self.env.getSfsLobbyConnector()
+    self.rootStore.setSfsMainLobbyConnector(sfsConnector)
+    try {
+      yield sfsConnector.makeConnectionToServer(self.userNickname, yield self.getFirebaseIdToken())
+      if (sfsConnector.listeners('lobby-auto-logout').length === 0) {
+        sfsConnector.on('lobby-auto-logout', self.eject)
       }
+      return sfsConnector
+    } catch (e) {
+      Logger.log('MAIN LOBBY CONNECTION EXCEPTION', e)
+      throw e
     }
   }),
 
@@ -217,34 +215,32 @@ const authSessionActions = (self: any) => ({
   }),
 
   checkNewLobbyConnection: flow(function* () {
-    if (self.rootStore.AppStaticConfigStore.newGameServerEnabled) {
-      const userJoinedLobbies = {}
-      try {
-        const response = yield Api.getUserJoinedRooms({})
-        const { msg } = response
-        Object.keys(msg).forEach((lobbyId) => {
-          if (Object.keys(msg[lobbyId]).length > 0) {
-            Object.keys(msg[lobbyId]).forEach((serverAddress) => {
-              msg[lobbyId][serverAddress].forEach((roomName) => {
-                const [address] = serverAddress.split(';')
-                if (roomName.includes('Lobby_ZOOM_') || parseInt(lobbyId) !== LOBBY_ID.ZOOM_GAME) {
-                  if (!userJoinedLobbies[address]) {
-                    userJoinedLobbies[address] = [roomName]
-                  } else {
-                    userJoinedLobbies[address].push(roomName)
-                  }
+    const userJoinedLobbies = {}
+    try {
+      const response = yield Api.getUserJoinedRooms({})
+      const { msg } = response
+      Object.keys(msg).forEach((lobbyId) => {
+        if (Object.keys(msg[lobbyId]).length > 0) {
+          Object.keys(msg[lobbyId]).forEach((serverAddress) => {
+            msg[lobbyId][serverAddress].forEach((roomName) => {
+              const [address] = serverAddress.split(';')
+              if (roomName.includes('Lobby_ZOOM_') || parseInt(lobbyId) !== LOBBY_ID.ZOOM_GAME) {
+                if (!userJoinedLobbies[address]) {
+                  userJoinedLobbies[address] = [roomName]
+                } else {
+                  userJoinedLobbies[address].push(roomName)
                 }
-              })
+              }
             })
-          }
-        })
-
-        if (Object.keys(userJoinedLobbies).length) {
-          yield self.joinMainLobby()
+          })
         }
-      } catch (e) {
-        Sentry.addBreadcrumb(`Error in fetching smartfox joined rooms - ${e}`)
+      })
+
+      if (Object.keys(userJoinedLobbies).length) {
+        yield self.joinMainLobby()
       }
+    } catch (e) {
+      Sentry.addBreadcrumb(`Error in fetching smartfox joined rooms - ${e}`)
     }
   }),
 

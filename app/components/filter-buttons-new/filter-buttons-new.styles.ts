@@ -33,27 +33,30 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 16,
   } as ViewStyle,
 
+  FiltersOverlayCountContainer: {
+    width: 16,
+    height: 16,
+    borderRadius: 32,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
+
   NumberOfFiltersContainer: {
     backgroundColor: colors.numberOfFiltersBackgroundColor,
-    width: 12,
-    height: 12,
-    borderRadius: 100,
-    left: 7,
-    position: 'absolute',
+    borderRadius: 32,
+  } as ViewStyle,
+
+  FilterOverlayIconContainer: {
+
   } as ViewStyle,
 
   NumberOfFiltersText: {
     color: colors.numberOfFiltersTextColor,
     lineHeight: 14,
-    fontSize: 8,
+    fontSize: 12,
     alignSelf: 'center',
-    marginTop: -1,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle,
-
-  FilterOverlayIconContainer: {
-    width: 16,
-  } as ViewStyle,
 
   FilterOverlayIcon: {
     marginRight: 6,
@@ -68,17 +71,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blueEFF,
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 10,
+    paddingLeft: 16,
     height: 48,
-    justifyContent: 'center',
-    width: 70,
+    justifyContent: 'space-between',
+    width: 80,
   } as ViewStyle,
 
   Triangle: {
     position: 'absolute',
     width: 10,
     height: 48,
-    left: 70,
+    left: 80,
     zIndex: 1,
     backgroundColor: colors.palette.transparent,
     borderStyle: "solid",
@@ -98,28 +101,42 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 10,
     height: 36,
-    justifyContent: 'center'
+    justifyContent: 'center',
   } as ViewStyle,
 
   ButtonBorderNormal: {
     marginRight: 12,
   } as ViewStyle,
 
+  ButtonBorderSelected: {
+    borderColor: colors.filterActiveBorderColor,
+    backgroundColor: colors.filtersButtonActiveBackgroundColor
+  } as ViewStyle,
+
+  ButtonBorderNotSelected: {
+    borderColor: colors.filterInactiveBorderColor,
+    backgroundColor: colors.filtersButtonInactiveBackgroundColor
+  } as ViewStyle,
+
   TableButtonTitle: {
     color: colors.filterInactiveTextColor,
-    lineHeight: 17,
-    fontSize: 14,
-    marginVertical: 5,
+    fontSize: 13,
     fontFamily: fonts.medium,
   } as TextStyle,
 
   TableButtonTitleMain: {
-    marginLeft: 2,
     color: colors.filterInactiveTextColor,
     lineHeight: 17,
     fontSize: 12,
-    marginVertical: 5,
     fontFamily: fonts.medium,
+  } as TextStyle,
+
+  TableButtonTitleSelected: {
+    color: colors.filterActiveTextColor
+  } as TextStyle,
+
+  TableButtonTitleNotSelected: {
+    color: colors.filterInactiveTextColor
   } as TextStyle,
 
   IconContainer: {
@@ -132,23 +149,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DropdownNumberOfFilters: {
     backgroundColor: colors.numberOfFiltersBackgroundColor,
-    width: 12,
-    height: 12,
-    borderRadius: 100,
-    marginLeft: 5
+    width: 16,
+    height: 16,
+    borderRadius: 32,
+    marginLeft: 5,
+    justifyContent: 'center',
+    alignItems: 'center'
   },
 
   DropDownContainer: {
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4.5,
-    borderWidth: 1,
+
   } as ViewStyle,
+
   DropDownContentContainer: {
     justifyContent: 'flex-start',
     alignItems: 'flex-start',
@@ -175,15 +187,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SelectionTitle: {
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.filterInactiveTextColor,
+    color: colors.palette.white,
   } as TextStyle,
   RadioButtonTitleSelected: {
     color: colors.filterActiveTextColor,
   } as TextStyle,
 
   DownArrowIcon: {
-    marginLeft: 5,
     color: colors.filterIconColor
+  },
+
+  DownArrowIconBuyin: {
+    color: colors.filterIconColor,
+    marginLeft: 4,
   },
 
   SearchInputContainer: {
