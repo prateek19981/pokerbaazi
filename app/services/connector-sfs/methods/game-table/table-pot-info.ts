@@ -49,7 +49,7 @@ async function processPotInfo(this:RoomHandler, params) {
   if (params.isRoundEnd) {
     this.fireAnimationEvent('table-move-chips-update-pot-amounts', gamePots)
     this.fireAnimationEvent('table-move-chips-collect-chips', collectChips)
-    this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
+    // this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
   }
 
   // show RIT message

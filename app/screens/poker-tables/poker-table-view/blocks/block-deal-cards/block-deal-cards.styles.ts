@@ -93,7 +93,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: 10 * Device.tableScale,
     fontFamily: fonts.medium,
-    color: colors.palette.whiteFF,
+    color: colors.palette.white,
     backgroundColor: colors.palette.red121,
     height: PERCENTAGE_HEIGHT,
     width: PERCENTAGE_WIDTH,

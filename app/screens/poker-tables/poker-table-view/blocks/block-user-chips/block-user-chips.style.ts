@@ -33,12 +33,12 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 12 * Device.tableScale,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     paddingLeft: CHIP_SIZE,
     height: BET_CHIP_HEIGHT,
     width: BET_CHIP_WIDTH,
     borderRadius: BET_CHIP_HEIGHT / 2,
-    backgroundColor: colors.palette.black25,
+    backgroundColor: colors.palette.blackT30,
   },
 
   TotalPot: {

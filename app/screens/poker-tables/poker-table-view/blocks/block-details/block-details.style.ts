@@ -4,6 +4,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 export const PLAYER_WIDTH = 62 * Device.tableScale
+export const DETAILS_OPACITY = 0.35
 
 export const styles = StyleSheet.create({
   Container: {
@@ -23,7 +24,7 @@ export const styles = StyleSheet.create({
     marginRight: 8 * Device.tableScale,
     fontSize: 10,
     fontFamily: fonts.regular,
-    opacity: 0.35
+    opacity: DETAILS_OPACITY
   } as TextStyle,
 
   YourSeatContainer: {

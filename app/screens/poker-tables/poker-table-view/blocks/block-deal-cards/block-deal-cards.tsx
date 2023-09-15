@@ -41,7 +41,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
   const visibilityRef = useRef(!!visibility)
   const positionX = useSharedValue(0, true)
 
-  const percentageColor = useSharedValue<string>(colors.palette.red121, true)
+  const percentageColor = useSharedValue<string>(colors.palette.red515, true)
   const percentageRef = useRef(null)
 
   const percentageStyle = useAnimatedStyle(() => {
@@ -77,7 +77,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
         : -PERCENTAGE_WIDTH
 
       percentageRef?.current?.setNativeProps({ text: `${text}` })
-      percentageColor.value = maxWinPercent ? colors.palette.green0F : colors.palette.red121
+      percentageColor.value = maxWinPercent ? colors.palette.green0F : colors.palette.red515
 
       if (visibilityRef.current) return
       visibilityRef.current = true

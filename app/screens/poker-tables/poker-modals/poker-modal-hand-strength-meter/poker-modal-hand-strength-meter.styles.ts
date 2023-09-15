@@ -17,7 +17,7 @@ export const styles = StyleSheet.create({
 
   Container: {
     display: 'none',
-    top: Device.tableHeight + Device.tableShift - containerHeight - (4 * Device.tableScale),
+    top: Device.tableHeight + Device.tableShift - containerHeight - (2 * Device.tableScale),
     left: (Device.screenWidth / 2) + (PLAYER_WIDTH / 2),
     marginLeft: 4 * Device.tableScale,
     zIndex: Z_INDEX_MODALS.HAND_STRENGTH_METER,
@@ -86,16 +86,16 @@ export const styles = StyleSheet.create({
 
   HandStrengthInput: {
     display: 'none',
-    color: colors.palette.whiteFF,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 8 * Device.tableScale,
+    fontSize: 10 * Device.tableScale,
     height: textHeight - 2,
     marginBottom: 2,
     includeFontPadding: false,
     backgroundColor: colors.palette.black35,
     alignSelf: 'flex-start',
     borderRadius: 10,
-    paddingHorizontal: 5,
+    paddingHorizontal: 8,
     paddingVertical: 2
   } as TextStyle,
 

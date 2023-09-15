@@ -1,9 +1,8 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
 import { TextInput, View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 'react-native-reanimated'
+import Animated, { Easing, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CustomImage, CustomLottieView } from '@components'
-import { convertNumberToCommasKLC, images, animateTiming } from '@utils'
+import { animateTiming, convertNumberToCommasKLC } from '@utils'
 import { colors } from '@theme'
 import { GameVariants } from '@constants'
 import { Sentry } from '@services'
@@ -12,9 +11,8 @@ import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { DURATION_TYPE } from '../../poker-table-view.config'
-import downArrowLottie from './assets/down-arrow.json'
 
-import { styles } from './block-details.style'
+import { DETAILS_OPACITY, styles } from './block-details.style'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export interface BlockDetailsRef {
@@ -73,15 +71,6 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
     yourSeatImageRef?.current?.setNativeProps({ display: params.show ? 'flex' : 'none' })
   }).current
 
-  const tutorialBackground = useAnimatedStyle(() => {
-    const rotate = interpolate(rotateBackground.value, [0, 1], [0, 200])
-    return {
-      transform: [
-        { rotate: `${rotate}deg` },
-      ]
-    }
-  })
-
   useImperativeHandle(ref, () => ({
     setData: async (data, animate = true) => {
       details.current = { ...details.current, ...data }
@@ -107,7 +96,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
         gameInfoRef?.current?.setNativeProps({ text: `Blinds: ${smallBlind}/${bigBlind} ${anteAmount > 0 ? `(${anteAmount})` : ''}` })
         if (!gameInfoBoolRef.current) {
           promises.push(
-            animateTiming(gameInfoProgress, 1, animate && { duration: DURATION.DETAILS_SHOW }, () => {
+            animateTiming(gameInfoProgress, DETAILS_OPACITY, animate && { duration: DURATION.DETAILS_SHOW }, () => {
               gameInfoBoolRef.current = true
             }),
           )
@@ -173,49 +162,35 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
 
   return (
     <View style={styles.Container}>
-      {table?.isTutorial ? (
-        <View ref={yourSeatImageRef} style={styles.YourSeatContainer}>
-          <CustomLottieView style={styles.downArrowLottie} source={downArrowLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-          <CustomImage source={images['image_your_seat']} style={styles.YourSeatImage} resizeMode={'contain'} />
-          <Animated.View style={[styles.BackgroundContainer, tutorialBackground]}>
-            <CustomImage
-              style={styles.TutorialSeatBackground}
-              resizeMode={'contain'}
-              source={images['image-tutorial-seat-background']}
-            />
-          </Animated.View>
-        </View>
-      ) : (
-        <>
+      <>
+        <AnimatedTextInput
+          ref={gameNameRef}
+          editable={false}
+          underlineColorAndroid={colors.palette.transparent}
+          style={styles.TableName}
+        />
+        <AnimatedTextInput
+          ref={gameInfoRef}
+          editable={false}
+          underlineColorAndroid={colors.palette.transparent}
+          style={[styles.TableName, gameInfoStyle]}
+        />
+        {!Device.isRelease && table?.newGameEngine &&
           <AnimatedTextInput
-            ref={gameNameRef}
+            ref={serverNameRef}
             editable={false}
             underlineColorAndroid={colors.palette.transparent}
             style={styles.TableName}
           />
-          <AnimatedTextInput
-            ref={gameInfoRef}
-            editable={false}
-            underlineColorAndroid={colors.palette.transparent}
-            style={[styles.TableName, gameInfoStyle]}
-          />
-          {!Device.isRelease && table?.newGameEngine &&
-            <AnimatedTextInput
-              ref={serverNameRef}
-              editable={false}
-              underlineColorAndroid={colors.palette.transparent}
-              style={styles.TableName}
-            />
-          }
-          <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table} />
-          <AnimatedTextInput
-            ref={timerInfoRef}
-            editable={false}
-            underlineColorAndroid={colors.palette.transparent}
-            style={[styles.TableName, timerInfoStyle]}
-          />
-        </>
-      )}
+        }
+        <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table} />
+        <AnimatedTextInput
+          ref={timerInfoRef}
+          editable={false}
+          underlineColorAndroid={colors.palette.transparent}
+          style={[styles.TableName, timerInfoStyle]}
+        />
+      </>
     </View>
   )
 })

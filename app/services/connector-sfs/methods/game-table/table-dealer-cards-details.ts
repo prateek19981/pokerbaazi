@@ -114,7 +114,7 @@ async function processDealerCardsDetails(this:RoomHandler, response) {
   this.fireAnimationEvent('table-player-clean', playerBadge)
   this.fireAnimationEvent('table-open-cards-open', openCardsInfo)
 
-  this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
+  // this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
 
   this.fireAnimationEvent('table-player-advance-action-reset-checkbox', advanceAction)
 }

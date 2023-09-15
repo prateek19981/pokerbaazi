@@ -12,7 +12,8 @@ import { Sentry } from '@services'
 import { ActionButton, ActionButtonAof } from './components'
 import { colors } from '@theme'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { ACTION_SHOW_HIDE_DURATION, HIDE_ACTION_POSITION, SHOW_ACTION_POSITION } from '../constants'
+import { HIDE_ACTION_POSITION, SHOW_ACTION_POSITION } from '../constants'
+import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
 
 enum VISIBLE_STATE {
   HIDE,
@@ -46,7 +47,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const hide = useCallback(async (animate = true) => {
       commonModalRef.current?.hide()
       if (isVisible) {
-        await animateTiming(actionContainerPosition, HIDE_ACTION_POSITION, animate && { duration: ACTION_SHOW_HIDE_DURATION })
+        await animateTiming(actionContainerPosition, HIDE_ACTION_POSITION, animate && { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
         setVisibleState(VISIBLE_STATE.HIDE)
       }
     }, [isVisible])
@@ -136,7 +137,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     useEffect(() => {
       if (visibleState === VISIBLE_STATE.SHOW) {
-        animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: ACTION_SHOW_HIDE_DURATION })
+        animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
       } else if (visibleState === VISIBLE_STATE.SHOW_NO_ANIM) {
         actionContainerPosition.value = SHOW_ACTION_POSITION
       }

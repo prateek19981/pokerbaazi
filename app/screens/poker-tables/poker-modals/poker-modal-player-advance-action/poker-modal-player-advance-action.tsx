@@ -9,8 +9,9 @@ import { styles } from './poker-modal-player-advance-action.styles'
 import { ACTION_ID } from '../../../../services/connector-sfs/constants'
 import { ActionButton } from '../poker-modal-player-action/components'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { ACTION_SHOW_HIDE_DURATION, HIDE_ACTION_POSITION, SHOW_ACTION_POSITION } from '../constants'
+import { HIDE_ACTION_POSITION, SHOW_ACTION_POSITION } from '../constants'
 import { animateTiming } from '@utils'
+import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
 
 const ADVANCE_OPTIONS = {
   FOLD: { key: 1, title: 'Fold', amount: 0, isSelected: false },
@@ -99,7 +100,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
     if (!isVisible) {
       actionContainerPosition.value = HIDE_ACTION_POSITION
       setIsVisible(true)
-      await animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: ACTION_SHOW_HIDE_DURATION })
+      await animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION, delay: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DELAY })
     } else {
       actionContainerPosition.value = SHOW_ACTION_POSITION
     }
@@ -107,7 +108,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
 
   const hide = useCallback(async () => {
     if (isVisible) {
-      await animateTiming(actionContainerPosition, HIDE_ACTION_POSITION, { duration: ACTION_SHOW_HIDE_DURATION })
+      await animateTiming(actionContainerPosition, HIDE_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
       setIsVisible(false)
     }
     setZoomGameActions([])

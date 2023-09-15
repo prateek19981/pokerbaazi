@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
   },
 
   Message: {
-    color: colors.palette.whiteFF,
+    color: colors.palette.white,
     fontSize: 10 * Device.tableScale,
     fontFamily: fonts.regular,
   } as TextStyle,

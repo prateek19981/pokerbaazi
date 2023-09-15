@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
   TotalPot: {
     textAlign: 'center',
     fontFamily: fonts.medium,
-    fontSize: 12 * Device.tableScale,
+    fontSize: 13 * Device.tableScale,
     lineHeight: 19 * Device.tableScale,
     color: colors.palette.white,
     position: 'absolute',
@@ -47,12 +47,12 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 12 * Device.tableScale,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     paddingLeft: CHIP_SIZE,
     height: BET_CHIP_HEIGHT,
     width: BET_CHIP_WIDTH,
     borderRadius: BET_CHIP_HEIGHT / 2,
-    backgroundColor: colors.palette.black25,
+    backgroundColor: colors.palette.blackT30,
   },
 
 })

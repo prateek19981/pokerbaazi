@@ -68,9 +68,12 @@ function getShowUserCards(this:RoomHandler, response:any) {
 }
 async function processShowHoleCards(this:RoomHandler, response: any) {
   const showCards = getShowUserCards.call(this, response)
+  const advanceAction: any = {}
+  advanceAction.timestamp = response.timestamp
 
   if (showCards.userCards?.length) {
     this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
+    this.fireAnimationEvent('table-player-advance-action-hide', advanceAction)
   }
 
 }
