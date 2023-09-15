@@ -1,15 +1,16 @@
-import React, { useCallback, useEffect, useRef } from 'react'
-import { Animated, FlatList, View } from 'react-native'
+import React, { useCallback, useRef } from 'react'
+import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomPressable, CustomTouchableOpacity, Icon } from '@components'
-import { useTheme } from '@theme'
+import { AnimationType, CustomImage, CustomPressable, CustomTouchableOpacity, Icon } from '@components'
+import { colors, useTheme } from '@theme'
 import { deeplinkNavigate, Device } from '@utils'
 import { useStores } from '@models'
 
 import { makeStyles } from './home-navigation-modal.styles'
 import { BlurView } from '@react-native-community/blur'
+import { FlipInEasyX } from 'react-native-reanimated'
 
 export interface ModalProps {
   activeRoute?: string
@@ -18,6 +19,12 @@ export interface ModalProps {
 
 const CustomBlurView = Device.isIOS ? BlurView : View
 
+const ListFooter = ({ styles, onPress }) => (
+  <CustomTouchableOpacity onPress={onPress} style={styles.CrossIconStyle}>
+    <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} />
+  </CustomTouchableOpacity>
+)
+
 export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer(() => {
   const navigation: any = useNavigation()
   const store = useStores()
@@ -25,44 +32,30 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
   const styles = makeStyles(colors, isDark)
 
   const appAllGamesBanners = store.AppConfigStore.appAllGames
-  const animatedValue = useRef(new Animated.Value(0)).current
+
+  const goBackHandler = useRef(() => {
+    navigation.goBack(null)
+  }).current
 
   const onPress = useRef((item) => {
-    navigation.goBack(null)
+    goBackHandler()
     deeplinkNavigate(navigation, item, store, 'HomeNavigationModal')
   }).current
 
-  const goBackHandler = () => {
-    navigation.goBack(null)
-  }
-  const goBackHandlerCross = () => {
-    navigation.goBack(null)
-  }
-
   const renderItem = useCallback(({ item }) => {
-
     return (
-      <CustomPressable useRn={true} style={[styles.GameTypeImageContainer, { transform: [{ scale: animatedValue }], opacity: animatedValue }]} onPress={() => { onPress(item) }}>
+      <CustomPressable
+        entering={FlipInEasyX}
+        exiting={null}
+        useRn={false}
+        animationType={AnimationType.OPACITY}
+        style={styles.GameTypeImageContainer}
+        onPressIn={() => { onPress(item) }}
+      >
         <CustomImage source={{ uri: item.imageUri }} style={styles.GameTypeImage} />
       </CustomPressable>
     )
   }, [])
-
-  const animation = useRef(Animated.spring(animatedValue, {
-    toValue: 1,
-    useNativeDriver: true,
-    bounciness: 10,
-  })).current
-
-  useEffect(() => {
-    animation.start()
-  }, [])
-
-  const ListFooter = () => (
-    <CustomTouchableOpacity onPress={goBackHandlerCross} style={styles.CrossIconStyle}>
-      <Icon name={'header-cross-filled-sharp'} size={48} color={colors.palette.white} />
-    </CustomTouchableOpacity>
-  )
 
   return (
     <CustomBlurView blurAmount={isDark ? 10 : 16} blurType={isDark ? 'dark' : 'light'} style={[styles.Container, Device.isAndroid && styles.ContainerAndroid]}>
@@ -71,7 +64,7 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
           data={appAllGamesBanners?.length ? appAllGamesBanners : []}
           renderItem={renderItem}
           numColumns={2}
-          ListFooterComponent={ListFooter}
+          ListFooterComponent={<ListFooter styles={styles} onPress={goBackHandler} />}
           contentContainerStyle={styles.FlatListContainer}
         />
       </CustomPressable>

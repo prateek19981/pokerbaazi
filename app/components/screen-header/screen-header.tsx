@@ -15,7 +15,7 @@ import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-nativ
 import { ScreenHeaderProps } from './screen-header.props'
 import { makeStyles } from './screen-header.styles'
 
-const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) => {
+const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = observer((props) => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -45,7 +45,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
   const { isUsernameChangeAllowed } = store.UserStore
   const { homeScreenBanner } = store.AppBannersStore
 
-  const getBackButtonComponent = (backButtonColor: string) => (
+  const BackButtonComponent = ({ backButtonColor }) => (
     <IconHeader
       onPress={onBackButtonPress || (() => navigation && navigation.goBack())}
       icon={isModal && Device.isIOS ? 'header-cross' : 'header-back'}
@@ -67,7 +67,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     }
   }).current
 
-  const getUserAvatarComponent = () => (
+  const UserAvatarComponent = memo(() => (
     <CustomTouchableOpacity testID='left-drawer-avatar' style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
       <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
       {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
@@ -83,7 +83,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
         </View>
       }
     </CustomTouchableOpacity>
-  )
+  ))
 
   const onPressJoinVip = async () => {
     const mobile = store.UserStore.personalInformation.mobile
@@ -106,7 +106,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
     })
   }
 
-  const getFreeUserAvatarComponent = () => (
+  const FreeUserAvatarComponent = memo(() => (
     <View style={styles.FreeAvatar}>
       <CustomTouchableOpacity style={styles.UserAvatarComponentContainer} onPress={onAvatarPress} >
         <IconAvatar icon={avatarImage} style={styles.IconAvatar}/>
@@ -116,20 +116,20 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
         <CustomImage resizeMode={'contain'} style={styles.VipImage} source={images['image_free_join_vip']} />
       </CustomTouchableOpacity>}
     </View>
-  )
+  ))
 
   const getTitleComponent = (titleColor: any) => ({
     text: title,
     style: [commonStyles.HeaderTitle, styles.HeaderTitleWidth, { color: titleColor }],
   })
 
-  const getRightComponent = () => (
+  const RightComponent = memo(() => (
     <View style={styles.ContainerRight}>
       {rightComponent as ReactNode}
     </View>
-  )
+  ))
 
-  const getCenterComponent = () => (
+  const CenterComponent = memo(() => (
     <CustomTouchableOpacity disabled={!Device.isFull}
       style={styles.CenterContainer}
       onPress={() => {
@@ -139,7 +139,7 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
       <CustomText style={commonStyles.HeaderTitle}>{title}</CustomText>
       {Device.isFull && <View style={styles.Triangle} />}
     </CustomTouchableOpacity>
-  )
+  ))
 
   return (
     <Header
@@ -149,11 +149,11 @@ const HeaderView: React.FunctionComponent<ScreenHeaderProps> = observer((props) 
         isModal && Device.isIOS ? styles.IosModalContainer : null,
         containerStyle
       ]}
-      leftComponent={leftComponent || ((avatarImage && !Device.isFull) && getFreeUserAvatarComponent()) || (avatarImage && getUserAvatarComponent()) || (showBackButton && getBackButtonComponent(backButtonColor))}
-      rightComponent={getRightComponent()}
-      centerComponent={centerComponent || (showTitleDropDown && getCenterComponent()) || getTitleComponent(titleColor)}
+      leftComponent={leftComponent || ((avatarImage && !Device.isFull) && <FreeUserAvatarComponent />) || (avatarImage && <UserAvatarComponent />) || (showBackButton && <BackButtonComponent backButtonColor={backButtonColor}/>)}
+      rightComponent={<RightComponent />}
+      centerComponent={centerComponent || (showTitleDropDown && <CenterComponent />) || getTitleComponent(titleColor)}
     />
   )
 })
 
-export const ScreenHeader = memo(HeaderView)
+export const ScreenHeader = memo(ScreenHeaderComponent)
