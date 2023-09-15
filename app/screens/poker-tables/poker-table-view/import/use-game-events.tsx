@@ -2,7 +2,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { useCallback, useEffect, useRef } from 'react'
 
 import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images, getGameListType, PLOTLINE_EVENTS, SoundType, trackPlotlineEvent } from '@utils'
-import { GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority, CURRENT_SEAT_STATE } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { Sentry, sfsLoginDetails } from '@services'
@@ -290,9 +290,16 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     return Promise.all(promises)
   }
 
-  const setPlayerSeatEmpty = (showEmpty: boolean) => {
-    blocks.player?.current?.getAll()?.forEach((player) => {
-      player.getSeat().setType(false, showEmpty ? 'empty' : 'none')
+  const setPlayerSeatEmpty = (showEmpty: boolean, reservedSeatsIds?: any) => {
+    if (reservedSeatsIds?.length) {
+      reservedSeatsIds.forEach((seatId) => {
+        blocks.player?.current?.getByIndex(seatId)?.getSeat().setType(false, CURRENT_SEAT_STATE.RESERVED)
+      })
+    }
+    blocks.player?.current?.getAll()?.forEach((player, seatId) => {
+      if (!reservedSeatsIds?.includes(seatId)) {
+        player.getSeat().setType(false, showEmpty ? CURRENT_SEAT_STATE.EMPTY : CURRENT_SEAT_STATE.NONE)
+      }
     })
   }
 
@@ -833,7 +840,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         })
         // blocks.player?.current?.init(null, seats, gameState?.userNotes)
 
-        setPlayerSeatEmpty(currentUserSeatedRef.current || gameState?.isTourney || gameState?.isZoomGame)
+        const emptySeat = currentUserSeatedRef.current || gameState?.isTourney || gameState?.isZoomGame
+
+        if (params.reservedSeatsIds?.length) {
+          setPlayerSeatEmpty(emptySeat, params.reservedSeatsIds)
+        } else {
+          setPlayerSeatEmpty(emptySeat)
+        }
 
         Promise.all(
           seats.map(user => {

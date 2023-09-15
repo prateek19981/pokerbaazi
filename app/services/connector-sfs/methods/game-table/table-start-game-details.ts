@@ -4,7 +4,7 @@ import { RoomHandler } from '../../connector'
 import { GAME_START_REQUEST } from '../sfs-connector-methods'
 import { sfsLoginDetails } from '../../sfs-login-details'
 import { Sentry } from '@services'
-import { GAME_ID, NUMBER_OF_CARDS, USER_STATE } from '@constants'
+import { CURRENT_SEAT_STATE, GAME_ID, NUMBER_OF_CARDS, USER_STATE } from '@constants'
 
 function getUserStateInfo(this: RoomHandler, params: any) {
   const result = { isFolded: false, isSitOut: false }
@@ -167,7 +167,12 @@ async function processGameStartDetails(this: RoomHandler, params) {
 
     const userSeats = cloneDeep(this.userList)
 
-    const seatInfo = { seats: userSeats.filter(user => user.state !== 'reserved'), gameHandId: params.gameHandId, timestamp: params.timestamp }
+    const seatInfo = {
+      seats: userSeats.filter((user) => user.state !== CURRENT_SEAT_STATE.RESERVED),
+      gameHandId: params.gameHandId,
+      timestamp: params.timestamp,
+      reservedSeatsIds: userSeats.filter((user) => user.state === CURRENT_SEAT_STATE.RESERVED)?.map((user) => user.seatId) || [],
+    }
 
     // const reJoinState = { isAutoSitout, timestamp: null }
 

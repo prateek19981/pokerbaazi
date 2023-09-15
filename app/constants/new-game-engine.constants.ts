@@ -10,3 +10,9 @@ export enum USER_STATE {
   FOLD = 'fold',
   RESERVED = 'reserved'
 }
+
+export enum CURRENT_SEAT_STATE {
+  RESERVED = 'reserved',
+  EMPTY = 'empty',
+  NONE = 'none'
+}
