@@ -7,10 +7,12 @@ import { images } from '@utils'
 import { translate } from '@translate'
 
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-
 import { styles } from './poker-modal-tourney-message.styles'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
-interface PokerModalTourneyMessageProps { }
+interface PokerModalTourneyMessageProps {
+  sharedComponents: SharedComponentsRef
+}
 
 enum MESSAGE_ID {
   BLINDS_UP = 303,

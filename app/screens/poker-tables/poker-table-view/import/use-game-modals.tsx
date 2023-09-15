@@ -102,7 +102,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
 
   const cachedModals = useMemo(() => (
     <>
-      {(Device.isRelease || gameTableComponentsConfig.modalUserActionMain) && <PokerModalPlayerAction ref={modals.playerAction} table={table} onRaisePress={showRaiseActions} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalUserActionMain) && <PokerModalPlayerAction ref={modals.playerAction} table={table} onRaisePress={showRaiseActions} sharedComponents={sharedComponents} />}
       {(Device.isRelease || gameTableComponentsConfig.modalUserActionRaise) && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} onCloseModal={showMainActions} />}
       {(Device.isRelease || gameTableComponentsConfig.modalUserActionAdvance) && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} onCloseModal={hideAdvanceActions} />}
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
@@ -124,7 +124,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalReBuyModal) && table.isTourney && <PokerModalRebuy ref={modals.rebuy} table={table}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyAddOnAction) && table.isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
       {/* PokerModalTourneyMessage is also used for showing Maintenance Message on Cash Tables */}
-      {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && <PokerModalTourneyMessage ref={modals.tourneyMessage} sharedComponents={sharedComponents} />}
       {(Device.isRelease || gameTableComponentsConfig.modalMeter) && <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter}/>}
 
       {(Device.isRelease || gameTableComponentsConfig.modalHandId) && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}

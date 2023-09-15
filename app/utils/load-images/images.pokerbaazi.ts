@@ -950,7 +950,6 @@ export const images = {
   'image_prev_button': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/components/table-prev-button/assets/prev-arrow.png')),
   'image_play_gameplay_button': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/components/table-pause-button/assets/pause-button.png')),
   'image_pause_button': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/components/table-pause-button/assets/play-button.png')),
-  'image_restart_button': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/components/table-restart-button/assets/restart-button.png')),
   'image_mute_button': getSource(require('../../screens/poker-tables/poker-modals/poker-table-tutorial-animations/assets/mute.png')),
   'image_unmute_button': getSource(require('../../screens/poker-tables/poker-modals/poker-table-tutorial-animations/assets/unmute.png')),
   'image_your_seat': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/blocks/block-details/assets/your-seat.png')),
