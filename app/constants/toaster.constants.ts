@@ -1,4 +1,5 @@
 import { colors } from '@theme'
+import { AppHaptics } from '@utils'
 
 /**
  * Toast auto hide duration in milliseconds
@@ -43,8 +44,19 @@ export enum DialogStatus {
  * Success - Green, Error - Red, Info - Blue, Warn - Orange
  * */
 export const SnackbarStatusColor = {
-  [SnackbarStatus.SUCCESS]: colors.palette.green76,
+  [SnackbarStatus.SUCCESS]: colors.palette.green04,
+  [SnackbarStatus.DONE]: colors.palette.green04,
   [SnackbarStatus.ERROR]: colors.palette.goldFB,
+  [SnackbarStatus.PENDING]: colors.palette.goldFB,
   [SnackbarStatus.REQUESTED]: colors.palette.goldFB,
   [SnackbarStatus.FAILURE]: colors.palette.redFF,
+}
+
+export const SnackbarStatusVibration = {
+  [SnackbarStatus.SUCCESS]: AppHaptics.NotificationFeedbackType.Success,
+  [SnackbarStatus.DONE]: AppHaptics.NotificationFeedbackType.Success,
+  [SnackbarStatus.ERROR]: AppHaptics.NotificationFeedbackType.Error,
+  [SnackbarStatus.PENDING]: AppHaptics.NotificationFeedbackType.Warning,
+  [SnackbarStatus.REQUESTED]: AppHaptics.NotificationFeedbackType.Warning,
+  [SnackbarStatus.FAILURE]: AppHaptics.NotificationFeedbackType.Error,
 }

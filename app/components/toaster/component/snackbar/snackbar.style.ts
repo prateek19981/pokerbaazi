@@ -1,44 +1,63 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+const CONTAINER_MARGIN_TOP = Device.statusBarHeight
+const MODAL_MAX_WIDTH = Device.screenWidth > 500 ? 500 : Device.screenWidth
+const MODAL_WIDTH = MODAL_MAX_WIDTH - 30
+const MODAL_HEIGHT = 60
+
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ModalContainerStyle: {
-    alignSelf: 'flex-start',
+    alignSelf: 'center',
     alignItems: 'center',
-    height: 100
+    justifyContent: 'flex-end',
+    height: MODAL_HEIGHT + (CONTAINER_MARGIN_TOP),
   } as ViewStyle,
 
   ModalStyle: {
-    marginTop: Device.verticalScale(20),
-    height: 100
+    height: MODAL_HEIGHT + CONTAINER_MARGIN_TOP + 40
   } as ViewStyle,
 
   Container: {
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     alignItems: 'center',
-    width: Device.screenWidth - 30,
-    backgroundColor: colors.palette.goldFB,
-    borderRadius: 8,
-    height: 60,
-    marginHorizontal: 15,
-    paddingHorizontal: 10
+    width: MODAL_WIDTH,
+    borderRadius: 12,
+    height: MODAL_HEIGHT,
+    borderWidth: 1,
+    flexDirection: 'row',
   } as ViewStyle,
 
-  MessageContainer: {
-    borderRadius: 8,
-    height: 61,
-    width: 344,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.palette.goldFB,
+  ContainerAndroid: {
+    backgroundColor: colors.palette.blackT80,
+  } as ViewStyle,
+
+  Border: {
+    width: 1,
+    height: MODAL_HEIGHT - 2,
+    backgroundColor: colors.palette.black00
+  } as ViewStyle,
+
+  LottieContainer: {
+
+  } as ViewStyle,
+
+  Lottie: {
+    width: MODAL_HEIGHT,
+    height: MODAL_HEIGHT,
+    transform: [
+      { scale: 0.75 }
+    ]
   } as ViewStyle,
 
   Message: {
+    paddingHorizontal: 10,
     fontFamily: fonts.regular,
     color: colors.palette.white,
     fontSize: 12,
     lineHeight: 17,
-    textAlign: 'center'
+    textAlign: 'center',
+    flex: 1,
   } as TextStyle
 })

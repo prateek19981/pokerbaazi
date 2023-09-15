@@ -20,11 +20,13 @@ import {
   TableTabsStory,
   TestPerfBokehStory,
   TestPerformanceStory,
+  ToasterStory,
   TruecallerAuthStory,
 } from './stories'
 
 export const Stories = [
   { name: 'Social Login', component: SocialLoginStory },
+  { name: 'Toaster', component: ToasterStory },
   { name: 'Test Performance', component: TestPerformanceStory },
   { name: 'Test Perf Bokeh', component: TestPerfBokehStory },
   { name: 'All Components', component: AllComponentsStory },

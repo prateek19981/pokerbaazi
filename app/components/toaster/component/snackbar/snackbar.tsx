@@ -1,14 +1,15 @@
 import React, { useEffect, useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomText } from '@components'
-import { colors } from '@theme'
+import { CustomLottieView, CustomText } from '@components'
+import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { AppHaptics } from '@utils'
-import { SnackbarStatus, SnackbarStatusColor } from '@constants'
+import { AppHaptics, Device } from '@utils'
+import { SnackbarStatus, SnackbarStatusColor, SnackbarStatusVibration } from '@constants'
 
-import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
-import { styles } from './snackbar.style'
+import { ModalAnimation, ModalType, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
+import { makeStyles } from './snackbar.style'
+import { BlurView } from '@react-native-community/blur'
 
 interface ToastProps {
   remove: FunctionType,
@@ -18,24 +19,42 @@ interface ToastProps {
   status: SnackbarStatus
 }
 
+const getToasterLottie = (status: SnackbarStatus) => {
+  switch (status) {
+    case SnackbarStatus.DONE:
+    case SnackbarStatus.SUCCESS:
+      return require('../../assets/lotties/snackbar-success.json')
+    case SnackbarStatus.ERROR:
+    case SnackbarStatus.REQUESTED:
+    case SnackbarStatus.PENDING:
+    case SnackbarStatus.FAILURE:
+    default:
+      return require('../../assets/lotties/snackbar-info.json')
+  }
+}
+
 export const Snackbar = (props: ToastProps) => {
+  const { status, message, remove, autoHide, duration } = props
   const store = useStores()
   const removeRef = useRef(null)
-  removeRef.current = props.remove
+  removeRef.current = remove
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   useEffect(() => {
-    (async () => {
-      if (store.PokerTables.isVibrationSelected) {
-        await AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Error)
-      }
-    })()
-    if (props.autoHide) {
-      const id = setTimeout(() => removeRef.current(), props.duration)
+    if (store.PokerTables.isVibrationSelected) {
+      AppHaptics.notificationAsync(SnackbarStatusVibration[status])
+    }
+    if (autoHide) {
+      const id = setTimeout(() => removeRef.current(), duration)
       return () => clearTimeout(id)
     } else {
       return () => {}
     }
   }, [])
+
+  const CustomBlurView = Device.isIOS ? BlurView : View
 
   return (
     <SwipeModal
@@ -47,14 +66,18 @@ export const Snackbar = (props: ToastProps) => {
       isVisible={true}
       showHeader={false}
       enableSwipe={true}
-      onModalHide={() => props.remove}
+      onModalHide={() => remove}
       onBackdropPress={() => removeRef.current()}
       modalStyle={styles.ModalStyle}
-      animationDuration={150}
+      modalType={ModalType.REANIMATED}
+      inOutAnimation={ModalAnimation.SPRING}
+      springConfig={{ mass: 0.5 }}
     >
-      <View style={[styles.Container, { backgroundColor: SnackbarStatusColor[props.status] }]}>
-        <CustomText style={styles.Message}>{props.message}</CustomText>
-      </View>
+      <CustomBlurView style={[styles.Container, { borderColor: SnackbarStatusColor[status] }, Device.isAndroid && styles.ContainerAndroid]} pointerEvents={'none'}>
+        <CustomLottieView source={getToasterLottie(status)} autoPlay={true} style={styles.Lottie} containerStyle={styles.LottieContainer} loop={true}/>
+        <View style={[styles.Border, { backgroundColor: SnackbarStatusColor[status] }]} />
+        <CustomText style={styles.Message}>{message}</CustomText>
+      </CustomBlurView>
     </SwipeModal>
   )
 }
