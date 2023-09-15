@@ -1,21 +1,31 @@
 import { colors } from '@theme'
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { actionBottomPlacement } from './../constants'
+import { actionBottomPlacement, HIDE_ACTION_POSITION } from './../constants'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
 const CONTAINER_PADDING_H = 10 * Device.tableScale
 
 export const styles = StyleSheet.create({
   Container: {
-    display: 'none',
     width: Device.screenWidth,
-    position: 'relative',
+    position: 'absolute',
     bottom: actionBottomPlacement,
     zIndex: Z_INDEX_MODALS.PLAYER_ACTION,
     alignItems: 'center',
     flexDirection: 'row',
     paddingHorizontal: CONTAINER_PADDING_H,
+    transform: [{ translateY: HIDE_ACTION_POSITION }]
+  },
+
+  AofContainer: {
+    position: 'absolute',
+    bottom: actionBottomPlacement,
+    zIndex: Z_INDEX_MODALS.PLAYER_ACTION,
+    alignItems: 'center',
+    flexDirection: 'row',
+    pointerEvents: 'auto',
+    transform: [{ translateY: HIDE_ACTION_POSITION }]
   },
 
   ButtonFold: {
@@ -29,16 +39,6 @@ export const styles = StyleSheet.create({
   ButtonRaise: {
     backgroundColor: colors.palette.orange15,
   } as ViewStyle,
-
-  AofContainer: {
-    display: 'none',
-    position: 'relative',
-    bottom: actionBottomPlacement,
-    zIndex: Z_INDEX_MODALS.PLAYER_ACTION,
-    alignItems: 'center',
-    flexDirection: 'row',
-    pointerEvents: 'auto',
-  },
 
   ButtonAofFold: {
 

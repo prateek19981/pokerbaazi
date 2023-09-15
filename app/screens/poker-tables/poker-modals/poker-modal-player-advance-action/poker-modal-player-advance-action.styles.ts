@@ -1,7 +1,7 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-import { actionBottomPlacement } from './../constants'
+import { actionBottomPlacement, HIDE_ACTION_POSITION } from './../constants'
 import { colors, fonts } from '@theme'
 
 const AOF_BUTTON_WIDTH = 128
@@ -15,6 +15,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     paddingHorizontal: 5,
+    transform: [{ translateY: HIDE_ACTION_POSITION }]
   },
 
   ButtonContainer: {

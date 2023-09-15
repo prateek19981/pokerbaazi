@@ -80,11 +80,11 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       room_id: table.roomId
     })
     modals.raiseAction?.current?.show()
-    modals.playerAction?.current?.hide()
+    modals.playerAction?.current?.hide(false)
   }).current
 
   const showMainActions = useRef(() => {
-    modals.playerAction?.current?.show()
+    modals.playerAction?.current?.show(undefined, false)
     modals.raiseAction?.current?.hide()
     Keyboard.dismiss()
   }).current

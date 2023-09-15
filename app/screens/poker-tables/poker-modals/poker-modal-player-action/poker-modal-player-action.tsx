@@ -1,17 +1,24 @@
-import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { View } from 'react-native'
+import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { styles } from './poker-modal-player-action.styles'
 import { PokerModalPlayerActionProps } from './poker-modal-player-action.props'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-import { AudioPlayer, images, SoundType } from '@utils'
+import { animateTiming, AudioPlayer, images, SoundType } from '@utils'
 import { LOBBY_ID } from '@constants'
 import { config } from '@config'
 import { Sentry } from '@services'
 import { ActionButton, ActionButtonAof } from './components'
 import { colors } from '@theme'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { ACTION_SHOW_HIDE_DURATION, HIDE_ACTION_POSITION, SHOW_ACTION_POSITION } from '../constants'
+
+enum VISIBLE_STATE {
+  HIDE,
+  SHOW,
+  SHOW_NO_ANIM
+}
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
@@ -19,31 +26,41 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
     const store = useStores()
     const gameState = table?.c?.gameState || {}
     const [actionData, setActionData] = useState<any>(null)
-    const actionsContainerRef = useRef<View>(null)
     const commonModalRef = useRef(null)
-    const aofAllinButtonRef = useRef(null)
-    const aofFoldButtonRef = useRef(null)
     const [reload, forceReload] = useState<boolean>(false)
+
+    const actionContainerPosition = useSharedValue(HIDE_ACTION_POSITION, true)
+    const [visibleState, setVisibleState] = useState<VISIBLE_STATE>(VISIBLE_STATE.HIDE)
+    const isVisible = [VISIBLE_STATE.SHOW, VISIBLE_STATE.SHOW_NO_ANIM].includes(visibleState)
+
+    const actionButtonPositionStyle = useAnimatedStyle(() => {
+      return {
+        transform: [{ translateY: actionContainerPosition.value }]
+      }
+    })
 
     const updateCallAmountText = () => forceReload(!reload)
 
     const setData = useRef(userActions => setActionData(userActions)).current
 
-    const hide = useRef(() => {
+    const hide = useCallback(async (animate = true) => {
       commonModalRef.current?.hide()
-      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative' } })
-    }).current
+      if (isVisible) {
+        await animateTiming(actionContainerPosition, HIDE_ACTION_POSITION, animate && { duration: ACTION_SHOW_HIDE_DURATION })
+        setVisibleState(VISIBLE_STATE.HIDE)
+      }
+    }, [isVisible])
 
-    const show = useRef((data) => {
+    const show = useCallback(async (data, animate = true) => {
       commonModalRef.current?.hide()
       data && setData(data)
-      if (table?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-        aofAllinButtonRef?.current?.setNativeProps({ source: images['image_aof_allin_button'] })
-        aofFoldButtonRef?.current?.setNativeProps({ source: images['image_aof_fold_button'] })
-      }
-      actionsContainerRef.current && actionsContainerRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute' } })
 
-    }).current
+      if (!isVisible) {
+        actionContainerPosition.value = HIDE_ACTION_POSITION
+        setVisibleState(animate ? VISIBLE_STATE.SHOW : VISIBLE_STATE.SHOW_NO_ANIM)
+      }
+
+    }, [isVisible])
 
     useImperativeHandle(ref, () => ({ show, hide, setData, updateCallAmountText }))
 
@@ -102,38 +119,32 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       await table.c.gameAllInAction()
     }
 
-    const onPressInOut = useRef((type: "ALL-IN" | "FOLD", isPressed) => {
-      if (type === "ALL-IN") {
-        aofAllinButtonRef?.current?.setNativeProps({ source: isPressed ? images['image_aof_allin_button_pressed'] : images['image_aof_allin_button'] })
-      } else {
-        aofFoldButtonRef?.current?.setNativeProps({ source: isPressed ? images['image_aof_fold_button_pressed'] : images['image_aof_fold_button'] })
-      }
-    }).current
-    const onPressInAllin = useRef(() => { onPressInOut("ALL-IN", true) }).current
-    const onPressOutAllin = useRef(() => { onPressInOut("ALL-IN", false) }).current
-    const onPressInFold = useRef(() => { onPressInOut("FOLD", true) }).current
-    const onPressOutFold = useRef(() => { onPressInOut("FOLD", false) }).current
-
     const AoFActionButtons = () => (
-      <View ref={actionsContainerRef} style={styles.AofContainer}>
+      <Animated.View style={[styles.AofContainer, actionButtonPositionStyle]}>
         <ActionButtonAof
-          customRef={aofFoldButtonRef}
           onPress={onFoldPress}
-          onPressIn={onPressInFold}
-          onPressOut={onPressOutFold}
           imageSource={images['image_aof_fold_button']}
           customStyle={styles.ButtonAofFold}
         />
         <ActionButtonAof
-          customRef={aofAllinButtonRef}
           onPress={onAllIn}
-          onPressIn={onPressInAllin}
-          onPressOut={onPressOutAllin}
           imageSource={images['image_aof_allin_button']}
           customStyle={styles.ButtonAofAllin}
         />
-      </View>
+      </Animated.View>
     )
+
+    useEffect(() => {
+      if (visibleState === VISIBLE_STATE.SHOW) {
+        animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: ACTION_SHOW_HIDE_DURATION })
+      } else if (visibleState === VISIBLE_STATE.SHOW_NO_ANIM) {
+        actionContainerPosition.value = SHOW_ACTION_POSITION
+      }
+    }, [isVisible])
+
+    if (!isVisible) {
+      return null
+    }
 
     if (table?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
       return <AoFActionButtons />
@@ -141,7 +152,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
 
     return (
       <>
-        <View testID='game-table-action-buttons-container' ref={actionsContainerRef} style={styles.Container}>
+        <Animated.View testID='game-table-action-buttons-container' style={[styles.Container, actionButtonPositionStyle]}>
           {actionData?.fold ? (
             <ActionButton title={'Fold'} onPress={onFoldPress} customStyle={styles.ButtonFold} />
           ) : null}
@@ -157,7 +168,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
           {actionData?.raise ? (
             <ActionButton title={'Raise'} onPress={onRaisePress} customStyle={styles.ButtonRaise} />
           ) : null}
-        </View>
+        </Animated.View>
         <PokerModalCommon ref={commonModalRef} />
       </>
     )
