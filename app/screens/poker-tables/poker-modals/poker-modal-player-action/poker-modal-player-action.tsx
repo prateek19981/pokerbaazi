@@ -120,21 +120,6 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       await table.c.gameAllInAction()
     }
 
-    const AoFActionButtons = () => (
-      <Animated.View style={[styles.AofContainer, actionButtonPositionStyle]}>
-        <ActionButtonAof
-          onPress={onFoldPress}
-          imageSource={images['image_aof_fold_button']}
-          customStyle={styles.ButtonAofFold}
-        />
-        <ActionButtonAof
-          onPress={onAllIn}
-          imageSource={images['image_aof_allin_button']}
-          customStyle={styles.ButtonAofAllin}
-        />
-      </Animated.View>
-    )
-
     useEffect(() => {
       if (visibleState === VISIBLE_STATE.SHOW) {
         animateTiming(actionContainerPosition, SHOW_ACTION_POSITION, { duration: DURATION_BLOCKS.PLAYER_ACTION_SHOW_HIDE_DURATION })
@@ -147,8 +132,21 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       return null
     }
 
-    if (table?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-      return <AoFActionButtons />
+    if (table?.isTableAllInFold) {
+      return (
+        <Animated.View style={[styles.AofContainer, actionButtonPositionStyle]}>
+          <ActionButtonAof
+            onPress={onFoldPress}
+            imageSource={images['image_aof_fold_button']}
+            customStyle={styles.ButtonAofFold}
+          />
+          <ActionButtonAof
+            onPress={onAllIn}
+            imageSource={images['image_aof_allin_button']}
+            customStyle={styles.ButtonAofAllin}
+          />
+        </Animated.View>
+      )
     }
 
     return (

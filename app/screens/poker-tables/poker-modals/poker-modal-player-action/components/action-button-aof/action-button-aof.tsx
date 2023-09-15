@@ -8,7 +8,7 @@ const ActionButtonAofComponent: FunctionComponent<ActionButtonAofProps> = (props
   const { onPress, imageSource, customStyle } = props
 
   return (
-    <CustomTouchableOpacity style={styles.AofSubContainer} onPress={onPress}>
+    <CustomTouchableOpacity withoutFeedback={true} style={styles.AofSubContainer} onPress={onPress}>
       <CustomImage
         resizeMode={'contain'}
         source={imageSource}
