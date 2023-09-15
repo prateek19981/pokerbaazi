@@ -26,7 +26,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NextButtonContainer: {
     borderRadius: 5,
     height: 50,
-    backgroundColor: colors.palette.green2E,
+    backgroundColor: colors.palette.green04,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,

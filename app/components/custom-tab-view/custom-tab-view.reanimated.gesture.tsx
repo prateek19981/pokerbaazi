@@ -12,18 +12,10 @@ import Animated, {
 } from 'react-native-reanimated'
 
 import { Device } from '@utils'
-
+import { CustomTabViewProps } from './custom-tab-view.props'
 import { styles } from './custom-tab-view.styles'
 
 const width = Device.screenWidth
-
-interface CustomTabViewProps {
-  tabsData: any[]
-  renderScreen: (props) => React.ReactElement
-  renderTabs: (props) => React.ReactElement
-  onActiveIndexChange: (index) => void
-  isCircular?: boolean
-}
 
 const TabScreen = React.memo((props:any) => {
   const { item, index, isCircular, renderScreen, isFirstTab, isLastTab, currentTabsLength, firstTab, lastTab } = props
@@ -178,7 +170,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
     return (
       <>
-        {renderTabs({ position, reanimated: true })}
+        {renderTabs({ position, animationType: 'REANIMATED' })}
 
         <PanGestureHandler
           onGestureEvent={onGestureEvent}

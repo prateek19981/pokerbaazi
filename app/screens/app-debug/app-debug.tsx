@@ -239,6 +239,20 @@ export const AppDebug = observer(() => {
       value: selectedTabsType === TABS_TYPE.REANIMATED_GESTURE
     },
     {
+      key: 'enable-default-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Default Tab View',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.DEFAULT),
+      value: selectedTabsType === TABS_TYPE.DEFAULT
+    },
+    {
+      key: 'enable-material-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Material Tab View',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.MATERIAL),
+      value: selectedTabsType === TABS_TYPE.MATERIAL
+    },
+    {
       key: 'enable-light-theme',
       type: 'toggle',
       title: 'Enable Light Theme',

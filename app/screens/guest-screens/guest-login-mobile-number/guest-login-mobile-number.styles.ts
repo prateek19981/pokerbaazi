@@ -12,7 +12,19 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     backgroundColor: colors.screenBackgroundColorGuest,
-  } as ImageStyle,
+  } as ViewStyle,
+
+  LoginContainer: {
+    minHeight: Device.isIOS ? 200 : 200,
+    borderTopRightRadius: 40,
+    borderTopLeftRadius: 40,
+    backgroundColor: colors.palette.black2EE6,
+    paddingHorizontal: 30,
+    paddingTop: PADDING_TOP,
+    paddingBottom: PADDING_BOTTOM,
+    zIndex: 90,
+    justifyContent: 'space-between',
+  } as ViewStyle,
 
   Container: {
     flex: 1,
@@ -38,22 +50,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     flexDirection: 'row',
-  } as ViewStyle,
-
-  NextButtonContainer: {
-    borderRadius: BORDER_RADIUS,
-    height: BUTTON_HEIGHT,
-    backgroundColor: colors.palette.blue04,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  NextButtonContainerDisabled: {
-    borderRadius: BORDER_RADIUS,
-    height: BUTTON_HEIGHT,
-    justifyContent: 'center',
-    alignItems: 'center',
-    opacity: 0.7
   } as ViewStyle,
 
   NextText: {
@@ -157,19 +153,6 @@ export const styles = StyleSheet.create({
   ActivityIndicator: {
     marginTop: -150,
   } as ViewStyle,
-
-  LoginContainer: {
-    minHeight: Device.isIOS ? 200 : 200,
-    borderTopRightRadius: 40,
-    borderTopLeftRadius: 40,
-    backgroundColor: colors.palette.black2EE6,
-    paddingHorizontal: 30,
-    paddingTop: PADDING_TOP,
-    paddingBottom: PADDING_BOTTOM,
-    zIndex: 90,
-    justifyContent: 'space-between',
-    // maxHeight: 370,
-  },
 
   TitleImage: {
     height: '85%',

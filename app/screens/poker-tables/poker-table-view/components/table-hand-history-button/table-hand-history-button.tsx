@@ -8,26 +8,20 @@ import { trackCustomEventFirebase, TRACK_EVENTS, AppHaptics } from '@utils'
 
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
 
-import { getGameNameFromGameState, HandHistoryAnimatedButton } from '@screens'
+import { getGameNameFromGameState } from '@screens'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { styles } from './table-hand-history-button.styles'
 
-interface TableTopUpProps {
+interface TableHandHistoryButtonProps {
   sharedComponents : SharedComponentsRef
   table: PokerTableView
 }
 
-export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = observer((props) => {
+export const TableHandHistoryButton: React.FunctionComponent<TableHandHistoryButtonProps> = (props) => {
 
   const { sharedComponents, table } = props
 
   const store = useStores()
-  const { firstHandPlayed, animatedHandHistoryIconShown } = store.AppStateStore
-  const { handReplayerConfig } = store.AppStaticConfigStore
-  const handReplayerEnabled =
-    (table?.newGameEngine && handReplayerConfig?.enabledForNGE) || (!table?.newGameEngine && handReplayerConfig?.enabledForOGE)
-
-  const showAnimatedHandHistoryButton = handReplayerEnabled && firstHandPlayed && !animatedHandHistoryIconShown
 
   const handleHandHistory = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -53,12 +47,10 @@ export const TableHandHistoryButton: React.FunctionComponent<TableTopUpProps> = 
   if (table.isTableClosed || table.isTutorial) {
     return null
   } else {
-    return showAnimatedHandHistoryButton ? (
-      <HandHistoryAnimatedButton testID='game-table-hand-history-button' style={styles.ButtonHand} onPress={handleHandHistory} />
-    ) : (
+    return (
       <CustomTouchableOpacity testID='game-table-hand-history-button' style={styles.ButtonHand} onPress={handleHandHistory}>
         <Icon name={'table-hands'} size={26} color={colors.palette.whiteFF} />
       </CustomTouchableOpacity>
     )
   }
-})
+}

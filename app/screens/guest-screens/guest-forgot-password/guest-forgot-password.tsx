@@ -1,17 +1,9 @@
 import React, { useState } from 'react'
-import { Keyboard, ScrollView, View } from 'react-native'
+import { ActivityIndicator, Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  Button,
-  CustomImageBackground,
-  CustomKeyboardAvoidingView,
-  CustomText,
-  CustomTouchableOpacity,
-  ScreenHeader,
-} from '@components'
-import { images, validate } from '@utils'
+import { BetterInput, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { validate } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
@@ -65,7 +57,7 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
   }
 
   return (
-    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
+    <View style={styles.Container}>
       <ScreenHeader title={'Enter Email or Username'} containerStyle={styles.ScreenHeaderContainer} />
       <CustomKeyboardAvoidingView style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
@@ -90,18 +82,17 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
               An OTP will be sent to your registered email
             </CustomText>
             <View style={styles.LoginButtonWrapperContainer}>
-              <Button
-                title='Continue'
-                type='solid'
-                raised={true}
+              <CustomPressable
                 disabled={!emailUsername || isLoading}
-                buttonStyle={styles.NextButtonContainer}
-                disabledStyle={styles.NextButtonContainerDisabled}
-                titleStyle={styles.NextText}
+                style={(!emailUsername || isLoading) ? styles.NextButtonContainerDisabled : styles.NextButtonContainer}
                 onPress={onSubmit}
-                loading={isLoading}
-                disabledTitleStyle={styles.DisabledTitleStyle}
-              />
+              >
+                {
+                  isLoading
+                    ? <ActivityIndicator color={colors.palette.white} />
+                    : <CustomText style={(!emailUsername || isLoading) ? styles.DisabledTitleStyle : styles.NextText}>Continue</CustomText>
+                }
+              </CustomPressable>
             </View>
           </View>
           <View style={styles.RegisterContainer}>
@@ -111,6 +102,6 @@ export const GuestForgotPassword: React.FunctionComponent<GuestForgotPasswordPro
           </View>
         </ScrollView>
       </CustomKeyboardAvoidingView>
-    </CustomImageBackground>
+    </View>
   )
 })

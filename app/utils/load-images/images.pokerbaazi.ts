@@ -154,9 +154,6 @@ export const images = {
 
   'image_cash_games_buy_in_icon': getSource(require('../../screens/drawer-my-tickets/assets/cash-games-buy-in-icon.png')),
   'image_guest_auto_logout': getSource(require('../../screens/guest-screens/guest-auto-logout/assets/guest-auto-logout.png')),
-  'image_welcome_background': getSource(
-    require('../../screens/guest-screens/guest-login-mobile-number/assets/guest-welcome-background.webp'),
-  ),
   'image_pokerbaazi_logo': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/pokerbaazi-logo.webp')),
   'image_alarm_clock': getSource(require('../../screens/home-tourney-details/assets/alarm-clock.png')),
   'image_game_cards': getSource(require('../../screens/home-tourney-details/assets/game-cards.png')),
@@ -944,7 +941,7 @@ export const images = {
   'image_top_up': getSource(require('../../screens/poker-tables/poker-table-view/components/table-top-up-button/assets/top-up-icon.webp')),
   'image_remove_chips': getSource(require('../../screens/poker-tables/poker-table-view/components/table-remove-chips/assets/remove-chips-icon.png')),
   'image_table_leaderboard_icon': getSource(require('../../screens/poker-tables/poker-table-view/components/table-leaderboard-button/assets/image-leaderboard-icon.png')),
-  'image_hand_strength_meter': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/hand-strength-meter.png')),
+  'image_hand_strength_meter': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/hand-strength-meter.webp')),
   'image_highlighter': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/highlighter.webp')),
   'image_hand_strength_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/hand-strength-bg.webp')),
 

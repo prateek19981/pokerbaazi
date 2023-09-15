@@ -1,6 +1,8 @@
 import React, { forwardRef } from "react"
 
 export const enum TABS_TYPE {
+  DEFAULT = 'DEFAULT',
+  MATERIAL = 'MATERIAL',
   ANIMATED = 'ANIMATED',
   REANIMATED = 'REANIMATED',
   ANIMATED_REF = 'ANIMATED_REF',
@@ -12,7 +14,13 @@ export const CustomTabView = forwardRef((props:any, ref) => {
 
   let RealCustomTabView
 
-  if (tabsType === TABS_TYPE.ANIMATED) {
+  if (tabsType === TABS_TYPE.DEFAULT) {
+    RealCustomTabView = require('./custom-tab-view.default').CustomTabView
+
+  } else if (tabsType === TABS_TYPE.MATERIAL) {
+    RealCustomTabView = require('./custom-tab-view.material').CustomTabView
+
+  } else if (tabsType === TABS_TYPE.ANIMATED) {
     RealCustomTabView = require('./custom-tab-view.animated').CustomTabView
 
   } else if (tabsType === TABS_TYPE.ANIMATED_REF) {

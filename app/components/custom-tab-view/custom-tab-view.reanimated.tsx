@@ -3,18 +3,10 @@ import { View } from 'react-native'
 import Animated, { runOnJS, scrollTo, useAnimatedRef, useAnimatedScrollHandler, useAnimatedStyle, useDerivedValue, useSharedValue } from 'react-native-reanimated'
 
 import { Device } from '@utils'
-
+import { CustomTabViewProps } from './custom-tab-view.props'
 import { styles } from './custom-tab-view.styles'
 
 const width = Device.screenWidth
-
-interface CustomTabViewProps {
-  tabsData: any[]
-  renderScreen: (props) => React.ReactElement
-  renderTabs: (props) => React.ReactElement
-  onActiveIndexChange: (index) => void
-  isCircular?: boolean
-}
 
 const TabScreen = React.memo((props:any) => {
   const { item, index, isCircular, renderScreen, isFirstTab, isLastTab, currentTabsLength, firstTab, lastTab } = props
@@ -138,39 +130,38 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
     return (
       <>
-        <View style={styles.ScenesContainer}>
-          <Animated.ScrollView
-            ref={sceneViewContainerRef}
-            style={styles.ScenesContainer}
-            horizontal={true}
-            showsHorizontalScrollIndicator={false}
-            snapToInterval={width}
-            disableIntervalMomentum={true}
-            keyboardDismissMode="on-drag"
-            onScroll={onScrollEvent}
-            scrollEventThrottle={16}
-            decelerationRate={'fast'}
-            bounces={false}
-          >
-            {isCircularRequired ? <View style={styles.EmptyView} /> : null}
-            {tabsData.map((item, index) => {
-              return (
-                <TabScreen key={`tab-view-${item.id || index}`}
-                  item={item}
-                  index={index}
-                  isCircular={isCircular}
-                  renderScreen={renderScreen}
-                  isFirstTab={index === 0}
-                  isLastTab={index === tabsData.length - 1}
-                  currentTabsLength= { currentTabsLength }
-                  firstTab={firstTab}
-                  lastTab={lastTab}
-              />)
-            })}
-            {isCircularRequired ? <View style={styles.EmptyView} /> : null}
-          </Animated.ScrollView>
-        </View>
-        {renderTabs({ position, reanimated: true })}
+        {renderTabs({ position, animationType: 'REANIMATED' })}
+
+        <Animated.ScrollView
+          ref={sceneViewContainerRef}
+          style={styles.ScenesContainer}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+          snapToInterval={width}
+          disableIntervalMomentum={true}
+          keyboardDismissMode="on-drag"
+          onScroll={onScrollEvent}
+          scrollEventThrottle={16}
+          decelerationRate={'fast'}
+          bounces={false}
+        >
+          {isCircularRequired ? <View style={styles.EmptyView} /> : null}
+          {tabsData.map((item, index) => {
+            return (
+              <TabScreen key={`tab-view-${item.id || index}`}
+                item={item}
+                index={index}
+                isCircular={isCircular}
+                renderScreen={renderScreen}
+                isFirstTab={index === 0}
+                isLastTab={index === tabsData.length - 1}
+                currentTabsLength= { currentTabsLength }
+                firstTab={firstTab}
+                lastTab={lastTab}
+            />)
+          })}
+          {isCircularRequired ? <View style={styles.EmptyView} /> : null}
+        </Animated.ScrollView>
       </>
     )
   }, [tabsData.length])

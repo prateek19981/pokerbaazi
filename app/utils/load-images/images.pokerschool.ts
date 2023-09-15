@@ -31,7 +31,6 @@ export const images = {
   'image_Intermediate_welcome': getSource(require('../../components/poker-school-welcome-modal/assets/intermediate-bazigar.png')),
   'image_Expert_welcome': getSource(require('../../components/poker-school-welcome-modal/assets/expert-bazigar.png')),
 
-  'image_welcome_background': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/guest-welcome-background.webp')),
   'signup_brand_logo': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/sign-up-brand-logo-school.webp')),
   'image_cash_games_blinds_icon': getSource(require('../../components/game-list/cash-games/cash-game-list-item/assets/cash-games-blinds-icon.png')),
 

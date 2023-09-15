@@ -2,18 +2,10 @@ import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo
 import { Animated, ScrollView, View } from 'react-native'
 
 import { Device } from '@utils'
-
+import { CustomTabViewProps } from './custom-tab-view.props'
 import { styles } from './custom-tab-view.styles'
 
 const width = Device.screenWidth
-
-interface CustomTabViewProps {
-  tabsData: any[]
-  renderScreen: (props) => React.ReactElement
-  renderTabs: (props) => React.ReactElement
-  onActiveIndexChange: (index) => void
-  isCircular?: boolean
-}
 
 const TabScreen = forwardRef((props:any, ref) => {
   const { item, index, currentTabsLength, isCircular, renderScreen } = props
@@ -158,7 +150,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   return useMemo(() => {
     return (
       <>
-        {renderTabs({ position: tabPositionData.position, reanimated: false })}
+        {renderTabs({ position: tabPositionData.position, animationType: 'ANIMATED' })}
 
         <ScrollView
           ref={sceneViewContainerRef}
@@ -178,7 +170,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
           {tabsData.map((item, index) => (
             <TabScreen
               key={`tab-view-${index}`}
-              ref={ref => (tabsRef[index] = ref)}
+              ref={tabRef => (tabsRef[index] = tabRef)}
               item={item}
               index={index}
               currentTabsLength={tabsData.length}

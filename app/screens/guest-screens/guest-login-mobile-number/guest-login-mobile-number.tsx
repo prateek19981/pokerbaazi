@@ -6,7 +6,6 @@ import {
   AnimatedCustomImage,
   AppLogo,
   CustomImage,
-  CustomImageBackground,
   CustomKeyboardAvoidingView,
   CustomPressable,
   CustomText,
@@ -205,7 +204,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
   }
 
   return (
-    <CustomImageBackground style={styles.BackgroundImageContainer} source={images['image_welcome_background']}>
+    <View style={styles.BackgroundImageContainer}>
       <CustomKeyboardAvoidingView style={styles.KeyboardContainer} behavior={'padding'}>
         <ScreenHeader containerStyle={styles.ScreenHeader} centerComponent={<></>}/>
         <View style={styles.Container}>
@@ -283,6 +282,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
 
         </View>
       </CustomKeyboardAvoidingView>
-    </CustomImageBackground>
+    </View>
   )
 })

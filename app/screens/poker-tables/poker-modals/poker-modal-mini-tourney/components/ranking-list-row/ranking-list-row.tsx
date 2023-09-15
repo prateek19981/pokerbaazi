@@ -1,11 +1,9 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomImageBackground, CustomPressable, CustomText, IconHeader, Icon } from '@components'
+import { CustomImageBackground, CustomPressable, CustomText, IconHeader, Icon, CustomImage } from '@components'
 import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
 import { colors } from '@theme'
-
-import EntryIcon from '../../../../../../components/common-assets/tournament-entry-icon.svg'
 
 import { RankingListRowProps } from './ranking-list-row.props'
 import { styles } from './ranking-list-row.styles'
@@ -40,7 +38,7 @@ const PrizeContainer = (props: any) => {
   } else {
     return (
       <View style={styles.PrizeLabelContainer}>
-        <EntryIcon width={16} height={16} style={styles.MoneyIconStyle} />
+        <CustomImage style={styles.MoneyIconStyle} source={images.image_games_tournament_entry} />
         <CustomText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>{`${convertNumberToCommasKLC(
           +userPrize.amount,
           true,

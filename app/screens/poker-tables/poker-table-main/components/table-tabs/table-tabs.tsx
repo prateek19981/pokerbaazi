@@ -11,7 +11,7 @@ import { TableTabsProps } from './table-tabs.props'
 import { styles } from './table-tabs.styles'
 
 export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwardRef((props: TableTabsProps, ref) => {
-  const { position, reanimated, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = MAX_OPEN_TABLES } = props
+  const { position, animationType, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = MAX_OPEN_TABLES, ...rest } = props
   const store = useStores()
 
   const openTables = store.PokerTables.openTables
@@ -87,7 +87,8 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
         openTables={openTables}
         position={position}
         onActiveScreenChange={onActiveScreenChange}
-        reanimated={reanimated}
+        animationType={animationType}
+        {...rest}
       />
     </View>
   )

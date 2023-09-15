@@ -201,7 +201,7 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
   }
 
   return (
-    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']}>
+    <View style={styles.Container}>
       <ScreenHeader title={'OTP verification'} containerStyle={styles.ScreenHeaderContainer} />
       <CustomKeyboardAvoidingView style={styles.KeyboardView}>
         {isLoading ? (
@@ -245,6 +245,6 @@ export const GuestOneTimePassword: React.FunctionComponent<LoginOneTimePasswordS
           </ScrollView>
         )}
       </CustomKeyboardAvoidingView>
-    </CustomImageBackground>
+    </View>
   )
 })

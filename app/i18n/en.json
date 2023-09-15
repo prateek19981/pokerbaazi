@@ -571,7 +571,7 @@
     "aofRule2": "If its less, we will automatically top it up from your cash balance.",
     "aofRule3": "If its more, extra chips will be automatically credited to your cash balance.",
     "aofRule4": "You can change this behaviour by going to the ‘Offload chips’ option in the menu.",
-    "stacksConverted": "Chips have been converted to Big Blinds. You can change this behaviour by long pressing your avatar"
+    "stacksConverted": "our chip view has been converted to Big Blinds. You can change the view to actual numbers by long pressing your avtar"
   },
 
   "privateTable": {

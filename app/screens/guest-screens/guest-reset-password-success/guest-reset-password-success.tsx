@@ -16,7 +16,7 @@ export const GuestResetPasswordSuccess: React.FunctionComponent = observer(() =>
   const styles = makeStyles(colors, isDark)
 
   return (
-    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']}>
+    <View style={styles.Container}>
       <View style={styles.ContentContainer}>
         <CustomImage source={images['username_update_success']} style={styles.icon}/>
         <CustomText style={styles.label}>Your password has been reset successfully. Proceed to log in now.</CustomText>
@@ -38,6 +38,6 @@ export const GuestResetPasswordSuccess: React.FunctionComponent = observer(() =>
           />
         </View>
       </View>
-    </CustomImageBackground>
+    </View>
   )
 })

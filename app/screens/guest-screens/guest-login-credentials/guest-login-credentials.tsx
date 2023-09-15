@@ -106,7 +106,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
   const disabled = !emailUsername || !password || isLoading
 
   return (
-    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
+    <View style={styles.Container}>
       <ScreenHeader title={'Log In'} containerStyle={styles.ScreenHeaderContainer} />
       <CustomKeyboardAvoidingView style={styles.KeyboardView}>
         <ScrollView contentContainerStyle={styles.ScrollContainer} keyboardShouldPersistTaps={'handled'}>
@@ -174,6 +174,6 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
           </View>
         </ScrollView>
       </CustomKeyboardAvoidingView>
-    </CustomImageBackground>
+    </View>
   )
 })

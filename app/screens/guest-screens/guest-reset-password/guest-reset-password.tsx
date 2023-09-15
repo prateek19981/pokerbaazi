@@ -227,7 +227,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
   }
 
   return (
-    <CustomImageBackground style={styles.Container} source={images['image_welcome_background']} >
+    <View style={styles.Container}>
       <ScreenHeader title={'Reset Password'} containerStyle={styles.ScreenHeaderContainer} />
       <CustomKeyboardAvoidingView
         style={styles.KeyboardView}>
@@ -328,6 +328,6 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
           </View>
         </ScrollView>
       </CustomKeyboardAvoidingView>
-    </CustomImageBackground>
+    </View>
   )
 })
