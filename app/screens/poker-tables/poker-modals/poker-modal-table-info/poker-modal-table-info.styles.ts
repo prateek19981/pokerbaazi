@@ -11,8 +11,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    backgroundColor: colors.palette.black18,
-    borderColor: colors.palette.black1A,
+    backgroundColor: colors.modalBackgroundColor,
+    borderColor: colors.modalBorderColor,
     width: POPUP_WIDTH,
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HeaderText: {
-    color: colors.palette.white,
+    color: colors.modalHeaderTextColor,
     fontFamily: fonts.medium,
     fontSize: 18,
     textAlign: 'center',
@@ -41,7 +41,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ContentText: {
-    color: colors.palette.greyBDB,
+    color: colors.modalContentAlternateTextColor,
     fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'left',
@@ -51,7 +51,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ButtonContainer: {
-    backgroundColor: colors.palette.green04,
+    backgroundColor: colors.modalButtonPositiveBackgroundColor,
     minWidth: 140,
     height: 44,
     marginHorizontal: 4,
@@ -62,7 +62,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ButtonText: {
-    color: colors.palette.white,
+    color: colors.modalButtonTextColor,
     fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
@@ -90,12 +90,12 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     justifyContent: 'flex-start',
     borderTopWidth: 1,
-    borderTopColor: colors.palette.grey08,
+    borderTopColor: colors.noteSeparatorColor,
     paddingVertical: 24
   } as ViewStyle,
 
   NoteHeading: {
-    color: colors.palette.greyA6A,
+    color: colors.noteHeadingTextColor,
     fontFamily: fonts.medium,
     fontSize: 12,
     lineHeight: 16,
@@ -103,7 +103,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Note: {
-    color: colors.palette.grey909,
+    color: colors.noteTextColor,
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 16,

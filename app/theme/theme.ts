@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import { colors } from './colors'
+import { colors } from './colors/colors'
 import { Text, TextInput } from 'react-native'
 
 export const initTheme = () => {

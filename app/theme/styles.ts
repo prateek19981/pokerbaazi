@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from './colors'
+import { colors } from './colors/colors'
 import { fonts } from './fonts'
 import { Device } from '@utils'
 

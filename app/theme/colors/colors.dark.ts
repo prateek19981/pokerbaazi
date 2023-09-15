@@ -1,8 +1,9 @@
-import { palette } from './palette'
+import { palette } from '../palette'
 import { Device } from '@utils'
+import { pokerTableColors } from './poker-table/colors.pokertable'
 
-const darkColorsSchool = Device.isSchool ? require('./colors.dark.school').darkColors : {}
-const darkColorsFree = Device.isFree ? require('./colors.dark.free').darkColors : {}
+const darkColorsSchool = Device.isSchool ? require('./school/colors.dark.school').darkColors : {}
+const darkColorsFree = Device.isFree ? require('./free/colors.dark.free').darkColors : {}
 /**
  * Roles for colors.  Prefer using these over the palette.  It makes it easier
  * to change things.
@@ -146,4 +147,5 @@ export const darkColors = {
 
   ...darkColorsFree,
   ...darkColorsSchool,
+  ...pokerTableColors,
 }

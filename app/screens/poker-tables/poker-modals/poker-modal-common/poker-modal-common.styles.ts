@@ -12,8 +12,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    backgroundColor: colors.palette.black22,
-    borderColor: colors.palette.black1A,
+    backgroundColor: colors.modalBackgroundColor,
+    borderColor: colors.modalBorderColor,
     width: POPUP_WIDTH,
     borderTopLeftRadius: 30,
     borderTopRightRadius: 30,
@@ -28,11 +28,11 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 5,
     alignItems: 'center',
-    backgroundColor: colors.palette.black1C
+    backgroundColor: colors.modalHeaderBackgroundColor
   } as ViewStyle,
 
   HeaderText: {
-    color: colors.palette.white,
+    color: colors.modalHeaderTextColor,
     fontFamily: fonts.medium,
     fontSize: 18,
     textAlign: 'center',
@@ -42,7 +42,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ContentText: {
-    color: colors.palette.white,
+    color: colors.modalContentTextColor,
     fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
@@ -52,7 +52,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ButtonContainer: {
-    backgroundColor: colors.palette.black2D,
+    backgroundColor: colors.modalButtonBackgroundColor,
     minWidth: 140,
     height: 44,
     marginHorizontal: 12,
@@ -63,7 +63,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ButtonText: {
-    color: colors.palette.white,
+    color: colors.modalButtonTextColor,
     fontFamily: fonts.regular,
     fontSize: 14,
     textAlign: 'center',
@@ -83,12 +83,12 @@ export const styles = StyleSheet.create({
     marginHorizontal: 16,
     justifyContent: 'flex-start',
     borderTopWidth: 1,
-    borderTopColor: colors.palette.grey08,
+    borderTopColor: colors.noteSeparatorColor,
     paddingVertical: 24
   } as ViewStyle,
 
   NoteHeading: {
-    color: colors.palette.greyA6A,
+    color: colors.noteHeadingTextColor,
     fontFamily: fonts.medium,
     fontSize: 12,
     lineHeight: 16,
@@ -96,7 +96,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Note: {
-    color: colors.palette.grey909,
+    color: colors.noteTextColor,
     fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 16,

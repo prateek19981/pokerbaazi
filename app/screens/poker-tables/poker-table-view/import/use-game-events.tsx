@@ -5,7 +5,7 @@ import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images, getGameListT
 import { GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
-import { Sentry } from '@services'
+import { Sentry, sfsLoginDetails } from '@services'
 import { translate } from '@translate'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
@@ -709,7 +709,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         (async () => {
           try {
-            // To not flip user in case of reconnecttion
+            // To not flip user in case of reconnection
             if (!params.isExtraTimer && params.spinnerInfo?.flipUser) {
               blocks.player?.current?.getByIndex(params.spinnerInfo.turnSeatId)?.flip(shouldAnimate)?.then(() => {})
             }

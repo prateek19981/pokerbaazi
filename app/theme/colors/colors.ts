@@ -1,8 +1,9 @@
-import { palette } from './palette'
+import { palette } from '../palette'
 import { Device } from '@utils'
+import { pokerTableColors } from './poker-table/colors.pokertable'
 
-const colorsSchool = Device.isSchool ? require('./colors.school').colors : {}
-const colorsFree = Device.isFree ? require('./colors.free').colors : {}
+const colorsSchool = Device.isSchool ? require('./school/colors.school').colors : {}
+const colorsFree = Device.isFree ? require('./free/colors.free').colors : {}
 /**
  * Roles for colors.  Prefer using these over the palette.  It makes it easier
  * to change things.
@@ -145,5 +146,6 @@ export const colors = {
   scrollIndicatorBackgroundColor: palette.greyD3,
 
   ...colorsFree,
-  ...colorsSchool
+  ...colorsSchool,
+  ...pokerTableColors,
 }

@@ -1,4 +1,4 @@
-import { palette } from './palette'
+import { palette } from '../../palette'
 
 /**
  * Roles for colors.  Prefer using these over the palette.  It makes it easier
@@ -9,9 +9,9 @@ import { palette } from './palette'
  * If you have a specific use-case, like a spinner color.  It makes more sense to
  * put that in the <Spinner /> assets.
  */
-export const colors = {
+export const darkColors = {
 
-  headerColor: palette.white,
-  headerTitleColor: palette.black,
+  headerColor: palette.black00,
+  headerTitleColor: palette.white,
 
 }
