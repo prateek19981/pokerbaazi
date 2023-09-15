@@ -4,3 +4,9 @@ export const LOBBY_ID = {
   ALL_IN_OR_FOLD: 12,
   TUTORIAL: 0
 }
+
+export enum USER_STATE {
+  SITOUT = 'sitout',
+  FOLD = 'fold',
+  RESERVED = 'reserved'
+}

@@ -4,7 +4,7 @@ import { RoomHandler } from '../../connector'
 import { GAME_START_REQUEST } from '../sfs-connector-methods'
 import { sfsLoginDetails } from '../../sfs-login-details'
 import { Sentry } from '@services'
-import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
+import { GAME_ID, NUMBER_OF_CARDS, USER_STATE } from '@constants'
 
 function getUserStateInfo(this: RoomHandler, params: any) {
   const result = { isFolded: false, isSitOut: false }
@@ -14,10 +14,10 @@ function getUserStateInfo(this: RoomHandler, params: any) {
     const user = userList.find((_user) => _user.username === sfsLoginDetails.username)
 
     if (user) {
-      if (user.state === 'Sitout') {
+      if (user.state === USER_STATE.SITOUT) {
         result.isSitOut = true
       }
-      if (user.state === 'Fold') {
+      if (user.state === USER_STATE.FOLD) {
         result.isFolded = true
       }
     }
@@ -30,9 +30,8 @@ function getGameStateInfo(this: RoomHandler) {
 
   const currentUser = this.userList.filter((user) => user.username === sfsLoginDetails.username)
   const userSeatId = currentUser[0] ? currentUser[0].seatId : -1
-  const userSeated = !!currentUser[0] && !(currentUser[0]?.state === 'Reserved')
-  const userInGame =
-    !!currentUser[0] && !(currentUser[0]?.state === 'Reserved' || currentUser[0]?.state === 'Sitout')
+  const userSeated = !!currentUser[0] && !(currentUser[0]?.state === USER_STATE.RESERVED)
+  const userInGame = !!currentUser[0] && !(currentUser[0]?.state === USER_STATE.RESERVED || currentUser[0]?.state === USER_STATE.SITOUT)
 
   return {
     handStrength: null,
