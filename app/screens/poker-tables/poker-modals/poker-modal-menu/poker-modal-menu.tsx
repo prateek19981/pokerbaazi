@@ -184,8 +184,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       if (commonModalRef?.current) {
         commonModalRef.current.show({
           message: translate('pokerTable.leaveSeatInfoMessage'),
+          note: translate('pokerTable.leaveSeatInfoNote'),
           buttons: [
-            { label: 'Okay', handler: leaveSeatHandler },
+            { label: 'Leave Seat', handler: leaveSeatHandler, customStyle: { backgroundColor: colors.palette.green04 } },
             { label: 'Cancel', handler: hideCommonModal },
           ],
         })
@@ -272,8 +273,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       if (commonModalRef?.current) {
         commonModalRef.current.show({
           message: translate('pokerTable.exitTableInfoMessage'),
+          note: translate('pokerTable.leaveSeatInfoNote'),
           buttons: [
-            { label: 'Okay', handler: exitTableHandler, debounceDelay: DEBOUNCE_DELAY },
+            { label: 'Okay', handler: exitTableHandler, debounceDelay: DEBOUNCE_DELAY, customStyle: { backgroundColor: colors.palette.green04 } },
             { label: 'Cancel', handler: hideCommonModal },
           ],
         })

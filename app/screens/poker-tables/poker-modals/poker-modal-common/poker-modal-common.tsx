@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomPressable, CustomText, ModalType, SwipeModal } from '@components'
+import { CustomPressable, CustomText, ModalAnimation, ModalType, SwipeModal } from '@components'
 
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
@@ -27,7 +27,8 @@ enum MESSAGE_ID {
 
 const initialModalData = {
   header: '',
-  description: ''
+  description: '',
+  note: ''
 }
 
 enum TEXT_ALIGNMENT {
@@ -83,7 +84,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         buttons,
         description: data.message,
         header: 'Rebuy',
-        id: MESSAGE_ID.NO_BALANCE
+        id: MESSAGE_ID.NO_BALANCE,
+        note: ''
       }
     } else {
       data = {
@@ -93,7 +95,8 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         secondHeader: data.secondHeader,
         secondDescription: data.secondDescription,
         footerText: data.footerText,
-        leftAlign: data.leftAlign || false
+        leftAlign: data.leftAlign || false,
+        note: data.note || ''
       }
     }
 
@@ -104,7 +107,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
     }
 
     toggleDescriptionAlignment(data.leftAlign ? TEXT_ALIGNMENT.LEFT : TEXT_ALIGNMENT.CENTER)
-    setModalData({ header: data.header || '', description: data.description || '' })
+    setModalData({ header: data.header || '', description: data.description || '', note: data.note || '' })
 
     messageId.current = data.id
     setButtons(data.buttons)
@@ -125,25 +128,40 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       onModalHide={hide}
       showHeader={false}
       contentContainerStyle={styles.Container}
+      containerStyle={styles.ModalContainer}
       modalStyle={styles.Modal}
-      modalType={ModalType.NON_ANIMATED}
+      enableSwipe={true}
+      modalType={ModalType.REANIMATED}
+      inOutAnimation={ModalAnimation.SPRING}
+      springConfig={{ mass: 0.45 }}
     >
-
-      <CustomText style={styles.HeaderText}>{modalData.header}</CustomText>
+      <View style={styles.Header} >
+        <CustomText style={styles.HeaderText}>{modalData.header}</CustomText>
+      </View>
       <CustomText style={[styles.ContentText, { textAlign: descriptionAlignment }]}>{modalData.description}</CustomText>
       <SecondHeader ref={secondHeaderRef} />
-      <View style={styles.ContentContainer}>
-        {buttons.length ? buttons.map((item, index) => (
-          <CustomPressable
-            key={index}
-            style={styles.ButtonContainer}
-            onPress={item.handler}
-            useRn={true}
-            debounceDelay={item.debounceDelay}
-          >
-            <CustomText style={styles.ButtonText}>{item.label}</CustomText>
-          </CustomPressable>
-        )) : null}
+      {modalData?.note
+        ? <View style={styles.NoteContainer}>
+            <CustomText style={styles.NoteHeading}>Note: </CustomText>
+            <CustomText style={styles.Note}>{modalData.note}</CustomText>
+          </View>
+        : null
+      }
+      <View style={styles.ButtonsContainer}>
+        {buttons.length
+          ? buttons.map((item, index) => (
+            <CustomPressable
+              key={index}
+              style={[styles.ButtonContainer, item?.customStyle]}
+              onPress={item.handler}
+              useRn={true}
+              debounceDelay={item.debounceDelay}
+            >
+              <CustomText style={[styles.ButtonText, item?.customTextStyle]}>{item.label}</CustomText>
+            </CustomPressable>
+          ))
+          : null
+        }
       </View>
 
     </SwipeModal>

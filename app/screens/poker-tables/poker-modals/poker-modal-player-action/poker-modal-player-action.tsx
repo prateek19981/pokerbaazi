@@ -11,6 +11,7 @@ import { LOBBY_ID } from '@constants'
 import { config } from '@config'
 import { Sentry } from '@services'
 import { ActionButton, ActionButtonAof } from './components'
+import { colors } from '@theme'
 
 export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerActionProps> = memo(
   forwardRef((props, ref) => {
@@ -73,7 +74,10 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
       if (actionData?.check) {
         commonModalRef.current?.show({
           message: translate('pokerTable.cardFoldingInfoMessage'),
-          buttons: [{ label: 'Okay', handler: fold }, { label: 'Cancel', handler: hideCommonModal }]
+          buttons: [
+            { label: 'Fold Hand', handler: fold, customStyle: { backgroundColor: colors.palette.redAE3 } },
+            { label: 'Cancel', handler: hideCommonModal }
+          ]
         })
         return
       }
