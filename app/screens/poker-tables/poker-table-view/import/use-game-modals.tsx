@@ -22,6 +22,7 @@ import {
   PokerModalDealAction,
   PokerModalDeal,
   PokerModalDealMessage,
+  PokerModalHandStrength,
   PokerModalHandStrengthMeter,
   PokerModalFindingOpponents,
   PokerModalHandId,
@@ -124,7 +125,11 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyAddOnAction) && table.isTourney && <PokerModalAddOnAction ref={modals.addOnAction} table={table} />}
       {/* PokerModalTourneyMessage is also used for showing Maintenance Message on Cash Tables */}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && <PokerModalTourneyMessage ref={modals.tourneyMessage} sharedComponents={sharedComponents} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalMeter) && <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalMeter) && (
+        table.isTutorial
+          ? <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter} />
+          : <PokerModalHandStrength modals={modals} table={table} ref={modals.handStrengthMeter} />
+      )}
 
       {(Device.isRelease || gameTableComponentsConfig.modalHandId) && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
 
