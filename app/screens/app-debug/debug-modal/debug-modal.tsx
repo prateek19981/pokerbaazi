@@ -1,11 +1,11 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { PanGestureHandler } from 'react-native-gesture-handler'
-import Animated, { useAnimatedGestureHandler, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
+import { Gesture, GestureDetector } from 'react-native-gesture-handler'
+import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { CustomImage, CustomPressable, CustomText } from '@components'
+import { CustomImage, CustomText, CustomTouchable } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { makeStyles } from './debug-modal.styles'
@@ -29,29 +29,31 @@ const DebugButton = React.memo(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const translateX = useSharedValue(MAX_TRANSLATE_X)
-  const translateY = useSharedValue((Device.screenHeight - BUTTON_SIZE) / 2)
+  const translateX = useSharedValue(MAX_TRANSLATE_X, true)
+  const translateY = useSharedValue((Device.screenHeight - BUTTON_SIZE) / 2, true)
+  const scale = useSharedValue(1, true)
 
-  const onGestureEvent = useAnimatedGestureHandler({
-    onStart: (_, ctx:any) => {
-      ctx.startX = translateX.value
-      ctx.startY = translateY.value
-    },
+  const offset = useSharedValue({ x: 0, y: 0 })
 
-    onActive: (event, ctx) => {
-      translateX.value = Math.min(Math.max(ctx.startX + event.translationX, MIN_TRANSLATE_X), MAX_TRANSLATE_X)
-      translateY.value = Math.min(Math.max(ctx.startY + event.translationY, MIN_TRANSLATE_Y), MAX_TRANSLATE_Y)
-    },
-
-    onEnd: () => {
+  const panGesture = useMemo(() => Gesture.Pan()
+    .onStart(() => {
+      offset.value = { x: translateX.value, y: translateY.value }
+      scale.value = withSpring(0.5)
+    })
+    .onChange(({ translationX, translationY }) => {
+      scale.value = withSpring(2)
+      translateX.value = Math.min(Math.max(offset.value.x + translationX, MIN_TRANSLATE_X), MAX_TRANSLATE_X)
+      translateY.value = Math.min(Math.max(offset.value.y + translationY, MIN_TRANSLATE_Y), MAX_TRANSLATE_Y)
+    })
+    .onFinalize(({ velocityX }) => {
       if (Math.abs(translateX.value - MIN_TRANSLATE_X) > Math.abs(MAX_TRANSLATE_X - translateX.value)) {
-        translateX.value = withSpring(MAX_TRANSLATE_X)
+        translateX.value = withSpring(MAX_TRANSLATE_X, { velocity: velocityX })
       } else {
-        translateX.value = withSpring(MIN_TRANSLATE_X)
+        translateX.value = withSpring(MIN_TRANSLATE_X, { velocity: velocityX })
       }
-    }
-
-  })
+      scale.value = withSpring(1)
+    })
+  , [])
 
   const animatedStyle = useAnimatedStyle(() => {
     return {
@@ -61,6 +63,7 @@ const DebugButton = React.memo(() => {
       transform: [
         { translateX: translateX.value },
         { translateY: translateY.value },
+        { scale: scale.value },
       ],
     }
   })
@@ -70,13 +73,13 @@ const DebugButton = React.memo(() => {
   }).current
 
   return (
-    <PanGestureHandler onGestureEvent={onGestureEvent}>
+    <GestureDetector gesture={panGesture}>
       <Animated.View style={animatedStyle}>
-        <CustomPressable useRn={true} style={styles.Button} onPress={onOpenOptions}>
+        <CustomTouchable useRn={false} onPress={onOpenOptions}>
           <CustomImage style={styles.AppVersionLogo} source={images['image_bug']} />
-        </CustomPressable>
+        </CustomTouchable>
       </Animated.View>
-    </PanGestureHandler>
+    </GestureDetector>
   )
 }, () => true)
 
@@ -110,9 +113,9 @@ export const DebugModal = observer(() => {
     return (
       <BackgroundView style={Device.isIOS ? styles.ContainerIOS : styles.Container}>
         <AppDebug />
-        <CustomPressable useRn={true} style={styles.CloseButton} onPress={onCloseOptions}>
+        <CustomTouchable useRn={true} style={styles.CloseButton} onPress={onCloseOptions}>
           <CustomText style={styles.CloseButtonText}>X</CustomText>
-        </CustomPressable>
+        </CustomTouchable>
       </BackgroundView>
     )
   } else if (showDebugButton) {

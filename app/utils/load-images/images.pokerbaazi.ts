@@ -173,7 +173,7 @@ export const images = {
   'image_tables': getSource(require('../../screens/home-tourney-details/assets/tables.png')),
   'image_table_link': getSource(require('../../components/common-assets/table-link-image.webp')),
   'light_bulb': getSource(require('../../screens/home-tourney-details/assets/light-bulb.png')),
-  'image_bug': getSource(require('../../screens/lobby-drawer/assets/bug.png')),
+  'image_bug': getSource(require('../../screens/lobby-drawer/assets/bug.webp')),
   'image_bounty_won': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner/assets/bounty-won-image.png')),
   'image_bounty_ko': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner/assets/bounty-knocked-out-image.png')),
   'image_tournament_rank': getSource(

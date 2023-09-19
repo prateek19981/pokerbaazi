@@ -1,6 +1,14 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import { View } from 'react-native'
-import Animated, { runOnJS, scrollTo, useAnimatedRef, useAnimatedScrollHandler, useAnimatedStyle, useDerivedValue, useSharedValue } from 'react-native-reanimated'
+import Animated, {
+  runOnJS,
+  scrollTo,
+  useAnimatedRef,
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useDerivedValue,
+  useSharedValue,
+} from 'react-native-reanimated'
 
 import { Device } from '@utils'
 import { CustomTabViewProps } from './custom-tab-view.props'
@@ -36,14 +44,14 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   const isCircularRequired = isCircular && tabsData.length > 1
 
   const sceneViewContainerRef = useAnimatedRef<Animated.ScrollView>()
-  const scrollX = useSharedValue(0)
-  const initialScrollOffset = useSharedValue(0)
-  const firstTab = useSharedValue(0)
-  const lastTab = useSharedValue(0)
-  const currentTabsLength = useSharedValue(1)
-  const activeIndex = useSharedValue(0)
+  const scrollX = useSharedValue(0, true)
+  const initialScrollOffset = useSharedValue(0, true)
+  const firstTab = useSharedValue(0, true)
+  const lastTab = useSharedValue(0, true)
+  const currentTabsLength = useSharedValue(1, true)
+  const activeIndex = useSharedValue(0, true)
 
-  const circularRequired = useSharedValue(false)
+  const circularRequired = useSharedValue(false, true)
 
   const position = useDerivedValue(() => scrollX.value / width)
 

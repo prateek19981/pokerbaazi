@@ -1,15 +1,7 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'react'
 import { View } from 'react-native'
-import { PanGestureHandler } from 'react-native-gesture-handler'
-import Animated, {
-  runOnJS,
-  useAnimatedGestureHandler,
-  useAnimatedReaction,
-  useAnimatedStyle,
-  useDerivedValue,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated'
+import { Gesture, GestureDetector } from 'react-native-gesture-handler'
+import Animated, { runOnJS, useAnimatedReaction, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
 
 import { Device } from '@utils'
 import { CustomTabViewProps } from './custom-tab-view.props'
@@ -51,14 +43,11 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   const currentTabsLength = useSharedValue(1, true)
   const activeIndex = useSharedValue(0, true)
 
-  const circularRequired = useSharedValue(false, true)
-
-  const position = useDerivedValue(() => -(scrollX.value / width))
+  const offsetX = useSharedValue(0, true)
 
   const tabPositionData = useRef({
     activeIndex: 0,
     initialScrollOffset: 0,
-    isCircularRequired: false,
   }).current
 
   const setActiveTabIndex = useRef((index, animated = true) => {
@@ -74,10 +63,8 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
   useEffect(() => {
 
-    tabPositionData.isCircularRequired = isCircular && tabsData.length > 1
-    tabPositionData.initialScrollOffset = tabPositionData.isCircularRequired ? width : 0
+    tabPositionData.initialScrollOffset = isCircularRequired ? width : 0
 
-    circularRequired.value = tabPositionData.isCircularRequired
     initialScrollOffset.value = tabPositionData.initialScrollOffset
 
     if (currentTabsLength.value > tabsData.length) {
@@ -89,38 +76,38 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
   }, [tabsData.length])
 
-  const onGestureEvent = useAnimatedGestureHandler({
-    onStart: (_, ctx:any) => {
-      ctx.startX = scrollX.value
-    },
-    onActive: (event, ctx) => {
+  const panGesture = useMemo(() => Gesture.Pan()
+    .activeOffsetX([-10, 10])
+    .activeOffsetY([-1000000, 1000000])
+    .enabled(isCircularRequired)
+    .onStart(() => {
+      offsetX.value = scrollX.value
+    })
+    .onChange(({ translationX }) => {
       if (currentTabsLength.value > 1) {
-        const newValue = event.translationX + ctx.startX
+        const newValue = translationX + offsetX.value
         if (newValue <= initialScrollOffset.value && newValue >= -(width * currentTabsLength.value)) {
           scrollX.value = newValue
         }
-      }
-    },
-    onEnd: (event) => {
+      } })
+    .onFinalize(({ velocityX }) => {
       let finalValue = Math.round(scrollX.value / width) * width
-      let duration
-      if (Math.abs(event.velocityX) > 300) {
-        if (event.velocityX > 0) {
+      if (Math.abs(velocityX) > 300) {
+        if (velocityX > 0) {
           finalValue = Math.round((scrollX.value + width / 2) / width) * width
         } else {
           finalValue = Math.round((scrollX.value - width / 2) / width) * width
         }
-        duration = (finalValue - scrollX.value) / (event.velocityX / 500)
       }
-      scrollX.value = withTiming(finalValue, duration ? { duration } : undefined)
-    },
-  })
+      scrollX.value = withSpring(finalValue, { velocity: (velocityX * 1.5), overshootClamping: true })
+    })
+  , [isCircularRequired])
 
   useAnimatedReaction(
     () => scrollX,
     (scrollX) => {
 
-      if (circularRequired.value) {
+      if (isCircularRequired) {
 
         const distanceToEdge = Math.abs(scrollX.value % width)
         if (Math.abs(distanceToEdge) <= 2 || Math.abs(width - distanceToEdge) <= 2) {
@@ -149,7 +136,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
         activeIndex.value = newIndex
         runOnJS(onActiveIndexChange)(newIndex)
       }
-    })
+    }, [isCircularRequired])
 
   const animatedStyle = useAnimatedStyle(() => {
     return (
@@ -170,33 +157,29 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
     return (
       <>
-        {renderTabs({ position, animationType: 'REANIMATED' })}
-
-        <PanGestureHandler
-          onGestureEvent={onGestureEvent}
-          enabled={isCircularRequired}
-          activeOffsetX={[-10, 10]}
-          activeOffsetY={[-1000000, 1000000]}
-        >
-          <Animated.View style={animatedStyle}>
-            {isCircularRequired ? <View style={styles.EmptyView} /> : null}
-            {tabsData.map((item, index) => {
-              return (
-                <TabScreen key={`tab-view-${item.id || index}`}
-                  item={item}
-                  index={index}
-                  isCircular={isCircular}
-                  renderScreen={renderScreen}
-                  isFirstTab={index === 0}
-                  isLastTab={index === tabsData.length - 1}
-                  currentTabsLength={currentTabsLength}
-                  firstTab={firstTab}
-                  lastTab={lastTab}
-                />)
-            })}
-            {isCircularRequired ? <View style={styles.EmptyView} /> : null}
-          </Animated.View>
-        </PanGestureHandler>
+        <View style={styles.ScenesContainer}>
+          <GestureDetector gesture={panGesture}>
+            <Animated.View style={animatedStyle}>
+              {isCircularRequired ? <View style={styles.EmptyView} /> : null}
+              {tabsData.map((item, index) => {
+                return (
+                  <TabScreen key={`tab-view-${item.id || index}`}
+                    item={item}
+                    index={index}
+                    isCircular={isCircular}
+                    renderScreen={renderScreen}
+                    isFirstTab={index === 0}
+                    isLastTab={index === tabsData.length - 1}
+                    currentTabsLength={currentTabsLength}
+                    firstTab={firstTab}
+                    lastTab={lastTab}
+                  />)
+              })}
+              {isCircularRequired ? <View style={styles.EmptyView} /> : null}
+            </Animated.View>
+          </GestureDetector>
+        </View>
+        {renderTabs({ position: activeIndex, animationType: 'REANIMATED' })}
       </>
     )
   }, [tabsData.length])

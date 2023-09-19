@@ -24,20 +24,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingTop: 100,
   } as ViewStyle,
 
-  Button: {
-    height: '100%',
-    width: '100%',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.inverseBlackWhiteColor,
-    borderColor: colors.inverseWhiteBlackColor,
-    borderWidth: 1,
-    borderRadius: 50
-  } as ViewStyle,
-
   AppVersionLogo: {
-    width: 30,
-    height: 30,
+    width: 50,
+    height: 50,
     resizeMode: 'contain',
   } as ImageStyle,
 
