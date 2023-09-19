@@ -9,7 +9,10 @@ function getSplitPotsInfo(this: RoomHandler, params: any) {
   }
 
   if (params.potAmountListRit) {
-    result.gamePotsRit = params.potAmountListRit
+    // result.gamePotsRit = params.potAmountListRit
+    result.gamePots.forEach((pot, index) => {
+      result.gamePots[index] = pot * 2
+    })
   }
 
   result.timestamp = params.timestamp

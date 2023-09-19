@@ -1,4 +1,4 @@
-import React, { Ref, forwardRef, useImperativeHandle, useRef } from 'react'
+import React, { Ref, forwardRef, useImperativeHandle, useRef, useMemo } from 'react'
 import { ViewStyle, StyleProp, TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, AnimateStyle, Extrapolate, interpolate, useSharedValue, useAnimatedStyle } from 'react-native-reanimated'
 import { Device, images, isNumber, TOGGLE, RANDOM, animateTiming, AnimationConfig } from '@utils'
@@ -8,6 +8,8 @@ import { styles, BET_CHIP_HEIGHT, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from '
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { useStores } from '@models'
 import { ReanimatedCustomImage } from '@components'
+import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
+import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
 
 export interface BlockBankWinRef {
   timeline: SharedValue<number>
@@ -341,6 +343,7 @@ export interface BlockBankChipsProps {
   duration: DURATION_TYPE
   points: PlayerPoints,
   blocksNotInitialized: Animated.SharedValue<boolean>,
+  table: PokerTableView | PokerTableViewNew
 }
 
 interface BlockBankChipsInternalChips extends BlockBankChipRef {
@@ -367,6 +370,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     points,
     blocksNotInitialized,
     duration: DURATION,
+    table
   } = props
 
   const store = useStores()
@@ -675,6 +679,12 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     },
   }))
 
+  const MAX_POT_COUNT = useMemo(() =>
+    (table?.newGameEngine || table?.isTourney)
+      ? (points.seats.length - 1)
+      : (points.seats.length - 1) * 2
+  , [])
+
   const components = points.chips.map((point, index) => {
     const key = `block-win-chip-${index}`
     return (
@@ -687,7 +697,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       />
     )
   }).concat(
-    Array(14).fill(0).map((_, index) => {
+    Array(MAX_POT_COUNT).fill(0).map((_, index) => {
       const key = `block-bet-pot-${index}`
       const type = getChipType(index)
       const { section, sectionIndex, row, column } = getPotInfo(index)
