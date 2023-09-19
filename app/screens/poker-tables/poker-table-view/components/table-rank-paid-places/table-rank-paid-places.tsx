@@ -1,55 +1,49 @@
 import { View } from 'react-native'
-import React, { forwardRef, Ref, useImperativeHandle, useRef, useEffect } from 'react'
+import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
 import { styles } from './table-rank-paid-places.styles'
-import { CustomImage, CustomTextInput } from '@components'
+import { CustomImage, CustomText } from '@components'
 import { images } from '@utils'
 import { TableRankAndPaidPlacesProps, TableRankAndPaidPlacesRef } from './table-rank-paid-places.props'
 
-export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
-  props: TableRankAndPaidPlacesProps,
-  ref: Ref<TableRankAndPaidPlacesRef>,
-) => {
-  const { table } = props
-  const rankRef = useRef(null)
-  const rankTextRef = useRef(null)
-  const rankValueRef = useRef(null)
-  const paidPlacesRef = useRef(null)
-  const promotionNameRef = useRef(null)
+const DEFAULT_LEADERBOARD_DATA = {
+  rank: '',
+  promotion: '',
+  paid: ''
+}
 
-  useEffect(() => {
-    rankRef.current?.setNativeProps({ display: 'none' })
-  }, [])
+export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((props: TableRankAndPaidPlacesProps, ref: Ref<TableRankAndPaidPlacesRef>) => {
 
-  const showLeaderboardData = useRef((data) => {
+  const [leaderboardData, setLeaderboardData] = useState(DEFAULT_LEADERBOARD_DATA)
+
+  const showLeaderboardData = useCallback((data) => {
+
     const { userRank, paidPlaces, promotionName } = data || {}
-    if (userRank) {
-      rankTextRef.current?.setNativeProps({ text: `Rank` })
-      rankValueRef.current?.setNativeProps({ text: `${userRank}` })
-      promotionNameRef.current?.setNativeProps({ text: `${promotionName?.toUpperCase() || ''}` })
-      rankRef.current?.setNativeProps({ display: 'flex' })
-    } else {
-      rankRef.current?.setNativeProps({ display: 'none' })
-    }
-    if (paidPlaces) {
-      paidPlacesRef.current?.setNativeProps({ display: 'flex' })
-      paidPlacesRef.current?.setNativeProps({ text: ` | ${paidPlaces} Paid` })
-    } else {
-      paidPlacesRef.current?.setNativeProps({ display: 'none' })
-    }
-  }).current
+    const paid = paidPlaces ? ` | ${paidPlaces} Paid` : ''
+    const promotion = userRank ? String(promotionName?.toUpperCase()) || '' : ''
+    const rank = userRank ? String(userRank) : ''
+
+    setLeaderboardData({ promotion, rank, paid })
+  }, [leaderboardData])
 
   useImperativeHandle(ref, () => ({ showLeaderboardData }))
 
+  if (!leaderboardData.rank) {
+    return null
+  }
+
   return (
-    <View style={styles.Center} ref={rankRef}>
-      <View style={styles.CashRoyaleBackground}>
-        <CustomTextInput ref={promotionNameRef} style={styles.promotionName} editable={false} underlineColorAndroid={null} />
-      </View>
+    <View style={styles.Center}>
+      {leaderboardData.promotion
+        ? <View style={styles.CashRoyaleBackground}>
+            <CustomText style={styles.promotionName}>{leaderboardData.promotion}</CustomText>
+          </View>
+        : null
+      }
       <View style={styles.RankAndTotalPaid}>
-        <CustomTextInput ref={rankTextRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={null} />
+        <CustomText style={styles.RankAndTotalPaidText}>{`Rank `}</CustomText>
         <CustomImage style={styles.RankIcon} source={images['show_rank']} resizeMode={'contain'} />
-        <CustomTextInput ref={rankValueRef} style={styles.Rank} editable={false} underlineColorAndroid={null} />
-        <CustomTextInput ref={paidPlacesRef} style={styles.RankAndTotalPaidText} editable={false} underlineColorAndroid={null} />
+        <CustomText style={styles.Rank}>{leaderboardData.rank}</CustomText>
+        {leaderboardData.paid ? <CustomText style={styles.RankAndTotalPaidText}>{leaderboardData.paid}</CustomText> : null}
       </View>
     </View>
   )

@@ -115,28 +115,12 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
   }, [table])
 
   const showBlocks = (duration = FADE_DURATION) => {
-    // return new Promise((resolve) => {
-    //   blocksVisibility.value = withTiming(1, { duration }, function() { runOnJS(resolve)(null) })
-    //   blocksNotInitialized.value = false
-    // })
     blocksNotInitialized.value = false
   }
 
   const hideBlocks = (duration = FADE_DURATION) => {
-    // return new Promise((resolve) => {
-    //   blocksVisibility.value = withTiming(0, { duration }, function() { runOnJS(resolve)(null) })
-    //   blocksNotInitialized.value = true
-    // })
     blocksNotInitialized.value = true
   }
-
-  // const containerStyle = useAnimatedStyle(() => ({
-  //   opacity: blocksVisibility.value
-  // }))
-  //
-  // const shiftSeatsContainerStyle = useAnimatedStyle(() => ({
-  //   opacity: points.emergenceTimeline.value
-  // }))
 
   const cachedBlocks = useMemo(() => {
 
@@ -150,7 +134,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
     return (
       <View ref={blocksRef} style={styles.Container} onLayout={onBlocksLayout}>
         {(Device.isRelease || gameTableComponentsConfig.blockTimeExtra) && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />}
-        {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
+        {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} table={table} />}
         {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table} duration={DURATION_BLOCKS} />}
         {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}

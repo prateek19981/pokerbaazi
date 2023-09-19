@@ -1433,7 +1433,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-details-set-data') {
         blocks.details?.current?.setData(params)?.catch(onCatch)
       } else if (event === 'table-details-set-server-name') {
-        blocks.details?.current?.setServerName(params.serverAddress)
+        modals.gameInfo?.current?.setServerName(params.serverAddress)
       } else if (event === 'table-buy-in-open') {
         modals.buyIn.current.show(gameState, null, true, table.tableIndex)
       } else if (event === 'table-buy-in-hide') {
@@ -1525,7 +1525,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-hide-finding-opponents') {
         modals.findingOpponents?.current?.hide()
       } else if (event === 'table-zoom-update-hand-id') {
-        modals.handId?.current?.updateHandId(params.message)
+        modals.gameInfo?.current?.updateHandId(params.message)
       } else if (event === 'table-player-zoom-fold') {
         // TODO: [AVNEET] Remove when tested (moved this logic to play when showing finding opponents modal)
         // play('zoomFastFold').then(() => {})
@@ -1552,9 +1552,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.reviewHandRanking?.current?.hide()
       } else if (event === 'table-player-change-raise-amount') {
         store.PokerTables.activeTable?.setRaisedAmount?.(params)
-      } else if (event === 'table-show-your-seat-image') {
-        blocks.details.current?.toggleYourSeatImage(params)
-        blocks.details.current?.rotate()
       } else if (event === 'table-show-hand-strength-meter') {
         modals.handStrengthMeter.current?.show()
       } else if (event === 'table-close-tutorial') {

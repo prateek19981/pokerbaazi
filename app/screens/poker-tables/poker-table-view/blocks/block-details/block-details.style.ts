@@ -19,31 +19,6 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_BLOCKS.DETAILS
   } as ViewStyle,
 
-  TableName: {
-    color: colors.palette.whiteFF,
-    marginRight: 8 * Device.tableScale,
-    fontSize: 10,
-    fontFamily: fonts.regular,
-    opacity: DETAILS_OPACITY
-  } as TextStyle,
-
-  YourSeatContainer: {
-    position: 'relative',
-    top: 80 * Device.tableScale,
-    alignItems: 'center'
-  },
-
-  YourSeatImage: {
-    height: Device.screenWidth / 3.3,
-    width: Device.screenWidth / 3.3,
-  },
-
-  downArrowLottie: {
-    top: 8 * Device.tableScale,
-    width: 50,
-    height: 50,
-  },
-
   BackgroundContainer: {
     position: 'absolute',
     top: 110 * Device.tableScale,
@@ -51,9 +26,12 @@ export const styles = StyleSheet.create({
     width: PLAYER_WIDTH * 2.9,
   },
 
-  TutorialSeatBackground: {
-    width: '100%',
-    height: '100%'
-  },
+  TableName: {
+    color: colors.palette.whiteFF,
+    marginRight: 8 * Device.tableScale,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    opacity: DETAILS_OPACITY
+  } as TextStyle,
 
 })

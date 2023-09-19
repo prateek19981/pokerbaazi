@@ -25,7 +25,7 @@ import {
   PokerModalHandStrength,
   PokerModalHandStrengthMeter,
   PokerModalFindingOpponents,
-  PokerModalHandId,
+  PokerModalGameInfo,
   PokerModalStraddle
 } from '../../poker-modals'
 import { LobbyBuyInModal } from '../../../home-cash-games/components/lobby-buyin-modal/lobby-buyin-modal'
@@ -63,7 +63,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     handStrengthMeter: useRef(null),
     zoomBuyIn: useRef(null),
     findingOpponents: useRef<Blocks>(null),
-    handId: useRef(null),
+    gameInfo: useRef(null),
     straddle: useRef(null),
     narratorText: useRef(null),
     reviewHandRanking: useRef(null),
@@ -131,7 +131,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
           : <PokerModalHandStrength modals={modals} table={table} ref={modals.handStrengthMeter} />
       )}
 
-      {(Device.isRelease || gameTableComponentsConfig.modalHandId) && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalGameInfo) && !Device.isRelease && <PokerModalGameInfo ref={modals.gameInfo} table={table} />}
 
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
 
