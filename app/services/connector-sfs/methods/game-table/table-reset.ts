@@ -2,9 +2,10 @@ import { RoomHandler } from '../../connector'
 import { TABLE_RESET } from '../sfs-connector-methods'
 
 async function processResetData(this:RoomHandler, params) {
-  const result = { turnSeatId: null, handStrength: null, timestamp: 0 }
+  const gameHandId = this.parseInt(this.gameHandId)
+  const result = { turnSeatId: null, handStrength: null, timestamp: 0, gameHandId }
   const hideState = {
-    gameHandId: this.parseInt(this.gameHandId),
+    gameHandId,
     timestamp: null
   }
 

@@ -24,12 +24,20 @@ export class EventQueueManager {
     this.events.emit(type, event, params)
   }
 
-  checkInitEvent = () => {
-    return this.eventQueue.findIndex(event => event.type === 'table-init') >= 0
+  eventExist = (eventName : string) : EventQueue | boolean => {
+    const event = this.eventQueue.find(event => event.type === eventName)
+    if (event) {
+      return event
+    }
+    return !!event
   }
 
-  checkResetEvent = () => {
-    return this.eventQueue.findIndex(event => event.type === 'table-reset') >= 0
+  checkInitEvent = () : EventQueue | boolean => {
+    return this.eventExist('table-init')
+  }
+
+  checkResetEvent = () : EventQueue | boolean => {
+    return this.eventExist('table-reset')
   }
 
   addEventToQueue = (type: string, params?: any) => {

@@ -163,7 +163,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
         table.eventQueueManager.emit('model', event, params)
-        if (event === 'table-init' && table.eventQueueManager.checkResetEvent()) {
+        const resetEvent = table.eventQueueManager.checkResetEvent()
+        if (event === 'table-init' && resetEvent?.params?.gameHandId === params.gameHandId) {
           table.eventQueueManager.executeResetEvent()
         }
       }
@@ -264,7 +265,10 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
             blocks.showBlocks()
             table.setBlocksVisible(true)
 
-            if (table.eventQueueManager.checkResetEvent() && table.eventQueueManager.checkInitEvent()) {
+            const resetEvent = table.eventQueueManager.checkResetEvent()
+            const initEvent = table.eventQueueManager.checkInitEvent()
+
+            if (resetEvent && initEvent && resetEvent?.params?.gameHandId === initEvent?.params?.gameHandId) {
               table.eventQueueManager.executeInitEvent()
               table.eventQueueManager.executeResetEvent()
               table.c?.initRequest()
