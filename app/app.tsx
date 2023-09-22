@@ -15,8 +15,10 @@ import { initStore, RootStore, RootStoreProvider } from '@models'
 import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, PACK_VERSION, setRootNavigation, Storage, RequestTrace } from '@utils'
 import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, startNetworkLogging } from '@services'
 import { config } from '@config'
+
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
+
 interface AppProps {
   UIApplicationLaunchOptionsRemoteNotificationKey?: any
 }
@@ -24,7 +26,11 @@ interface AppProps {
 // `new NativeEventEmitter()` was called with a non-null argument without the required `addListener` method.
 // react-native-sound, hyper-sdk-react, TruecallerAuthPackage
 // https://stackoverflow.com/questions/69538962/new-nativeeventemitter-was-called-with-a-non-null-argument-without-the-requir
-LogBox.ignoreLogs(['new NativeEventEmitter', 'Non-serializable values were found in the navigation state'])
+LogBox.ignoreLogs([
+  'new NativeEventEmitter',
+  'Non-serializable values were found in the navigation state',
+  'POP_TO_TOP'
+])
 
 const apiTraces = new RequestTrace()
 

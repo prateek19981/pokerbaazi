@@ -1,10 +1,17 @@
 import { Alert, Linking } from 'react-native'
 import { parseBool } from '@baazi-games/js-common-utils'
 
-import { GAME_LIST_TYPE, FREEROLL_PRACTICE_TABS } from '@constants'
+import {
+  CASH_LOBBY_LISTING_SCREENS,
+  FREEROLL_PRACTICE_TABS,
+  GUEST_SCREENS,
+  PRACTICE_LOBBY_LISTING_SCREENS,
+  TOURNEY_LISTING_SCREENS,
+} from '../constants/navigation.constants'
+import { GAME_LIST_TYPE } from '../constants/games.contants'
 import { config } from '@config'
 import { colors } from '@theme'
-import { RNBranch, ChatBot } from '@services'
+import { ChatBot, RNBranch } from '@services'
 
 import { Storage } from '@baazi-games/rn-utils-storage'
 import { openFullInternalBrowser } from './in-app-browser'
@@ -13,8 +20,11 @@ import { translate } from '@translate'
 import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
 import { StackActions } from '@react-navigation/native'
 
-const GUEST_SCREENS = ['GuestLoginMobileNumber', 'GuestLoginCredentials', 'GuestRegisterInvite']
-const LOBBY_LISTING_SCREENS = ['HomeCashGames', 'HomeCashGamesAof', 'HomeCashGamesSuperHoldem', 'HomeCashGamesFlash', 'HomePracticeGames', 'HomeTourney', 'HomePrivateGames', 'HomeSitAndGo']
+const LOBBY_LISTING_SCREENS = [
+  ...CASH_LOBBY_LISTING_SCREENS,
+  ...TOURNEY_LISTING_SCREENS,
+  ...PRACTICE_LOBBY_LISTING_SCREENS,
+]
 
 export const REDIRECTION_TYPE = {
   SCREEN: 'SCREEN',

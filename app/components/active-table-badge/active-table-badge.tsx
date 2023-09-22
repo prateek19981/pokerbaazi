@@ -5,13 +5,21 @@ import { observer } from 'mobx-react-lite'
 import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { FREEROLL_PRACTICE_TABS, HAND_HISTORY_TABS, LEADERBOARD_TABS } from '@constants'
+import {
+  CASH_LOBBY_LISTING_SCREENS,
+  FREEROLL_PRACTICE_TABS,
+  HAND_HISTORY_TABS,
+  LEADERBOARD_TABS,
+  POKER_SCHOOL_SCREENS,
+  PRACTICE_LOBBY_LISTING_SCREENS,
+  TOURNEY_LISTING_SCREENS,
+} from '@constants'
 
 import { AnimationType, CustomPressable, CustomText } from '../custom-native-components'
 import { Icon } from '../icon'
 
 import { makeStyles } from './active-table-badge.style'
-import { Animated, View } from "react-native"
+import { Animated, View } from 'react-native'
 import { getGameNameFromGameState } from '@screens'
 
 interface ActiveTableBadgeProps {
@@ -30,12 +38,10 @@ if (Device.isSchool) {
 }
 
 const NormalScreens = [
-  'HomeCashGames', 'HomeCashGamesItemModal', // Cash Games
-  'HomeTourney', 'TAB1', 'TAB2', 'TAB3', 'TAB4', 'HomeTourneyRegistered', // Tournament Screens
-  'HomeSitAndGo', // Sit and Go
-  FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name, // Freeroll Practice Screens
-  'HomePrivateGames',
-  'PokerSchoolFreeLessons', 'PokerSchoolIndividualCourse', 'PokerSchoolVideoPlayer', 'PokerSchoolFreeQuizzes', // School Screens
+  ...CASH_LOBBY_LISTING_SCREENS,
+  ...TOURNEY_LISTING_SCREENS,
+  ...PRACTICE_LOBBY_LISTING_SCREENS,
+  ...POKER_SCHOOL_SCREENS,
   'CashierOffers', // Deposit Offers
   'DrawerMyCareer', // My Career
   'Deposits', 'Withdrawals', 'Fantasy Cricket', 'Commission', 'TDS', 'Bonus', 'Rewards', 'Tournament Figures', // My Transactions
