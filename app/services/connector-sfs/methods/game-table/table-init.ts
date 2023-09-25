@@ -152,6 +152,8 @@ function getUserCaption(this: RoomHandler, user) {
     return 'sitOut'
   } else if (user.lastAction === 'Fold') {
     return 'fold'
+  } else if (user.caption === 'Disconnected' && !user.isPlaying) {
+    return 'disconnectedNotPlaying'
   } else if (user.caption === 'Inuse') {
     return this.roomProperties?.gameType === GAME_TYPE.ZOOM_GAME ? 'none' : user.isPlaying ? 'none' : 'waitingForBlinds'
   } else {
@@ -178,7 +180,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
         this.previousUserSeatId = this.previousUserSeatId ?? user.seatId - 1
         Logger.log(`Previous user seat id set - ${this.previousUserSeatId}`)
       } else {
-        cards = ['fold', 'sitOut', 'waitingForBlinds'].includes(state) || !params.gameInitResponseData ? [] : getOtherUserCards.call(this, params, user.seatId)
+        cards = ['fold', 'sitOut', 'waitingForBlinds', 'disconnectedNotPlaying'].includes(state) || !params.gameInitResponseData ? [] : getOtherUserCards.call(this, params, user.seatId)
       }
       const userData = getUserData.call(this, user.userName)
 
