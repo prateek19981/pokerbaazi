@@ -54,6 +54,7 @@ export const EmojiPreset = {
     { image: images.emoji_image_109, id: 109 },
     { image: images.emoji_image_110, id: 110 },
     { image: images.emoji_image_111, id: 111 },
+    { image: images.emoji_image_112, id: 112 },
   ],
 
 }

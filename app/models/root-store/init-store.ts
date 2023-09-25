@@ -101,6 +101,7 @@ export async function initStore() {
           save = {
             pokerTableSettings: snapshot.pokerTableSettings,
             emojiUsed: snapshot.emojiUsed,
+            throwableUsed: snapshot.throwableUsed,
             recentlyPlayedCashGames: snapshot.recentlyPlayedCashGames,
             rabbitTapEmoji: snapshot.rabbitTapEmoji,
           }

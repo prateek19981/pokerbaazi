@@ -1,15 +1,14 @@
-import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useRef } from 'react'
 
-import { convertNumberToCommasKLC, TRACK_EVENTS, trackCustomEventFirebase, getGameListType, trackEventCleverTap, Device } from '@utils'
+import { convertNumberToCommasKLC, Device, getGameListType, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { GameVariants, GAME_LIST_TYPE, SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { GAME_LIST_TYPE, GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 
 import { PlayerInfo } from './poker-modal-player-info'
 import { NotesInput } from './poker-modal-player-notes'
 import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-import { EmojiPreset } from './poker-modal-player-details.presets'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { AppLanguage } from '../../../../models/app-state'
@@ -99,20 +98,6 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
   const store = useStores()
   const currentUserSeatId = useRef(null)
   const currGameState = useRef(null)
-
-  // Emojis Sorting
-  const emojiClickCounter = useRef(store.PokerTables.emojiUsed.counter)
-  const emojis = [...EmojiPreset.emojis].sort(
-    (a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`],
-  )
-  const [emojiData, setEmojiData] = useState(emojis)
-
-  // Throwables Sorting
-  const throwableClickCounter = useRef(store.PokerTables.throwableUsed.counter)
-  const throwables = [...EmojiPreset.throwingObjects].sort(
-    (a, b) => store.PokerTables.throwableUsed[`emojiId-${b.id}`] - store.PokerTables.throwableUsed[`emojiId-${a.id}`],
-  )
-  const [throwableData, setThrowableData] = useState(throwables)
 
   const playerInfoModalRef = useRef(null)
   const notesInputModalRef = useRef(null)
@@ -275,16 +260,6 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
     const stakeInBB = store.PokerTables.getFormattedBalance(stake, gameBigBlind, isTourney, true)
 
-    if (emojiClickCounter.current !== store.PokerTables.emojiUsed.counter) { // Sorting out most frequent emojis to show in front in modal
-      emojiClickCounter.current = store.PokerTables.emojiUsed.counter
-      setEmojiData([...EmojiPreset.emojis].sort((a, b) => store.PokerTables.emojiUsed[`emojiId-${b.id}`] - store.PokerTables.emojiUsed[`emojiId-${a.id}`]))
-    }
-
-    if (throwableClickCounter.current !== store.PokerTables.throwableUsed.counter) { // Sorting out most frequent throwables to show in front in modal
-      throwableClickCounter.current = store.PokerTables.throwableUsed.counter
-      setThrowableData([...EmojiPreset.throwingObjects].sort((a, b) => store.PokerTables.throwableUsed[`emojiId-${b.id}`] - store.PokerTables.throwableUsed[`emojiId-${a.id}`]))
-    }
-
     const isOpponent = userSeatId !== seatId
 
     const table = store.PokerTables.activeTable
@@ -371,11 +346,9 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
           onPressColorTag={onColorTagPress}
           onEmojiPress={onEmojiPress}
           onThrowingObjectPress={onThrowingObjectPress}
-          emojiData={emojiData}
           playerNoteTextRef={playerNoteTextRef}
           colorRefs={colorRefs}
           onInfoIconPress={onInfoIconPress}
-          throwingObjects={throwableData}
           onPressWhatAreStats={onPressWhatAreStats}
         />
         <NotesInput

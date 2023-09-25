@@ -435,6 +435,13 @@ export const images = {
   'emoji_image_111': getSource(
     require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-111.webp'),
   ),
+  'emoji_image_112': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-112.webp'),
+  ),
+
+  'emoji_image_new_tag': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-new-tag.webp'),
+  ),
 
   'image_paper_plane': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-chat/assets/paper-plane.png')),
   'image_report_abuse': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-chat/assets/report-abuse.png')),

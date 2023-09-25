@@ -43,6 +43,7 @@ import { tutorialEnableConfig } from './tutorial-enable-config'
 import { sitAndGoConfig } from './static-sit-and-go-config'
 import { myCareerConfig } from './static-my-career-config'
 import { emojiConfig } from './static-emoji-config'
+import { throwableConfig } from './static-throwable-config'
 import { ngeSelectedEnvConfig, ngeEnvConfig } from './static-nge-env-config'
 import { userAvatarConfig } from './static-user-avatar-config'
 import { personalisedTargetHomeConfig } from './personalised-target-home-config'
@@ -104,6 +105,7 @@ export const AppStaticConfigData = {
   tutorialUsersData,
   myCareerConfig,
   emojiConfig,
+  throwableConfig,
   userAvatarConfig,
   ngeSelectedEnvConfig,
   personalisedTargetHomeConfig,
@@ -207,6 +209,8 @@ const staticConfigActions = (self) => ({
         if (data.myCareerConfig) self.myCareerConfig = data.myCareerConfig
 
         if (data.emojiConfig) self.emojiConfig = data.emojiConfig
+
+        if (data.throwableConfig) self.throwableConfig = data.throwableConfig
 
         if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
 
@@ -372,6 +376,7 @@ export const AppStaticConfigModel = types
     tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
     myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
     emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
+    throwableConfig: types.frozen<any>(AppStaticConfigData.throwableConfig),
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
     ngeSelectedEnvConfig: types.frozen(AppStaticConfigData.ngeSelectedEnvConfig),
     personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),

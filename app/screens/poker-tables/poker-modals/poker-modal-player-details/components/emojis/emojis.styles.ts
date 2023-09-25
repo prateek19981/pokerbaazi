@@ -1,0 +1,82 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { POPUP_WIDTH } from '../../../constants'
+
+export const NO_OF_EMOJIS_PER_ROW = 4
+const EMOJI_CONTAINER_PADDING_HORIZONTAL = 8
+const EMOJI_WIDTH_HEIGHT = (
+  (
+    POPUP_WIDTH - (EMOJI_CONTAINER_PADDING_HORIZONTAL * 2)
+  ) / NO_OF_EMOJIS_PER_ROW
+) - 10
+
+export const styles = StyleSheet.create({
+
+  LottieContainer: {
+    backgroundColor: colors.palette.black1C,
+    height: 260,
+  } as ViewStyle,
+
+  LottieHeaderContainer: {
+    flexDirection: 'row',
+    width: '100%',
+    height: 44,
+    backgroundColor: colors.palette.black00,
+    marginBottom: 5,
+  } as ViewStyle,
+
+  LottieHeaderButton: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginVertical: 4,
+    marginHorizontal: 6,
+  } as ViewStyle,
+
+  SelectedLottieHeaderIconContainer: {
+    backgroundColor: colors.palette.black4E,
+    borderRadius: 6
+  } as ViewStyle,
+
+  LottieHeaderIcon: {
+    height: '100%',
+    width: '100%',
+    resizeMode: 'contain',
+  } as ImageStyle,
+
+  LottieIcon: {
+    height: EMOJI_WIDTH_HEIGHT,
+    width: EMOJI_WIDTH_HEIGHT,
+  } as ImageStyle,
+
+  EmojiContainer: {
+    alignItems: 'center',
+    width: '25%',
+  },
+
+  EmojiColumnContainer: {
+    paddingHorizontal: EMOJI_CONTAINER_PADDING_HORIZONTAL,
+  },
+
+  EmptyEmojiContainer: {
+    position: 'absolute',
+    flex: 1,
+    top: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignContent: 'center',
+    padding: 10,
+  } as ViewStyle,
+
+  EmojiListEmptyTextContainer: {
+    position: 'absolute',
+    zIndex: 9,
+    elevation: 9,
+  } as ViewStyle,
+
+  ComingSoon: {
+    color: colors.palette.white75,
+    fontFamily: fonts.regular,
+    fontSize: 18,
+  } as TextStyle,
+})

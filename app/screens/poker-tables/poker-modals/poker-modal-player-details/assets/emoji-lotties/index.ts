@@ -150,6 +150,9 @@ export const getLottieSource = (lottieId, required = false) => {
       case 111:
         Lotties[lottieId] = require('./emoji-lottie-111.json')
         break
+      case 112:
+        Lotties[lottieId] = require('./emoji-lottie-112.json')
+        break
       default:
         if (required) {
           return require('./emoji-lottie-0.json')

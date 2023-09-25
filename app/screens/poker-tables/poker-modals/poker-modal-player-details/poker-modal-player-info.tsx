@@ -1,4 +1,4 @@
-import React, { ForwardedRef, forwardRef, Fragment, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, Fragment, memo, useImperativeHandle, useRef } from 'react'
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -12,18 +12,16 @@ import {
   Icon,
   IconAvatar,
   ModalType,
-  SwipeModal
+  SwipeModal,
 } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, FlatList, formatDate, getAvatarIcon, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getAvatarIcon, images } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
 import { AllinOrFoldCircularStats } from '../../../allin-or-fold-circular-stats/allin-or-fold-circular-stats'
-import { EmojiPreset } from './poker-modal-player-details.presets'
-
-import { POPUP_WIDTH } from '../constants'
-import { NO_OF_EMOJIS_PER_ROW, PROGRESS_WIDTH, styles } from './poker-modal-player-details.styles'
+import { PROGRESS_WIDTH, styles } from './poker-modal-player-details.styles'
+import { Emojis, EmojisRef, ThrowingObjects, ThrowingObjectsRef } from './components'
 
 interface PlayerInfoProps {
   hideModal: any
@@ -35,8 +33,6 @@ interface PlayerInfoProps {
   onEmojiPress: any
   onThrowingObjectPress: any
   onInfoIconPress: any
-  emojiData: any
-  throwingObjects: any[]
   onPressWhatAreStats: () => void
 }
 
@@ -138,8 +134,6 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     playerNoteTextRef,
     editPlayerNotes,
     onEmojiPress,
-    emojiData,
-    throwingObjects,
     onInfoIconPress,
     onThrowingObjectPress,
     onPressWhatAreStats
@@ -150,8 +144,8 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   const playerInfoModalRef = useRef(null)
   const avatarRef = useRef(null)
   const playerStatsViewRef = useRef(null)
-  const lottiesViewRef = useRef(null)
-  const throwingObjectsRef = useRef(null)
+  const emojisRef = useRef<EmojisRef>(null)
+  const throwingObjectsRef = useRef<ThrowingObjectsRef>(null)
   const opponentViewRef = useRef(null)
   const editAvatarRef = useRef(null)
   const userNameRef = useRef(null)
@@ -187,8 +181,8 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   const setIsOpponent = useRef((isOpponent: boolean, isAnonymous: boolean, throwingObjectsEnabled: boolean) => {
     opponentViewRef.current && opponentViewRef.current.setNativeProps({ display: (isOpponent && !isAnonymous) ? 'flex' : 'none' })
     editAvatarRef.current && editAvatarRef.current.setNativeProps(isOpponent ? { display: 'none', position: 'relative' } : { display: 'flex', position: 'absolute' })
-    lottiesViewRef.current && lottiesViewRef.current.setNativeProps({ display: isOpponent ? 'none' : 'flex' })
-    throwingObjectsRef.current && throwingObjectsRef.current.setNativeProps({ display: (isOpponent && throwingObjectsEnabled) ? 'flex' : 'none' })
+    emojisRef.current?.setVisible(!isOpponent)
+    throwingObjectsRef.current?.setVisible(isOpponent && throwingObjectsEnabled)
     playerStatsViewRef.current && playerStatsViewRef.current.setNativeProps({ display: (isOpponent && isAnonymous) ? 'none' : 'flex' })
   }).current
 
@@ -711,28 +705,6 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     )
   }).current
 
-  const renderThrowingObjectItem = useRef(({ item }) => {
-    return (
-      <CustomTouchableOpacity activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
-        <CustomImage style={styles.ThrowObjectIcon} source={item.image} />
-      </CustomTouchableOpacity>
-    )
-  }).current
-
-  const ThrowingObjects = () => {
-    return (
-      <>
-        <FlatList
-          horizontal={true}
-          data={throwingObjects}
-          renderItem={renderThrowingObjectItem}
-          keyExtractor={item => `${item.id}`}
-          showsHorizontalScrollIndicator={false}
-        />
-      </>
-    )
-  }
-
   const OpponentDetails = useRef(() => (
     <View style={styles.NotesContainer}>
       <ScrollView style={styles.NotesInput} showsVerticalScrollIndicator={false}>
@@ -755,91 +727,6 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     </View>
   )).current
 
-  const renderItem = useRef(({ item }) => {
-    return (
-      <CustomTouchableOpacity disabled={item.disabled} activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
-        <CustomImage style={styles.LottieIcon} source={item.image} tintColor={item.disabled ? colors.palette.grey2B : null} />
-      </CustomTouchableOpacity>
-    )
-  }).current
-
-  const EmojiListEmptyComponent = () => {
-    return (
-      <View style={styles.EmojiListEmptyTextContainer}>
-        <CustomText style={styles.ComingSoon}>New Emoji's Coming Soon</CustomText>
-      </View>
-    )
-  }
-  const Emojis = () => {
-    const emojiConfig = store.AppStaticConfigStore.emojiConfig
-    const [selectedSectionId, setSelectedSectionId] = useState(store.PokerTables.selectedEmojiSectionId)
-
-    const emojiList = emojiData.filter(emoji => emojiConfig.sections[selectedSectionId].emojis.includes(emoji.id))
-    const emptyEmojiList = !emojiList?.length ? emojiData.map((emoji) => ({ ...emoji, disabled: true })) : []
-
-    const width = POPUP_WIDTH / Object.keys(emojiConfig?.sections).length
-
-    useEffect(() => {
-      store.PokerTables.setSelectedEmojiSectionId(selectedSectionId)
-    }, [selectedSectionId])
-
-    return (
-      <>
-        <View style={styles.LottieHeaderContainer}>
-          {
-            Object.keys(emojiConfig?.sections).map(sectionKey => {
-              let imageUrl = emojiConfig?.sections[sectionKey].imageUrl
-              if (!imageUrl) {
-                const sectionConfig = EmojiPreset.emojis.find(item => item.id === Number(emojiConfig?.sections[sectionKey].imageId))
-                imageUrl = sectionConfig?.image || EmojiPreset.emojis[0].image
-              } else {
-                imageUrl = { uri: imageUrl }
-              }
-              return (
-                <CustomTouchableOpacity
-                  style={[
-                    styles.LottieHeaderButton,
-                    sectionKey === selectedSectionId ? styles.SelectedLottieHeaderIconContainer : null,
-                    { width }
-                  ]}
-                  key={sectionKey}
-                  onPress={() => setSelectedSectionId(sectionKey)}
-                >
-                  <CustomImage resizeMode={'contain'} style={styles.LottieHeaderIcon} source={imageUrl} />
-                </CustomTouchableOpacity>
-              )
-            })
-          }
-        </View>
-        {
-          emojiList.length ? (
-            <FlatList
-              data={emojiList}
-              numColumns={NO_OF_EMOJIS_PER_ROW}
-              renderItem={renderItem}
-              keyExtractor={item => `${item.id}`}
-              maxToRenderPerBatch={NO_OF_EMOJIS_PER_ROW * 2}
-              columnWrapperStyle={styles.EmojiColumnContainer}
-            />
-          ) : (
-            <View style={styles.EmptyEmojiContainer}>
-              <EmojiListEmptyComponent/>
-              <FlatList
-                data={emptyEmojiList.slice(0, 8)}
-                numColumns={4}
-                renderItem={renderItem}
-                keyExtractor={item => `${item.id}`}
-                maxToRenderPerBatch={8}
-                columnWrapperStyle={styles.EmojiColumnContainer}
-                scrollEnabled={false}
-              />
-            </View>
-          )
-        }
-      </>
-    )
-  }
-
   const onPressUserInfo = () => {
     hideModal()
     requestAnimationFrame(() => {
@@ -847,10 +734,16 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     })
   }
 
+  const onBackdropPress = useRef(() => {
+    throwingObjectsRef.current?.setVisible(false)
+    emojisRef.current?.setVisible(false)
+    hideModal()
+  }).current
+
   return (
       <SwipeModal
         ref={playerInfoModalRef}
-        onBackdropPress={hideModal}
+        onBackdropPress={onBackdropPress}
         showHeader={false}
         tag={'PokerModalPlayerDetails PlayerInfo'}
         modalType={ModalType.NON_ANIMATED}
@@ -891,13 +784,8 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             <OpponentDetails/>
           </View>
 
-          <View ref={throwingObjectsRef} style={styles.ThrowableContainer}>
-            <ThrowingObjects/>
-          </View>
-
-          <View testID='game-table-player-info-emoji' ref={lottiesViewRef} style={styles.LottieContainer}>
-            <Emojis/>
-          </View>
+          <ThrowingObjects ref={throwingObjectsRef} onThrowingObjectPress={onThrowingObjectPress} />
+          <Emojis ref={emojisRef} onEmojiPress={onEmojiPress} />
 
         </View>
       </SwipeModal>
