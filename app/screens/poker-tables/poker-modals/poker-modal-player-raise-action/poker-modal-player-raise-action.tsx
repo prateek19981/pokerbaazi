@@ -117,7 +117,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       isRaiseVisible.current = false
       raiseActionRef.current &&
         raiseActionRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative', opacity: 0 } })
-      if (table.isTutorial) {
+      if (table?.isTutorial) {
         movingPointerRef.current?.hide()
       }
     }).current
@@ -127,7 +127,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
       raiseActionRef.current &&
         raiseActionRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute', opacity: 1 } })
 
-      if (table.isTutorial) {
+      if (table?.isTutorial) {
         movingPointerRef.current?.show()
       }
     }).current
@@ -269,7 +269,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
         ref={raiseActionRef}
         style={[
           styles.Container,
-          { zIndex: store.PokerTables.activeTable.isTutorial ? TUTORIAL_Z_INDEX.PLAYER_RAISE_ACTION : Z_INDEX_MODALS.PLAYER_RAISE_ACTION },
+          { zIndex: store.PokerTables.activeTable?.isTutorial ? TUTORIAL_Z_INDEX.PLAYER_RAISE_ACTION : Z_INDEX_MODALS.PLAYER_RAISE_ACTION },
         ]}
       >
         <CustomPressable animated={false} onPress={onCloseModal}>
@@ -324,7 +324,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                 <CustomText style={styles.RaiseButtonTitle}>Raise</CustomText>
               </CustomPressable>
             </View>
-            {table.isTutorial ? <MovingPointer ref={movingPointerRef} /> : null}
+            {table?.isTutorial ? <MovingPointer ref={movingPointerRef} /> : null}
             <View style={styles.SliderButtonContainer}>
               <SliderButton title={'+'} onPress={onSliderIncrease} customStyle={styles.AddButtonContainer} />
               <View style={styles.DividerContainer} />
