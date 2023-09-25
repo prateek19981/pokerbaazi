@@ -2,11 +2,9 @@ import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { Portal } from '@gorhom/portal'
 
 import {
   CashGameList,
-  CustomImageBackground,
   CustomText,
   CustomTouchableOpacity,
   FilterButtonsNew,
@@ -24,7 +22,6 @@ import { delay, Device, GameLobbyUtils, images, TRACK_EVENTS, trackEventCleverTa
 import { config } from '@config'
 import { CASH_GAME_FILTERS, GAME_LIST_TYPE, LEADERBOARD_TABS } from '@constants'
 
-import { AOFModalBuyIn, LobbyBuyInModal } from '../../components'
 import { HomeCashGamesSortModal } from '../../../home-cash-games-sort-modal/home-cash-games-sort-modal'
 
 import { makeStyles } from './home-cash-games.styles'
@@ -78,9 +75,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const goBackRouteParams = route?.params?.goBackRouteParams
   const isCashGames = gameListType === GAME_LIST_TYPE.CASH_GAME
 
-  const buyInModalRef = useRef(null)
-  const aofModalRef = useRef(null)
-
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
@@ -97,11 +91,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   const funBanners = store?.AppConfigStore?.homeBanners.homeFunFormats
 
   const onPress = useRef((item) => {
-    GameLobbyUtils.onCashItemPress(item, navigation, store, buyInModalRef, aofModalRef, gameListType, '')
+    GameLobbyUtils.onCashItemPress(item, navigation, store, gameListType, '')
   }).current
 
   const onLongPress = useRef((item) => {
-    GameLobbyUtils.onCashItemLongPress(item, navigation, store, buyInModalRef, aofModalRef, gameListType, '')
+    GameLobbyUtils.onCashItemLongPress(item, navigation, store, gameListType, '')
   }).current
 
   const onRefresh = async () => {
@@ -124,7 +118,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   useEffect(() => {
     if (!isFocused) {
-      buyInModalRef.current?.hide(false)
+      store.BuyinModalStore.setBuyInModalData(null)
+      store.BuyinModalStore.setAofModalData(null)
     }
   }, [isFocused])
 
@@ -237,15 +232,6 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
         }
       </View>
       <HomeCashGamesSortModal filterDetails={cashFilterDetails} isVisible={isFilterModalVisible} onModalClose={onHideAllFilters} />
-      <Portal hostName={'LobbyBuyinModals'}>
-        {!isFetchingData
-          ? <>
-              <LobbyBuyInModal ref={buyInModalRef} />
-              <AOFModalBuyIn ref={aofModalRef} />
-            </>
-          : null
-        }
-      </Portal>
     </View>
   )
 })

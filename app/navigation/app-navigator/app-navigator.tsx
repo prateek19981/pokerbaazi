@@ -41,7 +41,7 @@ import FooterCoursesActive from '../../../assets/icons/footer-courses-active.svg
 import FreeGamesLottie from './assets/school-free-game-footer.json'
 import * as styles from './app-navigator.styles'
 import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
-import { PortalHost } from '@gorhom/portal'
+import { AOFModalBuyIn, LobbyBuyInModal } from '../../screens/home-cash-games/components'
 
 const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
 export const canExit = (route: string) => exitRoutes.includes(route)
@@ -456,7 +456,6 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
 
         <LobbyStack.Screen name='TutorialStartScreen' component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
       </LobbyStack.Navigator>
-      <PortalHost name={'LobbyBuyinModals'} />
       <ActiveTableBadge/>
       <AppBlockModal />
       <BannerModal />
@@ -547,7 +546,6 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
         <LobbyFreeStack.Screen name='AppSettingsUpdates' component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig}/>
         <LobbyFreeStack.Screen name='TutorialStartScreen' component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
       </LobbyFreeStack.Navigator>
-      <PortalHost name={'LobbyBuyinModals'} />
       <ActiveTableBadge/>
       <AppBlockModal />
       <BannerModal />
@@ -640,7 +638,6 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
         <LobbySchoolStack.Screen name='CashierVerifyAccount' component={Screens.CashierVerifyAccount} options={styles.mainScreenConfig}/>
         <LobbySchoolStack.Screen name='TutorialStartScreen' component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
       </LobbySchoolStack.Navigator>
-      <PortalHost name={'LobbyBuyinModals'} />
       <ActiveTableBadge/>
       {/* Uncomment next line for badge module */}
       {/* <PokerSchoolWelcomeModal/> */}
@@ -775,6 +772,8 @@ const SwitchTabsNavigator = observer((props) => {
           </>
         )
       }
+      <LobbyBuyInModal />
+      <AOFModalBuyIn />
     </>
   )
 })

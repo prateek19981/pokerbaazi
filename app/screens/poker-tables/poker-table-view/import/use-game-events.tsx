@@ -694,7 +694,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           sharedComponents.tabs?.current?.toggleTabTimer(table.tableIndex, false, 0)
           modals.handStrengthMeter.current?.hide()
           modals.reJoin?.current?.hide()
-          modals.zoomBuyIn?.current?.hide()
+          store.BuyinModalStore.setBuyInModalData(null)
           modals.findingOpponents?.current?.hide()
           // blocks.timing?.current?.hideExtraTimer()
           blocks.timeExtra?.current?.hide(false)?.catch(onCatch)
@@ -1412,7 +1412,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         const zoomBuyIn = () => {
           modals.commonMessage.current?.hide()
-          modals.zoomBuyIn.current?.show(params.zoomBuyIn)
+          store.BuyinModalStore.setBuyInModalData(params.zoomBuyIn)
         }
         const roomId = table.roomId
         const leaveSeatAction = () => {
@@ -1439,9 +1439,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-buy-in-hide') {
         modals.buyIn.current.hide()
       } else if (event === 'table-zoom-buy-in-open') {
-        modals.zoomBuyIn?.current?.show(params)
+        store.BuyinModalStore.setBuyInModalData(params)
       } else if (event === 'table-zoom-buy-in-hide') {
-        modals.zoomBuyIn?.current?.hide(params.handleModal)
+        store.BuyinModalStore.setBuyInModalData(null)
       } else if (event === 'table-deal-making-get-data') {
         const isDealMaking = gameState?.isDealMaking
         if (isDealMaking) {

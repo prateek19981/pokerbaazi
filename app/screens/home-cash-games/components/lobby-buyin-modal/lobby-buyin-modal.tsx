@@ -1,9 +1,18 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, images, Logger, TRACK_EVENTS, trackCustomEventFirebase, trackPlotlineEvent, PLOTLINE_EVENTS } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  Device,
+  images,
+  Logger,
+  PLOTLINE_EVENTS,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackPlotlineEvent,
+} from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
@@ -13,6 +22,7 @@ import { useStores } from '@models'
 import { LobbyBuyInModalComponentProps } from './lobby-buyin-modal.props'
 import { makeStyles } from './lobby-buyin-modal.styles'
 import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
+import { observer } from 'mobx-react-lite'
 
 const LobbyBuyInModalComponent = memo(
   forwardRef((props: LobbyBuyInModalComponentProps, ref) => {
@@ -299,7 +309,7 @@ interface ZoomModalBuyInProps {
   keyboardVerticalOffset?: number
 }
 
-export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
+export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
   const zoomGameBuyIn = useRef(null)
   const modalLoaderRef = useRef<View>(null)
   const modalLoaderContainerRef = useRef<View>(null)
@@ -309,6 +319,7 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
   const buyInEnabledRef = useRef(true)
 
   const store = useStores()
+  const { buyInModalData } = store.BuyinModalStore
   const [data, setData] = useState({
     tableId: null,
     bigBlind: null,
@@ -465,7 +476,6 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
   }).current
 
   const show = useRef(async (data) => {
-    store.PokerTables.setZoomBuyInOpen(true)
     buyInEnabledRef.current = true
     zoomGameSelected.current = data
     showModalLoader()
@@ -484,12 +494,9 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
     updateModalUI(updatedData)
   }).current
 
-  const hide = useRef((handleModal = true) => {
+  const hide = useRef(() => {
     Keyboard.dismiss()
     zoomGameBuyIn.current?.hide()
-    store.PokerTables.setZoomBuyInOpen(false)
-    const openedLobbyTables = store.PokerTables.openTables.find(table => table?.lobbyRoomName === zoomGameSelected.current?.roomName) ?? false
-    handleModal && !openedLobbyTables && store.PokerTables.leaveZoomLobby()
     handleBuyInData({
       minBuyIn: 0,
       maxBuyIn: 0,
@@ -497,6 +504,7 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
     })
     hideLoader()
     hideModalLoader()
+    store.BuyinModalStore.setBuyInModalData(null)
   }).current
 
   const handlePlotLineEvent = () => {
@@ -540,10 +548,16 @@ export const LobbyBuyInModal = forwardRef((props: ZoomModalBuyInProps, ref) => {
       }
     }
     handlePlotLineEvent()
-    hide(false)
+    store.BuyinModalStore.setBuyInModalData(null)
   }
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  useEffect(() => {
+    if (buyInModalData) {
+      show(buyInModalData)
+    } else {
+      hide()
+    }
+  }, [buyInModalData])
 
   return (
     <LobbyBuyInModalComponent

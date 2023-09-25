@@ -15,8 +15,6 @@ import { CashGameListItem } from '../game-list/cash-games/cash-game-list-item/ca
 import { makeStyles } from './recently-played-games.styles'
 import { AofGameListItem, FlashGameListItem } from '../game-list'
 import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
-import { AOFModalBuyIn, LobbyBuyInModal } from '../../screens/home-cash-games/components'
-import { Portal } from '@gorhom/portal'
 
 interface RecentlyPlayedGamesProps {
   showCustomScrollbar?: boolean
@@ -47,9 +45,6 @@ export const RecentlyPlayedGames: FunctionComponent<RecentlyPlayedGamesProps> = 
   const [isFetching, setIsFetching] = useState(true)
   const isInitialDataFetched = useRef(false)
 
-  const buyInModalRef = useRef(null)
-  const aofModalRef = useRef(null)
-
   const { ringList, aofGameList, flashGameList } = store.HomeCashGamesGroupsStore
   const { recentlyPlayedCashGames } = store.PokerTables
 
@@ -75,11 +70,11 @@ export const RecentlyPlayedGames: FunctionComponent<RecentlyPlayedGamesProps> = 
   }
 
   const onPress = useRef((item) => {
-    GameLobbyUtils.onCashItemPress(item, navigation, store, buyInModalRef, aofModalRef, GAME_LIST_TYPE.RECENTLY_PLAYED, from)
+    GameLobbyUtils.onCashItemPress(item, navigation, store, GAME_LIST_TYPE.RECENTLY_PLAYED, from)
   }).current
 
   const onLongPress = useRef((item) => {
-    GameLobbyUtils.onCashItemLongPress(item, navigation, store, buyInModalRef, aofModalRef, GAME_LIST_TYPE.RECENTLY_PLAYED, from)
+    GameLobbyUtils.onCashItemLongPress(item, navigation, store, GAME_LIST_TYPE.RECENTLY_PLAYED, from)
   }).current
 
   const renderRecentlyPlayedItem = useCallback(({ item: recentlyPlayedItem }) => {
@@ -129,18 +124,7 @@ export const RecentlyPlayedGames: FunctionComponent<RecentlyPlayedGamesProps> = 
     return null
   else if (slicedRecentlyPlayedCashGames.length === 1) {
     return (
-      <>
-        {renderRecentlyPlayedItem({ item: slicedRecentlyPlayedCashGames[0] })}
-        <Portal hostName={'LobbyBuyinModals'}>
-          {isFocused
-            ? <>
-                <LobbyBuyInModal ref={buyInModalRef} />
-                <AOFModalBuyIn ref={aofModalRef} />
-              </>
-            : null
-          }
-        </Portal>
-      </>
+      renderRecentlyPlayedItem({ item: slicedRecentlyPlayedCashGames[0] })
     )
   }
 
@@ -158,26 +142,15 @@ export const RecentlyPlayedGames: FunctionComponent<RecentlyPlayedGamesProps> = 
   }
 
   return (
-    <>
-      <CustomHorizontalList
-        keyExtractor={(item, index) => (`${String('RECENTLY_PLAYED')}-${String(index)}`)}
-        containerStyle={styles.SectionBannerContainer}
-        contentContainerStyle={styles.RecentlyPlayedScrollableView}
-        scrollEnabled={slicedRecentlyPlayedCashGames.length > 1}
-        data={slicedRecentlyPlayedCashGames}
-        renderItem={renderRecentlyPlayedItem}
-        ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAll}/>}
-        showIndicator={showCustomScrollbar}
-      />
-      <Portal hostName={'LobbyBuyinModals'}>
-        {isFocused
-          ? <>
-              <LobbyBuyInModal ref={buyInModalRef} />
-              <AOFModalBuyIn ref={aofModalRef} />
-            </>
-          : null
-        }
-      </Portal>
-    </>
+    <CustomHorizontalList
+      keyExtractor={(item, index) => (`${String('RECENTLY_PLAYED')}-${String(index)}`)}
+      containerStyle={styles.SectionBannerContainer}
+      contentContainerStyle={styles.RecentlyPlayedScrollableView}
+      scrollEnabled={slicedRecentlyPlayedCashGames.length > 1}
+      data={slicedRecentlyPlayedCashGames}
+      renderItem={renderRecentlyPlayedItem}
+      ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAll}/>}
+      showIndicator={showCustomScrollbar}
+    />
   )
 })

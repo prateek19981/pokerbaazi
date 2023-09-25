@@ -24,14 +24,14 @@ export const GameLobbyUtils = {
     ])
   },
 
-  handleJoinGame: (item, store, navigation, buyInModalRef) => {
+  handleJoinGame: (item, store, navigation) => {
     if (!store.PokerTables.canJoinTables) {
       return GameLobbyUtils.showAlert(navigation, store)
     }
     if (item.lobbyId === LOBBY_ID.ZOOM_GAME) {
       store.PokerTables.setZoomLobby(item.roomName, item.serverAddress)
     }
-    buyInModalRef?.current?.show(item)
+    store.BuyinModalStore.setBuyInModalData(item)
     trackPlotlineEvent(PLOTLINE_EVENTS.BUYIN_MODAL_SHOWN, {
       list_type: item.listType,
       game_type: GameVariants[item.gameId],
@@ -40,7 +40,7 @@ export const GameLobbyUtils = {
     })
   },
 
-  onCashItemPress: (item, navigation, store, buyInModalRef, aofModalRef, gameListType, from = '') => {
+  onCashItemPress: (item, navigation, store, gameListType, from = '') => {
 
     let eventName: string
     switch (gameListType) {
@@ -87,22 +87,22 @@ export const GameLobbyUtils = {
         return
       }
       if (item.lobbyId === LOBBY_ID.RING_GAME && !item.isAutoJoinEnabled) {
-        navigation.navigate('HomeCashGamesItemModal', { item, buyInModalRef, aofModalRef })
+        navigation.navigate('HomeCashGamesItemModal', { item })
       } else if ([LOBBY_ID.ZOOM_GAME, LOBBY_ID.RING_GAME].includes(item.lobbyId)) {
-        GameLobbyUtils.handleJoinGame(item, store, navigation, buyInModalRef)
+        GameLobbyUtils.handleJoinGame(item, store, navigation)
       } else if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-        aofModalRef?.current?.show(item)
+        store.BuyinModalStore.setAofModalData(item)
       }
     } else {
-      navigation.navigate('HomeCashGamesItemModal', { item, buyInModalRef, aofModalRef })
+      navigation.navigate('HomeCashGamesItemModal', { item })
     }
   },
 
-  onCashItemLongPress: (item, navigation, store, buyInModalRef, aofModalRef, gameListType, from = '') => {
+  onCashItemLongPress: (item, navigation, store, gameListType, from = '') => {
     if (item.lobbyId === LOBBY_ID.ZOOM_GAME || (item.lobbyId === LOBBY_ID.RING_GAME && item.newGameEngine && !item.isAutoJoinEnabled)) {
-      GameLobbyUtils.handleJoinGame(item, store, navigation, buyInModalRef)
+      GameLobbyUtils.handleJoinGame(item, store, navigation)
     } else {
-      navigation.navigate('HomeCashGamesItemModal', { item, buyInModalRef, aofModalRef })
+      navigation.navigate('HomeCashGamesItemModal', { item })
     }
   },
 

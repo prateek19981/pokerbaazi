@@ -10,11 +10,8 @@ import { useStores } from '@models'
 import { delay, GameLobbyUtils, images, TRACK_EVENTS } from '@utils'
 import { GAME_LIST_TYPE, SUPER_HOLDEM_FILTERS } from '@constants'
 
-import { AOFModalBuyIn, LobbyBuyInModal } from '../../components'
 import { HomeCashGamesSortModal } from '../../../home-cash-games-sort-modal/home-cash-games-sort-modal'
-
 import { makeStyles } from './home-cash-games-super-holdem.styles'
-import { Portal } from '@gorhom/portal'
 import { config } from '@config'
 import {
   CARD_HEIGHT,
@@ -44,9 +41,6 @@ export const HomeCashGamesSuperHoldem: FunctionComponent<HomeCashGamesSuperHolde
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
 
-  const buyInModalRef = useRef(null)
-  const aofModalRef = useRef(null)
-
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
@@ -57,11 +51,11 @@ export const HomeCashGamesSuperHoldem: FunctionComponent<HomeCashGamesSuperHolde
   const listBanners = store?.AppConfigStore?.cashGamesList
 
   const onPress = useRef((item) => {
-    GameLobbyUtils.onCashItemPress(item, navigation, store, buyInModalRef, aofModalRef, GAME_LIST_TYPE.SUPER_HOLDEM, '')
+    GameLobbyUtils.onCashItemPress(item, navigation, store, GAME_LIST_TYPE.SUPER_HOLDEM, '')
   }).current
 
   const onLongPress = useRef((item) => {
-    GameLobbyUtils.onCashItemLongPress(item, navigation, store, buyInModalRef, aofModalRef, GAME_LIST_TYPE.SUPER_HOLDEM, '')
+    GameLobbyUtils.onCashItemLongPress(item, navigation, store, GAME_LIST_TYPE.SUPER_HOLDEM, '')
   }).current
 
   const onRefresh = async () => {
@@ -84,7 +78,8 @@ export const HomeCashGamesSuperHoldem: FunctionComponent<HomeCashGamesSuperHolde
 
   useEffect(() => {
     if (!isFocused) {
-      buyInModalRef.current?.hide(false)
+      store.BuyinModalStore.setBuyInModalData(null)
+      store.BuyinModalStore.setAofModalData(null)
     }
   }, [isFocused])
 
@@ -170,15 +165,6 @@ export const HomeCashGamesSuperHoldem: FunctionComponent<HomeCashGamesSuperHolde
         }
       </View>
       <HomeCashGamesSortModal filterDetails={superHoldemFilterDetails} isVisible={isFilterModalVisible} onModalClose={onHideAllFilters} />
-      <Portal hostName={'LobbyBuyinModals'}>
-        {!isFetchingData
-          ? <>
-              <LobbyBuyInModal ref={buyInModalRef} />
-              <AOFModalBuyIn ref={aofModalRef} />
-            </>
-          : null
-        }
-      </Portal>
     </View>
   )
 })

@@ -9,13 +9,10 @@ import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
 import { delay, GameLobbyUtils, images, TRACK_EVENTS } from '@utils'
 import { AOF_FILTERS, GAME_LIST_TYPE } from '@constants'
-
-import { AOFModalBuyIn, LobbyBuyInModal } from '../../components'
 import { HomeCashGamesSortModal } from '../../../home-cash-games-sort-modal/home-cash-games-sort-modal'
 
 import { makeStyles } from './home-cash-games-aof.styles'
 import { AOF_SVG_HEIGHT } from '../../../../components/game-list/all-in-or-fold/aof-game-list-item/aof-game-list-item.styles'
-import { Portal } from '@gorhom/portal'
 import { config } from '@config'
 
 export interface HomeCashGamesAofProps {
@@ -41,9 +38,6 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
 
-  const buyInModalRef = useRef(null)
-  const aofModalRef = useRef(null)
-
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
@@ -52,11 +46,11 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
   const listBanners = store?.AppConfigStore?.allinOrFoldList
 
   const onPress = useRef((item) => {
-    GameLobbyUtils.onCashItemPress(item, navigation, store, buyInModalRef, aofModalRef, GAME_LIST_TYPE.All_IN_OR_FOLD, '')
+    GameLobbyUtils.onCashItemPress(item, navigation, store, GAME_LIST_TYPE.All_IN_OR_FOLD, '')
   }).current
 
   const onLongPress = useRef((item) => {
-    GameLobbyUtils.onCashItemLongPress(item, navigation, store, buyInModalRef, aofModalRef, GAME_LIST_TYPE.All_IN_OR_FOLD, '')
+    GameLobbyUtils.onCashItemLongPress(item, navigation, store, GAME_LIST_TYPE.All_IN_OR_FOLD, '')
   }).current
 
   const onRefresh = async () => {
@@ -79,7 +73,8 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
 
   useEffect(() => {
     if (!isFocused) {
-      buyInModalRef.current?.hide(false)
+      store.BuyinModalStore.setBuyInModalData(null)
+      store.BuyinModalStore.setAofModalData(null)
     }
   }, [isFocused])
 
@@ -165,15 +160,6 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
         }
       </View>
       <HomeCashGamesSortModal filterDetails={aofFilterDetails} isVisible={isFilterModalVisible} onModalClose={onHideAllFilters} />
-      <Portal hostName={'LobbyBuyinModals'}>
-        {!isFetchingData
-          ? <>
-              <LobbyBuyInModal ref={buyInModalRef} />
-              <AOFModalBuyIn ref={aofModalRef} />
-            </>
-          : null
-        }
-      </Portal>
     </View>
   )
 })

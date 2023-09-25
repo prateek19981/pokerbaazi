@@ -1,18 +1,19 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTextInput, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, Device, images, trackCustomEventFirebase, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { Sentry } from '@services'
-import { COIN_TYPE, GameVariants, GAME_LIST_TYPE } from '@constants'
+import { COIN_TYPE, GAME_LIST_TYPE, GameVariants } from '@constants'
 import { useStores } from '@models'
 
 import { AOFModalBuyInComponentProps } from './aof-modal-buy-in.props'
 import { makeStyles } from './aof-modal-buy-in.styles'
 import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
+import { observer } from 'mobx-react-lite'
 
 const AOFModalBuyInComponent = memo(
   forwardRef((props: AOFModalBuyInComponentProps, ref) => {
@@ -206,7 +207,7 @@ const AOFModalBuyInComponent = memo(
 
 interface AOFModalBuyInProps {}
 
-export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
+export const AOFModalBuyIn = observer((props: AOFModalBuyInProps) => {
   const aofGameBuyIn = useRef(null)
   const modalLoaderRef = useRef<View>(null)
   const modalLoaderContainerRef = useRef<View>(null)
@@ -216,6 +217,7 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
   const buyInEnabledRef = useRef(true)
 
   const store = useStores()
+  const { aofModalData } = store.BuyinModalStore
   const [data, setData] = useState({
     tableId: null,
     bigBlind: null,
@@ -295,7 +297,6 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
   }).current
 
   const show = useRef(async (data) => {
-    store.PokerTables.setAofBuyInOpen(true)
     buyInEnabledRef.current = true
     aofGameSelected.current = data
     showModalLoader()
@@ -316,14 +317,12 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
     updateModalUI(updatedData)
   }).current
 
-  const hide = useRef((handleModal = true) => {
+  const hide = useRef(() => {
     Keyboard.dismiss()
     aofGameBuyIn.current?.hide()
-    store.PokerTables.setAofBuyInOpen(false)
-    const openedLobbyTables = store.PokerTables.openTables.find(table => table?.lobbyRoomName === aofGameSelected.current?.roomName) ?? false
-    handleModal && !openedLobbyTables && store.PokerTables.leaveZoomLobby()
     hideLoader()
     hideModalLoader()
+    store.BuyinModalStore.setAofModalData(null)
   }).current
 
   const onBuyInPress = useRef(async () => {
@@ -340,10 +339,16 @@ export const AOFModalBuyIn = forwardRef((props: AOFModalBuyInProps, ref) => {
       buyInEnabledRef.current = false
       await store.PokerTables.joinGameRequest(aofGameSelected.current.configId, null, 'Allinfold')
     }
-    hide(false)
+    store.BuyinModalStore.setAofModalData(null)
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide }))
+  useEffect(() => {
+    if (aofModalData) {
+      show(aofModalData)
+    } else {
+      hide()
+    }
+  }, [aofModalData])
 
   return (
     <AOFModalBuyInComponent

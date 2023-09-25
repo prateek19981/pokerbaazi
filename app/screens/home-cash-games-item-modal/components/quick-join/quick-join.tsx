@@ -13,12 +13,10 @@ import { FadeInRight } from 'react-native-reanimated'
 
 interface QuickJoinProps {
   item: HomeCashGamesItemInterface
-  buyInModalRef: any
-  aofModalRef: any
 }
 
 export const QuickJoin: React.FunctionComponent<QuickJoinProps> = props => {
-  const { item, aofModalRef, buyInModalRef } = props
+  const { item } = props
   const store = useStores()
 
   const navigation = useNavigation()
@@ -33,9 +31,9 @@ export const QuickJoin: React.FunctionComponent<QuickJoinProps> = props => {
       big_blind: item.bigBlind,
     })
     if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-      aofModalRef.current.show(item)
+      store.BuyinModalStore.setAofModalData(item)
     } else {
-      GameLobbyUtils.handleJoinGame(item, store, navigation, buyInModalRef)
+      GameLobbyUtils.handleJoinGame(item, store, navigation)
     }
   }
 

@@ -28,7 +28,7 @@ import { QuickJoin } from './components/quick-join/quick-join'
 const ITEM_HEIGHT = 65
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
-  const { item, gameType = 1, aofModalRef, buyInModalRef } = props.route.params
+  const { item, gameType = 1 } = props.route.params
   const { gameId, newGameEngine, listType } = item || {}
   const store = useStores()
 
@@ -313,7 +313,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         containerStyle={styles.HeaderContainer}
       />
       {ModalHeader}
-      <QuickJoin item={item} aofModalRef={aofModalRef} buyInModalRef={buyInModalRef} />
+      <QuickJoin item={item} />
       {TableListing}
     </View>
   )

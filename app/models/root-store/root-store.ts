@@ -60,6 +60,7 @@ import { CustomAudioPlayerModel } from '../custom-audio-player'
 import { VersionModel } from './version-store'
 import { translate } from '@translate'
 import { MissionsModel } from '../missions'
+import { BuyinModalModel } from '../buyin-modal'
 
 const rootStoreProps = {
 
@@ -122,7 +123,8 @@ const rootStoreProps = {
   PaymentStore: types.optional(PaymentModel, {}),
   PersonalisedTargetStore: types.optional(PersonalisedTargetModel, {}),
   PokerShuffledStore: types.optional(PokerShuffledModel, {}),
-  MissionsStore: types.optional(MissionsModel, {})
+  MissionsStore: types.optional(MissionsModel, {}),
+  BuyinModalStore: types.optional(BuyinModalModel, {})
 }
 
 const rootStoreVolatileProps = () => ({

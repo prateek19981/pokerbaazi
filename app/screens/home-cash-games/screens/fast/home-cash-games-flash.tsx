@@ -3,19 +3,15 @@ import { View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CashGameList, GenericErrorLottie, HeaderAddCashButton, IconHeader, ScreenHeader } from '@components'
+import { CashGameList, GenericErrorLottie, HeaderAddCashButton, ScreenHeader } from '@components'
 import { translate } from '@translate'
 import { colors, useTheme } from '@theme'
 import { useStores } from '@models'
 import { delay, GameLobbyUtils, images } from '@utils'
 import { GAME_LIST_TYPE } from '@constants'
 
-import { AOFModalBuyIn, LobbyBuyInModal } from '../../components'
-
 import { makeStyles } from './home-cash-games-flash.styles'
 import { CARD_HEIGHT_WITH_FOOTER_FLASH } from '../../../../components/game-list/flash/flash-game-list-item/flash-game-list-item.styles'
-import { Portal } from '@gorhom/portal'
-import { config } from '@config'
 
 export interface HomeCashGamesFlashProps {
   route: any
@@ -40,9 +36,6 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
   const goBackRoute = route?.params?.goBackRoute
   const goBackRouteParams = route?.params?.goBackRouteParams
 
-  const buyInModalRef = useRef(null)
-  const aofModalRef = useRef(null)
-
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
@@ -51,11 +44,11 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
   const listBanners = store?.AppConfigStore?.cashGamesList
 
   const onPress = useRef((item) => {
-    GameLobbyUtils.onCashItemPress(item, navigation, store, buyInModalRef, aofModalRef, GAME_LIST_TYPE.ZOOM_GAME, '')
+    GameLobbyUtils.onCashItemPress(item, navigation, store, GAME_LIST_TYPE.ZOOM_GAME, '')
   }).current
 
   const onLongPress = useRef((item) => {
-    GameLobbyUtils.onCashItemLongPress(item, navigation, store, buyInModalRef, aofModalRef, GAME_LIST_TYPE.ZOOM_GAME, '')
+    GameLobbyUtils.onCashItemLongPress(item, navigation, store, GAME_LIST_TYPE.ZOOM_GAME, '')
   }).current
 
   const onRefresh = async () => {
@@ -64,21 +57,14 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
     setRefreshing(false)
   }
 
-  const onViewAllFiltersPress = useRef(() => {
-    store.HomeCashGamesGroupsStore.setIsFilterModalVisible(true)
-  }).current
-
-  const onHideAllFilters = useRef(() => {
-    store.HomeCashGamesGroupsStore.setIsFilterModalVisible(false)
-  }).current
-
   const onBackButtonPress = () => {
     GameLobbyUtils.onBackButtonPress(goBackRoute, goBackRouteParams, navigation)
   }
 
   useEffect(() => {
     if (!isFocused) {
-      buyInModalRef.current?.hide(false)
+      store.BuyinModalStore.setBuyInModalData(null)
+      store.BuyinModalStore.setAofModalData(null)
     }
   }, [isFocused])
 
@@ -101,10 +87,6 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
       store.HomeCashGamesGroupsStore.clearList()
     }
   }, [])
-
-  const onHelpPress = useRef(() => {
-    navigation.navigate('BrowserView', { uri: config.FAST_FAQ, showHeader: false })
-  }).current
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
@@ -150,15 +132,6 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
           )
         }
       </View>
-      <Portal hostName={'LobbyBuyinModals'}>
-        {!isFetchingData
-          ? <>
-              <LobbyBuyInModal ref={buyInModalRef} />
-              <AOFModalBuyIn ref={aofModalRef} />
-            </>
-          : null
-        }
-      </Portal>
     </View>
   )
 })
