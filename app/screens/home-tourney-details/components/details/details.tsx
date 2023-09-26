@@ -27,7 +27,7 @@ import PrizeIcon from '../../../../components/common-assets/tournament-prize-ico
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
 import { Loader } from '../loader/loader'
 
-import { ARROW_SIZE, makeStyles, TOOLTIP_HEIGHT, TOOLTIP_WIDTH } from './details.styles'
+import { ARROW_SIZE, makeStyles, TOOLTIP_WIDTH } from './details.styles'
 
 export interface DetailsScreenProps {
   tourney: TourneyType
@@ -38,7 +38,7 @@ const customProps = {
   dropDownWidth: 205,
 }
 
-const TOOLTIP_ADJ = Device.isAndroid ? 140 : 100
+const TOOLTIP_ADJ = Device.isAndroid ? -40 : -14
 
 const getInFormat = (value) => [String(value).length === 1 ? `0${value}` : value]
 
@@ -113,9 +113,14 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     showSatelliteNudge
   } = store.HomeTourneysDetails
 
+  const toolTipHeight = useMemo(() => {
+    return (buyInDetails?.length * 24) + 40
+  }, [buyInDetails?.length])
+
   const [satelliteNudgeStatus, setSatelliteNudgeStatus] = useState(showSatelliteNudge && (satelliteTourneyCount > 0 || parentTourneyDetails.length > 0))
   const [isBuyInToolTipVisible, setBuyInToolTipVisible] = useState(false)
   const [buyInToolTipPosition, setBuyInToolTipPosition] = useState({ top: 0, left: 0 })
+  const buyinContainerRef = useRef(null)
 
   const isTourneyFinished = [5].includes(status)
   let timeDifference = getDateDiffInMilliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm))
@@ -139,17 +144,19 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
 
   const dealMakingBadgeVisible = dealMakingEnabled && (!isTourneyFinished || dealDone)
 
-  const toggleBuyInToolTip = (e?: { nativeEvent: { pageY: number; locationY: number; pageX: number; locationX: number }}) => {
-    setBuyInToolTipPosition({
-      top:
-        e.nativeEvent.pageY -
-        TOOLTIP_HEIGHT -
-        e.nativeEvent.locationY +
-        TOOLTIP_ADJ,
-      left: e.nativeEvent.pageX - e.nativeEvent.locationX - 16,
+  const showBuyInToolTip = useRef(() => {
+    buyinContainerRef.current?.measure((x, y, width, height, pageX, pageY) => {
+      setBuyInToolTipPosition({
+        top: pageY + TOOLTIP_ADJ + height,
+        left: 40,
+      })
+      setBuyInToolTipVisible(true)
     })
-    setBuyInToolTipVisible(!isBuyInToolTipVisible)
-  }
+  }).current
+
+  const hideBuyInToolTip = useRef(() => {
+    setBuyInToolTipVisible(false)
+  }).current
 
   const onTourneyPress = useRef(tourney => {
     navigation.navigate('HomeTourneyDetails', {
@@ -166,19 +173,15 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   }).current
 
   const tooltipContentStyle = useMemo(() => {
-    let left = 0
-    if (buyInToolTipPosition.left + TOOLTIP_WIDTH > Device.screenWidth) {
-      left = -(Device.screenWidth - TOOLTIP_WIDTH) + 10
-    }
     return {
-      height: TOOLTIP_HEIGHT,
+      height: toolTipHeight,
       width: TOOLTIP_WIDTH,
-      left
+      left: -20
     } as ViewStyle
-  }, [buyInToolTipPosition])
+  }, [toolTipHeight])
 
   const BuyInBreakup = () => isBuyInToolTipVisible ? (
-    <ReactNativeModal isVisible={true} onBackdropPress={toggleBuyInToolTip} animationOutTiming={0} animationInTiming={300} animationIn={'fadeIn'} backdropColor={colors.palette.transparent} useNativeDriver={true}>
+    <ReactNativeModal isVisible={true} onBackdropPress={hideBuyInToolTip} animationOutTiming={0} animationInTiming={300} animationIn={'fadeIn'} backdropColor={colors.palette.transparent} useNativeDriver={true}>
       <CustomPressable
         animated={false}
         useRn={false}
@@ -188,7 +191,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
             top: buyInToolTipPosition.top - (ARROW_SIZE / 2),
             left: buyInToolTipPosition.left - ARROW_SIZE,
           }
-        ]} onPress={toggleBuyInToolTip}>
+        ]} onPress={hideBuyInToolTip}>
         <View style={styles.ToolTipArrow} />
         <View style={[styles.ToolTipContentContainer, tooltipContentStyle]}>
           <View style={styles.ToolTipContent}>
@@ -335,9 +338,10 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
               {renderTime()}
               <CardView style={styles.FirstCardContainer}>
                 <CustomTouchableOpacity
+                  ref={buyinContainerRef}
                   testID='games-lobby-tournaments-buy-in'
                   style={styles.ContainerItemsFlexStart}
-                  onPress={toggleBuyInToolTip}
+                  onPress={showBuyInToolTip}
                   disabled={isEntryTicket}>
                   <View style={styles.RowContainerCentered}>
                     {

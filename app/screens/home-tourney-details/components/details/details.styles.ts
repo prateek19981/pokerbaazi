@@ -5,7 +5,6 @@ const BADGE_WIDTH = 120
 const BADGE_HEIGHT = 24
 const BORDER_RADIUS = 16
 export const ARROW_SIZE = 12
-export const TOOLTIP_HEIGHT = 100
 export const TOOLTIP_WIDTH = 150
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -277,7 +276,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.green04,
     zIndex: 99,
     padding: 12,
-    justifyContent: 'center'
+    justifyContent: 'center',
+    alignContent: 'center',
+    alignItems: 'center',
+    paddingTop: ARROW_SIZE,
   },
 
   ToolTipContent: {
