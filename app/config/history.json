@@ -1,16 +1,16 @@
 [
   {
-    "time": "2023-09-15T09:50:29.163Z",
-    "version": "3.37.1+staging-test.hard",
+    "time": "2023-09-26T12:30:57.078Z",
+    "version": "3.38.0+release.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.37.1.apk"
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.38.0.apk"
   },
   {
     "time": "2023-09-14T12:07:03.366Z",
-    "version": "3.37.0+release.soft",
+    "version": "3.37.0+release.soft.force",
     "changes": [
       "The best feeling is when money gets credited to your bank 💰. We get it!",
       "Hence, we bring you a brand new withdrawing experience",
@@ -27,42 +27,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.36.0.apk"
-  },
-  {
-    "time": "2023-08-30T11:00:16.196Z",
-    "version": "3.35.0+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.35.0.apk"
-  },
-  {
-    "time": "2023-08-17T13:37:43.485Z",
-    "version": "3.34.0+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.34.0.apk"
-  },
-  {
-    "time": "2023-08-17T06:42:52.210Z",
-    "version": "3.33.0+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.33.0.apk"
-  },
-  {
-    "time": "2023-08-10T06:08:33.595Z",
-    "version": "3.32.0+release.hard",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.32.0.apk"
   },
   {
     "time": "2023-07-31T11:31:23.330Z",
