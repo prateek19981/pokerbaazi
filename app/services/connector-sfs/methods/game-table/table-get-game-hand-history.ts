@@ -3,6 +3,7 @@ import { RoomHandler, SfsConnector } from '../../connector'
 import { Sentry } from '@baazi-games/rn-services-sentry'
 import { GAME_HAND_HISTORY, ZOOM_GAME_HAND_HISTORY } from '../sfs-connector-methods'
 import { roomManager } from '../../room-manager'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 function getCardRank(this: SfsConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -81,6 +82,22 @@ function getUserAction(this: SfsConnector, roundDetail: any, playerPositionMap: 
   return result
 }
 
+// sort user actions as per timestamp
+function validateRoundDetails(roundDetails: any) {
+  try {
+    // fix user action order issue
+    for (const round in roundDetails) {
+      if (Array.isArray(roundDetails[round])) {
+        roundDetails[round] = roundDetails[round].sort((a, b) => {
+          return a.timeStamp - b.timeStamp
+        })
+      }
+    }
+  } catch (e) {
+    Logger.error(e)
+  }
+}
+
 function getRoundDetails(this: SfsConnector, roundDetails: any, playerDetailsData: any) {
   const result = { preFlop: [], flop: [], turn: [], river: [] }
 
@@ -118,6 +135,7 @@ function processGameHandHistoryDetails(this: RoomHandler, response: any) {
         communityCardsRIT.unshift(...communityCards.slice(0, 5 - communityCardsRIT.length))
       }
 
+      validateRoundDetails(hand.playerActionDetailMap)
       const roundDetails = getRoundDetails.call(this, hand.playerActionDetailMap, hand.playerDetailsData)
 
       let smallBlind = hand.smallBlind
