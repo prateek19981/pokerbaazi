@@ -163,9 +163,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
         table.eventQueueManager.emit('model', event, params)
-        const resetEvent = table.eventQueueManager.checkResetEvent()
-        if (event === 'table-init' && resetEvent?.params?.gameHandId === params.gameHandId) {
-          table.eventQueueManager.executeResetEvent()
+        if (event === 'table-init') {
+          // Not sure if this code block run for table-reset issue (previous card visible/ cards missing)
+          // in any case(reconnection/minimise-maximise)
+          const resetEvent = table.eventQueueManager.checkResetEvent()
+          if (resetEvent) {
+            table.eventQueueManager.executeResetEvent()
+            table.c?.initRequest()
+          }
         }
       }
     }
@@ -272,11 +277,18 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
             blocks.showBlocks()
             table.setBlocksVisible(true)
 
+            // Cases handled for table-reset for table opening/reconnection/minimise - maximise
+            // Case - 1 -> table-reset comes before table-init for same hand id
+            // Case - 2 -> table-reset is in event queue for previous hand and table-init is of next hand
+            // normal case - order of event -> table-init -> table-reset
+
             const resetEvent = table.eventQueueManager.checkResetEvent()
             const initEvent = table.eventQueueManager.checkInitEvent()
 
-            if (resetEvent && initEvent && resetEvent?.params?.gameHandId === initEvent?.params?.gameHandId) {
-              table.eventQueueManager.executeInitEvent()
+            if (resetEvent && initEvent) {
+              if (resetEvent?.params?.gameHandId === initEvent?.params?.gameHandId) {
+                table.eventQueueManager.executeInitEvent()
+              }
               table.eventQueueManager.executeResetEvent()
               table.c?.initRequest()
             } else {
