@@ -14,6 +14,7 @@ import { Sentry, Api, ERROR_CODES } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { translate } from '@translate'
 
 const defaultPaymentStatusInfo = {
   amount: '',
@@ -266,7 +267,7 @@ const paymentActions = (self) => ({
           return self.rootStore.ToasterStore.showDialog(
             {
               status: DIALOG_STATE.FAILURE,
-              message: error.message.includes('already') ? error.message : errorText,
+              message: error.message.includes('already') ? translate('accountApi.alreadyHaveTournamentTicket') : errorText,
             },
             { translate: false, priority: ToasterPriority.HIGH },
           )

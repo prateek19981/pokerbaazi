@@ -20,6 +20,7 @@
   },
 
   "accountApi": {
+    "alreadyHaveTournamentTicket":"The ticket is available exclusively for the first entry in this tournament",
     "getCashierBalancesFailed": "Failed to fetch cashier balance. Please try again",
     "postWithdrawAmountInsufficient": "Withdrawal amount cannot be more than the total withdrawable balance.",
     "postWithdrawAmountInsufficientAmount": "Minimum withdrawal amount is ₹__AMOUNT__.",
