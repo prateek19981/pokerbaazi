@@ -1,0 +1,87 @@
+[
+  {
+    "handId": 77040021,
+    "playerName": null,
+    "numberOfPlayers": 2,
+    "hasRit": false,
+    "numberOfHoleCards": 2,
+    "communityCards": ["5CLUB", "9HEART", "9SPADE", "6DIAMOND", "2DIAMOND"],
+    "communityRITCards": [],
+    "playerActionDetailMap": {
+      "PREFLOP": [
+        {
+          "playerName": "user623",
+          "betAmount": 25,
+          "playerAction": "SB",
+          "timeStamp": 1682707741
+        },
+        {
+          "playerName": "user7522",
+          "betAmount": 50,
+          "playerAction": "BB",
+          "timeStamp": 1682707741
+        },
+        {
+          "playerName": "user623",
+          "betAmount": 500,
+          "playerAction": "ALLIN",
+          "timeStamp": 1682707755
+        },
+        {
+          "playerName": "user7522",
+          "betAmount": 500,
+          "playerAction": "ALLIN",
+          "timeStamp": 1682707757
+        }
+      ],
+      "FLOP": [],
+      "TURN": [],
+      "RIVER": []
+    },
+    "playerDetailsData": [
+      {
+        "playerName": "user7522",
+        "playerId": 17522,
+        "holeCards": ["7HEART", "2CLUB"],
+        "playerPosition": "BB",
+        "isFold": false,
+        "isMuck": false,
+        "isCardFlip": true,
+        "winAmount": 500,
+        "winType": "[TWO_PAIR],[]",
+        "handRankList": [
+          {
+            "handRank": "Two Pair",
+            "isWin": true,
+            "bestHandCards": "[{\"suit\":\"HEARTS\",\"value\":\"NINE\"},{\"suit\":\"SPADES\",\"value\":\"NINE\"},{\"suit\":\"CLUBS\",\"value\":\"TWO\"},{\"suit\":\"DIAMONDS\",\"value\":\"TWO\"},{\"suit\":\"HEARTS\",\"value\":\"SEVEN\"}]"
+          }
+        ],
+        "playerAnonymousName": null,
+        "seatId": 1,
+        "startingChips": 500
+      },
+      {
+        "playerName": "user623",
+        "playerId": 10623,
+        "holeCards": ["11DIAMOND", "3DIAMOND"],
+        "playerPosition": "BTN",
+        "isFold": false,
+        "isMuck": false,
+        "isCardFlip": true,
+        "winAmount": -500,
+        "winType": "[TWO_PAIR],[]",
+        "handRankList": [
+          {
+            "handRank": "One Pair",
+            "isWin": false,
+            "bestHandCards": "[{\"suit\":\"HEARTS\",\"value\":\"NINE\"},{\"suit\":\"SPADES\",\"value\":\"NINE\"},{\"suit\":\"DIAMONDS\",\"value\":\"JACK\"},{\"suit\":\"DIAMONDS\",\"value\":\"SIX\"},{\"suit\":\"CLUBS\",\"value\":\"FIVE\"}]"
+          }
+        ],
+        "playerAnonymousName": null,
+        "seatId": 4,
+        "startingChips": 500
+      }
+    ],
+    "totalPot": 1000
+  }
+]

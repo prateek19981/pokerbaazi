@@ -88,7 +88,7 @@ function validateRoundDetails(roundDetails: any) {
     // fix user action order issue
     for (const round in roundDetails) {
       if (Array.isArray(roundDetails[round])) {
-        roundDetails[round] = roundDetails[round].sort((a, b) => {
+        roundDetails[round].sort((a, b) => {
           return a.timeStamp - b.timeStamp
         })
       }
