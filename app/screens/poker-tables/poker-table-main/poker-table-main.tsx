@@ -94,7 +94,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleOpenTable = useCallback(async (table) => {
     requestAnimationFrame(() => {
       const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === table.id)
-      tableTabViewRef.current?.setActiveTabIndex(tableIndex)
+      tableTabViewRef.current?.setActiveTabIndex(tableIndex, false)
     })
   }, [])
 
