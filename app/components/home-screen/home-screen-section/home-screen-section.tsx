@@ -269,8 +269,6 @@ const HomeScreenSectionComponent: FunctionComponent<HomeScreenSectionProps> = (p
         }
         return null
 
-      case 'NPS_VIDEO_SLIDER' :
-        return <HomeScreenNpsVideoSlider />
       case 'CURRENT_LEADERBOARD_WINNING' :
         if (appSessionCount > 2) {
           return <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>

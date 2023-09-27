@@ -1,5 +1,5 @@
 export const specialSeriesConfig = {
-  specialSeriesEnabled: true,
+  specialSeriesEnabled: false,
   homeScreenConfig: {
     mainScreenSections: [
       {
