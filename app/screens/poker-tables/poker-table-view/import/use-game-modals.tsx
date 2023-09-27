@@ -112,7 +112,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {/* {(Device.isRelease || gameTableComponentsConfig.modalZoomBuyIn) && table.isZoom && <LobbyBuyInModal ref={modals.zoomBuyIn}/>} */}
 
       {(Device.isRelease || gameTableComponentsConfig.modalUserPostBlinds) && !table.isTourney && !table.isZoom && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalJoinWaitingList) && !table.isTourney && !table.isZoom && <PokerModalJoinWaitingList ref={modals.joinWaitingList} table={table} handleJoinSimilarTable={handleJoinSimilarTable} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalJoinWaitingList) && !table.isTourney && !table.isZoom && <PokerModalJoinWaitingList ref={modals.joinWaitingList} buyInRef={modals.buyIn} table={table} handleJoinSimilarTable={handleJoinSimilarTable} />}
       {(Device.isRelease || gameTableComponentsConfig.modalBuyIn) && !table.isTourney && !table.isZoom && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}
 
       {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && <PokerModalDealMessage ref={modals.dealMessage}/>}

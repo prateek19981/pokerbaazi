@@ -3,7 +3,7 @@ import { FlexStyle, StyleProp, ViewStyle } from 'react-native'
 
 export interface TooltipProps {
   withPointer?: boolean
-  popover?: React.ReactElement<{}>
+  popover?: React.ReactElement<any>
   toggleOnPress?: boolean
   toggleAction?: 'onPress' | 'onLongPress'
   height?: FlexStyle['height']

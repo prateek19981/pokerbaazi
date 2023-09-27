@@ -17,6 +17,7 @@ import {
   COIN_TYPE,
 } from '@constants'
 import { sfsLoginDetails } from '../../services/connector-sfs/sfs-login-details'
+import { BUY_IN_OPTIONS } from './poker-table-main'
 
 const pokerTableProps = {
   roomId: types.string,
@@ -887,8 +888,16 @@ const pokerTableEventActions = (self) => ({
         return { navigateToLobby: true }
       } else {
         const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+        const defaultBuyInPreference = self.rootStore.PokerTables.pokerTableSettings.currentSettings.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]
+        const isDefaultBuyInEnabled = self.rootStore.AppStaticConfigStore.gameSettingsConfig.defaultBuyinEnabled
+
+        let buyInAmount = zoomLobbyProperties.minBuyIn
+        if (defaultBuyInPreference?.isSelected && isDefaultBuyInEnabled) buyInAmount = zoomLobbyProperties.maxBuyIn * (defaultBuyInPreference?.defaultBuyInPct / 100)
+        if (buyInAmount < zoomLobbyProperties.minBuyIn) buyInAmount = zoomLobbyProperties.minBuyIn
+        if (buyInAmount > zoomLobbyProperties.maxBuyIn) buyInAmount = zoomLobbyProperties.maxBuyIn
+
         return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
-          buyInAmount: zoomLobbyProperties.minBuyIn,
+          buyInAmount,
           roomName: zoomLobbyProperties.lobbyName,
           reJoin: false,
           uniquePlayerId: null,

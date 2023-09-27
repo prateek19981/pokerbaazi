@@ -18,6 +18,16 @@ export const styles = StyleSheet.create({
     borderBottomWidth: 1,
   } as ViewStyle,
 
+  BuyInHeaderContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingVertical: 24,
+    paddingHorizontal: 16,
+    borderBottomColor: colors.palette.whiteO1,
+    borderBottomWidth: 1,
+  } as ViewStyle,
+
   AddCashButton: {
     backgroundColor: colors.palette.green04,
     alignItems: 'center',
@@ -103,7 +113,7 @@ export const styles = StyleSheet.create({
 
   BuyInLabelContainer: {
     flexDirection: 'row',
-    width: SLIDER_WIDTH - 20,
+    width: SLIDER_WIDTH - 30,
     marginTop: 5,
     alignSelf: 'center',
     justifyContent: 'space-between',
@@ -143,6 +153,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     marginHorizontal: 0,
   },
+
+  ShowView: {
+    display: 'flex',
+  } as ViewStyle,
+
+  HideView: {
+    display: 'none',
+  } as ViewStyle,
 
   ContentContainer: {
     backgroundColor: colors.palette.white02,
@@ -191,9 +209,12 @@ export const styles = StyleSheet.create({
     includeFontPadding: false
   } as TextStyle,
 
-  SliderContainer: {
-    justifyContent: 'center',
-  } as ViewStyle,
+  WaitingListInfo: {
+    alignSelf: 'center',
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.palette.white,
+  } as TextStyle,
 
   SliderStyle: {
     width: SLIDER_WIDTH,
@@ -279,6 +300,16 @@ export const styles = StyleSheet.create({
     marginBottom: 15,
   } as ViewStyle,
 
+  ShowBuyInButton: {
+    opacity: 1,
+    backgroundColor: colors.palette.green04,
+  } as ViewStyle,
+
+  HideBuyInButton: {
+    opacity: 0.25,
+    backgroundColor: colors.palette.grey71,
+  } as ViewStyle,
+
   ErrorButton: {
     height: 41,
     width: 176,
@@ -315,7 +346,8 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    marginVertical: 2,
+    marginBottom: 8,
+    marginTop: 16,
     textAlign: 'center',
     includeFontPadding: false
   } as TextStyle,
@@ -329,7 +361,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black18,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
-    height: 400,
+    height: 420,
   } as ViewStyle,
 
   ModalContainer: {
@@ -369,7 +401,7 @@ export const styles = StyleSheet.create({
 
   Slider: {
     height: 60,
-    justifyContent: 'center',
+    width: Device.screenWidth,
   } as ViewStyle,
 
   H40: {

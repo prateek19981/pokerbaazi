@@ -153,6 +153,8 @@ export class GameState {
 
   userBestHand = []
 
+  seatId = null
+
   setGameState = this.setState
   // TODO - Handle notes using only one variable either userNotes or playerUserNotes
   updatePlayerUserNotes({ _userNotes, _playerUserNotes } : Notes) {

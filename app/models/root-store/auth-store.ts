@@ -1,7 +1,7 @@
 import { flow, Instance, types } from 'mobx-state-tree'
 import includes from 'lodash/includes'
 
-import { Device, Storage, getCommonParams, addLoginEvent, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt, getAvatarIcon, getGameLoginParams, getAppInstanceId, getGameLoginLocationCheckParams } from '@utils'
+import { Device, Storage, getCommonParams, addLoginEvent, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt, getAvatarIcon, getGameLoginParams, getAppInstanceId, getGameLoginLocationCheckParams, parseBool } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import { ApiService, ChatBot, Firestore, Logger, Sentry, SfsConnector, Api, ERROR_CODES, API_OK, updateFirebaseConfig } from '@services'
 import { config } from '@config'
@@ -285,6 +285,19 @@ const authSessionActions = (self: any) => ({
                 self.avatarId = Number(userSessionData?.['user_details']?.['avatar_id'])
                 self.isLoggedIn = true
                 self.isGameLoggedIn = true
+
+                const { autoMuck, showHandStrength, autoTopUpData, buyInPreference } = gameTokenResponse.msg
+                const settingsData = {
+                  autoMuck: parseBool(autoMuck),
+                  showHandStrength: parseBool(showHandStrength),
+                  isDefaultBuyInAllowed: parseBool(buyInPreference?.isDefaultBuyInAllowed),
+                  defaultBuyInPct: parseInt(buyInPreference?.buyInPercentage),
+                  isAutoTopUpAllowed: parseBool(autoTopUpData?.isAutoTopUpAllowed),
+                  autoTopUpStakeThreshold: parseInt(autoTopUpData?.autoTopUpStakeThreshold),
+                  autoTopUpValue: parseInt(autoTopUpData?.autoTopUpValue)
+                }
+
+                self.rootStore.PokerTables.setSettingsData(settingsData)
               } else {
                 Sentry.log(`Game token not present for user: ${gameUserId}, response: ${JSON.stringify(gameTokenResponse)}`)
                 self.isLoggedIn = false
@@ -363,7 +376,7 @@ const authSessionActions = (self: any) => ({
                 if (userInfo.success) {
                   self.userBalance = userInfo.userBalance
                   self.totalPlayersOGE = userInfo.totalPlayers
-                  self.rootStore.PokerTables.setData(userInfo)
+                  // self.rootStore.PokerTables.setSettingsData(userInfo)
                   Sentry.addBreadcrumb(`Got user info from lobby for user : ${gameUserId}, response : ${JSON.stringify(userInfo)} `)
                 } else {
                   Sentry.log(`Get user info failed for user: ${gameUserId}, error: Failed to fetch user info`)

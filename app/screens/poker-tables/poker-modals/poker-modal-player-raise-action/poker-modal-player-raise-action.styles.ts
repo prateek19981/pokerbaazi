@@ -47,7 +47,12 @@ export const styles = StyleSheet.create({
     borderWidth: 2,
     width: 80,
     borderBottomWidth: 0
-  } as TextStyle,
+  } as ViewStyle,
+
+  RaiseSlider: {
+    height: 260,
+    justifyContent: 'center',
+  } as ViewStyle,
 
   SliderTextContainer: {
     backgroundColor: colors.palette.black1AD8,

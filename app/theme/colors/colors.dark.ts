@@ -101,6 +101,7 @@ export const darkColors = {
   customButtonBorderColor: palette.white,
   customButtonTextColor: palette.white,
 
+  inverseBlueWhiteColor: palette.white,
   inverseBlackWhiteColor: palette.white,
   inverseWhiteBlackColor: palette.black00,
   shadowColor: palette.black00,

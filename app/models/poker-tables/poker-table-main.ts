@@ -15,6 +15,7 @@ import { SnackbarData, SnackbarOptions } from '../toaster'
 interface BetOptionValue {numerator:number, denominator:number}
 
 interface PokerTableSettingOptions {
+  buyInPreferences: { title: string, options: Array<{title: string, info: string, isSelected: boolean, checkMessage?: string, isChecked?: boolean, defaultBuyInPct?: number, autoTopUpStakeThreshold?: number, autoTopUpValue?: number}>}
   settingOptions: Array<{title: string, isSelected?: boolean, desc?: string, values?: string[]}>
   preFlop: Array<{ label: string, value: number, isSelected: boolean }>
   betOptions: Array<{ label: string, value: BetOptionValue, isSelected: boolean }>
@@ -45,6 +46,19 @@ export enum CHAT_OPTIONS {
   muteSpectator,
   hideChatBubble,
   muteAll
+}
+
+export enum BUY_IN_OPTIONS {
+  defaultBuyIn,
+  autoTopUp,
+}
+
+export const initialBuyInPreferences = {
+  title: 'Buy-in Preferences',
+  options: [
+    { title: 'Default Buy-in', desc: 'If your buy-in setting is lower than the table\'s minimum, you will be seated with minimum buy-in', info: 'infoMessage', isSelected: false, checkMessage: 'Seat me directly on the game table as per my default buy-in preference', isChecked: false, defaultBuyInPct: 100, },
+    { title: 'Auto Top-up', desc: 'You can only top-up if your total balance meets the table minimum buy-in criteria', info: 'infoMessage', isSelected: false, autoTopUpStakeThreshold: 100, autoTopUpValue: 100, },
+  ],
 }
 
 export const initialListSwitchItems = [
@@ -138,6 +152,7 @@ const PokerTableSettingsModel = types.model({
   preFlopLabels: types.optional(types.array(types.number), [2, 3, 6]),
   betOptionsLabels: types.optional(types.array(types.string), ['1/4Pot', '1/2Pot', '3/4Pot']),
   currentSettings: types.frozen<PokerTableSettingOptions>({
+    buyInPreferences: initialBuyInPreferences,
     settingOptions: initialListSwitchItems,
     preFlop: initialPreFlops,
     betOptions: initialBetOptions
@@ -468,7 +483,8 @@ const pokerTableMainViews = (self) => ({
 
   formatBalance() {
     self.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
-    const settingOptions = self.pokerTableSettings.currentSettings.settingOptions
+    const { settingOptions, buyInPreferences } = self.pokerTableSettings.currentSettings
+
     if (settingOptions) {
       const isBBSelected = self.activeTable?.isTourney ? self.isBBTourneySelected : self.isBBCashGameSelected
       if (!isBBSelected) {
@@ -481,7 +497,7 @@ const pokerTableMainViews = (self) => ({
       if (!settingOptions[SETTINGS].values.includes(VALUE)) settingOptions[SETTINGS].values.push(VALUE)
       else settingOptions[SETTINGS].values = settingOptions[SETTINGS].values.filter((value) => value !== VALUE)
 
-      self.saveTableSwitchSettings(settingOptions)
+      self.saveTableSwitchSettings(settingOptions, buyInPreferences)
     }
   },
 })
@@ -510,20 +526,19 @@ const pokerTableModalProps = {
   emojiUsed: types.optional(EmojiUsedModel, {}),
   throwableUsed: types.optional(ThrowableUsedModel, {}),
   recentlyPlayedCashGames: types.array(RecentlyPlayedCashGamesModel),
-  rabbitTapEmoji: types.optional(types.boolean, true)
+  rabbitTapEmoji: types.optional(types.boolean, true),
 }
 
 const pokerTableSettingsActions = self => ({
 
-  setTableSettings: flow(function*(settingOptions) {
-
-    const tableSettingsListener = (type, event, data) => {
-      if (event === 'lobby-table-settings') {
-        self.setData(data)
-      }
+  setTableSettings: flow(function*(settingOptions, buyInPreferences) {
+    const requiredBuyInPreferences = {
+      isDefaultBuyinAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.isSelected ? 1 : 0,
+      defaultBuyInPercentage: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct,
+      isAutoTopUpAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.isSelected ? 1 : 0,
+      autoTopUpStakeThreshold: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpStakeThreshold,
+      autoTopUpValue: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpValue,
     }
-
-    self.env.lobbyConnector.once('connector', tableSettingsListener)
 
     const avatarId = Number(self.rootStore.UserStore.personalInformation.avatarImg)
     yield self.env.lobbyConnector.setTableSettings(
@@ -534,16 +549,21 @@ const pokerTableSettingsActions = self => ({
     self.env.sfsMainLobbyConnector?.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
+      requiredBuyInPreferences,
+      self.rootStore.AuthStore.userId,
       avatarId,
     )
+
+    // TODO: since the listner on OGE for change in settings has been removed
+    self.setSettingsData(false)
   }),
 
   saveTableSettings: flow(function*(tableSettings: any) {
-    const { settingOptions, preFlop, betOptions } = tableSettings
+    const { buyInPreferences, settingOptions, preFlop, betOptions } = tableSettings
     self.pokerTableSettings.preFlopLabels = preFlop.map(ele => Number(ele.value))
     self.pokerTableSettings.betOptionsLabels = betOptions.map(ele => ele.label)
     self.pokerTableSettings.currentSettings = tableSettings
-    yield self.setTableSettings(settingOptions)
+    yield self.setTableSettings(settingOptions, buyInPreferences)
     if (!settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected) {
       self.openTables.forEach(table => table.c?.fireAnimationEvent('table-player-hand-strength-meter-hide'))
     } else {
@@ -551,9 +571,10 @@ const pokerTableSettingsActions = self => ({
     }
   }),
 
-  saveTableSwitchSettings: flow(function*(settingOptions: any) {
+  saveTableSwitchSettings: flow(function*(settingOptions: any, buyInPreferences: any) {
     self.pokerTableSettings.currentSettings.settingOptions = settingOptions
-    yield self.setTableSettings(settingOptions)
+    self.pokerTableSettings.currentSettings.buyInPreferences = buyInPreferences
+    yield self.setTableSettings(settingOptions, buyInPreferences)
   }),
 
   setThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string) => {
@@ -564,17 +585,24 @@ const pokerTableSettingsActions = self => ({
     self.pokerTableSettings.chatSettings[key] = !self.pokerTableSettings.chatSettings[key]
   },
 
-  setData: (data: any) => {
+  setSettingsData: (data: any) => {
+    const oldSettings = self.pokerTableSettings.currentSettings
+    const settingOptions = [...oldSettings.settingOptions]
+    const buyInPreferences: { title: string, options: Array<any> } = oldSettings.buyInPreferences ? { ...oldSettings.buyInPreferences } : initialBuyInPreferences
+
     if (data) {
-      const { autoMuck, showHandStrength } = data
-      const oldSettings = self.pokerTableSettings.currentSettings
-      const settingOptions = [...oldSettings.settingOptions]
+      const { autoMuck, showHandStrength, isDefaultBuyInAllowed, defaultBuyInPct, isAutoTopUpAllowed, autoTopUpStakeThreshold, autoTopUpValue } = data
 
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected = autoMuck
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected = showHandStrength
-
-      self.pokerTableSettings.currentSettings = { ...oldSettings, settingOptions: [...settingOptions] }
+      buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected = isDefaultBuyInAllowed
+      buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct = defaultBuyInPct
+      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].isSelected = isAutoTopUpAllowed
+      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold = autoTopUpStakeThreshold
+      buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue = autoTopUpValue
     }
+
+    self.pokerTableSettings.currentSettings = { ...oldSettings, settingOptions: [...settingOptions], buyInPreferences: { ...buyInPreferences, options: [...buyInPreferences.options] } }
   },
 
   setUserAvatar: (avatarId: number) => {

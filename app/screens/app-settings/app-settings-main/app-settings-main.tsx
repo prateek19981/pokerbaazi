@@ -194,6 +194,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         onPress={() => handleNavigate(item)}
         activeOpacity={disabled ? 1 : config.BUTTON_ACTIVE_OPACITY}
         key={item.key}
+        testID={title === 'Game Settings' ? 'global-game-settings' : null}
       >
         <View style={styles.SettingsItemContainer}>
           <View style={styles.SettingsIconTitleContainer}>

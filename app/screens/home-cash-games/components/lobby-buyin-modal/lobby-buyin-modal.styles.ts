@@ -83,16 +83,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SliderContainer: {
     width: '100%',
     justifyContent: 'center',
-    paddingHorizontal: 20,
-  } as ViewStyle,
-
-  Slider: {
-    height: 60,
-    justifyContent: 'center',
-  } as ViewStyle,
-
-  SliderStyle: {
-    width: SLIDER_WIDTH,
   } as ViewStyle,
 
   SmallText: {
@@ -204,6 +194,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 0,
   } as ViewStyle,
 
+  ShowTrueError: {
+    display: 'flex',
+  } as ViewStyle,
+
   AvailabilityMessage: {
     color: colors.inverseBlackWhiteColor,
     fontSize: 14,
@@ -230,13 +224,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     display: 'none',
   } as ViewStyle,
 
-  Flex: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    justifyContent: 'flex-end',
-  },
-
-  Image: {
-    marginRight: -6
-  }
+  DisplayBuyInLoader: {
+    display: 'flex',
+  } as ViewStyle,
 })

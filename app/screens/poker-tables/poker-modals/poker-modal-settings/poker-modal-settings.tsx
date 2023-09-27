@@ -1,17 +1,22 @@
-import React, { forwardRef, useImperativeHandle, useRef } from 'react'
-import { FlatList, View } from 'react-native'
+import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
+import { View } from 'react-native'
 
-import { CustomText, CustomTextInput, CustomTouchableOpacity, RangeSlider, SwipeModal, Switch } from '@components'
+import { CustomText, CustomTouchableOpacity, RangeSlider, SliderType, SwipeModal, Switch } from '@components'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { GameVariants, SnackbarStatus, ToasterPriority } from '@constants'
 
-import { initialListSwitchItems, initialPreFlops, initialBetOptions } from '../../../../models/poker-tables/poker-table-main'
+import { initialListSwitchItems, initialPreFlops, initialBetOptions, BUY_IN_OPTIONS, initialBuyInPreferences } from '../../../../models/poker-tables/poker-table-main'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
+import SettingsIcon from '../../../../screens/lobby-drawer/assets/settings-icon.svg'
 
 import { styles } from './poker-modal-settings.styles'
+import { ScrollView, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import BuyInItem from './poker-modal-settings-buy-in-item'
+import { Device } from '@baazi-games/rn-utils-device'
 
-const ITEM_HEIGHT = 44
+const SLIDER_OFFSET = 42
+export const SLIDER_WIDTH = Device.screenWidth - SLIDER_OFFSET
 
 const betOptionsConfig = [
   { label: '1/5Pot', value: { numerator: 1, denominator: 5 } },
@@ -34,25 +39,32 @@ interface PokerModalSettingsProps {
 
 export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, ref) => {
   const store = useStores()
-  const tableSettingsRef = useRef(null)
-  const raiseActionsDisabledRef = useRef(null)
+
   const settingOptions = useRef<Array<{title: string, isSelected?: boolean, values?: string[]}>>(initialListSwitchItems).current
 
-  const preFlopList = useRef(initialPreFlops)
-  const preFlop = useRef<Array<View>>([]).current
-  const preFlopSliderRef = useRef(null)
-  const preFlopInputRef = useRef<Array<any>>([]).current
+  const [raiseActionDisplay, setRaiseActionDisplay] = useState<'flex'|'none'>('none')
+  const [raiseActionHeight, setRaiseActionHeight] = useState<number>(0)
 
-  const betOptionsList = useRef(initialBetOptions)
-  const betOptions = useRef<Array<View>>([]).current
+  const preFlopSliderRef = useRef(null)
   const betOptionsSliderRef = useRef(null)
-  const betOptionsInputRef = useRef<Array<any>>([]).current
+  const [preFlopList, setPreFlopList] = useState<Array<any>>(initialPreFlops)
+  const [betOptionsList, setBetOptionsList] = useState<Array<any>>(initialBetOptions)
 
   const settingsRef = useRef(null)
   const switchRefs = useRef<Array<any>>([]).current
   const isPLO = useRef(false)
 
-  const setValue = (index: number, value: boolean) => {
+  const isTourney = store.PokerTables.activeTable?.isTourney
+  const newGameEngine = store.PokerTables.activeTable?.newGameEngine
+  const isTableAllInFold = store.PokerTables.activeTable?.isTableAllInFold
+
+  const { autoTopUpEnabled, defaultBuyinEnabled } = store.AppStaticConfigStore.gameSettingsConfig
+  const [buyInPreferences, setBuyInPreferences] = useState<any>(initialBuyInPreferences)
+
+  const showBuyInPreferences = newGameEngine && !isTableAllInFold && !isTourney && (defaultBuyinEnabled || autoTopUpEnabled)
+  const initialDefaultBuyInValue = buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct
+
+  const setValue = useRef((index: number, value: boolean) => {
     if (index === 1) {
       const newValue = store.PokerTables.activeTable?.isTourney ? 'Tourney' : 'CashGame'
       if (!settingOptions[index].values.includes(newValue)) {
@@ -66,162 +78,153 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
       settingOptions[index].isSelected = value
       switchRefs[index].setValue(value)
     }
-  }
+  }).current
 
-  const setActiveButton = (index, items, identifier) => {
+  const setPreferenceValue = useRef((index: number, value: boolean, isDefaultBuyIn: boolean) => {
+    if (buyInPreferences?.options?.[index]) {
+      if (index === BUY_IN_OPTIONS.defaultBuyIn)
+        buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected = value
+
+      if (index === BUY_IN_OPTIONS.autoTopUp)
+        buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].isSelected = value
+
+      trackEventCleverTap(isDefaultBuyIn ? TRACK_EVENTS.DEFAULT_BUYIN_TOGGLE : TRACK_EVENTS.AUTO_TOPUP_TOGGLE, store.AuthStore, {
+        action: value ? 'enable' : 'disable',
+        clicked_item_section: 'game_menu',
+      })
+    }
+  }).current
+
+  const handleSliderValueChange = useRef((index: number, value: number, isMinimum?: boolean) => {
+    if (buyInPreferences?.options?.[index]) {
+      if (index === BUY_IN_OPTIONS.defaultBuyIn) buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct = value
+      else if (isMinimum) buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold = value
+      else buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue = value
+    }
+  }).current
+
+  const setActiveButton = useRef((index, items, identifier) => {
     const copyItems = items.map(item => {
       return { ...item, isSelected: false }
     })
     copyItems[index].isSelected = true
 
-    copyItems.forEach((item, idx) => {
-      const borderColor = item.isSelected ? colors.palette.blue : colors.palette.grey
-      identifier === 'preFlop'
-        ? preFlop[idx]?.setNativeProps({ style: { borderColor } })
-        : betOptions[idx]?.setNativeProps({ style: { borderColor } })
-    })
     if (identifier === 'preFlop') {
       preFlopSliderRef.current.setValue(copyItems[index].value)
-      preFlopList.current = copyItems
+      setPreFlopList([...copyItems])
     } else {
       const betOptionIndex = betOptionsConfig.findIndex(function(items) {
         return Number(items.value.numerator) === Number(copyItems[index].value.numerator) && Number(items.value.denominator) === Number(copyItems[index].value.denominator)
       })
       betOptionsSliderRef.current.setValue(betOptionIndex + 1)
-      betOptionsList.current = copyItems
+      setBetOptionsList([...copyItems])
     }
-  }
+  }).current
 
   // FIXME: Do not use loop everytime we update value.
-  const setSliderValueRaise = (value, items) => {
-    preFlopList.current = items.map((item, index) => {
-      if (item.isSelected) {
-        preFlopInputRef[index]?.setNativeProps({ text: `${value}X` })
-        return { ...item, value }
-      } else return item
-    })
-  }
+  const setSliderValueRaise = useRef((value, items) => {
+    const newPreFlopList = [...items]
+    const index = newPreFlopList.findIndex(list => list.isSelected)
+    newPreFlopList[index].value = value
+    setPreFlopList([...newPreFlopList])
+  }).current
 
-  const setSliderValueBet = (value, label, items) => {
-    betOptionsList.current = items.map((item, index) => {
-      if (item.isSelected) {
-        betOptionsInputRef[index]?.setNativeProps({ text: `${label}` })
-        return { ...item, value, label }
-      } else return item
-    })
-  }
+  const setSliderValueBet = useRef((value, label, items) => {
+    const newBetOptionsList = [...items]
+    const index = newBetOptionsList.findIndex(list => list.isSelected)
+    newBetOptionsList[index].value = value
+    newBetOptionsList[index].label = label
+    setBetOptionsList([...newBetOptionsList])
+  }).current
 
   const handleTableSetting = useRef(() => {
-    tableSettingsRef.current = store.PokerTables.pokerTableSettings.currentSettings
+    const tableSettings = store.PokerTables.pokerTableSettings.currentSettings
 
     isPLO.current = [GameVariants['5 PLO'], GameVariants['PLO']].includes(store.PokerTables.activeTable?.gameId)
 
     if (store.PokerTables.activeTable) {
       const isTableAllInFold = store.PokerTables.activeTable?.isTableAllInFold
-      raiseActionsDisabledRef.current?.setNativeProps({ style: { display: isTableAllInFold ? 'flex' : 'none' } })
+      setRaiseActionDisplay(isTableAllInFold ? 'flex' : 'none')
     }
 
-    if (tableSettingsRef.current) {
-      if (tableSettingsRef.current.settingOptions) {
-        tableSettingsRef.current.settingOptions.forEach((ele, index) => {
-          settingOptions[index] = ele
-          if (index === 1) {
-            const isTourney = store.PokerTables.activeTable?.isTourney
-            let selected = false
+    if (tableSettings) {
+      if (tableSettings.buyInPreferences) {
+        buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected = tableSettings.buyInPreferences?.options[BUY_IN_OPTIONS.defaultBuyIn].isSelected
+        buyInPreferences.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct = tableSettings.buyInPreferences?.options[BUY_IN_OPTIONS.defaultBuyIn].defaultBuyInPct
+        buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].isSelected = tableSettings.buyInPreferences?.options[BUY_IN_OPTIONS.autoTopUp].isSelected
+        buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold = tableSettings.buyInPreferences?.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpStakeThreshold
+        buyInPreferences.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue = tableSettings.buyInPreferences?.options[BUY_IN_OPTIONS.autoTopUp].autoTopUpValue
 
-            if (typeof isTourney !== 'undefined') {
-              if (isTourney && ele.values.includes('Tourney'))
-                selected = true
-              if (!isTourney && ele.values.includes('CashGame'))
-                selected = true
-            }
-
-            switchRefs[index].setValue(selected, false)
-          } else
-            switchRefs[index]?.setValue(ele.isSelected, false)
-        })
-
-        preFlopList.current = tableSettingsRef.current.preFlop
-        betOptionsList.current = tableSettingsRef.current.betOptions
+        setBuyInPreferences({ ...buyInPreferences })
       }
 
-      preFlopList.current.forEach((item, index) => {
-        const isLastItemIndex = (preFlopList.current.length - 1 === index)
-        const lastItemIndex = preFlopList.current.length - 1
-        if (item.isSelected) {
-          preFlopSliderRef.current.setValue(item.value)
-        }
+      if (tableSettings.preFlop) {
+        tableSettings.preFlop.forEach((item, index) => {
+          const isLastItemIndex = (tableSettings.preFlop.length - 1 === index)
+          if (item.isSelected) {
+            preFlopSliderRef.current.setValue(item.value)
+          }
 
-        if (item.isSelected)
-          preFlop[index]?.setNativeProps({
-            style: { borderColor: colors.palette.blue },
-            pointerEvents: 'auto'
-          })
-        else preFlop[index]?.setNativeProps({
-          style: { borderColor: colors.palette.grey },
-          pointerEvents: 'auto'
+          let value = `${item.value}X`
+          if (isPLO.current && isLastItemIndex) {
+            value = 'Pot'
+          }
+          item.label = value
+
+          // If the last option was selected and game type is PLO then second last option will be the max one and be selected as well
+          if (isPLO.current && item.isSelected && isLastItemIndex) {
+            const secondLastItemIndex = tableSettings.preFlop.length - 2
+            setActiveButton(secondLastItemIndex, tableSettings.preFlop, 'preFlop')
+          }
         })
 
-        let value = `${item.value}X`
-        if (isPLO.current && isLastItemIndex) {
-          value = 'Pot'
-          preFlop[lastItemIndex]?.setNativeProps({
-            // pointerEvents: 'none'
-          })
-        }
-        preFlopInputRef[index]?.setNativeProps({ text: value })
+        setPreFlopList([...tableSettings.preFlop])
+      }
 
-        // If the last option was selected and game type is PLO then second last option will be the max one and be selected as well
-        if (isPLO.current && item.isSelected && isLastItemIndex) {
-          const secondLastItemIndex = preFlopList.current.length - 2
-          setActiveButton(secondLastItemIndex, preFlopList.current, 'preFlop')
-        }
-      })
+      if (tableSettings.betOptions) {
+        tableSettings.betOptions.forEach((item, index) => {
+          const isLastItemIndex = (tableSettings.betOptions.length - 1 === index)
+          if (item.isSelected) {
+            const betOptionIndex = betOptionsConfig.findIndex(function(items) {
+              return Number(items.value.numerator) === Number(item.value.numerator) && Number(items.value.denominator) === Number(item.value.denominator)
+            })
+            betOptionsSliderRef.current.setValue(betOptionIndex + 1)
+          }
 
-      betOptionsList.current.forEach((item, index) => {
-        const isLastItemIndex = (betOptionsList.current.length - 1 === index)
-        const lastItemIndex = betOptionsList.current.length - 1
-        if (item.isSelected) {
-          const betOptionIndex = betOptionsConfig.findIndex(function(items) {
-            return Number(items.value.numerator) === Number(item.value.numerator) && Number(items.value.denominator) === Number(item.value.denominator)
-          })
-          betOptionsSliderRef.current.setValue(betOptionIndex + 1)
-        }
+          let value = `${item.label}`
+          if (isPLO.current && isLastItemIndex) {
+            value = 'Pot'
+          }
+          item.label = value
 
-        if (item.isSelected)
-          betOptions[index]?.setNativeProps({
-            style: { borderColor: colors.palette.blue },
-            pointerEvents: 'auto'
-          })
-        else betOptions[index]?.setNativeProps({
-          style: { borderColor: colors.palette.grey },
-          pointerEvents: 'auto'
+          // If the last option was selected and game type is PLO then second last option will be the max one and be selected as well
+          if (isPLO.current && item.isSelected && isLastItemIndex) {
+            const secondLastItemIndex = tableSettings.betOptions.length - 2
+            setActiveButton(secondLastItemIndex, tableSettings.betOptions, 'betOptions')
+          }
         })
 
-        let value = `${item.label}`
-        if (isPLO.current && isLastItemIndex) {
-          value = 'Pot'
-          betOptions[lastItemIndex]?.setNativeProps({
-            // pointerEvents: 'none'
-          })
-        }
-        betOptionsInputRef[index]?.setNativeProps({ text: `${value}` })
-
-        // If the last option was selected and game type is PLO then second last option will be the max one and be selected as well
-        if (isPLO.current && item.isSelected && isLastItemIndex) {
-          const secondLastItemIndex = betOptionsList.current.length - 2
-          setActiveButton(secondLastItemIndex, betOptionsList.current, 'betOptions')
-        }
-      })
+        setBetOptionsList([...tableSettings.betOptions])
+      }
     }
   }).current
 
   const saveModalSettings = async () => {
-    const tableSettings = { settingOptions, preFlop: preFlopList.current, betOptions: betOptionsList.current }
+    const tableSettings = { buyInPreferences, settingOptions, preFlop: preFlopList, betOptions: betOptionsList }
     await store.PokerTables.saveTableSettings(tableSettings)
   }
 
-  const renderListItem = ({ item, index }) => {
+  const RenderListItem = ({ item, index }) => {
+    let isSelected = item.isSelected
+    if (index === 1) {
+      if (typeof isTourney !== 'undefined') {
+        if (isTourney && item.values.includes('Tourney'))
+          isSelected = true
+        if (!isTourney && item.values.includes('CashGame'))
+          isSelected = true
+      }
+    }
+
     return (
       <>
         <CustomTouchableOpacity
@@ -235,6 +238,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
             disabled={true}
             ref={ref => { switchRefs[index] = ref }}
             style={styles.SwitchStyle}
+            value={isSelected}
           />
         </CustomTouchableOpacity>
         {!!item.desc && <CustomText style={[styles.ItemDesc, item.isDisabled]}>{item.desc}</CustomText>}
@@ -242,12 +246,20 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
     )
   }
 
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }
-
   const onModalHide = useRef(async () => {
     await saveModalSettings()
+
+    await trackEventCleverTap(TRACK_EVENTS.DEFAULT_BUYIN_SLIDER_POSITION, store.AuthStore, {
+      start: initialDefaultBuyInValue,
+      stop: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct,
+      clicked_item_section: 'game_menu'
+    })
+    await trackEventCleverTap(TRACK_EVENTS.AUTO_TOPUP_SLIDERS_POSITION, store.AuthStore, {
+      value_topup_when: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpStakeThreshold,
+      value_topup_to: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpValue,
+      clicked_item_section: 'game_menu'
+    })
+
     settingsRef.current?.hide()
   }).current
 
@@ -266,7 +278,7 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
   }).current
 
   const onBetViewLayout = useRef(({ nativeEvent }) => {
-    raiseActionsDisabledRef.current?.setNativeProps({ style: { height: nativeEvent.layout.height } })
+    setRaiseActionHeight(nativeEvent.layout.height)
   }).current
 
   return (
@@ -283,131 +295,103 @@ export const PokerModalSettings = forwardRef((props: PokerModalSettingsProps, re
     >
       <View style={styles.Container}>
         <View style={styles.HeaderContainer}>
-          <View style={styles.Bar} />
-          <CustomText style={styles.HeaderText}>Table Settings</CustomText>
+          <SettingsIcon width={18} height={18} fill={colors.palette.white} />
+          <CustomText style={styles.HeaderText}>Game Settings</CustomText>
         </View>
-        <View style={styles.ContentContainer}>
-          <FlatList
-            keyExtractor={(item, index) => index.toString()}
-            data={settingOptions}
-            scrollEnabled={false}
-            renderItem={renderListItem}
-            getItemLayout={getItemLayout}
-          />
-
-          <CustomText style={styles.SeparatorText}>Customised Raise Actions</CustomText>
-        </View>
-        <View ref={raiseActionsDisabledRef} style={styles.BettingOptionsDisabledContainer}>
-          <CustomText style={styles.BettingOptionsDisabledText}>Betting options are disabled for All-in or Fold</CustomText>
-        </View>
-        <View onLayout={onBetViewLayout}>
-          <View style={styles.FooterContainer}>
-            <CustomText style={styles.PreFlopText}> Raise </CustomText>
-
-            <View style={styles.SliderButtonsContainer}>
-              {preFlopList.current.map((item, index) => (
-                <CustomTouchableOpacity
-                  ref={(ref) => {
-                    preFlop[index] = ref
-                  }}
-                  disabled={isPLO.current && preFlopList.current.length - 1 === index}
-                  key={`button-${index}`}
-                  style={[
-                    styles.ButtonContainer,
-                    item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
-                  ]}
-                  onPress={() => {
-                    if (!(isPLO.current && preFlopList.current.length - 1 === index)) {
-                      setActiveButton(index, preFlopList.current, 'preFlop')
-                    } else {
-                      showPloMessage()
-                    }
-                  }}
-                >
-                  <CustomTextInput
-                    ref={(ref) => { preFlopInputRef[index] = ref }}
-                    style={styles.ButtonText}
-                    pointerEvents={'none'}
-                    editable={false}
-                    underlineColorAndroid={null}
-                  />
-                </CustomTouchableOpacity>
-              ))}
+        <ScrollView style={styles.ScrollViewContainer}>
+          {showBuyInPreferences && <View testID='table-settings-buy-in-preferences'>
+            <CustomText testID='table-settings-buy-in-preferences-text' style={styles.BuyInPreferencesTitle}>{buyInPreferences?.title}</CustomText>
+            <View style={styles.BuyInContainer}>
+              {buyInPreferences?.options?.map((option: any, index: number) => <BuyInItem key={option.title} item={option} index={index} setPreferenceValue={setPreferenceValue} handleSliderValueChange={handleSliderValueChange} />)}
+            </View>
+          </View>}
+          <View style={styles.ContentContainer}>
+            <CustomText style={styles.SeparatorText}>Customised Raise Actions</CustomText>
+            <View style={[styles.BettingOptionsDisabledContainer, { display: raiseActionDisplay }, raiseActionHeight && { height: raiseActionHeight }]}>
+              <CustomText style={styles.BettingOptionsDisabledText}>Betting options are disabled for All-in or Fold</CustomText>
+            </View>
+            <View onLayout={onBetViewLayout}>
+              <View style={styles.FooterContainer}>
+                <CustomText style={styles.PreFlopText}>Raise</CustomText>
+                <View style={styles.SliderButtonsContainer}>
+                  {preFlopList.map((item, index) => (
+                    <CustomTouchableOpacity
+                      disabled={isPLO.current && preFlopList.length - 1 === index}
+                      key={`button-${index}`}
+                      style={[
+                        styles.ButtonContainer,
+                        item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
+                      ]}
+                      onPress={() => {
+                        if (!(isPLO.current && preFlopList.length - 1 === index)) {
+                          setActiveButton(index, preFlopList, 'preFlop')
+                        } else {
+                          showPloMessage()
+                        }
+                      }}
+                    >
+                      <CustomText style={styles.ButtonText}>{`${item.value}X`}</CustomText>
+                    </CustomTouchableOpacity>
+                  ))}
+                </View>
+              </View>
+              <View style={styles.SliderContainer}>
+                <RangeSlider
+                  ref={preFlopSliderRef}
+                  min={2}
+                  max={6}
+                  sliderWidth={SLIDER_WIDTH}
+                  step={0.1}
+                  onValueChange={(value) => setSliderValueRaise(value, preFlopList)}
+                  sliderType={SliderType.REANIMATED}
+                />
+              </View>
+              <View style={[styles.FooterContainer, styles.FooterSecondContainer]}>
+                <CustomText style={styles.PreFlopText}>Bet</CustomText>
+                <View style={styles.SliderButtonsContainer}>
+                  {betOptionsList.map((item, index) => (
+                    <CustomTouchableOpacity
+                      key={`button-${index}`}
+                      style={[
+                        styles.ButtonContainer,
+                        item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
+                      ]}
+                      onPress={() => {
+                        if (!(isPLO.current && betOptionsList.length - 1 === index)) {
+                          setActiveButton(index, betOptionsList, 'betOptions')
+                        } else {
+                          showPloMessage()
+                        }
+                      }}
+                    >
+                      <CustomText style={styles.ButtonText}>{item.label}</CustomText>
+                    </CustomTouchableOpacity>
+                  ))}
+                </View>
+              </View>
+              <View style={styles.SliderContainer}>
+                <RangeSlider
+                  ref={betOptionsSliderRef}
+                  sliderWidth={SLIDER_WIDTH}
+                  min={1}
+                  max={betOptionsConfig.length}
+                  onValueChange={(value) =>
+                    setSliderValueBet(
+                      betOptionsConfig[value - 1].value,
+                      betOptionsConfig[value - 1].label,
+                      betOptionsList,
+                    )
+                  }
+                  sliderType={SliderType.REANIMATED}
+                />
+              </View>
             </View>
           </View>
-          <View style={styles.SliderContainer}>
-            <RangeSlider
-              ref={preFlopSliderRef}
-              horizontal={true}
-              type={'value'}
-              sliderMin={2}
-              sliderMax={6}
-              step={0.1}
-              handleSize={20}
-              barWidth={5}
-              snapping={true}
-              inActiveColor={colors.palette.blue}
-              activeColor={colors.palette.darkGrey}
-              onValueChange={(value) => setSliderValueRaise(value, preFlopList.current)}
-              debounceDelay={0}
-            />
+          <View style={[styles.ContentContainer, styles.BottomContentContainer]}>
+            <CustomText style={styles.OtherSettingsText}>Other Settings</CustomText>
+            {settingOptions?.map((setting, index) => <RenderListItem key={setting.title} item={setting} index={index} />)}
           </View>
-          <View style={styles.FooterContainer}>
-            <CustomText style={styles.PreFlopText}> Bet </CustomText>
-
-            <View style={styles.SliderButtonsContainer}>
-              {betOptionsList.current.map((item, index) => (
-                <CustomTouchableOpacity
-                  ref={(ref) => {
-                    betOptions[index] = ref
-                  }}
-                  key={`button-${index}`}
-                  style={[
-                    styles.ButtonContainer,
-                    item.isSelected ? styles.BorderActiveColor : styles.BorderInActiveColor,
-                  ]}
-                  onPress={() => {
-                    if (!(isPLO.current && betOptionsList.current.length - 1 === index)) {
-                      setActiveButton(index, betOptionsList.current, 'betOptions')
-                    } else {
-                      showPloMessage()
-                    }
-                  }}
-                >
-                  <CustomTextInput
-                    ref={(ref) => { betOptionsInputRef[index] = ref }}
-                    style={styles.ButtonText}
-                    pointerEvents={'none'}
-                    editable={false}
-                  />
-                </CustomTouchableOpacity>
-              ))}
-            </View>
-          </View>
-          <View style={[styles.SliderContainer, styles.SliderContainerBottom]}>
-            <RangeSlider
-              ref={betOptionsSliderRef}
-              horizontal={true}
-              type={'value'}
-              sliderMin={1}
-              sliderMax={betOptionsConfig.length}
-              step={1}
-              inActiveColor={colors.palette.blue}
-              activeColor={colors.palette.darkGrey}
-              handleSize={20}
-              barWidth={5}
-              snapping={false}
-              onValueChange={(value) =>
-                setSliderValueBet(
-                  betOptionsConfig[value - 1]['value'],
-                  betOptionsConfig[value - 1]['label'],
-                  betOptionsList.current,
-                )
-              }
-              debounceDelay={0}
-            />
-          </View>
-        </View>
+        </ScrollView>
       </View>
     </SwipeModal>
   )

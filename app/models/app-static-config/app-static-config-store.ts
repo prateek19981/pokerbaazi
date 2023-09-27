@@ -56,6 +56,7 @@ import { supportConfig } from './static-support-config'
 import { handReplayerConfig } from './hand-replayer-config'
 import { rabbitCardsConfig } from './static-rabbit-cards-config'
 import { missionsConfig } from './static-missions-config'
+import { gameSettingsConfig } from './static-game-settings-config'
 import { joinWaitListConfig } from './static-join-waitlist-config'
 import { superHoldemGameConfig } from './super-holdem-game-config'
 import { highlightCardsConfig } from './highlight-cards-config'
@@ -119,6 +120,7 @@ export const AppStaticConfigData = {
   supportConfig,
   rabbitCardsConfig,
   missionsConfig,
+  gameSettingsConfig,
   ngeEnvConfig,
   joinWaitListConfig,
   superHoldemGameConfig,
@@ -217,6 +219,8 @@ const staticConfigActions = (self) => ({
         if (data.handReplayerConfig) self.handReplayerConfig = data.handReplayerConfig
 
         if (data.rabbitCardsConfig) self.rabbitCardsConfig = data.rabbitCardsConfig
+
+        if (data.gameSettingsConfig) self.gameSettingsConfig = data.gameSettingsConfig
 
         if (data.moreConfig) self.moreConfig = data.moreConfig
 
@@ -384,6 +388,7 @@ export const AppStaticConfigModel = types
     handReplayerConfig: types.frozen<any>(AppStaticConfigData.handReplayerConfig),
     rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
     missionsConfig: types.frozen<any>(AppStaticConfigData.missionsConfig),
+    gameSettingsConfig: types.frozen<any>(AppStaticConfigData.gameSettingsConfig),
     ngeEnvConfig: types.frozen<any>(AppStaticConfigData.ngeEnvConfig),
     joinWaitListConfig: types.frozen<any>(AppStaticConfigData.joinWaitListConfig),
     superHoldemGameConfig: types.frozen<any>(AppStaticConfigData.superHoldemGameConfig),
@@ -485,6 +490,15 @@ export const AppStaticConfigModel = types
     },
     toggleRabbitCards: () => {
       self.rabbitCardsConfig = { ...self.rabbitCardsConfig, rabbitCardsEnabled: !self.rabbitCardsConfig.rabbitCardsEnabled }
+    },
+    toggleBuyInPreferences: () => {
+      self.gameSettingsConfig = { ...self.gameSettingsConfig, buyInPreferencesEnabled: !self.gameSettingsConfig.buyInPreferencesEnabled }
+    },
+    toggleDefaultBuyIn: () => {
+      self.gameSettingsConfig = { ...self.gameSettingsConfig, defaultBuyinEnabled: !self.gameSettingsConfig.defaultBuyinEnabled }
+    },
+    toggleAutoTopUp: () => {
+      self.gameSettingsConfig = { ...self.gameSettingsConfig, autoTopUpEnabled: !self.gameSettingsConfig.autoTopUpEnabled }
     },
     toggleZoomGame: () => {
       self.zoomGameConfig = { ...self.zoomGameConfig, zoomGameEnabled: !self.zoomGameConfig.zoomGameEnabled }

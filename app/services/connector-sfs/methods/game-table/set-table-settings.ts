@@ -1,7 +1,7 @@
 import { THEME_ENGINE } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 
-async function setTableSettings(this: SfsConnector, autoMuck: boolean, showHandStrength: boolean, avatarId?: number) {
+async function setTableSettings(this: SfsConnector, autoMuck: boolean, showHandStrength: boolean, requiredBuyInPreferences: any, userId: number, avatarId?: number) {
   const params = {
     themeEngineObject: {
       seatPreference: null,
@@ -15,6 +15,8 @@ async function setTableSettings(this: SfsConnector, autoMuck: boolean, showHandS
       soundType: 1,
       showHandStrength: showHandStrength ? 1 : 0,
       autoMuck: autoMuck ? 1 : 0,
+      ...requiredBuyInPreferences,
+      userId,
     },
   }
   this.sendExtensionRequest(THEME_ENGINE, params)

@@ -1,138 +1,210 @@
 import { colors, fonts } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-import { Device } from '@baazi-games/rn-utils-device'
 import { POPUP_WIDTH } from '../constants'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const styles = StyleSheet.create({
   Modal: {
-    justifyContent: 'flex-end',
+    position: 'absolute',
+    maxHeight: '90%',
+    bottom: 0,
+    alignSelf: 'center',
+  },
+  ScrollViewContainer: {
+    marginBottom: 120,
   },
   Container: {
     backgroundColor: colors.palette.black11,
-    borderTopLeftRadius: 55,
-    borderTopRightRadius: 55,
-    borderWidth: 1,
+    borderTopLeftRadius: 40,
+    borderTopRightRadius: 40,
   },
   HeaderContainer: {
-    borderWidth: 1,
+    flexDirection: 'row',
+    paddingVertical: 15,
     justifyContent: 'center',
-    borderTopLeftRadius: 105,
-    borderTopRightRadius: 105,
-    borderColor: colors.palette.black13,
+    alignItems: 'center',
+    backgroundColor: colors.palette.blue11,
   },
   HeaderText: {
     color: colors.palette.white,
-    textAlign: 'center',
     fontFamily: fonts.regular,
     fontSize: 14,
-    lineHeight: 35,
-    paddingTop: 7,
+    lineHeight: 17,
+    marginLeft: 8,
   },
-
   ModalStyle: {
     zIndex: Z_INDEX_MODALS.SETTING
   },
-
-  Bar: {
-    alignSelf: 'center',
-    backgroundColor: colors.palette.white,
-    borderRadius: 5,
-    height: 2,
-    width: 24,
-    marginTop: 10,
-  },
   ContentContainer: {
-
-    justifyContent: 'center',
-    borderBottomColor: colors.palette.white,
-    borderBottomWidth: 1,
-    paddingTop: 10,
-    paddingBottom: 10,
-    paddingLeft: 20,
-    paddingRight: 20,
+    borderTopColor: colors.palette.white15,
+    borderTopWidth: 1,
+    paddingTop: 24,
+    paddingHorizontal: 16,
+  },
+  BottomContentContainer: {
+    paddingBottom: 24,
+  },
+  BuyInPreferencesTitle: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.grey909,
+    paddingTop: 24,
+    paddingVertical: 11,
+    paddingHorizontal: 16,
+    backgroundColor: colors.palette.black17,
+  },
+  BuyInContainer: {
+    backgroundColor: colors.palette.black17,
+    paddingBottom: 11,
+  },
+  BuyInPreferenceContainer: {
+    paddingVertical: 11,
+  },
+  BuyInPreferenceSelected: {
+    backgroundColor: colors.palette.black11,
+  },
+  AutoTopupContainer: {
+    borderTopWidth: 1,
+    borderTopColor: colors.palette.white15,
+  },
+  BuyInItemContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+  },
+  SettingsIconTitleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  SettingsTitleText: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+  },
+  InfoView: {
+    backgroundColor: colors.palette.black00,
+    padding: 5,
+    paddingHorizontal: 5,
+    paddingVertical: 5,
+    maxWidth: 225,
+    height: 'auto'
+  } as ViewStyle,
+  InfoText: {
+    color: colors.palette.white,
+    fontSize: 10,
+    fontWeight: fonts.regular,
+  } as TextStyle,
+  BuyInPreferenceInfoIcon: {
+    height: 16,
+    width: 16,
+    marginLeft: 8,
+  },
+  CheckboxBorder: {
+    marginVertical: 16,
+    marginHorizontal: 16,
+    height: 1,
+    backgroundColor: colors.palette.white,
+    opacity: 0.2,
+  },
+  CheckContainerStyle: {
+    backgroundColor: colors.palette.transparent,
+    borderWidth: 0,
+    marginLeft: 0,
+    padding: 0,
+    paddingHorizontal: 16,
+  },
+  CheckTextStyle: {
+    color: colors.palette.white,
+    fontFamily: 'Fira Sans',
+    fontWeight: '400',
+    fontSize: 12,
   },
   SeparatorText: {
-    marginVertical: 10,
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.whiteAD,
+    color: colors.palette.grey909,
   },
   FooterContainer: {
-    paddingTop: 10,
-    paddingBottom: 10,
-    paddingLeft: 10,
-    paddingRight: 10,
-    alignItems: 'center',
+    paddingTop: 17,
     flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  FooterSecondContainer: {
+    paddingTop: 5,
   },
   PreFlopText: {
-    flex: 1,
     fontFamily: fonts.regular,
     fontSize: 14,
-    paddingHorizontal: 0,
-    paddingTop: 10,
     color: colors.palette.white,
   },
   SliderButtonsContainer: {
     flexDirection: 'row',
-    paddingTop: 7,
   },
   ButtonContainer: {
-    borderWidth: 1,
-    borderRadius: 24 / 2,
-    marginLeft: 5,
+    borderWidth: 0.5,
+    borderColor: colors.palette.blue100,
+    borderRadius: 10,
+    paddingHorizontal: 20,
+    paddingVertical: 3,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: 8,
   },
   SwitchStyle: {
     transform: [{ scaleX: 0.9 }, { scaleY: 0.9 }],
   },
   ButtonText: {
     fontFamily: fonts.regular,
-    fontSize: 14,
-    lineHeight: 17,
-    width: 80,
-    height: 24,
-    paddingLeft: 10,
-    paddingRight: 10,
-    textAlign: 'center',
-    paddingHorizontal: 0,
-    paddingVertical: 2,
-    color: colors.palette.white86,
+    fontSize: 12,
+    color: colors.palette.greyBDB,
   },
   SliderContainer: {
     justifyContent: 'center',
-    marginTop: -10,
-    marginHorizontal: 10,
+    width: Device.screenWidth,
+    alignSelf: 'center',
   },
-  SliderContainerBottom: {
-    marginBottom: (Device.insetBottom || 4) + 20,
+  DefaultBuyInSlider: {
+    height: 84.5,
+  },
+  AutoTopUpSlider: {
+    height: 112.5,
+  },
+  OtherSettingsText: {
+    fontSize: 14,
+    color: colors.palette.grey909,
+    fontFamily: fonts.regular,
+    marginBottom: 8,
   },
   ItemContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 51,
+    justifyContent: 'space-between',
+    marginVertical: 11,
   },
   ItemText: {
-    flex: 1,
     color: colors.palette.white,
     fontFamily: fonts.regular,
     fontSize: 14,
   },
   ItemDesc: {
-    flex: 1,
     color: colors.palette.grey,
     fontFamily: fonts.regular,
-    fontStyle: 'italic',
-    fontSize: 9,
-    marginTop: -8,
-  },
+    marginVertical: -8,
+    fontSize: 10,
+  } as TextStyle,
+  BuyInDesc: {
+    marginVertical: 4,
+    paddingHorizontal: 16,
+  } as TextStyle,
   BorderActiveColor: {
     borderColor: colors.palette.blue,
   },
   BorderInActiveColor: {
     borderColor: colors.palette.grey,
   },
-
   BettingOptionsDisabledContainer: {
     display: 'none',
     backgroundColor: colors.palette.black75,

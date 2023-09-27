@@ -1,43 +1,56 @@
+import { fonts } from '@theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
+const THUMB_WIDTH = 44
+const THUMB_HEIGHT = 22
+
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  RaiseSliderContainer: {
+    transform: [{ rotate: '-90deg' }],
+    left: -90,
+    justifyContent: 'center',
+  } as ViewStyle,
   SliderContainer: {
     justifyContent: 'center',
     alignSelf: 'center',
     paddingVertical: 25,
   } as ViewStyle,
   SliderBack: {
-    height: 10,
     backgroundColor: colors.palette.greyBDB,
     borderRadius: 20,
   } as ViewStyle,
   SliderFront: {
-    height: 10,
     backgroundColor: colors.palette.blue066,
     borderRadius: 20,
     position: 'absolute',
   } as ViewStyle,
   Thumb: {
-    left: -20,
+    left: -THUMB_WIDTH / 2,
     position: 'absolute',
   } as ViewStyle,
+  VerticalThumb: {
+    left: -THUMB_HEIGHT + 4,
+  } as ViewStyle,
   ThumbImage: {
-    width: 44,
-    height: 22,
+    width: THUMB_WIDTH,
+    height: THUMB_HEIGHT,
+  } as ImageStyle,
+  RaiseThumb: {
+    transform: [{ rotate: '90deg' }],
   } as ImageStyle,
   MinLabel: {
     bottom: 20,
     position: 'absolute',
     alignItems: 'center',
     width: 50,
-    left: 3,
   } as ViewStyle,
   MinLabelText: {
     color: colors.palette.redF27,
-    fontSize: 16,
+    fontSize: 14,
   } as TextStyle,
   SingleText: {
-    top: 52,
+    left: 5,
+    top: 48,
     color: isDark ? colors.palette.white : colors.palette.black212,
   } as TextStyle,
   MaxLabel: {
@@ -46,23 +59,28 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     width: 50,
   } as ViewStyle,
+  SingleMaxLabel: {
+    top: -17,
+  } as ViewStyle,
   MaxLabelText: {
     color: colors.palette.green22,
-    fontSize: 16,
+    fontSize: 14,
   } as TextStyle,
   NormalText: {
     color: isDark ? colors.palette.white : colors.palette.black212,
   } as TextStyle,
-  BuyInText: {
+  SliderText: {
+    paddingTop: 8,
     paddingHorizontal: 16,
-    marginTop: 16,
     fontSize: 12,
     color: isDark ? colors.palette.white : colors.palette.black212,
   } as TextStyle,
-  AutoTopupText: {
-    paddingHorizontal: 16,
-    marginTop: 16,
-    fontSize: 12,
-    color: isDark ? colors.palette.white : colors.palette.black212,
+  MinimumValueText: {
+    color: colors.palette.redF27,
+    fontFamily: fonts.semibold,
+  } as TextStyle,
+  MaximumValueText: {
+    color: colors.palette.green22,
+    fontFamily: fonts.semibold,
   } as TextStyle,
 })

@@ -1,17 +1,5 @@
 import { LobbyConnector } from '../../connector'
 
-function processTableSettings(this: LobbyConnector, response: any) {
-  const source = response.classObj
-
-  const gameState = {
-    autoMuck: this.parseBool(source.themeEngineObject.autoMuck),
-    showHandStrength: this.parseBool(source.themeEngineObject.showHandStrength),
-    timestamp: source.timestamp
-  }
-
-  this.fireDataEvent('lobby-table-settings', gameState)
-}
-
 async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHandStrength: boolean, avatarId?: number, usernameUpdated?:boolean) {
   const session = this.getSession()
 
@@ -34,17 +22,10 @@ async function setTableSettings(this: LobbyConnector, autoMuck: boolean, showHan
         autoMuck: autoMuck ? 1 : 0,
         usernameUpdated: usernameUpdated ? 1 : 0
       }
-    }, [{
-      triggerAction: 'ThemeEngineResponse',
-      processMethod: processTableSettings
-    }]
+    }
   )
 }
 
 export default {
   requestMethod: setTableSettings,
-  responseHandlers: [{
-    triggerAction: 'ThemeEngineResponse',
-    processMethod: processTableSettings
-  }]
 }

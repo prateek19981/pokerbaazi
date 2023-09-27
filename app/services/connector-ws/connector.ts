@@ -597,7 +597,6 @@ export class LobbyConnector extends BaseConnector {
       'OfcCashGamePlayedTablesResponse': lobbyGetUserOpenTableList,
       'TournamentTableStartResponse': lobbyGetTourneyAllocatedTable,
       'LogoutResponse': lobbyLogout,
-      'ThemeEngineResponse': lobbySetTableSettings,
       'TournamentGamePlayedTablesResponse': lobbyGetUserOpenTableList
     }
   }

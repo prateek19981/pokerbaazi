@@ -56,7 +56,7 @@ export const TableTopUpButton: React.FunctionComponent<TableTopUpProps> = observ
     return null
   } else {
     return (
-      <CustomTouchableOpacity style={styles.TableTopUpButton} onPress={handleOpenTopUp}>
+      <CustomTouchableOpacity style={styles.TableTopUpButton} onPress={handleOpenTopUp} testID='game-table-top-up-button'>
         <CustomImage source={images['image_top_up']} style={styles.TopUpIcon} resizeMode={'contain'} />
       </CustomTouchableOpacity>
     )

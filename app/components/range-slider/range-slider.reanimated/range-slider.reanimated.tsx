@@ -1,22 +1,20 @@
-import { TextInput, TextInputProps, View } from 'react-native'
-import React, { FunctionComponent, forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { FunctionComponent, forwardRef, useLayoutEffect, useImperativeHandle, useState } from 'react'
+import { View } from 'react-native'
 import { PanGestureHandler, TouchableHighlight } from 'react-native-gesture-handler'
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
   useAnimatedGestureHandler,
   runOnJS,
-  useAnimatedProps,
-  withTiming,
 } from 'react-native-reanimated'
 import { makeStyles } from './range-slider.reanimated.styles'
-import { CustomImage } from '../../custom-native-components'
-import { images } from '@utils'
+import { CustomImage, CustomText, CustomTextInput } from '../../custom-native-components'
+import { Device, debounce, images } from '@utils'
 import { useTheme } from '@theme'
 
 export interface RangeSliderReanimatedProps {
   ref?: React.Ref<any>
-  sliderWidth: number
+  sliderWidth?: number
   min: number
   max: number
   step?: number;
@@ -28,22 +26,23 @@ export interface RangeSliderReanimatedProps {
   editable?: boolean
   minThumb?: any
   maxThumb?: any
+  sliderId?: string
   showMinValue?: boolean
   showMaxValue?: boolean
-  onValueChange?: (value: number) => void
+  onValueChange?: (value: number, isMinimum?: boolean) => void
   isDarkTheme?: boolean
   sliderType?: string
+  debounceDelay?: number
+  isVertical?: boolean
 }
 
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
-
-const SLIDER_OFFSET = 24
-const POSITION_OFFSET = 10
+const SLIDER_OFFSET = 26
+const SLIDER_WIDTH_OFFSET = 32
 
 export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps> = forwardRef(
   (
     {
-      sliderWidth,
+      sliderWidth = Device.screenWidth - SLIDER_WIDTH_OFFSET,
       max,
       min,
       step = 1,
@@ -55,169 +54,190 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
       editable = false,
       minThumb,
       maxThumb = 'image_thumb_slider_gameplay',
+      sliderId = null,
       showMinValue = false,
       showMaxValue = false,
       isDarkTheme = false,
-      onValueChange = (value: number) => {},
+      onValueChange = (value: number, isMinimum?: boolean) => {},
+      debounceDelay = 10,
+      isVertical = false,
     }: RangeSliderReanimatedProps,
     ref: React.Ref<any>,
   ) => {
-    const initialPosition = (minIntValue / max) * sliderWidth
-    let initialPosition2 = (maxIntValue / max) * sliderWidth
-    const positionDiff = initialPosition2 - initialPosition
-    if (positionDiff < SLIDER_OFFSET) initialPosition2 = initialPosition2 - positionDiff + SLIDER_OFFSET
-
-    const validatedRange = rangeValue > max ? max : rangeValue < min ? min : rangeValue
-
-    const position = useSharedValue(0)
-    const position2 = useSharedValue(sliderWidth)
-    const minValue = useSharedValue(minIntValue)
-    const maxValue = useSharedValue(maxIntValue)
-    const sliderValue = useSharedValue(validatedRange)
-
-    const rangeDiff = max - min || 1
+    const POSITION_OFFSET = isVertical ? 6 : 10
+    const isNoRangeAvailable = min === max
+    const rangeDiff = max - min || max
+    const validatedRange = rangeValue > max ? max : rangeValue < min ? min : rangeValue < minIntValue ? minIntValue : rangeValue - min
     const positionStep = (sliderWidth / rangeDiff) * step
-    const sliderOffset = validatedRange === max ? 0 : SLIDER_OFFSET
 
-    useEffect(() => {
-      position.value = withTiming(minIntValue ? initialPosition : 0)
-      position2.value = withTiming(maxIntValue ? initialPosition2 : validatedRange ? (validatedRange / max) * sliderWidth - POSITION_OFFSET - sliderOffset : sliderWidth)
-      minValue.value = withTiming(minIntValue)
-      maxValue.value = withTiming(maxIntValue)
-      sliderValue.value = withTiming(validatedRange)
+    let minInitialPosition = ((minIntValue < min ? 0 : minIntValue - min) / rangeDiff) * sliderWidth
+    let maxInitialPosition = ((maxIntValue - min) / rangeDiff) * sliderWidth
+    const positionDiff = Math.abs(maxInitialPosition - minInitialPosition)
+
+    if (positionDiff < SLIDER_OFFSET && maxInitialPosition - positionDiff + SLIDER_OFFSET <= sliderWidth) maxInitialPosition = maxInitialPosition - positionDiff + SLIDER_OFFSET
+    else if (positionDiff < SLIDER_OFFSET && maxInitialPosition - positionDiff + SLIDER_OFFSET > sliderWidth) minInitialPosition = minInitialPosition - positionDiff - SLIDER_OFFSET
+
+    const firstPosition = useSharedValue(minIntValue ? minIntValue === min ? 0 : minInitialPosition : 0)
+    const secondPosition = useSharedValue(isNoRangeAvailable ? sliderWidth : maxIntValue ? maxIntValue === max ? sliderWidth : maxInitialPosition : validatedRange ? rangeValue === min && rangeValue >= minIntValue ? 0 : validatedRange === max ? sliderWidth : (validatedRange / rangeDiff) * sliderWidth : 0)
+
+    const [minValue, setMinValue] = useState<number>(minIntValue)
+    const [maxValue, setMaxValue] = useState<number>(maxIntValue)
+    const [sliderValue, setSliderValue] = useState<number>(validatedRange)
+
+    useLayoutEffect(() => {
+      firstPosition.value = minIntValue ? minIntValue === min ? 0 : minInitialPosition : 0
+      secondPosition.value = isNoRangeAvailable ? sliderWidth : maxIntValue ? maxIntValue === max ? sliderWidth : maxInitialPosition : validatedRange ? rangeValue === min && rangeValue >= minIntValue ? 0 : validatedRange === max ? sliderWidth : (validatedRange / rangeDiff) * sliderWidth : 0
+
+      setMinValue(minIntValue)
+      setMaxValue(maxIntValue)
+      setSliderValue(validatedRange)
     }, [min, max, minIntValue, maxIntValue, sliderWidth])
 
     const { colors, isDark } = useTheme()
     const styles = makeStyles(colors, isDarkTheme || isDark)
-    const oldSliderValue = useRef(validatedRange)
 
-    const updateSliderValues = (minPosition: number, maxPosition: number) => {
+    const _onValueChange = debounceDelay && !!onValueChange ? debounce(onValueChange, debounceDelay) : onValueChange
+
+    const updateSliderValues = (minPosition?: number, maxPosition?: number) => {
       if (single) {
         const newSliderValue = maxPosition <= 0 ? min : maxPosition >= sliderWidth ? max : Math.round((min + Math.round(maxPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
-        sliderValue.value = newSliderValue
-        if (oldSliderValue.current !== newSliderValue) {
-          onValueChange && onValueChange(newSliderValue)
-          oldSliderValue.current = newSliderValue
-        }
+        _onValueChange && _onValueChange(newSliderValue)
+        setSliderValue(newSliderValue)
       } else {
-        minValue.value = minPosition <= 0 ? min : Math.round((min + Math.round(minPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
-        maxValue.value = maxPosition >= sliderWidth ? max : Math.round((min + Math.round(maxPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
+        const sMinValue = minPosition <= 0 ? min : Math.round((min + Math.round(minPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
+        const sMaxValue = maxPosition >= sliderWidth ? max : Math.round((min + Math.round(maxPosition / (sliderWidth / ((max - min) / step))) * step) * 10) / 10
+        const finalMin = sMinValue > sMaxValue ? sMaxValue : sMinValue > maxValue ? maxValue : sMinValue < min ? min : sMinValue
+        const finalMax = sMaxValue < sMinValue ? sMinValue : sMaxValue < minValue ? minValue : sMaxValue > max ? max : sMaxValue
+
+        if (minPosition !== null) {
+          setMinValue(finalMin)
+          _onValueChange && _onValueChange(finalMin, true)
+        } else if (maxPosition) {
+          setMaxValue(finalMax)
+          _onValueChange && _onValueChange(finalMax)
+        }
       }
     }
 
     const updateSliderPositions = (value: number, minPosition = false) => {
-      const numerator = (value - min) || 1
+      const numerator = isNoRangeAvailable ? max : value - min
       const denominator = (max - min) * step || 1
       const assumedPosition = Math.round(((numerator * sliderWidth) / denominator) * step)
 
       if (single) {
-        if (assumedPosition < position.value) {
-          position2.value = withTiming(position.value)
-        } else if (assumedPosition > sliderWidth) {
-          position2.value = withTiming(sliderWidth)
-        } else {
-          position2.value = withTiming(assumedPosition)
-        }
+        if (assumedPosition < firstPosition.value) secondPosition.value = firstPosition.value
+        else if (assumedPosition > sliderWidth) secondPosition.value = sliderWidth
+        else secondPosition.value = assumedPosition
       } else {
         if (minPosition) {
-          if (assumedPosition < 0) position.value = withTiming(0)
-          else if (assumedPosition >= position2.value - SLIDER_OFFSET) position.value = withTiming(position2.value)
-          else position.value = withTiming(assumedPosition)
+          if (assumedPosition < 0) firstPosition.value = 0
+          else if (assumedPosition >= secondPosition.value - SLIDER_OFFSET) firstPosition.value = secondPosition.value
+          else firstPosition.value = assumedPosition
         } else {
-          if (assumedPosition <= position.value + SLIDER_OFFSET) position2.value = withTiming(position.value)
-          else if (assumedPosition > sliderWidth) position2.value = withTiming(sliderWidth)
-          else position2.value = withTiming(assumedPosition)
+          if (assumedPosition <= firstPosition.value + SLIDER_OFFSET) secondPosition.value = firstPosition.value
+          else if (assumedPosition > sliderWidth) secondPosition.value = sliderWidth
+          else secondPosition.value = assumedPosition
         }
       }
     }
 
     const minPositionGestureHandler = useAnimatedGestureHandler({
       onStart: (_, ct: any) => {
-        ct.startX = position.value
+        ct.startX = firstPosition.value
+        ct.startY = firstPosition.value
       },
-      onActive: (e, ct: any) => {
-        const translatedX = Math.round((ct.startX + e.translationX) / positionStep) * positionStep
+      onActive: (event, ct: any) => {
+        const translation = isVertical ? ct.startY - event.translationY : ct.startX + event.translationX
+        const translatedX = Math.round(translation / positionStep) * positionStep
 
-        if (translatedX > position2.value && position.value === position2.value - SLIDER_OFFSET) return
+        if (Math.round(translatedX) > Math.round(secondPosition.value) || firstPosition.value === secondPosition.value - SLIDER_OFFSET) return
         if (translatedX < 0) {
-          position.value = 0
-          runOnJS(updateSliderValues)(position.value, position2.value)
-        } else if (translatedX > position2.value) {
-          position.value = withTiming(position2.value - SLIDER_OFFSET)
-          runOnJS(updateSliderValues)(position2.value, position2.value)
+          firstPosition.value = 0
+          runOnJS(updateSliderValues)(0)
+        } else if (translatedX >= secondPosition.value - SLIDER_OFFSET) {
+          const newSliderPosition = secondPosition.value - SLIDER_OFFSET < 0 ? secondPosition.value : secondPosition.value - SLIDER_OFFSET
+          firstPosition.value = newSliderPosition
+          runOnJS(updateSliderValues)(secondPosition.value)
         } else {
-          position.value = translatedX
-          runOnJS(updateSliderValues)(translatedX, position2.value)
+          firstPosition.value = translatedX
+          runOnJS(updateSliderValues)(translatedX)
         }
       },
     })
 
     const maxPositionGestureHandler = useAnimatedGestureHandler({
       onStart: (_, ct: any) => {
-        ct.startX = position2.value
+        ct.startX = secondPosition.value
+        ct.startY = secondPosition.value
       },
-      onActive: (e, ct: any) => {
-        const translatedX = Math.round((ct.startX + e.translationX) / positionStep) * positionStep
+      onActive: (event, ct: any) => {
+        const translation = isVertical ? ct.startY - event.translationY : ct.startX + event.translationX
+        const translatedX = Math.round(translation / positionStep) * positionStep
 
-        if (translatedX < position.value && position2.value === position.value + SLIDER_OFFSET) return
+        if (Math.round(translatedX) < Math.round(firstPosition.value) || secondPosition.value === firstPosition.value + SLIDER_OFFSET) return
         if (translatedX > sliderWidth) {
-          position2.value = sliderWidth
-          runOnJS(updateSliderValues)(position.value, position2.value)
-        } else if (translatedX < position.value) {
-          position2.value = single ? position.value : withTiming(position.value + SLIDER_OFFSET)
-          runOnJS(updateSliderValues)(position.value, position.value)
+          secondPosition.value = sliderWidth
+          runOnJS(updateSliderValues)(null, sliderWidth)
+        } else if (translatedX <= firstPosition.value + SLIDER_OFFSET && !single) {
+          const newSliderPosition = firstPosition.value + SLIDER_OFFSET > sliderWidth ? firstPosition.value : firstPosition.value + SLIDER_OFFSET
+          secondPosition.value = single ? firstPosition.value : newSliderPosition
+          runOnJS(updateSliderValues)(null, firstPosition.value)
         } else {
-          position2.value = translatedX
-          runOnJS(updateSliderValues)(position.value, translatedX)
+          secondPosition.value = translatedX
+          runOnJS(updateSliderValues)(null, translatedX)
         }
       },
     })
 
     const sliderPositionGestureHandler = useAnimatedGestureHandler({
-      onStart: (e, ct: any) => {
-        const translatedX = Math.round(e.x / positionStep) * positionStep
+      onStart: (event) => {
+        const translatedX = Math.round(event.x / positionStep) * positionStep
 
-        if (translatedX > sliderWidth || sliderWidth - e.x < e.x - translatedX) {
-          position2.value = sliderWidth
+        if (translatedX > sliderWidth || sliderWidth - event.x < event.x - translatedX) {
+          secondPosition.value = sliderWidth
+          runOnJS(updateSliderValues)(null, sliderWidth)
         } else if (translatedX < 0 && !single) {
-          position.value = 0
-        } else if (translatedX < position.value && single) {
-          position2.value = position.value
-        } else if (position2.value - translatedX > translatedX - position.value && !single) {
-          position.value = translatedX
-          ct.startX = e.x
+          firstPosition.value = 0
+          runOnJS(updateSliderValues)(0)
+        } else if (translatedX < firstPosition.value && single) {
+          secondPosition.value = firstPosition.value
+          runOnJS(updateSliderValues)(null, firstPosition.value)
+        } else if (secondPosition.value - translatedX > translatedX - firstPosition.value && !single) {
+          firstPosition.value = translatedX
+          runOnJS(updateSliderValues)(translatedX)
         } else {
-          position2.value = translatedX
-          ct.startX = e.x
+          secondPosition.value = translatedX
+          runOnJS(updateSliderValues)(null, translatedX)
         }
-        runOnJS(updateSliderValues)(position.value, position2.value)
       },
-      onActive: (e) => {
-        let translatedX = Math.round(e.x / positionStep) * positionStep
-        if (sliderWidth - e.x < e.x - translatedX) translatedX = sliderWidth
+      onActive: (event) => {
+        if (!single) return
 
-        if ((translatedX >= 0 && translatedX <= sliderWidth && !single) || (translatedX >= position.value && translatedX <= sliderWidth && single)) {
-          if (position2.value - translatedX > translatedX - position.value && !single) {
-            position.value = translatedX
-            runOnJS(updateSliderValues)(translatedX, position2.value)
+        let translatedX = Math.round(event.x / positionStep) * positionStep
+        if (sliderWidth - event.x < event.x - translatedX) translatedX = sliderWidth
+
+        if ((translatedX >= 0 && translatedX <= sliderWidth && !single) || (translatedX >= firstPosition.value && translatedX <= sliderWidth && single)) {
+          if (secondPosition.value - translatedX > translatedX - firstPosition.value && !single) {
+            firstPosition.value = translatedX
+            runOnJS(updateSliderValues)(translatedX)
           } else {
-            position2.value = translatedX
-            runOnJS(updateSliderValues)(position.value, translatedX)
+            secondPosition.value = translatedX
+            runOnJS(updateSliderValues)(null, translatedX)
           }
         }
       },
     })
 
     const minPositionStyle = useAnimatedStyle(() => ({
-      transform: [{ translateX: single ? 0 : position.value < POSITION_OFFSET ? POSITION_OFFSET : position.value > sliderWidth - SLIDER_OFFSET - POSITION_OFFSET ? sliderWidth - SLIDER_OFFSET - POSITION_OFFSET : position.value }],
+      transform: [{ translateX: single ? 0 : firstPosition.value < 0 ? 0 : firstPosition.value > sliderWidth - SLIDER_OFFSET ? sliderWidth - SLIDER_OFFSET : firstPosition.value }],
     }))
 
     const maxPositionStyle = useAnimatedStyle(() => {
       let translateX = 0
       if (single) {
-        translateX = position2.value < POSITION_OFFSET ? POSITION_OFFSET : position2.value > sliderWidth - POSITION_OFFSET ? sliderWidth - POSITION_OFFSET : position2.value
+        translateX = secondPosition.value < 0 ? 0 : secondPosition.value > sliderWidth ? sliderWidth : secondPosition.value
       } else {
-        translateX = position2.value < SLIDER_OFFSET + POSITION_OFFSET ? SLIDER_OFFSET + POSITION_OFFSET : position2.value > sliderWidth - POSITION_OFFSET ? sliderWidth - POSITION_OFFSET : position2.value
+        translateX = secondPosition.value < SLIDER_OFFSET ? SLIDER_OFFSET : secondPosition.value > sliderWidth ? sliderWidth : secondPosition.value
       }
 
       return {
@@ -226,53 +246,23 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
     })
 
     const sliderStyle = useAnimatedStyle(() => ({
-      transform: [{ translateX: single ? 0 : position.value }],
-      width: single ? position2.value : position2.value - position.value,
+      transform: [{ translateX: single ? 0 : firstPosition.value }],
+      width: single ? secondPosition.value : secondPosition.value - firstPosition.value,
     }))
-
-    const minLabelText = useAnimatedProps(() => {
-      return {
-        text: `${Math.round(minValue.value * 100) / 100}${unit}`,
-      } as TextInputProps
-    })
-
-    const maxLabelText = useAnimatedProps(() => {
-      return {
-        text: `${Math.round(maxValue.value * 100) / 100}${unit}`,
-      } as TextInputProps
-    })
-
-    const valueLabelText = useAnimatedProps(() => {
-      return {
-        text: `${Math.round(sliderValue.value * 100) / 100}${unit}`,
-      } as TextInputProps
-    })
-
-    const buyInText = useAnimatedProps(() => {
-      return {
-        text: `You will be seated with ${sliderValue.value}${unit} of the table max buy-in`,
-      } as TextInputProps
-    })
-
-    const autoTopupText = useAnimatedProps(() => {
-      return {
-        text: `If your stack drops below ${minValue.value}${unit} of the table max buy-in, your stack will automatically be topped up to ${maxValue.value}${unit} of the table max buy-in`,
-      } as TextInputProps
-    })
 
     const handleMaxValueChange = (value: string) => {
       if (!value) return
 
       const valueInt = parseInt(value, 10)
-      if (single) sliderValue.value = valueInt
-      else maxValue.value = valueInt
+      if (single) setSliderValue(valueInt)
+      else setMaxValue(valueInt)
 
       if (single) {
         if (valueInt > max) updateSliderPositions(max, false)
         else if (valueInt < min) updateSliderPositions(min, false)
         else updateSliderPositions(valueInt, false)
       } else {
-        if (valueInt < minValue.value) updateSliderPositions(minValue.value, false)
+        if (valueInt < minValue) updateSliderPositions(minValue, false)
         else if (valueInt > max) updateSliderPositions(max, false)
         else updateSliderPositions(valueInt, false)
       }
@@ -280,82 +270,89 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
 
     const handleMinValueChange = (value: string) => {
       if (!value) return
+
       const valueInt = parseInt(value, 10)
-      minValue.value = valueInt
-      if (valueInt > maxValue.value) updateSliderPositions(maxValue.value, true)
+      setMinValue(valueInt)
+
+      if (valueInt > maxValue) updateSliderPositions(maxValue, true)
       else if (valueInt < min) updateSliderPositions(min, true)
       else updateSliderPositions(valueInt, true)
     }
 
     const validateValues = () => {
-      if (single && sliderValue.value !== undefined) {
-        if (sliderValue.value > max) sliderValue.value = max
-        if (sliderValue.value < min) sliderValue.value = min
+      if (single && sliderValue !== undefined) {
+        if (sliderValue > max) setSliderValue(max)
+        if (sliderValue < min) setSliderValue(min)
       } else {
-        if (maxValue.value < minValue.value) maxValue.value = minValue.value
-        else if (minValue.value > maxValue.value) minValue.value = maxValue.value
-        else if (maxValue.value > max) maxValue.value = max
-        else if (minValue.value < min) minValue.value = min
+        if (maxValue < minValue) setMaxValue(minValue)
+        if (minValue > maxValue) setMinValue(maxValue)
+        if (maxValue > max) setMaxValue(max)
+        if (minValue < min) setMinValue(min)
       }
     }
 
     useImperativeHandle(ref, () => ({
       getValues: () => {
         return {
-          min: minValue.value,
-          max: maxValue.value,
-          value: sliderValue.value,
+          min: minValue,
+          max: maxValue,
+          value: sliderValue,
         }
       },
       setValue: (value: number) => {
-        sliderValue.value = value
+        setMaxValue(value)
+        setSliderValue(value)
         updateSliderPositions(value)
       },
     }))
 
     return (
-      <TouchableHighlight>
-        <View style={[styles.SliderContainer, { width: sliderWidth }]}>
+      <View style={isVertical && [styles.RaiseSliderContainer, { width: sliderWidth + SLIDER_OFFSET }]} pointerEvents={isNoRangeAvailable ? 'none' : 'auto'}>
+        <TouchableHighlight>
           <PanGestureHandler onGestureEvent={sliderPositionGestureHandler}>
-            <Animated.View>
-              <View style={[styles.SliderBack, { width: sliderWidth }]} />
-              <Animated.View style={[sliderStyle, styles.SliderFront]} />
+            <Animated.View style={[styles.SliderContainer, { width: sliderWidth + (isVertical ? POSITION_OFFSET : 0) }]}>
+              <>
+                <View style={[styles.SliderBack, { width: sliderWidth, height: POSITION_OFFSET }]} />
+                <Animated.View style={[sliderStyle, styles.SliderFront, { height: POSITION_OFFSET }]} />
+              </>
+              {(!single || showMinValue) && (
+                <PanGestureHandler onGestureEvent={single ? undefined : minPositionGestureHandler}>
+                  <Animated.View style={[minPositionStyle, styles.Thumb]}>
+                    {!single && <CustomImage source={images[minThumb || maxThumb]} style={styles.ThumbImage} />}
+                    {showMinValue && <Animated.View style={styles.MinLabel}>
+                      <CustomTextInput
+                        style={[styles.MinLabelText, single && styles.SingleText]}
+                        editable={editable}
+                        defaultValue={`${minIntValue}${unit}`}
+                        value={`${Math.round(minValue * 100) / 100}${unit}`}
+                        onChangeText={(text) => handleMinValueChange(text)}
+                        onBlur={validateValues}
+                      />
+                    </Animated.View>}
+                  </Animated.View>
+                </PanGestureHandler>
+              )}
+              <PanGestureHandler onGestureEvent={maxPositionGestureHandler}>
+                <Animated.View style={[maxPositionStyle, styles.Thumb, isVertical && styles.VerticalThumb]}>
+                  <CustomImage source={images[maxThumb]} style={[styles.ThumbImage, isVertical && styles.RaiseThumb]} />
+                  {showMaxValue && <Animated.View style={[styles.MaxLabel, single && showMinValue && styles.SingleMaxLabel]}>
+                    <CustomTextInput
+                      style={[styles.MaxLabelText, single && styles.NormalText]}
+                      editable={editable}
+                      defaultValue={`${single ? validatedRange : maxIntValue}${unit}`}
+                      value={`${Math.round((single ? sliderValue : maxValue) * 100) / 100}${unit}`}
+                      onChangeText={(text) => handleMaxValueChange(text)}
+                      onBlur={validateValues}
+                    />
+                  </Animated.View>}
+                </Animated.View>
+              </PanGestureHandler>
             </Animated.View>
           </PanGestureHandler>
-          {(!single || showMinValue) && (
-            <PanGestureHandler onGestureEvent={single ? undefined : minPositionGestureHandler}>
-              <Animated.View style={[minPositionStyle, styles.Thumb]}>
-                {!single && <CustomImage source={images[minThumb || maxThumb]} style={styles.ThumbImage} />}
-                {showMinValue && <Animated.View style={styles.MinLabel}>
-                  <AnimatedTextInput
-                    style={[styles.MinLabelText, single && styles.SingleText]}
-                    animatedProps={minLabelText}
-                    editable={editable}
-                    defaultValue={`${minIntValue}${unit}`}
-                    onChangeText={(text) => handleMinValueChange(text)}
-                    onBlur={validateValues}
-                  />
-                </Animated.View>}
-              </Animated.View>
-            </PanGestureHandler>
-          )}
-          <PanGestureHandler onGestureEvent={maxPositionGestureHandler}>
-            <Animated.View style={[maxPositionStyle, styles.Thumb]}>
-              <CustomImage source={images[maxThumb]} style={styles.ThumbImage} />
-              {showMaxValue && <Animated.View style={styles.MaxLabel}>
-                <AnimatedTextInput
-                  style={[styles.MaxLabelText, single && styles.NormalText]}
-                  animatedProps={single ? valueLabelText : maxLabelText}
-                  editable={editable}
-                  defaultValue={`${single ? validatedRange : maxIntValue}${unit}`}
-                  onChangeText={(text) => handleMaxValueChange(text)}
-                  onBlur={validateValues}
-                />
-              </Animated.View>}
-            </Animated.View>
-          </PanGestureHandler>
-        </View>
-      </TouchableHighlight>
+        </TouchableHighlight>
+        {sliderId === 'default-buy-in' && <CustomText style={styles.SliderText}>{`You will be seated with ${sliderValue}${unit} of the table max buy-in`}</CustomText>}
+        {sliderId === 'auto-top-up' && <CustomText style={styles.SliderText}>If your stack drops below <CustomText style={styles.MinimumValueText}>{minValue}{unit}</CustomText> of the table max buy-in, your stack will automatically be topped up to <CustomText style={styles.MaximumValueText}>{maxValue}{unit}</CustomText> of the table max buy-in</CustomText>}
+      </View>
     )
   },
 )

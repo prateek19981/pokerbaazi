@@ -5,8 +5,6 @@ import { translate } from '@translate'
 const AUTO_HIDE_MESSAGE_TIME = 3000
 
 async function processTableMaintenanceMessage(this: SfsConnector, response) {
-  // const response = { messageID: 5, message: "Maintenance alert - Cash Games will be unavailable for the next 15-20 mins after 5 hands on this table are complete" }
-
   const messageId = this.parseInt(response.messageID)
   const maintenanceData: any = { }
 

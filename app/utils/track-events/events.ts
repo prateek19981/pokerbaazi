@@ -351,6 +351,16 @@ export const TRACK_EVENTS = {
   // my career
   UNDERSTAND_STATS_CLICKED: 'understand_stats_clicked',
 
+  // Buy-In Preferences events
+  DEFAULT_BUYIN_TOGGLE: 'default_buyin_toggle',
+  DEFAULT_BUYIN_INFO: 'default_buyin_info',
+  DEFAULT_BUYIN_SLIDER_POSITION: 'default_buyin_slider_position',
+  AUTO_TOPUP_TOGGLE: 'auto_topup_toggle',
+  AUTO_TOPUP_INFO: 'auto_topup_info',
+  AUTO_TOPUP_SLIDERS_POSITION: 'auto_topup_sliders_position',
+  BUYIN_MODAL_BUTTON_CLICK: 'buyin_modal_button_click',
+  AUTO_TOPUP_BUTTON_CLICK: 'auto_topup_button_click',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,

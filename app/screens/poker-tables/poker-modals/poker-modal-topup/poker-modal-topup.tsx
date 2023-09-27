@@ -40,6 +40,8 @@ interface TopupDataRef {
   errorCode: ERROR_CODE
 }
 
+const SLIDER_OFFSET = 16
+
 const PokerModalTopupComponent = memo(
   forwardRef((props: PokerModalTopUpProps, ref) => {
     const { overrideTopUp, onTopUpPress, gameBigBlind, gameSmallBlind, gameId, isPracticeGame } = props
@@ -68,7 +70,6 @@ const PokerModalTopupComponent = memo(
     const balanceContainerRef = useRef<View>(null)
 
     const [sliderWidth, setSliderWidth] = useState<number>(0)
-    const [showRangeSlider, setShowRangeSlider] = useState<boolean>(false)
     const topUpData = useRef<TopupDataRef>({
       minBuyIn: 0,
       maxBuyIn: 0,
@@ -112,7 +113,6 @@ const PokerModalTopupComponent = memo(
       setTopUpInput(topUpData.maxBuyIn)
       sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
       setSliderContent(topUpData.maxBuyIn)
-      setShowRangeSlider(false)
     }
 
     const setIsLoading = useRef((loading) => {
@@ -179,7 +179,6 @@ const PokerModalTopupComponent = memo(
         topUpData.maxBuyIn = maxBuyIn
         topUpData.sliderContent = `${maxBuyIn}`
         sliderRef.current && sliderRef.current.setValue(maxBuyIn)
-        setShowRangeSlider(true)
         topUpData.isTopUpAllowed = isTopUpAllowed
         topUpData.override = override
         topUpData.errorCode = errorCode
@@ -306,7 +305,7 @@ const PokerModalTopupComponent = memo(
               </View>
               <View style={styles.SliderContainer}>
                 <View style={styles.Slider}>
-                  {!!sliderWidth && showRangeSlider && <RangeSlider
+                  <RangeSlider
                     ref={sliderRef}
                     sliderWidth={sliderWidth}
                     step={gameBigBlind || 1}
@@ -315,7 +314,7 @@ const PokerModalTopupComponent = memo(
                     min={topUpData.minBuyIn}
                     max={topUpData.maxBuyIn}
                     sliderType={SliderType.REANIMATED}
-                  />}
+                  />
                 </View>
                 <View style={styles.BuyInLabelContainer}>
                   <CustomTextInput
@@ -335,7 +334,7 @@ const PokerModalTopupComponent = memo(
                 </View>
               </View>
 
-              <View style={styles.TopUpButtonContainer} onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width)}>
+              <View style={styles.TopUpButtonContainer} onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width - SLIDER_OFFSET)}>
                 <CustomPressable
                   useRn={true}
                   buttonType={ButtonType.LARGE}

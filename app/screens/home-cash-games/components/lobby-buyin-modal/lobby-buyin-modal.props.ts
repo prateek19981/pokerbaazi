@@ -13,8 +13,7 @@ export interface LobbyBuyInModalComponentProps {
   handleBuyInData: any
   modalLoaderRef: MutableRefObject<ActivityIndicator>
   modalLoaderContainerRef: MutableRefObject<View>
-  loaderRef: MutableRefObject<ActivityIndicator>
-  loaderContainerRef: MutableRefObject<View>
+  displayLoader: boolean
   keyboardVerticalOffset: number
   listType: GAME_LIST_TYPE
 }

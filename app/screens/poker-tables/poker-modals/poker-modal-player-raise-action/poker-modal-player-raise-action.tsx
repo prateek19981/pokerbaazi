@@ -84,6 +84,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const updateRaiseValue = (value) => {
       setRaiseValue(table?.isTourney ? parseInt(value) : value)
+      // raiseSliderRef.current && raiseSliderRef.current?.setValue(table?.isTourney ? parseInt(value) : value)
       raiseRefValue.current = table?.isTourney ? parseInt(value) : value
     }
 

@@ -1,8 +1,8 @@
 import { WAITING_LIST_REQUEST, WAIT_LIST_STATUS_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-async function waitingListRequest(this:RoomHandler, joinWaitingList) {
-  const params = { joinWaitingList }
+async function waitingListRequest(this: RoomHandler, joinWaitingList: boolean, buyInAmount?: number) {
+  const params = { joinWaitingList, buyInAmount }
   this.sendExtensionRequest(WAITING_LIST_REQUEST, params, this.room)
 }
 

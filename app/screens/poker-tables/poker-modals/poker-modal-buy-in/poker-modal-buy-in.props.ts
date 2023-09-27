@@ -12,6 +12,10 @@ export interface PokerModalBuyInComponentProps {
   onModalHide: () => void,
   roomId: number
   isPracticeGame: boolean
+  newGameEngine?: boolean
+  isDefaultBuyInEnabled?: boolean
+  isWaitingListModal: boolean
+  onJoinWaitList: (arg) => void
 }
 
 export interface PokerModalBuyInProps {

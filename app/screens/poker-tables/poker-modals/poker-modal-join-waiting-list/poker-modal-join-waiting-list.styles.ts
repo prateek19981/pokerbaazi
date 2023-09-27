@@ -16,6 +16,11 @@ export const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   } as ViewStyle,
 
+  ShowContainer: {
+    position: 'absolute',
+    display: 'flex',
+  } as ViewStyle,
+
   Button: {
     width: 140,
     maxWidth: 140,

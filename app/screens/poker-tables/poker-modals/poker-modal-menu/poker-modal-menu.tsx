@@ -196,7 +196,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
   const onTableSettingsPress = () => {
     hide()
-    trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_THEME_SETTINGS_CLICKED, store.AuthStore,
+    trackEventCleverTap(TRACK_EVENTS.GAME_MENU_SETTINGS_CLICKED, store.AuthStore,
       {
         miniGameTypeId: activeTable?.gameId,
         bigBlind: gameState?.gameBigBlind,

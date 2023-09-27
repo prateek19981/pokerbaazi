@@ -6,7 +6,7 @@ import { Api, ERROR_CODES, Firestore, Sentry } from '@services'
 
 import { defaultFilterValues, KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
-import { SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
+import { BUY_IN_OPTIONS, SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
 
@@ -379,8 +379,17 @@ const userActions = (self) => ({
       const profileDetails = yield self.getProfileDetails('auto', fetchData || ['personal_info', 'username_status'])
       const avatarId = self.personalInformation.avatarImg
       const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
+      const buyInPreferences = self.rootStore.PokerTables.pokerTableSettings.currentSettings.buyInPreferences
 
       const usernameUpdated = !!payload.username
+
+      const requiredBuyInPreferences = {
+        isDefaultBuyinAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.isSelected ? 1 : 0,
+        defaultBuyInPercentage: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct,
+        isAutoTopUpAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.isSelected ? 1 : 0,
+        autoTopUpStakeThreshold: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpStakeThreshold,
+        autoTopUpValue: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpValue,
+      }
 
       yield self.env.lobbyConnector.setTableSettings(
         settings[SETTINGS_OPTIONS.muckHand].isSelected,
@@ -405,11 +414,14 @@ const userActions = (self) => ({
       if (payload.avatar_img) {
         self.rootStore.AuthStore.setAvatarIcon(profileDetails.personalInformation?.avatarImg)
         self.rootStore.PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
-        self.env.sfsMainLobbyConnector?.setTableSettings(
-          settings[SETTINGS_OPTIONS.muckHand].isSelected,
-          settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
-          avatarId,
-        ) // Need to send table setting request to set avatar at zoom server
+        self.rootStore.AppStaticConfigStore.newGameServerEnabled &&
+          self.env.sfsMainLobbyConnector?.setTableSettings(
+            settings[SETTINGS_OPTIONS.muckHand].isSelected,
+            settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+            requiredBuyInPreferences,
+            self.rootStore.AuthStore.userId,
+            avatarId,
+          ) // Need to send table setting request to set avatar at zoom server
       }
       return profileDetails
     } catch (error) {

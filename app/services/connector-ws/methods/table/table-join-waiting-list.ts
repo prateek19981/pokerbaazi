@@ -25,7 +25,7 @@ function processWaitingList(this: TableConnector, response: any) {
 
 }
 
-async function joinWaitingList(this: TableConnector, add) {
+async function joinWaitingList(this: TableConnector, add, buyInAmount?) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
