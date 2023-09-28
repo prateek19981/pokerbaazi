@@ -10,7 +10,6 @@ import {
   CustomImageBackground,
   CustomPressable,
   CustomText,
-  CustomVideo,
   CustomYoutubeIframe,
   GenericErrorLottie,
   Icon,
@@ -29,8 +28,8 @@ interface NpsHomeScreenProps {
   route?: any
 }
 
-const VIDEO = require('./assets/nps.mp4')
-const SHORT_VIDEO = require('./assets/nps-short.mp4')
+// const VIDEO = require('./assets/nps.mp4')
+// const SHORT_VIDEO = require('./assets/nps-short.mp4')
 
 export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer(() => {
   const navigation = useNavigation()
@@ -66,15 +65,15 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer(() 
     navigation.navigate('HomeTourney', { tab: 'TAB4' })
   }).current
 
-  const onEndReached = () => {
-    shortVideoRef.current?.playAsync()
-    longVideoContainerRef.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
-  }
-  const onPlaybackStatusUpdate = (playbackStatus) => {
-    if (playbackStatus?.didJustFinish) {
-      onEndReached()
-    }
-  }
+  // const onEndReached = () => {
+  //   shortVideoRef.current?.playAsync()
+  //   longVideoContainerRef.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
+  // }
+  // const onPlaybackStatusUpdate = (playbackStatus) => {
+  //   if (playbackStatus?.didJustFinish) {
+  //     onEndReached()
+  //   }
+  // }
 
   const onYoutubeVideoError = useRef(() => setYoutubePlaceholderVisible(true)).current
 
@@ -121,9 +120,9 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer(() 
     </View>
   )).current
 
-  const onError = () => {
-    setVideoPlaceholderVisible(true)
-  }
+  // const onError = () => {
+  //   setVideoPlaceholderVisible(true)
+  // }
 
   const onSocialMediaIconPress = useRef((item) => {
     Linking.openURL(item.redirectionUrl)
@@ -133,19 +132,19 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer(() 
     deeplinkNavigate(navigation, data, store)
   }
 
-  const ShortVideo = useMemo(() => {
-    return (
-      <CustomVideo
-        ref={shortVideoRef}
-        style={styles.VideoShort}
-        source={SHORT_VIDEO}
-        isLooping={true}
-        useNativeControls={false}
-        onError={onError}
-        shouldPlay={true}
-      />
-    )
-  }, [])
+  // const ShortVideo = useMemo(() => {
+  //   return (
+  //     <CustomVideo
+  //       ref={shortVideoRef}
+  //       style={styles.VideoShort}
+  //       source={SHORT_VIDEO}
+  //       isLooping={true}
+  //       useNativeControls={false}
+  //       onError={onError}
+  //       shouldPlay={true}
+  //     />
+  //   )
+  // }, [])
 
   const MainVideosSection = useMemo(() => {
     return (
@@ -155,10 +154,10 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer(() 
             <CustomImageBackground style={styles.VideoImageErrorBackground} source={images['image_nps_video_error']} resizeMode={'contain'} />
           ) : (
             <>
-              {ShortVideo}
+              {/* {ShortVideo} */}
               {!store.AppStateStore.showNpsShortVideo && (
                 <View style={styles.VideoLong} ref={longVideoContainerRef}>
-                  <CustomVideo
+                  {/* <CustomVideo
                     ref={longVideoRef}
                     style={styles.VideoLong}
                     source={VIDEO}
@@ -168,7 +167,7 @@ export const NpsHomeScreen: FunctionComponent<NpsHomeScreenProps> = observer(() 
                     onError={onError}
                     onEnd={onEndReached} // Android
                     onPlaybackStatusUpdate={onPlaybackStatusUpdate} // IOS
-                  />
+                  /> */}
                 </View>
               )}
             </>
