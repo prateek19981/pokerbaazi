@@ -41,6 +41,10 @@ function getUserData(this: RoomHandler, username) {
       result.device = sfsUserSpecificData.device
       result.location = sfsUserSpecificData.location
     }
+  } else {
+    // Avatar ID handling for disconnected user
+    const disconnectedUser = this.userList.find(user => user.username === username)
+    result.avatarId = disconnectedUser?.avatarId || 1
   }
 
   return result
