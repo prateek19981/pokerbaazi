@@ -63,6 +63,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
   })
 
   const store = useStores()
+  const supportBezel = store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId)
 
   const blocks = {
     dealCards: useRef(null),
@@ -168,7 +169,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
         {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} table={table} />}
         {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table} duration={DURATION_BLOCKS} />}
-        {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+        {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} supportBezel={supportBezel} />}
         <View style={[styles.Container, styles.Seat]}>
           {(Device.isRelease || gameTableComponentsConfig.blockDealers) && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockDealCards) && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} table={table} onCardPress={onCardPress} blocksNotInitialized={blocksNotInitialized} enableCardFan={Device.isRelease ? Device.isAndroid : gameTableComponentsConfig.blockDealCardsFan}/>}

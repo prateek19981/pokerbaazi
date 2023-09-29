@@ -1,15 +1,11 @@
-import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref } from 'react'
+import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref, useMemo } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolate, cancelAnimation } from 'react-native-reanimated'
 import { cards, DeckType, CardType } from './block-card.assets'
 import { Device, TOGGLE, RANDOM, AnimationConfig, animateTiming, images } from '@utils'
 import { styles } from './block-card.styles'
-import { StaticPoint } from '../../import/use-game-points'
 import { CustomImage, ReanimatedCustomImage } from '@components'
-
-const VISIBILITY_SCALE = 0.5
-const SHADE_OPACITY = 0.35
-const BEZEL_OPACITY = 1.00
+import { Sentry } from '@baazi-games/rn-services-sentry'
 
 const ALL_DECKS = Object.keys(cards) as DeckType[]
 const ALL_CARDS = Object.keys(cards['classic']) as CardType[]
@@ -38,11 +34,6 @@ export enum BlockCardVisibilityAnimationType {
   Reset = 'reset',
 }
 
-export enum BlockCardAngleAnimationType {
-  Default = 'default',
-  Fantasy = 'fantasy'
-}
-
 export enum BlockCardFlipAnimationType {
   Left = 'left',
   Right = 'right',
@@ -51,15 +42,9 @@ export enum BlockCardFlipAnimationType {
 export interface BlockCardVars {
   id: string,
   width: number,
-  height: number,
   positionX: SharedValue<number>,
-  positionY: SharedValue<number>,
-  visibilityType: SharedValue<string>,
   visibilityProgress: SharedValue<number>,
-  angleProgress: SharedValue<number>,
-  scaleProgress: SharedValue<number>,
   flipProgress: SharedValue<number>,
-  shadeProgress: SharedValue<number>,
   bezelProgress: SharedValue<number>,
 }
 
@@ -69,18 +54,12 @@ export interface BlockCardRef {
   setCard?: (card: CardType | typeof RANDOM) => void
   getDeck?: () => DeckType
   setDeck?: (backDeck: DeckType | typeof RANDOM, frontDeck?: DeckType) => void
-  getPosition?: () => StaticPoint
-  setPosition?:(point: StaticPoint, animationConfig?: AnimationConfig) => Promise<void>
+  getPosition?: () => number
+  setPosition?:(x: number, animationConfig?: AnimationConfig) => Promise<void>
   getVisibility?: () => boolean
   setVisibility?: (value: boolean, animationConfig?: AnimationConfig, animationType?: BlockCardVisibilityAnimationType) => Promise<void>
-  getAngle?: () => boolean
-  setAngle?: (value: number, animationConfig?: AnimationConfig, animationType?: BlockCardAngleAnimationType) => Promise<void>
-  getScale?: () => boolean
-  setScale?: (value: number, animationConfig?: AnimationConfig) => Promise<void>
   getFlip?: () => boolean
   setFlip?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
-  getShade?: () => boolean
-  setShade?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
   getBezel?: () => boolean
   setBezel?: (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig) => Promise<void>
   pauseAnimation: () => void
@@ -90,20 +69,10 @@ export interface BlockCardProps {
   id: string
   card?: CardType
   deck?: DeckType
-  emergence?: SharedValue<number>
   size?: BlockCardSize
-  position?: StaticPoint
-  visibility?: boolean
-  angle?: number
-  scale?: number
-  flip?: boolean
-  shade?: boolean
-  bezel?: boolean
   style?: StyleProp<ViewStyle>
-  supportFlip?: boolean
-  supportShade?: boolean
   supportBezel?: boolean
-  supportDoubleFace?: boolean
+  rit: boolean
   blocksNotInitialized: Animated.SharedValue<boolean>,
   ref: Ref<BlockCardRef>
 }
@@ -111,112 +80,73 @@ export interface BlockCardProps {
 export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((props: BlockCardProps, ref: ForwardedRef<BlockCardRef>) => {
 
   const { id, size = BlockCardSize.Large, card = 'CB', deck = 'classic', style } = props
-  const { supportFlip = true, supportShade = true, supportBezel = true, supportDoubleFace = false } = props
-  const { emergence, position = { x: 0, y: 0 }, visibility = true, angle = 0, scale = 1.00, flip = false, shade = false, bezel = false } = props
+  const { supportBezel = true, rit = false, blocksNotInitialized } = props
 
   const sizeStyle = {
     width: styles[size].width,
     height: styles[size].height,
     borderRadius: styles[size].borderRadius,
   }
-  const backImageSource = cards[deck]['CB']
+
   const cardImageSource = cards[deck][card]
-
   const cardImageRef = useRef(null)
-  const backImageRef = useRef(null)
 
-  const positionX = useSharedValue(position.x, true)
-  const positionY = useSharedValue(position.y, true)
+  const positionX = useSharedValue(0, true)
+  const positionXValueRef = useRef<number>(0)
 
-  const visibilityType = useSharedValue(undefined, true)
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
-  const angleType = useSharedValue(BlockCardAngleAnimationType.Default, true)
-  const angleProgress = useSharedValue(angle, true)
-  const scaleProgress = useSharedValue(scale, true)
+  const visibilityProgress = useSharedValue(0, true)
+  const visibilityValueRef = useRef<boolean>(false)
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const flipProgress = supportFlip && useSharedValue(flip ? 1 : 0, true)
+  const flipProgress = useSharedValue(0, true)
+  const flipValueRef = useRef<boolean>(false)
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const flipType = supportFlip && useSharedValue(BlockCardFlipAnimationType.Right, true)
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const shadeProgress = supportShade && useSharedValue(shade ? 1 : 0, true)
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const bezelProgress = supportBezel && useSharedValue(bezel ? 1 : 0, true)
+  const bezelProgress = supportBezel && useSharedValue(0, true)
+  const bezelValueRef = useRef<boolean>(false)
 
   const cardValueRef = useRef<CardType>(card as CardType)
   const deckBackValueRef = useRef<DeckType>(deck as DeckType)
   const deckFrontValueRef = useRef<DeckType>(deck as DeckType)
-  const positionValueRef = useRef<StaticPoint>(position)
-  const visibilityValueRef = useRef<boolean>(visibility)
-  const angleValueRef = useRef<number>(angle)
-  const scaleValueRef = useRef<number>(scale)
-  const flipValueRef = useRef<boolean>(flip)
-  const shadeValueRef = useRef<boolean>(shade)
-  const bezelValueRef = useRef<boolean>(bezel)
+
+  const translateY = useMemo(() => {
+    const height = styles[size].height
+    const openedY = -18 - (height / 2)
+    return openedY + (rit ? height + 5 * Device.tableScale : 0)
+  }, [])
 
   const cardContainerStyle = useAnimatedStyle(() => {
-    const isReset = /(reset)$/.test(visibilityType.value)
+    const translateX = positionX.value
+    const opacity = visibilityProgress.value
 
-    const scale = scaleProgress.value * interpolate(visibilityProgress.value, [0, 1], [VISIBILITY_SCALE, 1])
-    const _emergence = emergence ? emergence.value : 1
-    const translateX = _emergence * positionX.value * (isReset ? scale : 1)
-    const translateY = _emergence * positionY.value * (isReset ? scale : 1)
-    const opacity = interpolate(_emergence, [0.5, 1], [0, 1], Extrapolate.CLAMP) * visibilityProgress.value
-
-    // const angleOffset = (sizeStyle.height / 2) * scaleProgress.value
-    // const angleRotate = { rotateZ: `${_emergence * angleProgress.value}deg` }
-    // const angleAdditionalAnimation = angleType.value === BlockCardAngleAnimationType.Fantasy
-    //   ? [{ translateY: +angleOffset }, angleRotate, { translateY: -angleOffset }]
-    //   : [angleRotate]
-
-    return Device.isIOS ? {
+    return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       transform: [
         { translateX },
-        { translateY },
-        { scale },
-        // ...angleAdditionalAnimation,
-        // ...visibilityAdditionalAnimation,
+        { translateY }
       ],
     } : {
       opacity,
       translateX,
-      translateY,
-      scaleX: scale,
-      scaleY: scale,
+      translateY
     }
 
   })
 
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const cardFlipStyle = supportFlip && useAnimatedStyle(() => {
-    const rotate = !supportDoubleFace ? interpolate(
+  const cardFlipStyle = useAnimatedStyle(() => {
+    const rotate = interpolate(
       flipProgress.value,
       [0, 0.5, 0.5, 1],
-      flipType.value === BlockCardFlipAnimationType.Left ? [0, 90, -90, 0] : [0, -90, 90, 0],
+      [0, -90, 90, 0],
       Extrapolate.CLAMP,
-    ) : flipType.value === BlockCardFlipAnimationType.Left ? flipProgress.value * 180 : flipProgress.value * -180
+    )
     return {
       transform: [{ rotateY: `${rotate}deg` }]
     }
   })
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const backFlipStyle = (!supportDoubleFace && {}) || useAnimatedStyle(() => {
-    return { transform: [{ rotateY: `${180 + flipProgress.value * 180}deg` }] }
-  })
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
-  const shadeStyle = supportShade ? useAnimatedStyle(() => {
-    return { opacity: interpolate(shadeProgress.value, [0, 1], [0, SHADE_OPACITY]) }
-  }) : {}
-
-  // eslint-disable-next-line react-hooks/rules-of-hooks
   const bezelStyle = supportBezel ? useAnimatedStyle(() => {
-    return { opacity: interpolate(bezelProgress.value, [0, 1], [0, BEZEL_OPACITY]) }
+    return { opacity: bezelProgress.value }
   }) : {}
 
   // Externally exposed methods
@@ -226,16 +156,10 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
       return {
         id,
         width: styles[size].width,
-        height: styles[size].height,
         margin: styles[size].margin,
         positionX,
-        positionY,
-        visibilityType,
         visibilityProgress,
-        angleProgress,
-        scaleProgress,
         flipProgress,
-        shadeProgress,
         bezelProgress,
       }
     },
@@ -257,7 +181,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
           return
         }
         cardValueRef.current = card
-        if (supportDoubleFace || !flipValueRef.current) {
+        if (!flipValueRef.current) {
           cardImageRef.current.setNativeProps({ source: cards[deckFrontValueRef.current][card] })
         }
       }
@@ -275,126 +199,58 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
       if (cardImageRef.current && (backDeck !== deckBackValueRef.current || frontDeck !== deckFrontValueRef.current)) {
         deckBackValueRef.current = backDeck || deckBackValueRef.current
         deckFrontValueRef.current = frontDeck || backDeck || deckFrontValueRef.current
-        if (!supportDoubleFace) {
-          const card = flipValueRef.current ? 'CB' : cardValueRef.current
-          const deck = flipValueRef.current ? deckBackValueRef.current : deckFrontValueRef.current
-          cardImageRef.current?.setNativeProps({ source: cards[deck][card] })
-        } else {
-          backImageRef.current?.setNativeProps({ source: cards[deckBackValueRef.current]['CB'] })
-          cardImageRef.current?.setNativeProps({ source: cards[deckFrontValueRef.current][cardValueRef.current] })
-        }
+        const card = flipValueRef.current ? 'CB' : cardValueRef.current
+        const deck = flipValueRef.current ? deckBackValueRef.current : deckFrontValueRef.current
+        cardImageRef.current?.setNativeProps({ source: cards[deck][card] })
       }
     },
 
     getPosition: () => {
-      return positionValueRef.current
+      return positionXValueRef.current
     },
 
-    setPosition: async (point: StaticPoint, animationConfig?: AnimationConfig): Promise<void> => {
+    setPosition: async (x: number, animationConfig?: AnimationConfig): Promise<void> => {
 
-      if (positionValueRef.current.x === point.x && positionValueRef.current.y === point.y) {
+      if (positionXValueRef.current === x) {
         return
       }
 
-      positionValueRef.current = { x: point.x, y: point.y }
+      positionXValueRef.current = x
       // animationConfig = { duration: MOVE_DURATION }
-      await Promise.all([
-        animateTiming(positionX, point.x, animationConfig),
-        animateTiming(positionY, point.y, animationConfig)
-      ])
+      await animateTiming(positionX, x, animationConfig)
     },
 
     getVisibility: () => {
       return visibilityValueRef.current
     },
 
-    setVisibility: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig, animationType: BlockCardVisibilityAnimationType = undefined): Promise<void> => {
+    setVisibility: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
       if (visibilityValueRef.current === value && value !== TOGGLE) {
         return
       }
 
       const toValue = value ? 1 : 0
-      visibilityType.value = animationType
       visibilityValueRef.current = (value === TOGGLE) ? !visibilityValueRef.current : value
       // animationConfig = { duration: value ? SHOW_DURATION : HIDE_DURATION }
       await animateTiming(visibilityProgress, toValue, animationConfig)
-    },
-
-    getAngle: () => {
-      return flipValueRef.current
-    },
-
-    setAngle: async (value: number, animationConfig?: AnimationConfig, animationType: BlockCardAngleAnimationType = BlockCardAngleAnimationType.Default): Promise<void> => {
-      if (value === angleValueRef.current) {
-        return
-      }
-
-      angleType.value = animationType
-      angleValueRef.current = value
-      //  animationConfig = { duration: ANGLE_DURATION }
-      await animateTiming(angleProgress, value, animationConfig)
-    },
-
-    getScale: () => {
-      return flipValueRef.current
-    },
-
-    setScale: async (value: number, animationConfig?: AnimationConfig): Promise<void> => {
-      if (value === scaleValueRef.current) {
-        return
-      }
-
-      scaleValueRef.current = value
-      // animationConfig = { duration: SCALE_DURATION }
-      await animateTiming(scaleProgress, value, animationConfig)
     },
 
     getFlip: () => {
       return flipValueRef.current
     },
 
-    setFlip: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig, animationType: BlockCardFlipAnimationType = BlockCardFlipAnimationType.Right): Promise<void> => {
-      if (!supportFlip) {
-        return Promise.reject(new Error("Card component doesn't support flip animation. Please set `supportFlip` prop to true."))
-      }
-
+    setFlip: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
       if (value === flipValueRef.current && value !== TOGGLE) {
         return
       }
-
       const toValue = value ? 1 : 0
-      flipType.value = animationType
       flipValueRef.current = value = (value === TOGGLE) ? !flipValueRef.current : value
       // animationConfig = { duration: FLIP_DURATION }
-
-      if (supportDoubleFace) {
-        await animateTiming(flipProgress, toValue, animationConfig)
-      } else {
-        // animationConfig.duration = (animationConfig.duration / 2)
-        await animateTiming(flipProgress, 0.5, animationConfig)
-        const source = value ? cards[deckBackValueRef.current]['CB'] : cards[deckFrontValueRef.current][cardValueRef.current]
-        cardImageRef.current?.setNativeProps({ source })
-        await animateTiming(flipProgress, toValue, animationConfig)
-      }
-    },
-
-    getShade: () => {
-      return shadeValueRef.current
-    },
-
-    setShade: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
-      if (!supportShade) {
-        throw new Error('Card component doesn\'t support shade animation. Please set `supportShade` prop to true.')
-      }
-
-      if (shadeValueRef.current === value && value !== TOGGLE) {
-        return
-      }
-
-      const toValue = value ? 1 : 0
-      shadeValueRef.current = (value === TOGGLE) ? !shadeValueRef.current : value
-      //   animationConfig = { duration: SHADE_DURATION }
-      await animateTiming(shadeProgress, toValue, animationConfig)
+      // animationConfig.duration = (animationConfig.duration / 2)
+      await animateTiming(flipProgress, 0.5, animationConfig)
+      const source = value ? cards[deckBackValueRef.current]['CB'] : cards[deckFrontValueRef.current][cardValueRef.current]
+      cardImageRef.current?.setNativeProps({ source })
+      await animateTiming(flipProgress, toValue, animationConfig)
     },
 
     getBezel: () => {
@@ -403,7 +259,8 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
 
     setBezel: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
       if (!supportBezel) {
-        throw new Error('Card component doesn\'t support bezel animation. Please set `supportBezel` prop to true.')
+        Sentry.log(`openCards setBezel error: Card component does not support bezel animation. Please set supportBezel prop to true.`)
+        return
       }
 
       if (bezelValueRef.current === value && value !== TOGGLE) {
@@ -418,7 +275,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
     },
 
     pauseAnimation: () => {
-      const sharedValueArray:Array<SharedValue<any>|false> = [positionX, positionY, visibilityType, visibilityProgress, angleType, angleProgress, scaleProgress, flipProgress, flipType, shadeProgress, bezelProgress, shadeProgress]
+      const sharedValueArray:Array<SharedValue<any>|false> = [positionX, visibilityProgress, flipProgress, bezelProgress]
       sharedValueArray.forEach((sharedVal) => {
         if (sharedVal) {
           cancelAnimation(sharedVal)
@@ -430,26 +287,14 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
 
   return (
     <Animated.View style={[styles.Container, style, sizeStyle, cardContainerStyle]}>
-      {supportFlip ? <>
-        {
-          supportDoubleFace && (
-            <ReanimatedCustomImage style={[styles.CardSide, backFlipStyle, sizeStyle, styles.Backer]} resizeMode={'contain'} ref={backImageRef} source={backImageSource} />
-          )
-        }
-        <Animated.View style={[styles.CardSide, cardFlipStyle]}>
-          {cardImageSource && <CustomImage style={[sizeStyle, styles.Backer]} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
-          {supportBezel && <Animated.View style={[sizeStyle, styles.Bezel, bezelStyle]}>
+      <Animated.View style={[styles.CardSide, cardFlipStyle]}>
+        {cardImageSource && <CustomImage style={[sizeStyle, styles.Backer]} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
+        {supportBezel ? (
+          <Animated.View style={[sizeStyle, styles.Bezel, bezelStyle]}>
             <ReanimatedCustomImage style={[sizeStyle, styles.Highlight]} source={images['image_highlight_overlay']} resizeMode="contain" />
-          </Animated.View>}
-          {supportShade && <Animated.View style={[sizeStyle, styles.Shade, shadeStyle]} />}
-        </Animated.View>
-      </> : <>
-        {cardImageSource && <CustomImage style={styles.Backer} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
-        {supportBezel && <Animated.View style={[sizeStyle, styles.Bezel, bezelStyle]}>
-            <ReanimatedCustomImage style={[sizeStyle, styles.Highlight]} source={images['image_highlight_overlay']} resizeMode="stretch" />
-          </Animated.View>}
-        {supportShade && <Animated.View style={[sizeStyle, styles.Shade, shadeStyle]} />}
-      </>}
+          </Animated.View>
+        ) : null}
+      </Animated.View>
     </Animated.View>
   )
 

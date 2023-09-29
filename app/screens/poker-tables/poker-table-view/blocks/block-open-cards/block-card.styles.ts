@@ -9,7 +9,7 @@ export const percentageWidth = 38 * Device.tableScale
 
 export const styles = StyleSheet.create({
 
-  wrap: {
+  BlockOpenCardsContainer: {
     position: 'absolute',
     width: '100%',
     height: '100%',

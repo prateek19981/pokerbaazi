@@ -1,10 +1,9 @@
-import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
-import { DeckType, CardType, BlockCardSize, BlockCardStyle, BlockCardRef, BlockCard } from './block-card'
-import { DURATION_TYPE } from '../../poker-table-view.config'
-import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
-import { delay, Device, AsyncQueue, animateTiming } from '@utils'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate, cancelAnimation } from 'react-native-reanimated'
+import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import { BlockCard, BlockCardRef, BlockCardSize, BlockCardStyle, CardType, DeckType } from './block-card'
+import { AsyncQueue, delay } from '@utils'
+import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { styles } from './block-card.styles'
+import { DURATION_BLOCKS } from '../../poker-table-view.config'
 
 export interface BlockOpenCardsRef {
   open: (animate: boolean, cards: CardType[], frontDeckType?: string, backDeckType?: string, onOpenCardsAnimationFinished?: () => void) => Promise<void>
@@ -14,15 +13,11 @@ export interface BlockOpenCardsRef {
 
 export interface BlockOpenCardsProps {
   ref: Ref<BlockOpenCardsRef>
-  points: PlayerPoints
-  duration: DURATION_TYPE
-  pointInitial?: StaticPoint
-  pointOpened?: StaticPoint
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: Animated.SharedValue<boolean>
+  supportBezel?: boolean
 }
 
 const openCardsCenter = {
-  y: 0,
   x: BlockCardStyle[BlockCardSize.Larger].width / 2,
 }
 
@@ -37,9 +32,6 @@ interface BlockOpenCardsInternalCard extends BlockCardRef {
   type: CardOpenAnimationType,
 }
 
-// const MOVE_DURATION = 250
-// const SHOW_DURATION = 250
-
 export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forwardRef((
   props: BlockOpenCardsProps,
   ref: Ref<BlockOpenCardsRef>) => {
@@ -48,9 +40,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
   const {
     blocksNotInitialized,
-    pointInitial = { y: openCardsCenter.y + 120, x: openCardsCenter.x },
-    pointOpened = { y: openCardsCenter.y - 18, x: openCardsCenter.x },
-    duration: DURATION,
+    supportBezel = false
   } = props
 
   const template = [
@@ -60,18 +50,11 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
   const cardLength = useRef<number>(0)
   const cardRefs = useRef<BlockOpenCardsInternalCard[]>([])
-  const wrap = useSharedValue(0, true)
+  const blockOpacity = useSharedValue(0, true)
 
-  const style = useAnimatedStyle(() => {
-    const opacity = wrap.value
-    const scale = interpolate(wrap.value, [0, 1], [0.5, 1])
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity,
-      transform: [{ scale }],
-    } : {
-      opacity,
-      scaleX: scale,
-      scaleY: scale,
+  const blockStyle = useAnimatedStyle(() => {
+    return {
+      opacity: blockOpacity.value,
     }
 
   }, [])
@@ -84,7 +67,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
       _reset()
       await delay(100)
     }
-    wrap.value = 1
+    blockOpacity.value = 1
 
     const blocks = newCards.slice(cardLength.current)
       .reduce((previous, front: CardType, index) => {
@@ -107,75 +90,47 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
         if (!front || !cardRef) return
 
-        const { width, height } = cardRef.getVariables()
-        const firstX = pointOpened.x - 2.5 * width - (cardRef.rit ? 10 : 0)
-        const initialX = pointOpened.x // - width / 2
-        const initialY = pointInitial.y // - height / 2
-        const openedY = pointOpened.y - height / 2
+        const { width } = cardRef.getVariables()
+        const firstX = openCardsCenter.x - 2.5 * width - (cardRef.rit ? 10 : 0)
+        const initialX = openCardsCenter.x
         const x = firstX + ((width + (cardRef.rit ? 1.5 : 0)) * cardRef.index)
-        const y = openedY + (cardRef.rit ? (height + (5 * Device.tableScale)) : 0)
 
         cardRef.setCard(front)
         cardRef.setDeck(backDeckType, frontDeckType)
 
         await Promise.all([
-          cardRef.setPosition({ x: initialX, y: initialY }, false),
-          cardRef.setScale(1.20, false),
+          cardRef.setPosition(initialX, false),
           cardRef.setVisibility(false, false),
         ])
 
         if (!animate) {
           await Promise.all([
             cardRef.setVisibility(true, false),
-            cardRef.setPosition({ x, y }, false),
-            cardRef.setScale(1, false),
+            cardRef.setPosition(x, false),
           ])
           return
-        }
-
-        const flopConfig = {
-          delay: DURATION.OPEN_CARDS_FLIP_FLOP_MOVE_DELAY * cardRef.index,
-          duration: DURATION.OPEN_CARDS_FLIP_FLOP_MOVE
         }
 
         switch (cardRef.type) {
 
           case CardOpenAnimationType.Flop:
-            await Promise.all([
-              cardRef.setFlip(true, false),
-              cardRef.setVisibility(true, flopConfig),
-              cardRef.setPosition({ x: firstX, y }, flopConfig),
-              cardRef.setScale(1, flopConfig),
-            ])
 
-            await delay((DURATION.OPEN_CARDS_FLIP_FLOP_MOVE_DELAY * 3) - flopConfig.delay)
-
-            await Promise.all([
-              cardRef.setPosition(
-                { x: firstX + (((width / 2) + (cardRef.rit ? 1.5 : 0)) * cardRef.index), y },
-                { duration: DURATION.OPEN_CARDS_FLIP_FLOP_DROP }
-              ),
-              delay(DURATION.OPEN_CARDS_FLIP_FLOP_DROP)
-            ])
-
-            await delay(DURATION.OPEN_CARDS_FLIP_FLOP_FLIP_DELAY * cardRef.index)
-
-            await Promise.all([
-              cardRef.setFlip(false, { duration: DURATION.OPEN_CARDS_FLIP_FLOP_FLIP }),
-              cardRef.setPosition({ x, y }, { duration: DURATION.OPEN_CARDS_FLIP_FLOP_FLIP })
-            ])
-
+            cardRef.setFlip(true, false)
+            cardRef.setPosition(firstX, false)
+            cardRef.setVisibility(true, false)
+            await delay(50)
+            await cardRef.setFlip(false, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP })
+            await cardRef.setPosition(x, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD })
             break
 
           case CardOpenAnimationType.Turn:
-            await Promise.all([
-              cardRef.setFlip(true, false),
-              cardRef.setVisibility(true, { duration: DURATION.OPEN_CARDS_TURN_MOVE }),
-              cardRef.setPosition({ x, y }, { duration: DURATION.OPEN_CARDS_TURN_MOVE }),
-              cardRef.setScale(1, { duration: DURATION.OPEN_CARDS_TURN_MOVE })
-            ])
-            await cardRef.setFlip(false, { duration: DURATION.OPEN_CARDS_TURN_FLIP })
+            cardRef.setFlip(true, false)
+            cardRef.setPosition(x, false)
+            cardRef.setVisibility(true, false)
+            await delay(50)
+            await cardRef.setFlip(false, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP })
             break
+
         }
 
       }))
@@ -187,7 +142,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
   }
 
   const pauseAnimation = () => {
-    cancelAnimation(wrap)
+    cancelAnimation(blockOpacity)
     cardRefs.current.map(async card => {
       card.pauseAnimation()
     })
@@ -195,19 +150,16 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
   const _reset = async (animate = true) => {
     pauseAnimation()
-
     cardLength.current = 0
 
-    await animateTiming(wrap, 0, animate && { duration: DURATION.RESET })
+    blockOpacity.value = 0
 
-    await Promise.all([
-      cardRefs.current.map(async card => {
-        card.setCard('CB')
-        card?.setBezel(0)
-        await card.setVisibility(false, false)
-        await card.setPosition({ x: 0, y: 0 }, false)
-      })
-    ])
+    cardRefs.current.forEach((card) => {
+      card.setVisibility(false, false)
+      card.setPosition(0, false)
+      card.setCard('CB')
+      card.setBezel(0)
+    })
 
     animQueue.acknowledgement('Reset OpenCards')
   }
@@ -250,11 +202,8 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
         id={id}
         key={id}
         size={size}
-        visibility={false}
-        supportFlip={true}
-        supportBezel={true}
-        supportShade={false}
-        bezel={false}
+        rit={rit}
+        supportBezel={supportBezel}
         style={{ zIndex: -10 + (index <= 2 ? key : -key) }}
         blocksNotInitialized={blocksNotInitialized}
         ref={(ref) => { cardRefs.current[key] = Object.assign({}, { index, rit, type }, ref) }}
@@ -262,5 +211,5 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
     )
   })
 
-  return (<Animated.View pointerEvents={'none'} style={[styles.wrap, style]}>{components}</Animated.View>)
+  return (<Animated.View pointerEvents={'none'} style={[styles.BlockOpenCardsContainer, blockStyle]}>{components}</Animated.View>)
 })
