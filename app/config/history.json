@@ -1,9 +1,41 @@
 [
   {
+    "time": "2023-09-29T02:44:54.978Z",
+    "version": "3.39.0+release.soft",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.39.0.apk"
+  },
+  {
     "time": "2023-09-26T12:30:57.078Z",
     "version": "3.38.0+release.hard",
     "changes": [
-      "Performance improvements & bug fixes"
+      "🚀 New Stuff",
+      "Selected filters now appear first in lobby listing screens",
+      "New ⚡ ‘Quick Join’ button on the table listing screen",
+      "New 🔎 ‘Find me a seat’ option in the table which appears when the table is full",
+      "Top-up/Offload Chips icons now appear beside your seat and are more accessible",
+      "New 💩 throwable",
+      "New Sit-out and Disconnected badges",
+      "Action buttons and advance checkboxes now appear/disappear with an animation",
+      "",
+      "💡 Optimisations",
+      "Loading table now is up to 100% faster 🚀",
+      "Bets, hand strength, and winning hand ranks are now more readable 👓",
+      "Recently used throwables now appear at the beginning of the list",
+      "The dark theme is now soother on the eyes 🌚",
+      "Navigating between screens is now snappier",
+      "",
+      "🐛 Fixes",
+      "Previous hand cards would sometimes show on players",
+      "Lobby would sometimes freeze on iOS",
+      "Wrong stake would open sometimes on buy-in pops",
+      "Samsung Flip - Minus button on the raise bar would overlap with hand strength",
+      "Several app crashes have now been fixed",
+      "Clicking on fun-formats would sometimes not register clicks",
+      "Player notes would sometimes not appear"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.38.0.apk"
