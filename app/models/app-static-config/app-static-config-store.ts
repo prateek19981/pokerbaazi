@@ -136,19 +136,13 @@ const staticConfigActions = (self) => ({
 
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
-      self.tutorialConfig = AppStaticConfigData.tutorialConfig
-      self.tutorialUsersData = AppStaticConfigData.tutorialUsersData
-      self.achievementsConfig = AppStaticConfigData.achievementsConfig
-      self.specialSeriesConfig = AppStaticConfigData.specialSeriesConfig
-      self.moreConfig = AppStaticConfigData.moreConfig
-      self.supportConfig = AppStaticConfigData.supportConfig
 
       const response = yield Api.getAppStaticConfig({ segmentKey, isRelease: Device.isRelease })
       const data = response?.msg
 
       if (data) {
 
-        self.apiErrorMessages = data.apiErrorConfig || AppStaticConfigData.apiErrorConfig
+        if (data.apiErrorConfig) self.apiErrorConfig = data.apiErrorConfig
 
         if (data.sessionConfig) self.sessionConfig = data.sessionConfig
 
@@ -323,10 +317,10 @@ const staticConfigActions = (self) => ({
     const errorMessage = (error?.message?.split('.') || [])[0] || defaultErrorMessage
     const errorCode = error?.code + ''
     const message = camelCase(errorMessage)
-    const isCodeExistInJson = !!self.apiErrorMessages[errorCode]
+    const isCodeExistInJson = !!self.apiErrorConfig[errorCode]
     const errorJson = isCodeExistInJson
-      ? self.apiErrorMessages[errorCode]
-      : self.apiErrorMessages.defaultErrorMessages
+      ? self.apiErrorConfig[errorCode]
+      : self.apiErrorConfig.defaultErrorMessages
     return (
       isCodeExistInJson
         ? errorJson?.[message] || errorJson?.fallbackMessage || ''
@@ -344,7 +338,7 @@ export const AppStaticConfigModel = types
     cashierConfig: types.frozen<any>(AppStaticConfigData.cashierConfig),
     rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
     appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), Device.isFull ? AppTheme.DEFAULT : (Device.isFree ? AppTheme.DARK : AppTheme.LIGHT)),
-    apiErrorMessages: types.frozen<any>(AppStaticConfigData.apiErrorConfig),
+    apiErrorConfig: types.frozen<any>(AppStaticConfigData.apiErrorConfig),
     socialMediaConfig: types.frozen<any>(AppStaticConfigData.socialMediaConfig),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
     satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
@@ -516,7 +510,7 @@ export const AppStaticConfigModel = types
         force: !self.biometricsConfig.force
       }
     },
-    setNgeEnv: (env) => {
+    setNgeEnv: (env: string) => {
       self.ngeSelectedEnvConfig = { ...self.ngeSelectedEnvConfig, env }
     }
   }))
@@ -540,7 +534,7 @@ export const AppStaticConfigModel = types
       self.specialSeriesConfig = { ...self.specialSeriesConfig, specialSeriesEnabled: !self.specialSeriesConfig.specialSeriesEnabled }
     },
 
-    toggleGameTableComponents: (componentName) => {
+    toggleGameTableComponents: (componentName: string) => {
       self.gameTableComponentsConfig = { ...self.gameTableComponentsConfig, [componentName]: !self.gameTableComponentsConfig[componentName] }
     },
   }))
