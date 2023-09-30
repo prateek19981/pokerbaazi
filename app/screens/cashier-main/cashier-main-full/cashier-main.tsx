@@ -195,7 +195,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const { kycRemainingStep = 4 } = kyc
 
   const { ftdBonus } = store.UserStore
-  const showFtdTile = !ftdBonus.ftdStatus && ftdBonus.ftdFeaturedCode && store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier
+  const showFtdTile = !ftdBonus.ftdStatus && store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier
 
   const timer = bonusExpiry && isBonusApplicable ? getDateDifferenceWithInputFormat(bonusExpiry, null, TIME_HANDS.SECONDS, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) : 0
 

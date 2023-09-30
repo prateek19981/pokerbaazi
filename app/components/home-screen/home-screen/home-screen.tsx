@@ -39,7 +39,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const { userNickname = '' } = store.AuthStore
   const { ftdBonus } = store.UserStore
 
-  const showFtdTile = !ftdBonus.ftdStatus && !!ftdBonus.ftdFeaturedCode
+  const showFtdTile = !ftdBonus.ftdStatus
   const showKycTile = !!kycRemainingSteps?.kycRemainingStep
 
   const homeScrollRef = useRef(null)
