@@ -223,7 +223,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
         header: translate('pokerTable.antiBankingHeader'),
         secondHeader: translate('pokerTable.unfairPolicyHeader'),
         secondDescription: translate('pokerTable.unfairPolicyInfo'),
-        footerText: translate('pokerTable.rakeInfo'),
+        // footerText: translate('pokerTable.rakeInfo'),
         buttons: [
           { label: 'Okay', handler: () => commonModalRef.current?.hide(), customStyle: { backgroundColor: colors.palette.green04 } },
         ],
