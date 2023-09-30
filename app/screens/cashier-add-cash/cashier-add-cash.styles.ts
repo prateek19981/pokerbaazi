@@ -500,5 +500,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NonFullWidthOffer: {
     width: 290
-  }
+  },
+
+  PaginationStyle: {
+    marginBottom: 6
+  } as ViewStyle,
 })

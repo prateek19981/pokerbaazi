@@ -15,6 +15,7 @@ import {
   FTDBonusTileView,
   Icon,
   ScreenHeader,
+  TinyCarouselReanimated,
 } from '@components'
 import { Device, convertNumberToCommasKLC, DATE_FORMAT, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, animateTiming } from '@utils'
 import { useStores } from '@models'
@@ -562,6 +563,8 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     </>
   )
 
+  const banners = store?.AppConfigStore?.cashierBanners
+
   return (
     <View style={styles.Container}>
       <ScreenHeader
@@ -579,6 +582,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
              showsVerticalScrollIndicator={false}
            >
               <CashBalanceSection/>
+              {banners ? <TinyCarouselReanimated items={banners} from={'CashierMain'} showHowToPlay={false} showLb={false} paginationStyle={styles.PaginationStyle} /> : null}
               <Animated.View style={ftdAnimatedStyle}><FTDBonusTileView /></Animated.View>
               <PendingBonusSection/>
               <OtherBalanceSection/>

@@ -3,7 +3,19 @@ import { Keyboard, ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomHorizontalList, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader } from '@components'
+import {
+  BetterInput,
+  CardView,
+  CustomHorizontalList,
+  CustomImage,
+  CustomPressable,
+  CustomText,
+  CustomTouchableOpacity,
+  Icon,
+  LoadProgress,
+  ScreenHeader,
+  TinyCarouselReanimated,
+} from '@components'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -265,6 +277,8 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams }: any) =
     )
   }, [appliedDepositCode])
 
+  const banners = store?.AppConfigStore?.cashierAddCashBanners
+
   return (
     <ScrollView style={styles.ContentContainer} showsVerticalScrollIndicator={false}>
       <View style={styles.CashBalanceHeader}>
@@ -279,6 +293,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams }: any) =
         </View>
       </View>
       <AddCashCardView amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams}/>
+      {banners ? <TinyCarouselReanimated items={banners} from={'CashierAddCash'} showHowToPlay={false} showLb={false} paginationStyle={styles.PaginationStyle} /> : null}
       {
         featuredPromoCards?.length ? (
           <>

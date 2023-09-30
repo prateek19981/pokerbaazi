@@ -235,4 +235,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: colors.palette.black267,
     borderTopWidth: 0.5
   },
+
+  PaginationStyle: {
+    marginBottom: 6
+  } as ViewStyle,
 })

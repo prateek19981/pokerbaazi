@@ -64,6 +64,7 @@ const appStaticActions = (self: any) => ({
         }
         if (data.rafTestimonial) self.rafTestimonial = getActiveBanners(data.rafTestimonial)
         if (data.cashierBanners) self.cashierBanners = getActiveBanners(data.cashierBanners)
+        if (data.cashierAddCashBanners) self.cashierAddCashBanners = getActiveBanners(data.cashierAddCashBanners)
         if (data.appAllGames) self.appAllGames = getActiveBanners(data.appAllGames)
         if (data.npsNativeScreen) self.npsNativeScreen = getActiveBanners(data.npsNativeScreen)
 
@@ -198,6 +199,7 @@ export const AppConfigData = {
   },
   rafTestimonial: [],
   cashierBanners: [],
+  cashierAddCashBanners: [],
   appAllGames: [],
   pokerSchoolIntroConfigData: {}
 }
@@ -222,6 +224,7 @@ export const AppConfigModel = types
     homeBanners: types.optional(types.frozen(), {}),
     rafTestimonial: types.maybe(types.frozen()),
     cashierBanners: types.maybe(types.frozen()),
+    cashierAddCashBanners: types.maybe(types.frozen()),
     appAllGames: types.maybe(types.frozen()),
     npsNativeScreen: types.maybe(types.frozen()),
     pokerSchoolIntroConfigData: types.maybe(types.frozen()),
