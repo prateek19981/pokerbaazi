@@ -292,7 +292,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           device: 'Mobile',
           location: '',
           state: 'none',
-          cards: ['CB', 'CB'],
+          cards: ['4H', '4S'],
         }, {
           seatId: 4,
           userId: 10709,
@@ -357,16 +357,16 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       userSeatId: 0,
       timestamp: 1675846701010,
     }
-    await blocks.dealCards?.current?.dealCards(true, userSeats.userSeats, 0, 'classic')
-    await blocks.dealCards?.current?.openCards(true, userSeats.userSeats, 0, 'classic')
-    Promise.all([blocks.dealCards?.current?.reset(false)])
-
     await blocks.dealCards?.current?.dealCards(false, userSeats.userSeats, 0, 'classic')
     await blocks.dealCards?.current?.openCards(false, userSeats.userSeats, 0, 'classic')
-    Promise.all([blocks.dealCards?.current?.reset(false)])
+    // Promise.all([blocks.dealCards?.current?.reset(false)])
+    //
+    // await blocks.dealCards?.current?.dealCards(false, userSeats.userSeats, 0, 'classic')
+    // await blocks.dealCards?.current?.openCards(false, userSeats.userSeats, 0, 'classic')
+    // Promise.all([blocks.dealCards?.current?.reset(false)])
 
-    await blocks.dealCards?.current?.dealCards(true, userSeats1.userSeats, 0, 'classic')
-    await blocks.dealCards?.current?.openCards(true, userSeats1.userSeats, 0, 'classic')
+    await blocks.dealCards?.current?.dealCards(false, userSeats1.userSeats, 0, 'classic')
+    await blocks.dealCards?.current?.openCards(false, userSeats1.userSeats, 0, 'classic')
 
   }
 

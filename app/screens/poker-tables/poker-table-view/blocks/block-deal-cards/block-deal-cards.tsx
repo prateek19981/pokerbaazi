@@ -554,18 +554,31 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         seat.isUserCurrentValue = true
       }
 
+      // Case - Players cards are not updating if reset event is missed
+      let previousCard = ""
+
+      Array(points.numberOfCards).fill(0).forEach((v, cardIndex) => {
+        const cardId = info.seatId + cardIndex * points.numberOfSeats
+        const cardRef = cardRefs.current[cardId]
+        previousCard += cardRef.getCard()
+      })
+
+      const haveCardsChanged = previousCard !== info.cards.join("")
+
       const animateOpenProgress = async (update?: () => void) => {
         await animateTiming(seat.openProgress, 0.5, { duration }, update)
         await animateTiming(seat.openProgress, 1, { duration })
       }
 
-      if (seat.openValue) return
+      if (seat.openValue && !haveCardsChanged) return
 
       const update = () => {
         if (cards.length <= 0) {
           if (enableCardFan) {
             seat.fanCardOpen.value = 1
             seat.fanCardOpenValue = true
+            seat.openBool.value = 0
+            seat.openValue = false
           }
         } else {
           seat.fanCardOpen.value = 0
