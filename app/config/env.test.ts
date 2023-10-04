@@ -28,6 +28,7 @@ export const coreEnv = {
 
   // Add cash api
   WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com',
+  FAQ_GST: 'https://staticwebtest.alphabetabox.com/faqgst',
 
   // Remote Assets URL
   REMOTE_ASSETS_URL: 'https://mobile.alphabetabox.com/assets/staging-test',

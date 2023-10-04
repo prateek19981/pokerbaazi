@@ -68,5 +68,9 @@ export const cashierConfig = {
   withdrawProcessingMessage: "This usually takes less than 10 seconds.",
   withdrawPendingMessage: "Please allow us some time as your bank server is not responding. If the amount does not get credited to your bank account in 30 minutes, we will return the withdrawal fee to your PokerBaazi wallet.",
   withdrawalsUptoMessage: 'Up to ₹1Lac per transaction',
-  noBankAddedMessage: 'Currently there are no bank account details\nlinked to your PokerBaazi account.'
+  noBankAddedMessage: 'Currently there are no bank account details\nlinked to your PokerBaazi account.',
+  depositLimitNudge: {
+    count: 3,
+    limitPercentage: 75
+  },
 }

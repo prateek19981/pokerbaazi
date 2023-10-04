@@ -254,6 +254,8 @@ export const images = {
   'image_sbi': getSource(require('../../screens/cashier-add-cash-method/assets/sbi.webp')),
   'image_pay_whatsapp': getSource(require('../../screens/cashier-add-cash-method/assets/whatsapp-round.webp')),
   'image_yes': getSource(require('../../screens/cashier-add-cash-method/assets/yes.webp')),
+  'image_generic_bank': getSource(require('../../screens/cashier-add-cash/assets/generic-bank.webp')),
+  'image_generic_bank_dark': getSource(require('../../screens/cashier-add-cash/assets/generic-bank-dark.png')),
 
   'image_Care': getSource(require('../../screens/cashier-responsible-gaming/assets/care/Care.png')),
   'image_cash': getSource(require('../../screens/drawer-hand-history/assets/cash/cash.png')),
@@ -849,6 +851,10 @@ export const images = {
   // 'poker_shuffled_treasure_chest': getSource(require('../../components/poker-shuffled-modal/assets/treasure-chest.webp')),
   // 'poker_shuffled_background_rays_2': getSource(require('../../components/poker-shuffled-modal/assets/background-rays-2.webp')),
   // 'poker_shuffled_your_recap': getSource(require('../../components/poker-shuffled-modal/assets/your-recap.webp')),
+  'image_gst_mask_background': getSource(require('../../screens/cashier-payment-status/assets/mask-group.webp')),
+  'image_gst_mask_background_dark': getSource(require('../../screens/cashier-payment-status/assets/mask-group-dark.webp')),
+  'tourney_item_background': getSource(require('../../screens/cashier-payment-status/assets/tourney-bg.webp')),
+  'tourney_item_background_dark': getSource(require('../../screens/cashier-payment-status/assets/tourney-bg-dark.webp')),
   'image_deposit_success': getSource(require('../../screens/cashier-payment-status/assets/payment-success.png')),
   'image_payment_failed': getSource(require('../../components/payment-nudge/assets/payment-failed.webp')),
   'image_payment_success': getSource(require('../../components/payment-nudge/assets/payment-success.webp')),
@@ -1008,4 +1014,12 @@ export const images = {
   'image_highlight_overlay': getSource(require('../../screens/poker-tables/poker-table-view/assets/highlighter-overlay.webp')),
   'image_cash_item_leaderboard': getSource(require('../../components/game-list/cash-games/cash-game-list-item/assets/leaderboard-icon.webp')),
   'image_app_launch_splash': getSource(require('../../screens/app-launch/app-launch-main/assets/splash-image.webp')),
+
+  'gst_free_backdrop': getSource(require('../../screens/cashier-add-cash-method/components/gst-free-popup/assets/back-drop.webp')),
+  'gst_free_light_top_backdrop': getSource(require('../../screens/cashier-add-cash-method/components/gst-free-popup/assets/light-top-drop.webp')),
+  'gst_free_dark_top_backdrop': getSource(require('../../screens/cashier-add-cash-method/components/gst-free-popup/assets/dark-top-drop.webp')),
+  'gst_free_bottom_backdrop': getSource(require('../../screens/cashier-add-cash-method/components/gst-free-popup/assets/bottom-drop.webp')),
+  'heart_selected': getSource(require('../../components/total-amount-bottom-sheet-gst/assets/heart-selected.webp')),
+  'heart_empty': getSource(require('../../components/total-amount-bottom-sheet-gst/assets/heart.webp')),
+  'heart_empty_dark': getSource(require('../../components/total-amount-bottom-sheet-gst/assets/heart-empty-dark.webp')),
 }

@@ -95,6 +95,13 @@ const DEV_EVENTS = {
   REFRESH_MISSIONS_ON_RECONNECTION: 'refresh_missions_on_network_reconnect'
 }
 
+const CASHIER_MAIN_EVENTS = {
+  GST_ON_DEPOSIT_CLICKED: 'GST_ON_DEPOSIT_CLICKED',
+  DEPOSIT_REQUEST_CLICK: 'DEPOSIT_REQUEST_CLICK',
+  SHIELD_BUTTON_CLICKED: 'SHIELD_BUTTON_CLICKED',
+  KYC_LIMIT_EXCEEDED: 'KYC_LIMIT_EXCEEDED'
+}
+
 export const TRACK_EVENTS = {
 
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
@@ -362,6 +369,10 @@ export const TRACK_EVENTS = {
   AUTO_TOPUP_SLIDERS_POSITION: 'auto_topup_sliders_position',
   BUYIN_MODAL_BUTTON_CLICK: 'buyin_modal_button_click',
   AUTO_TOPUP_BUTTON_CLICK: 'auto_topup_button_click',
+  // Gst Flow Events
+  SEE_HOW_IT_IS_CALCULATED_DEPOSIT: 'see_how_it_is_calculated_deposit',
+  DOWNLOAD_INVOICE: 'download_invoice',
+  DEPOSIT_LIKE_BUTTON_CLICKED: 'deposit_like_button_clicked',
 
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
@@ -369,7 +380,8 @@ export const TRACK_EVENTS = {
   ...TRACK_EVENTS_SCHOOL,
   ...HAND_REPLAYER_EVENTS,
   ...MISSIONS_EVENTS,
-  ...DEV_EVENTS
+  ...DEV_EVENTS,
+  ...CASHIER_MAIN_EVENTS
 }
 
 export const EVENT_INITIATIONS = {

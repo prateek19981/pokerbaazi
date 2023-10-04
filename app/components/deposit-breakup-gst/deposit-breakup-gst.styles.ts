@@ -11,10 +11,13 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderRadius: 8,
       overflow: 'hidden',
     },
-    DepositContainer: { backgroundColor: isDark ? colors.palette.black : colors.palette.whiteFAF, width: '100%', paddingtop: 5 },
+    DepositContainer: { backgroundColor: isDark ? colors.palette.black : colors.palette.whiteFAF, width: '100%', paddingTop: 5, borderRadius: 8 },
+    DepositContainerStatus: { backgroundColor: isDark ? colors.palette.black : colors.palette.white, width: '100%', paddingTop: 17, paddingBottom: 8, borderRadius: 8 },
     DepositRequestedContainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 15, marginVertical: 5 },
-    ProcessingFeeContiainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 15, marginBottom: 10, paddingTop: 5 },
-    GreenGradientContainer: { width: '100%', paddingHorizontal: 15, paddingVertical: 5, marginVertical: 5 },
+    GstApplicableContainer: { width: '100%', paddingHorizontal: 15, marginVertical: 5 },
+    ProcessingFeeContiainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 15, marginBottom: 5, paddingTop: 5 },
+    TotalAmountPaid: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 15, marginBottom: 10, paddingTop: 5 },
+    GreenGradientContainer: { width: '100%', paddingHorizontal: 15, paddingVertical: 10, marginVertical: 5 },
     LimitedOfferContainer: { flexDirection: 'row', alignItems: 'center', width: '100%' },
     PaddingGapHorizontal: { paddingHorizontal: 15 },
     TotalDebitedContainer: {
@@ -56,13 +59,13 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
     ProcessingFeeInsideHeading: { color: colors.palette.gre7A7, fontSize: 12, fontFamily: fonts.regular, lineHeight: 15 },
     ProcessingFeeInsideActual: {
-      color: colors.palette.gre7A7,
+      color: isDark ? colors.palette.gre7A7 : colors.palette.grey909,
       fontSize: 14,
       fontFamily: fonts.regular,
       lineHeight: 18,
       textDecorationLine: 'line-through',
     },
-    ProcessingFeeInside: { color: colors.palette.gre7A7, fontSize: 14, fontFamily: fonts.regular, lineHeight: 18 },
+    ProcessingFeeInside: { color: isDark ? colors.palette.grey909 : colors.palette.gre7A7, fontSize: 14, fontFamily: fonts.regular, lineHeight: 18 },
     GstContainer: { width: '100%', flexDirection: 'row', alignItems: 'center', marginTop: 10 },
     GstHeading: { color: colors.palette.grey7A, fontSize: 12, fontFamily: fonts.regular, lineHeight: 15 },
     GstActual: {
@@ -72,7 +75,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       lineHeight: 18,
       textDecorationLine: 'line-through',
     },
-    Gst: { color: colors.palette.grey7A, fontSize: 14, fontFamily: fonts.regular, lineHeight: 18 },
+    Gst: { color: colors.palette.grey909, fontSize: 14, fontFamily: fonts.regular, lineHeight: 18 },
     TotalDebited: { color: colors.palette.green4E, fontSize: 14, fontFamily: fonts.medium, lineHeight: 18 },
     TotalDebitedActual: {
       color: colors.palette.grey909,
@@ -157,6 +160,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.regular,
       lineHeight: 18,
     },
+    AmountYouWillGet: {
+      color: isDark ? colors.palette.white : colors.palette.black18,
+      fontSize: 14,
+      fontFamily: fonts.medium,
+      lineHeight: 18,
+    },
     SubText: {
       color: isDark ? colors.palette.gre7A7 : colors.palette.greyBDB,
       fontFamily: fonts.regular,
@@ -181,5 +190,25 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: isDark ? colors.palette.white : colors.palette.blue67,
       fontSize: 12,
       fontFamily: fonts.medium
-    }
+    },
+
+    TaxComputationIndex: {
+      backgroundColor: isDark ? colors.palette.blueCC : colors.palette.cyan186,
+      borderRadius: 6,
+      width: 16,
+      height: 16,
+      marginHorizontal: 4,
+      justifyContent: 'center',
+      alignItems: 'center'
+    },
+
+    TaxComputationIndexText: {
+      color: isDark ? colors.palette.white : colors.palette.black212,
+      fontSize: 10,
+    },
+
+    Row: {
+      flexDirection: 'row',
+      alignItems: 'center'
+    },
   })

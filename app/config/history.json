@@ -1,5 +1,14 @@
 [
   {
+    "time": "2023-11-10T11:50:32.393Z",
+    "version": "3.47.25+staging-test.hard",
+    "changes": [
+      "Deposit Flow improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1389802793",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-test/PokerBaazi-staging-test-3.47.25.apk"
+  },
+  {
     "time": "2023-11-07T06:34:02.749Z",
     "version": "3.47.0+release.soft",
     "changes": [

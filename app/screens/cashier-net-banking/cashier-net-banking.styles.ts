@@ -5,14 +5,17 @@ import { Device } from '@utils'
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     StripContainer: { backgroundColor: isDark ? colors.palette.black : colors.palette.whiteF8F, paddingHorizontal: 16, paddingVertical: 4 },
-    AllBankContainer: { paddingHorizontal: 16, marginTop: -22, marginBottom: 16 },
+    AllBankContainer: {
+      // paddingHorizontal: 16,
+      marginTop: -22,
+      marginBottom: 16
+    },
     ListTitleStyle: {
       fontFamily: fonts.medium,
       fontSize: 14,
       marginBottom: 12,
-      marginLeft: 14,
+      // marginLeft: 14,
       color: colors.inverseBlackWhiteColor,
-      // color: isDark ? colors.palette.grayB7 : colors.inverseBlackWhiteColor,
     },
     ListStyle: { paddingHorizontal: 14 },
     Container: {

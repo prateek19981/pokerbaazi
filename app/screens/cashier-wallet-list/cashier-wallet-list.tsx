@@ -13,7 +13,7 @@ import { makeStyles } from './cashier-wallet-list.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 
 import Checked from './assets/checked.svg'
-import { BreakupInfoModal } from '../cashier-add-cash-method/compoennts'
+import { BreakupInfoModal } from '../cashier-add-cash-method/components'
 
 const ITEM_HEIGHT = 56
 interface CashierWalletsListProps {}

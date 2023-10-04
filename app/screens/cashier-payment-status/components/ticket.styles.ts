@@ -3,17 +3,10 @@ import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TicketContainer: {
-    backgroundColor: colors.palette.white,
-    borderRadius: 8,
-    shadowColor: colors.palette.shadowColor,
-    shadowOpacity: 0.3,
-    shadowRadius: 2,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    elevation: 5,
     marginRight: 15,
+    paddingVertical: 8,
+    paddingHorizontal: 5,
+    borderRadius: 8
   } as ViewStyle,
 
   Rectangle: {
@@ -51,39 +44,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium
   } as TextStyle,
 
-  leftCircle: {
-    height: 20,
-    width: 15,
-    backgroundColor: colors.palette.white,
-    borderTopRightRadius: 10,
-    borderBottomRightRadius: 10,
-    position: 'absolute',
-    top: 22,
-    left: -26,
-  },
-
-  RightCircle: {
-    height: 20,
-    width: 15,
-    backgroundColor: colors.palette.white,
-    borderTopLeftRadius: 10,
-    borderBottomLeftRadius: 10,
-    position: 'absolute',
-    top: 22,
-    right: -27
-  },
-
   TournamentName: {
     fontFamily: fonts.medium,
     fontSize: 12,
-    color: colors.palette.grey21,
-    marginBottom: 9,
+    color: isDark ? colors.palette.white : colors.palette.black212,
+    marginBottom: 6,
   } as TextStyle,
 
   TournamentDate: {
     fontFamily: fonts.regular,
-    fontSize: 10,
-    color: colors.palette.black80,
+    fontSize: 12,
+    color: isDark ? colors.palette.greyD3D : colors.palette.black80,
     marginRight: 8
   } as TextStyle,
 
@@ -91,7 +62,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     lineHeight: 16,
     fontSize: 12,
-    color: colors.palette.black2E,
+    color: isDark ? colors.palette.white : colors.palette.black2E,
   },
 
   Date: {

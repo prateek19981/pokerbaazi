@@ -5,6 +5,7 @@ import { CustomText } from '@components'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './transaction-status-breakup.styles'
+import { convertNumberToCommasKLC } from '@utils'
 
 type ViewStatusProps = {
   data: any
@@ -21,16 +22,36 @@ const Dashes = ({ count }) => {
 export const TransactionStatusBreakup = (props: ViewStatusProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
+  const currencySymbol = '₹'
   const { data, transaction } = props
 
   if (!data?.dropDownList) return null
-
+  const { amount = 0, processingFee = 0, processingFeeRate = 0, winningAmount = 0 } = transaction || {}
+  const addIndianLocaleToNumber = (number:number) => {
+    return number.toLocaleString('en-In')
+  }
   return (
     <View style={styles.ViewStatusInnerContainer}>
-      {
-        data.dropDownList.map((item, index) => {
 
+      { processingFeeRate ? <View style={[styles.TournamentWinningContainer, styles.InnerPadding]}>
+        <View style={styles.WinningRowContainer}>
+          <CustomText style={styles.WinningRowTitle}>Winnings</CustomText>
+          <CustomText style={styles.WinningRowValue}>{`${currencySymbol}${addIndianLocaleToNumber(winningAmount)}`}</CustomText>
+        </View>
+        <View style={styles.ProcessingRowContainer}>
+          <CustomText style={styles.WinningRowTitle}>Processing fee {`@${processingFeeRate}`}%</CustomText>
+          <CustomText style={styles.WinningRowValue}>{`-${currencySymbol}${addIndianLocaleToNumber(processingFee)}`}</CustomText>
+        </View>
+        <View style={styles.GreyLine} />
+        <View style={styles.NetAmountRowContainer}>
+          <CustomText style={styles.NetAmountRowTitle}>Net Amount Paid</CustomText>
+          <CustomText style={styles.NetAmountRowValue}>{`${currencySymbol}${addIndianLocaleToNumber(amount)}`}</CustomText>
+        </View>
+      </View> : null}
+
+      <View style={styles.InnerPadding}>
+          {
+        data.dropDownList.map((item, index) => {
           return (
               <View key={`${transaction.transId}-${index}`} style={styles.ItemContainer}>
                 <View >
@@ -53,8 +74,8 @@ export const TransactionStatusBreakup = (props: ViewStatusProps) => {
                 </View>
               </View>
           )
-        })
-      }
+        })}
+      </View>
     </View>
   )
 }

@@ -21,7 +21,7 @@ import { makeStyles } from '../cashier-add-upi/cashier-add-upi.styles'
 import { BottomSpace, PaymentMethodModes, PaymentMethods } from '@constants'
 import { useTheme } from '@theme'
 import Checked from './assets/checked.svg'
-import { BreakupInfoModal } from '../cashier-add-cash-method/compoennts'
+import { BreakupInfoModal } from '../cashier-add-cash-method/components'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 
 export interface AddUpiProps {

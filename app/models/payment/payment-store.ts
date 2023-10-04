@@ -222,7 +222,7 @@ const paymentActions = (self) => ({
     try {
       const response = yield Api.getPaymentGateway()
       const { msg } = response
-      const { paymentModes, walletsList, cardsList, bankList, savedCardsList } = msg
+      const { paymentModes, walletsList, cardsList, bankList, savedCardsList, customerId } = msg
 
       const sortedBanklist = bankList.sort((a, b) => {
         const nameA = a?.name?.toUpperCase()
@@ -235,6 +235,7 @@ const paymentActions = (self) => ({
       self.walletsList = walletsList
       self.bankList = sortedBanklist
       self.savedCardsList = savedCardsList
+      self.customerId = customerId
 
       if (paymentModes.includes(PaymentModes.JUSPAY)) {
         self.updateSelectedPaymentMode(PaymentModes.JUSPAY)
@@ -247,7 +248,7 @@ const paymentActions = (self) => ({
       if (self.selectedPaymentMode !== PaymentModes.JUSPAY) {
         self.setGatewayLoadingStatus(false)
       }
-      return self.selectedPaymentMode
+      return { paymentMode: self.selectedPaymentMode, customerId }
     } catch (error) {
       self.setGatewayLoadingStatus(false)
       self.rootStore.onApiError({ error, defaultError: 'getPaymentStoreDataFailed', sentryLogText: 'getPaymentGateway' })
@@ -376,11 +377,34 @@ const paymentActions = (self) => ({
     }
   }),
 
+  updateDepositLimits: (data) => {
+    // console.log('data', data)
+    self.amountSuggestions = data.suggestions
+    self.dailyTotalDepositUpi = data.daily_total_deposit_upi
+    self.gstRate = data.gst_rate
+    self.gstRefundRate = data.gst_refund_rate
+    self.gatewayFee.discFeeRate = data.gateway_fee?.disc_fee_rate
+    self.gatewayFee.feeGstRate = data.gateway_fee?.fee_gst_rate
+    self.gatewayFee.feeRate = data.gateway_fee?.fee_rate
+    self.gatewayFee.maxCap = data.gateway_fee?.max_cap
+    self.gatewayFee.lastPaymentMode = data.gateway_fee?.last_payment_mode
+    self.gatewayFee.lastPaymentModeDetails = data.gateway_fee?.last_payment_mode_details
+    self.depositLimits.available = data.deposit_limits?.available
+    self.depositLimits.consumed = data.deposit_limits?.consumed
+    self.depositLimits.availableCount = data.deposit_limits?.available_count
+    self.depositLimits.consumedCount = data.deposit_limits?.consumed_count
+    self.depositLimits.typeAmount = data.deposit_limits?.type_amount
+    self.depositLimits.typeCount = data.deposit_limits?.type_count
+    self.depositLimits.perTxnLimit = data.deposit_limits?.per_txn_limit
+    self.kycStatus = data.kyc_status
+  },
+
   getAddCashAmountSuggestions: flow(function* () {
     try {
-      const result = yield Api.getAddCashAmountSuggestions()
-      const { suggestions } = result?.msg || {}
-      self.amountSuggestions = suggestions
+      const result = yield Api.getAddCashAmountSuggestionsV2()
+      result?.msg?.response?.data && self.updateDepositLimits(result?.msg?.response?.data)
+      // const { suggestions } = result?.msg || {}
+      // self.amountSuggestions = suggestions
     } catch (error) {
       Sentry.log(`Get payment status error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       // no need to show error as we are getting default value form static config
@@ -614,4 +638,27 @@ export const PaymentModel = types
     shouldShowGstFreePopup: false,
     amountToBeCredited: 0,
     gst: {},
+    dailyTotalDepositUpi: 0,
+    gstRate: 28,
+    gstRefundRate: 0,
+    gatewayFee: {
+      feeRate: 0,
+      discFeeRate: 0,
+      feeGstRate: 0,
+      maxCap: 0,
+      lastPaymentMode: '',
+      lastPaymentModeDetails: {
+        payCode: '',
+      },
+    },
+    depositLimits: {
+      available: 0,
+      consumed: 0,
+      availableCount: 0,
+      consumedCount: 0,
+      typeAmount: '',
+      typeCount: '',
+      perTxnLimit: 0
+    },
+    kycStatus: false,
   }))

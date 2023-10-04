@@ -316,7 +316,8 @@ export enum TransactionType {
 }
 export enum TransactionSubType{
   DEPOSIT = 'Deposit',
-  ADJUSTMENT ='Adjustment'
+  ADJUSTMENT ='Adjustment',
+  WINNINGS ='Winnings'
 }
 export const TransactionsConfig = {
   [TransactionType.DEPOSIT]: {

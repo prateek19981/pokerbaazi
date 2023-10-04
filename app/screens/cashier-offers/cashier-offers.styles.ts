@@ -34,9 +34,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 20,
     marginVertical: 10,
     alignItems: 'center',
-    paddingHorizontal: 20,
-    borderRadius: 100,
-    justifyContent: 'center'
+    paddingHorizontal: 8,
+    borderRadius: 10,
+    justifyContent: 'center',
+    borderWidth: 2,
+    borderColor: isDark ? colors.palette.black212 : colors.palette.greyE9E
   } as ViewStyle,
 
   InputContainer: {
@@ -44,7 +46,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Input: {
-    color: colors.inverseBlackWhiteColor
+    color: colors.palette.grey909
   } as ViewStyle,
 
   InitialLayout: {
@@ -85,11 +87,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ApplyText: {
     right: 17,
     fontFamily: fonts.regular,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.palette.greyBDB,
     fontSize: 14,
     lineHeight: 17,
     alignSelf: 'center',
   } as TextStyle,
+
+  ApplyTextEnabled: {
+    color: isDark ? colors.palette.white : colors.palette.black212
+  },
 
   TabsContainer: {
     height: 43,

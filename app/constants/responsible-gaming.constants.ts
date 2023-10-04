@@ -86,3 +86,17 @@ export const RESPONSIBLE_GAMING_URL_CONSTANTS = {
     rgtabs: "tPokerBreak"
   },
 }
+
+export const LimitType = {
+  monthly: 'Monthly',
+  daily: 'Daily',
+  weekly: 'Weekly',
+  perTxnLimit: 'Per Transaction'
+}
+
+export const LimitToOriginalStoreType = {
+  monthly: DEPOSIT_LIMIT_TYPES.LIMIT_PER_MONTH,
+  daily: DEPOSIT_LIMIT_TYPES.LIMIT_PER_DAY,
+  weekly: DEPOSIT_LIMIT_TYPES.LIMIT_PER_WEEK,
+  perTxnLimit: DEPOSIT_LIMIT_TYPES.LIMIT_PER_TRANSACTION
+}

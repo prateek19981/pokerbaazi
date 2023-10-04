@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Keyboard, TouchableOpacity, View } from 'react-native'
-import { CustomGradient, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import { CustomGradient, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { useTheme } from '@theme'
 import { makeStyles } from './total-amount-bottom-sheet-gst.styles'
 import LinearGradient from 'react-native-linear-gradient'
@@ -9,9 +9,15 @@ import Info from './assets/info-icon.svg'
 import { BottomSpace, PaymentMethodModes } from '@constants'
 import { useStores } from '@models'
 import Collapsible from 'react-native-collapsible'
-import { convertNumberToCommasKLC } from '@utils'
+import { TRACK_EVENTS, convertNumberToCommasKLC, images, trackEventCleverTap } from '@utils'
 import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from '../deposit-breakup/assets'
 import CelebrationIcon from '../../screens/cashier-add-cash-method/assets/celebration-icon.svg'
+import HeartLottie from './assets/heart.json'
+import HurrayLottie from './assets/hurray.json'
+
+const emptyHeart = (isDark) => {
+  return isDark ? images.heart_empty_dark : images.heart_empty
+}
 
 export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) => {
   const { onDepositPress, paymentMethod, isExpandible = true, show, setBottomSpace, isPaymentEnabled = true } = props
@@ -122,6 +128,8 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
   const currencySymbol = '₹'
   const [showTotalSummary, setShowTotalSummary] = useState<boolean>(false)
   const [showProcessingSummary, setShowProcessingSummary] = useState<boolean>(false)
+  const [heartSelected, setHeartSelected] = useState<boolean>(false)
+  const lottieRef = useRef(null)
 
   const toggleShowSummary = () => {
     Keyboard.dismiss()
@@ -131,6 +139,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
   const toggleShowProcessingSummary = () => {
     Keyboard.dismiss()
     setShowProcessingSummary((value) => !value)
+    trackEventCleverTap(TRACK_EVENTS.SEE_HOW_IT_IS_CALCULATED_DEPOSIT, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
   }
 
   useEffect(() => {
@@ -160,7 +169,10 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
         {
           !showTotalSummary
             ? <CustomGradient colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']} angle={180} style={styles.GstPaidContainer}>
+              <CustomView>
               <CelebrationIcon />
+              <CustomLottieView source={HurrayLottie} style={styles.HurrayLottie} resizeMode='contain' autoPlay/>
+              </CustomView>
               <CustomText style={styles.GstPaidText}>{`₹${amountToBeRefunded} GST paid by PokerBaazi on your behalf`}</CustomText>
             </CustomGradient>
             : null
@@ -170,43 +182,80 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
           <View style={styles.DepositSummaryContianer}>
             <View style={styles.DefaultSummaryContainer}>
               <CustomText numberOfLines={1} style={styles.DefaultSummaryHeading}>
-                Deposit Requested (incl. GST)
+                Deposit Request
               </CustomText>
+              <CustomView style={styles.TaxComputationIndex}>
+                <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
+              </CustomView>
               <View style={styles.FlexGap} />
-              <CustomText numberOfLines={1} style={styles.DefaultSummaryValue}>
+              <CustomText numberOfLines={1} style={styles.DefaultSummaryValueBold}>
                 {currencySymbol}
                 {depositData.depositRequested}
               </CustomText>
             </View>
 
-            <View style={styles.DefaultSummaryContainer}>
-              <CustomText style={styles.DefaultSummaryHeading}>
-                GST Applicable{'\n'}<CustomText style={styles.SubText}>{`Applicable @${rate}% on all Deposits`}</CustomText>
-              </CustomText>
-              <View style={styles.FlexGap} />
-              <CustomText numberOfLines={1} style={styles.DefaultSummaryValue}>
-                -{currencySymbol}
-                {gstAmount}
-              </CustomText>
+            <View style={styles.DefaultSummaryContainerWithoutRow}>
+              <CustomView style={styles.RowSpaceBetween}>
+                <CustomText style={styles.DefaultSummaryHeading}>
+                  GST Applicable
+                </CustomText>
+                <CustomView style={styles.TaxComputationIndex}>
+                  <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
+                </CustomView>
+                <View style={styles.FlexGap} />
+                <CustomText numberOfLines={1} style={styles.DefaultSummaryValue}>
+                  {currencySymbol}
+                  {gstAmount}
+                </CustomText>
+              </CustomView>
+              <CustomText style={styles.SubText}>{`@${rate}% on all Deposits`}</CustomText>
+            </View>
+
+            <View style={styles.DefaultSummaryContainerWithoutRow}>
+              <CustomView style={styles.RowSpaceBetween}>
+                <CustomText style={styles.DefaultSummaryHeading}>
+                  Discount
+                </CustomText>
+                <CustomView style={styles.TaxComputationIndex}>
+                  <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+                </CustomView>
+                <View style={styles.FlexGap} />
+                <CustomText numberOfLines={1} style={styles.LimitedOfferValueStyle}>
+                  {currencySymbol}
+                  {amountToBeRefunded}
+                </CustomText>
+                <CustomTouchableOpacity onPress={() => {
+                  setHeartSelected(!heartSelected)
+                  if (!heartSelected) {
+                    lottieRef.current?.play()
+                    trackEventCleverTap(TRACK_EVENTS.DEPOSIT_LIKE_BUTTON_CLICKED, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
+                  } else {
+                    lottieRef.current?.reset()
+                  }
+                }} hitSlop={hitSlop}>
+                  <CustomImage source={heartSelected ? images.heart_selected : emptyHeart(isDark)} height={12} width={25} resizeMode='contain'/>
+                  <CustomLottieView ref={lottieRef} source={HeartLottie} style={styles.HeartLottie} resizeMode='contain'/>
+                </CustomTouchableOpacity>
+              </CustomView>
+              <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
             </View>
 
             <LinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} angle={isDark ? 180 : 0} style={styles.LimitedOfferGradientContainer}>
               <View style={styles.DefaultSummaryContainer}>
-                <CustomText style={styles.LimitedOfferHeadingStyle}>
-                  GST Bonus Cash{'\n'}<CustomText style={styles.SubText}>{'Credited as Bonus Cash to your PB wallet'}</CustomText>
-                </CustomText>
-                <View style={styles.FlexGap} />
-                <CustomText numberOfLines={1} style={styles.LimitedOfferValueStyle}>
-                  +{currencySymbol}
-                  {amountToBeRefunded}
-                </CustomText>
-              </View>
-            </LinearGradient>
-
-            <View style={styles.DefaultSummaryContainer}>
               <CustomText numberOfLines={1} style={styles.DefaultSummaryHeading}>
                 You Will Get
               </CustomText>
+              <CustomView style={styles.TaxComputationIndex}>
+                <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
+              </CustomView>
+              <CustomText style={styles.DefaultSummaryHeading}>-</CustomText>
+                <CustomView style={styles.TaxComputationIndex}>
+                  <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
+                </CustomView>
+              <CustomText style={styles.DefaultSummaryHeading}>+</CustomText>
+              <CustomView style={styles.TaxComputationIndex}>
+                <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+              </CustomView>
               <View style={styles.FlexGap} />
 
               <CustomText numberOfLines={1} style={styles.DefaultSummaryValueNoDiscount}>
@@ -214,11 +263,12 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                 {amountYouShouldGet}
               </CustomText>
 
-              <CustomText numberOfLines={1} style={styles.DefaultSummaryValue}>
+              <CustomText numberOfLines={1} style={styles.DefaultSummaryValueBold}>
                 {currencySymbol}
                 {amountYouWillGet}
               </CustomText>
-            </View>
+              </View>
+            </LinearGradient>
 
               <View style={styles.GreyLine} />
 

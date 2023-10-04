@@ -138,10 +138,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   AmountText: {
+    fontFamily: fonts.semibold,
+    fontSize: 24,
+    color: isDark ? colors.palette.white : colors.palette.black212,
+  } as TextStyle,
+
+  AmountSubText: {
     fontFamily: fonts.medium,
     fontSize: 14,
-    lineHeight: 17,
-    color: colors.palette.grey64,
+    lineHeight: 20,
+    color: isDark ? colors.palette.white : colors.palette.black212,
+    marginVertical: 4
   } as TextStyle,
 
   StartPlayingText: {
@@ -348,7 +355,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ScrollView: {
-
+    flexGrow: 1
   },
 
   // New styles
@@ -379,7 +386,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   SectionBannerContainerContent: {
-    padding: 5,
+    paddingHorizontal: 5,
   } as ViewStyle,
 
   PaymentStatusTextContainer: {
@@ -429,7 +436,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ButtonContainer: {
     marginTop: 24,
-    marginHorizontal: 29,
+    marginHorizontal: 16,
   } as ViewStyle,
 
   BottomContainer: {
@@ -541,21 +548,30 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   DepositCodeContainer: {
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: isDark ? colors.palette.greyBF : colors.palette.blue0A1,
-    backgroundColor: colors.screenBackgroundColorLow,
-    height: 36,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 10,
-    borderRadius: 4,
-    marginTop: 13.31,
+    backgroundColor: isDark ? colors.palette.yellow2512 : colors.palette.grey95,
+    paddingLeft: 16,
+    paddingRight: 8,
+    paddingVertical: 10,
+    marginTop: 12,
+    marginHorizontal: 16,
+    borderRadius: 8,
+    borderWidth: 0.5,
+    borderColor: isDark ? colors.palette.yellow2514 : colors.palette.yellow2512,
   } as ViewStyle,
 
+  OfferCodeDetailsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+
+  DepositCodeIcon: {
+    // marginTop: 4
+  },
+
   DepositCodeLabel: {
-    color: colors.customButtonTextColor,
+    color: colors.palette.orange,
     fontSize: 12,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   DepositCode: {
@@ -605,8 +621,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TicketContainerMain: {
     paddingVertical: 2,
     flexDirection: 'row',
-    marginTop: 5,
-    marginBottom: 19,
+    // marginTop: 5,
+    marginBottom: 3,
   } as ViewStyle,
 
   RightPadding: {
@@ -644,12 +660,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   DashedBorder: {
-    height: 1,
-    borderWidth: 1,
-    borderStyle: 'dashed',
+    height: 0.5,
+    borderWidth: 0.5,
     flex: 1,
-    borderColor: colors.palette.greyBDB,
-    marginHorizontal: 20
+    borderColor: isDark ? colors.palette.yellow2514 : colors.palette.yellow2512,
+    marginLeft: -16,
+    marginRight: -8,
+    marginVertical: 12
   } as ViewStyle,
 
   MarginBottom: {
@@ -824,8 +841,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   TotalBalance: {
-    fontSize: 14,
-    color: colors.palette.grey,
+    fontSize: 12,
+    color: isDark ? colors.palette.greyD3D : colors.palette.grey7A7,
     fontFamily: fonts.regular
   } as TextStyle,
 
@@ -840,6 +857,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 150,
     height: 150,
     alignSelf: 'center',
+    position: 'absolute',
+    right: -10
   } as ViewStyle,
 
   FailedLottie: {
@@ -852,7 +871,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   // breakup styles
   DepositContainerMargin: {
-    marginTop: 32
+    marginTop: 18
   },
   DepositContainer: { backgroundColor: isDark ? colors.palette.black : colors.palette.whiteFAF, width: '100%', paddingtop: 5 },
   DepositRequestedContainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 13, marginVertical: 10 },
@@ -958,47 +977,148 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   RecentlyPlayedContainer: {
-    marginTop: 24,
-    backgroundColor: isDark ? colors.palette.black25 : colors.palette.blue2SK,
-    paddingVertical: 16,
+    marginVertical: 24,
+    // backgroundColor: isDark ? colors.palette.black25 : colors.palette.blue2SK,
+    // paddingVertical: 16,
+    // marginLeft: 16,
+    // flex: 1,
   } as ViewStyle,
 
   RecentlyPlayedText: {
     fontFamily: fonts.medium,
-    fontSize: 20,
-    marginLeft: 20,
+    fontSize: 14,
     color: colors.inverseBlackWhiteColor,
+    marginHorizontal: 16
   } as TextStyle,
+
+  DottedLine: {
+    color: isDark ? colors.palette.gre7A7 : colors.palette.greyBDB,
+    marginHorizontal: 16,
+    marginVertical: 8
+  } as TextStyle,
+
+  SuccessScreenContainer: {
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorHigh,
+    paddingBottom: 24
+  },
+
+  AmountDetailsContainer: {
+    paddingHorizontal: 16,
+    paddingTop: 22,
+    backgroundColor: isDark ? colors.palette.green163 : colors.palette.cyanF9,
+    borderBottomLeftRadius: 16,
+    borderBottomRightRadius: 16,
+    paddingBottom: 18
+  },
+
+  GstBonusContainer: {
+    flexDirection: 'row',
+    borderRadius: 8,
+    alignItems: 'center',
+    marginHorizontal: 16,
+    paddingLeft: 16,
+    paddingRight: 8,
+    paddingVertical: 10,
+    marginTop: 24
+  },
+
+  MaskView: {
+    position: 'absolute',
+    // top: 0,
+    // bottom: 0,
+    left: 0,
+    // right: 0,
+  },
+
+  GstBonusHeadingContainer: {
+    marginLeft: 8,
+    // marginVertical: 10
+    flex: 1
+  },
+
+  GstBonusSubHeading: {
+    color: colors.palette.blueF7,
+    fontSize: 12,
+    fontFamily: fonts.medium
+  },
+
+  GstBonusHeading: {
+    color: isDark ? colors.palette.white : colors.palette.black212,
+    fontSize: 14,
+    fontFamily: fonts.semibold,
+    marginTop: 2
+  },
+
+  GstBonusAmount: {
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 6,
+    backgroundColor: isDark ? colors.palette.black81C : colors.palette.white
+  },
+
+  GstBonusAmountText: {
+    color: colors.palette.blueF7,
+    fontSize: 14,
+    fontFamily: fonts.bold
+  },
+
+  LearnMoreButton: {
+    marginLeft: 48,
+    marginTop: 4,
+    // marginBottom: 10
+  },
+
+  LearnMoreText: {
+    color: isDark ? colors.palette.greyA6A : colors.palette.gre7A7,
+    fontSize: 10
+  },
+
+  RowCenter: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+
+  AmountLottieViewContainer: {
+    flexDirection: 'row',
+    // alignItems: 'center',
+    justifyContent: 'space-between'
+  },
+
   DownloadInvoiceButton: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 4,
-    minWidth: 175,
-    backgroundColor: isDark ? colors.palette.black212 : colors.palette.whiteF9
+    // paddingVertical: 12,
+    paddingHorizontal: 8,
+    borderRadius: 6,
+    minWidth: 76,
+    backgroundColor: isDark ? colors.palette.black81C : colors.palette.white
   },
 
   DownloadInvoiceText: {
-    marginHorizontal: 4,
+    marginLeft: 4,
     color: isDark ? colors.palette.white : colors.palette.blue67,
-    fontSize: 14,
-    fontFamily: fonts.medium
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    marginVertical: 12
   },
 
   DownloadInvoiceContainer: {
-    alignItems: 'center',
-    marginTop: 12
+    // alignItems: 'center',
+    marginTop: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
   },
 
-  ViewDetailContainer: { flexDirection: 'row', alignItems: 'center', alignSelf: 'center', padding: 4, paddingTop: 12 },
+  ViewDetailContainer: { flexDirection: 'row', alignSelf: 'flex-end', alignItems: 'center' },
   ViewDetailText: {
-    color: isDark ? colors.palette.white : colors.palette.grey909,
+    color: isDark ? colors.palette.white : colors.palette.black212,
     fontSize: 12,
-    lineHeight: 15,
+    lineHeight: 20,
     fontFamily: fonts.medium,
-    marginHorizontal: 5
+    marginHorizontal: 3
   },
   NewGstContainer: {
     borderRadius: 4,

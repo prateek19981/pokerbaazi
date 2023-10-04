@@ -37,7 +37,10 @@ const getTransformedData = (list = []) => {
       paymentMethod: item.paymentMethod || '',
       gstApplicableOnDeposit: item?.gstApplicableOnDeposit || false,
       amountToBeCredited: item?.amountToBeCredited || 0,
-      gst: item?.gst || {}
+      gst: item?.gst || {},
+      processingFeeRate: Number(item?.processing_fee_rate) || 0,
+      processingFee: Number(item?.processing_fee) || 0,
+      winningAmount: Number(item?.winning_amount) || 0,
     })
   })
   return dataList

@@ -1,20 +1,29 @@
-import React, { useRef } from 'react'
+import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 import { Animated, View } from 'react-native'
 
 import { CustomScrollBar } from '@components'
 import { CustomHorizontalListProps } from './custom-horizontal-list.props'
 
-const CustomHorizontalListComponent = (props: CustomHorizontalListProps) => {
+const CustomHorizontalListComponent = forwardRef((props: CustomHorizontalListProps, ref) => {
 
   const { showIndicator = true, containerStyle, onScroll, ...rest } = props
+
+  const flatlistRef = useRef()
 
   const indicator = useRef(new Animated.Value(0)).current
   const wholeWidth = useRef(new Animated.Value(0)).current
   const visibleWidth = useRef(new Animated.Value(0)).current
 
+  const scrollToOffset = (offset) => {
+    flatlistRef.current?.scrollToOffset({ offset, animated: true })
+  }
+
+  useImperativeHandle(ref, () => ({ scrollToOffset }))
+
   return (
     <View style={containerStyle}>
       <Animated.FlatList
+        ref={flatlistRef}
         horizontal={true}
         showsHorizontalScrollIndicator={false}
         showsVerticalScrollIndicator={false}
@@ -37,6 +46,6 @@ const CustomHorizontalListComponent = (props: CustomHorizontalListProps) => {
       }
     </View>
   )
-}
+})
 
 export const CustomHorizontalList = React.memo(CustomHorizontalListComponent)

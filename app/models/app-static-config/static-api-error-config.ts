@@ -60,28 +60,28 @@ export const apiErrorConfig = {
     "otpValidationError": "Otp Validation Error"
   },
   "422007": {
-    "fallbackMessage": "You have exceeded your Per Transaction limit. Head on to Responsible Gaming in Cashier to increase the same",
-    "transactionLimitExceeded": "You have exceeded your Per Transaction limit. Head on to Responsible Gaming in Cashier to increase the same"
+    "fallbackMessage": "You have exhausted your per transaction limit. Go to Responsible Gaming in Wallet to increase your limit.",
+    "transactionLimitExceeded": "You have exhausted your per transaction limit. Go to Responsible Gaming in Wallet to increase your limit."
   },
   "422008": {
-    "fallbackMessage": "You have exceeded your Daily deposit limit. Head on to Responsible Gaming in Cashier to increase the same",
-    "dailyLimitExceeded": "You have exceeded your Daily deposit limit. Head on to Responsible Gaming in Cashier to increase the same"
+    "fallbackMessage": "You have exhausted your daily deposit limit. Go to Responsible Gaming in Wallet to increase your limit.",
+    "dailyLimitExceeded": "You have exhausted your daily deposit limit. Go to Responsible Gaming in Wallet to increase your limit."
   },
   "422009": {
-    "fallbackMessage": "You have exceeded your Daily deposit count. Head on to Responsible Gaming in Cashier to increase the same",
-    "dailyTransactionCountLimitExceeded": "You have exceeded your Daily deposit count. Head on to Responsible Gaming in Cashier to increase the same"
+    "fallbackMessage": "You have exhausted your daily deposit count.  Go to Responsible Gaming in Wallet to increase your limit.",
+    "dailyTransactionCountLimitExceeded": "You have exhausted your daily deposit count.  Go to Responsible Gaming in Wallet to increase your limit."
   },
   "422010": {
-    "fallbackMessage": "You have exceeded your Weekly deposit limit. Head on to Responsible Gaming in Cashier to increase the same",
-    "weeklyLimitExceeded": "You have exceeded your Weekly deposit limit. Head on to Responsible Gaming in Cashier to increase the same"
+    "fallbackMessage": "You have exhausted your weekly deposit limit. Go to Responsible Gaming in Wallet to increase your limit.",
+    "weeklyLimitExceeded": "You have exhausted your weekly deposit limit. Go to Responsible Gaming in Wallet to increase your limit."
   },
   "422011": {
     "fallbackMessage": "You have exceeded your Weekly deposit count. Head on to Responsible Gaming in Cashier to increase the same",
     "weeklyTransactionCountLimitExceeded": "You have exceeded your Weekly deposit count. Head on to Responsible Gaming in Cashier to increase the same"
   },
   "422012": {
-    "fallbackMessage": "You have exceeded your Monthly deposit limit. Head on to Responsible Gaming in Cashier to increase the same",
-    "monthlyLimitExceeded": "You have exceeded your Monthly deposit limit. Head on to Responsible Gaming in Cashier to increase the same"
+    "fallbackMessage": "You have exhausted your monthly deposit limit. Go to Responsible Gaming in Wallet to increase your limit.",
+    "monthlyLimitExceeded": "You have exhausted your monthly deposit limit. Go to Responsible Gaming in Wallet to increase your limit."
   },
   "422013": {
     "fallbackMessage": "You have exceeded your Monthly deposit count. Head on to Responsible Gaming in Cashier to increase the same",
@@ -92,30 +92,30 @@ export const apiErrorConfig = {
   "422025": { "fallbackMessage": "Either you are in cooldown period or Your request is already pending" },
   "422026": { "fallbackMessage": "You are already at your maximum limit" },
   "422028": {
-    "fallbackMessage": "Please ensure that the amount entered is 25 or above",
-    "enterAmount": "Please ensure that the amount entered is 25 or above",
-    "amountShouldContainOnlyNumbers": "Please ensure that the amount entered is 25 or above",
-    "minimumDepositAmountAllowedIs": "Please ensure that the amount entered is 25 or above",
-    "amountIsLessThenMinimumRequired": "Please ensure that the amount entered is 25 or above",
-    "amountValidationError": "Please ensure that the amount entered is 25 or above"
+    "fallbackMessage": "Please ensure that the amount entered is ₹50 or above.",
+    "enterAmount": "Please ensure that the amount entered is ₹50 or above.",
+    "amountShouldContainOnlyNumbers": "Please ensure that the amount entered is ₹50 or above.",
+    "minimumDepositAmountAllowedIs": "Please ensure that the amount entered is ₹50 or above.",
+    "amountIsLessThenMinimumRequired": "Please ensure that the amount entered is ₹50 or above.",
+    "amountValidationError": "Please ensure that the amount entered is ₹50 or above."
   },
   "422029": {
-    "fallbackMessage": "Oops! The deposit code entered is invalid",
-    "codeIsValidForASpecificPartnerOnly": "Sorry! You cannot use this deposit code. Try with another one",
-    "onlyAlphabetsNumbersUnderscoresAndHypenAllowedInPromoCod": "Oops! The deposit code entered is invalid",
-    "maximum30CharactersAllowedInPromoCode": "Oops! The deposit code entered is invalid",
-    "invalidCode": "Oops! The deposit code entered is invalid",
-    "amountValidationError": "There should be a minimum deposit amount to use this deposit code",
-    "codeIsValidForANewRegistrationsOnly": "Looks like you entered a Sign Up code! Head on to 'Sign up code' in Cashier to use this",
-    "youAlreadyHaveATicketToTournamentNameInYourMyTicketSectionTryADifferentDepositCode": "You already have ticket to the tournament(s) associated with this code",
-    "codeAlreadyRedeemed": "You have already used this deposit code. Please try with another one",
-    "depositCodeValidationError": "Oops! The deposit code entered is invalid",
-    "depositCodeAlreadyUsedMaximumAllowedTimes": "Oops! The deposit code entered has expired",
-    "codeCanBeRedeemedOnlyOnFirstTransaction": "This deposit code can only be used for your First Deposit. Kindly try with another one",
-    "codeCanBeUsedFromRedeemVoucherScreen": "Looks like you entered a Voucher! Head on to 'Redeem Voucher' in Cashier to use this",
-    "preKycDepositLimitExceededPleaseCompleteYourKycToMakeFurtherDeposits": "Uh Oh! You cannot make any more deposits without completing your KYC",
-    "codeExpired": "Offer Code has been expired",
-    "promoNotYetStarted": "Offer Code not started yet"
+    "fallbackMessage": "The deposit code entered is invalid.",
+    "codeIsValidForASpecificPartnerOnly": "Sorry! This deposit code is currently unavailable. Please try using a different code.",
+    "onlyAlphabetsNumbersUnderscoresAndHypenAllowedInPromoCod": "The deposit code entered is invalid.",
+    "maximum30CharactersAllowedInPromoCode": "The deposit code entered is invalid.",
+    "invalidCode": "The deposit code entered is invalid.",
+    "amountValidationError": "You must enter the minimum amount associated with this deposit code.",
+    "codeIsValidForANewRegistrationsOnly": "Sorry! This deposit code is invalid.",
+    "youAlreadyHaveATicketToTournamentNameInYourMyTicketSectionTryADifferentDepositCode": "You already have the ticket to the tournament(s) associated with this code.",
+    "codeAlreadyRedeemed": "This deposit code has already been redeemed. Please try using a different code.",
+    "depositCodeValidationError": "The deposit code entered is invalid.",
+    "depositCodeAlreadyUsedMaximumAllowedTimes": "This deposit code has expired. Please try using a different code.",
+    "codeCanBeRedeemedOnlyOnFirstTransaction": "This deposit code can only be used on your First Deposit. Please try using a different code.",
+    "codeCanBeUsedFromRedeemVoucherScreen": "Looks like you entered a Gift Card code! Go to 'Redeem Gift Card' in Wallet to use this code.",
+    "preKycDepositLimitExceededPleaseCompleteYourKycToMakeFurtherDeposits": "Please complete your KYC to make a deposit.",
+    "codeExpired": "This deposit code has expired.",
+    "promoNotYetStarted": "This deposit code is currently inactive."
   },
   "422036": { "fallbackMessage": "The password you have entered is incorrect. Please try again" },
   "422037": { "fallbackMessage": "The entered password has been used by you previously. Please create a new password" },
@@ -227,8 +227,8 @@ export const apiErrorConfig = {
     "wrongBalanceTypeWithdrawInCommission": "We are facing troubles with your withdrawal request. Please contact playerrelations@pokerbaazi.com for further assistance"
   },
   "422059": {
-    "fallbackMessage": "It's not you It's us! We are facing some issues in fulfilling your transaction. Please contact Support for further assistance",
-    "transactionLimitValidationError": "It's not you It's us! We are facing some issues in fulfilling your transaction. Please contact Support for further assistance"
+    "fallbackMessage": "Sorry! Due to some technical issue we are unable to process your request. Please contact us at playerrelations@pokerbaazi.com.",
+    "transactionLimitValidationError": "Sorry! Due to some technical issue we are unable to process your request. Please contact us at playerrelations@pokerbaazi.com."
   },
   "422060": {
     "fallbackMessage": "Oops! We made a mistake somewhere. Can you please try again?",
@@ -279,9 +279,9 @@ export const apiErrorConfig = {
   "422087": { "fallbackMessage": "oh-oh. Looks like we are unable to find your domicile state" },
   "422089": { "fallbackMessage": "Password is expired, Please change your password" },
   "422091": {
-    "fallbackMessage": "It's not you It's us! We are facing some issues in fulfilling your transaction. Please contact Support for further assistance",
-    "juspayCustomerIdAlreadyExistForCurrentUsersMobile": "It's not you It's us! We are facing some issues in fulfilling your transaction. Please contact Support for further assistance",
-    "couldntInitiatePayment": "It's not you It's us! We are facing some issues in fulfilling your transaction. Please contact Support for further assistance"
+    "fallbackMessage": "Sorry! We are facing downtime with our payment partners. Please try again after some time.",
+    "juspayCustomerIdAlreadyExistForCurrentUsersMobile": "Sorry! We are facing downtime with our payment partners. Please try again after some time.",
+    "couldntInitiatePayment": "Sorry! We are facing downtime with our payment partners. Please try again after some time."
   },
   "422096": {
     "fallbackMessage": "Please enter a valid CVV in order to proceed further",
@@ -291,8 +291,8 @@ export const apiErrorConfig = {
   "422100": { "fallbackMessage": "Relax, You've already completed your KYC" },
   "422101": { "fallbackMessage": "oh-oh. Looks like we were unable to initiate your KYC request. Try again or reach out to us at __SUPPORT_MAIL__" },
   "422104": {
-    "fallbackMessage": "You are from a Banned state and cannot make any transactions on PokerBaazi",
-    "stateName": "You are from a Banned state and cannot make any transactions on PokerBaazi"
+    "fallbackMessage": "Deposit on Pokerbaazi is restricted at your current location.",
+    "stateName": "Deposit on Pokerbaazi is restricted at your current location."
   },
   "422111": {
     "fallbackMessage": "Unauthorized! You cannot make deposits on PokerBaazi",
@@ -421,6 +421,7 @@ export const apiErrorConfig = {
     "failedToUpdateDetails": "Unable to update details. Please try again or contact support",
     "getPokerInsuranceFailed": "Unable to poker insurance details. Please try again or contact support",
     "getPromoCodesFailed": "Failed to refresh all offers",
+    "checkDepositCodeFailed": "Oops! The deposit code entered is invalid",
     "getPokerBreakDataFailed": "",
     "selfExclusionFailed": "Self exclusion failed",
     "pokerBreakLimitExceeded": "Poker break limit exceeded. Poker break can be applied only once in a financial year.",

@@ -5,7 +5,7 @@ import { RNShare } from '@utils'
 import RNFileSystem from 'react-native-fs'
 import { Device } from '@baazi-games/rn-utils-device'
 
-export const payOptionImageName = (name = '', method = '') => {
+export const payOptionImageName = (name = '', method = '', isDark) => {
   name = (name || '').toLowerCase().replace(' ', '')
   if (method === PaymentMethodSections.UPI) {
     if ((name.includes('gpay') || name.includes('googlepay'))) return 'image_gpay'
@@ -41,9 +41,10 @@ export const payOptionImageName = (name = '', method = '') => {
       return 'image_pay_generic_wallet'
     } else if (method === PaymentMethodSections.UPI) {
       return 'image_pay_generic_upi'
+    } else {
+      return isDark ? 'image_generic_bank_dark' : 'image_generic_bank'
     }
   }
-  return null
 }
 export const payOptionImageNameUpiList = (name = '',) => {
   name = (name || '').toLowerCase().replace(' ', '')

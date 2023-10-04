@@ -3,6 +3,8 @@ import { flow, types } from 'mobx-state-tree'
 import { Api } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
+import { SNACKBAR_STATUS } from '@constants'
+import { translate } from '@translate'
 
 export const PromoCardModel = types
   .model('PromoCardStore')
@@ -22,6 +24,22 @@ export const PromoCardModel = types
         self.allPromoCards = promoCardsData
       }
     }
+
+    const checkPromoCard = flow(function* (code: string) {
+      try {
+        const payload = {
+          code
+        }
+        const data = yield Api.checkDepositCode(payload)
+        return data?.msg?.response?.data?.[0]
+      } catch (error) {
+        self.rootStore.ToasterStore.showSnackbar(
+          { status: SNACKBAR_STATUS.ERROR, error: error?.message || translate('accountApi.checkDepositCodeFailed') },
+          { translate: false }
+        )
+        self.rootStore.onApiError({ error, defaultError: 'checkDepositCodeFailed', sentryLogText: 'checkDepositCode', noSnackbar: true })
+      }
+    })
 
     /**
      * @param withAuth = true, means authorization header will be sent along with request
@@ -45,5 +63,5 @@ export const PromoCardModel = types
         self.rootStore.onApiError({ error, defaultError: 'getPromoCodesFailed', sentryLogText: 'getPromoCards' })
       }
     })
-    return { getPromoCodes }
+    return { getPromoCodes, checkPromoCard }
   })

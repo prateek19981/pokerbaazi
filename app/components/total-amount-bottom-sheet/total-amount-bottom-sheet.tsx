@@ -10,6 +10,7 @@ import { BottomSpace, PaymentMethodModes } from '@constants'
 import { useStores } from '@models'
 import Collapsible from 'react-native-collapsible'
 import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from '../deposit-breakup/assets'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 export const TotalAmountBottomSheet = (props: TotalAmountBottomSheetProps) => {
   const { onDepositPress, paymentMethod, isExpandible = true, show, setBottomSpace, isPaymentEnabled = true } = props
@@ -121,6 +122,7 @@ export const TotalAmountBottomSheet = (props: TotalAmountBottomSheetProps) => {
   const toggleShowProcessingSummary = () => {
     Keyboard.dismiss()
     setShowProcessingSummary((value) => !value)
+    trackEventCleverTap(TRACK_EVENTS.SEE_HOW_IT_IS_CALCULATED_DEPOSIT, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
   }
 
   useEffect(() => {

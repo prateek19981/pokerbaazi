@@ -106,6 +106,8 @@ export default {
   ENABLE_SHIMMER_PLACEHOLDER: true,
   PAYMENT_CONFIG: {
     EMAIL_ID: '__USERID__@mobile.com'
-  }
+  },
+
+  FAQ_GST: 'https://msite.pokerbaazi.com/faqgst',
 
 }

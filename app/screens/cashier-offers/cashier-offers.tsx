@@ -9,7 +9,7 @@ import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
 
-import { OfferListItemNew } from './components/offer-list-item-new/offer-list-item-new'
+import { OfferListItemNew } from './components/offer-list-item-new'
 
 import { makeStyles } from './cashier-offers.styles'
 
@@ -32,6 +32,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
 
   const { getPromoCodes, allPromoCards } = store.PromoCardStore
   const { getProfileDetails } = store.UserStore
+  const { appliedDepositCode } = store.PaymentStore
 
   useEffect(() => {
     (async () => {
@@ -54,7 +55,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
     if (regex.test(text) || text === '') setCouponCode(text)
   }
 
-  const applyForCoupon = ({ code = '', minDeposit = 0 }) => {
+  const applyForCoupon = async ({ code = '', minDeposit = 0 }) => {
     if (code) {
       trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_APPLIED, store.AuthStore, {
         clicked_item_text: 'Apply',
@@ -66,7 +67,15 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
         codeMinDeposit: minDeposit
       },
       )
-      navigation.navigate('CashierAddCash', { couponApplied: code, couponMinDeposit: minDeposit })
+      const result = await store.PromoCardStore.checkPromoCard(code)
+      const { code: couponCode, min_deposit: couponMinDeposit } = result || {}
+      couponCode && trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_SUCCESS, store.AuthStore, {
+        clicked_item_text: 'Apply',
+        deposit_code: couponCode
+      })
+      if (couponCode) {
+        navigation.navigate('CashierAddCash', { couponApplied: couponCode, couponMinDeposit })
+      }
     }
   }
 
@@ -110,7 +119,7 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
             keyboardType={Device.OS === 'ios' ? 'ascii-capable' : 'visible-password'}
           />
           <CustomTouchableOpacity style={styles.ForgotPasswordView} onPress={() => applyForCoupon({ code: couponCode })}>
-            <CustomText style={styles.ApplyText}>APPLY</CustomText>
+            <CustomText style={[styles.ApplyText, couponCode && styles.ApplyTextEnabled]}>APPLY</CustomText>
           </CustomTouchableOpacity>
         </CardView>
       </View>
@@ -133,10 +142,13 @@ export const CashierOffers: React.FunctionComponent<LobbyOffersProps> = observer
                   tournamentName={item.tournamentName}
                   couponTag={item.couponTag}
                   shouldNavigateToAddCash={true}
+                  maxBonus={item.maxBonus}
+                  tournamentStartDate={item?.tournamentStartDate}
+                  appliedDepositCode={appliedDepositCode}
                 />
               )
             }}
-            keyExtractor={(item, index) => String(index)}
+            keyExtractor={(item, index) => (item?.code || String(index))}
             contentContainerStyle={styles.FlatListContentContainer}
             getItemLayout={getItemLayout}
             ListEmptyComponent={listEmptyComponent}

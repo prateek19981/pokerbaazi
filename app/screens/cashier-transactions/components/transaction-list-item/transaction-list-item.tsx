@@ -139,14 +139,20 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
   const [showDepositBreakup, setShowDepositBreakup] = useState(false)
   const statusConfig = getTransactionStatusConfig(transactionType, transaction.status, transaction.transType || transaction.creditedAs)
 
-  const { gstApplicableOnDeposit = false, } = transaction
+  const { gstApplicableOnDeposit = false, processingFee = 0 } = transaction || {}
   const isSubTypeDeposit = transaction.subType === TransactionSubType.DEPOSIT
   const isReward = transactionType === TransactionType.REWARDS
   const isDeposit = transactionType === TransactionType.DEPOSIT
+  const isTourneyRefund = transactionType === TransactionType.TOURNEY_WIN_REFUND
   const isDepositNeft = isDeposit && transaction?.gatewayFees?.totalAmountWithFeeGst === 0 // gateway breakup null case.
+  const isTourneyRefundWithGst = (isTourneyRefund && transaction.subType === TransactionSubType.WINNINGS && processingFee)
 
   const showBreakup = statusConfig.showBreakup && (transaction.feeDeducted || transaction.tdsDeducted || transaction.creditedAmount)
   const showCashBreakup = statusConfig.showCashBreakup && (transaction.coinsMade || transaction.cashBack || transaction.lbWinnings || transaction.netCashBack)
+  const addIndianLocaleToNumber = (number:number) => {
+    return number.toLocaleString('en-In')
+  }
+  const amount = addIndianLocaleToNumber(isTourneyRefundWithGst ? transaction.winningAmount : (transaction.netCashBack || transaction.amount))
 
   const onStatusPress = useRef(() => {
     store.ToasterStore.showDialog({
@@ -203,7 +209,6 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
   }
 
   const toggleBreakupVisiblity = () => setShowDepositBreakup((val) => !val)
-
   return (
     <CardView key={transaction.transId} style={styles.CardContainer}>
       <View style={styles.ContentContainer}>
@@ -223,7 +228,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
             <View style={styles.AmountContainer}>
               {isReward ? <RewardsStar width={14} height={14} /> : null}
               <CustomText style={isReward ? styles.RewardBalanceText : styles.BalanceText}>
-                {translate('common.rupee')} {convertNumberToCommasKLC(transaction.netCashBack || transaction.amount, false, true)}
+                {translate('common.rupee')} {amount}
               </CustomText>
             </View>
           </View>
@@ -238,7 +243,7 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
               </CustomText>
             </CustomTouchableOpacity>
 
-            {isDeposit && isSubTypeDeposit && !isDepositNeft ? (
+            {isDeposit && (gstApplicableOnDeposit || (isSubTypeDeposit && !isDepositNeft)) ? (
               <CustomTouchableOpacity style={styles.ViewDetailContainer} onPress={toggleBreakupVisiblity}>
                 <CustomText style={styles.ViewDetailText}>{showDepositBreakup ? 'Hide Details' : 'View Details'}</CustomText>
                 {showDepositBreakup ? (

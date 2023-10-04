@@ -4,24 +4,25 @@ import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import Clipboard from '@react-native-community/clipboard'
 
-import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, Icon, CustomHorizontalList, GenericErrorLottie, CustomLottieView, DepositBreakup, DepositBreakupGst, CustomView, RecentlyPlayedGames } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, DATE_FORMAT, trackCustomEventFB, Device, trackEventFirebasePurchase, trackEventCleverTap, transformDateTime, deeplinkNavigate, REDIRECTION_TYPE, downloadFile, fixedToDecimal } from '@utils'
+import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, Icon, CustomHorizontalList, GenericErrorLottie, CustomLottieView, DepositBreakup, DepositBreakupGst, CustomView, RecentlyPlayedGames, CustomGradient, CustomImageBackground } from '@components'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, DATE_FORMAT, trackCustomEventFB, trackEventFirebasePurchase, trackEventCleverTap, transformDateTime, deeplinkNavigate, REDIRECTION_TYPE, downloadFile, fixedToDecimal } from '@utils'
 import { DIALOG_STATE, SnackbarStatus, PaymentStatus, SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
-import { config } from '@config'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
 
-import { BrowserView } from '../browser-view'
 import { Ticket } from './components/ticket'
 
 import { makeStyles } from './cashier-payment-status.styles'
 
 import { DownloadIcon, DownloadIconDark } from '../../components/deposit-breakup-gst/assets'
+import GstBonusIcon from './assets/gst-bonus-icon.svg'
+import DepositCodeIcon from './assets/deposit-code-icon.svg'
+import LockedBonusIcon from './assets/locked-bonus-icon.svg'
 
 import successLottie from './assets/success-lottie.json'
 import failedLottie from './assets/failed-lottie.json'
-import confettiLottie from './assets/confetti-lottie.json'
+// import confettiLottie from './assets/confetti-lottie.json'
 import Collapsible from 'react-native-collapsible'
 
 const SUCCESS_BUTTONS = {
@@ -34,6 +35,29 @@ const Tickets = observer<any>(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
+  // const tickets = [
+  //   {
+  //     "name": "Heads-Up Hyper Turbo",
+  //     "startDate": "2024-04-14 16:37:30",
+  //     "tourneyId": 42347048,
+  //     "serverId": 1,
+  //     "serverUrl": "qatour1.alphabetabox.com:443"
+  //   },
+  //   {
+  //     "name": "BO approve test",
+  //     "startDate": "2023-12-01 14:23:37",
+  //     "tourneyId": 42347101,
+  //     "serverId": 1,
+  //     "serverUrl": "qatour1.alphabetabox.com:443"
+  //   },
+  //   {
+  //     "name": "Bounty Tournament TEST WITH REBUY/ADDON",
+  //     "startDate": "2023-12-23 11:15:36",
+  //     "tourneyId": 42348434,
+  //     "serverId": 1,
+  //     "serverUrl": "qatour1.alphabetabox.com:443"
+  //   }
+  // ]
   const { tickets } = store.PaymentStore.paymentStatusInfo || {}
 
   const renderTicketItem = ({ item }) => {
@@ -61,28 +85,29 @@ const Tickets = observer<any>(() => {
 
   return (
     <>
-      <CustomText style={styles.TicketHeader}>
+      {/* <CustomText style={styles.TicketHeader}>
         Ticket for Tournament <CustomText style={styles.Registered}>(Registered)</CustomText>
-      </CustomText>
+      </CustomText> */}
+      <View style={styles.DashedBorder} />
       <View style={styles.TicketContainerMain}>
         <CustomHorizontalList
           data={tickets}
           renderItem={(item) => renderTicketItem(item)}
-          containerStyle={styles.SectionBannerContainer}
+          // containerStyle={styles.SectionBannerContainer}
           contentContainerStyle={styles.SectionBannerContainerContent}
           showIndicator={false}
         />
       </View>
-      <View style={styles.DashedBorder} />
     </>
   )
 })
 
-const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => {
+export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
+  const navigation = useNavigation()
   const [showTotalSummary, setShowTotalSummary] = useState<boolean>(false)
   const [downloadPrecentage, setDownloadPrecentage] = useState(0)
   const [downloading, setDownloading] = useState(false)
@@ -93,17 +118,22 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
   const { activeMissions } = store.MissionsStore
   const missions = activeMissions?.missions
 
-  const { updatedDate, totalAmount, depositCode, rcb, tickets, isFtd, maxBonus, maxBonusAmount, bonusAmount } = paymentStatusInfo || {}
+  const { updatedDate, totalAmount, depositCode, rcb, tickets, isFtd, maxBonus, maxBonusAmount, bonusAmount, depositCodeDesc, fppBonus } =
+    paymentStatusInfo || {}
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
+
+  // const { gst = true, amountToBeCredited = 0, gstApplicableOnDeposit = true } = {}
 
   const { gst, amountToBeCredited = 0, gstApplicableOnDeposit = false } = currentPaymentInfo
   const { amountToBeRefunded = 0 } = gst || {}
   const { recentlyPlayedCashGames } = store.PokerTables
 
   const isMissionAvailableForUser = () => {
-    return missions?.find(item => item.taskType === 'ftd' && item.targetValue <= amount)
+    return missions?.find((item) => item.taskType === 'ftd' && item.targetValue <= amount)
   }
-  const showBreakup = () => { setShowTotalSummary(true) }
+  const showBreakup = () => {
+    setShowTotalSummary(!showTotalSummary)
+  }
   const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MMM_YYYY)
   const transactionTime = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hh_mm_A)
   const transactionDateAndTime = `${transactionDate} at ${transactionTime}`
@@ -120,12 +150,13 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
   }
 
   const progressCallback = (res) => {
-    const downloadPrecentage = res.bytesWritten * 100 / res.contentLength
+    const downloadPrecentage = (res.bytesWritten * 100) / res.contentLength
     setDownloadPrecentage(fixedToDecimal(downloadPrecentage, 0, false, false))
   }
 
   const downloadInvoice = () => {
     (async() => {
+      trackEventCleverTap(TRACK_EVENTS.DOWNLOAD_INVOICE, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
       setDownloadPrecentage(0)
       setDownloading(true)
       const url = await store.PaymentStore.getGstInvoiceUrl(paymentStatusInfo.txnId)
@@ -153,114 +184,116 @@ const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => 
   const isBonusZero = maxBonus ? Number(maxBonusAmount) === 0 : Number(bonusAmount) === 0
 
   return (
-    <View style={styles.PaymentContainerMain}>
-      <View style={styles.PixelEventContainer}>
-        {Device.isProd ? (
-          <BrowserView
-            route={{
-              params: {
-                uri: config.DEPOSIT_SUCCESS_EVENT_URL
-                  .replace('__DEPOSIT_AMOUNT__', totalAmount)
-                  .replace('__IS_FTD__', isFtd)
-                  .replace('__TRANSACTION_ID__', currentPaymentInfo?.txnid),
-                showHeader: false,
-                shouldStartLoad: false,
-              },
-            }}
-          />
-        ) : null}
-      </View>
-      <CardView style={styles.PrimaryCard}>
-        {isAppMinimized ? <View style={styles.SuccessLottie} /> : <CustomLottieView source={successLottie} style={styles.SuccessLottie} autoPlay={true} loop={true} />}
-        <View style={styles.PaymentStatusContainer}>
-          <View style={styles.PaymentStatusTextContainer}>
-            <CustomImage source={images['image_deposit_success']} style={styles.PaymentSuccess} />
-            <CustomText style={styles.PaymentStatusText}>Payment Successful</CustomText>
-          </View>
-          <CustomText style={styles.PaymentDate}>{transactionDateAndTime}</CustomText>
-          {!!depositCode && (
-            <View style={styles.DepositCodeContainer}>
-              <CustomText style={styles.DepositCodeLabel}>Offer Code Applied:</CustomText>
-              <CustomText style={styles.DepositCode}>{depositCode}</CustomText>
-            </View>
-          )}
-          <CustomText style={styles.PaymentLabel}>Credited to PokerBaazi wallet</CustomText>
-          <CustomText style={styles.Amount}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
-
-          {
-            gstApplicableOnDeposit
-              ? <View style={styles.NewGstContainer}>
-                  <CustomText style={styles.GstTextStyle}>
-                    {currencySymbol}{amountToBeCredited}{' '}
-                    <CustomText style={styles.GstTestDescriptionStyle}>(Deposit Amount) + </CustomText>
-                    {currencySymbol}{amountToBeRefunded}{' '}
-                    <CustomText style={styles.GstTestDescriptionStyle}>(GST Bonus) </CustomText>
-                  </CustomText>
-            </View>
-              : null
-          }
-
-          {!!rcb && (
-            <CustomText style={styles.DepositText}>
-              <CustomText style={styles.DepositTextBold}>(+) ₹{Math.round(rcb)} added as {Math.round((rcb / (totalAmount - rcb)) * 100)}% Bonus Cash </CustomText>
+    <CustomView style={styles.SuccessScreenContainer}>
+      {/* <ScreenHeader title={'Payment Status'} showBackButton={true} /> */}
+      <CustomView style={styles.AmountDetailsContainer}>
+        <CustomView style={styles.AmountLottieViewContainer}>
+          <CustomView>
+            <CustomText style={styles.AmountText}>₹{convertNumberToCommasKLC(amount, false, true)}</CustomText>
+            <CustomText style={styles.AmountSubText}>{'Money Added Successfully'}</CustomText>
+            <CustomText style={styles.TotalBalance}>
+              {'Updated PokerBaazi Balance '}
+              {`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}
             </CustomText>
-          )
-          }
-          {<CustomText style={styles.BalanceHeader}>
-            Total Balance <CustomText style={styles.TotalBalance}>= {`\u20B9${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
-          </CustomText> }
-          {
-            isFtd && isMissionAvailableForUser && !isBonusZero && (
-              <CustomText style={styles.MissionsBonusText}>{`\u20B9${maxBonus ? maxBonusAmount : bonusAmount} Bonus Added`}</CustomText>
-            )
-          }
-        </View>
-
-        {
-          gstApplicableOnDeposit
-            ? <View>
-                {
-                !showTotalSummary && <CustomTouchableOpacity style={styles.ViewDetailContainer} onPress={showBreakup}>
-                  <CustomText style={styles.ViewDetailText}>View Details</CustomText>
-                  <Icon name={'table-arrow-down'} size={12} color={colors.palette.greyA2} />
-                </CustomTouchableOpacity>
-                }
-                <Collapsible collapsed={!showTotalSummary}>
-                  <View style={styles.DepositContainerMargin}>
-                    <DepositBreakupGst data={currentPaymentInfo} />
-                  </View>
-                </Collapsible>
-            </View>
-            : <View style={styles.DepositContainerMargin}>
-                <DepositBreakup data={currentPaymentInfo} />
-            </View>
-}
-
-        <Tickets />
-
-        <View style={styles.ButtonContainer}>
-          <CustomTouchableOpacity style={[styles.Button, styles.SuccessButton]} onPress={onPlayCashGamesPress} >
-            <CustomText style={styles.ButtonText}>{SUCCESS_BUTTONS[goBackRoute] || SUCCESS_BUTTONS.Default}</CustomText>
-            <Icon name={'more-arrow'} size={12} color={colors.palette.white}/>
-          </CustomTouchableOpacity>
-        </View>
-        {gstApplicableOnDeposit && <CustomView style={styles.DownloadInvoiceContainer}>
+          </CustomView>
+          {isAppMinimized ? (
+            <View style={styles.SuccessLottie} />
+          ) : (
+            <CustomLottieView source={successLottie} style={styles.SuccessLottie} autoPlay={true} loop={false} />
+          )}
+        </CustomView>
+        <CustomView style={styles.DownloadInvoiceContainer}>
           <CustomTouchableOpacity disabled={downloading} onPress={downloadInvoice} style={styles.DownloadInvoiceButton}>
+            {!downloading && (isDark ? <DownloadIconDark /> : <DownloadIcon width={16} height={16} />)}
             {downloading && <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />}
-            <CustomText style={styles.DownloadInvoiceText}>{downloading ? (downloadPrecentage > 0 && (downloadPrecentage + '%')) : 'Download Invoice'}</CustomText>
-            { !downloading && (isDark ? <DownloadIconDark /> : <DownloadIcon />)}
+            <CustomText style={styles.DownloadInvoiceText}>
+              {downloading ? downloadPrecentage > 0 && downloadPrecentage + '%' : 'Invoice'}
+            </CustomText>
           </CustomTouchableOpacity>
-        </CustomView>}
-        {!tickets.length && recentlyPlayedCashGames?.length
-          ? <View style={styles.RecentlyPlayedContainer}>
-              <CustomText style={styles.RecentlyPlayedText}>Recommended For You</CustomText>
-              <RecentlyPlayedGames from={'CASHIER_ADD_CASH_SUCCESS'} />
-            </View>
-          : null }
+          <CustomTouchableOpacity style={styles.ViewDetailContainer} onPress={showBreakup}>
+            <CustomText style={styles.ViewDetailText}>{showTotalSummary ? 'Hide Details' : 'View Details'}</CustomText>
+            <Icon
+              name={showTotalSummary ? 'table-arrow-up' : 'table-arrow-down'}
+              size={12}
+              color={isDark ? colors.palette.white : colors.palette.black212}
+            />
+          </CustomTouchableOpacity>
+        </CustomView>
+        <CustomView>
+          <Collapsible collapsed={!showTotalSummary}>
+            <CustomView style={styles.DepositContainerMargin}>
+              <DepositBreakupGst data={currentPaymentInfo} />
+            </CustomView>
+          </Collapsible>
+        </CustomView>
+      </CustomView>
 
-      </CardView>
-      <View style={styles.SecondaryCard}/>
-    </View>
+      {/* {amountToBeRefunded > 0 && (
+        <CustomImageBackground
+          source={isDark ? images.image_gst_mask_background_dark : images.image_gst_mask_background}
+          resizeMode={'stretch'}
+          style={styles.GstBonusContainer}
+        >
+          <GstBonusIcon />
+          <CustomView style={styles.GstBonusHeadingContainer}>
+            <CustomText style={styles.GstBonusSubHeading}>{'Your savings with'}</CustomText>
+            <CustomText style={styles.GstBonusHeading}>{'GST Bonus Cash'}</CustomText>
+          </CustomView>
+          <CustomView style={styles.GstBonusAmount}>
+            <CustomText style={styles.GstBonusAmountText}>
+              {currencySymbol}
+              {amountToBeRefunded}
+            </CustomText>
+          </CustomView>
+        </CustomImageBackground>
+      )} */}
+
+      {!!depositCode && (
+        <CustomView style={styles.DepositCodeContainer}>
+          <CustomView style={styles.OfferCodeDetailsContainer}>
+            {fppBonus > 0 ? <LockedBonusIcon width={38} /> : <DepositCodeIcon width={38} />}
+            <CustomView style={styles.GstBonusHeadingContainer}>
+              <CustomText style={styles.DepositCodeLabel}>
+                {'Offer Applied: '}
+                {depositCode}
+              </CustomText>
+              <CustomText style={styles.GstBonusHeading}>{depositCodeDesc}</CustomText>
+            </CustomView>
+            {(rcb > 0 || fppBonus > 0) && (
+              <CustomView style={styles.GstBonusAmount}>
+                <CustomText style={styles.GstBonusAmountText}>
+                  {currencySymbol}
+                  {fppBonus > 0 ? Math.round(fppBonus) : Math.round(rcb)}
+                </CustomText>
+              </CustomView>
+            )}
+          </CustomView>
+          {(fppBonus > 0) && (
+            <CustomTouchableOpacity style={styles.LearnMoreButton} onPress={() => navigation.navigate('FTDBonusDetails')}>
+              <CustomText style={styles.LearnMoreText}>{'Learn more >'}</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          <Tickets />
+        </CustomView>
+      )}
+
+      <CustomView style={styles.ButtonContainer}>
+        <CustomTouchableOpacity style={[styles.Button, styles.SuccessButton]} onPress={onPlayCashGamesPress}>
+          <CustomText style={styles.ButtonText}>{SUCCESS_BUTTONS[goBackRoute] || SUCCESS_BUTTONS.Default}</CustomText>
+          <Icon name={'more-arrow'} size={12} color={colors.palette.white} />
+        </CustomTouchableOpacity>
+      </CustomView>
+
+      {!tickets.length && recentlyPlayedCashGames?.length ? (
+        <CustomView style={styles.RecentlyPlayedContainer}>
+          <CustomText style={styles.RecentlyPlayedText}>{'Recently played games'}</CustomText>
+          <CustomText ellipsizeMode="clip" numberOfLines={1} style={styles.DottedLine}>
+            ------------------------------------------------------------------------------------------------------------------------------
+          </CustomText>
+          <RecentlyPlayedGames from={'CASHIER_ADD_CASH_SUCCESS'} />
+        </CustomView>
+      ) : null}
+    </CustomView>
   )
 })
 
@@ -272,6 +305,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
   const store = useStores()
 
   const [isCopied, setCopied] = useState(false)
+  const lottieRef = useRef(null)
 
   const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo, selectedPaymentMethod } = store.PaymentStore
@@ -279,6 +313,12 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
   const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MMM_YYYY)
   const transactionTime = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hh_mm_A)
   const transactionDateAndTime = `${transactionDate} at ${transactionTime}`
+
+  useEffect(() => {
+    if (!isAppMinimized) {
+      lottieRef.current?.play()
+    }
+  }, [isAppMinimized])
 
   const onCopyTransactionIdPress = useRef(() => {
     Clipboard.setString(txnid)
@@ -302,7 +342,8 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
   return (
     <View style={styles.PaymentContainerMain}>
       <CardView style={styles.PrimaryCard}>
-        {isAppMinimized ? <View style={styles.FailedLottie}/> : <CustomLottieView source={failedLottie} style={styles.FailedLottie} autoPlay={true} loop={true} />}
+        {/* {isAppMinimized ? <View style={styles.FailedLottie}/> : <CustomLottieView source={failedLottie} style={styles.FailedLottie} autoPlay={true} loop={true} />} */}
+        <CustomLottieView ref={lottieRef} source={failedLottie} style={styles.FailedLottie} autoPlay={true} loop={true} />
         <View style={styles.PaymentStatusContainer}>
           <View style={styles.PaymentStatusTextContainer}>
             <Icon name={'header-cross-filled'} size={16} color={colors.palette.redF4} />
@@ -353,10 +394,9 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const navigation = useNavigation()
   const store = useStores()
 
-  const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo } = store.PaymentStore
   const { pendingDeposits } = store.CashierStore
-  const { rcb, fppBonus, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
+  const { rcb, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
   const { goBackRoute, goBackRouteParams } = route?.params || {}
 
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
@@ -420,9 +460,9 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
         store.CashierStore.getCashierData(false)
         trackEventFirebasePurchase(store.AuthStore, currentPaymentInfo.txnid, amount, currentPaymentInfo.appliedDepositCode)
         trackCustomEventFB(TRACK_EVENTS.ADD_CASH_SUCCESS, store.AuthStore)
-        if (fppBonus) {
-          navigateTo('FTDBonusDetails')
-        }
+        // if (fppBonus) {
+        //   navigateTo('FTDBonusDetails')
+        // }
       } else if (paymentStatus === PaymentStatus.PENDING) {
         trackCustomEventFB(TRACK_EVENTS.ADD_CASH_PENDING, store.AuthStore)
       } else if (paymentStatus === PaymentStatus.FAILED) {
@@ -442,7 +482,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
 
   const isRcbExist = !!(rcb + '').trim()
 
-  if (fppBonus || !paymentStatus || isLoading) {
+  if (!paymentStatus || isLoading) {
     return (<LoadProgress visible={true} />)
   } else if (currentPaymentInfo.error) {
     return (
@@ -468,15 +508,15 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
             : null
         }
 
-        {
+        {/* {
           paymentStatus === PaymentStatus.SUCCESS
             ? isAppMinimized
               ? <View style={styles.ConfettiLottie}/>
               : <CustomLottieView source={confettiLottie} style={styles.ConfettiLottie} autoPlay={true} loop={true} speed={0.6} />
             : null
-        }
+        } */}
 
-        <ScrollView>
+        <ScrollView contentContainerStyle={styles.ScrollView}>
         {[PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(paymentStatus) ? <PaymentFailed goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} navigateTo={navigateTo}/> : null}
         {paymentStatus === PaymentStatus.SUCCESS ? <PaymentSuccess onPlayCashGamesPress={onPlayCashGamesPress} goBackRoute={goBackRoute}/> : null}
 

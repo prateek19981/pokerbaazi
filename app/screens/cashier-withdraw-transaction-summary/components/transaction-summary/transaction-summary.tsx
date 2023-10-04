@@ -28,6 +28,8 @@ import { ActivityIndicator, AppState, AppStateStatus, RefreshControl } from 'rea
 import ArrowDownIcon from '../../../cashier-withdraw-funds-v2/assets/arrow-down.svg'
 import ArrowDownWhiteIcon from '../../../cashier-withdraw-funds-v2/assets/arrow-down-white.svg'
 import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { useStores } from '@models'
 
 interface TransactionSummaryProps {
   statusTitle: string
@@ -65,7 +67,6 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
     statusSubTitle,
     lottieSource,
     amount,
-    dateTime,
     breakup,
     ImageSource,
     statusType,
@@ -94,6 +95,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
   const lottieRef = useRef(null)
 
   const navigation = useNavigation()
+  const store = useStores()
 
   function handleAppStateChange(nextAppState: AppStateStatus) {
     if (nextAppState === 'active') {
@@ -159,14 +161,10 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
     setRefreshing(false)
   }
 
-  // const LoadingComponent = ({ lottieSource, description }) => {
-  //   return (
-  //     <CustomGradient colors={['#041B67', '#04144A']} useAngle={true} angle={135} style={styles.LoadingStyle}>
-  //       {lottieSource && <CustomLottieView style={styles.LottieContainer} source={lottieSource} autoPlay loop />}
-  //       {description && <CustomText style={styles.LoadingDescription}>{description}</CustomText>}
-  //     </CustomGradient>
-  //   )
-  // }
+  const onTaxBreakupPress = () => {
+    setTaxCollapsed(!isTaxCollapsed)
+    trackEventCleverTap(TRACK_EVENTS.SEE_HOW_IT_IS_CALCULATED_DEPOSIT, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
+  }
 
   const Breakup = () => {
     return (
@@ -192,7 +190,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
                 {taxes}
               </CustomText>
             </CustomView>
-            <CustomTouchableOpacity style={[styles.RowCentered, styles.TaxesBreakupButton]} onPress={() => setTaxCollapsed(!isTaxCollapsed)}>
+            <CustomTouchableOpacity style={[styles.RowCentered, styles.TaxesBreakupButton]} onPress={onTaxBreakupPress}>
               <CustomText style={styles.TaxesBreakupButtonText}>{'See how this is calculated  '}</CustomText>
               {isDark ? <ArrowDownWhiteIcon style={!isTaxCollapsed && styles.Rotate180} />
                 : <ArrowDownIcon style={!isTaxCollapsed && styles.Rotate180}/>}

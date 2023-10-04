@@ -91,7 +91,7 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
               </View>
               <View style={styles.CenteredRow}>
                 {
-                  showActionItem ? (
+                  showActionItem && !!actionText ? (
                     <CustomTouchableOpacity style={styles.ActionButtonContainer} onPress={onActionItemPress} disabled={!onActionItemPress}>
                       <CustomText style={[styles.ActionButtonText, actionTextStyle]}>{actionText}</CustomText>
                     </CustomTouchableOpacity>

@@ -217,15 +217,16 @@ const JuspayCards = {
     return JuspayCore.process(payload)
   },
 
-  getSavedCard: (orderId: string, clientAuthToken: string, cardSecurityCode: string, cardToken: string, cardNo: string) => {
+  getSavedCard: (orderId: string, clientAuthToken: string, cardSecurityCode: string, cardToken: string, cardIsin: string, cvvLessSupport = false) => {
+    const cvvPayload = cvvLessSupport ? {} : { cardSecurityCode }
     const payload = {
       orderId,
       clientAuthToken,
       action: 'cardTxn',
-      cardSecurityCode,
+      ...cvvPayload,
       endUrls: [config.PAYMENT_RETURN_URL],
       cardToken,
-      paymentMethod: getCardType(cardNo),
+      paymentMethod: getCardType(cardIsin),
     }
     return JuspayCore.process(payload)
   }

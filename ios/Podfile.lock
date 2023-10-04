@@ -1006,13 +1006,13 @@ PODS:
   - GTMSessionFetcher/Core (3.1.1)
   - hermes-engine (0.70.9)
   - HPWebKit (1.4.0)
-  - hyper-sdk-react (2.1.14):
-    - HyperSDK (= 2.1.17)
-    - React
-  - HyperSDK (2.1.17):
-    - JuspaySafeBrowser (= 0.1.75)
+  - hyper-sdk-react (3.0.8):
+    - HyperSDK (= 2.1.26)
+    - React-Core
+  - HyperSDK (2.1.26):
+    - JuspaySafeBrowser (= 0.1.77)
     - Salvator (= 1.0.2)
-  - JuspaySafeBrowser (0.1.75)
+  - JuspaySafeBrowser (0.1.77)
   - JWT (3.0.0-beta.14):
     - Base64 (~> 1.1.2)
   - leveldb-library (1.22.2)
@@ -2113,9 +2113,9 @@ SPEC CHECKSUMS:
   GTMSessionFetcher: e8647203b65cee28c5f73d0f473d096653945e72
   hermes-engine: 918ec5addfbc430c9f443376d739f088b6dc96c3
   HPWebKit: c5e8387c4da47fe2bb11b20df376e0f0c86b88e8
-  hyper-sdk-react: 854e4a649438d0dad0889e95c418ef0552b4932f
-  HyperSDK: 20f94984b5c1118952f665a35edc9341aa665b66
-  JuspaySafeBrowser: 24dd74329c58fd4c21fbb993639a83bdd853c26f
+  hyper-sdk-react: 13d8343face9cf2ce0af657343af14ffbbf0a8ca
+  HyperSDK: 9191c4ebd05c214b03003284def3e4eca4ac58e1
+  JuspaySafeBrowser: 039d54b068d7ca314866fa8a2d111ad98f3daea2
   JWT: ef71dfb03e1f842081e64dc42eef0e164f35d251
   leveldb-library: f03246171cce0484482ec291f88b6d563699ee06
   libevent: 4049cae6c81cdb3654a443be001fb9bdceff7913

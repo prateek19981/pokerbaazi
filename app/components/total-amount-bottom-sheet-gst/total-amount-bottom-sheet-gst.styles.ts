@@ -84,7 +84,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       padding: 6,
       borderTopLeftRadius: 12,
       borderTopRightRadius: 12,
-      marginTop: -5
+      marginTop: -5,
+      overflow: 'visible'
     } as ViewStyle,
 
     GstPaidText: {
@@ -203,6 +204,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       width: '100%',
       // marginTop: 10,
       paddingBottom: 10,
+      paddingTop: 7
     },
     LimitedOfferHeadingStyle: {
       color: colors.palette.green4E,
@@ -237,14 +239,14 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       // flex: 1,
     },
     ProcessingSummaryValue: {
-      color: colors.palette.gre7A7,
+      color: isDark ? colors.palette.grey909 : colors.palette.gre7A7,
       fontFamily: fonts.regular,
       fontSize: 14,
-      lineHeight: 15,
+      lineHeight: 16,
       marginLeft: 5,
     },
     ProcessingSummaryValueNoDiscount: {
-      color: colors.palette.gre7A7,
+      color: isDark ? colors.palette.gre7A7 : colors.palette.grey909,
       fontFamily: fonts.regular,
       fontSize: 12,
       lineHeight: 15,
@@ -257,6 +259,16 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'space-between',
       paddingHorizontal: 14,
       marginVertical: 5,
+    },
+    DefaultSummaryContainerWithoutRow: {
+      width: '100%',
+      paddingHorizontal: 14,
+      marginVertical: 5,
+    },
+    RowSpaceBetween: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
     },
     DefaultSummaryHeading: {
       color: isDark ? colors.palette.white : colors.palette.black212,
@@ -273,6 +285,13 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     DefaultSummaryValue: {
       color: isDark ? colors.palette.white : colors.palette.black212,
       fontFamily: fonts.regular,
+      fontSize: 14,
+      lineHeight: 15,
+      marginLeft: 5,
+    },
+    DefaultSummaryValueBold: {
+      color: isDark ? colors.palette.white : colors.palette.black212,
+      fontFamily: fonts.medium,
       fontSize: 14,
       lineHeight: 15,
       marginLeft: 5,
@@ -367,5 +386,37 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     InfoIconContainer: {
       height: 16,
       width: 16,
+    },
+    HeartLottie: {
+      height: 12,
+      width: 25,
+      position: 'absolute',
+      transform: [{ scale: 2.3 }]
+    },
+    HurrayLottie: {
+      height: 12,
+      width: 42,
+      position: 'absolute',
+      transform: [{ scale: 2 }, { rotate: '30deg' }, { translateY: -1 }],
+    },
+
+    TaxComputationIndex: {
+      backgroundColor: isDark ? colors.palette.blueCC : colors.palette.cyan186,
+      borderRadius: 6,
+      width: 16,
+      height: 16,
+      marginHorizontal: 4,
+      justifyContent: 'center',
+      alignItems: 'center'
+    },
+
+    TaxComputationIndexText: {
+      color: isDark ? colors.palette.white : colors.palette.black212,
+      fontSize: 10,
+    },
+
+    Row: {
+      flexDirection: 'row',
+      alignItems: 'center'
     },
   })

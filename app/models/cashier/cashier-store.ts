@@ -70,12 +70,14 @@ export const CashierModel = types
       if (balances.pending_deposit?.list?.length) {
         const pendingDeposits = { ...self.pendingDeposits }
         balances.pending_deposit.list.forEach((pendingDeposit) => {
-          pendingDeposits[pendingDeposit.txnid] = {
-            paymentStatus: pendingDeposit.status,
-            txnId: pendingDeposit.txnid,
-            amount: pendingDeposit.amount,
-            createdDate: pendingDeposit.created_date,
-            updatedDate: pendingDeposit.updated_date,
+          if (!pendingDeposits[pendingDeposit?.txnid]) {
+            pendingDeposits[pendingDeposit.txnid] = {
+              paymentStatus: pendingDeposit.status,
+              txnId: pendingDeposit.txnid,
+              amount: pendingDeposit.amount,
+              createdDate: pendingDeposit.created_date,
+              updatedDate: pendingDeposit.updated_date,
+            }
           }
         })
         self.pendingDeposits = pendingDeposits

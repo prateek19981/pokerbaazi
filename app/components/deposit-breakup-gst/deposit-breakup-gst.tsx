@@ -10,6 +10,8 @@ import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite, DownloadIcon, Downloa
 import Collapsible from 'react-native-collapsible'
 import { TransactionStatus } from '@constants'
 import { fixedToDecimal } from '@baazi-games/js-common-utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { useStores } from '@models'
 
 export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downloadInvoice = () => {} }: any) => {
   const getDepositDatafrom = (data: any) => {
@@ -85,9 +87,11 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
   const [showProcessingBreakup, setShowProcessingBreakup] = useState(false)
   const [downloadPrecentage, setDownloadPrecentage] = useState(0)
   const [downloading, setDownloading] = useState(false)
+  const store = useStores()
 
   const onIconPress = () => {
     setShowProcessingBreakup((val) => !val)
+    trackEventCleverTap(TRACK_EVENTS.SEE_HOW_IT_IS_CALCULATED_DEPOSIT, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
   }
   const hitSlop = { top: 10, bottom: 10, right: 10, left: 10 }
 
@@ -98,6 +102,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
 
   const downloadFile = () => {
     (async () => {
+      trackEventCleverTap(TRACK_EVENTS.DOWNLOAD_INVOICE, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
       setDownloadPrecentage(0)
       setDownloading(true)
       await downloadInvoice(data?.transId, progressCallback)
@@ -144,6 +149,15 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           </CustomText> : <CustomText style={styles.FreeText}>FREE</CustomText> }
         </View>
 
+        <View style={styles.TotalAmountPaid}>
+          <CustomText style={styles.GstApplicableHeading}>Total Amount Paid</CustomText>
+          <View style={styles.FlexGap} />
+          <CustomText style={styles.GstApplicable}>
+            {currencySymbol}
+            {depositData.totalActual }
+          </CustomText>
+        </View>
+
         {/* {ifLimitedOffer ? (
           <LinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.GreenGradientContainer}>
             <View style={styles.LimitedOfferContainer}>
@@ -188,9 +202,12 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
   }
 
   return (
-    <View style={styles.DepositContainer}>
+    <View style={styles.DepositContainerStatus}>
       <View style={styles.DepositRequestedContainer}>
-        <CustomText style={styles.DepositRequestedHeading}>Deposit Requested (incl. GST)</CustomText>
+        <CustomText style={styles.GstApplicableHeading}>Deposit Request</CustomText>
+        <CustomView style={styles.TaxComputationIndex}>
+          <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
+        </CustomView>
         <View style={styles.FlexGap} />
         <CustomText style={styles.DepositRequested}>
           {currencySymbol}
@@ -198,46 +215,67 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
         </CustomText>
       </View>
 
-      <View style={styles.DepositRequestedContainer}>
-        <CustomText style={styles.GstApplicableHeading}>
-          GST Applicable{'\n'}
-          <CustomText style={styles.SubText}>{`${rate}% on all Deposits`}</CustomText>
-        </CustomText>
-        <View style={styles.FlexGap} />
-        <CustomText style={styles.GstApplicable}>
-          -{currencySymbol}
-          {gstAmount}
-        </CustomText>
+      <View style={styles.GstApplicableContainer}>
+        <CustomView style={styles.Row}>
+          <CustomText style={styles.GstApplicableHeading}>
+            GST Applicable
+          </CustomText>
+          <CustomView style={styles.TaxComputationIndex}>
+            <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
+          </CustomView>
+          <View style={styles.FlexGap} />
+          <CustomText style={styles.GstApplicable}>
+            {currencySymbol}
+            {gstAmount}
+          </CustomText>
+        </CustomView>
+        <CustomText style={styles.SubText}>{`@${rate}% on all Deposits`}</CustomText>
+      </View>
+
+      <View style={styles.GstApplicableContainer}>
+        <CustomView style={styles.Row}>
+          <CustomText style={styles.GstApplicableHeading}>
+            Discount
+          </CustomText>
+          <CustomView style={styles.TaxComputationIndex}>
+            <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+          </CustomView>
+          <View style={styles.FlexGap} />
+          <CustomText numberOfLines={1} style={styles.LimitedOffer}>
+            {currencySymbol}
+            {amountToBeRefunded}
+          </CustomText>
+        </CustomView>
+        <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
       </View>
 
       <LinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} style={styles.GreenGradientContainer}>
         <View style={styles.LimitedOfferContainer}>
-          <CustomText style={styles.LimitedOfferHeading}>
-            GST Bonus Cash{'\n'}
-            <CustomText style={styles.SubText}>{'Credited as Bonus Cash to your PB wallet'}</CustomText>
-          </CustomText>
+          <CustomText style={styles.GstApplicableHeading}>You Will Get</CustomText>
+          <CustomView style={styles.TaxComputationIndex}>
+            <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
+          </CustomView>
+          <CustomText style={styles.GstApplicableHeading}>-</CustomText>
+            <CustomView style={styles.TaxComputationIndex}>
+              <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
+            </CustomView>
+          <CustomText style={styles.GstApplicableHeading}>+</CustomText>
+          <CustomView style={styles.TaxComputationIndex}>
+            <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+          </CustomView>
           <View style={styles.FlexGap} />
-          <CustomText numberOfLines={1} style={styles.LimitedOffer}>
-            +{currencySymbol}
-            {amountToBeRefunded}
+
+          <CustomText numberOfLines={1} style={styles.GstApplicableActual}>
+            {currencySymbol}
+            {amountYouShouldGet}
+          </CustomText>
+
+          <CustomText style={styles.AmountYouWillGet}>
+            {' '}{currencySymbol}
+            {amountYouWillGet}
           </CustomText>
         </View>
       </LinearGradient>
-
-      <View style={styles.DepositRequestedContainer}>
-        <CustomText style={styles.GstApplicableHeading}>You Will Get</CustomText>
-        <View style={styles.FlexGap} />
-
-        <CustomText numberOfLines={1} style={styles.GstApplicableActual}>
-          {currencySymbol}
-          {amountYouShouldGet}
-        </CustomText>
-
-        <CustomText style={styles.GstApplicable}>
-          {' '}{currencySymbol}
-          {amountYouWillGet}
-        </CustomText>
-      </View>
 
         <View style={styles.GreyLine} />
 

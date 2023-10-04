@@ -13,7 +13,7 @@ import InfoIcon from './assets/info.svg'
 
 import { makeStyles } from './cashier-add-card.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
-import { BreakupInfoModal } from '../cashier-add-cash-method/compoennts'
+import { BreakupInfoModal } from '../cashier-add-cash-method/components'
 const MAX_CARD_NUMBER_LENGTH = 23
 
 const ScreenId = 'Cashier.AddCard'

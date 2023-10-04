@@ -12,7 +12,7 @@ import { makeStyles } from './cashier-net-banking.styles'
 import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 import Checked from './assets/checked.svg'
 import Search from './assets/search.svg'
-import { BreakupInfoModal, PayOption } from '../cashier-add-cash-method/compoennts'
+import { BreakupInfoModal, PayOption } from '../cashier-add-cash-method/components'
 const ITEM_HEIGHT = 56
 interface CashierNetBankingProps {}
 
@@ -101,6 +101,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
     return (list || []).filter((option) => option.isDown).map((option) => option.name)
   }
   const onInfoIconPress = () => {
+    Keyboard.dismiss()
     // setSelectedCashMethod(null) // breakup and popup overlapping resolution
     setShowDepositBreakupModal(true)
   }
@@ -127,27 +128,31 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
           onChangeText={store.PaymentStore.searchBank}
         />
       </View>
-      <View style={styles.AllBankContainer}>
-        <PayOption
-          key={PaymentMethodSections.NETBANKING}
-          title={'Popular Banks'}
-          onMorePress={() => null}
-          optionList={recommendedNetBankingList}
-          onOptionPress={onNetBankingPress}
-          type={PaymentMethodSections.NETBANKING}
-          blockedOption={getBlockedOptions(recommendedNetBankingList)}
-          showViewAll={false}
-          selectedCashMethod={selectedBank}
-          showProcessingFees={false}
-        />
-      </View>
-      <Text style={styles.ListTitleStyle}>All Banks </Text>
       <FlatList
         style={styles.ListStyle}
         data={filteredBankList}
         renderItem={renderItem}
         keyExtractor={(item, index) => `${index}`}
         getItemLayout={getItemLayout}
+        ListHeaderComponent={
+          <>
+            <View style={styles.AllBankContainer}>
+              <PayOption
+                key={PaymentMethodSections.NETBANKING}
+                title={'Popular Banks'}
+                onMorePress={() => null}
+                optionList={recommendedNetBankingList}
+                onOptionPress={onNetBankingPress}
+                type={PaymentMethodSections.NETBANKING}
+                blockedOption={getBlockedOptions(recommendedNetBankingList)}
+                showViewAll={false}
+                selectedCashMethod={selectedBank}
+                showProcessingFees={false}
+              />
+            </View>
+            <Text style={styles.ListTitleStyle}>All Banks </Text>
+          </>
+        }
         ListFooterComponent={<View style={evaluateBottomSpace} />}
       />
         {

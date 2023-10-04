@@ -3,20 +3,18 @@ import { Keyboard, ScrollView, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader, TotalAmountBottomSheetGst, ProcessingFeeStrip, CustomView, TotalAmountBottomSheet } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { BottomSpace, DIALOG_STATE, DialogStatus, PaymentMethodModes, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SelectionPaymentType, SNACKBAR_STATUS, UserActions } from '@constants'
+import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader, TotalAmountBottomSheetGst, ProcessingFeeStrip, TotalAmountBottomSheet } from '@components'
+import { addCommasToNumber, AppHaptics, convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { BottomSpace, DialogStatus, PaymentMethodModes, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SelectionPaymentType, SNACKBAR_STATUS, UserActions } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { PaymentService, Logger } from '@services'
 import { useTheme } from '@theme'
 
-import { AddedCardList, AddNewButton, BreakupInfoModal, Loader, PayOption } from './compoennts'
+import { AddedCardList, AddNewButton, BreakupInfoModal, Loader, PayOption, GstFreePopup } from './components'
 
 import { makeStyles } from './cashier-add-cash-method.styles'
 import { useDeposit } from './deposit-hook'
-
-import GstFreeIcon from './assets/gst-free-icon.svg'
 
 const ScreenId = 'Cashier.AddCashMethod'
 
@@ -37,13 +35,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const { gstApplicableOnDeposit } = store.PaymentStore
 
-  const [isLoading, setLoading] = useState(false)
+  const [isLoading, setLoading] = useState(true)
   const [bottomSpace, setBottomSpace] = useState<BottomSpace>(BottomSpace.SheetClosed)
   const [isPaymentInitiateFailed, setPaymentInitiateFailedStatus] = useState(false)
 
   const [selectedCashMethod, setSelectedCashMethod] = useState(null)
   const [selectedPaymentType, setSelectedPaymentType] = useState<PaymentMethodSections|''>('')
   const [showDepositBreakupModal, setShowDepositBreakupModal] = useState(false)
+  const [deletedCard, setDeletedCard] = useState('0')
   const showTotalPaybleAmount = !!selectedCashMethod && !showDepositBreakupModal
   const {
     amount,
@@ -65,6 +64,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     amountToBeCredited = 0
   } = store.PaymentStore
 
+  const [showGstModal, shouldShowFreeGstModal] = useState(shouldShowGstFreePopup)
+
   const { rate = 0, refundRate = 0, amountToBeRefunded = 0, } = gst || {}
   const { depositInProcess, isDepositInitiated, onDeposit } = useDeposit()
 
@@ -78,32 +79,32 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     return true
   }
 
-  const onPaymentGatewayResponse = async (juspayResponse?: any) => {
-    const status = await store.PaymentStore.getCurrentPaymentStatus(juspayResponse)
-    if (juspayResponse?.errorMessage === UserActions.USER_ABORTED) {
-      navigation.dispatch(StackActions.pop())
-    } else {
-      navigation.dispatch(StackActions.popToTop())
-    }
-    if (![PaymentStatus.SUCCESS, PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(status)) {
-      store.PaymentStore.updateRedirectionParams({ goBackRoute, goBackRouteParams })
-      navigation.navigate('Home')
-    } else {
-      navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
-    }
-  }
+  // const onPaymentGatewayResponse = async (juspayResponse?: any) => {
+  //   const status = await store.PaymentStore.getCurrentPaymentStatus(juspayResponse)
+  //   if (juspayResponse?.errorMessage === UserActions.USER_ABORTED) {
+  //     navigation.dispatch(StackActions.pop())
+  //   } else {
+  //     navigation.dispatch(StackActions.popToTop())
+  //   }
+  //   if (![PaymentStatus.SUCCESS, PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(status)) {
+  //     store.PaymentStore.updateRedirectionParams({ goBackRoute, goBackRouteParams })
+  //     navigation.navigate('Home')
+  //   } else {
+  //     navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
+  //   }
+  // }
 
-  const errorListener = useCallback(async (error) => {
-    Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${error?.customError}`)
-    await store.PaymentStore.clearPaymentState(false)
-    await onPaymentGatewayResponse(error)
-  }, [])
+  // const errorListener = useCallback(async (error) => {
+  //   Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${error?.customError}`)
+  //   await store.PaymentStore.clearPaymentState(false)
+  //   await onPaymentGatewayResponse(error)
+  // }, [])
 
-  const successListener = useCallback(async (response) => {
-    Logger.log(`Payment success with - ${selectedPaymentMode}, got response: ${JSON.stringify(response)}`)
-    store.PaymentStore.clearPaymentState(true)
-    await onPaymentGatewayResponse()
-  }, [])
+  // const successListener = useCallback(async (response) => {
+  //   Logger.log(`Payment success with - ${selectedPaymentMode}, got response: ${JSON.stringify(response)}`)
+  //   store.PaymentStore.clearPaymentState(true)
+  //   await onPaymentGatewayResponse()
+  // }, [])
 
   const onInfoIconPress = () => {
     Keyboard.dismiss()
@@ -191,9 +192,15 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             // reseting state on card deletion
             setSelectedCashMethod(null)
             setSelectedPaymentType('')
-            const deleted = await store.PaymentStore.deleteCard(paymentOptionId)
-            if (deleted) {
-              await store.PaymentStore.getPaymentStoreData()
+            try {
+              setDeletedCard(paymentOptionId)
+              const deleted = await store.PaymentStore.deleteCard(paymentOptionId)
+              if (deleted) {
+                await store.PaymentStore.getPaymentStoreData()
+              }
+              setDeletedCard('0')
+            } catch (error) {
+              setDeletedCard('0')
             }
           },
         },
@@ -203,55 +210,48 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   const renderGstFreeDetails = () => {
     const isAllGstRefunded = refundRate === 100
-    const toBeRefundedAmountInKLC = convertNumberToCommasKLC(amountToBeRefunded, false, true)
-    const totalRequestedAmountInKLC = convertNumberToCommasKLC((amountToBeRefunded + amountToBeCredited), false, true)
+    let refundAmount = amountToBeRefunded
+    if (refundAmount % 1 !== 0) {
+      refundAmount = addCommasToNumber(refundAmount?.toFixed(2))
+    } else {
+      refundAmount = addCommasToNumber(refundAmount)
+    }
+    const totalRequestedAmountInKLC = convertNumberToCommasKLC(amountToBeRefunded + amountToBeCredited, false, true)
 
     return (
-      <CustomView style={styles.GstFreeContainer}>
-        <CustomView style={styles.PositionCenter}>
-          <CustomText style={styles.GstFreeSubText}>{'You get' }</CustomText>
-          <CustomView style={styles.RowCenter}>
-            <GstFreeIcon />
-            <CustomText style={styles.GstFreeText}>{isAllGstRefunded ? 'GST Free Deposits' : `${refundRate}% Off on GST`}</CustomText>
-            <GstFreeIcon />
-          </CustomView>
-        </CustomView>
-        <CustomView style={styles.GstAmountContainer}>
-          <CustomText style={styles.GstAmountText}>{`You will save ₹${toBeRefundedAmountInKLC}`}</CustomText>
-          <CustomText style={styles.GstAmountSubText}>{`on your deposit request of ₹${totalRequestedAmountInKLC}`}</CustomText>
-        </CustomView>
-        <CustomView style={styles.GstNoteContainer}>
-          <CustomText style={styles.GstNoteText}>
-            {`${rate}% GST will be `}
-            <CustomText style={styles.GstNoteSubText}>{'paid by PokerBaazi on your behalf'}</CustomText>
-          </CustomText>
-        </CustomView>
-        {/* <CustomTouchableOpacity key={'Continue To Deposit'} onPress={ () => store.ToasterStore.removeDialogWithView(ScreenId)} style={styles.GstPopupButtonContainer}>
-          <CustomText style={styles.GstPopupButtonText}>{'Continue To Deposit'}</CustomText>
-          <Icon name={'table-arrow-down'} />
-        </CustomTouchableOpacity> */}
-      </CustomView>
+      <GstFreePopup
+        amount={convertNumberToCommasKLC((amountToBeRefunded + amountToBeCredited), false, true)}
+        isAllGstRefunded={isAllGstRefunded}
+        toBeRefundedAmountInKLC={refundAmount}
+        totalRequestedAmountInKLC={totalRequestedAmountInKLC}
+        rate={rate}
+        refundRate={refundRate}
+        visible={showGstModal}
+        onClose={() => {
+          shouldShowFreeGstModal(false)
+        }}
+      />
     )
   }
 
-  const openGstFreePopUp = () => {
-    // console.log ('shouldShowGstFreePopup', shouldShowGstFreePopup)
-    if (shouldShowGstFreePopup) {
-      store.ToasterStore.showDialogWithView({
-        id: ScreenId,
-        status: DIALOG_STATE.NONE,
-        header: 'accountApi.GstFreePopUpHeader',
-        renderCustomView: renderGstFreeDetails,
-        buttons: [
-          {
-            actionText: 'Continue To Deposit',
-            action: () => {},
-            style: { button: {}, text: {} },
-          },
-        ]
-      })
-    }
-  }
+  // const openGstFreePopUp = () => {
+  //   // console.log ('shouldShowGstFreePopup', shouldShowGstFreePopup)
+  //   if (shouldShowGstFreePopup) {
+  //     store.ToasterStore.showDialogWithView({
+  //       id: ScreenId,
+  //       status: DIALOG_STATE.NONE,
+  //       header: 'accountApi.GstFreePopUpHeader',
+  //       renderCustomView: renderGstFreeDetails,
+  //       buttons: [
+  //         {
+  //           actionText: 'Continue To Deposit',
+  //           action: () => {},
+  //           style: { button: {}, text: {} },
+  //         },
+  //       ]
+  //     })
+  //   }
+  // }
 
   const onPaytmAllInOne = async () => {
     trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
@@ -395,7 +395,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         })
         break
       case PaymentMethodSections.CARD:
-        if (/^[0-9]{3,4}$/.test(selectedCashMethod?.cvv)) {
+        if ((/^[0-9]{3,4}$/.test(selectedCashMethod?.cvv)) || selectedCashMethod.cvvLessSupport) {
           store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.CARD)
           trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
             clicked_item_text: selectedCashMethod?.name || PaymentMethods.CARD,
@@ -495,14 +495,18 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
   useEffect(() => {
     (async () => {
       setLoading(true)
-      const paymentMode = await store.PaymentStore.getPaymentStoreData()
-      PaymentService.init(paymentMode, errorListener, successListener)
-      await initiatePaymentSDK()
-      const upiList = await PaymentService.getAvailableUpiApps()
-      store.PaymentStore.updateUpiList(upiList)
+      const isValid = await store.PaymentStore.validateDepositAmount()
+      if (!isValid) {
+        navigation.goBack()
+      }
+      // const paymentMode = await store.PaymentStore.getPaymentStoreData()
+      // PaymentService.init(paymentMode, errorListener, successListener)
+      // await initiatePaymentSDK()
+      // const upiList = await PaymentService.getAvailableUpiApps()
+      // store.PaymentStore.updateUpiList(upiList)
       setLoading(false)
     })()
-    return PaymentService.terminate()
+    // return PaymentService.terminate()
   }, [])
 
   const RecommendedSection = useMemo(() => {
@@ -595,7 +599,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       <Fragment key={'CardSection'}>
         <CustomText style={styles.CommonTitle}>{`Credit & Debit Cards`}</CustomText>
         <View style={styles.SaveCardSectionContainer}>
-          {(savedCardsList?.length) ? <AddedCardList onPayPress={onSavedCardPress} cards={savedCardsList} onDeleteCard={onDeleteCard} onCardCvvChange={onCardCvvChange} selectedCashMethod={selectedCashMethod} /> : null}
+          {(savedCardsList?.length) ? <AddedCardList onPayPress={onSavedCardPress} cards={savedCardsList} onDeleteCard={onDeleteCard} deletingCard={deletedCard} onCardCvvChange={onCardCvvChange} selectedCashMethod={selectedCashMethod} /> : null}
           { processingPaymentMethodForCards && selectedCashMethod ? (
               <ProcessingFeeStrip containerStyle={styles.StripContainer} cashMethod={processingPaymentMethodForCards} onInfoIconPress={onInfoIconPress} />
           ) : null}
@@ -608,7 +612,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         </View>
       </Fragment>
     )
-  }, [savedCardsList, isDark, selectedCashMethod])
+  }, [savedCardsList, isDark, selectedCashMethod, deletedCard])
 
   const renderPaymentMethodSections = (section) => {
     switch (section.type) {
@@ -660,7 +664,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
             <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
           ) : (
             <>
-              <View onLayout={openGstFreePopUp} style={styles.headerContainer}>
+              <View style={styles.headerContainer}>
                 <CustomText style={styles.HeaderText}>Amount to be added</CustomText>
                 <View style={styles.FlexGap}/>
                 <CustomText style={styles.HeaderPaymentText}>₹{ convertNumberToCommasKLC((amountToBeRefunded + amountToBeCredited), false, true)}</CustomText>
@@ -668,13 +672,14 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
               <ScrollView style={styles.InnerContainer} keyboardShouldPersistTaps='handled'>
                 {paymentMethodSections.map((item) => renderPaymentMethodSections(item))}
-                <View style={evaluateBottomSpace} />
+                {showTotalPaybleAmount && <View style={evaluateBottomSpace} /> }
               </ScrollView>
               {
                 gstApplicableOnDeposit
                   ? <TotalAmountBottomSheetGst paymentMethod = {paymentMethodForBottomSheet} show={showTotalPaybleAmount} onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
                   : <TotalAmountBottomSheet paymentMethod = {paymentMethodForBottomSheet} show={showTotalPaybleAmount} onDepositPress={handleDeposit} setBottomSpace={setBottomSpace} onInfoIconPress={onInfoIconPress}/>
               }
+              {renderGstFreeDetails()}
               <BreakupInfoModal isVisible={showDepositBreakupModal} onHide={onBreakupModalHide} />
             </>
           )}

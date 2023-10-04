@@ -19,6 +19,8 @@ import ArrowDownIcon from '../../assets/arrow-down.svg'
 import ArrowDownWhiteIcon from '../../assets/arrow-down-white.svg'
 import ThunderboltIcon from '../../assets/thurnder-bolt-icon.svg'
 import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { useStores } from '@models'
 
 type WithdrawTypeModalProps = {
   isVisible: boolean
@@ -67,6 +69,8 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const [isTaxCollapsed, setTaxCollapsed] = useState(true)
   const isTaxesBreakupExpanded = useRef(false)
 
+  const store = useStores()
+
   const getInstantWithdrawDetails = () => {
     const applicableFeeRate = instantWithdraw.rateOfFee
     const applicableFeeAmount = instantWithdraw.feeAmount
@@ -101,6 +105,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const onPressTaxes = () => {
     isTaxesBreakupExpanded.current = true
     setTaxCollapsed(!isTaxCollapsed)
+    trackEventCleverTap(TRACK_EVENTS.SEE_HOW_IT_IS_CALCULATED_DEPOSIT, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
   }
 
   const onModalOpen = () => {
@@ -124,7 +129,6 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     recommended = false,
     onPress,
     disabled = false,
-    showFlashAfterSubtitle = false,
     type
   }) => {
     const borderColors = selected

@@ -8,6 +8,8 @@ import LinearGradient from 'react-native-linear-gradient'
 
 import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from './assets'
 import Collapsible from 'react-native-collapsible'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { useStores } from '@models'
 
 export const DepositBreakup = ({ data = {} }: any) => {
 
@@ -64,8 +66,10 @@ export const DepositBreakup = ({ data = {} }: any) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const [showProcessingBreakup, setShowProcessingBreakup] = useState(false)
+  const store = useStores()
   const onIconPress = () => {
     setShowProcessingBreakup((val) => !val)
+    trackEventCleverTap(TRACK_EVENTS.SEE_HOW_IT_IS_CALCULATED_DEPOSIT, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
   }
   const hitSlop = { top: 10, bottom: 10, right: 10, left: 10 }
 
