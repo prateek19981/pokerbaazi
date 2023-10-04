@@ -91,13 +91,9 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     }
   }).current
 
-  const onToolTipItemPress = useRef((navigateTo: string, title: any, navigationParams: any) => {
-    tooltipRef.current.toggleTooltip()
-    if (navigateTo) {
-      setTimeout(() => {
-        navigation.navigate(navigateTo, { title, ...navigationParams })
-      }, 10)
-    }
+  const onToolTipItemPress = useRef(async (navigateTo: string, title: any, navigationParams: any) => {
+    await tooltipRef.current.toggleTooltip()
+    navigation.navigate(navigateTo, { title, ...navigationParams })
   }).current
 
   const onBackButtonPress = useRef(() => {

@@ -88,7 +88,10 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
         <CustomTouchableOpacity
           key={`key-${index}`}
           style={styles.DropDownItem}
-          onPress={() => { navigateTo && navigation.navigate(navigateTo, navigationParams); tooltipRef.current.toggleTooltip() } }
+          onPress={async () => {
+            await tooltipRef.current.toggleTooltip()
+            navigateTo && navigation.navigate(navigateTo, navigationParams)
+          }}
         >
           <Icon style={styles.IconStyleDropDown} name={IconName} size={16} />
           <CustomText style={styles.DropDownText}>{title}</CustomText>

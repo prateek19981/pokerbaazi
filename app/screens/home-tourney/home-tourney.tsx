@@ -126,13 +126,9 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
     store.HomeTourneysListStore.setIsFilterModalVisible(false)
   }).current
 
-  const onToolTipItemPress = useRef((navigateTo, title, navigationParams) => {
-    tooltipRef.current.toggleTooltip()
-    if (navigateTo) {
-      setTimeout(() => {
-        navigation.navigate(navigateTo, { title, ...navigationParams })
-      }, 10)
-    }
+  const onToolTipItemPress = useRef(async (navigateTo, title, navigationParams) => {
+    await tooltipRef.current.toggleTooltip()
+    navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
   }).current
 
   const onBackButtonPress = useRef(() => {

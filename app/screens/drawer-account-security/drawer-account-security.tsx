@@ -76,14 +76,14 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
     store.OtpStore.toggleOTPDialog(screenId, false)
   }
 
+  const handleOnPress = async () => {
+    await tooltipRef.current.toggleTooltip()
+    navigation.navigate('SelfExclusion', { deleteAccount: true })
+  }
+
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
-      <CustomTouchableOpacity style={styles.DropDownItem}
-        onPress={() => {
-          navigation.navigate('SelfExclusion', { deleteAccount: true })
-          tooltipRef.current.toggleTooltip()
-        }}
-      >
+      <CustomTouchableOpacity style={styles.DropDownItem} onPress={handleOnPress}>
         <Icon style={styles.IconStyle} name={'more-about'} size={16} />
         <CustomText style={styles.DropDownText}>{'Delete Account'}</CustomText>
       </CustomTouchableOpacity>

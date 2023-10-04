@@ -53,7 +53,6 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
   const onBackButtonPress = () => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)
-      navigation.goBack()
     } else {
       navigation.goBack()
     }

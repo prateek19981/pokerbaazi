@@ -150,14 +150,21 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
   }, [])
 
   const renderPopover = () => (
-    <View style={styles.DropDownContentContainer}>
-      {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
-        <CustomTouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => { navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams }); tooltipRef.current.toggleTooltip() } }>
-          <Icon style={styles.IconStyle} name={IconName} size={16} />
-          <CustomText style={styles.DropDownText}>{title}</CustomText>
-        </CustomTouchableOpacity>
-      ))}
-    </View>
+      <View style={styles.DropDownContentContainer}>
+        {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
+          <CustomTouchableOpacity
+            key={`key-${index}`}
+            style={styles.DropDownItem}
+            onPress={async() => {
+              await tooltipRef.current.toggleTooltip()
+              navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
+            }}
+          >
+            <Icon style={styles.IconStyle} name={IconName} size={16} />
+            <CustomText style={styles.DropDownText}>{title}</CustomText>
+          </CustomTouchableOpacity>
+        ))}
+      </View>
   )
 
   const getRightComponent = () => (

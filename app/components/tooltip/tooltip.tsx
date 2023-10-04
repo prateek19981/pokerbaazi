@@ -1,7 +1,7 @@
 import React, { forwardRef, Fragment, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { FlexStyle, I18nManager, Modal, StyleSheet, View, ViewStyle } from 'react-native'
 
-import { Device } from '@utils'
+import { Device, delay } from '@utils'
 import { useTheme } from '@theme'
 
 import getTooltipCoordinate, { getElementVisibleWidth } from './getTooltipCoordinate'
@@ -70,8 +70,9 @@ export const Tooltip: React.FunctionComponent<TooltipProps> = memo(forwardRef((p
     requestAnimationFrame(getElementPosition)
   }, [])
 
-  const toggleTooltip = () => {
+  const toggleTooltip = async() => {
     getElementPosition(0, true)
+    await delay(10)
   }
 
   const wrapWithPress = (
