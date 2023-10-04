@@ -35,10 +35,15 @@ export const PokerModalGameInfo: React.FunctionComponent<PokerModalGameInfoProps
 
   const [server, setServer] = useState('')
   const [handId, setHandId] = useState('')
+  const [serverLatency, setServerLatency] = useState(0)
 
   const updateHandId = useCallback((handId) => {
     setHandId(handId)
   }, [handId])
+
+  const updateServerLatency = useCallback((serverLatency: number) => {
+    setServerLatency(serverLatency)
+  }, [serverLatency])
 
   const setServerName = useCallback((serverName:string) => {
     if (typeof serverName === 'string') {
@@ -46,7 +51,7 @@ export const PokerModalGameInfo: React.FunctionComponent<PokerModalGameInfoProps
     }
   }, [server])
 
-  useImperativeHandle(ref, () => ({ updateHandId, setServerName }))
+  useImperativeHandle(ref, () => ({ updateHandId, setServerName, updateServerLatency }))
 
   const onGameInfoPress = useCallback(() => {
     Clipboard.setString(handId)
@@ -60,10 +65,8 @@ export const PokerModalGameInfo: React.FunctionComponent<PokerModalGameInfoProps
   return (
     <CustomTouchableOpacity style={styles.Container} onPress={onGameInfoPress}>
       <CustomText style={[styles.GameInfoText, styles.HandIdText]}>{handId}</CustomText>
-      {table?.newGameEngine && server
-        ? <CustomText style={styles.GameInfoText}>{` ${server}`}</CustomText>
-        : null
-      }
+      {table?.newGameEngine && server ? <CustomText style={styles.GameInfoText}>{` ${server}`}</CustomText> : null}
+      {serverLatency ? <CustomText style={styles.GameLatencyInfo}>{`  Latency: ${serverLatency}`}</CustomText> : null}
     </CustomTouchableOpacity>
   )
 }), () => true)

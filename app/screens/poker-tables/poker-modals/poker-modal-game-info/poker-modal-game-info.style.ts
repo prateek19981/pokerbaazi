@@ -24,6 +24,13 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   } as TextStyle,
 
+  GameLatencyInfo: {
+    fontSize: 9,
+    fontFamily: fonts.regular,
+    color: colors.palette.green48,
+    textAlign: 'center',
+  },
+
   HandIdText: {
     color: colors.palette.yellow03,
   } as TextStyle,

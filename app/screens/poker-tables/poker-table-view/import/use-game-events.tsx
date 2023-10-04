@@ -1526,6 +1526,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.findingOpponents?.current?.hide()
       } else if (event === 'table-zoom-update-hand-id') {
         modals.gameInfo?.current?.updateHandId(params.message)
+      } else if (event === 'table-update-server-latency') {
+        modals.gameInfo?.current?.updateServerLatency(params.serverLatency)
       } else if (event === 'table-player-zoom-fold') {
         // TODO: [AVNEET] Remove when tested (moved this logic to play when showing finding opponents modal)
         // play('zoomFastFold').then(() => {})

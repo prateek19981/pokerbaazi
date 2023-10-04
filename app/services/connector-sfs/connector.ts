@@ -4,7 +4,7 @@ import EventEmitter from 'events'
 
 import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
-import { hash, RequestTrace } from '@utils'
+import { Device, hash, RequestTrace } from '@utils'
 
 import * as CONSTANTS from './methods/sfs-connector-methods'
 import loginRequest from './methods/login/login'
@@ -844,7 +844,7 @@ export class SfsConnector extends SfSBaseConnector {
     this.isConnectionInProgress = false
     this.connected = true
 
-    this.sfs.enableLagMonitor(true, 3)
+    this.sfs.enableLagMonitor(true, 3, 2)
 
     if (this.sfs.lastJoinedRoom == null || this.sfs.lastJoinedRoom.name !== this.LOBBY_ROOM_NAME) {
       const response: any = await this.joinRoomRequest(this.LOBBY_ROOM_NAME)
@@ -1009,8 +1009,15 @@ export class SfsConnector extends SfSBaseConnector {
     }
   }
 
-  onPingPong() {
+  onPingPong(message) {
     this.sendExtensionRequest(CONSTANTS.LOBBY_DUMMY_REQUEST, null)
+
+    if (!Device.isRelease) {
+      roomManager.getAllRooms().forEach((room) => {
+        room.roomHandler.fireAnimationEvent('table-update-server-latency', { serverLatency: message?.lagValue?.toFixed(2) })
+      })
+      Logger.log(`Latency: ${message?.lagValue}, Server Address: ${this.address}`)
+    }
   }
 
   onLoginError(evtParams: any) {
