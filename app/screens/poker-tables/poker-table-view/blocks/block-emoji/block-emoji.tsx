@@ -52,13 +52,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
       const emojiConfig = store.AppStaticConfigStore.emojiConfig
       if (!emojiConfig.sections[0]?.emojis?.includes(emojiId)) return null
 
-      const coords = getPointCoordinates(
-        point.params.value,
-        point.seatShiftActual,
-        point.seatShiftTarget,
-        point.seatShiftTimeline,
-        point.spreadingTimeline,
-      )
+      const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
 
       lottieRef.current?.reset()
       large.value = selfEmoji ? 1 : 0
@@ -83,21 +77,9 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
 
     throw: async (toSeatId: number, objectId: number, enlarge = false) => {
 
-      const coords = getPointCoordinates(
-        point.params.value,
-        point.seatShiftActual,
-        point.seatShiftTarget,
-        point.seatShiftTimeline,
-        point.spreadingTimeline,
-      )
+      const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
 
-      const coordsTarget = getPointCoordinates(
-        points.seats[toSeatId].params.value,
-        point.seatShiftActual,
-        point.seatShiftTarget,
-        point.seatShiftTimeline,
-        point.spreadingTimeline,
-      )
+      const coordsTarget = getPointCoordinates(points.seats[toSeatId].params.value, point.seatShiftTimeline)
 
       lottieRef.current?.reset()
       large.value = enlarge ? 1 : 0

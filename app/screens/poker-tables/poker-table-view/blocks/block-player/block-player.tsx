@@ -71,20 +71,11 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const winTypeRef = useRef<WinTypeRef>(null)
 
   const params = point.params
-  const seatShiftActual = point.seatShiftActual
-  const seatShiftTarget = point.seatShiftTarget
   const seatShiftTimeline = point.seatShiftTimeline
-  const spreadingTimeline = point.spreadingTimeline
 
   const containerStyle = useAnimatedStyle(() => {
 
-    const coords = getPointCoordinates(
-      params.value,
-      seatShiftActual,
-      seatShiftTarget,
-      seatShiftTimeline,
-      spreadingTimeline,
-    )
+    const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
     return Device.isIOS || blocksNotInitialized.value ? {
       transform: [

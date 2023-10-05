@@ -492,20 +492,11 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
         const point = points.seats[Number(seatId)]
 
         // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-        // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+        // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
         const params = point.params
-        const seatShiftActual = point.seatShiftActual
-        const seatShiftTarget = point.seatShiftTarget
         const seatShiftTimeline = point.seatShiftTimeline
-        const spreadingTimeline = point.spreadingTimeline
 
-        const coords = getPointCoordinates(
-          params.value,
-          seatShiftActual,
-          seatShiftTarget,
-          seatShiftTimeline,
-          spreadingTimeline,
-        )
+        const coords = getPointCoordinates(params.value, seatShiftTimeline)
         chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: false, active: true }
         play(soundName)
         await animateTiming(chip.timeline, 1, animate && { duration: distributeDuration })
@@ -628,20 +619,11 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
         const point = points.chips[Number(seatId)]
 
         // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-        // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+        // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
         const params = point.params
-        const seatShiftActual = point.seatShiftActual
-        const seatShiftTarget = point.seatShiftTarget
         const seatShiftTimeline = point.seatShiftTimeline
-        const spreadingTimeline = point.spreadingTimeline
 
-        const coords = getPointCoordinates(
-          params.value,
-          seatShiftActual,
-          seatShiftTarget,
-          seatShiftTimeline,
-          spreadingTimeline,
-        )
+        const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
         chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: true, active: true }
       })

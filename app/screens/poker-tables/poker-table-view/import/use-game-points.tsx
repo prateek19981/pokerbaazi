@@ -1,9 +1,9 @@
-import React, { useRef } from 'react'
 import { Device } from '@utils'
-import { Easing, SharedValue, useDerivedValue, useSharedValue, withTiming, runOnJS, runOnUI } from 'react-native-reanimated'
+import { useRef } from 'react'
+import { Easing, SharedValue, runOnJS, runOnUI, useDerivedValue, useSharedValue, withTiming } from 'react-native-reanimated'
 
-import { LayoutType, Layout } from './use-game-points-layout'
-import { initializeTable, destroyTable, initializePoint } from './use-game-points-native'
+import { Layout, LayoutType } from './use-game-points-layout'
+import { destroyTable, initializePoint, initializeTable } from './use-game-points-native'
 export interface PointParams {
   tableId: string,
   seatId: SharedValue<number> | number
@@ -19,20 +19,12 @@ export interface StaticPoint {
 
 abstract class BasePoint {
 
-  private _spreadingTimeline: SharedValue<number>
-  private _emergenceTimeline: SharedValue<number>
   private _seatShiftTimeline: SharedValue<number>
-  private _seatShiftActual: SharedValue<number>
-  private _seatShiftTarget: SharedValue<number>
 
   protected readonly _points: PlayerPoints
   protected readonly _params: SharedValue<PointParams>
 
-  public get spreadingTimeline(): SharedValue<number> { return this._spreadingTimeline }
-  public get emergenceTimeline(): SharedValue<number> { return this._emergenceTimeline }
   public get seatShiftTimeline(): SharedValue<number> { return this._seatShiftTimeline }
-  public get seatShiftActual(): SharedValue<number> { return this._seatShiftActual }
-  public get seatShiftTarget(): SharedValue<number> { return this._seatShiftTarget }
 
   public get params() { return this._params }
 
@@ -44,11 +36,7 @@ abstract class BasePoint {
     // We duplicate references to all table-shift animations,
     // since using points was causing circular reference problem
     // after upgrading to reanimated 3.0.2.
-    this._spreadingTimeline = points.spreadingTimeline
-    this._emergenceTimeline = points.emergenceTimeline
     this._seatShiftTimeline = points.seatShiftTimeline
-    this._seatShiftActual = points.seatShiftActual
-    this._seatShiftTarget = points.seatShiftTarget
     this._params = params
   }
 
@@ -73,7 +61,7 @@ export class AnimatedPoint extends BasePoint {
   public static create(points: PlayerPoints, tableId: string, layoutType: LayoutType): AnimatedPoint[] {
     const config = points.tableConfig[layoutType]
     // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-    // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+    // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
     const seatShiftActual = points.seatShiftActual
     const seatShiftTarget = points.seatShiftTarget
     return config.layout.map(function(seatValue, seatId) {
@@ -104,7 +92,7 @@ export class FloatingPoint extends BasePoint {
   public static create(points: PlayerPoints, tableId: string, layoutType: LayoutType, numberOfPoints: number): FloatingPoint[] {
     return Array(numberOfPoints).fill(0).map(function() {
       // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-      // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+      // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
       const seatShiftActual = points.seatShiftActual
       const seatShiftTarget = points.seatShiftTarget
       const seatId = useSharedValue(0)
@@ -116,16 +104,12 @@ export class FloatingPoint extends BasePoint {
 }
 
 export enum SeatShiftAnimationType {
-  Standard = 'standard',
   Orbiting = 'orbiting',
-  Centered = 'centered',
   Combined = 'combined',
 }
 
 export enum SeatShiftAnimationTypeDuration {
-  Standard = 400,
   Orbiting = 650,
-  Centered = 400,
   Combined = 500,
 }
 
@@ -139,8 +123,6 @@ export class PlayerPoints {
 
   private _tableConfig: any = null
 
-  private _spreadingTimeline: SharedValue<number>
-  private _emergenceTimeline: SharedValue<number>
   private _seatShiftTimeline: SharedValue<number>
   private _seatShiftActual: SharedValue<number>
   private _seatShiftTarget: SharedValue<number>
@@ -161,8 +143,6 @@ export class PlayerPoints {
 
   public get tableConfig(): any { return this._tableConfig }
 
-  public get spreadingTimeline(): SharedValue<number> { return this._spreadingTimeline }
-  public get emergenceTimeline(): SharedValue<number> { return this._emergenceTimeline }
   public get seatShiftTimeline(): SharedValue<number> { return this._seatShiftTimeline }
   public get seatShiftActual(): SharedValue<number> { return this._seatShiftActual }
   public get seatShiftTarget(): SharedValue<number> { return this._seatShiftTarget }
@@ -185,8 +165,6 @@ export class PlayerPoints {
 
     this._tableConfig = this._tableConfig || Layout.getTableConfig(numberOfSeats, numberOfCards, numberOfPoints)
 
-    this._spreadingTimeline = useSharedValue<number>(1) // eslint-disable-line react-hooks/rules-of-hooks
-    this._emergenceTimeline = useSharedValue<number>(1) // eslint-disable-line react-hooks/rules-of-hooks
     this._seatShiftTimeline = useSharedValue<number>(0) // eslint-disable-line react-hooks/rules-of-hooks
     this._seatShiftActual = useSharedValue<number>(0) // eslint-disable-line react-hooks/rules-of-hooks
     this._seatShiftTarget = useSharedValue<number>(0) // eslint-disable-line react-hooks/rules-of-hooks
@@ -195,16 +173,8 @@ export class PlayerPoints {
 
       this._initialized = true
 
-      const paramConfig = {
-        spreadingTimeline: this._spreadingTimeline,
-        emergenceTimeline: this._emergenceTimeline,
-        seatShiftTimeline: this._seatShiftTimeline,
-        seatShiftActual: this._seatShiftActual,
-        seatShiftTarget: this._seatShiftTarget,
-      }
-
-      initializeTable(tableId, this._tableConfig, paramConfig)
-      runOnUI(initializeTable)(tableId, this._tableConfig, paramConfig)
+      initializeTable(tableId, this._tableConfig)
+      runOnUI(initializeTable)(tableId, this._tableConfig)
 
     }
 
@@ -246,31 +216,6 @@ export class PlayerPoints {
         seatShiftActual.value = seatShiftTargetValue
         seatShiftTarget.value = seatShiftTargetValue
 
-      // Fade out -> fade in
-      } else if (animationType === SeatShiftAnimationType.Standard) {
-
-        await new Promise((resolve) => {
-          this.emergenceTimeline.value = withTiming(0, {
-            duration: SeatShiftAnimationTypeDuration.Standard,
-            easing: Easing.in(Easing.cubic)
-          }, function(finished) {
-            runOnJS(resolve)(finished)
-          })
-        })
-
-        seatShiftTimeline.value = 0
-        seatShiftActual.value = seatShiftTargetValue
-        seatShiftTarget.value = seatShiftTargetValue
-
-        await new Promise((resolve) => {
-          this.emergenceTimeline.value = withTiming(1, {
-            duration: 750,
-            easing: Easing.out(Easing.cubic)
-          }, function(finished) {
-            runOnJS(resolve)(finished)
-          })
-        })
-
       } else if (animationType === SeatShiftAnimationType.Orbiting) {
 
         return new Promise((resolve) => {
@@ -287,45 +232,12 @@ export class PlayerPoints {
             }
           })
         })
-
-      } else if (animationType === SeatShiftAnimationType.Centered) {
-
-        await new Promise((resolve) => {
-          this.spreadingTimeline.value = this.emergenceTimeline.value = withTiming(0, {
-            duration: SeatShiftAnimationTypeDuration.Centered,
-            easing: Easing.in(Easing.cubic)
-          }, function(finished) {
-            runOnJS(resolve)(finished)
-          })
-        })
-
-        seatShiftTimeline.value = 0
-        seatShiftActual.value = seatShiftTargetValue
-        seatShiftTarget.value = seatShiftTargetValue
-
-        await new Promise((resolve) => {
-          this.spreadingTimeline.value = this.emergenceTimeline.value = withTiming(1, {
-            duration: 750,
-            easing: Easing.out(Easing.cubic)
-          }, function(finished) {
-            runOnJS(resolve)(finished)
-          })
-        })
-
       } else if (animationType === SeatShiftAnimationType.Combined) {
 
         seatShiftTarget.value = seatShiftTargetValue
         seatShiftTimeline.value = 0
 
         await Promise.all([
-          new Promise((resolve) => {
-            this.spreadingTimeline.value = this.emergenceTimeline.value = withTiming(0, {
-              duration: SeatShiftAnimationTypeDuration.Combined,
-              easing: Easing.in(Easing.cubic)
-            }, function(finished) {
-              runOnJS(resolve)(finished)
-            })
-          }),
           new Promise((resolve) => {
             seatShiftTimeline.value = withTiming(1, {
               duration: 750,
@@ -339,25 +251,10 @@ export class PlayerPoints {
             })
           }),
         ])
-
-        await Promise.all([
-          new Promise((resolve) => {
-            this.spreadingTimeline.value = this.emergenceTimeline.value = withTiming(1, {
-              duration: 750,
-              easing: Easing.out(Easing.cubic)
-            }, function(finished) {
-              runOnJS(resolve)(finished)
-            })
-          }),
-        ])
-
       }
-
     }
-
     return null
   }
-
 }
 
 export const useGamePoints = (tableId: string, numberOfSeats: number, numberOfCards: number, numberOfPoints: number): PlayerPoints => {

@@ -104,13 +104,7 @@ const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly F
 
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const style = useAnimatedStyle(() => {
-      const coords = getPointCoordinates(
-        point.params.value,
-        point.points.seatShiftActual,
-        point.points.seatShiftTarget,
-        point.points.seatShiftTimeline,
-        point.points.spreadingTimeline,
-      )
+      const coords = getPointCoordinates(point.params.value, point.points.seatShiftTimeline)
 
       return {
         backgroundColor: props.color,
@@ -576,7 +570,6 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" />
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Centered)} title="Shift #4" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />

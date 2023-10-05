@@ -63,13 +63,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
     },
 
     show: async (text: string, isUserCurrent = false, maxWinPercent = false, animate = true) => {
-      const coords = getPointCoordinates(
-        point.params.value,
-        point.seatShiftActual,
-        point.seatShiftTarget,
-        point.seatShiftTimeline,
-        point.spreadingTimeline,
-      )
+      const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
 
       const scale = isUserCurrent ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN
       positionX.value = coords.translateX <= 0
@@ -403,23 +397,14 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     const fanCardOpenValue = false
 
     // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-    // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+    // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
     const params = point.params
-    const seatShiftActual = point.seatShiftActual
-    const seatShiftTarget = point.seatShiftTarget
     const seatShiftTimeline = point.seatShiftTimeline
-    const spreadingTimeline = point.spreadingTimeline
 
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const style = useAnimatedStyle(() => {
 
-      const coords = getPointCoordinates(
-        params.value,
-        seatShiftActual,
-        seatShiftTarget,
-        seatShiftTimeline,
-        spreadingTimeline,
-      )
+      const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
       const openToggle = interpolate(openProgress.value, [0, 0.5, 1], [1, 0, 1], Extrapolate.CLAMP)
 
@@ -506,13 +491,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         const cardRef = cardRefs.current[cardId]
         const point = points.seats[seatId]
 
-        const coords = getPointCoordinates(
-          point.params.value,
-          point.seatShiftActual,
-          point.seatShiftTarget,
-          point.seatShiftTimeline,
-          point.spreadingTimeline,
-        )
+        const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
 
         cardRef.setCard('CB')
         cardRef.setDeck(backDeckType)
@@ -599,13 +578,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
             const cardRef = cardRefs.current[cardId]
             const point = points.seats[info.seatId]
 
-            const coords = getPointCoordinates(
-              point.params.value,
-              point.seatShiftActual,
-              point.seatShiftTarget,
-              point.seatShiftTimeline,
-              point.spreadingTimeline,
-            )
+            const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
             cardRef?.setPosition({ y: coords.translateY, x: coords.translateX })
             cardRef?.setCard(card)
             if (card && card !== 'CB') {

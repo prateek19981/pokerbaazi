@@ -32,21 +32,12 @@ export const BlockStatus: React.FunctionComponent<BlocStatusProps> = forwardRef(
   const source = statuses[Statuses.All_In]
 
   // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-  // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+  // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
   const params = point.params
-  const seatShiftActual = point.seatShiftActual
-  const seatShiftTarget = point.seatShiftTarget
   const seatShiftTimeline = point.seatShiftTimeline
-  const spreadingTimeline = point.spreadingTimeline
 
   const containerStyle = useAnimatedStyle(() => {
-    const coords = getPointCoordinates(
-      params.value,
-      seatShiftActual,
-      seatShiftTarget,
-      seatShiftTimeline,
-      spreadingTimeline,
-    )
+    const coords = getPointCoordinates(params.value, seatShiftTimeline)
     const opacity = visibility.value * rotateTranslate.value
     const translateX = coords.translateX * rotateTranslate.value
     const translateY = coords.translateY * rotateTranslate.value
