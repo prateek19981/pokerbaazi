@@ -235,46 +235,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       return
     }
 
-    if (params.isZoomGame) {
-      // Case - disconnection when user is in sitOut
-      // hiding Table Closed message for Flash if getting table-init for that table
-      modals.tourneyMessage?.current?.hide()
-    }
-
-    if (params.isAllInFold && params.userSeated && store.AppStateStore.showAofInfoStackPopUp) {
-      store.AppStateStore.updateAoFStackInfoPopUpCount()
-      modals.tableInfo.current.show({
-        header: translate('pokerTable.aofHeader'),
-        message: [
-          {
-            image: images['image_aof_rule_1'],
-            text: translate('pokerTable.aofRule1')
-          },
-          {
-            image: images['image_aof_rule_2'],
-            text: translate('pokerTable.aofRule2')
-          },
-          {
-            image: images['image_aof_rule_3'],
-            text: translate('pokerTable.aofRule3')
-          },
-          {
-            image: images['image_aof_rule_4'],
-            text: translate('pokerTable.aofRule3')
-          }
-        ],
-        imageRatio: 3,
-        imageWidth: 48,
-        imageHeight: 48,
-        headerBackground: images['image_aof_header_bg'],
-        leftAlign: true,
-        buttons: [
-          { label: 'Okay', handler: () => modals.tableInfo.current?.hide() },
-        ],
-      })
-    }
-
-    const currentUserData = seats.find(user => user.seatId === params.userSeatId)
     currentUserSeatedRef.current = params.userSeated
 
     potsRef.current = [...params.gamePots]
@@ -294,8 +254,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     // Formatting total pot amount
     const totalPotAmount = store.PokerTables.getFormattedBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, gameState?.isTourney)
     const hideTotalPot = params.gameTotalPotAmount === 0
-
-    if (params.isZoomGame && params.userSeated) await blocks.player?.current?.showPlaceholder(currentUserData)
 
     shiftSeats(false, params.userSeatId)
 
@@ -649,9 +607,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         (async () => {
           try {
-            if (!params.isExtraTimer && gameState.turnSeatId !== params.spinnerInfo.turnSeatId) {
-              blocks.player?.current?.getByIndex(params.spinnerInfo.turnSeatId)?.flip(shouldAnimate)?.then(() => {})
-            }
             await blocks.timing?.current?.getByIndex()?.show
             (
               shouldAnimate,
@@ -916,8 +871,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         })
 
         const currentUserData = seats.find(user => user.seatId === params.userSeatId)
-
-        if (!table.isTutorial && currentUserData) await blocks.player?.current?.showPlaceholder(currentUserData)
 
         shiftSeats(false, params.userSeatId)
 

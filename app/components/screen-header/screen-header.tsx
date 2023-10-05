@@ -79,7 +79,7 @@ const UserAvatarComponent = observer((props: any) => {
     <CustomTouchableOpacity testID='left-drawer-avatar'
       style={[styles.UserAvatarComponentContainer, leftContainerStyle]}
       onPress={onAvatarPress}>
-      <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
+      <IconAvatar icon={avatarImage} showRing={true} style={styles.IconAvatar} />
       {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       {showUsername &&
         <View style={styles.UserNameContainer}>

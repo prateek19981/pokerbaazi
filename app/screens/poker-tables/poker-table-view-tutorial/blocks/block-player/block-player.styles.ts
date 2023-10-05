@@ -25,30 +25,6 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  Avatar: {
-    position: 'absolute',
-    overflow: 'hidden',
-    zIndex: Z_INDEX_BLOCKS.PLAYER,
-    width: PLAYER_WIDTH,
-    height: PLAYER_WIDTH,
-    transform: [{ translateY: PLAYER_WIDTH * 0.0125 }],
-    backgroundColor: colors.palette.black1A,
-    borderRadius: PLAYER_WIDTH / 2,
-  },
-
-  Flare: {
-    position: 'absolute',
-    width: PLAYER_WIDTH,
-    height: PLAYER_WIDTH,
-  },
-
-  Backer: {
-    marginHorizontal: PLAYER_WIDTH * 0.0375,
-    marginTop: PLAYER_WIDTH * 0.0125,
-    width: PLAYER_WIDTH * 0.925,
-    height: PLAYER_WIDTH * 0.925,
-  },
-
   Username: {
     marginHorizontal: 3 * Device.tableScale,
     color: colors.palette.white,

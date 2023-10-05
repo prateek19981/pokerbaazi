@@ -430,7 +430,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={onPressUserInfo}>
-        <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} />
+        <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} showRing={true} />
         <View style={styles.UserDetails}>
           <CustomText style={styles.UserNickname}>{authDetails.userNickname}</CustomText>
           {/* <View style={styles.UserLevel}> */}

@@ -1,0 +1,51 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { Z_INDEX_BLOCKS } from '../../../../poker-table-view.config'
+import { colors, fonts } from '@theme'
+import { Device } from '@utils'
+import { BADGE_DIVIDER_HEIGHT, BADGE_HEIGHT, BADGE_TEXT_HEIGHT, PLAYER_WIDTH } from '../../block-player.styles'
+
+export const styles = StyleSheet.create({
+  Badge: {
+    zIndex: Z_INDEX_BLOCKS.PLAYER,
+    position: 'absolute',
+    top: PLAYER_WIDTH * 0.90,
+    backgroundColor: colors.palette.black1,
+    height: BADGE_HEIGHT,
+    width: PLAYER_WIDTH,
+    borderRadius: 6 * Device.tableScale,
+    borderWidth: 1.3 * Device.tableScale,
+    borderColor: colors.palette.grey70,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  CommonBadgeText: {
+    textAlign: 'center',
+    fontFamily: fonts.regular,
+    height: BADGE_TEXT_HEIGHT,
+    lineHeight: BADGE_TEXT_HEIGHT,
+    width: 60 * Device.tableScale,
+  } as TextStyle,
+
+  Username: {
+    color: colors.palette.white,
+    fontSize: 10 * Device.tableScale,
+    paddingHorizontal: 3 * Device.tableScale,
+  } as TextStyle,
+
+  Balance: {
+    color: colors.palette.yellow0B,
+    fontSize: 11 * Device.tableScale,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  AmountBB: {
+    fontSize: 8.5 * Device.tableScale,
+  } as TextStyle,
+
+  Divider: {
+    height: BADGE_DIVIDER_HEIGHT,
+    position: 'absolute',
+    width: '80%',
+  },
+})

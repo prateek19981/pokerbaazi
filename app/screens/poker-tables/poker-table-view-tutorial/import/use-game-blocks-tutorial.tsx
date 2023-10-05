@@ -25,7 +25,6 @@ import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view-tutorial.co
 import { PlayerPoints } from './use-game-points'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { Logger } from '@services'
 
 const FADE_DURATION = 200 // Should be same as blocker show/hide duration
 

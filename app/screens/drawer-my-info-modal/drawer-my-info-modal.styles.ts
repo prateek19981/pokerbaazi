@@ -1,12 +1,41 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 
-export const AVATAR_BASE_RADIUS = 70
+export const AVATAR_BASE_RADIUS = 80
+
+const AVATAR_BG_ADJUSTMENT = 50
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  BlurView: {
+    width: '100%',
+    height: '100%',
+    position: 'absolute',
+    backgroundColor: colors.palette.black50
+  } as ViewStyle,
+
+  BlurViewAndroid: {
+    width: '100%',
+    height: '100%',
+    position: 'absolute',
+    backgroundColor: colors.palette.blackT85
+  } as ViewStyle,
+
+  SelectedAvatarBG: {
+    width: Device.screenWidth,
+    height: Device.screenHeight + AVATAR_BG_ADJUSTMENT,
+    top: -AVATAR_BG_ADJUSTMENT,
+    position: 'absolute',
+  } as ImageStyle,
+
+  HeaderContainer: {
+    backgroundColor: colors.palette.blackT30
   } as ViewStyle,
 
   IconContainer: {
@@ -24,6 +53,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     margin: 8,
     borderRadius: AVATAR_BASE_RADIUS / 2,
     overflow: 'hidden'
+  } as ViewStyle,
+
+  AvatarContainer: {
+    marginLeft: 12,
+    marginRight: 12,
+    marginVertical: 12,
   } as ViewStyle,
 
   AvatarImage: {
@@ -67,15 +102,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   Footer: {
-    height: 86,
-    alignItems: 'center'
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    width: Device.screenWidth,
+    paddingBottom: Device.insetBottom || 14,
+    alignItems: 'center',
   } as ViewStyle,
 
   ButtonContainer: {
-    width: 192,
-    height: 45,
-    borderRadius: 5,
-    marginTop: 19,
+    width: 200,
+    height: 50,
+    borderRadius: 12,
+    marginTop: 14,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: isDark ? colors.palette.green04 : colors.palette.blue04,
@@ -96,5 +135,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   DisabledButtonText: {
     color: colors.palette.gray5e
   } as TextStyle,
+
+  SelectedAvatar: {
+    width: 150,
+    height: 150,
+    marginTop: 20,
+    marginBottom: 20,
+  } as ImageStyle,
+
+  CarouselStyle: {
+    width: Device.screenWidth,
+    flex: 1,
+  } as ViewStyle,
+
+  ListContainer: {
+    paddingBottom: (Device.insetBottom || 14) + 50
+  } as ViewStyle
 
 })

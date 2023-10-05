@@ -5,4 +5,5 @@ export interface IconAvatarProps {
   animated?: boolean
   style?: StyleProp<ImageStyle>
   onPress?: () => void
+  showRing?: boolean
 }

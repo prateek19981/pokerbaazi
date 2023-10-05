@@ -11,6 +11,7 @@ export const setAvatarImages = (avatarImages: any) => {
 }
 
 export const getAvatarIcon = (avatarId = 1) => {
+  avatarId = Number(avatarId % 29)
   const _images = { ...images, ..._avatarImages }
   return _images[`image_avatar_${avatarId}`] ?? images['image_avatar_1']
 }

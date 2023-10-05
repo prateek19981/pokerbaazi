@@ -753,7 +753,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             <View style={styles.ImageContainer}>
               <View style={styles.BlackImageContainer} />
               <IconAvatar ref={avatarRef} icon={getAvatarIcon(0, store)} style={styles.PlayerIconStyle} />
-              <CustomImage style={styles.SunFlareImage} source={images['image_sun_flare']} />
+              <CustomImage style={styles.SunFlareImage} source={images.image_frame_avatar} />
               <CustomTouchableOpacity ref={editAvatarRef} style={styles.EditAvatarContainer} onPress={onPressUserInfo}>
                 <CustomImage source={images['image_edit_avatar']} style={styles.EditAvatar}/>
               </CustomTouchableOpacity>

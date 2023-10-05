@@ -1,18 +1,41 @@
 import React, { useCallback, useMemo, useRef, useState } from 'react'
-import { ScrollView, View } from 'react-native'
+import { FlatList, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomPressable, CustomText, CustomTouchableOpacity, Icon, IconAvatar, icons, LoadProgress, ScreenHeader } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, icons, LoadProgress, ScreenHeader } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
-import { makeStyles } from './drawer-my-info-modal.styles'
+import { AVATAR_BASE_RADIUS, makeStyles } from './drawer-my-info-modal.styles'
 import { Device } from '@utils'
+import { BlurView } from '@react-native-community/blur'
 
 export interface DrawerMyInfoModalProps {
   route?: any
 }
+
+const Footer = ({ disabled, onChangePress }) => {
+
+  const Container = Device.isIOS ? BlurView : View
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <Container style={styles.Footer} blurType={'extraDark'} blurAmount={10}>
+      <CustomTouchableOpacity
+        disabled={disabled}
+        style={[styles.ButtonContainer, disabled && styles.DisabledButtonContainer]}
+        onPress={onChangePress}
+      >
+        <CustomText style={styles.ButtonText}>Change Avatar</CustomText>
+      </CustomTouchableOpacity>
+    </Container>
+  )
+}
+
+const COLUMNS = Math.floor(Device.screenWidth / (AVATAR_BASE_RADIUS + 24))
 
 export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> = observer(({ route }) => {
   const { colors, isDark } = useTheme()
@@ -24,8 +47,10 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
   const navigation = useNavigation()
 
   const { isUpdatingProfileDetails } = store.UserStore
-  const authDetails = store.AuthStore
   const disabledAvatars = store.AppStaticConfigStore.userAvatarConfig.disabledAvatars
+  const currentAvatarImage = store.AuthStore.avatarImage
+
+  const [currentSelectedIcon, setCurrentSelectedIcon] = useState(currentAvatarImage)
 
   const availableIcons = useMemo(() => {
     return Object.keys(icons).filter(iconKey => !disabledAvatars.length || !disabledAvatars.includes(Number(iconKey.replace('image_avatar_', ''))))
@@ -36,62 +61,44 @@ export const DrawerMyInfoModal: React.FunctionComponent<DrawerMyInfoModalProps> 
     goBackRoute ? navigation.navigate(goBackRoute, goBackRouteParams) : navigation.goBack()
   }).current
 
-  const [currentSelectedIcon, setCurrentSelectedIcon] = useState(authDetails.avatarImage)
+  const renderItem = useCallback(({ item }) => {
+    const isSelected = currentSelectedIcon === item
+    const onPress = () => { setCurrentSelectedIcon(item) }
+    return (
+      <CustomTouchableOpacity onPress={onPress} style={styles.AvatarContainer}>
+         {isSelected ? <View style={styles.Overlay}/> : null}
+        <IconAvatar showRing={isSelected} style={styles.AvatarImage} icon={item} />
+      </CustomTouchableOpacity>
+    )
+  }, [currentSelectedIcon])
 
-  const updateIcon = async () => {
-    if (currentSelectedIcon !== authDetails.avatarImage) {
+  const onChangePress = useCallback(async () => {
+    const currentAvatarImage = store.AuthStore.avatarImage
+    if (currentSelectedIcon !== currentAvatarImage) {
       const avatarId = Number(currentSelectedIcon.split('_')?.[2])
       await store.UserStore.updateProfileDetails({ avatar_img: avatarId })
       onBackButtonPress()
     }
-  }
-
-  const LeftComponent = useMemo(() => (
-    <CustomTouchableOpacity onPress={onBackButtonPress}>
-      <Icon name={'header-cross'} size={28} color={colors.palette.white} />
-    </CustomTouchableOpacity>
-  ), [])
-
-  const Footer = useCallback(() => {
-    const disabled = currentSelectedIcon === authDetails.avatarImage
-    return (
-      <CardView style={styles.Footer}>
-        <CustomPressable
-          disabled={disabled}
-          animated={true}
-          style={disabled ? [styles.ButtonContainer, styles.DisabledButtonContainer] : styles.ButtonContainer}
-          onPress={updateIcon}
-        >
-          <CustomText style={styles.ButtonText}>Change Avatar</CustomText>
-        </CustomPressable>
-      </CardView>
-    )
-  }, [currentSelectedIcon, isDark])
-
-  const Overlay = useMemo(() => {
-    return (
-      <>
-        <View style={styles.Overlay}/>
-        <View style={styles.OverlayView}>
-          <Icon name={'tick'} size={22} style={styles.TickIcon}/>
-        </View>
-      </>
-    )
-  }, [])
+  }, [currentSelectedIcon])
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader isModal={Device.isIOS} title={'Select Avatar'} leftComponent={LeftComponent} onBackButtonPress={onBackButtonPress}/>
+      <CustomImage style={styles.SelectedAvatarBG} resizeMode={'cover'} source={icons[currentSelectedIcon.toLowerCase()]} />
+      {Device.isIOS
+        ? <BlurView style={styles.BlurView} blurType={'extraDark'} blurAmount={10}/>
+        : <View style={styles.BlurViewAndroid}/>
+      }
+      <ScreenHeader isModal={Device.isIOS} title={'Select Avatar'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer}/>
       {isUpdatingProfileDetails ? (<LoadProgress visible={true} absoluteCenter={true}/>) : null}
-      <ScrollView contentContainerStyle={styles.IconContainer}>
-        {availableIcons.map((icon) => (
-          <CustomTouchableOpacity key={icon} style={styles.Icon} onPress={() => setCurrentSelectedIcon(icon)}>
-            {currentSelectedIcon === icon ? Overlay : null}
-            <IconAvatar style={styles.AvatarImage} icon={icon} />
-          </CustomTouchableOpacity>)
-        )}
-      </ScrollView>
-      <Footer/>
+      <IconAvatar showRing={true} style={styles.SelectedAvatar} icon={currentSelectedIcon} />
+      <FlatList
+        data={availableIcons}
+        renderItem={renderItem}
+        numColumns={COLUMNS}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.ListContainer}
+      />
+      <Footer disabled={currentSelectedIcon === currentAvatarImage} onChangePress={onChangePress} />
     </View>
   )
 })

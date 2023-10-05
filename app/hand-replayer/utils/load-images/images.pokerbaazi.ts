@@ -84,7 +84,7 @@ export const images = {
   image_avatar_5: getImageSource(require('./assets/avatar/avatar-5.webp')),
   image_avatar_6: getImageSource(require('./assets/avatar/avatar-6.webp')),
 
-  image_sun_flare: getImageSource(require('../../views/replayer/hooks/blocks/block-player/assets/sun-flare.png')),
+  image_frame_avatar: getImageSource(require('../../views/replayer/hooks/blocks/block-player/assets/avatar-ring.webp')),
   image_divider: getImageSource(require('../../views/replayer/hooks/blocks/block-player/assets/divider.png')),
   image_player_blackout: getImageSource(require('../../views/replayer/hooks/blocks/block-player/assets/blackout.webp')),
   image_sitting_out: getImageSource(require('../../views/replayer/hooks/blocks/block-player/assets/sitting-out.png')),

@@ -1,23 +1,19 @@
-import React, { forwardRef, useRef, useImperativeHandle, Ref } from 'react'
-import Animated, { useAnimatedStyle, useSharedValue, SharedValue } from 'react-native-reanimated'
-import { styles, SEAT_SIZE } from './seat-buttons.styles'
-import { SEAT_TYPES, ALL_SEAT_TYPES, SeatType } from './seat-buttons.assets'
+import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import Animated from 'react-native-reanimated'
+import { SEAT_SIZE, styles } from './seat-buttons.styles'
+import { ALL_SEAT_TYPES, SEAT_TYPES, SeatType } from './seat-buttons.assets'
 import { DURATION_TYPE } from '../../../poker-table-view.config'
-import { Device, TOGGLE, RANDOM, animateTiming } from '@utils'
-import { ReanimatedCustomImage } from '@components'
+import { RANDOM, TOGGLE } from '@utils'
+import { CustomImage } from '@components'
+import { View } from 'react-native'
 
 export {
   SeatType,
   SEAT_SIZE
 }
 
-export interface SeatButtonVars {
-  visibilityProgress: SharedValue<number>,
-}
-
 export interface SeatButtonRef {
   reset: () => void,
-  getVariables?: () => SeatButtonVars,
   getVisibility?: () => boolean
   setVisibility?: (animate: boolean, value: boolean) => Promise<void>
   getType?: () => SeatType,
@@ -33,40 +29,24 @@ export interface SeatButtonProps {
   ref: Ref<SeatButtonRef>
 }
 
+const SHOW_NATIVE_PROPS = { display: 'flex', position: 'absolute' }
+const HIDE_NATIVE_PROPS = { display: 'none', position: 'relative' }
+
 export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButtonRef>) => {
-  const { visibility = false, type = SeatType.None, blocksNotInitialized, duration: DURATION } = props
+  const { visibility = false, type = SeatType.None } = props
 
   const typeImageSource = SEAT_TYPES[type]
 
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
-
-  const typeValueRef = useRef<SeatType>(type)
+  const seatButtonRef = useRef(null)
   const typeImageRef = useRef(null)
-  const visibilityValueRef = useRef<boolean>(visibility)
 
-  const containerStyle = useAnimatedStyle(() => {
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity: visibilityProgress.value,
-      transform: [
-        { scale: visibilityProgress.value },
-      ]
-    } : {
-      opacity: visibilityProgress.value,
-      scaleX: visibilityProgress.value,
-      scaleY: visibilityProgress.value,
-    }
-  })
+  const visibilityValueRef = useRef<boolean>(visibility)
+  const typeValueRef = useRef<SeatType>(type)
 
   useImperativeHandle(ref, () => ({
     reset: () => {
-      visibilityProgress.value = 0
+      seatButtonRef.current?.setNativeProps(HIDE_NATIVE_PROPS)
       visibilityValueRef.current = false
-    },
-
-    getVariables: () => {
-      return {
-        visibilityProgress,
-      }
     },
 
     getVisibility: () => {
@@ -77,10 +57,9 @@ export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButto
       if (visibilityValueRef.current === value && value !== TOGGLE) {
         return
       }
-      const toValue = value ? 1 : 0
+
       visibilityValueRef.current = value = (value === TOGGLE) ? !visibilityValueRef.current : value
-      // animationConfig = { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE }
-      await animateTiming(visibilityProgress, toValue, animate && { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })
+      seatButtonRef.current?.setNativeProps(value ? SHOW_NATIVE_PROPS : HIDE_NATIVE_PROPS)
     },
 
     getType: () => typeValueRef.current,
@@ -99,6 +78,8 @@ export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButto
   }))
 
   return (
-    <ReanimatedCustomImage ref={typeImageRef} style={[styles.Container, containerStyle]} source={typeImageSource} />
+    <View ref={seatButtonRef} style={styles.Container}>
+      <CustomImage ref={typeImageRef} style={styles.Seat} source={typeImageSource} />
+    </View>
   )
 })

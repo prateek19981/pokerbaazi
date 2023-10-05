@@ -21,7 +21,7 @@ const getUserAvatars = () => {
 export const icons = getUserAvatars()
 
 export const IconAvatar = forwardRef((props: IconAvatarProps, ref) => {
-  const { icon, style, animated } = props
+  const { icon, style, animated, showRing = false } = props
   const imageRef = useRef(null)
   const iconSource = icons[icon.toLowerCase()]
 
@@ -43,7 +43,8 @@ export const IconAvatar = forwardRef((props: IconAvatarProps, ref) => {
   } else {
     return (
       <View {...props} style={[styles.Container, style]}>
-        {iconSource ? <CustomImage ref={imageRef} style={styles.Avatar} source={iconSource}/> : null}
+        {iconSource ? <CustomImage ref={imageRef} style={showRing ? styles.AvatarWithRing : styles.Avatar} source={iconSource}/> : null}
+        {showRing ? <CustomImage source={images.image_frame_avatar} style={styles.AvatarFrame} /> : null}
       </View>
     )
   }

@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '../../../../../theme'
 import { Device } from '../../../../../utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
@@ -25,20 +25,29 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  Avatar: {
+  AvatarContainer: {
     position: 'absolute',
     overflow: 'hidden',
     zIndex: Z_INDEX_BLOCKS.PLAYER,
     width: PLAYER_WIDTH,
     height: PLAYER_WIDTH,
-    transform: [{ translateY: PLAYER_WIDTH * 0.0125 }],
     backgroundColor: colors.palette.black1A,
+    borderRadius: PLAYER_WIDTH / 2,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  AvatarRing: {
+    position: 'absolute',
+    width: PLAYER_WIDTH,
+    height: PLAYER_WIDTH,
     borderRadius: PLAYER_WIDTH / 2,
   },
 
-  Backer: {
+  Avatar: {
     width: PLAYER_WIDTH,
     height: PLAYER_WIDTH,
+    borderRadius: PLAYER_WIDTH / 2,
   },
 
   Username: {

@@ -44,7 +44,7 @@ export const initRemoteImages = () => {
 }
 
 export const getAvatarIcon = (avatarId = 1, store: any = null) => {
-  avatarId = Number(avatarId)
+  avatarId = Number(avatarId % 29)
 
   const userAvatarConfig = store?.AppStaticConfigStore?.userAvatarConfig
   if (userAvatarConfig?.disabledAvatars) {

@@ -240,7 +240,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             <View style={styles.ImageContainer}>
               <View style={styles.BlackImageContainer} />
               <IconAvatar ref={avatarRef} icon={getAvatarIcon(0, store)} style={styles.PlayerIconStyle} />
-              <CustomImage style={styles.SunFlareImage} source={images['image_sun_flare']} />
+              <CustomImage style={styles.SunFlareImage} source={images.image_frame_avatar} />
             </View>
             <View style={styles.UserDetailView}>
               <View style={styles.UserNameLevelContainer}>

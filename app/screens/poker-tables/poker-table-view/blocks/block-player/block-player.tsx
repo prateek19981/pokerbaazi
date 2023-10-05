@@ -1,29 +1,24 @@
-import React, { forwardRef, useRef, useCallback, useImperativeHandle, ForwardedRef, Ref, useMemo } from 'react'
-import { StyleProp, ViewStyle, Pressable, View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 'react-native-reanimated'
-
-import { colors } from '@theme'
+import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useMemo, useRef } from 'react'
+import { Pressable, ViewStyle } from 'react-native'
+import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { useStores } from '@models'
-import { CustomImage, CustomTextInput } from '@components'
-import { Device, images, getAvatarIcon, TOGGLE, animateTiming } from '@utils'
+import { Device, TOGGLE } from '@utils'
 
-import { styles, PLAYER_HEIGHT } from './block-player.styles'
-import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
+import { styles } from './block-player.styles'
+import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view.config'
 import { SeatButton, SeatButtonRef } from './seat-buttons/seat-buttons'
-import { StatusLabels, StatusLabelsRef, BlockPlayerTurnsBadge } from './status-labels/status-labels'
+import { BlockPlayerTurnsBadge, StatusLabels, StatusLabelsRef } from './status-labels/status-labels'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { BountyChips, BountyChipsRef } from './bounty-chips/bounty-chips'
 import { LayoutType } from '../../import/use-game-points-layout'
-import { Logger } from '@baazi-games/rn-services-logger'
+import { Seat, SeatRef, WinType, WinTypeRef } from './components'
 
 export interface BlockPlayerProps {
   username?: string
   balance?: string
   avatar?: number
   point: AnimatedPoint
-  visibility?: boolean
-  style?: StyleProp<ViewStyle>
   seatIndex?: number
   duration: DURATION_TYPE
   blocksNotInitialized: Animated.SharedValue<boolean>,
@@ -39,7 +34,6 @@ export interface BlockPlayerRef {
   setAvatar?: (avatarId: number) => void
   getVisibility?: () => boolean
   setVisibility?: (animate: boolean, value: boolean) => Promise<void>
-  bump: (animate?: boolean) => Promise<void>
   flip: (animate?: boolean) => Promise<void>
   getSeat(): SeatButtonRef,
   getStatus(): StatusLabelsRef
@@ -66,41 +60,16 @@ export { BlockPlayerTurnsBadge }
 
 export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRef<BlockPlayerRef>) => {
 
-  const { style } = props
-  const { username = 'User', balance = '100.00', avatar = 1, point, visibility = false, onPress, seatIndex = -1, duration: DURATION, blocksNotInitialized } = props
+  const { point, onPress, seatIndex = -1, duration: DURATION, blocksNotInitialized } = props
   const store = useStores()
-
-  const imageSource = images[getAvatarIcon()]
-  const flareSource = images['image_sun_flare']
-  const dividerSource = images['image_divider']
-  const backgroundSource = images['image_winner_background']
-
-  const imageRef = useRef(null)
 
   const seatRef = useRef<SeatButtonRef>(null)
   const statusRef = useRef<StatusLabelsRef>(null)
   const bountyChipRef = useRef<BountyChipsRef>(null)
 
-  const typesRef = useRef(null)
-  const usernameValue = useRef(username)
-  const usernameText = useRef(username)
-  const balanceValue = useRef(`${balance}`)
+  const playerSeatRef = useRef<SeatRef>(null)
+  const winTypeRef = useRef<WinTypeRef>(null)
 
-  const usernameRef = useRef(null)
-  const balanceRef = useRef(null)
-
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
-  const scaleProgress = useSharedValue(0, true)
-  const flipProgress = useSharedValue(0, true)
-  const typesProgress = useSharedValue(0, true)
-
-  const badgeColor = useSharedValue(colors.palette.grey70, true)
-
-  const avatarValueRef = useRef<number>(avatar)
-  const visibilityValueRef = useRef<boolean>(visibility)
-
-  // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-  // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
   const params = point.params
   const seatShiftActual = point.seatShiftActual
   const seatShiftTarget = point.seatShiftTarget
@@ -116,153 +85,63 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       seatShiftTimeline,
       spreadingTimeline,
     )
-    const scaleValue = interpolate(scaleProgress.value, [0, 0.3, 1], [1, 1.15, 1])
 
     return Device.isIOS || blocksNotInitialized.value ? {
       transform: [
         { translateX: coords.translateX },
         { translateY: coords.translateY + 15 * Device.tableScale },
-        { scale: scaleValue },
       ],
     } : {
       translateX: coords.translateX,
       translateY: coords.translateY + 15 * Device.tableScale,
-      scaleX: scaleValue,
-      scaleY: scaleValue,
     }
   })
-
-  const playerStyle = useAnimatedStyle(() => {
-
-    const scale = interpolate(visibilityProgress.value, [0, 1], [0.75, 1])
-
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity: visibilityProgress.value,
-      transform: [{ scale }],
-    } : {
-      opacity: visibilityProgress.value,
-      scaleX: scale,
-      scaleY: scale,
-    }
-  })
-
-  const avatarStyle = useAnimatedStyle(() => {
-    const rotate = interpolate(flipProgress.value, [0, 0.5, 0.5, 1], [0, -90, 90, 0])
-    return {
-      transform: [
-        { rotateY: `${rotate}deg` },
-        { perspective: 1000 }
-      ],
-    }
-  })
-
-  const badgeStyle = useAnimatedStyle(() => {
-    return {
-      borderColor: badgeColor.value,
-    }
-  })
-
-  const typesStyle = useAnimatedStyle(() => {
-    const opacity = interpolate(typesProgress.value, [0, 1], [0, 1])
-    const scale = interpolate(typesProgress.value, [0, 1], [0, 1])
-    const translateY = interpolate(typesProgress.value, [0, 1], [0, PLAYER_HEIGHT * 0.25])
-
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity,
-      transform: [{ scale }, { translateY }],
-    } : {
-      opacity,
-      translateY,
-      scaleX: scale,
-      scaleY: scale,
-    }
-  }, [])
 
   // Externally exposed methods
   useImperativeHandle(ref, () => ({
 
     getUsername: () => {
-      return usernameValue.current
+      return playerSeatRef.current?.getUsername()
     },
 
     setUsername: (value: string) => {
-      usernameValue.current = value
-
-      if (value.length > 10) {
-        value = value.substring(0, 7).replace(/\s*$/, '') + '...'
-      }
-      if (value !== usernameText.current) {
-        usernameText.current = value
-        usernameRef?.current?.setNativeProps({ text: `${value}`, })
-      }
+      playerSeatRef.current.setUsername(value)
     },
 
     getBalance: () => {
-      return balanceValue.current
+      return playerSeatRef.current?.getBalance()
     },
 
     setBalance: (value: string) => {
-      if (value !== balanceValue.current) {
-        balanceValue.current = value
-        balanceRef?.current?.setNativeProps({ text: `${value || 0}`, })
-      }
+      playerSeatRef.current?.setBalance(value)
     },
 
     getAvatar: () => {
-      return avatarValueRef.current
+      return playerSeatRef.current?.getAvatar()
     },
 
     setAvatar: (avatarId: number) => {
-      Logger.log(`block-player setAvatar fn avatarId ${avatarId} current avatar id - ${avatarValueRef.current}`)
-      if (imageRef.current && (avatarId !== avatarValueRef.current)) {
-        Logger.log(`setting avatar`)
-        const source = images[getAvatarIcon(avatarId, store)]
-        avatarValueRef.current = avatarId
-        imageRef.current?.setNativeProps({ source })
-      }
+      playerSeatRef.current?.setAvatar(avatarId)
     },
 
     getVisibility: () => {
-      return visibilityValueRef.current
+      return playerSeatRef.current?.getVisibility()
     },
 
     setVisibility: async (animate, value: boolean | typeof TOGGLE) => {
-      Logger.log(`block-player setVisibility fn animate - ${animate} value - ${value} toggle - ${value === TOGGLE}`)
-      if (visibilityValueRef.current !== value || value === TOGGLE) {
-        visibilityValueRef.current = value = (value === TOGGLE) ? !visibilityValueRef.current : value
-        await animateTiming(visibilityProgress, value ? 1 : 0, animate && { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })
-      }
-    },
-
-    bump: async (animate = true): Promise<void> => {
-      const duration = DURATION.WINNER_BUMP_DURATION
-      const delay = DURATION.WINNER_BUMP_DELAY
-
-      scaleProgress.value = 0
-      await animateTiming(scaleProgress, 1, animate && { delay, duration, easing: Easing.linear })
+      playerSeatRef.current?.setVisibility(value)
     },
 
     flip: async (animate = true): Promise<void> => {
-      const duration = 250
-
-      flipProgress.value = 0
-
-      await animateTiming(flipProgress, 1, animate && { duration, easing: Easing.linear })
+      await playerSeatRef.current?.flip(animate)
     },
 
-    updateBorder: async (color?: string) => {
-      badgeColor.value = color || colors.palette.grey70
+    updateBorder: (color?: string) => {
+      playerSeatRef.current?.updateBorder(color)
     },
 
     handStrength: async (animate, types: []) => {
-      const value = types.filter((type: string) => type && type.length)
-      typesRef?.current?.setNativeProps({ text: value.join('\n'), })
-
-      if (value.length) {
-        await animateTiming(typesProgress, 1, animate && { duration: 250, easing: Easing.linear })
-      } else {
-        await animateTiming(typesProgress, 0, animate && { duration: DURATION.RESET, easing: Easing.linear })
-      }
+      await winTypeRef.current?.handStrength(animate, types)
     },
 
     getSeat: () => seatRef.current,
@@ -279,25 +158,12 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
   return (
     <>
-      <AnimatedPress testID={`game-table-block-player-${seatIndex}`} style={[styles.Container, style, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance}>
+      <AnimatedPress testID={`game-table-block-player-${seatIndex}`} style={[styles.Container, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance}>
         <SeatButton duration={DURATION} ref={seatRef} blocksNotInitialized={blocksNotInitialized} />
-        <Animated.View style={[styles.TypesContainer, typesStyle]}>
-          <CustomImage style={styles.TypesBackground} resizeMode={'stretch'} source={backgroundSource} />
-          <CustomTextInput style={styles.Types} ref={typesRef} editable={false} multiline={true} numberOfLines={2} underlineColorAndroid={null}/>
-        </Animated.View>
-        <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
-          <Animated.View style={[styles.Avatar, avatarStyle]}>
-            <CustomImage style={styles.Flare} resizeMode={'contain'} source={flareSource} />
-            <CustomImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />
-          </Animated.View >
-          <Animated.View style={[styles.Badge, badgeStyle]} pointerEvents={'none'}>
-            <CustomTextInput ref={usernameRef} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null} />
-            <CustomImage source={dividerSource} style={styles.Divider} />
-            <CustomTextInput ref={balanceRef} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null} />
-          </Animated.View>
-        </Animated.View>
+        <WinType ref={winTypeRef} blocksNotInitialized={blocksNotInitialized} />
+        <Seat ref={playerSeatRef} />
       </AnimatedPress>
-      <StatusLabels ref={statusRef} style={[styles.Container, style, containerStyle]} duration={DURATION} blocksNotInitialized={blocksNotInitialized}>
+      <StatusLabels ref={statusRef} style={[styles.Container, containerStyle]} duration={DURATION} blocksNotInitialized={blocksNotInitialized}>
         <BountyChips key={seatIndex} duration={DURATION} ref={bountyChipRef} blocksNotInitialized={blocksNotInitialized}/>
       </StatusLabels>
     </>
@@ -314,21 +180,14 @@ export interface BlockPlayerPlaceholderRef {
 
 export interface BlockPlayerPlaceholderProps {
   points: PlayerPoints
+  blocksNotInitialized: Animated.SharedValue<boolean>
 
 }
 export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderProps, ref: ForwardedRef<BlockPlayerPlaceholderRef>) => {
 
   const { points } = props
-  const store = useStores()
 
-  const imageSource = images[getAvatarIcon()]
-  const flareSource = images['image_sun_flare']
-  const dividerSource = images['image_divider']
-
-  const containerRef = useRef(null)
-  const imageRef = useRef(null)
-  const balanceRef = useRef(null)
-  const usernameRef = useRef(null)
+  const playerSeatRef = useRef<SeatRef>(null)
 
   const containerStyle = useMemo(() => {
 
@@ -349,43 +208,25 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
   useImperativeHandle(ref, () => ({
 
     setUsername: (value: string) => {
-      if (value.length > 10) {
-        value = value.substring(0, 7).replace(/\s*$/, '') + '...'
-      }
-      usernameRef?.current?.setNativeProps({ text: `${value}`, })
+      playerSeatRef.current?.setUsername(value)
     },
 
     setBalance: (value: string) => {
-      balanceRef?.current?.setNativeProps({ text: `${value || 0}` })
+      playerSeatRef.current?.setBalance(value)
     },
 
     setAvatar: (avatarId: number) => {
-      const source = images[getAvatarIcon(avatarId, store)]
-      imageRef.current?.setNativeProps({ source })
+      playerSeatRef.current?.setAvatar(avatarId)
     },
 
     setVisibility: (value:boolean) => {
-      if (value) {
-        containerRef.current?.setNativeProps({ display: 'flex', position: 'absolute' })
-      } else {
-        containerRef.current?.setNativeProps({ display: 'none', position: 'relative' })
-      }
+      playerSeatRef.current?.setVisibility(value)
     },
 
   }))
 
   return (
-    <View testID='game-table-block-player-placeholder' ref={containerRef} pointerEvents={'none'} style={[styles.Players, containerStyle]}>
-      <View style={[styles.Avatar, { transform: [{ translateY: -0.0125 }] }]}>
-        <CustomImage style={styles.Flare} resizeMode={'contain'} source={flareSource} />
-        <CustomImage style={styles.Backer} resizeMode={'contain'} source={imageSource} ref={imageRef} />
-      </View >
-      <View style={styles.Badge} pointerEvents={'none'}>
-        <CustomTextInput ref={usernameRef} numberOfLines={1} style={styles.Username} editable={false} underlineColorAndroid={null} />
-        <CustomImage source={dividerSource} style={styles.Divider} />
-        <CustomTextInput ref={balanceRef} numberOfLines={1} style={styles.Balance} editable={false} underlineColorAndroid={null} />
-      </View>
-    </View>
+    <Seat ref={playerSeatRef} containerStyle={containerStyle} testID={'game-table-block-player-placeholder'} />
   )
 
 })

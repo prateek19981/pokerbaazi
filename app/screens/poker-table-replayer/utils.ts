@@ -1,6 +1,7 @@
 import { images } from '@utils'
 
 export const getUserAvatar = (avatarId: number) => {
+  avatarId = Number(avatarId % 29)
   const key = `image_avatar_${avatarId}`
 
   if (images?.[key]?.uri) {

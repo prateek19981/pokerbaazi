@@ -1,5 +1,5 @@
 import { delay } from '@utils'
-import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
 import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
@@ -49,6 +49,7 @@ export interface BlockPlayersRef {
 }
 
 const DefaultAvatar = getAvatarIcon()
+const avatarRing = images.image_frame_avatar
 
 export type { BlockPlayerTurnsBadge }
 
@@ -211,8 +212,9 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
           <CustomTextInput style={styles.Types} ref={typesRef} editable={false} multiline={true} numberOfLines={2} />
         </Animated.View>
         <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
-          <View style={styles.Avatar}>
-            <CustomImage style={styles.Backer} resizeMode={'contain'} source={imageSource} />
+          <View style={styles.AvatarContainer}>
+            <CustomImage style={styles.Avatar} resizeMode={'contain'} source={imageSource} />
+            <CustomImage style={styles.AvatarRing} resizeMode={'contain'} source={avatarRing} />
           </View>
           {highlightPlayer && <Timer />}
           <Animated.View style={[styles.Badge, badgeStyle]} pointerEvents={'none'}>

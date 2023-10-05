@@ -1,4 +1,3 @@
-export * from './block-player/block-player'
 export * from './block-dealer/block-dealer'
 export * from './block-winner/block-winner'
 export * from './block-timing/block-timing'

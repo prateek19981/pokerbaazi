@@ -51,9 +51,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   IconAvatar: {
     height: 36,
     width: 36,
-    borderColor: colors.palette.white,
-    borderRadius: 20,
-    borderWidth: 1,
+    borderRadius: 18,
   },
 
   UserAvatarComponentContainer: {
