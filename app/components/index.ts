@@ -122,6 +122,7 @@ export * from './deposit-breakup'
 export * from './deposit-breakup-gst'
 export * from './processing-fee-strip'
 export * from './slide-to-unlock/slide-to-unlock'
+export * from './buttons'
 export * from './enable-notification'
 export * from './custom-plotline-widget'
 
