@@ -3,7 +3,7 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { POPUP_WIDTH } from '../constants'
 
-export const PROGRESS_WIDTH = POPUP_WIDTH - 155
+export const PROGRESS_WIDTH = POPUP_WIDTH - 165
 
 export const NO_OF_EMOJIS_PER_ROW = 4
 const EMOJI_CONTAINER_PADDING_HORIZONTAL = 8
@@ -197,7 +197,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     lineHeight: 12,
     fontSize: 10,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   UserDetailView: {
@@ -231,7 +231,7 @@ export const styles = StyleSheet.create({
     paddingTop: 2,
     lineHeight: 17,
     fontSize: 13,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   StakeText: {
@@ -289,15 +289,15 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     lineHeight: 18,
     fontSize: 15,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   CategoryText: {
     color: colors.palette.grey9A,
     lineHeight: 13,
     fontSize: 11,
-    fontFamily: fonts.regular,
-    marginRight: 4,
+    fontFamily: fonts.medium,
+    marginRight: 2,
   } as TextStyle,
 
   ProgressBarContainer: {
@@ -331,7 +331,7 @@ export const styles = StyleSheet.create({
     color: colors.palette.yellow42,
     lineHeight: 17,
     fontSize: 14,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     marginLeft: 5,
   } as TextStyle,
 
@@ -341,14 +341,15 @@ export const styles = StyleSheet.create({
     color: colors.palette.blueE3,
     lineHeight: 17,
     fontSize: 14,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     marginRight: 3,
   } as TextStyle,
 
   ShowDownProgressContainer: {
     position: 'absolute',
     top: 0,
-    width: POPUP_WIDTH - 125,
+    left: 10,
+    width: POPUP_WIDTH - 140,
     height: 40,
     justifyContent: 'space-between',
     flexDirection: 'row',
@@ -654,8 +655,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   WhatAreStatsPlayContainer: {
-    height: 16,
-    width: 16,
+    height: 12,
+    width: 12,
     borderRadius: 8,
     justifyContent: 'center',
     alignItems: 'center',
@@ -665,9 +666,9 @@ export const styles = StyleSheet.create({
 
   WhatAreStatsText: {
     color: colors.palette.white,
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    marginHorizontal: 5,
+    fontFamily: fonts.medium,
+    fontSize: 11,
+    marginHorizontal: 4,
     marginTop: 1,
   } as TextStyle,
 })

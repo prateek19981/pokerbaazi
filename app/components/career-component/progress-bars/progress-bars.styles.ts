@@ -39,7 +39,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   CircleProgressUpperTitle: {
-    fontSize: 14,
+    fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.grey777,
     marginHorizontal: 4,

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		10B984893DF3465DA692415D /* Inter-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 91AB868F9A934888A4EA1FAD /* Inter-Bold.ttf */; };
 		13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		13B07FBD1A68108700A75B9A /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB11A68108700A75B9A /* LaunchScreen.xib */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
@@ -35,10 +36,11 @@
 		2459E9C029A24F81009CFC5E /* card_deal_community.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E96229A24F80009CFC5E /* card_deal_community.mp3 */; };
 		2459E9C729A24F81009CFC5E /* player_action_fold_voice.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 2459E96929A24F80009CFC5E /* player_action_fold_voice.mp3 */; };
 		245CC02029A322B300A3409E /* special_theme_anthem.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 245CC01F29A322B200A3409E /* special_theme_anthem.mp3 */; };
+		2B3781362108468A81573C62 /* Inter-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5A2A338135834F30986F4C58 /* Inter-Medium.ttf */; };
 		24B9546C2AD50B88001A6F86 /* TrueCallerAuthModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24B9546B2AD50B88001A6F86 /* TrueCallerAuthModule.swift */; };
 		24B9546E2AD512F1001A6F86 /* TrueCallerAuthModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 24B9546D2AD512F1001A6F86 /* TrueCallerAuthModule.m */; };
-		2536B5962AE44CF79F04A093 /* FiraSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 21936F5F77C24BE2A6ADC0F2 /* FiraSans-SemiBold.ttf */; };
 		37E334872586364A00268BED /* generate-bridging-header.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37E334862586364A00268BED /* generate-bridging-header.swift */; };
+		398A34A11A634F5391B97C3E /* Inter-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3392A536C2494861A17C55B2 /* Inter-SemiBold.ttf */; };
 		5426A1A1285B866D00645145 /* HaptikChatBotModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 5426A1A0285B866D00645145 /* HaptikChatBotModule.m */; };
 		546903F0E6C0687BAD092545 /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B6EAB59BD2D87851137D221 /* ExpoModulesProvider.swift */; };
 		54914A6828D1CF4800DBBC4C /* hermes.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 54914A6728D1CF4800DBBC4C /* hermes.xcframework */; };
@@ -51,12 +53,10 @@
 		54D1E33B2866EDDD00C22200 /* IOSUtils.m in Sources */ = {isa = PBXBuildFile; fileRef = 54D1E3392866EDDC00C22200 /* IOSUtils.m */; };
 		5DECB9BB9D93CBC70C9D984D /* Pods_PokerBaazi_CleverTapNotification.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 400D63FF20E663A75DCD92B6 /* Pods_PokerBaazi_CleverTapNotification.framework */; };
 		7643AC0F0CCD951929ACEBFD /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0203A908B1957DAD91C621E0 /* ExpoModulesProvider.swift */; };
+		8118EEB8CEC94C89A00696E3 /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 72C7CE1FAB6A464AA50ACDD2 /* Inter-Regular.ttf */; };
 		8474A30225C01FE600F49131 /* PokerBaaziShahid.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8474A30125C01FE600F49131 /* PokerBaaziShahid.storyboard */; };
 		84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */; };
 		84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */; };
-		A00B1C59BEDA44EF9561D3D7 /* FiraSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2B5E4A87AE8E497AAC887542 /* FiraSans-Medium.ttf */; };
-		A324E60C7F7A42A4A1D190F5 /* FiraSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = F19036D19F6449A9887EE4D7 /* FiraSans-Bold.ttf */; };
-		B478CC0366694FDEA53616CA /* FiraSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 36ACF3C20A4A42D894693584 /* FiraSans-Regular.ttf */; };
 		B70298F2ECBED0831FD72615 /* Pods_PokerBaazi.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA2FC29161DE71CC5ACDD36C /* Pods_PokerBaazi.framework */; };
 		B70CDA952A69415F00F931B3 /* h1d15_en.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B70CDA932A69415E00F931B3 /* h1d15_en.mp3 */; };
 		B70CDA962A69415F00F931B3 /* h1d15_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B70CDA942A69415F00F931B3 /* h1d15_hi.mp3 */; };
@@ -181,7 +181,6 @@
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = PokerBaazi/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = PokerBaazi/main.m; sourceTree = "<group>"; };
 		211F246995218480F7D1394D /* Pods-PokerBaazi-CleverTapNotification.debugprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.debugprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.debugprodschool.xcconfig"; sourceTree = "<group>"; };
-		21936F5F77C24BE2A6ADC0F2 /* FiraSans-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "FiraSans-SemiBold.ttf"; path = "../assets/fonts/FiraSans-SemiBold.ttf"; sourceTree = "<group>"; };
 		221E2B867885A36DBF9B38FB /* Pods-PokerBaazi.debugprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugprod.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugprod.xcconfig"; sourceTree = "<group>"; };
 		2459E90E29A24F80009CFC5E /* chip_distribution.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = chip_distribution.mp3; sourceTree = "<group>"; };
 		2459E91729A24F80009CFC5E /* tourney_theme.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = tourney_theme.mp3; sourceTree = "<group>"; };
@@ -210,10 +209,9 @@
 		24B9546B2AD50B88001A6F86 /* TrueCallerAuthModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrueCallerAuthModule.swift; sourceTree = "<group>"; };
 		24B9546D2AD512F1001A6F86 /* TrueCallerAuthModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TrueCallerAuthModule.m; sourceTree = "<group>"; };
 		27FBEF919215741A3B0790A7 /* Pods-PokerBaazi-CleverTapNotification.stagingtestschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.stagingtestschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.stagingtestschool.xcconfig"; sourceTree = "<group>"; };
-		2B5E4A87AE8E497AAC887542 /* FiraSans-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "FiraSans-Medium.ttf"; path = "../assets/fonts/FiraSans-Medium.ttf"; sourceTree = "<group>"; };
 		2B6EAB59BD2D87851137D221 /* ExpoModulesProvider.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ExpoModulesProvider.swift; path = "Pods/Target Support Files/Pods-PokerBaazi/ExpoModulesProvider.swift"; sourceTree = "<group>"; };
+		3392A536C2494861A17C55B2 /* Inter-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Inter-SemiBold.ttf"; path = "../assets/fonts/Inter-SemiBold.ttf"; sourceTree = "<group>"; };
 		360E657956EE6DCA60E34FCA /* Pods-PokerBaazi.releaseschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.releaseschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.releaseschool.xcconfig"; sourceTree = "<group>"; };
-		36ACF3C20A4A42D894693584 /* FiraSans-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "FiraSans-Regular.ttf"; path = "../assets/fonts/FiraSans-Regular.ttf"; sourceTree = "<group>"; };
 		37E334852586364A00268BED /* PokerBaazi-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "PokerBaazi-Bridging-Header.h"; sourceTree = "<group>"; };
 		37E334862586364A00268BED /* generate-bridging-header.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "generate-bridging-header.swift"; sourceTree = "<group>"; };
 		3F6328CBBBC88B06C5891798 /* Pods-PokerBaazi-CleverTapNotification.debugtestschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.debugtestschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.debugtestschool.xcconfig"; sourceTree = "<group>"; };
@@ -229,9 +227,11 @@
 		54B06A76285F487C00A71EE9 /* HaptikChatBotModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HaptikChatBotModule.swift; sourceTree = "<group>"; };
 		54D1E3392866EDDC00C22200 /* IOSUtils.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IOSUtils.m; sourceTree = "<group>"; };
 		54D1E33A2866EDDC00C22200 /* IOSUtils.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IOSUtils.h; sourceTree = "<group>"; };
+		5A2A338135834F30986F4C58 /* Inter-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Inter-Medium.ttf"; path = "../assets/fonts/Inter-Medium.ttf"; sourceTree = "<group>"; };
 		61241D6CC4CEE50F1A75CE60 /* Pods-PokerBaazi.debugtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugtest.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugtest.xcconfig"; sourceTree = "<group>"; };
 		6587E8849003136998C04DDB /* Pods-PokerBaazi-CleverTapNotification.debugprod.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.debugprod.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.debugprod.xcconfig"; sourceTree = "<group>"; };
 		6D0A8E9B679C700878F5BC08 /* Pods-PokerBaazi-CleverTapNotification.stagingprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.stagingprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.stagingprodschool.xcconfig"; sourceTree = "<group>"; };
+		72C7CE1FAB6A464AA50ACDD2 /* Inter-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Inter-Regular.ttf"; path = "../assets/fonts/Inter-Regular.ttf"; sourceTree = "<group>"; };
 		7A4D352CD337FB3A3BF06240 /* Pods-PokerBaazi.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.release.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.release.xcconfig"; sourceTree = "<group>"; };
 		7BF876B8B72CBB0FCB8D120C /* Pods-PokerBaazi.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.stagingtest.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.stagingtest.xcconfig"; sourceTree = "<group>"; };
 		7E693B4164D0640B4315AD10 /* Pods-PokerBaazi-CleverTapNotification.debugtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.debugtest.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.debugtest.xcconfig"; sourceTree = "<group>"; };
@@ -242,6 +242,7 @@
 		84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BuildConfig.h; sourceTree = "<group>"; };
 		87B849FD660CB458C4556A9A /* Pods-PokerBaazi.stagingprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.stagingprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.stagingprodschool.xcconfig"; sourceTree = "<group>"; };
 		90511AEB2A47B92749138295 /* Pods-PokerBaazi.debugprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugprodschool.xcconfig"; sourceTree = "<group>"; };
+		91AB868F9A934888A4EA1FAD /* Inter-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Inter-Bold.ttf"; path = "../assets/fonts/Inter-Bold.ttf"; sourceTree = "<group>"; };
 		A590E37825CDC0300015742C /* PokerBaaziRelease.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziRelease.entitlements; path = PokerBaazi/PokerBaaziRelease.entitlements; sourceTree = "<group>"; };
 		AEA5B14E93346D2EB0972315 /* Pods-PokerBaazi-CleverTapNotification.stagingtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.stagingtest.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.stagingtest.xcconfig"; sourceTree = "<group>"; };
 		B70CDA932A69415E00F931B3 /* h1d15_en.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = h1d15_en.mp3; sourceTree = "<group>"; };
@@ -334,7 +335,6 @@
 		EB6C05C7FEFB851D8ADD2120 /* Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig"; sourceTree = "<group>"; };
 		ED050E20077B27C005901820 /* Pods-PokerBaazi.debugtestschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugtestschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugtestschool.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
-		F19036D19F6449A9887EE4D7 /* FiraSans-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "FiraSans-Bold.ttf"; path = "../assets/fonts/FiraSans-Bold.ttf"; sourceTree = "<group>"; };
 		FA2FC29161DE71CC5ACDD36C /* Pods_PokerBaazi.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_PokerBaazi.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		FCF692F702398F7273B1D42D /* Pods-PokerBaazi.stagingtestschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.stagingtestschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.stagingtestschool.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -610,10 +610,10 @@
 		DC096DF0838F43A2B640DE06 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				F19036D19F6449A9887EE4D7 /* FiraSans-Bold.ttf */,
-				2B5E4A87AE8E497AAC887542 /* FiraSans-Medium.ttf */,
-				36ACF3C20A4A42D894693584 /* FiraSans-Regular.ttf */,
-				21936F5F77C24BE2A6ADC0F2 /* FiraSans-SemiBold.ttf */,
+				91AB868F9A934888A4EA1FAD /* Inter-Bold.ttf */,
+				5A2A338135834F30986F4C58 /* Inter-Medium.ttf */,
+				72C7CE1FAB6A464AA50ACDD2 /* Inter-Regular.ttf */,
+				3392A536C2494861A17C55B2 /* Inter-SemiBold.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -811,7 +811,6 @@
 				245CC02029A322B300A3409E /* special_theme_anthem.mp3 in Resources */,
 				B75093EB2A3247BE0020800E /* h1d1_en.mp3 in Resources */,
 				B75093C42A3247BE0020800E /* h1d7_en.mp3 in Resources */,
-				A324E60C7F7A42A4A1D190F5 /* FiraSans-Bold.ttf in Resources */,
 				B75093D22A3247BE0020800E /* h2d2_en.mp3 in Resources */,
 				B75093E02A3247BE0020800E /* h1d22_en.mp3 in Resources */,
 				B75093A92A3247BE0020800E /* h1d13_en.mp3 in Resources */,
@@ -825,12 +824,10 @@
 				2459E9B429A24F81009CFC5E /* card_deal.mp3 in Resources */,
 				B75093CB2A3247BE0020800E /* h2d9_en.mp3 in Resources */,
 				B75093DC2A3247BE0020800E /* h1d20_en.mp3 in Resources */,
-				A00B1C59BEDA44EF9561D3D7 /* FiraSans-Medium.ttf in Resources */,
 				B75093F42A3247BE0020800E /* h2d8_en.mp3 in Resources */,
 				2459E99029A24F81009CFC5E /* generic.mp3 in Resources */,
 				B75093CE2A3247BE0020800E /* h1d11_en.mp3 in Resources */,
 				B75093E12A3247BE0020800E /* h1d27_en.mp3 in Resources */,
-				B478CC0366694FDEA53616CA /* FiraSans-Regular.ttf in Resources */,
 				B75093F52A3247BE0020800E /* h1d26_hi.mp3 in Resources */,
 				2459E9B329A24F81009CFC5E /* player_action_fold.mp3 in Resources */,
 				2459E9A529A24F81009CFC5E /* card_deal_flop.mp3 in Resources */,
@@ -840,7 +837,10 @@
 				B75093E82A3247BE0020800E /* h1d18_hi.mp3 in Resources */,
 				B75093DB2A3247BE0020800E /* h1d8_en.mp3 in Resources */,
 				B75093DF2A3247BE0020800E /* h1d24_hi.mp3 in Resources */,
-				2536B5962AE44CF79F04A093 /* FiraSans-SemiBold.ttf in Resources */,
+				10B984893DF3465DA692415D /* Inter-Bold.ttf in Resources */,
+				2B3781362108468A81573C62 /* Inter-Medium.ttf in Resources */,
+				8118EEB8CEC94C89A00696E3 /* Inter-Regular.ttf in Resources */,
+				398A34A11A634F5391B97C3E /* Inter-SemiBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

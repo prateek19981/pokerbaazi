@@ -18,13 +18,11 @@ export const homeConfig = {
       mainTitleStyle: {
         color: '#FFF',
         fontSize: 18,
-        fontFamily: 'FiraSans-Medium',
         marginHorizontal: 16,
         marginTop: 0,
       },
       subTitleStyle: {
         color: '#FFF',
-        fontFamily: 'FiraSans-Regular',
         marginHorizontal: 16,
         fontSize: 14,
         marginTop: 6,
@@ -33,7 +31,6 @@ export const homeConfig = {
       redirectionTextStyle: {
         color: '#FFF',
         fontSize: 14,
-        fontFamily: 'FiraSans-Regular',
         marginRight: 8,
       },
       redirectionIconStyle: {
@@ -51,7 +48,6 @@ export const homeConfig = {
       buttonTextStyle: {
         fontSize: 10,
         color: '#FFF',
-        fontFamily: 'FiraSans-Regular',
         marginTop: 12,
       },
       screenMargin: 16,
@@ -67,13 +63,11 @@ export const homeConfig = {
       mainTitleStyle: {
         color: '#000',
         fontSize: 18,
-        fontFamily: 'FiraSans-Medium',
         marginHorizontal: 16,
         marginTop: 0,
       },
       subTitleStyle: {
         color: '#000',
-        fontFamily: 'FiraSans-Regular',
         marginHorizontal: 16,
         fontSize: 14,
         marginTop: 6,
@@ -82,7 +76,6 @@ export const homeConfig = {
       redirectionTextStyle: {
         color: '#4D4D4D',
         fontSize: 14,
-        fontFamily: 'FiraSans-Regular',
         marginRight: 8,
       },
       redirectionIconStyle: {
@@ -100,7 +93,6 @@ export const homeConfig = {
       buttonTextStyle: {
         fontSize: 10,
         color: '#4F4F4F',
-        fontFamily: 'FiraSans-Regular',
         marginTop: 12,
       },
       screenMargin: 16,
@@ -568,12 +560,10 @@ export const homeConfig = {
       subTitle: '',
       mainTitleStyle: {
         fontSize: 18,
-        fontFamily: 'FiraSans-Medium',
         marginHorizontal: 16,
         marginTop: 0,
       },
       subTitleStyle: {
-        fontFamily: 'FiraSans-Regular',
         marginHorizontal: 16,
         fontSize: 12,
         marginTop: 6,
@@ -766,7 +756,6 @@ export const homeConfig = {
       mainTitleStyle: {
         fontSize: 14,
         marginLeft: 16,
-        fontFamily: 'FiraSans-Regular',
         color: '#767676',
       },
       subTitleStyle: null,

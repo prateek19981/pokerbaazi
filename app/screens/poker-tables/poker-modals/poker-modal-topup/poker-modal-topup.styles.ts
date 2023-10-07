@@ -1,5 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { BIG_BUTTON_BORDER_RADIUS, BIG_BUTTON_HEIGHT, BIG_BUTTON_WIDTH, colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { Device } from '@utils'
 
@@ -96,7 +96,7 @@ export const styles = StyleSheet.create({
   SmallText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 12,
+    fontSize: 11,
     paddingHorizontal: 0,
     paddingVertical: 0,
     textAlign: 'center'
@@ -127,6 +127,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.green04,
     alignItems: 'center',
     justifyContent: 'center',
+    width: BIG_BUTTON_WIDTH,
+    height: BIG_BUTTON_HEIGHT,
+    borderRadius: BIG_BUTTON_BORDER_RADIUS,
   } as ViewStyle,
 
   TopUpButtonOverride: {

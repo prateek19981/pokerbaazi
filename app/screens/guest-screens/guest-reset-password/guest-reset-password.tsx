@@ -299,7 +299,7 @@ export const GuestResetPassword: React.FunctionComponent<GuestResetPasswordProps
                   <>
                     <CustomText style={styles.NoOtpText}>Request for a new one in </CustomText>
                     <View style={styles.TimerView}>
-                      <CustomText style={styles.TimerText}>{timerValue} Seconds.</CustomText>
+                      <CustomText style={styles.TimerText}>{timerValue}s</CustomText>
                     </View>
                   </>
                 ) : (

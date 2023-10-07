@@ -16,7 +16,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
     TournamentEmptyComponent: { paddingVertical: 40 },
 
     TextPrimaryBlack: {
-      fontSize: 14,
+      fontSize: 13,
       color: colors.text,
       fontFamily: fonts.medium,
     } as TextStyle,
@@ -33,7 +33,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
 
     SecondItemRowContent: {
       flex: 1,
-      alignItems: 'center',
+      alignItems: 'flex-start',
       marginRight: 30,
       marginLeft: 10,
       justifyContent: 'center',
@@ -69,6 +69,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       fontSize: 14,
       color: colors.text,
       fontFamily: fonts.medium,
+      textAlign: 'left',
     } as TextStyle,
 
     TextPrimaryLevel: {
@@ -418,7 +419,7 @@ export const makeStyles = (colors: any, isDark: boolean, stake?: string) =>
       alignItems: 'center'
     },
     TooltipContainer: {
-      width: 230,
+      width: 250,
     },
     TooltipText: {
       fontSize: 11,

@@ -275,8 +275,9 @@ export const OtpComponent: FunctionComponent<ComponentOtpProps> = memo(props => 
       <View style={styles.OTPTextContainer}>
         {timerValue > 0 ? (
           <View style={styles.TimerContainer}>
-            <CustomText style={styles.OtpText}>{translate('accountApi.otpTimerMsg')}</CustomText>
-            <CustomText style={styles.TimerText}> {timerValue} Seconds.</CustomText>
+            <CustomText style={styles.OtpText}>
+              {translate('accountApi.otpTimerMsg')}<CustomText style={styles.TimerText}> {timerValue}s</CustomText>
+            </CustomText>
           </View>
         ) : null}
       </View>

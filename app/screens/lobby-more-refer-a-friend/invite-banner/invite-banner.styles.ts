@@ -38,8 +38,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SwitchThumb: { height: 15, width: 15, borderRadius: 15 / 2, margin: 2 },
 
   InviteBanner: {
-    width: SCREEN_WIDTH - SCREEN_WIDTH / 1.6,
-    height: SCREEN_WIDTH - SCREEN_WIDTH / 1.6,
+    width: SCREEN_WIDTH - SCREEN_WIDTH / 1.4,
+    height: SCREEN_WIDTH - SCREEN_WIDTH / 1.4,
   },
 
   InviteBannerBoldText: {

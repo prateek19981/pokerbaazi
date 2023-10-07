@@ -1,10 +1,10 @@
 import React, { memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
-import { GameVariants, GameVariantColorPresets } from '@constants'
+import { GameVariantColorPresets, GameVariants } from '@constants'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './list-item.styles'
@@ -39,60 +39,57 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   }
 
   return (
-    <CustomPressable
-      cardView={true}
-      onPress={onCardPress}
-      style={styles.CardView}
-      useRn={true}
-    >
-      <View style={styles.ContentContainer}>
-        <View style={styles.ContentWrapper} >
-          {isShareableContent &&
-            <View style={styles.TimerWrapper} >
-              <CustomTouchableOpacity onPress={() => modalShow(id)} style={styles.DeleteIconContainer} hitSlop={{ left: 10, right: 10 }}>
-                <CustomImage source={images['image_red_delete']} style={styles.DeleteIcon} />
-              </CustomTouchableOpacity>
-            </View>
-          }
-          <View style={styles.Content} >
-            <View style={styles.TopContent}>
-              <View style={styles.ContentIconContainer}>
-                <CustomImage style={styles.ContentIcon} source={images['image_cash_games_blinds_icon']} />
-              </View>
-              <CustomText style={styles.ContentValue}>{getContentValue(item)}</CustomText>
-              <CustomText style={styles.ContentText}>Blinds</CustomText>
-            </View>
+    <CustomShadowedView>
+      <CustomTouchableOpacity onPress={onCardPress} style={styles.CardView}>
+        <View style={styles.ContentContainer}>
+          <View style={styles.ContentWrapper} >
             {isShareableContent &&
-              <View style={styles.MiddleContent}>
-                <View style={styles.ContentIconContainer}>
-                  <CustomImage style={styles.ContentIcon} source={images['image_cash_games_players_icon']} />
-                </View>
-                <CustomText style={styles.ContentValue}>{item && playersCount}</CustomText>
-                <CustomText style={styles.ContentText}>Playing</CustomText>
-              </View>}
-            <View style={styles.BottomContent}>
-              <View style={styles.ContentIconContainer}>
-                <CustomImage style={styles.ContentIcon} source={images['image_cash_games_buy_in_icon']} />
+              <View style={styles.TimerWrapper} >
+                <CustomTouchableOpacity onPress={() => modalShow(id)} style={styles.DeleteIconContainer} hitSlop={{ left: 10, right: 10 }}>
+                  <CustomImage source={images['image_red_delete']} style={styles.DeleteIcon} />
+                </CustomTouchableOpacity>
               </View>
-              <CustomText style={styles.ContentValue}>
-                {item && convertNumberToCommasKLC(minBuyIn, true, false, false)}
-              </CustomText>
-              <CustomText style={styles.ContentText}>{translate(`privateTable.minBuyIn`)}</CustomText>
+            }
+            <View style={styles.Content} >
+              <View style={styles.TopContent}>
+                <View style={styles.ContentIconContainer}>
+                  <CustomImage style={styles.ContentIcon} source={images.image_games_chip} />
+                </View>
+                <CustomText style={styles.ContentValue}>{getContentValue(item)}</CustomText>
+                <CustomText style={styles.ContentText}>Blinds</CustomText>
+              </View>
+              {isShareableContent &&
+                <View style={styles.MiddleContent}>
+                  <View style={styles.ContentIconContainer}>
+                    <CustomImage style={styles.ContentIcon} source={images.image_games_tournament_players} />
+                  </View>
+                  <CustomText style={styles.ContentValue}>{item && playersCount}</CustomText>
+                  <CustomText style={styles.ContentText}>Playing</CustomText>
+                </View>}
+              <View style={styles.BottomContent}>
+                <View style={styles.ContentIconContainer}>
+                  <CustomImage style={styles.ContentIcon} source={images.image_games_tournament_entry} />
+                </View>
+                <CustomText style={styles.ContentValue}>
+                  {item && convertNumberToCommasKLC(minBuyIn, true, false, false)}
+                </CustomText>
+                <CustomText style={styles.ContentText}>{translate(`privateTable.minBuyIn`)}</CustomText>
+              </View>
             </View>
           </View>
+          {
+            isShareableContent &&
+            <CustomTouchableOpacity onPress={() => sharePrivateTable(item)} style={styles.InviteView} >
+              <CustomText style={styles.InviteText} >{translate(`privateTable.inviteFriendsToPT`)}</CustomText>
+              <CustomImage source={images['image_share']} style={styles.shareIcon} />
+            </CustomTouchableOpacity>
+          }
         </View>
-        {
-          isShareableContent &&
-          <CustomTouchableOpacity onPress={() => sharePrivateTable(item)} style={styles.InviteView} >
-            <CustomText style={styles.InviteText} >{translate(`privateTable.inviteFriendsToPT`)}</CustomText>
-            <CustomImage source={images['image_share']} style={styles.shareIcon} />
-          </CustomTouchableOpacity>
-        }
-      </View>
-      <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
-        <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId]}</CustomText>
-      </View>
-    </CustomPressable>
+        <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
+          <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId]}</CustomText>
+        </View>
+      </CustomTouchableOpacity>
+    </CustomShadowedView>
   )
 }
 

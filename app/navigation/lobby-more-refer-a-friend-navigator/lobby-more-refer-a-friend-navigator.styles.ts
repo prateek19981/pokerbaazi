@@ -9,7 +9,7 @@ const TAB_INDICATOR_MARGIN = (TAB_WIDTH - TAB_INDICATOR_WIDTH) / 2
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   LabelStyle: {
-    fontSize: 12,
+    fontSize: 11,
     lineHeight: 17,
     justifyContent: 'center',
     alignItems: 'center',

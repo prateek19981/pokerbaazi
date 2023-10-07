@@ -40,6 +40,7 @@ export interface CashierTransactionsTopNavigatorProps {
 export const CashierTransactionsTopNavigator: React.FunctionComponent<CashierTransactionsTopNavigatorProps> = (props) => {
   const { colors, isDark } = useTheme()
   const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 2.9)
+  topTabBarScreenOptions.tabBarLabelStyle.fontSize = 11
 
   const { route, onRevert, ListComponent } = props
   const { tab, shouldFetchLastTransaction } = route?.params || {}

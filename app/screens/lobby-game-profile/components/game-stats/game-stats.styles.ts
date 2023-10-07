@@ -12,6 +12,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
+  ScrollViewContentContainer: {
+    paddingRight: 30
+  } as ViewStyle,
+
   AbsoluteCenter: {
     ...Device.isAndroid && ({ height: Device.screenHeight / 2 }),
     top: Device.isIOS ? Device.screenHeight / 6 : 0

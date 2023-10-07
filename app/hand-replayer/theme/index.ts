@@ -4,10 +4,10 @@ export const colors = {
 }
 
 export const fonts = {
-  regular: 'FiraSans-Regular',
-  medium: 'FiraSans-Medium',
-  semibold: 'FiraSans-SemiBold',
-  bold: 'FiraSans-Bold',
+  regular: 'Inter-Regular',
+  medium: 'Inter-Medium',
+  semibold: 'Inter-SemiBold',
+  bold: 'Inter-Bold',
 }
 
 export const spacing = [0, 4, 8, 12, 16, 24, 32, 48, 64]

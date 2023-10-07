@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     top: Device.tableTabsTop + 44,
     left: (Device.screenWidth - 300) / 2,
-    width: 300,
+    width: 306,
     height: 22,
     flexDirection: 'row',
     backgroundColor: colors.palette.black60,
@@ -18,20 +18,19 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   GameInfoText: {
-    fontSize: 9,
+    fontSize: 8.5,
     fontFamily: fonts.regular,
     color: colors.palette.white,
     textAlign: 'center',
   } as TextStyle,
 
   GameLatencyInfo: {
-    fontSize: 9,
-    fontFamily: fonts.regular,
     color: colors.palette.green48,
-    textAlign: 'center',
-  },
+    fontFamily: fonts.medium
+  } as TextStyle,
 
   HandIdText: {
     color: colors.palette.yellow03,
+    fontFamily: fonts.medium
   } as TextStyle,
 })

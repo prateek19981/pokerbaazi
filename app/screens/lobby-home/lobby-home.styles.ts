@@ -1,5 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
+import { fonts } from '@theme'
 
 const BACKGROUND_IMAGE_WIDTH = Device.screenWidth
 
@@ -107,7 +108,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     marginRight: 5,
     paddingHorizontal: 5,
-    width: 70,
+    width: 76,
     height: 26
   } as ViewStyle,
 
@@ -121,6 +122,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   AmountText: {
     color: colors.inverseBlackWhiteColor,
+    fontSize: 12,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   CancelButton: {

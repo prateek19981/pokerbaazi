@@ -2,7 +2,15 @@ import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useS
 import { ActivityIndicator, Keyboard, StatusBar, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { ButtonType, CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal } from '@components'
+import {
+  CustomImage,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  RangeSlider,
+  SliderType,
+  SwipeModal,
+} from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, Device, EVENT_INITIATIONS, images } from '@utils'
 import { translate } from '@translate'
@@ -44,7 +52,7 @@ const SLIDER_OFFSET = 16
 
 const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) => {
   const { overrideTopUp, onTopUpPress, gameBigBlind, gameSmallBlind, gameId, isPracticeGame } = props
-  const addCashButtonWidth = isPracticeGame ? 110 : 85
+  const addCashButtonWidth = isPracticeGame ? 120 : 85
 
   const navigation = useNavigation()
   const store = useStores()
@@ -252,8 +260,8 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
         keyboardVerticalOffset={-100}
         enableSwipe={false}
       >
-        <CustomPressable
-          animated={false}
+        <CustomTouchableOpacity
+          activeOpacity={1}
           style={styles.Container}
           onPress={() => {
             Keyboard.dismiss()
@@ -280,11 +288,11 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
               />
             </View>
             <View style={styles.AddCashContainer}>
-              <CustomPressable useRn={true} style={[styles.AddCashButton, { width: addCashButtonWidth }]} onPress={goToAddCash}>
+              <CustomTouchableOpacity style={[styles.AddCashButton, { width: addCashButtonWidth }]} onPress={goToAddCash}>
                 <CustomText style={styles.SmallText}>
                   {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                 </CustomText>
-              </CustomPressable>
+              </CustomTouchableOpacity>
             </View>
           </View>
           <View ref={errorFalseRef}>
@@ -334,9 +342,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
               </View>
 
               <View style={styles.TopUpButtonContainer} onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width - SLIDER_OFFSET)}>
-                <CustomPressable
-                  useRn={true}
-                  buttonType={ButtonType.LARGE}
+                <CustomTouchableOpacity
                   style={styles.TopUpButton}
                   onPress={() => {
                     validateTopUpAmount()
@@ -344,7 +350,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
                   }}
                 >
                   <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
-                </CustomPressable>
+                </CustomTouchableOpacity>
                 <CustomTextInput ref={promoBalanceText} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null} />
               </View>
             </View>
@@ -364,29 +370,25 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
               />
             </View>
             <View ref={overrideTopupRef} style={styles.TopUpButtonsContainer}>
-              <CustomPressable
-                useRn={true}
+              <CustomTouchableOpacity
                 style={[styles.TopUpButton, styles.ButtonWidth, styles.TopUpButtonOverride]}
                 onPress={overrideTopUp}
-                buttonType={ButtonType.LARGE}
               >
                 <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
-              </CustomPressable>
-              <CustomPressable
-                useRn={true}
+              </CustomTouchableOpacity>
+              <CustomTouchableOpacity
                 style={[styles.TopUpButton, styles.ButtonWidth, styles.CancelButton, styles.TopUpButtonOverride]}
                 onPress={() => closeModal()}
-                buttonType={ButtonType.LARGE}
               >
                 <CustomText style={styles.TopUpButtonText}>Cancel</CustomText>
-              </CustomPressable>
+              </CustomTouchableOpacity>
             </View>
             <View ref={addCashButtonRef} style={styles.TopUpButtonsContainer}>
-              <CustomPressable useRn={true} style={styles.AddCashErrorButton} onPress={goToAddCash}>
+              <CustomTouchableOpacity style={styles.AddCashErrorButton} onPress={goToAddCash}>
                 <CustomText style={styles.TopUpButtonText}>
                   {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
                 </CustomText>
-              </CustomPressable>
+              </CustomTouchableOpacity>
             </View>
             <CustomTextInput
               ref={promoBalanceTextErrorCase}
@@ -398,7 +400,7 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
           <View ref={loaderContainerRef} style={styles.LoaderContainer}>
             <ActivityIndicator ref={loaderRef} color={colors.palette.grey99} size={'large'} />
           </View>
-        </CustomPressable>
+        </CustomTouchableOpacity>
       </SwipeModal>
   )
 })

@@ -44,8 +44,8 @@ export const styles = StyleSheet.create({
   },
   TimeText: {
     fontFamily: fonts.regular,
-    color: colors.text,
-    fontSize: 12,
+    color: colors.palette.white,
+    fontSize: 10,
     textTransform: 'uppercase'
   } as TextStyle
 })

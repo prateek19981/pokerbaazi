@@ -49,7 +49,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
           {item.handRank?.map((hand, index) => (
             <CustomText key={`${hand.rank}-${index}`} style={[styles.WinTypeText, !hand.isWin && styles.LoseTypeText]}>
               {hand.rank}
-              {index !== item.handRank.length - 1 && ', '}
+              {index !== item.handRank.length - 1 && ','}
             </CustomText>
           ))}
         </View>

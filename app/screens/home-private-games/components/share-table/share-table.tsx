@@ -4,7 +4,16 @@ import Clipboard from '@react-native-community/clipboard'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomLottieView, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Header, Icon } from '@components'
+import {
+  CustomLottieView,
+  CustomPressable,
+  CustomShadowedView,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  Header,
+  Icon,
+} from '@components'
 import { generateBranchObjectLink, REDIRECTION_TYPE, ScrollView } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -86,7 +95,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
         centerComponent={getCenterComponent()}
         containerStyle={styles.HeaderContainer}
       />
-      <ScrollView>
+      <ScrollView contentContainerStyle={styles.ScrollView}>
         <View>
           <View style={styles.LottiWrapper} >
             <CustomLottieView style={styles.LottiView} source={InviteFriend} autoPlay loop />
@@ -102,8 +111,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
             onPress={() => null}
           />
         </View>
-
-        <CardView style={styles.InviteCodeWrapper} >
+        <CustomShadowedView style={styles.InviteCodeWrapper} >
           <CustomText style={styles.ShareCodeText} >{translate(`privateTable.shareInviteCode`)}</CustomText>
           <View style={styles.InviteCodeView} >
             <CustomText style={styles.InviteCodeText}>{item.inviteCode}</CustomText>
@@ -122,7 +130,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
           <CustomPressable onPress={onShare} style={styles.JoinButton} >
             <CustomText style={styles.JoinButtonText}>{translate(`privateTable.shareWithYourFriend`)}</CustomText>
           </CustomPressable>
-        </CardView>
+        </CustomShadowedView>
       </ScrollView>
     </View>
   )

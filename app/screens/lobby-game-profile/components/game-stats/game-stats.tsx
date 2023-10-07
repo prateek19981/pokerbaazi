@@ -313,14 +313,16 @@ export const GameStats: React.FunctionComponent<GameStatsProps> = observer((prop
          <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/>
        ) : (
         <>
-          <Filter
-            filterKey={'id'}
-            labelKey={'name'}
-            selectedFilter={filter[gameType]}
-            onChange={(item) => { store.MyCareerStore.setFilter(gameType, item) }}
-            filterList={filters.filter((item) => !(item?.id === 21 && !store.AppStaticConfigStore?.superHoldemGameConfig?.superHoldemEnabled))}
-            filterButtonStyle={styles.FilterButton}
-          />
+          <ScrollView horizontal={true} contentContainerStyle={styles.ScrollViewContentContainer}>
+            <Filter
+              filterKey={'id'}
+              labelKey={'name'}
+              selectedFilter={filter[gameType]}
+              onChange={(item) => { store.MyCareerStore.setFilter(gameType, item) }}
+              filterList={filters.filter((item) => !(item?.id === 21 && !store.AppStaticConfigStore?.superHoldemGameConfig?.superHoldemEnabled))}
+              filterButtonStyle={styles.FilterButton}
+            />
+          </ScrollView>
           <ScrollView contentContainerStyle={styles.Wrapper}>
             <View style={styles.MeterContainer}>
               <CardView style={styles.CircularProgressContainer}>

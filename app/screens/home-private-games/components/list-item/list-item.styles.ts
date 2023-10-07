@@ -121,6 +121,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardView: {
     marginHorizontal: 16,
     marginVertical: 12,
+    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: 12,
   } as ViewStyle,
 

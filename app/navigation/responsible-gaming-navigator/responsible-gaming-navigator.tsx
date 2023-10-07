@@ -23,6 +23,8 @@ export const ResponsibleGamingTopNavigator: React.FunctionComponent<ResponsibleG
   const { colors, isDark } = useTheme()
   const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 4)
 
+  topTabBarScreenOptions.tabBarLabelStyle.fontSize = 10
+
   return (
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}

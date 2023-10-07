@@ -1,6 +1,6 @@
 export const fonts = {
-  regular: 'FiraSans-Regular',
-  medium: 'FiraSans-Medium',
-  semibold: 'FiraSans-SemiBold',
-  bold: 'FiraSans-Bold',
+  regular: 'Inter-Regular',
+  medium: 'Inter-Medium',
+  semibold: 'Inter-SemiBold',
+  bold: 'Inter-Bold',
 }

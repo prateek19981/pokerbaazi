@@ -28,9 +28,10 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.regular,
   },
   values: {
-    fontSize: 14,
+    fontSize: 12,
     color: colors.text,
     fontFamily: fonts.semibold,
+    marginTop: 2,
   },
   DividerContainer: {
     flex: 0.06,

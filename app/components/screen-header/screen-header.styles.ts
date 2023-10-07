@@ -87,7 +87,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   OnlinePlayerCount: {
-    fontSize: 12,
+    fontSize: 11,
     lineHeight: 14,
     color: isDark ? colors.palette.greyCC : colors.palette.grey646,
     fontFamily: fonts.regular,

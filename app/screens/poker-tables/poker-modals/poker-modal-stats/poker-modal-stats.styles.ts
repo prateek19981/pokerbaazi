@@ -173,7 +173,7 @@ export const styles = StyleSheet.create({
 
   ContentListRightItemText: {
     color: colors.palette.green11B,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     fontSize: 13,
     lineHeight: 20,
     textAlign: 'right',

@@ -15,6 +15,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderBottomWidth: 0,
   } as ViewStyle,
 
+  ScrollView: {
+    backgroundColor: colors.screenBackgroundColorHigh,
+    flex: 1,
+  } as ViewStyle,
+
   ItemLeftHeaderContainer: {
     height: 55,
   } as ViewStyle,
@@ -81,7 +86,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 16,
     borderRadius: 16,
     paddingHorizontal: 30,
-    paddingVertical: 18
+    paddingVertical: 18,
+    backgroundColor: colors.cardViewBackgroundColor,
   } as ViewStyle,
 
   LottiWrapper: {

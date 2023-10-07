@@ -11,12 +11,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   StatusIcon: {
-    height: 32,
-    width: 32,
+    height: 28,
+    width: 28,
   } as ImageStyle,
 
   CardTitle: {
-    fontSize: 12,
+    fontSize: 10.5,
     lineHeight: 14.4,
     color: colors.palette.grey92,
     fontFamily: fonts.regular,

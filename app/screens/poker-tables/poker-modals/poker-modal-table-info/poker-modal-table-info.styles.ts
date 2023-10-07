@@ -43,7 +43,7 @@ export const styles = StyleSheet.create({
   ContentText: {
     color: colors.modalContentAlternateTextColor,
     fontFamily: fonts.regular,
-    fontSize: 14,
+    fontSize: 12,
     textAlign: 'left',
     marginVertical: 10,
     includeFontPadding: false,

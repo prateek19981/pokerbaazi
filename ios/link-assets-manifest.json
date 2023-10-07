@@ -2,20 +2,20 @@
   "migIndex": 1,
   "data": [
     {
-      "path": "assets/fonts/FiraSans-Bold.ttf",
-      "sha1": "6231a8191dcf7b0b9508b9bd82a420ef34832b04"
+      "path": "assets/fonts/Inter-Bold.ttf",
+      "sha1": "47ff07c75746682133b81e7ac0537ce50a4c9916"
     },
     {
-      "path": "assets/fonts/FiraSans-Medium.ttf",
-      "sha1": "5a7846a120fcc87bf6deba0480c0a7eaf258bc40"
+      "path": "assets/fonts/Inter-Medium.ttf",
+      "sha1": "e76f580811e031813e7150131a0724811cdd737a"
     },
     {
-      "path": "assets/fonts/FiraSans-Regular.ttf",
-      "sha1": "0f6723e7f44952f28ebb73c627a181843c199f59"
+      "path": "assets/fonts/Inter-Regular.ttf",
+      "sha1": "cfa780d0b50b2bb7eacb82984f1b18a95aaa40c5"
     },
     {
-      "path": "assets/fonts/FiraSans-SemiBold.ttf",
-      "sha1": "b4ed82467765f68ce57669202bd639c90cf589d8"
+      "path": "assets/fonts/Inter-SemiBold.ttf",
+      "sha1": "5e0c44e57e7e090252d79f622899e67585bb892c"
     }
   ]
 }

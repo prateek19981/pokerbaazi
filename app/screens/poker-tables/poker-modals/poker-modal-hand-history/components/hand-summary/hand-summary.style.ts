@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
   RightHeaderBox: {
     flex: 1,
     marginTop: 21,
-    marginRight: 30,
+    marginRight: 12,
     alignItems: 'flex-end',
   } as ViewStyle,
 
@@ -121,8 +121,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   PotAmountText: {
-    fontFamily: fonts.regular,
-    fontSize: 14,
+    fontFamily: fonts.medium,
+    fontSize: 13,
     lineHeight: 20,
     color: colors.palette.white
   } as TextStyle,
@@ -174,8 +174,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   WinTypeText: {
-    fontFamily: fonts.regular,
-    fontSize: 12,
+    fontFamily: fonts.medium,
+    fontSize: 10,
     lineHeight: 17,
     color: colors.palette.yellow85
   } as TextStyle,

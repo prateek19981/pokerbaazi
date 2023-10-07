@@ -109,8 +109,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   InputContainerText: {
-    fontSize: 17,
-    fontFamily: fonts.regular,
+    fontSize: 15,
+    fontFamily: fonts.medium,
     color: colors.cardViewPrimaryLabelColor,
     textAlign: 'right'
   } as TextStyle,

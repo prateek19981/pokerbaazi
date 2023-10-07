@@ -42,7 +42,7 @@ export const PokerModalGameInfo: React.FunctionComponent<PokerModalGameInfoProps
   }, [handId])
 
   const updateServerLatency = useCallback((serverLatency: number) => {
-    setServerLatency(serverLatency)
+    setServerLatency(Math.ceil(serverLatency))
   }, [serverLatency])
 
   const setServerName = useCallback((serverName:string) => {
@@ -66,7 +66,7 @@ export const PokerModalGameInfo: React.FunctionComponent<PokerModalGameInfoProps
     <CustomTouchableOpacity style={styles.Container} onPress={onGameInfoPress}>
       <CustomText style={[styles.GameInfoText, styles.HandIdText]}>{handId}</CustomText>
       {table?.newGameEngine && server ? <CustomText style={styles.GameInfoText}>{` ${server}`}</CustomText> : null}
-      {serverLatency ? <CustomText style={styles.GameLatencyInfo}>{`  Latency: ${serverLatency}`}</CustomText> : null}
+      {serverLatency ? <CustomText style={[styles.GameInfoText, styles.GameLatencyInfo]}>{` ${serverLatency}ms`}</CustomText> : null}
     </CustomTouchableOpacity>
   )
 }), () => true)

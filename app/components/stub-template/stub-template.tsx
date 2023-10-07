@@ -21,7 +21,6 @@ import { styles } from './stub-template.styles'
 //
 // 1. On Android react-navigation header is not detecting StatusBar SafeArea properly on reload (RR)
 // 2. On Android react-navigation header is not rendering title
-// 3. Can't apply fontFamily for headerTitleStyle (iOS, cannot find fontFamily 'FiraSans-Regular')
 
 export const StubTemplate: React.FunctionComponent<StubTemplateProps> = observer(props => {
   const { headerTitle = '', headerLinks = null, screenLinks = null } = props

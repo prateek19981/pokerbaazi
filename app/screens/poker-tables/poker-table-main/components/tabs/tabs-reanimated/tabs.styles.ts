@@ -62,11 +62,11 @@ export const styles = StyleSheet.create({
 
   PokerTableTabsButtonTitle: {
     color: colors.palette.whiteFF,
-    fontSize: 14,
+    fontSize: 12,
     includeFontPadding: false,
     width: '100%',
     textAlign: 'center',
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   },
 
   TabsButtonTitleWithCards: {

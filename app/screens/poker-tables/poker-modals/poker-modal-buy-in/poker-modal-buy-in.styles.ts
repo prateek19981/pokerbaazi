@@ -223,7 +223,7 @@ export const styles = StyleSheet.create({
   SmallText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 12,
+    fontSize: 11,
     paddingHorizontal: 5,
     paddingVertical: 0,
   },

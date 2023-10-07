@@ -33,12 +33,12 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
 
   const statsInfo = [
     [
-      { value: totalWinnings, title: 'Total cashes', img: images['image_cash'], isAmount: true },
-      { value: tournamentsWon, title: 'Tournaments won', svg: Medal }
+      { value: totalWinnings, title: 'Total cashes', img: images.image_games_tournament_entry, isAmount: true },
+      { value: tournamentsWon, title: 'Tournaments won', img: images.image_nps_gold_icon }
     ],
     [
-      { value: tournamentsCashed, title: 'Tournaments cashed', svg: Trophy },
-      { value: tournamentsPlayed, title: 'Tournaments played', svg: Cup }
+      { value: tournamentsCashed, title: 'Tournaments cashed', img: images.image_games_chip },
+      { value: tournamentsPlayed, title: 'Tournaments played', img: images.image_tournament_icon }
     ],
   ]
 
@@ -65,12 +65,9 @@ export const Career: React.FunctionComponent<CareerProps> = observer((props) => 
           return (
             <View key={rowIndex} style={styles.CardContainer} >
               {row.map((item, index) => {
-                const Path = item.svg ? item.svg : item.img
                 return (
                   <CardView key={index} style={styles.CardContentContainer} >
-                    <View>
-                      {item.svg ? <Path width={32} height={32}/> : <CustomImage style={styles.StatusIcon} source={Path}/>}
-                    </View>
+                    <CustomImage style={styles.StatusIcon} source={item.img} />
                     <View style={styles.CardTextContainer}>
                       <CustomText style={styles.CardQuantity}>{item.isAmount ? '\u20B9' : ''}{convertNumberToCommasKLC(item.value, false, true)}</CustomText>
                       <CustomText style={styles.CardTitle}>{item.title}</CustomText>

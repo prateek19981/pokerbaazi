@@ -93,7 +93,7 @@ export const WithdrawOtpModal: FunctionComponent<ModalOtpProps> = memo(props => 
           {timerValue > 0 ? (
             <View style={styles.TimerContainer}>
               <CustomText style={styles.NoOtpText}>Didn't receive OTP ? Request for a new one in</CustomText>
-              <CustomText style={styles.TimerText}> {timerValue} Seconds.</CustomText>
+              <CustomText style={styles.TimerText}> {timerValue}s</CustomText>
             </View>
           ) : (
             <CustomTouchableOpacity onPress={onResendAction}>

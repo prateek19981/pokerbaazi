@@ -5,7 +5,7 @@ import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 export const CHIP_SIZE = toRound(16 * Device.tableScale, 2)
 export const BET_CHIP_HEIGHT = toRound(18 * Device.tableScale, 2)
-export const BET_CHIP_WIDTH = toRound(70 * Device.tableScale, 2)
+export const BET_CHIP_WIDTH = toRound(74 * Device.tableScale, 2)
 export const BET_CHIP_AMOUNT_WIDTH = BET_CHIP_WIDTH - CHIP_SIZE
 
 export const styles = StyleSheet.create({
