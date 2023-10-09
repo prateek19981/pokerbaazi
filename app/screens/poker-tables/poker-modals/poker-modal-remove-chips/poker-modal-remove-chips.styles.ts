@@ -141,14 +141,14 @@ export const styles = StyleSheet.create({
   },
 
   CurrentChipsText: {
-    fontSize: 16,
+    fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
   },
 
   CurrentChipsValue: {
     textAlign: 'center',
-    fontSize: 20,
+    fontSize: 16,
     color: colors.palette.orange,
     fontFamily: fonts.medium,
   },
@@ -188,11 +188,11 @@ export const styles = StyleSheet.create({
   CheckBoxContainer: {
     maxWidth: 150,
     width: 150,
-    height: 44,
+    height: 36,
   },
 
   CheckboxLabel: {
-    fontSize: 12,
+    fontSize: 11,
   },
 
   UncheckedBox: {
