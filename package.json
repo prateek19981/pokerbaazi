@@ -41,7 +41,7 @@
     "@baazi-games/rn-services-sentry": "0.2.5",
     "@baazi-games/rn-services-updater": "0.2.6",
     "@baazi-games/rn-utils-biometrics": "0.1.9",
-    "@baazi-games/rn-utils-device": "0.2.2",
+    "@baazi-games/rn-utils-device": "0.3.1",
     "@baazi-games/rn-utils-haptics": "0.2.0",
     "@baazi-games/rn-utils-images": "0.2.0",
     "@baazi-games/rn-utils-reanimated": "0.2.0",
