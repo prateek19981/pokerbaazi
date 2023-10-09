@@ -141,7 +141,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             <CustomText style={styles.MenuItemText}>My Profile</CustomText>
           </CustomTouchableOpacity>
           {Device.isFull && (
-            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Cashier')}>
+            <CustomTouchableOpacity testID={'lobby-drawer-cashier'} style={styles.Button} onPress={() => onPressNavigateToScreen('Cashier')}>
               <Icon name={'lobby-drawer-cashier'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Cashier</CustomText>
             </CustomTouchableOpacity>
@@ -153,19 +153,19 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {Device.isFull && rewardsConfig.rewardsEnabled && (
-            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Rewards')}>
+            <CustomTouchableOpacity testID={'lobby-drawer-rewards'} style={styles.Button} onPress={() => onPressNavigateToScreen('Rewards')}>
               <Icon name={'footer-rewards-inactive'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Rewards 2.0</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerWinners')}>
+            <CustomTouchableOpacity testID={'lobby-drawer-winners'} style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerWinners')}>
               <Icon name={'footer-winners-inactive'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Winners</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('CashierTransactions')}>
+            <CustomTouchableOpacity testID={'lobby-drawer-my-transactions'} style={styles.Button} onPress={() => onPressNavigateToScreen('CashierTransactions')}>
               <Icon name={'lobby-drawer-my-transactions'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>My Transactions</CustomText>
             </CustomTouchableOpacity>
@@ -173,7 +173,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
           {
             missionsEnabled && isMissionAssignedInLifetime && Device.isFull
               ? (
-                <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Missions')}>
+                <CustomTouchableOpacity testID={'lobby-drawer-mission-marathon'} style={styles.Button} onPress={() => onPressNavigateToScreen('Missions')}>
                   <CustomImage source={isDark ? images['image_mission_dart_light'] : images['image_mission_dart']} style={styles.MissionIcon} />
                   <CustomText style={styles.MenuItemText}>Mission Marathon</CustomText>
                   <CustomView style={styles.NewLottie}>
@@ -183,7 +183,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
                 ) : null
           }
           {Device.isFull && (
-            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyTickets')}>
+            <CustomTouchableOpacity testID={'lobby-drawer-my-tickets'} style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerMyTickets')}>
               <Icon name={'lobby-drawer-my-tickets'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>My Tickets</CustomText>
             </CustomTouchableOpacity>
@@ -198,7 +198,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {Device.isFull && store.AppStaticConfigStore.specialSeriesConfig.specialSeriesEnabled && (
-            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('LobbyWinners')}>
+            <CustomTouchableOpacity testID={'lobby-drawer-special-series-winners'} style={styles.Button} onPress={() => onPressNavigateToScreen('LobbyWinners')}>
               <IconFooter icon={'footer-winners'} active={isDark} />
               <CustomText style={styles.MenuItemText}>Winners</CustomText>
             </CustomTouchableOpacity>
@@ -243,6 +243,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </>
           )}
           <CustomTouchableOpacity
+            testID={'lobby-drawer-certificate'}
             style={styles.Button}
             onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.RNG_CERTIFICATIONS, title: 'RNG Certificate' })}
           >
@@ -250,6 +251,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             <CustomText style={styles.MenuItemText}>RNG Certificate</CustomText>
           </CustomTouchableOpacity>
           <CustomTouchableOpacity
+            testID={'lobby-drawer-fair-play'}
             style={styles.Button}
             onPress={() => onPressNavigateToScreen('BrowserView', { uri: config.BAAZI_FAIR_PLAY, title: 'Baazi Fair Play', showHeader: false })}
           >
@@ -257,7 +259,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             <CustomText style={styles.MenuItemText}>Baazi Fair Play</CustomText>
           </CustomTouchableOpacity>
           {(Device.isFree || Device.isFull) &&
-            <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('More')}>
+            <CustomTouchableOpacity testID={'lobby-drawer-setting-and-more'} style={styles.Button} onPress={() => onPressNavigateToScreen('More')}>
               <SettingsIcon width={20} height={20} fill={colors.inverseBlackWhiteColor} />
               <CustomText style={styles.MenuItemText}>{'Settings & More'}</CustomText>
             </CustomTouchableOpacity>
@@ -297,7 +299,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
 
-          <CustomTouchableOpacity style={styles.Button} onPress={onPressLogout} >
+          <CustomTouchableOpacity testID={'lobby-drawer-logout'} style={styles.Button} onPress={onPressLogout} >
             <Icon name={'table-drawer-exit'} size={20} style={styles.MenuIconColor} />
             <CustomText style={styles.MenuItemText}>Logout</CustomText>
           </CustomTouchableOpacity>

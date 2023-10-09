@@ -75,6 +75,7 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
 
   return (
     <CustomTouchableOpacity
+      testID={filterKey}
       key={filterKey}
       style={[styles.ButtonBorder, styles.ButtonBorderNormal, isSelected ? styles.ButtonBorderSelected : styles.ButtonBorderNotSelected]}
       onPress={() => !!onPress && onPress(filterKey, animatedValueRef.current)}

@@ -103,7 +103,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   const RenderProfileComponent = ({ item }) => {
     return (
       <CustomTouchableOpacity onPress={() => handleNavigate(item)} key={item.key}>
-        <CardView style={styles.ProfileContainer}>
+        <CardView testID={item.key} style={styles.ProfileContainer}>
           <View style={styles.ProfileAvatarInformationContainer}>
             <View style={styles.ProfileAvatarContainer}>
               <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
@@ -185,6 +185,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     }
     return (
       <CustomTouchableOpacity
+        testID={item.key}
         style={[
           styles.SettingsContentContainer,
           disabled && styles.SettingsContentContainerDisabled,
@@ -193,9 +194,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         ]}
         onPress={() => handleNavigate(item)}
         activeOpacity={disabled ? 1 : config.BUTTON_ACTIVE_OPACITY}
-        key={item.key}
-        testID={title === 'Game Settings' ? 'global-game-settings' : null}
-      >
+        key={item.key}>
         <View style={styles.SettingsItemContainer}>
           <View style={styles.SettingsIconTitleContainer}>
             <View style={[styles.IconContainer, { backgroundColor: item.iconColor }]}>

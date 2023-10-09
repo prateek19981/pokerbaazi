@@ -45,6 +45,7 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
   const renderItem = useCallback(({ item }) => {
     return (
       <CustomPressable
+        testID={`HOME_NAVIGATION_MODAL_${item.redirectionParams.gameType}`}
         entering={FlipInEasyX}
         exiting={null}
         useRn={false}

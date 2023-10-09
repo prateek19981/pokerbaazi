@@ -89,10 +89,12 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
       : null
   )
 
+  const testID = `${section.key}_${section.sectionRedirection?.redirectionText}`
+
   const Redirection = () => (
     section.sectionRedirection?.redirectionAvailable ? (
         <CustomPressable
-          testID={section.sectionRedirection?.redirectionText}
+          testID={testID}
           useRn={true}
           animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
           onPress={onItemPress}
