@@ -263,15 +263,20 @@ export const AppStateModel = types
       }
     },
 
+    setAppLanguage: (value: AppLanguage) => {
+      if (value !== self.appLanguage) {
+        self.appLanguage = value
+        trackEventCleverTap(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore,
+          {
+            appLanguage: value,
+            screenName: self.rootStore?.NavigationState.currentRouteName
+          }
+        )
+      }
+    },
+
     toggleAppLanguage: () => {
-      const newAppLanguage = self.appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH
-      self.appLanguage = (newAppLanguage)
-      trackEventCleverTap(TRACK_EVENTS.APP_LANGUAGE_CHANGED, self.rootStore?.AuthStore,
-        {
-          appLanguage: newAppLanguage,
-          screenName: self.rootStore?.NavigationState.currentRouteName
-        }
-      )
+      self.setAppLanguage(self.appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH)
     },
 
     toggleAppDrawer: () => {

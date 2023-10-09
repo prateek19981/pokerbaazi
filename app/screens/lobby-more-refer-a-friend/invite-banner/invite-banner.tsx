@@ -135,7 +135,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
   }, [isFocused])
 
   const onLanguageChange = () => {
-    store?.AppStateStore?.toggleAppLanguage()
+    store.AppStateStore.toggleAppLanguage()
   }
 
   return (

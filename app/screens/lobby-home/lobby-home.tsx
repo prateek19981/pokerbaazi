@@ -1,19 +1,9 @@
-import React, { FunctionComponent, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, BackHandler, NativeEventSubscription, NativeModules, StatusBar, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CustomAudio,
-  CustomImageBackground,
-  CustomLottieView,
-  CustomTouchableOpacity,
-  HeaderAddCashButton,
-  HomeScreen,
-  IconHeader,
-  Nudge,
-  ScreenHeader,
-} from '@components'
+import { CustomAudio, CustomImageBackground, CustomLottieView, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
 import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS, initPlotline, logoutPlotline, } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -167,10 +157,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }
 
   const handleDeviceLanguage = () => {
-    const { appLanguage, toggleAppLanguage } = store.AppStateStore
     const deviceLanguage = Device.isIOS ? IOSUtils.getDeviceDefaultLanguage() : AndroidUtils.getDeviceDefaultLanguage()
-    if (HINDI_LANGUAGE.includes(deviceLanguage) && appLanguage !== AppLanguage.HINDI) {
-      toggleAppLanguage()
+    if (HINDI_LANGUAGE.includes(deviceLanguage) && store.AppStateStore.appLanguage !== AppLanguage.HINDI) {
+      store.AppStateStore.toggleAppLanguage()
     }
   }
 

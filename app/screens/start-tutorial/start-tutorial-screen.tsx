@@ -105,21 +105,16 @@ export const TutorialStartScreen = observer(() => {
     })
   }
 
-  const onToggleSwitchHandler = useRef(() => {
-    const eventParams = {
-      currentLanguage: store.AppStateStore?.appLanguage,
-      newLanguage: '',
-    }
-    store?.AppStateStore?.toggleAppLanguage()
-    eventParams.newLanguage = store.AppStateStore?.appLanguage
+  const onToggleSwitchHandler = useRef((isHindi: boolean) => {
+    const newLanguage = isHindi ? AppLanguage.HINDI : AppLanguage.ENGLISH
+    store.AppStateStore.setAppLanguage(newLanguage)
+    const eventParams = { currentLanguage: store.AppStateStore.appLanguage, newLanguage }
     trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_LANGUAGE_CHANGED, store.AuthStore, eventParams)
   }).current
 
   const onClosePress = useRef(() => {
     const { appLanguage } = store.AppStateStore
-    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_CLOSED, store.AuthStore, {
-      language: appLanguage,
-    })
+    trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_CLOSED, store.AuthStore, { language: appLanguage })
     hide()
   }).current
 
