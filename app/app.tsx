@@ -100,8 +100,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       log: (message) => {
         Sentry.addBreadcrumb(message)
       },
-      error: (message) => {
-        Sentry.log(message)
+      error: () => {
+        // Sentry.log(message)
       },
       onRequest: async (request) => {
         try {
@@ -113,7 +113,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           const requestTrace = await apiTraces.startNetworkTrace(requestUrlWithoutQuery, request.method, userAttributes)
           request.metadata = { requestTrace }
         } catch (e) {
-          Sentry.log(e.message)
+          // Sentry.log(e.message)
         }
       },
       onResponse: async (response) => {
@@ -133,7 +133,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           const { requestTrace } = response.config.metadata
           await apiTraces.endTrace(requestTrace, responseAttributes)
         } catch (e) {
-          Sentry.log(e.message)
+          // Sentry.log(e.message)
         }
       }
     }
