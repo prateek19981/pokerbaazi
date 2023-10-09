@@ -139,7 +139,6 @@ export const coreEnv = {
     CLUSTER: 'ap2',
     AUTH_ENDPOINT: 'https://bfi6vp41gj.execute-api.ap-south-1.amazonaws.com/default/PB-QA-CHANNEL-AUTHORIZOR-LAMBDA'
   },
-  PLOTLINE_API_KEY: 'OTM2ZGRkMDYtNzFiYS00OTlkLTgyN2QtZDYwZjA1YjVkOGZl',
 
   // M-SITE PAGES
   BALANCE_MECHANICS: 'https://staticwebtest.alphabetabox.com/depositwithdrawfaq',

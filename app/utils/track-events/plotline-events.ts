@@ -2,8 +2,6 @@ import Plotline from 'plotline-engage'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { config } from '@config'
-
 import { deeplinkNavigate } from '../deeplink-navigate'
 import { trackEventCleverTap } from './clervertap-events'
 
@@ -66,7 +64,7 @@ const handlePlotlineDeeplink = (navigation: any, store: any, params: any) => {
 
 export const initPlotline = async (navigation: any, store: any) => {
   if (Device.isFull) {
-    Plotline.init(config.PLOTLINE_API_KEY, String(store.AuthStore.userId))
+    Plotline.init(Device.plotlineKey, String(store.AuthStore.userId))
     Plotline.setPlotlineRedirectListener((keyValuePairs) => {
       handlePlotlineDeeplink(navigation, store, keyValuePairs)
     })

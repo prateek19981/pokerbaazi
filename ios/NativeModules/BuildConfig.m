@@ -12,13 +12,15 @@ RCT_EXPORT_MODULE()
     NSString *appType = (NSString *) [mainBundle objectForInfoDictionaryKey:@"APP_TYPE"] ?: @"";
     NSString *pusherAppKey = (NSString *) [mainBundle objectForInfoDictionaryKey:@"PUSHER_APP_KEY"] ?: @"";
     NSString *razorpayKey = (NSString *) [mainBundle objectForInfoDictionaryKey:@"RAZORPAY_KEY"] ?: @"";
+    NSString *plotlineApiKey = (NSString *) [mainBundle objectForInfoDictionaryKey:@"PLOTLINE_API_KEY"] ?: @"";
     return @{
         @"MODE": mode,
         @"BUILD_TYPE": buildType,
         @"VERSION_NAME": versionName,
         @"APP_TYPE": appType,
         @"PUSHER_APP_KEY": pusherAppKey,
-        @"RAZORPAY_KEY": razorpayKey
+        @"RAZORPAY_KEY": razorpayKey,
+        @"PLOTLINE_API_KEY": plotlineApiKey
     };
 }
 
