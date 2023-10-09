@@ -55,6 +55,7 @@ export const ScreenBlockerNew = memo(forwardRef((props: ScreenBlockerProps, ref:
     !!onOpen && onOpen()
 
     setBlockerMessage(String(message))
+    hideButton()
 
     if (!timeoutRef.current && timeout && onTimeout) {
       timeoutRef.current = setTimeout(onTimeout, timeout)
