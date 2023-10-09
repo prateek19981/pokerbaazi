@@ -1,7 +1,6 @@
-import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef } from 'react'
-import { View } from 'react-native'
+import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
 
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity } from '@components'
 import { images } from '@utils'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
@@ -15,15 +14,11 @@ interface PokerModalDealActionProps {
 export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionProps> = memo(
   forwardRef((props, ref) => {
     const { table } = props
-    const containerRef = useRef(null)
+    const [isVisible, setVisible] = useState(false)
 
-    const show = useRef(() => {
-      containerRef.current?.setNativeProps({ display: 'flex' })
-    }).current
+    const show = useRef(() => { setVisible(true) }).current
 
-    const hide = useRef(() => {
-      containerRef.current?.setNativeProps({ display: 'none' })
-    }).current
+    const hide = useRef(() => setVisible(false)).current
 
     const handleDealModal = useCallback(() => {
       table.c.getDealMakingData(true)
@@ -31,23 +26,27 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
 
     useImperativeHandle(ref, () => ({ show, hide }))
 
-    return (
-      <View ref={containerRef} style={styles.Container}>
-        <CustomTouchableOpacity style={styles.ButtonDeal} onPress={handleDealModal}>
-          <CustomImage
+    if (isVisible) {
+      return (
+        <CustomTouchableOpacity style={styles.Container} onPress={handleDealModal}>
+          <CustomImageBackground
             style={styles.ButtonDealGlowImage}
             source={images['image_table_switch_active']}
             fadeDuration={0}
             resizeMode={'contain'}
-          />
-          <CustomImage
-            style={styles.HandShakeIconContainer}
-            source={images['image_deal_icon']}
-            fadeDuration={0}
-            resizeMode={'contain'}
-          />
-          <CustomText style={styles.DealText}>DEAL</CustomText>
+          >
+            <CustomImage
+              style={styles.HandShakeIconContainer}
+              source={images['image_deal_icon']}
+              fadeDuration={0}
+              resizeMode={'contain'}
+            />
+            <CustomText style={styles.DealText}>DEAL</CustomText>
+          </CustomImageBackground>
         </CustomTouchableOpacity>
-      </View>
-    )
-  }))
+      )
+    }
+
+    return null
+  })
+)
