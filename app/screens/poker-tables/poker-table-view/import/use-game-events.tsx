@@ -1106,9 +1106,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           }
         })()
       } else if (event === 'table-move-chips-collect-chips') {
-        play('chipCollection').then(() => {})
         Promise.all([
-          blocks.userChips?.current?.collectChips(shouldAnimate),
+          blocks.userChips?.current?.collectChips(shouldAnimate, play),
           blocks.bankChips?.current?.collectChips(shouldAnimate, chipsRef.current)
         ])?.catch(onCatch)
         chipsRef.current = []

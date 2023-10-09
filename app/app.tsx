@@ -30,7 +30,8 @@ interface AppProps {
 LogBox.ignoreLogs([
   'new NativeEventEmitter',
   'Non-serializable values were found in the navigation state',
-  'POP_TO_TOP'
+  'POP_TO_TOP',
+  'firebase.perf.HttpMetric'
 ])
 
 const apiTraces = new RequestTrace()

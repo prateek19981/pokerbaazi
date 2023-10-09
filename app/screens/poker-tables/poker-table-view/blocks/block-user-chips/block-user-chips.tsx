@@ -1,17 +1,25 @@
-import React, { Ref, forwardRef, useImperativeHandle, useRef } from 'react'
-import { ViewStyle, StyleProp, TextInput } from 'react-native'
+import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import { StyleProp, TextInput, TextInputProps, ViewStyle } from 'react-native'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../poker-table-view.config'
-import { styles, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from './block-user-chips.style'
-import Animated, { SharedValue, AnimateStyle, Extrapolate, useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
-import { Device, images, animateTiming } from '@utils'
+import { BET_CHIP_AMOUNT_WIDTH, BET_CHIP_WIDTH, styles } from './block-user-chips.style'
+import Animated, {
+  AnimateStyle,
+  Extrapolate,
+  interpolate,
+  SharedValue,
+  useAnimatedProps,
+  useAnimatedStyle,
+  useSharedValue,
+} from 'react-native-reanimated'
+import { animateTiming, Device, images } from '@utils'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { ReanimatedCustomImage } from '@components'
+import { CustomText, ReanimatedCustomImage } from '@components'
 
 export interface BlockUserChipRef {
   betProgress: SharedValue<number>,
-  getAmount: () => number
-  setAmount: (amount: number) => void
+  getAmount: () => string
+  setAmount: (amount: string, reset?: boolean) => void
 }
 
 export interface BlockUserChipProps {
@@ -29,8 +37,13 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
 
   const chipImageSource = images['image_chip_default']
 
-  const amountValue = useRef<number>(null)
-  const amountRef = useRef(null)
+  const [isBB, setIsBB] = useState(false)
+  const bankRef = useRef({
+    amount: '',
+    isBB: false
+  })
+
+  const amountText = useSharedValue<string>('', true)
   const betProgress = useSharedValue<number>(0, true) // 0-1 -BET, 1-2 BUMP
 
   // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
@@ -86,52 +99,62 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
   })
 
   const chipStyle = useAnimatedStyle(() => {
-    const rotate = interpolate(betProgress.value - collectProgress.value, [0, 1], [180, 0], Extrapolate.CLAMP)
     const translateX = interpolate(betProgress.value, [0, 1], [BET_CHIP_AMOUNT_WIDTH, 0], Extrapolate.CLAMP)
 
     return Device.isIOS || blocksNotInitialized.value ? {
       opacity: betProgress.value,
       transform: [
         { translateX },
-        { rotate: `${rotate}deg` },
       ],
     } : {
       opacity: betProgress.value,
       translateX,
-      // { rotate: `${rotate}deg` },
     }
   })
 
+  const textAnimatedProps = useAnimatedProps(() => {
+    return { text: amountText.value } as TextInputProps
+  })
+
+  const setAmount = useRef((amount: string, reset = false) => {
+    const isBB = String(amount).includes('BB')
+
+    if (bankRef.current.amount !== amount) {
+      bankRef.current.amount = amount
+      amountText.value = String(amount).replace('BB', '')
+    }
+
+    if (bankRef.current.isBB !== isBB && !reset) {
+      bankRef.current.isBB = isBB
+      setIsBB(isBB)
+    }
+
+  }).current
+
   useImperativeHandle(ref, () => ({
     betProgress,
-
-    getAmount: () => amountValue.current,
-
-    setAmount: (amount: number) => {
-      if (amountValue.current !== amount) {
-        amountValue.current = amount
-        amountRef?.current?.setNativeProps({ text: `${amount}` })
-      }
-    },
-
+    getAmount: () => bankRef.current.amount,
+    setAmount,
   }))
 
   return (
     <Animated.View style={[styles.Container, containerStyle, style]}>
       <ReanimatedCustomImage pointerEvents={'none'} style={[styles.Chip, chipStyle]} source={chipImageSource} />
-      <AnimatedTextInput pointerEvents={'none'} ref={amountRef} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}/>
+      <AnimatedTextInput pointerEvents={'none'} animatedProps={textAnimatedProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}>
+        {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
+      </AnimatedTextInput>
     </Animated.View>
   )
 })
 
 interface Seat {
   seatId: number
-  amount: number
+  amount: string
 }
 
 export interface BlockUserChipsRef {
   betChips: (animate: boolean, seats: Seat[]) => Promise<void>
-  collectChips: (animate: boolean) => Promise<void>
+  collectChips: (animate: boolean, play: any) => Promise<void>
   reset: () => void
 }
 
@@ -179,15 +202,24 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
       )
     },
 
-    collectChips: async (animate = true) => {
+    collectChips: async (animate = true, play) => {
       await animateTiming(collectProgress, 1, animate && { duration: duration.USER_CHIPS_COLLECTION / 2 })
       collectProgress.value = 0
+      let playSound = false
       chipsRefs.current.forEach(async (chipRef) => {
         if (chipRef?.betProgress) {
           chipRef.betProgress.value = 0
         }
-        chipRef?.setAmount(0)
+        const betAmount = chipRef.getAmount()
+        if (betAmount && ![].includes(betAmount)) {
+          playSound = true
+        }
+        chipRef?.setAmount('', true)
       })
+
+      if (play && playSound) {
+        play('chipCollection').then(() => {})
+      }
     },
 
     reset: () => {
@@ -196,7 +228,7 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
         if (chipRef?.betProgress) {
           chipRef.betProgress.value = 0
         }
-        chipRef?.setAmount(0)
+        chipRef?.setAmount('', true)
       })
     },
   }))

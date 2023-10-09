@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
 
   Username: {
     color: colors.palette.white,
-    fontSize: 10 * Device.tableScale,
+    fontSize: 9.5 * Device.tableScale,
     paddingHorizontal: 3 * Device.tableScale,
   } as TextStyle,
 

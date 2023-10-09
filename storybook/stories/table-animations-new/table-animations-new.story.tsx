@@ -121,42 +121,18 @@ export const NewTableAnimationStory = (props) => {
     const onBet = (animation = true, multiplier = 1) => {
       blocks.userChips.current.betChips(animation, [
         {
-          seatId: 0,
-          amount: 5 * multiplier,
-        },
-        {
           seatId: 1,
-          amount: 50 * multiplier,
-        },
-        {
-          seatId: 2,
-          amount: 100 * multiplier,
-        },
-        {
-          seatId: 3,
-          amount: 1000 * multiplier,
-        },
-        {
-          seatId: 4,
-          amount: 10000 * multiplier,
+          amount: '25,000',
         },
         {
           seatId: 5,
-          amount: 100000 * multiplier,
-        },
-        {
-          seatId: 6,
-          amount: 100000 * multiplier,
-        },
-        {
-          seatId: 7,
-          amount: 100000 * multiplier,
-        },
+          amount: '25,000',
+        }
       ])
     }
 
     const onCollect = (animation = true) => async () => {
-      blocks.userChips.current.collectChips(animation)
+      blocks.userChips.current.collectChips(animation, undefined)
       blocks.bankChips.current.collectChips(true, SEAT_IDS.map((seatId) => ({ seatId })))
     }
 
@@ -228,11 +204,10 @@ export const NewTableAnimationStory = (props) => {
 
     const onStacks = (animation = true, multiplier = 1) => {
       const length = 3
-      const ritLength = 3
-      blocks.bankChips.current.updatePotsAmounts(animation, {
-        pots: new Array(length).fill(0).map((_, i) => (i + multiplier)),
-        potsRit: new Array(ritLength).fill(0).map((_, i) => Math.round((i + multiplier) * 1000.70)),
-      }, (value) => `${value}`)
+      blocks.bankChips.current?.updatePotsAmounts(animation, {
+        pots: new Array(length).fill(0).map((_, i) => (35000)),
+        potsRit: new Array(0).fill(0).map((_, i) => Math.round((i + multiplier) * 1000.70)),
+      }, (value) => `888.88BB`)
     }
 
     const onStacksInTurn = () => {
@@ -240,7 +215,7 @@ export const NewTableAnimationStory = (props) => {
       Array(14).fill(0).forEach((_, id) => {
         const timerId = setTimeout(() => {
           const pots = Array(Math.min(id, 7)).fill(0).map((_, i) => Math.round((i + 1) * 10.700))
-          blocks.bankChips.current.updatePotsAmounts(true, {
+          blocks.bankChips.current?.updatePotsAmounts(true, {
             pots,
             potsRit: id < 7 ? [] : Array(id % 7).fill(0).map((_, i) => Math.round((i + 1) * 1000)),
           }, (value) => `${value}`)
@@ -920,7 +895,7 @@ export const NewTableAnimationStory = (props) => {
   const CardsHandStrengthUseCase = () => {
     const show = () => {
       points.seats.forEach(async (point, seatIndex) => {
-        await blocks.dealCards.current.showPercentage(true, seatIndex, `${Math.round(Math.random() * 100)}%`, !!Math.round(Math.random()))
+        await blocks.dealCards.current.showPercentage(true, seatIndex, `24.36%`, !!Math.round(Math.random()))
       })
     }
     const hide = () => {
@@ -1533,7 +1508,7 @@ export const NewTableAnimationStory = (props) => {
         <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
-        {/* <BlockPlayers ref={blocks.players} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} /> */}
+        <BlockPlayers ref={blocks.players} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
@@ -1550,14 +1525,14 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <BankUseCase/>
+            <ChipsUseCase/>
+            <PlayerUseCase/>
+            <DealCardsUseCase/>
+            <CardsHandStrengthUseCase/>
             <OpenCardsUseCase/>
             <StatusUseCase/>
-            <DealCardsUseCase/>
-            <PlayerUseCase/>
-            <BankUseCase/>
-            <CardsHandStrengthUseCase/>
             <RitUseCase/>
-            <ChipsUseCase/>
             <StatusesUseCase/>
             <WinnerUseCase/>
             <ChatsBubbleUseCase/>

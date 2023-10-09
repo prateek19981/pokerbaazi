@@ -1,34 +1,22 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, TextStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device, toRound } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
-export const CHIP_SIZE = toRound(16 * Device.tableScale, 2)
+export const CHIP_SIZE = toRound(15 * Device.tableScale, 2)
 export const BET_CHIP_HEIGHT = toRound(18 * Device.tableScale, 2)
-export const BET_CHIP_WIDTH = toRound(74 * Device.tableScale, 2)
+export const BET_CHIP_WIDTH = toRound(70 * Device.tableScale, 2)
+export const CHIP_SIZE_LEFT_MARGIN = (BET_CHIP_HEIGHT - CHIP_SIZE) / 3
 export const BET_CHIP_AMOUNT_WIDTH = BET_CHIP_WIDTH - CHIP_SIZE
 
 export const styles = StyleSheet.create({
-
-  TotalPot: {
-    textAlign: 'center',
-    fontFamily: fonts.medium,
-    fontSize: 13 * Device.tableScale,
-    lineHeight: 19 * Device.tableScale,
-    color: colors.palette.white,
-    position: 'absolute',
-    left: (Device.tableWidth / 4) * Device.tableScale,
-    right: (Device.tableWidth / 4) * Device.tableScale,
-    top: (Device.tableHeight / 2 - 107 * Device.tableScale),
-    height: 24 * Device.tableScale,
-    padding: 0,
-  },
 
   Chip: {
     height: CHIP_SIZE,
     width: CHIP_SIZE,
     backgroundColor: colors.transparent,
     zIndex: Z_INDEX_BLOCKS.MOVE_CHIPS,
+    marginLeft: CHIP_SIZE_LEFT_MARGIN,
   },
 
   Container: {
@@ -53,6 +41,12 @@ export const styles = StyleSheet.create({
     width: BET_CHIP_WIDTH,
     borderRadius: BET_CHIP_HEIGHT / 2,
     backgroundColor: colors.palette.blackT30,
-  },
+  } as TextStyle,
+
+  AmountBB: {
+    fontSize: 8.5 * Device.tableScale,
+    color: colors.palette.yellow6D6,
+    fontFamily: fonts.medium
+  } as TextStyle,
 
 })

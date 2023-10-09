@@ -65,7 +65,7 @@ export enum ChipType {
   Default = "image_chip_default",
   Blue = "image_chip_blue",
   Maroon = "image_chip_maroon",
-  Pink = "image_chip_pink",
+  Green = "image_chip_green",
   Purple = "image_chip_purple",
   Yellow = "image_chip_yellow"
 }
@@ -447,7 +447,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       case 2:
         return ChipType.Purple
       case 3:
-        return ChipType.Pink
+        return ChipType.Green
       case 4:
         return ChipType.Maroon
       case 5:
