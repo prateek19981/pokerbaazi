@@ -651,7 +651,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={isDepositInitiated ? 'Payment Status' : 'Payment Method'} />
+      <ScreenHeader title={isDepositInitiated ? 'Payment Status' : 'Payment Method'} showBackButton={!isDepositInitiated} />
       {isLoading ? (
         <Loader />
       ) : (
