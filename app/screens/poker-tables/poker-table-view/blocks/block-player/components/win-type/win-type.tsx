@@ -1,6 +1,6 @@
-import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 
-import { CustomImage, CustomTextInput } from '@components'
+import { CustomImage, CustomText } from '@components'
 import { animateTiming, Device, images } from '@utils'
 import { styles } from './win-type.styles'
 import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
@@ -23,7 +23,8 @@ export const WinType = forwardRef((props: WinTypeProps, ref: Ref<WinTypeRef>) =>
   const { blocksNotInitialized } = props
 
   const typesProgress = useSharedValue(0, true)
-  const typesRef = useRef(null)
+  const [winTypeText, setWinTypeText] = useState('')
+  const winTypeTextRef = useRef('')
 
   const typesStyle = useAnimatedStyle(() => {
     const opacity = interpolate(typesProgress.value, [0, 1], [0, 1])
@@ -41,25 +42,29 @@ export const WinType = forwardRef((props: WinTypeProps, ref: Ref<WinTypeRef>) =>
     }
   }, [])
 
-  useImperativeHandle(ref, () => ({
-    handStrength: async (animate, types: []) => {
-      const value = types.filter((type: string) => type && type.length)
-      typesRef?.current?.setNativeProps({ text: value.join('\n'), })
+  const handStrength = useRef(async (animate, types: []) => {
+    const value = types.filter((type: string) => type && type.length)
+    const textValue = value.join('\n')
+    if (winTypeTextRef.current !== textValue) {
+      winTypeTextRef.current = textValue
+      setWinTypeText(textValue)
+    }
 
-      if (value.length) {
-        await animateTiming(typesProgress, 1, animate && { duration: 250, easing: Easing.linear })
-      } else {
-        await animateTiming(typesProgress, 0, animate && { duration: DURATION_BLOCKS.RESET, easing: Easing.linear })
-      }
-    },
-  }))
+    if (value.length) {
+      await animateTiming(typesProgress, 1, animate && { duration: 250, easing: Easing.linear })
+    } else {
+      await animateTiming(typesProgress, 0, animate && { duration: DURATION_BLOCKS.RESET, easing: Easing.linear })
+    }
+  }).current
+
+  useImperativeHandle(ref, () => ({ handStrength }))
 
   console.log('--------------------->Re-Render WIN_TYPE')
 
   return (
     <Animated.View style={[styles.TypesContainer, typesStyle]}>
       <CustomImage style={styles.TypesBackground} resizeMode={'stretch'} source={winTypeBackground} />
-      <CustomTextInput style={styles.Types} ref={typesRef} editable={false} multiline={true} numberOfLines={2} underlineColorAndroid={null}/>
+      <CustomText style={styles.Types} numberOfLines={2}>{winTypeText}</CustomText>
     </Animated.View>
   )
 })

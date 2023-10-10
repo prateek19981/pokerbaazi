@@ -121,18 +121,42 @@ export const NewTableAnimationStory = (props) => {
     const onBet = (animation = true, multiplier = 1) => {
       blocks.userChips.current.betChips(animation, [
         {
+          seatId: 0,
+          amount: '25,000',
+        },
+        {
           seatId: 1,
+          amount: '25,000',
+        },
+        {
+          seatId: 2,
+          amount: '25,000',
+        },
+        {
+          seatId: 3,
+          amount: '25,000',
+        },
+        {
+          seatId: 4,
           amount: '25,000',
         },
         {
           seatId: 5,
           amount: '25,000',
-        }
+        },
+        {
+          seatId: 6,
+          amount: '25,000',
+        },
+        {
+          seatId: 7,
+          amount: '25,000',
+        },
       ])
     }
 
     const onCollect = (animation = true) => async () => {
-      blocks.userChips.current.collectChips(animation, undefined)
+      blocks.userChips.current.collectChips(animation)
       blocks.bankChips.current.collectChips(true, SEAT_IDS.map((seatId) => ({ seatId })))
     }
 
@@ -1525,11 +1549,11 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
-            <BankUseCase/>
-            <ChipsUseCase/>
             <PlayerUseCase/>
             <DealCardsUseCase/>
             <CardsHandStrengthUseCase/>
+            <ChipsUseCase/>
+            <BankUseCase/>
             <OpenCardsUseCase/>
             <StatusUseCase/>
             <RitUseCase/>

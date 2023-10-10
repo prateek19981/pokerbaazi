@@ -9,8 +9,8 @@ export const styles = StyleSheet.create({
     flex: 1,
     zIndex: Z_INDEX_BLOCKS.PLAYER,
     position: 'absolute',
-    width: PLAYER_WIDTH,
-    top: PLAYER_HEIGHT * 0.75,
+    width: PLAYER_WIDTH + (16 * Device.tableScale),
+    top: PLAYER_HEIGHT * 0.74,
   },
 
   TypesBackground: {
@@ -21,12 +21,12 @@ export const styles = StyleSheet.create({
 
   Types: {
     color: colors.palette.yellow79,
-    fontFamily: fonts.medium,
-    fontSize: 7.5 * Device.tableScale,
-    lineHeight: 9 * Device.tableScale,
+    fontFamily: fonts.semibold,
+    fontSize: 8.5 * Device.tableScale,
+    lineHeight: 10 * Device.tableScale,
     textAlign: 'center',
     includeFontPadding: false,
-    paddingTop: 6 * Device.tableScale,
-    paddingBottom: 6 * Device.tableScale,
+    paddingTop: 5 * Device.tableScale,
+    paddingBottom: 5 * Device.tableScale,
   },
 })
