@@ -711,7 +711,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
     if (userStake < gameMaxBuyIn && userStake > gameMinBuyIn) {
       roundedMaxBuyIn = Math.floor(userStake)
-      roundedBuyIn = Math.floor(userStake)
+      if (roundedBuyIn > userStake) roundedBuyIn = Math.floor(userStake)
     }
 
     const buyInPreference = store.PokerTables.pokerTableSettings.currentSettings.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]

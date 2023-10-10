@@ -455,7 +455,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
 
     if (balance < maxBuyIn && balance > minBuyIn) {
       roundedMaxBuyIn = Math.floor(balance)
-      roundedBuyIn = Math.floor(balance)
+      if (roundedBuyIn > balance) roundedBuyIn = Math.floor(balance)
     }
 
     const buyInPreference = store.PokerTables.pokerTableSettings.currentSettings.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]
