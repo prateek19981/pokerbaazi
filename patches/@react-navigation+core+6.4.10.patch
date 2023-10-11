@@ -1,3 +1,52 @@
+diff --git a/node_modules/@react-navigation/core/lib/module/useRouteCache.js b/node_modules/@react-navigation/core/lib/module/useRouteCache.js
+index 51638b4..9a0870d 100644
+--- a/node_modules/@react-navigation/core/lib/module/useRouteCache.js
++++ b/node_modules/@react-navigation/core/lib/module/useRouteCache.js
+@@ -1,4 +1,5 @@
+ import * as React from 'react';
++import { default as isRecordEqual } from '@react-navigation/core/src/isRecordEqual'
+ /**
+  * Utilites such as `getFocusedRouteNameFromRoute` need to access state.
+  * So we need a way to suppress the warning for those use cases.
+@@ -20,21 +21,26 @@ export default function useRouteCache(routes) {
+     return routes;
+   }
+   cache.current = routes.reduce((acc, route) => {
+-    const previous = cache.current.get(route);
+-    if (previous) {
++    const previous = cache.current.get(route.key);
++    const { state, ...routeWithoutState } = route;
++
++    let proxy;
++
++    if (previous && isRecordEqual(previous, routeWithoutState)) {
+       // If a cached route object already exists, reuse it
+-      acc.set(route, previous);
++      proxy = previous;
+     } else {
+-      const {
+-        state,
+-        ...proxy
+-      } = route;
+-      Object.defineProperty(proxy, CHILD_STATE, {
+-        enumerable: false,
+-        value: state
+-      });
+-      acc.set(route, proxy);
++      proxy = routeWithoutState;
+     }
++
++    Object.defineProperty(proxy, CHILD_STATE, {
++      enumerable: false,
++      configurable: true,
++      value: state,
++    });
++
++    acc.set(route.key, proxy);
++
+     return acc;
+   }, new Map());
+   return Array.from(cache.current.values());
 diff --git a/node_modules/@react-navigation/core/lib/typescript/src/types.d.ts b/node_modules/@react-navigation/core/lib/typescript/src/types.d.ts
 index 72dd9d9..1923a8b 100644
 --- a/node_modules/@react-navigation/core/lib/typescript/src/types.d.ts
@@ -39,3 +88,60 @@ index 654ae8c..c0a6b00 100644
    /**
     * Navigate to a route in current navigation tree.
     *
+diff --git a/node_modules/@react-navigation/core/src/useRouteCache.tsx b/node_modules/@react-navigation/core/src/useRouteCache.tsx
+index 2815ccb..89d95b3 100644
+--- a/node_modules/@react-navigation/core/src/useRouteCache.tsx
++++ b/node_modules/@react-navigation/core/src/useRouteCache.tsx
+@@ -1,13 +1,10 @@
+-import type {
+-  NavigationState,
+-  ParamListBase,
+-  Route,
+-} from '@react-navigation/routers';
++import type { NavigationState, ParamListBase } from '@react-navigation/routers';
+ import * as React from 'react';
+ 
++import { default as isRecordEqual } from './isRecordEqual';
+ import type { RouteProp } from './types';
+ 
+-type RouteCache = Map<Route<string>, RouteProp<ParamListBase>>;
++type RouteCache = Map<string, RouteProp<ParamListBase>>;
+ 
+ /**
+  * Utilites such as `getFocusedRouteNameFromRoute` need to access state.
+@@ -32,21 +29,25 @@ export default function useRouteCache<State extends NavigationState>(
+   }
+ 
+   cache.current = routes.reduce((acc, route) => {
+-    const previous = cache.current.get(route);
++    const previous = cache.current.get(route.key);
++    const { state, ...routeWithoutState } = route;
+ 
+-    if (previous) {
++    let proxy;
++
++    if (previous && isRecordEqual(previous, routeWithoutState)) {
+       // If a cached route object already exists, reuse it
+-      acc.set(route, previous);
++      proxy = previous;
+     } else {
+-      const { state, ...proxy } = route;
++      proxy = routeWithoutState;
++    }
+ 
+-      Object.defineProperty(proxy, CHILD_STATE, {
+-        enumerable: false,
+-        value: state,
+-      });
++    Object.defineProperty(proxy, CHILD_STATE, {
++      enumerable: false,
++      configurable: true,
++      value: state,
++    });
+ 
+-      acc.set(route, proxy);
+-    }
++    acc.set(route.key, proxy);
+ 
+     return acc;
+   }, new Map() as RouteCache);
