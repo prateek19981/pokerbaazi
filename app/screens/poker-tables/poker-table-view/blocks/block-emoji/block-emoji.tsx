@@ -26,6 +26,26 @@ export interface BlockEmojiProps {
   blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
+enum EMOJI_SCALE {
+  'SELF_EMOJI',
+  'OPPONENT_EMOJI',
+  'THROWABLE'
+}
+
+const getEmojiScale = (emojiScale: EMOJI_SCALE) => {
+  'worklet'
+
+  switch (emojiScale) {
+    case EMOJI_SCALE.OPPONENT_EMOJI:
+      return 0.67
+    case EMOJI_SCALE.THROWABLE:
+      return 0.55
+    case EMOJI_SCALE.SELF_EMOJI:
+    default:
+      return 1
+  }
+}
+
 export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((props, ref) => {
 
   const { points, point, duration: DURATION, blocksNotInitialized } = props
@@ -36,7 +56,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
   const containerRef = useRef(null)
 
   const visibility = useSharedValue(0, true)
-  const large = useSharedValue(0, true)
+  const large = useSharedValue(EMOJI_SCALE.SELF_EMOJI, true)
   const movement = useSharedValue(0, true)
   const coordinates = useSharedValue<any>(null, true)
 
@@ -55,7 +75,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
       const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
 
       lottieRef.current?.reset()
-      large.value = selfEmoji ? 1 : 0
+      large.value = selfEmoji ? EMOJI_SCALE.SELF_EMOJI : EMOJI_SCALE.OPPONENT_EMOJI
       visibility.value = 0
       movement.value = 0
 
@@ -82,7 +102,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
       const coordsTarget = getPointCoordinates(points.seats[toSeatId].params.value, point.seatShiftTimeline)
 
       lottieRef.current?.reset()
-      large.value = enlarge ? 1 : 0
+      large.value = EMOJI_SCALE.THROWABLE
       visibility.value = 0
       movement.value = 0
 
@@ -111,8 +131,10 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
 
   const containerStyle = useAnimatedStyle(() => {
 
+    const emojiScale = getEmojiScale(large.value)
+
     let opacity = visibility.value
-    let scale = opacity * (large.value ? 1 : 100 / 150)
+    let scale = opacity * emojiScale
     let translateX = 0
     let translateY = 0
 
@@ -124,7 +146,7 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
       const translateY2 = interpolate(movement.value, [0, 1], [0, coordinates.value.pointY2])
 
       opacity = visibility.value
-      scale = interpolate(movement.value, [0, 1], [0.25, 1.0]) * (large.value ? 1 : 100 / 150)
+      scale = interpolate(movement.value, [0, 1], [0.25, 1.0]) * emojiScale
       translateX = interpolate(movement.value, [0, 1], [translateX1, translateX2])
       translateY = interpolate(movement.value, [0, 1], [translateY1, translateY2])
 
