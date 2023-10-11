@@ -14,11 +14,15 @@ interface PokerModalDealActionProps {
 export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionProps> = memo(
   forwardRef((props, ref) => {
     const { table } = props
-    const [isVisible, setVisible] = useState(false)
+    const [isVisible, setIsVisible] = useState(false)
 
-    const show = useRef(() => { setVisible(true) }).current
+    const show = useRef(() => {
+      setIsVisible(true)
+    }).current
 
-    const hide = useRef(() => setVisible(false)).current
+    const hide = useRef(() => {
+      setIsVisible(false)
+    }).current
 
     const handleDealModal = useCallback(() => {
       table.c.getDealMakingData(true)
@@ -26,27 +30,25 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
 
     useImperativeHandle(ref, () => ({ show, hide }))
 
-    if (isVisible) {
-      return (
-        <CustomTouchableOpacity style={styles.Container} onPress={handleDealModal}>
-          <CustomImageBackground
-            style={styles.ButtonDealGlowImage}
-            source={images['image_table_switch_active']}
-            fadeDuration={0}
-            resizeMode={'contain'}
-          >
-            <CustomImage
-              style={styles.HandShakeIconContainer}
-              source={images['image_deal_icon']}
-              fadeDuration={0}
-              resizeMode={'contain'}
-            />
-            <CustomText style={styles.DealText}>DEAL</CustomText>
-          </CustomImageBackground>
-        </CustomTouchableOpacity>
-      )
+    if (!isVisible) {
+      return null
     }
 
-    return null
-  })
-)
+    return (
+      <CustomTouchableOpacity style={styles.ButtonDeal} onPress={handleDealModal}>
+         <CustomImageBackground
+          style={styles.ButtonDealGlowImage}
+          source={images['image_table_switch_active']}
+          fadeDuration={0}
+          resizeMode={'contain'}
+         >
+           <CustomImage
+             style={styles.HandShakeIconContainer}
+             source={images['image_deal_icon']}
+             resizeMode={'contain'}
+           />
+           <CustomText style={styles.DealText}>DEAL</CustomText>
+         </CustomImageBackground>
+      </CustomTouchableOpacity>
+    )
+  }))
