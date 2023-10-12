@@ -1,43 +1,36 @@
 [
   {
-    "time": "2023-10-11T08:11:46.070Z",
-    "version": "3.41.1+staging-prod.hard",
+    "time": "2023-10-12T09:33:06.804Z",
+    "version": "3.42.0+release.soft",
     "changes": [
-      "Auto Join and Missions"
+      "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.41.1.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.42.0.apk"
   },
   {
     "time": "2023-10-10T14:09:46.494Z",
     "version": "3.41.0+release.hard",
     "changes": [
-      "Performance improvements & bug fixes"
+      "Introducing customisable Auto Top-up and Default Buy-in settings for real cash tables",
+      "UX Improvements"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.41.0.apk"
   },
   {
     "time": "2023-09-30T10:57:28.623Z",
-    "version": "3.40.0+release.soft",
+    "version": "3.40.0+release.hard.force",
     "changes": [
-      "Performance improvements & bug fixes"
+      "GST charges on Deposits are applicable w.e.f. 1st October, 2023",
+      "Great news for you! 🍾This 28% deduction is on us in the form of Instant Cash Bonus🍾 Enjoy an uninterrupted PokerBaazi experience because we feel 'The show must go on'"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.40.0.apk"
   },
   {
-    "time": "2023-09-29T02:44:54.978Z",
-    "version": "3.39.0+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.39.0.apk"
-  },
-  {
     "time": "2023-09-26T12:30:57.078Z",
-    "version": "3.38.0+release.hard",
+    "version": "3.38.0+release.soft",
     "changes": [
       "🚀 New Stuff",
       "Selected filters now appear first in lobby listing screens",
@@ -57,7 +50,6 @@
       "",
       "🐛 Fixes",
       "Previous hand cards would sometimes show on players",
-      "Lobby would sometimes freeze on iOS",
       "Wrong stake would open sometimes on buy-in pops",
       "Samsung Flip - Minus button on the raise bar would overlap with hand strength",
       "Several app crashes have now been fixed",
@@ -77,15 +69,6 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.37.0.apk"
-  },
-  {
-    "time": "2023-09-09T10:04:09.121Z",
-    "version": "3.36.0+release.soft",
-    "changes": [
-      "Performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.36.0.apk"
   },
   {
     "time": "2023-07-31T11:31:23.330Z",
