@@ -1,19 +1,15 @@
-import React, { FunctionComponent, memo } from "react"
-import { View } from "react-native"
-import { FlashList } from "@shopify/flash-list"
-
-import { images, Device } from "@utils"
-
-import { GenericErrorLottie } from "../generic-error-lottie"
-import { LoadProgress } from "../load-progress"
-
-import { CustomFlashListProps } from "./custom-flash-list.props"
+import React, { FunctionComponent, memo } from 'react'
+import { View } from 'react-native'
+import { images, Device } from '@utils'
+import { GenericErrorLottie } from '../generic-error-lottie'
+import { LoadProgress } from '../load-progress'
+import { CustomFlashListProps } from './custom-flash-list.props'
 import { styles } from './custom-flash-list.styles'
+import { FlashList } from '@shopify/flash-list'
 
 const width = Device.screenWidth
 
 export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((props: CustomFlashListProps) => {
-
   const {
     data,
     isLoading = false,
@@ -43,14 +39,13 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     scrollEventThrottle = 16,
     stickyHeaderIndices,
     initialScrollIndex,
-    keyboardShouldPersistTaps = 'never'
+    onLayout,
+    keyboardShouldPersistTaps = 'never',
   } = props
 
   const renderEmptyComponent = () => {
     if (ListEmptyComponent) {
-      return (
-        <ListEmptyComponent />
-      )
+      return <ListEmptyComponent />
     } else {
       return (
         <View style={styles.FlashListEmptyView}>
@@ -66,17 +61,13 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
     }
   }
 
-  const DefaultFooterComponent = () => (
-    <View style={styles.FlashListFooterView} />
-  )
+  const DefaultFooterComponent = () => <View style={styles.FlashListFooterView} />
 
-  const LoaderComponent = () => (
-    loaderComponent || <LoadProgress absoluteCenter={true} visible />
-  )
+  const LoaderComponent = () => loaderComponent || <LoadProgress absoluteCenter={true} visible />
 
   return (
     <>
-      <View style={[{ height: listHeight, width: listWidth }, containerStyle]}>
+      <View onLayout={onLayout} style={[{ height: listHeight, width: listWidth }, containerStyle]}>
         <FlashList
           ref={forwardedRef}
           refreshing={isRefreshing}
@@ -99,11 +90,10 @@ export const CustomFlashList: FunctionComponent<CustomFlashListProps> = memo((pr
           showsHorizontalScrollIndicator={showsHorizontalScrollIndicator}
           stickyHeaderIndices={stickyHeaderIndices}
           initialScrollIndex={initialScrollIndex}
-          keyboardShouldPersistTaps = {keyboardShouldPersistTaps}
+          keyboardShouldPersistTaps={keyboardShouldPersistTaps}
         />
       </View>
       {isLoading ? <LoaderComponent /> : null}
     </>
   )
-
 })

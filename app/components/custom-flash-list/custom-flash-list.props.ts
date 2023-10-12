@@ -1,5 +1,5 @@
 import React, { Ref } from 'react'
-import { RefreshControlProps, ViewStyle, StyleProp } from 'react-native'
+import { RefreshControlProps, ViewStyle, StyleProp, LayoutChangeEvent } from 'react-native'
 import { FlashList } from '@shopify/flash-list'
 
 export interface CustomFlashListRef {
@@ -22,7 +22,7 @@ export interface CustomFlashListProps {
   extraData?: any
   stickyHeaderIndices?: number[]
   renderItem: (item: any) => JSX.Element
-  refreshControl?: React.ReactElement<RefreshControlProps> | undefined;
+  refreshControl?: React.ReactElement<RefreshControlProps> | undefined
 
   estimatedItemSize?: number
   keyExtractor?: (item: any, index: any) => string
@@ -45,15 +45,17 @@ export interface CustomFlashListProps {
   onEndReached?: () => void
   onEndReachedThreshold?: number
 
-  bounces?: boolean | undefined;
-  overScrollMode?: 'auto' | 'always' | 'never' | undefined;
-  scrollEnabled?: boolean | undefined;
-  scrollEventThrottle?: number | undefined;
-  onLoad?: (info: { elapsedTimeInMs: number }) => void;
-  style?: StyleProp<ViewStyle> | undefined;
-  ListHeaderComponentStyle?: StyleProp<ViewStyle> | undefined;
+  bounces?: boolean | undefined
+  overScrollMode?: 'auto' | 'always' | 'never' | undefined
+  scrollEnabled?: boolean | undefined
+  scrollEventThrottle?: number | undefined
+  onLoad?: (info: { elapsedTimeInMs: number }) => void
+  style?: StyleProp<ViewStyle> | undefined
+  ListHeaderComponentStyle?: StyleProp<ViewStyle> | undefined
   onScroll?: any
   showsVerticalScrollIndicator?: boolean
   showsHorizontalScrollIndicator?: boolean
-  keyboardShouldPersistTaps?: boolean | "always" | "never" | "handled"
+  keyboardShouldPersistTaps?: boolean | 'always' | 'never' | 'handled'
+  onLayout?: (event: LayoutChangeEvent) => void
+  animated?: boolean
 }

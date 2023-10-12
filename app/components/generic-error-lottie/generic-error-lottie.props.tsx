@@ -18,5 +18,6 @@ export interface GenericErrorLottieStateProps {
   errorDetailStyle?: TextStyle,
   errorInfoStyle?: TextStyle,
   buttonStyle?: ViewStyle,
-  lottieStyle?: ViewStyle
+  lottieStyle?: ViewStyle,
+  actionTextStyle?: TextStyle
 }

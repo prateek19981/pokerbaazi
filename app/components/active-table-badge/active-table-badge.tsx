@@ -54,7 +54,9 @@ const NormalScreens = [
   'PersonalisedTargetCoinsLedger', 'PersonalisedTargetsRecentClaims', 'PersonalisedTargetsAllTickets',
   'PersonalisedTargetExpiredTargetsList', 'PersonalisedTargetDetails',
   'PokerTableReplayer', // poker table replayer,
-  'Missions'
+  'Missions',
+  'BadBeatCounter',
+  'MyBadBeatList',
 ]
 
 const showProps = { display: 'flex', style: { position: 'absolute' } }

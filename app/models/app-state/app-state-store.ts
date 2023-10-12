@@ -34,6 +34,8 @@ export const AppStateModel = types
     superHoldemStackInfoPopUpCount: types.optional(types.number, 0),
     lastNotificationShownTimestamp: types.optional(types.string, ''),
     notificationShowAttempts: types.optional(types.number, 0),
+    isBadBeatsUnlocked: types.optional(types.boolean, false),
+    badBeatPageVisitCount: types.optional(types.number, 0),
   })
   .volatile(() => ({
     isGameAuthNetworkError: false,
@@ -137,6 +139,11 @@ export const AppStateModel = types
     setShowPendingTransactionModal: (value: boolean) => {
       if (self.showPendingTransactionModal !== value) {
         self.showPendingTransactionModal = value
+      }
+    },
+    setIsBadBeatsUnlocked: (value: boolean) => {
+      if (self.isBadBeatsUnlocked !== value) {
+        self.isBadBeatsUnlocked = value
       }
     },
     updateAppSessionCount: flow(function* () {
@@ -404,5 +411,13 @@ export const AppStateModel = types
 
     setUserEligibilityForMissions (value: boolean) {
       self.isUserEligibleForMissions = value
-    }
+    },
+
+    incrementBadBeatPageVisitCount: () => {
+      self.badBeatPageVisitCount += 1
+    },
+
+    setBadBeatPageVisitCount: (value: number) => {
+      self.badBeatPageVisitCount = value
+    },
   }))

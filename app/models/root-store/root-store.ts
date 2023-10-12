@@ -1,7 +1,16 @@
 import { Alert } from 'react-native'
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent, RootNavigation, TUTORIAL_TABLE_JOINED, trackPlotlineScreenViewedEvent } from '@utils'
+import {
+  getActiveRouteName,
+  TRACK_EVENTS,
+  trackScreenView,
+  Logger,
+  trackClevertapScreenViewedEvent,
+  RootNavigation,
+  TUTORIAL_TABLE_JOINED,
+  trackPlotlineScreenViewedEvent,
+} from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
 import { ApiService, ErrorHandler, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION } from '@services'
 
@@ -61,9 +70,9 @@ import { VersionModel } from './version-store'
 import { translate } from '@translate'
 import { MissionsModel } from '../missions'
 import { BuyinModalModel } from '../buyin-modal'
+import { BadBeatCounterModel } from '../bad-beat-counter'
 
 const rootStoreProps = {
-
   VersionStore: types.optional(VersionModel, {}),
 
   AppStateStore: types.optional(AppStateModel, {}),
@@ -123,8 +132,9 @@ const rootStoreProps = {
   PaymentStore: types.optional(PaymentModel, {}),
   PersonalisedTargetStore: types.optional(PersonalisedTargetModel, {}),
   PokerShuffledStore: types.optional(PokerShuffledModel, {}),
+  BadBeatCounterStore: types.optional(BadBeatCounterModel, {}),
   MissionsStore: types.optional(MissionsModel, {}),
-  BuyinModalStore: types.optional(BuyinModalModel, {})
+  BuyinModalStore: types.optional(BuyinModalModel, {}),
 }
 
 const rootStoreVolatileProps = () => ({
@@ -139,7 +149,7 @@ const rootStoreVolatileProps = () => ({
   isNewServerFull: false,
   restoredZoomLobby: {},
   forceHideAppModals: false,
-  isTableOpening: false
+  isTableOpening: false,
 })
 
 const rootAppStateActions = (self) => {
@@ -175,10 +185,23 @@ const rootAppStateActions = (self) => {
           self.sfsMainLobbyConnector?.on('login_success', ({ reconnected }) => {
             self.setSfsLobbyConnected(true)
             Logger.log(`Main Lobby login success root store`)
-            Logger.log(`Available connector - ${Object.keys(self.zoomLobbyConnector).map(id => id).join(', ')}`)
+            Logger.log(
+              `Available connector - ${Object.keys(self.zoomLobbyConnector)
+                .map((id) => id)
+                .join(', ')}`,
+            )
             Object.keys(self.zoomLobbyConnector).forEach((address) => {
-              Logger.log(`Address -  ${address} connected - ${self.isZoomLobbyConnected[address]} - connector - ${!!self.zoomLobbyConnector[address]}`)
-              if (!self.isZoomLobbyConnected[address] && self.zoomLobbyConnector[address] && reconnected && !self.PokerTables.openTables.length) {
+              Logger.log(
+                `Address -  ${address} connected - ${self.isZoomLobbyConnected[address]} - connector - ${!!self.zoomLobbyConnector[
+                  address
+                ]}`,
+              )
+              if (
+                !self.isZoomLobbyConnected[address] &&
+                self.zoomLobbyConnector[address] &&
+                reconnected &&
+                !self.PokerTables.openTables.length
+              ) {
                 self.zoomLobbyConnector[address].onReconnect()
               }
             })
@@ -191,7 +214,9 @@ const rootAppStateActions = (self) => {
           self.sfsMainLobbyConnector?.on('disconnected', async (reason) => {
             self.setSfsLobbyConnected(false)
             Logger.log(`Main Lobby Disconnected - ${reason}`)
-            const isNewGameTableOpened = self.PokerTables.openTables.find(table => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
+            const isNewGameTableOpened = self.PokerTables.openTables.find(
+              (table) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'),
+            )
             if (reason === 'reconnect') {
               const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(true)
               ApiService.getInstance().setAuthToken(firebaseIdToken)
@@ -204,7 +229,7 @@ const rootAppStateActions = (self) => {
             } else if (reason === SFS_IDLE_DISCONNECTION) {
               self.sfsMainLobbyConnector.removeAllListeners()
               self.sfsMainLobbyConnector.removeAllSfsListeners()
-              Object.values(self.zoomLobbyConnector).forEach((address:string) => {
+              Object.values(self.zoomLobbyConnector).forEach((address: string) => {
                 self.zoomLobbyConnector[address]?.removeAllListeners()
                 self.zoomLobbyConnector[address]?.removeAllSfsListeners()
                 self.setZoomLobbyConnector(null, address)
@@ -220,11 +245,11 @@ const rootAppStateActions = (self) => {
             //   delete self.zoomLobbyConnector[address]
             // })
             // self.reInitializeZoomLobby()
-            const addressArr = data.tablesToJoin.map(restoreData => restoreData.serverAddress.split(';')[0])
+            const addressArr = data.tablesToJoin.map((restoreData) => restoreData.serverAddress.split(';')[0])
             const newZoomLobbyAddress = [...new Set(addressArr)]
 
-            newZoomLobbyAddress.forEach((address:string) => {
-              self.restoredZoomLobby[address] = data.filter(u => u.serverAddress.split(';')[0] === address).map(d => d.tableName)
+            newZoomLobbyAddress.forEach((address: string) => {
+              self.restoredZoomLobby[address] = data.filter((u) => u.serverAddress.split(';')[0] === address).map((d) => d.tableName)
               const connector = self.env.getSfsConnector(address)
               self.setZoomLobbyConnector(connector, address)
               if (!connector.sfs?.isConnected || !connector.isConnected) {
@@ -234,11 +259,9 @@ const rootAppStateActions = (self) => {
                 delete self.restoredZoomLobby[address]
               }
             })
-
           })
 
           self.sfsMainLobbyConnector?.on('join-zoom-lobby', (data) => {
-
             /** Exiting the tutorial if user has already joined rooms for new game server  */
             const tableToExit = self.PokerTables.activeTable
             if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL && Object.values(data).length) {
@@ -289,7 +312,9 @@ const rootAppStateActions = (self) => {
           })
           self.zoomLobbyConnector[address].on('disconnected', (reason) => {
             self.isZoomLobbyConnected[address] = false
-            const isNewGameTableOpened = self.PokerTables.openTables.find(table => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
+            const isNewGameTableOpened = self.PokerTables.openTables.find(
+              (table) => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'),
+            )
             Logger.log(`Disconnected ${address} - ${reason}`)
             if (!([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isNewGameTableOpened)) {
               self.setZoomLobbyConnector(null, address)
@@ -327,12 +352,12 @@ const rootNavStateActions = (self) => {
     onNavStateChange: (navState) => {
       const previousRouteName = routeName.current
       let currentRouteName = getActiveRouteName(navState)
-      if (currentRouteName && (previousRouteName !== currentRouteName)) {
+      if (currentRouteName && previousRouteName !== currentRouteName) {
         if (currentRouteName.includes('PokerTableMain')) {
           // const tableInfo = self.PokerTables.openTables.find(table => table.id === currentRouteName)
           // const gameType = GameVariants[tableInfo?.gameId]?.toUpperCase().replace(' ', '_')
           const gameType = ''
-          self.AppStateStore.setShowVideoPlayer(false, "")
+          self.AppStateStore.setShowVideoPlayer(false, '')
           currentRouteName = self.PokerTables.activeTable?.isTutorial ? TUTORIAL_TABLE_JOINED : currentRouteName
           trackScreenView(TRACK_EVENTS.POKER_TABLE_SCREEN_NAME + (gameType ? `_${gameType}` : ''))
           trackClevertapScreenViewedEvent(TRACK_EVENTS.SCREEN_VIEWED, self.AuthStore, { screen_name: currentRouteName }).then(() => {})
@@ -384,10 +409,7 @@ interface ShowApiErrorParams {
   noSnackbar?: boolean
   snackbarOptions?: SnackbarOptions
 }
-const IGNORE_KEYWORDS = [
-  'network',
-  'internet'
-]
+const IGNORE_KEYWORDS = ['network', 'internet']
 
 const IGNORE_KEYWORDS_REGEX = new RegExp(IGNORE_KEYWORDS.join('|'), 'g')
 
@@ -400,7 +422,7 @@ const rootCommonAppActions = (self) => {
         dynamicValues = {},
         sentryLogText = '',
         noSnackbar = false,
-        snackbarOptions = {}
+        snackbarOptions = {},
       } = params || {}
 
       const errorText = self.AppStaticConfigStore.getErrorText(error, defaultError)
@@ -424,7 +446,7 @@ const rootCommonAppActions = (self) => {
 const rootNavStateViews = (self) => ({
   get isTableFocused() {
     return self.NavigationState.currentRouteName?.startsWith('table-') || self.NavigationState.currentRouteName?.includes('PokerTableMain')
-  }
+  },
 })
 
 export const RootStoreModel = types

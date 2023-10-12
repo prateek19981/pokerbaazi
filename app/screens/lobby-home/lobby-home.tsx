@@ -3,8 +3,38 @@ import { Alert, BackHandler, NativeEventSubscription, StatusBar, View } from 're
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomAudio, CustomImageBackground, CustomLottieView, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader, CustomPlotlineWidget } from '@components'
-import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS, initPlotline, logoutPlotline, getAppInstanceId } from '@utils'
+import {
+  CustomAudio,
+  CustomImageBackground,
+  CustomLottieView,
+  CustomTouchableOpacity,
+  HeaderAddCashButton,
+  HomeScreen,
+  IconHeader,
+  Nudge,
+  ScreenHeader,
+  CustomPlotlineWidget,
+} from '@components'
+import {
+  pendingDeeplink,
+  CustomSvg,
+  deeplinkNavigate,
+  Device,
+  images,
+  initBranch,
+  parseBool,
+  Storage,
+  trackScreenView,
+  pushNotificationPermission,
+  IOSUtils,
+  AndroidUtils,
+  AudioPlayer,
+  trackEventCleverTap,
+  TRACK_EVENTS,
+  initPlotline,
+  logoutPlotline,
+  getAppInstanceId,
+} from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -64,18 +94,21 @@ const HeaderRightComponent = observer(() => {
   )
 })
 
-const HeaderCenterComponent = React.memo(({ specialThemeAnthemConfig }: any) => {
-  if (specialThemeAnthemConfig?.enabled && specialThemeAnthemConfig.audioUri) {
-    return (
-      <>
-        <CustomAudio.Player audioUri={specialThemeAnthemConfig.audioUri} isLooping={specialThemeAnthemConfig.isLooping}/>
-        <CustomAudio.Progress title={specialThemeAnthemConfig.audioTitle} imageUri={specialThemeAnthemConfig.imageUri}/>
-      </>
-    )
-  } else {
-    return <></>
-  }
-}, () => true)
+const HeaderCenterComponent = React.memo(
+  ({ specialThemeAnthemConfig }: any) => {
+    if (specialThemeAnthemConfig?.enabled && specialThemeAnthemConfig.audioUri) {
+      return (
+        <>
+          <CustomAudio.Player audioUri={specialThemeAnthemConfig.audioUri} isLooping={specialThemeAnthemConfig.isLooping} />
+          <CustomAudio.Progress title={specialThemeAnthemConfig.audioTitle} imageUri={specialThemeAnthemConfig.imageUri} />
+        </>
+      )
+    } else {
+      return <></>
+    }
+  },
+  () => true,
+)
 
 const LeftIconComponent = ({ isFocused, styles }) => {
   if (isFocused) {
@@ -222,7 +255,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isDark, isFocused])
 
   useEffect(() => {
-    (async () => {
+    ;(async () => {
       try {
         await store.AppStateStore.updateAppSessionCount()
         await store.AppStaticConfigStore.fetchAppStaticConfig()
@@ -287,13 +320,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [avatarImage, specialThemeAnthemConfig?.enabled, isDark])
 
   const HomeScreenComponent = useMemo(() => {
-    return (
-      <HomeScreen
-        isRefreshing={isRefreshing}
-        onRefresh={getAppConfig}
-        isLoading={isInitialConfigLoading}
-      />
-    )
+    return <HomeScreen isRefreshing={isRefreshing} onRefresh={getAppConfig} isLoading={isInitialConfigLoading} />
   }, [isRefreshing, isDark, isInitialConfigLoading])
 
   return (

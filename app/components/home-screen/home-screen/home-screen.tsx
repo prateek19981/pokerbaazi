@@ -4,7 +4,17 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { ContactSupportMenu, CustomFlatList, CustomPlotlineWidget } from '@components'
-import { AppHaptics, deeplinkNavigate, Device, PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent } from '@utils'
+import {
+  AppHaptics,
+  deeplinkNavigate,
+  Device,
+  PLOTLINE_EVENTS,
+  TRACK_EVENTS,
+  trackCustomBranchEvent,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+  trackPlotlineEvent,
+} from '@utils'
 import { useStores } from '@models'
 
 import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-button'
@@ -61,14 +71,20 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       })
     }
     if (sectionName === 'VIDEOS' || sectionName === 'LEARN_VIDEOS') {
-      trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
-        VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
-        VIDEO_URL: data?.redirectionParams?.redirectionUrl,
-      }, true)
-      !Device.isFull && trackCustomBranchEvent(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
-        VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
-        VIDEO_URL: data?.redirectionParams?.redirectionUrl,
-      })
+      trackEventCleverTap(
+        TRACK_EVENTS.VIDEO_VIEWED,
+        store.AuthStore,
+        {
+          VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
+          VIDEO_URL: data?.redirectionParams?.redirectionUrl,
+        },
+        true,
+      )
+      !Device.isFull &&
+        trackCustomBranchEvent(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+          VIDEO_NAME: data?.redirectionParams?.extraParams?.title || data?.name,
+          VIDEO_URL: data?.redirectionParams?.redirectionUrl,
+        })
     }
 
     const bannerName = isHeader ? 'Section header' : data.name || ''
@@ -89,32 +105,35 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     deeplinkNavigate(navigation, data, store, sectionName)
   }).current
 
-  const renderItem = useCallback(({ item, index }) => {
-    return (
-      <>
-        { item.plotlineWidgetOnTop && <CustomPlotlineWidget testID={`${item?.itemsKey}_top`} /> }
-        <HomeScreenSection
-          section={item}
-          sectionIndex={index}
-          homeConfig={fullHomeConfig.homeConfig}
-          recentlyPlayedCashGames={recentlyPlayedCashGames}
-          navigateTo={navigateTo}
-          isM0M3User={isM0M3User}
-          isUsernameChangeAllowed={isUsernameChangeAllowed}
-          userNickname={userNickname}
-          homeBanners={fullHomeConfig.homeBanners}
-          showFtdTile={showFtdTile}
-          ftdFeaturedCode={ftdBonus.ftdFeaturedCode}
-          showKycTile={showKycTile}
-          appLanguage={appLanguage}
-          appSessionCount={appSessionCount}
-          // key={`section-${item.key}-${index}`}
-          activeTargets={personalisedTargets?.activeTargets || []}
-        />
-        { item.plotlineWidgetOnBottom && <CustomPlotlineWidget testID={`${item?.itemsKey}_bottom`} /> }
-      </>
-    )
-  }, [fullHomeConfig, showKycTile, appLanguage, showFtdTile, isM0M3User, isUsernameChangeAllowed, userNickname, ftdBonus.ftdFeaturedCode])
+  const renderItem = useCallback(
+    ({ item, index }) => {
+      return (
+        <>
+          {item.plotlineWidgetOnTop && <CustomPlotlineWidget testID={`${item?.itemsKey}_top`} />}
+          <HomeScreenSection
+            section={item}
+            sectionIndex={index}
+            homeConfig={fullHomeConfig.homeConfig}
+            recentlyPlayedCashGames={recentlyPlayedCashGames}
+            navigateTo={navigateTo}
+            isM0M3User={isM0M3User}
+            isUsernameChangeAllowed={isUsernameChangeAllowed}
+            userNickname={userNickname}
+            homeBanners={fullHomeConfig.homeBanners}
+            showFtdTile={showFtdTile}
+            ftdFeaturedCode={ftdBonus.ftdFeaturedCode}
+            showKycTile={showKycTile}
+            appLanguage={appLanguage}
+            appSessionCount={appSessionCount}
+            // key={`section-${item.key}-${index}`}
+            activeTargets={personalisedTargets?.activeTargets || []}
+          />
+          {item.plotlineWidgetOnBottom && <CustomPlotlineWidget testID={`${item?.itemsKey}_bottom`} />}
+        </>
+      )
+    },
+    [fullHomeConfig, showKycTile, appLanguage, showFtdTile, isM0M3User, isUsernameChangeAllowed, userNickname, ftdBonus.ftdFeaturedCode],
+  )
 
   const onScrollToIndexFailed = () => {
     homeScrollRef.current?.scrollToOffset({ offset: 0, animated: true })

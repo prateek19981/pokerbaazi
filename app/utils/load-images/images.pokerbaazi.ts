@@ -5,74 +5,97 @@ import { cardImages } from './images-poker-cards'
 
 const REMOTE_ASSETS_BASE_URL = Device.isRelease ? config.REMOTE_ASSETS_URL : config.REMOTE_ASSETS_URL_STAGING
 
+const APP_STATIC_IMAGE_URL = config.STATIC_IMAGE_CONFIG_BASE_URL
+
 export const remoteImages = {
-  image_desk_1: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-1.webp`),
-  image_desk_2: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-2.webp`),
-  image_desk_3: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-3.webp`),
-  image_desk_4: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-4.webp`),
-  image_desk_5: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-5.webp`),
-  image_desk_6: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-6.webp`),
-  image_background_1: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-1.webp`),
-  image_background_2: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-2.webp`),
-  image_background_3: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-3.webp`),
-  image_background_4: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-4.webp`),
-  image_background_5: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-5.webp`),
-  image_background_6: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-6.webp`),
-  image_background_tourney_0: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-0.webp`),
-  image_background_tourney_1: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-1.webp`),
-  image_background_tourney_2: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-2.webp`),
-  image_background_tourney_3: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-3.webp`),
-  image_background_tourney_4: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-4.webp`),
-  image_background_tourney_5: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-5.webp`),
-  image_background_tourney_6: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-6.webp`),
-  image_background_tourney_7: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-7.webp`),
-  image_background_tourney_8: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-8.webp`),
-  image_background_tourney_9: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-9.webp`),
-  image_background_tourney_10: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-10.webp`),
-  image_background_tourney_11: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-11.webp`),
-  image_background_tourney_12: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-12.webp`),
-  image_background_tourney_13: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-13.webp`),
-  image_background_tourney_14: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-14.webp`),
-  image_background_tourney_15: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-15.webp`),
-  image_background_tourney_16: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-16.webp`),
-  image_background_tourney_17: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-17.webp`),
-  image_background_tourney_zoom: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-zoom-1.webp`),
-  image_background_tourney_aof: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-aof-1.webp`),
-  image_background_tutorial_1: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tutorial-1.webp`),
-  image_desk_tourney_0: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-0.webp`),
-  image_desk_tourney_1: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-1.webp`),
-  image_desk_tourney_2: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-2.webp`),
-  image_desk_tourney_3: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-3.webp`),
-  image_desk_tourney_4: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-4.webp`),
-  image_desk_tourney_5: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-5.webp`),
-  image_desk_tourney_6: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-6.webp`),
-  image_desk_tourney_7: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-7.webp`),
-  image_desk_tourney_8: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-8.webp`),
-  image_desk_tourney_9: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-9.webp`),
-  image_desk_tourney_10: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-10.webp`),
-  image_desk_tourney_11: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-11.webp`),
-  image_desk_tourney_12: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-12.webp`),
-  image_desk_tourney_13: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-13.webp`),
-  image_desk_tourney_14: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-14.webp`),
-  image_desk_tourney_15: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-15.webp`),
-  image_desk_tourney_16: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-16.webp`),
-  image_desk_tourney_17: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-17.webp`),
-  image_desk_tourney_zoom: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-zoom-1.webp`),
-  image_desk_tourney_aof: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-aof-1.webp`),
-  image_desk_tutorial_1: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tutorial-1.webp`),
-  image_table_preview_1: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-preview-1.webp`),
-  image_table_preview_2: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-preview-2.webp`),
-  image_table_preview_3: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-preview-3.webp`),
-  image_table_preview_4: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-preview-4.webp`),
-  image_table_preview_5: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-preview-5.webp`),
-  image_table_preview_6: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-preview-6.webp`),
-  image_table_thumb_1: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-1.webp`),
-  image_table_thumb_2: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-2.webp`),
-  image_table_thumb_3: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-3.webp`),
-  image_table_thumb_4: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-4.webp`),
-  image_table_thumb_5: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-5.webp`),
-  image_table_thumb_6: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-6.webp`),
-  my_career_header_bg_image: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-profile/career-header-image.webp`),
+  'image_desk_1': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-1.webp`),
+  'image_desk_2': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-2.webp`),
+  'image_desk_3': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-3.webp`),
+  'image_desk_4': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-4.webp`),
+  'image_desk_5': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-5.webp`),
+  'image_desk_6': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-6.webp`),
+  'image_background_1': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-1.webp`),
+  'image_background_2': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-2.webp`),
+  'image_background_3': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-3.webp`),
+  'image_background_4': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-4.webp`),
+  'image_background_5': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-5.webp`),
+  'image_background_6': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-6.webp`),
+  'image_background_tourney_0': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-0.webp`),
+  'image_background_tourney_1': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-1.webp`),
+  'image_background_tourney_2': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-2.webp`),
+  'image_background_tourney_3': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-3.webp`),
+  'image_background_tourney_4': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-4.webp`),
+  'image_background_tourney_5': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-5.webp`),
+  'image_background_tourney_6': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-6.webp`),
+  'image_background_tourney_7': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-7.webp`),
+  'image_background_tourney_8': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-8.webp`),
+  'image_background_tourney_9': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-9.webp`),
+  'image_background_tourney_10': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-10.webp`),
+  'image_background_tourney_11': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-11.webp`),
+  'image_background_tourney_12': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-12.webp`),
+  'image_background_tourney_13': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-13.webp`),
+  'image_background_tourney_14': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-14.webp`),
+  'image_background_tourney_15': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-15.webp`),
+  'image_background_tourney_16': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-16.webp`),
+  'image_background_tourney_17': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tourney-17.webp`),
+  'image_background_tourney_zoom': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-zoom-1.webp`),
+  'image_background_tourney_aof': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-aof-1.webp`),
+  'image_background_tutorial_1': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/backgrounds/background-tutorial-1.webp`),
+  'image_desk_tourney_0': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-0.webp`),
+  'image_desk_tourney_1': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-1.webp`),
+  'image_desk_tourney_2': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-2.webp`),
+  'image_desk_tourney_3': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-3.webp`),
+  'image_desk_tourney_4': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-4.webp`),
+  'image_desk_tourney_5': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-5.webp`),
+  'image_desk_tourney_6': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-6.webp`),
+  'image_desk_tourney_7': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-7.webp`),
+  'image_desk_tourney_8': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-8.webp`),
+  'image_desk_tourney_9': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-9.webp`),
+  'image_desk_tourney_10': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-10.webp`),
+  'image_desk_tourney_11': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-11.webp`),
+  'image_desk_tourney_12': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-12.webp`),
+  'image_desk_tourney_13': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-13.webp`),
+  'image_desk_tourney_14': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-14.webp`),
+  'image_desk_tourney_15': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-15.webp`),
+  'image_desk_tourney_16': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-16.webp`),
+  'image_desk_tourney_17': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tourney-17.webp`),
+  'image_desk_tourney_zoom': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-zoom-1.webp`),
+  'image_desk_tourney_aof': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-aof-1.webp`),
+  'image_desk_tutorial_1': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-tutorial-1.webp`),
+  'image_table_preview_1': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-preview-1.webp`),
+  'image_table_preview_2': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-preview-2.webp`),
+  'image_table_preview_3': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-preview-3.webp`),
+  'image_table_preview_4': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-preview-4.webp`),
+  'image_table_preview_5': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-preview-5.webp`),
+  'image_table_preview_6': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-preview-6.webp`),
+  'image_table_thumb_1': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-1.webp`),
+  'image_table_thumb_2': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-2.webp`),
+  'image_table_thumb_3': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-3.webp`),
+  'image_table_thumb_4': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-4.webp`),
+  'image_table_thumb_5': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-5.webp`),
+  'image_table_thumb_6': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/theme-previews/table-thumb-6.webp`),
+  'my_career_header_bg_image': getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/assets/game-profile/career-header-image.webp`),
+
+  // Bad Beat Counter Images
+  'image_run_score_0.424': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-0.424.webp`),
+  'image_run_score_0.474': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-0.474.webp`),
+  'image_run_score_0.524': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-0.524.webp`),
+  'image_run_score_0.574': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-0.574.webp`),
+  'image_run_score_0.649': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-0.649.webp`),
+  'image_run_score_0.749': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-0.749.webp`),
+  'image_run_score_0.849': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-0.849.webp`),
+  'image_run_score_0.949': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-0.949.webp`),
+  'image_run_score_1.049': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-1.049.webp`),
+  'image_run_score_1.149': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-1.149.webp`),
+  'image_run_score_1.249': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-1.249.webp`),
+  'image_run_score_1.349': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-1.349.webp`),
+  'image_run_score_1.424': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-1.424.webp`),
+  'image_run_score_1.474': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-1.474.webp`),
+  'image_run_score_1.524': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-1.524.webp`),
+  'image_run_score_1.554': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-1.554.webp`),
+  'image_run_score_1.555': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/run-meter/run-score-1.555.webp`),
+  'image_bad_beat_video_thumbnail': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/common/bad-beat-video-thumbnail.webp`),
+  'image_run_meter_video_thumbnail': getRemoteSource(`${APP_STATIC_IMAGE_URL}assets/bad-beat-counter/common/run-meter-video-thumbnail.webp`),
 }
 
 export const images = {
@@ -125,7 +148,9 @@ export const images = {
   'image_playing_cards': getSource(require('../../screens/drawer-leaderboard/assets/playing-cards/playing_cards.webp')),
   'image_suit': getSource(require('../../screens/drawer-leaderboard/assets/suit/suit.webp')),
   'claimed_bg_confetti': getSource(require('../../screens/ftd-bonus-details/assets/Confetti.png')),
-  'image_leaderboard_stats_background': getSource(require('../../screens/drawer-leaderboard/leaderboard-user-stats/assets/background.webp'),),
+  'image_leaderboard_stats_background': getSource(
+    require('../../screens/drawer-leaderboard/leaderboard-user-stats/assets/background.webp'),
+  ),
   'image_leaderboard_stats_coin': getSource(require('../../screens/drawer-leaderboard/leaderboard-user-stats/assets/coin.png')),
   'image_leaderboard_stats_ledger': getSource(require('../../screens/drawer-leaderboard/leaderboard-user-stats/assets/ledger.png')),
   'image_leaderboard_stats_lic': getSource(require('../../screens/drawer-leaderboard/leaderboard-user-stats/assets/lic.png')),
@@ -139,9 +164,13 @@ export const images = {
   'high-stake-container': getSource(require('../../screens/drawer-leaderboard/assets/high-stake-container/high-stake-container.webp')),
   'vip-stake-container': getSource(require('../../screens/drawer-leaderboard/assets/vip-stake-container.webp')),
   'vip_stake_list_back': getSource(require('../../screens/drawer-leaderboard/assets/vip-list-item-back.webp')),
-  'image_vip_congrats_backdrop': getSource(require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/vip-congrats-backdrop.webp')),
+  'image_vip_congrats_backdrop': getSource(
+    require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/vip-congrats-backdrop.webp'),
+  ),
   'image_shining_star': getSource(require('../../screens/drawer-leaderboard/assets/star-shine.webp')),
-  'image_leaderboard_stats_active_badge': getSource(require('../../screens/drawer-leaderboard/leaderboard-user-stats/assets/active-badge.png')),
+  'image_leaderboard_stats_active_badge': getSource(
+    require('../../screens/drawer-leaderboard/leaderboard-user-stats/assets/active-badge.png'),
+  ),
 
   'image_cash_games_buy_in_icon': getSource(require('../../screens/drawer-my-tickets/assets/cash-games-buy-in-icon.png')),
   'image_guest_auto_logout': getSource(require('../../screens/guest-screens/guest-auto-logout/assets/guest-auto-logout.png')),
@@ -184,14 +213,24 @@ export const images = {
   ),
   'image_edit_avatar': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/edit-avatar.png')),
   'image_no_color': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/notes-no-color.png')),
-  'image_thumb_slider_gameplay': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-topup/assets/thumb-slilder-gameplay.png')),
+  'image_thumb_slider_gameplay': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-modal-topup/assets/thumb-slilder-gameplay.png'),
+  ),
 
   'image_narrator': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-narrator-text/assets/narrator.webp')),
   'image_narrator_text_chip': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-narrator-text/assets/text-chip.webp')),
-  'image_dealer_button_icon': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-narrator-text/assets/dealer-button.webp')),
-  'image_review_hand_ranking': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-review-hand-ranking/assets/hand-ranking-background.webp')),
-  'image_right_arrow_tooltip': getSource(require('../../screens/poker-tables/poker-modals/poker-tooltip-modal/assets/right-arrow-tooltip.png')),
-  'image_left_arrow_tooltip': getSource(require('../../screens/poker-tables/poker-modals/poker-tooltip-modal/assets/left-arrow-tooltip.png')),
+  'image_dealer_button_icon': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-modal-narrator-text/assets/dealer-button.webp'),
+  ),
+  'image_review_hand_ranking': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-modal-review-hand-ranking/assets/hand-ranking-background.webp'),
+  ),
+  'image_right_arrow_tooltip': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-tooltip-modal/assets/right-arrow-tooltip.png'),
+  ),
+  'image_left_arrow_tooltip': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-tooltip-modal/assets/left-arrow-tooltip.png'),
+  ),
   'image_up_arrow_tooltip': getSource(require('../../screens/poker-tables/poker-modals/poker-tooltip-modal/assets/up-arrow-tooltip.png')),
   'image_tap_to_celebrate': getSource(require('../../screens/poker-tables/poker-modals/poker-tooltip-modal/assets/tap-to-celebrate.png')),
   'image_shadow_card': getSource(require('../../components/icon-card/assets/shadow/card-shadow.png')),
@@ -261,11 +300,21 @@ export const images = {
     require('../../components/game-list/cash-games/cash-game-list-item/assets/cash-games-players-icon.png'),
   ),
   'image_money_earned': getSource(require('../../screens/lobby-more-refer-a-friend/friends-invited/assets/money-earned/money-earned.png')),
-  'image_cup': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/cup.png')),
-  'image_first_prize': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/first-prize-icon.webp')),
-  'image_next_prize': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/next-prize-icon.webp')),
-  'image_table_switch_active': getSource(require('../../screens/poker-tables/poker-table-main/components/tabs/assets/table-switch-active.png')),
-  'image_table_switch_normal': getSource(require('../../screens/poker-tables/poker-table-main/components/tabs/assets/table-switch-normal.png')),
+  'image_cup': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/cup.png'),
+  ),
+  'image_first_prize': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/first-prize-icon.webp'),
+  ),
+  'image_next_prize': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/next-prize-icon.webp'),
+  ),
+  'image_table_switch_active': getSource(
+    require('../../screens/poker-tables/poker-table-main/components/tabs/assets/table-switch-active.png'),
+  ),
+  'image_table_switch_normal': getSource(
+    require('../../screens/poker-tables/poker-table-main/components/tabs/assets/table-switch-normal.png'),
+  ),
 
   'image_leaderboard_daily_winnings_banner': getSource(require('../../components/leaderboard-daily-winnings/assets/banner-icon.png')),
   'image_leaderboard_daily_winnings_no_winning': getSource(require('../../components/leaderboard-daily-winnings/assets/no-winnings.png')),
@@ -475,15 +524,23 @@ export const images = {
   'cash_background': getSource(require('../../screens/home-cash-games/assets/cash-background.webp')),
   'progress_drag_icon': getSource(require('../../components/linear-progress/assets/slider-drag-arrow.png')),
   'progress_drag_icon_dark': getSource(require('../../components/linear-progress/assets/slider-drag-arrow-dark.png')),
-  'image_practice_poker': getSource(require('../../screens/poker-tables/poker-modals/poker-tutorial-first-hand-ending-modal/assets/practice-poker.webp')),
+  'image_practice_poker': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-tutorial-first-hand-ending-modal/assets/practice-poker.webp'),
+  ),
   'image_kudos': getSource(require('../../screens/poker-tables/poker-modals/poker-tutorial-second-hand-ending-modal/assets/kudos.webp')),
   'image_ribbon': getSource(require('../../components/custom-animated-button-with-lottie/assets/ribbon.png')),
   'image_arrow_forward': getSource(require('../../screens/start-tutorial/assets/arrow-forward.webp')),
   'image_start_tutorial_background': getSource(require('../../screens/start-tutorial/assets/start-tutorial-background.webp')),
   'image_learn_poker': getSource(require('../../screens/start-tutorial/assets/learn-poker.webp')),
-  'image_flop_placeholder': getSource(require('../../screens/poker-tables/poker-modals/poker-table-tutorial-animations/assets/flop-placeholder.webp')),
-  'image_turn_placeholder': getSource(require('../../screens/poker-tables/poker-modals/poker-table-tutorial-animations/assets/turn-placeholder.webp')),
-  'image_river_placeholder': getSource(require('../../screens/poker-tables/poker-modals/poker-table-tutorial-animations/assets/river-placeholder.webp')),
+  'image_flop_placeholder': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-table-tutorial-animations/assets/flop-placeholder.webp'),
+  ),
+  'image_turn_placeholder': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-table-tutorial-animations/assets/turn-placeholder.webp'),
+  ),
+  'image_river_placeholder': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-table-tutorial-animations/assets/river-placeholder.webp'),
+  ),
 
   'image_all_active_icon': getSource(require('../../screens/home-tourney/assets/all-active-icon.png')),
   'image_nps_icon': getSource(require('../../screens/home-tourney/assets/nps-icon.png')),
@@ -544,7 +601,9 @@ export const images = {
   'image_airpods_reward_icon': getSource(require('../../screens/lobby-rewards/components/status-benefits/assets/airpods.png')),
   'image_white_airpods_reward_icon': getSource(require('../../screens/lobby-rewards/components/status-benefits/assets/white-earpods.png')),
   'image_iPhone_reward_icon': getSource(require('../../screens/lobby-rewards/components/status-benefits/assets/iphone.png')),
-  'image_exclusive_weekly_bonus_reward_icon': getSource(require('../../screens/lobby-rewards/components/status-benefits/assets/exclusive-weekly-bonus.webp')),
+  'image_exclusive_weekly_bonus_reward_icon': getSource(
+    require('../../screens/lobby-rewards/components/status-benefits/assets/exclusive-weekly-bonus.webp'),
+  ),
   'image_commission_balance_reward_icon': getSource(
     require('../../screens/lobby-rewards/components/status-benefits/assets/exclusive-commission-balance.png'),
   ),
@@ -623,16 +682,22 @@ export const images = {
   'image_byot': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/byot.webp')),
   'image_check_earnings': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/check-earnings.webp')),
   'image_earn_more': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/earn-more.webp')),
-  'image_refer_invite_illustration': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/invite-friends-illustration.webp')),
+  'image_refer_invite_illustration': getSource(
+    require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/invite-friends-illustration.webp'),
+  ),
   'image_refer_invite_left': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/invite-left.webp')),
   'image_more_merrier': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/more-merrier.webp')),
   'image_next_milestone': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/next-milestone.webp')),
-  'image_refer_nudge_illustration': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/nudge-illustration.webp')),
+  'image_refer_nudge_illustration': getSource(
+    require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/nudge-illustration.webp'),
+  ),
   'image_refer_hiw_performance': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/performance-bonus.webp')),
   'image_share_icon': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/raf-share.webp')),
   'images_refer_kyc': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/refer-kyc.webp')),
   'image_refer_target': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/refer-target.webp')),
-  'image_withdrawable_earnings': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/withdrawable-earnings.webp'),),
+  'image_withdrawable_earnings': getSource(
+    require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/withdrawable-earnings.webp'),
+  ),
   'image_refer_nudge_icon': getSource(require('../../screens/lobby-more-refer-a-friend/friends-invited/assets/nudge-icon.png')),
   'image_reward_icon': getSource(require('../../screens/lobby-rewards/assets/refer-a-friend.png')),
   'image_flash_icon': getSource(require('../../screens/cashier-withdraw-funds-v2/assets/flash-icon.webp')),
@@ -847,23 +912,51 @@ export const images = {
   'image_leaderboard_medal_1': getSource(require('../../screens/drawer-leaderboard/assets/gold-medal.webp')),
   'image_leaderboard_medal_2': getSource(require('../../screens/drawer-leaderboard/assets/silver-medal.webp')),
   'image_leaderboard_medal_3': getSource(require('../../screens/drawer-leaderboard/assets/bronze-medal.webp')),
-  'image_micro_stake_background': getSource(require('../../screens/drawer-leaderboard/assets/micro-stake-background/micro-stake-background.webp')),
-  'image_low_stake_background': getSource(require('../../screens/drawer-leaderboard/assets/low-stake-background/low-stake-background.webp')),
-  'image_mid_stake_background': getSource(require('../../screens/drawer-leaderboard/assets/mid-stake-background/mid-stake-background.webp')),
-  'image_high_stake_background': getSource(require('../../screens/drawer-leaderboard/assets/high-stake-background/high-stake-background.webp')),
+  'image_micro_stake_background': getSource(
+    require('../../screens/drawer-leaderboard/assets/micro-stake-background/micro-stake-background.webp'),
+  ),
+  'image_low_stake_background': getSource(
+    require('../../screens/drawer-leaderboard/assets/low-stake-background/low-stake-background.webp'),
+  ),
+  'image_mid_stake_background': getSource(
+    require('../../screens/drawer-leaderboard/assets/mid-stake-background/mid-stake-background.webp'),
+  ),
+  'image_high_stake_background': getSource(
+    require('../../screens/drawer-leaderboard/assets/high-stake-background/high-stake-background.webp'),
+  ),
   'image_vip_stake_background': getSource(require('../../screens/drawer-leaderboard/assets/vip-stake-background.webp')),
-  'image_user_rank_winning_micro': getSource(require('../../screens/drawer-leaderboard/assets/user-rank-winning-micro/user-rank-winning-micro.webp')),
-  'image_user_rank_winning_low': getSource(require('../../screens/drawer-leaderboard/assets/user-rank-winning-low/user-rank-winning-low.webp')),
-  'image_user_rank_winning_mid': getSource(require('../../screens/drawer-leaderboard/assets/user-rank-winning-mid/user-rank-winning-mid.webp')),
-  'image_user_rank_winning_high': getSource(require('../../screens/drawer-leaderboard/assets/user-rank-winning-high/user-rank-winning-high.webp')),
+  'image_user_rank_winning_micro': getSource(
+    require('../../screens/drawer-leaderboard/assets/user-rank-winning-micro/user-rank-winning-micro.webp'),
+  ),
+  'image_user_rank_winning_low': getSource(
+    require('../../screens/drawer-leaderboard/assets/user-rank-winning-low/user-rank-winning-low.webp'),
+  ),
+  'image_user_rank_winning_mid': getSource(
+    require('../../screens/drawer-leaderboard/assets/user-rank-winning-mid/user-rank-winning-mid.webp'),
+  ),
+  'image_user_rank_winning_high': getSource(
+    require('../../screens/drawer-leaderboard/assets/user-rank-winning-high/user-rank-winning-high.webp'),
+  ),
   'image_user_rank_vip_backdrop': getSource(require('../../screens/drawer-leaderboard/assets/rank-item-vip-backdrop.webp')),
   'image_user_rank_winner_vip_backdrop': getSource(require('../../screens/drawer-leaderboard/assets/user-rank-vip-winner-backdrop.webp')),
-  'image_blue_oval_shape': getSource(require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/blue-oval-shape.webp')),
-  'image_purple_oval_shape': getSource(require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/purple-oval-shape.webp')),
-  'image_dark_yellow_oval_shape': getSource(require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/dark-yellow-oval-shape.webp')),
-  'image_red_oval_shape': getSource(require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/red-oval-shape.webp')),
-  'image_vip_oval_shape': getSource(require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/vip-oval-shape.webp')),
-  'image_congratulations': getSource(require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/congratulations.webp')),
+  'image_blue_oval_shape': getSource(
+    require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/blue-oval-shape.webp'),
+  ),
+  'image_purple_oval_shape': getSource(
+    require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/purple-oval-shape.webp'),
+  ),
+  'image_dark_yellow_oval_shape': getSource(
+    require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/dark-yellow-oval-shape.webp'),
+  ),
+  'image_red_oval_shape': getSource(
+    require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/red-oval-shape.webp'),
+  ),
+  'image_vip_oval_shape': getSource(
+    require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/vip-oval-shape.webp'),
+  ),
+  'image_congratulations': getSource(
+    require('../../screens/drawer-leaderboard/leaderboard-components/leaderboard-congratulations/assets/congratulations.webp'),
+  ),
   'image_sun_rays': getSource(require('../../screens/drawer-leaderboard/assets/sun-rays.webp')),
   'image_big_arrow': getSource(require('../../screens/drawer-leaderboard/assets/big-arrow.webp')),
   'image_vip_arrow': getSource(require('../../screens/drawer-leaderboard/assets/vip-arrow-right.webp')),
@@ -886,18 +979,26 @@ export const images = {
 
   'image_sun_flare': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/sun-flare.png')),
   'image_divider': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/divider.png')),
-  'image_rit_background': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-rit/assets/block-rit-background.png')),
+  'image_rit_background': getSource(
+    require('../../screens/poker-tables/poker-table-view/blocks/block-rit/assets/block-rit-background.png'),
+  ),
   'image_winner_top_glow': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-winner/assets/winner-top-glow.png')),
 
-  'image_dealer_button': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-dealer/assets/dealer/dealer-button.png')),
-  'image_dealer_shadow': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/blocks/block-dealer-tutorial/assets/dealer/dealer-shadow.webp')),
+  'image_dealer_button': getSource(
+    require('../../screens/poker-tables/poker-table-view/blocks/block-dealer/assets/dealer/dealer-button.png'),
+  ),
+  'image_dealer_shadow': getSource(
+    require('../../screens/poker-tables/poker-table-view-tutorial/blocks/block-dealer-tutorial/assets/dealer/dealer-shadow.webp'),
+  ),
   'image_chip_default': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip.png')),
   'image_chip_blue': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-blue.png')),
   'image_chip_maroon': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-maroon.png')),
   'image_chip_pink': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-pink.png')),
   'image_chip_purple': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-purple.png')),
   'image_chip_yellow': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-bank-chips/assets/chip-yellow.png')),
-  'image_bounty_chip': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/bounty-chips/assets/bounty-icon.png')),
+  'image_bounty_chip': getSource(
+    require('../../screens/poker-tables/poker-table-view/blocks/block-player/bounty-chips/assets/bounty-icon.png'),
+  ),
 
   'image_sitting_out': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/sitting-out.webp')),
   'image_disconnected': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/disconnected.webp')),
@@ -905,23 +1006,43 @@ export const images = {
   'image_seat_empty': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/seat-empty.png')),
   'image_seat_reserved': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/seat-reserved.png')),
   'image_top_up': getSource(require('../../screens/poker-tables/poker-table-view/components/table-top-up-button/assets/top-up-icon.webp')),
-  'image_remove_chips': getSource(require('../../screens/poker-tables/poker-table-view/components/table-remove-chips/assets/remove-chips-icon.png')),
-  'image_table_leaderboard_icon': getSource(require('../../screens/poker-tables/poker-table-view/components/table-leaderboard-button/assets/image-leaderboard-icon.png')),
-  'image_hand_strength_meter': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/hand-strength-meter.webp')),
-  'image_highlighter': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/highlighter.webp')),
-  'image_hand_strength_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/hand-strength-bg.webp')),
+  'image_remove_chips': getSource(
+    require('../../screens/poker-tables/poker-table-view/components/table-remove-chips/assets/remove-chips-icon.png'),
+  ),
+  'image_table_leaderboard_icon': getSource(
+    require('../../screens/poker-tables/poker-table-view/components/table-leaderboard-button/assets/image-leaderboard-icon.png'),
+  ),
+  'image_hand_strength_meter': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/hand-strength-meter.webp'),
+  ),
+  'image_highlighter': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/highlighter.webp'),
+  ),
+  'image_hand_strength_bg': getSource(
+    require('../../screens/poker-tables/poker-modals/poker-modal-hand-strength-meter/assets/hand-strength-bg.webp'),
+  ),
 
   'image_close': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/components/table-close-button/assets/close.png')),
-  'image_next_button': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/components/table-next-button/assets/next-arrow.png')),
-  'image_prev_button': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/components/table-prev-button/assets/prev-arrow.png')),
-  'image_play_gameplay_button': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/components/table-pause-button/assets/pause-button.png')),
-  'image_pause_button': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/components/table-pause-button/assets/play-button.png')),
+  'image_next_button': getSource(
+    require('../../screens/poker-tables/poker-table-view-tutorial/components/table-next-button/assets/next-arrow.png'),
+  ),
+  'image_prev_button': getSource(
+    require('../../screens/poker-tables/poker-table-view-tutorial/components/table-prev-button/assets/prev-arrow.png'),
+  ),
+  'image_play_gameplay_button': getSource(
+    require('../../screens/poker-tables/poker-table-view-tutorial/components/table-pause-button/assets/pause-button.png'),
+  ),
+  'image_pause_button': getSource(
+    require('../../screens/poker-tables/poker-table-view-tutorial/components/table-pause-button/assets/play-button.png'),
+  ),
   'image_mute_button': getSource(require('../../screens/poker-tables/poker-modals/poker-table-tutorial-animations/assets/mute.png')),
   'image_unmute_button': getSource(require('../../screens/poker-tables/poker-modals/poker-table-tutorial-animations/assets/unmute.png')),
   'image_your_seat': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/blocks/block-details/assets/your-seat.png')),
   'image_winner_background': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-winner/assets/background.webp')),
   'image_status_all_in': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-status/assets/all-in-triangle.webp')),
-  'image-tutorial-seat-background': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/blocks/block-player/assets/tutorial-seat-background.webp')),
+  'image-tutorial-seat-background': getSource(
+    require('../../screens/poker-tables/poker-table-view-tutorial/blocks/block-player/assets/tutorial-seat-background.webp'),
+  ),
   'image_player_blackout': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/blackout.webp')),
   'image_player_background': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/player.webp')),
   'image_timer_frame': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-timing/assets/time-frame.png')),
@@ -944,14 +1065,24 @@ export const images = {
   'image_missions_target_icon': getSource(require('../../components/missions/assets/missions-target.webp')),
   'image_missions_coins_icon': getSource(require('../../components/missions/assets/missions-coins.webp')),
   'image_missions_screen_bg': getSource(require('../../components/missions/assets/missions-bg.webp')),
-  'image_missions_trophy_icon': getSource(require('../../screens/poker-tables/poker-table-view/components/table-missions/assets/missions-trophy.webp')),
-  'image_missions_earned_bg': getSource(require('../../screens/poker-tables/poker-table-view/components/table-missions/assets/missions-table-earned-money-bg.webp')),
-  'image_missions_congrats_bg': getSource(require('../../screens/poker-tables/poker-table-view/components/table-missions/assets/missions-table-congratulations-bg.webp')),
-  'image_missions_ingress_bg': getSource(require('../../screens/poker-tables/poker-table-view/components/table-missions/assets/missions-table-ingress-bg.webp')),
+  'image_missions_trophy_icon': getSource(
+    require('../../screens/poker-tables/poker-table-view/components/table-missions/assets/missions-trophy.webp'),
+  ),
+  'image_missions_earned_bg': getSource(
+    require('../../screens/poker-tables/poker-table-view/components/table-missions/assets/missions-table-earned-money-bg.webp'),
+  ),
+  'image_missions_congrats_bg': getSource(
+    require('../../screens/poker-tables/poker-table-view/components/table-missions/assets/missions-table-congratulations-bg.webp'),
+  ),
+  'image_missions_ingress_bg': getSource(
+    require('../../screens/poker-tables/poker-table-view/components/table-missions/assets/missions-table-ingress-bg.webp'),
+  ),
   'image_mission_dart': getSource(require('../../screens/lobby-drawer/assets/mission-dart.webp')),
   'image_mission_dart_light': getSource(require('../../screens/lobby-drawer/assets/mission-dart-light.webp')),
   'image_no_missions': getSource(require('../../screens/missions/assets/no-missions.webp')),
-  'image_table_info': getSource(require('../../screens/poker-tables/poker-table-view/components/table-info-button/assets/table-info-icon.webp')),
+  'image_table_info': getSource(
+    require('../../screens/poker-tables/poker-table-view/components/table-info-button/assets/table-info-icon.webp'),
+  ),
   'image_super_rule_1': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-table-info/assets/sh-rule-1.webp')),
   'image_super_rule_2': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-table-info/assets/sh-rule-2.webp')),
   'image_aof_header_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-table-info/assets/aof-header-bg.webp')),
@@ -961,7 +1092,9 @@ export const images = {
   'image_aof_rule_4': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-table-info/assets/aof-rule-4.webp')),
   'image_super_holdem_logo': getSource(require('../../components/game-list/cash-games/cash-game-list-item/assets/super-holdem-logo.webp')),
   'image_highlight_overlay': getSource(require('../../screens/poker-tables/poker-table-view/assets/highlighter-overlay.webp')),
-  'image_cash_item_leaderboard': getSource(require('../../components/game-list/cash-games/cash-game-list-item/assets/leaderboard-icon.webp')),
+  'image_cash_item_leaderboard': getSource(
+    require('../../components/game-list/cash-games/cash-game-list-item/assets/leaderboard-icon.webp'),
+  ),
   'image_app_launch_splash': getSource(require('../../screens/app-launch/app-launch-main/assets/splash-image.webp')),
 
   // CASHIER
@@ -1013,8 +1146,12 @@ export const images = {
   'divider': getSource(require('../../screens/cashier-main/assets/divider.webp')),
 
   'gst_free_backdrop': getSource(require('../../screens/cashier-add-cash-method/components/gst-free-popup/assets/back-drop.webp')),
-  'gst_free_light_top_backdrop': getSource(require('../../screens/cashier-add-cash-method/components/gst-free-popup/assets/light-top-drop.webp')),
-  'gst_free_dark_top_backdrop': getSource(require('../../screens/cashier-add-cash-method/components/gst-free-popup/assets/dark-top-drop.webp')),
+  'gst_free_light_top_backdrop': getSource(
+    require('../../screens/cashier-add-cash-method/components/gst-free-popup/assets/light-top-drop.webp'),
+  ),
+  'gst_free_dark_top_backdrop': getSource(
+    require('../../screens/cashier-add-cash-method/components/gst-free-popup/assets/dark-top-drop.webp'),
+  ),
   'gst_free_bottom_backdrop': getSource(require('../../screens/cashier-add-cash-method/components/gst-free-popup/assets/bottom-drop.webp')),
   'heart_selected': getSource(require('../../components/total-amount-bottom-sheet-gst/assets/heart-selected.webp')),
   'heart_empty': getSource(require('../../components/total-amount-bottom-sheet-gst/assets/heart.webp')),
@@ -1022,114 +1159,343 @@ export const images = {
 
   // poker shuffled
 
-  "nps_bronze": getSource(require('../../components/poker-shuffled-modal/assets/nps-medals/nps-bronze.webp')),
-  "nps_gold": getSource(require('../../components/poker-shuffled-modal/assets/nps-medals/nps-gold.webp')),
-  "nps_silver": getSource(require('../../components/poker-shuffled-modal/assets/nps-medals/nps-silver.webp')),
+  'nps_bronze': getSource(require('../../components/poker-shuffled-modal/assets/nps-medals/nps-bronze.webp')),
+  'nps_gold': getSource(require('../../components/poker-shuffled-modal/assets/nps-medals/nps-gold.webp')),
+  'nps_silver': getSource(require('../../components/poker-shuffled-modal/assets/nps-medals/nps-silver.webp')),
 
-  "rotating_all_suits": getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-all-suits.webp')),
-  "rotating_hearts": getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-hearts.webp')),
-  "rotating_clubs": getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-clubs.webp')),
-  "rotating_diamond": getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-diamond.webp')),
-  "rotating_diamond_blue": getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-diamond-blue.webp')),
-  "rotating_heart_blue": getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-heart-blue.webp')),
-  "rotating_club_blue": getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-club-blue.webp')),
-  "rotating_spade_blue": getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-spade-blue.webp')),
+  'rotating_all_suits': getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-all-suits.webp')),
+  'rotating_hearts': getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-hearts.webp')),
+  'rotating_clubs': getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-clubs.webp')),
+  'rotating_diamond': getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-diamond.webp')),
+  'rotating_diamond_blue': getSource(
+    require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-diamond-blue.webp'),
+  ),
+  'rotating_heart_blue': getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-heart-blue.webp')),
+  'rotating_club_blue': getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-club-blue.webp')),
+  'rotating_spade_blue': getSource(require('../../components/poker-shuffled-modal/assets/rotating-backgrounds/rotating-spade-blue.webp')),
 
-  "card_and_chips": getSource(require('../../components/poker-shuffled-modal/assets/others/card-and-chips.webp')),
-  "victory_badge": getSource(require('../../components/poker-shuffled-modal/assets/others/victory-badge.webp')),
-  "shield": getSource(require('../../components/poker-shuffled-modal/assets/others/shield.webp')),
-  "lottery_bag": getSource(require('../../components/poker-shuffled-modal/assets/others/lottery-bag.webp')),
-  "biggest_tournament": getSource(require('../../components/poker-shuffled-modal/assets/others/biggest-tournament.webp')),
-  "biggest_pot": getSource(require('../../components/poker-shuffled-modal/assets/others/biggest-pot.webp')),
-  "marker_icon": getSource(require('../../components/poker-shuffled-modal/assets/others/marker-icon.webp')),
-  "nps_user_default": getSource(require('../../components/poker-shuffled-modal/assets/others/nps-user-default.webp')),
-  "user_default": getSource(require('../../components/poker-shuffled-modal/assets/others/user-default.webp')),
-  "share_button": getSource(require('../../components/poker-shuffled-modal/assets/others/share-button.webp')),
-  "share_button_public": getSource(require('../../components/poker-shuffled-modal/assets/others/share-button-public.webp')),
-  "pokerbaazi_text_logo": getSource(require('../../components/poker-shuffled-modal/assets/others/pokerbaazi-text-logo.webp')),
+  'card_and_chips': getSource(require('../../components/poker-shuffled-modal/assets/others/card-and-chips.webp')),
+  'victory_badge': getSource(require('../../components/poker-shuffled-modal/assets/others/victory-badge.webp')),
+  'shield': getSource(require('../../components/poker-shuffled-modal/assets/others/shield.webp')),
+  'lottery_bag': getSource(require('../../components/poker-shuffled-modal/assets/others/lottery-bag.webp')),
+  'biggest_tournament': getSource(require('../../components/poker-shuffled-modal/assets/others/biggest-tournament.webp')),
+  'biggest_pot': getSource(require('../../components/poker-shuffled-modal/assets/others/biggest-pot.webp')),
+  'marker_icon': getSource(require('../../components/poker-shuffled-modal/assets/others/marker-icon.webp')),
+  'nps_user_default': getSource(require('../../components/poker-shuffled-modal/assets/others/nps-user-default.webp')),
+  'user_default': getSource(require('../../components/poker-shuffled-modal/assets/others/user-default.webp')),
+  'share_button': getSource(require('../../components/poker-shuffled-modal/assets/others/share-button.webp')),
+  'share_button_public': getSource(require('../../components/poker-shuffled-modal/assets/others/share-button-public.webp')),
+  'pokerbaazi_text_logo': getSource(require('../../components/poker-shuffled-modal/assets/others/pokerbaazi-text-logo.webp')),
 
-  "player_slayer_badge": getSource(require('../../components/poker-shuffled-modal/assets/badges/player-slayer-badge.webp')),
-  "dominator_badge": getSource(require('../../components/poker-shuffled-modal/assets/badges/dominator-badge.webp')),
-  "tournament_won_badge": getSource(require('../../components/poker-shuffled-modal/assets/badges/tournament-won-badge.webp')),
-  "grinder_badge": getSource(require('../../components/poker-shuffled-modal/assets/badges/grinder-badge.webp')),
-  "threat_badge": getSource(require('../../components/poker-shuffled-modal/assets/badges/threat-badge.webp')),
+  'player_slayer_badge': getSource(require('../../components/poker-shuffled-modal/assets/badges/player-slayer-badge.webp')),
+  'dominator_badge': getSource(require('../../components/poker-shuffled-modal/assets/badges/dominator-badge.webp')),
+  'tournament_won_badge': getSource(require('../../components/poker-shuffled-modal/assets/badges/tournament-won-badge.webp')),
+  'grinder_badge': getSource(require('../../components/poker-shuffled-modal/assets/badges/grinder-badge.webp')),
+  'threat_badge': getSource(require('../../components/poker-shuffled-modal/assets/badges/threat-badge.webp')),
 
-  "podium_blue": getSource(require('../../components/poker-shuffled-modal/assets/podium/podium-blue.webp')),
-  "podium_orange": getSource(require('../../components/poker-shuffled-modal/assets/podium/podium-orange.webp')),
-  "podium_chalk": getSource(require('../../components/poker-shuffled-modal/assets/podium/podium-chalk.webp')),
+  'podium_blue': getSource(require('../../components/poker-shuffled-modal/assets/podium/podium-blue.webp')),
+  'podium_orange': getSource(require('../../components/poker-shuffled-modal/assets/podium/podium-orange.webp')),
+  'podium_chalk': getSource(require('../../components/poker-shuffled-modal/assets/podium/podium-chalk.webp')),
 
   // corner images
-  "club_chips_thread_bottom": getSource(require('../../components/poker-shuffled-modal/assets/corner-images/club-chips-thread-bottom.webp')),
-  "club_chips_thread_top": getSource(require('../../components/poker-shuffled-modal/assets/corner-images/club-chips-thread-top.webp')),
-  "diamond_chips_thread_top": getSource(require('../../components/poker-shuffled-modal/assets/corner-images/diamond-chips-thread-top.webp')),
-  "diamond_chips_thread_bottom": getSource(require('../../components/poker-shuffled-modal/assets/corner-images/diamond-chips-thread-bottom.webp')),
-  "heart_chips_thread_bottom": getSource(require('../../components/poker-shuffled-modal/assets/corner-images/heart-chips-thread-bottom.webp')),
-  "heart_chips_thread_top": getSource(require('../../components/poker-shuffled-modal/assets/corner-images/heart-chips-thread-top.webp')),
-  "triangle_bottom_right_corner_image": getSource(require('../../components/poker-shuffled-modal/assets/corner-images/triangle-bottom-right-corner-images.webp')),
-  "triangle_top_left_corner_image": getSource(require('../../components/poker-shuffled-modal/assets/corner-images/triangle-top-left-corner-images.webp')),
-  "welcome_top_left": getSource(require('../../components/poker-shuffled-modal/assets/corner-images/welcome-top-left.webp')),
-  "welcome_bottom_right": getSource(require('../../components/poker-shuffled-modal/assets/corner-images/welcome-bottom-right.webp')),
+  'club_chips_thread_bottom': getSource(
+    require('../../components/poker-shuffled-modal/assets/corner-images/club-chips-thread-bottom.webp'),
+  ),
+  'club_chips_thread_top': getSource(require('../../components/poker-shuffled-modal/assets/corner-images/club-chips-thread-top.webp')),
+  'diamond_chips_thread_top': getSource(
+    require('../../components/poker-shuffled-modal/assets/corner-images/diamond-chips-thread-top.webp'),
+  ),
+  'diamond_chips_thread_bottom': getSource(
+    require('../../components/poker-shuffled-modal/assets/corner-images/diamond-chips-thread-bottom.webp'),
+  ),
+  'heart_chips_thread_bottom': getSource(
+    require('../../components/poker-shuffled-modal/assets/corner-images/heart-chips-thread-bottom.webp'),
+  ),
+  'heart_chips_thread_top': getSource(require('../../components/poker-shuffled-modal/assets/corner-images/heart-chips-thread-top.webp')),
+  'triangle_bottom_right_corner_image': getSource(
+    require('../../components/poker-shuffled-modal/assets/corner-images/triangle-bottom-right-corner-images.webp'),
+  ),
+  'triangle_top_left_corner_image': getSource(
+    require('../../components/poker-shuffled-modal/assets/corner-images/triangle-top-left-corner-images.webp'),
+  ),
+  'welcome_top_left': getSource(require('../../components/poker-shuffled-modal/assets/corner-images/welcome-top-left.webp')),
+  'welcome_bottom_right': getSource(require('../../components/poker-shuffled-modal/assets/corner-images/welcome-bottom-right.webp')),
 
   // background patterns
-  "private_badge_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/badges/1.webp')),
-  "private_extra_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/extra-frame/2.webp')),
-  "private_friend_background_pattern_1": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/friend-frame/1.webp')),
-  "private_friend_background_pattern_2": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/friend-frame/2.webp')),
-  "private_friend_background_pattern_3": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/friend-frame/3.webp')),
-  "private_friend_background_pattern_4": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/friend-frame/4.webp')),
-  "private_recap_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/recap-frame/1.webp')),
-  "private_self_background_pattern_1": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/self-frame/1.webp')),
-  "private_self_background_pattern_2": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/self-frame/2.webp')),
-  "private_self_background_pattern_3": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/self-frame/3.webp')),
-  "private_self_background_pattern_4": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/self-frame/4.webp')),
-  "private_self_background_pattern_5": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/self-frame/5.webp')),
-  "private_tournament_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/tournament-frame/1.webp')),
+  'private_badge_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/badges/1.webp'),
+  ),
+  'private_extra_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/extra-frame/2.webp'),
+  ),
+  'private_friend_background_pattern_1': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/friend-frame/1.webp'),
+  ),
+  'private_friend_background_pattern_2': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/friend-frame/2.webp'),
+  ),
+  'private_friend_background_pattern_3': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/friend-frame/3.webp'),
+  ),
+  'private_friend_background_pattern_4': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/friend-frame/4.webp'),
+  ),
+  'private_recap_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/recap-frame/1.webp'),
+  ),
+  'private_self_background_pattern_1': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/self-frame/1.webp'),
+  ),
+  'private_self_background_pattern_2': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/self-frame/2.webp'),
+  ),
+  'private_self_background_pattern_3': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/self-frame/3.webp'),
+  ),
+  'private_self_background_pattern_4': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/self-frame/4.webp'),
+  ),
+  'private_self_background_pattern_5': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/self-frame/5.webp'),
+  ),
+  'private_tournament_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/private/tournament-frame/1.webp'),
+  ),
 
-  "public_emoji_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/emoji/1.webp')),
-  "public_end_frame_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/end-frame/1.webp')),
-  "public_goat_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/goat-winner/1.webp')),
-  "public_goat_background_chips_1": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/goat-winner/chip-1.webp')),
-  "public_goat_background_chips_2": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/goat-winner/chip-2.webp')),
-  "public_goat_background_chips_3": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/goat-winner/chip-3.webp')),
-  "public_lakhpatis_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/lakhpatis/1.webp')),
-  "public_leaderboard_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/leaderboard-prizes/1.webp')),
-  "public_money_distributed_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/money-distributed/1.webp')),
-  "public_royal_flush_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/royal-flush/1.webp')),
-  "public_throwable_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/throwable/1.webp')),
-  "public_top_state_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/top-state/1.webp')),
-  "public_withdrawals_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/withdrawls/1.webp')),
+  'public_emoji_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/emoji/1.webp'),
+  ),
+  'public_end_frame_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/end-frame/1.webp'),
+  ),
+  'public_goat_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/goat-winner/1.webp'),
+  ),
+  'public_goat_background_chips_1': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/goat-winner/chip-1.webp'),
+  ),
+  'public_goat_background_chips_2': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/goat-winner/chip-2.webp'),
+  ),
+  'public_goat_background_chips_3': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/goat-winner/chip-3.webp'),
+  ),
+  'public_lakhpatis_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/lakhpatis/1.webp'),
+  ),
+  'public_leaderboard_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/leaderboard-prizes/1.webp'),
+  ),
+  'public_money_distributed_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/money-distributed/1.webp'),
+  ),
+  'public_royal_flush_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/royal-flush/1.webp'),
+  ),
+  'public_throwable_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/throwable/1.webp'),
+  ),
+  'public_top_state_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/top-state/1.webp'),
+  ),
+  'public_withdrawals_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/single-sliding-background-pattern/public/withdrawls/1.webp'),
+  ),
   //
 
-  "club_ceil_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/double-sliding-background-pattern/club-ceil-background-pattern.webp')),
-  "diamond_ceil_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/double-sliding-background-pattern/diamond-ceil-background-pattern.webp')),
-  "spades_ceil_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/double-sliding-background-pattern/spades-ceil-background-pattern.webp')),
-  "heart_ceil_background_pattern": getSource(require('../../components/poker-shuffled-modal/assets/double-sliding-background-pattern/heart-ceil-background-pattern.webp')),
+  'club_ceil_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/double-sliding-background-pattern/club-ceil-background-pattern.webp'),
+  ),
+  'diamond_ceil_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/double-sliding-background-pattern/diamond-ceil-background-pattern.webp'),
+  ),
+  'spades_ceil_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/double-sliding-background-pattern/spades-ceil-background-pattern.webp'),
+  ),
+  'heart_ceil_background_pattern': getSource(
+    require('../../components/poker-shuffled-modal/assets/double-sliding-background-pattern/heart-ceil-background-pattern.webp'),
+  ),
 
   //
-  "title_pattern_purple": getSource(require('../../components/poker-shuffled-modal/assets/title-background-pattern/title-pattern-purple.webp')),
-  "title_pattern_chalk": getSource(require('../../components/poker-shuffled-modal/assets/title-background-pattern/title-pattern-grey.webp')),
-  "title_pattern_orange": getSource(require('../../components/poker-shuffled-modal/assets/title-background-pattern/title-pattern-orange.webp')),
-  "title_pattern_blue": getSource(require('../../components/poker-shuffled-modal/assets/title-background-pattern/title-pattern-blue.webp')),
+  'title_pattern_purple': getSource(
+    require('../../components/poker-shuffled-modal/assets/title-background-pattern/title-pattern-purple.webp'),
+  ),
+  'title_pattern_chalk': getSource(
+    require('../../components/poker-shuffled-modal/assets/title-background-pattern/title-pattern-grey.webp'),
+  ),
+  'title_pattern_orange': getSource(
+    require('../../components/poker-shuffled-modal/assets/title-background-pattern/title-pattern-orange.webp'),
+  ),
+  'title_pattern_blue': getSource(require('../../components/poker-shuffled-modal/assets/title-background-pattern/title-pattern-blue.webp')),
 
-  "heart_horizontal_orange": getSource(require('../../components/poker-shuffled-modal/assets/suits/heart-horizontal-orange.webp')),
-  "club_horizontal_orange": getSource(require('../../components/poker-shuffled-modal/assets/suits/club-horizontal-orange.webp')),
-  "club_horizontal_chalk": getSource(require('../../components/poker-shuffled-modal/assets/suits/club-horizontal-chalk.webp')),
-  "diamond_horizontal_orange": getSource(require('../../components/poker-shuffled-modal/assets/suits/diamond-horizontal-orange.webp')),
-  "spade_horizontal_orange": getSource(require('../../components/poker-shuffled-modal/assets/suits/spade-horizontal-orange.webp')),
-  "suits_group": getSource(require('../../components/poker-shuffled-modal/assets/suits/suits-group.webp')),
-  "club_and_heart": getSource(require('../../components/poker-shuffled-modal/assets/suits/club-and-heart.webp')),
-  "diamond_and_spade": getSource(require('../../components/poker-shuffled-modal/assets/suits/diamond-and-spade.webp')),
-  "club_and_heart_blue": getSource(require('../../components/poker-shuffled-modal/assets/suits/club-heart-blue.webp')),
-  "diamond_and_spade_blue": getSource(require('../../components/poker-shuffled-modal/assets/suits/diamond-spade-blue.webp')),
-  "welcome_heart_corner_suit": getSource(require('../../components/poker-shuffled-modal/assets/suits/welcome-heart.webp')),
-  "welcome_club_corner_suit": getSource(require('../../components/poker-shuffled-modal/assets/suits/welcome-club.webp')),
-  "welcome_diamond_corner_suit": getSource(require('../../components/poker-shuffled-modal/assets/suits/welcome-diamond.webp')),
-  "welcome_spade_corner_suit": getSource(require('../../components/poker-shuffled-modal/assets/suits/welcome-spade.webp')),
+  'heart_horizontal_orange': getSource(require('../../components/poker-shuffled-modal/assets/suits/heart-horizontal-orange.webp')),
+  'club_horizontal_orange': getSource(require('../../components/poker-shuffled-modal/assets/suits/club-horizontal-orange.webp')),
+  'club_horizontal_chalk': getSource(require('../../components/poker-shuffled-modal/assets/suits/club-horizontal-chalk.webp')),
+  'diamond_horizontal_orange': getSource(require('../../components/poker-shuffled-modal/assets/suits/diamond-horizontal-orange.webp')),
+  'spade_horizontal_orange': getSource(require('../../components/poker-shuffled-modal/assets/suits/spade-horizontal-orange.webp')),
+  'suits_group': getSource(require('../../components/poker-shuffled-modal/assets/suits/suits-group.webp')),
+  'club_and_heart': getSource(require('../../components/poker-shuffled-modal/assets/suits/club-and-heart.webp')),
+  'diamond_and_spade': getSource(require('../../components/poker-shuffled-modal/assets/suits/diamond-and-spade.webp')),
+  'club_and_heart_blue': getSource(require('../../components/poker-shuffled-modal/assets/suits/club-heart-blue.webp')),
+  'diamond_and_spade_blue': getSource(require('../../components/poker-shuffled-modal/assets/suits/diamond-spade-blue.webp')),
+  'welcome_heart_corner_suit': getSource(require('../../components/poker-shuffled-modal/assets/suits/welcome-heart.webp')),
+  'welcome_club_corner_suit': getSource(require('../../components/poker-shuffled-modal/assets/suits/welcome-club.webp')),
+  'welcome_diamond_corner_suit': getSource(require('../../components/poker-shuffled-modal/assets/suits/welcome-diamond.webp')),
+  'welcome_spade_corner_suit': getSource(require('../../components/poker-shuffled-modal/assets/suits/welcome-spade.webp')),
 
-  "chip_club": getSource(require('../../components/poker-shuffled-modal/assets/chips/club-chip.png')),
-  "chip_diamond": getSource(require('../../components/poker-shuffled-modal/assets/chips/diamond-chip.png')),
-  "chip_spade": getSource(require('../../components/poker-shuffled-modal/assets/chips/spade-chip.png')),
-  "chip_heart": getSource(require('../../components/poker-shuffled-modal/assets/chips/heart-chip.png')),
-  "chip_vip": getSource(require('../../components/poker-shuffled-modal/assets/chips/vip-chip.png')),
+  'chip_club': getSource(require('../../components/poker-shuffled-modal/assets/chips/club-chip.png')),
+  'chip_diamond': getSource(require('../../components/poker-shuffled-modal/assets/chips/diamond-chip.png')),
+  'chip_spade': getSource(require('../../components/poker-shuffled-modal/assets/chips/spade-chip.png')),
+  'chip_heart': getSource(require('../../components/poker-shuffled-modal/assets/chips/heart-chip.png')),
+  'chip_vip': getSource(require('../../components/poker-shuffled-modal/assets/chips/vip-chip.png')),
 
+  // Bad Beat Counter Icons
+  'image_bad_beat_hand_info_header_left': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/header_left.webp'),
+  ),
+  'image_bad_beat_hand_info_header_right': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/header_right.webp'),
+  ),
+  'image_bad_beat_hand_info_header_vs': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/vs.webp'),
+  ),
+  'image_bad_beat_allin-flop': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/allin-flop.webp'),
+  ),
+  'image_bad_beat_allin_pre_flop': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/allin-pre-flop.webp'),
+  ),
+  'image_bad_beat_allin_turn': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/allin-turn.webp'),
+  ),
+  'image_bad_beat_coin': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/coin.webp')),
+  'image_bad_beat_cup': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/cup.webp')),
+  'image_bad_beat_hand_info_footer_bg': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/footer-bg.webp'),
+  ),
+  'image_bad_beat_arrow_green': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/arrow_green.webp'),
+  ),
+  'image_bad_beat_arrow_red': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/arrow_red.webp')),
+  'image_bad_beat_bg_win_loss': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/ic_won_or_lost_bg.webp'),
+  ),
+
+  // BBC game type icons
+  'image_bad_beat_aof': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/aof.webp')),
+  'image_bad_beat_cash_blue': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/cash-blue.webp')),
+  'image_bad_beat_cash': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/cash.webp')),
+  'image_bad_beat_freeroll': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/freeroll.webp')),
+  'image_bad_beat_fast': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/fast.webp')),
+  'image_bad_beat_practice': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/practice.webp')),
+  'image_bad_beat_sng': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/sng.webp')),
+  'image_bad_beat_tournament': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/tournament.webp'),
+  ),
+
+  // BBC rank images
+  'image_bad_beat_high_card': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/high-card.webp')),
+  'image_bad_beat_pair': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/pair.webp')),
+  'image_bad_beat_two_pair': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/two-pair.webp')),
+  'image_bad_beat_3_kind': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/3-ofa-kind.webp')),
+  'image_bad_beat_straight': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/straight.webp')),
+  'image_bad_beat_flush': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/flush.webp')),
+  'image_bad_beat_full_house': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/full-house.webp'),
+  ),
+  'image_bad_beat_4_kind': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/4-ofa-kind.webp')),
+  'image_bad_beat_straight_flush': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/straight-flush.webp'),
+  ),
+  'image_bad_beat_royal_flush': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/royal-flush.webp'),
+  ),
+
+  // BBC hand info header
+  'image_bad_beat_given_unsel': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-list-header/assets/given_unsel.webp'),
+  ),
+  'image_bad_beat_received_unsel': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-list-header/assets/received_unsel.webp'),
+  ),
+  'image_bad_beat_given_sel': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-list-header/assets/given_sel.webp'),
+  ),
+  'image_bad_beat_received_sel': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-hand-list-header/assets/received_sel.webp'),
+  ),
+
+  'image_video_play_button': getSource(
+    require('../../screens/bad-beat-counter/components/bad-beat-common-modal/assets/video-play-button.webp'),
+  ),
+  'image_background_pattern': getSource(require('../../screens/bad-beat-counter/components/showdown-hands/assets/bg-pattern.webp')),
+  'image_total_hands_circle': getSource(require('../../screens/bad-beat-counter/components/showdown-hands/assets/total-hands.webp')),
+  'image_run_meter_icon': getSource(require('../../screens/bad-beat-counter/components/run-meter/assets/run-meter-icon.webp')),
+  'image_run_meter_text_bg': getSource(require('../../screens/bad-beat-counter/components/run-meter/assets/run-meter-text-bg.webp')),
+  'image_my_bad_beats_bg': getSource(require('../../screens/bad-beat-counter/components/my-bad-beats/assets/my-bad-beats-bg.webp')),
+
+  'image_given_number_0': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/given_number_0.webp'),
+  ),
+  'image_given_number_1': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/given_number_1.webp'),
+  ),
+  'image_given_number_2': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/given_number_2.webp'),
+  ),
+  'image_given_number_3': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/given_number_3.webp'),
+  ),
+  'image_given_number_4': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/given_number_4.webp'),
+  ),
+  'image_given_number_5': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/given_number_5.webp'),
+  ),
+  'image_given_number_6': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/given_number_6.webp'),
+  ),
+  'image_given_number_7': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/given_number_7.webp'),
+  ),
+  'image_given_number_8': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/given_number_8.webp'),
+  ),
+  'image_given_number_9': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/given_number_9.webp'),
+  ),
+
+  'image_recieved_number_0': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/recieved_number_0.webp'),
+  ),
+  'image_recieved_number_1': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/recieved_number_1.webp'),
+  ),
+  'image_recieved_number_2': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/recieved_number_2.webp'),
+  ),
+  'image_recieved_number_3': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/recieved_number_3.webp'),
+  ),
+  'image_recieved_number_4': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/recieved_number_4.webp'),
+  ),
+  'image_recieved_number_5': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/recieved_number_5.webp'),
+  ),
+  'image_recieved_number_6': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/recieved_number_6.webp'),
+  ),
+  'image_recieved_number_7': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/recieved_number_7.webp'),
+  ),
+  'image_recieved_number_8': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/recieved_number_8.webp'),
+  ),
+  'image_recieved_number_9': getSource(
+    require('../../screens/bad-beat-counter/components/animated-numbers-with-images/assets/recieved_number_9.webp'),
+  ),
+  'image_bad_beat_blur_bg': getSource(require('../../screens/bad-beat-counter/components/my-bad-beats/assets/my-bad-beats-blur-bg.webp')),
+  'image_no_bad_beat_given': getSource(require('../../screens/bad-beat-counter/assets/no-bad-beat-given.webp')),
+  'image_no_bad_beat_received': getSource(require('../../screens/bad-beat-counter/assets/no-bad-beat-received.webp')),
 }

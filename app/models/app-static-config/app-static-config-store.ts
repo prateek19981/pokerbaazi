@@ -62,6 +62,8 @@ import { superHoldemGameConfig } from './super-holdem-game-config'
 import { highlightCardsConfig } from './highlight-cards-config'
 import { gameTableConfig } from './game-table-config'
 import { notificationConfig } from './notification-config'
+import { badBeatCounterConfig } from './bad-beat-counter-config'
+
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { plotlineConfig } from './static-plotline-config'
 import { pokerShuffleConfig } from './static-poker-shuffle-config'
@@ -130,6 +132,7 @@ export const AppStaticConfigData = {
   tutorialUsersData,
   updateUsernameConfig,
   userAvatarConfig,
+  badBeatCounterConfig,
   zoomGameConfig,
 }
 
@@ -244,6 +247,8 @@ const staticConfigActions = (self) => ({
 
         if (data.pokerShuffleConfig) self.pokerShuffleConfig = data.pokerShuffleConfig
 
+        if (data.badBeatCounterConfig) self.badBeatCounterConfig = data.badBeatCounterConfig
+
         const homeConfig = data.homeConfig
 
         if (homeConfig) {
@@ -273,6 +278,9 @@ const staticConfigActions = (self) => ({
           }
           if (self.missionsConfig.homeScreenBanner) {
             sections.push({ order: self.missionsConfig.homeScreenBanner.homeBannerOrder, key: self.missionsConfig.homeScreenBanner.key })
+          }
+          if (self.badBeatCounterConfig.badBeatCounterHomeBanner && self.badBeatCounterConfig.badBeatCounterHomeBanner.showBannerOnHome) {
+            sections.push({ order: self.badBeatCounterConfig.badBeatCounterHomeBanner.homeBannerOrder, key: self.badBeatCounterConfig.badBeatCounterHomeBanner.key })
           }
           sections.sort((a, b) => a.order - b.order)
           self.homeConfig = { ...homeConfig, sections }
@@ -405,6 +413,7 @@ export const AppStaticConfigModel = types
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
     zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
+    badBeatCounterConfig: types.frozen<any>(AppStaticConfigData.badBeatCounterConfig),
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

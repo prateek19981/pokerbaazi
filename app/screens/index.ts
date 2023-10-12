@@ -148,3 +148,6 @@ export * from './poker-school-intro'
 
 // Hand Replayer
 export * from './poker-table-replayer'
+
+// Bad Beat Counter
+export * from './bad-beat-counter'

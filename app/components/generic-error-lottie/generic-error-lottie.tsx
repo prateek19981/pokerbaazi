@@ -27,7 +27,8 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
     errorDetailStyle = {},
     errorInfoStyle = {},
     buttonStyle = {},
-    lottieStyle = {}
+    lottieStyle = {},
+    actionTextStyle = {}
   } = props
 
   const { colors, isDark } = useTheme()
@@ -54,7 +55,7 @@ export const GenericErrorLottie: React.FunctionComponent<GenericErrorLottieState
         actionText &&
         (
           <CustomTouchableOpacity style={{ ...styles.ButtonContainer, ...buttonStyle }} onPress={onPress} >
-            <CustomText style={styles.ButtonText}>{actionText}</CustomText>
+            <CustomText style={{ ...styles.ButtonText, ...actionTextStyle }}>{actionText}</CustomText>
           </CustomTouchableOpacity>
         )
       }

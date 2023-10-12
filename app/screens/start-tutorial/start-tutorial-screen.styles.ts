@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
   },
 
   Container: {
-    paddingHorizontal: 20 * Device.tableScale,
+    paddingHorizontal: 16 * Device.tableScale,
     width: Device.screenWidth,
     position: 'absolute',
     top: Device.screenHeight / 1.65,

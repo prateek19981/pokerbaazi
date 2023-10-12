@@ -124,4 +124,5 @@ export const coreEnv = {
     AUTH_ENDPOINT: 'https://026mrnma9i.execute-api.ap-south-1.amazonaws.com/PB-PROD-PUB-SUB-CHANNEL-AUTHORIZOR-LAMBDA'
   },
 
+  STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.pokerbaazi.com/config/'
 }

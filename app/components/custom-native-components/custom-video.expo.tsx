@@ -9,7 +9,7 @@ const TRACK_EVENT_PROGRESS = [100, 75, 50, 25, 0]
 
 const CustomVideoAndroid = forwardRef((props:any, ref) => {
 
-  const { name, source, shouldPlay, isLooping, isMuted, useNativeControls, style, onPlaybackStatusUpdate, ...rest } = props
+  const { name, source, shouldPlay, isLooping, isMuted, useNativeControls, style, onPlaybackStatusUpdate, onLoad, ...rest } = props
   const videoRef = useRef(null)
   const lastVideoProgress = useRef(-1)
   const store = useStores()
@@ -71,6 +71,7 @@ const CustomVideoAndroid = forwardRef((props:any, ref) => {
       repeat={isLooping}
       onProgress={onProgress}
       onVideoPlaybackStateChanged={onVideoPlaybackStateChanged}
+      onLoad={onLoad}
       {...rest}
       />
   )

@@ -457,7 +457,7 @@ export const AppDebug = observer(() => {
     { key: 'navigation', title: 'Navigation', selected: activeTab === 'navigation' },
     { key: 'gameTable', title: 'Game Table', selected: activeTab === 'gameTable' },
     { key: 'segment', title: 'Segments', selected: activeTab === 'segment' },
-    // { key: 'custom', title: 'Custom', selected: activeTab === 'custom' },
+    { key: 'custom', title: 'Custom', selected: activeTab === 'custom' },
   ]
 
   Device.isTest && tabs.push({ key: 'qaEnv', title: 'QA Env', selected: activeTab === 'qaEnv' })

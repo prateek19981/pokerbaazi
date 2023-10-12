@@ -1136,5 +1136,34 @@
   "notifSubscription" : {
     "enableNotif": "Enable Notifications?",
     "notifSubtitle": "Don't Miss any Exciting Offers \nTurn On your Notifications NOW!"
+  },
+  "badBeatCounter": {
+    "showdownCounter": "Showdown Counter",
+    "showdownHandsDescription": "Hands in which both you and your opponents went all-in before the final (river) card",
+    "FAQTitle": "Frequently Asked Questions",
+    "badBeatsHeader": "Bad Beat Counter",
+    "runMeter": "Run Meter",
+    "myBadBeats": "My Bad Beats",
+    "platformBadBeats": "Recent Bad Beats on PokerBaazi",
+    "won": "Won",
+    "lost": "Lost",
+    "when": "when",
+    "whenOnly": "when only",
+    "favourite": "favourite",
+    "viewAll": "View All",
+    "myCards": "My Cards",
+    "communityCards": "Community Cards",
+    "opponent": "Opponent",
+    "viewRecentBadBeats": "View last 20 bad beats",
+    "noGivenBadBeats": "You haven’t given any bad beats",
+    "noReceivedBadBeats": "You haven’t received any bad beats",
+    "playNow": "PLAY NOW",
+    "myBadBeatsHint": "Your bad beat counter will unlock once you have either given or received at least one bad beat",
+    "badBeatCounterToolTipHint": "Gives you a count of your own bad beats",
+    "myBadBeatToolTipHint": "Recent Bad Beats given and received by you",
+    "playerA": "Player A",
+    "playerB": "Player B",
+    "bbcHint": "Bad Beats occur when you lose to your opponent despite being 80% favourite or more",
+    "runMeterHint": "Run Meter reflects your performance in last 100 showdowns"
   }
 }

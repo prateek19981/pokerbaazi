@@ -21,7 +21,7 @@ const TRACK_EVENTS_SCHOOL = {
   QUIZ_CLICKED: 'quiz_clicked',
   COURSES_CLICKED: 'courses_clicked',
   FREE_LESSONS_CLICKED: 'free_lessons_clicked',
-  FREE_QUIZ_CLICKED: 'free_quizzes_clicked'
+  FREE_QUIZ_CLICKED: 'free_quizzes_clicked',
 }
 
 const TRUECALLER_EVENTS = {
@@ -30,7 +30,7 @@ const TRUECALLER_EVENTS = {
   TRUECALLER_ACCEPTED: 'truecaller_accepted',
   TRUECALLER_DENIED: 'truecaller_denied',
   TRUECALLER_LOGIN_SUCCESSFUL: 'login_successful_truecaller',
-  TRUECALLER_SIGNUP_SUCCESSFUL: 'signup_successful_truecaller'
+  TRUECALLER_SIGNUP_SUCCESSFUL: 'signup_successful_truecaller',
 }
 
 const INTERACTIVE_TUTORIAL_EVENTS = {
@@ -66,7 +66,7 @@ const PERSONALISED_TARGET_EVENTS = {
   VIEW_EXPIRED_TARGETS_CLICKED: 'view_expired_targets_clicked',
   EXPIRED_TARGET_TILE_CLICKED: 'expired_target_tile_clicked',
   MILESTONE_ACHIEVED_POPUP_SHOWN: 'milestone_achieved_pop_up_shown',
-  MILESTONE_POP_UP_CLAIM_CLICKED: 'milestone_pop_up_claim_clicked'
+  MILESTONE_POP_UP_CLAIM_CLICKED: 'milestone_pop_up_claim_clicked',
 }
 
 const HAND_REPLAYER_EVENTS = {
@@ -88,18 +88,18 @@ const MISSIONS_EVENTS = {
   MILESTONE_SCREEN_CLOSE: 'milestone_screen_close',
   GAME_TABLE_MILESTONE_BUTTON_CLICKED: 'game_table_milestone_button_clicked',
   GAME_TABLE_MILESTONE_COMPLETED: 'game_table_milestone_completed',
-  MISSIONS_FAQ_CLICKED: 'Missions_FAQ_clicked'
+  MISSIONS_FAQ_CLICKED: 'Missions_FAQ_clicked',
 }
 
 const DEV_EVENTS = {
-  REFRESH_MISSIONS_ON_RECONNECTION: 'refresh_missions_on_network_reconnect'
+  REFRESH_MISSIONS_ON_RECONNECTION: 'refresh_missions_on_network_reconnect',
 }
 
 const CASHIER_MAIN_EVENTS = {
   GST_ON_DEPOSIT_CLICKED: 'GST_ON_DEPOSIT_CLICKED',
   DEPOSIT_REQUEST_CLICK: 'DEPOSIT_REQUEST_CLICK',
   SHIELD_BUTTON_CLICKED: 'SHIELD_BUTTON_CLICKED',
-  KYC_LIMIT_EXCEEDED: 'KYC_LIMIT_EXCEEDED'
+  KYC_LIMIT_EXCEEDED: 'KYC_LIMIT_EXCEEDED',
 }
 
 const SHUFFLED_EVENTS = {
@@ -108,8 +108,16 @@ const SHUFFLED_EVENTS = {
   SHUFFLED_CLOSED: 'shuffle_closed',
 }
 
-export const TRACK_EVENTS = {
+const BAD_BEAT_COUNTER_EVENTS = {
+  BAD_BEAT_HOME_BANNER_CLICKED: 'home_page_badbeat_banner_clicked',
+  BAD_BEAT_POPUP_CLICKED: 'bad_beat_popup_clicked',
+  BAD_BEAT_QUESTION_ICON_CLICKED: 'bad_beat_question_mark_clicked',
+  BAD_BEAT_INFO_ICON_CLICKED: 'bad_beat_info_button_clicked',
+  BAD_BEAT_FAQ_CLICKED: 'bad_beat_faq_clicked',
+  MY_BAD_BEATS_CLICKED: 'my_bad_beats_clicked',
+}
 
+export const TRACK_EVENTS = {
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
   RAF_MORE_OPTIONS: 'raf_more_options',
   RAF_WHATSAPP: 'raf_whatsapp',
@@ -388,7 +396,8 @@ export const TRACK_EVENTS = {
   ...MISSIONS_EVENTS,
   ...DEV_EVENTS,
   ...CASHIER_MAIN_EVENTS,
-  ...SHUFFLED_EVENTS
+  ...SHUFFLED_EVENTS,
+  ...BAD_BEAT_COUNTER_EVENTS,
 }
 
 export const EVENT_INITIATIONS = {

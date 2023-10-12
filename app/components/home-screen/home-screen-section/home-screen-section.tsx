@@ -13,7 +13,6 @@ import { HomeFAQ } from '../home-faq/home-faq'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { LeaderboardWinnings, MissionsHomeProgressCard } from '@components'
-import HomeScreenNpsVideoSlider from '../home-screen-nps-video-slider/home-screen-nps-video-slider'
 
 export interface HomeScreenSectionProps {
   section: any
