@@ -68,7 +68,7 @@ export const PokerModalJoinWaitingList = observer(forwardRef((props: PokerModalJ
 
   const onJoinWaitListPress = useCallback(async () => {
     const gameState = table?.c?.gameState
-    if (!defaultBuyInPreference?.isSelected && !isChecked && table.newGameEngine && isDefaultBuyInEnabled) {
+    if (!defaultBuyInPreference?.isSelected && !isChecked && table.newGameEngine && !table.isTableAllInFold && isDefaultBuyInEnabled) {
       const result: any = await table.c.getUserBalanceInfo()
       if (result.success) {
         gameState.gameMaxBuyIn = result.maxBuyIn
@@ -79,7 +79,7 @@ export const PokerModalJoinWaitingList = observer(forwardRef((props: PokerModalJ
     } else {
       onJoinWaitList()
     }
-  }, [isChecked, table.newGameEngine, isDefaultBuyInEnabled, defaultBuyInPreference?.isSelected])
+  }, [isChecked, table.newGameEngine, table.isTableAllInFold, isDefaultBuyInEnabled, defaultBuyInPreference?.isSelected])
 
   const onJoinSimilarPress = useRef(() => {
     const gameState = table?.c?.gameState
