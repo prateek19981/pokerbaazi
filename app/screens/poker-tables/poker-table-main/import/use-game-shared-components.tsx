@@ -9,7 +9,7 @@ import {
   PokerModalHandHistory,
   PokerModalLeaderboard,
   PokerModalMenu,
-  PokerModalMiniTourney,
+  PokerModalMiniTourney, PokerModalMissions,
   PokerModalPersonalisedTarget,
   PokerModalPlayerDetails,
   PokerModalRemoveChips,
@@ -63,6 +63,7 @@ export interface SharedComponentsRef {
   buyIn: MutableRefObject<any>
   removeChips: MutableRefObject<any>
   personalisedTarget: MutableRefObject<any>
+  missions: MutableRefObject<any>
 }
 
 export const useGameSharedComponents = function() {
@@ -89,10 +90,12 @@ export const useGameSharedComponents = function() {
     background: useRef(new Array(3).fill(null)),
     removeChips: useRef<Modal>(null),
     personalisedTarget: useRef<Modal>(null),
+    missions: useRef<Modal>(null)
   }
 
   const modals = useMemo(() => (
     <>
+      {(Device.isRelease || gameTableComponentsConfig.modalMissions) && <PokerModalMissions ref={componentsRef.missions}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalMenu) && <PokerModalMenu ref={componentsRef.menu} componentsRef={componentsRef} />}
       {(Device.isRelease || gameTableComponentsConfig.modalSettings) && <PokerModalSettings ref={componentsRef.settings} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalTheme) && <PokerModalTheme ref={componentsRef.theme} componentsRef={componentsRef}/>}
@@ -114,6 +117,7 @@ export const useGameSharedComponents = function() {
   const tableTabs = (props) => <TableTabs ref={componentsRef.tabs} {...props}/>
 
   const hideAllModals = () => {
+    componentsRef.missions?.current?.hide()
     componentsRef.menu?.current?.hide()
     componentsRef.settings?.current?.hide()
     componentsRef.theme?.current?.hide()

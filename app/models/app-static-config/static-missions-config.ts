@@ -43,7 +43,7 @@ export const missionsConfig = {
   ],
   homeScreenBanner: {
     homeBannerOrder: 3.1,
-    showBannerOnHome: true,
+    showBannerOnHome: false,
     showBannerOnCashier: false,
     key: 'MISSIONS_HOME_BANNER',
   },
@@ -56,5 +56,6 @@ export const missionsConfig = {
         showHeader: false
       },
     },
-  }
+  },
+  missionsEnabled: false
 }

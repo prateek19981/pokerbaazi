@@ -1,5 +1,14 @@
 [
   {
+    "time": "2023-10-11T08:11:46.070Z",
+    "version": "3.41.1+staging-prod.hard",
+    "changes": [
+      "Auto Join and Missions"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.alphabetabox.com/sources/staging-prod/PokerBaazi-staging-prod-3.41.1.apk"
+  },
+  {
     "time": "2023-10-10T14:09:46.494Z",
     "version": "3.41.0+release.hard",
     "changes": [

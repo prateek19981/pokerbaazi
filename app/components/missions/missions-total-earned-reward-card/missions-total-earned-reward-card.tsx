@@ -50,9 +50,9 @@ export const MissionsTotalEarnedRewardCard = (props: MissionsTotalEarnedRewardCa
   const store = useStores()
   const { totalBalance = 0 } = store.CashierStore
   const { ftdBonus } = store.UserStore
-  const { showMissionsNewTag } = store.AppStateStore
+  const { isMissionAssignedInLifetime } = store.MissionsStore.activeMissions
 
-  if (ftdBonus.ftdStatus || totalBalance < 10 || showMissionsNewTag) {
+  if (!isMissionAssignedInLifetime || ftdBonus.ftdStatus || totalBalance < 10) {
     return <></>
   }
 

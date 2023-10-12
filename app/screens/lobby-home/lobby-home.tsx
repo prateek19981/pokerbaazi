@@ -120,7 +120,8 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isExitingApp = useRef(false)
   const isFocused = useIsFocused()
 
-  const { fullHomeConfig, specialThemeAnthemConfig, ftdHomeTileConfig } = store.AppStaticConfigStore
+  const { fullHomeConfig, specialThemeAnthemConfig, ftdHomeTileConfig, missionsConfig = {} } = store.AppStaticConfigStore
+  const { missionsEnabled = false } = missionsConfig
   const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
 
   const { avatarImage } = store.AuthStore
@@ -142,7 +143,12 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     await store.UserStore.getProfileDetails('Home', params)
     await store.AuthStore.getTotalPlayersNGE()
     // TODO: Will fetch these details from Profile API once the changes are done in API
-    await store.MissionsStore.fetchActiveMissions()
+    /**
+     * Make the API call only in case Missions are enabled in Config
+     */
+    if (missionsEnabled) {
+      await store.MissionsStore.fetchActiveMissions()
+    }
   }
 
   const getAppConfig = useRef(async () => {

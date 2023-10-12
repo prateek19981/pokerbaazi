@@ -59,7 +59,7 @@ export const PersonalisedTargetsProgressBar = (props: ProgressBarProps) => {
           <View style={[styles.Container, progressBackgroundColor ? { backgroundColor: progressBackgroundColor } : null]}>
             <LinearGradient
               colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]}
-              style={[styles.Progress, { width: `${progress}%` }]}
+              style={[styles.Progress, { width: `${progress || 0.0001}%` }]}
             />
             {progress < 100 && showProgressIndicator ? <ProgressIndicator /> : null}
           </View>

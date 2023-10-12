@@ -65,7 +65,7 @@ const userActions = (self) => ({
       self.isModalDataLoading = true
       self.personalisedTargets = personalisedTargets
       if (self.personalisedTargets?.activeTargets.length) {
-        self.missionsEnabled = false
+        self.isPersonalisedTargetAvailable = true
       }
       const activeTarget = personalisedTargets.activeTargets?.find((target) => !target.isSeen)
       if (activeTarget) {

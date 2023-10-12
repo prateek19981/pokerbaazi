@@ -64,5 +64,6 @@ export const gameTableComponentsConfig = {
   modalCommon: true,
   modalRemoveChips: true,
   modalPersonalisedTarget: true,
-  modalTutorialPlayerDetails: true
+  modalTutorialPlayerDetails: true,
+  modalMissions: true
 }

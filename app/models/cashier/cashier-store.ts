@@ -47,6 +47,7 @@ export const CashierModel = types
     winAmount: 0,
     depositAmount: 0,
     availableCount: 0,
+    practiceGameAutoJoinLoader: false,
   }))
   .actions((self) => ({
     updateCashierDetails: (balances) => {
@@ -127,6 +128,10 @@ export const CashierModel = types
       self.neverShowBonusModal = !self.neverShowBonusModal
     },
 
+    setPracticeGameAutoJoinLoader: (value: boolean) => {
+      self.practiceGameAutoJoinLoader = value
+    },
+
     clearCashierData: () => {
       self.bonus = 0
       self.totalBalance = 0
@@ -201,7 +206,7 @@ export const CashierModel = types
     }),
   }))
   .actions((self) => ({
-    claimPracticeChips: flow(function* () {
+    claimPracticeChips: flow(function* (showDialog = true) {
       try {
         if (Device.isFree) {
           trackEventCleverTap(TRACK_EVENTS.CLAIM_PRACTICE_CHIPS, self.rootStore.AuthStore)
@@ -212,12 +217,14 @@ export const CashierModel = types
           header: { __DAILY_CLAIM_PRACTICE_CHIPS__: self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
           message: { __DAILY_CLAIM_PRACTICE_CHIPS__: self.rootStore.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
         }
-        self.rootStore.ToasterStore.showDialog({
-          status: DIALOG_STATE.SUCCESS,
-          header: 'accountApi.practiceChipsClaimedHeader',
-          message: 'accountApi.practiceChipsClaimedMessage',
-          dynamicValues,
-        })
+        if (showDialog) {
+          self.rootStore.ToasterStore.showDialog({
+            status: DIALOG_STATE.SUCCESS,
+            header: 'accountApi.practiceChipsClaimedHeader',
+            message: 'accountApi.practiceChipsClaimedMessage',
+            dynamicValues,
+          })
+        }
         yield self.getCashierData()
         self.isClaimingPracticeChips = false
       } catch (error) {

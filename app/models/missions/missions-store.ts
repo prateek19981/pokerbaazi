@@ -3,6 +3,7 @@ import { Api } from '@services'
 
 import { withRootStore } from '../extensions/with-root-store'
 import { Logger, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { TOURNEY_TYPE } from '@constants'
 
 const missionsActions = (self) => ({
 
@@ -17,46 +18,12 @@ const missionsActions = (self) => ({
     }
   },
 
-  sortMissionsList: (a, b) => {
-    const aProgress = (a.currentProgress / a.targetValue) * 100
-    const bProgress = (b.currentProgress / b.targetValue) * 100
-    if (aProgress > bProgress) {
-      return -1
-    } else if (aProgress === bProgress) {
-      const aDate =
-        new Date(a.endTime).getTime() - new Date(a.endTime).getTime()
-      const bDate =
-        new Date(b.endTime).getTime() - new Date(a.endTime).getTime()
-      if (aDate > bDate) {
-        return 1
-      } else {
-        return -1
-      }
-    } else {
-      return 1
-    }
-  },
-
-  sortRewardsList: (a, b) => {
-    const aDate =
-      new Date(a.creditDate).getTime() - new Date(a.creditDate).getTime()
-    const bDate =
-      new Date(b.creditDate).getTime() - new Date(a.creditDate).getTime()
-    if (aDate < bDate) {
-      return 1
-    } else {
-      return -1
-    }
-  },
-
   fetchActiveMissions: flow(function* () {
     try {
       const apiResp = yield Api.getActiveMissions()
       self.activeMissions = apiResp.msg
       if (self.activeMissions?.missions.length) {
         self.handleDailyTaskModalDisplay(true)
-        self.activeMissions?.missions.sort(self.sortMissionsList)
-        self.rootStore.AppStateStore.setShowMissionsNewTag(true)
       }
     } catch (error) {
       Logger.log(error)
@@ -67,36 +34,40 @@ const missionsActions = (self) => ({
     try {
       const apiResp = yield Api.getEarnedRewardsForMissions()
       self.rewardsWon = apiResp.msg
-      self.rewardsWon?.earnedRewards.sort(self.sortRewardsList)
     } catch (error) {
       Logger.log(error)
     }
   }),
 
-  updateNewUserMission: (data: any[]) => {
+  transformMissionItem: (missionItem) => {
+    return {
+      id: missionItem.id,
+      title: missionItem.title,
+      description: missionItem.description,
+      bigBlind: missionItem.big_blind,
+      taskType: missionItem.task_level,
+      rewardType: missionItem.reward_type,
+      rewardsAmount: missionItem.rewards_amount || 0,
+      endTime: missionItem.end_time,
+      targetValue: missionItem.target_value || 0,
+      currentProgress: missionItem.current_progress || 0,
+      cashGameTypeId: missionItem.cash_game_type_id,
+      miniGamesTypeId: missionItem.mini_game_type_id,
+      minShieldScore: missionItem.min_shield_score,
+      tournamentTypeId: missionItem.tournament_type_id
+    }
+  },
+
+  addMissionAssignedViaPusher: (data: any[]) => {
     if (data.length) {
       data.forEach((item) => {
-        self.activeMissions?.missions.push({
-          id: item.id,
-          title: item.title,
-          description: item.description,
-          bigBlind: item.big_blind,
-          taskType: item.task_level,
-          rewardType: item.reward_type,
-          rewardsAmount: item.rewards_amount,
-          endTime: item.end_time,
-          targetValue: item.target_value || 0,
-          currentProgress: item.current_progress || 0,
-          cashGameTypeId: item.cash_game_type_id,
-          miniGamesTypeId: item.mini_game_type_id,
-          minShieldScore: item.min_shield_score
-        })
+        self.activeMissions?.missions.push(self.transformMissionItem(item))
       })
     }
     self.activeMissions = Object.assign({}, self.activeMissions)
   },
 
-  updateUserMission: (data) => {
+  updateExistingMissionProgress: (data) => {
     self.activeMissions?.missions.forEach(item => {
       if (item.id === data.id) {
         item.currentProgress = data.current_progress
@@ -148,14 +119,14 @@ const missionsActions = (self) => ({
         targetValue: item.target_value,
         currentProgress: item.current_progress,
         cashGameTypeId: item.cash_game_type_id,
-        miniGamesTypeId: item.mingame_type_id
+        miniGamesTypeId: item.mingame_type_id,
+        tournamentTypeId: item.tournament_type_id
       }
     })
     self.handleReconnectionClevertapEvent(self.activeMissions.missions, newData)
     if (data?.length) {
       self.activeMissions.missions = newData
     }
-    self.activeMissions?.missions.sort(self.sortMissionsList)
     self.activeMissions = Object.assign({}, self.activeMissions)
   },
 
@@ -165,12 +136,13 @@ const missionsActions = (self) => ({
     const table = self.rootStore.PokerTables?.openTables.find((table) => table?.roomId === roomId)
     if (table) {
       const gameState = table?.c?.gameState
-      const { gameBigBlind } = gameState
+      const { isAllInFold, isZoomGame, gameBigBlind } = gameState
+      const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
       const { missions } = self.activeMissions
       if (!nextMission) {
-        active = missions?.filter(item => item.taskType !== 'ftd' && item.miniGamesTypeId === table.gameId && item.bigBlind === gameBigBlind && item.cashGameTypeId === table.coinTypeId)
+        active = missions?.filter(item => item.taskType !== 'ftd' && item.miniGamesTypeId === table.gameId && item.bigBlind === gameBigBlind && item.tournamentTypeId === tournamentTypeId && item.cashGameTypeId === table.coinTypeId)
       } else {
-        active = missions?.filter(item => item.taskType !== 'ftd' && item.miniGamesTypeId === table.gameId && item.bigBlind === gameBigBlind && item.cashGameTypeId === table.coinTypeId && item.currentProgress !== item.targetValue)
+        active = missions?.filter(item => item.taskType !== 'ftd' && item.miniGamesTypeId === table.gameId && item.bigBlind === gameBigBlind && item.tournamentTypeId === tournamentTypeId && item.cashGameTypeId === table.coinTypeId && item.currentProgress !== item.targetValue)
       }
       if (active?.length) {
         mission = active.reduce(function (prev, curr) {

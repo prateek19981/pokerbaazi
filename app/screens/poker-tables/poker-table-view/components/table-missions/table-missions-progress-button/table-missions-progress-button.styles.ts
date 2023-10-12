@@ -1,13 +1,12 @@
 import { StatusBar, StyleSheet } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
-import { Z_INDEX_BLOCKS } from '../../../../poker-table-view-tutorial/poker-table-view-tutorial.config'
 
 export const makeStyles = (colors: any) => StyleSheet.create({
   Container: {
     position: 'absolute',
     top: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) + 60,
-    height: 38,
-    width: 38,
+    height: 40,
+    width: 40,
     left: 10,
     borderRadius: 100,
     alignItems: 'center',
@@ -28,7 +27,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     position: 'absolute',
     left: 55,
     zIndex: 3,
-    top: Device.isAndroid ? 47 : 65
+    top: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) + 5,
   },
   Confetti: {
     position: 'absolute',

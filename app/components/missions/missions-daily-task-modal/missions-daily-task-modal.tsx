@@ -19,11 +19,11 @@ export const MissionsDailyTaskModal = observer(() => {
   const navigation = useNavigation()
   const { activeMissions = {}, showDailyTaskModal } = store.MissionsStore
   const { isHowItWorksCardSeen, isUserEligibleForMissions } = store.AppStateStore
-  const { mSiteRedirectionParams } = store.AppStaticConfigStore.missionsConfig || {}
-  const { missionsEnabled } = store.UserStore
+  const { mSiteRedirectionParams = {}, missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
+  const { isPersonalisedTargetAvailable } = store.UserStore
   const missions = activeMissions?.missions
 
-  if (!showDailyTaskModal || !missionsEnabled || !isUserEligibleForMissions) {
+  if (!missionsEnabled || !showDailyTaskModal || isPersonalisedTargetAvailable || !isUserEligibleForMissions) {
     return <></>
   }
 

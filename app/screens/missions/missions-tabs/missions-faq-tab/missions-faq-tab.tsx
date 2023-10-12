@@ -12,13 +12,13 @@ export const MissionsFaqTab = () => {
   const styles = makeStyles(colors, isDark)
   const [activeSections, setActiveSections] = useState([])
   const store = useStores()
-  const { missionsConfig } = store.AppStaticConfigStore
+  const { faq = [] } = store.AppStaticConfigStore?.missionsConfig || {}
 
   const _renderHeader = useCallback((section, index: number, isActive: boolean) => {
     const transformStyle = { transform: [{ rotate: `${isActive ? -90 : 90}deg` }] }
     return (
       <CustomView style={styles.QuestionContainer}>
-        <CustomText style={styles.QuestionText}>{section.title}</CustomText>
+        <CustomText style={styles.QuestionText}>{section?.title}</CustomText>
         <Icon name={'more-arrow'} style={[styles.ExpandIcon, transformStyle]} size={16} color={isDark ? palette.white : palette.blue04}/>
       </CustomView>
     )
@@ -27,7 +27,7 @@ export const MissionsFaqTab = () => {
   const _renderContent = useCallback((section) => {
     return (
       <CustomView style={styles.AnswerContainer}>
-        <CustomText style={styles.AnswerText}>{section.content}</CustomText>
+        <CustomText style={styles.AnswerText}>{section?.content}</CustomText>
       </CustomView>
     )
   }, [isDark])
@@ -35,7 +35,7 @@ export const MissionsFaqTab = () => {
   const _updateSections = (indexes: number[]) => {
     if (indexes.length) {
       trackEventCleverTap(TRACK_EVENTS.MISSIONS_FAQ_CLICKED, store.AuthStore, {
-        FAQ_name: missionsConfig.faq[indexes[0]].title,
+        FAQ_name: faq[indexes[0]]?.title,
         FAQ_number: indexes[0] + 1
       }, true)
     }
@@ -45,7 +45,7 @@ export const MissionsFaqTab = () => {
   return (
     <ScrollView showsVerticalScrollIndicator={false} style={styles.FAQContainer}>
       <Accordion
-        sections={missionsConfig.faq}
+        sections={faq}
         activeSections={activeSections}
         renderHeader={_renderHeader}
         renderContent={_renderContent}

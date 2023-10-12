@@ -462,7 +462,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       }
       <TableFTDBonusButton table={table} />
       <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
-      <TableMissionsProgressButton table={table} />
+       <TableMissionsProgressButton table={table} sharedComponents={sharedComponents} />
       <TableInfoButton sharedComponents={sharedComponents} table={table} />
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>

@@ -35,6 +35,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
   const store = useStores()
   const userId = store.AuthStore.userId
+  const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
   const navigation = useNavigation()
   const blockerRef = useRef<ScreenBlockerType>(null)
   const tableTabViewRef = useRef(null)
@@ -186,11 +187,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   const processMissionsProgressEvent = useRef((eventData: any) => {
-    store.MissionsStore.updateUserMission(JSON.parse(eventData?.data))
+    store.MissionsStore.updateExistingMissionProgress(JSON.parse(eventData?.data))
   }).current
 
   const processNewMissionsAssigned = useRef((eventData: any) => {
-    store.MissionsStore.updateNewUserMission(JSON.parse(eventData?.data))
+    store.MissionsStore.addMissionAssignedViaPusher(JSON.parse(eventData?.data))
   }).current
 
   const processPusherMissionInfoEvent = useRef((eventData: any) => {
@@ -209,7 +210,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_RANK_EVENT, {})
           service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_ALL_ACTIVE_LB, {})
         }
-        if (isSubscribed && store.AppStateStore.isUserEligibleForMissions) {
+        if (missionsEnabled && isSubscribed && store.AppStateStore.isUserEligibleForMissions) {
           service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MISSIONS_PROGRESS, processMissionsProgressEvent)
           service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_NEW_MISSION_ASSIGNED, processNewMissionsAssigned)
           service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, processPusherMissionInfoEvent)

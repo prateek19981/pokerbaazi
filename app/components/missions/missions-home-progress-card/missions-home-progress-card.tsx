@@ -26,10 +26,11 @@ export const MissionsHomeProgressCard = observer(() => {
   const circleRef = useRef(null)
   const [isLoading, setIsLoading] = useState(false)
   const { navigateToGameTable } = useGameTableOpen()
-  const { missionsEnabled } = store.UserStore
+  const { isPersonalisedTargetAvailable } = store.UserStore
   const { isUserEligibleForMissions } = store.AppStateStore
+  const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
 
-  if (!missionsEnabled || !isUserEligibleForMissions) {
+  if (!missionsEnabled || isPersonalisedTargetAvailable || !isUserEligibleForMissions) {
     return <></>
   } else if (!missions?.length) {
     return <MissionsTotalEarnedRewardCard cardVariant={'home'} />
@@ -56,7 +57,7 @@ export const MissionsHomeProgressCard = observer(() => {
   }
 
   const animateProgress = (progress: number) => {
-    if (progress) {
+    if (progress && progress > 0 && progress <= 100) {
       circleRef?.current?.animate(+progress)
     } else {
       circleRef?.current?.animate(0.00001)

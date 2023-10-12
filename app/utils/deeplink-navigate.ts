@@ -3,12 +3,12 @@ import { parseBool } from '@baazi-games/js-common-utils'
 
 import {
   CASH_LOBBY_LISTING_SCREENS,
-  FREEROLL_PRACTICE_TABS,
+  FREEROLL_PRACTICE_TABS, defaultPracticeGameTableConfig,
   GUEST_SCREENS,
   PRACTICE_LOBBY_LISTING_SCREENS,
   TOURNEY_LISTING_SCREENS,
-} from '../constants/navigation.constants'
-import { GAME_LIST_TYPE } from '../constants/games.contants'
+  GAME_LIST_TYPE
+} from '@constants'
 import { config } from '@config'
 import { colors } from '@theme'
 import { ChatBot, RNBranch } from '@services'
@@ -25,6 +25,7 @@ const LOBBY_LISTING_SCREENS = [
   ...TOURNEY_LISTING_SCREENS,
   ...PRACTICE_LOBBY_LISTING_SCREENS,
 ]
+const SHOW_PRACTICE_CHIPS_CLAIM_DIALOG = false
 
 export const REDIRECTION_TYPE = {
   SCREEN: 'SCREEN',
@@ -68,6 +69,16 @@ const handleLobbyListingNavigation = (route, params, navigation, replace = false
 
 export const deeplinkNavigate = async (navigation, item, store, source = '') => {
   const isLoggedIn = store.AuthStore.isLoggedIn
+  const { appSessionCount } = store.AppStateStore
+  const { isPracticeChipsClaimed, practiceChips } = store.CashierStore
+
+  const { configId, gameType, buyInAmount, miniGameTypeId, bigBlind, coinType } = defaultPracticeGameTableConfig
+
+  const autoJoinPracticeTableHandler = async () => {
+    store.CashierStore.setPracticeGameAutoJoinLoader(true)
+    await store.PokerTables.joinGameRequest(configId, buyInAmount, gameType, bigBlind, miniGameTypeId, coinType)
+    store.CashierStore.setPracticeGameAutoJoinLoader(false)
+  }
 
   if (isAlert(item)) {
     return
@@ -200,7 +211,26 @@ export const deeplinkNavigate = async (navigation, item, store, source = '') => 
       } else if (item.redirectionParams.gameType === 'TOURNAMENT') {
         handleLobbyListingNavigation('HomeTourney', { screen: item.redirectionParams.subGameType, ...item.redirectionParams.extraParams }, navigation, replace)
       } else if (item.redirectionParams.gameType === 'FREEROLL') {
-        handleLobbyListingNavigation('HomePracticeGames', { screen: item?.redirectionParams?.subGameType === 'TAB2' ? FREEROLL_PRACTICE_TABS.practice.name : FREEROLL_PRACTICE_TABS.freeroll.name, ...item.redirectionParams.extraParams }, navigation, replace)
+        // Check for Practice Games only (Auto Join logic is for Practice games only)
+        if (item?.redirectionParams?.subGameType === 'TAB2') {
+          if (appSessionCount <= 10) {
+            if (practiceChips < 6000) {
+              if (isPracticeChipsClaimed) {
+                navigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.practice.name })
+              } else {
+                store.CashierStore.claimPracticeChips(SHOW_PRACTICE_CHIPS_CLAIM_DIALOG)
+                autoJoinPracticeTableHandler()
+              }
+            } else if (practiceChips > 6000) {
+              autoJoinPracticeTableHandler()
+            }
+          } else {
+            navigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.practice.name })
+          }
+        }
+        else {
+          navigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.freeroll.name, ...item.redirectionParams.extraParams })
+        }
       } else if (item.redirectionParams.gameType === 'PRIVATE_GAMES') {
         handleLobbyListingNavigation('HomePrivateGames', item.redirectionParams.extraParams, navigation, replace)
       } else if (item.redirectionParams.gameType === 'SIT_AND_GO') {

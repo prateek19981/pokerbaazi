@@ -7,7 +7,6 @@ import { observer } from 'mobx-react-lite'
 import { BlurView } from '@react-native-community/blur'
 import { useNavigation } from '@react-navigation/native'
 import RNBootSplash from 'react-native-bootsplash'
-
 import { useStores } from '@models'
 import { Device, getBranchInstallParams, images, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackPokerSchoolEvent, trackEventCleverTap } from '@utils'
 import { colors, useTheme } from '@theme'
@@ -301,6 +300,14 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
   const store = useStores()
   const blockerRef = useRef<ScreenBlockerType>(null)
 
+  useEffect(() => {
+    if (store.CashierStore.practiceGameAutoJoinLoader) {
+      blockerRef.current && blockerRef.current.show('Initializing...')
+    } else {
+      blockerRef.current && blockerRef.current.hide()
+    }
+  }, [store.CashierStore.practiceGameAutoJoinLoader])
+
   const show = useRef(() => {
     blockerRef.current && blockerRef.current.show('Reconnecting...')
   }).current
@@ -463,7 +470,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <PersonalisedTargetsBottomModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
-      <ScreenBlockerNew defaultVisible={false} ref={blockerRef}/>
+      <ScreenBlockerNew defaultVisible={false} ref={blockerRef} backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}/>
       <Screens.PokerSetTables />
       <Screens.AuthorizationGame />
       <VideoHome />

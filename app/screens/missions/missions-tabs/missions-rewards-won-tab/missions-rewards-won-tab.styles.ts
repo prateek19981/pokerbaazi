@@ -39,7 +39,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     flexDirection: 'row',
-    alignItems: 'center'
+    alignItems: 'center',
   },
   CashText: {
     color: colors.palette.orange,

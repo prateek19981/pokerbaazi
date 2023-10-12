@@ -31,7 +31,6 @@ export const AppStateModel = types
     isHowItWorksCardSeen: types.optional(types.boolean, false),
     modalLastSeenTimestamp: types.optional(types.string, ''),
     isUserEligibleForMissions: types.optional(types.boolean, true),
-    showMissionsNewTag: types.optional(types.boolean, false),
     superHoldemStackInfoPopUpCount: types.optional(types.number, 0)
   })
   .volatile(() => ({
@@ -380,8 +379,5 @@ export const AppStateModel = types
 
     setUserEligibilityForMissions (value: boolean) {
       self.isUserEligibleForMissions = value
-    },
-    setShowMissionsNewTag (value: boolean) {
-      self.showMissionsNewTag = value
     }
   }))

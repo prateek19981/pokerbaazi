@@ -43,7 +43,9 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
   const { avatarImage, userNickname } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
   const { rewardsConfig } = store.AppStaticConfigStore
-  const { isDrawerOpen, showMissionsNewTag } = store.AppStateStore
+  const { isDrawerOpen } = store.AppStateStore
+  const { isMissionAssignedInLifetime } = store.MissionsStore.activeMissions
+  const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
 
   const onModalHide = useRef(() => {
     store.AppStateStore.closeAppDrawer()
@@ -169,7 +171,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {
-            showMissionsNewTag && Device.isFull
+            missionsEnabled && isMissionAssignedInLifetime && Device.isFull
               ? (
                 <CustomTouchableOpacity style={styles.Button} onPress={() => onPressNavigateToScreen('Missions')}>
                   <CustomImage source={isDark ? images['image_mission_dart_light'] : images['image_mission_dart']} style={styles.MissionIcon} />

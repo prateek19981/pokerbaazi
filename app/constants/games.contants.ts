@@ -165,3 +165,12 @@ export const API_GAME_NAME_TYPES = {
   all_in_fold: 'zoompoker',
   ring: 'zoompoker'
 }
+
+export const defaultPracticeGameTableConfig = {
+  configId: 0,
+  gameType: GAME_TYPE.RING_GAME,
+  buyInAmount: 6000,
+  miniGameTypeId: 1,
+  bigBlind: 50,
+  coinType: 2
+}
