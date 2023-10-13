@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useReducer, useRef, useState } from 'react'
-import { ActivityIndicator, Keyboard, View } from 'react-native'
+import { ActivityIndicator, BackHandler, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal } from '@components'
@@ -189,10 +189,6 @@ const LobbyBuyInModalComponent = memo(
       setBuyInInput(value)
     }
 
-    const closeModal = useRef(() => {
-      onModalHide()
-    }).current
-
     const show = () => {
       if (!buyInRef?.current) {
         Sentry.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
@@ -227,7 +223,7 @@ const LobbyBuyInModalComponent = memo(
           screenName: store.NavigationState.currentRouteName || "",
           bigBlind
         })
-        closeModal()
+        onModalHide()
         navigation.navigate('CashierAddCash', { goBackRoute: 'HomeCashGames', goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME, applyFilters: lobbyId === LOBBY_ID.ZOOM_GAME, flash: lobbyId === LOBBY_ID.ZOOM_GAME } })
       }
     }
@@ -251,8 +247,7 @@ const LobbyBuyInModalComponent = memo(
       <SwipeModal
         tag={'ZoomGameBuyIn'}
         ref={buyInRef}
-        onBackdropPress={closeModal}
-        // onModalHide={closeModal}
+        onBackdropPress={onModalHide}
         showHeader={false}
         animationOffset={-500}
         containerStyle={styles.ModalContainer}
@@ -374,6 +369,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
   const modalLoaderContainerRef = useRef<View>(null)
   const zoomGameSelected = useRef(null)
   const buyInEnabledRef = useRef(true)
+  const isShowingModal = useRef(false)
 
   const store = useStores()
   const { buyInModalData } = store.BuyinModalStore
@@ -531,6 +527,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
 
   const show = useRef(async (data) => {
     buyInEnabledRef.current = true
+    isShowingModal.current = true
     zoomGameSelected.current = data
     showModalLoader()
     zoomGameBuyIn.current?.show()
@@ -550,6 +547,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
 
   const hide = useRef(() => {
     Keyboard.dismiss()
+    isShowingModal.current = false
     zoomGameBuyIn.current?.hide()
     handleBuyInData({
       minBuyIn: 0,
@@ -605,6 +603,14 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
     store.BuyinModalStore.setBuyInModalData(null)
   }
 
+  const hideModalOnBackPress = useRef(() => {
+    const isModalShown = isShowingModal.current
+    hide()
+
+    // when TRUE, it closes the modal; otherwise moves back to the previous screen
+    return isModalShown
+  }).current
+
   useEffect(() => {
     if (buyInModalData) {
       show(buyInModalData)
@@ -612,6 +618,12 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
       hide()
     }
   }, [buyInModalData])
+
+  // listener for back button (ANDROID only)
+  useEffect(() => {
+    BackHandler.addEventListener('hardwareBackPress', hideModalOnBackPress)
+    return () => BackHandler.removeEventListener('hardwareBackPress', hideModalOnBackPress)
+  }, [])
 
   return (
     <LobbyBuyInModalComponent
