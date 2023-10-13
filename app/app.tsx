@@ -111,7 +111,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             userId: store?.AuthStore?.userId ?? '',
             packVersion: PACK_VERSION ?? '',
           }
-          const requestTrace = await apiTraces.startNetworkTrace(requestUrlWithoutQuery, request.method, userAttributes)
+          const requestTrace = await apiTraces.startNetworkTrace(requestUrlWithoutQuery, request.method.toUpperCase(), userAttributes)
           request.metadata = { requestTrace }
         } catch (e) {
           // Sentry.log(e.message)
@@ -127,12 +127,12 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             errorMessage: response?.data?.errMessage ?? "",
           }
           const responseAttributes = {
-            status: response?.status ?? "",
-            errorCode: response?.data?.errCode ?? '',
+            status: parseInt(response?.status) || 500,
+            errorCode: parseInt(response?.data?.errCode) || null,
             extraParams: JSON.stringify(extraParams)
           }
           const { requestTrace } = response.config.metadata
-          await apiTraces.endTrace(requestTrace, responseAttributes)
+          await apiTraces.endNetworkTrace(requestTrace, responseAttributes)
         } catch (e) {
           // Sentry.log(e.message)
         }

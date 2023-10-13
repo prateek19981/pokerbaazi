@@ -6,7 +6,7 @@ import { BaaziLocationCheck, GameLoginApiRequest, getFirebaseNotificationToken, 
 
 import { BUILD_VERSION, PACK_VERSION } from './version'
 
-interface CommonDeviceParamsInterface {
+export interface CommonDeviceParamsInterface {
   device_fingerprint: string
   app_type: number
   for_app: number

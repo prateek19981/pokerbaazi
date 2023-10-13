@@ -1,10 +1,16 @@
 import perf, { FirebasePerformanceTypes } from '@react-native-firebase/perf'
 
+interface ResponseAttributes {
+  status?: number
+  errorCode?: number
+  extraParams?: string
+}
+
 class RequestTrace {
   _maxAttributeValueLength = 99
   _addAttributesToTrace = (
     requestTrace: FirebasePerformanceTypes.Trace | FirebasePerformanceTypes.HttpMetric,
-    attributes: { [k: string]: string },
+    attributes: { [k: string]: string|number },
   ) => {
     for (const key in attributes) {
       let value = attributes[key]
@@ -38,9 +44,9 @@ class RequestTrace {
     attributes: { [k: string]: string } = {},
   ) => {
     try {
-      const requestTrace = perf().newHttpMetric(requestUrlWithoutQuery, httpMethod)
-      await requestTrace.start()
+      const requestTrace = await perf().newHttpMetric(requestUrlWithoutQuery, httpMethod)
       this._addAttributesToTrace(requestTrace, attributes)
+      await requestTrace.start()
       return requestTrace
     } catch (e) {
       // Sentry.log(`Error in starting network trace for api, ${e}`)
@@ -49,11 +55,24 @@ class RequestTrace {
   }
 
   endTrace = async (
-    requestTrace: FirebasePerformanceTypes.Trace | FirebasePerformanceTypes.HttpMetric,
-    attributes: { [k: string]: string } = {},
+    requestTrace: FirebasePerformanceTypes.Trace,
+    attributes: ResponseAttributes = {},
+  ) => {
+    try {
+      this._addAttributesToTrace(requestTrace, JSON.parse(attributes.extraParams))
+      await requestTrace.stop()
+    } catch (e) {
+      // Sentry.log(`Error in stopping trace, ${e}`)
+    }
+  }
+
+  endNetworkTrace = async (
+    requestTrace: FirebasePerformanceTypes.HttpMetric,
+    attributes: { [k: string]: string|number } = {},
   ) => {
     try {
       this._addAttributesToTrace(requestTrace, attributes)
+      attributes.status && requestTrace.setHttpResponseCode(Number(attributes?.status))
       await requestTrace.stop()
     } catch (e) {
       // Sentry.log(`Error in stopping trace, ${e}`)
@@ -89,7 +108,7 @@ class RequestTrace {
         }
       }
       const socketUrlWithStatus = requestUrlWithoutQuery + connectionStatus
-      const requestTrace = perf().newHttpMetric(socketUrlWithStatus, 'GET')
+      const requestTrace = await perf().newHttpMetric(socketUrlWithStatus, 'GET')
       await requestTrace.start()
       // appending a static status code as sockets dont give response code.// warning fix
       requestTrace.setHttpResponseCode(200)

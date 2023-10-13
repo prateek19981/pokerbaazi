@@ -545,9 +545,36 @@ export class SfsConnector extends SfSBaseConnector {
   private reconnectAttemptCount = 0
   private willReconnect = false
   private requestTrace = new RequestTrace()
+
+  private socketIdentifier : string
+  private socketConnectionTrace = null
+  private socketReConnectionTrace = null
+
+  startSocketConnectionTrace = async (identifier, attributes) => {
+    Logger.log('======> init connection trace', identifier)
+    this.socketConnectionTrace = await this.requestTrace.startTrace(identifier, attributes)
+  }
+
+  stopSocketConnectionTrace = async (attributes = {}) => {
+    this.socketConnectionTrace && Logger.log('======> stop connection trace')
+    this.socketConnectionTrace && this.requestTrace.endTrace(this.socketConnectionTrace, attributes)
+  }
+
+  startSocketReConnectionTrace = async (identifier, attributes) => {
+    Logger.log('======> init reconnection trace', identifier)
+    this.socketReConnectionTrace = await this.requestTrace.startTrace(identifier, attributes)
+  }
+
+  stopSocketReConnectionTrace = async (attributes = {}) => {
+    this.socketReConnectionTrace && Logger.log('======> stop reconnection trace',)
+    this.socketReConnectionTrace && this.requestTrace.endTrace(this.socketReConnectionTrace, attributes)
+
+  }
+
   constructor(address) {
     super()
     this.address = address
+    this.socketIdentifier = address
   }
 
   loginRequest = loginRequest
@@ -587,7 +614,6 @@ export class SfsConnector extends SfSBaseConnector {
     if (this.sfs?.isConnected) {
       return
     }
-
     if (
       this.reconnectAttemptCount > 1 &&
       this.reconnectAttemptCount <= config.SFS_CONNECTION_CONFIG.reconnectionAttempts
@@ -618,6 +644,10 @@ export class SfsConnector extends SfSBaseConnector {
       this.sfs.addEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout, this)
 
       // Connect to SFS2X
+
+      if (!this.socketReConnectionTrace && !this.socketConnectionTrace) {
+        await this.startSocketConnectionTrace(this.socketIdentifier + " : Connection", {})
+      }
       this.sfs.connect()
     }
   }
@@ -773,7 +803,11 @@ export class SfsConnector extends SfSBaseConnector {
     this.sfs.removeEventListener(eventName, listenerName)
   }
 
-  onConnectionLost(evtParams) {
+  async onConnectionLost(evtParams) {
+    if (!this.socketReConnectionTrace) {
+      await this.startSocketReConnectionTrace(this.socketIdentifier + " : Reconnection", {})
+    }
+
     const reason = evtParams.reason
     this.connected = false
     this.isLoginInProgress = false
@@ -812,6 +846,12 @@ export class SfsConnector extends SfSBaseConnector {
     await this.logTrace('connected', { ...sfsLoginDetails })
 
     if (evtParams?.success) {
+      await this.stopSocketReConnectionTrace()
+      await this.stopSocketConnectionTrace()
+
+      this.socketConnectionTrace = null
+      this.socketReConnectionTrace = null
+
       this.emit('connected', evtParams)
       this.isLoginInProgress = true
       this.reconnectAttemptCount = 0

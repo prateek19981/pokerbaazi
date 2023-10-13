@@ -94,6 +94,7 @@ import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
 import { Sentry } from '@baazi-games/rn-services-sentry'
+import { FirebasePerformanceTypes } from '@react-native-firebase/perf'
 
 export const RESPONSE_TIMEOUT = 15000
 
@@ -116,6 +117,31 @@ export interface SessionData {
 }
 
 export abstract class BaseConnector extends EventEmitter.EventEmitter {
+
+  enableDisconnectionTrace = false
+  socketTrace = new RequestTrace()
+  socketConnectionTrace :FirebasePerformanceTypes.Trace = null
+  socketReConnectionTrace :FirebasePerformanceTypes.Trace = null
+
+  startSocketConnectionTrace = async (identifier, attributes = {}) => {
+    Logger.log("====> init ws Connection Trace", identifier)
+    this.socketConnectionTrace = await this.socketTrace.startTrace(identifier, attributes)
+  }
+
+  stopSocketConnectionTrace = async (attributes = {}) => {
+    this.socketConnectionTrace && Logger.log("====> stop ws Connection Trace")
+    this.socketConnectionTrace && this.socketTrace.endTrace(this.socketConnectionTrace, attributes)
+  }
+
+  startSocketReConnectionTrace = async (identifier, attributes = {}) => {
+    Logger.log("====> init ws Reconnection Trace", identifier)
+    this.socketReConnectionTrace = await this.socketTrace.startTrace(identifier, attributes)
+  }
+
+  stopSocketReConnectionTrace = async (attributes = {}) => {
+    this.socketReConnectionTrace && Logger.log("====> stop ws Reconnection Trace")
+    this.socketReConnectionTrace && this.socketTrace.endTrace(this.socketReConnectionTrace, attributes)
+  }
 
   readonly _config: ConnectorConfig
 
@@ -149,7 +175,6 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
     const requestTrace = new RequestTrace()
     let socketAttributes = {} // this changes on the fact wether the params have tourney id.
     let socketUrl = ''
-
     if (tourneyId) {
       socketUrl = url.split('1:')[0]
       socketAttributes = { tourneyId: String(params?.tourneyId) ?? '' }
@@ -160,9 +185,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
         userid: String(params?.userId) ?? '',
       }
     }
-
     return new Promise((resolve, reject) => {
-
       const socketConnectCallback = async (data) => {
         try {
           await requestTrace.logTrace(socketUrl, ":connected", socketAttributes)
@@ -170,6 +193,16 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           this.clearResponseTimers()
           this.emit('connected', data)
           resolve(this._socket)
+
+          if (this.enableDisconnectionTrace) {
+            await this.stopSocketReConnectionTrace({})
+          } else {
+            await this.stopSocketConnectionTrace({})
+          }
+
+          this.enableDisconnectionTrace = false
+          this.socketConnectionTrace = null
+          this.socketReConnectionTrace = null
         } catch (e) {
           Logger.error(this.getTag(), 'socketConnectCallback', data, e)
         }
@@ -198,6 +231,10 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
       const socketReconnectCallback = async (data:number) => {
         this.log('reconnect_attempt', data)
         this.emit('reconnect_attempt', data)
+        if (!this.enableDisconnectionTrace) {
+          this.enableDisconnectionTrace = true
+          this.startSocketReConnectionTrace(params?.socketIdentifier + " : Reconnnection", {})
+        }
       }
 
       const socketReconnectFailedCallback = (data:number) => {
@@ -217,7 +254,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           }
           await requestTrace.logTrace(socketUrl, `:${errorAttribute.type}`, errorAttribute)
         } catch (e) {
-          Sentry.error(e)
+          // Sentry.error(e)
         }
       }
 
@@ -237,6 +274,8 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           `${Device.oSBuildId};)`,
         ]
 
+        // this.socketConnectionTrace =  this.socketTrace.startTrace(params?.socketIdentifier + "/connection")
+        this.startSocketConnectionTrace(params?.socketIdentifier + " : Connection", {})
         const socket = SocketClient.connect(url, {
           extraHeaders: { 'User-Agent': UA.join('') },
           ...this._config.LOBBY_SOCKET_CONFIG,
@@ -608,7 +647,7 @@ export class LobbyConnector extends BaseConnector {
   connect(): SocketClient {
     const config = this.getConfig()
     const url = `${config.OLD_LOBBY}/ws/mainLobby`
-    const params = { ...config.LOBBY_SOCKET_CONFIG, query: { cookie: 'authToken=' + this._session.SESSION_ID }, userId: this._session.USER_ID }
+    const params = { ...config.LOBBY_SOCKET_CONFIG, socketIdentifier: url, query: { cookie: 'authToken=' + this._session.SESSION_ID }, userId: this._session.USER_ID }
 
     return this.socketOpen(url, params)
   }
@@ -763,9 +802,11 @@ export class TableConnector extends BaseConnector {
   connect() {
     const url = ('wss://' + this._serverUrl + '/ws/') +
       (this._lobbyId === 1 ? this._roomId : `${this._serverId}:${this._tourneyId}T${this._roomId}`)
+    const socketIdentifier = 'wss://' + this._serverUrl + '/ws/'
     const params = {
       ...this._config.TABLE_SOCKET_CONFIG,
       query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID },
+      socketIdentifier,
     }
     return this.socketOpen(url, params)
   }
@@ -816,7 +857,8 @@ export class TourneyConnector extends BaseConnector {
 
   connect() {
     const url = 'wss://' + this._serverUrl + '/ws/' + `${this._serverId}:${this._tourneyId}TD`
-    const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID }, tourneyId: this.tourneyId }
+    const socketIdentifier = 'wss://' + this._serverUrl + '/ws/'
+    const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID }, tourneyId: this.tourneyId, socketIdentifier }
     return this.socketOpen(url, params)
   }
 
