@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useRef } from 'react'
 
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images, getGameListType, PLOTLINE_EVENTS, SoundType, trackPlotlineEvent } from '@utils'
+import {
+  AppHaptics,
+  AudioPlayer,
+  convertNumberToCommasKLC,
+  getGameListType,
+  images,
+  PLOTLINE_EVENTS,
+  SoundType,
+  trackPlotlineEvent,
+} from '@utils'
 import { GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority, CURRENT_SEAT_STATE } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -28,6 +37,19 @@ const garbageCollection = () => {
   global.gc()
   gcLastRunTime = Date.now()
   gcISRun = false
+}
+
+const getBetRoundNameForRabbitCards = (cardLength) => {
+  switch (cardLength) {
+    case 3:
+      return 'pre_flop'
+    case 2:
+      return 'flop'
+    case 0:
+      return 'unknown'
+    default:
+      return 'turn'
+  }
 }
 
 export const showSuperHoldemInfoPopup = (sharedComponents: SharedComponentsRef, isVibrationSelected = false, gameState: any = {}) => {
@@ -719,6 +741,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           // blocks.timing?.current?.hideExtraTimer()
           blocks.timeExtra?.current?.hide(false)?.catch(onCatch)
           blocks.dealer?.current?.getByIndex()?.hide(false)?.catch(onCatch)
+          modals.rabbit?.current?.hide()
+          modals.straddle?.current.hide()
         }
       } else if (event === 'table-spinner-timing-show') {
         if (params.spinnerInfo.timerTime === 0) return
@@ -1202,8 +1226,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         blocks.dealCards?.current?.removeCards(false, params.seatId)?.catch(onCatch)
       } else if (event === 'table-deal-cards-dim-cards') {
         blocks.dealCards?.current?.dimCards(shouldAnimate, params.seatId)?.catch(onCatch)
-      } else if (event === 'table-rabbit-run-cards' && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled) {
-        blocks.rabbitCards?.current?.initCards(theme, params)
+      } else if (event === 'table-rabbit-show' && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled) {
+        const betRoundName = getBetRoundNameForRabbitCards(params?.openCards?.length || 0)
+        blocks.rabbitCards?.current?.initCards(theme, params, betRoundName)
+        modals.rabbit?.current?.show()
+      } else if (event === 'table-rabbit-run') {
+        blocks.rabbitCards?.current?.runCards()
       } else if (event === 'table-open-cards-open') {
 
         const numberOfCards = params.openCards.length

@@ -7,7 +7,7 @@ import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { normalizeCard } from '../../import/use-game-events'
 import { styles } from './block-rabbit-cards.styles'
 import { TRACK_EVENTS, images, trackCustomEventFirebase, AppHaptics } from '@utils'
-import { CustomImage, CustomLottieView, CustomPressable, CustomText, ReanimatedCustomImage } from '@components'
+import { CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, ReanimatedCustomImage } from '@components'
 import LottieTapToReveal from './assets/tap-to-reveal.json'
 import { useStores } from '@models'
 import { DURATION_TYPE } from '../../poker-table-view.config'
@@ -91,7 +91,8 @@ const RabbitCard: React.FunctionComponent<RabbitCardProps> = forwardRef(
 )
 
 export interface BlockRabbitCardsRef {
-  initCards: (theme: any, params: any) => void
+  runCards: () => void
+  initCards: (theme: any, params: any, betRoundName: string) => void
   reset: () => void
 }
 
@@ -113,6 +114,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
     const cardTranslateX = useSharedValue(cardSizeStyle.width * 0.9, true)
 
     const [cards, setCards] = useState<any>([])
+    const betRoundNameRef = useRef('')
     const finished = useRef<boolean>(false)
     const finishedCount = useRef<number>(0)
     const isCardHidden = useRef<boolean>(true)
@@ -137,18 +139,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
       })
     }
 
-    const getBetRound = () => {
-      switch (cards?.length) {
-        case 3:
-          return 'pre_flop'
-        case 2:
-          return 'flop'
-        default:
-          return 'turn'
-      }
-    }
-
-    const runCards = () => {
+    const runCards = (eventName = TRACK_EVENTS.RABBIT_CARD_CLICKED) => {
       if (!isCardHidden.current) return
 
       clearTimeout(hideRabbitTimeout.current)
@@ -161,7 +152,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
       table?.c?.rabbitRunCardsRequest()
 
       const gameState = table?.c?.gameState
-      trackCustomEventFirebase(TRACK_EVENTS.RABBIT_CARD_CLICKED, store.AuthStore, {
+      trackCustomEventFirebase(eventName, store.AuthStore, {
         big_blind: gameState.gameBigBlind,
         list_type: getGameListType(gameState),
         game_type: gameState.gameType,
@@ -169,7 +160,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
         hand_id: gameState.gameHandId,
         tournament_name: gameState.tourneyId,
         tournament_table_id: gameState.isTourney ? table.roomId : null,
-        bet_round: getBetRound(),
+        bet_round: betRoundNameRef.current,
       })
     }
 
@@ -177,10 +168,12 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
       clearTimeout(hideRabbitTimeout.current)
       opacity.value = 0
       setCards([])
+      betRoundNameRef.current = ''
     }
 
     useImperativeHandle(ref, () => ({
-      initCards: (theme: any, params: any) => {
+      runCards,
+      initCards: (theme: any, params: any, betRoundName: string) => {
         if (store.PokerTables.rabbitTapEmoji) {
           showTapEmoji.current = true
           lottieOpacity.value = withTiming(1)
@@ -196,6 +189,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
         isCardHidden.current = true
         deck.current = theme.frontCardType
         setCards(params?.openCards.map(normalizeCard))
+        betRoundNameRef.current = betRoundName
         opacity.value = 1
         animateRabbit()
         clearTimeout(hideRabbitTimeout.current)
@@ -229,10 +223,14 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
       }
     }, [])
 
+    const onRabbitCardPress = useRef(() => {
+      runCards()
+    }).current
+
     return (
       <Animated.View style={[styles.Container, containerAnimatedStyle, { left: rabbitCardsLeft }]}>
         {cards.map((card: string, index: number) => (
-          <CustomPressable animated={false} onPressIn={runCards} key={index}>
+          <CustomTouchableOpacity activeOpacity={1} onPress={onRabbitCardPress} key={index}>
             <RabbitCard
               ref={ref => { rabbitCardRefs.current[index] = ref }}
               card={card}
@@ -243,7 +241,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
               cardTranslateX={cardTranslateX}
               scale={scale}
             />
-          </CustomPressable>
+          </CustomTouchableOpacity>
         ))}
         {showTapEmoji.current && (
           <Animated.View style={[styles.LottieContainer, lottieAnimatedStyle]} pointerEvents={'none'}>

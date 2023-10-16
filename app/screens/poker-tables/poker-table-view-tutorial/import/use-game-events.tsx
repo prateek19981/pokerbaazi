@@ -1152,8 +1152,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         blocks.dealCards?.current?.removeCards(false, params.seatId)?.catch(onCatch)
       } else if (event === 'table-deal-cards-dim-cards') {
         blocks.dealCards?.current?.dimCards(shouldAnimate, params.seatId)?.catch(onCatch)
-      } else if (event === 'table-rabbit-run-cards' && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled) {
-        blocks.rabbitCards?.current?.initCards(theme, params)
       } else if (event === 'table-open-cards-open') {
 
         const numberOfCards = params.openCards.length

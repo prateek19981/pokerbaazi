@@ -28,7 +28,8 @@ import {
   PokerModalGameInfo,
   PokerModalStraddle,
   PokerModalEVChopAction,
-  PokerModalGameMessage
+  PokerModalGameMessage,
+  PokerModalRabbit,
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { useStores } from '@models'
@@ -66,6 +67,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     findingOpponents: useRef<Blocks>(null),
     gameInfo: useRef(null),
     straddle: useRef(null),
+    rabbit: useRef(null),
     narratorText: useRef(null),
     reviewHandRanking: useRef(null),
     tooltip: useRef(null),
@@ -111,6 +113,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalUserActionAdvance) && <PokerModalPlayerAdvanceAction ref={modals.advanceAction} table={table} onCloseModal={hideAdvanceActions} />}
       {(Device.isRelease || gameTableComponentsConfig.modalReJoinTable) && <PokerModalRejoin ref={modals.reJoin} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalStraddleTable) && <PokerModalStraddle ref={modals.straddle} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalRabbitTable) && <PokerModalRabbit ref={modals.rabbit} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalFindingOpponents) && table.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
       {/* {(Device.isRelease || gameTableComponentsConfig.modalZoomBuyIn) && table.isZoom && <LobbyBuyInModal ref={modals.zoomBuyIn}/>} */}
 

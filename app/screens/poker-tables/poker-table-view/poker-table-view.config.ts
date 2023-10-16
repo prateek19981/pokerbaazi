@@ -258,7 +258,7 @@ const EVENTS_EXPIRY = {
   'table-deal-cards-deal-cards': DURATION_BLOCKS.DEAL_CARDS_DEALING,
   'table-deal-cards-remove-cards': DURATION_BLOCKS.DEAL_CARDS_REMOVE,
 
-  'table-rabbit-run-cards': DURATION_BLOCKS.RABBIT_RUN_CARDS,
+  'table-rabbit-show': DURATION_BLOCKS.RABBIT_RUN_CARDS,
   'table-open-cards-open': DURATION_BLOCKS.OPEN_CARDS_TURN_FLIP,
   'table-open-cards-highlight': 0,
 

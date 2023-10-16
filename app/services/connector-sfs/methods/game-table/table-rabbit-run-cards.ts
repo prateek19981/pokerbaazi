@@ -66,7 +66,7 @@ function getOpenCardsInfo(this: RoomHandler, response: any) {
 async function processRabbitRunRequest(this: RoomHandler, response: any) {
   const openCardsInfo = getOpenCardsInfo.call(this, response)
   if (!response.isNewClientResponse) {
-    this.fireAnimationEvent('table-rabbit-run-cards', openCardsInfo)
+    this.fireAnimationEvent('table-rabbit-show', openCardsInfo)
   }
 }
 

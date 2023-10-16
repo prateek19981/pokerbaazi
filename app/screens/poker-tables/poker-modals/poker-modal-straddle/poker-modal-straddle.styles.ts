@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
   Container: {
     position: 'absolute',
     bottom: actionBottomPlacement,
-    left: 16,
+    right: 16,
     zIndex: Z_INDEX_MODALS.STRADDLE,
     alignSelf: 'center',
     justifyContent: 'center',
