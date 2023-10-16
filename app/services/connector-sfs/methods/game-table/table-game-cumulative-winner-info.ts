@@ -37,12 +37,12 @@ function getWinnerInfo(this:RoomHandler, response:any) {
 
 function getWinTypeInfo(this: TableConnector, response: any) {
   const result = { winTypeInfo: [], timestamp: 0 }
-  response.winnersData.forEach(winner => {
-    const { seatId } = getUserInfo.call(this, this.parseString(winner.userName))
+  response.playersData.forEach(winner => {
+    const { seatId } = getUserInfo.call(this, this.parseString(winner.playerName))
     result.winTypeInfo.push({
       seatId,
-      winType: this.parseString(winner.winType),
-      winTypeRIT: this.parseString(winner.winTypeRit)
+      winType: this.parseString(winner.handStrength),
+      winTypeRIT: this.parseString(winner.handStrengthRit)
     })
   })
 
