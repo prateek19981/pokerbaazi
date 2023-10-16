@@ -7,6 +7,7 @@ import { CustomLinearGradient, CustomImageBackground } from '@components'
 import { images, animateTiming } from '@utils'
 
 import { styles } from './personalised-targets-progress-bar.styles'
+import { Device } from '@baazi-games/rn-utils-device'
 
 type ProgressBarProps = {
   progressPercentage: number
@@ -42,6 +43,10 @@ export const PersonalisedTargetsProgressBar = (props: ProgressBarProps) => {
       </CustomImageBackground>
     </View>
   )
+
+  if (Device.isDebug) {
+    return null
+  }
 
   return (
     <>
