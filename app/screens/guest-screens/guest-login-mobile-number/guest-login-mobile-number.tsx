@@ -1,40 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, Animated, Keyboard, StatusBar, View } from 'react-native'
+import { ActivityIndicator, Alert, Keyboard, StatusBar, View } from 'react-native'
+import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
+import { useIsFocused } from '@react-navigation/native'
 
-import {
-  AnimatedCustomImage,
-  AppLogo,
-  CustomImage,
-  CustomKeyboardAvoidingView,
-  CustomPressable,
-  CustomText,
-  CustomTextInput,
-  CustomTouchableOpacity,
-  ScreenHeader,
-  TruecallerAuth,
-} from '@components'
-import {
-  addLoginEvent,
-  addRegisterEvent,
-  countryCode,
-  Device,
-  images,
-  SignInMethods,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-  trackEventCleverTap,
-  validate,
-} from '@utils'
+import { AppLogo, CustomImage, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, ReanimatedCustomImage, ScreenHeader, TruecallerAuth } from '@components'
+import { addLoginEvent, addRegisterEvent, countryCode, Device, images, SignInMethods, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, validate } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
 import { translate } from '@translate'
 
 import { useLoginMobile } from './guest-login-mobile-number-hook'
-
 import { styles } from './guest-login-mobile-number.styles'
-import { useIsFocused } from '@react-navigation/native'
+import { animateTiming } from '../../../hand-replayer/utils'
 
 interface Props {
   navigation: any,
@@ -66,70 +45,28 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
   const [errorMsgForMobile, setErrorMsgForMobile] = useState('')
   const [truecallerLoading, setTruecallerLoading] = useState(false)
   const [inviteCode, setInviteCode] = useState('')
+  const Container = isFocused ? CustomKeyboardAvoidingView : View
 
   const { signUpCode = '' } = route?.params || {}
 
-  const imageOpacity = useRef(new Animated.Value(1)).current
-  const imageLogoOpacity = useRef(new Animated.Value(0)).current
+  const keyboardStatus = useSharedValue(0, true)
 
   const listeners = useRef({
     keyboardShowListener: null,
     keyboardHideListener: null,
   }).current
 
-  useEffect(() => {
-    if (signUpCode) {
-      setInviteCode(signUpCode)
-      store.AuthStore.setReferralCode(signUpCode)
-      trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, store.AuthStore, {
-        invite_code: signUpCode || ''
-      })
-    }
-  }, [signUpCode, route?.params])
+  const imageStyle = useAnimatedStyle(() => {
+    return { opacity: 1 - keyboardStatus.value }
+  })
 
-  useEffect(() => {
-    (async () => {
+  const imageLogoStyle = useAnimatedStyle(() => {
+    return { opacity: keyboardStatus.value }
+  })
 
-      Keyboard.dismiss()
-
-      StatusBar.setBarStyle('light-content', true)
-
-      const animateViews = (keyboardOpening, event) => {
-        Animated.parallel([
-          Animated.timing(imageOpacity, {
-            useNativeDriver: false,
-            duration: event.duration,
-            toValue: keyboardOpening ? 0 : 1,
-          }),
-          Animated.timing(imageLogoOpacity, {
-            useNativeDriver: false,
-            duration: event.duration,
-            toValue: keyboardOpening ? 1 : 0,
-          }),
-        ]).start()
-      }
-
-      if (Device.isIOS) {
-        listeners.keyboardShowListener = Keyboard.addListener('keyboardWillShow', (event) => animateViews(true, event))
-        listeners.keyboardHideListener = Keyboard.addListener('keyboardWillHide', (event) => animateViews(false, event))
-      } else {
-        listeners.keyboardShowListener = Keyboard.addListener('keyboardDidShow', (event) => animateViews(true, event))
-        listeners.keyboardHideListener = Keyboard.addListener('keyboardDidHide', (event) => animateViews(false, event))
-      }
-    })()
-
-    return () => {
-      listeners.keyboardShowListener?.remove()
-      listeners.keyboardHideListener?.remove()
-    }
-  }, [isFocused])
-
-  useEffect(() => {
-    (async () => {
-      const mobile = await store.AuthStore.getLastMobile()
-      setMobile(mobile || '')
-    })()
-  }, [store.AuthStore])
+  const animateViews = useRef((keyboardOpening: boolean, event: { duration:number }) => {
+    animateTiming(keyboardStatus, keyboardOpening ? 1 : 0, { duration: event.duration })
+  }).current
 
   const onSubmit = async () => {
     const error = validate(signInConstraints, { mobile })
@@ -164,7 +101,7 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
     })
   }).current
 
-  const handleTextChange = useRef((text) => {
+  const handleTextChange = useRef((text: string) => {
     setErrorMsgForMobile('')
     if (/^\d*$/.test(text)) {
       setMobile(text)
@@ -207,14 +144,58 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
     )
   }
 
+  useEffect(() => {
+    (async () => {
+      if (isFocused) {
+        Keyboard.dismiss()
+
+        StatusBar.setBarStyle('light-content', true)
+
+        if (Device.isIOS) {
+          listeners.keyboardShowListener = Keyboard.addListener('keyboardWillShow', (event) => animateViews(true, event))
+          listeners.keyboardHideListener = Keyboard.addListener('keyboardWillHide', (event) => animateViews(false, event))
+        } else {
+          listeners.keyboardShowListener = Keyboard.addListener('keyboardDidShow', (event) => animateViews(true, event))
+          listeners.keyboardHideListener = Keyboard.addListener('keyboardDidHide', (event) => animateViews(false, event))
+        }
+      } else {
+        listeners.keyboardShowListener?.remove()
+        listeners.keyboardHideListener?.remove()
+      }
+    })()
+
+  }, [isFocused])
+
+  useEffect(() => {
+    if (signUpCode) {
+      setInviteCode(signUpCode)
+      store.AuthStore.setReferralCode(signUpCode)
+      trackEventCleverTap(TRACK_EVENTS.INVITE_CODE_APPLIED_DEEPLINK, store.AuthStore, {
+        invite_code: signUpCode || ''
+      })
+    }
+  }, [signUpCode, route?.params])
+
+  useEffect(() => {
+    (async () => {
+      const mobile = await store.AuthStore.getLastMobile()
+      setMobile(mobile || '')
+    })()
+
+    return () => {
+      listeners.keyboardShowListener?.remove()
+      listeners.keyboardHideListener?.remove()
+    }
+  }, [])
+
   return (
     <View style={styles.BackgroundImageContainer}>
-      <CustomKeyboardAvoidingView style={styles.KeyboardContainer} behavior={'padding'}>
+      <Container style={styles.KeyboardContainer} behavior={'padding'}>
         <ScreenHeader containerStyle={styles.ScreenHeader} centerComponent={<></>}/>
         <View style={styles.Container}>
           <CustomTouchableOpacity style={styles.BgImageContainer} activeOpacity={1} onPress={() => Keyboard.dismiss()}>
-            <AnimatedCustomImage resizeMode={'contain'} source={images['signup_brand_logo']} style={[styles.TitleImage, { opacity: imageOpacity }]} />
-            <AppLogo containerStyle={[styles.TitleLogo, { opacity: imageLogoOpacity }]} animated={true}/>
+            <ReanimatedCustomImage resizeMode={'contain'} source={images['signup_brand_logo']} style={[styles.TitleImage, imageStyle]} />
+            <AppLogo containerStyle={[styles.TitleLogo, imageLogoStyle]} animated={true} />
           </CustomTouchableOpacity>
 
           {
@@ -283,9 +264,8 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
                 </View>
               </View>
           }
-
         </View>
-      </CustomKeyboardAvoidingView>
+      </Container>
     </View>
   )
 })

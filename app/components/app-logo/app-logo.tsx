@@ -1,5 +1,6 @@
-import React from 'react'
-import { Animated, TextStyle, View } from 'react-native'
+import React, { useCallback } from 'react'
+import { TextStyle, View, ViewStyle } from 'react-native'
+import Animated from 'react-native-reanimated'
 
 import { CustomImage, CustomImageStyle, CustomText } from '@components'
 import { images } from '@utils'
@@ -12,7 +13,7 @@ interface AppLogoProps {
   showSubTitle? : boolean
   logoStyle? : CustomImageStyle
   subTitleStyle? : TextStyle
-  containerStyle? : any
+  containerStyle? : ViewStyle | ViewStyle[]
 }
 
 const icon = {
@@ -20,6 +21,7 @@ const icon = {
   white: images.logo_pb_white_white,
   black: images.logo_pb_blue_black
 }
+
 export const AppLogo = (props:AppLogoProps) => {
 
   const {
@@ -31,14 +33,18 @@ export const AppLogo = (props:AppLogoProps) => {
     containerStyle
   } = props
 
-  const Container = animated ? Animated.View : View
-
-  return (
-    <Container style={containerStyle}>
+  const Content = useCallback(() => (
+    <>
       <View style={styles.MainLogo}>
         <CustomImage source={icon[pbIcon]} style={[styles.LogoImage, logoStyle]} />
       </View>
       {showSubTitle ? <CustomText style={[styles.SubLogoText, subTitleStyle]}>India's Biggest Poker Platform</CustomText> : null}
-    </Container>
-  )
+    </>
+  ), [pbIcon, logoStyle, showSubTitle, subTitleStyle])
+
+  if (animated) {
+    return <Animated.View style={containerStyle}><Content/></Animated.View>
+  } else {
+    return <View><Content/></View>
+  }
 }
