@@ -26,14 +26,19 @@ export const styles = StyleSheet.create({
   Amount: {
     position: 'absolute',
     zIndex: Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON,
-    minWidth: 66 * Device.tableScale,
+    width: 74 * Device.tableScale,
     height: 20 * Device.tableScale,
     color: colors.palette.yellowE3,
     fontFamily: fonts.medium,
-    fontSize: 16 * Device.tableScale,
+    fontSize: 15 * Device.tableScale,
     textAlign: 'center',
     includeFontPadding: false,
     top: 5 * Device.tableScale,
+  } as TextStyle,
+
+  AmountBB: {
+    fontSize: 10 * Device.tableScale,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   LottieContainer: {
