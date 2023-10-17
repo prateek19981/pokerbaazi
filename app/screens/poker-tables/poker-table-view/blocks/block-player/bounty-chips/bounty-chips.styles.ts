@@ -1,10 +1,11 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-export const BOUNTY_CHIP_WIDTH = 38 * Device.tableScale
+export const BOUNTY_CHIP_WIDTH = 54 * Device.tableScale
 export const BOUNTY_CHIP_HEIGHT = 16 * Device.tableScale
 export const BOUNTY_IMAGE_SIZE = BOUNTY_CHIP_HEIGHT * 0.6
+export const BOUNTY_MARGIN_LEFT = 4 * Device.tableScale
 
 export const styles = StyleSheet.create({
 
@@ -25,21 +26,18 @@ export const styles = StyleSheet.create({
   Text: {
     fontFamily: fonts.regular,
     fontSize: 10 * Device.tableScale,
-    lineHeight: 12 * Device.tableScale,
-    position: 'absolute',
     textAlign: 'center',
     paddingVertical: 0,
-    paddingLeft: BOUNTY_IMAGE_SIZE,
-    width: '100%',
-    height: BOUNTY_CHIP_HEIGHT,
+    marginLeft: BOUNTY_IMAGE_SIZE + BOUNTY_MARGIN_LEFT,
+    flex: 1,
     color: colors.palette.yellowEA,
-  },
+  } as TextStyle,
 
   Image: {
+    position: 'absolute',
     width: BOUNTY_IMAGE_SIZE,
     height: BOUNTY_IMAGE_SIZE,
-    marginLeft: 4 * Device.tableScale,
-    marginBottom: 0.75 * Device.tableScale,
+    left: BOUNTY_MARGIN_LEFT,
   },
 
 })

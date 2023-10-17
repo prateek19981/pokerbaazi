@@ -1,12 +1,13 @@
-import React, { forwardRef, Ref, useRef, useImperativeHandle } from 'react'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { images, animateTiming } from '@utils'
+import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import Animated from 'react-native-reanimated'
+import { images } from '@utils'
 import { styles } from './bounty-chips.styles'
 import { DURATION_TYPE } from '../../../poker-table-view.config'
-import { CustomImage, CustomTextInput } from '@components'
+import { CustomImage, CustomText } from '@components'
+import { View } from 'react-native'
 
 export interface BountyChipsRef {
-  show: (animate: boolean, amount: number) => Promise<void>
+  show: (animate: boolean, amount: any) => Promise<void>
   hide: (animate?: boolean) => Promise<void>
 }
 
@@ -18,39 +19,33 @@ export interface BountyChipsProps {
 }
 
 export const BountyChips: React.FunctionComponent<BountyChipsProps> = forwardRef((props, ref) => {
-  const { visible = false, duration: DURATION } = props
 
-  const visibility = useSharedValue(visible ? 1 : 0, true)
-
-  const amountValue = useRef<number>(null)
-  const amountRef = useRef(null)
-
-  const containerStyle = useAnimatedStyle(() => {
-    return {
-      opacity: visibility.value,
-    }
-  })
+  const [amount, setAmount] = useState('')
+  const amountValue = useRef(null)
 
   useImperativeHandle(ref, () => ({
 
-    show: async (animate: boolean, amount: number) => {
+    show: async (animate: boolean, amount: any) => {
       if (amountValue.current !== amount) {
         amountValue.current = amount
-        amountRef?.current?.setNativeProps({ text: `${amount}` })
+        setAmount(amount)
       }
-      await animateTiming(visibility, 1, animate && { duration: DURATION.BOUNTY_CHIP_SHOW })
     },
 
     hide: async (animate = true) => {
-      await animateTiming(visibility, 0, animate && { duration: DURATION.BOUNTY_CHIP_HIDE })
+      setAmount('')
     },
 
   }))
 
+  if (!amount) {
+    return null
+  }
+
   return (
-    <Animated.View style={[styles.Container, containerStyle]} >
+    <View style={styles.Container} >
       <CustomImage source={images['image_bounty_chip']} style={styles.Image} />
-      <CustomTextInput ref={amountRef} style={styles.Text} editable={false} underlineColorAndroid={null} />
-    </Animated.View>
+      <CustomText style={styles.Text} numberOfLines={1}>{amount}</CustomText>
+    </View>
   )
 })

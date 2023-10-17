@@ -1040,7 +1040,7 @@ export const NewTableAnimationStory = (props) => {
     const playerRandom = () => {
       blocks.players.current.getAll().forEach((player, index) => {
         player.setAvatar(index + 1)
-        player.getBountyChip().show(true, random(10, 1000))
+        player.getBountyChip().show(true, '888.88')
         player.setUsername(`User-${index}`)
         player.setBalance(`${Math.round(Math.random() * 1000)}L`)
       })
