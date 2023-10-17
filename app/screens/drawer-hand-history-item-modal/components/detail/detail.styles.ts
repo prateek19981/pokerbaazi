@@ -58,7 +58,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignSelf: 'center',
     borderRadius: 2,
     backgroundColor: colors.palette.grey777,
-    minWidth: 40,
+    width: 60,
+    height: 16,
     marginRight: 14
   } as ViewStyle,
 
@@ -72,9 +73,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   UserActionText: {
     fontSize: 10,
-    lineHeight: 15,
-    color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     textAlign: 'center'
   } as TextStyle,
 
@@ -84,7 +83,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   UsernameText: {
-    fontSize: 10,
+    fontSize: 12,
+    width: 100,
     lineHeight: 15,
     color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,

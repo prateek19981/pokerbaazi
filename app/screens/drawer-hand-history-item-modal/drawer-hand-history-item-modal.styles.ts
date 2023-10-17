@@ -23,8 +23,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ItemContainer: {
     paddingTop: 14,
     paddingHorizontal: 8,
-    backgroundColor: colors.cardViewBackgroundColor,
-    borderBottomWidth: 1,
+    backgroundColor: isDark ? colors.headerColor : colors.cardViewBackgroundColor,
+    borderBottomWidth: isDark ? 0 : 1,
     borderBottomColor: colors.palette.greyEDE
   } as ViewStyle,
 
@@ -35,8 +35,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingRight: 8,
     justifyContent: 'space-between',
     alignItems: 'center',
-    borderBottomWidth: 1,
-    borderColor: colors.palette.greyBEB
+    borderBottomWidth: 0.5,
+    borderColor: isDark ? colors.palette.grey3E : colors.palette.greyBEB
   } as ViewStyle,
 
   HeaderLeftText: {

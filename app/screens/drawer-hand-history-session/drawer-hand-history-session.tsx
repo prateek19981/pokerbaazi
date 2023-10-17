@@ -3,7 +3,17 @@ import { observer } from 'mobx-react-lite'
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, FlatList, TouchableOpacity, View } from 'react-native'
 
-import { CardView, CustomImage, CustomText, GenericErrorLottie, Icon, LoadProgress, OverlapCardHolder, ScreenHeader } from '@components'
+import {
+  CardView,
+  CustomImage, CustomShadowedView,
+  CustomText,
+  CustomTouchableOpacity,
+  GenericErrorLottie,
+  Icon,
+  LoadProgress,
+  OverlapCardHolder,
+  ScreenHeader,
+} from '@components'
 import { GameVariantColorPresets, GameVariants } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -28,43 +38,44 @@ const HandItem = ({ data, onItemPress, onHandPlayPress, showHandPlayIcon }) => {
   const isOverlappedCard = tableRitCards && tableRitCards.length > 0
 
   return (
-    <CardView style={styles.ItemContainer} isTouchable={true} onPress={onItemPress}>
-      <View style={styles.ItemHeader}>
-        <View style={styles.ItemHandIdContainer}>
-          {showHandPlayIcon && <TouchableOpacity hitSlop={HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>
-            <Icon name="media-play" size={8} color={colors.palette.white} />
-          </TouchableOpacity>}
-          <CustomText style={styles.ItemLeftText}>
-            Hand ID: <CustomText style={styles.HandIdText}>{handId}</CustomText>
-          </CustomText>
-        </View>
-        <View style={styles.TimeContainer}>
-          {evUsed && <View style={styles.EVBadge}>
-            <CustomText style={styles.EVUsed}>EV Used</CustomText>
-          </View>}
-          <Icon size={14} name={'watch'} color={colors.palette.black00} style={styles.Icon} />
-          <CustomText style={styles.ItemRightText}>{formatDate(startDateTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
-        </View>
-      </View>
-      <View style={styles.ItemBody}>
-        <View>
-          <OverlapCardHolder cards={[playerCards]} style={isOverlappedCard && styles.OverlappedCard} />
-          <CustomText style={styles.CardInfoDescText}>My Cards</CustomText>
-        </View>
-        <View>
-          <OverlapCardHolder cards={[tableCards, tableRitCards]} />
-          <CustomText style={styles.CardInfoDescText}>Board Cards</CustomText>
-        </View>
-        <View>
-          <View style={[styles.RowCenter, styles.RightAlign, { height: 37 + (isOverlappedCard ? 24 : 0) }]}>
-            <CustomText style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</CustomText>
-            <CustomText style={styles.BbInfoText}>{bigBlind ? `(${covertToBB(winLoss, bigBlind)})` : ''}</CustomText>
-            <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
+    <CustomShadowedView>
+      <CustomTouchableOpacity style={styles.ItemContainer} onPress={onItemPress}>
+        <View style={styles.ItemHeader}>
+          <View style={styles.ItemHandIdContainer}>
+            {showHandPlayIcon && <TouchableOpacity hitSlop={HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>
+              <Icon name="media-play" size={8} color={colors.palette.white} />
+            </TouchableOpacity>}
+            <CustomText style={styles.ItemLeftText}>
+              Hand ID: <CustomText style={styles.HandIdText}>{handId}</CustomText>
+            </CustomText>
           </View>
-          <CustomText style={styles.CardInfoDescText}>Profit/Loss</CustomText>
+          <View style={styles.TimeContainer}>
+            {evUsed && <View style={styles.EVBadge}>
+            <CustomText style={styles.EVUsed}>EV Used</CustomText>
+          </View>}<Icon size={14} name={'watch'} color={colors.palette.black00} style={styles.Icon} />
+            <CustomText style={styles.ItemRightText}>{formatDate(startDateTime, DATE_FORMAT.DD_MMMM_YYYY_h_mm_A)}</CustomText>
+          </View>
         </View>
-      </View>
-    </CardView>
+        <View style={styles.ItemBody}>
+          <View>
+            <OverlapCardHolder cards={[playerCards]} style={isOverlappedCard && styles.OverlappedCard} />
+            <CustomText style={styles.CardInfoDescText}>My Cards</CustomText>
+          </View>
+          <View>
+            <OverlapCardHolder cards={[tableCards, tableRitCards]} />
+            <CustomText style={styles.CardInfoDescText}>Board Cards</CustomText>
+          </View>
+          <View>
+            <View style={[styles.RowCenter, styles.RightAlign, { height: 37 + (isOverlappedCard ? 24 : 0) }]}>
+              <CustomText style={[styles.AmountInfoText, styles.IconTextRightMargin, !isWinning && styles.LossText]}>{convertNumberToCommasKLC(winLoss, true)}</CustomText>
+              <CustomText style={[styles.BbAmountInfoText, !isWinning && styles.LossText]}>{bigBlind ? `(${covertToBB(winLoss, bigBlind)})` : ''}</CustomText>
+              <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
+            </View>
+            <CustomText style={styles.CardInfoDescText}>Profit/Loss</CustomText>
+          </View>
+        </View>
+      </CustomTouchableOpacity>
+    </CustomShadowedView>
   )
 }
 
@@ -147,7 +158,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           label: 'Total Buy-in',
           value: convertNumberToCommasKLC(buyIn, true),
           subValue: '',
-          imageSrc: images['image_coin'],
+          imageSrc: images.image_games_chip,
           style: { flex: 1, alignItems: 'flex-start' },
         },
         {
@@ -175,7 +186,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           label: 'Blinds',
           value: stakes,
           subValue: '',
-          imageSrc: images['image_coin'],
+          imageSrc: images.image_games_chip,
           style: { flex: 0.5, alignItems: 'flex-start' },
         },
         {
@@ -183,7 +194,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           label: 'Total Buy-in',
           value: convertNumberToCommasKLC(buyIn, true),
           subValue: bigBlind ? `(${covertToBB(buyIn, bigBlind)})` : '',
-          imageSrc: images['image_cash'],
+          imageSrc: images.image_games_tournament_entry,
           style: { flex: 1, alignItems: 'center' },
         },
         {
@@ -193,7 +204,7 @@ export const DrawerHandHistorySession = observer((props: DrawerHandHistorySessio
           icon: +winLoss > 0 ? 'profit' : 'loss',
           iconColor: +winLoss > 0 ? colors.palette.green04A : colors.palette.redA00,
           subValue: bigBlind ? `(${covertToBB(winLoss, bigBlind)})` : '',
-          imageSrc: images['image_cash'],
+          imageSrc: images.image_games_tournament_entry,
           style: { flex: 1, alignItems: 'flex-end' },
         },
       ]

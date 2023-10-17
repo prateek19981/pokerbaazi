@@ -5,7 +5,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     marginHorizontal: 8,
-    marginTop: 14
+    marginTop: 14,
+    backgroundColor: colors.cardViewBackgroundColor,
+    borderRadius: 12,
   } as ViewStyle,
 
   HeaderContainer: {
@@ -63,7 +65,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ContentContainer: {
     paddingVertical: 13,
-    paddingHorizontal: 5,
+    paddingLeft: 12,
+    paddingRight: 10,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -81,7 +84,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   DataItemValue: {
     fontFamily: fonts.medium,
-    fontSize: 15,
+    fontSize: 14,
     color: colors.inverseBlackWhiteColor,
     marginLeft: 4,
   } as TextStyle,

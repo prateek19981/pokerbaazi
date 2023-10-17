@@ -4,8 +4,8 @@ import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, Device, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
-import { CardView, CustomText, CustomTouchableOpacity, Icon, OverlapCardHolder } from '@components'
+import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { CustomShadowedView, CustomText, CustomTouchableOpacity, Icon, OverlapCardHolder } from '@components'
 
 import { makeStyles } from './summary.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -45,36 +45,38 @@ const HandRecord = props => {
   }
 
   return (
-    <CardView style={[styles.CardContainer, rit && { ...styles.RITCard, ...(lastItem && styles.RITLastCard) }]}>
-      <View style={styles.HeaderContainer}>
-        <View style={styles.HeaderLeft}>
+    <CustomShadowedView>
+      <View style={[styles.CardContainer, rit && { ...styles.RITCard, ...(lastItem && styles.RITLastCard) }]}>
+        <View style={styles.HeaderContainer}>
+          <View style={styles.HeaderLeft}>
         <View style={styles.ActionTextContainer}>
-          <CustomText style={styles.ActionText}>{position}</CustomText>
-        </View>
-        <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePlayerInfo}>
-          <CustomText style={styles.HeaderText}>{username}</CustomText>
-        </CustomTouchableOpacity>
+            <CustomText style={styles.ActionText}>{position}</CustomText>
+          </View>
+          <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePlayerInfo}>
+            <CustomText style={styles.HeaderText}>{username}</CustomText>
+          </CustomTouchableOpacity>
         </View>
         {evUsed && <View style={styles.EVBadge}>
             <CustomText style={styles.EVUsed}>EV Used</CustomText>
         </View>}
-      </View>
-      <View style={styles.BodyContainer}>
-        <OverlapCardHolder cards={[playerCards]} />
-        <View>
-          <View style={styles.AmountTextContainer}>
-            <CustomText style={styles.AmountText}>
-              {convertNumberToCommasKLC(winLoss, true)}
-              <CustomText style={styles.BbInfoText}>
-                {bigBlind ? `(${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})` : ''}
+        </View>
+        <View style={styles.BodyContainer}>
+          <OverlapCardHolder cards={[playerCards]} />
+          <View style={styles.AmountWinContainer}>
+            <View style={styles.AmountTextContainer}>
+              <CustomText style={[styles.AmountText, !isWinning && styles.AmountTextLoss]}>
+                {convertNumberToCommasKLC(winLoss, true)}
+                <CustomText style={[styles.BbInfoText, !isWinning && styles.BbInfoTextLoss]}>
+                  {bigBlind ? `(${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})` : ''}
+                </CustomText>
               </CustomText>
-            </CustomText>
-            <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
+              <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
+            </View>
+            <CustomText style={styles.PositionText}>{getWinType()}</CustomText>
           </View>
-          <CustomText style={styles.PositionText}>{getWinType()}</CustomText>
         </View>
       </View>
-    </CardView>
+    </CustomShadowedView>
   )
 }
 
@@ -139,8 +141,8 @@ const HandRitRecord = props => {
     [animatedValue],
   )
   return (
-    <>
-      <CardView style={[styles.CardContainer, show && styles.RITMainCard]} isTouchable={tableRit} onPress={onPress}>
+    <CustomShadowedView>
+      <CustomTouchableOpacity style={[styles.CardContainer, show && styles.RITMainCard]} disabled={!tableRit} onPress={onPress}>
         <View style={styles.HeaderContainer}>
           <View style={[styles.ActionTextContainer, styles.RITTextContainer]}>
             <CustomText style={styles.ActionText}>RIT-ROUND {round}</CustomText>
@@ -150,7 +152,7 @@ const HandRitRecord = props => {
           <OverlapCardHolder cards={[playerCards]} />
           <View>
             <View style={styles.AmountTextContainer}>
-              <CustomText style={styles.AmountText}>
+              <CustomText style={[styles.AmountText, !isWinning && styles.AmountTextLoss]}>
                 {convertNumberToCommasKLC(winLoss, true)}
                 <CustomText style={styles.BbInfoText}>
                   {bigBlind ? `(${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})` : ''}
@@ -162,7 +164,7 @@ const HandRitRecord = props => {
             <CustomText style={styles.PositionText}>{isMuckEnabled ? 'Muck' : winType}</CustomText>
           </View>
         </View>
-      </CardView>
+      </CustomTouchableOpacity>
       {show && (
         <FlatList
           data={DATA}
@@ -171,7 +173,7 @@ const HandRitRecord = props => {
           getItemLayout={getItemLayout}
         />
       )}
-    </>
+    </CustomShadowedView>
   )
 }
 

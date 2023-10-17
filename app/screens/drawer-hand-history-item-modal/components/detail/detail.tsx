@@ -14,12 +14,15 @@ import { makeStyles } from './detail.styles'
 
 const actionThemeColor = (action) => {
   switch (action) {
-    case 'CALL': return colors.palette.green65
-    case 'RAISE': return colors.palette.yellow03
-    case 'FOLD': return colors.palette.green95
-    case 'ALLIN': return colors.palette.red515
-    case 'CHECK': return colors.palette.green65
-    default: return colors.palette.grey777
+    case 'CALL': return { backgroundColor: colors.palette.green4E, color: colors.palette.white }
+    case 'RAISE': return { backgroundColor: colors.palette.orange15, color: colors.palette.white }
+    case 'FOLD': return { backgroundColor: colors.palette.green36, color: colors.palette.black21 }
+    case 'ALLIN': return { backgroundColor: colors.palette.redA8, color: colors.palette.white }
+    case 'CHECK': return { backgroundColor: colors.palette.green4E, color: colors.palette.white }
+    case 'SB': return { backgroundColor: colors.palette.blueC9, color: colors.palette.white }
+    case 'BB': return { backgroundColor: colors.palette.blueC9, color: colors.palette.white }
+    case 'STRADDLE': return { backgroundColor: colors.palette.blueC9, color: colors.palette.white }
+    default: return { backgroundColor: colors.palette.grey777, color: colors.palette.white }
   }
 }
 
@@ -31,7 +34,7 @@ const DetailRow = (props) => {
   const navigation = useNavigation()
 
   const { action, bet, position, username, userId, bigBlind } = props
-  const backgroundColor = actionThemeColor(action)
+  const { backgroundColor, color } = actionThemeColor(action)
 
   const handlePress = () => {
     if (Device.isFull) {
@@ -47,15 +50,14 @@ const DetailRow = (props) => {
         <CustomText style={styles.ActionText}>{position}</CustomText>
       </View>
       <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePress} style={styles.UsernameContainer}>
-        <CustomText style={styles.UsernameText}>{username}</CustomText>
+        <CustomText style={styles.UsernameText} numberOfLines={1}>{username}</CustomText>
       </CustomTouchableOpacity>
-      <View style={styles.UserActionTextContainer}>
-        <CustomText style={[styles.UserActionText, { backgroundColor }]}>{action}</CustomText>
+      <View style={[styles.UserActionTextContainer, { backgroundColor }]}>
+        <CustomText style={[styles.UserActionText, { color }]}>{action}</CustomText>
       </View>
-      <Chip height={12} width={12}/>
-      <CustomText style={styles.ChipText}>
+      {bet && Number(bet) > 0 ? <CustomText style={styles.ChipText}>
         {convertNumberToCommasKLC(bet, true)} {bigBlind ? `(${store.PokerTables.getFormattedBalance(bet, bigBlind, false, true)})` : ''}
-      </CustomText>
+      </CustomText> : null}
     </View>
   )
 }

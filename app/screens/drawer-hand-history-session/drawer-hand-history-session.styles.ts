@@ -4,7 +4,7 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   ActivityIndicator: {
@@ -35,7 +35,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ItemContainer: {
     marginHorizontal: 8,
     marginTop: 14,
-    backgroundColor: colors.inverseWhiteBlackColor
+    backgroundColor: colors.cardViewBackgroundColor,
+    borderRadius: 12,
   } as ViewStyle,
 
   ItemHeader: {
@@ -122,15 +123,31 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardInfoText: {
     fontFamily: fonts.medium,
-    fontSize: 15,
+    fontSize: 13,
     color: colors.inverseBlackWhiteColor,
-    marginHorizontal: 4
+    marginHorizontal: 2
+  } as TextStyle,
+
+  AmountInfoText: {
+    fontFamily: fonts.medium,
+    fontSize: 13,
+    color: colors.palette.green8B,
+    marginHorizontal: 2
+  } as TextStyle,
+
+  LossText: {
+    color: colors.palette.redE85,
+  } as TextStyle,
+
+  BbAmountInfoText: {
+    fontFamily: fonts.regular,
+    fontSize: 9,
+    color: colors.palette.green8B,
   } as TextStyle,
 
   BbInfoText: {
     fontFamily: fonts.regular,
-    fontSize: 10,
-    lineHeight: 15,
+    fontSize: 9,
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
@@ -153,8 +170,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   Coin: {
-    height: 16,
-    width: 16
+    height: 12,
+    width: 12
   } as ImageStyle,
 
   RightAlign: { alignSelf: 'flex-end' } as ViewStyle,

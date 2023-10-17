@@ -4,19 +4,21 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FullFlex: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   CardContainer: {
     marginHorizontal: 15,
     marginVertical: 10,
+    backgroundColor: colors.cardViewBackgroundColor,
+    borderRadius: 12,
   } as ViewStyle,
 
   HeaderContainer: {
     padding: 8,
     flexDirection: 'row',
-    borderBottomWidth: 1,
-    borderBottomColor: colors.palette.greyEB,
+    borderBottomWidth: 0.5,
+    borderBottomColor: isDark ? colors.palette.grey3B : colors.palette.greyEB,
     justifyContent: 'space-between'
   } as ViewStyle,
 
@@ -46,6 +48,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 4,
   } as ViewStyle,
 
+  AmountWinContainer: {
+    alignItems: 'flex-end'
+  } as ViewStyle,
+
   AmountTextContainer: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -69,25 +75,31 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   AmountText: {
-    fontSize: 16,
-    lineHeight: 23,
-    color: colors.inverseBlackWhiteColor,
+    fontSize: 14,
+    color: colors.palette.green8B,
     fontFamily: fonts.medium,
     marginRight: 4,
   } as TextStyle,
+
+  AmountTextLoss: {
+    color: colors.palette.redE85,
+  } as ViewStyle,
 
   BbInfoText: {
     fontFamily: fonts.regular,
     fontSize: 10,
     lineHeight: 15,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.palette.green8B,
+  } as TextStyle,
+
+  BbInfoTextLoss: {
+    color: colors.palette.redE85,
   } as TextStyle,
 
   PositionText: {
-    fontSize: 14,
-    lineHeight: 20,
-    color: colors.palette.green022,
-    fontFamily: fonts.regular,
+    fontSize: 12,
+    color: colors.palette.green04,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   Arrow: {
