@@ -370,6 +370,88 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
 
   }
 
+  const showCards = async () => {
+    const userSeats1 = {
+      userSeats: [
+        {
+          seatId: 5,
+          userId: 10709,
+          avatarId: 8,
+          username: 'user709',
+          stake: 10,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'none',
+          cards: ['CB', '4S'],
+        }, {
+          seatId: 4,
+          userId: 10709,
+          avatarId: 8,
+          username: 'user709',
+          stake: 10,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'none',
+          cards: ['CB', 'CB'],
+        }, {
+          seatId: 3,
+          userId: 10709,
+          avatarId: 8,
+          username: 'user709',
+          stake: 10,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'none',
+          cards: ['CB', 'CB'],
+        },
+        {
+          seatId: 2,
+          userId: 10709,
+          avatarId: 8,
+          username: 'user709',
+          stake: 10,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'none',
+          cards: ['CB', 'CB'],
+        },
+        {
+          seatId: 1,
+          userId: 10720,
+          avatarId: 24,
+          username: 'user720',
+          stake: 9,
+          level: '',
+          device: 'Mobile',
+          location: '',
+          state: 'sb',
+          cards: ['CB', 'CB'],
+        },
+        {
+          seatId: 0,
+          userId: 10785,
+          avatarId: 24,
+          username: 'user785',
+          stake: 8,
+          level: '',
+          device: 'Mobile',
+          location: 'Goa',
+          state: 'bb',
+          cards: ['2C'],
+        },
+      ],
+      userCards: ['2C'],
+      userSeatId: 0,
+      timestamp: 1675846701010,
+    }
+    await blocks.dealCards?.current?.dealCards(false, userSeats1.userSeats, 0, 'classic')
+    await blocks.dealCards?.current?.openCards(false, userSeats1.userSeats, 0, 'classic')
+  }
+
   const testPlayerShifting = () => {
     const params = {
       "seats": [
@@ -482,6 +564,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} /> */}
         {/* <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

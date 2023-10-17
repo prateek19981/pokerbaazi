@@ -1133,7 +1133,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           play('flipCard').then(() => {})
         }
 
-        const userCards = params.userCards.map(({ seatId, cards }) => ({ seatId, cards: cards.map(normalizeCard) }))
+        let userCards = params.userCards.map(({ seatId, cards }) => ({ seatId, cards: cards.map(normalizeCard) }))
+
+        // Fix for OGE card back showing on current user
+        // related to show card data in winner info
+
+        if (!table.newGameEngine) {
+          userCards = userCards.filter(({ seatId, cards }) => (!(seatId === gameState?.userSeatId && cards.includes('CB'))))
+        }
 
         Promise.all([
           blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId, theme.frontCardType),

@@ -570,7 +570,16 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         await animateTiming(seat.openProgress, 1, { duration })
       }
 
-      if (seat.openValue && !haveCardsChanged) return
+      // points.numberOfCards === info.cards.length - This condition is added for show cards case
+      // for current user whose hole cards are already shown and now users request to show selected
+      // cards to other users
+      // No need of updating current user hole cards when getting them in show_hole_cards event
+      // This condition won't be required once there is a separate event when user requests to show
+      // hole cards
+      // Issue - https://moonshinetechnology.atlassian.net/browse/NGEB-948
+
+      const updateCards = seat.openValue ? points.numberOfCards === info.cards.length ? haveCardsChanged : false : true
+      if (!updateCards) return
 
       const update = () => {
         if (cards.length <= 0) {
