@@ -178,7 +178,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   InfoText: {
     color: colors.inverseWhiteBlackColor,
     fontSize: 10,
-    fontWeight: fonts.regular,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   Thumb: {

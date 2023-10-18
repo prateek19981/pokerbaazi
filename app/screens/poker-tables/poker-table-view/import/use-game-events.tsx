@@ -542,7 +542,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             console.log('betChips ', err)
           }
         }
-      })(`${store.PokerTables.isBBTourneySelected} ${store.PokerTables.isBBCashGameSelected} ${table?.c?.gameState?.gameBigBlind}`)
+      })(`${table.isStackBB} ${table.c?.gameState?.gameBigBlind}`)
     })
 
     const disposer3 = autorun(() => {

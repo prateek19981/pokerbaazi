@@ -1,21 +1,24 @@
 import React, { useRef, useState } from 'react'
 import { View } from 'react-native'
+
 import { CustomImage, CustomText, CustomTouchableOpacity, RangeSlider, SliderType, Switch, Tooltip } from '@components'
 import { colors } from '@theme'
-import { BUY_IN_OPTIONS } from '../../../../models/poker-tables/poker-table-main'
-import { styles } from './poker-modal-settings.styles'
-import { useStores } from '@models'
 import { TRACK_EVENTS, images, trackEventCleverTap } from '@utils'
-import { SLIDER_WIDTH } from './poker-modal-settings'
+import { useStores } from '@models'
 
-interface BuyInItemProps {
+import { BUY_IN_OPTIONS } from '../../../../../../models/poker-tables/poker-table-main'
+import { styles } from './poker-modal-settings-buy-in-item.styles'
+
+interface PokerModalSettingsBuyInItemProps {
   item: any
   index: number
+  sliderWidth: number
   setPreferenceValue: (index: number, isSelected: boolean, isDefaultBuyIn: boolean) => void
   handleSliderValueChange: (index: number, value: number | string, isMinimum: boolean) => void
 }
 
-const BuyInItem = ({ item, index, setPreferenceValue, handleSliderValueChange }: BuyInItemProps) => {
+export const PokerModalSettingsBuyInItem = (props: PokerModalSettingsBuyInItemProps) => {
+  const { item, index, sliderWidth, setPreferenceValue, handleSliderValueChange } = props
   const store = useStores()
   const { autoTopUpEnabled, defaultBuyinEnabled } = store.AppStaticConfigStore.gameSettingsConfig
 
@@ -45,42 +48,37 @@ const BuyInItem = ({ item, index, setPreferenceValue, handleSliderValueChange }:
 
   return (
     <View
-      style={[styles.BuyInPreferenceContainer, isSelected && styles.BuyInPreferenceSelected, !isDefaultBuyIn && isSelected && styles.AutoTopupContainer]}
+      style={styles.BuyInPreferenceContainer}
       key={item.title}
       onLayout={updateBuyInPreferences}
     >
-      <>
-        <CustomTouchableOpacity
-          style={styles.BuyInItemContainer}
-          activeOpacity={1}
-          onPress={handleOnPress}
-        >
-          <View style={styles.SettingsIconTitleContainer} testID={isDefaultBuyIn ? 'table-settings-default-buy-in' : 'table-settings-auto-topup'}>
-            <CustomText style={styles.SettingsTitleText}>{item.title}</CustomText>
-            <Tooltip
-              skipAndroidStatusBar={true}
-              pointerColor={colors.palette.black00}
-              containerStyle={styles.InfoView}
-              backgroundColor={colors.palette.black00}
-              overlayColor={colors.palette.transparent}
-              onOpen={() => handleInfoTrackEvents(isDefaultBuyIn)}
-              popover={<CustomText style={styles.InfoText}>{infoText}</CustomText>}
-            >
-              <CustomImage style={styles.BuyInPreferenceInfoIcon} source={images['image_info']} />
-            </Tooltip>
-          </View>
-          <Switch
-            value={isSelected}
-            disabled={true}
-          />
-        </CustomTouchableOpacity>
-        {!!item.desc && <CustomText style={[styles.ItemDesc, styles.BuyInDesc]}>{item.desc}</CustomText>}
-      </>
+      <CustomTouchableOpacity
+        style={styles.BuyInItemContainer}
+        activeOpacity={1}
+        onPress={handleOnPress}
+      >
+        <View style={styles.SettingsIconTitleContainer} testID={isDefaultBuyIn ? 'table-settings-default-buy-in' : 'table-settings-auto-topup'}>
+          <CustomText style={styles.SettingsTitleText}>{item.title}</CustomText>
+          <Tooltip
+            skipAndroidStatusBar={true}
+            pointerColor={colors.palette.black00}
+            containerStyle={styles.InfoView}
+            backgroundColor={colors.palette.black00}
+            overlayColor={colors.palette.transparent}
+            onOpen={() => handleInfoTrackEvents(isDefaultBuyIn)}
+            popover={<CustomText style={styles.InfoText}>{infoText}</CustomText>}
+          >
+            <CustomImage style={styles.BuyInPreferenceInfoIcon} source={images['image_info']} />
+          </Tooltip>
+        </View>
+        <Switch value={isSelected} disabled={true} />
+      </CustomTouchableOpacity>
+      {!!item.desc && <CustomText style={styles.ItemDesc}>{item.desc}</CustomText>}
       {isSelected && <>
         <View style={styles.SliderContainer}>
           <RangeSlider
             single={isDefaultBuyIn}
-            sliderWidth={SLIDER_WIDTH}
+            sliderWidth={sliderWidth}
             ref={sliderRef}
             min={0}
             max={100}
@@ -115,5 +113,3 @@ const BuyInItem = ({ item, index, setPreferenceValue, handleSliderValueChange }:
     </View>
   )
 }
-
-export default BuyInItem

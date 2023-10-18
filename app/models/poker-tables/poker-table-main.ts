@@ -53,6 +53,11 @@ export enum BUY_IN_OPTIONS {
   autoTopUp,
 }
 
+export enum BB_OPTIONS {
+  TOURNEY = 'Tourney',
+  CASH_GAME ='CashGame'
+}
+
 export const initialBuyInPreferences = {
   title: 'Buy-in Preferences',
   options: [
@@ -411,56 +416,39 @@ const pokerTableMainViews = (self) => ({
   },
 
   get isBBTourneySelected() {
-    return (
-      self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes('Tourney')
-    )
+    return self.pokerTableSettings.currentSettings?.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes(BB_OPTIONS.TOURNEY)
   },
 
   get isBBCashGameSelected() {
-    return (
-      self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes('CashGame')
-    )
+    return self.pokerTableSettings.currentSettings?.settingOptions[SETTINGS_OPTIONS.showStackInBB].values?.includes(BB_OPTIONS.CASH_GAME)
   },
 
   get isSoundSelected() {
-    return (
-      self.pokerTableSettings.currentSettings && self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.sounds].isSelected
-    )
+    return self.pokerTableSettings.currentSettings?.settingOptions[SETTINGS_OPTIONS.sounds].isSelected
   },
 
   get isDealerVoiceSelected() {
-    return (
-      self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.dealerVoice].isSelected
-    )
+    return self.pokerTableSettings.currentSettings?.settingOptions[SETTINGS_OPTIONS.dealerVoice].isSelected
   },
 
   get isShowHandStrengthSelected() {
-    return (
-      self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
-    )
+    return self.pokerTableSettings.currentSettings?.settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected
   },
 
   get isVibrationSelected() {
-    return (
-      self.pokerTableSettings.currentSettings &&
-      self.pokerTableSettings.currentSettings.settingOptions[SETTINGS_OPTIONS.vibration].isSelected
-    )
+    return self.pokerTableSettings.currentSettings?.settingOptions[SETTINGS_OPTIONS.vibration].isSelected
   },
 
   get isSpectatorChatMuted() {
-    return self.pokerTableSettings.chatSettings && self.pokerTableSettings.chatSettings.muteSpectator
+    return self.pokerTableSettings.chatSettings?.muteSpectator
   },
 
   get isChatBubbleHidden() {
-    return self.pokerTableSettings.chatSettings && self.pokerTableSettings.chatSettings.hideChatBubble
+    return self.pokerTableSettings.chatSettings?.hideChatBubble
   },
 
   get isChatMuteAll() {
-    return self.pokerTableSettings.chatSettings && self.pokerTableSettings.chatSettings.muteAll
+    return self.pokerTableSettings.chatSettings?.muteAll
   },
 
   getFormattedBalance(balance: number, bigBlind: number, isTourney: boolean, force = false) {
@@ -479,27 +467,7 @@ const pokerTableMainViews = (self) => ({
     } else {
       return '0'
     }
-  },
-
-  formatBalance() {
-    self.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
-    const { settingOptions, buyInPreferences } = self.pokerTableSettings.currentSettings
-
-    if (settingOptions) {
-      const isBBSelected = self.activeTable?.isTourney ? self.isBBTourneySelected : self.isBBCashGameSelected
-      if (!isBBSelected) {
-        self.rootStore.ToasterStore.showSnackbar(FORMAT_BALANCE_TOASTER_DATA, FORMAT_BALANCE_TOASTER_OPTIONS)
-      }
-
-      const SETTINGS = SETTINGS_OPTIONS.showStackInBB
-      const VALUE = self.activeTable?.isTourney ? 'Tourney' : 'CashGame'
-
-      if (!settingOptions[SETTINGS].values.includes(VALUE)) settingOptions[SETTINGS].values.push(VALUE)
-      else settingOptions[SETTINGS].values = settingOptions[SETTINGS].values.filter((value) => value !== VALUE)
-
-      self.saveTableSwitchSettings(settingOptions, buyInPreferences)
-    }
-  },
+  }
 })
 
 const pokerTableMainProps = {
@@ -555,13 +523,11 @@ const pokerTableSettingsActions = self => ({
     )
 
     // TODO: since the listner on OGE for change in settings has been removed
-    self.setSettingsData(false)
+    // self.setSettingsData(false)
   }),
 
   saveTableSettings: flow(function*(tableSettings: any) {
-    const { buyInPreferences, settingOptions, preFlop, betOptions } = tableSettings
-    self.pokerTableSettings.preFlopLabels = preFlop.map(ele => Number(ele.value))
-    self.pokerTableSettings.betOptionsLabels = betOptions.map(ele => ele.label)
+    const { buyInPreferences, settingOptions } = tableSettings
     self.pokerTableSettings.currentSettings = tableSettings
     yield self.setTableSettings(settingOptions, buyInPreferences)
     if (!settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected) {
@@ -653,7 +619,29 @@ const pokerTableSettingsActions = self => ({
     if (self.selectedEmojiSectionId !== selectedId) {
       self.selectedEmojiSectionId = selectedId
     }
-  }
+  },
+
+  formatBalance: () => {
+    self.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
+    const { settingOptions } = self.pokerTableSettings.currentSettings
+    if (settingOptions) {
+      const isBBSelected = self.activeTable?.isStackBB
+      if (!isBBSelected) {
+        self.rootStore.ToasterStore.showSnackbar(FORMAT_BALANCE_TOASTER_DATA, FORMAT_BALANCE_TOASTER_OPTIONS)
+      }
+
+      const SETTINGS = SETTINGS_OPTIONS.showStackInBB
+      const VALUE = self.activeTable?.isTourney ? BB_OPTIONS.TOURNEY : BB_OPTIONS.CASH_GAME
+
+      if (!settingOptions[SETTINGS].values.includes(VALUE)) {
+        settingOptions[SETTINGS].values.push(VALUE)
+      } else {
+        settingOptions[SETTINGS].values = settingOptions[SETTINGS].values.filter((value: string) => value !== VALUE)
+      }
+
+      self.pokerTableSettings.currentSettings = { ...self.pokerTableSettings.currentSettings, ...settingOptions }
+    }
+  },
 })
 
 const newServerTableMainActions = (self) => ({

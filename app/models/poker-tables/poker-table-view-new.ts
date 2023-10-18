@@ -1072,6 +1072,14 @@ const pokerTableViews = (self) => ({
 
   get isSuperHoldem() {
     return self.gameId === GAME_ID.SUPER_HOLD_EM
+  },
+
+  get isPLO() {
+    return [GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(self.gameId)
+  },
+
+  get isStackBB() {
+    return (self.rootStore.PokerTables.isBBTourneySelected && self.isTourney) || (self.rootStore.PokerTables.isBBCashGameSelected && !self.isTourney)
   }
 })
 
