@@ -105,7 +105,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
   const selectedCashPromotion = cashLeaderboardData.length > 0 ? cashLeaderboardData[selectedPromotionIndex] : {}
 
   const [floatView, setFloatView] = useState(true)
-  const [date, setDate] = useState(formatDate(new Date(), DATE_FORMAT.YYYY_MM_DD) || '')
+  const [date, setDate] = useState(formatDate(lastFilter.date || new Date(), DATE_FORMAT.YYYY_MM_DD) || '')
   const [show, setShow] = useState(false)
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
   const [datePickerType, setDatePickerType] = useState('')
@@ -289,6 +289,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     // if (selectedCashPromotion?.leaderboardGroup) {
     //   board = selectedCashPromotion?.leaderboardGroup?.find(element => element.startTime === timePickerItems[index]?.value && element.stakesGroup === stakesGroup && element.gameType === gameFormat)
     // }
+
     if (!board) return
     const {
       text,
@@ -462,7 +463,6 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     )
   }, [updateNote])
 
-  const marginTop = (leaderboardUserList?.length < 1 && gameType === 'cash') ? 100 : (isAfterStartTime && !!filterHeaderText) ? 70 : 0
   return (
     <View style={styles.Container}>
       <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup]?.winnerBackground]}>

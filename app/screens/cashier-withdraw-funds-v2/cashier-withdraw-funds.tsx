@@ -629,9 +629,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         <LoadProgress visible={true} />
       ) : (
         <>
-          {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
-            <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
-          )}
           <CustomScrollView showsVerticalScrollIndicator={false}>
             {isEligibleForDailyFirstFreeWithdrawal && instantWithdrawalAvailableCount > 0 && (
               <CustomGradient colors={introducingGradient} style={styles.IntroducingContainer} useAngle={true} angle={90}>
@@ -838,7 +835,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         normalWithdraw={normal}
         selectedMethod={isInstantWithdrawLimitExhausted(Number(withdrawalAmount)) ? 'normal' : 'instant'}
       />
-      {/* <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter}/> */}
+      {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
+            <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
+      )}
     </CustomView>
   )
 })

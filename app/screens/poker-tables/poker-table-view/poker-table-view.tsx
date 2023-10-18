@@ -456,7 +456,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         style={StyleSheet.absoluteFill}
       />
       {
-        (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable || table.isSuperHoldem)
+        (!Device.isFull || table.isTourney || table.isTableClosed || table.isTutorial || table.isPracticeTable)
           ? null
           : <TableLeaderboardButton sharedComponents={sharedComponents} table={table} />
       }

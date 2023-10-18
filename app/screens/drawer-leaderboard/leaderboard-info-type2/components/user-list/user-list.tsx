@@ -3,7 +3,7 @@ import { ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomFlashList, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie } from '@components'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { DATE_FORMAT, convertNumberToCommasKLC, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { config } from '@config'
@@ -330,7 +330,7 @@ const UserListComponent = (props: UserListProps) => {
       const { gameType, groupId, promotionType, overrideParams } = props
 
       const { promotionList } = await store.LeaderboardStore.fetchLeaderboardData(gameType === 'cash' ? LeaderboardGameType.CashLeaderboard : LeaderboardGameType.TournamentLeaderboard)
-      const selectedPromotionIndex = promotionList.findIndex((item) => item.promotionType === leaderboardTypeDetails?.promotionType)
+      const selectedPromotionIndex = promotionList.findIndex((item) => formatDate(item?.promotionEndDate, DATE_FORMAT.YYYY_MM_DD) === formatDate(leaderboardTypeDetails?.endDate, DATE_FORMAT.YYYY_MM_DD))
       props.closeModal()
       if (selectedPromotionIndex >= 0) {
         navigation.navigate('LeaderboardInfo', {

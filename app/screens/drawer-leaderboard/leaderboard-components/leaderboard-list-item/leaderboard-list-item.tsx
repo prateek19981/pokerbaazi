@@ -309,7 +309,7 @@ export const LeaderboardListItem = ({ item, index, listType, promotionType, sele
       >
         <View style={styles.TitleContainer}>
           <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
-            {gameType.toUpperCase() + " (" + capitalize(isVip ? stakesGroup.toUpperCase() : stakesGroup) + ")  "}
+            {(gameType.toLowerCase() === 'texas' ? "Hold'em" : 'PLO') + " (" + capitalize(isVip ? stakesGroup.toUpperCase() : stakesGroup) + ")  "}
           </CustomText>
           <Tooltip
             skipAndroidStatusBar={true}
