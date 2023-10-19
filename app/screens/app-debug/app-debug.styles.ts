@@ -97,14 +97,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TitleContainer: {
     flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
     marginRight: 50,
+    marginLeft: 10,
   } as ViewStyle,
 
   MenuItemTitle: {
-    marginLeft: 8,
     fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,

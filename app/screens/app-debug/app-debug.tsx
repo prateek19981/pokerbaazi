@@ -28,7 +28,7 @@ export const AppDebug = observer(() => {
 
   const appSessionCountRef = useRef(null)
 
-  const { rewardsConfig, biometricsConfig, ngeEnvConfig } = store.AppStaticConfigStore
+  const { rewardsConfig, biometricsConfig, ngeSelectedEnvConfig, ngeEnvConfig } = store.AppStaticConfigStore
   const { isM0M3User, appSessionCount } = store.AppStateStore
   const { displaySegments, userCurrentSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled, selectedTabsType } = store.DebuggerStore
@@ -383,8 +383,12 @@ export const AppDebug = observer(() => {
   ]
 
   const ngeEnvItems = ngeEnvConfig.ngeEnvList.map((item) => {
-    item.onPress = changeNgeEnv
-    return item
+    return {
+      ...item,
+      onPress: changeNgeEnv,
+      type: 'toggle',
+      value: item.key === ngeSelectedEnvConfig.env
+    }
   })
 
   const gameTableComponents = Object.keys(store.AppStaticConfigStore.gameTableComponentsConfig).map(key => ({
@@ -400,9 +404,10 @@ export const AppDebug = observer(() => {
     { key: 'navigation', title: 'Navigation', selected: activeTab === 'navigation' },
     { key: 'gameTable', title: 'Game Table', selected: activeTab === 'gameTable' },
     { key: 'segment', title: 'Segments', selected: activeTab === 'segment' },
-    { key: 'custom', title: 'Custom', selected: activeTab === 'custom' },
-    { ...(!Device.isProd && { key: 'ngeEnv', title: 'NGE env', selected: activeTab === 'NGE Env' }) }
+    // { key: 'custom', title: 'Custom', selected: activeTab === 'custom' },
   ]
+
+  Device.isTest && tabs.push({ key: 'qaEnv', title: 'QA Env', selected: activeTab === 'qaEnv' })
 
   const menuItems = {
     toggle: toggleItems,
@@ -410,7 +415,7 @@ export const AppDebug = observer(() => {
     gameTable: gameTableComponents,
     segment: segmentItems,
     custom: customItems,
-    ...(!Device.isProd && { ngeEnv: ngeEnvItems })
+    ...(Device.isTest && { qaEnv: ngeEnvItems })
   }
 
   const handleValueChange = (text) => {
