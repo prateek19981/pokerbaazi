@@ -17,7 +17,7 @@ import { styles } from './poker-modal-settings.styles'
 const SLIDER_OFFSET = 42
 const SLIDER_WIDTH = Device.screenWidth - SLIDER_OFFSET
 
-enum TAB_ITEMS {
+export enum TAB_ITEMS {
   NONE = 'none',
   BASIC = 'Basic',
   BUY_IN ='Buy-in',
@@ -98,14 +98,14 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
     setVisible(false)
   }
 
-  const show = () => {
-    setSelectedTab(TAB_ITEMS.BASIC)
+  const show = useRef((tab: TAB_ITEMS = TAB_ITEMS.BASIC) => {
+    setSelectedTab(tab)
     setVisible(true)
-  }
+  }).current
 
-  const hide = () => {
+  const hide = useRef(() => {
     settingsRef.current?.hide()
-  }
+  }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 

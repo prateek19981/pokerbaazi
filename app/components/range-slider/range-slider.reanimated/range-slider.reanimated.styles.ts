@@ -1,10 +1,7 @@
 import { fonts } from '@theme'
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-const THUMB_WIDTH = 44
-const THUMB_HEIGHT = 22
-
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean, THUMB_WIDTH = 44, THUMB_HEIGHT = 22) => StyleSheet.create({
   RaiseSliderContainer: {
     transform: [{ rotate: '-90deg' }],
     left: -90,

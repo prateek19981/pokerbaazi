@@ -20,6 +20,8 @@ import { GameVariants, SnackbarStatus, ToasterPriority } from '@constants'
 import { PokerModalTopupProps } from './poker-modal-topup.props'
 import { styles } from './poker-modal-topup.styles'
 import { PokerGameUtils } from '../../poker-table-main/utils'
+import EditIcon from '../poker-modal-buy-in/assets/edit-icon.svg'
+import { TAB_ITEMS } from '../poker-modal-settings/poker-modal-settings'
 
 interface PokerModalTopUpProps {
   overrideTopUp: () => void
@@ -28,6 +30,7 @@ interface PokerModalTopUpProps {
   gameSmallBlind: number
   gameId: number
   isPracticeGame?: boolean
+  onBuyinPreferencesClick: () => void
 }
 
 enum ERROR_CODE {
@@ -48,11 +51,10 @@ interface TopupDataRef {
   errorCode: ERROR_CODE
 }
 
-const SLIDER_OFFSET = 16
+const SLIDER_OFFSET = Device.isAndroid ? 60 : 16
 
 const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) => {
-  const { overrideTopUp, onTopUpPress, gameBigBlind, gameSmallBlind, gameId, isPracticeGame } = props
-  const addCashButtonWidth = isPracticeGame ? 120 : 85
+  const { overrideTopUp, onTopUpPress, gameBigBlind, gameSmallBlind, gameId, isPracticeGame, onBuyinPreferencesClick } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -246,59 +248,75 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
     }
   }
 
+  const onTopupMinShortcutPress = useRef(() => {
+    setSliderContent(topUpData.minBuyIn)
+    sliderRef.current?.setValue(topUpData.minBuyIn)
+    inputRef.current?.setNativeProps({ text: `${topUpData.minBuyIn}` })
+  }).current
+
+  const onTopupMaxShortcutPress = useRef(() => {
+    setSliderContent(topUpData.maxBuyIn)
+    sliderRef.current?.setValue(topUpData.maxBuyIn)
+    inputRef.current?.setNativeProps({ text: `${topUpData.maxBuyIn}` })
+  }).current
+
+  const onBuyInPreferencePress = useRef(() => {
+    closeModal()
+    onBuyinPreferencesClick()
+  }).current
+
   return (
-      <SwipeModal
-        tag={'PokerModalTopUp'}
-        ref={topUpRef}
-        onBackdropPress={closeModal}
-        onModalHide={closeModal}
-        showHeader={false}
-        animationOffset={-500}
-        containerStyle={styles.SwipeModalWrapper}
-        avoidKeyboard={true}
-        modalStyle={styles.ModalStyle}
-        keyboardVerticalOffset={-100}
-        enableSwipe={false}
+    <SwipeModal
+      tag={'PokerModalTopUp'}
+      ref={topUpRef}
+      onBackdropPress={closeModal}
+      onModalHide={closeModal}
+      showHeader={false}
+      animationOffset={-500}
+      contentContainerStyle={styles.ModalContentContainer}
+      containerStyle={styles.SwipeModalWrapper}
+      avoidKeyboard={true}
+      modalStyle={styles.ModalStyle}
+      keyboardVerticalOffset={-100}
+      enableSwipe={false}
+    >
+      <CustomTouchableOpacity
+        activeOpacity={1}
+        style={styles.Container}
+        onPress={() => {
+          Keyboard.dismiss()
+        }}
       >
-        <CustomTouchableOpacity
-          activeOpacity={1}
-          style={styles.Container}
-          onPress={() => {
-            Keyboard.dismiss()
-          }}
-        >
-          <View style={styles.Header}>
-            <View style={styles.Bar} />
-            <View style={styles.TitleContainer}>
-              <CustomImage style={styles.Chips} source={images['image_chips']} />
-              <CustomText style={styles.Title}>
-                {gameSmallBlind}/{gameBigBlind} ({gameId ? GameVariants[gameId].toUpperCase() : ''})
+        <View style={styles.Header}>
+          <CustomText style={styles.Title}>
+            {gameSmallBlind}/{gameBigBlind} ({gameId ? GameVariants[gameId].toUpperCase() : ''})
+          </CustomText>
+        </View>
+        <View style={styles.AddCashBalanceContainer} ref={balanceContainerRef}>
+          <View style={styles.BalanceContainer}>
+            <CustomText style={styles.Balance}>Balance: </CustomText>
+            <CustomTextInput
+              ref={balanceTextRef}
+              style={styles.BalanceValue}
+              editable={false}
+              pointerEvents={'none'}
+              underlineColorAndroid={null}
+            />
+          </View>
+          <View style={styles.AddCashContainer}>
+            <CustomTouchableOpacity style={styles.AddCashButton} onPress={goToAddCash}>
+              <CustomText style={styles.SmallText}>
+                {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
               </CustomText>
-            </View>
+            </CustomTouchableOpacity>
           </View>
-          <View style={styles.AddCashBalanceContainer} ref={balanceContainerRef}>
-            <View style={styles.BalanceContainer}>
-              <CustomText style={styles.Balance}>Balance: </CustomText>
-              <CustomTextInput
-                ref={balanceTextRef}
-                style={styles.Balance}
-                editable={false}
-                pointerEvents={'none'}
-                underlineColorAndroid={null}
-              />
-            </View>
-            <View style={styles.AddCashContainer}>
-              <CustomTouchableOpacity style={[styles.AddCashButton, { width: addCashButtonWidth }]} onPress={goToAddCash}>
-                <CustomText style={styles.SmallText}>
-                  {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
-                </CustomText>
-              </CustomTouchableOpacity>
-            </View>
-          </View>
-          <View ref={errorFalseRef}>
-            <View style={styles.ContentContainer}>
-              <View style={styles.TopUpContainer}>
-                <CustomText style={styles.TopUpText}>Top-up to</CustomText>
+        </View>
+        <View ref={errorFalseRef}>
+          <View style={styles.ContentContainer}>
+            <View style={styles.TopUpContainer}>
+              <CustomText style={styles.TopUpText}>Top-up to</CustomText>
+              <View style={styles.TopUpInputContainer}>
+                <EditIcon style={styles.EditIcon}/>
                 <CustomTextInput
                   ref={inputRef}
                   style={styles.TopUpInput}
@@ -310,103 +328,115 @@ const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) =
                   underlineColorAndroid={null}
                 />
               </View>
-              <View style={styles.SliderContainer}>
-                <View style={styles.Slider}>
-                  <RangeSlider
-                    ref={sliderRef}
-                    sliderWidth={sliderWidth}
-                    step={gameBigBlind || 1}
-                    onValueChange={setSliderValue}
-                    rangeValue={+topUpData.sliderContent}
-                    min={topUpData.minBuyIn}
-                    max={topUpData.maxBuyIn}
-                    sliderType={SliderType.REANIMATED}
-                  />
-                </View>
-                <View style={styles.BuyInLabelContainer}>
+            </View>
+            <View style={styles.SliderContainer}>
+              <View style={styles.Slider}>
+                <RangeSlider
+                  ref={sliderRef}
+                  sliderWidth={sliderWidth}
+                  step={gameBigBlind || 1}
+                  onValueChange={setSliderValue}
+                  rangeValue={+topUpData.sliderContent}
+                  min={topUpData.minBuyIn}
+                  max={topUpData.maxBuyIn}
+                  sliderType={SliderType.REANIMATED}
+                  thumbWidth={70}
+                  thumbHeight={35}
+                />
+              </View>
+              <View style={styles.BuyInLabelContainer}>
+                <CustomTouchableOpacity onPress={onTopupMinShortcutPress}>
                   <CustomTextInput
                     ref={minBuyInText}
                     style={styles.BuyInLabel}
                     editable={false}
-                    pointerEvents={'none'}
                     underlineColorAndroid={null}
+                    pointerEvents={'none'}
                   />
+                </CustomTouchableOpacity>
+                <CustomTouchableOpacity onPress={onTopupMaxShortcutPress}>
                   <CustomTextInput
                     ref={maxBuyInText}
                     style={styles.BuyInLabel}
                     editable={false}
-                    pointerEvents={'none'}
                     underlineColorAndroid={null}
+                    pointerEvents={'none'}
                   />
-                </View>
-              </View>
-
-              <View style={styles.TopUpButtonContainer} onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width - SLIDER_OFFSET)}>
-                <CustomTouchableOpacity
-                  style={styles.TopUpButton}
-                  onPress={() => {
-                    validateTopUpAmount()
-                    onTopUpPress(+topUpData.sliderContent)
-                  }}
-                >
-                  <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
                 </CustomTouchableOpacity>
-                <CustomTextInput ref={promoBalanceText} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null} />
               </View>
+              <CustomTouchableOpacity onPress={onBuyInPreferencePress} style={styles.WaitingListInfoContainer}>
+                <CustomText style={styles.WaitingListInfo}>Configure Top-up Preferences</CustomText>
+              </CustomTouchableOpacity>
             </View>
-          </View>
-          <View ref={errorTrueRef} style={styles.TopupErrorMessageContainer}>
-            <View style={styles.ContentContainer}>
-              <View ref={emoticonRef} style={styles.TopUpButtonsContainer}>
-                <CustomImage style={styles.CashEmoji} source={images['image_cash_emoji']} />
-              </View>
-              <CustomTextInput
-                ref={topUpMessageRef}
-                style={styles.AvailabilityMessage}
-                editable={false}
-                pointerEvents={'none'}
-                multiline={true}
-                underlineColorAndroid={null}
-              />
-            </View>
-            <View ref={overrideTopupRef} style={styles.TopUpButtonsContainer}>
+
+            <View style={styles.TopUpButtonContainer} onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width - SLIDER_OFFSET)}>
               <CustomTouchableOpacity
-                style={[styles.TopUpButton, styles.ButtonWidth, styles.TopUpButtonOverride]}
-                onPress={overrideTopUp}
+                style={styles.TopUpButton}
+                onPress={() => {
+                  validateTopUpAmount()
+                  onTopUpPress(+topUpData.sliderContent)
+                }}
               >
                 <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
               </CustomTouchableOpacity>
-              <CustomTouchableOpacity
-                style={[styles.TopUpButton, styles.ButtonWidth, styles.CancelButton, styles.TopUpButtonOverride]}
-                onPress={() => closeModal()}
-              >
-                <CustomText style={styles.TopUpButtonText}>Cancel</CustomText>
-              </CustomTouchableOpacity>
+              <CustomTextInput ref={promoBalanceText} style={styles.PromoBalanceText} editable={false} underlineColorAndroid={null} />
             </View>
-            <View ref={addCashButtonRef} style={styles.TopUpButtonsContainer}>
-              <CustomTouchableOpacity style={styles.AddCashErrorButton} onPress={goToAddCash}>
-                <CustomText style={styles.TopUpButtonText}>
-                  {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
-                </CustomText>
-              </CustomTouchableOpacity>
+          </View>
+        </View>
+        <View ref={errorTrueRef} style={styles.TopupErrorMessageContainer}>
+          <View style={styles.ContentContainer}>
+            <View ref={emoticonRef} style={styles.TopUpButtonsContainer}>
+              <CustomImage style={styles.CashEmoji} source={images['image_cash_emoji']} />
             </View>
             <CustomTextInput
-              ref={promoBalanceTextErrorCase}
-              style={styles.PromoBalanceText}
+              ref={topUpMessageRef}
+              style={styles.AvailabilityMessage}
               editable={false}
+              pointerEvents={'none'}
+              multiline={true}
               underlineColorAndroid={null}
             />
           </View>
-          <View ref={loaderContainerRef} style={styles.LoaderContainer}>
-            <ActivityIndicator ref={loaderRef} color={colors.palette.grey99} size={'large'} />
+          <View ref={overrideTopupRef} style={styles.TopUpButtonsContainer}>
+            <CustomTouchableOpacity
+              style={[styles.TopUpButton, styles.ButtonWidth, styles.TopUpButtonOverride]}
+              onPress={overrideTopUp}
+            >
+              <CustomText style={styles.TopUpButtonText}>Top-up</CustomText>
+            </CustomTouchableOpacity>
+            <CustomTouchableOpacity
+              style={[styles.TopUpButton, styles.ButtonWidth, styles.CancelButton, styles.TopUpButtonOverride]}
+              onPress={() => closeModal()}
+            >
+              <CustomText style={styles.TopUpButtonText}>Cancel</CustomText>
+            </CustomTouchableOpacity>
           </View>
-        </CustomTouchableOpacity>
-      </SwipeModal>
+          <View ref={addCashButtonRef} style={styles.TopUpButtonsContainer}>
+            <CustomTouchableOpacity style={styles.AddCashErrorButton} onPress={goToAddCash}>
+              <CustomText style={styles.TopUpButtonText}>
+                {isPracticeGame ? translate('pokerTable.claimFreeChips') : translate('pokerTable.addCash')}
+              </CustomText>
+            </CustomTouchableOpacity>
+          </View>
+          <CustomTextInput
+            ref={promoBalanceTextErrorCase}
+            style={styles.PromoBalanceText}
+            editable={false}
+            underlineColorAndroid={null}
+          />
+        </View>
+        <View ref={loaderContainerRef} style={styles.LoaderContainer}>
+          <ActivityIndicator ref={loaderRef} color={colors.palette.grey99} size={'large'} />
+        </View>
+      </CustomTouchableOpacity>
+    </SwipeModal>
   )
 })
 
 export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => {
   const store = useStores()
+
+  const { componentsRef } = props
 
   const [data, setData] = useState({
     gameBigBlind: null,
@@ -493,6 +523,10 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
     topUpModalRef.current?.hide()
   }
 
+  const onBuyinPreferencesClick = useRef(() => {
+    componentsRef.settings.current?.show(TAB_ITEMS.BUY_IN)
+  }).current
+
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
@@ -504,6 +538,7 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
       gameSmallBlind={data.gameSmallBlind}
       gameId={data.gameId}
       isPracticeGame={data.isPracticeGame}
+      onBuyinPreferencesClick={onBuyinPreferencesClick}
     />
   )
 })

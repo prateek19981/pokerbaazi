@@ -2,11 +2,10 @@ import React, { forwardRef, memo, useEffect, useImperativeHandle, useReducer, us
 import { ActivityIndicator, BackHandler, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal } from '@components'
+import { CustomPressable, CustomText, CustomTextInput, RangeSlider, SliderType, SwipeModal } from '@components'
 import {
   convertNumberToCommasKLC,
   Device,
-  images,
   Logger,
   PLOTLINE_EVENTS,
   TRACK_EVENTS,
@@ -24,10 +23,12 @@ import { makeStyles } from './lobby-buyin-modal.styles'
 import { BUY_IN_OPTIONS } from '../../../../models/poker-tables'
 import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
 import { observer } from 'mobx-react-lite'
+import EditIcon from '../../../poker-tables/poker-modals/poker-modal-buy-in/assets/edit-icon.svg'
 
 const ACTIONS = {
   INPUT: 'INPUT',
   MIN_BUY_IN: 'MIN_BUY_IN',
+  MID_BUY_IN: 'MID_BUY_IN',
   MAX_BUY_IN: 'MAX_BUY_IN',
   TOPUP_MESSAGE: 'TOPUP_MESSAGE',
   BALANCE: 'BALANCE',
@@ -49,6 +50,12 @@ const reducer = (state: any, action: any) => {
         ...state,
         minBuyInText: payload.minBuyInText,
       }
+    case ACTIONS.MID_BUY_IN: {
+      return {
+        ...state,
+        midBuyInText: payload.midBuyInText,
+      }
+    }
     case ACTIONS.MAX_BUY_IN:
       return {
         ...state,
@@ -90,7 +97,7 @@ const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponen
   const navigation = useNavigation()
 
   const isPracticeGame = !Device.isFull || listType === GAME_LIST_TYPE.PRACTICE_GAME
-  const addCashButtonWidth = isPracticeGame ? 110 : 85
+  const addCashButtonWidth = isPracticeGame ? 124 : 85
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -100,6 +107,7 @@ const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponen
   const initialState = {
     inputText: '',
     minBuyInText: '',
+    midBuyInText: '',
     maxBuyInText: '',
     topUpMessage: '',
     balanceText: '',
@@ -123,6 +131,10 @@ const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponen
 
   const setMinBuyInRef = useRef((value) => {
     dispatch({ type: ACTIONS.MIN_BUY_IN, payload: { minBuyInText: `${value}` } })
+  }).current
+
+  const setMidBuyInRef = useRef((value) => {
+    dispatch({ type: ACTIONS.MID_BUY_IN, payload: { midBuyInText: `${value}` } })
   }).current
 
   const setMaxBuyInRef = useRef((value) => {
@@ -227,12 +239,19 @@ const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponen
     }
   }
 
+  const onBuyInShortcutPress = useRef((value) => {
+    setSliderContent(value)
+    sliderRef.current?.setValue(value)
+    setBuyInInput(value)
+  }).current
+
   useImperativeHandle(ref, () => ({
     show,
     hide,
     setBuyInInput,
     setSliderContent,
     setMinBuyInRef,
+    setMidBuyInRef,
     setMaxBuyInRef,
     setBuyInData,
     setBalance,
@@ -263,14 +282,9 @@ const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponen
       >
         <CustomPressable animated={false} style={styles.Container} onPress={Keyboard.dismiss}>
           <View style={styles.Header}>
-            <View style={styles.Nodge} />
-            <View style={styles.TitleContainer}>
-              <CustomImage style={styles.Chips} source={images['image_chips']} />
-              <CustomText style={styles.Title}>
-                {`${smallBlind}/${bigBlind} `}
-              </CustomText>
-              <CustomText style={styles.Title}>({gameId ? GameVariants[gameId].toUpperCase() : ''})</CustomText>
-            </View>
+            <CustomText style={styles.Title}>
+              {`${smallBlind}/${bigBlind} `}{gameId ? GameVariants[gameId].toUpperCase() : ''}
+            </CustomText>
           </View>
           <View>
             <View style={styles.ContentContainer}>
@@ -293,31 +307,18 @@ const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponen
               </View>}
               {buyInState.showFalseError && <View>
                 <CustomText style={styles.BuyInText}>{translate('pokerTable.buyIn')}</CustomText>
-                <CustomTextInput
-                  testID='lobby-buyin-modal-buyin-input'
-                  style={styles.BuyInInput}
-                  onChangeText={changeText}
-                  onBlur={() => validateBuyInAmount(true)}
-                  keyboardType={'number-pad'}
-                  maxLength={7}
-                  returnKeyType={'done'}
-                  underlineColorAndroid={null}
-                  value={buyInState.inputText}
-                />
-                <View style={styles.BuyInLabelContainer} onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width)}>
+                <View style={styles.BuyInInputContainer}>
+                  <EditIcon style={styles.EditIcon}/>
                   <CustomTextInput
-                    testID='lobby-buyin-modal-min-buyin'
-                    style={styles.BuyInLabel}
-                    editable={false}
+                    testID='lobby-buyin-modal-buyin-input'
+                    style={styles.BuyInInput}
+                    onChangeText={changeText}
+                    onBlur={() => validateBuyInAmount(true)}
+                    keyboardType={'number-pad'}
+                    maxLength={7}
+                    returnKeyType={'done'}
                     underlineColorAndroid={null}
-                    value={buyInState.minBuyInText}
-                  />
-                  <CustomTextInput
-                    testID='lobby-buyin-modal-max-buyin'
-                    style={styles.BuyInLabel}
-                    editable={false}
-                    underlineColorAndroid={null}
-                    value={buyInState.maxBuyInText}
+                    value={buyInState.inputText}
                   />
                 </View>
                 <View style={styles.SliderContainer}>
@@ -331,7 +332,17 @@ const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponen
                     sliderType={SliderType.REANIMATED}
                     rangeValue={+buyInData.sliderContent}
                     onValueChange={setSliderValue}
+                    thumbWidth={70}
+                    thumbHeight={35}
                   />
+                </View>
+                <View style={styles.BuyInLabelContainer} onLayout={({ nativeEvent }) => setSliderWidth(nativeEvent.layout.width)}>
+                  <CustomText testID='lobby-buyin-modal-min-buyin' style={styles.BuyInLabel} onPress={() => onBuyInShortcutPress(buyInState.minBuyInText)}>{`₹${convertNumberToCommasKLC(buyInState.minBuyInText, false, true)}`}</CustomText>
+                  {Number(buyInState.midBuyInText) > 0
+                    ? <CustomText testID='lobby-buyin-modal-mid-buyin' style={styles.BuyInLabel} onPress={() => onBuyInShortcutPress(buyInState.midBuyInText)}>{`₹${convertNumberToCommasKLC(buyInState.midBuyInText, false, true)}`}</CustomText>
+                    : null
+                  }
+                  <CustomText testID='lobby-buyin-modal-max-buyin' style={styles.BuyInLabel} onPress={() => onBuyInShortcutPress(buyInState.maxBuyInText)}>{`₹${convertNumberToCommasKLC(buyInState.maxBuyInText, false, true)}`}</CustomText>
                 </View>
                 <CustomPressable testID='lobby-buyin-modal-buyin-button' animated={true} style={styles.BuyInButton} onPress={onPressBuyIn}>
                   <CustomText style={styles.BuyInButtonText}>{translate('pokerTable.buyIn')}</CustomText>
@@ -432,6 +443,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
     const { minBuyIn, maxBuyIn, balance, bigBlind, gameId } = data
     const roundedMinBuyIn = Math.ceil(minBuyIn)
     let roundedMaxBuyIn = Math.floor(maxBuyIn)
+    let roundedMidBuyIn = 0
     let roundedBuyIn = Math.floor(maxBuyIn)
 
     const cashGameBuyInPercent = store.AppStaticConfigStore.cashGameBuyInPercent
@@ -454,6 +466,10 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
       if (roundedBuyIn > balance) roundedBuyIn = Math.floor(balance)
     }
 
+    if ((roundedMaxBuyIn / 2) > roundedMinBuyIn) {
+      roundedMidBuyIn = Math.round(roundedMaxBuyIn / 2)
+    }
+
     const buyInPreference = store.PokerTables.pokerTableSettings.currentSettings.buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]
     const isDefaultBuyInEnabled = store.AppStaticConfigStore.gameSettingsConfig?.defaultBuyinEnabled
     if (buyInPreference?.isSelected && isDefaultBuyInEnabled) roundedBuyIn = Math.floor((buyInPreference?.defaultBuyInPct / 100) * maxBuyIn)
@@ -465,6 +481,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
     }
 
     zoomGameBuyIn.current?.setMinBuyInRef(roundedMinBuyIn)
+    zoomGameBuyIn.current?.setMidBuyInRef(roundedMidBuyIn)
     zoomGameBuyIn.current?.setMaxBuyInRef(roundedMaxBuyIn)
     zoomGameBuyIn.current?.setBuyInInput(roundedBuyIn)
     handleBuyInData({

@@ -1,9 +1,18 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { BIG_BUTTON_BORDER_RADIUS, BIG_BUTTON_HEIGHT, BIG_BUTTON_WIDTH, colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { Device } from '@utils'
 
+const SLIDER_WIDTH = Device.screenWidth - 40
+
 export const styles = StyleSheet.create({
+  ModalContentContainer: {
+    backgroundColor: colors.modalBackgroundColor,
+    borderColor: colors.modalBorderColor,
+    borderTopLeftRadius: 50,
+    borderTopRightRadius: 50,
+  } as ViewStyle,
+
   AddCashBalanceContainer: {
     borderBottomColor: colors.palette.whiteO1,
     borderBottomWidth: 1,
@@ -18,9 +27,10 @@ export const styles = StyleSheet.create({
   AddCashButton: {
     backgroundColor: colors.palette.green04,
     alignItems: 'center',
-    borderRadius: 4,
+    borderRadius: 6,
     justifyContent: 'center',
-    height: 25,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
   },
 
   ModalStyle: {
@@ -38,20 +48,36 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: fonts.regular,
     fontSize: 14,
-  },
+  } as TextStyle,
+
+  BalanceValue: {
+    color: colors.palette.white,
+    textAlign: 'center',
+    fontFamily: fonts.medium,
+    fontSize: 18,
+    lineHeight: 21,
+  } as TextStyle,
+
   BuyInLabelContainer: {
     flexDirection: 'row',
-    marginTop: 5,
-    alignSelf: 'stretch',
+    width: SLIDER_WIDTH - 30,
+    marginBottom: 6,
+    alignSelf: 'center',
     justifyContent: 'space-between',
-    marginBottom: 15,
-    paddingHorizontal: 20,
   } as ViewStyle,
 
   BuyInLabel: {
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.palette.white,
+    backgroundColor: colors.modalHeaderBackgroundColor,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    borderRadius: 6,
+    minWidth: 80,
+    textAlign: 'center',
+    borderWidth: 1,
+    borderColor: colors.palette.blue2AT
   },
   ContentContainer: {
     backgroundColor: colors.palette.transparent,
@@ -62,14 +88,11 @@ export const styles = StyleSheet.create({
     fontSize: 17,
   },
   Header: {
-    borderBottomColor: colors.palette.black15,
-    borderBottomWidth: 1,
     justifyContent: 'center',
-    paddingBottom: 11,
-    paddingTop: 8,
-    backgroundColor: colors.palette.black11,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
+    alignItems: 'center',
+    backgroundColor: colors.modalHeaderBackgroundColor,
+    height: 54,
+    flexDirection: 'row',
   },
   Bar: {
     alignSelf: 'center',
@@ -85,7 +108,7 @@ export const styles = StyleSheet.create({
   },
   Slider: {
     height: 60,
-    justifyContent: 'center',
+    width: Device.screenWidth,
   } as ViewStyle,
 
   SliderContainer: {
@@ -96,10 +119,7 @@ export const styles = StyleSheet.create({
   SmallText: {
     color: colors.palette.white,
     fontFamily: fonts.regular,
-    fontSize: 11,
-    paddingHorizontal: 0,
-    paddingVertical: 0,
-    textAlign: 'center'
+    fontSize: 12,
   },
 
   Title: {
@@ -109,16 +129,7 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginLeft: 4,
   },
-  TitleContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 11,
-  },
-  Chips: {
-    height: 15,
-    width: 15,
-  },
+
   CashEmoji: {
     height: 120,
     width: 120,
@@ -170,31 +181,48 @@ export const styles = StyleSheet.create({
     marginBottom: 50,
     marginTop: 5
   },
+
+  TopUpInputContainer: {
+    backgroundColor: colors.modalHeaderBackgroundColor,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    borderRadius: 10,
+    paddingLeft: 12,
+  } as ViewStyle,
+
+  EditIcon: {
+    position: 'absolute',
+    left: 12,
+  },
+
   TopUpInput: {
-    height: 35,
+    height: 36,
     width: 130,
-    backgroundColor: colors.palette.black15,
     color: colors.palette.yellow42,
     textAlign: 'center',
     borderRadius: 4,
     fontSize: 22,
     padding: 0,
+    includeFontPadding: false,
+    alignSelf: 'center'
   },
   TopUpText: {
-    fontSize: 16,
+    fontSize: 15,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    marginVertical: 2,
+    marginBottom: 12,
+    marginTop: 16,
+    textAlign: 'center',
+    includeFontPadding: false
   },
   TopUpContainer: {
     justifyContent: 'center',
     alignItems: 'center',
   },
   Container: {
-    backgroundColor: colors.palette.black11,
-    borderTopLeftRadius: 50,
-    borderTopRightRadius: 50,
-    height: 400,
+    height: 460,
   },
   LoaderContainer: {
     justifyContent: 'center',
@@ -243,4 +271,16 @@ export const styles = StyleSheet.create({
   ButtonWidth: {
     width: 160,
   },
+
+  WaitingListInfoContainer: {
+    paddingVertical: 6,
+    marginTop: 4,
+  } as ViewStyle,
+
+  WaitingListInfo: {
+    alignSelf: 'center',
+    fontFamily: fonts.medium,
+    fontSize: 13,
+    color: colors.palette.blueBED,
+  } as TextStyle,
 })

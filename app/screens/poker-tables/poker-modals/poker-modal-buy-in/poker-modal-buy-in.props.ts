@@ -16,6 +16,7 @@ export interface PokerModalBuyInComponentProps {
   isDefaultBuyInEnabled?: boolean
   isWaitingListModal: boolean
   onJoinWaitList: (arg) => void
+  onBuyinPreferencesClick: () => void
 }
 
 export interface PokerModalBuyInProps {

@@ -1,5 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../../poker-tables/poker-table-view/poker-table-view.config'
 
@@ -15,11 +15,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingTop: 10,
+    paddingTop: 12,
     paddingBottom: 12,
-    paddingLeft: 50,
+    paddingLeft: 30,
     paddingRight: 30,
-    backgroundColor: isDark ? colors.palette.black15 : colors.palette.blue2SK,
+    borderBottomColor: isDark ? colors.palette.whiteO1 : colors.palette.greyEC,
+    borderBottomWidth: 1,
   } as ViewStyle,
 
   AddCashButton: {
@@ -48,36 +49,36 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   BuyInLabelContainer: {
     flexDirection: 'row',
-    width: SLIDER_WIDTH - 20,
-    marginTop: 5,
+    width: SLIDER_WIDTH - 30,
     alignSelf: 'center',
     justifyContent: 'space-between',
     marginBottom: 6,
   } as ViewStyle,
 
   BuyInLabel: {
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
-    includeFontPadding: false,
+    backgroundColor: isDark ? colors.modalHeaderBackgroundColor : colors.palette.blue2SK,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+    borderRadius: 6,
+    minWidth: 80,
+    textAlign: 'center',
+    borderWidth: 1,
+    borderColor: colors.palette.blue2AT
   } as TextStyle,
 
   ContentContainer: {
+    backgroundColor: isDark ? colors.modalBackgroundColor : colors.palette.white,
     minHeight: 150,
   } as ViewStyle,
 
   Header: {
     justifyContent: 'center',
-    paddingBottom: 11,
-    paddingTop: 8,
-  } as ViewStyle,
-
-  Nodge: {
-    alignSelf: 'center',
-    backgroundColor: colors.inverseBlackWhiteColor,
-    borderRadius: 5,
-    height: 3,
-    width: 44,
+    alignItems: 'center',
+    height: 54,
+    flexDirection: 'row',
   } as ViewStyle,
 
   SliderContainer: {
@@ -102,18 +103,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 8,
   } as TextStyle,
 
-  Chips: {
-    height: 20,
-    width: 20,
-  },
-
-  TitleContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginTop: 11,
-  } as ViewStyle,
-
   BuyInButton: {
     flexDirection: 'row',
     backgroundColor: colors.palette.green04,
@@ -135,30 +124,44 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     includeFontPadding: false,
   } as TextStyle,
 
+  BuyInInputContainer: {
+    backgroundColor: isDark ? colors.modalHeaderBackgroundColor : colors.palette.blue2SK,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    borderRadius: 10,
+    paddingLeft: 12,
+  } as ViewStyle,
+
+  EditIcon: {
+    position: 'absolute',
+    left: 12,
+  },
+
   BuyInInput: {
-    height: 35,
+    height: 36,
     width: 130,
-    backgroundColor: isDark ? colors.palette.black15 : colors.palette.blue2SK,
     color: colors.palette.yellow42,
     textAlign: 'center',
-    borderRadius: 16,
+    borderRadius: 4,
     fontSize: 22,
     padding: 0,
     includeFontPadding: false,
-    alignSelf: 'center',
+    alignSelf: 'center'
   } as TextStyle,
 
   BuyInText: {
-    fontSize: 16,
+    fontSize: 15,
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
-    marginVertical: 2,
+    marginVertical: 10,
     textAlign: 'center',
     includeFontPadding: false,
   } as TextStyle,
 
   Container: {
-    backgroundColor: isDark ? colors.palette.black18 : colors.palette.white,
+    backgroundColor: isDark ? colors.modalHeaderBackgroundColor : colors.palette.blue2SK,
     borderTopLeftRadius: MODAL_BORDER_RADIUS,
     borderTopRightRadius: MODAL_BORDER_RADIUS,
     width: MODAL_WIDTH,
@@ -216,7 +219,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     // height: MODAL_HEIGHT,
     width: MODAL_WIDTH,
     marginBottom: MODAL_MARGIN_BOTTOM,
-    backgroundColor: isDark ? colors.palette.black18 : colors.palette.white
+    backgroundColor: isDark ? colors.modalBackgroundColor : colors.palette.white
   } as ViewStyle,
 
   BuyInLoaderContainer: {

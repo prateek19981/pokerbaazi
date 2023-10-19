@@ -34,6 +34,9 @@ export interface RangeSliderReanimatedProps {
   sliderType?: string
   debounceDelay?: number
   isVertical?: boolean
+  thumbWidth?: number,
+  thumbHeight?: number,
+  customSliderStyle?: any
 }
 
 const SLIDER_OFFSET = 26
@@ -61,6 +64,9 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
       onValueChange = (value: number, isMinimum?: boolean) => {},
       debounceDelay = 10,
       isVertical = false,
+      thumbWidth = 44,
+      thumbHeight = 22,
+      customSliderStyle,
     }: RangeSliderReanimatedProps,
     ref: React.Ref<any>,
   ) => {
@@ -94,7 +100,7 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
     }, [min, max, minIntValue, maxIntValue, sliderWidth])
 
     const { colors, isDark } = useTheme()
-    const styles = makeStyles(colors, isDarkTheme || isDark)
+    const styles = makeStyles(colors, isDarkTheme || isDark, thumbWidth, thumbHeight)
 
     const _onValueChange = debounceDelay && !!onValueChange ? debounce(onValueChange, debounceDelay) : onValueChange
 
@@ -313,7 +319,7 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
             <Animated.View style={[styles.SliderContainer, { width: sliderWidth + (isVertical ? POSITION_OFFSET : 0) }]}>
               <>
                 <View style={[styles.SliderBack, { width: sliderWidth, height: POSITION_OFFSET }]} />
-                <Animated.View style={[sliderStyle, styles.SliderFront, { height: POSITION_OFFSET }]} />
+                <Animated.View style={[sliderStyle, styles.SliderFront, { height: POSITION_OFFSET }, customSliderStyle]} />
               </>
               {(!single || showMinValue) && (
                 <PanGestureHandler onGestureEvent={single ? undefined : minPositionGestureHandler}>
