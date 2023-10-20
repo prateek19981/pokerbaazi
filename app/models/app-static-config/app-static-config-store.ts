@@ -61,6 +61,7 @@ import { joinWaitListConfig } from './static-join-waitlist-config'
 import { superHoldemGameConfig } from './super-holdem-game-config'
 import { highlightCardsConfig } from './highlight-cards-config'
 import { gameTableConfig } from './game-table-config'
+import { notificationConfig } from './notification-config'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 
@@ -125,6 +126,7 @@ export const AppStaticConfigData = {
   joinWaitListConfig,
   superHoldemGameConfig,
   highlightCardsConfig,
+  notificationConfig,
   gameTableConfig
 }
 
@@ -393,6 +395,7 @@ export const AppStaticConfigModel = types
     joinWaitListConfig: types.frozen<any>(AppStaticConfigData.joinWaitListConfig),
     superHoldemGameConfig: types.frozen<any>(AppStaticConfigData.superHoldemGameConfig),
     highlightCardsConfig: types.frozen<any>(AppStaticConfigData.highlightCardsConfig),
+    notificationConfig: types.frozen<any>(AppStaticConfigData.notificationConfig),
     gameTableConfig: types.frozen<any>(AppStaticConfigData.gameTableConfig),
   })
   .volatile(() => ({
@@ -401,6 +404,14 @@ export const AppStaticConfigModel = types
   .extend(withRootStore)
   .actions(staticConfigActions)
   .views((self) => ({
+    get notificationShow () {
+      return notificationConfig.notificationShow
+    },
+
+    get maxNotificationShowAttempts () {
+      return notificationConfig.maxNotificationShowAttempts
+    },
+
     get cashGameListTags() {
       let tableTags = {}
       if (self.cashGameConfig.tagsEnabled) {

@@ -30,6 +30,7 @@ import {
   VideoHome,
   NpsTabBarIcon,
   CashierPaymentPending,
+  EnableNotification,
   MissionsDailyTaskModal
 } from '@components'
 
@@ -478,6 +479,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <CashierPaymentPending />
       <Screens.LobbyDrawer />
       <MissionsDailyTaskModal />
+      <EnableNotification/>
     </>
   )
 })

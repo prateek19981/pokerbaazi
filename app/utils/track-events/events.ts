@@ -171,6 +171,7 @@ export const TRACK_EVENTS = {
   HAND_STRENGTH_METER_CLICKED: 'hand_strength_meter_clicked',
   JOIN_WAIT_LIST: 'join_waitlist',
   BANNER_CLICKED: 'banner_clicked',
+  HOME_NOTIFICATION_POPUP: 'notif_popup',
 
   SOCIAL_MEDIA_ITEM_CLICK: 'social_media__ITEM__click',
   APP_APPEARANCE_CHANGE: 'app_appearance_change',

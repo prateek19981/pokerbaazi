@@ -126,7 +126,7 @@
     "react-native-otp-verify": "1.1.4",
     "react-native-pager-view": "6.1.4",
     "react-native-performance-stats": "0.2.3",
-    "react-native-permissions": "3.6.1",
+    "react-native-permissions": "^3.10.1",
     "react-native-progress": "5.0.0",
     "react-native-progress-webview": "1.2.0",
     "react-native-reanimated": "3.0.0-rc.10",

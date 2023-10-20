@@ -232,7 +232,6 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     if (!Device.isRelease) {
       store.AppStaticConfigStore.validateGameTableComponentsConfig()
     }
-
     setProgress(APP_LAUNCH_PROGRESS.INITIALIZE.END)
   }
 

@@ -31,9 +31,12 @@ export const AppStateModel = types
     isHowItWorksCardSeen: types.optional(types.boolean, false),
     modalLastSeenTimestamp: types.optional(types.string, ''),
     isUserEligibleForMissions: types.optional(types.boolean, true),
-    superHoldemStackInfoPopUpCount: types.optional(types.number, 0)
+    superHoldemStackInfoPopUpCount: types.optional(types.number, 0),
+    lastNotificationShownTimestamp: types.optional(types.string, ''),
+    notificationShowAttempts: types.optional(types.number, 0),
   })
   .volatile(() => ({
+    isGameAuthNetworkError: false,
     isSplashVisible: true,
     showHowToPlayPokerModal: false,
     showPendingTransactionModal: false,
@@ -73,9 +76,37 @@ export const AppStateModel = types
 
     get showSuperHoldemInfoStackPopUp() {
       return self.superHoldemStackInfoPopUpCount < (self.rootStore?.AppStaticConfigStore?.superHoldemGameConfig?.maxInfoPopUpCount || 3)
+    },
+
+    get isLastNotificationShownToday() {
+      const today = formatDate(new Date(), DATE_FORMAT.DD_MMMM_YYYY)
+      const isNotificationShownToday = self.lastNotificationShownTimestamp === today
+      return isNotificationShownToday
     }
   }))
   .actions((self) => ({
+    setGameAuthNetworkError: (value) => {
+      self.isGameAuthNetworkError = value
+    },
+
+    isNotificationRequestLessThanMaxAttempts: (maxAttempts: number) => {
+      return self.notificationShowAttempts < maxAttempts
+    },
+
+    incrementNotificationShow: () => {
+      self.notificationShowAttempts = self.notificationShowAttempts + 1
+    },
+
+    resetNotificationValues: () => {
+      // for app debug only
+      self.lastNotificationShownTimestamp = ''
+      self.notificationShowAttempts = 0
+    },
+
+    setLastNotificationShownTimestamp() {
+      const today = formatDate(new Date(), DATE_FORMAT.DD_MMMM_YYYY)
+      self.lastNotificationShownTimestamp = today
+    },
 
     setFirstHandPlayed: () => {
       if (!self.firstHandPlayed) {

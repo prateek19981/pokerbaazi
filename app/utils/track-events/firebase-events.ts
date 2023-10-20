@@ -40,6 +40,19 @@ export const trackCustomEventFirebase = async (eventName = 'customEvent', authDe
   }
 }
 
+export const trackCustomEventFirebaseWithJustEventData = async (eventName = 'customEvent', authDetails: any, eventData: any = {}) => {
+  try {
+    const data = convertValuesToString(eventData)
+    if (authDetails?.userId) {
+      analytics().setUserId(parseString((authDetails.userId)))
+    }
+    await analytics().logEvent(eventName, data)
+
+  } catch (e) {
+    Sentry.log(`trackCustomEventFirebaseWithJustEventData: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, eventData })}`)
+  }
+}
+
 export const trackEventFirebasePurchase = async (authDetails:any, transactionId:string, amount:number, depositCode:string) => {
   try {
     await analytics().logPurchase({

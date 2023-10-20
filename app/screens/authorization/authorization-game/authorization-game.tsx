@@ -40,7 +40,7 @@ const AuthorizationErrorModal = ({ onLogout, onRetry, isRetrying, errorMessage }
 export const AuthorizationGame = observer(() => {
   const store = useStores()
   const { logout } = store.AuthStore
-
+  const { setGameAuthNetworkError } = store.AppStateStore
   const [gameLoginNetworkError, setGameLoginNetworkError] = useState(false)
   const [isRetrying, setIsRetrying] = useState(false)
   const [errorMessage, setErrorMessage] = useState(translate(`emptyStateMessages.somethingWentWrong`))
@@ -54,6 +54,7 @@ export const AuthorizationGame = observer(() => {
         setErrorMessage(translate(`emptyStateMessages.noInternetAvailable2`))
       }
       setGameLoginNetworkError(true)
+      setGameAuthNetworkError(true)
     } else if (!checkSession?.success) {
       if (checkSession?.errorMessage) {
         setErrorMessage(checkSession?.errorMessage)
@@ -61,9 +62,11 @@ export const AuthorizationGame = observer(() => {
         setErrorMessage(translate(`emptyStateMessages.somethingWentWrong`))
       }
       setGameLoginNetworkError(true)
+      setGameAuthNetworkError(true)
     } else if (checkSession?.success) {
       setErrorMessage(".")
       setGameLoginNetworkError(false)
+      setGameAuthNetworkError(false)
       !Device.isDebug && Device.isFull && store.AuthStore.checkUserLocation()
     } else {
       if (checkSession?.errorMessage) {
@@ -72,6 +75,7 @@ export const AuthorizationGame = observer(() => {
         setErrorMessage(translate(`emptyStateMessages.somethingWentWrong`))
       }
       setGameLoginNetworkError(true)
+      setGameAuthNetworkError(true)
     }
   }
 

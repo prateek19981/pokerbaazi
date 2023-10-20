@@ -7,7 +7,7 @@ import { CustomImage, CustomPressable, CustomText, CustomTextInput, CustomToucha
 import { config } from '@config'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
-import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device } from '@utils'
+import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device, debugNotificationPermissionGranted } from '@utils'
 import { ApiService, CleverTap, config as apiConfig, Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -29,7 +29,7 @@ export const AppDebug = observer(() => {
   const appSessionCountRef = useRef(null)
 
   const { rewardsConfig, biometricsConfig, ngeSelectedEnvConfig, ngeEnvConfig } = store.AppStaticConfigStore
-  const { isM0M3User, appSessionCount } = store.AppStateStore
+  const { isM0M3User, appSessionCount, resetNotificationValues } = store.AppStateStore
   const { displaySegments, userCurrentSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled, selectedTabsType } = store.DebuggerStore
 
@@ -367,6 +367,13 @@ export const AppDebug = observer(() => {
     return segmentsItemsData
   }, [displaySegments, userCurrentSegment, nativeData])
 
+  const handleNotificationPermission = () => {
+    debugNotificationPermissionGranted()
+  }
+
+  const handleResetNotificationSubs = () => {
+    resetNotificationValues()
+  }
   const customItems = [
     {
       key: 'change-app-icon',
@@ -379,6 +386,18 @@ export const AppDebug = observer(() => {
       type: 'custom',
       title: 'Clear async storage',
       onPress: handleResetAsyncStorage
+    },
+    {
+      key: 'notification permission',
+      type: 'custom',
+      title: 'Check Notification Permission',
+      onPress: handleNotificationPermission,
+    },
+    {
+      key: 'reset notification subs',
+      type: 'custom',
+      title: 'reset notification subs',
+      onPress: handleResetNotificationSubs,
     }
   ]
 

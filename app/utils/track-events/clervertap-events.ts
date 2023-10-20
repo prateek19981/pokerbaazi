@@ -2,7 +2,7 @@ import { CleverTap } from '../../services/clevertap'
 import { getCommonParams } from '../oauth-params'
 import { parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
-import { setFireBaseUserProperty, trackCustomEventFirebase } from './firebase-events'
+import { setFireBaseUserProperty, trackCustomEventFirebase, trackCustomEventFirebaseWithJustEventData } from './firebase-events'
 import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 import { trackPlotlineEvent } from './plotline-events'
 
@@ -37,6 +37,13 @@ export const trackEventCleverTap = async(eventName, authDetails: any, extraParam
   )
 
   firebaseEvent && trackCustomEventFirebase(eventName, authDetails, extraParams)
+  plotlineEvent && trackPlotlineEvent(eventName, extraParams)
+}
+
+export const trackEventCleverTapWithJustExtraParams = async(eventName, authDetails: any, extraParams:any = {}, firebaseEvent = true, plotlineEvent = false) => {
+
+  CleverTap.recordEvent(eventName, extraParams)
+  firebaseEvent && trackCustomEventFirebaseWithJustEventData(eventName, authDetails, extraParams)
   plotlineEvent && trackPlotlineEvent(eventName, extraParams)
 }
 
