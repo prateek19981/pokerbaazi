@@ -29,7 +29,8 @@ export const userInitialData = {
     facebookId: '',
     googleId: '',
     avatarImg: 1,
-    supportCallAllowed: false
+    supportCallAllowed: false,
+    appInstanceId: ''
   },
   addressProof: {
     documents: {

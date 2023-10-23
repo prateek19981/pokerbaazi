@@ -4,7 +4,7 @@ import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomAudio, CustomImageBackground, CustomLottieView, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
-import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS, initPlotline, logoutPlotline, } from '@utils'
+import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS, initPlotline, logoutPlotline, getAppInstanceId } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -149,6 +149,11 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     if (missionsEnabled) {
       await store.MissionsStore.fetchActiveMissions()
     }
+    // Check to send app instance id
+    const appInstanceId = await getAppInstanceId()
+    if (store.UserStore.personalInformation?.appInstanceId !== appInstanceId) {
+      await store.UserStore.updateAppInstanceId({ app_instance_id: appInstanceId })
+    }
   }
 
   const getAppConfig = useRef(async () => {
@@ -261,7 +266,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
         // Init plotline
         initPlotline(navigation, store)
-
       } catch (err) {
         console.log('ERROR', err)
       }

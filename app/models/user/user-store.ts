@@ -726,6 +726,14 @@ const coinEnquiryActions = (self) => ({
     }
   }),
 
+  updateAppInstanceId: flow(function* (payload: ObjectType) {
+    try {
+      yield Api.postProfileDetails(payload)
+    } catch (error) {
+      self.rootStore.onApiError({ error, defaultError: 'updateProfileDetailsFailed', sentryLogText: 'postProfileDetails' })
+    }
+  }),
+
   updateFilters: (filters) => {
     self.coinEnquiryFiltersEdited = { ...self.coinEnquiryFiltersEdited, ...filters }
   },
