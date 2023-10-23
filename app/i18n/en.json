@@ -323,8 +323,7 @@
     "TournamentPopupHeader": "All Tickets",
     "registeredViaPhone": "Please login using your registered phone number and OTP.",
     "cashierFAQ": "Frequently Asked Questions",
-    "cashierFaqDescription": "Deposit and Withdrawal queries answered",
-    "alreadyHaveTournamentTicket":"The ticket is available exclusively for the first entry in this tournament"
+    "cashierFaqDescription": "Deposit and Withdrawal queries answered"
   },
 
   "authApi": {

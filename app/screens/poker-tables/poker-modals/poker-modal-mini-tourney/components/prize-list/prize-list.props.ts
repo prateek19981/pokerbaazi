@@ -1,5 +1,5 @@
 export interface GameTablePrizeListProps {
-  prizeList
+  clubbedPrizeList
   winnerList
   playerEntriesList
 }

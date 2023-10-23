@@ -1,7 +1,7 @@
 import React, { FunctionComponent } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC, fixedToDecimal, FlatList } from '@utils'
+import { convertNumberToCommasKLC, FlatList } from '@utils'
 import { translate } from '@translate'
 import { CustomText, CustomTouchableOpacity } from '@components'
 
@@ -10,9 +10,8 @@ import { styles } from './prize-list.styles'
 
 const ListHeader = () => (
   <View style={[styles.HeaderContainer, styles.H30]}>
-    <CustomText style={styles.TableDetails}>Rank</CustomText>
-    <CustomText style={styles.TableDetails}>Username</CustomText>
-    <CustomText style={styles.TableDetails}>Prize</CustomText>
+    <CustomText style={styles.TableDetailsRankHeader}>Rank</CustomText>
+    <CustomText style={styles.TableDetailsPrize}>Prizes</CustomText>
   </View>
 )
 
@@ -22,27 +21,18 @@ const EmptyList = () => (
   </View>
 )
 
-export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ prizeList, playerEntriesList }) => {
+export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ clubbedPrizeList }) => {
+
   const renderItem = ({ item }) => {
-    const { rank, amount, winPercent, isPrizeTicket, userName = '' } = item
-    let username = userName
-    if (!username) {
-      const currentRank = playerEntriesList?.find((playerEntry) => {
-        return Number(playerEntry.status) === 0 && Number(playerEntry.rank) === Number(item.rank)
-      })
-      if (currentRank) {
-        username = currentRank.userName
-      }
-    }
+    const { rank, amount, isPrizeTicket } = item
     return (
       <CustomTouchableOpacity activeOpacity={1} style={styles.CardWrapper}>
-        <CustomText style={styles.TableDetails}>{rank}</CustomText>
-        <CustomText style={styles.TableDetails}>{username || '-'}</CustomText>
-        <CustomText style={styles.TableDetails}>
+        <CustomText style={styles.TableDetailsRank}>{rank}</CustomText>
+        <CustomText style={styles.TableDetailsPrize}>
           {
             isPrizeTicket
               ? translate('tourney.ticket')
-              : `${convertNumberToCommasKLC(+amount, true, false, true)} (${fixedToDecimal(winPercent, 3, true, false)}%)`
+              : `${convertNumberToCommasKLC(+amount, true, false, true)}`
           }
         </CustomText>
       </CustomTouchableOpacity>
@@ -50,11 +40,11 @@ export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ prizeLis
   }
 
   return (
-    prizeList?.length ? (
+    clubbedPrizeList?.length ? (
       <>
         <ListHeader />
         <FlatList
-          data={prizeList}
+          data={clubbedPrizeList}
           renderItem={renderItem}
           keyExtractor={item => String(item.rank || item.label)}
           style={styles.ListContainer}

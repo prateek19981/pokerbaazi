@@ -2,6 +2,14 @@ import { Buffer } from 'buffer'
 import { Sentry } from '@services'
 import { Device } from '@utils'
 
+type TournamentPrizeItemType = {
+  amount: string,
+  isPrizeTicket: number,
+  rank: string,
+  winPercent: number
+}
+type TournamentPrizeListType = Array<TournamentPrizeItemType>
+
 export const camelize = (str) => {
   return str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase())
 }
@@ -83,4 +91,33 @@ export const getTextHeight = (text : string, charsPerLine: number, lineHeight: n
     console.log('Error: Unable to calculate text height')
     return Device.screenHeight * 0.2
   }
+}
+
+/*
+  This method takes the tournament Prize List array and clubs the user ranks by Prize Amount
+ */
+
+export const groupByAmountRankClubbing = (tourneyPrizeList : TournamentPrizeListType) => {
+  const mergedPrizes: TournamentPrizeListType = []
+  if (!tourneyPrizeList.length) {
+    return mergedPrizes
+  }
+  let currentPrize = tourneyPrizeList[0]
+  for (let i = 1; i < tourneyPrizeList.length; i++) {
+    const prize = tourneyPrizeList[i]
+    if (prize.amount === currentPrize.amount) {
+      currentPrize.rank += `-${prize.rank}`
+    } else {
+      mergedPrizes.push(currentPrize)
+      currentPrize = prize
+    }
+  }
+  mergedPrizes.push(currentPrize)
+  mergedPrizes.forEach(item => {
+    const ranks = item?.rank?.split('-')
+    if (ranks.length > 1) {
+      item.rank = `${ranks[0]}-${ranks[ranks.length - 1]}`
+    }
+  })
+  return mergedPrizes
 }

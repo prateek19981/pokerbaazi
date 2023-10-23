@@ -20,7 +20,8 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
     inActiveTrackColor = colors.palette.grey3C,
     thumbStyle,
     style,
-    hitSlop = { top: 0, left: 0, right: 0, bottom: 0 }
+    hitSlop = { top: 0, left: 0, right: 0, bottom: 0 },
+    onToggle
   } = props
 
   const switchRef = useRef<any>(null)
@@ -56,6 +57,7 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   }, [value])
 
   const onPress = useRef(() => {
+    if (onToggle) onToggle()
     setValue(!currentStateRef.current)
   }).current
 

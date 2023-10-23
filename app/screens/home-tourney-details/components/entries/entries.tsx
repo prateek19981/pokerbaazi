@@ -41,7 +41,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerEntriesList, lateRegAvailable, prizeList, remainingPlayers, status, isLoading } = store.HomeTourneysDetails
+  const { playerEntriesList, lateRegAvailable, prizeList, remainingPlayers, status, isLoading, winnerList } = store.HomeTourneysDetails
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const currentUser = playerEntriesList?.find(item => Number(item.userId) === Number(store.AuthStore.userId))
   const showPrize = Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && remainingPlayers <= prizeList?.length)
@@ -99,7 +99,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
     let userPrize = null
     if (showPrize) {
       if (status === TOURNEY_LIST_STATUS.FINISHED) {
-        userPrize = prizeList?.find(prize => Number(item.rank) === Number(prize.rank))
+        userPrize = winnerList?.find(prize => Number(item.rank) === Number(prize.rank))
       } else if (Number(item.status === 0)) {
         userPrize = prizeList?.find(prize => Number(item.rank) === Number(prize.rank))
       }

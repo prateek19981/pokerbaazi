@@ -154,6 +154,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
               style={styles.Switch}
               thumbStyle={styles.SwitchThumb}
               hitSlop={TRANSACTION_HIT_SLOP}
+              onToggle={onLanguageChange}
             />
             <CustomText style={styles.HindiText}> {translate('inviteAndEarn.inviteBanner.shareInHindiText')}</CustomText>
           </CustomTouchableOpacity>

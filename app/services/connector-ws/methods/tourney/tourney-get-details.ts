@@ -1,4 +1,5 @@
 import { TourneyConnector } from '../../connector'
+import { groupByAmountRankClubbing } from '@utils'
 
 function processMainTourneyDetails(this: TourneyConnector, response: any) {
   const source = response.classObj
@@ -136,7 +137,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   }
 
   if (source.tournamentWinnerList) {
-    data.prizeList = source.tournamentWinnerList.map(winner => {
+    data.winnerList = source.tournamentWinnerList.map(winner => {
       const prizeAmount = this.parseFloat(winner.prizeDetails?.split(' ')[0])
       return ({
         rank: this.parseInt(winner.rank),
@@ -148,7 +149,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
         winPercent: this.parseFloat((prizeAmount / data.prizeAmount) * 100)
       })
     })
-  } else {
+  } if (source.tournamentPriceList) {
     data.prizeList = source.tournamentPriceList.map(prize => {
       const prizeAmount = this.parseFloat(prize.value?.split(' ')[0])
       return ({
@@ -158,6 +159,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
         winPercent: this.parseFloat((prizeAmount / data.prizeAmount) * 100)
       })
     })
+    data.clubbedPrizeList = groupByAmountRankClubbing(data.prizeList)
   }
 
   data.success = true

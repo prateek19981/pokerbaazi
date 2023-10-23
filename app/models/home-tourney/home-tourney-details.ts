@@ -47,6 +47,8 @@ const initialState = {
   tableList: [],
   satelliteTourneyList: [],
   prizeList: [],
+  winnerList: [],
+  clubbedPrizeList: [],
   stakeDetails: [],
   parentTourneyDetails: [],
   buyInDetails: [],

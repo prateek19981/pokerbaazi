@@ -55,4 +55,9 @@ export interface SwitchProps {
    * Hit Slop of Touchable
    */
   hitSlop?: HitSlopInterface
+
+  /**
+   * onToggle for Switch
+   */
+  onToggle?: FunctionType
 }

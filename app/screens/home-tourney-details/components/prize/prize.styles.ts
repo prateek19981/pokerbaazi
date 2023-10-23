@@ -27,12 +27,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 10,
     marginVertical: 6,
     height: ITEM_HEIGHT,
-    alignItems: 'center'
+    alignItems: 'center',
+    justifyContent: 'space-between',
   } as ViewStyle,
 
   FistItemRowContent: {
-    width: '10%',
-    alignItems: 'center',
+    width: '15%',
+    marginLeft: 16,
   } as ViewStyle,
 
   SecondItemRowContent: {
@@ -45,6 +46,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-start',
+    marginRight: Device.horizontalScale(-16),
+
   } as ViewStyle,
 
   EmptyList: {
@@ -85,10 +88,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
-  TextCaption: {
-    fontSize: 12,
+  TextCaptionRank: {
+    fontSize: 14,
     color: colors.palette.grey9D,
     fontFamily: fonts.regular,
+  } as TextStyle,
+
+  TextCaptionPrize: {
+    fontSize: 14,
+    color: colors.palette.grey9D,
+    fontFamily: fonts.regular,
+    marginLeft: Device.horizontalScale(48),
   } as TextStyle,
 
   IconLarge: {
@@ -99,7 +109,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   MoneyIconStyle: {
     width: 16,
     height: 16,
-    marginRight: 4,
+    marginRight: 6,
+  } as ImageStyle,
+
+  TicketIconStyle: {
+    width: 16,
+    height: 16,
+    marginRight: 6,
+    transform: [{ rotate: '100deg' }]
   } as ImageStyle,
 
   HeaderContainer: {
@@ -119,8 +136,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderRankAndPrizeContainer: {
     flexDirection: 'row',
-    marginBottom: 20,
-    paddingHorizontal: 20,
+    marginBottom: 8,
+    paddingHorizontal: 18,
   } as ViewStyle,
 
   HeaderRankTextContainer: {
@@ -129,8 +146,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   HeaderPrizeTextContainer: {
     flex: 1,
-    alignItems: 'flex-end',
-  } as ViewStyle,
+    alignContent: 'flex-start',
+  },
 
   PrizePoolContainer: {
     flex: 1,

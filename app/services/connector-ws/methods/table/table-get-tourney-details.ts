@@ -1,20 +1,23 @@
 import { TableConnector } from '@services'
+import { groupByAmountRankClubbing } from '@utils'
 
 function processMainTourneyDetails(this: TableConnector, response: any) {
   const source = response.classObj
   const data = {
     tourneyDetails: { } as any,
     prizeList: [],
+    winnerList: [],
     playerEntriesList: [],
     tableList: [],
     isAddOnAvailable: false,
-    gameLevel: 0
+    gameLevel: 0,
+    clubbedPrizeList: []
   }
 
   const result = { data: { }, success: true }
 
   if (source.tournamentWinnerList) {
-    data.prizeList = source.tournamentWinnerList.map(winner => {
+    data.winnerList = source.tournamentWinnerList.map(winner => {
       const prizeAmount = this.parseFloat(winner.prizeDetails?.split(' ')[0])
       return ({
         rank: this.parseInt(winner.rank),
@@ -26,7 +29,8 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
         winPercent: this.parseFloat((prizeAmount / this.parseFloat(source?.details?.tournmentPrize)) * 100)
       })
     })
-  } else if (source.tournamentPriceList) {
+  }
+  if (source.tournamentPriceList) {
     data.prizeList = source.tournamentPriceList.map(prize => {
       const prizeAmount = this.parseFloat(prize.value?.split(' ')[0])
       return ({
@@ -36,7 +40,7 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
         winPercent: this.parseFloat((prizeAmount / source.details.tournmentPrize) * 100)
       })
     })
-
+    data.clubbedPrizeList = groupByAmountRankClubbing(data.prizeList)
   }
 
   if (source.tournamentPlayerList) {
