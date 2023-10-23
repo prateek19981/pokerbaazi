@@ -1,9 +1,8 @@
 import React, { useEffect, useRef } from "react"
-import { Keyboard, View } from "react-native"
+import { View } from "react-native"
 
-import { AnimationType, CustomPressable, CustomTextInput, Icon } from "@components"
+import { AnimationType, CustomPressable, CustomTextInput, CustomTouchableOpacity, Icon } from "@components"
 import { useTheme } from "@theme"
-import { translate } from "@translate"
 
 import FilterSearchIcon from "../assets/lobby-filter-search-icon.svg"
 
@@ -11,6 +10,8 @@ import { makeStyles } from "./filter-search-input.styles"
 
 interface FilterSearchInputProps {
   onSearchFilter: any
+  placeholder?: string
+  eventOnSearchTap?: () => boolean
 }
 
 const showProps = { display: 'flex', style: { position: 'relative' } }
@@ -21,7 +22,7 @@ export const FilterSearchInput: React.FunctionComponent<FilterSearchInputProps> 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { onSearchFilter } = props
+  const { onSearchFilter, placeholder = '', eventOnSearchTap = null } = props
   const searchQueryRef = useRef(null)
   const clearSearchRef = useRef(null)
 
@@ -31,30 +32,33 @@ export const FilterSearchInput: React.FunctionComponent<FilterSearchInputProps> 
   }
 
   const handleClearSearchButton = useRef(() => {
-    Keyboard.dismiss()
+    // Keyboard.dismiss()
     clearSearchRef.current?.setNativeProps(hideProps)
     searchQueryRef?.current?.setNativeProps({ text: '' })
     onSearchFilter('')
   }).current
 
+  const focusInput = () => searchQueryRef?.current?.focus()
   useEffect(() => {
     handleClearSearchButton()
   }, [])
 
   return (
-    <View style={styles.SearchInputContainer}>
+    <View onStartShouldSetResponderCapture={eventOnSearchTap && eventOnSearchTap} style={styles.SearchInputContainer }>
+      <CustomTouchableOpacity onPress={focusInput} activeOpacity={1} style={styles.IconContainer}>
       <FilterSearchIcon
         height={22}
         width={22}
         style={styles.FilterOverlayIcon}
         fill={isDark ? colors.palette.greyB0B : colors.palette.gray39}
-      />
+        />
+      </CustomTouchableOpacity>
       <View style={styles.InputContainer}>
         <CustomTextInput
           ref={searchQueryRef}
           onChangeText={handleSearchTextChange}
           keyboardType={'default'}
-          placeholder={translate(`tourney.searchInputPlaceholder`)}
+          placeholder={placeholder}
           editable={true}
           style={styles.InputStyle}
           placeholderTextColor={colors.palette.grey69}

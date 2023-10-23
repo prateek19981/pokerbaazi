@@ -55,5 +55,5 @@ export interface CustomFlashListProps {
   onScroll?: any
   showsVerticalScrollIndicator?: boolean
   showsHorizontalScrollIndicator?: boolean
-
+  keyboardShouldPersistTaps?: boolean | "always" | "never" | "handled"
 }

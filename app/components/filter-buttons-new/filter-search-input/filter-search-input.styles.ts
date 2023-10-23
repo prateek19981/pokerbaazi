@@ -11,7 +11,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 42,
     borderWidth: 1,
     borderRadius: 8,
-    paddingHorizontal: 7,
+    paddingRight: 7,
     borderColor: isDark ? colors.palette.blue1C : colors.palette.greyEDE,
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyF5,
     width: Device.screenWidth - 32,
@@ -20,15 +20,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginBottom: 6,
   },
 
+  IconContainer: {
+    paddingLeft: 7,
+    alignSelf: 'stretch',
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+
   InputStyle: {
     fontSize: 13,
     fontFamily: fonts.regular,
     marginBottom: 1,
     lineHeight: 17,
+    height: '100%',
     color: isDark ? colors.palette.whiteFF : colors.palette.gray39
   },
   InputContainer: {
     flex: 1,
+    alignSelf: 'stretch',
     color: colors.inverseBlackWhiteColor
   },
 

@@ -1,9 +1,9 @@
-import React, { useCallback } from 'react'
+import React, { useCallback, useMemo, useState } from 'react'
 import { Alert, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { CustomFlashList, GenericErrorLottie } from '@components'
+import { CustomFlashList, GenericErrorLottie, FilterSearchInput } from '@components'
 import { useStores } from '@models'
 import { GameVariants, TOURNEY_LIST_STATUS, TourneyType } from '@constants'
 import { useTheme } from '@theme'
@@ -11,7 +11,7 @@ import { makeStyles } from './entries.styles'
 import { translate } from '@translate'
 import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
-import { images } from '@utils'
+import { TRACK_EVENTS, images, trackEventCleverTap } from '@utils'
 import { ListLoader } from '../loader/loader'
 import { StackActions } from '@react-navigation/native'
 
@@ -33,18 +33,57 @@ export interface ITournamentUsers {
   walletAmount: number
 }
 
+export interface PlayerEntries{
+  bountyAmount: number,
+  rank: number,
+  status: number,
+  userId: number,
+  userName: string,
+  walletAmount: number
+}
+type PlayerEntriesList = PlayerEntries[] | []
+
 export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((props: EntriesScreenProps) => {
   const store = useStores()
   const navigation = useNavigation()
   const { tourney } = props
-
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const { playerEntriesList, lateRegAvailable, prizeList, remainingPlayers, status, isLoading, winnerList } = store.HomeTourneysDetails
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
+  const [searchInput, setSearchInput] = useState('')
   const currentUser = playerEntriesList?.find(item => Number(item.userId) === Number(store.AuthStore.userId))
   const showPrize = Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && remainingPlayers <= prizeList?.length)
+  const playerEntriesFilteredList: PlayerEntriesList = playerEntriesList.filter((item:PlayerEntries) => (item.userName.toLowerCase()).startsWith(searchInput.toLowerCase()))
+  const isPlayerEntriesListEmpty = playerEntriesList.length === 0
+  const isFilterListAndEmpty = !isPlayerEntriesListEmpty && playerEntriesFilteredList.length === 0
+  let isSearchTappedOnce = false
+
+  const onSearchFilter = (text:string) => {
+    const trimmedText = text.trim()
+    setSearchInput(trimmedText)
+  }
+
+  const onSearchTapped = () => {
+    if (!isSearchTappedOnce) {
+      isSearchTappedOnce = true
+      trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_PLAYER_SEARCH, store.AuthStore, {
+        tournamentId: tourney?.tourneyId || '',
+        tournamentName: tourney?.tourneyName || '',
+      }, true, false)
+    }
+    return false
+  }
+
+  const SearchFilter = useMemo(() => {
+    if (isPlayerEntriesListEmpty) return null
+    return (
+      <View testID={'tournament-player-search'} >
+        <FilterSearchInput onSearchFilter={onSearchFilter} placeholder={translate(`tourney.searchPlaceholderEntries`)} eventOnSearchTap={onSearchTapped} />
+      </View>
+    )
+  }, [isDark, isPlayerEntriesListEmpty])
 
   const navigateToTableNavigator = (item?) => {
     navigation.navigate('PokerTableMain', {
@@ -126,25 +165,39 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
     return renderItem({ item: { ...currentUser, isFooter: true } })
   }, [currentUser])
 
+  const emptyfilteredListProps = {
+    detail: 'No player found',
+    lottieSource: images['image_no_user'],
+    style: styles.NoPlayerImageStyle
+  }
+
+  const emptyPlayerListProps = {
+    detail: 'No participants yet',
+    lottieSource: images['image_no_results'],
+  }
+
   return (
     <View style={styles.Container}>
       {
         isLoading
           ? <ListLoader />
           : <>
+              {SearchFilter}
               <CustomFlashList
-                data={playerEntriesList}
+                keyboardShouldPersistTaps = {'handled'}
+                data={playerEntriesFilteredList}
                 renderItem={renderItem}
                 estimatedItemSize={ITEM_HEIGHT}
                 ListEmptyComponent={() => (
-                  <GenericErrorLottie
-                    detail={'No participants yet'}
-                    lottieSource={images['image_no_results']}
-                    actionText={''}
-                    onPress={null}
-                    isLottie={false}
-                    isImage={true}
-                  />
+                  <View style={styles.ErrorlottieTopMargin}>
+                    <GenericErrorLottie
+                      { ...isFilterListAndEmpty ? emptyfilteredListProps : emptyPlayerListProps}
+                      actionText={''}
+                      onPress={null}
+                      isLottie={false}
+                      isImage={true}
+                      />
+                    </View>
                 )}
                 contentContainerStyle={styles.FlatListContentContainer}
               />

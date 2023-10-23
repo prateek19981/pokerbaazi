@@ -265,7 +265,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
           filters={TOURNEY_FILTERS}
           eventName={TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED}
         />
-         <FilterSearchInput onSearchFilter={onSearchFilter} />
+        <FilterSearchInput onSearchFilter={onSearchFilter} placeholder={ translate(`tourney.searchInputPlaceholder`)} />
       </Animated.View>
     </View>
   ), [isDark])

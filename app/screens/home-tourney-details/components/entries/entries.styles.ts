@@ -48,4 +48,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.grey9D,
     fontFamily: fonts.regular,
   } as TextStyle,
+
+  ErrorlottieTopMargin: {
+    justifyContent: 'center',
+    marginTop: 100
+  } as ViewStyle,
+
+  NoPlayerImageStyle: {
+    height: 172,
+    width: 172
+  }
 })

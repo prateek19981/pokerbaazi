@@ -91,6 +91,8 @@ class RequestTrace {
       const socketUrlWithStatus = requestUrlWithoutQuery + connectionStatus
       const requestTrace = perf().newHttpMetric(socketUrlWithStatus, 'GET')
       await requestTrace.start()
+      // appending a static status code as sockets dont give response code.// warning fix
+      requestTrace.setHttpResponseCode(200)
       this._addAttributesToTrace(requestTrace, attributes)
       await requestTrace.stop()
     } catch (e) {
