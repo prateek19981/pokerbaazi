@@ -5,7 +5,6 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   QuickJoinContainer: {
-    width: '100%',
     alignItems: 'flex-end',
     position: 'absolute',
     bottom: 25 + Device.insetBottom / 2,
@@ -20,7 +19,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   QuickJoinButton: {
     flexDirection: 'row',
-    marginTop: 12,
     width: 120,
     height: 36,
     borderBottomLeftRadius: 100,
