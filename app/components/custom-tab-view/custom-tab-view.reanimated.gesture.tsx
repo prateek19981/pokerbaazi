@@ -8,6 +8,7 @@ import { CustomTabViewProps } from './custom-tab-view.props'
 import { styles } from './custom-tab-view.styles'
 
 const width = Device.screenWidth
+const swipeVelocityMultiplier = Device.isAndroid ? 2 : 1.5
 
 const TabScreen = React.memo((props:any) => {
   const { item, index, isCircular, renderScreen, isFirstTab, isLastTab, currentTabsLength, firstTab, lastTab } = props
@@ -105,7 +106,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
           finalValue = Math.round((scrollX.value - width / 2) / width) * width
         }
       }
-      scrollX.value = withSpring(finalValue, { velocity: (velocityX * 1.5), overshootClamping: true })
+      scrollX.value = withSpring(finalValue, { velocity: (velocityX * swipeVelocityMultiplier), overshootClamping: true })
     })
   , [isCircularRequired])
 
