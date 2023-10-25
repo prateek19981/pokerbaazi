@@ -511,7 +511,7 @@ export const images = {
     require('../../screens/poker-tables/poker-modals/poker-modal-tourney-message/assets/hand-starting-icon.png'),
   ),
   'image_no_money': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-tourney-message/assets/no-money-icon.png')),
-  'image_no_user': getSource(require('../../screens/home-tourney-details/assets/image-no-user.png')),
+  'image_no_user': getSource(require('../../screens/home-tourney-details/assets/image-no-user.webp')),
   'image_in_the_money': getSource(
     require('../../screens/poker-tables/poker-modals/poker-modal-tourney-message/assets/in-the-money-icon.png'),
   ),
