@@ -1,12 +1,16 @@
 [
   {
-    "time": "2023-10-26T06:55:37.115Z",
-    "version": "3.44.0+release.soft",
+    "time": "2023-10-26T12:25:32.759Z",
+    "version": "3.45.0+release.soft",
     "changes": [
-      "Performance improvements & bug fixes"
+      "Cash Battle Royale 4.0 starts on 31st October with a prize pool of over 26 Lacs per day 💰",
+      "Now Hold'em leaderboards will include Super Hold'em format as well 💸",
+      "You can now search for players in a tournament lobby",
+      "Tournament prizes are now organized for your convenience",
+      "Other performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.44.0.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.45.0.apk"
   },
   {
     "time": "2023-10-18T16:28:36.471Z",
