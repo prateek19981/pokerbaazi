@@ -633,11 +633,13 @@ const pokerTableSettingsActions = self => ({
       const SETTINGS = SETTINGS_OPTIONS.showStackInBB
       const VALUE = self.activeTable?.isTourney ? BB_OPTIONS.TOURNEY : BB_OPTIONS.CASH_GAME
 
-      if (!settingOptions[SETTINGS].values.includes(VALUE)) {
-        settingOptions[SETTINGS].values.push(VALUE)
+      let settingValue = [...settingOptions[SETTINGS].values]
+      if (!settingValue.includes(VALUE)) {
+        settingValue.push(VALUE)
       } else {
-        settingOptions[SETTINGS].values = settingOptions[SETTINGS].values.filter((value: string) => value !== VALUE)
+        settingValue = [...settingValue].filter((value: string) => value !== VALUE)
       }
+      settingOptions[SETTINGS].values = settingValue
 
       self.pokerTableSettings.currentSettings = { ...self.pokerTableSettings.currentSettings, ...settingOptions }
     }
