@@ -1,6 +1,4 @@
 import { PokerTableStakeDetails } from '../../poker-table-main/poker-table-main-state.props'
-import { MutableRefObject } from 'react'
-import { ActivityIndicator, View } from 'react-native'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 export interface PokerModalMiniTourneyProps {
@@ -15,6 +13,11 @@ export interface PokerModalMiniTourneyComponentProps {
   error: boolean
   onHide: () => void
   onShow: () => void
-  loaderContainerRef: MutableRefObject<View>
-  loaderRef: MutableRefObject<ActivityIndicator>
+  showLoader: boolean
+  setShowLoader: (arg: boolean) => void
+}
+
+export interface PokerModalMiniTourneyContainerStyleProps {
+  display: 'flex' | 'none' | undefined,
+  position: 'relative' | 'absolute' | undefined,
 }

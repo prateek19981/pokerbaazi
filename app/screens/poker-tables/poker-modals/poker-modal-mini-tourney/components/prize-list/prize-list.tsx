@@ -1,12 +1,12 @@
 import React, { FunctionComponent } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC, FlatList } from '@utils'
+import { convertNumberToCommasKLC } from '@utils'
 import { translate } from '@translate'
-import { CustomText, CustomTouchableOpacity } from '@components'
+import { CustomFlashList, CustomText, CustomTouchableOpacity } from '@components'
 
 import { GameTablePrizeListProps } from './prize-list.props'
-import { styles } from './prize-list.styles'
+import { ITEM_HEIGHT, styles } from './prize-list.styles'
 
 const ListHeader = () => (
   <View style={[styles.HeaderContainer, styles.H30]}>
@@ -43,12 +43,13 @@ export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ clubbedP
     clubbedPrizeList?.length ? (
       <>
         <ListHeader />
-        <FlatList
+        <CustomFlashList
           data={clubbedPrizeList}
           renderItem={renderItem}
+          estimatedItemSize={ITEM_HEIGHT}
           keyExtractor={item => String(item.rank || item.label)}
-          style={styles.ListContainer}
-          contentContainerStyle={styles.FlatListContentContainer}
+          containerStyle={styles.ListContainer}
+          contentContainerStyle={styles.FlashListContentContainer}
         />
       </>
     ) : <EmptyList/>

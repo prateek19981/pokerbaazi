@@ -60,12 +60,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContainer: {
-    flex: 1,
     backgroundColor: colors.palette.black2F
   } as ViewStyle,
 
-  FlatListContentContainer: {
-    paddingBottom: 100,
+  FlashListContentContainer: {
+    paddingBottom: 30,
   } as ViewStyle,
 
   ListFooter: {

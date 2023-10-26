@@ -1,11 +1,11 @@
 import React, { FunctionComponent, useRef } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC, FlatList } from '@utils'
-import { CustomText, CustomTouchableOpacity } from '@components'
+import { convertNumberToCommasKLC } from '@utils'
+import { CustomFlashList, CustomText, CustomTouchableOpacity } from '@components'
 
 import { PokerTableStakeDetails } from '../../../../poker-table-main/poker-table-main-state.props'
-import { styles } from './blind-list.styles'
+import { ITEM_HEIGHT, styles } from './blind-list.styles'
 
 export interface GameTableBlindListProps {
   stakeDetails: PokerTableStakeDetails[],
@@ -23,21 +23,11 @@ const ListHeader = () => (
 
 export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => {
   const { stakeDetails, currentLevel = '' } = props
-  const flatListRef = useRef(null)
 
   const currentLevels = currentLevel.split('/')
   const currentStakeIndex = stakeDetails.findIndex((item) =>
     (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
   )
-
-  const onScrollToIndexFailed = (error: { averageItemLength: number; index: number }) => {
-    flatListRef.current?.scrollToOffset({ offset: error.averageItemLength * error.index, animated: true })
-    setTimeout(() => {
-      if (stakeDetails.length && flatListRef.current) {
-        flatListRef.current.scrollToIndex({ index: error.index, animated: true })
-      }
-    }, 100)
-  }
 
   const renderItem = ({ item }: {item: PokerTableStakeDetails}) => {
     let isHighlight: boolean
@@ -61,16 +51,16 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
   return (
     <>
       <ListHeader/>
-      <FlatList
-        ref={flatListRef}
+      <CustomFlashList
         initialScrollIndex={currentStakeIndex > 0 ? currentStakeIndex : 0}
         data={stakeDetails}
         renderItem={renderItem}
+        estimatedItemSize={ITEM_HEIGHT}
         showsVerticalScrollIndicator={false}
-        onScrollToIndexFailed={onScrollToIndexFailed}
         keyExtractor={item => String(item.level)}
         ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No blind structure available</CustomText>}
-        style={styles.ListContainer}
+        containerStyle={styles.ListContainer}
+        contentContainerStyle={styles.FlashListContentContainer}
       />
     </>
   )

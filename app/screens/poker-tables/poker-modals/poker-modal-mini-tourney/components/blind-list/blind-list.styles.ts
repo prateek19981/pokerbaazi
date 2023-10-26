@@ -50,6 +50,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black2F,
   } as ViewStyle,
 
+  FlashListContentContainer: {
+    paddingBottom: 30,
+  } as ViewStyle,
+
   ListText: {
     fontSize: 12,
     fontFamily: fonts.regular,

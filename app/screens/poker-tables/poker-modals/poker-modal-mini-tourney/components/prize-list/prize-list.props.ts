@@ -1,5 +1,5 @@
 export interface GameTablePrizeListProps {
-  clubbedPrizeList
-  winnerList
-  playerEntriesList
+  clubbedPrizeList: Array<any>
+  winnerList?: any
+  playerEntriesList: Array<any>
 }

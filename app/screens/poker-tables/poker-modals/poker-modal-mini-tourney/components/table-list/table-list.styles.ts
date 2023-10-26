@@ -136,6 +136,10 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black2F,
   } as ViewStyle,
 
+  FlashListContentContainer: {
+    paddingBottom: 30,
+  } as ViewStyle,
+
   TableHeaderText: {
     flex: 0.3,
     alignSelf: 'center',

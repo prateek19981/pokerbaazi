@@ -1,6 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { MODAL_WIDTH } from '../constants'
 
@@ -82,6 +82,36 @@ export const styles = StyleSheet.create({
   LottieError: {
     flex: 1,
     backgroundColor: colors.palette.black11
-  } as ViewStyle
+  } as ViewStyle,
+
+  TabsContainer: {
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  TabBar: {
+    flex: 1,
+    alignItems: 'center',
+    height: 38,
+    marginTop: 0,
+    backgroundColor: colors.palette.black1C
+  } as ViewStyle,
+
+  TabLabelContainer: {
+    flex: 1,
+    justifyContent: 'center'
+  } as ViewStyle,
+
+  TabLabelText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 20
+  } as TextStyle,
+
+  ActiveTabIndicator: {
+    height: 3,
+    width: 45,
+    borderRadius: 4
+  } as ViewStyle,
 
 })
