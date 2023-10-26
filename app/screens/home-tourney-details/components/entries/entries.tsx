@@ -139,7 +139,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
     if (showPrize) {
       if (status === TOURNEY_LIST_STATUS.FINISHED) {
         userPrize = winnerList?.find(prize => Number(item.rank) === Number(prize.rank))
-      } else if (Number(item.status === 0)) {
+      } else if (Number(item.status === TOURNEY_LIST_STATUS.ANNOUNCED)) {
         userPrize = prizeList?.find(prize => Number(item.rank) === Number(prize.rank))
       }
     }

@@ -102,9 +102,9 @@ export const groupByAmountRankClubbing = (tourneyPrizeList : TournamentPrizeList
   if (!tourneyPrizeList.length) {
     return mergedPrizes
   }
-  let currentPrize = tourneyPrizeList[0]
+  let currentPrize = { ...tourneyPrizeList[0] }
   for (let i = 1; i < tourneyPrizeList.length; i++) {
-    const prize = tourneyPrizeList[i]
+    const prize = { ...tourneyPrizeList[i] }
     if (prize.amount === currentPrize.amount) {
       currentPrize.rank += `-${prize.rank}`
     } else {
