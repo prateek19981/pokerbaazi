@@ -31,21 +31,24 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
 
   const mainButtonRef = useRef(null)
   const childButtonsRef = useRef<any>({}).current
-  const scrollRef = useRef(null)
 
   const getFilterPrams = (filter) => ({ ...filter, value: !!filterDetails[filter.key] })
 
-  const filterValues = filters
-    .map(getFilterPrams)
-    .sort((a, b) => {
-      if (filterDetails[a.key] && !filterDetails[b.key]) {
-        return -1
-      }
-      if (filterDetails[b.key] && !filterDetails[a.key]) {
-        return 1
-      }
-      return a.order - b.order
-    })
+  const filterValues = useMemo(() => {
+    return (
+      filters
+        .map(getFilterPrams)
+        .sort((a, b) => {
+          if (filterDetails[a.key] && !filterDetails[b.key]) {
+            return -1
+          }
+          if (filterDetails[b.key] && !filterDetails[a.key]) {
+            return 1
+          }
+          return a.order - b.order
+        })
+    )
+  }, [])
 
   const filterOrder = filterValues.map((filter) => filter.order).join('')
 
@@ -75,7 +78,6 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
 
     await childButtonsRef[filterKey]?.toggleFilter(newValue ? 1 : 0)
     filterDetails.applyFilter({ [filterKey]: newValue })
-    scrollRef?.current?.scrollTo({ x: 0, y: 0, animated: true })
   }
 
   const FilterButtons = useMemo(() => {
@@ -85,7 +87,6 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
         overScrollMode={'always'}
         horizontal={true}
         contentContainerStyle={styles.FilterButtonsScroll}
-        ref={scrollRef}
       >
         { filterValues.map((filter, index) => {
           if (filter.key === 'buyIn')
