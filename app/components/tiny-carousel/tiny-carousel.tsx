@@ -41,23 +41,15 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
     width = Device.windowWidth - 40,
     showPaginationDots = true,
     from = "",
-    showLb = false,
     showHowToPlay = false
   } = props
 
   const itemHeight = height || (width / 5)
 
   let banners = items
-  const { leaderboardConfig } = store.AppStaticConfigStore
   if (showHowToPlay && store?.AppStateStore?.isM0M3User) {
     const homeHowToPlayBanners = store?.AppConfigStore?.homeBanners?.homeHowToPlay || []
     banners = homeHowToPlayBanners.concat(items)
-  } else if (showLb && leaderboardConfig?.showBannerOnCashListing) {
-    banners = [
-      { itemType: LEADERBOARD_TYPE[0] },
-      { itemType: LEADERBOARD_TYPE[1] },
-      { itemType: LEADERBOARD_TYPE[2] }
-    ].concat(items)
   }
 
   const renderTinyItem = ({ item }) => {
