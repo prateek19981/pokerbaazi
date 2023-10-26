@@ -2,21 +2,20 @@ import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomShimmerPlaceholder, CustomText, Icon, CustomPlotlineWidget } from '@components'
+import { CustomFlashList, CustomPlotlineWidget, CustomShimmerPlaceholder, CustomText, Icon, MyRegisteredTourneyListCompact } from '@components'
 import { translate } from '@translate'
 import { AudioPlayer, insertPlotlineWidgets } from '@utils'
 import { useTheme } from '@theme'
 import { config } from '@config'
-
 import { SngListItem } from '../sng-list-item/sng-list-item'
-import { CustomFlashList } from '../../../../components/custom-flash-list'
-
-import { makeStyles } from '../../../../components/tourney-list/tourney-list.styles'
+import { makeStyles } from './sng-list.styles'
+import { LOBBY_TYPE } from '@constants'
 import { useStores } from '@models'
 import { GAME_LIST_TYPE, PLOTLINE_WIDGET_TYPE } from '@constants'
 
 interface SngListProps {
   list?: any
+  registeredTourneyList?: any
   onRefresh: () => void
   isRefreshing: boolean
   isPlaceholderVisible: boolean
@@ -24,6 +23,7 @@ interface SngListProps {
 }
 
 enum TITLE {
+  MY_TOURNEY = -3,
   NO_TITLE = -1,
   LATE_REG = 0,
   STARTING_NEXT = 1,
@@ -38,8 +38,23 @@ const titleDetails = [
   { title: 'Started/Finished', icon: 'started-finished-icon' },
 ]
 
+const SectionTitle = ({ title }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  if (titleDetails[title]) {
+    return (
+      <View style={styles.Content}>
+        <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={colors.palette.gray52} />
+        <CustomText style={styles.ContentValue}>{titleDetails[title].title}</CustomText>
+      </View>
+    )
+  }
+  return null
+}
+
 const SngListComponent: FunctionComponent<SngListProps> = props => {
-  const { isPlaceholderVisible, list, isRefreshing, onRefresh, listType } = props
+  const { isPlaceholderVisible, list, isRefreshing, onRefresh, registeredTourneyList, listType } = props
   const navigation = useNavigation()
   const store = useStores()
   const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore.plotlineConfig
@@ -48,16 +63,7 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const getSectionTitle = (title: string | number) =>
-    titleDetails[title] ? (
-      <View style={styles.Content}>
-        <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={colors.palette.gray52} />
-        <CustomText style={styles.ContentValue}>{titleDetails[title].title}</CustomText>
-      </View>
-    ) : null
-
   const onTourneyPress = useRef(tourney => {
-    AudioPlayer.playClickSound()
     navigation.navigate('HomeTourneyDetails', {
       tourney: {
         status: tourney.status,
@@ -74,18 +80,15 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
   }).current
 
   const renderItem = ({ item }) => {
-    if (item.itemType === PLOTLINE_WIDGET_TYPE) {
+    if (item.itemType === TITLE.NO_TITLE) {
+      return <SngListItem tourney={item} onPress={onTourneyPress} />
+    } else if (item.itemType === TITLE.MY_TOURNEY) {
+      return <MyRegisteredTourneyListCompact registeredTourneyList={registeredTourneyList} isSng={true} lobbyType={LOBBY_TYPE.SNG} />
+    } else if (item.itemType === PLOTLINE_WIDGET_TYPE) {
       return <CustomPlotlineWidget testID={item.testID} />
+    } else {
+      return <SectionTitle title={item.itemType} />
     }
-    return (
-      <>
-        {item.itemType === -1 ? (
-          <SngListItem tourney={item} onPress={onTourneyPress} />
-        ) : (
-          getSectionTitle(item.itemType)
-        )}
-      </>
-    )
   }
   const data = useMemo(() => {
     const lateReg = []
@@ -127,12 +130,17 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
       mergedData.push(...[{ itemType: TITLE.FINISHED }, ...finished])
     }
 
+    // My Tournaments
+    if (registeredTourneyList?.length) {
+      mergedData.unshift({ itemType: TITLE.MY_TOURNEY })
+    }
+
     if (listType === GAME_LIST_TYPE.SIT_AND_GO && sngListWidgets.length && mergedData?.length) {
       return insertPlotlineWidgets(mergedData, sngListWidgets, listType)
     }
 
     return mergedData
-  }, [list])
+  }, [list, registeredTourneyList])
 
   return (
     <View style={styles.Container}>
@@ -146,7 +154,7 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
         emptyListMessage={translate(`emptyStateMessages.noSitAndGosAvailableText`)}
         loaderComponent={
           config.ENABLE_SHIMMER_PLACEHOLDER
-            ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={[styles.ShimmerPlaceholderContainer, styles.ShimmerPlaceholderContainerSng]} />
+            ? <CustomShimmerPlaceholder count={7} style={styles.ShimmerPlaceholder} containerStyle={styles.ShimmerPlaceholderContainer} />
             : null
         }
       />

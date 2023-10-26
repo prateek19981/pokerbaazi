@@ -84,13 +84,27 @@ export const HomeTourneyListModel = types
 
   }))
   .actions(self => ({
-    fetchTourneys: flow(function*(lobbyType: number) {
+    fetchTourneys: flow(function*(lobbyType: number, fetchMyRegisteredTourneys = false) {
+      const fetchListArr = []
       if (!self.isFetching) {
         self.isFetching = true
         self.isFailed = false
-        const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
-        if (response && response.success) {
-          self.setList(response.list)
+
+        fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector.getTableGroupList(lobbyType, 1).then(resolve)))
+        if (fetchMyRegisteredTourneys) {
+          fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector.getRegisteredTourneys(lobbyType, 1).then(resolve)))
+        }
+
+        const result = yield Promise.all(fetchListArr)
+
+        const [tourneyList, registeredTourneyList] = result || []
+
+        if (fetchMyRegisteredTourneys && registeredTourneyList?.success) {
+          self.setRegisteredTourneyList(registeredTourneyList.list)
+        }
+
+        if (tourneyList?.success) {
+          self.setList(tourneyList.list)
         } else {
           self.isFailed = true
         }

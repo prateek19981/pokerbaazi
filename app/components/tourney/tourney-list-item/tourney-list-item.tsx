@@ -21,13 +21,11 @@ import {
   CustomText,
   CustomTouchable,
   CustomTouchableOpacity,
-} from '../custom-native-components'
+} from '../../custom-native-components'
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_TOP_HEIGHT } from './tourney-list-item.styles'
-import PrizeIcon from '../common-assets/tournament-prize-icon.svg'
-import PlayersIcon from '../common-assets/tournament-players-icon.svg'
-import EntryIcon from '../common-assets/tournament-entry-icon.svg'
+import PrizeIcon from '../../common-assets/tournament-prize-icon.svg'
 
 const tournamentCardIconUris = {
   1: images['image_tournament_icon'],
@@ -128,7 +126,7 @@ const BottomContainerData = (props:any) => {
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
 const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props) => {
-  const { tourney, onPress } = props
+  const { tourney, onPress, style } = props
   const {
     tourneyName = '',
     featured,
@@ -208,7 +206,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
         testID={testID}
         useRn={true}
         animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
-        style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }]}
+        style={[styles.CardContainer, !showBottomContainer && { height: TOURNEY_CARD_TOP_HEIGHT }, style]}
         onPress={() => onPress(tourney)}
         // unstable_pressDelay={150}
       >
@@ -223,15 +221,11 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
                 {isPrizeTicket && !isMultiDay && <CustomImage source={images['image_ticket_icon']} style={styles.PrizeTicketIcon}/>}
               </View>
               <View testID={`${testID}-player`} style={styles.TournamentPlayersContainer}>
-                <PlayersIcon width={16} height={16} style={styles.TournamentPlayersIcon} />
+                <CustomImage style={styles.TournamentPlayersIcon} source={images.image_games_tournament_players} />
                 <CustomText style={[styles.TournamentInfoText, styles.TournamentPlayersText]}>{playerCount}</CustomText>
               </View>
               <View testID={`${testID}-entry`} style={styles.TournamentEntryContainer}>
-                {
-                  isEntryTicket
-                    ? <CustomImage style={styles.TournamentEntryIcon} source={images['image_ticket_icon']} />
-                    : <EntryIcon width={16} height={16} style={styles.TournamentEntryIcon} />
-                }
+                <CustomImage style={styles.TournamentEntryIcon} source={isEntryTicket ? images.image_ticket_icon : images.image_games_tournament_entry} />
                 <CustomText style={[styles.TournamentInfoText, isEntryTicket ? styles.TournamentEntryTicketText : styles.TournamentEntryText]}>
                   {isEntryTicket ? `(${translate('tourney.ticket')})` : `₹${convertNumberToCommasKLC(buyIn, true, false, true)}`}
                 </CustomText>

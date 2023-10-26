@@ -7,25 +7,29 @@ import { colors, useTheme } from "@theme"
 import { AudioPlayer, Device, insertPlotlineWidgets, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from "@translate"
 import { useStores } from "@models"
-import { GAME_LIST_TYPE, GameVariants, PLOTLINE_WIDGET_TYPE, TourneyType } from '@constants'
+import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE } from '@constants'
 import { config } from "@config"
 
-import { CustomFlashList } from "../custom-flash-list"
-import { SngListCompact } from "../sng"
-import { CustomText, CustomTouchableOpacity, CustomPlotlineWidget } from "@components"
-import { CustomShimmerPlaceholder } from "../custom-shimmer-placeholder"
-import { TourneyListItem } from "../tourney-list-item"
-import { CustomLinearGradient } from "../custom-linear-gradient"
-import { TinyCarouselReanimated } from "../carousel-reanimated"
-import { Icon } from '../icon'
+import { CustomFlashList } from "../../custom-flash-list"
+import { SngListCompact } from "../../sng"
+import { CustomText, CustomTouchableOpacity } from "../../custom-native-components"
+import { CustomPlotlineWidget } from '../../custom-plotline-widget'
+import { CustomShimmerPlaceholder } from "../../custom-shimmer-placeholder"
+import { TourneyListItem } from "../tourney-list-item/tourney-list-item"
+import { CustomLinearGradient } from "../../custom-linear-gradient"
+import { TinyCarouselReanimated } from "../../carousel-reanimated"
+import { Icon } from '../../icon'
 
-import SectionRedirection from "../common-assets/section-redirection.svg"
+import SectionRedirection from "../../common-assets/section-redirection.svg"
 
-import { FILTERS_CONTAINER_HEIGHT } from "../../screens/home-tourney/home-tourney.styles"
+import { FILTERS_CONTAINER_HEIGHT } from "../../../screens/home-tourney/home-tourney.styles"
 import { TourneysListProps } from "./tourney-list.props"
 import { makeStyles } from "./tourney-list.styles"
+import { MyRegisteredTourneyListCompact } from '../my-registered-tourney-list-compact'
 
 enum TITLE {
+  MY_TOURNEY = -3,
+  SNG_COMPACT = -2,
   NO_TITLE = -1,
   LATE_REG,
   STARTING_NEXT,
@@ -111,8 +115,43 @@ const SngListComponent = observer((props: any) => {
   )
 })
 
+const SectionTitle = ({ title }) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  if (titleDetails[title]) {
+    return (
+      <CustomLinearGradient
+        testID={`games-lobby-tournaments-section-header-${title}`}
+        colors={isDark ? titleDetails[title].darkStyle.background : titleDetails[title].lightStyle.background}
+        useAngle={true}
+        angle={90}
+        style={styles.Content}
+      >
+        <Icon name={titleDetails[title].icon}
+          size={20}
+          style={styles.ContentIcon}
+          color={isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color} />
+        <CustomText style={[styles.ContentValue, { color: isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color }]}>{titleDetails[title].title}</CustomText>
+      </CustomLinearGradient>
+    )
+  }
+  return null
+}
+
 const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
-  const { tourneyList = [], onRefresh, isRefreshing, isPlaceholderVisible, tabFocused, listType, onScrollListener, banners } = props
+  const {
+    tourneyList = [],
+    onRefresh,
+    isRefreshing,
+    isPlaceholderVisible,
+    tabFocused,
+    listType,
+    onScrollListener,
+    banners,
+    registeredTourneyList,
+    lobbyType = LOBBY_TYPE.TOURNEY
+  } = props
 
   const store = useStores()
   const tabFocusedRef = useRef(tabFocused)
@@ -191,8 +230,13 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
         (listType === GAME_LIST_TYPE.FREE_ROLL && sitAndGoConfig?.showInFreerollListing)
       ) {
         const sngIndex = mergedData.findIndex(item => item.itemType === TITLE.STARTING_NEXT)
-        mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: -2 })
+        mergedData.splice(sngIndex === -1 ? 0 : sngIndex, 0, { itemType: TITLE.SNG_COMPACT })
       }
+    }
+
+    // My Tournaments
+    if (registeredTourneyList?.length) {
+      mergedData.unshift({ itemType: TITLE.MY_TOURNEY })
     }
 
     let plotlineTourneyListWidgets: any[]
@@ -212,30 +256,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     }
     return mergedData
 
-  }, [tourneyList])
-
-  const getSectionTitle = (title: string) =>
-    titleDetails[title] ? (
-      <CustomLinearGradient
-        testID={`games-lobby-tournaments-section-header-${title}`}
-        colors={isDark ? titleDetails[title].darkStyle.background : titleDetails[title].lightStyle.background}
-        useAngle={true}
-        angle={90}
-        style={styles.Content}
-      >
-        <Icon
-          name={titleDetails[title].icon}
-          size={20}
-          style={styles.ContentIcon}
-          color={isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color}
-        />
-        <CustomText
-          style={[styles.ContentValue, { color: isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color }]}
-        >
-          {titleDetails[title].title}
-        </CustomText>
-      </CustomLinearGradient>
-    ) : null
+  }, [tourneyList, registeredTourneyList])
 
   const onTourneyPress = useRef((tourney: TourneyType) => {
     AudioPlayer.playClickSound()
@@ -286,9 +307,9 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
   }, [])
 
   const renderItem = ({ item }) => {
-    if (item.itemType === -1) {
+    if (item.itemType === TITLE.NO_TITLE) {
       return <TourneyListItem tourney={item} onPress={onTourneyPress} />
-    } else if (item.itemType === -2) {
+    } else if (item.itemType === TITLE.SNG_COMPACT) {
       return (
         <SngListComponent
           styles={styles}
@@ -301,11 +322,16 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
           }}
         />
       )
+    } else if (item.itemType === TITLE.MY_TOURNEY) {
+      if (!store.HomeTourneysListStore.filterDetails.searchText) {
+        return <MyRegisteredTourneyListCompact registeredTourneyList={registeredTourneyList} lobbyType={lobbyType} />
+      } else {
+        return null
+      }
     } else if (item.itemType === PLOTLINE_WIDGET_TYPE) {
       return <CustomPlotlineWidget testID={item.testID} />
-    }
-    else {
-      return getSectionTitle(item.itemType)
+    } else {
+      return <SectionTitle title={item.itemType} />
     }
   }
 

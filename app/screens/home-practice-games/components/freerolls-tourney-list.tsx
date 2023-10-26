@@ -16,14 +16,14 @@ interface FreerollsTourneyListProps {
 export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListProps> = observer((props) => {
   const store = useStores()
 
-  const { list, isFailed } = store.HomeTourneysListStore
+  const { list, isFailed, registeredTourneyList } = store.HomeTourneysListStore
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
   const fetchTourneyList = useRef(async (isRefreshing = false) => {
     const loaderSetter = isRefreshing ? setRefreshing : setIsLoading
     loaderSetter(true)
-    const isSuccess = await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.PRACTICE_GAME)
+    const isSuccess = await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.PRACTICE_GAME, true)
     if (isSuccess) {
       loaderSetter(false)
     }
@@ -69,9 +69,11 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
               tourneyList={list}
               onRefresh={onTourneyRefresh}
               isRefreshing={isRefreshing}
-              isPlaceholderVisible={isLoading && !list?.length}
+              isPlaceholderVisible={isLoading}
               banners={store?.AppConfigStore?.freeRollList}
               listType={GAME_LIST_TYPE.FREE_ROLL}
+              registeredTourneyList={registeredTourneyList}
+              lobbyType={LOBBY_TYPE.PRACTICE_GAME}
             />)
       }
     </>

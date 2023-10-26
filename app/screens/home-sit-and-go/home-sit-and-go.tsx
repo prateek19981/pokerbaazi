@@ -77,6 +77,8 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   const styles = makeStyles(colors, isDark)
 
   const { isFailed, filteredList, filterDetails } = store.HomeSitAndGoListStore
+  const { registeredTourneyList } = store.HomeTourneysListStore
+
   const sngBanners = store?.AppConfigStore?.sitAndGoList
 
   const [isRefreshing, setRefreshing] = useState(false)
@@ -85,7 +87,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   const fetchTourneyList = useRef(async (isRefreshing = false) => {
     const loaderSetter = isRefreshing ? setRefreshing : setIsLoading
     loaderSetter(true)
-    const isSuccess = await store.HomeSitAndGoListStore.fetchSngList(LOBBY_TYPE.SNG)
+    const isSuccess = await store.HomeSitAndGoListStore.fetchSngList(LOBBY_TYPE.SNG, true)
     if (isSuccess) {
       loaderSetter(false)
     }
@@ -186,12 +188,14 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
             onPress={fetchTourneyList}
           />
           : <SngList
-            list={filteredList}
-            onRefresh={onTourneyRefresh}
-            isRefreshing={isRefreshing}
-            isPlaceholderVisible={isLoading}
-            listType={GAME_LIST_TYPE.SIT_AND_GO}
-          />}
+              list={filteredList}
+              registeredTourneyList={registeredTourneyList}
+              onRefresh={onTourneyRefresh}
+              isRefreshing={isRefreshing}
+              isPlaceholderVisible={isLoading}
+              listType={GAME_LIST_TYPE.SIT_AND_GO}
+            />
+        }
       </>
     </View>
   )

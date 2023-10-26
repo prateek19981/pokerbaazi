@@ -113,7 +113,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   const tooltipRef = useRef(null)
   const isFiltersVisible = useRef(true)
   const scrollYPosition = useRef(0)
-  const { isFailed, filteredList, plsList, nlpList, satelliteList, isFilterModalVisible } = store.HomeTourneysListStore
+  const { isFailed, filteredList, plsList, nlpList, satelliteList, isFilterModalVisible, registeredTourneyList } = store.HomeTourneysListStore
 
   const translateY = useRef(new Animated.Value(0)).current
 
@@ -123,7 +123,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   const fetchTourneyList = useRef(async (isRefreshing = false) => {
     const loaderSetter = isRefreshing ? setRefreshing : setIsLoading
     loaderSetter(true)
-    const isSuccess = await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.TOURNEY)
+    const isSuccess = await store.HomeTourneysListStore.fetchTourneys(LOBBY_TYPE.TOURNEY, true)
     if (isSuccess) {
       loaderSetter(false)
     }
@@ -333,6 +333,8 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
                       isPlaceholderVisible={isLoading}
                       listType={GAME_LIST_TYPE.TOURNAMENT}
                       banners={store?.AppConfigStore?.tournamentList}
+                      registeredTourneyList={registeredTourneyList}
+                      lobbyType={LOBBY_TYPE.TOURNEY}
                     />
                     )
               }

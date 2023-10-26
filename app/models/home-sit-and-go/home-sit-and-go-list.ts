@@ -2,6 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { defaultFilterValues, FilterDetail } from './home-sit-and-go-list-filter'
 import { TOURNEY_DETAILS_STATUS } from '@constants'
+import { withRootStore } from '../extensions'
 
 export const HomeSitAndGoListModel = types
   .model('HomeSitAndGoTablesListModel')
@@ -9,6 +10,7 @@ export const HomeSitAndGoListModel = types
     filterDetails: types.optional(FilterDetail, defaultFilterValues),
   })
   .extend(withEnvironment)
+  .extend(withRootStore)
   .volatile(() => ({
     list: [],
     homeList: [],
@@ -38,14 +40,28 @@ export const HomeSitAndGoListModel = types
     },
   }))
   .actions(self => ({
-    fetchSngList: flow(function*(lobbyType: number) {
+    fetchSngList: flow(function*(lobbyType: number, fetchMyRegisteredTourneys = false) {
+      const fetchListArr = []
       try {
         if (!self.isFetching) {
           self.isFetching = true
           self.isFailed = false
-          const response = yield self.env.lobbyConnector.getTableGroupList(lobbyType, 1)
-          if (response && response.success) {
-            self.setList(response.list)
+
+          fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector.getTableGroupList(lobbyType, 1).then(resolve)))
+          if (fetchMyRegisteredTourneys) {
+            fetchListArr.push(new Promise((resolve) => self.env.lobbyConnector.getRegisteredTourneys(lobbyType, 1).then(resolve)))
+          }
+
+          const result = yield Promise.all(fetchListArr)
+
+          const [tourneyList, registeredTourneyList] = result || []
+
+          if (fetchMyRegisteredTourneys && registeredTourneyList?.success) {
+            self.rootStore?.HomeTourneysListStore?.setRegisteredTourneyList(registeredTourneyList.list)
+          }
+
+          if (tourneyList?.success) {
+            self.setList(tourneyList.list)
           } else {
             self.isFailed = true
           }
