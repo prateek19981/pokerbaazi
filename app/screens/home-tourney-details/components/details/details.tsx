@@ -40,9 +40,9 @@ const customProps = {
 
 const TOOLTIP_ADJ = Device.isAndroid ? -40 : -14
 
-const getInFormat = (value) => [String(value).length === 1 ? `0${value}` : value]
+const getInFormat = (value: number) => [String(value).length === 1 ? `0${value}` : value]
 
-const getTimeHeading = (status) => {
+const getTimeHeading = (status: number) => {
   if ([0, 1].includes(status)) {
     return 'Starting in'
   } else if ([2, 3, 4, 7, 8].includes(status)) {
@@ -54,6 +54,8 @@ const getTimeHeading = (status) => {
   }
   return ''
 }
+
+const singularCheck = (check: boolean) => (check ? 's' : '')
 
 const BlindStructureView = (props: any) => {
   const { styles, onPress } = props
@@ -109,7 +111,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     dealDone,
     tournamentMinPlayers,
     satelliteTourneyCount,
-    setShowStatusSatelliteNudge,
     showSatelliteNudge
   } = store.HomeTourneysDetails
 
@@ -117,10 +118,11 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     return (buyInDetails?.length * 24) + 40
   }, [buyInDetails?.length])
 
-  const [satelliteNudgeStatus, setSatelliteNudgeStatus] = useState(showSatelliteNudge && (satelliteTourneyCount > 0 || parentTourneyDetails.length > 0))
   const [isBuyInToolTipVisible, setBuyInToolTipVisible] = useState(false)
   const [buyInToolTipPosition, setBuyInToolTipPosition] = useState({ top: 0, left: 0 })
-  const buyinContainerRef = useRef(null)
+  const buyInContainerRef = useRef(null)
+
+  const satelliteNudgeStatus = showSatelliteNudge && (satelliteTourneyCount > 0 || parentTourneyDetails.length > 0)
 
   const isTourneyFinished = [5].includes(status)
   let timeDifference = getDateDiffInMilliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm))
@@ -145,7 +147,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   const dealMakingBadgeVisible = dealMakingEnabled && (!isTourneyFinished || dealDone)
 
   const showBuyInToolTip = useRef(() => {
-    buyinContainerRef.current?.measure((x, y, width, height, pageX, pageY) => {
+    buyInContainerRef.current?.measure((_x: number, _y: number, _width: number, height: number, _pageX: number, pageY: number) => {
       setBuyInToolTipPosition({
         top: pageY + TOOLTIP_ADJ + height,
         left: 40,
@@ -158,7 +160,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     setBuyInToolTipVisible(false)
   }).current
 
-  const onTourneyPress = useRef(tourney => {
+  const onTourneyPress = useRef((tourney: TourneyType) => {
     navigation.navigate('HomeTourneyDetails', {
       tourney: {
         status: tourney.status,
@@ -195,7 +197,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
         <View style={styles.ToolTipArrow} />
         <View style={[styles.ToolTipContentContainer, tooltipContentStyle]}>
           <View style={styles.ToolTipContent}>
-            {buyInDetails.map(({ value, type }, index) => {
+            {buyInDetails.map(({ value, type }, index: number) => {
               const valueKLC = index === 4 ? `${value}%` : `₹${convertNumberToCommasKLC(Number(value), true, false, true)}`
               return (
                 <View style={styles.RowContainerSpaced} key={type}>
@@ -225,8 +227,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
       {translate(dealMakingContinue ? `${isSng ? 'sitAndGo' : 'tourney'}.dealHigherRank` : `${isSng ? 'sitAndGo' : 'tourney'}.dealAwardedRank`)}
     </CustomText>
   )
-
-  const singularCheck = (check) => (check ? 's' : '')
 
   const getSpotText = () => {
     if (+status === 8) {
@@ -338,7 +338,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
               {renderTime()}
               <CardView style={styles.FirstCardContainer}>
                 <CustomTouchableOpacity
-                  ref={buyinContainerRef}
+                  ref={buyInContainerRef}
                   testID='games-lobby-tournaments-buy-in'
                   style={styles.ContainerItemsFlexStart}
                   onPress={showBuyInToolTip}
@@ -438,7 +438,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                   </View>
                 </View>
               </CardView>
-              {parentTourneyDetails.map(tourney => (
+              {parentTourneyDetails.map((tourney: TourneyType) => (
                 <CustomTouchableOpacity
                   key={tourney.tourneyId}
                   onPress={() => onTourneyPress(tourney)}
@@ -463,10 +463,7 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
           actionText={'VIEW MORE'}
           containerStyle={styles.NudgeContainer}
           onContainerPress={openSatelliteExplanation}
-          onClose={() => {
-            setSatelliteNudgeStatus(false)
-            setShowStatusSatelliteNudge(false)
-          }}
+          onClose={() => store.HomeTourneysDetails.setShowStatusSatelliteNudge(false)}
         />
       ) : null}
     </View>
