@@ -25,7 +25,12 @@ function processTopUp(this: RoomHandler | SfsConnector, response) {
     this.fireAnimationEvent('table-player-balance', userBalanceDetails)
   }
 
-  if ((this as RoomHandler).roomProperties?.gameType !== GAME_TYPE.All_IN_OR_FOLD || response.id) {
+  if (
+    (
+      (this as RoomHandler).roomProperties?.gameType !== GAME_TYPE.All_IN_OR_FOLD &&
+      String(gameState.topUpMessage).toLowerCase() !== 'topup pending'
+    ) || response.id
+  ) {
     this.fireAnimationEvent('table-top-up-show-status', gameState)
   }
 

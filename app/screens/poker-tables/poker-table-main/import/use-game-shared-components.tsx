@@ -21,6 +21,7 @@ import {
 } from '../../poker-modals'
 
 import { TableTabs } from '../components/table-tabs/table-tabs'
+import { TableTopUpButtonRef } from '../../poker-table-view/components/table-top-up-button/table-top-up-button'
 
 interface Modal {
   show: (arg1?, arg2?, arg3?) => void
@@ -55,6 +56,7 @@ export interface SharedComponentsRef {
   chat: MutableRefObject<Modal>
   leaderboard: MutableRefObject<Modal>
   topUp: MutableRefObject<Modal>
+  topUpButton: MutableRefObject<TableTopUpButtonRef[]>
   tabs: MutableRefObject<Tabs>
   desk: MutableRefObject<any>
   background: MutableRefObject<any>
@@ -82,6 +84,7 @@ export const useGameSharedComponents = function() {
     chat: useRef<Modal>(null),
     leaderboard: useRef<Modal>(null),
     topUp: useRef<Modal>(null),
+    topUpButton: useRef<TableTopUpButtonRef[]>(new Array(3).fill(null)),
     tabs: useRef<Tabs>(null),
     commonModal: useRef<Modal>(null),
     commonModalTableInfo: useRef<Modal>(null),

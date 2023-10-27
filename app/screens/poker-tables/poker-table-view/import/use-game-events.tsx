@@ -1296,11 +1296,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         )?.catch(onCatch)
         // blocks.dealHandStrength?.current?.showPercentage(true, winPercentagesInfo)
       } else if (event === 'table-top-up-show-status') {
-        const snackbarStatus = params?.isTopUpSuccess ? SNACKBAR_STATUS.SUCCESS : SNACKBAR_STATUS.REQUESTED
-        store.ToasterStore.showSnackbar({
-          status: snackbarStatus,
-          error: `${params.topUpMessage}`,
-        }, { translate: false, priority: ToasterPriority.HIGH })
+        if (params?.isTopUpSuccess) {
+          sharedComponents?.topUpButton?.current[table.roomId]?.topUpSuccess()
+        } else {
+          store.ToasterStore.showSnackbar({
+            status: SNACKBAR_STATUS.REQUESTED,
+            error: `${params.topUpMessage}`,
+          }, { translate: false, priority: ToasterPriority.HIGH })
+        }
       } else if (event === 'table-rebuy-status') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.REQUESTED,

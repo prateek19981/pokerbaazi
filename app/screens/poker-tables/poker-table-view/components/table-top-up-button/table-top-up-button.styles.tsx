@@ -23,4 +23,15 @@ export const styles = StyleSheet.create({
     width: TOP_UP_SIZE,
   } as ImageStyle,
 
+  TopUpLottie: {
+    width: TOP_UP_SIZE,
+    height: 100 * Device.tableScale,
+  },
+
+  TopUpLottieContainer: {
+    position: 'absolute',
+    left: 28 * Device.tableScale,
+    transform: [{ rotate: '90deg' }]
+  }
+
 })

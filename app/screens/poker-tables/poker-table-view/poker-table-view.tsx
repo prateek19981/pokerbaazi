@@ -497,7 +497,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
         <TableHandHistoryButton sharedComponents={sharedComponents} table={table}/>
         <TableChatButton sharedComponents={sharedComponents} table={table}/>
-        <TableTopUpButton sharedComponents={sharedComponents} table={table} />
+        <TableTopUpButton ref={(ref) => { sharedComponents.topUpButton.current[roomId] = ref }} sharedComponents={sharedComponents} table={table} />
         <TableRemoveChipsButton sharedComponents={sharedComponents} table={table} />
         {Device.isDebug ? <TableDebugButtons table={table} points={points} blocks={blocks} modals={modals}/> : null}
       </CustomPressable>
