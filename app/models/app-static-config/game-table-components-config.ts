@@ -16,7 +16,6 @@ export const gameTableComponentsConfig = {
   blockWinners: true,
   blockChatsBubble: true,
   blockEmojis: true,
-  blockStatuses: true,
 
   // Modals
   modalUserActionMain: true,

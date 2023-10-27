@@ -15,7 +15,6 @@ import {
   BlockPlayers,
   BlockRabbitCards,
   BlockRit,
-  BlockStatuses,
   BlockTimeExtra,
   BlockTimings,
   BlockUserChips,
@@ -82,7 +81,6 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
     winningHand: useRef(null),
     details: useRef(null),
     rit: useRef(null),
-    status: useRef(null),
     handStrengthMeter: useRef(null),
   }
 
@@ -181,7 +179,6 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
         </View>
         {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
-        {(Device.isRelease || gameTableComponentsConfig.blockStatuses) && <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
       </Animated.View>
       </>
     )

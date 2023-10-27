@@ -131,7 +131,6 @@ export class PlayerPoints {
   private _seats: ReadonlyArray<AnimatedPoint> = []
   private _chips: ReadonlyArray<AnimatedPoint> = []
   private _cards: ReadonlyArray<AnimatedPoint> = []
-  private _status: ReadonlyArray<AnimatedPoint> = []
 
   private _dealers: ReadonlyArray<FloatingPoint> = []
   private _timings: ReadonlyArray<FloatingPoint> = []
@@ -151,8 +150,6 @@ export class PlayerPoints {
   public get seats(): ReadonlyArray<AnimatedPoint> { return this._seats }
   public get chips(): ReadonlyArray<AnimatedPoint> { return this._chips }
   public get cards(): ReadonlyArray<AnimatedPoint> { return this._cards }
-  public get status(): ReadonlyArray<AnimatedPoint> { return this._status }
-
   public get dealers(): ReadonlyArray<FloatingPoint> { return this._dealers }
   public get timings(): ReadonlyArray<FloatingPoint> { return this._timings }
   public get winners(): ReadonlyArray<FloatingPoint> { return this._winners }
@@ -180,7 +177,6 @@ export class PlayerPoints {
 
     this._seats = AnimatedPoint.create(this, tableId, LayoutType.Seat)
     this._chips = AnimatedPoint.create(this, tableId, LayoutType.Chip)
-    this._status = AnimatedPoint.create(this, tableId, LayoutType.Status)
     // this._cards = AnimatedPoint.create(this, tableId, LayoutType.Card)
 
     this._dealers = FloatingPoint.create(this, tableId, LayoutType.Dealer, 1)

@@ -40,6 +40,9 @@ export interface BlockPlayerRef {
   getBountyChip(): BountyChipsRef
   updateBorder: (color?: string) => void
   handStrength: (animate: boolean, types: string[]) => void
+  showAllInTriangle: (animate: boolean) => Promise<void>
+  hideAllInTriangle: (animate: boolean) => Promise<void>
+  resetAllInTriangle: (animate?: boolean) => Promise<void>
 }
 
 export interface BlockPlayersProps {
@@ -69,6 +72,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
   const playerSeatRef = useRef<SeatRef>(null)
   const winTypeRef = useRef<WinTypeRef>(null)
+  // const allInTriangleRef = useRef<AllInTriangleRef>(null)
 
   const params = point.params
   const seatShiftTimeline = point.seatShiftTimeline
@@ -141,6 +145,18 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     getBountyChip: () => bountyChipRef.current,
 
+    showAllInTriangle: async (animate = true) => {
+      // await allInTriangleRef.current?.show(animate)
+    },
+
+    hideAllInTriangle: async (animate = true) => {
+      // await allInTriangleRef.current?.hide(animate)
+    },
+
+    resetAllInTriangle: async (animate = true) => {
+      // await allInTriangleRef.current?.reset(animate)
+    },
+
   }))
 
   const onPressHandler = useCallback(() => {
@@ -153,6 +169,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         <SeatButton duration={DURATION} ref={seatRef} blocksNotInitialized={blocksNotInitialized} />
         <WinType ref={winTypeRef} blocksNotInitialized={blocksNotInitialized} />
         <Seat ref={playerSeatRef} />
+        {/* <AllInTriangle ref={allInTriangleRef} blocksNotInitialized={blocksNotInitialized} point={point} /> */}
       </AnimatedPress>
       <StatusLabels ref={statusRef} style={[styles.Container, containerStyle]} duration={DURATION} blocksNotInitialized={blocksNotInitialized}>
         <BountyChips key={seatIndex} duration={DURATION} ref={bountyChipRef} blocksNotInitialized={blocksNotInitialized}/>

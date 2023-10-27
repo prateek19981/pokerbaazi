@@ -5,7 +5,6 @@ export enum LayoutType {
   Chip = 'chip',
   Card = 'card',
   Dealer = 'dealer',
-  Status = 'status',
 }
 
 export class Layout {
@@ -50,16 +49,6 @@ export class Layout {
       "6": [50, 138, 396, 448, 604, 864],
       "7": [50, 98, 174, 438, 560, 824, 900],
       "8": [50, 98, 174, 394, 448, 604, 824, 900]
-    },
-    "status": {
-      "P": [110, 120, 105, 140, 230],
-      "2": [50, 455],
-      "3": [50, 395, 595],
-      "4": [50, 395, 455, 595],
-      "5": [50, 245, 450, 550, 755],
-      "6": [50, 245, 395, 455, 595, 755],
-      "7": [50, 180, 270, 450, 550, 730, 815],
-      "8": [50, 180, 270, 395, 455, 595, 730, 815]
     },
   }
 
@@ -194,7 +183,7 @@ export class Layout {
   public static getTableConfig(numberOfSeats: number, numberOfCards: number, numberOfPoints: number) {
 
     // Available perimeter types
-    const perimeterTypes = [LayoutType.Seat, LayoutType.Chip, LayoutType.Status, /* LayoutType.Card, */ LayoutType.Dealer]
+    const perimeterTypes = [LayoutType.Seat, LayoutType.Chip, /* LayoutType.Card, */ LayoutType.Dealer]
 
     return perimeterTypes.reduce((result, perimeterType) => {
 

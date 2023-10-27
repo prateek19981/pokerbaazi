@@ -24,7 +24,6 @@ import {
   BlockChatsBubble, BlockChatsBubbleRef,
   BlockPlayers, BlockPlayersRef, BlockPlayerTurnsBadge,
   BlockTimeExtra, BlockTimeExtraRef,
-  BlockStatuses, BlocStatusesRef,
   DeckType,
 } from '../../../app/screens/poker-tables/poker-table-view/blocks'
 
@@ -44,7 +43,6 @@ interface GameBlocks {
   details: React.MutableRefObject<BlockDetailsRef>,
   chatBubble: React.MutableRefObject<BlockChatsBubbleRef>,
   emoji: React.MutableRefObject<BlockEmojisRef>,
-  status: React.MutableRefObject<BlocStatusesRef>,
 }
 
 export const NewTableAnimationStory = (props) => {
@@ -951,20 +949,20 @@ export const NewTableAnimationStory = (props) => {
 
   const StatusUseCase = () => {
     const hide = (animation) => {
-      blocks.status.current.getAll().forEach((status) => {
-        status.hide(animation)
+      blocks.players.current.getAll().forEach((player) => {
+        player.hideAllInTriangle(animation)
       })
     }
 
     const show = (animation) => {
-      blocks.status.current.getAll().forEach((status) => {
-        status.show(animation)
+      blocks.players.current.getAll().forEach((player) => {
+        player.showAllInTriangle(animation)
       })
     }
 
     const reset = (animation) => {
-      blocks.status.current.getAll().forEach((status) => {
-        status.reset(animation)
+      blocks.players.current.getAll().forEach((player) => {
+        player.resetAllInTriangle(animation)
       })
     }
 
@@ -1536,8 +1534,6 @@ export const NewTableAnimationStory = (props) => {
         <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
-        <BlockDetails ref={blocks.details} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>
-        <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
          {tests.renderButtons()}
       </CustomImageBackground>
     )
@@ -1549,16 +1545,18 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <StatusUseCase/>
+            <StatusesUseCase/>
             <PlayerUseCase/>
+            <DealCardsUseCase/>
+            <OpenCardsUseCase/>
             <WinnerUseCase/>
             <DealCardsUseCase/>
             <CardsHandStrengthUseCase/>
             <ChipsUseCase/>
             <BankUseCase/>
             <OpenCardsUseCase/>
-            <StatusUseCase/>
             <RitUseCase/>
-            <StatusesUseCase/>
             <ChatsBubbleUseCase/>
             <TimingUseCase/>
             <DealerUseCase/>

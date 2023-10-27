@@ -582,9 +582,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
         {/* <TestMovingPoints points={points.chips} color={'#FFFFFF'} /> */}
         {/* <TestMovingPoints points={points.dealers} color={'#FF0000'} /> */}
         {/* <TestStaticPoints points={points.tableConfig['card'].points} color={'#FFFFFF'} /> */}
-        {/* <TestMovingPoints points={points.status} color={'#FF0000'} /> */}
         {/* <TestMovingPoints points={points.dealers} color={'#FFFFFF'} /> */}
-        {/* <TestPerimeter points={points} layoutType={LayoutType.Status} color={'red'} /> */}
       </>
     )
   }, [])

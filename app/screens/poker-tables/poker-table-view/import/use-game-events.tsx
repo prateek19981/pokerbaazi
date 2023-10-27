@@ -220,8 +220,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     try {
       const player = blocks.player?.current?.getByIndex(seatId)
 
-      const indicatorStatus = blocks.status?.current?.getByIndex(seatId)
-
       if (!player) return
 
       const playerSeat = player.getSeat()
@@ -252,9 +250,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       if (playerTurnValue.current === status && status !== 'none') return
 
-      if (status === 'allin' && indicatorStatus) {
-        indicatorStatus.show(animate)
-      }
+      // if (status === 'allin') {
+      //   player.showAllInTriangle(animate)
+      // }
 
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy'].includes(status)) {
         await playerStatus.showPlayerTurn(animate, status)
@@ -282,11 +280,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
   }
 
   const statusClean = async (animate, roundResp = false, flipResp = false) => {
-
-    // Hide all-in triangle
-    blocks.status?.current?.getAll()?.forEach((status) => {
-      status.reset(animate)
-    })
 
     const player = blocks.player?.current?.getAll()
     if (!player || !player.length) return Promise.resolve()
@@ -688,6 +681,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             const status = player.getStatus()
             const animArray = [
               player.handStrength(shouldAnimate, []),
+              // player.resetAllInTriangle(shouldAnimateOnReset),
               status.resetBadge(shouldAnimateOnReset),
               status.resetPlayerTurn(shouldAnimateOnReset),
               status.resetBlackout(shouldAnimateOnReset),
@@ -696,9 +690,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               animArray.push(status.resetNote(false))
             }
             await Promise.all(animArray)
-          }) || []),
-          Promise.all(blocks.status?.current?.getAll()?.map(async (status) => {
-            await status.reset(shouldAnimateOnReset)
           }) || [])
         ])?.catch(onCatch)
 
