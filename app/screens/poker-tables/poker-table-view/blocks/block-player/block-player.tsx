@@ -2,7 +2,7 @@ import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle,
 import { Pressable, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { useStores } from '@models'
-import { Device, TOGGLE } from '@utils'
+import { Device } from '@utils'
 
 import { styles } from './block-player.styles'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
@@ -33,7 +33,7 @@ export interface BlockPlayerRef {
   getAvatar?: () => number
   setAvatar?: (avatarId: number) => void
   getVisibility?: () => boolean
-  setVisibility?: (animate: boolean, value: boolean) => Promise<void>
+  setVisibility?: (value: boolean) => Promise<void>
   flip: (animate?: boolean) => Promise<void>
   getSeat(): SeatButtonRef,
   getStatus(): StatusLabelsRef
@@ -123,7 +123,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       return playerSeatRef.current?.getVisibility()
     },
 
-    setVisibility: async (animate, value: boolean | typeof TOGGLE) => {
+    setVisibility: async (value: boolean) => {
       playerSeatRef.current?.setVisibility(value)
     },
 
@@ -166,7 +166,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   return (
     <>
       <AnimatedPress testID={`game-table-block-player-${seatIndex}`} style={[styles.Container, containerStyle]} onPress={onPressHandler} onLongPress={store.PokerTables.formatBalance}>
-        <SeatButton duration={DURATION} ref={seatRef} blocksNotInitialized={blocksNotInitialized} />
+        <SeatButton ref={seatRef} />
         <WinType ref={winTypeRef} blocksNotInitialized={blocksNotInitialized} />
         <Seat ref={playerSeatRef} />
         {/* <AllInTriangle ref={allInTriangleRef} blocksNotInitialized={blocksNotInitialized} point={point} /> */}
