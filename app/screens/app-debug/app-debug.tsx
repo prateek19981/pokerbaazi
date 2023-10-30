@@ -43,7 +43,7 @@ export const AppDebug = observer(() => {
   const { rewardsConfig, biometricsConfig, ngeSelectedEnvConfig, ngeEnvConfig } = store.AppStaticConfigStore
   const { isM0M3User, appSessionCount, resetNotificationValues } = store.AppStateStore
   const { displaySegments, userCurrentSegment } = store.AppConfigStore
-  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled, gameTableDebugEnabled, selectedTabsType } = store.DebuggerStore
+  const { showResourceUsageModal, showDebugButton, showDebugInfo, networkLoggingEnabled, logsEnabled, storyBookEnabled, gameTableDebugEnabled, selectedTabsType } = store.DebuggerStore
   const { publicData, personalData } = store.PokerShuffledStore
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
@@ -168,6 +168,13 @@ export const AppDebug = observer(() => {
       title: 'Debug Button',
       onPress: store.DebuggerStore.toggleDebugButton,
       value: showDebugButton
+    },
+    {
+      key: 'debug-info',
+      type: 'toggle',
+      title: 'Show Debug Info',
+      onPress: store.DebuggerStore.toggleDebugInfo,
+      value: showDebugInfo
     },
     {
       key: 'app-logs',

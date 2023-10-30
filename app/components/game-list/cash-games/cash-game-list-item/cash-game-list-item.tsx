@@ -10,6 +10,7 @@ import { AnimationType, CustomImage, CustomShadowedView, CustomText, CustomTouch
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 
 import { makeStyles } from './cash-game-list-item.styles'
+import { useStores } from '@models'
 
 export interface ListItemProps {
   onPress?: (item: object) => void
@@ -165,6 +166,9 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     anonymous
   } = item
 
+  const store = useStores()
+  const { showDebugInfo } = store.DebuggerStore
+
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
 
   const showFooter = !isPracticeGame && (lbPrize || rit || turbo || rabbit || replayer || anonymous)
@@ -242,7 +246,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       >
         {imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null}
 
-        {newGameEngine && !Device.isRelease ? (
+        {newGameEngine && !Device.isRelease && showDebugInfo ? (
           <CustomText style={styles.TestLabel}>
             {roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}
           </CustomText>

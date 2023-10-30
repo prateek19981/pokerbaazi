@@ -37,10 +37,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 2,
     overflow: 'hidden',
     elevation: 1000,
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   GameTypeBadgeSuperHoldem: {
-    minWidth: 84,
+    minWidth: 90,
   } as ViewStyle,
 
   ActiveBadge: {
@@ -83,11 +85,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   GameTypeBadgeText: {
-    lineHeight: 19,
     textAlign: 'center',
     color: colors.palette.white,
     fontSize: 10,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     textTransform: 'uppercase'
   } as TextStyle,
 
@@ -206,7 +207,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     top: 12,
     left: 8,
-    color: isDark ? colors.inverseWhiteBlackColor : colors.inverseBlackWhiteColor,
+    color: colors.inverseBlackWhiteColor,
   } as TextStyle,
 
   CardViewFlash: {

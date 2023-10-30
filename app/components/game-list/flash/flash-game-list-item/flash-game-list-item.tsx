@@ -9,6 +9,7 @@ import { AnimationType, CustomImage, CustomText, CustomTouchable, CustomTouchabl
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 
 import { makeStyles } from './flash-game-list-item.styles'
+import { useStores } from '@models'
 
 const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
 const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
@@ -153,6 +154,9 @@ const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (prop
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0, coinType = COIN_TYPE.CASH, isRit, roomName, configId, lbPrize } = item
 
+  const store = useStores()
+  const { showDebugInfo } = store.DebuggerStore
+
   const isPracticeGame = coinType === COIN_TYPE.PRACTICE
 
   const showCustomPracticeBadge = isPracticeGame && gameListType === GAME_LIST_TYPE.CASH_GAME
@@ -218,7 +222,7 @@ const FlashGameListItemComponent: React.FunctionComponent<ListItemProps> = (prop
     >
       <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} />
 
-      {!Device.isRelease ? (
+      {!Device.isRelease && showDebugInfo ? (
         <CustomText style={styles.TestLabel}>
           {roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}
         </CustomText>

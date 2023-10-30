@@ -12,6 +12,7 @@ import AofDarkBg from './assets/aof-dark-bg.svg'
 import { AofListItemProps, HomeAllInOrFoldGamesItemInterface } from './aof-game-list-item.props'
 import { AOF_SVG_HEIGHT, AOF_SVG_WIDTH, makeStyles } from './aof-game-list-item.styles'
 import { FadeInLeft } from 'react-native-reanimated'
+import { useStores } from '@models'
 
 const getBlindsText = (item: HomeAllInOrFoldGamesItemInterface) => {
   if (item) {
@@ -82,6 +83,9 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     roomName,
   } = item
 
+  const store = useStores()
+  const { showDebugInfo } = store.DebuggerStore
+
   const onItemPress = useCallback(() => {
     onPress(item)
   }, [item])
@@ -133,7 +137,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
         ? <AofDarkBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
         : <AofBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
       }
-      {!Device.isRelease ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null}
+      {!Device.isRelease && showDebugInfo ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null}
       <CustomImage resizeMode={'contain'} style={styles.AofImageRight} source={images['image_aof_fold_tile']} />
       <CustomImage resizeMode={'contain'} style={styles.AofImageLeft} source={images['image_aof_allin_tile']} />
       <View style={styles.Row}>

@@ -7,6 +7,7 @@ export const DebuggerModel = types
   .model('DebuggerModel')
   .props({
     showDebugButton: true,
+    showDebugInfo: false,
     networkLoggingEnabled: true,
     logsEnabled: false,
     storyBookEnabled: false,
@@ -37,6 +38,10 @@ export const DebuggerModel = types
 
     toggleDebugButton: () => {
       self.showDebugButton = !self.showDebugButton
+    },
+
+    toggleDebugInfo: () => {
+      self.showDebugInfo = !self.showDebugInfo
     },
 
     toggleShowResourceUsageModal: () => {

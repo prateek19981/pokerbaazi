@@ -43,6 +43,7 @@ interface Blocks {
 export const useGameModals = function(table: PokerTableView, sharedComponents?: SharedComponentsRef, handleJoinSimilarTable?: FunctionType) {
   const store = useStores()
   const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
+  const { showDebugInfo } = store.DebuggerStore
 
   const modals = {
     playerAction: useRef<Blocks>(null),
@@ -139,7 +140,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
           : <PokerModalHandStrength modals={modals} table={table} ref={modals.handStrengthMeter} />
       )}
 
-      {(Device.isRelease || gameTableComponentsConfig.modalGameInfo) && !Device.isRelease && <PokerModalGameInfo ref={modals.gameInfo} table={table} />}
+      {(!Device.isRelease && showDebugInfo && gameTableComponentsConfig.modalGameInfo) && <PokerModalGameInfo ref={modals.gameInfo} table={table} />}
 
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
 

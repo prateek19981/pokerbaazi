@@ -57,10 +57,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderRadius: 4,
       overflow: 'hidden',
       elevation: 1000,
+      alignItems: 'center',
+      justifyContent: 'center'
     } as ViewStyle,
 
     GameTypeBadgeSuperHoldem: {
-      minWidth: 84,
+      minWidth: 90,
     } as ViewStyle,
 
     ContentContainer: {
@@ -93,11 +95,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
 
     GameTypeBadgeText: {
-      lineHeight: 19,
       textAlign: 'center',
       color: colors.palette.white,
       fontSize: 10,
-      fontFamily: fonts.regular,
+      fontFamily: fonts.medium,
       textTransform: 'uppercase'
     } as TextStyle,
 
