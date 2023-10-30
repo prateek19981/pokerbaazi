@@ -280,7 +280,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         {FiltersContainer}
       </View>
     )
-  }, [])
+  }, [isDark])
 
   return (
     <View style={styles.Container}>

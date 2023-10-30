@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { StatusBar, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -120,8 +120,11 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
     if (!isFocused) {
       store.BuyinModalStore.setBuyInModalData(null)
       store.BuyinModalStore.setAofModalData(null)
+    } else {
+      StatusBar.setHidden(false)
+      StatusBar.setBarStyle('light-content', false)
     }
-  }, [isFocused])
+  }, [isFocused, isDark])
 
   useEffect(() => {
     if (!(store.PokerTables.isFocused && props?.route?.params?.from !== 'PokerTable')) {
