@@ -3,8 +3,14 @@ import { parseBool } from '@baazi-games/js-common-utils'
 import { StackActions } from '@react-navigation/native'
 import { Storage } from '@baazi-games/rn-utils-storage'
 
-import { FREEROLL_PRACTICE_TABS, GUEST_SCREENS, GAME_LIST_TYPE } from '@constants'
-import { CASH_LOBBY_LISTING_SCREENS, TOURNEY_LISTING_SCREENS, PRACTICE_LOBBY_LISTING_SCREENS } from '../constants/navigation.constants'
+import {
+  CASH_LOBBY_LISTING_SCREENS,
+  FREEROLL_PRACTICE_TABS,
+  GUEST_SCREENS,
+  PRACTICE_LOBBY_LISTING_SCREENS,
+  TOURNEY_LISTING_SCREENS,
+} from '../constants/navigation.constants'
+import { GAME_LIST_TYPE } from '../constants/games.contants'
 import { config } from '@config'
 import { colors } from '@theme'
 import { ChatBot, RNBranch } from '@services'
