@@ -32,13 +32,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FistItemRowContent: {
-    width: '30%',
+    width: '50%',
     marginLeft: 16,
-  } as ViewStyle,
-
-  SecondItemRowContent: {
-    width: '48%',
-    justifyContent: 'center',
   } as ViewStyle,
 
   ThirdItemRowContent: {
