@@ -11,7 +11,7 @@ export interface SeatRef {
   getBalance?: () => string
   setBalance?: (value: string) => void
   updateBorder: (color?: string) => void
-  flip: (animate?: boolean) => Promise<void>
+  flip: () => void
   getAvatar?: () => number
   setAvatar?: (avatarId: number) => void
   getVisibility?: () => boolean
@@ -58,8 +58,8 @@ export const Seat = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
       seatBadgeRef.current?.updateBorder(color)
     },
 
-    flip: async (animate = true): Promise<void> => {
-      seatAvatarRef.current?.flip(animate)
+    flip: () => {
+      seatAvatarRef.current?.flip()
     },
 
     getAvatar: () => {

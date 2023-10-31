@@ -1013,32 +1013,26 @@ export const NewTableAnimationStory = (props) => {
     // }
 
     const update = () => {
-      blocks.players.current.getByIndex(0).getSeat().setType(true, RANDOM)
+      blocks.players.current.getByIndex(0).getSeat().setType(RANDOM)
     }
 
     const hide = () => {
-      blocks.players.current.getAll().forEach(async (player) => {
-        await player.getSeat().setVisibility(false, false)
-        await Promise.all([
-          player.setVisibility(true, false),
-          player.getStatus().showBlackout(true, false)
-        ])
-        await player.getSeat().setVisibility(true, true)
-
+      blocks.players.current.getAll().forEach((player) => {
+        player.setVisibility(false)
+        player.getStatus().showBlackout(false)
       })
     }
 
     const show = () => {
       blocks.players.current.getAll().forEach(async (player) => {
-        await player.getSeat().setVisibility(true, false)
-        await player.setVisibility(true, true)
+        player.setVisibility(true)
       })
     }
 
     const playerRandom = () => {
       blocks.players.current.getAll().forEach((player, index) => {
         player.setAvatar(index + 1)
-        player.getBountyChip().show(true, '888.88')
+        player.getBountyChip().show('888.88')
         player.setUsername(`User-${index}`)
         player.setBalance(`${Math.round(Math.random() * 1000)}L`)
       })
@@ -1046,8 +1040,8 @@ export const NewTableAnimationStory = (props) => {
 
     const userReset = (animation) => {
       blocks.players.current.getAll().forEach((player) => {
-        player.setVisibility(false, false)
-        player.handStrength(animation, [])
+        player.setVisibility(false)
+        player.handStrength([])
       })
     }
 
@@ -1059,20 +1053,20 @@ export const NewTableAnimationStory = (props) => {
 
     const flip = () => {
       blocks.players.current.getAll().forEach((player) => {
-        player.flip(true)
+        player.flip()
       })
     }
 
     const winType = (animation) => {
       blocks.players.current.getAll().forEach((player) => {
-        player.handStrength(animation, ['THREE OF A KIND', 'TWO PAIR'])
+        player.handStrength(['THREE OF A KIND', 'TWO PAIR'])
       })
     }
 
     useEffect(() => {
       if (blocks.players.current) {
         playerRandom()
-        show(0)
+        show()
       }
     }, [])
 
@@ -1545,14 +1539,13 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
-            <StatusUseCase/>
-            <StatusesUseCase/>
             <PlayerUseCase/>
             <DealCardsUseCase/>
+            <CardsHandStrengthUseCase/>
+            <StatusUseCase/>
+            <StatusesUseCase/>
             <OpenCardsUseCase/>
             <WinnerUseCase/>
-            <DealCardsUseCase/>
-            <CardsHandStrengthUseCase/>
             <ChipsUseCase/>
             <BankUseCase/>
             <OpenCardsUseCase/>

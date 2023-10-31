@@ -7,8 +7,8 @@ import { CustomImage, CustomText } from '@components'
 import { View } from 'react-native'
 
 export interface BountyChipsRef {
-  show: (animate: boolean, amount: any) => Promise<void>
-  hide: (animate?: boolean) => Promise<void>
+  show: (amount: any) => void
+  hide: () => void
 }
 
 export interface BountyChipsProps {
@@ -25,14 +25,14 @@ export const BountyChips: React.FunctionComponent<BountyChipsProps> = forwardRef
 
   useImperativeHandle(ref, () => ({
 
-    show: async (animate: boolean, amount: any) => {
+    show: (amount: any) => {
       if (amountValue.current !== amount) {
         amountValue.current = amount
         setAmount(amount)
       }
     },
 
-    hide: async (animate = true) => {
+    hide: () => {
       setAmount('')
     },
 

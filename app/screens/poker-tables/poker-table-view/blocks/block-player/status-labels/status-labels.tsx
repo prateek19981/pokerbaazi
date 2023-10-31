@@ -3,7 +3,7 @@ import { StyleProp, TextInput, ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue } from 'react-native-reanimated'
 
 import { CustomText, ReanimatedCustomImage } from '@components'
-import { Device, images, animateTiming } from '@utils'
+import { Device, images } from '@utils'
 
 import { DURATION_TYPE } from '../../../poker-table-view.config'
 import { styles, PLAYER_WIDTH } from './status-labels.styles'
@@ -33,7 +33,7 @@ export enum StatusLabelsType {
 }
 
 const ICON_SIT_OUT = 'image_sitting_out'
-const ICON_DICONNECT = 'image_disconnected'
+const ICON_DISCONNECT = 'image_disconnected'
 
 type BadgeType = 'sitOut' | 'disconnect'
 
@@ -42,15 +42,15 @@ export type BlockPlayerTurnsBadge = `${StatusLabelsType}`
 export interface StatusLabelsRef {
 
   getVariables?: () => StatusLabelsVars,
-  showPlayerTurn: (animate: boolean, status: BlockPlayerTurnsBadge) => void,
-  showBlackout: (visibility?: boolean, animate?: boolean) => void
-  showBadge: (animate: boolean, visibility: boolean, type?: BadgeType) => void
-  setNoteVisibility: (animate: boolean, visibility: boolean) => void
-  resetNote: (animate?: boolean) => Promise<void>
-  resetBadge: (animate?: boolean) => Promise<void>
-  resetPlayerTurn: (animate?: boolean) => Promise<void>
-  reset: (animate?: boolean) => Promise<void>
-  hide: (animate?: boolean)=> Promise<void>
+  showPlayerTurn: (status: BlockPlayerTurnsBadge) => void,
+  showBlackout: (visibility?: boolean) => void
+  showBadge: (visibility: boolean, type?: BadgeType) => void
+  setNoteVisibility: (visibility: boolean) => void
+  resetNote: () => void
+  resetBadge: () => void
+  resetPlayerTurn: () => void
+  reset: () => void
+  hide: ()=> void
 }
 
 export interface StatusLabelsProps {
@@ -82,10 +82,11 @@ const badges = {
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<StatusLabelsRef>) => {
-  const { style, blocksNotInitialized, duration: DURATION } = props
+  const { style, blocksNotInitialized } = props
 
   const blackoutProgress = useSharedValue(0, true)
   const badgeProgress = useSharedValue(0, true)
+
   const noteIndicatorValue = useSharedValue(0, true)
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
 
@@ -141,7 +142,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       }
     },
 
-    showPlayerTurn: async (animate, status: BlockPlayerTurnsBadge) => {
+    showPlayerTurn: (status: BlockPlayerTurnsBadge) => {
 
       if (!status || status === 'waitingForBlinds') {
         playerTurnValue.current = null
@@ -152,60 +153,48 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       setBadgeData(badges[status] || badges[StatusLabelsType.None])
     },
 
-    showBlackout: async (animate, visibility = true) => {
-      await animateTiming(blackoutProgress, visibility ? 1 : 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
+    showBlackout: (visibility = true) => {
+      blackoutProgress.value = visibility ? 1 : 0
     },
 
-    showBadge: async (animate = true, visibility = true, type = 'sitOut') => {
-      setStatusIcon(images[type === 'disconnect' ? ICON_DICONNECT : ICON_SIT_OUT])
-      await animateTiming(badgeProgress, visibility ? 1 : 0, animate && { duration: DURATION.PLAYER_BADGE_HIDE })
+    showBadge: (visibility = true, type = 'sitOut') => {
+      setStatusIcon(images[type === 'disconnect' ? ICON_DISCONNECT : ICON_SIT_OUT])
+      badgeProgress.value = visibility ? 1 : 0
     },
 
-    setNoteVisibility: async (animate, value = false) => {
-      await animateTiming(noteIndicatorValue, value ? 1 : 0, animate && { duration: value ? DURATION.PLAYER_IMAGE_SHOW : DURATION.PLAYER_IMAGE_HIDE })
+    setNoteVisibility: (value = false) => {
+      noteIndicatorValue.value = value ? 1 : 0
     },
 
-    resetNote: async (animate = true) => {
-      await animateTiming(noteIndicatorValue, 0, animate && { duration: DURATION.RESET })
+    resetNote: () => {
+      noteIndicatorValue.value = 0
     },
 
-    resetBadge: async (animate = true) => {
-      await animateTiming(badgeProgress, 0, animate && { duration: DURATION.RESET })
+    resetBadge: () => {
+      badgeProgress.value = 0
     },
 
-    resetBlackout: async (animate = true) => {
-      await animateTiming(blackoutProgress, 0, animate && { duration: DURATION.RESET })
+    resetBlackout: () => {
+      blackoutProgress.value = 0
     },
 
-    resetPlayerTurn: async (animate = true) => {
+    resetPlayerTurn: () => {
       playerTurnValue.current = null
       setBadgeData(badges[StatusLabelsType.None])
     },
 
-    reset: async (animate = true) => {
-
-      const timingConfig = animate && { duration: DURATION.RESET }
-
-      await Promise.all([
-        animateTiming(blackoutProgress, 0, timingConfig),
-        animateTiming(badgeProgress, 0, timingConfig),
-        animateTiming(noteIndicatorValue, 0, timingConfig)
-      ])
-
+    reset: () => {
+      blackoutProgress.value = 0
+      badgeProgress.value = 0
+      noteIndicatorValue.value = 0
       playerTurnValue.current = null
       setBadgeData(badges[StatusLabelsType.None])
     },
 
-    hide: async (animate = true) => {
-
-      const timingConfig = animate && { duration: DURATION.PLAYER_IMAGE_HIDE }
-
-      await Promise.all([
-        animateTiming(blackoutProgress, 0, timingConfig),
-        animateTiming(badgeProgress, 0, timingConfig),
-        animateTiming(noteIndicatorValue, 0, timingConfig)
-      ])
-
+    hide: () => {
+      blackoutProgress.value = 0
+      badgeProgress.value = 0
+      noteIndicatorValue.value = 0
       playerTurnValue.current = null
       setBadgeData(badges[StatusLabelsType.None])
     },

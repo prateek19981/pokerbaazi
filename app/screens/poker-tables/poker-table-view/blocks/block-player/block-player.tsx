@@ -33,16 +33,16 @@ export interface BlockPlayerRef {
   getAvatar?: () => number
   setAvatar?: (avatarId: number) => void
   getVisibility?: () => boolean
-  setVisibility?: (value: boolean) => Promise<void>
-  flip: (animate?: boolean) => Promise<void>
+  setVisibility?: (value: boolean) => void
+  flip: (animate?: boolean) => void
   getSeat(): SeatButtonRef,
   getStatus(): StatusLabelsRef
   getBountyChip(): BountyChipsRef
   updateBorder: (color?: string) => void
-  handStrength: (animate: boolean, types: string[]) => void
-  showAllInTriangle: (animate: boolean) => Promise<void>
-  hideAllInTriangle: (animate: boolean) => Promise<void>
-  resetAllInTriangle: (animate?: boolean) => Promise<void>
+  handStrength: (types: string[]) => void
+  showAllInTriangle: (animate: boolean) => void
+  hideAllInTriangle: () => void
+  resetAllInTriangle: () => void
 }
 
 export interface BlockPlayersProps {
@@ -123,20 +123,20 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       return playerSeatRef.current?.getVisibility()
     },
 
-    setVisibility: async (value: boolean) => {
+    setVisibility: (value: boolean) => {
       playerSeatRef.current?.setVisibility(value)
     },
 
-    flip: async (animate = true): Promise<void> => {
-      await playerSeatRef.current?.flip(animate)
+    flip: () => {
+      playerSeatRef.current?.flip()
     },
 
     updateBorder: (color?: string) => {
       playerSeatRef.current?.updateBorder(color)
     },
 
-    handStrength: async (animate, types: []) => {
-      await winTypeRef.current?.handStrength(animate, types)
+    handStrength: (types: []) => {
+      winTypeRef.current?.handStrength(types)
     },
 
     getSeat: () => seatRef.current,
@@ -145,16 +145,16 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     getBountyChip: () => bountyChipRef.current,
 
-    showAllInTriangle: async (animate = true) => {
-      // await allInTriangleRef.current?.show(animate)
+    showAllInTriangle: (animate = true) => {
+      // allInTriangleRef.current?.show(animate)
     },
 
-    hideAllInTriangle: async (animate = true) => {
-      // await allInTriangleRef.current?.hide(animate)
+    hideAllInTriangle: () => {
+      // allInTriangleRef.current?.hide()
     },
 
-    resetAllInTriangle: async (animate = true) => {
-      // await allInTriangleRef.current?.reset(animate)
+    resetAllInTriangle: () => {
+      // allInTriangleRef.current?.reset()
     },
 
   }))

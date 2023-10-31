@@ -9,7 +9,7 @@ import { useStores } from '@models'
 const avatarRing = images.image_frame_avatar
 
 export interface SeatAvatarRef {
-  flip: (animate?: boolean) => Promise<void>
+  flip: () => void
   getAvatar?: () => number
   setAvatar?: (avatarId: number) => void
 }
@@ -49,12 +49,10 @@ export const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvata
 
   useImperativeHandle(ref, () => ({
 
-    flip: async (animate = true): Promise<void> => {
+    flip: () => {
       const duration = 250
-
       flipProgress.value = 0
-
-      await animateTiming(flipProgress, 1, animate && { duration, easing: Easing.linear })
+      animateTiming(flipProgress, 1, { duration, easing: Easing.linear })
     },
 
     getAvatar: () => {

@@ -9,9 +9,9 @@ import { getPointCoordinates } from '../../../../import/use-game-points-native'
 import { colors } from '@theme'
 
 export interface AllInTriangleRef {
-  show: (animate: boolean) => Promise<void>
-  hide: (animate: boolean) => Promise<void>
-  reset: (animate?: boolean) => Promise<void>
+  show: (animate: boolean) => void
+  hide: () => void
+  reset: () => void
 }
 
 export interface AllInTriangleProps {
@@ -65,15 +65,15 @@ export const AllInTriangle = forwardRef((props: AllInTriangleProps, ref: Ref<All
 
   useImperativeHandle(ref, () => ({
 
-    show: async (animate = true) => {
-      await animateTiming(rotateTranslate, 1, animate && { duration: DURATION_BLOCKS.PLAYER_STATUS_SHOW })
+    show: (animate = true) => {
+      animateTiming(rotateTranslate, 1, animate && { duration: DURATION_BLOCKS.PLAYER_STATUS_SHOW })
     },
 
-    hide: async (animate = true) => {
+    hide: () => {
       rotateTranslate.value = 0
     },
 
-    reset: async (animate = true) => {
+    reset: () => {
       rotateTranslate.value = 0
     },
   }))

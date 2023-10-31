@@ -8,7 +8,7 @@ import { PLAYER_HEIGHT } from '../../block-player.styles'
 import { DURATION_BLOCKS } from '../../../../poker-table-view.config'
 
 export interface WinTypeRef {
-  handStrength: (animate: boolean, types: string[]) => Promise<void>
+  handStrength: (types: string[]) => void
 }
 
 export interface WinTypeProps {
@@ -42,7 +42,7 @@ export const WinType = forwardRef((props: WinTypeProps, ref: Ref<WinTypeRef>) =>
     }
   }, [])
 
-  const handStrength = useRef(async (animate, types: []) => {
+  const handStrength = useRef((types: []) => {
     const value = types.filter((type: string) => type && type.length)
     const textValue = value.join('\n')
     if (winTypeTextRef.current !== textValue) {
@@ -51,9 +51,9 @@ export const WinType = forwardRef((props: WinTypeProps, ref: Ref<WinTypeRef>) =>
     }
 
     if (value.length) {
-      await animateTiming(typesProgress, 1, animate && { duration: 250, easing: Easing.linear })
+      animateTiming(typesProgress, 1, { duration: 250, easing: Easing.linear })
     } else {
-      await animateTiming(typesProgress, 0, animate && { duration: DURATION_BLOCKS.RESET, easing: Easing.linear })
+      animateTiming(typesProgress, 0, { duration: DURATION_BLOCKS.RESET, easing: Easing.linear })
     }
   }).current
 
