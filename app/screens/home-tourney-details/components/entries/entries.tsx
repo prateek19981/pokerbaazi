@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 
 import { CustomFlashList, GenericErrorLottie, FilterSearchInput } from '@components'
 import { useStores } from '@models'
-import { GameVariants, TOURNEY_LIST_STATUS, TourneyType } from '@constants'
+import { GameVariants, LOBBY_TYPE, TOURNEY_LIST_STATUS, TourneyType } from '@constants'
 import { useTheme } from '@theme'
 import { makeStyles } from './entries.styles'
 import { translate } from '@translate'
@@ -77,7 +77,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
   }
 
   const SearchFilter = useMemo(() => {
-    if (isPlayerEntriesListEmpty) return null
+    if (tourney?.lobbyId === LOBBY_TYPE.SNG || isPlayerEntriesListEmpty) return null
     return (
       <View testID={'tournament-player-search'} >
         <FilterSearchInput onSearchFilter={onSearchFilter} placeholder={translate(`tourney.searchPlaceholderEntries`)} eventOnSearchTap={onSearchTapped} />
