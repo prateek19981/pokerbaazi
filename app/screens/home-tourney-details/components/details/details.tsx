@@ -131,7 +131,8 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     dealDone,
     tournamentMinPlayers,
     satelliteTourneyCount,
-    showSatelliteNudge
+    showSatelliteNudge,
+    isTourneyOnBreak = false,
   } = store.HomeTourneysDetails
 
   const toolTipHeight = useMemo(() => {
@@ -474,7 +475,10 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
                 <CustomText style={styles.TextMinion}>Break in</CustomText>
                 <View style={styles.RowContainerCentered}>
                   <CustomImage source={images['image_alarm_clock']} style={styles.IconStyle} />
-                  <CustomText style={styles.TextParagraph}>{breakIn || ' - '} min</CustomText>
+                  {isTourneyOnBreak
+                    ? <View style={styles.BreakTextContainer}><CustomText style={[styles.TextParagraph, styles.BreakText]}>Tournament is on break</CustomText></View>
+                    : <CustomText style={styles.TextParagraph}>{breakIn || ' - '} min</CustomText>
+                  }
                 </View>
               </View>
               <View style={styles.RowContainer}>

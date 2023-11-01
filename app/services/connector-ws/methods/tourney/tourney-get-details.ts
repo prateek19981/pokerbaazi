@@ -73,6 +73,7 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
     data.tournamentMinPlayers = this.parseInt(mainTourneyDetails.tournamentMinPlayers)
     data.isBonusChipsAllowed = this.parseBool(mainTourneyDetails.promoBalanceAllowed)
     data.remainingPlayers = source.tournamentPlayerList.filter(entry => (parseInt(entry.status) === 1))?.length || 0
+    data.isTourneyOnBreak = this.parseInt(mainTourneyDetails.isBreak) > 0
 
     data.buyIn = this.parseInt(mainTourneyDetails.tournmentBuyIn) + this.parseInt(mainTourneyDetails.tournmentEntryFee) + this.parseInt(mainTourneyDetails.tournmentBountyAmount) + this.parseInt(mainTourneyDetails.tournmentBountyEntryFee)
     data.buyInDetails = getBuyInBreakUp.call(

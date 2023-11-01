@@ -60,7 +60,8 @@ const initialState = {
   dealMakingEnabled: false,
   dealMakingContinue: false,
   dealDone: false,
-  isFinalDay: false
+  isFinalDay: false,
+  isTourneyOnBreak: false
 }
 
 export const HomeTourneyDetailsModel = types

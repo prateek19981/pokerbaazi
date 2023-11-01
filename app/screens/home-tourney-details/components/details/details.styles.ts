@@ -1,5 +1,5 @@
 import { ImageStyle, Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 import { Device } from '@utils'
 
 const BADGE_WIDTH = 120
@@ -117,6 +117,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
+  } as TextStyle,
+
+  BreakTextContainer: {
+    backgroundColor: colors.palette.green04,
+    paddingHorizontal: 10,
+    paddingVertical: 2,
+    borderRadius: 100,
+  } as ViewStyle,
+
+  BreakText: {
+    color: colors.palette.white,
   } as TextStyle,
 
   Container: {
