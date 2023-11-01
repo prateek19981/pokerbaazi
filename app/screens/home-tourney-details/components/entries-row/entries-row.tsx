@@ -1,7 +1,16 @@
 import React, { useRef } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomImageBackground, CustomPressable, CustomText, IconHeader, Icon } from '@components'
+import {
+  CustomImage,
+  CustomImageBackground,
+  CustomPressable,
+  CustomText,
+  IconHeader,
+  Icon,
+  CustomTouchableOpacity,
+  CustomShadowedView,
+} from '@components'
 import { convertNumberToCommasKLC, CustomSvg, fixedToDecimal, images } from '@utils'
 import { colors, useTheme } from '@theme'
 import { ITEM_HEIGHT, makeStyles } from './entries-row.styles'
@@ -189,26 +198,26 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
   }
 
   return (
-    <CustomPressable
-      animated={true}
-      cardView={true}
-      style={[styles.CardContainer, isFadeOut && styles.CardContainerFadeout]}
-      onLongPress={showTableIcon ? onTablePress : onRowPress}
-      onPress={onRowPress}
-    >
-      <RowContent
-        styles={styles}
-        isCurrentUser={isCurrentUser}
-        showTableIcon={showTableIcon}
-        userPrize={userPrize}
-        isBusted={isBusted}
-        onTablePress={onTablePress}
-        onRowPress={onRowPress}
-        walletAmount={item.walletAmount || 0}
-        rank={item.rank || ''}
-        userName={item.userName || ''}
-      />
-      {!showTableIcon ? <View style={[styles.Badge, (!userPrize && isBusted) && styles.BustedBadge]} /> : null}
-    </CustomPressable>
+    <CustomShadowedView>
+      <CustomTouchableOpacity
+        style={[styles.CardContainer, isFadeOut && styles.CardContainerFadeout]}
+        onLongPress={showTableIcon ? onTablePress : onRowPress}
+        onPress={onRowPress}
+      >
+        <RowContent
+          styles={styles}
+          isCurrentUser={isCurrentUser}
+          showTableIcon={showTableIcon}
+          userPrize={userPrize}
+          isBusted={isBusted}
+          onTablePress={onTablePress}
+          onRowPress={onRowPress}
+          walletAmount={item.walletAmount || 0}
+          rank={item.rank || ''}
+          userName={item.userName || ''}
+        />
+        {!showTableIcon ? <View style={[styles.Badge, (!userPrize && isBusted) && styles.BustedBadge]} /> : null}
+      </CustomTouchableOpacity>
+    </CustomShadowedView>
   )
 }

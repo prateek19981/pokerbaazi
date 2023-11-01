@@ -2,8 +2,8 @@ import React, { useCallback } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomFlashList, CustomPressable, CustomText, Icon } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
+import { CustomFlashList, CustomShadowedView, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { TourneyType } from '@constants'
@@ -65,10 +65,8 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
 
   const renderItem = useCallback(({ item }) => {
     return (
-      <View style={styles.ItemContainer}>
-        <CustomPressable
-          cardView={true}
-          animated={false}
+      <CustomShadowedView style={styles.ItemContainer}>
+        <CustomTouchableOpacity
           disabled={true}
           style={styles.CardContainer}
         >
@@ -95,8 +93,8 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
                 </View>
               )
           }
-        </CustomPressable>
-      </View>
+        </CustomTouchableOpacity>
+      </CustomShadowedView>
     )
   }, [prizeAmount])
 

@@ -41,7 +41,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FistItemRowContent: {
-    width: '10%',
+    width: '12%',
     // borderWidth: 1,
     // borderColor: 'red',
     alignItems: 'center',
@@ -49,7 +49,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   SecondItemRowContent: {
-    width: '55%',
+    width: '53%',
     // borderWidth: 1,
     // borderColor: 'red',
     alignItems: 'flex-start',
@@ -102,14 +102,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TextParagraph: {
-    fontSize: 14,
-    lineHeight: 20,
+    fontSize: 12,
     color: isDark ? colors.palette.whiteEA : colors.palette.black,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   TextPrimary: {
-    fontSize: 14,
+    fontSize: 13,
     lineHeight: 20,
     color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     fontFamily: fonts.regular,

@@ -1,11 +1,14 @@
 import { ImageStyle, Insets, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { Device } from '@utils'
 
 const BADGE_WIDTH = 120
 const BADGE_HEIGHT = 24
-const BORDER_RADIUS = 16
+const BORDER_RADIUS = 12
 export const ARROW_SIZE = 12
 export const TOOLTIP_WIDTH = 150
+export const DEAL_TOOLTIP_WIDTH = 200
+export const DEAL_TOOLTIP_HEIGHT = 110
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TimeContainer: {
@@ -111,7 +114,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   TextParagraph: {
-    fontSize: 13,
+    fontSize: 12,
     color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
   } as TextStyle,
@@ -204,10 +207,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 24,
   },
 
-  LinkTextSmall: {
-    fontSize: 11
-  } as TextStyle,
-
   FirstBottomButton: {
     marginBottom: 20,
   } as ViewStyle,
@@ -239,11 +238,46 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
+  SatelliteToContainer: {
+    backgroundColor: colors.cardViewBackgroundColor,
+    marginBottom: 20,
+    height: 60,
+    paddingLeft: 10,
+    borderRadius: BORDER_RADIUS,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.palette.orange43,
+  } as ViewStyle,
+
+  SatelliteToNameContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  SatelliteToImage: {
+    width: 30,
+    height: 30,
+    marginRight: 10,
+  },
+
   LinkText: {
     fontSize: 11,
     color: colors.inverseBlackWhiteColor,
     fontFamily: fonts.regular,
+    width: Device.screenWidth - 32 - 90
   } as TextStyle,
+
+  ParentTournamentName: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+  } as TextStyle,
+
+  Icon: {
+    width: 40,
+  } as ViewStyle,
 
   IconBack: {
     height: 16,
@@ -342,10 +376,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   DealBadgeTooltipText: {
-    fontSize: 10,
-    textAlign: 'center',
-    lineHeight: 15,
-    color: colors.palette.grey3B
+    fontSize: 11,
+    lineHeight: 16,
+    textAlign: 'left',
+    color: colors.palette.white,
+    fontFamily: fonts.medium
   } as TextStyle,
 
   DealBadgeIconContainer: {

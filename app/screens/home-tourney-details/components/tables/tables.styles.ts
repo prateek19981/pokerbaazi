@@ -67,7 +67,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   TextPrimary: {
-    fontSize: 16,
+    fontSize: 14,
     color: isDark ? colors.palette.whiteEA : colors.palette.grey4F,
     fontFamily: fonts.regular,
   } as TextStyle,
@@ -76,7 +76,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    marginLeft: 10,
+    marginLeft: 0,
   } as ViewStyle,
 
   ThirdItemOfRowIcon: {
@@ -86,7 +86,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ThirdItemOfRowText: {
-    fontSize: 16,
+    fontSize: 14,
     color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,

@@ -6,8 +6,9 @@ import {
   CustomFlashList,
   CustomImage,
   CustomImageBackground,
-  CustomPressable,
+  CustomShadowedView,
   CustomText,
+  CustomTouchableOpacity,
   GenericErrorLottie,
   IconHighlightActiveTable,
 } from '@components'
@@ -84,11 +85,9 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
     const opacity = isEmptyTable ? 0.5 : 1
 
     return (
-      <View style={styles.ItemContainer}>
-        <CustomPressable
+      <CustomShadowedView style={styles.ItemContainer}>
+        <CustomTouchableOpacity
           disabled={isEmptyTable}
-          animated={true}
-          cardView={true}
           style={[styles.ItemContentContainer, { opacity }]}
           onPress={() => onTablePress(item)}>
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection='right'/>}
@@ -107,8 +106,8 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
               {minStake}/{maxStake}
             </CustomText>
           </View>
-        </CustomPressable>
-      </View>
+        </CustomTouchableOpacity>
+      </CustomShadowedView>
     )
   }, [])
 

@@ -98,7 +98,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   Paragraph: {
-    fontSize: 14,
+    fontSize: 13,
     fontFamily: fonts.regular,
     color: isDark ? colors.palette.whiteEA : colors.palette.black00
   },

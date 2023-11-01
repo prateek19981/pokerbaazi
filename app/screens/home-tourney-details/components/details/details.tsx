@@ -4,19 +4,27 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import {
-  CardView,
   CustomImage,
+  CustomPressable,
+  CustomShadowedView,
   CustomText,
   CustomTouchableOpacity,
-  IconHeader,
   Icon,
+  IconHeader,
   LinearGradientProgress,
   Nudge,
-  Tooltip,
-  CustomPressable,
   ReactNativeModal,
 } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, Device, getDateDiffInMilliseconds, getMillis, getSplitDateTime, getTimeInHMS, images } from '@utils'
+import {
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  Device,
+  getDateDiffInMilliseconds,
+  getMillis,
+  getSplitDateTime,
+  getTimeInHMS,
+  images,
+} from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
@@ -27,15 +35,10 @@ import PrizeIcon from '../../../../components/common-assets/tournament-prize-ico
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
 import { Loader } from '../loader/loader'
 
-import { ARROW_SIZE, makeStyles, TOOLTIP_WIDTH } from './details.styles'
+import { ARROW_SIZE, DEAL_TOOLTIP_HEIGHT, DEAL_TOOLTIP_WIDTH, makeStyles, TOOLTIP_WIDTH } from './details.styles'
 
 export interface DetailsScreenProps {
   tourney: TourneyType
-}
-
-const customProps = {
-  dropDownHeight: 79,
-  dropDownWidth: 205,
 }
 
 const TOOLTIP_ADJ = Device.isAndroid ? -40 : -14
@@ -70,6 +73,22 @@ const BlindStructureView = (props: any) => {
         style={styles.IconBack}
       />
     </CustomTouchableOpacity>
+  )
+}
+
+const SatelliteToComponent = ({ tourney, styles, onPress }) => {
+  return (
+    <CustomShadowedView>
+      <CustomTouchableOpacity style={styles.SatelliteToContainer} onPress={() => onPress(tourney)}>
+        <View style={styles.SatelliteToNameContainer}>
+          <CustomImage source={images.image_satellite_icon} style={styles.SatelliteToImage} />
+          <CustomText numberOfLines={1} style={styles.LinkText}>
+            Satellite to <CustomText style={styles.ParentTournamentName}>{tourney.tourneyName}</CustomText>
+          </CustomText>
+        </View>
+        <Icon name={'ios-arrow-forward'} size={20} style={styles.Icon} color={colors.palette.orange43} />
+      </CustomTouchableOpacity>
+    </CustomShadowedView>
   )
 }
 
@@ -124,6 +143,10 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
 
   const satelliteNudgeStatus = showSatelliteNudge && (satelliteTourneyCount > 0 || parentTourneyDetails.length > 0)
 
+  const [isDealToolTipVisible, setDealToolTipVisible] = useState(false)
+  const [dealToolTipPosition, setDealToolTipPosition] = useState({ top: 0, left: 0 })
+  const dealContainerRef = useRef(null)
+
   const isTourneyFinished = [5].includes(status)
   let timeDifference = getDateDiffInMilliseconds(Date.now(), getMillis(tourneyStartTime, DATE_FORMAT.MMM_DD_YYYY_HHmm))
   if (isTourneyFinished) {
@@ -160,6 +183,20 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     setBuyInToolTipVisible(false)
   }).current
 
+  const showDealToolTip = useRef(() => {
+    dealContainerRef.current?.measure((x, y, width, height, pageX, pageY) => {
+      setDealToolTipPosition({
+        top: pageY + TOOLTIP_ADJ + height,
+        left: 40,
+      })
+      setDealToolTipVisible(true)
+    })
+  }).current
+
+  const hideDealToolTip = useRef(() => {
+    setDealToolTipVisible(false)
+  }).current
+
   const onTourneyPress = useRef((tourney: TourneyType) => {
     navigation.navigate('HomeTourneyDetails', {
       tourney: {
@@ -181,6 +218,14 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
       left: -20
     } as ViewStyle
   }, [toolTipHeight])
+
+  const dealTooltipContentStyle = useMemo(() => {
+    return {
+      height: DEAL_TOOLTIP_HEIGHT,
+      width: DEAL_TOOLTIP_WIDTH,
+      left: -20
+    } as ViewStyle
+  }, [])
 
   const BuyInBreakup = () => isBuyInToolTipVisible ? (
     <ReactNativeModal isVisible={true} onBackdropPress={hideBuyInToolTip} animationOutTiming={0} animationInTiming={300} animationIn={'fadeIn'} backdropColor={colors.palette.transparent} useNativeDriver={true}>
@@ -211,6 +256,30 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     </ReactNativeModal>
   ) : null
 
+  const DealDetails = () => isDealToolTipVisible ? (
+    <ReactNativeModal isVisible={true} onBackdropPress={hideDealToolTip} animationOutTiming={0} animationInTiming={300} animationIn={'fadeIn'} backdropColor={colors.palette.transparent} useNativeDriver={true}>
+      <CustomPressable
+        animated={false}
+        useRn={false}
+        style={[
+          styles.ToolTipContainer,
+          {
+            top: dealToolTipPosition.top - (ARROW_SIZE / 2),
+            left: dealToolTipPosition.left - ARROW_SIZE,
+          }
+        ]} onPress={hideDealToolTip}>
+        <View style={styles.ToolTipArrow} />
+        <View style={[styles.ToolTipContentContainer, dealTooltipContentStyle]}>
+          <View style={styles.ToolTipContent}>
+            <CustomText style={styles.DealBadgeTooltipText}>
+              {translate(dealMakingContinue ? `${isSng ? 'sitAndGo' : 'tourney'}.dealHigherRank` : `${isSng ? 'sitAndGo' : 'tourney'}.dealAwardedRank`)}
+            </CustomText>
+          </View>
+        </View>
+      </CustomPressable>
+    </ReactNativeModal>
+  ) : null
+
   let timeTitle = ''
   if (lateRegAvailable) {
     timeTitle = ([0, 1].includes(tourneyStatus) || (tourneyStatus === 9 && status === 1))
@@ -221,12 +290,6 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
   } else {
     timeTitle = 'Late registration closed'
   }
-
-  const renderPopover = () => (
-    <CustomText style={styles.DealBadgeTooltipText}>
-      {translate(dealMakingContinue ? `${isSng ? 'sitAndGo' : 'tourney'}.dealHigherRank` : `${isSng ? 'sitAndGo' : 'tourney'}.dealAwardedRank`)}
-    </CustomText>
-  )
 
   const getSpotText = () => {
     if (+status === 8) {
@@ -250,80 +313,72 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
     navigation.navigate('HomeTourneyBlindsModal', { stakeDetails: store.HomeTourneysDetails.stakeDetails })
   }).current
 
-  const renderTime = () => (
-    <CardView style={styles.TimeContainer}>
-      {dealMakingBadgeVisible && <View style={styles.DealBadgeContainer}>
-        <Tooltip
-          closeOnlyOnBackdropPress={true}
-          skipAndroidStatusBar={true}
-          containerStyle={styles.DealBadgeTooltipContainer}
-          backgroundColor={colors.palette.white}
-          overlayColor={colors.palette.transparent}
-          popover={renderPopover()}
-          height={customProps.dropDownHeight}
-          width={customProps.dropDownWidth}>
-          <View style={styles.DealBadgeIconContainer}>
-            <CustomImage source={images['image_deal_icon']} style={styles.DealBadgeImage} />
-            <CustomText style={styles.DealBadgeText}>
-              {translate(dealDone ? 'tourney.dealDone' : 'tourney.dealApplicable')}
-            </CustomText>
-          </View>
-        </Tooltip>
-      </View>}
-      {isSng ? (
-        <View style={styles.ProgressContainer}>
-          <LinearGradientProgress
-            width={Device.screenWidth - 80}
-            progress={(entrants / tourneyMaxEntries) * 100}
-            startColor={colors.palette.orangeE62}
-            endColor={colors.palette.red103}
-          />
-          <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
-            <CustomText style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</CustomText>
-            <CustomText style={styles.EntryTitle}>{`${entrants}/${tourneyMaxEntries}`}</CustomText>
-          </View>
-        </View>
-      ) : (
-        <View style={styles.TimeContentContainer}>
-          <CustomText style={styles.TimeTitle}>{getTimeHeading(status)}</CustomText>
-          <View testID={`games-lobby-tournaments-details-time-starts-in`} style={styles.RowContainer}>
-            <View style={styles.TimeItem}>
-              <CustomText style={styles.TimeDaysText}>{getInFormat(remainsDays)}</CustomText>
-              <CustomText style={styles.TimeName}>DAYS</CustomText>
-            </View>
-            <View style={styles.TimeItem}>
-              <CustomText style={styles.TimeHourText}>{getInFormat(remainsHours)}</CustomText>
-              <CustomText style={styles.TimeName}>HOURS</CustomText>
-            </View>
-            <View style={styles.TimeItem}>
-              <CustomText style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</CustomText>
-              <CustomText style={styles.TimeName}>MINUTES</CustomText>
+  const RenderTime = () => (
+    <CustomShadowedView>
+      <View style={styles.TimeContainer}>
+        {dealMakingBadgeVisible
+          ? <CustomTouchableOpacity ref={dealContainerRef} style={styles.DealBadgeIconContainer} onPress={showDealToolTip}>
+              <CustomImage source={images['image_deal_icon']} style={styles.DealBadgeImage} />
+              <CustomText style={styles.DealBadgeText}>
+                {translate(dealDone ? 'tourney.dealDone' : 'tourney.dealApplicable')}
+              </CustomText>
+            </CustomTouchableOpacity>
+          : null}
+        {isSng ? (
+          <View style={styles.ProgressContainer}>
+            <LinearGradientProgress
+              width={Device.screenWidth - 80}
+              progress={(entrants / tourneyMaxEntries) * 100}
+              startColor={colors.palette.orangeE62}
+              endColor={colors.palette.red103}
+            />
+            <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
+              <CustomText style={[styles.EntryTitle, styles.RedText]}>{getSpotText()}</CustomText>
+              <CustomText style={styles.EntryTitle}>{`${entrants}/${tourneyMaxEntries}`}</CustomText>
             </View>
           </View>
-          <View style={styles.TimeBottomContainer}>
-            <View style={styles.TimeCircleRed} />
-            <CustomText style={styles.TimeTitle}>
-              {timeTitle}
-            </CustomText>
+        ) : (
+          <View style={styles.TimeContentContainer}>
+            <CustomText style={styles.TimeTitle}>{getTimeHeading(status)}</CustomText>
+            <View testID={`games-lobby-tournaments-details-time-starts-in`} style={styles.RowContainer}>
+              <View style={styles.TimeItem}>
+                <CustomText style={styles.TimeDaysText}>{getInFormat(remainsDays)}</CustomText>
+                <CustomText style={styles.TimeName}>DAYS</CustomText>
+              </View>
+              <View style={styles.TimeItem}>
+                <CustomText style={styles.TimeHourText}>{getInFormat(remainsHours)}</CustomText>
+                <CustomText style={styles.TimeName}>HOURS</CustomText>
+              </View>
+              <View style={styles.TimeItem}>
+                <CustomText style={styles.TimeMinutesText}>{getInFormat(remainsMinutes)}</CustomText>
+                <CustomText style={styles.TimeName}>MINUTES</CustomText>
+              </View>
+            </View>
+            <View style={styles.TimeBottomContainer}>
+              <View style={styles.TimeCircleRed} />
+              <CustomText style={styles.TimeTitle}>
+                {timeTitle}
+              </CustomText>
+            </View>
+          </View>
+        )}
+        <View style={styles.RowContainer}>
+          <View style={styles.TimeSecondItem}>
+            <CustomText style={styles.TextMinion}>{currentLevelLabel}</CustomText>
+            <CustomText style={styles.TextParagraph}>{currentLevelValue}</CustomText>
+          </View>
+          <View style={styles.TimeSecondItem}>
+            <CustomText style={styles.TextMinion}>Blinds Up</CustomText>
+            <CustomText style={styles.TextParagraph}>{blindsUp} min</CustomText>
+          </View>
+          <View style={styles.TimeSecondItem}>
+            <CustomText style={styles.TextMinion}>Late Registration</CustomText>
+            <CustomText style={styles.TextParagraph}>{lateRegValue}</CustomText>
           </View>
         </View>
-      )}
-      <View style={styles.RowContainer}>
-        <View style={styles.TimeSecondItem}>
-          <CustomText style={styles.TextMinion}>{currentLevelLabel}</CustomText>
-          <CustomText style={styles.TextParagraph}>{currentLevelValue}</CustomText>
-        </View>
-        <View style={styles.TimeSecondItem}>
-          <CustomText style={styles.TextMinion}>Blinds Up</CustomText>
-          <CustomText style={styles.TextParagraph}>{blindsUp} min</CustomText>
-        </View>
-        <View style={styles.TimeSecondItem}>
-          <CustomText style={styles.TextMinion}>Late Registration</CustomText>
-          <CustomText style={styles.TextParagraph}>{lateRegValue}</CustomText>
-        </View>
+        <BlindStructureView styles={styles} onPress={onBlindStructurePress} />
       </View>
-      <BlindStructureView styles={styles} onPress={onBlindStructurePress} />
-    </CardView>
+    </CustomShadowedView>
   )
 
   const openSatelliteExplanation = () => {
@@ -332,129 +387,122 @@ export const Details: React.FunctionComponent<DetailsScreenProps> = observer(() 
 
   return (
     <View style={styles.Container}>
-        {isLoading ? <Loader /> : (
-          <ScrollView showsVerticalScrollIndicator={false}>
-            <View style={styles.ContentContainer}>
-              {renderTime()}
-              <CardView style={styles.FirstCardContainer}>
-                <CustomTouchableOpacity
-                  ref={buyInContainerRef}
-                  testID='games-lobby-tournaments-buy-in'
-                  style={styles.ContainerItemsFlexStart}
-                  onPress={showBuyInToolTip}
-                  disabled={isEntryTicket}>
-                  <View style={styles.RowContainerCentered}>
+      {isLoading ? <Loader /> : (
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <View style={styles.ContentContainer}>
+            <RenderTime />
+            <CustomShadowedView>
+              <View style={styles.FirstCardContainer}>
+              <CustomTouchableOpacity
+                ref={buyInContainerRef}
+                testID='games-lobby-tournaments-buy-in'
+                style={styles.ContainerItemsFlexStart}
+                onPress={showBuyInToolTip}
+                disabled={isEntryTicket}>
+                <View style={styles.RowContainerCentered}>
+                  {
+                    isEntryTicket
+                      ? <CustomImage source={images['image_ticket_icon']} style={styles.IconStyle} />
+                      : <EntryIcon width={16} height={16} style={styles.IconStyle} />
+                  }
+                  <CustomText style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
                     {
                       isEntryTicket
-                        ? <CustomImage source={images['image_ticket_icon']} style={styles.IconStyle} />
-                        : <EntryIcon width={16} height={16} style={styles.IconStyle} />
+                        ? `(${translate('tourney.ticket')})`
+                        : convertNumberToCommasKLC(Number(buyIn), true, false, true)
                     }
-                    <CustomText style={isEntryTicket ? styles.TextTicketHeadline : styles.TextHeadline}>
-                      {
-                        isEntryTicket
-                          ? `(${translate('tourney.ticket')})`
-                          : convertNumberToCommasKLC(Number(buyIn), true, false, true)
-                      }
-                    </CustomText>
-                  </View>
-                  <View style={styles.RowContainerCentered}>
-                    <CustomText style={styles.TextMinion}>{translate('tourney.buyIn')}</CustomText>
-                    {
-                      !isEntryTicket &&
-                      <View>
-                        <CustomImage style={styles.InfoIcon} source={images['image_info']} />
-                      </View>
-                    }
-                  </View>
-                </CustomTouchableOpacity>
-                 <BuyInBreakup/>
+                  </CustomText>
+                </View>
+                <View style={styles.RowContainerCentered}>
+                  <CustomText style={styles.TextMinion}>{translate('tourney.buyIn')}</CustomText>
+                  {
+                    !isEntryTicket &&
+                    <View>
+                      <CustomImage style={styles.InfoIcon} source={images['image_info']} />
+                    </View>
+                  }
+                </View>
+              </CustomTouchableOpacity>
+                <BuyInBreakup/>
+                <DealDetails />
 
-                <View testID='games-lobby-tournaments-prize' style={styles.ContainerItemsCenter}>
-                  <View style={styles.RowContainerCentered}>
-                    <PrizeIcon width={16} height={16} style={styles.IconStyle} />
-                    <CustomText style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</CustomText>
-                  </View>
-                  <CustomText style={styles.TextMinion}>{translate('tourney.prize')}</CustomText>
+              <View testID='games-lobby-tournaments-prize' style={styles.ContainerItemsCenter}>
+                <View style={styles.RowContainerCentered}>
+                  <PrizeIcon width={16} height={16} style={styles.IconStyle} />
+                  <CustomText style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</CustomText>
                 </View>
-                <View testID='games-lobby-tournaments-entries' style={styles.ContainerItemsFlexEnd}>
-                  <View style={styles.RowContainerCentered}>
-                    <PlayersIcon width={16} height={16} style={styles.IconStyle} />
-                    <CustomText style={styles.TextHeadline}>{entrants}</CustomText>
-                  </View>
-                  <CustomText style={styles.TextMinion}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A Re-buys` : `${(reEntries || '-')} Re-entries`}</CustomText>
+                <CustomText style={styles.TextMinion}>{translate('tourney.prize')}</CustomText>
+              </View>
+              <View testID='games-lobby-tournaments-entries' style={styles.ContainerItemsFlexEnd}>
+                <View style={styles.RowContainerCentered}>
+                  <PlayersIcon width={16} height={16} style={styles.IconStyle} />
+                  <CustomText style={styles.TextHeadline}>{entrants}</CustomText>
                 </View>
-              </CardView>
-              <CardView style={styles.SecondCardContainer}>
-                <View style={styles.RowContainer}>
-                  <View style={styles.ContainerItemsFlexEnd}>
-                    <CustomText style={styles.TextMinion}>Starting Stack</CustomText>
-                  </View>
-                  <View style={styles.CircleContainer}>
-                    <View style={styles.Circle} />
-                  </View>
-                  <View style={styles.ContainerItemsFlexStart}>
-                    <CustomText style={styles.TextMinion}>Average Stack</CustomText>
-                  </View>
-                </View>
-                <View style={styles.RowContainer}>
-                  <View style={styles.ContainerItemsFlexEnd}>
-                    <CustomText style={styles.TextParagraph}>{convertNumberToCommasKLC(startingStake, true, false, true)}</CustomText>
-                  </View>
-                  <View style={styles.InsertView} />
-                  <View style={styles.ContainerItemsFlexStart}>
-                    <CustomText style={styles.TextParagraph}>
-                      {convertNumberToCommasKLC(averageStake || 0, true, false, true) || '-'}
-                    </CustomText>
-                  </View>
-                </View>
-                <View style={styles.BreakInContainer}>
-                  <CustomText style={styles.TextMinion}>Break in</CustomText>
-                  <View style={styles.RowContainerCentered}>
-                    <CustomImage source={images['image_alarm_clock']} style={styles.IconStyle} />
-                    <CustomText style={styles.TextParagraph}>{breakIn || ' - '} min</CustomText>
-                  </View>
-                </View>
-                <View style={styles.RowContainer}>
-                  <View style={styles.ContainerItemsFlexEnd}>
-                    <CustomText style={styles.TextMinion}>Re-entries/Rebuys</CustomText>
-                  </View>
-                  <View style={styles.CircleContainer}>
-                    <View style={styles.Circle} />
-                  </View>
-                  <View style={styles.ContainerItemsFlexStart}>
-                    <CustomText style={styles.TextMinion}>Addons</CustomText>
-                  </View>
-                </View>
-
-                <View style={styles.RowContainer}>
-                  <View style={styles.ContainerItemsFlexEnd}>
-                    <CustomText style={styles.TextParagraph}>
-                      {reBuyInCount} until level {rebuyEndLevel}
-                    </CustomText>
-                  </View>
-                  <View style={styles.InsertView} />
-                  <View style={styles.ContainerItemsFlexStart}>
-                    <CustomText style={styles.TextParagraph}>{addonAvailable ? 'Yes' : 'No'}</CustomText>
-                  </View>
-                </View>
-              </CardView>
-              {parentTourneyDetails.map((tourney: TourneyType) => (
-                <CustomTouchableOpacity
-                  key={tourney.tourneyId}
-                  onPress={() => onTourneyPress(tourney)}
-                  style={styles.FirstBottomButton}
-                >
-                  <View style={styles.FirstBottomButtonContentContainer}>
-                    <CustomText numberOfLines={1} style={[styles.LinkText, tourney.tourneyName?.length > 30 && styles.LinkTextSmall]}>
-                      Satellite to {tourney.tourneyName}
-                    </CustomText>
-                    <Icon name={'ios-arrow-forward'} size={15} color={colors.palette.grey70} />
-                  </View>
-                </CustomTouchableOpacity>
-              ))}
+                <CustomText style={styles.TextMinion}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A Re-buys` : `${(reEntries || '-')} Re-entries`}</CustomText>
+              </View>
             </View>
-          </ScrollView>
-        )}
+            </CustomShadowedView>
+            { (parentTourneyDetails && parentTourneyDetails[0])
+              ? <SatelliteToComponent tourney={parentTourneyDetails[0]} styles={styles} onPress={onTourneyPress} />
+              : null
+            }
+            <CustomShadowedView style={styles.SecondCardContainer}>
+              <View style={styles.RowContainer}>
+                <View style={styles.ContainerItemsFlexEnd}>
+                  <CustomText style={styles.TextMinion}>Starting Stack</CustomText>
+                </View>
+                <View style={styles.CircleContainer}>
+                  <View style={styles.Circle} />
+                </View>
+                <View style={styles.ContainerItemsFlexStart}>
+                  <CustomText style={styles.TextMinion}>Average Stack</CustomText>
+                </View>
+              </View>
+              <View style={styles.RowContainer}>
+                <View style={styles.ContainerItemsFlexEnd}>
+                  <CustomText style={styles.TextParagraph}>{convertNumberToCommasKLC(startingStake, true, false, true)}</CustomText>
+                </View>
+                <View style={styles.InsertView} />
+                <View style={styles.ContainerItemsFlexStart}>
+                  <CustomText style={styles.TextParagraph}>
+                    {convertNumberToCommasKLC(averageStake || 0, true, false, true) || '-'}
+                  </CustomText>
+                </View>
+              </View>
+              <View style={styles.BreakInContainer}>
+                <CustomText style={styles.TextMinion}>Break in</CustomText>
+                <View style={styles.RowContainerCentered}>
+                  <CustomImage source={images['image_alarm_clock']} style={styles.IconStyle} />
+                  <CustomText style={styles.TextParagraph}>{breakIn || ' - '} min</CustomText>
+                </View>
+              </View>
+              <View style={styles.RowContainer}>
+                <View style={styles.ContainerItemsFlexEnd}>
+                  <CustomText style={styles.TextMinion}>Re-entries/Re-buys</CustomText>
+                </View>
+                <View style={styles.CircleContainer}>
+                  <View style={styles.Circle} />
+                </View>
+                <View style={styles.ContainerItemsFlexStart}>
+                  <CustomText style={styles.TextMinion}>Addons</CustomText>
+                </View>
+              </View>
+
+              <View style={styles.RowContainer}>
+                <View style={styles.ContainerItemsFlexEnd}>
+                  <CustomText style={styles.TextParagraph}>
+                    {reBuyInCount} until level {rebuyEndLevel}
+                  </CustomText>
+                </View>
+                <View style={styles.InsertView} />
+                <View style={styles.ContainerItemsFlexStart}>
+                  <CustomText style={styles.TextParagraph}>{addonAvailable ? 'Yes' : 'No'}</CustomText>
+                </View>
+              </View>
+            </CustomShadowedView>
+          </View>
+        </ScrollView>
+      )}
       {(!isLoading && satelliteNudgeStatus) ? (
         <Nudge
           icon={'light_bulb'}

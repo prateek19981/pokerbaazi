@@ -36,6 +36,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginLeft: 16,
   } as ViewStyle,
 
+  SecondItemRowContent: {
+    width: '48%',
+    justifyContent: 'center',
+  } as ViewStyle,
+
   ThirdItemRowContent: {
     width: '40%',
     flexDirection: 'row',
@@ -51,7 +56,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TextPrimary: {
-    fontSize: 15,
+    fontSize: 13,
     color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     fontFamily: fonts.regular,
   } as TextStyle,
@@ -63,8 +68,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   TextPrimaryBlack: {
-    fontSize: 15,
+    fontSize: 14,
     color: isDark ? colors.palette.whiteEA : colors.palette.black27,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  TextPrimaryPercent: {
+    marginLeft: 2,
+    marginTop: 2,
+    fontSize: 10,
+    color: isDark ? colors.palette.whiteA0 : colors.palette.grey47,
     fontFamily: fonts.regular,
   } as TextStyle,
 

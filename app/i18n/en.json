@@ -426,8 +426,8 @@
     "sitAndGoRescheduleDesc": "Due to a technical problem, this sit & go will resume in a new window shortly. Kindly close this table",
     "sitAndTimesUp": "Time's Up",
     "sitAndTimesUpDesc": "Sit & Go will finish when hands on all other tables are completed",
-    "dealHigherRank": "This sit & go supports deal on the final table. Sit & Go will continue once a deal has been made successfully so that the players may play for a higher rank",
-    "dealAwardedRank": "This sit & go supports deal on the final table. Sit & Go will be finished as soon as a deal is reached. Players will be awarded the rank at the time of deal"
+    "dealHigherRank": "Supports deal-making on the final table. Sit & Go will continue once a deal has been made successfully so that the players may play for a higher rank",
+    "dealAwardedRank": "supports deal-making on the final table. Sit & Go will be finished as soon as a deal is reached. Players will be awarded the rank at the time of deal"
   },
 
   "tourney": {
@@ -452,8 +452,8 @@
     "prize": "Prize",
     "dealApplicable": "Deal Applicable",
     "dealDone": "Deal Done",
-    "dealHigherRank": "This tournament supports deal on the final table. Tournament will continue once a deal has been made successfully so that the players may play for a higher rank",
-    "dealAwardedRank": "This tournament supports deal on the final table. Tournament will be finished as soon as a deal is reached. Players will be awarded the rank at the time of deal",
+    "dealHigherRank": "Supports deal-making on the final table. Tournament will continue once a deal has been made successfully so that the players may play for a higher rank",
+    "dealAwardedRank": "Supports deal-making on the final table. Tournament will be finished as soon as a deal is reached. Players will be awarded the rank at the time of deal",
     "canNotOpenEmptyTable": "Can not open empty table!",
     "doesNotSupportNinePlayer": "Current app does not support 9-player tables!",
     "nonEmptyTableNotFound": "Could not pick a non-empty random table!",
