@@ -102,7 +102,6 @@ const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTou
                     prizeList,
                     remainingPlayers: tourneyDetails?.remainingPlayers,
                     status: tourneyDetails?.status,
-                    tableList,
                     onTablePress
                   }
                 },
@@ -147,7 +146,6 @@ export const PokerModalMiniTourney = forwardRef((_props: PokerModalMiniTourneyPr
   const navigation = useNavigation()
   const table = store.PokerTables.activeTable
   const gameState = table?.c?.gameState || {}
-  const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
   const [data, setData] = useState<MiniTourneyData>(initialState)
 
@@ -169,12 +167,12 @@ export const PokerModalMiniTourney = forwardRef((_props: PokerModalMiniTourneyPr
     loaderRef?.current?.setNativeProps({ animating: true })
   }).current
 
-  const onTablePress = useCallback(async (item: { tableId: any; gameType: any }) => {
-    const isOpenTable = openTablesRoomIds.includes(item.tableId)
+  const onTablePress = useRef(async (tableId) => {
+    const isOpenTable = store.PokerTables.openTablesRoomIds?.includes(tableId)
     if (isOpenTable) {
       miniTourneyRef.current?.hide()
     } else {
-      const { success, data: tableInfo } = await store.PokerTables.activeTable.c.spectateTourneyTable(item.tableId, item.gameType, store.AuthStore.userNickname)
+      const { success, data: tableInfo } = await store.PokerTables.activeTable.c.spectateTourneyTable(tableId, 2, store.AuthStore.userNickname)
       if (success) {
         if (tableInfo && tableInfo.maxPlayers <= 8) {
           if (store.PokerTables.canJoinTables) {
@@ -192,7 +190,7 @@ export const PokerModalMiniTourney = forwardRef((_props: PokerModalMiniTourneyPr
       }
     }
 
-  }, [])
+  }).current
 
   const putData = useRef(() => {
     if (isModalOpen.current && miniTourneyData.current) {

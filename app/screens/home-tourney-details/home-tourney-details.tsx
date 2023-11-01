@@ -183,6 +183,28 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
     navigation.navigate('TourneySatelliteListing')
   }).current
 
+  const openTable = useRef(async (tableId) => {
+    const openTablesRoomIds = store.PokerTables.openTablesRoomIds
+    if (tableId) {
+      const tableInfo = await store.HomeTourneysDetails.observeTable(tableId, store.AuthStore.userNickname)
+      const isOpenTable = openTablesRoomIds.includes(tableInfo.roomId)
+
+      if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
+        navigateToTableNavigator(tableInfo)
+      } else {
+        Alert.alert(
+          translate('commonMessages.maximumTableOpened'),
+          translate('commonMessages.3TablesAllowed'),
+          [
+            { text: translate('commonMessages.gotoMyTables'), onPress: () => { navigateToTableNavigator() } },
+            { text: translate('commonMessages.continue'), onPress: () => { } },
+          ],
+        )
+      }
+    }
+
+  }).current
+
   const onBackButtonPress = () => {
     if (goBackRoute) {
       navigation.dispatch(StackActions.popToTop())
@@ -269,7 +291,7 @@ export const HomeTourneyDetails: React.FunctionComponent<CashGamesModalProps> = 
             ? (
                 <>
                   <View style={styles.NavigatorContainer}>
-                    <HomeTourneyDetailsTopNavigator {...props}/>
+                    <HomeTourneyDetailsTopNavigator openTable={openTable} {...props}/>
                   </View>
                   <Footer
                     satelliteTourneyCount={satelliteTourneyCount}

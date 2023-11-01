@@ -16,6 +16,7 @@ import { ListLoader } from '../loader/loader'
 
 export interface PrizeScreenProps {
   tourney: TourneyType
+  openTable: FunctionType
 }
 
 const RenderHeader = (props: any) => {

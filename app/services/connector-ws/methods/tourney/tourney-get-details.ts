@@ -1,6 +1,21 @@
 import { TourneyConnector } from '../../connector'
 import { groupByAmountRankClubbing } from '@utils'
 
+function getUserEntriesList(this: TourneyConnector, tournamentPlayerList: any[], userTableMapping: any) {
+
+  return tournamentPlayerList?.map((entry) => {
+    return {
+      rank: this.parseInt(entry.rank),
+      walletAmount: this.parseFloat(entry.walletAmount),
+      userName: this.parseString(entry.userName),
+      bountyAmount: parseFloat(entry.bountyAmount),
+      status: parseInt(entry.status),
+      userId: this.parseInt(entry.userId),
+      tableId: userTableMapping[entry.userId] || 0
+    }
+  })
+}
+
 function processMainTourneyDetails(this: TourneyConnector, response: any) {
   const source = response.classObj
   const data: any = { }
@@ -22,15 +37,6 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.dealDone = this.parseBool(source.dealMakingProcessed)
   data.isBonusChipsAllowed = this.parseBool(1)
   data.isFinalDay = this.parseBool(source.childTournamentDetails) && !this.parseBool(source.parentTournamentDetails)
-
-  data.playerEntriesList = source.tournamentPlayerList.map(entry => ({
-    rank: this.parseInt(entry.rank),
-    walletAmount: this.parseFloat(entry.walletAmount),
-    userName: this.parseString(entry.userName),
-    bountyAmount: parseFloat(entry.bountyAmount),
-    status: parseInt(entry.status),
-    userId: this.parseInt(entry.userId),
-  }))
 
   const mainTourneyDetails: any = source.details
 
@@ -87,17 +93,26 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.isUserRegistered = this.parseInt(source.registerType) === 2
   data.ticketAvailable = this.parseBool(source.ticketAvailable)
 
-  source.tournamentTablesList &&
-  (data.tableList = source.tournamentTablesList.map(table => ({
-    playerCount: this.parseInt(table.currentPlayersCount),
-    status: this.parseInt(table.status),
-    maxStake: this.parseInt(table.largestStake),
-    minStake: this.parseInt(table.smallestStake),
-    tourneyId: this.parseInt(table.tournamentId),
-    tableId: this.parseInt(table.tableId),
-    tableName: this.parseString(table.tableName),
-    tournamentUsers: Object.values(table.tournamentUsers),
-  })))
+  const userTableMapping = {}
+
+  if (source.tournamentTablesList) {
+    data.tableList = source.tournamentTablesList.map((table) => {
+      Object.values(table.tournamentUsers).forEach((user) => {
+        userTableMapping[user.userId] = table.tableId
+      })
+      return {
+        playerCount: this.parseInt(table.currentPlayersCount),
+        status: this.parseInt(table.status),
+        maxStake: this.parseInt(table.largestStake),
+        minStake: this.parseInt(table.smallestStake),
+        tourneyId: this.parseInt(table.tournamentId),
+        tableId: this.parseInt(table.tableId),
+        tableName: this.parseString(table.tableName)
+      }
+    })
+  }
+
+  data.playerEntriesList = getUserEntriesList.call(this, source.tournamentPlayerList, userTableMapping)
 
   if (source.childTournamentDetails) {
     data.satelliteTourneyList = source.childTournamentDetails.map(childTourney => ({

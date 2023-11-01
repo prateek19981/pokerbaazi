@@ -8,5 +8,4 @@ export interface RankingListRowProps {
   userPrize: any
   isBusted: boolean
   onTablePress: any
-  tableId: number
 }

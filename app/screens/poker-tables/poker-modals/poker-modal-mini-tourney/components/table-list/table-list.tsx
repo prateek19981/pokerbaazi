@@ -32,7 +32,7 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
       <CustomTouchableOpacity
         disabled={disableTableOpening}
         style={disableTableOpening ? styles.DisabledCardWrapper : styles.CardWrapper}
-        onPress={() => { onTablePress({ tableId: item.tableId, gameType: 2 }) }}
+        onPress={() => { onTablePress(item.tableId) }}
       >
         {isOpenTable && <IconHighlightActiveTable icon='yellow' iconDirection={'left'}/>}
         <View style={styles.TableDetailsContainer}>

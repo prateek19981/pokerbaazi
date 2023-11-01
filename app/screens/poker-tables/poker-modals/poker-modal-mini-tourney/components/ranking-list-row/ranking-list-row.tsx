@@ -71,7 +71,6 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
     userPrize,
     isBusted,
     onTablePress,
-    tableId
   } = props
 
   const isFadeOut = !userPrize && isBusted
@@ -81,16 +80,12 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
       <CustomText style={[styles.RankLabel, isHighlight && styles.HighlightText]}>{item.rank || '-'}</CustomText>
       <CustomText numberOfLines={1} style={[styles.UsernameLabel, isHighlight && styles.HighlightText, !showTableIcon && styles.UsernameLabelMoreFlex, userPrize && styles.UsernameLabelLessFlex]}>{item.userName || '-'}</CustomText>
       {
-        showTableIcon
+        showTableIcon && item.tableId
           ? <CustomPressable
               useRn={true}
               style={styles.TableLabel}
               hitSlop={styles.TableLabelHitSlop}
-              onPress={() => {
-                if (tableId) {
-                  onTablePress({ tableId, gameType: 2 })
-                }
-              }}
+              onPress={() => { onTablePress(item.tableId) }}
             >
             <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle}>
               <IconHeader onPress={null} icon={'header-back'} size={16} color={colors.palette.white} style={styles.IconBack} />

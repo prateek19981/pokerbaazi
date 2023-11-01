@@ -39,6 +39,7 @@ import { ARROW_SIZE, DEAL_TOOLTIP_HEIGHT, DEAL_TOOLTIP_WIDTH, makeStyles, TOOLTI
 
 export interface DetailsScreenProps {
   tourney: TourneyType
+  openTable: FunctionType
 }
 
 const TOOLTIP_ADJ = Device.isAndroid ? -40 : -14

@@ -25,10 +25,12 @@ export interface HomeTourneyDetailsTopNavigatorProps {
       tourney: TourneyType
     }
   }
+  openTable: FunctionType
 }
 
 export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourneyDetailsTopNavigatorProps> = (props) => {
   const { tourney } = props.route?.params || {}
+  const { openTable } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -67,7 +69,7 @@ export const HomeTourneyDetailsTopNavigator: React.FunctionComponent<HomeTourney
             },
           }}
         >
-          {(props) => <Screen {...props} tourney={tourney} />}
+          {(props) => <Screen {...props} tourney={tourney} openTable={openTable} />}
         </Tab.Screen>
       ))}
     </Tab.Navigator>

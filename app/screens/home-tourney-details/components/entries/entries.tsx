@@ -1,36 +1,22 @@
 import React, { useCallback, useMemo, useState } from 'react'
-import { Alert, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
 import { CustomFlashList, GenericErrorLottie, FilterSearchInput } from '@components'
 import { useStores } from '@models'
-import { GameVariants, LOBBY_TYPE, TOURNEY_LIST_STATUS, TourneyType } from '@constants'
+import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TourneyType } from '@constants'
 import { useTheme } from '@theme'
 import { makeStyles } from './entries.styles'
-import { translate } from '@translate'
 import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
 import { TRACK_EVENTS, images, trackEventCleverTap } from '@utils'
 import { ListLoader } from '../loader/loader'
-import { StackActions } from '@react-navigation/native'
+import { translate } from '@translate'
 
 export interface EntriesScreenProps {
   tourney: TourneyType
-}
-
-export interface ITournamentUsers {
-  avatarNumber: string
-  blind: number
-  city: string
-  externalWallet: number
-  playerStatus: number
-  state: string
-  tableIndex: number
-  tournamentId: number
-  userId: number
-  userName: string
-  walletAmount: number
+  openTable: FunctionType
 }
 
 export interface PlayerEntries{
@@ -46,12 +32,12 @@ type PlayerEntriesList = PlayerEntries[] | []
 export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((props: EntriesScreenProps) => {
   const store = useStores()
   const navigation = useNavigation()
-  const { tourney } = props
+
+  const { openTable, tourney } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const { playerEntriesList, lateRegAvailable, prizeList, remainingPlayers, status, isLoading, winnerList } = store.HomeTourneysDetails
-  const openTablesRoomIds = store.PokerTables.openTablesRoomIds
   const [searchInput, setSearchInput] = useState('')
   const currentUser = playerEntriesList?.find(item => Number(item.userId) === Number(store.AuthStore.userId))
   const showPrize = Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && remainingPlayers <= prizeList?.length)
@@ -84,51 +70,6 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
       </View>
     )
   }, [isDark, isPlayerEntriesListEmpty])
-
-  const navigateToTableNavigator = (item?) => {
-    navigation.navigate('PokerTableMain', {
-      openTableIds: [item && {
-        id: item.id,
-        roomId: item.roomId,
-        serverId: item.serverId,
-        tourneyId: item.tourneyId,
-        gameType: item.gameId,
-        lobbyId: item.lobbyId,
-        serverUrl: item.serverUrl,
-        gameId: item.gameId,
-        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
-        numberOfSeats: item.numberOfSeats,
-      }],
-      disableAnimation: true
-    })
-    navigation.dispatch(StackActions.popToTop())
-  }
-
-  const openTable = useCallback(async (userId) => {
-    const tableList = store.HomeTourneysDetails.tableList
-    const userTableInfo = tableList.find((tableInfo) =>
-      tableInfo.tournamentUsers.find((userInfo: ITournamentUsers) => Number(userInfo.userId) === Number(userId)),
-    )
-
-    if (userTableInfo) {
-      const tableInfo = await store.HomeTourneysDetails.observeTable(userTableInfo.tableId, store.AuthStore.userNickname)
-      const isOpenTable = openTablesRoomIds.includes(tableInfo.roomId)
-
-      if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
-        navigateToTableNavigator(tableInfo)
-      } else {
-        Alert.alert(
-          translate('commonMessages.maximumTableOpened'),
-          translate('commonMessages.3TablesAllowed'),
-          [
-            { text: translate('commonMessages.gotoMyTables'), onPress: () => { navigateToTableNavigator() } },
-            { text: translate('commonMessages.continue'), onPress: () => { } },
-          ],
-        )
-      }
-    }
-
-  }, [tourney.tourneyId])
 
   const openCareerProfile = (userId, userName) => {
     navigation.navigate('DrawerMyCareer', { userId, userName })

@@ -125,6 +125,7 @@ export interface PokerTablePlayerDetails {
   userName: string,
   bountyAmount: number,
   status: number,
+  tableId?: number
 }
 
 export interface PokerTableDetails {

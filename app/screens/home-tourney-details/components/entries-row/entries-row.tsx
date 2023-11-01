@@ -24,6 +24,7 @@ export interface EntriesScreenRowProps {
     userName: string
     walletAmount: number
     status: number
+    tableId?: number
   }
   isCurrentUser: boolean
   openCareerProfile: FunctionType
@@ -154,7 +155,7 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
   const { item, openTable, openCareerProfile, isCurrentUser = false, userPrize, showTableIcon = false, isBusted = false, isFadeOut = false } = props
 
   const onTablePress = () => {
-    openTable(item.userId)
+    openTable(item.tableId)
   }
 
   const onRowPress = () => {

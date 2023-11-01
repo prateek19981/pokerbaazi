@@ -10,5 +10,4 @@ export interface RankingListProps {
   remainingPlayers?: number
   status?: number
   onTablePress
-  tableList
 }

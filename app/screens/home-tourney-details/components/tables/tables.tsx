@@ -1,5 +1,5 @@
-import React, { useCallback } from 'react'
-import { Alert, View } from 'react-native'
+import React, { useRef } from 'react'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import {
@@ -14,18 +14,17 @@ import {
 } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { translate } from '@translate'
-import { GameVariants, TourneyType } from '@constants'
+import { TourneyType } from '@constants'
 import { useTheme } from '@theme'
 
 import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
 import { ITEM_HEIGHT, makeStyles } from './tables.styles'
 import { ListLoader } from '../loader/loader'
-import { StackActions } from '@react-navigation/native'
 
 export interface TablesScreenProps {
   tourney: TourneyType,
   navigation: any
+  openTable: FunctionType
 }
 
 export const Tables: React.FunctionComponent<TablesScreenProps> = observer((props: TablesScreenProps) => {
@@ -33,54 +32,18 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { tourney, navigation } = props
+  const { openTable } = props
   const HomeTourneysDetails = store.HomeTourneysDetails
   const tableList = HomeTourneysDetails.tableList
   const isLoading = HomeTourneysDetails.isLoading
-  const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
-  const navigateToTableNavigator = (item?) => {
-    navigation.navigate('PokerTableMain', {
-      openTableIds: [item && {
-        id: item.id,
-        roomId: item.roomId,
-        serverId: item.serverId,
-        tourneyId: item.tourneyId,
-        gameType: item.gameId,
-        lobbyId: item.lobbyId,
-        serverUrl: item.serverUrl,
-        gameId: item.gameId,
-        gameTitle: item.gameId ? GameVariants[item.gameId].toUpperCase() : '',
-        numberOfSeats: item.numberOfSeats,
-      }],
-      disableAnimation: true
-    })
-    navigation.dispatch(StackActions.popToTop())
-  }
-
-  const onTablePress = useCallback(async item => {
-    const tableInfo = await HomeTourneysDetails.observeTable(item.tableId, store.AuthStore.userNickname)
-    const isOpenTable = openTablesRoomIds.includes(tableInfo.roomId)
-
-    if (tableInfo && (store.PokerTables.canJoinTables || isOpenTable)) {
-      navigateToTableNavigator(tableInfo)
-    } else {
-      Alert.alert(
-        translate('commonMessages.maximumTableOpened'),
-        translate('commonMessages.3TablesAllowed'),
-        [
-          { text: translate('commonMessages.gotoMyTables'), onPress: () => { navigateToTableNavigator() } },
-          { text: translate('commonMessages.continue'), onPress: () => { } },
-        ],
-      )
-    }
-  }, [tourney.tourneyId])
-
-  const renderItem = useCallback(({ item }) => {
+  const renderItem = useRef(({ item }) => {
     const tableNumber = item.tableName?.split('#')[1] || 0
     const minStake = convertNumberToCommasKLC(item.minStake, true, false, true)
     const maxStake = convertNumberToCommasKLC(item.maxStake, true, false, true)
     const isEmptyTable = item.status === 0
+
+    const openTablesRoomIds = store.PokerTables.openTablesRoomIds
     const isOpenTable = openTablesRoomIds.includes(item.tableId)
     const opacity = isEmptyTable ? 0.5 : 1
 
@@ -89,7 +52,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
         <CustomTouchableOpacity
           disabled={isEmptyTable}
           style={[styles.ItemContentContainer, { opacity }]}
-          onPress={() => onTablePress(item)}>
+          onPress={() => openTable(item.tableId)}>
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection='right'/>}
           <View style={styles.FirstItemOfRow}>
             <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle} >
@@ -109,7 +72,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
         </CustomTouchableOpacity>
       </CustomShadowedView>
     )
-  }, [])
+  }).current
 
   const renderHeader = () => {
     return (

@@ -15,7 +15,7 @@ const EmptyList = () => (
 )
 
 export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
-  const { isBounty, playerEntriesList, lateRegAvailable, prizeList, remainingPlayers, status, onTablePress, tableList } = props
+  const { isBounty, playerEntriesList, lateRegAvailable, prizeList, remainingPlayers, status, onTablePress } = props
   const store = useStores()
   const table = store.PokerTables.activeTable
   const gameState = table?.c?.gameState || {}
@@ -50,17 +50,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
       }
     }
     const isBusted = item.status === 0 && item.walletAmount === 0
-    const showTableIcon = !userPrize && !isBusted
-
-    let tableId = null
-    if (showTableIcon) {
-      const userTableInfo = tableList?.find((tableInfo) =>
-        tableInfo?.tournamentUsers?.find((userInfo) => userInfo.userId === item.userId),
-      )
-      if (userTableInfo) {
-        tableId = userTableInfo.tableId
-      }
-    }
+    const showTableIcon = !userPrize && !isBusted && item.tableId
 
     return (
       <RankingListRow
@@ -72,7 +62,6 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
         userPrize={userPrize}
         isBusted={isBusted}
         onTablePress={onTablePress}
-        tableId={tableId}
       />
     )
   }
