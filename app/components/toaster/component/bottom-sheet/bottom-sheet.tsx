@@ -1,0 +1,70 @@
+import React, { useCallback, useEffect, useMemo, useRef } from 'react'
+import BottomSheet from '@gorhom/bottom-sheet'
+
+import { useTheme } from '@theme'
+import { makeStyles } from './bottom-sheet.style'
+import { ImageStyle, TextStyle, View, ViewStyle } from 'react-native'
+import { CustomImage, CustomPressable, CustomText } from '@components'
+import { AppHaptics, images } from '@utils'
+import { useStores } from '@models'
+
+interface BottomSheetProps {
+  header: string
+  message: string
+  image: string
+  snaps: Array<string>
+  remove: FunctionType
+  containerStyle: ViewStyle
+  indicatorStyle: ViewStyle
+  contentContainerStyle: ViewStyle
+  headerStyle: TextStyle
+  descriptionStyle: TextStyle
+  imageStyle: ImageStyle
+}
+
+export const BottomSheetDialog: React.FunctionComponent<BottomSheetProps> = (props) => {
+  const {
+    header,
+    message,
+    image,
+    snaps = ['20%'],
+    remove,
+    containerStyle = {},
+    indicatorStyle = {},
+    contentContainerStyle = {},
+    headerStyle = {},
+    descriptionStyle = {},
+    imageStyle = {}
+  } = props
+
+  const snapPoints = useMemo(() => snaps, [])
+
+  const bottomSheetRef = useRef<BottomSheet>(null)
+  const store = useStores()
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
+
+  const closeBottomSheet = useCallback(() => {
+    bottomSheetRef.current?.close()
+  }, [])
+
+  useEffect(() => {
+    if (store.PokerTables.isVibrationSelected) {
+      AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
+    }
+  }, [])
+
+  return (
+    <CustomPressable animated={false} onPress={closeBottomSheet} style={[styles.Container, containerStyle]}>
+      <BottomSheet ref={bottomSheetRef} handleIndicatorStyle={[styles.HandleIndicatorStyle, indicatorStyle]} onClose={remove} enablePanDownToClose={true} snapPoints={snapPoints}>
+        <View style={[styles.ContentContainer, contentContainerStyle]}>
+          <View style={styles.TextContainer}>
+            <CustomText style={[styles.Header, headerStyle]}>{header}</CustomText>
+            <CustomText style={[styles.Message, descriptionStyle]}>{message}</CustomText>
+          </View>
+          <CustomImage style={[styles.SheetImage, imageStyle]} source={images[image]} />
+        </View>
+      </BottomSheet>
+    </CustomPressable>
+  )
+}

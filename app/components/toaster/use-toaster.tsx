@@ -7,10 +7,11 @@ import { Dialog } from './component/dialog/dialog'
 import { Snackbar } from './component/snackbar/snackbar'
 import { DialogWithView } from './component/dialog-with-view/dialog-with-view'
 import { Notification } from './component/notification/notification'
+import { BottomSheetDialog } from './component/bottom-sheet/bottom-sheet'
 
 export const Toaster = observer(({ navigationRef } : any) => {
   const store = useStores()
-  const { snackbars, dialogs, dialogsWithView, notifications } = store.ToasterStore
+  const { snackbars, dialogs, dialogsWithView, notifications, bottomSheetDialogs } = store.ToasterStore
   return (
     <>
       {snackbars.map(t => (
@@ -24,6 +25,14 @@ export const Toaster = observer(({ navigationRef } : any) => {
       ))}
       {notifications.map(notification => (
         <Notification key={notification.messageId} navigationRef={navigationRef} notificationData={notification}/>
+      ))}
+      {bottomSheetDialogs.map(dialog => (
+        <BottomSheetDialog
+          key={dialog.id}
+          navigationRef={navigationRef}
+          remove={() => store.ToasterStore.removeBottomSheetDialog(dialog.id)}
+          {...dialog}
+        />
       ))}
     </>
   )

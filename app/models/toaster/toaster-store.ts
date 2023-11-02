@@ -4,6 +4,7 @@ import { SnackbarDuration, ToasterPriority } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { Device } from '@utils'
+import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
 
 function generateID() {
   let first: any = (Math.random() * 46656) | 0
@@ -84,6 +85,23 @@ interface NotificationData {
   navigation?: any
 }
 
+interface BottomSheetDialog {
+  header: string
+  message: string
+  image: string
+  containerStyle: ViewStyle
+  indicatorStyle: ViewStyle
+  contentContainerStyle: ViewStyle
+  headerStyle: TextStyle
+  descriptionStyle: TextStyle
+  imageStyle: ImageStyle
+}
+
+interface BottomSheetOptions {
+  translate?: boolean
+  priority?: number
+}
+
 const toasterActions = self => ({
   addSnackbar: (message: string, status: string, autoHide: boolean, duration: number) => {
     const alreadyExistIndex = self.snackbars.findIndex((s) => s.message === message)
@@ -136,6 +154,44 @@ const toasterActions = self => ({
 
   removeDialogWithView: id => {
     self.dialogsWithView = self.dialogsWithView.filter(d => d.id !== id)
+  },
+
+  addBottomSheetDialog: (data: BottomSheetDialog) => {
+    const {
+      header,
+      message,
+      image,
+      containerStyle,
+      indicatorStyle,
+      contentContainerStyle,
+      headerStyle,
+      descriptionStyle,
+      imageStyle
+    } = data || {}
+
+    const alreadyExistIndex = self.bottomSheetDialogs.findIndex((d) => (d.header === header))
+    if (alreadyExistIndex === -1) {
+      const id = generateID()
+      self.bottomSheetDialogs = [...self.bottomSheetDialogs, {
+        id,
+        header,
+        message,
+        image,
+        containerStyle,
+        indicatorStyle,
+        contentContainerStyle,
+        headerStyle,
+        descriptionStyle,
+        imageStyle
+      }]
+      return id
+    } else {
+      return ''
+    }
+  },
+
+  removeBottomSheetDialog: id => {
+    self.bottomSheetDialogs = self.bottomSheetDialogs.filter(d => d.id !== id)
   },
 
   addNotification: (props: NotificationData) => {
@@ -215,7 +271,22 @@ const toasterActions = self => ({
     } else if (messageList) {
       self.addDialog(header, messageList, status, note, buttons, style, backdropPressDisabled)
     }
-  }
+  },
+
+  showBottomSheetDialog: (data: BottomSheetDialog, options: BottomSheetOptions = {}) => {
+    const { header, message } = data || {}
+    const { translate = false, priority = '' } = options || {}
+    const stack = self.rootStore.NavigationState?.state?.routeNames
+    if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
+      return null
+    }
+    if (translate) {
+      data.header = getTranslation(header)
+      data.message = getTranslation(message)
+    }
+
+    self.addBottomSheetDialog(data)
+  },
 })
 
 export const ToasterModel = types.model('ToasterStore')
@@ -226,6 +297,7 @@ export const ToasterModel = types.model('ToasterStore')
     dialogs: [],
     dialogsWithView: [],
     notifications: [],
+    bottomSheetDialogs: [],
   }))
 
 export interface SnackbarOptions {

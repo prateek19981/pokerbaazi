@@ -15,6 +15,7 @@ import { initStore, RootStore, RootStoreProvider } from '@models'
 import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, PACK_VERSION, setRootNavigation, Storage, RequestTrace } from '@utils'
 import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, startNetworkLogging } from '@services'
 import { config } from '@config'
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
@@ -175,16 +176,18 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       <GestureHandlerRootView style={GestureRootViewStyle}>
         <RootStoreProvider value={store}>
           <CustomThemeProvider>
-            <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
-              <PortalProvider>
-                <NavigationContainer ref={appNavRef} onStateChange={store.onNavStateChange}>
-                  <RootNavigator />
-                </NavigationContainer>
-              </PortalProvider>
-              <Toaster navigationRef={appNavRef} />
-              <NetworkLogs />
-              <FloatingVideo />
-            </CustomSafeAreaAssets.SafeAreaProvider>
+            <BottomSheetModalProvider>
+              <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
+                <PortalProvider>
+                  <NavigationContainer ref={appNavRef} onStateChange={store.onNavStateChange}>
+                    <RootNavigator />
+                  </NavigationContainer>
+                </PortalProvider>
+                <Toaster navigationRef={appNavRef} />
+                <NetworkLogs />
+                <FloatingVideo />
+              </CustomSafeAreaAssets.SafeAreaProvider>
+            </BottomSheetModalProvider>
           </CustomThemeProvider>
         </RootStoreProvider>
       </GestureHandlerRootView>
