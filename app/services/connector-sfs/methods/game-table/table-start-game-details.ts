@@ -26,7 +26,7 @@ function getUserStateInfo(this: RoomHandler, params: any) {
 
   return result
 }
-function getGameStateInfo(this: RoomHandler) {
+function getGameStateInfo(this: RoomHandler, params) {
   const gameId = this.parseInt(this.roomProperties.gameId)
 
   const currentUser = this.userList.filter((user) => user.username === sfsLoginDetails.username)
@@ -46,7 +46,7 @@ function getGameStateInfo(this: RoomHandler) {
     // In case of zoom
     isAutoSitout: false,
     // gameName: this.parseString(source.tournamentName),
-    gameHandId: this.parseInt(this.gameHandId),
+    gameHandId: this.parseInt(params.gameHandId),
     // isProgressiveBounty,
     gameId,
   }

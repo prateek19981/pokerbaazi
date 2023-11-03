@@ -13,7 +13,7 @@ async function processSendEmoji(this: RoomHandler, params) {
 
     result.emojiId = this.parseInt(params.smilyId)
     result.emojiSeatId = this.parseInt(params.seatId) - 1
-    result.gameHandId = this.parseInt(this.gameHandId)
+    result.gameHandId = this.parseInt(params.gameHandId)
     result.timestamp = params.timestamp
 
     const emojiFiredUserIndex = this.userList?.findIndex((item) => item.seatId === result.emojiSeatId)

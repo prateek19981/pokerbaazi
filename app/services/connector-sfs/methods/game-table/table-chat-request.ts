@@ -67,7 +67,7 @@ async function processChat(this: RoomHandler, params) {
   const result = { chatMessage: {}, gameHandId: null, timestamp: 0 }
 
   result.chatMessage = chatMessageInfo.call(this, params)
-  result.gameHandId = this.parseInt(this.gameHandId)
+  result.gameHandId = this.parseInt(params.gameHandId)
   result.timestamp = null
 
   this.fireAnimationEvent('table-chat-message', result)

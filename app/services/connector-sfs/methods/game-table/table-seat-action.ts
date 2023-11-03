@@ -66,7 +66,7 @@ function getUserStateInfo(this:RoomHandler, params:any) {
     return {
       seatId: this.parseInt(params.seatId) - 1,
       status: 'waitingForBlinds',
-      gameHandId: this.parseInt(this.gameHandId),
+      gameHandId: this.parseInt(params.gameHandId),
       timestamp: params.timestamp,
       currentUser,
     }

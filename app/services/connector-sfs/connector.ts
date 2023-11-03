@@ -83,6 +83,8 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   protected _pendingResponses = {}
   protected _responseTimers: any = {}
   private _LOBBY_ROOM_NAME = 'Lobby'
+  public currentEventTimeStamp : number
+  public currentEventGameHandId : number
 
   get LOBBY_ROOM_NAME(): string {
     return this._LOBBY_ROOM_NAME
@@ -133,7 +135,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   }
 
   public fireAnimationEvent(type, params) {
-    return this.emit('sfsConnector', 'animation', type, params)
+    return this.emit('sfsConnector', 'animation', type, { ...params, timestamp: this.currentEventTimeStamp, gameHandId: this.currentEventGameHandId })
   }
 
   public fireRequestEvent(type, params) {
@@ -432,11 +434,12 @@ export class RoomHandler extends SfSBaseConnector {
 
     if (
       !this.tableInitialized &&
-      ![TABLE_EVENT.TABLE_INIT, ZOOM_LOBBY_EVENT.PLAYER_STATUS, TABLE_EVENT.RESET_TABLE].includes(evtParams.cmd)
+      ![TABLE_EVENT.TABLE_INIT, ZOOM_LOBBY_EVENT.PLAYER_STATUS].includes(evtParams.cmd)
     ) {
       return
     }
     try {
+      const gameHandId = JSON.parse(evtParams.params.getUtfString('gameHandId'))
       const parsedResult =
         evtParams.cmd === TABLE_EVENT.HAND_HISTORY
           ? JSON.parse(this.byteArrToString([...evtParams.params.getByteArray('data')]))
@@ -453,8 +456,10 @@ export class RoomHandler extends SfSBaseConnector {
       const autoResponseModules = this.processExtensionResponse()
       const handlerMethod = autoResponseModules[eventName]
       if (parsedResult) {
-        parsedResult.timestamp = Date.now()
-        parsedResult.gameHandId = this.gameHandId
+        this.currentEventTimeStamp = parsedResult.initTimeStamp
+        this.currentEventGameHandId = gameHandId
+        parsedResult.timestamp = parsedResult.initTimeStamp || Date.now()
+        parsedResult.gameHandId = gameHandId || this.gameHandId
       }
       if (this._pendingResponses[eventName]) {
         this.emit(eventName, parsedResult)
@@ -753,6 +758,10 @@ export class SfsConnector extends SfSBaseConnector {
         room.roomHandler.handleExtensionResponse(evtParams)
       } else {
         const data = JSON.parse(evtParams.params.getUtfString('data'))
+        const gameHandId = JSON.parse(evtParams.params.getUtfString('gameHandId'))
+        if (gameHandId) {
+          data.gameHandId = gameHandId
+        }
         Logger.info(`SFSConnector -2 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} params - ${JSON.stringify(data) || {}}`)
         const eventName = evtParams.cmd
         if ([ZOOM_LOBBY_EVENT.JOIN_GAME, ZOOM_LOBBY_EVENT.USER_INFO].includes(eventName)) {

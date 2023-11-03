@@ -36,10 +36,6 @@ export class EventQueueManager {
     return this.eventExist('table-init')
   }
 
-  checkResetEvent = () : EventQueue | boolean => {
-    return this.eventExist('table-reset')
-  }
-
   addEventToQueue = (type: string, params?: any) => {
     // Remove previous spinner show and hide event because only latest spinner will be required
     if (type === 'table-spinner-timing-show' || type === 'table-spinner-timing-hide') {
@@ -97,11 +93,12 @@ export class EventQueueManager {
     if (event) this.events.emit('model', event.type, { ...event.params, timestamp: null })
   }
 
-  executeResetEvent = () => {
-    const index = this.eventQueue.findIndex(e => (e.type === 'table-reset'))
-    const event = index >= 0 ? this.eventQueue.splice(index, 1)[0] : null
-    if (event) this.events.emit('model', event.type, { ...event.params, timestamp: null })
-    this.clearEventQueue(true)
+  sortEvents = () => {
+    const comparator = (event1, event2) => {
+      return event1.params?.timestamp - event2.params?.timestamp
+    }
+
+    this.eventQueue.sort(comparator)
   }
 
   attachQueueHandler = (eventHandler: (event: string, params: any) => void) => {

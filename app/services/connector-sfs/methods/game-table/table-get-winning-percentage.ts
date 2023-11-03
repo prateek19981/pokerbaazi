@@ -6,7 +6,7 @@ import { TABLE_EVENT } from '../sfs-connector-methods'
 function processWinPercentage(this: RoomHandler, response: any) {
   const result = { winPercentages: {}, gameHandId: null, timestamp: 0 }
 
-  result.gameHandId = this.parseInt(this.gameHandId)
+  result.gameHandId = this.parseInt(response.gameHandId)
   result.timestamp = response.timestamp
   const userIds = response.hands ? Object.keys(response.hands) : []
 

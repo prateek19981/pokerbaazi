@@ -120,7 +120,11 @@ export class GameState {
   isPracticeGame = false
 
   gameHandId = null
-
+  /**
+   * Indicates the gameHandId of last hand stored on client.
+   * Only gets updated when client receives `game.reset` event.
+   * Used for handling edge cases -> resetting stale table ui
+   * WARNING: Do not update this in any other event. */
   lastGameResetHandId = null
 
   tableThemeId = 0
@@ -179,6 +183,9 @@ export class GameState {
   public setState(params: any) {
     if (params) {
       Object.keys(params).forEach((key) => {
+        if (key === "gameHandId" || key === "lastGameResetHandId") {
+          Logger.log(`Key - ${key} value - ${params[key]}`)
+        }
         this[key] = params[key]
       })
     }

@@ -64,7 +64,7 @@ async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
     gameState.timestamp = null
     gameState.isHandFinished = true
 
-    hideState.gameHandId = this.parseInt(this.gameHandId)
+    hideState.gameHandId = this.parseInt(response.gameHandId)
     hideState.timestamp = null
 
     collectChips.timestamp = response.timestamp

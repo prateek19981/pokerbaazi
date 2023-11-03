@@ -103,7 +103,7 @@ async function processDealerCardsDetails(this:RoomHandler, response) {
   gameState.timestamp = null
 
   playerBadge.isNextRound = true
-  playerBadge.gameHandId = this.parseInt(this.gameHandId)
+  playerBadge.gameHandId = this.parseInt(response.gameHandId)
   playerBadge.timestamp = response.timestamp
 
   advanceAction.timestamp = response.timestamp

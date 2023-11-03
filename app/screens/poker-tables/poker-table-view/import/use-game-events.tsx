@@ -600,7 +600,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       // const time = params.timestamp ? Date.now() - params.timestamp : null
       // QUEUED EVENTS FROM THE MODEL:
-
+      Logger.log(`Params gameHandId - ${params?.gameHandId} gameState gameHandId - ${gameState?.gameHandId} lastGameResetHandId - ${gameState?.lastGameResetHandId}`)
       // Below check is to always sync the game state on basis of handIds from BE, probably remove this once all related bugs gets fixed.
       if (params?.gameHandId) {
         if (gameState?.gameHandId) {
@@ -689,7 +689,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.handStrengthMeter.current?.reset()
         modals.hideAllActions()
 
-        if (prvHandId) gameState?.setState({ lastGameResetHandId: prvHandId, openCards: [] })
+        if (prvHandId && event === 'table-reset') gameState?.setState({ lastGameResetHandId: prvHandId, openCards: [] })
         if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
 
         if (event === 'table-closed') {

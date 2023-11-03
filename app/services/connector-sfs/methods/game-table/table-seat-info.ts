@@ -97,7 +97,7 @@ function showSeatStatus(this:RoomHandler, list, params) {
 
       joinSeatDetails.timestamp = null
 
-      handStrengthMeterState.gameHandId = this.parseInt(this.gameHandId)
+      handStrengthMeterState.gameHandId = this.parseInt(params.gameHandId)
       handStrengthMeterState.timestamp = params.timestamp
 
       // Data event
@@ -153,7 +153,7 @@ function removeLeftUser(this:RoomHandler, params) {
     gameState.removeChips = false
 
     freeSeat.userWasSeated = true
-    freeSeat.gameHandId = this.parseInt(this.gameHandId)
+    freeSeat.gameHandId = this.parseInt(params.gameHandId)
 
     userSeatedState.userSeated = false
     userSeatedState.timestamp = null
@@ -265,7 +265,7 @@ async function processZoomSeatsInfo(this:RoomHandler, params) {
           gameState.removeChips = false
 
           freeSeat.userWasSeated = true
-          freeSeat.gameHandId = this.parseInt(this.gameHandId)
+          freeSeat.gameHandId = this.parseInt(params.gameHandId)
 
           userSeatedState.userSeated = false
           userSeatedState.timestamp = null
@@ -373,7 +373,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
         timestamp: null,
         isAllInFold: this.roomProperties?.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
       }
-      gameState.gameHandId = this.gameHandId
+      gameState.gameHandId = params.gameHandId
       this.fireAnimationEvent('table-common-message-show', gameState)
       this.bustOutModalShown = true
     }

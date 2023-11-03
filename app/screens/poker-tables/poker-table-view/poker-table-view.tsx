@@ -89,14 +89,14 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
       if (event === 'table-init') {
 
-        if (!(table.newGameEngine && table.eventQueueManager.checkResetEvent())) {
+        if (!table.newGameEngine) {
           table.eventQueueManager.clearEventQueue() // Sometimes we have multiple table-init events because of transport error which might get added to event-queue multiple times
         }
       }
 
-      // Adding "table-reset" in eventQueue if it comes before table-init
+      // Adding all events in eventQueue if it comes before table-init
       // Happening in the case of NGE tables
-      if (event === 'table-reset' && !table.initialized && table.newGameEngine) {
+      if (!table.initialized && table.newGameEngine) {
         table.eventQueueManager.addEventToQueue(event, params)
       }
 
@@ -109,6 +109,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         table.setInitialized(true)
         if (table.newGameEngine) {
           table.setShiftingTable(false)
+          table.eventQueueManager.sortEvents()
+          return
         }
       }
 
@@ -157,28 +159,13 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       // this causes invisible player issue, so adding events table-zoom-players-show and table-hide-finding-opponents
       // in event queue if event queue is not executed
       if (
-        // (!table.isReady ||
-        // (table.lobbyId === 11 && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents")) ||
-        // (!table.isActive || !table.blocksVisible || store.PokerTables.isJoinSimilarInProgress) && params.timestamp)
         (!table.isReady) ||
         (table.isAnimationShiftSeats && event !== 'table-player-show') ||
         (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents"))
       ) {
-        // if (table.isAnimationShiftSeats) {
-        //   console.log('===== YZ: Add Event to Queue: ', event)
-        // }
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
         table.eventQueueManager.emit('model', event, params)
-        if (event === 'table-init') {
-          // Not sure if this code block run for table-reset issue (previous card visible/ cards missing)
-          // in any case(reconnection/minimise-maximise)
-          const resetEvent = table.eventQueueManager.checkResetEvent()
-          if (resetEvent) {
-            table.eventQueueManager.executeResetEvent()
-            table.c?.initRequest()
-          }
-        }
       }
     }
   }, [])
@@ -285,24 +272,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
             blocks.showBlocks()
             table.setBlocksVisible(true)
-
-            // Cases handled for table-reset for table opening/reconnection/minimise - maximise
-            // Case - 1 -> table-reset comes before table-init for same hand id
-            // Case - 2 -> table-reset is in event queue for previous hand and table-init is of next hand
-            // normal case - order of event -> table-init -> table-reset
-
-            const resetEvent = table.eventQueueManager.checkResetEvent()
-            const initEvent = table.eventQueueManager.checkInitEvent()
-
-            if (resetEvent && initEvent) {
-              if (resetEvent?.params?.gameHandId === initEvent?.params?.gameHandId) {
-                table.eventQueueManager.executeInitEvent()
-              }
-              table.eventQueueManager.executeResetEvent()
-              table.c?.initRequest()
-            } else {
-              table.eventQueueManager.executeEventQueue(false)
-            }
+            table.eventQueueManager.executeEventQueue(false)
 
           }
 
@@ -310,7 +280,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
           Logger.log(`PokerTableView - 04 - Blocker is hidden, roomId:  ${table.roomId}`)
 
-          table.eventQueueManager.executeInitEvent()
+          table.eventQueueManager.executeEventQueue(false)
 
           if (!isEventSent.current) {
             isEventSent.current = true

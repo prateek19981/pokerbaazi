@@ -484,7 +484,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     isAutoSitout: this.parseBool(false),
     isTourney: false,
     anteAmount: this.parseInt(this.roomProperties.ante),
-    gameHandId: this.parseInt(this.gameHandId),
+    gameHandId: this.parseInt(params.gameHandId),
     isInit: true,
     gameNumberOfCards,
     gameId,
@@ -781,6 +781,18 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     userSeatedState.timestamp = params.timestamp
 
     findingOpponents.timestamp = params.timestamp
+
+    // Issue - Community card/hole cards of users from previous hand are shown in current hand
+    // JIRA ticket - https://moonshinetechnology.atlassian.net/browse/NGEB-1044
+    // Scenarios - Minimise/Maximise app, Reconnection
+    // Cause - game.game.game_alldata event have previous hand data even though
+    // game.reset event is executed before
+    // this check ensures to get current snapshot of the table after table reset is executed
+    Logger.log(`Table Init lastGameResetHandId - ${params.lastGameResetHandId} gameHandId - ${params.gameHandId}`)
+    if (this.gameState.lastGameResetHandId && params.gameHandId === this.gameState.lastGameResetHandId) {
+      tableInitRequest.call(this)
+      return
+    }
 
     this.gameState.setState(gameState)
     this.gameState.updateGameState('table-update-user-notes', { _playerUserNotes: allUserNotes })
