@@ -17,6 +17,44 @@ import { styles, PERCENTAGE_WIDTH, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFF
 
 export { ALL_DECKS, ALL_CARDS, DeckType, CardType, CARD_HEIGHT, CARD_WIDTH }
 
+// Pass [numberOfSeats][numberOfCards] to get valid result
+// First and second value in sub-array is never valid as numberOfCards can never be 0 or 1
+// Third Value is 2 cards - Holdem
+// Fourth Value is 3 cards - Super Holdem
+// Fifth Value is 4 cards - PLO 4
+// Sixth Value is 5 cards - PLO 5
+// Seventh Value is 6 cards - PLO 6
+const DEAL_DURATION = [
+  [0, 0, 0, 0, 0, 0, 0], // 0 Seats - Never Valid
+  [0, 0, 0, 0, 0, 0, 0], // 1 Seat - Never Valid
+  [0, 0, 700, 1000, 1100, 1200, 1200], // 2 Seats
+  [0, 0, 700, 1100, 1100, 1200, 1200], // 3 Seats
+  [0, 0, 800, 1200, 1100, 1300, 1300], // 4 Seats
+  [0, 0, 800, 1250, 1200, 1300, 1400], // 5 Seats
+  [0, 0, 900, 1300, 1200, 1400, 1500], // 6 Seats
+  [0, 0, 900, 1300, 1200, 1400, 1500], // 7 Seats
+  [0, 0, 900, 1350, 1200, 1400, 1500], // 8 Seats
+]
+
+// adjust next card deal time.
+// range [0, 1]. 0 = all cards to be dealt same time. 1 = next card will be dealt after current deal card animation completed
+const NEXT_CARD_MOVE = 0.7
+
+const dealingAnimationRange = (cardIndex: number, seatId: number, numberOfCards: number, numberOfSeats: number) => {
+
+  const totalCards = numberOfCards * numberOfSeats
+  const cardId = seatId + cardIndex * numberOfSeats
+
+  const x = 1 / ((totalCards - 1) * NEXT_CARD_MOVE + 1)
+  const from = cardId * NEXT_CARD_MOVE * x
+  const to = from + x
+  return { from, to }
+}
+
+const dealingOpenValue = (cardIndex: number, numberOfCards: number) => {
+  return (cardIndex + 1) / numberOfCards
+}
+
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 export interface BlockHandStrengthRef {
@@ -67,7 +105,7 @@ export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> 
 
       const scale = isUserCurrent ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN
       positionX.value = coords.translateX <= 0
-        ? (numberOfCards) * (CARD_WIDTH / 2) + (CARD_WIDTH * scale) / 2
+        ? ((numberOfCards) * (CARD_WIDTH / 2) + (CARD_WIDTH * scale) / 2)
         : -PERCENTAGE_WIDTH
 
       percentageRef?.current?.setNativeProps({ text: `${text}` })
@@ -198,25 +236,22 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
   const dealAlpha = (dealRotate * (numberOfCards - 1)) / 2
   const dealAngle = cardIndex * dealRotate - dealAlpha
 
-  const offsetMove = 0.5
-  const lengthOfRounds = 0.5
-  const impositionOfRounds = lengthOfRounds * 0.80 // %
-  const fromOfRounds = (lengthOfRounds - impositionOfRounds) * cardIndex
-  const speed = (lengthOfRounds + impositionOfRounds) / numberOfSeats
-  const impositionOfCard = speed * 0.5 // %
-  const from = fromOfRounds + (seatId * (speed - impositionOfCard))
-  const to = Math.min(from + speed + impositionOfCard, 1)
+  const { from, to } = dealingAnimationRange(cardIndex, seatId, numberOfCards, numberOfSeats)
+  const cardOpenValue = dealingOpenValue(cardIndex, numberOfCards)
 
   const containerStyle = useAnimatedStyle(() => {
 
-    const open = seatOpen.value
-    const move = interpolate(dealing.value, [from, to], [offsetMove, 1], Extrapolate.CLAMP)
+    const open = seatOpen.value >= cardOpenValue ? 1 : 0
+    const move = interpolate(dealing.value, [from, to], [0.5, 1], Extrapolate.CLAMP)
 
-    const scale = interpolate(open, [0, 1], [DEAL_CARD_SCALE, isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN], Extrapolate.CLAMP)
+    const scale = open ? (isUserCurrent.value ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN) : DEAL_CARD_SCALE
 
     const rotate = (open <= 0.5 ? dealAngle : 0)
-    const opacity = interpolate(move, [offsetMove, 1], [0, 1], Extrapolate.CLAMP) // * interpolate(open, [0, 0.25, 1], [1, 0, 1], Extrapolate.CLAMP)
-    const offsetPointCard = interpolate(open, [0.5, 1], [0, (cardIndex * DEAL_CARD_OFFSET_HORIZONTAL)], Extrapolate.CLAMP)
+    const opacity = interpolate(move, [0.50, 0.51, 1], [0, 0.1, 1], Extrapolate.CLAMP) // * interpolate(open, [0, 0.25, 1], [1, 0, 1], Extrapolate.CLAMP)
+
+    const offset = cardIndex * DEAL_CARD_OFFSET_HORIZONTAL
+
+    const offsetPointCard = isUserCurrent.value || open ? offset : 0
     const angleOffset = (CARD_HEIGHT / 2) * scale
 
     const translateY = -1 * positionY.value * (1 - move) // + (open * badgeY)
@@ -225,7 +260,7 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
     return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
       backgroundColor: seatBlackout.value ? colors.palette.black00 : 'transparent',
-      transform: enableCardFan ? [
+      transform: enableCardFan || isUserCurrent.value ? [
         { translateX },
         { translateY },
         { scale }
@@ -446,7 +481,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     return { openProgress, openBool, openValue, isUserCurrentValue, visible, blackout, isUserCurrent, fanCardOpen, fanCardOpenValue, scaleProgress, style }
   })
 
-  const _dealCards = async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, onFinished) => {
+  const _dealCards = async (animate, userSeats = [], userCurrentSeatId = -1, backDeckType: DeckType, frontDeckType: DeckType, onFinished) => {
 
     showCardDetailsValue.current = false
     const seatIds = userSeats.map((seat: any) => seat.seatId).sort()
@@ -470,8 +505,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       }
     })
 
-    const duration = DURATION.DEAL_CARDS_DEALING * (seatIds.length + points.numberOfCards)
-
     seatIds.forEach(seatId => {
       const seat = seatValues[seatId]
 
@@ -493,8 +526,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
         const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
 
-        cardRef.setCard('CB')
         cardRef.setDeck(backDeckType)
+        cardRef.setCard('CB')
         cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
       })
     })
@@ -502,7 +535,42 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     const end = () => onFinished && onFinished()
 
     if (animate) {
+
+      // const MAX_DURATION = 1000
+      // const totalCards = seatIds.length * points.numberOfCards
+
+      // const Duration = MAX_DURATION / (totalCards - 1)
+      // const totalDuration = Duration * (NEXT_CARD_MOVE * (totalCards - 1) + 1)
+      const totalDuration = DEAL_DURATION[userSeats.length][points.numberOfCards]
+
+      let dx = 0
+
+      if (userCurrentSeatId !== -1) {
+        const seat = seatValues?.[userCurrentSeatId]
+        const user = userSeats.find((seat: any) => seat.seatId === userCurrentSeatId)
+        seat.openProgress.value = 1
+
+        // dividing dealing animation in such a way, that when current user receives a card, the card should get open
+        for (let index = 0; index < points.numberOfCards; index++) {
+          const { to } = dealingAnimationRange(index, userCurrentSeatId, points.numberOfCards, points.numberOfSeats)
+          const duration = totalDuration * (to - dx)
+          dx = to
+          await animateTiming(dealing, to, { duration, easing: Easing.linear })
+
+          const cardId = userCurrentSeatId + index * points.numberOfSeats
+          const cardRef = cardRefs.current[cardId]
+          cardRef?.setDeck(frontDeckType)
+          cardRef?.setCard(user?.cards?.[index])
+          seat.openBool.value = dealingOpenValue(index, points.numberOfCards)
+        }
+        seat.fanCardOpen.value = 0
+        seat.fanCardOpenValue = false
+        seat.openValue = true
+      }
+
+      const duration = totalDuration * (1 - dx)
       await animateTiming(dealing, 1, { duration, easing: Easing.linear }, end)
+
     } else {
       dealing.value = 1
       end()
@@ -707,8 +775,8 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
   useImperativeHandle(ref, () => ({
 
-    dealCards: async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, onFinished) => {
-      animQueue.enqueue(_dealCards.bind(null, animate, userSeats, userCurrentSeatId, backDeckType, onFinished), 'Deal Card - dealCards')
+    dealCards: async (animate, userSeats = [], userCurrentSeatId, backDeckType: DeckType, frontDeckType: DeckType, onFinished) => {
+      animQueue.enqueue(_dealCards.bind(null, animate, userSeats, userCurrentSeatId, backDeckType, frontDeckType, onFinished), 'Deal Card - dealCards')
     },
 
     openCards: async (animate = true, userSeats = [], userCurrentSeatId = -1, frontDeckType: DeckType, onFinished) => {

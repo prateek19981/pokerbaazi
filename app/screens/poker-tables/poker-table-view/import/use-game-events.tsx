@@ -418,7 +418,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     ;(async () => {
       try {
-        await blocks.dealCards?.current?.dealCards(false, userSeats, params.userSeatId, theme.backCardType)
+        await blocks.dealCards?.current?.dealCards(false, userSeats, params.userSeatId ?? -1, theme.backCardType, theme.frontCardType)
         await blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId, theme.frontCardType)
         store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && await blocks.dealCards?.current?.highlightCards(gameState?.userBestHand)
       } catch (err) {
@@ -1161,7 +1161,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         ;(async () => {
           try {
-            await blocks.dealCards?.current?.dealCards(shouldAnimate, userSeats, params.userSeatId, theme.backCardType)
+            await blocks.dealCards?.current?.dealCards(shouldAnimate, userSeats, params.userSeatId ?? -1, theme.backCardType, theme.frontCardType)
             await blocks.dealCards?.current?.openCards(shouldAnimate, userSeats, params.userSeatId, theme.frontCardType, setTableTabCards)
           } catch (err) {
             onCatch(err)

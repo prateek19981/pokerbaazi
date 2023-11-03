@@ -460,21 +460,34 @@ export const NewTableAnimationStory = (props) => {
     )
   }
 
+  const getRandomCard = () => {
+    const rank = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A']
+    const suit = ['H', 'S', 'C', 'D']
+
+    const randomRank = rank[Math.floor(Math.random() * rank.length)]
+    const randomSuit = suit[Math.floor(Math.random() * suit.length)]
+
+    return `${randomRank}${randomSuit}`
+  }
+
   const DealCardsUseCase = () => {
 
     const dealCards = async (animation = true) => {
       const users = USERS.map((user) => ({
         ...user,
-        cards: Array(NUMBER_OF_CARDS).fill('CB'),
+        cards: Array(NUMBER_OF_CARDS).fill('AS'),
       }))
       await blocks.dealCards.current.dealCards(animation, users, 0, 'classic')
     }
 
     const openCards = async (animation = true, seatIds = [0, 1, 2, 3, 4, 5, 6, 7]) => {
-      const users = USERS.map((user, i) => ({
-        ...user,
-        cards: Array(NUMBER_OF_CARDS).fill(seatIds.includes(i) ? 'AS' : 'CB')
-      }))
+      const users = USERS.map((user, index) => {
+        const cards = Array(NUMBER_OF_CARDS).fill(seatIds.includes(index) ? 'AS' : 'CB')
+        return {
+          ...user,
+          cards
+        }
+      })
       await blocks.dealCards.current.openCards(animation, users, 0, 'classic')
     }
 
@@ -536,12 +549,15 @@ export const NewTableAnimationStory = (props) => {
             title={'Deal'}
             titleStyle={styles.TableButtonTitle}
             onPress={() => {
-              // blocks.dealCards.current.resetCards(false)
+              const cards = []
+              for (let i = 0; i < NUMBER_OF_CARDS; i++) {
+                cards.push(getRandomCard())
+              }
               blocks.dealCards.current.dealCards(
                 true,
                 USERS.map((user, i) => ({
                   ...user,
-                  cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
+                  cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS + 1, (i + 1) * NUMBER_OF_CARDS + 1),
                 }),
                 ),
                 0, 'classic'
@@ -565,7 +581,7 @@ export const NewTableAnimationStory = (props) => {
             type={'solid'}
             title={'Open'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() => openCards(true, [1, 2, 4])}
+            onPress={() => openCards(true, [0, 1, 2, 4])}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -1539,12 +1555,11 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
-            <PlayerUseCase/>
             <DealCardsUseCase/>
             <CardsHandStrengthUseCase/>
+            <PlayerUseCase/>
             <StatusUseCase/>
             <StatusesUseCase/>
-            <OpenCardsUseCase/>
             <WinnerUseCase/>
             <ChipsUseCase/>
             <BankUseCase/>

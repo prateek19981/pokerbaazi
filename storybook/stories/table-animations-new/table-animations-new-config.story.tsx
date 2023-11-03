@@ -8,7 +8,8 @@ import { styles } from './table-animations-new.styles'
 import { UseCase } from '../../views'
 
 const BUTTONS = [
-  { title: 'Texas', numberOfCards: 2, numberOfSeats: [2, 3, 4, 5, 6, 7, 8] },
+  { title: 'Texas Holdem', numberOfCards: 2, numberOfSeats: [2, 3, 4, 5, 6, 7, 8] },
+  { title: 'Super Holdem', numberOfCards: 3, numberOfSeats: [2, 3, 4, 5, 6, 7, 8] },
   { title: 'PLO4', numberOfCards: 4, numberOfSeats: [2, 3, 4, 5, 6, 7, 8] },
   { title: 'PLO5', numberOfCards: 5, numberOfSeats: [2, 3, 4, 5, 6, 7, 8] },
   { title: 'PLO6', numberOfCards: 6, numberOfSeats: [2, 3, 4, 5, 6, 7, 8] },
