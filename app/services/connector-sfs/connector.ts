@@ -6,7 +6,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
 import { Device, hash, RequestTrace } from '@utils'
 
-import * as CONSTANTS from './methods/sfs-connector-methods'
+import { TABLE_EVENT, ZOOM_LOBBY_EVENT, LOBBY_EVENT, ZOOM_GAME_EVENT } from './methods/sfs-connector-methods'
 import loginRequest from './methods/login/login'
 import joinRoomRequest from './methods/game-table/join-room-request'
 import reserveSeat from './methods/game-table/table-reserve-seat'
@@ -27,16 +27,12 @@ import userAction from './methods/game-table/table-user-action'
 import runItTwice from './methods/game-table/table-run-it-twice'
 import playerNotes from './methods/game-table/table-player-notes'
 import advancePlayerAction from './methods/game-table/table-advance-player-action-request'
-import joinGameAfterSitOut from './methods/game-table/join-game-request-after-sitout'
 import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
 import showHoleCards from './methods/game-table/table-show-hole-cards'
 import joinZoomGame from './methods/game-table/join-zoom-game-request'
 import leaveZoomGame from './methods/game-table/table-leave-zoom-game'
-import roomDetails from './methods/game-table/lobby-get-room-details'
-import gameInit from './methods/game-table/table-game-init'
 import seatInfo from './methods/game-table/table-seat-info'
 import seatAction from './methods/game-table/table-seat-action'
-import gameReady from './methods/game-table/table-game-ready'
 import potInfo from './methods/game-table/table-pot-info'
 import gameStart from './methods/game-table/table-start-game-details'
 import userTurn from './methods/game-table/table-user-turn'
@@ -60,7 +56,6 @@ import tableDealerChat from './methods/game-table/table-dealer-chat'
 import userBalanceInfo from './methods/game-table/user-balance-info'
 import tableGameBalance from './methods/game-table/table-game-balance'
 import setTableSettings from './methods/game-table/set-table-settings'
-import lobbyDetails from './methods/game-table/get-lobby-details'
 import zoomLobbyPlayerStatus from './methods/game-table/table-zoom-lobby-player-status'
 import zoomLobbyUserInfo from './methods/game-table/zoom-lobby-user-info'
 import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
@@ -175,7 +170,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
         const params = requestData ? JSON.stringify(requestData) : requestData
         const data = params ? new SFS2X.SFSObject() : null
         if (data) data.putUtfString('data', params)
-        if (requestId !== CONSTANTS.LOBBY_DUMMY_REQUEST) {
+        if (requestId !== LOBBY_EVENT.DUMMY) {
           Logger.warn('REQUEST ', requestId, params)
         }
         this.sfs.send(new SFS2X.ExtensionRequest(requestId, data, room))
@@ -334,10 +329,8 @@ export class RoomHandler extends SfSBaseConnector {
   updatePlayerNotes = playerNotes.updateRequestMethod
   getPlayerNotes = playerNotes.getRequestMethod
   advancePlayerActionRequest = advancePlayerAction.requestMethod
-  joinGameRequestAfterSitOut = joinGameAfterSitOut.requestMethod
   lobbyDummyRequest = lobbyDummyRequest
   leaveZoomGameRequest = leaveZoomGame.requestMethod
-  getRoomDetails = roomDetails.requestMethod
   gameFastFoldAction = zoomUserAction.requestMethod
   gamePlayerAction = seatAction.requestMethod
   quit = tableQuit.requestMethod
@@ -354,50 +347,46 @@ export class RoomHandler extends SfSBaseConnector {
 
   processExtensionResponse() {
     return {
-      [CONSTANTS.GAME_INIT_REQUEST]: gameInit,
-      [CONSTANTS.SEAT_INFO_REQUEST]: seatInfo,
-      [CONSTANTS.SEAT_REQUEST]: seatAction,
-      [CONSTANTS.GAME_READY_REQUEST]: gameReady,
-      [CONSTANTS.POT_INFO_REQUEST]: potInfo,
-      [CONSTANTS.AUTO_POST_BB_REQUEST]: autoPostBB,
-      [CONSTANTS.RABBIT_RUN_REQUEST]: rabbitRunCards,
-      [CONSTANTS.GAME_START_REQUEST]: gameStart,
-      [CONSTANTS.USER_TURN_REQUEST]: userTurn,
-      [CONSTANTS.HAND_STRENGTH_REQUEST]: handStrength,
-      [CONSTANTS.ZOOM_GAME_PLAYER_ACTION]: zoomUserAction,
-      [CONSTANTS.DEALER_CARDS_REQUEST]: dealerCards,
-      [CONSTANTS.HOLE_CARDS_REQUEST]: holeCards,
-      [CONSTANTS.RESERVE_SEAT_REQUEST]: reserveSeat,
-      [CONSTANTS.TAKE_SEAT_REQUEST]: takeSeat,
-      [CONSTANTS.LEAVE_SEAT_REQUEST]: leaveSeat,
-      [CONSTANTS.SHOW_HOLE_CARDS_REQUEST]: showHoleCards,
-      [CONSTANTS.CUMULATIVE_WINNER_INFO]: cumulativeWinnerInfo,
-      [CONSTANTS.ZOOM_TOPUP_LOAD_REQUEST]: topUpLoad,
-      [CONSTANTS.TOPUP_LOAD_REQUEST]: topUpLoad,
-      [CONSTANTS.TOPUP_REQUEST]: topUp,
-      [CONSTANTS.USER_STATISTICS_REQUEST]: userStatistics,
-      [CONSTANTS.USERS_PROFIT_LOSS_REQUEST]: userProfitLoss,
-      [CONSTANTS.PLAYER_NOTES_REQUEST]: playerNotes,
-      [CONSTANTS.SMILY_REQUEST]: sendEmoji,
-      [CONSTANTS.CHATING_REQUEST]: sendChatMessage,
-      [CONSTANTS.ADVANCE_PLAYER_ACTION_REQUEST]: advancePlayerAction,
-      [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
-      [CONSTANTS.JOIN_GAME_REQUEST]: joinGameAfterSitOut,
-      [CONSTANTS.WAIT_LIST_STATUS_REQUEST]: waitingList,
-      [CONSTANTS.PLAYER_INFO_REQUEST]: playerInfo,
-      [CONSTANTS.SITOUT_REQUEST]: sitOut,
-      [CONSTANTS.TABLE_INIT_REQUEST]: tableInit,
-      [CONSTANTS.ZOOM_LEAVE_GAME_REQUEST]: leaveZoomGame,
-      [CONSTANTS.TABLE_RESET]: resetTableData,
-      [CONSTANTS.TABLE_QUIT_REQUEST]: tableQuit,
-      [CONSTANTS.THROW_OBJECT]: throwObject,
-      [CONSTANTS.POKER_ODDS]: tableGetWinningPercentage,
-      [CONSTANTS.DEALER_CHAT]: tableDealerChat,
-      [CONSTANTS.GAME_USER_BALANCE]: tableGameBalance,
-      [CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS]: zoomLobbyPlayerStatus,
-      [CONSTANTS.REMOVE_CHIPS_REQUEST]: removeUserChips,
-      [CONSTANTS.STRADDLE_REQUEST]: straddle,
-      [CONSTANTS.TABLE_MAINTENANCE_MESSAGE]: tableMaintenanceMessage
+      [TABLE_EVENT.SEAT_INFO]: seatInfo,
+      [TABLE_EVENT.SEAT]: seatAction,
+      [TABLE_EVENT.POT_INFO]: potInfo,
+      [TABLE_EVENT.AUTO_POST_BB]: autoPostBB,
+      [TABLE_EVENT.RABBIT]: rabbitRunCards,
+      [TABLE_EVENT.GAME_START]: gameStart,
+      [TABLE_EVENT.USER_TURN]: userTurn,
+      [TABLE_EVENT.HAND_STRENGTH]: handStrength,
+      [ZOOM_GAME_EVENT.PLAYER_ACTION]: zoomUserAction,
+      [TABLE_EVENT.DEALER_CARDS]: dealerCards,
+      [TABLE_EVENT.HOLE_CARDS]: holeCards,
+      [TABLE_EVENT.RESERVE_SEAT]: reserveSeat,
+      [TABLE_EVENT.TAKE_SEAT]: takeSeat,
+      [TABLE_EVENT.LEAVE_SEAT]: leaveSeat,
+      [TABLE_EVENT.SHOW_HOLE_CARDS]: showHoleCards,
+      [TABLE_EVENT.CUMULATIVE_WINNER_INFO]: cumulativeWinnerInfo,
+      [ZOOM_LOBBY_EVENT.TOP_UP_LOAD]: topUpLoad,
+      [TABLE_EVENT.TOP_UP_LOAD]: topUpLoad,
+      [TABLE_EVENT.TOP_UP]: topUp,
+      [TABLE_EVENT.USER_STATISTICS]: userStatistics,
+      [TABLE_EVENT.USERS_PROFIT_LOSS]: userProfitLoss,
+      [TABLE_EVENT.PLAYER_NOTES]: playerNotes,
+      [TABLE_EVENT.EMOJI]: sendEmoji,
+      [TABLE_EVENT.CHATING]: sendChatMessage,
+      [TABLE_EVENT.ADVANCE_PLAYER_ACTION]: advancePlayerAction,
+      [TABLE_EVENT.WAIT_LIST_STATUS]: waitingList,
+      [TABLE_EVENT.PLAYER_INFO]: playerInfo,
+      [TABLE_EVENT.SIT_OUT]: sitOut,
+      [TABLE_EVENT.TABLE_INIT]: tableInit,
+      [ZOOM_GAME_EVENT.LEAVE_GAME]: leaveZoomGame,
+      [TABLE_EVENT.RESET_TABLE]: resetTableData,
+      [TABLE_EVENT.QUIT_TABLE]: tableQuit,
+      [TABLE_EVENT.THROW_OBJECT]: throwObject,
+      [TABLE_EVENT.POKER_ODDS]: tableGetWinningPercentage,
+      [TABLE_EVENT.DEALER_CHAT]: tableDealerChat,
+      [TABLE_EVENT.USER_BALANCE]: tableGameBalance,
+      [ZOOM_LOBBY_EVENT.PLAYER_STATUS]: zoomLobbyPlayerStatus,
+      [TABLE_EVENT.AOF_REMOVE_CHIPS]: removeUserChips,
+      [TABLE_EVENT.STRADDLE]: straddle,
+      [TABLE_EVENT.MESSAGE]: tableMaintenanceMessage
     }
   }
 
@@ -440,18 +429,18 @@ export class RoomHandler extends SfSBaseConnector {
 
     if (
       !this.tableInitialized &&
-      ![CONSTANTS.TABLE_INIT_REQUEST, CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS, CONSTANTS.TABLE_RESET].includes(evtParams.cmd)
+      ![TABLE_EVENT.TABLE_INIT, ZOOM_LOBBY_EVENT.PLAYER_STATUS, TABLE_EVENT.RESET_TABLE].includes(evtParams.cmd)
     ) {
       return
     }
     try {
       const parsedResult =
-        evtParams.cmd === CONSTANTS.GAME_HAND_HISTORY
+        evtParams.cmd === TABLE_EVENT.HAND_HISTORY
           ? JSON.parse(this.byteArrToString([...evtParams.params.getByteArray('data')]))
           : JSON.parse(evtParams.params.getUtfString('data')) || {}
-      if (evtParams.cmd === CONSTANTS.TABLE_QUIT_REQUEST) {
+      if (evtParams.cmd === TABLE_EVENT.QUIT_TABLE) {
         this.tableInitialized = false
-      } else if (evtParams.cmd === CONSTANTS.TABLE_INIT_REQUEST) {
+      } else if (evtParams.cmd === TABLE_EVENT.TABLE_INIT) {
         this.tableInitialized = !!parsedResult?.seatInfoRsponseData
       }
       Logger.info(`RoomHandler - 2 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} params - ${JSON.stringify(parsedResult) || {}}`)
@@ -578,7 +567,6 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   loginRequest = loginRequest
-  getLobbyDetails = lobbyDetails.requestMethod
   joinRoomRequest = joinRoomRequest
   leaveRoomRequest = leaveRoomRequest
   joinZoomGameRequest = joinZoomGame.requestMethod
@@ -718,31 +706,29 @@ export class SfsConnector extends SfSBaseConnector {
 
   processExtensionResponse() {
     return {
-      [CONSTANTS.LOBBY_DETAILS_REQUEST]: lobbyDetails,
-      [CONSTANTS.ZOOM_JOIN_TABLE_REQUEST]: joinZoomGame,
-      [CONSTANTS.ZOOM_JOIN_GAME_REQUEST]: joinZoomGame,
-      [CONSTANTS.ROOM_DETAILS_REQUEST]: roomDetails,
-      [CONSTANTS.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
-      [CONSTANTS.ZOOM_LOBBY_USER_INFO]: zoomLobbyUserInfo,
-      [CONSTANTS.ZOOM_LOBBY_QUIT]: zoomLobbyQuitGame,
-      [CONSTANTS.ZOOM_TOPUP_LOAD_REQUEST]: topUpLoad,
-      [CONSTANTS.ZOOM_LOBBY_TOPUP_REQUEST]: topUp,
-      [CONSTANTS.ZOOM_LOBBY_SITOUT_REQUEST]: sitOut,
-      [CONSTANTS.LOBBY_BALANCE_REFRESH]: getLobbyBalance,
-      [CONSTANTS.LOBBY_JOIN_GAME_TABLE]: joinGameRequest
+      [ZOOM_LOBBY_EVENT.JOIN_TABLE]: joinZoomGame,
+      [ZOOM_LOBBY_EVENT.JOIN_GAME]: joinZoomGame,
+      [LOBBY_EVENT.RESTORE_ZOOM_LOBBY]: restoreZoomLobby,
+      [ZOOM_LOBBY_EVENT.USER_INFO]: zoomLobbyUserInfo,
+      [ZOOM_LOBBY_EVENT.QUIT_GAME]: zoomLobbyQuitGame,
+      [ZOOM_LOBBY_EVENT.TOP_UP_LOAD]: topUpLoad,
+      [ZOOM_LOBBY_EVENT.TOP_UP]: topUp,
+      [ZOOM_LOBBY_EVENT.SIT_OUT]: sitOut,
+      [LOBBY_EVENT.BALANCE_REFRESH]: getLobbyBalance,
+      [LOBBY_EVENT.JOIN_GAME_TABLE]: joinGameRequest
     }
   }
 
   handleExtensionResponse(evtParams: any) {
     try {
-      if ([CONSTANTS.LOBBY_DUMMY_REQUEST, CONSTANTS.LOBBY_DETAILS_REQUEST, CONSTANTS.ZOOM_LOBBY_MENU].includes(evtParams.cmd)) {
+      if ([LOBBY_EVENT.DUMMY, LOBBY_EVENT.DETAILS, LOBBY_EVENT.LOBBY_MENU].includes(evtParams.cmd)) {
         return
       }
 
       Logger.info(`SFSConnector - 1 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} `)
 
       // For Sit-out users
-      if (evtParams.cmd === CONSTANTS.ZOOM_LOBBY_PLAYER_STATUS) {
+      if (evtParams.cmd === ZOOM_LOBBY_EVENT.PLAYER_STATUS) {
         const data = JSON.parse(evtParams.params.getUtfString('data'))
         if (data?.respList?.length) {
           data.respList.forEach((previousTableInfo) => {
@@ -762,7 +748,7 @@ export class SfsConnector extends SfSBaseConnector {
         const data = JSON.parse(evtParams.params.getUtfString('data'))
         Logger.info(`SFSConnector -2 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} params - ${JSON.stringify(data) || {}}`)
         const eventName = evtParams.cmd
-        if ([CONSTANTS.ZOOM_JOIN_GAME_REQUEST, CONSTANTS.ZOOM_LOBBY_USER_INFO].includes(eventName)) {
+        if ([ZOOM_LOBBY_EVENT.JOIN_GAME, ZOOM_LOBBY_EVENT.USER_INFO].includes(eventName)) {
           const { configId, miniGameTypeId, maxSize } = this.getSFSVariable(evtParams.room, 'GameRoomProperties')
           data.miniGameTypeId = miniGameTypeId
           data.zoomConfigId = configId
@@ -944,11 +930,11 @@ export class SfsConnector extends SfSBaseConnector {
       } else if (room?.roomHandler?.room && !userJoinedTables.find(userRoom => userRoom.tableName === room.roomHandler.room.name) && room.gameType !== GAME_TYPE.ZOOM_GAME) {
         // For reconnection of tables on which current user is not playing
         const result = {
-          zoomTable: null,
+          table: null,
           error: null,
         }
 
-        result.zoomTable = {
+        result.table = {
           isSuccess: true,
           lobbyId: room.roomHandler.roomProperties.lobbyId,
           isZoom: false,
@@ -957,7 +943,7 @@ export class SfsConnector extends SfSBaseConnector {
           newGameEngine: true,
           isAutoOpen: true,
         }
-        this.fireLobbyDataEvent('zoom-go-to-table', result)
+        this.fireLobbyDataEvent('go-to-table', result)
       }
     })
     this.emit('join-zoom-lobby', { userJoinedLobbies })
@@ -971,12 +957,12 @@ export class SfsConnector extends SfSBaseConnector {
   autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number, numberOfSeats:number, coinTypeId:number}>) {
     joinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
       const result = {
-        zoomTable: null,
+        table: null,
         error: null,
       }
       const uniquePlayerId = Date.now()
 
-      result.zoomTable = {
+      result.table = {
         uniquePlayerId,
         isSuccess: true,
         lobbyId: table.lobbyId,
@@ -990,7 +976,7 @@ export class SfsConnector extends SfSBaseConnector {
         coinTypeId: table.coinTypeId,
         isAutoOpen: true,
       }
-      this.fireLobbyDataEvent('zoom-go-to-table', result)
+      this.fireLobbyDataEvent('go-to-table', result)
     })
   }
 
@@ -1055,7 +1041,7 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   onPingPong(message) {
-    this.sendExtensionRequest(CONSTANTS.LOBBY_DUMMY_REQUEST, null)
+    this.sendExtensionRequest(LOBBY_EVENT.DUMMY, null)
 
     if (!Device.isRelease) {
       roomManager.getAllRooms().forEach((room) => {

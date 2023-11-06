@@ -1,9 +1,9 @@
-import { WAITING_LIST_REQUEST, WAIT_LIST_STATUS_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 async function waitingListRequest(this: RoomHandler, joinWaitingList: boolean, buyInAmount?: number) {
   const params = { joinWaitingList, buyInAmount }
-  this.sendExtensionRequest(WAITING_LIST_REQUEST, params, this.room)
+  this.sendExtensionRequest(TABLE_EVENT.WAITING_LIST, params, this.room)
 }
 
 async function processWaitingListStatus(this:RoomHandler, params) {
@@ -28,7 +28,7 @@ async function processWaitingListStatus(this:RoomHandler, params) {
 export default {
   requestMethod: waitingListRequest,
   responseHandlers: [{
-    triggerAction: WAIT_LIST_STATUS_REQUEST,
+    triggerAction: TABLE_EVENT.WAIT_LIST_STATUS,
     processMethod: processWaitingListStatus
   }]
 }

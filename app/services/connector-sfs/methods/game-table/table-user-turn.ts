@@ -1,6 +1,6 @@
 import { RoomHandler } from '../../connector'
 import { ACTION_ID } from '../../constants'
-import { USER_TURN_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 function getTimerName(this: RoomHandler, response: any) {
@@ -148,7 +148,7 @@ async function processUserTurn(this: RoomHandler, response: any) {
 export default {
   responseHandlers: [
     {
-      triggerAction: USER_TURN_REQUEST,
+      triggerAction: TABLE_EVENT.USER_TURN,
       processMethod: processUserTurn,
     },
   ],

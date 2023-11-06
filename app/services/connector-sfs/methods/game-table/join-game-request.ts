@@ -1,5 +1,5 @@
 import { v4 as uuid } from 'uuid'
-import { LOBBY_JOIN_GAME_TABLE, LOBBY_JOIN_GAME } from '../sfs-connector-methods'
+import { LOBBY_EVENT } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { GAME_TYPE } from '@constants'
@@ -7,7 +7,7 @@ import { GAME_TYPE } from '@constants'
 let joinGameResult = {
   errorCode: null,
   message: null,
-  isSuccess: false
+  isSuccess: false,
 }
 async function processJoinTable(this: SfsConnector, response, buyInAmount) {
   if (response.tablesToJoin.length) {
@@ -15,12 +15,12 @@ async function processJoinTable(this: SfsConnector, response, buyInAmount) {
 
     response.tablesToJoin.forEach(table => {
       const result = {
-        zoomTable: null,
+        table: null,
         error: null,
       }
       const uniquePlayerId = Date.now()
 
-      result.zoomTable = {
+      result.table = {
         uniquePlayerId: table.uniquePlayerId || uniquePlayerId,
         isSuccess: true,
         lobbyId: table.roomProperties.lobbyId,
@@ -36,8 +36,8 @@ async function processJoinTable(this: SfsConnector, response, buyInAmount) {
         buyInAmount: buyInAmount || table.roomProperties.minbuyin || 0
         // min buyin in case of Join similar
       }
-      this.fireLobbyDataEvent('zoom-go-to-table', result)
-      _table = result.zoomTable
+      this.fireLobbyDataEvent('go-to-table', result)
+      _table = result.table
     })
 
     return { ..._table, ...joinGameResult }
@@ -56,7 +56,7 @@ async function processJoinGame(this: SfsConnector, response) {
   if (!response.isSuccess) {
     result.errorCode = response.errorCode
     result.message = response.message
-    this.fireLobbyDataEvent('join-zoom-game', result)
+    this.fireLobbyDataEvent('go-to-dummy-table', result)
   }
 
   joinGameResult = { ...result }
@@ -87,17 +87,17 @@ async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams
     }
     const { isJoinSimilar } = params
     const response: any = await this.emitAsync(
-      isJoinSimilar ? LOBBY_JOIN_GAME_TABLE : LOBBY_JOIN_GAME,
+      isJoinSimilar ? LOBBY_EVENT.JOIN_GAME_TABLE : LOBBY_EVENT.JOIN_GAME,
       data,
       roomName,
       [
         {
-          triggerAction: LOBBY_JOIN_GAME,
+          triggerAction: LOBBY_EVENT.JOIN_GAME,
           processMethod: processJoinGame,
           checkErrorEvent: (response) => response.isSuccess
         },
         {
-          triggerAction: LOBBY_JOIN_GAME_TABLE,
+          triggerAction: LOBBY_EVENT.JOIN_GAME_TABLE,
           processMethod: (response) => processJoinTable.call(this, response, buyInAmount),
         }
       ],
@@ -105,7 +105,7 @@ async function joinGameRequest(this: SfsConnector, params: JoinGameRequestParams
       params.sendRequest ?? true
     )
 
-    return isJoinSimilar ? response[LOBBY_JOIN_GAME_TABLE] : response[LOBBY_JOIN_GAME]
+    return isJoinSimilar ? response[LOBBY_EVENT.JOIN_GAME_TABLE] : response[LOBBY_EVENT.JOIN_GAME]
 
   } catch (err) {
     Logger.error(err)
@@ -117,7 +117,7 @@ export default {
   requestMethod: joinGameRequest,
   responseHandlers: [
     {
-      triggerAction: LOBBY_JOIN_GAME_TABLE,
+      triggerAction: LOBBY_EVENT.JOIN_GAME_TABLE,
       processMethod: processJoinTable,
     },
   ],

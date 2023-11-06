@@ -1,4 +1,4 @@
-import { THEME_ENGINE } from '../sfs-connector-methods'
+import { LOBBY_EVENT } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 
 async function setTableSettings(this: SfsConnector, autoMuck: boolean, showHandStrength: boolean, requiredBuyInPreferences: any, userId: number, avatarId?: number) {
@@ -19,7 +19,7 @@ async function setTableSettings(this: SfsConnector, autoMuck: boolean, showHandS
       userId,
     },
   }
-  this.sendExtensionRequest(THEME_ENGINE, params)
+  this.sendExtensionRequest(LOBBY_EVENT.THEME_ENGINE, params)
 }
 
 export default {

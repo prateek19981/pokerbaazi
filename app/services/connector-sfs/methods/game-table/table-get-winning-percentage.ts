@@ -1,7 +1,7 @@
 import { fixedToDecimal } from '@utils'
 
 import { RoomHandler } from '../../connector'
-import { POKER_ODDS } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 
 function processWinPercentage(this: RoomHandler, response: any) {
   const result = { winPercentages: {}, gameHandId: null, timestamp: 0 }
@@ -23,7 +23,7 @@ function processWinPercentage(this: RoomHandler, response: any) {
 export default {
   responseHandlers: [
     {
-      triggerAction: POKER_ODDS,
+      triggerAction: TABLE_EVENT.POKER_ODDS,
       processMethod: processWinPercentage,
     },
   ],

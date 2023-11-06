@@ -1,11 +1,11 @@
-import { ADVANCE_PLAYER_ACTION_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 import { ACTION_ID } from '../../constants'
 import { sfsLoginDetails } from '../../sfs-login-details'
 
 async function advancePlayerActionRequest(this: RoomHandler, actionType) {
   const params = { actionType }
-  this.sendExtensionRequest(ADVANCE_PLAYER_ACTION_REQUEST, params, this.room)
+  this.sendExtensionRequest(TABLE_EVENT.ADVANCE_PLAYER_ACTION, params, this.room)
 }
 
 function getCurrentUserSeatId(this:RoomHandler) {
@@ -40,7 +40,7 @@ async function processAdvanceAction(this: RoomHandler, response: any) {
 export default {
   requestMethod: advancePlayerActionRequest,
   responseHandlers: [{
-    triggerAction: ADVANCE_PLAYER_ACTION_REQUEST,
+    triggerAction: TABLE_EVENT.ADVANCE_PLAYER_ACTION,
     processMethod: processAdvanceAction
   }]
 }

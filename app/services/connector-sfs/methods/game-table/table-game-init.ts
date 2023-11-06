@@ -1,5 +1,5 @@
 import { RoomHandler } from '../../connector'
-import { GAME_INIT_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 
 async function processGameInit(this:RoomHandler, params) {
 
@@ -7,7 +7,7 @@ async function processGameInit(this:RoomHandler, params) {
 
 export default {
   responseHandlers: [{
-    triggerAction: GAME_INIT_REQUEST,
+    triggerAction: TABLE_EVENT.GAME_INIT,
     processMethod: processGameInit
   }]
 }

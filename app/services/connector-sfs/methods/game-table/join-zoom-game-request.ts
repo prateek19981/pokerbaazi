@@ -1,16 +1,16 @@
 import { v4 as uuid } from 'uuid'
 
-import { ZOOM_JOIN_GAME_REQUEST, ZOOM_JOIN_TABLE_REQUEST } from '../sfs-connector-methods'
+import { ZOOM_LOBBY_EVENT } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 async function processJoinTable(this: SfsConnector, response) {
   const result = {
-    zoomTable: null,
+    table: null,
     error: null,
   }
 
-  result.zoomTable = {
+  result.table = {
     roomId: response.tableName,
     serverAddress: response.serverAddress,
     uniquePlayerId: response.uniquePlayerId,
@@ -18,19 +18,19 @@ async function processJoinTable(this: SfsConnector, response) {
     startingPlayerChips: response.playerChips || 0,
     lobbyId: response.lobbyId || 11
   }
-  this.fireLobbyDataEvent('zoom-go-to-table', result)
+  this.fireLobbyDataEvent('go-to-table', result)
 }
 
 async function processJoinZoomGame(this: SfsConnector, response) {
   const result = {
-    zoomTable: null,
+    table: null,
     errorCode: null,
     message: null,
     isJoinSimilar: response.isJoinSimilar,
     prevUniquePlayerId: response.prevUniquePlayerId
   }
   if (response.isSuccess) {
-    result.zoomTable = {
+    result.table = {
       roomId: String(response.uniquePlayerId),
       serverAddress: '',
       newGameEngine: true,
@@ -50,7 +50,7 @@ async function processJoinZoomGame(this: SfsConnector, response) {
     result.message = response.message
   }
 
-  this.fireLobbyDataEvent('join-zoom-game', result)
+  this.fireLobbyDataEvent('go-to-dummy-table', result)
 
   return result
 
@@ -74,12 +74,12 @@ async function joinZoomGameRequest(this: SfsConnector, params:JoinGameRequestPar
       rejoin: params.reJoin ?? false
     }
     const response: any = await this.emitAsync(
-      ZOOM_JOIN_GAME_REQUEST,
+      ZOOM_LOBBY_EVENT.JOIN_GAME,
       data,
       params.roomName,
       [
         {
-          triggerAction: ZOOM_JOIN_GAME_REQUEST,
+          triggerAction: ZOOM_LOBBY_EVENT.JOIN_GAME,
           processMethod: (response) =>
             processJoinZoomGame.call(this, {
               ...response,
@@ -91,7 +91,7 @@ async function joinZoomGameRequest(this: SfsConnector, params:JoinGameRequestPar
       ],
       10000,
     )
-    return response[ZOOM_JOIN_GAME_REQUEST]
+    return response[ZOOM_LOBBY_EVENT.JOIN_GAME]
   } catch (err) {
     Logger.error(err)
     return { success: false }
@@ -102,7 +102,7 @@ export default {
   requestMethod: joinZoomGameRequest,
   responseHandlers: [
     {
-      triggerAction: ZOOM_JOIN_TABLE_REQUEST,
+      triggerAction: ZOOM_LOBBY_EVENT.JOIN_TABLE,
       processMethod: processJoinTable,
     },
   ],

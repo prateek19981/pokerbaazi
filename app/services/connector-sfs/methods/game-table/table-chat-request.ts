@@ -1,6 +1,6 @@
 import * as RNFS from 'react-native-fs'
 
-import { CHATING_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
@@ -103,12 +103,12 @@ async function sendChatMessage(this: RoomHandler, chatData) {
     }
 
     const response: any = await this.emitAsync(
-      CHATING_REQUEST,
+      TABLE_EVENT.CHATING,
       params,
       this.room.name,
       [
         {
-          triggerAction: CHATING_REQUEST,
+          triggerAction: TABLE_EVENT.CHATING,
           processMethod: processChat,
         },
       ],
@@ -125,7 +125,7 @@ export default {
   requestMethod: sendChatMessage,
   responseHandlers: [
     {
-      triggerAction: CHATING_REQUEST,
+      triggerAction: TABLE_EVENT.CHATING,
       processMethod: processChat,
     },
   ],

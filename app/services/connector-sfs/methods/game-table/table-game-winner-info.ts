@@ -1,5 +1,5 @@
 import { RoomHandler } from '../../connector'
-import { WINNER_INFO_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { Logger } from '@baazi-games/rn-services-logger'
 
 function getUserInfo(this:RoomHandler, username:string) {
@@ -79,7 +79,7 @@ async function processWinnerInfo(this:RoomHandler, response: any) {
 
 export default {
   responseHandlers: [{
-    triggerAction: WINNER_INFO_REQUEST,
+    triggerAction: TABLE_EVENT.WINNER_INFO,
     processMethod: processWinnerInfo
   }]
 }

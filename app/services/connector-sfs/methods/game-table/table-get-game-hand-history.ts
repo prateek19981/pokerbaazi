@@ -1,6 +1,6 @@
 import reverse from 'lodash/reverse'
 import { RoomHandler, SfsConnector } from '../../connector'
-import { GAME_HAND_HISTORY, ZOOM_GAME_HAND_HISTORY } from '../sfs-connector-methods'
+import { TABLE_EVENT, ZOOM_LOBBY_EVENT } from '../sfs-connector-methods'
 import { roomManager } from '../../room-manager'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { ErrorHandler } from '@services'
@@ -177,13 +177,13 @@ async function getZoomHandHistory(this:SfsConnector, uniquePlayerId:number, room
 
     const roomHandler = roomManager.getRoomUsingUniquePlayerId(uniquePlayerId).roomHandler
 
-    const response: any = await this.emitAsync(ZOOM_GAME_HAND_HISTORY, params, roomName, [
+    const response: any = await this.emitAsync(ZOOM_LOBBY_EVENT.HAND_HISTORY, params, roomName, [
       {
-        triggerAction: ZOOM_GAME_HAND_HISTORY,
+        triggerAction: ZOOM_LOBBY_EVENT.HAND_HISTORY,
         processMethod: processGameHandHistoryDetails.bind(roomHandler),
       },
     ])
-    return response[ZOOM_GAME_HAND_HISTORY]
+    return response[ZOOM_LOBBY_EVENT.HAND_HISTORY]
   } catch {
     return { success: false, handHistory: [] }
   }
@@ -193,13 +193,13 @@ async function getHandHistory(this:RoomHandler) {
   try {
     const params = null
 
-    const response: any = await this.emitAsync(GAME_HAND_HISTORY, params, this.room.name, [
+    const response: any = await this.emitAsync(TABLE_EVENT.HAND_HISTORY, params, this.room.name, [
       {
-        triggerAction: GAME_HAND_HISTORY,
+        triggerAction: TABLE_EVENT.HAND_HISTORY,
         processMethod: processGameHandHistoryDetails,
       },
     ])
-    return response[GAME_HAND_HISTORY]
+    return response[TABLE_EVENT.HAND_HISTORY]
   } catch {
     return { success: false, handHistory: [] }
   }

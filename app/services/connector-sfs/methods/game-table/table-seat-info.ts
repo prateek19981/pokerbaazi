@@ -1,6 +1,6 @@
 import { DURATION_BLOCKS } from '../../../../screens/poker-tables/poker-table-view/poker-table-view.config'
 import { RoomHandler } from '../../connector'
-import { SEAT_INFO_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { sfsLoginDetails } from '../../sfs-login-details'
 import { GAME_TYPE, LOBBY_ID } from '@constants'
 
@@ -433,7 +433,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
   let refreshNotes = false
 
   seatDataList.forEach((user: any) => {
-    refreshNotes = refreshNotes || !!this.userList.find(existingUser => existingUser.userName === user.username && existingUser.caption !== user.caption && user.caption === 'Inuse')
+    refreshNotes = refreshNotes || !!this.userList.find(existingUser => existingUser.username === user.username && existingUser.state !== user.caption && user.caption === 'Inuse')
 
     const state = getUserCaption.call(this, user)
     const userData = getUserData.call(this, user.userName)
@@ -481,7 +481,7 @@ async function processSeatInfo(this: RoomHandler, params) {
 export default {
   responseHandlers: [
     {
-      triggerAction: SEAT_INFO_REQUEST,
+      triggerAction: TABLE_EVENT.SEAT_INFO,
       processMethod: processSeatInfo,
     },
   ],

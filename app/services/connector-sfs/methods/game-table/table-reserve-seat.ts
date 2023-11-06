@@ -1,4 +1,4 @@
-import { RESERVE_SEAT_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 import { Logger } from '@utils'
 
@@ -59,19 +59,19 @@ async function reserveSeatRequest(this: RoomHandler, seatId, reserve) {
     }
 
     const response: any = await this.emitAsync(
-      RESERVE_SEAT_REQUEST,
+      TABLE_EVENT.RESERVE_SEAT,
       data,
       this.room.name,
       [
         {
-          triggerAction: RESERVE_SEAT_REQUEST,
+          triggerAction: TABLE_EVENT.RESERVE_SEAT,
           processMethod: processReserveSeat,
         },
       ],
       10000,
     )
 
-    return response[RESERVE_SEAT_REQUEST]
+    return response[TABLE_EVENT.RESERVE_SEAT]
   } catch (err) {
     Logger.log('Error in reserve seat request - ', err)
   }
@@ -80,7 +80,7 @@ async function reserveSeatRequest(this: RoomHandler, seatId, reserve) {
 export default {
   requestMethod: reserveSeatRequest,
   responseHandlers: [{
-    triggerAction: RESERVE_SEAT_REQUEST,
+    triggerAction: TABLE_EVENT.RESERVE_SEAT,
     processMethod: processReserveSeat
   }]
 }

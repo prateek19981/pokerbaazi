@@ -1,6 +1,6 @@
 import { ErrorHandler } from '@services'
 import { RoomHandler } from '../../connector'
-import { SHOW_HOLE_CARDS_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -80,7 +80,7 @@ async function processShowHoleCards(this:RoomHandler, response: any) {
 
 export default {
   responseHandlers: [{
-    triggerAction: SHOW_HOLE_CARDS_REQUEST,
+    triggerAction: TABLE_EVENT.SHOW_HOLE_CARDS,
     processMethod: processShowHoleCards
   }]
 }

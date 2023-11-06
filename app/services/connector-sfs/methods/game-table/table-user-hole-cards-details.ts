@@ -1,10 +1,8 @@
 import cloneDeep from 'lodash/cloneDeep'
-
 import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
 import { ErrorHandler, Logger } from '@services'
-
 import { RoomHandler } from '../../connector'
-import { HOLE_CARDS_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { sfsLoginDetails } from '../../sfs-login-details'
 
 function getCardRank(rank: string) {
@@ -107,7 +105,7 @@ async function processHoleCardsDetails(this: RoomHandler, params) {
 export default {
   responseHandlers: [
     {
-      triggerAction: HOLE_CARDS_REQUEST,
+      triggerAction: TABLE_EVENT.HOLE_CARDS,
       processMethod: processHoleCardsDetails,
     },
   ],

@@ -1,11 +1,11 @@
-import { SITOUT_REQUEST, ZOOM_LOBBY_SITOUT_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT, ZOOM_LOBBY_EVENT } from '../sfs-connector-methods'
 import { RoomHandler, SfsConnector } from '../../connector'
 import { roomManager } from '@services'
 
 async function sitOutRequest(this: RoomHandler, doSitOut, sitOutType, id, roomName) {
   const params = { doSitOut, sitOutType, ...(id && { id }) }
   const roomObject = this.sfs.getRoomByName(roomName)
-  const eventName = id ? ZOOM_LOBBY_SITOUT_REQUEST : SITOUT_REQUEST
+  const eventName = id ? ZOOM_LOBBY_EVENT.SIT_OUT : TABLE_EVENT.SIT_OUT
   this.sendExtensionRequest(eventName, params, roomObject)
 }
 
@@ -28,11 +28,11 @@ export default {
   requestMethod: sitOutRequest,
   responseHandlers: [
     {
-      triggerAction: SITOUT_REQUEST,
+      triggerAction: TABLE_EVENT.SIT_OUT,
       processMethod: processSitOut,
     },
     {
-      triggerAction: ZOOM_LOBBY_SITOUT_REQUEST,
+      triggerAction: ZOOM_LOBBY_EVENT.SIT_OUT,
       processMethod: processSitOut,
     }
   ],

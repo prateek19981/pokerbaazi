@@ -1,4 +1,4 @@
-import { RESTORE_ZOOM_LOBBY } from '../sfs-connector-methods'
+import { LOBBY_EVENT } from '../sfs-connector-methods'
 import { SfsConnector } from '@services'
 
 function processRestoreZoomLobby(this: SfsConnector, params) {
@@ -8,7 +8,7 @@ function processRestoreZoomLobby(this: SfsConnector, params) {
 export default {
   responseHandlers: [
     {
-      triggerAction: RESTORE_ZOOM_LOBBY,
+      triggerAction: LOBBY_EVENT.RESTORE_ZOOM_LOBBY,
       processMethod: processRestoreZoomLobby,
     },
   ],

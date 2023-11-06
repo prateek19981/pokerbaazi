@@ -1,5 +1,5 @@
 import { ErrorHandler } from '@services'
-import { RABBIT_RUN_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 function getCardRank(rank: string) {
@@ -79,14 +79,14 @@ async function processRabbitRunRequest(this: RoomHandler, response: any) {
 }
 
 async function rabbitRunRequest(this: RoomHandler) {
-  this.sendExtensionRequest(RABBIT_RUN_REQUEST, null, this.room)
+  this.sendExtensionRequest(TABLE_EVENT.RABBIT, null, this.room)
 }
 
 export default {
   requestMethod: rabbitRunRequest,
   responseHandlers: [
     {
-      triggerAction: RABBIT_RUN_REQUEST,
+      triggerAction: TABLE_EVENT.RABBIT,
       processMethod: processRabbitRunRequest,
     },
   ],

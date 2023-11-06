@@ -1,4 +1,4 @@
-import { USERS_PROFIT_LOSS_REQUEST, ZOOM_USERS_PROFIT_LOSS_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT, ZOOM_LOBBY_EVENT } from '../sfs-connector-methods'
 import { SfsConnector, RoomHandler } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 
@@ -27,18 +27,18 @@ async function zoomUserProfitLossRequest(this: SfsConnector, uniquePlayerId: num
       throw (new Error(`${roomName} not connected`))
     }
     const response: any = await this.emitAsync(
-      ZOOM_USERS_PROFIT_LOSS_REQUEST,
+      ZOOM_LOBBY_EVENT.USERS_PROFIT_LOSS,
       params,
       roomName,
       [
         {
-          triggerAction: ZOOM_USERS_PROFIT_LOSS_REQUEST,
+          triggerAction: ZOOM_LOBBY_EVENT.USERS_PROFIT_LOSS,
           processMethod: processUserProfitLoss,
         },
       ],
       10000,
     )
-    return response[ZOOM_USERS_PROFIT_LOSS_REQUEST]
+    return response[ZOOM_LOBBY_EVENT.USERS_PROFIT_LOSS]
   } catch (err) {
     Logger.error(err)
   }
@@ -48,18 +48,18 @@ async function gameUserProfitLossRequest(this:RoomHandler) {
   try {
     const params = null
     const response: any = await this.emitAsync(
-      USERS_PROFIT_LOSS_REQUEST,
+      TABLE_EVENT.USERS_PROFIT_LOSS,
       params,
       this.room.name,
       [
         {
-          triggerAction: USERS_PROFIT_LOSS_REQUEST,
+          triggerAction: TABLE_EVENT.USERS_PROFIT_LOSS,
           processMethod: processUserProfitLoss,
         },
       ],
       10000,
     )
-    return response[USERS_PROFIT_LOSS_REQUEST]
+    return response[TABLE_EVENT.USERS_PROFIT_LOSS]
   } catch (err) {
     Logger.error(err)
   }
@@ -77,7 +77,7 @@ export default {
   requestMethod: userProfitLossRequest,
   responseHandlers: [
     {
-      triggerAction: USERS_PROFIT_LOSS_REQUEST,
+      triggerAction: TABLE_EVENT.USERS_PROFIT_LOSS,
       processMethod: processUserProfitLoss,
     },
   ],

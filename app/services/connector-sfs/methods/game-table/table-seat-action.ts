@@ -1,5 +1,5 @@
 import { RoomHandler } from '../../connector'
-import { SEAT_REQUEST, USER_ACTION_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { ACTION_ID } from '../../constants'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
@@ -23,7 +23,7 @@ function callUserAction(this: RoomHandler, id, potValue?) {
   if (this.roomProperties?.gameType === 'Zoom' && id === ACTION_ID.Fold) {
     this.fireAnimationEvent('table-player-zoom-fold', {})
   }
-  this.sendExtensionRequest(USER_ACTION_REQUEST, params, this.room)
+  this.sendExtensionRequest(TABLE_EVENT.USER_ACTION, params, this.room)
 }
 
 function getUserStatusInfo(this: RoomHandler, params: any) {
@@ -253,7 +253,7 @@ export default {
   requestMethod: callUserAction,
   responseHandlers: [
     {
-      triggerAction: SEAT_REQUEST,
+      triggerAction: TABLE_EVENT.SEAT,
       processMethod: processSeatAction,
     },
   ],

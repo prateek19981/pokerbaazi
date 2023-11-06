@@ -1,6 +1,6 @@
 import { ErrorHandler } from '@services'
 import { RoomHandler } from '../../connector'
-import { DEALER_CARDS_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -121,7 +121,7 @@ async function processDealerCardsDetails(this:RoomHandler, response) {
 
 export default {
   responseHandlers: [{
-    triggerAction: DEALER_CARDS_REQUEST,
+    triggerAction: TABLE_EVENT.DEALER_CARDS,
     processMethod: processDealerCardsDetails
   }]
 }

@@ -3,21 +3,21 @@ import { v4 as uuid } from 'uuid'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { SfsConnector } from '../../connector'
 
-import { ZOOM_LOBBY_USER_INFO } from '../sfs-connector-methods'
+import { ZOOM_LOBBY_EVENT } from '../sfs-connector-methods'
 
 async function processZoomLobbyUserInfo(this: SfsConnector, params) {
   Logger.log('processZoomLobbyUserInfo', params)
   if (params.userTablesInfo && params.userTablesInfo.length > 0) {
     const { miniGameTypeId, zoomConfigId, numberOfSeats } = params
     const result = {
-      zoomTable: null,
+      table: null,
       error: null,
     }
 
     if (zoomConfigId) this.closeExtraTables(zoomConfigId, params.userTablesInfo)
 
     params.userTablesInfo.forEach((info) => {
-      result.zoomTable = {
+      result.table = {
         uniquePlayerId: info.uniquePlayerId,
         startingPlayerChips: parseFloat(info.chipBalance),
         isSitOutDummyTable: !info.tableInfo,
@@ -35,9 +35,9 @@ async function processZoomLobbyUserInfo(this: SfsConnector, params) {
       }
 
       if (info.tableInfo) {
-        this.fireLobbyDataEvent('zoom-go-to-table', result)
+        this.fireLobbyDataEvent('go-to-table', result)
       } else {
-        this.fireLobbyDataEvent('join-zoom-game', result)
+        this.fireLobbyDataEvent('go-to-dummy-table', result)
       }
     })
   }
@@ -46,7 +46,7 @@ async function processZoomLobbyUserInfo(this: SfsConnector, params) {
 export default {
   responseHandlers: [
     {
-      triggerAction: ZOOM_LOBBY_USER_INFO,
+      triggerAction: ZOOM_LOBBY_EVENT.USER_INFO,
       processMethod: processZoomLobbyUserInfo,
     },
   ],

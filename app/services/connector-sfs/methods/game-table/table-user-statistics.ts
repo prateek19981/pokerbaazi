@@ -1,4 +1,4 @@
-import { USER_STATISTICS_REQUEST, ZOOM_USER_STATISTICS_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT, ZOOM_LOBBY_EVENT } from '../sfs-connector-methods'
 import { RoomHandler, SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 
@@ -32,18 +32,18 @@ async function zoomUserStatisticsRequest(this: SfsConnector, uniquePlayerId: num
       throw (new Error(`${roomName} not connected`))
     }
     const response: any = await this.emitAsync(
-      ZOOM_USER_STATISTICS_REQUEST,
+      ZOOM_LOBBY_EVENT.USER_STATISTICS,
       params,
       roomName,
       [
         {
-          triggerAction: ZOOM_USER_STATISTICS_REQUEST,
+          triggerAction: ZOOM_LOBBY_EVENT.USER_STATISTICS,
           processMethod: processUserStatistics,
         },
       ],
       10000,
     )
-    return response[ZOOM_USER_STATISTICS_REQUEST]
+    return response[ZOOM_LOBBY_EVENT.USER_STATISTICS]
   } catch (err) {
     Logger.error(err)
   }
@@ -53,18 +53,18 @@ async function gameUserStatisticsRequest(this:RoomHandler) {
   try {
     const params = null
     const response: any = await this.emitAsync(
-      USER_STATISTICS_REQUEST,
+      TABLE_EVENT.USER_STATISTICS,
       params,
       this.room.name,
       [
         {
-          triggerAction: USER_STATISTICS_REQUEST,
+          triggerAction: TABLE_EVENT.USER_STATISTICS,
           processMethod: processUserStatistics,
         },
       ],
       10000,
     )
-    return response[USER_STATISTICS_REQUEST]
+    return response[TABLE_EVENT.USER_STATISTICS]
   } catch (err) {
     Logger.error(err)
   }
@@ -83,7 +83,7 @@ export default {
   requestMethod: userStatisticsRequest,
   responseHandlers: [
     {
-      triggerAction: USER_STATISTICS_REQUEST,
+      triggerAction: TABLE_EVENT.USER_STATISTICS,
       processMethod: processUserStatistics,
     },
   ],

@@ -1,4 +1,4 @@
-import { TAKE_SEAT_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 async function processTakeSeat(this:RoomHandler) {
@@ -10,12 +10,12 @@ async function takeSeatRequest(this:RoomHandler, seatId, buyinAmount) {
   }
   try {
     await this.emitAsync(
-      TAKE_SEAT_REQUEST,
+      TABLE_EVENT.TAKE_SEAT,
       params,
       this.room.name,
       [
         {
-          triggerAction: TAKE_SEAT_REQUEST,
+          triggerAction: TABLE_EVENT.TAKE_SEAT,
           processMethod: processTakeSeat,
         },
       ],
@@ -30,7 +30,7 @@ async function takeSeatRequest(this:RoomHandler, seatId, buyinAmount) {
 export default {
   requestMethod: takeSeatRequest,
   responseHandlers: [{
-    triggerAction: TAKE_SEAT_REQUEST,
+    triggerAction: TABLE_EVENT.TAKE_SEAT,
     processMethod: processTakeSeat
   }]
 }

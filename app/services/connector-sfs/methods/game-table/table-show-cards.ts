@@ -1,9 +1,9 @@
-import { SHOW_CARDS_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 function showCardsRequest(this: RoomHandler, showCardsList) {
   const params = { showCardsList }
-  this.sendExtensionRequest(SHOW_CARDS_REQUEST, params, this.room)
+  this.sendExtensionRequest(TABLE_EVENT.SHOW_CARDS, params, this.room)
 }
 
 export default {

@@ -1,4 +1,4 @@
-import { TABLE_INIT_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID, HAND_RANK } from '../../constants'
@@ -8,7 +8,7 @@ import { ErrorHandler, joinRoomQueue } from '@services'
 import { Device } from '@baazi-games/rn-utils-device'
 
 async function tableInitRequest(this:RoomHandler) {
-  this.sendExtensionRequest(TABLE_INIT_REQUEST, null, this.room)
+  this.sendExtensionRequest(TABLE_EVENT.TABLE_INIT, null, this.room)
 }
 
 function getCardRank(rank: string) {
@@ -170,6 +170,7 @@ function getUserSeatInfo(this: RoomHandler, params: any) {
       result.isGameStarted = false
     }
     let userList = params.seatInfoRsponseData.seatResponseDataList
+
     if (!params.gameInitResponseData && this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME) {
       userList = userList.filter(user => user.userName === sfsLoginDetails.username)
     }
@@ -871,7 +872,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 export default {
   requestMethod: tableInitRequest,
   responseHandlers: [{
-    triggerAction: TABLE_INIT_REQUEST,
+    triggerAction: TABLE_EVENT.TABLE_INIT,
     processMethod: processTableInit
   }]
 }

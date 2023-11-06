@@ -1,4 +1,4 @@
-import { PLAYER_NOTES_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 function processPlayerNotes(this: RoomHandler, response: any) {
@@ -41,18 +41,18 @@ async function updatePlayerNotesRequest(this: RoomHandler, opponentUsername: any
     const data = { notes: params, type: 'addOrUpdate' }
 
     const responseObj: any = await this.emitAsync(
-      PLAYER_NOTES_REQUEST,
+      TABLE_EVENT.PLAYER_NOTES,
       data,
       this.room.name,
       [
         {
-          triggerAction: PLAYER_NOTES_REQUEST,
+          triggerAction: TABLE_EVENT.PLAYER_NOTES,
           processMethod: (res: any) => res,
         },
       ],
       10000,
     )
-    const response = responseObj[PLAYER_NOTES_REQUEST]
+    const response = responseObj[TABLE_EVENT.PLAYER_NOTES]
     if (response?.isSuccess) {
       response.notes.push(params)
       response.userName = opponentUsername
@@ -72,17 +72,17 @@ async function getPlayerNotesRequest(this: RoomHandler) {
     const data = { type: 'fetch' }
 
     const responseObj: any = await this.emitAsync(
-      PLAYER_NOTES_REQUEST,
+      TABLE_EVENT.PLAYER_NOTES,
       data,
       this.room.name,
       [
         {
-          triggerAction: PLAYER_NOTES_REQUEST,
+          triggerAction: TABLE_EVENT.PLAYER_NOTES,
           processMethod: (res: any) => res,
         }
       ]
     )
-    const response = responseObj[PLAYER_NOTES_REQUEST]
+    const response = responseObj[TABLE_EVENT.PLAYER_NOTES]
 
     if (response?.isSuccess) {
       processPlayerNotes.call(this, response)
@@ -99,7 +99,7 @@ export default {
   updateRequestMethod: updatePlayerNotesRequest,
   getRequestMethod: getPlayerNotesRequest,
   responseHandlers: [{
-    triggerAction: PLAYER_NOTES_REQUEST,
+    triggerAction: TABLE_EVENT.PLAYER_NOTES,
     processMethod: processPlayerNotes,
   }],
 }

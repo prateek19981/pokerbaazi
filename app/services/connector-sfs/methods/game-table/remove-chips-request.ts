@@ -1,9 +1,9 @@
-import { REMOVE_CHIPS_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 async function removeUserChips(this: RoomHandler, enableAutoBuyout: boolean, buyoutAmount: number) {
   const params = { enableAutoBuyout, buyoutAmount }
-  this.sendExtensionRequest(REMOVE_CHIPS_REQUEST, params, this.room)
+  this.sendExtensionRequest(TABLE_EVENT.AOF_REMOVE_CHIPS, params, this.room)
 }
 
 async function processRemoveUserChips(this:RoomHandler, response) {
@@ -19,7 +19,7 @@ async function processRemoveUserChips(this:RoomHandler, response) {
 export default {
   requestMethod: removeUserChips,
   responseHandlers: [{
-    triggerAction: REMOVE_CHIPS_REQUEST,
+    triggerAction: TABLE_EVENT.AOF_REMOVE_CHIPS,
     processMethod: processRemoveUserChips
   }]
 }

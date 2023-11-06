@@ -1,4 +1,4 @@
-import { PLAYER_INFO_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 
@@ -29,7 +29,7 @@ async function processPlayerInfo(this: RoomHandler, params) {
 export default {
   responseHandlers: [
     {
-      triggerAction: PLAYER_INFO_REQUEST,
+      triggerAction: TABLE_EVENT.PLAYER_INFO,
       processMethod: processPlayerInfo,
     },
   ],

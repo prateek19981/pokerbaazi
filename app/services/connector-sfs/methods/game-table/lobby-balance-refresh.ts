@@ -1,4 +1,4 @@
-import { LOBBY_BALANCE_REFRESH } from '../sfs-connector-methods'
+import { LOBBY_EVENT } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger/index'
 
@@ -12,18 +12,18 @@ async function getLobbyBalance(this:SfsConnector) {
   try {
     const params = null
     const response: any = await this.emitAsync(
-      LOBBY_BALANCE_REFRESH,
+      LOBBY_EVENT.BALANCE_REFRESH,
       params,
       null,
       [
         {
-          triggerAction: LOBBY_BALANCE_REFRESH,
+          triggerAction: LOBBY_EVENT.BALANCE_REFRESH,
           processMethod: processLobbyBalance,
         },
       ],
       10000,
     )
-    return response[LOBBY_BALANCE_REFRESH]
+    return response[LOBBY_EVENT.BALANCE_REFRESH]
   } catch (err) {
     Logger.error(err)
   }
@@ -32,7 +32,7 @@ async function getLobbyBalance(this:SfsConnector) {
 export default {
   requestMethod: getLobbyBalance,
   responseHandlers: [{
-    triggerAction: LOBBY_BALANCE_REFRESH,
+    triggerAction: LOBBY_EVENT.BALANCE_REFRESH,
     processMethod: processLobbyBalance
   }]
 }

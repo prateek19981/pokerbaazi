@@ -1,5 +1,5 @@
 import { RoomHandler } from '../../connector'
-import { TABLE_RESET } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 
 async function processResetData(this:RoomHandler, params) {
   const gameHandId = this.parseInt(this.gameHandId)
@@ -28,7 +28,7 @@ async function processResetData(this:RoomHandler, params) {
 
 export default {
   responseHandlers: [{
-    triggerAction: TABLE_RESET,
+    triggerAction: TABLE_EVENT.RESET_TABLE,
     processMethod: processResetData
   }]
 }

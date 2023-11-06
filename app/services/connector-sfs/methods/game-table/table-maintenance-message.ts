@@ -1,5 +1,5 @@
 import { SfsConnector } from '../../connector'
-import { TABLE_MAINTENANCE_MESSAGE } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { translate } from '@translate'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
@@ -27,7 +27,7 @@ async function processTableMaintenanceMessage(this: SfsConnector, response) {
 
 export default {
   responseHandlers: [{
-    triggerAction: TABLE_MAINTENANCE_MESSAGE,
+    triggerAction: TABLE_EVENT.MESSAGE,
     processMethod: processTableMaintenanceMessage,
   }]
 }

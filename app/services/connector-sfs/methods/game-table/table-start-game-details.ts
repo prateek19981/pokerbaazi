@@ -4,7 +4,7 @@ import { ErrorHandler } from '@services'
 import { CURRENT_SEAT_STATE, GAME_ID, NUMBER_OF_CARDS, USER_STATE } from '@constants'
 
 import { RoomHandler } from '../../connector'
-import { GAME_START_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { sfsLoginDetails } from '../../sfs-login-details'
 
 function getUserStateInfo(this: RoomHandler, params: any) {
@@ -217,7 +217,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
 export default {
   responseHandlers: [
     {
-      triggerAction: GAME_START_REQUEST,
+      triggerAction: TABLE_EVENT.GAME_START,
       processMethod: processGameStartDetails,
     },
   ],

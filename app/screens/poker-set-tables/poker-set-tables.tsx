@@ -75,65 +75,65 @@ export const PokerSetTables = observer(() => {
       if (store.NavigationState.currentRouteName !== 'Home') {
         RootNavigation.dispatch(StackActions.popToTop())
       }
-    } else if (event === 'zoom-go-to-table') {
+    } else if (event === 'go-to-table') {
       try {
-        const { zoomTable } = data
+        const { table } = data
 
-        const alreadyOpenTable = zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME ? store.PokerTables.openTables?.find(table => table.uniquePlayerId === zoomTable.uniquePlayerId)
-          : store.PokerTables.openTables?.find(table => table.roomId === zoomTable.roomId)
+        const alreadyOpenTable = table.lobbyId === LOBBY_ID.ZOOM_GAME ? store.PokerTables.openTables?.find(_table => _table.uniquePlayerId === table.uniquePlayerId)
+          : store.PokerTables.openTables?.find(_table => _table.roomId === table.roomId)
         Logger.log(`prevTable - ${JSON.stringify(alreadyOpenTable)}`)
 
         if (alreadyOpenTable) {
-          if (store.PokerTables.isJoinSimilarInProgress && zoomTable.lobbyId === LOBBY_ID.RING_GAME) {
+          if (store.PokerTables.isJoinSimilarInProgress && table.lobbyId === LOBBY_ID.RING_GAME) {
             store.PokerTables.setJoinSimilarInProgress(false)
           } else {
-            alreadyOpenTable.changeToNewTable(zoomTable)
+            alreadyOpenTable.changeToNewTable(table)
           }
         } else {
-          if (store.PokerTables.isSoundSelected && zoomTable.lobbyId === LOBBY_ID.ZOOM_GAME) {
+          if (store.PokerTables.isSoundSelected && table.lobbyId === LOBBY_ID.ZOOM_GAME) {
             AudioPlayer.playSoundNew('zoomTableOpen', false)
           }
-          const listType = zoomTable.coinTypeId === 2 ? GAME_LIST_TYPE.PRACTICE_GAME : zoomTable.lobbyId === 12 ? GAME_LIST_TYPE.All_IN_OR_FOLD : GAME_LIST_TYPE.CASH_GAME
-          !zoomTable.isAutoOpen && trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
-            gameType: GameVariants[zoomTable.gameId],
+          const listType = table.coinTypeId === 2 ? GAME_LIST_TYPE.PRACTICE_GAME : table.lobbyId === 12 ? GAME_LIST_TYPE.All_IN_OR_FOLD : GAME_LIST_TYPE.CASH_GAME
+          !table.isAutoOpen && trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
+            gameType: GameVariants[table.gameId],
             listType,
             screenName: store.NavigationState.currentRouteName || "",
-            bigBlind: zoomTable.bigBlind,
-            buyinAmount: zoomTable.buyInAmount,
-            roomId: zoomTable.roomId
+            bigBlind: table.bigBlind,
+            buyinAmount: table.buyInAmount,
+            roomId: table.roomId
           })
-          openPokerTable(zoomTable)
+          openPokerTable(table)
         }
       } catch (e) {
         ErrorHandler.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
       }
     }
-    else if (event === 'join-zoom-game') {
-      if (data?.zoomTable) {
+    else if (event === 'go-to-dummy-table') {
+      if (data?.table) {
         // If table with uniquePlayerId already exist don't open new dummy table
         // wait for join table event to replace existing table
-        const alreadyOpenTable = store.PokerTables.openTables?.find(table => table.uniquePlayerId && (table.uniquePlayerId === data.zoomTable.uniquePlayerId))
+        const alreadyOpenTable = store.PokerTables.openTables?.find(table => table.uniquePlayerId && (table.uniquePlayerId === data.table.uniquePlayerId))
         const dummyBuyInTable = store.PokerTables.openTables?.find(table => table.uniquePlayerId && (table.uniquePlayerId === data.prevUniquePlayerId))
         if (alreadyOpenTable) {
-          if (data.zoomTable.isSitOutDummyTable) {
-            alreadyOpenTable.sitOutState(data.zoomTable)
+          if (data.table.isSitOutDummyTable) {
+            alreadyOpenTable.sitOutState(data.table)
           }
         } else if (dummyBuyInTable) {
-          dummyBuyInTable.replaceDummyBuyInTable(data.zoomTable)
+          dummyBuyInTable.replaceDummyBuyInTable(data.table)
         } else {
           if (store.PokerTables.isSoundSelected) {
             AudioPlayer.playSoundNew('zoomTableOpen', false)
           }
-          const listType = data.zoomTable.lobbyId === 11 ? GAME_LIST_TYPE.ZOOM_GAME : data.zoomTable.coinTypeId === 2 ? GAME_LIST_TYPE.PRACTICE_GAME : data.zoomTable.lobbyId === 12 ? GAME_LIST_TYPE.All_IN_OR_FOLD : GAME_LIST_TYPE.CASH_GAME
-          !data.zoomTable.isAutoOpen && trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
-            gameType: GameVariants[data.zoomTable.gameId],
+          const listType = data.table.lobbyId === 11 ? GAME_LIST_TYPE.ZOOM_GAME : data.table.coinTypeId === 2 ? GAME_LIST_TYPE.PRACTICE_GAME : data.table.lobbyId === 12 ? GAME_LIST_TYPE.All_IN_OR_FOLD : GAME_LIST_TYPE.CASH_GAME
+          !data.table.isAutoOpen && trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
+            gameType: GameVariants[data.table.gameId],
             listType,
             screenName: store.NavigationState.currentRouteName || "",
-            bigBlind: data.zoomTable.bigBlind,
-            buyinAmount: data.zoomTable.startingPlayerChips,
-            roomId: data.zoomTable.roomId
+            bigBlind: data.table.bigBlind,
+            buyinAmount: data.table.startingPlayerChips,
+            roomId: data.table.roomId
           })
-          openPokerTable(data.zoomTable)
+          openPokerTable(data.table)
         }
       } else if (!data.isJoinSimilar) {
         if (store.PokerTables.isJoinSimilarInProgress) {

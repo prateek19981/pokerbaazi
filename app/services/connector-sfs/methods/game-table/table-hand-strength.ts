@@ -1,5 +1,5 @@
 import { ErrorHandler } from '@services'
-import { HAND_STRENGTH_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 import { HAND_RANK } from '../../constants'
 
@@ -85,7 +85,7 @@ async function processHandStrengthInfo(this: RoomHandler, response) {
 export default {
   responseHandlers: [
     {
-      triggerAction: HAND_STRENGTH_REQUEST,
+      triggerAction: TABLE_EVENT.HAND_STRENGTH,
       processMethod: processHandStrengthInfo,
     },
   ],

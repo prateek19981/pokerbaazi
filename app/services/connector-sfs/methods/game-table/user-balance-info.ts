@@ -1,4 +1,4 @@
-import { USER_BALANCE_INFO } from '../sfs-connector-methods'
+import { ZOOM_LOBBY_EVENT } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
 
@@ -13,18 +13,18 @@ async function processUserBalanceInfo(this: SfsConnector, response) {
 async function getUserBalanceInfo(this: SfsConnector, roomName) {
   try {
     const response: any = await this.emitAsync(
-      USER_BALANCE_INFO,
+      ZOOM_LOBBY_EVENT.USER_BALANCE_INFO,
       null,
       roomName,
       [
         {
-          triggerAction: USER_BALANCE_INFO,
+          triggerAction: ZOOM_LOBBY_EVENT.USER_BALANCE_INFO,
           processMethod: processUserBalanceInfo,
         },
       ],
       10000,
     )
-    return response[USER_BALANCE_INFO]
+    return response[ZOOM_LOBBY_EVENT.USER_BALANCE_INFO]
   } catch (err) {
     Logger.error(err)
     return { success: false }

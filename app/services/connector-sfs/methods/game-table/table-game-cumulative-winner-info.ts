@@ -1,5 +1,5 @@
 import { RoomHandler } from '../../connector'
-import { CUMULATIVE_WINNER_INFO } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { TableConnector } from '@services'
 
@@ -99,7 +99,7 @@ async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
 
 export default {
   responseHandlers: [{
-    triggerAction: CUMULATIVE_WINNER_INFO,
+    triggerAction: TABLE_EVENT.CUMULATIVE_WINNER_INFO,
     processMethod: processCumulativeWinnerInfo
   }]
 }

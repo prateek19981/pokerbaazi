@@ -1,5 +1,5 @@
 import { RoomHandler } from '../../connector'
-import { POT_INFO_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 
 function getSplitPotsInfo(this: RoomHandler, params: any) {
   const result = { gamePots: [], gamePotsRit: [], timestamp: 0 }
@@ -63,7 +63,7 @@ async function processPotInfo(this:RoomHandler, params) {
 
 export default {
   responseHandlers: [{
-    triggerAction: POT_INFO_REQUEST,
+    triggerAction: TABLE_EVENT.POT_INFO,
     processMethod: processPotInfo
   }]
 }

@@ -1,4 +1,4 @@
-import { STRADDLE_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 function processStraddle(this: RoomHandler, response: { straddle?: any }) {
@@ -18,14 +18,14 @@ async function setStraddle(this: RoomHandler, straddle: any) {
   const data = {
     isStraddle: this.parseBool(straddle),
   }
-  this.sendExtensionRequest(STRADDLE_REQUEST, data, this.room)
+  this.sendExtensionRequest(TABLE_EVENT.STRADDLE, data, this.room)
 }
 
 export default {
   requestMethod: setStraddle,
   responseHandlers: [
     {
-      triggerAction: STRADDLE_REQUEST,
+      triggerAction: TABLE_EVENT.STRADDLE,
       processMethod: processStraddle,
     },
   ],

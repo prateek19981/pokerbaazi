@@ -1,4 +1,4 @@
-import { DEALER_CHAT } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 function processDealerChat(this: RoomHandler, response) {
@@ -12,7 +12,7 @@ function processDealerChat(this: RoomHandler, response) {
 export default {
   responseHandlers: [
     {
-      triggerAction: DEALER_CHAT,
+      triggerAction: TABLE_EVENT.DEALER_CHAT,
       processMethod: processDealerChat,
     },
   ],

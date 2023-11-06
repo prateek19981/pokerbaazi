@@ -1,10 +1,10 @@
-import { SMILY_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
 async function sendEmoji(this: RoomHandler, smilyId) {
   const roomObject = this.sfs?.getRoomByName(this.room.name)
   const params = { smilyId }
-  this.sendExtensionRequest(SMILY_REQUEST, params, roomObject)
+  this.sendExtensionRequest(TABLE_EVENT.EMOJI, params, roomObject)
 }
 
 async function processSendEmoji(this: RoomHandler, params) {
@@ -28,7 +28,7 @@ export default {
   requestMethod: sendEmoji,
   responseHandlers: [
     {
-      triggerAction: SMILY_REQUEST,
+      triggerAction: TABLE_EVENT.EMOJI,
       processMethod: processSendEmoji,
     },
   ],

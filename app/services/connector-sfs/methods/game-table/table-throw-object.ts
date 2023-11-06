@@ -1,5 +1,5 @@
 import { RoomHandler } from '../../connector'
-import { THROW_OBJECT } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 
 function processThrowObject(this: RoomHandler, response: any) {
   if (response.message !== 'Success.') {
@@ -22,14 +22,14 @@ async function throwObject(this: RoomHandler, fromSeatId: number, toSeatId: numb
     toSeatId: toSeatId + 1,
     objectId,
   }
-  this.sendExtensionRequest(THROW_OBJECT, params, this.room)
+  this.sendExtensionRequest(TABLE_EVENT.THROW_OBJECT, params, this.room)
 }
 
 export default {
   requestMethod: throwObject,
   responseHandlers: [
     {
-      triggerAction: THROW_OBJECT,
+      triggerAction: TABLE_EVENT.THROW_OBJECT,
       processMethod: processThrowObject,
     },
   ],
