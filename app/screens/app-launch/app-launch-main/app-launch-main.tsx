@@ -4,8 +4,8 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import RNBootSplash from 'react-native-bootsplash'
 import { useNavigation } from '@react-navigation/native'
 
-import { AppLogo, AppUpdater, CustomLottieView, CustomText, CustomVideo, CustomAudio, initIcons, ProgressBar, ResizeMode } from '@components'
-import { AndroidUtils, animateTiming, appTrackingTransparency, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, delay, Device, getCommonParams, PACK_VERSION, initSounds, pushNotificationPermission, Storage } from '@utils'
+import { AppLogo, AppUpdater, CustomLottieView, CustomText, CustomVideo, CustomAudio, initIcons, ProgressBar, ResizeMode, CustomImage } from '@components'
+import { AndroidUtils, animateTiming, appTrackingTransparency, delay, Device, getCommonParams, PACK_VERSION, initSounds, pushNotificationPermission, Storage, images } from '@utils'
 import { colors, initTheme } from '@theme'
 import { useStores } from '@models'
 import { checkAppMaintenance, MaintenanceDataInterface, Sentry } from '@services'
@@ -14,8 +14,15 @@ import Loading from '../../poker-tables/poker-modals/poker-modal-player-details/
 
 import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
 
+enum SplashTypeEnum {
+  VIDEO = 0,
+  CUSTOM_ANIMATION = 1,
+  IMAGE = 2
+}
+
 const APP_VERSION_KEY = 'APP_VERSION'
-const IS_VIDEO_SPLASH = true
+const SPLASH_TYPE: SplashTypeEnum = SplashTypeEnum.IMAGE
+const IS_VIDEO_SPLASH = SPLASH_TYPE === SplashTypeEnum.VIDEO
 const IS_DARK_THEME = true
 const VIDEO_SPLASH_DURATION = 4 * 1000 // for the splash video of duration of 7.106 sec running on 2x
 
@@ -33,7 +40,7 @@ const LOGO_POSITION = (-Device.screenHeight / 2) + (Device.insetTop + 30) + (LOG
 
 interface AppLaunchMainProps {}
 
-const ImageSplash = forwardRef(({ isLock, queueRef, styles, isDark }: any, ref) => {
+const CustomAnimationSplash = forwardRef(({ isLock, queueRef, styles, isDark }: any, ref) => {
 
   const animatedLogoValue = useSharedValue(0, true)
 
@@ -123,7 +130,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const [loadingText, setLoadingText] = useState(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
   const [showUpdateModal, setShowUpdateModal] = useState(false)
 
-  const progressContainerValue = useSharedValue(0, true)
+  const progressContainerValue = useSharedValue(SPLASH_TYPE === SplashTypeEnum.VIDEO ? 0 : 1, true)
 
   const progressContainerStyle = useAnimatedStyle(() => {
     return {
@@ -151,6 +158,21 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const startApp = useRef(() => {
     if (isAppLaunchChecksCompleted.current && (!IS_VIDEO_SPLASH || isVideoCompleted.current)) {
       setProgress(APP_LAUNCH_PROGRESS.VIDEO.END)
+      const { hasUserEnrolledForBiometrics, isBiometricsEnforced } = store.BiometricsStore
+      const { isLoggedIn } = store.AuthStore
+
+      // console.log('startApp', JSON.stringify({ isLoggedIn, hasUserEnrolledForBiometrics, isBiometricsEnabled, isBiometricsEnforced }, null, 2))
+
+      if (isLoggedIn && isBiometricsEnforced && !hasUserEnrolledForBiometrics) {
+        // console.log('resetting')
+        store.AuthStore.reset(true, false)
+        store.BiometricsStore.toggleBiometrics(false, false)
+      }
+
+      if (!isLoggedIn) {
+        store.BiometricsStore.toggleBiometrics(false, false)
+      }
+
       store.AppStateStore.setAppLaunchChecksComplete(true)
     }
   }).current
@@ -161,56 +183,15 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     setProgress(APP_LAUNCH_PROGRESS.SESSION.START)
 
     let checkSessionComplete = true
-    let isBiometricsEnabledForUser = false
-    let isBiometricsEnabled = false
-    let forceCheckBiometrics = false
-    try {
-      const { biometricsConfig } = store.AppStaticConfigStore
-      isBiometricsEnabled = biometricsConfig?.enabled
-      forceCheckBiometrics = biometricsConfig?.force
 
-      if (isBiometricsEnabled) {
-        const { isBiometricEnabled } = store.BiometricsStore
-        isBiometricsEnabledForUser = isBiometricEnabled
-      }
-    } catch (err) {
-      Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
+    const checkSession = await store.AuthStore.check(true)
+    if (checkSession?.networkError) {
+      networkError('Check Session')
+      checkSessionComplete = false
     }
 
-    let allowAutoLogin: boolean
-    if (!isBiometricsEnabled) {
-      allowAutoLogin = true
-    } else if (isBiometricsEnabledForUser) {
-      setLoadingText(APP_LAUNCH_PROGRESS.BIOMETRICS.TEXT)
-      try {
-        const biometricsResponse: BIOMETRICS_RESPONSE = await Biometrics.checkBiometrics()
-        allowAutoLogin = biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS
-      } catch (err) {
-        allowAutoLogin = false
-        Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
-      }
-    } else {
-      allowAutoLogin = !forceCheckBiometrics
-    }
-
-    if (allowAutoLogin) {
-      setLoadingText(APP_LAUNCH_PROGRESS.SESSION.TEXT)
-      const checkSession = await store.AuthStore.check(true)
-      if (checkSession?.networkError) {
-        networkError('Check Session')
-        checkSessionComplete = false
-      }
-
-      if (!checkSession?.networkError && !checkSession?.success) {
-        await store.appResetSession()
-      }
-    } else {
-      try {
-        store.BiometricsStore.toggleBiometrics(false, false)
-        await store.logout()
-      } catch (err) {
-        Sentry.log(`'[BIOMETRICS_ERROR]': ${err}`)
-      }
+    if (!checkSession?.networkError && !checkSession?.success) {
+      await store.appResetSession()
     }
 
     setProgress(APP_LAUNCH_PROGRESS.SESSION.END)
@@ -321,9 +302,11 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     <>
       <View style={styles.Container} onLayout={appLaunchTasks}>
         {
-          IS_VIDEO_SPLASH
+          SPLASH_TYPE === SplashTypeEnum.VIDEO
             ? <VideoSplash onVideoCompleted={onVideoCompleted} styles={styles}/>
-            : <ImageSplash ref={imageSplashRef} isLock={isLock} queueRef={queueRef} styles={styles} isDark={isDark}/>
+            : SPLASH_TYPE === SplashTypeEnum.CUSTOM_ANIMATION
+              ? <CustomAnimationSplash ref={imageSplashRef} isLock={isLock} queueRef={queueRef} styles={styles} isDark={isDark}/>
+              : <CustomImage source={images.image_app_launch_splash} style={styles.ImageSplash} resizeMode={'cover'}/>
         }
         <Animated.View style={[styles.ProgressContainer, progressContainerStyle]}>
           <CustomText style={styles.ProgressText}>{loadingText}</CustomText>

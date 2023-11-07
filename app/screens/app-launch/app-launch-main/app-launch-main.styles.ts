@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
 import { fonts } from '@theme'
 
@@ -84,4 +84,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.white : colors.palette.black00,
   } as TextStyle,
 
+  ImageSplash: {
+    width: '100%',
+    height: '100%'
+  } as ImageStyle
 })

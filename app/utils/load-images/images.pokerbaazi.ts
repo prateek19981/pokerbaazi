@@ -1007,4 +1007,5 @@ export const images = {
   'image_super_holdem_logo': getSource(require('../../components/game-list/cash-games/cash-game-list-item/assets/super-holdem-logo.webp')),
   'image_highlight_overlay': getSource(require('../../screens/poker-tables/poker-table-view/assets/highlighter-overlay.webp')),
   'image_cash_item_leaderboard': getSource(require('../../components/game-list/cash-games/cash-game-list-item/assets/leaderboard-icon.webp')),
+  'image_app_launch_splash': getSource(require('../../screens/app-launch/app-launch-main/assets/splash-image.webp')),
 }
