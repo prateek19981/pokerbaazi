@@ -700,17 +700,18 @@ const pokerTableModelHooks = (self) => ({
   exit: flow(function*() {
     try {
       if (self.isZoom) {
-        if (self.sitOutRefId) {
-          self.quitLobby()
-        } else {
-          self.c.leaveSeat()
-        }
+        self.leaveLobby()
       }
       else {
         self.c.quit()
       }
     } catch (err) {}
   }),
+
+  leaveLobby: () => {
+    const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
+    self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].leaveLobby(self.uniquePlayerId, zoomLobbyProperties.lobbyName)
+  },
 
   quitLobby: () => {
     if (self.isZoom) {

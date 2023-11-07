@@ -489,6 +489,7 @@
     "cardFoldingInfoMessage": "You have an option to check. Are you sure you want to fold?",
     "leaveSeatInfoMessage": "Are you sure you want to leave your seat?",
     "leaveSeatInfoNote": "If you are still active in the hand, you will be removed from your seat at the end of the hand",
+    "leaveSeatInfoNoteSwitch": "Your hand will be folded and you will be removed from the table on your turn",
     "straddleInfoHeader": "What is Straddle?",
     "straddleInfoMessage": "Straddle in poker is an extra bet that is placed before the cards are dealt.\n\nThe straddle bet is equal to 2x the big blind (BB)",
     "exitTableInfoMessage": "Are you sure you want to exit?",

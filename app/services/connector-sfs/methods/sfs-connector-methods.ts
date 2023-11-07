@@ -63,6 +63,7 @@ export enum ZOOM_LOBBY_EVENT {
   PLAYER_STATUS = 'zoomlobby.player_status',
   USER_INFO = 'zoomlobby.user_info',
   QUIT_GAME = 'zoomlobby.quit_game',
+  LEAVE_GAME = 'zoomlobby.leave_game'
 }
 
 export enum ZOOM_GAME_EVENT {

@@ -184,7 +184,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       if (commonModalRef?.current) {
         commonModalRef.current.show({
           message: translate('pokerTable.leaveSeatInfoMessage'),
-          note: translate('pokerTable.leaveSeatInfoNote'),
+          note: translate(gameState.isZoomGame ? 'pokerTable.leaveSeatInfoNoteSwitch' : 'pokerTable.leaveSeatInfoNote'),
           buttons: [
             { label: 'Leave Seat', handler: leaveSeatHandler, customStyle: { backgroundColor: colors.palette.green04 } },
             { label: 'Cancel', handler: hideCommonModal },
@@ -276,7 +276,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       if (commonModalRef?.current) {
         commonModalRef.current.show({
           message: translate('pokerTable.exitTableInfoMessage'),
-          note: translate('pokerTable.leaveSeatInfoNote'),
+          note: translate(gameState.isZoomGame ? 'pokerTable.leaveSeatInfoNoteSwitch' : 'pokerTable.leaveSeatInfoNote'),
           buttons: [
             { label: 'Okay', handler: exitTableHandler, debounceDelay: DEBOUNCE_DELAY, customStyle: { backgroundColor: colors.palette.green04 } },
             { label: 'Cancel', handler: hideCommonModal },
@@ -451,7 +451,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
           <CustomText style={styles.MenuItemText}>Back to Lobby</CustomText>
         </CustomTouchableOpacity>
 
-        {gameState?.userSeated && !gameState?.isTourney ? (
+        {gameState?.userSeated && !(gameState?.isTourney || gameState?.isZoomGame) ? (
           <CustomTouchableOpacity onPress={onLeaveSeatPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'table-leave-seat'} color={colors.palette.white} size={20} />
             <CustomText style={styles.MenuItemText}>Leave Seat</CustomText>
@@ -587,7 +587,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         {store.PokerTables.openTables.length ? (
           <CustomTouchableOpacity onPress={onExitTablePress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
-            <CustomText style={styles.MenuItemText}>Exit Table</CustomText>
+            <CustomText style={styles.MenuItemText}>{gameState?.isZoomGame ? 'Leave and Exit Table' : 'Exit Table'}</CustomText>
           </CustomTouchableOpacity>
         ) : null}
         <Divider style={styles.Divider} />

@@ -59,6 +59,7 @@ import setTableSettings from './methods/game-table/set-table-settings'
 import zoomLobbyPlayerStatus from './methods/game-table/table-zoom-lobby-player-status'
 import zoomLobbyUserInfo from './methods/game-table/zoom-lobby-user-info'
 import zoomLobbyQuitGame from './methods/game-table/zoom-lobby-quit-game'
+import zoomLobbyLeaveGame from './methods/game-table/zoom-lobby-leave-game'
 import removeUserChips from './methods/game-table/remove-chips-request'
 import joinGameRequest from './methods/game-table/join-game-request'
 import getLobbyBalance from './methods/game-table/lobby-balance-refresh'
@@ -588,6 +589,7 @@ export class SfsConnector extends SfSBaseConnector {
   getUserStatistics = userStatistics.requestMethod
   getGameHandHistory = tableGetGameHandHistory.requestMethod
   quitLobby = zoomLobbyQuitGame.requestMethod
+  leaveLobby = zoomLobbyLeaveGame.requestMethod
   userSitOut = sitOut.requestMethod
   getUserTopUpAvailability = topUpLoad.requestMethod
   topUpUserChips = topUp.requestMethod
