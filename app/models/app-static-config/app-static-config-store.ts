@@ -227,7 +227,11 @@ const staticConfigActions = (self) => ({
 
         if (data.gameSettingsConfig) self.gameSettingsConfig = data.gameSettingsConfig
 
-        if (data.moreConfig) self.moreConfig = data.moreConfig
+        if (data.moreConfig) {
+          self.moreConfig = data.moreConfig
+        } else {
+          self.moreConfig = AppStaticConfigData.moreConfig
+        }
 
         if (data.missionsConfig) self.missionsConfig = data.missionsConfig
 

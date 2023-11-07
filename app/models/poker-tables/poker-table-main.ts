@@ -317,10 +317,6 @@ const pokerTableMainActions = (self) => ({
     if (self.showTutorialErrorMessage !== value) self.showTutorialErrorMessage = value
   },
 
-  setLoadUserTables: (value: boolean) => {
-    if (self.loadUserTables !== value) self.loadUserTables = value
-  },
-
   reconnectTables: () => {
     self.openTables.forEach(table => !table.newGameEngine && table.reconnectTable())
   },
@@ -478,7 +474,6 @@ const pokerTableMainProps = {
 const pokerTableMainInstances = () => ({
   isJoinSimilarInProgress: false,
   isFocused: false,
-  loadUserTables: false,
   selectedEmojiSectionId: '0',
 
   openTablesInProgress: false,

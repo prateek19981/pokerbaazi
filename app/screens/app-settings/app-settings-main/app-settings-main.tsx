@@ -1,10 +1,22 @@
-import React, { FunctionComponent, useRef, useState } from 'react'
+import React, { FunctionComponent, useState } from 'react'
 import { Alert, Linking, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch, ContactSupportMenu } from '@components'
-import { Device, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, images, parseBool } from '@utils'
+import {
+  CardView,
+  ContactSupportMenu,
+  CustomImage,
+  CustomText,
+  CustomTouchableOpacity,
+  HeaderAddCashButton,
+  Icon,
+  IconAvatar,
+  PulsatingDot,
+  ScreenHeader,
+  Switch,
+} from '@components'
+import { Device, images, parseBool } from '@utils'
 import { palette, useTheme } from '@theme'
 import { config } from '@config'
 import { useStores } from '@models'
@@ -23,13 +35,11 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
 
   const [isLargeSupportButtonVisible, setLargeSupportButtonVisible] = useState(true)
 
-  const biometricsSwitchRef = useRef(store.BiometricsStore.isBiometricEnabled)
+  const { isBiometricsEnabled, hasUserEnrolledForBiometrics } = store.BiometricsStore
   const scrollPosition = useSharedValue(0)
 
-  const { isBiometricEnabled } = store.BiometricsStore
-
   const { avatarImage, userNickname } = store.AuthStore
-  const { moreConfig, biometricsConfig } = store.AppStaticConfigStore
+  const { moreConfig } = store.AppStaticConfigStore
   const { showSupportButton = false, isCallEnabled = false } = moreConfig?.supportMoreConfig || {}
 
   const { personalInformation } = store.UserStore
@@ -60,21 +70,6 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       Linking.openURL(item.navigationParams.uri).then(() => {})
     } else if (item.navigateTo) {
       navigation.navigate(item.navigateTo, item.navigationParams)
-    }
-  }
-
-  const onToggleBiometrics = async (value: boolean) => {
-    const biometricsResponse: BIOMETRICS_RESPONSE = await Biometrics.checkBiometrics()
-    if (biometricsResponse.available) {
-      if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
-        store.BiometricsStore.toggleBiometrics(value, true)
-        biometricsSwitchRef.current.setValue(value)
-      }
-    } else {
-      Alert.alert(
-        "Authentication Failed",
-        "Your device does not support biometrics"
-      )
     }
   }
 
@@ -140,22 +135,24 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
             onValueChange={store.DebuggerStore.toggleDebugButton}
           />
         )
-      case 'biometrics':
-        return !biometricsConfig?.enabled
-          ? <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
-          : (
-              <CustomTouchableOpacity onPress={() => onToggleBiometrics(!store.BiometricsStore.isBiometricEnabled) }>
-                <Switch
-                  disabled={true}
-                  ref={ref => { biometricsSwitchRef.current = ref }}
-                  value={isBiometricEnabled}
-                />
-              </CustomTouchableOpacity>
-            )
       case 'app-updates':
         return (
           <View style={styles.TabBarNudgeContainer}>
             { parseBool(store?.AppUpdateStore?.updateInfo?.enabled) && isFocused
+              ? <PulsatingDot
+                dotColor={colors.palette.red4E}
+                pulseColor={colors.palette.red4E}
+                containerStyle={styles.TabBarNudge}
+              />
+              : null
+            }
+            <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
+          </View>
+        )
+      case 'biometrics':
+        return (
+          <View style={styles.TabBarNudgeContainer}>
+            { isBiometricsEnabled && !hasUserEnrolledForBiometrics && isFocused
               ? <PulsatingDot
                 dotColor={colors.palette.red4E}
                 pulseColor={colors.palette.red4E}
@@ -176,7 +173,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   const RenderSettingsRow = ({ item, index, optionsLength }) => {
     const disabled = item.disabled
     let title = item.title
-    if (item.key === 'biometrics' && !biometricsConfig.enabled) {
+    if (item.key === 'biometrics' && !isBiometricsEnabled) {
       return null
     } else if (item.key === 'app-updates' && parseBool(store?.AppUpdateStore?.updateInfo?.enabled)) {
       title = 'New Update Available'

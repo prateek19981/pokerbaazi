@@ -133,7 +133,6 @@ const pokerTableModelHooks = (self) => ({
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
-          self.rootStore.PokerTables.setLoadUserTables(true)
           self.rootStore.PokerTables.removeTable(self)
         }
       }
@@ -143,7 +142,6 @@ const pokerTableModelHooks = (self) => ({
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
-          self.rootStore.PokerTables.setLoadUserTables(true)
           self.rootStore.PokerTables.removeTable(self)
         }
       }

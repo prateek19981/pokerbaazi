@@ -222,15 +222,5 @@ export const PokerSetTables = observer(() => {
     })()
   }, [store.AuthStore.isLoggedIn, store.isLobbyConnected])
 
-  useEffect(() => {
-    (async () => {
-      if (store.PokerTables.loadUserTables && store.isLobbyConnected) {
-        // Automatically open game tables, where user is currently playing.
-        await store.AuthStore.checkNewLobbyConnection()
-        store.PokerTables.setLoadUserTables(false)
-      }
-    })()
-  }, [store.PokerTables.loadUserTables, store.isLobbyConnected])
-
   return null
 })

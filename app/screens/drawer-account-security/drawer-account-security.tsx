@@ -1,11 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { Switch, View } from 'react-native'
+import { Alert, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImage, CustomText, CustomTouchableOpacity, Icon, IconHeader, LoadProgress, OtpModal, ScreenHeader, Tooltip } from '@components'
+import {
+  CustomImage,
+  CustomShadowedView,
+  CustomText,
+  CustomTouchableOpacity,
+  Icon,
+  IconHeader,
+  LoadProgress,
+  OtpModal,
+  ScreenHeader,
+  Switch,
+  Tooltip,
+} from '@components'
 import { useTheme } from '@theme'
-import { Device, images } from '@utils'
+import { Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, Device, images } from '@utils'
 import { useStores } from '@models'
 
 import TwoFAIcon from './assets/two-fa.svg'
@@ -35,6 +47,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   const { isOTPDialogOpen } = store.OtpStore
   const { twoStepStatus, otpError } = store.TwoFactorVerificationStore
   const { passwordStatus } = store.ChangePasswordStore
+  const { hasUserEnrolledForBiometrics, isBiometricsEnabled } = store.BiometricsStore
 
   const [isLoadingTwoStepStatus, setIsLoadingTwoStepStatus] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
@@ -42,6 +55,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
   useEffect(() => {
     (async () => {
       setIsLoadingTwoStepStatus(true)
+      await store.ChangePasswordStore.getPasswordStatus()
       await store.UserStore.getProfileDetails(screenId, ['personal_info'])
       await store.TwoFactorVerificationStore.getTwoStepVerificationStatus()
       setIsLoadingTwoStepStatus(false)
@@ -53,6 +67,20 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
     const payload = { 'send_for': '2fa' }
     await store.OtpStore.requestOtp(screenId, payload)
     setIsLoading(false)
+  }
+
+  const onToggleBiometrics = async (value: boolean) => {
+    const biometricsResponse: BIOMETRICS_RESPONSE = await Biometrics.checkBiometrics()
+    if (biometricsResponse.available) {
+      if (biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS) {
+        store.BiometricsStore.toggleBiometrics(value, true)
+      }
+    } else {
+      Alert.alert(
+        "Authentication Failed",
+        "Your device does not support biometrics"
+      )
+    }
   }
 
   const onOtpSubmitHandler = async (otp: string) => {
@@ -121,26 +149,40 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
         : (
             <View style={styles.CardContainer}>
               {passwordStatus
-                ? <CardView
-                    isTouchable={true}
-                    style={[styles.PasswordCard, styles.Card]}
-                    onPress={() => navigation.navigate('DrawerChangePassword')}
-                  >
-                    <View style={styles.ContentsPassword}>
-                      <CustomImage source={images['image_password']} height={24} width={24}/>
-                      <CustomText style={styles.TextPassword}>Change Password</CustomText>
-                    </View>
-                    <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
-                  </CardView>
+                ? <CustomShadowedView>
+                    <CustomTouchableOpacity
+                      style={[styles.PasswordCard, styles.Card]}
+                      onPress={() => navigation.navigate('DrawerChangePassword')}
+                    >
+                      <View style={styles.ContentsPassword}>
+                        <CustomImage source={images['image_password']} height={24} width={24}/>
+                        <CustomText style={styles.TextPassword}>Change Password</CustomText>
+                      </View>
+                      <Icon name={'ios-arrow-forward'} size={25} color={colors.palette.greyA2} />
+                    </CustomTouchableOpacity>
+                  </CustomShadowedView>
                 : null
               }
-              <CardView style={styles.Card} isTouchable={true}>
-                <View style={styles.ContentsPassword}>
-                  <TwoFAIcon />
-                  <CustomText style={styles.TextPassword}>Two Factor Authentication</CustomText>
-                </View>
-                <Switch onValueChange={onToggleSwitchHandler} value={twoStepStatus === 2} />
-              </CardView>
+              <CustomShadowedView>
+                <CustomTouchableOpacity style={styles.Card} onPress={onToggleSwitchHandler}>
+                  <View style={styles.ContentsPassword}>
+                    <TwoFAIcon />
+                    <CustomText style={styles.TextPassword}>Two Factor Authentication</CustomText>
+                  </View>
+                  <Switch disabled={true} value={twoStepStatus === 2} />
+                </CustomTouchableOpacity>
+              </CustomShadowedView>
+              {isBiometricsEnabled
+                ? <CustomShadowedView>
+                    <CustomTouchableOpacity style={styles.Card} onPress={() => onToggleBiometrics(!hasUserEnrolledForBiometrics) }>
+                      <View style={styles.ContentsPassword}>
+                        <CustomImage source={images.image_biometric} height={24} width={24}/>
+                        <CustomText style={styles.TextPassword}>Biometric Authentication</CustomText>
+                      </View>
+                      <Switch disabled={true} value={hasUserEnrolledForBiometrics} />
+                    </CustomTouchableOpacity>
+                  </CustomShadowedView>
+                : null}
             </View>
           )}
       <OtpModal

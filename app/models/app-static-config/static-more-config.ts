@@ -20,8 +20,8 @@ export const moreConfig = Device.isFull ? {
         { key: 'play-app-music', showSwitch: true, disabled: false, title: "Play Music On App Launch", iconColor: colors.palette.redFE, iconName: 'more_app_music_icon', navigateTo: "", navigationParams: {} },
         // { key: 'game-settings', showSwitch: false, disabled: false, title: "Game Settings", iconColor: colors.palette.blueAFE, iconName: "more_game_settings_icon", navigateTo: "AppSettingsGame", navigationParams: {} }, // NOTE: Global Settings option from Home Drawer is removed
         { key: 'app-appearance', showSwitch: false, disabled: false, title: "App Appearance", iconColor: colors.palette.green35C, iconName: "more_app_appearance_icon", navigateTo: "AppSettingsTheme", navigationParams: {} },
-        { key: 'biometrics', showSwitch: true, disabled: false, title: "Biometric Authentication", iconColor: colors.palette.redFE, iconName: 'more_app_music_icon', navigateTo: "", navigationParams: {} },
-        { key: 'app-updates', showSwitch: false, disabled: false, title: "Check For Updates", iconColor: colors.palette.blueAFE, iconName: "more_app_updates_icon", navigateTo: "AppSettingsUpdates", navigationParams: {} },
+        { key: 'biometrics', showSwitch: true, disabled: false, title: "Account Security", iconColor: colors.palette.blueAFE, iconName: 'more_security_icon', navigateTo: "DrawerAccountSecurity", navigationParams: {} },
+        { key: 'app-updates', showSwitch: false, disabled: false, title: "Check For Updates", iconColor: colors.palette.green35C, iconName: "more_app_updates_icon", navigateTo: "AppSettingsUpdates", navigationParams: {} },
         { key: 'debug-button', showSwitch: true, disabled: false, title: "Show Debug Button", iconColor: colors.palette.redFE, iconName: 'more_app_music_icon', navigateTo: "", navigationParams: {} },
       ]
     },

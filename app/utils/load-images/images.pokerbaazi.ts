@@ -149,6 +149,7 @@ export const images = {
   'image_ready': getSource(require('../../screens/app-debug/assets/ready.webp')),
   'image_storybook': getSource(require('../../screens/app-debug/assets/storybook.webp')),
   'image_password': getSource(require('../../screens/drawer-account-security/assets/password.png')),
+  'image_biometric': getSource(require('../../screens/drawer-account-security/assets/biometric-security.webp')),
   'image_playing_cards': getSource(require('../../screens/drawer-leaderboard/assets/playing-cards/playing_cards.webp')),
   'image_suit': getSource(require('../../screens/drawer-leaderboard/assets/suit/suit.webp')),
   'claimed_bg_confetti': getSource(require('../../screens/ftd-bonus-details/assets/Confetti.png')),
@@ -533,6 +534,7 @@ export const images = {
   'more_game_settings_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-game-settings-icon.webp')),
   'more_app_updates_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-app-updates-icon.webp')),
   'more_app_music_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-app-music-icon.webp')),
+  'more_security_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-security-icon.webp')),
   'more_invite_friends_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-invite-friends-icon.webp')),
   'more_careers_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-careers-icon.webp')),
   'more_helpdesk_icon': getSource(require('../../screens/app-settings/app-settings-main/assets/more-helpdesk-icon.webp')),
@@ -825,6 +827,9 @@ export const images = {
   'image_super_holdem_logo': getSource(require('../../components/game-list/cash-games/cash-game-list-item/assets/super-holdem-logo.webp')),
   'image_highlight_overlay': getSource(require('../../screens/poker-tables/poker-table-view/assets/highlighter-overlay.webp')),
   'image_cash_item_leaderboard': getSource(require('../../components/game-list/cash-games/cash-game-list-item/assets/leaderboard-icon.webp')),
+
+  'image_fingerprint_thumb': getSource(require('../../components/slide-to-unlock/assets/fingerprint-button.webp')),
+  'image_biometrics_background': getSource(require('../../screens/authorization/authorization-biometrics/assets/biometrics-bg.webp')),
 
   // CASHIER
 

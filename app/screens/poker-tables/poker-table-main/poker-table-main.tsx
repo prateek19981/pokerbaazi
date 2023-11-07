@@ -116,7 +116,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       activeTable.toggleTutorialPlay(false)
     }
     store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
-    store.PokerTables.setLoadUserTables(true)
+    store.AuthStore.getUserJoinedRooms()
     store.PokerTables.clearNotReadyTables()
     blockerRef.current?.hideButton()
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })

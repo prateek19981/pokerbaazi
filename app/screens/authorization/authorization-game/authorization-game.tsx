@@ -39,7 +39,7 @@ const AuthorizationErrorModal = ({ onLogout, onRetry, isRetrying, errorMessage }
 
 export const AuthorizationGame = observer(() => {
   const store = useStores()
-  const { logout } = store.AuthStore
+  const { checkGameSession } = store.AuthStore
   const { setGameAuthNetworkError } = store.AppStateStore
   const [gameLoginNetworkError, setGameLoginNetworkError] = useState(false)
   const [isRetrying, setIsRetrying] = useState(false)
@@ -81,14 +81,14 @@ export const AuthorizationGame = observer(() => {
 
   useEffect(() => {
     (async() => {
-      if (!store.AuthStore.isGameLoggedIn) {
+      if (checkGameSession) {
         await checkSessionAndLocation()
       }
     })()
-  }, [store.AuthStore.isGameLoggedIn])
+  }, [checkGameSession])
 
   const onLogout = () => {
-    logout()
+    store.AuthStore.logout()
   }
 
   const onRetry = async () => {

@@ -519,30 +519,27 @@ const LobbyStackNavigator = !Device.isFull
             )}
             {!Device.isRelease && store.DebuggerStore.storyBookEnabled && <LobbyStack.Screen name={'Storybook'} component={Storybook} />}
 
-            <LobbyStack.Screen name="TutorialStartScreen" component={Screens.TutorialStartScreen} options={styles.mainScreenConfig} />
-          </LobbyStack.Navigator>
-          <ActiveTableBadge />
-          <AppBlockModal />
-          <BannerModal />
-          <BonusModal />
-          <PersonalisedTargetsBottomModal />
-          <UsernameUpdateModal />
-          <UsernameUpdateConfirmationModal />
-          <PokerShuffledModal />
-          <ScreenBlockerNew
-            defaultVisible={false}
-            ref={blockerRef}
-            backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}
-          />
-          <Screens.PokerSetTables />
-          <Screens.AuthorizationGame />
-          <VideoHome />
-          <PersonalisedTargetsMilestoneAchievedModal />
-          <CashierPaymentPending />
-          <Screens.LobbyDrawer />
-          <MissionsDailyTaskModal />
-          <EnableNotification />
-        </>
+            <LobbyStack.Screen name="TutorialStartScreen" component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
+      </LobbyStack.Navigator>
+      <ActiveTableBadge/>
+      <AppBlockModal />
+      <BannerModal />
+      <BonusModal/>
+      <PersonalisedTargetsBottomModal />
+      <UsernameUpdateModal />
+      <UsernameUpdateConfirmationModal/>
+      <PokerShuffledModal/>
+      <ScreenBlockerNew defaultVisible={false} ref={blockerRef} backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}/>
+      <Screens.PokerSetTables />
+      <Screens.AuthorizationGame />
+      <VideoHome />
+      <PersonalisedTargetsMilestoneAchievedModal />
+      <CashierPaymentPending />
+      <Screens.LobbyDrawer />
+      <MissionsDailyTaskModal />
+      <EnableNotification/>
+      <Screens.AuthorizationBiometrics />
+    </>
     )
   })
 

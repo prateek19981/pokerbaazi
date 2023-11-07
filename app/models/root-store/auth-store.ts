@@ -60,7 +60,9 @@ const authViews = (self: any) => ({
   get totalPlayers() {
     return self.totalPlayersOGE + self.totalPlayersNGE
   },
-
+  get checkGameSession() {
+    return !self.isGameLoggedIn && !self.rootStore.BiometricsStore.shouldCheckBiometrics
+  },
 })
 
 // An example of switching auth methods
@@ -208,7 +210,7 @@ const authSessionActions = (self: any) => ({
     }
   }),
 
-  checkNewLobbyConnection: flow(function* () {
+  getUserJoinedRooms: flow(function* () {
     const userJoinedLobbies = {}
     try {
       const response = yield Api.getUserJoinedRooms({})
@@ -349,7 +351,7 @@ const authSessionActions = (self: any) => ({
                   }
                 }
               })
-              yield self.checkNewLobbyConnection()
+              self.getUserJoinedRooms().then(() => {})
               try {
                 // Now we're using an update token check on the server side (when client tries to
                 // establish a connection). For now, we assume that same approach is used at the backend,

@@ -158,6 +158,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const startApp = useRef(() => {
     if (isAppLaunchChecksCompleted.current && (!IS_VIDEO_SPLASH || isVideoCompleted.current)) {
       setProgress(APP_LAUNCH_PROGRESS.VIDEO.END)
+
       const { hasUserEnrolledForBiometrics, isBiometricsEnforced } = store.BiometricsStore
       const { isLoggedIn } = store.AuthStore
 
