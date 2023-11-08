@@ -26,8 +26,8 @@ import {
   COUNTDOWN_FORMAT,
   convertNumberToCommasKLC,
   trackEventCleverTap,
-  TRACK_EVENTS, getTextHeight,
-  Device
+  TRACK_EVENTS,
+  getTextHeight,
 } from '@utils'
 
 interface MissionsActiveTaskCardProps {
@@ -43,12 +43,12 @@ interface MissionsActiveTaskCardProps {
   cashGameTypeId: number
   miniGamesTypeId: number
   description: string
-  onActionComplete?: FunctionType,
+  onActionComplete?: FunctionType
 }
 
 type toolTipContentType = 'default' | 'coin'
 
-export const MissionsActiveTaskCard = (props : MissionsActiveTaskCardProps) => {
+export const MissionsActiveTaskCard = (props: MissionsActiveTaskCardProps) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const navigation = useNavigation()
@@ -69,7 +69,7 @@ export const MissionsActiveTaskCard = (props : MissionsActiveTaskCardProps) => {
     onActionComplete,
     miniGamesTypeId,
     description,
-    rewardType
+    rewardType,
   } = props
   const timerKey = useRef(null)
 
@@ -104,11 +104,16 @@ export const MissionsActiveTaskCard = (props : MissionsActiveTaskCardProps) => {
 
   const onActionPress = async () => {
     setIsLoading(true)
-    trackEventCleverTap(TRACK_EVENTS.MILESTONE_BUTTON_CLICKED, store.AuthStore, {
-      milestone_name: title,
-      task_level: taskType,
-      screen_name: onActionComplete ? 'Daily Task UI' : 'Missions'
-    }, true)
+    trackEventCleverTap(
+      TRACK_EVENTS.MILESTONE_BUTTON_CLICKED,
+      store.AuthStore,
+      {
+        milestone_name: title,
+        task_level: taskType,
+        screen_name: onActionComplete ? 'Daily Task UI' : 'Missions',
+      },
+      true,
+    )
     if (taskType === 'ftd') {
       navigation.navigate('CashierAddCash')
     } else {
@@ -118,43 +123,50 @@ export const MissionsActiveTaskCard = (props : MissionsActiveTaskCardProps) => {
     if (onActionComplete) onActionComplete()
   }
 
-  const renderPopover = (type : toolTipContentType) => {
+  const renderPopover = (type: toolTipContentType) => {
     return (
-      <CustomView style={styles.ToolTipContentContainer} >
-        <CustomText style={styles.ToolTipContent}>{type === 'coin' ? translate(rewardType === 'rcc' ? "missions.rccText" : "missions.rcbText") : description}</CustomText>
+      <CustomView style={styles.ToolTipContentContainer}>
+        <CustomText style={styles.ToolTipContent}>
+          {type === 'coin' ? translate(rewardType === 'rcc' ? 'missions.rccText' : 'missions.rcbText') : description}
+        </CustomText>
       </CustomView>
     )
   }
   return (
     <>
       <CustomView style={styles.Container}>
-      <CustomView style={styles.CardHeader}>
-        <Tooltip
-          skipAndroidStatusBar={true}
-          containerStyle={styles.DropDownContainer}
-          backgroundColor={colors.palette.blue191}
-          overlayColor={colors.palette.transparent}
-          popover={renderPopover('default')}
-          closeOnlyOnBackdropPress={true}
-          height={getHeight()}
-          width={toolTipProps.toolTipWidth}
-        >
-          <CustomText style={styles.TnCText}>{ translate("missions.termsAndConditions")}</CustomText>
-        </Tooltip>
-        {
-          countDown ? (
-            <CustomText style={styles.EndsIn}>{`${translate("missions.endsIn")} - `}
+        <CustomView style={styles.CardHeader}>
+          <Tooltip
+            skipAndroidStatusBar={true}
+            containerStyle={styles.DropDownContainer}
+            backgroundColor={colors.palette.blue191}
+            overlayColor={colors.palette.transparent}
+            popover={renderPopover('default')}
+            closeOnlyOnBackdropPress={true}
+            height={getHeight()}
+            width={toolTipProps.toolTipWidth}
+          >
+            <CustomText style={styles.TnCText}>{translate('missions.termsAndConditions')}</CustomText>
+          </Tooltip>
+          {countDown ? (
+            <CustomText style={styles.EndsIn}>
+              {`${translate('missions.endsIn')} - `}
               <CustomText style={[styles.EndsIn, styles.HighlightedText]}>{countDown}</CustomText>
             </CustomText>
           ) : (
-            <CustomShimmerPlaceholder shimmerColors={MissionsTimerShimmerPlaceholderColors} shimmerType={ShimmerType.SHIMMER} count={1} style={styles.Shimmer} />
-          )
-        }
-      </CustomView>
-      <CustomView style={styles.CardMiddle}>
-        <CustomText numberOfLines={2} style={styles.TaskTitle}>{title}</CustomText>
-        {
-          taskType !== 'ftd' ? (
+            <CustomShimmerPlaceholder
+              shimmerColors={MissionsTimerShimmerPlaceholderColors}
+              shimmerType={ShimmerType.SHIMMER}
+              count={1}
+              style={styles.Shimmer}
+            />
+          )}
+        </CustomView>
+        <CustomView style={styles.CardMiddle}>
+          <CustomText numberOfLines={2} style={styles.TaskTitle}>
+            {title}
+          </CustomText>
+          {taskType !== 'ftd' ? (
             <CustomView style={styles.ProgressContainer}>
               <CustomView style={styles.ProgressBar}>
                 <MissionsProgressBar progressPercentage={getProgressPercentage()} />
@@ -163,48 +175,50 @@ export const MissionsActiveTaskCard = (props : MissionsActiveTaskCardProps) => {
                 <CustomText style={styles.Hands}>{`${currentProgress}/${targetValue}`}</CustomText>
               </CustomView>
             </CustomView>
-          ) : null
-        }
-      </CustomView>
-      <CustomGradient angle={90} useAngle={true} style={styles.CardBottom} colors={DefaultGradientColors}>
-        <CustomView style={styles.InnerContainer}>
-          <CustomView style={styles.CoinLottie}>
-            <CustomLottieView source={CoinRupeeLottie} autoPlay={true} loop={true} />
-          </CustomView>
-          <CustomView>
-            <CustomText style={styles.EarnText}>{translate(taskType === 'ftd' ? "missions.winTextFTD" : "missions.winText")}</CustomText>
-            <CustomView style={styles.InnerContainer}>
-              <CustomText style={styles.Money}>{`\u20B9${convertNumberToCommasKLC(rewardsAmount)} ${rewardType}`}</CustomText>
-              <CustomView style={styles.ToolTipIcon}>
-                <Tooltip
-                  skipAndroidStatusBar={true}
-                  containerStyle={styles.DropDownContainer}
-                  backgroundColor={colors.palette.blue191}
-                  overlayColor={colors.palette.transparent}
-                  popover={renderPopover('coin')}
-                  closeOnlyOnBackdropPress={true}
-                  height={toolTipProps.toolTipHeight}
-                  width={toolTipProps.toolTipWidth}
-                >
-                  <Icon name={'info-icon-small'} size={20} color={colors.palette.orange}/>
-                </Tooltip>
+          ) : null}
+        </CustomView>
+        <CustomGradient angle={90} useAngle={true} style={styles.CardBottom} colors={DefaultGradientColors}>
+          <CustomView style={styles.InnerContainer}>
+            <CustomView style={styles.CoinLottie}>
+              <CustomLottieView source={CoinRupeeLottie} autoPlay={true} loop={true} />
+            </CustomView>
+            <CustomView>
+              <CustomText style={styles.EarnText}>{translate(taskType === 'ftd' ? 'missions.winTextFTD' : 'missions.winText')}</CustomText>
+              <CustomView style={styles.InnerContainer}>
+                <CustomText style={styles.Money}>{`\u20B9${convertNumberToCommasKLC(rewardsAmount)} `}</CustomText>
+                <CustomText style={[styles.Money, styles.MoneySmall]}>{`${translate(
+                  rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`,
+                )}`}</CustomText>
+                <CustomView style={styles.ToolTipIcon}>
+                  <Tooltip
+                    skipAndroidStatusBar={true}
+                    containerStyle={styles.DropDownContainer}
+                    backgroundColor={colors.palette.blue191}
+                    overlayColor={colors.palette.transparent}
+                    popover={renderPopover('coin')}
+                    closeOnlyOnBackdropPress={true}
+                    height={toolTipProps.toolTipHeight}
+                    width={toolTipProps.toolTipWidth}
+                  >
+                    <Icon name={'info-icon-small'} size={20} color={colors.palette.orange} />
+                  </Tooltip>
+                </CustomView>
               </CustomView>
             </CustomView>
           </CustomView>
-        </CustomView>
-        {
-          isLoading ? (
+          {isLoading ? (
             <CustomView style={styles.Button}>
               <ActivityIndicator size={'small'} color={colors.palette.white} />
             </CustomView>
           ) : (
             <CustomPressable onPress={onActionPress} style={styles.Button}>
-              <CustomText style={styles.ButtonText}>{translate(taskType === 'ftd' ? "missions.depositNow" : "missions.playNow")}</CustomText>
+              <CustomText style={styles.ButtonText}>
+                {translate(taskType === 'ftd' ? 'missions.depositNow' : 'missions.playNow')}
+              </CustomText>
             </CustomPressable>
-          )
-        }
-      </CustomGradient>
-    </CustomView>
+          )}
+        </CustomGradient>
+      </CustomView>
     </>
   )
 }

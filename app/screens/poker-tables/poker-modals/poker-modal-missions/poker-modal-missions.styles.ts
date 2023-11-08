@@ -11,7 +11,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   TimerContainer: {
     flexDirection: 'row',
     height: 20,
-    paddingLeft: 5
+    paddingLeft: 5,
   },
   EndsIn: {
     fontSize: 12,
@@ -96,6 +96,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     height: 88,
     width: 277,
     flexDirection: 'row',
+    marginTop: Device.isAndroid ? 20 : 0
   },
   Button: {
     backgroundColor: colors.palette.black46,
@@ -105,7 +106,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     height: 25,
     width: 88,
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+    marginLeft: 45,
+    marginRight: 10
   },
   ButtonText: {
     color: colors.palette.gold3DA,
@@ -119,7 +122,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   },
   TotalReward: {
     fontFamily: fonts.bold,
-    fontSize: 24,
+    fontSize: 16,
   },
   EarnedMoneyCloseIcon: {
     top: 10
@@ -131,11 +134,12 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row',
   },
   RewardContainer: {
-    flexDirection: 'row',
-    alignItems: 'center'
+    flexDirection: 'column',
+    marginRight: 10
   },
   RewardType: {
-    fontSize: 18,
+    fontSize: 12,
+    fontFamily: fonts.medium,
     marginRight: 19
   },
   CreditTextContainer: {
@@ -160,7 +164,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     height: 11,
     width: 108,
     borderRadius: 12,
-    marginTop: 2
+    marginTop: 2,
   },
   ProgressContentContainer: {
     overflow: 'hidden',
@@ -173,7 +177,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row',
     marginTop: Device.isAndroid ? 35 : 40,
     alignItems: 'center',
-    justifyContent: 'center'
   },
   EarnedContentContainer: {
     flexDirection: 'row',

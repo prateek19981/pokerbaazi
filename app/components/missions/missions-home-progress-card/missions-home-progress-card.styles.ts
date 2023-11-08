@@ -83,7 +83,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   CoinLottie: {
     height: 20,
     width: 20,
-    marginRight: 10
+    marginRight: 5
   },
   EarnedMoney: {
     flexDirection: 'row',

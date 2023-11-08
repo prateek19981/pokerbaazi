@@ -144,8 +144,8 @@ export const MissionsHomeProgressCard = observer(() => {
                 <CustomLottieView source={CoinRupeeLottie} autoPlay={true} loop={true} />
               </CustomView>
               <CustomView style={styles.EarnedMoney}>
-                <CustomText style={styles.Money}>{`Win \u20B9${rewardsAmount} `}</CustomText>
-                <CustomText style={[styles.Money, styles.Uppercase]}>{`${rewardType}`}</CustomText>
+                <CustomText style={styles.Money}>{`${translate(taskType === 'ftd' ? `missions.winTextFTD` : `missions.winText`)} \u20B9${rewardsAmount} `}</CustomText>
+                <CustomText style={styles.Money}>{`${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}</CustomText>
                 <Tooltip
           skipAndroidStatusBar={true}
           containerStyle={styles.DropDownContainer}

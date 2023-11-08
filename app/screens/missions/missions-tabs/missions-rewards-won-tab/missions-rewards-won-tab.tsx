@@ -28,7 +28,7 @@ const MissionRewardsWonItem = (props: MissionsRewardsWonItemProps) => {
         <CustomText numberOfLines={1} style={styles.Title}>{title}</CustomText>
       </CustomView>
       <CustomGradient angle={90} useAngle={true} style={styles.RewardContainer} colors={[colors.palette.brown412, colors.palette.brown422, colors.palette.blue161]}>
-        <CustomText style={styles.CashText}>{rewardType}</CustomText>
+        <CustomText style={styles.CashText}>{`${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}</CustomText>
         <CustomText style={styles.Amount}>{`+\u20B9${rewardAmount} `}</CustomText>
       </CustomGradient>
     </CustomView>

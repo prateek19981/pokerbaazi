@@ -26,8 +26,8 @@ export const CongratulationsView = (props: CongratulationsViewProps) => {
         <CustomView style={[styles.CommonContainerStyle, styles.CongratsContentContainer]}>
           <CustomView style={styles.MiddleContainer}>
             <CustomView style={styles.RewardContainer}>
-              <GradientText useAngle={true} angle={180} gradientColors={DefaultTextGradientColors} style={styles.TotalReward}>{`\u20B9${convertNumberToCommasKLC(rewardsAmount || 0)} `}</GradientText>
-              <GradientText useAngle={true} angle={180} gradientColors={DefaultTextGradientColors} style={styles.RewardType}>{`${rewardType?.toUpperCase() || ''} Won`}</GradientText>
+              <GradientText useAngle={true} angle={180} gradientColors={DefaultTextGradientColors} style={styles.TotalReward}>{`Won \u20B9${convertNumberToCommasKLC(rewardsAmount || 0)} `}</GradientText>
+              <GradientText useAngle={true} angle={180} gradientColors={DefaultTextGradientColors} style={styles.RewardType}>{`${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}</GradientText>
             </CustomView>
             {
               isLoading ? (

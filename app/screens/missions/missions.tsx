@@ -42,7 +42,7 @@ export const Missions = observer(() => {
 
   const store = useStores()
   const { rewardInfo = {}, minShieldScore } = store.MissionsStore.activeMissions
-  const { totalEarnedCoins = 0 } = rewardInfo
+  const { totalEarnedCoins = 0 } = rewardInfo || {}
   const { isUserEligibleForMissions } = store.AppStateStore
 
   const onSuccess = (result : any) => {

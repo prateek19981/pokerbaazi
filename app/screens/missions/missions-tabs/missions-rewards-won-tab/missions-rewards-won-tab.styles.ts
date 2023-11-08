@@ -46,7 +46,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     fontFamily: fonts.medium,
     fontSize: 12,
     letterSpacing: 0.18,
-    textTransform: 'uppercase'
   },
   Amount: {
     fontFamily: fonts.bold,

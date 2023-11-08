@@ -67,7 +67,7 @@ export const InProgressView = (props: InProgressViewProps) => {
                   <CustomText style={styles.EndsIn}>{`${translate("missions.endsIn")}: `}</CustomText>
                      <GradientText useAngle={true} angle={180} gradientColors={DefaultTextGradientColors} style={styles.Timer}>{`${countDown}`}</GradientText>
                 </>
-              ) : <CustomShimmerPlaceholder shimmerType={ShimmerType.SHIMMER} shimmerColors={MissionsGameTableTimerShimmerColors} />
+              ) : <CustomShimmerPlaceholder style={styles.Shimmer} shimmerType={ShimmerType.SHIMMER} shimmerColors={MissionsGameTableTimerShimmerColors} />
             }
            </CustomView>
           <CustomView style={styles.TitleContainer}>
@@ -85,7 +85,7 @@ export const InProgressView = (props: InProgressViewProps) => {
             <CustomImage style={styles.TrophyIcon} resizeMode={'cover'} source={images['image_missions_trophy_icon']} />
             <CustomText style={styles.MoneyType}>{translate("missions.winText")}</CustomText>
                  <GradientText gradientColors={MoneyTextGradientColors} style={styles.Money}>{` \u20B9${convertNumberToCommasKLC(rewardsAmount)} `}</GradientText>
-            <CustomText style={[styles.MoneyType, styles.UpperCase]}>{rewardType}</CustomText>
+            <CustomText style={[styles.MoneyType, styles.UpperCase]}>{`${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}</CustomText>
           </CustomView>
          </CustomView>
          <Icon onPress={onCrossIconPress} style={styles.CloseIcon} name={'header-cross'} size={18} color={colors.palette.greyC9}/>
