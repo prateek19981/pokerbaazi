@@ -1024,10 +1024,6 @@ PODS:
   - PayUIndia-UPICore (7.1.1):
     - PayUIndia-Networking (~> 4.0)
     - PayUIndia-PayUParams (~> 4.5)
-  - Permission-AppTrackingTransparency (3.6.1):
-    - RNPermissions
-  - Permission-Microphone (3.6.1):
-    - RNPermissions
   - Plotline (3.2.8)
   - plotline-engage (4.1.5):
     - Plotline
@@ -2065,8 +2061,6 @@ SPEC CHECKSUMS:
   PayUIndia-PayUParams: a78c869ad7684a264c0f2be27c4e5dc7f9e806ce
   PayUIndia-PG-SDK: c25283160df7cb0fc551f44f5ea9acb7b972ad63
   PayUIndia-UPICore: 5b1e5e4acbfff3fc5fa253c9219b7e1deb89bd41
-  Permission-AppTrackingTransparency: 9eedbc3b5a2907b8cb2c971461754616eac1661d
-  Permission-Microphone: 48212dd4d28025d9930d583e3c7a56da7268665c
   Plotline: 835ce83f75414c69e2c482454159c8ba40085115
   plotline-engage: 8966d11d18f0e6da30d1bf58abf20b9134ac390c
   PromisesObjC: 09985d6d70fbe7878040aa746d78236e6946d2ef
@@ -2165,6 +2159,6 @@ SPEC CHECKSUMS:
   Yoga: dc109b79db907f0f589fc423e991b09ec42d2295
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: 38bae519f1b0aea004acb9077f2d580c92791635
+PODFILE CHECKSUM: eecb559c9652141c7197703506501090dcb8ecfb
 
 COCOAPODS: 1.12.1

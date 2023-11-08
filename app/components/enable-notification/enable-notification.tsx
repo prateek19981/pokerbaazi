@@ -3,11 +3,12 @@ import { LayoutChangeEvent, View } from 'react-native'
 import { CustomLottieView, CustomText, CustomTouchableOpacity, ModalAnimation, SwipeModal } from '@components'
 import { makeStyles } from './enable-notification.styles'
 import { useTheme } from '@theme'
-import bellNotification from './assets/bell-notification.json'
+import BellNotification from './assets/bell-notification.json'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { TRACK_EVENTS, trackEventCleverTap, checkNotificationPermission, Device, trackEventCleverTapWithJustExtraParams, } from '@utils'
+import { TRACK_EVENTS, checkNotificationPermission, Device, trackEventCleverTapWithJustExtraParams, } from '@utils'
 import { openSettings } from 'react-native-permissions'
+import { translate } from '@translate'
 
 export const EnableNotification = observer(() => {
 
@@ -47,18 +48,15 @@ export const EnableNotification = observer(() => {
   if (!checkedPermission || currentRouteName !== 'Home' || !notificationModalVisible || isOtherPopupsOnHomeVisible) {
     return <></>
   }
-  // const handleBackdropPress = () => {
-  //   incrementNotificationShow()
-  // }
+
   return <SwipeModal
-  isVisible={true}
-  inOutAnimation={ModalAnimation.SLIDE}
-  enableSwipe={false}
-  showHeader={false}
-  tag={'EnableNotification'}
-  animationOffset={-350}
-  // onBackdropPress={handleBackdropPress}
->
+            isVisible={true}
+            inOutAnimation={ModalAnimation.SLIDE}
+            enableSwipe={false}
+            showHeader={false}
+            tag={'EnableNotification'}
+            animationOffset={-350}
+        >
   <NotificationPopup/>
 </SwipeModal>
 
@@ -118,25 +116,27 @@ const NotificationPopup = () => {
     openSettings()
   }
 
-  return <View style={styles.LayoutContainer} onLayout={onLayout}>
-  <View style={styles.Container}>{/* gradient for dark theme needed */}
-    <View style={styles.LottieContainer}>
-      <CustomLottieView source={bellNotification} style={styles.LottieStyle} loop={true} autoPlay={true} />
+  return (
+    <View style={styles.LayoutContainer} onLayout={onLayout}>
+      <View style={styles.Container}>{/* gradient for dark theme needed */}
+        <View style={styles.LottieContainer}>
+          <CustomLottieView source={BellNotification} style={styles.LottieStyle} loop={true} autoPlay={true} />
+        </View>
+        <View style={styles.TitleContainer}>{/* title */}
+          <CustomText style={styles.TitleTextStyle}>{translate(`notifSubscription.enableNotif`)}</CustomText>
+        </View>
+        <View style={styles.SubTitleContainer}>{/* subtitle */}
+          <CustomText style={styles.SubTitleTextStyle}>{translate(`notifSubscription.notifSubtitle`)}</CustomText>
+        </View>
+        <View style={styles.ButtonContainer}>{/* button container */}
+          <CustomTouchableOpacity style={styles.CancelContainer} onPress={onCancelPress}>
+            <CustomText style={styles.CancelTextStyle}>{'Cancel'}</CustomText>
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity style={styles.ProceedContainer} onPress={onProceedPress}>
+            <CustomText style={styles.ProceedTextStyle}>{'Proceed'}</CustomText>
+          </CustomTouchableOpacity>
+        </View>
+      </View>
     </View>
-    <View style={styles.TitleContainer}>{/* title */}
-      <CustomText style={styles.TitleTextStyle}>{'Enable Notifications?'}</CustomText>
-    </View>
-    <View style={styles.SubTitleContainer}>{/* subtitle */}
-      <CustomText style={styles.SubTitleTextStyle}>{"Don't Miss any Exciting Offers \nTurn On your Notifications NOW!"}</CustomText>
-    </View>
-    <View style={styles.ButtonContainer}>{/* button container */}
-      <CustomTouchableOpacity style={styles.CancelContainer} onPress={onCancelPress}>
-        <CustomText style={styles.CancelTextStyle}>{'Cancel'}</CustomText>
-      </CustomTouchableOpacity>
-      <CustomTouchableOpacity style={styles.ProceedContainer} onPress={onProceedPress}>
-        <CustomText style={styles.ProceedTextStyle}>{'Proceed'}</CustomText>
-      </CustomTouchableOpacity>
-    </View>
-  </View>
-</View>
+  )
 }

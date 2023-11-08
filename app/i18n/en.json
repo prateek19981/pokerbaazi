@@ -1128,5 +1128,9 @@
     "paymentSuccess": "Payment Success",
     "realCash": "REAL CASH",
     "rcc": "RCC"
+  },
+  "notifSubscription" : {
+    "enableNotif": "Enable Notifications?",
+    "notifSubtitle": "Don't Miss any Exciting Offers \nTurn On your Notifications NOW!"
   }
 }

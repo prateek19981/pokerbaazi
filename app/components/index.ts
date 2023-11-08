@@ -121,7 +121,7 @@ export * from './total-amount-bottom-sheet-gst'
 export * from './deposit-breakup'
 export * from './deposit-breakup-gst'
 export * from './processing-fee-strip'
-export * from './EnableNotification'
+export * from './enable-notification'
 export * from './custom-plotline-widget'
 
 // POKER SCHOOL COMPONENTS
