@@ -607,10 +607,10 @@ PODS:
   - Branch (1.45.2)
   - BVLinearGradient (2.6.2):
     - React-Core
-  - CleverTap-iOS-SDK (4.2.2):
+  - CleverTap-iOS-SDK (5.2.1):
     - SDWebImage (~> 5.11)
-  - clevertap-react-native (1.0.2):
-    - CleverTap-iOS-SDK (= 4.2.2)
+  - clevertap-react-native (1.2.1):
+    - CleverTap-iOS-SDK (= 5.2.1)
     - React-Core
   - CocoaAsyncSocket (7.6.5)
   - CocoaLumberjack (3.8.0):
@@ -1024,8 +1024,12 @@ PODS:
   - PayUIndia-UPICore (7.1.1):
     - PayUIndia-Networking (~> 4.0)
     - PayUIndia-PayUParams (~> 4.5)
-  - Plotline (3.1.6)
-  - plotline-engage (4.1.0):
+  - Permission-AppTrackingTransparency (3.6.1):
+    - RNPermissions
+  - Permission-Microphone (3.6.1):
+    - RNPermissions
+  - Plotline (3.2.8)
+  - plotline-engage (4.1.5):
     - Plotline
     - React-Core
   - PromisesObjC (2.2.0)
@@ -1973,8 +1977,8 @@ SPEC CHECKSUMS:
   BoringSSL-GRPC: 3175b25143e648463a56daeaaa499c6cb86dad33
   Branch: c1a7fa1811ef9203c01bc6c2588a229eb3ee1a84
   BVLinearGradient: 34a999fda29036898a09c6a6b728b0b4189e1a44
-  CleverTap-iOS-SDK: 36c21b8a671d87a0f9c7b389b339d02528bbe4d7
-  clevertap-react-native: 5b73c22b6d6aa384eb4de7cc23fba5437074a5c8
+  CleverTap-iOS-SDK: 183b2f5c52ecfcb0d4cc97e0cdfcf080562026f3
+  clevertap-react-native: a98a5d6decf8689f084f7a37ec069861d9fd9dda
   CocoaAsyncSocket: 065fd1e645c7abab64f7a6a2007a48038fdc6a99
   CocoaLumberjack: 78abfb691154e2a9df8ded4350d504ee19d90732
   CodePush: dce1b253fde81078249ea9cd4b948e4ac7b761a9
@@ -2061,8 +2065,10 @@ SPEC CHECKSUMS:
   PayUIndia-PayUParams: a78c869ad7684a264c0f2be27c4e5dc7f9e806ce
   PayUIndia-PG-SDK: c25283160df7cb0fc551f44f5ea9acb7b972ad63
   PayUIndia-UPICore: 5b1e5e4acbfff3fc5fa253c9219b7e1deb89bd41
-  Plotline: 05738deaa926afaf9e4c6c67870a096e90026e5e
-  plotline-engage: 7f40417c9b250c9de7fa0b49f7a8bd18789b7df2
+  Permission-AppTrackingTransparency: 9eedbc3b5a2907b8cb2c971461754616eac1661d
+  Permission-Microphone: 48212dd4d28025d9930d583e3c7a56da7268665c
+  Plotline: 835ce83f75414c69e2c482454159c8ba40085115
+  plotline-engage: 8966d11d18f0e6da30d1bf58abf20b9134ac390c
   PromisesObjC: 09985d6d70fbe7878040aa746d78236e6946d2ef
   PromisesSwift: cf9eb58666a43bbe007302226e510b16c1e10959
   pusher-websocket-react-native: 54901c6013a1ea68526a487db3ce23331f687686
@@ -2159,6 +2165,6 @@ SPEC CHECKSUMS:
   Yoga: dc109b79db907f0f589fc423e991b09ec42d2295
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: eecb559c9652141c7197703506501090dcb8ecfb
+PODFILE CHECKSUM: 38bae519f1b0aea004acb9077f2d580c92791635
 
 COCOAPODS: 1.12.1

@@ -122,6 +122,7 @@ export * from './deposit-breakup'
 export * from './deposit-breakup-gst'
 export * from './processing-fee-strip'
 export * from './EnableNotification'
+export * from './custom-plotline-widget'
 
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'

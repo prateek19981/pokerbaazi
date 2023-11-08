@@ -49,14 +49,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   } as TextStyle,
 
-  TableDetailsRankClubbed: {
-    fontSize: 12,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    textAlign: 'center',
-    marginLeft: Device.horizontalScale(4),
-  } as TextStyle,
-
   H30: {
     height: 30,
   } as ViewStyle,

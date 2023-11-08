@@ -27,6 +27,7 @@ import {
   convertNumberToCommasKLC,
   trackEventCleverTap,
   TRACK_EVENTS, getTextHeight,
+  Device
 } from '@utils'
 
 interface MissionsActiveTaskCardProps {
@@ -174,18 +175,20 @@ export const MissionsActiveTaskCard = (props : MissionsActiveTaskCardProps) => {
             <CustomText style={styles.EarnText}>{translate(taskType === 'ftd' ? "missions.winTextFTD" : "missions.winText")}</CustomText>
             <CustomView style={styles.InnerContainer}>
               <CustomText style={styles.Money}>{`\u20B9${convertNumberToCommasKLC(rewardsAmount)} ${rewardType}`}</CustomText>
-              <Tooltip
-          skipAndroidStatusBar={true}
-          containerStyle={styles.DropDownContainer}
-          backgroundColor={colors.palette.blue191}
-          overlayColor={colors.palette.transparent}
-          popover={renderPopover('coin')}
-          closeOnlyOnBackdropPress={true}
-          height={toolTipProps.toolTipHeight}
-          width={toolTipProps.toolTipWidth}
-        >
-              <Icon name={'info-icon-small'} size={20} color={colors.palette.orange}/>
-              </Tooltip>
+              <CustomView style={styles.ToolTipIcon}>
+                <Tooltip
+                  skipAndroidStatusBar={true}
+                  containerStyle={styles.DropDownContainer}
+                  backgroundColor={colors.palette.blue191}
+                  overlayColor={colors.palette.transparent}
+                  popover={renderPopover('coin')}
+                  closeOnlyOnBackdropPress={true}
+                  height={toolTipProps.toolTipHeight}
+                  width={toolTipProps.toolTipWidth}
+                >
+                  <Icon name={'info-icon-small'} size={20} color={colors.palette.orange}/>
+                </Tooltip>
+              </CustomView>
             </CustomView>
           </CustomView>
         </CustomView>

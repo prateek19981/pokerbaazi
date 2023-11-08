@@ -2,9 +2,9 @@ import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomShimmerPlaceholder, CustomText, Icon } from '@components'
+import { CustomShimmerPlaceholder, CustomText, Icon, CustomPlotlineWidget } from '@components'
 import { translate } from '@translate'
-import { AudioPlayer } from '@utils'
+import { AudioPlayer, insertPlotlineWidgets } from '@utils'
 import { useTheme } from '@theme'
 import { config } from '@config'
 
@@ -12,12 +12,15 @@ import { SngListItem } from '../sng-list-item/sng-list-item'
 import { CustomFlashList } from '../../../../components/custom-flash-list'
 
 import { makeStyles } from '../../../../components/tourney-list/tourney-list.styles'
+import { useStores } from '@models'
+import { GAME_LIST_TYPE, PLOTLINE_WIDGET_TYPE } from '@constants'
 
 interface SngListProps {
   list?: any
   onRefresh: () => void
   isRefreshing: boolean
   isPlaceholderVisible: boolean
+  listType: string
 }
 
 enum TITLE {
@@ -36,8 +39,11 @@ const titleDetails = [
 ]
 
 const SngListComponent: FunctionComponent<SngListProps> = props => {
-  const { isPlaceholderVisible, list, isRefreshing, onRefresh } = props
+  const { isPlaceholderVisible, list, isRefreshing, onRefresh, listType } = props
   const navigation = useNavigation()
+  const store = useStores()
+  const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore.plotlineConfig
+  const { sngListWidgets = [] } = plotlineWidgetConfig
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -68,6 +74,9 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
   }).current
 
   const renderItem = ({ item }) => {
+    if (item.itemType === PLOTLINE_WIDGET_TYPE) {
+      return <CustomPlotlineWidget testID={item.testID} />
+    }
     return (
       <>
         {item.itemType === -1 ? (
@@ -116,6 +125,10 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
     if (finished.length) {
       titleIndexes.push(mergedData.length)
       mergedData.push(...[{ itemType: TITLE.FINISHED }, ...finished])
+    }
+
+    if (listType === GAME_LIST_TYPE.SIT_AND_GO && sngListWidgets.length && mergedData?.length) {
+      return insertPlotlineWidgets(mergedData, sngListWidgets, listType)
     }
 
     return mergedData

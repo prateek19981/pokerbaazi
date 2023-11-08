@@ -190,6 +190,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
             onRefresh={onTourneyRefresh}
             isRefreshing={isRefreshing}
             isPlaceholderVisible={isLoading}
+            listType={GAME_LIST_TYPE.SIT_AND_GO}
           />}
       </>
     </View>

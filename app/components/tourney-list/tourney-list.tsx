@@ -4,15 +4,15 @@ import { useNavigation } from "@react-navigation/native"
 import { observer } from "mobx-react-lite"
 
 import { colors, useTheme } from "@theme"
-import { AudioPlayer, Device, TRACK_EVENTS, trackCustomEventFirebase } from "@utils"
+import { AudioPlayer, Device, insertPlotlineWidgets, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from "@translate"
 import { useStores } from "@models"
-import { GAME_LIST_TYPE, GameVariants } from "@constants"
+import { GAME_LIST_TYPE, GameVariants, PLOTLINE_WIDGET_TYPE } from '@constants'
 import { config } from "@config"
 
 import { CustomFlashList } from "../custom-flash-list"
 import { SngListCompact } from "../sng"
-import { CustomText, CustomTouchableOpacity } from "../custom-native-components"
+import { CustomText, CustomTouchableOpacity, CustomPlotlineWidget } from "@components"
 import { CustomShimmerPlaceholder } from "../custom-shimmer-placeholder"
 import { TourneyListItem } from "../tourney-list-item"
 import { CustomGradient } from "../custom-gradient"
@@ -116,6 +116,11 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
   const store = useStores()
   const tabFocusedRef = useRef(tabFocused)
+  const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore.plotlineConfig
+  const {
+    tournamentListWidgets = [],
+    freeRollListWidgets = [],
+  } = plotlineWidgetConfig
 
   // Note: Keep the value of tabFocused in a reference because renderItem is not being re-rendered again, and it keeps the old value of tabFocused.
   if (tabFocusedRef.current !== tabFocused) {
@@ -190,6 +195,21 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       }
     }
 
+    let plotlineTourneyListWidgets = []
+    switch (listType) {
+      case GAME_LIST_TYPE.TOURNAMENT:
+        plotlineTourneyListWidgets = tournamentListWidgets
+        break
+      case GAME_LIST_TYPE.FREE_ROLL:
+        plotlineTourneyListWidgets = freeRollListWidgets
+        break
+      default:
+        plotlineTourneyListWidgets = []
+        break
+    }
+    if (plotlineTourneyListWidgets.length && mergedData?.length) {
+      return insertPlotlineWidgets(mergedData, plotlineTourneyListWidgets, listType)
+    }
     return mergedData
 
   }, [tourneyList])
@@ -273,7 +293,10 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
           }}
         />
       )
-    } else {
+    } else if (item.itemType === PLOTLINE_WIDGET_TYPE) {
+      return <CustomPlotlineWidget testID={item.testID} />
+    }
+    else {
       return getSectionTitle(item.itemType)
     }
   }

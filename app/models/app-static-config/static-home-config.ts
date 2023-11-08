@@ -1,5 +1,6 @@
 export const homeConfig = {
   isNewHomeScreenEnabled: true,
+  plotlineWidgetOnHomeScreenHeaderBottom: true,
   supportHomeConfig: {
     showSupportButton: true,
     isCallEnabled: true,
@@ -212,6 +213,8 @@ export const homeConfig = {
       buttonTextStyle: null,
       itemsKey: 'homePopularFormats',
       items: [],
+      plotlineWidgetOnTop: true,
+      plotlineWidgetOnBottom: true
     },
     {
       key: 'FREE_GAMES',
@@ -251,6 +254,8 @@ export const homeConfig = {
       buttonTextStyle: null,
       itemsKey: 'homeFreeGameFormats',
       items: [],
+      plotlineWidgetOnTop: true,
+      plotlineWidgetOnBottom: true
     },
     {
       key: 'SIT_AND_GO',
@@ -646,6 +651,8 @@ export const homeConfig = {
       buttonTextStyle: null,
       itemsKey: 'homeLearnVideos',
       items: [],
+      plotlineWidgetOnTop: false,
+      plotlineWidgetOnBottom: true
     },
     {
       key: 'ALL_GAMES',

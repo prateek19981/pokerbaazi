@@ -61,6 +61,9 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     fontSize: 14,
     color: colors.palette.white
   },
+  ToolTipIcon: {
+    marginTop: Device.isAndroid ? 4 : 0
+  },
   Money: {
     fontSize: 20,
     fontFamily: fonts.medium,
@@ -74,7 +77,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     borderRadius: 6,
     alignItems: 'center',
     justifyContent: 'center',
-    width: 108
+    width: 120
   },
   ButtonText: {
     fontSize: 16,

@@ -1,6 +1,7 @@
 import { Buffer } from 'buffer'
 import { Sentry } from '@services'
 import { Device } from '@utils'
+import { PLOTLINE_WIDGET_KEY_PREFIX, PLOTLINE_WIDGET_TYPE } from '@constants'
 
 type TournamentPrizeItemType = {
   amount: string,
@@ -8,6 +9,7 @@ type TournamentPrizeItemType = {
   rank: string,
   winPercent: number
 }
+
 type TournamentPrizeListType = Array<TournamentPrizeItemType>
 
 export const camelize = (str) => {
@@ -120,4 +122,15 @@ export const groupByAmountRankClubbing = (tourneyPrizeList : TournamentPrizeList
     }
   })
   return mergedPrizes
+}
+
+/**
+ * This method takes the lobby listing and plotline widget indexes and inserts the widgets on the given indexes
+ */
+
+export const insertPlotlineWidgets = (list: any, indexes: Array<number>, listType: string, itemType = PLOTLINE_WIDGET_TYPE) => {
+  indexes.forEach((item, index) => {
+    list.splice(item, 0, { itemType, testID: `${PLOTLINE_WIDGET_KEY_PREFIX[listType]}_${index + 1}` })
+  })
+  return list
 }

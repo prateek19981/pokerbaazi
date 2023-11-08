@@ -62,8 +62,8 @@ import { superHoldemGameConfig } from './super-holdem-game-config'
 import { highlightCardsConfig } from './highlight-cards-config'
 import { gameTableConfig } from './game-table-config'
 import { notificationConfig } from './notification-config'
-
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
+import { plotlineConfig } from './static-plotline-config'
 
 export const AppStaticConfigData = {
   chatConfig,
@@ -78,11 +78,11 @@ export const AppStaticConfigData = {
   homeConfig,
   fullHomeConfig: {
     homeConfig,
-    homeBanners: {}
+    homeBanners: {},
   },
   baseHomeConfig: {
     homeConfig,
-    homeBanners: {}
+    homeBanners: {},
   },
   loaderConfig,
   moreConfig,
@@ -127,7 +127,8 @@ export const AppStaticConfigData = {
   superHoldemGameConfig,
   highlightCardsConfig,
   notificationConfig,
-  gameTableConfig
+  gameTableConfig,
+  plotlineConfig,
 }
 
 export enum AppTheme {
@@ -137,14 +138,13 @@ export enum AppTheme {
 }
 
 const staticConfigActions = (self) => ({
-
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
-
       const response = yield Api.getAppStaticConfig({ segmentKey, isRelease: Device.isRelease })
       const data = response?.msg
 
       if (data) {
+        self.moreConfig = AppStaticConfigData.moreConfig
 
         if (data.apiErrorConfig) self.apiErrorConfig = data.apiErrorConfig
 
@@ -238,6 +238,8 @@ const staticConfigActions = (self) => ({
 
         if (data.highlightCardsConfig) self.highlightCardsConfig = data.highlightCardsConfig
 
+        if (data.plotlineConfig) self.plotlineConfig = data.plotlineConfig
+
         const homeConfig = data.homeConfig
 
         if (homeConfig) {
@@ -280,16 +282,16 @@ const staticConfigActions = (self) => ({
   fetchDefaultAppStaticConfig: flow(function* () {
     yield Promise.all([
       new Promise((resolve) => self.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
-      new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve))
+      new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
     ])
     self.baseHomeConfig = {
       homeConfig: self.homeConfig,
-      homeBanners: self.rootStore.AppConfigStore.homeBanners
+      homeBanners: self.rootStore.AppConfigStore.homeBanners,
     }
     self.isDefaultConfigFetched = true
   }),
 
-  fetchAppStaticConfig: flow(function* (force = false, forceFetchSegmentKey = "") {
+  fetchAppStaticConfig: flow(function* (force = false, forceFetchSegmentKey = '') {
     try {
       if (!self.isDefaultConfigFetched || force) {
         yield self.fetchDefaultAppStaticConfig()
@@ -298,19 +300,20 @@ const staticConfigActions = (self) => ({
       if (Device.isFull) {
         const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
         const cleverTapUserSegment = yield CleverTap.getCTUserSegment()
-        const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment || self.rootStore.AppConfigStore.userSegmentKey
+        const finalUserSegment =
+          forceFetchSegmentKey || cleverTapUserSegment || localUserSegment || self.rootStore.AppConfigStore.userSegmentKey
         Logger.info(JSON.stringify({ localUserSegment, cleverTapUserSegment, finalUserSegment }, null, 2))
         self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
         if (finalUserSegment && finalUserSegment !== DEFAULT_SEGMENT_KEY) {
           yield Promise.all([
             new Promise((resolve) => self.fetchConfig(finalUserSegment).then(resolve)),
-            new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(finalUserSegment).then(resolve))
+            new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(finalUserSegment).then(resolve)),
           ])
         }
       }
       self.fullHomeConfig = {
         homeConfig: { ...self.baseHomeConfig.homeConfig, ...self.homeConfig },
-        homeBanners: { ...self.baseHomeConfig.homeBanners, ...self.rootStore.AppConfigStore.homeBanners }
+        homeBanners: { ...self.baseHomeConfig.homeBanners, ...self.rootStore.AppConfigStore.homeBanners },
       }
     } catch (err) {
       Sentry.log(`'[fetchAppStaticConfig_error]': ${err}`)
@@ -324,16 +327,13 @@ const staticConfigActions = (self) => ({
     const errorCode = error?.code + ''
     const message = camelCase(errorMessage)
     const isCodeExistInJson = !!self.apiErrorConfig[errorCode]
-    const errorJson = isCodeExistInJson
-      ? self.apiErrorConfig[errorCode]
-      : self.apiErrorConfig.defaultErrorMessages
+    const errorJson = isCodeExistInJson ? self.apiErrorConfig[errorCode] : self.apiErrorConfig.defaultErrorMessages
     return (
       isCodeExistInJson
         ? errorJson?.[message] || errorJson?.fallbackMessage || ''
         : errorJson?.[defaultErrorMessage] || errorJson?.fallbackMessage || ''
     ).replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)
   },
-
 })
 
 export const AppStaticConfigModel = types
@@ -343,7 +343,10 @@ export const AppStaticConfigModel = types
     chatConfig: types.frozen<any>(AppStaticConfigData.chatConfig),
     cashierConfig: types.frozen<any>(AppStaticConfigData.cashierConfig),
     rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
-    appTheme: types.optional(types.enumeration<AppTheme>(Object.values(AppTheme)), Device.isFull ? AppTheme.DEFAULT : (Device.isFree ? AppTheme.DARK : AppTheme.LIGHT)),
+    appTheme: types.optional(
+      types.enumeration<AppTheme>(Object.values(AppTheme)),
+      Device.isFull ? AppTheme.DEFAULT : Device.isFree ? AppTheme.DARK : AppTheme.LIGHT,
+    ),
     apiErrorConfig: types.frozen<any>(AppStaticConfigData.apiErrorConfig),
     socialMediaConfig: types.frozen<any>(AppStaticConfigData.socialMediaConfig),
     specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
@@ -397,33 +400,34 @@ export const AppStaticConfigModel = types
     highlightCardsConfig: types.frozen<any>(AppStaticConfigData.highlightCardsConfig),
     notificationConfig: types.frozen<any>(AppStaticConfigData.notificationConfig),
     gameTableConfig: types.frozen<any>(AppStaticConfigData.gameTableConfig),
+    plotlineConfig: types.frozen<any>(AppStaticConfigData.plotlineConfig),
   })
   .volatile(() => ({
-    isDefaultConfigFetched: false
+    isDefaultConfigFetched: false,
   }))
   .extend(withRootStore)
   .actions(staticConfigActions)
   .views((self) => ({
-    get notificationShow () {
+    get notificationShow() {
       return notificationConfig.notificationShow
     },
 
-    get maxNotificationShowAttempts () {
+    get maxNotificationShowAttempts() {
       return notificationConfig.maxNotificationShowAttempts
     },
 
     get cashGameListTags() {
       let tableTags = {}
       if (self.cashGameConfig.tagsEnabled) {
-        self.cashGameConfig?.tagInfo?.forEach(tagInfoItem => {
+        self.cashGameConfig?.tagInfo?.forEach((tagInfoItem) => {
           const key = `${tagInfoItem?.gameId}_${tagInfoItem?.bigBlind}`
           tableTags = {
             ...tableTags,
             [key]: {
               imageUrl: tagInfoItem?.imageUrl,
               imageWidth: tagInfoItem?.imageWidth,
-              imageHeight: tagInfoItem?.imageHeight
-            }
+              imageHeight: tagInfoItem?.imageHeight,
+            },
           }
         })
       }
@@ -432,7 +436,7 @@ export const AppStaticConfigModel = types
     get cashGameFeatures() {
       let features = {}
       if (self.cashGameConfig?.features?.enabled) {
-        self.cashGameConfig?.features?.featureConfig?.forEach(featureItem => {
+        self.cashGameConfig?.features?.featureConfig?.forEach((featureItem) => {
           const key = `${featureItem?.gameId}_${featureItem?.bigBlind}`
           features = {
             ...features,
@@ -441,7 +445,7 @@ export const AppStaticConfigModel = types
               rit: featureItem?.rit,
               turbo: featureItem?.turbo,
               anonymous: featureItem?.anonymous,
-            }
+            },
           }
         })
       }
@@ -453,11 +457,11 @@ export const AppStaticConfigModel = types
     get cashGameBuyInPercent() {
       let buyInData = {}
       if (self.cashGameConfig.buyInEnabled) {
-        self.cashGameConfig?.buyInInfo?.forEach(buyIn => {
+        self.cashGameConfig?.buyInInfo?.forEach((buyIn) => {
           const key = `${buyIn?.gameId}_${buyIn?.bigBlind}`
           buyInData = {
             ...buyInData,
-            [key]: buyIn.buyInPercent
+            [key]: buyIn.buyInPercent,
           }
         })
       }
@@ -466,26 +470,30 @@ export const AppStaticConfigModel = types
     },
     get playStoreHideDetails() {
       const approvedVersion = Device.isIOS ? self.freeAppConfig?.approvedVersionIOS : self.freeAppConfig?.approvedVersion
-      return !Device.isFull && Device.isRelease && satisfies(semverParse(config.VERSION_ROW).version, `> ${semverParse(approvedVersion).version}`)
+      return (
+        !Device.isFull &&
+        Device.isRelease &&
+        satisfies(semverParse(config.VERSION_ROW).version, `> ${semverParse(approvedVersion).version}`)
+      )
     },
-    get bannedState () {
+    get bannedState() {
       return self.cashierConfig?.bannedState || AppStaticConfigData.cashierConfig.bannedState
     },
-    get suggestedAddCashAmounts () {
+    get suggestedAddCashAmounts() {
       return self.cashierConfig?.suggestedAddCashAmounts || AppStaticConfigData.cashierConfig.suggestedAddCashAmounts
     },
-    get chatPhrases () {
+    get chatPhrases() {
       return self.chatConfig?.chatPhrases || AppStaticConfigData.chatConfig.chatPhrases
     },
-    get voiceMaxDuration () {
+    get voiceMaxDuration() {
       return self.chatConfig?.voiceMaxDuration || AppStaticConfigData.chatConfig.voiceMaxDuration
     },
-    get socialMedia () {
+    get socialMedia() {
       return self.socialMediaConfig
     },
-    get isLeaderboardWinningCommission () {
+    get isLeaderboardWinningCommission() {
       return (self.leaderboardConfig?.leaderboardCommissionDiscontinueTimestamp || 0) > Date.now()
-    }
+    },
   }))
   .actions((self) => ({
     validateGameTableComponentsConfig: () => {
@@ -515,12 +523,15 @@ export const AppStaticConfigModel = types
       self.zoomGameConfig = { ...self.zoomGameConfig, zoomGameEnabled: !self.zoomGameConfig.zoomGameEnabled }
     },
     toggleAllinOrFoldGame: () => {
-      self.allinOrFoldGameConfig = { ...self.allinOrFoldGameConfig, allinOrFoldGameEnabled: !self.allinOrFoldGameConfig.allinOrFoldGameEnabled }
+      self.allinOrFoldGameConfig = {
+        ...self.allinOrFoldGameConfig,
+        allinOrFoldGameEnabled: !self.allinOrFoldGameConfig.allinOrFoldGameEnabled,
+      }
     },
     toggleBiometrics: () => {
       self.biometricsConfig = {
         enabled: !self.biometricsConfig.enabled,
-        force: self.biometricsConfig.enabled ? false : self.biometricsConfig.force
+        force: self.biometricsConfig.enabled ? false : self.biometricsConfig.force,
       }
       if (!self.biometricsConfig.enabled) {
         self.rootStore.BiometricsStore.toggleBiometrics(false, false)
@@ -532,12 +543,12 @@ export const AppStaticConfigModel = types
     toggleForceBiometrics: () => {
       self.biometricsConfig = {
         enabled: !self.biometricsConfig.force ? true : self.biometricsConfig.enabled,
-        force: !self.biometricsConfig.force
+        force: !self.biometricsConfig.force,
       }
     },
     setNgeEnv: (env: string) => {
       self.ngeSelectedEnvConfig = { ...self.ngeSelectedEnvConfig, env }
-    }
+    },
   }))
   .actions((self) => ({
     setAppTheme: (theme: AppTheme) => {
@@ -560,6 +571,9 @@ export const AppStaticConfigModel = types
     },
 
     toggleGameTableComponents: (componentName: string) => {
-      self.gameTableComponentsConfig = { ...self.gameTableComponentsConfig, [componentName]: !self.gameTableComponentsConfig[componentName] }
+      self.gameTableComponentsConfig = {
+        ...self.gameTableComponentsConfig,
+        [componentName]: !self.gameTableComponentsConfig[componentName],
+      }
     },
   }))

@@ -11,7 +11,8 @@ export const PLOTLINE_EVENTS = {
   GAME_TABLE_ACTION_BUTTONS_SHOWN: 'game_table_action_buttons_shown',
   GAME_TABLE_RAISE_BAR_SHOWN: 'game_table_raise_bar_shown',
   TUTORIAL_POKER_LEVEL_SELECTED: 'tutorial_poker_level_selected',
-  GAME_TABLE_BUY_IN: 'buyin'
+  GAME_TABLE_BUY_IN: 'buyin',
+  HOME_SCREEN_LOADED: 'home_screen_loaded'
 }
 
 const handlePlotlineDeeplink = (navigation: any, store: any, params: any) => {

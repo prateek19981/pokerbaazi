@@ -3,7 +3,7 @@ import { Alert, BackHandler, NativeEventSubscription, NativeModules, StatusBar, 
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomAudio, CustomImageBackground, CustomLottieView, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader } from '@components'
+import { CustomAudio, CustomImageBackground, CustomLottieView, CustomTouchableOpacity, HeaderAddCashButton, HomeScreen, IconHeader, Nudge, ScreenHeader, CustomPlotlineWidget } from '@components'
 import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranch, parseBool, Storage, trackScreenView, pushNotificationPermission, IOSUtils, AndroidUtils, AudioPlayer, trackEventCleverTap, TRACK_EVENTS, initPlotline, logoutPlotline, getAppInstanceId } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -121,6 +121,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const isFocused = useIsFocused()
 
   const { fullHomeConfig, specialThemeAnthemConfig, ftdHomeTileConfig, missionsConfig = {} } = store.AppStaticConfigStore
+  const { plotlineWidgetOnHomeScreenHeaderBottom } = fullHomeConfig.homeConfig || {}
   const { missionsEnabled = false } = missionsConfig
   const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
 
@@ -278,15 +279,18 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const HeaderComponent = useMemo(() => {
     return (
-      <ScreenHeader
-        rightComponent={<HeaderRightComponent />}
-        centerComponent={<HeaderCenterComponent specialThemeAnthemConfig={specialThemeAnthemConfig} />}
-        avatarImage={avatarImage}
-        containerStyle={styles.HeaderContainer}
-        showUsername={!specialThemeAnthemConfig?.enabled}
-        leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
-        barStyle={isDark ? 'light-content' : 'dark-content'}
-      />
+      <>
+        <ScreenHeader
+          rightComponent={<HeaderRightComponent />}
+          centerComponent={<HeaderCenterComponent specialThemeAnthemConfig={specialThemeAnthemConfig} />}
+          avatarImage={avatarImage}
+          containerStyle={styles.HeaderContainer}
+          showUsername={!specialThemeAnthemConfig?.enabled}
+          leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
+          barStyle={isDark ? 'light-content' : 'dark-content'}
+        />
+        {plotlineWidgetOnHomeScreenHeaderBottom && <CustomPlotlineWidget testID={`homeScreenHeader_bottom`} />}
+      </>
     )
   }, [avatarImage, specialThemeAnthemConfig?.enabled, isDark])
 

@@ -1,17 +1,26 @@
-import React, { FunctionComponent, memo, useCallback, useRef, useState } from 'react'
+import React, { FunctionComponent, memo, useCallback, useEffect, useRef, useState } from 'react'
 import { FlatList, NativeScrollEvent, NativeSyntheticEvent, RefreshControl } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { AppHaptics, deeplinkNavigate, Device, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import {
+  AppHaptics,
+  deeplinkNavigate,
+  Device, PLOTLINE_EVENTS,
+  TRACK_EVENTS,
+  trackCustomBranchEvent,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+  trackPlotlineEvent,
+} from '@utils'
 
 import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-button'
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
 
 import { styles } from './home-screen.styles'
 import { HomeScreenLoader } from '../home-screen-loader/home-screen-loader'
-import { ContactSupportMenu } from '@components'
+import { ContactSupportMenu, CustomPlotlineWidget } from '@components'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -91,24 +100,28 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const renderItem = useCallback(({ item, index }) => {
     return (
-      <HomeScreenSection
-        section={item}
-        sectionIndex={index}
-        homeConfig={fullHomeConfig.homeConfig}
-        recentlyPlayedCashGames={recentlyPlayedCashGames}
-        navigateTo={navigateTo}
-        isM0M3User={isM0M3User}
-        isUsernameChangeAllowed={isUsernameChangeAllowed}
-        userNickname={userNickname}
-        homeBanners={fullHomeConfig.homeBanners}
-        showFtdTile={showFtdTile}
-        ftdFeaturedCode={ftdBonus.ftdFeaturedCode}
-        showKycTile={showKycTile}
-        appLanguage={appLanguage}
-        appSessionCount={appSessionCount}
-        // key={`section-${item.key}-${index}`}
-        activeTargets={personalisedTargets?.activeTargets || []}
-      />
+      <>
+        { item.plotlineWidgetOnTop && <CustomPlotlineWidget testID={`${item?.itemsKey}_top`} /> }
+        <HomeScreenSection
+          section={item}
+          sectionIndex={index}
+          homeConfig={fullHomeConfig.homeConfig}
+          recentlyPlayedCashGames={recentlyPlayedCashGames}
+          navigateTo={navigateTo}
+          isM0M3User={isM0M3User}
+          isUsernameChangeAllowed={isUsernameChangeAllowed}
+          userNickname={userNickname}
+          homeBanners={fullHomeConfig.homeBanners}
+          showFtdTile={showFtdTile}
+          ftdFeaturedCode={ftdBonus.ftdFeaturedCode}
+          showKycTile={showKycTile}
+          appLanguage={appLanguage}
+          appSessionCount={appSessionCount}
+          // key={`section-${item.key}-${index}`}
+          activeTargets={personalisedTargets?.activeTargets || []}
+        />
+        { item.plotlineWidgetOnBottom && <CustomPlotlineWidget testID={`${item?.itemsKey}_bottom`} /> }
+      </>
     )
   }, [fullHomeConfig, showKycTile, appLanguage, showFtdTile, isM0M3User, isUsernameChangeAllowed, userNickname, ftdBonus.ftdFeaturedCode])
 
@@ -127,6 +140,10 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       }
     }, []),
   )
+
+  useEffect(() => {
+    trackPlotlineEvent(PLOTLINE_EVENTS.HOME_SCREEN_LOADED)
+  }, [])
 
   // need to reconsider the logic of video playing on scroll after switching ScrollView to Flatlist in Home screen
   // function handleNPSVideoSliderVisiblity(nativeEvent: NativeScrollEvent) {
