@@ -76,11 +76,10 @@ export const makeStyles = (colors: any) =>
     Button: {
       height: 32,
       backgroundColor: colors.palette.lightblue,
-      paddingHorizontal: 8,
       borderRadius: 6,
       alignItems: 'center',
       justifyContent: 'center',
-      width: '35%',
+      width: 105,
     },
     ButtonText: {
       fontSize: 16,

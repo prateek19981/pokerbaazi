@@ -186,7 +186,7 @@ export const MissionsActiveTaskCard = (props: MissionsActiveTaskCardProps) => {
               <CustomText style={styles.EarnText}>{translate(taskType === 'ftd' ? 'missions.winTextFTD' : 'missions.winText')}</CustomText>
               <CustomView style={styles.InnerContainer}>
                 <CustomText style={styles.Money}>{`\u20B9${convertNumberToCommasKLC(rewardsAmount)} `}</CustomText>
-                <CustomText style={[styles.Money, styles.MoneySmall]}>{`${translate(
+                <CustomText numberOfLines={1} style={[styles.Money, styles.MoneySmall]}>{`${translate(
                   rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`,
                 )}`}</CustomText>
                 <CustomView style={styles.ToolTipIcon}>
