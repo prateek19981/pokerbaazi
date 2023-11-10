@@ -444,7 +444,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         style={[styles.CashBalanceContainer, cashBalanceSectionContainerStyle]}
         onLayout={(e) => (cashBalanceSectionHeight.value = e.nativeEvent.layout.height)}
       >
-        <View style={styles.BalanceContainer}>
+        <View style={styles.BalanceContainer} testID='total-amount'>
           <CustomText style={styles.TotalBalance}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
           <CustomTouchableOpacity
             hitSlop={{ top: 10, bottom: 20, left: 10, right: 10 }}
@@ -457,8 +457,8 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         </View>
         <CardView style={styles.BalanceCard}>
           <View style={styles.BalanceSubContainer}>
-            <View style={styles.DepositContainer}>
-              <View>
+            <View style={styles.DepositContainer} testID='unused-balance'>
+              <View testID='unused-balance-1'>
                 <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(depositAmount + bonus, false, true)}`}</CustomText>
                 <CustomTouchableOpacity style={styles.InfoContainer} onPress={openDepositModal}>
                   <CustomText style={styles.Desc}>Unused</CustomText>
@@ -467,7 +467,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               </View>
 
               <CustomPressable
-                testID="cashier-main-add-cash-button"
+                testID="cashier-main-deposit-button"
                 animated={true}
                 onPress={() => onAddCashPress(translate('cashier.addCash'), 'Cash Balance Section')}
                 style={styles.DepositButton}
@@ -479,8 +479,8 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
             <CustomImage source={images.divider} style={styles.Divider}/>
 
-            <View style={styles.WithdrawContainer}>
-              <View>
+            <View style={styles.WithdrawContainer} testID='withdrawable-balance'>
+              <View testID='withdrawable-balance-1'>
                 <View style={styles.Flex}>
                   <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')}`}</CustomText>
                   <AnimatedNumber
@@ -510,7 +510,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           </View>
 
           {commission >= 1 ? (
-            <View style={styles.RewardsContainer}>
+            <View style={styles.RewardsContainer} testID='reward-balance'>
               <View style={styles.Rewards}>
                 <View style={styles.LeftRewards}>
                   <View style={styles.GiftImageContainer}>
@@ -524,7 +524,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                       </>
                     ) : null}
                   </View>
-                  <View>
+                  <View testID='rewards-balance-1'>
                     <View style={styles.Flex}>
                       <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')}`} </CustomText>
                       <AnimatedNumber
@@ -543,6 +543,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                 </View>
 
                 <CustomPressable
+                  testID='transfer-now-button'
                   style={[styles.TransferButton, (rewards < 1 && !rewardsTransferSuccess) ? styles.DisabledButton : null]}
                   onPress={onTransferPress}
                   disabled={rewards < 1}

@@ -859,7 +859,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
           </View>
         </CardView> */}
         {/* <ResponsibleGamingCard/> */}
-        <CustomTouchableOpacity onPress={onClickGstDeposit} style={styles.GstVideoContainer}>
+        <CustomTouchableOpacity testID='learn-more-gst-button' onPress={onClickGstDeposit} style={styles.GstVideoContainer}>
           {isDark ? <GstIconDark /> : <GstIcon />}
           <CustomView style={styles.GstInfoHeadingContainer}>
             <CustomText style={styles.GstInfoHeading}>{'GST on Deposits'}</CustomText>
@@ -868,7 +868,6 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
           <View style={styles.ArrowContainer}>
             <View style={styles.Arrow} />
           </View>
-          {/* <Icon name={'table-arrow-up'} size={16} color={isDark ? colors.palette.grey646 : colors.palette.greyA2} style={styles.RightIcon} /> */}
         </CustomTouchableOpacity>
         <CustomView style={styles.PaymentMethodsContainer}>
           <CustomText style={styles.PaySecurelyText}>{'PAY SECURELY USING'}</CustomText>
