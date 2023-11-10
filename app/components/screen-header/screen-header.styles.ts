@@ -129,4 +129,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 12,
     borderRadius: 6,
   } as ViewStyle,
+
+  HeaderIcon: {
+    marginRight: 4
+  }
 })

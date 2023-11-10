@@ -95,6 +95,7 @@ interface BottomSheetDialog {
   headerStyle: TextStyle
   descriptionStyle: TextStyle
   imageStyle: ImageStyle
+  dynamicValues?: any,
 }
 
 interface BottomSheetOptions {
@@ -274,15 +275,15 @@ const toasterActions = self => ({
   },
 
   showBottomSheetDialog: (data: BottomSheetDialog, options: BottomSheetOptions = {}) => {
-    const { header, message } = data || {}
-    const { translate = false, priority = '' } = options || {}
+    const { header, message, dynamicValues = {} } = data || {}
+    const { translate = true, priority = '' } = options || {}
     const stack = self.rootStore.NavigationState?.state?.routeNames
     if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
       return null
     }
     if (translate) {
-      data.header = getTranslation(header)
-      data.message = getTranslation(message)
+      data.header = updateDynamicValues(getTranslation(header), dynamicValues['header'])
+      data.message = updateDynamicValues(getTranslation(message), dynamicValues['message'])
     }
 
     self.addBottomSheetDialog(data)

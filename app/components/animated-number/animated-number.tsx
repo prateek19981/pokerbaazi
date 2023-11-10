@@ -11,6 +11,7 @@ interface AnimatedNumberProps {
   value: number | string
   height?: number
   duration?: number
+  animateOnLoad?: boolean
   numberStyle?: TextStyle
   containerStyle?: ViewStyle
   onAnimationFinished?: () => void
@@ -18,12 +19,12 @@ interface AnimatedNumberProps {
 
 const numbers = Array(10).fill(0).map((_, i) => i)
 
-const NumberElement = ({ value, height, numberStyle, duration = 500, onAnimationFinished }) => {
+const NumberElement = ({ value, height, numberStyle, duration = 500, animateOnLoad = true, onAnimationFinished }) => {
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const animatedValue = useRef(new Animated.Value(0)).current
+  const animatedValue = useRef(new Animated.Value(animateOnLoad ? 0 : +value)).current
 
   const animatedStyle = useRef({
     height,
@@ -46,7 +47,7 @@ const NumberElement = ({ value, height, numberStyle, duration = 500, onAnimation
 }
 
 const AnimatedNumberComponent = (props: AnimatedNumberProps) => {
-  const { value, height, duration, containerStyle, numberStyle, onAnimationFinished } = props
+  const { value, height, duration, animateOnLoad, containerStyle, numberStyle, onAnimationFinished } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -73,7 +74,7 @@ const AnimatedNumberComponent = (props: AnimatedNumberProps) => {
       {
         valuesArray.map((item, index) => {
           if ((/[0-9]/).test(item)) {
-            return (<NumberElement key={`${index}`} value={item} height={finalHeight} numberStyle={numberStyle} duration={duration} onAnimationFinished={onNumberUpdated}/>)
+            return (<NumberElement key={`${index}`} value={item} height={finalHeight} numberStyle={numberStyle} duration={duration} animateOnLoad={animateOnLoad} onAnimationFinished={onNumberUpdated}/>)
           } else {
             const isCommaOrDecimal = [',', '.'].includes(item)
             return <CustomText key={`${index}`} style={[isCommaOrDecimal ? styles.DecimalCommaText : styles.NumberText, numberStyle]}>{item}</CustomText>

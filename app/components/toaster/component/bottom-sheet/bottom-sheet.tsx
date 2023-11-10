@@ -41,8 +41,8 @@ export const BottomSheetDialog: React.FunctionComponent<BottomSheetProps> = (pro
 
   const bottomSheetRef = useRef<BottomSheet>(null)
   const store = useStores()
-  const { colors } = useTheme()
-  const styles = makeStyles(colors)
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const closeBottomSheet = useCallback(() => {
     bottomSheetRef.current?.close()
@@ -56,7 +56,7 @@ export const BottomSheetDialog: React.FunctionComponent<BottomSheetProps> = (pro
 
   return (
     <CustomPressable animated={false} onPress={closeBottomSheet} style={[styles.Container, containerStyle]}>
-      <BottomSheet ref={bottomSheetRef} handleIndicatorStyle={[styles.HandleIndicatorStyle, indicatorStyle]} onClose={remove} enablePanDownToClose={true} snapPoints={snapPoints}>
+      <BottomSheet backgroundStyle={styles.BottomSheet} ref={bottomSheetRef} handleIndicatorStyle={[styles.HandleIndicatorStyle, indicatorStyle]} onClose={remove} enablePanDownToClose={true} snapPoints={snapPoints}>
         <View style={[styles.ContentContainer, contentContainerStyle]}>
           <View style={styles.TextContainer}>
             <CustomText style={[styles.Header, headerStyle]}>{header}</CustomText>

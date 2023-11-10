@@ -82,6 +82,7 @@ export const CashierModel = types
         })
         self.pendingDeposits = pendingDeposits
       }
+      self.rootStore.WithDrawStore.toggleTransferSuccessModal(false)
       self.closedTransactionIds = cast(self.closedTransactionIds.filter(transactionId => self.pendingDeposits[transactionId]))
     },
 

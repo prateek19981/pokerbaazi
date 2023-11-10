@@ -1,7 +1,6 @@
 import React, { ComponentClass, ForwardedRef, forwardRef, useImperativeHandle, useRef } from 'react'
 import { Animated, StyleProp, StyleSheet, ViewStyle } from 'react-native'
 
-import { images } from '@utils'
 import { CustomFastImage, CustomFastImageProps, ImageStyle, Source } from '../custom-fast-image'
 import Reanimated from 'react-native-reanimated'
 
@@ -33,8 +32,6 @@ export const CustomImage = forwardRef((props: CustomImageProps, ref: ForwardedRe
   const {
     source,
     style,
-    containerStyle,
-    placeholder = images['image_placeholder_transparent'],
     onLoad,
     width,
     height,

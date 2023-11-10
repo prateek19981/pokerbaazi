@@ -5,7 +5,6 @@ import { formatNumber } from '@utils'
 import { Logger, Api, ERROR_CODES } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { translate } from '@translate'
 
 const withdrawActions = (self) => ({
   toggleShowCashierRafModal: (status: boolean) => {
@@ -82,7 +81,7 @@ const withdrawActions = (self) => ({
   /** account-api-invokes call for withdraw money */
   withdrawMoney: flow(function* (screenId: string, otp: string, isCommission = false, isTransfer = false, mode = '', isInstantWithdraw = false) {
     const payload = {
-      amount: self.intAmount,
+      amount: isCommission ? self.rootStore.CashierStore.commission : self.intAmount,
       type: isCommission ? 'commission' : 'cash',
       txn_type: isTransfer ? 'transfer' : 'withdraw',
       process_type: isInstantWithdraw ? 'instant' : 'normal',
@@ -140,28 +139,43 @@ const withdrawActions = (self) => ({
       //   })
       // }
     } catch (error) {
-      const dynamicValues = {}
+      console.log(error?.code, error?.message)
       self.isWithdrawAmountLoading = false
-      switch (error?.code) {
-        case ([
-          ERROR_CODES.OTP_INCORRECT,
-          ERROR_CODES.OTP_EXPIRED,
-          ERROR_CODES.OTP_LIMIT_EXCEED
-        ].includes(error?.code)):{
-          return self.rootStore.OtpStore.setOtpError(true)
-        }
-        case !([ERROR_CODES.OTP_INCORRECT,
-          ERROR_CODES.OTP_EXPIRED,
-          ERROR_CODES.OTP_LIMIT_EXCEED
-        ].includes(error?.code)):{
-          return self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
-        }
-        case !(ERROR_CODES.OTP_INCORRECT): {
-          return self.rootStore.onApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
-        }
-        default:
-          return self.rootStore.onApiError({ error, dynamicValues, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
+      if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error?.code)) {
+        return self.rootStore.OtpStore.setOtpError(true)
+      } else if (![ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error?.code)) {
+        return self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
+      } else {
+        console.log(error?.code, error?.message, '=============>')
+        return self.rootStore.onApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
       }
+    }
+  }),
+
+  /** account-api-invokes call for transfer rewards/commission money */
+  transferRewardsToWithdrawable: flow(function* () {
+
+    self.toggleWithdrawDoneStatus(false)
+    self.toggleShowCashierRafModal(false)
+    const payload = {
+      amount: self.rootStore.CashierStore.commission,
+      type: 'commission',
+      txn_type: 'transfer',
+      process_type: 'normal',
+      mode: ''
+    }
+    self.rootStore.OtpStore.setOtpError(false)
+    try {
+      self.isWithdrawAmountLoading = true
+      yield Api.withdrawAmountV2(payload)
+      self.isWithdrawAmountLoading = false
+      self.toggleTransferSuccessModal(true)
+      return { success: true }
+    } catch (error) {
+      self.toggleTransferSuccessModal(true)
+      self.isWithdrawAmountLoading = false
+      self.rootStore.onApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
+      return { success: false }
     }
   }),
 

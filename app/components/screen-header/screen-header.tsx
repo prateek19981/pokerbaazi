@@ -128,9 +128,18 @@ const HeaderRightComponent = ({ styles, rightComponent }) => (
   </View>
 )
 
-const HeaderCenterComponent = ({ styles, title }) => {
+const HeaderCenterComponent = ({ styles, title, titleIcon }) => {
 
   const navigation = useNavigation()
+
+  if (titleIcon) {
+    return <View
+      style={styles.CenterContainer}
+      >
+      <CustomImage style={styles.HeaderIcon} source={images[titleIcon]} height={35} width={35} />
+      <CustomText style={commonStyles.HeaderTitle}>{title}</CustomText>
+    </View>
+  }
 
   return (
     <CustomTouchableOpacity disabled={!Device.isFull}
@@ -167,6 +176,7 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = observ
     isModal = false,
     isLinearGradient = false,
     linearGradientProps = {},
+    titleIcon = null
   } = props
 
   return (
@@ -181,7 +191,7 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = observ
       ]}
       leftComponent={leftComponent || <HeaderLeftComponent styles={styles} {...props} />}
       rightComponent={<HeaderRightComponent styles={styles} rightComponent={rightComponent} />}
-      centerComponent={centerComponent || (showTitleDropDown && <HeaderCenterComponent styles={styles} title={title} />) || getTitleComponent(titleColor, title, styles)}
+      centerComponent={centerComponent || ((showTitleDropDown || titleIcon) && <HeaderCenterComponent styles={styles} title={title} titleIcon={titleIcon} />) || getTitleComponent(titleColor, title, styles)}
     />
   )
 })

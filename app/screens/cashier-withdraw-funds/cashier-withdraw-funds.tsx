@@ -390,8 +390,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     store.ToasterStore.showDialog({
       id: screenId,
       status: DIALOG_STATE.NONE,
-      header: 'accountApi.lockedAmountInfoHeader',
-      message: 'accountApi.lockedAmountInfoMessage',
+      header: 'cashier.lockedAmountInfoHeader',
+      message: 'cashier.lockedAmountInfoMessage',
     })
   }
 

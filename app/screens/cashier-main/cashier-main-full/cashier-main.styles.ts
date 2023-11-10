@@ -1,9 +1,19 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { CustomImageStyle } from '@components'
-import { ImageStyle } from 'app/components/custom-fast-image'
+import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+
+  Container: {
+    flex: 1,
+    backgroundColor: colors.palette.blue04,
+  } as ViewStyle,
+
+  ContentContainer: {
+    flex: 1,
+  } as ViewStyle,
+
   HeaderContainer: {
     backgroundColor: colors.headerColor,
   } as ViewStyle,
@@ -14,7 +24,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
     borderRadius: 12,
-    marginTop: 2
+    marginTop: 16,
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8
   } as ViewStyle,
 
   BonusCardView: {
@@ -40,16 +52,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     color: isDark ? colors.palette.white : colors.palette.white,
-  },
-
-  CardView: {
-    backgroundColor: colors.cardViewBackgroundColor,
-    borderRadius: 16,
-    marginHorizontal: 16,
-    marginTop: 38,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between'
   },
 
   CardViewContentContainer: {
@@ -87,11 +89,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: isDark ? colors.palette.whiteEA : colors.palette.blue67
   } as TextStyle,
 
-  Container: {
-    flex: 1,
-    backgroundColor: colors.screenBackgroundColorHigh,
-  } as ViewStyle,
-
   SectionHeader: {
     flexDirection: 'row',
     height: 22,
@@ -100,50 +97,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 15,
   } as ViewStyle,
 
-  TableTopButtons: {
-    paddingVertical: 16,
-    justifyContent: 'center',
-    alignItems: 'center',
-    flexDirection: 'row',
-    marginHorizontal: 16
-  },
-
-  Button: {
-    flex: 2,
-    height: 46,
-    borderRadius: 8,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row'
-  },
-
-  LeftButton: {
-    backgroundColor: colors.palette.lightblue,
-    marginRight: 10,
-  },
-
-  RightButton: {
-    backgroundColor: colors.palette.green0F,
-    marginLeft: 10,
-  },
-
-  ButtonText: {
-    color: colors.palette.white,
-    fontSize: 14,
-    fontFamily: fonts.medium,
-  },
-
   FooterImage: {
     width: 222,
     height: 47,
     alignSelf: 'center',
     marginVertical: 50,
   } as CustomImageStyle,
-
-  BgImage: {
-    width: 188,
-    height: 165,
-  } as ImageStyle,
 
   ImageContainer: {
     position: 'relative',
@@ -153,84 +112,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignSelf: 'flex-start'
   } as ViewStyle,
 
-  BlueBox: {
-    backgroundColor: isDark ? colors.palette.black212 : colors.palette.greyD2,
-    borderRadius: 8,
-    marginRight: 12,
-    paddingLeft: 16,
-    paddingVertical: 4,
-    width: 125,
-    marginVertical: 3,
-    border: 0.2,
-    flexDirection: 'column',
-    alignItems: 'flex-start',
-    justifyContent: 'space-around'
-  } as ViewStyle,
-
-  Amount: {
-    color: colors.customButtonTextColor,
-    fontSize: 14,
-    fontFamily: fonts.medium
-  } as TextStyle,
-
-  DescriptionContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  } as ViewStyle,
-
-  Description: {
-    color: isDark ? colors.palette.greyA6A : colors.palette.black80,
-    fontFamily: fonts.regular,
-    fontSize: 11,
-  } as TextStyle,
-
-  InfoIcon: {
-    marginLeft: 4,
-  },
-
-  RightFlex: {
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    paddingVertical: 8
-  } as ViewStyle,
-
-  TotalBalance: {
-    color: colors.headerTitleColor,
-    fontFamily: fonts.semibold,
-    fontSize: 28,
-    lineHeight: 34
-  } as TextStyle,
-
-  TotalBalanceDesc: {
-    color: colors.headerTitleColor,
-    fontFamily: fonts.regular,
-    fontSize: 14,
-    lineHeight: 22
-  } as TextStyle,
-
-  BalanceContainer: {
-    marginTop: 35,
-    marginLeft: 25
-  } as ViewStyle,
-
-  Transactions: {
-    color: colors.headerTitleColor,
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    lineHeight: 14
-  } as TextStyle,
-
-  TransactionContainer: {
-    marginLeft: 25,
-    marginTop: 40,
-    flexDirection: 'row',
-    justifyContent: 'center'
-  } as ViewStyle,
-
-  Icon: {
-    marginRight: 8
-  },
-
   BorderTop: {
     borderColor: colors.palette.black267,
     borderTopWidth: 0.5
@@ -238,5 +119,277 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PaginationStyle: {
     marginBottom: 6
+  } as ViewStyle,
+
+  BlueBG: {
+    backgroundColor: colors.palette.blue67
+  } as ViewStyle,
+
+  TotalBalance: {
+    fontSize: 28,
+    fontFamily: fonts.semibold,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  Transactions: {
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    textAlign: 'right',
+    color: colors.palette.white
+  } as TextStyle,
+
+  TransactionContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  BalanceContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 16,
+    borderTopWidth: 0.5,
+    borderColor: colors.palette.purple80,
+  } as ViewStyle,
+
+  BalanceCard: {
+    backgroundColor: colors.palette.blue67,
+    marginHorizontal: 16,
+    borderColor: colors.palette.purple50,
+    borderWidth: 0.2,
+    borderRadius: 8,
+    marginBottom: 16,
+  } as ViewStyle,
+
+  BalanceSubContainer: {
+    paddingHorizontal: 16
+  } as ViewStyle,
+
+  DepositContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 15,
+    marginBottom: 5
+  } as ViewStyle,
+
+  Divider: {
+    height: 1,
+    width: '100%',
+    resizeMode: 'stretch',
+  } as ImageStyle,
+
+  WithdrawContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: 15,
+    marginBottom: 5
+  } as ViewStyle,
+
+  UnusedAmount: {
+    fontSize: 18,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    lineHeight: 20
+  } as TextStyle,
+
+  InfoContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 2
+  } as ViewStyle,
+
+  Desc: {
+    color: colors.palette.greyD3D,
+    fontSize: 14,
+    marginRight: 4
+  } as TextStyle,
+
+  DepositButton: {
+    backgroundColor: colors.palette.blueF7,
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    borderRadius: 8,
+    height: 40,
+    width: 127
+  } as ViewStyle,
+
+  WithdrawButton: {
+    backgroundColor: colors.palette.green036,
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'center',
+    borderRadius: 8,
+    height: 40,
+    width: 127
+  } as ViewStyle,
+
+  ButtonText: {
+    color: colors.palette.white,
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    marginLeft: 4
+  } as TextStyle,
+
+  RewardsContainer: {
+    backgroundColor: colors.palette.blue031,
+    paddingHorizontal: 15,
+    paddingVertical: 15,
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8,
+  } as ViewStyle,
+
+  LeftRewards: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  GiftImageContainer: {
+    marginRight: 15
+  } as ViewStyle,
+
+  GiftImage: {
+    margin: 5,
+    height: 36,
+    width: 32,
+  } as ImageStyle,
+
+  StarBlink: {
+    position: 'absolute',
+    top: -2,
+    left: -3,
+    height: 20,
+    width: 20
+  },
+
+  StarBlinkLeft: {
+    position: 'absolute',
+    left: 4,
+    bottom: -1,
+    height: 20,
+    width: 20
+  },
+
+  StarBlinkRight: {
+    position: 'absolute',
+    right: -2,
+    bottom: 3,
+    height: 20,
+    width: 20
+  },
+
+  CoinAnimation: {
+    position: 'absolute',
+    height: 125,
+    width: 125,
+    top: Device.isIOS ? -30 : -45,
+    left: -10,
+  },
+
+  TransferNow: {
+    color: colors.palette.white,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
+  BottomText: {
+    color: colors.palette.greyD3D,
+    fontSize: 11,
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+  } as TextStyle,
+
+  BottomBG: {
+    paddingVertical: 4,
+    backgroundColor: colors.palette.blue07,
+    borderRadius: 12,
+    marginTop: 8,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  Rewards: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  BottomCard: {
+    borderTopLeftRadius: 8,
+    borderTopRightRadius: 8,
+    backgroundColor: colors.screenBackgroundColorHigh,
+  },
+
+  Flex: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  Header: {
+    height: 100,
+    flexDirection: 'row',
+    paddingTop: 50,
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 20
+  } as ViewStyle,
+
+  HeaderIcon: {
+    marginRight: 4
+  },
+
+  HeaderTitle: {
+    fontSize: 20,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    textAlign: 'center',
+    flex: 0
+  } as TextStyle,
+
+  CashBalanceContainer: {
+    backgroundColor: colors.palette.blue04,
+    position: 'absolute',
+    left: 0,
+    right: 0
+  } as ViewStyle,
+
+  TransferButton: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    height: 32,
+    width: 109,
+    borderWidth: 1,
+    borderColor: colors.palette.white,
+  } as ViewStyle,
+
+  DisabledButton: {
+    opacity: 0.6
+  } as ViewStyle,
+
+  TransferButtonSuccessBackground: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 8,
+    backgroundColor: colors.palette.green036
+  } as ViewStyle,
+
+  TransferButtonSuccessImage: {
+    height: 25,
+    width: 25
+  },
+
+  RewardsLoader: {
+    height: 100,
+  } as ViewStyle,
+
+  RewardsSuccess: {
+    height: 30,
   } as ViewStyle,
 })

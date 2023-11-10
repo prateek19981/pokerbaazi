@@ -339,7 +339,7 @@ export const TransactionsConfig = {
     ...DefaultConfig
   },
   [TransactionType.COMMISSION]: {
-    title: 'Commission',
+    title: 'Rewards',
     requestType: 'commission',
     requestSubType: 'all',
     ...DefaultConfig

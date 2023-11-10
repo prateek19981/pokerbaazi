@@ -14,4 +14,5 @@ export interface ScreenHeaderProps extends HeaderProps {
   isModal?: boolean
   isLinearGradient?: boolean
   linearGradientProps?: object
+  titleIcon?: string
 }

@@ -24,7 +24,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     flex: 1,
-    marginBottom: 4
   } as ViewStyle,
 
   TitleIcon: {
@@ -34,14 +33,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   TitleText: {
-    color: colors.cardViewPrimaryValueColor,
-    fontSize: 14,
-    lineHeight: 17,
+    color: isDark ? colors.palette.greyA6A : colors.palette.black212,
+    fontSize: 11,
+    lineHeight: 16,
     fontFamily: fonts.regular,
+    marginRight: 5
   } as TextStyle,
 
   InfoIcon: {
-    color: colors.toolTipTextColor
+    color: isDark ? colors.palette.greyA6A : colors.palette.gre7A7,
+
   } as ViewStyle,
 
   ActionButtonContainer: {
@@ -49,7 +50,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   ButtonContainer: {
-    borderColor: colors.palette.lightblue,
+    borderColor: isDark ? colors.palette.white : colors.palette.blue67,
     backgroundColor: colors.cardViewBackgroundColor,
     paddingVertical: 7.5,
     borderRadius: 6,
@@ -62,10 +63,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   ValueText: {
-    color: colors.customButtonTextColor,
-    fontFamily: fonts.regular,
-    fontSize: 20,
-    marginRight: 5
+    color: isDark ? colors.palette.greyF2 : colors.palette.black212,
+    fontFamily: fonts.medium,
+    fontSize: 16,
+    lineHeight: 24
   } as TextStyle,
 
   NoteContainer: {
@@ -99,12 +100,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ButtonText: {
-    color: colors.palette.lightblue
+    color: isDark ? colors.palette.white : colors.palette.blue04
   } as TextStyle,
 
   IconContainer: {
-    marginRight: 10,
     color: colors.customButtonTextColor,
-    marginLeft: -10
-  }
+  },
+
+  CardIconOffsetContainer: {
+    marginRight: 10,
+    marginLeft: -10,
+    borderRadius: 8,
+    backgroundColor: isDark ? colors.palette.grey1E : colors.palette.blueF4,
+    padding: 4,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as ViewStyle,
 })

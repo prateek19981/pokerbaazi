@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
-export const makeStyles = (colors: any) => StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     position: 'absolute',
@@ -14,13 +14,14 @@ export const makeStyles = (colors: any) => StyleSheet.create({
 
   HandleIndicatorStyle: {
     width: 52,
+    backgroundColor: colors.inverseBlackWhiteColor
   } as ViewStyle,
 
   ContentContainer: {
     padding: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    alignItems: 'center',
   } as ViewStyle,
 
   TextContainer: {
@@ -30,18 +31,24 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   Header: {
     fontFamily: fonts.semibold,
     fontSize: 16,
-    color: colors.palette.black212
+    color: isDark ? colors.palette.white : colors.palette.black212,
+    lineHeight: 21
   } as TextStyle,
 
   Message: {
     fontFamily: fonts.regular,
     fontSize: 12,
-    color: colors.palette.grey373,
+    color: isDark ? colors.palette.greyA6A : colors.palette.grey373,
+    lineHeight: 18
   } as TextStyle,
 
   SheetImage: {
     width: 110,
     height: 110,
   } as ImageStyle,
+
+  BottomSheet: {
+    backgroundColor: colors.inverseWhiteBlackColor
+  } as ViewStyle
 
 })

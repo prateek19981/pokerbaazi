@@ -606,7 +606,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       {Device.isFull && (
         <CustomTouchableOpacity onPress={cashierHandler} style={styles.CashierButton} debounceDelay={DEBOUNCE_DELAY}>
           <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
-          <CustomText style={styles.CashierText}>Cashier</CustomText>
+          <CustomText style={styles.CashierText}>Wallet</CustomText>
           <View style={styles.ProfileArrow}>
             <HeaderAddCashButton
               showBalance
