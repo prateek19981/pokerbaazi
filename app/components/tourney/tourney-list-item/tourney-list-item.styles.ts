@@ -26,6 +26,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row'
   } as ViewStyle,
 
+  CardTopContainerNoBottom: {
+    borderRadius: 16,
+  } as ViewStyle,
+
   TournamentImage: {
     marginTop: 16,
     marginHorizontal: 6,

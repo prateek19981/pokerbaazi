@@ -24,6 +24,7 @@ interface NudgeProps {
   onActionItemPress?: () => void
   onClose?: () => void
   LeftIconComponent?: () => ReactElement
+  ActionComponent?: () => ReactElement
 }
 
 const NudgeTimerPlaceholder = ({ styles }) => {
@@ -62,7 +63,8 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
     onClose,
     actionTextStyle,
     onActionItemPress,
-    LeftIconComponent
+    LeftIconComponent,
+    ActionComponent
   } = props
 
   const { colors, isDark } = useTheme()
@@ -91,7 +93,7 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
               </View>
               <View style={styles.CenteredRow}>
                 {
-                  showActionItem && !!actionText ? (
+                  ActionComponent ? <ActionComponent /> : (showActionItem && !!actionText) ? (
                     <CustomTouchableOpacity style={styles.ActionButtonContainer} onPress={onActionItemPress} disabled={!onActionItemPress}>
                       <CustomText style={[styles.ActionButtonText, actionTextStyle]}>{actionText}</CustomText>
                     </CustomTouchableOpacity>

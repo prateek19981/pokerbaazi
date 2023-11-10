@@ -36,11 +36,12 @@ function processMainTourneyDetails(this: TourneyConnector, response: any) {
   data.dealMakingEnabled = this.parseBool(source.dealMakingEnabled)
   data.dealDone = this.parseBool(source.dealMakingProcessed)
   data.isBonusChipsAllowed = this.parseBool(1)
-  data.isFinalDay = this.parseBool(source.childTournamentDetails) && !this.parseBool(source.parentTournamentDetails)
 
   const mainTourneyDetails: any = source.details
 
   if (mainTourneyDetails) {
+
+    data.isFinalDay = this.parseBool(source.childTournamentDetails) && !this.parseBool(source.parentTournamentDetails) && this.parseBool(mainTourneyDetails.multiDay)
 
     data.isOffline = this.parseBool(this.parseInt(mainTourneyDetails.BPT) || 0) || false
     data.description = this.parseString(mainTourneyDetails.tournmentDesc)

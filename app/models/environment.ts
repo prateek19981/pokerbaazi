@@ -8,7 +8,6 @@ interface SFSConnectorInterface{
 export class Environment {
 
   lobbyConnector: LobbyConnector
-  tourneyConnector: TourneyConnector
   ngeMainLobbyConnector: SfsConnector
   sfsConnector: SFSConnectorInterface
 
@@ -33,27 +32,10 @@ export class Environment {
   }
 
   getTourneyConnector(tourneyId, serverId, serverUrl) {
-    if (!this.tourneyConnector) {
-      if (tourneyId && serverId && serverUrl) {
-        this.tourneyConnector = new TourneyConnector(config, this.lobbyConnector, tourneyId, serverId, serverUrl)
-      }
-    } else {
-      if (tourneyId && serverId && serverUrl) {
-        if (
-          this.tourneyConnector.tourneyId !== tourneyId ||
-          this.tourneyConnector.serverId !== serverId ||
-          this.tourneyConnector.serverUrl !== serverUrl
-        ) {
-
-          // Disconnect the previous connector
-          this.tourneyConnector.disconnect()
-
-          // Create new connector instance
-          this.tourneyConnector = new TourneyConnector(config, this.lobbyConnector, tourneyId, serverId, serverUrl)
-        }
-      }
+    if (tourneyId && serverId && serverUrl) {
+      return new TourneyConnector(config, this.lobbyConnector, tourneyId, serverId, serverUrl)
     }
-    return this.tourneyConnector
+    return null
   }
 
   getSfsLobbyConnector() {

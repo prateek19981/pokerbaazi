@@ -147,6 +147,8 @@ export const colors = {
   scrollIndicatorColor: palette.blue04,
   scrollIndicatorBackgroundColor: palette.greyD3,
 
+  tooltipColor: palette.blue01FF,
+
   pokerShotsPrimaryColor: palette.purple1F,
 
   ...colorsFree,

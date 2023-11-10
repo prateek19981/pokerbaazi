@@ -7,8 +7,6 @@ const BADGE_HEIGHT = 24
 const BORDER_RADIUS = 12
 export const ARROW_SIZE = 12
 export const TOOLTIP_WIDTH = 150
-export const DEAL_TOOLTIP_WIDTH = 200
-export const DEAL_TOOLTIP_HEIGHT = 110
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TimeContainer: {
@@ -28,6 +26,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 12,
   } as TextStyle,
 
+  TimeSubTitle: {
+    color: colors.palette.green11B,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
   RowContainer: {
     flexDirection: 'row',
   } as ViewStyle,
@@ -35,7 +38,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RowContainerCentered: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  MainContainerLabel: {
+    marginTop: 4,
   } as ViewStyle,
 
   RowContainerSpaced: {
@@ -113,6 +120,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
+  TextMinionMainLabel: {
+    fontSize: 12,
+  } as TextStyle,
+
+  BreakLabelText: {
+    marginBottom: 6,
+  } as TextStyle,
+
   TextParagraph: {
     fontSize: 12,
     color: colors.inverseBlackWhiteColor,
@@ -140,9 +155,25 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: 80,
   } as ViewStyle,
 
+  PrizeImageStyle: {
+    width: 40,
+    height: 40,
+  } as ImageStyle,
+
+  PrizeText: {
+    fontFamily: fonts.medium,
+    color: colors.palette.orange805,
+  } as TextStyle,
+
   IconStyle: {
-    width: 16,
-    height: 16,
+    width: 22,
+    height: 22,
+    marginRight: 8,
+  } as ImageStyle,
+
+  AlarmClockImage: {
+    width: 22,
+    height: 22,
     marginRight: 5,
   } as ImageStyle,
 
@@ -153,12 +184,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   FirstCardContainer: {
-    flexDirection: 'row',
-    backgroundColor: colors.cardViewBackgroundColor,
     borderRadius: BORDER_RADIUS,
-    marginBottom: 20,
+    marginBottom: 16,
+    // marginHorizontal: 16,
     padding: 20,
-    zIndex: 100,
+    paddingVertical: 16,
+    backgroundColor: colors.cardViewBackgroundColor,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  EntriesContainer: {
+    width: '33%',
+    alignItems: 'flex-end',
+  } as ViewStyle,
+
+  PrizeContainer: {
+    width: '33%',
+    alignItems: 'center'
   } as ViewStyle,
 
   SecondCardContainer: {
@@ -182,14 +224,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
   } as TextStyle,
 
-  ContainerItemsFlexStart: {
-    flex: 1,
+  BuyinContainer: {
+    width: '33%',
     alignItems: 'flex-start',
   } as ViewStyle,
 
-  ContainerItemsCenter: {
+  ContainerItemsFlexStart: {
     flex: 1,
-    alignItems: 'center',
+    alignItems: 'flex-start',
   } as ViewStyle,
 
   ContainerItemsFlexEnd: {
@@ -226,21 +268,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-  } as ViewStyle,
-
-  BlindStructureContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignContent: 'center',
-    position: 'absolute',
-    width: BADGE_WIDTH,
-    height: BADGE_HEIGHT,
-    top: 0,
-    right: 0,
-    backgroundColor: colors.palette.blue04,
-    borderBottomLeftRadius: BORDER_RADIUS,
-    borderTopRightRadius: BORDER_RADIUS,
   } as ViewStyle,
 
   BlindLinkText: {
@@ -284,6 +311,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ParentTournamentName: {
     fontFamily: fonts.medium,
     fontSize: 12,
+  } as TextStyle,
+
+  BlindStructureContainer: {
+    backgroundColor: colors.cardViewBackgroundColor,
+    marginBottom: 20,
+    height: 60,
+    paddingLeft: 10,
+    borderRadius: BORDER_RADIUS,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  BlindStructureImage: {
+    width: 30,
+    height: 30,
+    marginRight: 10,
+  },
+
+  BlindStructureText: {
+    fontSize: 12,
+    color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   Icon: {
@@ -394,19 +444,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium
   } as TextStyle,
 
-  DealBadgeIconContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    alignContent: 'center',
-    position: 'absolute',
-    width: BADGE_WIDTH,
-    height: BADGE_HEIGHT,
-    backgroundColor: colors.palette.green04,
-    borderBottomRightRadius: BORDER_RADIUS,
-    borderTopLeftRadius: BORDER_RADIUS,
-  } as ViewStyle,
-
   ProgressContainer: {
     marginBottom: 25,
     marginTop: 8,
@@ -433,8 +470,4 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   RedText: {
     color: colors.palette.red104
   } as TextStyle,
-
-  NudgeContainer: {
-    backgroundColor: isDark ? colors.palette.black212 : colors.palette.blue2SK,
-  } as ViewStyle
 })

@@ -25,7 +25,6 @@ import {
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_TOP_HEIGHT } from './tourney-list-item.styles'
-import PrizeIcon from '../../common-assets/tournament-prize-icon.svg'
 
 const tournamentCardIconUris = {
   1: images['image_tournament_icon'],
@@ -210,13 +209,13 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
         onPress={() => onPress(tourney)}
         // unstable_pressDelay={150}
       >
-        <View style={styles.CardTopContainer}>
+        <View style={[styles.CardTopContainer, !showBottomContainer && styles.CardTopContainerNoBottom]}>
           <CustomImage source={tournamentCardIconUris[getTourneyIcon(tourney)]} style={styles.TournamentImage}/>
           <View style={styles.CardTopRightContainer}>
             <CustomText testID={`${testID}-title`} numberOfLines={1} style={styles.TournamentNameText}>{tourneyShortName || tourneyName}</CustomText>
             <View style={styles.TournamentInfoContainer}>
               <View testID={`${testID}-prize`} style={styles.TournamentPrizeContainer}>
-                <PrizeIcon width={16} height={16} style={styles.TournamentPrizeIcon} />
+                <CustomImage width={16} height={16} style={styles.TournamentPrizeIcon} source={images.image_games_tournament_prize} />
                 <CustomText style={[styles.TournamentInfoText, styles.TournamentPrizeText]}>{(isPrizeTicket && !isMultiDay) ? prize : `₹${prize}`}</CustomText>
                 {isPrizeTicket && !isMultiDay && <CustomImage source={images['image_ticket_icon']} style={styles.PrizeTicketIcon}/>}
               </View>

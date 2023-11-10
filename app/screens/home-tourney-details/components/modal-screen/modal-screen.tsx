@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { ActivityIndicator, View } from 'react-native'
 
 import { ButtonType, CustomImage, CustomPressable, CustomText, Icon, SwipeModal } from '@components'
-import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap, } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -17,10 +17,11 @@ export interface ModalScreenProps {
   ticketAvailable: boolean
   tourneyCoinType: number
   showPromoBalanceText: boolean
+  tourneyDetails: any
 }
 
 export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps, ref) => {
-  const { tourney, buyIn, isUserRegistered, ticketAvailable, tourneyCoinType, showPromoBalanceText } = props
+  const { tourney, buyIn, isUserRegistered, ticketAvailable, tourneyCoinType, showPromoBalanceText, tourneyDetails } = props
   const store = useStores()
   const modalRef = useRef(null)
 
@@ -90,7 +91,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
         is_late_reg: tourney.status === 4
       },
     )
-    const result = await store.HomeTourneysDetails.setTourneyRegistration(action, tourney.tourneyId, tourney.serverId, tourney.gameType, tourney.serverUrl, authDetails.userNickname)
+    const result = await tourneyDetails?.setTourneyRegistration(action, tourney.gameType, authDetails.userNickname)
     if (!isUserRegistered && result?.success && result?.data?.isUserRegistered) {
       trackCustomBranchEvent(TRACK_EVENTS.TOURNAMENT_REGISTRATION_SUCCESS, store.AuthStore)
     }
@@ -124,7 +125,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
                 {tourneyCoinType === 1 && !ticketAvailable
                   ? (
                     <View style={styles.BuyInRow}>
-                      <CustomImage style={styles.TableRoundButton} source={images['image_buy_in']} />
+                      <CustomImage style={styles.TableRoundButton} source={images.image_games_tournament_entry} />
                       <CustomText style={styles.AmountText}>{convertNumberToCommasKLC(Number(buyIn), true, false, true)}</CustomText>
                     </View>
                     )
@@ -139,7 +140,7 @@ export const HomeTourneyDetailsModal = memo(forwardRef((props: ModalScreenProps,
 
               <View style={styles.BalanceContainer}>
                 <View style={styles.BalanceRow}>
-                  <CustomImage style={styles.TableRoundButton} source={images['image_buy_in']} />
+                  <CustomImage style={styles.TableRoundButton} source={images.image_games_tournament_entry} />
                   <CustomText style={styles.AmountText}>
                     {convertNumberToCommasKLC(Number(myBalance), true, false, true)}
                   </CustomText>

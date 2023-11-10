@@ -1,7 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 import { Device } from '@utils'
-import { ITEM_WIDTH } from '../prize/prize.styles'
+import { TOTAL_FOOTER_HEIGHT } from '../footer/footer.styles'
 
 export const ITEM_HEIGHT = 62
 
@@ -58,6 +58,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ThirdItemRowContent: {
     width: '10%',
+    alignContent: 'center',
+    alignSelf: 'center',
     alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
@@ -73,10 +75,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'flex-start',
-    width: '25%',
+    width: '28%',
     paddingLeft: 10,
-    // borderWidth: 1,
-    // borderColor: 'red',
   } as ViewStyle,
 
   FourthItemRowContentMoreWidth: {
@@ -142,35 +142,21 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   ListFooterContainer: {
-    position: 'absolute',
-    bottom: 0,
-    marginHorizontal: 20,
-    right: 0,
-    left: 0,
-    borderRadius: 12,
-    height: ITEM_HEIGHT,
-    width: ITEM_WIDTH,
-    paddingVertical: 0,
-    paddingHorizontal: 0,
+    bottom: TOTAL_FOOTER_HEIGHT + 40,
   } as ViewStyle,
 
   LinearGradientContainer: {
     position: 'absolute',
-    top: 0,
+    left: 0,
     right: 0,
-    bottom: 0,
-    width: Device.screenWidth - 40,
-    flexDirection: 'row',
-    alignItems: 'center',
+    top: 0,
+    height: ITEM_HEIGHT,
     borderRadius: 12,
-    paddingVertical: 20,
-    paddingHorizontal: 16,
   } as ViewStyle,
 
   LinearGradientText: {
-    fontSize: 15,
     color: colors.palette.white,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   BustedText: {

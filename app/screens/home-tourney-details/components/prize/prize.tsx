@@ -1,68 +1,46 @@
 import React, { useCallback } from 'react'
 import { View } from 'react-native'
-import { observer } from 'mobx-react-lite'
 
-import { convertNumberToCommasKLC } from '@utils'
-import { CustomFlashList, CustomShadowedView, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import { convertNumberToCommasKLC, images } from '@utils'
+import { CustomFlashList, CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { useTheme } from '@theme'
-import { useStores } from '@models'
 import { TourneyType } from '@constants'
 
 import { ITEM_HEIGHT, makeStyles } from './prize.styles'
-import EntryIcon from '../../../../components/common-assets/tournament-entry-icon.svg'
-import PrizeIcon from '../../../../components/common-assets/tournament-prize-icon.svg'
-import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
 import { ListLoader } from '../loader/loader'
+import { DealMaking } from '../deal-making/deal-making'
+import { ContentObject, ListHeader } from '../list-header/list-header'
 
 export interface PrizeScreenProps {
   tourney: TourneyType
   openTable: FunctionType
+  tourneyDetails: any
+  showMainSatelliteNudge?: boolean
 }
 
-const RenderHeader = (props: any) => {
-  const { styles, prizeAmount = 0, placesPaid = 0 } = props
-  return (
-    <View style={styles.HeaderContainer}>
-      <View style={styles.HeaderFirstContentContainer}>
-        <View style={styles.RowContainer}>
-          <View style={styles.ContainerCentered}>
-            <View style={styles.RowContainerCentered}>
-              <PrizeIcon width={16} height={16} style={styles.IconHeaderStyle}/>
-              <CustomText style={styles.TextHeadline}>{convertNumberToCommasKLC(prizeAmount, true, false, true)}</CustomText>
-            </View>
-            <View style={styles.PrizePoolContainer}>
-              <CustomText style={styles.TextMinion}>Prize Pool</CustomText>
-            </View>
-          </View>
-          <View style={styles.ContainerCentered}>
-            <View style={styles.RowContainerCentered}>
-              <PlayersIcon width={16} height={16} style={styles.IconHeaderStyle}/>
-              <CustomText style={styles.TextHeadline}>{placesPaid}</CustomText>
-            </View>
-            <View style={styles.RowContainerCentered}>
-              <CustomText style={styles.TextMinion}>Places Paid</CustomText>
-            </View>
-          </View>
-        </View>
-      </View>
-      <View style={styles.HeaderRankAndPrizeContainer}>
-        <View style={styles.HeaderRankTextContainer}>
-          <CustomText style={styles.TextCaptionRank}>Rank</CustomText>
-        </View>
-        <View style={styles.HeaderPrizeTextContainer}>
-          <CustomText style={styles.TextCaptionPrize}>Prize</CustomText>
-        </View>
-      </View>
-    </View>
-  )
-}
-
-export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
-  const store = useStores()
+export const Prize: React.FunctionComponent<PrizeScreenProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { prizeList, prizeAmount, isLoading, isFinalDay, clubbedPrizeList } = store.HomeTourneysDetails
+  const { tourneyDetails } = props
+
+  const {
+    prizeList,
+    prizeAmount,
+    isLoading,
+    clubbedPrizeList,
+    description
+  } = tourneyDetails || {}
+
+  const totalPrizeAmount = convertNumberToCommasKLC(prizeAmount, true, false, true, false)
+  const contents: ContentObject[] = [
+    { value: totalPrizeAmount, label: 'Prize Pool', image: images.image_games_tournament_prize }
+  ]
+
+  if (prizeList?.length) {
+    const paidPlacesCount = convertNumberToCommasKLC(prizeList.length, false, true, true, false)
+    contents.push({ value: paidPlacesCount, label: 'Places Paid', image: images.image_games_tournament_players })
+  }
 
   const renderItem = useCallback(({ item }) => {
     return (
@@ -84,7 +62,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
               )
             : (
                 <View style={styles.ThirdItemRowContent}>
-                  <EntryIcon width={16} height={16} style={styles.MoneyIconStyle} />
+                  <CustomImage width={16} height={16} style={styles.MoneyIconStyle} source={images.image_games_tournament_entry} />
                   <CustomText style={styles.TextPrimaryBlack}>{`${convertNumberToCommasKLC(
                     +item.amount,
                     true,
@@ -97,7 +75,7 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
         </CustomTouchableOpacity>
       </CustomShadowedView>
     )
-  }, [prizeAmount])
+  }, [prizeAmount, isDark])
 
   return (
     <View style={styles.Container}>
@@ -105,15 +83,16 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
         isLoading
           ? <ListLoader />
           : <>
+              <DealMaking tourneyDetails={tourneyDetails} />
               <CustomFlashList
                 data={clubbedPrizeList}
-                ListHeaderComponent={() => <RenderHeader styles={styles} prizeAmount={prizeAmount} placesPaid={prizeList?.length || 0} />}
+                ListHeaderComponent={() => <ListHeader contents={contents} containerStyle={styles.ListHeaderContainerStyle} />}
                 estimatedItemSize={ITEM_HEIGHT}
                 renderItem={renderItem}
                 contentContainerStyle={styles.FlatListContentContainer}
                 ListEmptyComponent={() => (
                   <View style={styles.EmptyList}>
-                    <CustomText style={styles.TextPrimaryBlack}>{isFinalDay ? "" : "Survivors will qualify for the Final"}</CustomText>
+                    <CustomText style={styles.EmptyListText}>{description}</CustomText>
                   </View>
                 )}
               />
@@ -121,4 +100,4 @@ export const Prize: React.FunctionComponent<PrizeScreenProps> = observer(() => {
       }
     </View>
   )
-})
+}

@@ -1,7 +1,11 @@
 import { ImageStyle, StyleSheet } from 'react-native'
 import { Device } from '@utils'
 
-export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+const SCREEN_WIDTH = Device.screenWidth
+
+const MIN_TAB_WIDTH = 90
+
+export const makeStyles = (colors: any, isDark: boolean, tabLength = 4) => StyleSheet.create({
 
   InitialLayout: {
     width: Device.screenWidth,
@@ -9,18 +13,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   TabBarStyle: {
-    backgroundColor: colors.tabBarBackgroundColor,
     height: 62,
+    backgroundColor: colors.tabBarBackgroundColor,
   },
 
   IndicatorStyle: {
     backgroundColor: colors.tabBarActiveIndicatorColor,
   },
 
+  TabBarItemStyle: {
+    width: Math.max(SCREEN_WIDTH / tabLength, MIN_TAB_WIDTH)
+  },
+
   LabelStyle: {
     fontSize: 12,
     justifyContent: 'center',
     alignItems: 'center',
+    textTransform: 'capitalize',
+    width: Math.max(SCREEN_WIDTH / tabLength, MIN_TAB_WIDTH)
   },
 
   NavigatorIconStyle: {
@@ -36,7 +46,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   LargeIconTables: {
-    width: 22,
+    width: 28,
   } as ImageStyle,
 
 })

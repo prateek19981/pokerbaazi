@@ -103,7 +103,6 @@ const rootStoreProps = {
   PokerTables: types.optional(PokerTableMainModel, {}),
   PlayerStats: types.optional(PlayerStatsModel, {}),
   HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
-  HomeTourneysList: types.optional(HomeTourneyListModel, {}),
   MyRewardStore: types.optional(MyRewardsModel, {}),
 
   UserNotificationsStore: types.optional(UserNotificationsModel, {}),

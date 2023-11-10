@@ -86,7 +86,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow,
+    backgroundColor: colors.screenBackgroundColorHigh,
   } as ViewStyle,
 
   ModalStyle: {
@@ -119,6 +119,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   NavigatorContainer: {
     flex: 1,
+  } as ViewStyle,
+
+  LinearGradientBG: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    height: 62,
   } as ViewStyle,
 
   InitialLayout: {

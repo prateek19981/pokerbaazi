@@ -1,22 +1,25 @@
 import React, { useCallback, useMemo, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
-import { observer } from 'mobx-react-lite'
 
-import { CustomFlashList, GenericErrorLottie, FilterSearchInput } from '@components'
+import { CustomFlashList, FilterSearchInput, GenericErrorLottie } from '@components'
 import { useStores } from '@models'
 import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TourneyType } from '@constants'
 import { useTheme } from '@theme'
 import { makeStyles } from './entries.styles'
 import { EntriesRow } from '../entries-row/entries-row'
 import { ITEM_HEIGHT } from '../entries-row/entries-row.styles'
-import { TRACK_EVENTS, images, trackEventCleverTap } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { ListLoader } from '../loader/loader'
 import { translate } from '@translate'
+import { ContentObject, ListHeader } from '../list-header/list-header'
+import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 
 export interface EntriesScreenProps {
   tourney: TourneyType
   openTable: FunctionType
+  tourneyDetails: any
+  showMainSatelliteNudge?: boolean
 }
 
 export interface PlayerEntries{
@@ -29,15 +32,41 @@ export interface PlayerEntries{
 }
 type PlayerEntriesList = PlayerEntries[] | []
 
-export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((props: EntriesScreenProps) => {
+export const Entries: React.FunctionComponent<EntriesScreenProps> = (props) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { openTable, tourney } = props
+  const { openTable, tourney, tourneyDetails } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerEntriesList, lateRegAvailable, prizeList, remainingPlayers, status, isLoading, winnerList } = store.HomeTourneysDetails
+  const {
+    playerEntriesList,
+    lateRegAvailable,
+    prizeList,
+    remainingPlayers,
+    status,
+    isLoading,
+    winnerList,
+    entrants = 0,
+    reEntries = 0,
+    addOnCount = 0,
+  } = tourneyDetails || {}
+
+  const contents: ContentObject[] = []
+
+  const totalEntries = Number(entrants) + Number(reEntries) + Number(addOnCount)
+  if (totalEntries > 0) {
+    const totalEntriesFormatted = convertNumberToCommasKLC(totalEntries, false, true, true, false)
+
+    if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.LATE_REG].includes(status)) {
+      const remainingPlayersCount = convertNumberToCommasKLC(remainingPlayers, false, true, true, false)
+      contents.push({ value: `${remainingPlayersCount}/${totalEntriesFormatted}`, label: 'Remaining Players', image: images.image_games_tournament_players })
+    } else {
+      contents.push({ value: totalEntriesFormatted, label: 'Total Entries', image: images.image_games_tournament_players })
+    }
+  }
+
   const [searchInput, setSearchInput] = useState('')
   const currentUser = playerEntriesList?.find(item => Number(item.userId) === Number(store.AuthStore.userId))
   const showPrize = Number(status) === TOURNEY_LIST_STATUS.FINISHED || (!lateRegAvailable && remainingPlayers <= prizeList?.length)
@@ -129,6 +158,7 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
                 data={playerEntriesFilteredList}
                 renderItem={renderItem}
                 estimatedItemSize={ITEM_HEIGHT}
+                ListHeaderComponent={() => <ListHeader contents={contents} />}
                 ListEmptyComponent={() => (
                   <View style={styles.ErrorlottieTopMargin}>
                     <GenericErrorLottie
@@ -147,4 +177,4 @@ export const Entries: React.FunctionComponent<EntriesScreenProps> = observer((pr
       }
     </View>
   )
-})
+}

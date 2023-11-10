@@ -98,9 +98,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     opacity: 0.6,
   } as ViewStyle,
 
+  ListHeaderContainerStyle: {
+    marginTop: 16,
+  } as ViewStyle,
+
   HeaderContainer: {
     paddingHorizontal: 20,
-    marginTop: 20,
+    marginTop: 8,
     marginBottom: 20,
   } as ViewStyle,
 
@@ -133,4 +137,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
+
+  TableImageIconStyle: {
+    height: 19,
+    width: 38,
+  },
 })

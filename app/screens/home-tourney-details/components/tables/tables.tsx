@@ -1,4 +1,4 @@
-import React, { useRef } from 'react'
+import React, { useCallback } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
@@ -14,30 +14,41 @@ import {
 } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
-import { TourneyType } from '@constants'
+import { TOURNEY_LIST_STATUS, TourneyType } from '@constants'
 import { useTheme } from '@theme'
 
-import PlayersIcon from '../../../../components/common-assets/tournament-players-icon.svg'
 import { ITEM_HEIGHT, makeStyles } from './tables.styles'
 import { ListLoader } from '../loader/loader'
+import { ContentObject, ListHeader } from '../list-header/list-header'
 
 export interface TablesScreenProps {
   tourney: TourneyType,
   navigation: any
   openTable: FunctionType
+  tourneyDetails: any
+  showMainSatelliteNudge?: boolean
 }
 
-export const Tables: React.FunctionComponent<TablesScreenProps> = observer((props: TablesScreenProps) => {
+export const Tables: React.FunctionComponent<TablesScreenProps> = observer((props) => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { openTable } = props
-  const HomeTourneysDetails = store.HomeTourneysDetails
-  const tableList = HomeTourneysDetails.tableList
-  const isLoading = HomeTourneysDetails.isLoading
+  const { openTable, tourneyDetails } = props
+  const { tableList, isLoading, status, remainingPlayers } = tourneyDetails || {}
 
-  const renderItem = useRef(({ item }) => {
+  const activeTableListLength = tableList?.filter((table) => table.status !== 0)?.length || 0
+  const tableListCount = convertNumberToCommasKLC(activeTableListLength, false, true, true, false)
+  const contents: ContentObject[] = [
+    { value: tableListCount, label: 'Total Tables', image: images.image_table_link, imageStyle: styles.TableImageIconStyle }
+  ]
+
+  if ([TOURNEY_LIST_STATUS.STARTED, TOURNEY_LIST_STATUS.LATE_REG].includes(status)) {
+    const remainingPlayersCount = convertNumberToCommasKLC(remainingPlayers, false, true, true, false)
+    contents.push({ value: remainingPlayersCount, label: 'Remaining Players', image: images.image_games_tournament_players })
+  }
+
+  const renderItem = useCallback(({ item }) => {
     const tableNumber = item.tableName?.split('#')[1] || 0
     const minStake = convertNumberToCommasKLC(item.minStake, true, false, true)
     const maxStake = convertNumberToCommasKLC(item.maxStake, true, false, true)
@@ -60,7 +71,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
             </CustomImageBackground>
           </View>
           <View style={styles.SecondItemOfRow}>
-            <PlayersIcon width={14} height={14} style={styles.SecondItemOfRowIcon}/>
+            <CustomImage width={14} height={14} style={styles.SecondItemOfRowIcon} source={images.image_games_tournament_players}/>
             <CustomText style={styles.TextPrimary}>{item.playerCount}</CustomText>
           </View>
           <View style={styles.ThirdItemOfRow}>
@@ -72,11 +83,12 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
         </CustomTouchableOpacity>
       </CustomShadowedView>
     )
-  }).current
+  }, [isDark])
 
-  const renderHeader = () => {
+  const HeaderComponent = () => {
     return (
       <View>
+        <ListHeader contents={contents} containerStyle={styles.ListHeaderContainerStyle}/>
         <View style={styles.HeaderContainer}>
           <View style={styles.HeaderRowContainer}>
             <View style={styles.HeaderFirstItemOfRow}>
@@ -103,7 +115,7 @@ export const Tables: React.FunctionComponent<TablesScreenProps> = observer((prop
           ? <ListLoader />
           : <CustomFlashList
               data={tableList?.slice() || []}
-              ListHeaderComponent={renderHeader}
+              ListHeaderComponent={() => <HeaderComponent />}
               renderItem={renderItem}
               estimatedItemSize={ITEM_HEIGHT}
               contentContainerStyle={styles.FlatListContentContainer}

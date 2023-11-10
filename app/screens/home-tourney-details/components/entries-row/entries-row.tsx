@@ -1,21 +1,11 @@
-import React, { useRef } from 'react'
+import React from 'react'
 import { View } from 'react-native'
 
-import {
-  CustomImage,
-  CustomImageBackground,
-  CustomPressable,
-  CustomText,
-  IconHeader,
-  Icon,
-  CustomTouchableOpacity,
-  CustomShadowedView,
-} from '@components'
-import { convertNumberToCommasKLC, CustomSvg, fixedToDecimal, images } from '@utils'
+import { CustomImage, CustomImageBackground, CustomShadowedView, CustomText, CustomTouchableOpacity, Icon, IconHeader } from '@components'
+import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
 import { colors, useTheme } from '@theme'
-import { ITEM_HEIGHT, makeStyles } from './entries-row.styles'
-import { ITEM_WIDTH } from '../prize/prize.styles'
-import EntryIcon from '../../../../components/common-assets/tournament-entry-icon.svg'
+import { makeStyles } from './entries-row.styles'
+import LinearGradient from 'react-native-linear-gradient'
 
 export interface EntriesScreenRowProps {
   item: {
@@ -33,6 +23,12 @@ export interface EntriesScreenRowProps {
   showTableIcon: boolean
   isBusted: boolean
   isFadeOut: boolean
+}
+
+export const linearGradientPropsCurrentUser = {
+  colors: [colors.palette.blue2F, colors.palette.blue04],
+  start: { x: 0, y: 0.5 },
+  end: { x: 1, y: 0.5 },
 }
 
 const ChipStackContainer = (props: any) => {
@@ -69,7 +65,7 @@ const PrizeContainer = (props: any) => {
   } else {
     return (
       <>
-        <EntryIcon width={16} height={16} style={styles.MoneyIconStyle} />
+        <CustomImage width={16} height={16} style={styles.MoneyIconStyle} source={images.image_games_chip} />
         <CustomText style={[styles.TextPrimaryBlack, isCurrentUser && styles.LinearGradientText]}>{`${convertNumberToCommasKLC(
           +userPrize.amount,
           true,
@@ -104,10 +100,11 @@ const SecondItemRowContent = (props: any) => {
 const ThirdItemRowContent = (props: any) => {
   const { styles, showTableIcon, onTablePress, onRowPress } = props
   return (
-    <CustomPressable hitSlop={styles.ThirdItemRowContentHitSlop}
+    <CustomTouchableOpacity
+      hitSlop={styles.ThirdItemRowContentHitSlop}
       onPress={showTableIcon ? onTablePress : onRowPress}
-      animated={true}
-      style={styles.ThirdItemRowContent}>
+      style={styles.ThirdItemRowContent}
+    >
       {
         showTableIcon
           ? <CustomImageBackground source={images['image_table_link']} style={styles.TableImageStyle} >
@@ -115,7 +112,7 @@ const ThirdItemRowContent = (props: any) => {
             </CustomImageBackground>
           : null
       }
-    </CustomPressable>
+    </CustomTouchableOpacity>
   )
 }
 
@@ -162,49 +159,22 @@ export const EntriesRow: React.FunctionComponent<EntriesScreenRowProps> = (props
     openCareerProfile(item.userId, item.userName)
   }
 
-  if (isCurrentUser) {
-    return (
-      <CustomPressable
-        animated={true}
-        cardView={true}
-        style={styles.ListFooterContainer}
-        onLongPress={showTableIcon ? onTablePress : onRowPress}
-        onPress={onRowPress}
-      >
-        <CustomSvg.Svg height={ITEM_HEIGHT} width={ITEM_WIDTH}>
-          <CustomSvg.Defs>
-            <CustomSvg.LinearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
-              <CustomSvg.Stop offset="0" stopColor={colors.palette.blue01} stopOpacity="1" />
-              <CustomSvg.Stop offset="1" stopColor={colors.palette.cyan37} stopOpacity="1" />
-            </CustomSvg.LinearGradient>
-          </CustomSvg.Defs>
-           <CustomSvg.Rect rx={12} ry={12} x="0" y="0" width="100%" height="100%" fill="url(#grad)" />
-        </CustomSvg.Svg>
-        <View style={styles.LinearGradientContainer}>
-           <RowContent
-            styles={styles}
-            isCurrentUser={isCurrentUser}
-            showTableIcon={showTableIcon}
-            userPrize={userPrize}
-            isBusted={isBusted}
-            onTablePress={onTablePress}
-            onRowPress={onRowPress}
-            walletAmount={item.walletAmount || 0}
-            rank={item.rank || ''}
-            userName={item.userName || ''}
-           />
-        </View>
-      </CustomPressable>
-    )
-  }
-
   return (
     <CustomShadowedView>
       <CustomTouchableOpacity
-        style={[styles.CardContainer, isFadeOut && styles.CardContainerFadeout]}
+        style={[styles.CardContainer, isFadeOut && styles.CardContainerFadeout, isCurrentUser && styles.ListFooterContainer]}
         onLongPress={showTableIcon ? onTablePress : onRowPress}
         onPress={onRowPress}
       >
+        {isCurrentUser
+          ? <LinearGradient
+              colors={linearGradientPropsCurrentUser.colors}
+              start={linearGradientPropsCurrentUser.start}
+              end={linearGradientPropsCurrentUser.end}
+              style={styles.LinearGradientContainer}
+            />
+          : null
+        }
         <RowContent
           styles={styles}
           isCurrentUser={isCurrentUser}
