@@ -44,7 +44,7 @@ export const DebuggerModel = types
 
     toggleLogsEnabled: () => {
       self.logsEnabled = !self.logsEnabled
-      Logger.logsEnabled = self.logsEnabled
+      Logger.setEnableLogs(self.logsEnabled)
     },
 
     toggleStorybookEnabled: () => {

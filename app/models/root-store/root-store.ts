@@ -342,7 +342,6 @@ const rootNavStateActions = (self) => {
         }
 
         trackPlotlineScreenViewedEvent(currentRouteName)
-        Device.isDebug && Logger.tron.log(currentRouteName)
       }
       if (currentRouteName === TUTORIAL_TABLE_JOINED) currentRouteName = 'PokerTableMain'
       routeName.current = currentRouteName

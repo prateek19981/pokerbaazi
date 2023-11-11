@@ -22,7 +22,7 @@ index 2df6a29..37cba48 100644
 -    })), children);
 +    }));
    }
- 
+
    const resolvedSource = reactNative.Image.resolveAssetSource(source);
    const resolvedDefaultSource = resolveDefaultSource(defaultSource);
 -  return /*#__PURE__*/React__default['default'].createElement(reactNative.View, {
@@ -41,7 +41,7 @@ index 2df6a29..37cba48 100644
 -  })), children);
 +  }));
  }
- 
+
  const FastImageMemo = /*#__PURE__*/React.memo(FastImageBase);
 diff --git a/node_modules/react-native-fast-image/dist/index.d.ts b/node_modules/react-native-fast-image/dist/index.d.ts
 index 5abb7c9..db7e983 100644
@@ -79,7 +79,7 @@ index 58e0308..d5407b3 100644
 -    })), children);
 +    }));
    }
- 
+
    const resolvedSource = Image.resolveAssetSource(source);
    const resolvedDefaultSource = resolveDefaultSource(defaultSource);
 -  return /*#__PURE__*/React.createElement(View, {
@@ -98,5 +98,28 @@ index 58e0308..d5407b3 100644
 -  })), children);
 +  }));
  }
- 
+
  const FastImageMemo = /*#__PURE__*/memo(FastImageBase);
+diff --git a/node_modules/react-native-fast-image/ios/FastImage/FFFastImageView.m b/node_modules/react-native-fast-image/ios/FastImage/FFFastImageView.m
+index f710081..0e230ec 100644
+--- a/node_modules/react-native-fast-image/ios/FastImage/FFFastImageView.m
++++ b/node_modules/react-native-fast-image/ios/FastImage/FFFastImageView.m
+@@ -72,12 +72,12 @@ - (void) setImageColor: (UIColor*)imageColor {
+ }
+
+ - (UIImage*) makeImage: (UIImage*)image withTint: (UIColor*)color {
+-    UIImage* newImage = [image imageWithRenderingMode: UIImageRenderingModeAlwaysTemplate];
+-    UIGraphicsBeginImageContextWithOptions(image.size, NO, newImage.scale);
+-    [color set];
+-    [newImage drawInRect: CGRectMake(0, 0, image.size.width, newImage.size.height)];
+-    newImage = UIGraphicsGetImageFromCurrentImageContext();
+-    UIGraphicsEndImageContext();
++    UIImage *newImage = [image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
++    UIGraphicsImageRenderer *renderer = [[UIGraphicsImageRenderer alloc] initWithSize:image.size];
++    newImage = [renderer imageWithActions:^(UIGraphicsImageRendererContext * _Nonnull rendererContext) {
++        [color setFill];
++        [newImage drawInRect:CGRectMake(0, 0, image.size.width, newImage.size.height)];
++    }];
+     return newImage;
+ }
+

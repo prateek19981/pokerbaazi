@@ -1,5 +1,5 @@
 diff --git a/node_modules/react-native-dropdown-picker/index.d.ts b/node_modules/react-native-dropdown-picker/index.d.ts
-index bb084f1..ab44886 100644
+index 338c9de..954907f 100644
 --- a/node_modules/react-native-dropdown-picker/index.d.ts
 +++ b/node_modules/react-native-dropdown-picker/index.d.ts
 @@ -272,6 +272,7 @@ declare module 'react-native-dropdown-picker' {
@@ -11,7 +11,7 @@ index bb084f1..ab44886 100644
  
    interface DropDownPickerSingleProps<T> {
 diff --git a/node_modules/react-native-dropdown-picker/src/components/Picker.js b/node_modules/react-native-dropdown-picker/src/components/Picker.js
-index c769683..87458d3 100644
+index e3fb93b..334f277 100644
 --- a/node_modules/react-native-dropdown-picker/src/components/Picker.js
 +++ b/node_modules/react-native-dropdown-picker/src/components/Picker.js
 @@ -162,8 +162,10 @@ function Picker({
@@ -26,7 +26,7 @@ index c769683..87458d3 100644
      const [necessaryItems, setNecessaryItems] = useState([]);
      const [searchText, setSearchText] = useState('');
      const [pickerHeight, setPickerHeight] = useState(0);
-@@ -1706,22 +1708,26 @@ function Picker({
+@@ -1707,22 +1709,26 @@ function Picker({
       * The dropdown flatlist component.
       * @returns {JSX.Element}
       */
@@ -68,7 +68,7 @@ index c769683..87458d3 100644
          _items,
          _value,
          __renderListItem,
-@@ -1737,8 +1743,9 @@ function Picker({
+@@ -1738,8 +1744,9 @@ function Picker({
       * @returns {JSX.Element}
       */
      const DropDownScrollViewComponent = useMemo(() => {
@@ -79,7 +79,7 @@ index c769683..87458d3 100644
                  {_items.map((item, index) => { 
                      return (
                          <Fragment key={item[_itemKey]}>
-@@ -1748,7 +1755,7 @@ function Picker({
+@@ -1749,7 +1756,7 @@ function Picker({
                      );
                  })}
                  {_items.length === 0 && _ListEmptyComponent()}

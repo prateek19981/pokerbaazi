@@ -84,7 +84,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
       startNetworkLogging({ forceEnable: true })
     }
 
-    Logger.logsEnabled = store.DebuggerStore.logsEnabled
+    Logger.setEnableLogs(store.DebuggerStore.logsEnabled)
 
     initFirebaseMessaging(store.AuthStore.updateFirebaseDeviceToken, onNotificationClickedListener)
     addNotificationListener(appNotificationListener)

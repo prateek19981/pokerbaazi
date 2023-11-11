@@ -343,7 +343,6 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
       if (json.classObj.actionPerformed) {
         action += ':' + json.classObj.actionPerformed
       }
-      this.logAutoResponse(action, json)
       // Adding the timestamp of receiving the response
       json.classObj.timestamp = Date.now()
 
@@ -579,16 +578,6 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
   public destroy() {
     this._socket && this._socket.disconnect()
     this._socket = null
-  }
-
-  private logAutoResponse(url: string, body: any, duration = 0, status = 200) {
-    if (Device.isDebug && LOGS_ENABLED) {
-      const method = this.getTag()
-      const headers = ''
-      const request = { url: url || 'EmptyResponseAction', method, headers }
-      const response = { body: body || {}, status, headers }
-      Logger.tron.apiResponse(request, response, duration)
-    }
   }
 
   private log(message?: any, ...optionalParams: any[]) {
