@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ImageBackground, View } from 'react-native'
 
-import { CustomGradient, CustomImage, CustomLottieView, CustomText, GradientText, Icon, IconAvatar, ReanimatedCarousel } from '@components'
+import { CustomLinearGradient, CustomImage, CustomLottieView, CustomText, GradientText, Icon, IconAvatar, ReanimatedCarousel } from '@components'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { CONGRATULATIONS_MODAL_CONFIG } from '@constants'
 import { useStores } from '@models'
@@ -49,7 +49,7 @@ export const LeaderboardCongratulations = ({ data }) => {
     const triangleStyle = { borderTopColor: CONGRATULATIONS_MODAL_CONFIG[stake].rankBackground }
     const isVip = stake === 'vip'
     return (
-      <CustomGradient colors={borderGradient} style={styles.ModalContainer}>
+      <CustomLinearGradient colors={borderGradient} style={styles.ModalContainer}>
         <View style={[styles.ModalContainer, modalContainer]}>
           <ImageBackground
             source={images[CONGRATULATIONS_MODAL_CONFIG[stake].headerImage]}
@@ -109,7 +109,7 @@ export const LeaderboardCongratulations = ({ data }) => {
             <CustomText style={styles.MotivationText}>{'Your hard work and perseverance has paid off. '}</CustomText>
           </View>
         </View>
-      </CustomGradient>
+      </CustomLinearGradient>
     )
   }
 

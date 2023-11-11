@@ -5,7 +5,7 @@ import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-
 
 import { useStores } from '@models'
 import { AudioRecorderPlayer, Device, getAvatarIcon, images, animateSpring, animateTiming } from '@utils'
-import { CircularProgress, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
+import { CircularProgress, CustomLinearGradient, CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
 
 import { styles } from './chat-item.style'
@@ -127,7 +127,7 @@ export const ChatItem = memo((props: ChatItemProps) => {
             ]}
           >
             <IconAvatar icon={getAvatarIcon(avatarId, store)} style={styles.AvatarStyle} />
-            <CustomGradient
+            <CustomLinearGradient
               colors={
                 isSelf
                   ? [colors.palette.blue007, colors.palette.blue2A]
@@ -191,7 +191,7 @@ export const ChatItem = memo((props: ChatItemProps) => {
                   </View>
                 </View>
               )}
-            </CustomGradient>
+            </CustomLinearGradient>
           </Animated.View>
         </View>
       </LongPressGestureHandler>

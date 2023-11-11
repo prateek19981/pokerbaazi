@@ -1,9 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Keyboard, TouchableOpacity, View } from 'react-native'
-import { CustomGradient, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { CustomLinearGradient, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { useTheme } from '@theme'
 import { makeStyles } from './total-amount-bottom-sheet-gst.styles'
-import LinearGradient from 'react-native-linear-gradient'
 import Animated, { SlideInDown } from 'react-native-reanimated'
 import Info from './assets/info-icon.svg'
 import { BottomSpace, PaymentMethodModes } from '@constants'
@@ -20,14 +19,14 @@ const emptyHeart = (isDark) => {
 }
 
 export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) => {
-  const { onDepositPress, paymentMethod, isExpandible = true, show, setBottomSpace, isPaymentEnabled = true } = props
+  const { onDepositPress, paymentMethod, isExpandable = true, show, setBottomSpace, isPaymentEnabled = true } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
   const { gatewayFees, gst, amountToBeCredited = 0, gstApplicableOnDeposit = false }: PaymentStoreForBottomSheet = store.PaymentStore
   const { rate = 0, amountToBeRefunded = 0, amount: gstAmount = 0 } = gst || {}
 
-  const getDepositDatafrom = (gatewayFees: GatewayFees) => {
+  const getDepositDataFrom = (gatewayFees: GatewayFees) => {
     let gatewayFee: {
       feeRate: number
       discFeeRate: number
@@ -114,7 +113,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
       total: gatewayFee.totalAmountWithDiscFeeGst,
     } : null
   }
-  const depositData = getDepositDatafrom(gatewayFees)
+  const depositData = getDepositDataFrom(gatewayFees)
   const userAmountForInvalidPaymentMethod = paymentMethod === 'unknown' ? convertNumberToCommasKLC((amountToBeRefunded + amountToBeCredited), false, true) : depositData?.total
 
   const { processingFeesRate = 0, processingFees = 0, processingFeesDisc = 0, mode = '', gstOnProcessingFee = 0, gstOnProcessingFeeRate = 0, gstOnProcessingFeeDisc = 0 } = depositData?.processingFeeBreakup || {}
@@ -143,11 +142,11 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
   }
 
   useEffect(() => {
-    if (!show || !isExpandible) {
+    if (!show || !isExpandable) {
       setShowTotalSummary(false)
       setShowProcessingSummary(false)
     }
-  }, [show, isExpandible])
+  }, [show, isExpandable])
 
   useEffect(() => {
     if (!showTotalSummary) {
@@ -168,13 +167,13 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
 
         {
           !showTotalSummary
-            ? <CustomGradient colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']} angle={180} style={styles.GstPaidContainer}>
+            ? <CustomLinearGradient colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']} angle={180} style={styles.GstPaidContainer}>
               <CustomView>
               <CelebrationIcon />
               <CustomLottieView source={HurrayLottie} style={styles.HurrayLottie} resizeMode='contain' autoPlay/>
               </CustomView>
               <CustomText style={styles.GstPaidText}>{`₹${amountToBeRefunded} GST paid by PokerBaazi on your behalf`}</CustomText>
-            </CustomGradient>
+            </CustomLinearGradient>
             : null
         }
 
@@ -240,7 +239,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
               <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
             </View>
 
-            <LinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} angle={isDark ? 180 : 0} style={styles.LimitedOfferGradientContainer}>
+            <CustomLinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} angle={isDark ? 180 : 0} style={styles.LimitedOfferGradientContainer}>
               <View style={styles.DefaultSummaryContainer}>
               <CustomText numberOfLines={1} style={styles.DefaultSummaryHeading}>
                 You Will Get
@@ -268,7 +267,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                 {amountYouWillGet}
               </CustomText>
               </View>
-            </LinearGradient>
+            </CustomLinearGradient>
 
               <View style={styles.GreyLine} />
 
@@ -352,7 +351,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
             </Collapsible>
 
             {showLimitedOfferStrip ? (
-              <LinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.LimitedOfferGradientContainer}>
+              <CustomLinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.LimitedOfferGradientContainer}>
                 <View style={styles.DefaultSummaryContainer}>
                   <CustomText numberOfLines={1} style={styles.LimitedOfferHeadingStyle}>
                     Limited period offer for select users
@@ -363,7 +362,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                     {depositData.limitedOffer}
                   </CustomText>
                 </View>
-              </LinearGradient>
+              </CustomLinearGradient>
             ) : null}
 
             <View style={styles.LineSepratorPadding}>
@@ -411,7 +410,7 @@ interface TotalAmountBottomSheetProps {
   show: boolean
   paymentMethod: PaymentMethodModes | 'unknown'
   onDepositPress: any
-  isExpandible?: boolean
+  isExpandable?: boolean
   setBottomSpace: React.Dispatch<React.SetStateAction<BottomSpace>>
   isPaymentEnabled?: boolean
   onInfoIconPress: () => void

@@ -4,7 +4,7 @@ import { makeStyles } from './withdraw-payment-mode.styles'
 import { useTheme } from '@theme'
 import {
   CustomButton,
-  CustomGradient,
+  CustomLinearGradient,
   CustomText,
   CustomTouchableOpacity,
   CustomView,
@@ -19,7 +19,7 @@ import EditIcon from './assets/edit-icon.svg'
 import RedCross from './assets/red-cross.svg'
 import Verified from './assets/verified.svg'
 import { useStores } from '@models'
-import { DIALOG_STATE, KycDocStatus, KycPaymentMethods, KycScreenComponentKey, SNACKBAR_STATUS } from '@constants'
+import { DIALOG_STATE, KycDocStatus, KycPaymentMethods, KycScreenComponentKey } from '@constants'
 import { Device, TRACK_EVENTS, getAppInstanceId, trackEventCleverTap } from '@utils'
 
 interface CashierWithdrawPaymentModeProps {
@@ -78,9 +78,9 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
             <CustomView style={styles.RowDirection}>
               <CustomText style={styles.NewModeTitle}>{title}</CustomText>
               {showIntroducing && (
-                <CustomGradient colors={['#4AA4F8', '#2E669B']} style={styles.IntroducingContainer}>
+                <CustomLinearGradient colors={['#4AA4F8', '#2E669B']} style={styles.IntroducingContainer}>
                   <CustomText style={styles.IntroducingText}>Introducing UPI withdrawals</CustomText>
-                </CustomGradient>
+                </CustomLinearGradient>
               )}
             </CustomView>
             {subtitle && <CustomText style={styles.NewModeSubtitle}>{subtitle}</CustomText>}

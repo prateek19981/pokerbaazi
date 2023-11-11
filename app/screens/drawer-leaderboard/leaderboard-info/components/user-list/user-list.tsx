@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, Tooltip } from '@components'
+import { CardView, CustomLinearGradient, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, Tooltip } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
@@ -45,7 +45,7 @@ const Badge = ({ rank }) => {
 }
 
 const ListItem = memo((props: ListItemProps) => {
-  const { styles, username, rank, points, prize, isCurrentUser, isPodium, index, showEmptyComponentInList, onPress, stakesGroup } = props
+  const { styles, username, rank, points, prize, isCurrentUser, isPodium, showEmptyComponentInList, onPress, stakesGroup } = props
 
   const rankContainer = { borderRadius: 15 }
   const rankStyle = { marginHorizontal: 0 }
@@ -63,9 +63,9 @@ const ListItem = memo((props: ListItemProps) => {
               style={styles.UserInnerContainer}
             >
              {isVip ? <CustomImage source={images.image_user_rank_vip_backdrop} height={60} width={'101%'} resizeMode='stretch' style={styles.VipRankBackdrop}/> : null}
-              <CustomGradient style={styles.FistItemRowContent} angle={90} useAngle={true} colors={isVip ? [colors.palette.yellow819, colors.palette.yellowE5D] : [LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userListRankContainer, LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userListRankContainer]}>
+              <CustomLinearGradient style={styles.FistItemRowContent} angle={90} useAngle={true} colors={isVip ? [colors.palette.yellow819, colors.palette.yellowE5D] : [LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userListRankContainer, LEADERBOARD_INFO_COLOR_CONFIG[stakesGroup]?.userListRankContainer]}>
                 <CustomText style={isVip ? styles.VipText : styles.TextParagraph}>#{rank}</CustomText>
-              </CustomGradient>
+              </CustomLinearGradient>
               <View style={styles.SecondItemRowContent}>
                 <CustomText style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>
                   {username || '-'}

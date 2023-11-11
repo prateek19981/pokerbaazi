@@ -1,6 +1,5 @@
 import React from 'react'
-import LinearGradient from 'react-native-linear-gradient'
-import { CustomText, CustomView } from '@components'
+import { CustomLinearGradient, CustomText, CustomView } from '@components'
 import { styles } from './missions-progress-bar.styles'
 
 type ProgressBarProps = {
@@ -23,12 +22,9 @@ export const MissionsProgressBar = (props: ProgressBarProps) => {
   )
 
   return (
-          <CustomView style={[styles.Container, progressBackgroundColor && { backgroundColor: progressBackgroundColor }]}>
-            <LinearGradient
-              colors={progressColors}
-              style={[styles.Progress, { width: `${progress}%` }]}
-            />
-            {progress <= 100 && showProgressIndicator ? <ProgressIndicator /> : null}
-          </CustomView>
+    <CustomView style={[styles.Container, progressBackgroundColor && { backgroundColor: progressBackgroundColor }]}>
+      <CustomLinearGradient colors={progressColors} style={[styles.Progress, { width: `${progress}%` }]} />
+      {progress <= 100 && showProgressIndicator ? <ProgressIndicator /> : null}
+    </CustomView>
   )
 }

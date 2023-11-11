@@ -3,7 +3,7 @@ import Collapsible from 'react-native-collapsible'
 
 import {
   CustomButton,
-  CustomGradient,
+  CustomLinearGradient,
   CustomText,
   CustomTouchableOpacity,
   CustomView,
@@ -140,11 +140,11 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     return (
       <CustomView style={[styles.WithdrawMode, { opacity }]} testID={testId}>
         {recommended && !disabled && (
-          <CustomGradient colors={['#208EF7', '#1D3481']} useAngle={true} angle={90} style={styles.RecommendedContainer}>
+          <CustomLinearGradient colors={['#208EF7', '#1D3481']} useAngle={true} angle={90} style={styles.RecommendedContainer}>
             <CustomText style={styles.RecommendedText}>Recommended</CustomText>
-          </CustomGradient>
+          </CustomLinearGradient>
         )}
-        <CustomGradient colors={borderColors} style={styles.WithdrawModeContainer} useAngle={true} angle={90}>
+        <CustomLinearGradient colors={borderColors} style={styles.WithdrawModeContainer} useAngle={true} angle={90}>
           <CustomTouchableOpacity disabled={disabled} onPress={onPress} activeOpacity={1} style={styles.UpiContainer}>
             <CustomView style={styles.UpiMainRow}>
               {selected ? (
@@ -187,7 +187,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
               </CustomView>
             </CustomView>
           </CustomTouchableOpacity>
-        </CustomGradient>
+        </CustomLinearGradient>
         {renderFooter && renderFooter(instantAvailableCount, instantMaxCount)}
       </CustomView>
     )

@@ -1,9 +1,9 @@
 import React from 'react'
-import { View, Image } from 'react-native'
+import { Image, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getFormattedDate, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, getCountDownTime, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { GAME_LIST_TYPE, LEADERBOARD_TABS } from '@constants'
@@ -14,12 +14,8 @@ import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-nativ
 import { Icon } from '../icon'
 
 import { styles } from './leaderboard-winnings.styles'
-import { CustomGradient } from '../custom-gradient'
+import { CustomLinearGradient } from '../custom-linear-gradient'
 import { GradientText } from '../gradient-text'
-
-type DailyWinningsProps = {
-  type: 'home' | 'leaderboard'
-}
 
 const FooterConfig = {
   rightButton: {
@@ -70,24 +66,7 @@ const BannerFooter = () => {
   )
 }
 
-const getCountDown = (startTime, endTime) => {
-  const endDate = Date.now() + (startTime > endTime ? 86400000 : 0)
-  const countDownTime = getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
-  return countDownTime
-}
-
-// const currentLBWinnings = {
-//   "leaderboardId": 36623,
-//   "leaderboardGroupId": 1253,
-//   "paidPlaces": 90,
-//   "lbEndTime": "2023-03-23 18:00:00",
-//   "topPrize": "1600",
-//   "rank": 91,
-//   "coins": 0.4,
-//   "winning": "1600"
-// }
-
-export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
+export const LeaderboardWinnings = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
 
@@ -116,19 +95,19 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
   }
 
   const NoWinningView = () => (
-    <CustomGradient colors={[colors.palette.grey25A, colors.palette.greyC37]} style={styles.NoWinningContainer}>
+    <CustomLinearGradient colors={[colors.palette.grey25A, colors.palette.greyC37]} style={styles.NoWinningContainer}>
       <Image source={images.image_green_cash} style={styles.NoWinningHeaderIcon} />
       <View style={styles.NoWinningTitleContainer}>
         <CustomText style={styles.TitleText}>Play More, Rank Higher, Earn Bigger</CustomText>
         <CustomText style={styles.NoWinningSubTitleText}>Play cash games to win</CustomText>
       </View>
-    </CustomGradient>
+    </CustomLinearGradient>
   )
 
   const NoWinningRank = () => {
     const { rank, paidPlaces, topPrize, countDownTime } = getData()
     return (
-      <CustomGradient
+      <CustomLinearGradient
         colors={[colors.palette.grey33, colors.palette.red818, colors.palette.red818]}
         style={styles.Layer2Container}
         angle={90}
@@ -164,7 +143,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
           </View>
           <CustomText style={styles.SubTitleText}>TOP PRIZE</CustomText>
         </View>
-      </CustomGradient>
+      </CustomLinearGradient>
     )
   }
 
@@ -172,7 +151,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
     const { rank, topPrize, winning, coins, countDownTime } = getData()
     // const countDownTime = getCountDownTime(lb_end_time)
     return (
-      <CustomGradient colors={[colors.palette.green028, colors.palette.greenA57]} style={styles.Layer2Container} useAngle={true} angle={90}>
+      <CustomLinearGradient colors={[colors.palette.green028, colors.palette.greenA57]} style={styles.Layer2Container} useAngle={true} angle={90}>
         <View style={styles.RankContainer}>
           <CustomText style={styles.SubTitleText}>RANK {rank}</CustomText>
         </View>
@@ -210,7 +189,7 @@ export const LeaderboardWinnings = observer((props: DailyWinningsProps) => {
           </View>
           <CustomText style={styles.SubTitleText}>TOP PRIZE</CustomText>
         </View>
-      </CustomGradient>
+      </CustomLinearGradient>
     )
   }
 

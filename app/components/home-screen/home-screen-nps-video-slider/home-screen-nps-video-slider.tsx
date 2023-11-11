@@ -1,13 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { TouchableOpacity, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { makeStyles } from './home-screen-nps-video-slider.styles'
-import { CustomButton, CustomText, CustomVideo, Icon } from '@components'
+
+import { CustomButton, CustomLinearGradient, CustomText, CustomVideo, Icon } from '@components'
 import { deeplinkNavigate, FlatList, Device } from '@utils'
 import { useStores } from '@models'
-import LinearGradient from 'react-native-linear-gradient'
 import { useTheme } from '@theme'
-import { useNavigation } from '@react-navigation/native'
+
+import { makeStyles } from './home-screen-nps-video-slider.styles'
 
 const HomeScreenNpsVideoSlider: React.FunctionComponent = observer(() => {
   const [selectedTabIndex, setSelectedTabIndex] = useState(0)
@@ -125,7 +126,7 @@ const HomeScreenNpsVideoSlider: React.FunctionComponent = observer(() => {
               <Icon name={muted ? 'sound-off' : 'sound-on'} size={16} color={colors.palette.white} />
             </TouchableOpacity>
           </View>
-          <LinearGradient colors={[colors.palette.black170, colors.palette.black1]} style={styles.Footer}>
+          <CustomLinearGradient colors={[colors.palette.black170, colors.palette.black1]} style={styles.Footer}>
             {currentTab.description && (
               <CustomText numberOfLines={2} style={styles.Description}>
                 {currentTab.description}
@@ -140,7 +141,7 @@ const HomeScreenNpsVideoSlider: React.FunctionComponent = observer(() => {
                 titleStyle={styles.FooterActionTitle}
               />
             )}
-          </LinearGradient>
+          </CustomLinearGradient>
         </>
       ) : (
         <React.Fragment />

@@ -1,11 +1,11 @@
 import React from 'react'
 import { View, ViewStyle } from 'react-native'
-import { makeStyles } from './leaderboard-list-item.styles'
-
-import SmallCupIcon from '../../assets/small-cup-icon.svg'
-import { colors, useTheme } from '@theme'
-import { CustomGradient, CustomImage, CustomPressable, CustomText, Icon, Tooltip } from '@components'
 import Animated, { SlideInLeft, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { useNavigation } from '@react-navigation/native'
+import { capitalize } from 'validate.js'
+
+import { colors, useTheme } from '@theme'
+import { CustomLinearGradient, CustomImage, CustomPressable, CustomText, Icon, Tooltip } from '@components'
 import {
   checkDateInBetween,
   checkIsAfter,
@@ -22,11 +22,11 @@ import {
   formatDate,
   addWithDate
 } from '@utils'
-import { useNavigation } from '@react-navigation/native'
-import LinearGradient from 'react-native-linear-gradient'
 import { STAKES_COLOR_CONFIG } from '@constants'
 import { useStores } from '@models'
-import { capitalize } from 'validate.js'
+
+import SmallCupIcon from '../../assets/small-cup-icon.svg'
+import { makeStyles } from './leaderboard-list-item.styles'
 
 const gameTypeBadge = {
   texas: {
@@ -136,7 +136,7 @@ export const getLeaderboardDetails = (item) => {
         }
       }
     }
-    let leaderboardDate = ''
+    let leaderboardDate:string
     const startTime = parseInt(item.startTime.slice(0, 2))
     const timeLeftUnit = time.slice(time.length - 1)
     // setting date manually for future leaderboard in case of leaderboard startTime is 12AM-2AM
@@ -160,19 +160,8 @@ export const getLeaderboardDetails = (item) => {
   }
 }
 
-const ShadowMask = ({ styles }) => {
-  return (
-    <LinearGradient
-      colors={[colors.palette.grey546, colors.palette.grey546, colors.palette.black18]}
-      useAngle={true}
-      angle={100}
-      style={styles}
-    />
-  )
-}
-
-export const LeaderboardListItem = ({ item, index, listType, promotionType, selectedPromotionIndex }: any) => {
-  const { name = '', prizePool = '', gameType = '', stakesGroup = 'micro', paidPlaces = '' } = item
+export const LeaderboardListItem = ({ item, listType, promotionType, selectedPromotionIndex }: any) => {
+  const { prizePool = '', gameType = '', stakesGroup = 'micro', paidPlaces = '' } = item
   const { colors } = useTheme()
   const styles = makeStyles(colors, stakesGroup)
 
@@ -259,15 +248,15 @@ export const LeaderboardListItem = ({ item, index, listType, promotionType, sele
     <CustomPressable style={styles.CardContainer} onPress={onPress} activeOpacity={Device.OS === 'ios' ? 0.6 : 0.9}>
       {/* {Vip Border} */}
       <Animated.View entering={SlideInLeft.duration(300)} style={styles.VipBorderAnimated}>
-        {isVip ? <CustomGradient colors={[colors.palette.yellow700, colors.palette.yellow97A, colors.palette.yellow700, colors.palette.transparent]} useAngle={true} angle={90} style={styles.VipGradientBorder}>
+        {isVip ? <CustomLinearGradient colors={[colors.palette.yellow700, colors.palette.yellow97A, colors.palette.yellow700, colors.palette.transparent]} useAngle={true} angle={90} style={styles.VipGradientBorder}>
           <View style={styles.VipBorderChild}></View>
-        </CustomGradient> : null }
+        </CustomLinearGradient> : null }
       </Animated.View>
       {/* {Vip Border} */}
 
       {/* {Right View} */}
       <Animated.View style={animatedRight}>
-        <CustomGradient colors={isVip ? [colors.transparent, colors.transparent] : STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.rankContainer}>
+        <CustomLinearGradient colors={isVip ? [colors.transparent, colors.transparent] : STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.rankContainer}>
           {isVip ? <CustomImage source={images.vip_stake_list_back} height={'130%'} width={'120%'} style={styles.VipBackDrop} /> : null }
           <View style={styles.durationInfo}>
             {/* <CustomImage source={images.image_sun} height={16} width={16}/> */}
@@ -278,7 +267,7 @@ export const LeaderboardListItem = ({ item, index, listType, promotionType, sele
             <CustomImage style={styles.StatIcon} source={images[stats[2].icon]} />
             <CustomText style={styles.StatText}>{convertNumberToCommasKLC(stats[2].value, false, true)}</CustomText>
           </View>
-        </CustomGradient>
+        </CustomLinearGradient>
 
         <View style={statusContainer}>
           <CustomText style={styles.ActiveText}>{text}</CustomText>
@@ -288,10 +277,10 @@ export const LeaderboardListItem = ({ item, index, listType, promotionType, sele
         </View>
 
         {countDownTime && (
-          isVip ? <CustomGradient colors={STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.StopWatchContainer}>
+          isVip ? <CustomLinearGradient colors={STAKES_COLOR_CONFIG[stakesGroup].gradient} useAngle={true} angle={90} style={styles.StopWatchContainer}>
           <Icon name="stopwatch" color={colors.palette.black} size={15} />
           <CustomText style={styles.VipCountDown}>Ends in {countDownTime}</CustomText>
-      </CustomGradient> : <View style={styles.StopWatchContainer}>
+      </CustomLinearGradient> : <View style={styles.StopWatchContainer}>
       <Icon name="stopwatch" color={colors.palette.white} size={15} />
       <CustomText style={styles.CountDown}>Ends in {countDownTime}</CustomText>
     </View>
@@ -321,7 +310,7 @@ export const LeaderboardListItem = ({ item, index, listType, promotionType, sele
               <Icon name="info-icon-big" color={colors.palette.gre7A7} size={14} style={styles.TooltipIcon} />
             </View>
           </Tooltip>
-          <CustomGradient colors={dividerColors} useAngle={true} angle={90} style={isVip ? styles.VipTitleBottomBorder : styles.TitleBottomBorder}></CustomGradient>
+          <CustomLinearGradient colors={dividerColors} useAngle={true} angle={90} style={isVip ? styles.VipTitleBottomBorder : styles.TitleBottomBorder}></CustomLinearGradient>
         </View>
 
         <View style={styles.InfoContainer}>
@@ -336,15 +325,15 @@ export const LeaderboardListItem = ({ item, index, listType, promotionType, sele
           ))}
         </View>
 
-        <CustomGradient colors={[colors.palette.transparent, colors.palette.white + '10', colors.palette.gold6F + '1A']} style={styles.paidPlacesContainer} useAngle={true} angle={90}>
+        <CustomLinearGradient colors={[colors.palette.transparent, colors.palette.white + '10', colors.palette.gold6F + '1A']} style={styles.paidPlacesContainer} useAngle={true} angle={90}>
           <View style={styles.RupeeContainer}>
             <CustomText style={styles.RupeeText}>{`\u20B9 `}</CustomText>
           </View>
           <CustomImage source={images['image_gold_person']} resizeMode='contain' height={12} width={20}/>
           <CustomText style={styles.PaidPlacesText}>{paidPlaces}</CustomText>
-        </CustomGradient>
+        </CustomLinearGradient>
 
-        <CustomGradient colors={[colors.palette.grey650, colors.palette.grey42B]} useAngle={true} angle={90} style={styles.CashItemContainer}>
+        <CustomLinearGradient colors={[colors.palette.grey650, colors.palette.grey42B]} useAngle={true} angle={90} style={styles.CashItemContainer}>
           <View style={styles.SmallCupContainer}>
             <SmallCupIcon />
           </View>
@@ -353,17 +342,17 @@ export const LeaderboardListItem = ({ item, index, listType, promotionType, sele
             true,
             false,
           )}`}</CustomText>
-        </CustomGradient>
+        </CustomLinearGradient>
 
         {gameType === 'plo' ? (
-        <CustomGradient
+        <CustomLinearGradient
           colors={[colors.palette.redD7, colors.palette.redE4, colors.palette.redA80]}
           useAngle={true}
           angle={90}
           style={[styles.GameTypeBadge, gameTypeBadge['plo']]}
         >
           <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT['plo']}</CustomText>
-        </CustomGradient>) : (
+        </CustomLinearGradient>) : (
         <View style={[styles.GameTypeBadge, gameTypeBadge['texas']]}>
           <CustomText style={styles.GameTypeBadgeText}>{GAME_VARIANT['texas']}</CustomText>
         </View>)}

@@ -1,8 +1,7 @@
 import React from 'react'
 import { View } from 'react-native'
-import LinearGradient from 'react-native-linear-gradient'
 
-import { CustomImage, CustomImageBackground } from '@components'
+import { CustomLinearGradient, CustomImage, CustomImageBackground } from '@components'
 import { colors } from '@theme'
 import { images } from '@utils'
 
@@ -12,7 +11,7 @@ import { styles } from './personalised-targets-target-details-milestone-status-v
 
 const InProgressMilestoneStatus = () => (
   <View style={styles.InProgressContainer}>
-    <LinearGradient
+    <CustomLinearGradient
       colors={[colors.palette.blue005, colors.palette.blue147, colors.palette.blue208, colors.palette.blue32A]}
       style={styles.InProgressGradient}
     />
@@ -21,7 +20,7 @@ const InProgressMilestoneStatus = () => (
 
 const NotStartedMilestoneStatus = () => (
   <View style={styles.NotStartedContainer}>
-    <LinearGradient
+    <CustomLinearGradient
       colors={[colors.palette.blue005, colors.palette.blue147, colors.palette.blue208, colors.palette.blue32A]}
       style={styles.NotStartedGradient}
     />
@@ -44,6 +43,7 @@ export const PersonalisedTargetMilestoneStatusView = (props: { milestoneStatus: 
       return <InProgressMilestoneStatus />
     case MILESTONE_STATUS.NOT_STARTED:
       return <NotStartedMilestoneStatus />
+    default :
+      return null
   }
-  return null
 }

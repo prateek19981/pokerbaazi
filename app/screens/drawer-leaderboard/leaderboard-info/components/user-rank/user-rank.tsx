@@ -1,7 +1,7 @@
 import React from 'react'
 import { View, ViewStyle } from 'react-native'
 
-import { CustomGradient, CustomImage, CustomImageBackground, CustomText, CustomView } from '@components'
+import { CustomLinearGradient, CustomImage, CustomImageBackground, CustomText, CustomView } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 
 import { styles } from './user-rank.styles'
@@ -31,9 +31,9 @@ const ParentContainer = ({ containerStyle, gradientColors, isVip, children }) =>
       </CustomView>
     )
   return (
-    <CustomGradient start={{ x: 0.5, y: 0 }} end={{ x: 1, y: 1 }} style={containerStyle} colors={gradientColors}>
+    <CustomLinearGradient start={{ x: 0.5, y: 0 }} end={{ x: 1, y: 1 }} style={containerStyle} colors={gradientColors}>
       {children}
-    </CustomGradient>
+    </CustomLinearGradient>
   )
 }
 

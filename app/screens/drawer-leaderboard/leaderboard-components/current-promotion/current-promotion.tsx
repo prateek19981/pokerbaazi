@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { View, ViewStyle } from 'react-native'
 
-import { CustomGradient, CustomImage, CustomLottieView, CustomReanimatedText, CustomScrollView, CustomText, CustomTouchableOpacity, CustomView, GradientText } from '@components'
+import { CustomLinearGradient, CustomImage, CustomLottieView, CustomReanimatedText, CustomScrollView, CustomText, CustomTouchableOpacity, GradientText } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 
@@ -61,7 +61,7 @@ const StakeChips = ({ data, animatedStyles, onStakeSelection }) => {
 
   const stakes = useMemo(() => {
     const leaderboardStakes = { }
-    data?.leaderboardGroup?.forEach(group => {
+    data?.leaderboardGroup?.forEach((group: { stakesGroup: string | number; stake: any }) => {
       leaderboardStakes[group.stakesGroup] = group.stake
     })
     return leaderboardStakes
@@ -72,7 +72,7 @@ const StakeChips = ({ data, animatedStyles, onStakeSelection }) => {
   return (
     <CustomScrollView style={styles.StakeChipsContainer} horizontal showsHorizontalScrollIndicator={false}>
       {
-        stakesOrder.map((stakeKey, index) => {
+        stakesOrder.map((stakeKey) => {
 
           const stakeChipConfig = stakeChipsConfig[stakeKey]
 
@@ -119,7 +119,6 @@ export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = 
     prize,
     prizeTitle = '',
     lottie,
-    pressable = true,
     containerStyle = {},
     animatedStyles,
     onPress,
@@ -127,13 +126,13 @@ export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = 
     promotionIndex
   } = props
 
-  const onStakePress = (chipdata) => {
-    onStakeSelection(chipdata, promotionIndex)
+  const onStakePress = (chipData: any) => {
+    onStakeSelection(chipData, promotionIndex)
   }
 
   return (
     <CustomTouchableOpacity onPress={onPress || null} style={[styles.Container, containerStyle]} activeOpacity={onPress ? 0.6 : 1}>
-      <CustomGradient colors={[colors.palette.grey546, colors.palette.grey546 + '00']} style={styles.GradientContainer}>
+      <CustomLinearGradient colors={[colors.palette.grey546, colors.palette.grey546 + '00']} style={styles.GradientContainer}>
         <View style={styles.InnerContainer}>
           {lottie ? (
             <CustomLottieView style={styles.LottieImage} source={lottie} autoPlay={true} loop={true} />
@@ -157,7 +156,7 @@ export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = 
           </View>
         </View>
          <StakeChips data={data} animatedStyles={animatedStyles} onStakeSelection={onStakePress} />
-      </CustomGradient>
+      </CustomLinearGradient>
     </CustomTouchableOpacity>
   )
 }

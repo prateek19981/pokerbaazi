@@ -1,9 +1,8 @@
 import React from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
-import LinearGradient from 'react-native-linear-gradient'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { CustomLinearGradient, CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, Icon, } from '@components'
 import { images, DATE_FORMAT, getFormattedDateInUTC } from '@utils'
 import { useTheme } from '@theme'
 
@@ -53,7 +52,7 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
           <CustomText style={styles.TournamentName} numberOfLines={1}>{name}</CustomText>
           <View style={styles.Date}>
             <CustomText style={styles.TournamentDate}>{getFormattedDateInUTC(date, DATE_FORMAT.DD_MMM_YYYY, true)}</CustomText>
-            <LinearGradient
+            <CustomLinearGradient
               colors={gradient}
               style={styles.Gradient}
               start={{ x: 0, y: 0.5 }}
@@ -62,7 +61,7 @@ export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
               <CustomText style={styles.TournamentTime}>
                 {getFormattedDateInUTC(date, DATE_FORMAT.HH + ':' + DATE_FORMAT.MM, true)}
               </CustomText>
-            </LinearGradient>
+            </CustomLinearGradient>
           </View>
         </View>
         <Icon name={'more-arrow'} size={12} color={isDark ? colors.palette.greyF2 : colors.palette.black}/>

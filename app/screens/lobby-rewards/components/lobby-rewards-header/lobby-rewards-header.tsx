@@ -5,7 +5,7 @@ import { useIsFocused } from '@react-navigation/native'
 import { observer } from "mobx-react-lite"
 import Share from "react-native-share"
 
-import { CardView, Carousel, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, Icon, Pagination } from '@components'
+import { CardView, Carousel, CustomLinearGradient, CustomImage, CustomText, CustomTouchableOpacity, Icon, Pagination } from '@components'
 import { convertNumberToCommasKLC, CustomSvg, Device, generateBranchObjectLink, images, REDIRECTION_TYPE } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -128,7 +128,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
 
   return <View style={styles.HeaderContainer}>
     <View style={styles.Ellipse}>
-      <CustomGradient start={{ x: 0, y: 0 }}
+      <CustomLinearGradient start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 0 }}
         colors={[colors.palette.blue40, colors.palette.blue04, colors.palette.blue40]}
         style={styles.EllipseGradient}

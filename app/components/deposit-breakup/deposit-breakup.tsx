@@ -1,10 +1,9 @@
 import React, { useState } from 'react'
 import { View } from 'react-native'
-import { CustomText, CustomTouchableOpacity } from '@components'
+import { CustomLinearGradient, CustomText, CustomTouchableOpacity } from '@components'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './deposit-breakup.styles'
-import LinearGradient from 'react-native-linear-gradient'
 
 import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from './assets'
 import Collapsible from 'react-native-collapsible'
@@ -13,7 +12,7 @@ import { useStores } from '@models'
 
 export const DepositBreakup = ({ data = {} }: any) => {
 
-  const getDepositDatafrom = (data: any) => {
+  const getDepositDataFrom = (data: any) => {
 
     const gatewayFee: {
         feeRate: number
@@ -59,7 +58,7 @@ export const DepositBreakup = ({ data = {} }: any) => {
     }
   }
 
-  const depositData = getDepositDatafrom(data)
+  const depositData = getDepositDataFrom(data)
   const { processingFeesRate = '', processingFees = '', mode = '', gstOnProcessingFee = '', gstOnProcessingFeeRate = '' } = depositData?.processingFeeBreakup || {}
   const ifLimitedOffer = depositData?.limitedOffer > 0
   const currencySymbol = '₹'
@@ -137,7 +136,7 @@ export const DepositBreakup = ({ data = {} }: any) => {
       </Collapsible>
 
       {ifLimitedOffer ? (
-        <LinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.GreenGradientContainer}>
+        <CustomLinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.GreenGradientContainer}>
           <View style={styles.LimitedOfferContainer}>
             <CustomText numberOfLines={1} style={styles.LimitedOfferHeading}>
               Limited period offer for select users
@@ -148,7 +147,7 @@ export const DepositBreakup = ({ data = {} }: any) => {
               {depositData.limitedOffer}
             </CustomText>
           </View>
-        </LinearGradient>
+        </CustomLinearGradient>
       ) : null}
 
       <View style={styles.PaddingGapHorizontal}>

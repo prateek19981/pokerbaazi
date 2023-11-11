@@ -7,7 +7,7 @@ import { AudioPlayer, deeplinkNavigate, Device, TRACK_EVENTS, trackCustomEventFi
 import { useStores } from '@models'
 
 import { Carousel, Pagination } from '../carousel'
-import { CustomGradient } from '../custom-gradient'
+import { CustomLinearGradient } from '../custom-linear-gradient'
 import { CustomImage, CustomTouchableOpacity } from '../custom-native-components'
 import { LeaderboardDailyWinningsCashList } from '../leaderboard-daily-winnings'
 
@@ -72,7 +72,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
     return (
       <View style={styles.CardViewContainer}>
         <View style={[styles.CardView, { height: itemHeight, width }]}>
-          <CustomGradient
+          <CustomLinearGradient
             colors={[colors.palette.greyBB, colors.palette.grey9E]}
             style={[styles.CardViewGradient, { height: itemHeight, width }]}
           />

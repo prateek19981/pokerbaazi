@@ -4,12 +4,12 @@ import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 import * as RNFS from 'react-native-fs'
 import Clipboard from '@react-native-community/clipboard'
 
-import { AnimationType, CustomGradient, CustomImage, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTextInput, GenericErrorLottie, IconAvatar, ReanimatedCustomImage, SwipeModal, Icon } from '@components'
+import { AnimationType, CustomLinearGradient, CustomImage, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTextInput, GenericErrorLottie, IconAvatar, ReanimatedCustomImage, SwipeModal, Icon } from '@components'
 import { AndroidUtils, AudioRecorderPlayer, Device, FlatList, getAvatarIcon, images, TRACK_EVENTS, trackCustomEventFirebase, animateTiming, getGameListType } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { GameVariants, GAME_LIST_TYPE, SnackbarStatus, ToasterPriority } from '@constants'
+import { GameVariants, SnackbarStatus, ToasterPriority } from '@constants'
 import { Logger } from '@services'
 
 import { MODAL_WIDTH } from '../constants'
@@ -658,7 +658,7 @@ const PokerModalChatComponent = memo(
               </CustomPressable>
             </View>
              <Animated.View style={[styles.InputContainer, inputContainerStyle]} ref={inputContainerRef}>
-              <CustomGradient
+              <CustomLinearGradient
                 colors={[colors.palette.grey2B, colors.palette.grey45]}
                 useAngle={true}
                 angle={260}
@@ -735,7 +735,7 @@ const PokerModalChatComponent = memo(
                     </CustomPressable>
                   </View>
                 </View>
-              </CustomGradient>
+              </CustomLinearGradient>
              </Animated.View>
           <Animated.View style={[styles.Row, rowStyle]}>
             <Icon

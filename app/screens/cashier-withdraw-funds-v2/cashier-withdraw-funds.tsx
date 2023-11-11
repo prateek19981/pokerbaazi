@@ -7,7 +7,7 @@ import {
   BetterInput,
   CardView,
   CustomButton,
-  CustomGradient,
+  CustomLinearGradient,
   CustomImage,
   CustomLottieView,
   CustomScrollView,
@@ -631,14 +631,14 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         <>
           <CustomScrollView showsVerticalScrollIndicator={false}>
             {isEligibleForDailyFirstFreeWithdrawal && instantWithdrawalAvailableCount > 0 && (
-              <CustomGradient colors={introducingGradient} style={styles.IntroducingContainer} useAngle={true} angle={90}>
+              <CustomLinearGradient colors={introducingGradient} style={styles.IntroducingContainer} useAngle={true} angle={90}>
                 <InstantWithdrawIcon width={9} height={15} />
                 <CustomText style={styles.IntroducingText}>
                   {/* {'You get '}<CustomText style={styles.IntroducingSubText}>{'FIRST FREE'}</CustomText> {' instant withdrawal per day'} */}
                   {'Your first instant withdrawal of the day is '}
                   <CustomText style={styles.IntroducingSubText}>{'FREE!'}</CustomText>
                 </CustomText>
-              </CustomGradient>
+              </CustomLinearGradient>
             )}
 
             <CustomView style={styles.CommonPadding}>

@@ -1,17 +1,15 @@
-import React, { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
-
-import LinearGradient from 'react-native-linear-gradient'
-import confettiLottie from './assets/confetti.json'
-
-import { CustomAnimatedButtonWithLottie, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
-import { colors } from '@theme'
-
-import { styles } from './poker-tutorial-second-hand-ending-modal.styles'
 import { observer } from 'mobx-react-lite'
+
+import { CustomAnimatedButtonWithLottie, CustomLinearGradient, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 import { translate } from '@translate'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
+import { colors } from '@theme'
+
+import confettiLottie from './assets/confetti.json'
+import { styles } from './poker-tutorial-second-hand-ending-modal.styles'
 
 interface PokerTutorialSecondHandEndingModalProps {
   table?: any
@@ -92,7 +90,7 @@ export const PokerTutorialSecondHandEndingModal = observer(
         containerStyle={styles.ModalContainer}
         slideDirection={'bottom'}
       >
-        <LinearGradient
+        <CustomLinearGradient
           colors={[colors.palette.purpleC29, colors.palette.purpleB63, colors.palette.purple43E]}
           start={{ x: 0, y: 0.25 }}
           end={{ x: 0, y: 1.0 }}
@@ -120,7 +118,7 @@ export const PokerTutorialSecondHandEndingModal = observer(
               title={translate('tutorial.headToPracticeTable').toUpperCase()}
             />
           </View>
-        </LinearGradient>
+        </CustomLinearGradient>
       </SwipeModal>
     )
   }),

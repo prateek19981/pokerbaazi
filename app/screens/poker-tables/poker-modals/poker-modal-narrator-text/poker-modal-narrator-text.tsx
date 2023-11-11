@@ -1,9 +1,8 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import LinearGradient from 'react-native-linear-gradient'
 import Animated, { useSharedValue, useAnimatedStyle, interpolate } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, SwipeModal, Text, CustomAudioPlayerComponent } from '@components'
+import { CustomImage, SwipeModal, Text, CustomAudioPlayerComponent, CustomLinearGradient } from '@components'
 import { colors } from '@theme'
 import { Device, images, animateTiming } from '@utils'
 import { useStores } from '@models'
@@ -147,7 +146,7 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
         containerStyle={styles.Container}
         slideDirection={'right'}
       >
-        <LinearGradient
+        <CustomLinearGradient
           colors={[colors.palette.blueBA9, colors.palette.blue25A]}
           start={{ x: 0.7, y: 1 }}
           end={{ x: 1, y: 0.1 }}
@@ -159,7 +158,7 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
           <Animated.View style={[styles.Flex, TextContainerStyle]}>
             <Text style={styles.NarrationText}>{handleNarratorText()}</Text>
           </Animated.View>
-        </LinearGradient>
+        </CustomLinearGradient>
       </SwipeModal>
   )
 }),

@@ -1,16 +1,15 @@
 import React, { useState } from 'react'
-import { CustomGradient, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
-import { useTheme } from '@theme'
-
-import { makeStyles } from './deposit-dynamic-breakup.styles'
-import LinearGradient from 'react-native-linear-gradient'
-
-import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from './assets'
 import Collapsible from 'react-native-collapsible'
 
-import CelebrationIcon from '../../../cashier-add-cash-method/assets/celebration-icon.svg'
+import { CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
+import { useTheme } from '@theme'
+
+import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from './assets'
+import CelebrationIcon from '../../../cashier-add-cash-method/assets/celebration-icon.svg'
+
+import { makeStyles } from './deposit-dynamic-breakup.styles'
 
 export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayFee = {}, paymentMode }: any) => {
 
@@ -61,10 +60,10 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
         <CustomText style={styles.Amount}>{currencySymbol}{amount}</CustomText>
       </CustomView>
       {gstRefundRate === 100 && <Collapsible collapsed={!collapsed}>
-        <CustomGradient colors={ isDark ? ['rgba(0, 186, 242, 0.16)', 'rgba(32, 142, 247, 0.00)'] : ['rgba(0, 186, 242, 0.06)', 'rgba(32, 142, 247, 0.00)']} angle={180} style={styles.Gst100PercentContainer}>
+        <CustomLinearGradient colors={ isDark ? ['rgba(0, 186, 242, 0.16)', 'rgba(32, 142, 247, 0.00)'] : ['rgba(0, 186, 242, 0.06)', 'rgba(32, 142, 247, 0.00)']} angle={180} style={styles.Gst100PercentContainer}>
             <CelebrationIcon width={14} height={14} />
             <CustomText style={styles.Gst100PercentText}>{'Get 100% of requested amount as Deposit Balance'}</CustomText>
-        </CustomGradient>
+        </CustomLinearGradient>
       </Collapsible>}
       <Collapsible collapsed={collapsed}>
         <CustomView style={styles.DepositContainer}>
@@ -111,7 +110,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
             <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
           </CustomView>
 
-          <LinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} style={styles.GreenGradientContainer}>
+          <CustomLinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} style={styles.GreenGradientContainer}>
             <CustomView style={styles.LimitedOfferContainer}>
               <CustomText style={styles.GstApplicableHeading}>You Will Get</CustomText>
                 <CustomView style={styles.TaxComputationIndex}>
@@ -137,7 +136,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
                 {amountYouWillGet}
               </CustomText>
             </CustomView>
-          </LinearGradient>
+          </CustomLinearGradient>
 
             <CustomView style={styles.GreyLine} />
 

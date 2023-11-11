@@ -1,5 +1,5 @@
 import React from 'react'
-import { CustomText, CustomView, Divider, CustomGradient, CustomFlatList, GenericErrorLottie } from '@components'
+import { CustomText, CustomView, Divider, CustomLinearGradient, CustomFlatList, GenericErrorLottie } from '@components'
 import { makeStyles } from './missions-rewards-won-tab.styles'
 import { useStores } from '@models'
 import { DATE_FORMAT, formatDate } from '@baazi-games/js-common-utils'
@@ -27,10 +27,10 @@ const MissionRewardsWonItem = (props: MissionsRewardsWonItemProps) => {
       <CustomView style={styles.TitleContainer}>
         <CustomText numberOfLines={1} style={styles.Title}>{title}</CustomText>
       </CustomView>
-      <CustomGradient angle={90} useAngle={true} style={styles.RewardContainer} colors={[colors.palette.brown412, colors.palette.brown422, colors.palette.blue161]}>
+      <CustomLinearGradient angle={90} useAngle={true} style={styles.RewardContainer} colors={[colors.palette.brown412, colors.palette.brown422, colors.palette.blue161]}>
         <CustomText style={styles.CashText}>{`${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}</CustomText>
         <CustomText style={styles.Amount}>{`+\u20B9${rewardAmount} `}</CustomText>
-      </CustomGradient>
+      </CustomLinearGradient>
     </CustomView>
   )
 }

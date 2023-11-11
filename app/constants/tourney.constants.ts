@@ -115,6 +115,8 @@ export interface TourneyType {
   isEntryTicket: boolean
   isPrizeTicket: boolean
   prizeTicketsCount: boolean
+  isSatellite: boolean
+  winTheButtons: boolean
   maxPlayers: number
   tourneyMaxPlayers: number
   remainingPlayersCount: number

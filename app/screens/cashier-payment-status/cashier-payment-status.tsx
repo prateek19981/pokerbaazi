@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import Clipboard from '@react-native-community/clipboard'
 
-import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, Icon, CustomHorizontalList, GenericErrorLottie, CustomLottieView, DepositBreakup, DepositBreakupGst, CustomView, RecentlyPlayedGames, CustomGradient, CustomImageBackground } from '@components'
+import { LoadProgress, ScreenHeader, CardView, CustomImage, CustomTouchableOpacity, CustomText, Icon, CustomHorizontalList, GenericErrorLottie, CustomLottieView, DepositBreakupGst, CustomView, RecentlyPlayedGames } from '@components'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, DATE_FORMAT, trackCustomEventFB, trackEventFirebasePurchase, trackEventCleverTap, transformDateTime, deeplinkNavigate, REDIRECTION_TYPE, downloadFile, fixedToDecimal } from '@utils'
 import { DIALOG_STATE, SnackbarStatus, PaymentStatus, SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
@@ -16,13 +16,11 @@ import { Ticket } from './components/ticket'
 import { makeStyles } from './cashier-payment-status.styles'
 
 import { DownloadIcon, DownloadIconDark } from '../../components/deposit-breakup-gst/assets'
-import GstBonusIcon from './assets/gst-bonus-icon.svg'
 import DepositCodeIcon from './assets/deposit-code-icon.svg'
 import LockedBonusIcon from './assets/locked-bonus-icon.svg'
 
 import successLottie from './assets/success-lottie.json'
 import failedLottie from './assets/failed-lottie.json'
-// import confettiLottie from './assets/confetti-lottie.json'
 import Collapsible from 'react-native-collapsible'
 
 const SUCCESS_BUTTONS = {
@@ -35,29 +33,6 @@ const Tickets = observer<any>(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  // const tickets = [
-  //   {
-  //     "name": "Heads-Up Hyper Turbo",
-  //     "startDate": "2024-04-14 16:37:30",
-  //     "tourneyId": 42347048,
-  //     "serverId": 1,
-  //     "serverUrl": "qatour1.alphabetabox.com:443"
-  //   },
-  //   {
-  //     "name": "BO approve test",
-  //     "startDate": "2023-12-01 14:23:37",
-  //     "tourneyId": 42347101,
-  //     "serverId": 1,
-  //     "serverUrl": "qatour1.alphabetabox.com:443"
-  //   },
-  //   {
-  //     "name": "Bounty Tournament TEST WITH REBUY/ADDON",
-  //     "startDate": "2023-12-23 11:15:36",
-  //     "tourneyId": 42348434,
-  //     "serverId": 1,
-  //     "serverUrl": "qatour1.alphabetabox.com:443"
-  //   }
-  // ]
   const { tickets } = store.PaymentStore.paymentStatusInfo || {}
 
   const renderTicketItem = ({ item }) => {
@@ -109,34 +84,21 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
   const store = useStores()
   const navigation = useNavigation()
   const [showTotalSummary, setShowTotalSummary] = useState<boolean>(false)
-  const [downloadPrecentage, setDownloadPrecentage] = useState(0)
+  const [downloadPercentage, setDownloadPercentage] = useState(0)
   const [downloading, setDownloading] = useState(false)
 
   const isAppMinimized = store.isAppMinimized
   const { amount, paymentStatusInfo } = store.PaymentStore
   const { totalBalance, pendingDeposits, } = store.CashierStore
-  const { activeMissions } = store.MissionsStore
-  const missions = activeMissions?.missions
 
-  const { updatedDate, totalAmount, depositCode, rcb, tickets, isFtd, maxBonus, maxBonusAmount, bonusAmount, depositCodeDesc, fppBonus } =
-    paymentStatusInfo || {}
+  const { depositCode, rcb, tickets, depositCodeDesc, fppBonus } = paymentStatusInfo || {}
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo
 
-  // const { gst = true, amountToBeCredited = 0, gstApplicableOnDeposit = true } = {}
-
-  const { gst, amountToBeCredited = 0, gstApplicableOnDeposit = false } = currentPaymentInfo
-  const { amountToBeRefunded = 0 } = gst || {}
   const { recentlyPlayedCashGames } = store.PokerTables
 
-  const isMissionAvailableForUser = () => {
-    return missions?.find((item) => item.taskType === 'ftd' && item.targetValue <= amount)
-  }
   const showBreakup = () => {
     setShowTotalSummary(!showTotalSummary)
   }
-  const transactionDate = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.DD_MMM_YYYY)
-  const transactionTime = transformDateTime(updatedDate, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss, DATE_FORMAT.hh_mm_A)
-  const transactionDateAndTime = `${transactionDate} at ${transactionTime}`
   const currencySymbol = '₹'
 
   const showDownloadSuccess = () => {
@@ -149,15 +111,15 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
     store.ToasterStore.showSnackbar(snackbarData)
   }
 
-  const progressCallback = (res) => {
-    const downloadPrecentage = (res.bytesWritten * 100) / res.contentLength
-    setDownloadPrecentage(fixedToDecimal(downloadPrecentage, 0, false, false))
+  const progressCallback = (res: { bytesWritten: number; contentLength: number }) => {
+    const downloadPercentage = (res.bytesWritten * 100) / res.contentLength
+    setDownloadPercentage(fixedToDecimal(downloadPercentage, 0, false, false))
   }
 
   const downloadInvoice = () => {
     (async() => {
       trackEventCleverTap(TRACK_EVENTS.DOWNLOAD_INVOICE, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
-      setDownloadPrecentage(0)
+      setDownloadPercentage(0)
       setDownloading(true)
       const url = await store.PaymentStore.getGstInvoiceUrl(paymentStatusInfo.txnId)
       if (!url) {
@@ -181,7 +143,6 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
       setDownloading(false)
     })()
   }
-  const isBonusZero = maxBonus ? Number(maxBonusAmount) === 0 : Number(bonusAmount) === 0
 
   return (
     <CustomView style={styles.SuccessScreenContainer}>
@@ -207,7 +168,7 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
             {!downloading && (isDark ? <DownloadIconDark /> : <DownloadIcon width={16} height={16} />)}
             {downloading && <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />}
             <CustomText style={styles.DownloadInvoiceText}>
-              {downloading ? downloadPrecentage > 0 && downloadPrecentage + '%' : 'Invoice'}
+              {downloading ? downloadPercentage > 0 && downloadPercentage + '%' : 'Invoice'}
             </CustomText>
           </CustomTouchableOpacity>
           <CustomTouchableOpacity style={styles.ViewDetailContainer} onPress={showBreakup}>
@@ -408,7 +369,7 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
   const isBonusPending = (bonusStatus || '').toLowerCase() === 'pending'
   const ftdDocType = (releaseDocument || 'KYC').toUpperCase()
 
-  const navigateTo = (screenName, params?: any) => {
+  const navigateTo = (screenName: string, params?: any) => {
     navigation.dispatch(StackActions.popToTop())
     navigation.navigate(screenName, params)
   }

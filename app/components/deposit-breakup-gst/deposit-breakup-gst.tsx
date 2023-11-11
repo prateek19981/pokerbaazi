@@ -1,10 +1,9 @@
 import React, { useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
-import { CustomText, CustomTouchableOpacity, CustomView } from '@components'
+import { CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView } from '@components'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './deposit-breakup-gst.styles'
-import LinearGradient from 'react-native-linear-gradient'
 
 import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite, DownloadIcon, DownloadIconDark } from './assets'
 import Collapsible from 'react-native-collapsible'
@@ -14,7 +13,7 @@ import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downloadInvoice = () => {} }: any) => {
-  const getDepositDatafrom = (data: any) => {
+  const getDepositDataFrom = (data: any) => {
     const gatewayFee: {
       feeRate: number
       discFeeRate: number
@@ -62,7 +61,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
     }
   }
 
-  const depositData = getDepositDatafrom(data)
+  const depositData = getDepositDataFrom(data)
   const {
     processingFeesRate = 0,
     processingFees = 0,
@@ -249,7 +248,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
         <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
       </View>
 
-      <LinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} style={styles.GreenGradientContainer}>
+      <CustomLinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} style={styles.GreenGradientContainer}>
         <View style={styles.LimitedOfferContainer}>
           <CustomText style={styles.GstApplicableHeading}>You Will Get</CustomText>
           <CustomView style={styles.TaxComputationIndex}>
@@ -275,7 +274,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
             {amountYouWillGet}
           </CustomText>
         </View>
-      </LinearGradient>
+      </CustomLinearGradient>
 
         <View style={styles.GreyLine} />
 
@@ -351,7 +350,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
       </Collapsible>
 
       {showLimitedOfferStrip ? (
-        <LinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.GreenGradientContainer}>
+        <CustomLinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.GreenGradientContainer}>
           <View style={styles.LimitedOfferContainer}>
             <CustomText numberOfLines={1} style={styles.LimitedOfferHeading}>
               Limited period offer for select users
@@ -362,7 +361,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
               {depositData.limitedOffer}
             </CustomText>
           </View>
-        </LinearGradient>
+        </CustomLinearGradient>
       ) : null}
 
         <View style={styles.GreyLine} />

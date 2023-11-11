@@ -1,8 +1,8 @@
 import React from 'react'
 import { StyleSheet, Text } from 'react-native'
 import MaskedView from '@react-native-masked-view/masked-view'
-import LinearGradient from 'react-native-linear-gradient'
 import { colors } from '@theme'
+import { CustomLinearGradient } from '../custom-linear-gradient'
 
 const styles = StyleSheet.create({
   opacityStyle: {
@@ -16,7 +16,7 @@ export const GradientText = (props) => {
   const { gradientColors = DefaultGradientColors, useAngle = true, angle = 0 } = props
   return (
     <MaskedView maskElement={<Text {...props} />}>
-      <LinearGradient
+      <CustomLinearGradient
         colors={gradientColors }
         useAngle={useAngle}
         angle={angle}
@@ -24,7 +24,7 @@ export const GradientText = (props) => {
         end={{ x: 1, y: 0 }}
       >
         <Text {...props} style={[props.style, styles.opacityStyle]} />
-      </LinearGradient>
+      </CustomLinearGradient>
     </MaskedView>
   )
 }

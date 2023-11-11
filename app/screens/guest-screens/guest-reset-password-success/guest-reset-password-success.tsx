@@ -2,9 +2,8 @@ import React from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import LinearGradient from 'react-native-linear-gradient'
 
-import { Button, CustomImage, CustomImageBackground, CustomText, ScreenHeader } from '@components'
+import { Button, CustomLinearGradient, CustomImage, CustomText } from '@components'
 import { useTheme } from '@theme'
 import { images } from '@utils'
 
@@ -34,7 +33,7 @@ export const GuestResetPasswordSuccess: React.FunctionComponent = observer(() =>
               start: { x: 0.5, y: 0 },
               end: { x: 0.5, y: 1 },
             }}
-            ViewComponent={LinearGradient}
+            ViewComponent={CustomLinearGradient}
           />
         </View>
       </View>

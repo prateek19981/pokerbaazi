@@ -1,8 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react'
 import { Animated, Easing, View } from 'react-native'
-import LinearGradient from 'react-native-linear-gradient'
 
-import { CustomImage } from '@components'
+import { CustomLinearGradient, CustomImage } from '@components'
 import { colors } from '@theme'
 import { images } from '@utils'
 
@@ -48,7 +47,7 @@ export const PersonalisedTargetProgressBar = (props: PersonalisedTargetProgressB
 
   const Progress = () => (
     <Animated.View style={[styles.ProgressAchievedContainer, { height: animatedProgress.interpolate(animatedProgressConfig) }]}>
-      <LinearGradient colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]} style={styles.ProgressAchieved} />
+      <CustomLinearGradient colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]} style={styles.ProgressAchieved} />
     </Animated.View>
   )
 
@@ -65,7 +64,7 @@ export const PersonalisedTargetProgressBar = (props: PersonalisedTargetProgressB
       <View>
         <ProgressIndicator />
         <Progress />
-        <LinearGradient
+        <CustomLinearGradient
           colors={[colors.palette.blue0C5, colors.palette.blue153]}
           style={[styles.ProgressRemaining, { height: progressStickHeight }]}
         />

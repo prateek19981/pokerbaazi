@@ -1,10 +1,9 @@
 import React, { memo, useCallback, useRef } from 'react'
 import { View } from 'react-native'
-import LinearGradient from 'react-native-linear-gradient'
 
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getFormattedDateInUTC, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomLinearGradient, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { useTheme } from '@theme'
 import { DIALOG_STATE, RECENT_CLAIMS_MESSAGE_COMBINATIONS, REFUND_MESSAGE_TYPE, REFUND_REASONS_NOTATION } from '@constants'
 import { useStores } from '@models'
@@ -72,11 +71,11 @@ const PersonalisedTargetClaimedDetailRow: React.FunctionComponent<PersonalisedTa
         <CustomText style={styles.TourneyName}>{tournament}</CustomText>
         <View style={styles.DateContainer}>
           <CustomText style={styles.TourneyDate}>{formatDate(tournamentStartDate, DATE_FORMAT.DD_MMM_YYYY)}</CustomText>
-          <LinearGradient colors={gradient} style={styles.Gradient} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }}>
+          <CustomLinearGradient colors={gradient} style={styles.Gradient} start={{ x: 0, y: 0.5 }} end={{ x: 1, y: 0.5 }}>
             <CustomText style={styles.TourneyTime}>
               {getFormattedDateInUTC(tournamentStartDate, DATE_FORMAT.HH + ':' + DATE_FORMAT.MM, true)}
             </CustomText>
-          </LinearGradient>
+          </CustomLinearGradient>
         </View>
       </View>
       {

@@ -12,7 +12,7 @@ import Animated, {
 } from 'react-native-reanimated'
 
 import { useStores } from '@models'
-import { CircularProgress, CustomGradient, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CircularProgress, CustomLinearGradient, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { AppHaptics, DATE_FORMAT, Device, getCountDownTime, getFormattedDate, getFormattedDateInUTC, getMillis, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors } from '@theme'
 import { TOURNEY_TYPE } from '@constants'
@@ -259,11 +259,11 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
           <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} height={22} width={22} />
           {leaderboardData?.leaderboardId && remainingTimeLabel ? (
             <Animated.View style={[styles.timeContainer, animatedStyling]}>
-              <CustomGradient style={styles.timeInnerContainer} colors={['#1488CC', '#2B32B2']} useAngle={true} angle={90}>
+              <CustomLinearGradient style={styles.timeInnerContainer} colors={['#1488CC', '#2B32B2']} useAngle={true} angle={90}>
                 <CustomText style={styles.TimeText} numberOfLines={1}>
                   ENDS IN: {remainingTimeLabel}
                 </CustomText>
-              </CustomGradient>
+              </CustomLinearGradient>
             </Animated.View>
           ) : null}
         </CustomTouchableOpacity>

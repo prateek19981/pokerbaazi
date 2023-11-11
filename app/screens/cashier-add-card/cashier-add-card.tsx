@@ -47,7 +47,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const [errorMsgForCVV, setErrorMsgForCVV] = useState('')
   const { depositInProcess, onDeposit } = useDeposit()
   const [cardType, setCardType] = useState<PaymentMethodModes | ''>('')
-  const [isExpandible, setIsExpandible] = useState(false)
+  const [isExpandable, setIsExpandable] = useState(false)
   const [bottomSpace, setBottomSpace] = useState<BottomSpace>(BottomSpace.SheetClosed)
   const prevSixDigit = useRef('')
   const memoisedCard = useRef({})
@@ -109,7 +109,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const onSubmit = async () => {
     Keyboard.dismiss()
     const cardNo = cardNumber.replace(/\W/gi, '')
-    let hasError = false
+    let hasError:boolean
     // const expiryRegex = isPayU || isRazorPay ? REGEX.EXPIRY_DATE_WITH_FULL_YEAR : REGEX.EXPIRY_DATE
     // expiry check validation extracted
     hasError = isExpiryInvalid(expiry)
@@ -394,8 +394,8 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         <View style={styles.BottomSheetContianer}>
         {
           gstApplicableOnDeposit
-            ? <TotalAmountBottomSheetGst isExpandible={isExpandible} paymentMethod={cardType as PaymentMethodModes} onDepositPress={onSubmit} show={showTotalAmountBottomSheet} setBottomSpace={setBottomSpace} isPaymentEnabled={isPaymentEnabled} onInfoIconPress={onInfoIconPress}/>
-            : <TotalAmountBottomSheet isExpandible={isExpandible} paymentMethod={cardType as PaymentMethodModes} onDepositPress={onSubmit} show={showTotalAmountBottomSheet} setBottomSpace={setBottomSpace} isPaymentEnabled={isPaymentEnabled} onInfoIconPress={onInfoIconPress}/>
+            ? <TotalAmountBottomSheetGst isExpandable={isExpandable} paymentMethod={cardType as PaymentMethodModes} onDepositPress={onSubmit} show={showTotalAmountBottomSheet} setBottomSpace={setBottomSpace} isPaymentEnabled={isPaymentEnabled} onInfoIconPress={onInfoIconPress}/>
+            : <TotalAmountBottomSheet isExpandable={isExpandable} paymentMethod={cardType as PaymentMethodModes} onDepositPress={onSubmit} show={showTotalAmountBottomSheet} setBottomSpace={setBottomSpace} isPaymentEnabled={isPaymentEnabled} onInfoIconPress={onInfoIconPress}/>
         }
         </View>
         <BreakupInfoModal isVisible={showDepositBreakupModal} onHide={onBreakupModalHide} />

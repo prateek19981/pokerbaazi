@@ -1,6 +1,6 @@
 import React from 'react'
 import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getFormattedDate } from '@baazi-games/js-common-utils'
-import { CustomGradient, CustomImage, CustomText, CustomTouchableOpacity, CustomView, GradientText } from '@components'
+import { CustomLinearGradient, CustomImage, CustomText, CustomTouchableOpacity, CustomView, GradientText } from '@components'
 import { Text, View } from 'react-native'
 
 import { images } from '@utils'
@@ -88,10 +88,10 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         <Text style={styles.TimeText}>ENDS IN </Text>
         <Text style={styles.CountDownTimeText}>{countDownTime}</Text>
       </View> : null}
-      <CustomGradient colors={['#21D9BD', '#44A527']} useAngle={true} angle={45} style={[styles.rowDirection, styles.activeBadge]}>
+      <CustomLinearGradient colors={['#21D9BD', '#44A527']} useAngle={true} angle={45} style={[styles.rowDirection, styles.activeBadge]}>
         <CustomImage source={images['image_is_active']} height={10} width={20} resizeMode="contain" />
         <CustomText style={styles.TimeText}>LIVE</CustomText>
-      </CustomGradient>
+      </CustomLinearGradient>
 
       <LeaderboardButton navigation={navigation} {...props}/>
     </CustomView>

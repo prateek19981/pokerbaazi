@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react'
-import { CustomView, CustomText, CustomGradient, CustomPressable, CustomLottieView, Icon, CircularProgress, Tooltip } from '@components'
+import { CustomView, CustomText, CustomLinearGradient, CustomPressable, CustomLottieView, Icon, CircularProgress, Tooltip } from '@components'
 import { useTheme } from '@theme'
 import { makeStyles } from './missions-home-progress-card.styles'
 import { translate } from '@translate'
@@ -92,7 +92,7 @@ export const MissionsHomeProgressCard = observer(() => {
   return (
     <>
         <CustomView style={styles.Container}>
-          <CustomGradient angle={-90} useAngle={true} style={styles.DateTimeContainer} colors={DefaultGradientColors}>
+          <CustomLinearGradient angle={-90} useAngle={true} style={styles.DateTimeContainer} colors={DefaultGradientColors}>
           <Tooltip
           skipAndroidStatusBar={true}
           containerStyle={styles.DropDownContainer}
@@ -108,7 +108,7 @@ export const MissionsHomeProgressCard = observer(() => {
             <CustomText style={styles.EndsIn}>{`${translate("missions.endsOn")} - `}
               <CustomText style={[styles.EndsIn, styles.HighlightedText]}>{formatDate(endTime, DATE_FORMAT.DD_MM_YYYY_hh_mm_A)}</CustomText>
             </CustomText>
-          </CustomGradient>
+          </CustomLinearGradient>
           <CustomView style={styles.TitleAndProgressContainer}>
             <CustomView style={styles.ProgressContainer}>
                <CircularProgress
@@ -138,7 +138,7 @@ export const MissionsHomeProgressCard = observer(() => {
               )
             }
           </CustomView>
-          <CustomGradient angle={90} useAngle={true} style={styles.PrizeAndLottieContainer} colors={DefaultGradientColors}>
+          <CustomLinearGradient angle={90} useAngle={true} style={styles.PrizeAndLottieContainer} colors={DefaultGradientColors}>
             <CustomView style={styles.InnerContainer}>
               <CustomView style={styles.CoinLottie}>
                 <CustomLottieView source={CoinRupeeLottie} autoPlay={true} loop={true} />
@@ -164,7 +164,7 @@ export const MissionsHomeProgressCard = observer(() => {
               <CustomText style={styles.Text}>{translate("missions.viewAll")}</CustomText>
               <Icon style={styles.ArrowIcon} name={'arrow-up'} size={16} color={colors.palette.white}/>
             </CustomPressable>
-          </CustomGradient>
+          </CustomLinearGradient>
         </CustomView>
       </>
   )

@@ -1,17 +1,15 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
-
-import LinearGradient from 'react-native-linear-gradient'
-import confettiLottie from './assets/confetti.json'
-
-import { CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
-import { colors } from '@theme'
-
-import { styles } from './poker-tutorial-first-hand-ending-modal.styles'
 import { observer } from 'mobx-react-lite'
-import { translate } from '@translate'
+
+import { CustomLinearGradient, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { colors } from '@theme'
+import { translate } from '@translate'
 import { useStores } from '@models'
+
+import confettiLottie from './assets/confetti.json'
+import { styles } from './poker-tutorial-first-hand-ending-modal.styles'
 
 interface PokerTutorialFirstHandEndingModalProps {
   table?: any
@@ -20,7 +18,7 @@ interface PokerTutorialFirstHandEndingModalProps {
 
 export const PokerTutorialFirstHandEndingModal = observer(
   forwardRef((props: PokerTutorialFirstHandEndingModalProps, ref) => {
-    const { table, modals } = props
+    const { modals } = props
     const store = useStores()
     const firstRoundModalRef = useRef(null)
     const [loading, setLoading] = useState(false)
@@ -96,7 +94,7 @@ export const PokerTutorialFirstHandEndingModal = observer(
         containerStyle={styles.ModalContainer}
         slideDirection={'bottom'}
       >
-        <LinearGradient
+        <CustomLinearGradient
           colors={[colors.palette.purpleC29, colors.palette.purpleB63, colors.palette.purple43E]}
           start={{ x: 0, y: 0.25 }}
           end={{ x: 0, y: 1.0 }}
@@ -126,7 +124,7 @@ export const PokerTutorialFirstHandEndingModal = observer(
           <CustomTouchableOpacity style={styles.ButtonContainer} onPress={continueTutorial}>
             <CustomText style={styles.AnotherRound}>{translate('tutorial.playAnotherRound').toUpperCase()}</CustomText>
           </CustomTouchableOpacity>
-        </LinearGradient>
+        </CustomLinearGradient>
       </SwipeModal>
     )
   }),

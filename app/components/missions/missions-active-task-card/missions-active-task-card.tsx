@@ -4,7 +4,7 @@ import {
   CustomPressable,
   CustomText,
   CustomView,
-  CustomGradient,
+  CustomLinearGradient,
   Icon,
   Tooltip,
   CustomShimmerPlaceholder,
@@ -177,7 +177,7 @@ export const MissionsActiveTaskCard = (props: MissionsActiveTaskCardProps) => {
             </CustomView>
           ) : null}
         </CustomView>
-        <CustomGradient angle={90} useAngle={true} style={styles.CardBottom} colors={DefaultGradientColors}>
+        <CustomLinearGradient angle={90} useAngle={true} style={styles.CardBottom} colors={DefaultGradientColors}>
           <CustomView style={styles.InnerContainer}>
             <CustomView style={styles.CoinLottie}>
               <CustomLottieView source={CoinRupeeLottie} autoPlay={true} loop={true} />
@@ -217,7 +217,7 @@ export const MissionsActiveTaskCard = (props: MissionsActiveTaskCardProps) => {
               </CustomText>
             </CustomPressable>
           )}
-        </CustomGradient>
+        </CustomLinearGradient>
       </CustomView>
     </>
   )

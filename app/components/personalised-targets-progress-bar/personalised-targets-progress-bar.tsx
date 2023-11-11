@@ -1,13 +1,12 @@
 import React, { useEffect } from 'react'
 import { View } from 'react-native'
-import LinearGradient from 'react-native-linear-gradient'
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 
 import { colors } from '@theme'
-import { CustomImageBackground } from '@components'
+import { CustomLinearGradient, CustomImageBackground } from '@components'
 import { images, animateTiming } from '@utils'
 
 import { styles } from './personalised-targets-progress-bar.styles'
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 
 type ProgressBarProps = {
   progressPercentage: number
@@ -21,7 +20,7 @@ export const PersonalisedTargetsProgressBar = (props: ProgressBarProps) => {
   const ANIMATION_DURATION = 500
   const progress = Math.min(Math.max(progressPercentage, 0), 100)
   const animatedProgress = useSharedValue(0)
-  const AnimatedLinearGradient = Animated.createAnimatedComponent(LinearGradient)
+  const AnimatedLinearGradient = Animated.createAnimatedComponent(CustomLinearGradient)
   const animatedProgressStyle = useAnimatedStyle(() => {
     return {
       width: withDelay(ANIMATION_DURATION * 2, withTiming(`${(animatedProgress.value)}%`, {
@@ -57,7 +56,7 @@ export const PersonalisedTargetsProgressBar = (props: ProgressBarProps) => {
           </View>
         ) : (
           <View style={[styles.Container, progressBackgroundColor ? { backgroundColor: progressBackgroundColor } : null]}>
-            <LinearGradient
+            <CustomLinearGradient
               colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]}
               style={[styles.Progress, { width: `${progress || 0.0001}%` }]}
             />

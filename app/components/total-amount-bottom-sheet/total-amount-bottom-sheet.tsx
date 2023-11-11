@@ -1,25 +1,27 @@
 import React, { useEffect, useState } from 'react'
 import { Keyboard, TouchableOpacity, View } from 'react-native'
-import { CustomText, CustomTouchableOpacity, Icon } from '@components'
-import { useTheme } from '@theme'
-import { makeStyles } from './total-amount-bottom-sheet.styles'
-import LinearGradient from 'react-native-linear-gradient'
 import Animated, { SlideInDown } from 'react-native-reanimated'
-import Info from './assets/info-icon.svg'
+import Collapsible from 'react-native-collapsible'
+
+import { CustomLinearGradient, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import { useTheme } from '@theme'
 import { BottomSpace, PaymentMethodModes } from '@constants'
 import { useStores } from '@models'
-import Collapsible from 'react-native-collapsible'
-import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from '../deposit-breakup/assets'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
+import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from '../deposit-breakup/assets'
+import Info from './assets/info-icon.svg'
+
+import { makeStyles } from './total-amount-bottom-sheet.styles'
+
 export const TotalAmountBottomSheet = (props: TotalAmountBottomSheetProps) => {
-  const { onDepositPress, paymentMethod, isExpandible = true, show, setBottomSpace, isPaymentEnabled = true } = props
+  const { onDepositPress, paymentMethod, isExpandable = true, show, setBottomSpace, isPaymentEnabled = true } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
   const { gatewayFees }: { gatewayFees: GatewayFees } = store.PaymentStore
 
-  const getDepositDatafrom = (gatewayFees: GatewayFees) => {
+  const getDepositDataFrom = (gatewayFees: GatewayFees) => {
     let gatewayFee: {
       feeRate: number
       discFeeRate: number
@@ -103,7 +105,7 @@ export const TotalAmountBottomSheet = (props: TotalAmountBottomSheetProps) => {
     } : null
   }
 
-  const depositData = getDepositDatafrom(gatewayFees)
+  const depositData = getDepositDataFrom(gatewayFees)
   const userAmountForInvalidPaymentMethod = depositData?.total
 
   const { processingFeesRate = 0, processingFees = 0, mode = 0, gstOnProcessingFee = 0, gstOnProcessingFeeRate = 0 } = depositData?.processingFeeBreakup || {}
@@ -126,11 +128,11 @@ export const TotalAmountBottomSheet = (props: TotalAmountBottomSheetProps) => {
   }
 
   useEffect(() => {
-    if (!show || !isExpandible) {
+    if (!show || !isExpandable) {
       setShowTotalSummary(false)
       setShowProcessingSummary(false)
     }
-  }, [show, isExpandible])
+  }, [show, isExpandable])
 
   useEffect(() => {
     if (!showTotalSummary) {
@@ -227,7 +229,7 @@ export const TotalAmountBottomSheet = (props: TotalAmountBottomSheetProps) => {
             </Collapsible>
 
             {ifLimitedOffer ? (
-              <LinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.LimitedOfferGradientContainer}>
+              <CustomLinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.LimitedOfferGradientContainer}>
                 <View style={styles.DefaultSummaryContainer}>
                   <CustomText numberOfLines={1} style={styles.LimitedOfferHeadingStyle}>
                     Limited period offer for select users
@@ -238,7 +240,7 @@ export const TotalAmountBottomSheet = (props: TotalAmountBottomSheetProps) => {
                     {depositData.limitedOffer}
                   </CustomText>
                 </View>
-              </LinearGradient>
+              </CustomLinearGradient>
             ) : null}
 
             <View style={styles.LineSepratorPadding}>
@@ -288,7 +290,7 @@ interface TotalAmountBottomSheetProps {
   show: boolean
   paymentMethod: PaymentMethodModes | 'unknown'
   onDepositPress: any
-  isExpandible?: boolean
+  isExpandable?: boolean
   setBottomSpace: React.Dispatch<React.SetStateAction<BottomSpace>>
   isPaymentEnabled?: boolean
   onInfoIconPress: () => void

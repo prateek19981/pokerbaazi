@@ -1,7 +1,7 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CardView, CustomGradient, CustomImage, CustomText, Icon } from '@components'
+import { CardView, CustomLinearGradient, CustomImage, CustomText, Icon } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -61,9 +61,9 @@ export const CashGameItem = (props) => {
       <View style={styles.HeaderContainer}>
         <View style={styles.HeaderIconContainer}>
           {miniGamesTypeId === 21
-            ? <CustomGradient colors={superHoldemColors} style={styles.SuperHoldemType} useAngle={true} angle={90}>
+            ? <CustomLinearGradient colors={superHoldemColors} style={styles.SuperHoldemType} useAngle={true} angle={90}>
           <CustomText style={styles.SuperTag}>{GameVariants[miniGamesTypeId]}</CustomText>
-        </CustomGradient>
+        </CustomLinearGradient>
             : <CustomText style={[styles.MiniGameTypeTag, GameVariantColorPresets[miniGamesTypeId]]}>{GameVariants[miniGamesTypeId] || 'NA'}</CustomText>}
           {isZoomGame && <CustomImage source={images['image_flash_logo']} style={styles.ZoomTag} />}
           {isAllInFold && <CustomImage source={images['image_aof_tag']} style={styles.AofTag} />}

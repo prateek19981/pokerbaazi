@@ -1,15 +1,18 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Keyboard, TouchableOpacity, View } from 'react-native'
-import { CustomButton, CustomGradient, CustomImage, CustomKeyboardAvoidingView, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
-import { useTheme } from '@theme'
-import { makeStyles } from './deposit-bottom-sheet.styles'
+import { Keyboard, View } from 'react-native'
 import Animated, { SlideInDown } from 'react-native-reanimated'
+
+import { CustomButton, CustomLinearGradient, CustomImage, CustomKeyboardAvoidingView, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, Icon } from '@components'
+import { Device, getCardImage, getCardType, getCardTypeFormLogo, images, payOptionImageName } from '@utils'
+import { useTheme } from '@theme'
 import { PaymentMethodModes } from '@constants'
 import { useStores } from '@models'
-import { Device, getCardImage, getCardType, getCardTypeFormLogo, images, payOptionImageName } from '@utils'
+
 import { BetterCVVInput } from '../../../cashier-add-cash-method/components/added-card-list/added-card-list'
 import HurrayLottie from '../../../../components/total-amount-bottom-sheet-gst/assets/hurray.json'
 import CelebrationIcon from '../../../cashier-add-cash-method/assets/celebration-icon.svg'
+
+import { makeStyles } from './deposit-bottom-sheet.styles'
 
 export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
   const { onDepositPress, show, netPayAmount, paymentMode, setCvv, showCvv, onPayUsingPress, gstBonus, isPaymentEnabled, isDepositLoading } = props
@@ -54,7 +57,7 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
       {show ? (<Animated.View entering={SlideInDown.springify().damping(17)} style={styles.SheetContainer}>
         <CustomTouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()} style={styles.SheetView}>
           {/* <Collapsible collapsed={!gstBonus}> */}
-          <CustomGradient
+          <CustomLinearGradient
             colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']}
             angle={180}
             style={styles.GstPaidContainer}
@@ -64,7 +67,7 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
               <CustomLottieView source={HurrayLottie} style={styles.HurrayLottie} resizeMode="contain" autoPlay />
             </CustomView>
             <CustomText style={styles.GstPaidText}>{`₹${gstBonus} GST paid by PokerBaazi on your behalf`}</CustomText>
-          </CustomGradient>
+          </CustomLinearGradient>
           {/* </Collapsible> */}
           <CustomView style={styles.AmountAndMethodContainer}>
             <CustomView style={styles.TotalAmountContainer}>
@@ -121,87 +124,14 @@ interface DepositBottomSheetProps {
   show: boolean
   paymentMethod: PaymentMethodModes | 'unknown'
   onDepositPress: any
-  isExpandible?: boolean
+  isExpandable?: boolean
   onPayUsingPress: () => void
   netPayAmount: string
   gstBonus: number
   paymentMode?: any
   showCvv?: boolean
-  setCvv?: (...args) => void
+  setCvv?: (...args: any) => void
   isPaymentEnabled: boolean
   isValidDepositAmount: boolean
   isDepositLoading: boolean
-}
-
-interface GatewayFees {
-  cc: {
-    depositFee: number
-    discDepositFee: number
-    discFeeRate: number
-    feeRate: number
-    gstOnDepositFee: number
-    gstOnDiscDepositFee: number
-    maxCap: number
-    totalAmountWithDiscFeeGst: number
-    totalAmountWithFeeGst: number
-  }
-  dc: {
-    depositFee: number
-    discDepositFee: number
-    discFeeRate: number
-    feeRate: number
-    gstOnDepositFee: number
-    gstOnDiscDepositFee: number
-    maxCap: number
-    totalAmountWithDiscFeeGst: number
-    totalAmountWithFeeGst: number
-  }
-  nb: {
-    depositFee: number
-    discDepositFee: number
-    discFeeRate: number
-    feeRate: number
-    gstOnDepositFee: number
-    gstOnDiscDepositFee: number
-    maxCap: number
-    totalAmountWithDiscFeeGst: number
-    totalAmountWithFeeGst: number
-  }
-  upi: {
-    depositFee: number
-    discDepositFee: number
-    discFeeRate: number
-    feeRate: number
-    gstOnDepositFee: number
-    gstOnDiscDepositFee: number
-    maxCap: number
-    totalAmountWithDiscFeeGst: number
-    totalAmountWithFeeGst: number
-  }
-  wallet: {
-    depositFee: number
-    discDepositFee: number
-    discFeeRate: number
-    feeRate: number
-    gstOnDepositFee: number
-    gstOnDiscDepositFee: number
-    maxCap: number
-    totalAmountWithDiscFeeGst: number
-    totalAmountWithFeeGst: number
-  }
-  feeGstRate: number
-  requestedAmount: number
-}
-interface Gst{
-  rate: number;
-  refundRate: number;
-  amount: number;
-  amountToBeRefunded: number;
-  refundBalanceType: number;
-}
-interface PaymentStoreForBottomSheet{
-  gatewayFees: GatewayFees;
-  gstApplicableOnDeposit: boolean;
-  amountToBeCredited: number;
-  gst: Gst;
 }

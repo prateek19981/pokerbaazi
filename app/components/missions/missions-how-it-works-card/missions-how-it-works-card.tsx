@@ -1,5 +1,5 @@
 import React from 'react'
-import { CustomGradient, CustomImage, CustomText, CustomView, Icon } from '@components'
+import { CustomLinearGradient, CustomImage, CustomText, CustomView, Icon } from '@components'
 import { makeStyles } from './missions-how-it-works-card.styles'
 import { useTheme } from '@theme'
 import { images } from '@utils'
@@ -11,14 +11,14 @@ export const MissionsHowItWorksCard = () => {
   return (
     <CustomView style={styles.Container}>
       <CustomView style={styles.Header}>
-        <CustomGradient
+        <CustomLinearGradient
           angle={90}
           useAngle={true}
           colors={[colors.palette.grey18, colors.palette.greyBC]}
           style={styles.Strike}
         />
         <CustomText style={styles.Heading}>{translate("missions.howItWorks")}</CustomText>
-        <CustomGradient
+        <CustomLinearGradient
           angle={-90}
           useAngle={true}
           colors={[colors.palette.grey18, colors.palette.greyBC]}

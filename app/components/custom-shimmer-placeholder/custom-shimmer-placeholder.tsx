@@ -2,8 +2,8 @@ import React, { FunctionComponent, useEffect, useRef } from 'react'
 import { Animated, Easing, View } from 'react-native'
 import { useTheme } from '@theme'
 import { makeStyles } from './custom-shimmer-placeholder.styles'
-import LinearGradient from 'react-native-linear-gradient'
 import ShimmerPlaceHolder from 'react-native-shimmer-placeholder'
+import { CustomLinearGradient } from '../custom-linear-gradient'
 
 export enum ShimmerType {
   SHIMMER = 'shimmer',
@@ -121,7 +121,7 @@ const DefaultShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholderProps
     return (
       <ShimmerPlaceHolder
         delay={delay}
-        LinearGradient={LinearGradient}
+        LinearGradient={CustomLinearGradient}
         style={[styles.ShimmerContainer, style]}
         shimmerColors={shimmerColors}
         isInteraction={isInteraction}
@@ -137,7 +137,7 @@ const DefaultShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholderProps
               <ShimmerPlaceHolder
                 key={index}
                 delay={index * incrementalDelay}
-                LinearGradient={LinearGradient}
+                LinearGradient={CustomLinearGradient}
                 style={[styles.ShimmerContainer, style]}
                 shimmerColors={shimmerColors}
                 isInteraction={isInteraction}

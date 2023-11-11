@@ -7,7 +7,7 @@ import { colors, useTheme } from "@theme"
 import { AudioPlayer, Device, insertPlotlineWidgets, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from "@translate"
 import { useStores } from "@models"
-import { GAME_LIST_TYPE, GameVariants, PLOTLINE_WIDGET_TYPE } from '@constants'
+import { GAME_LIST_TYPE, GameVariants, PLOTLINE_WIDGET_TYPE, TourneyType } from '@constants'
 import { config } from "@config"
 
 import { CustomFlashList } from "../custom-flash-list"
@@ -15,7 +15,7 @@ import { SngListCompact } from "../sng"
 import { CustomText, CustomTouchableOpacity, CustomPlotlineWidget } from "@components"
 import { CustomShimmerPlaceholder } from "../custom-shimmer-placeholder"
 import { TourneyListItem } from "../tourney-list-item"
-import { CustomGradient } from "../custom-gradient"
+import { CustomLinearGradient } from "../custom-linear-gradient"
 import { TinyCarouselReanimated } from "../carousel-reanimated"
 import { Icon } from '../icon'
 
@@ -139,7 +139,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
     const startingLater = []
     const finished = []
 
-    tourneyList.forEach((item) => {
+    tourneyList.forEach((item: { status: number; startTime: number }) => {
       if (item.status === 8) {
         lateReg.push({ itemType: TITLE.NO_TITLE, ...item })
       }
@@ -195,7 +195,7 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
       }
     }
 
-    let plotlineTourneyListWidgets = []
+    let plotlineTourneyListWidgets: any[]
     switch (listType) {
       case GAME_LIST_TYPE.TOURNAMENT:
         plotlineTourneyListWidgets = tournamentListWidgets
@@ -214,22 +214,30 @@ const TourneyListComponent: FunctionComponent<TourneysListProps> = props => {
 
   }, [tourneyList])
 
-  const getSectionTitle = (title) => (
-    titleDetails[title]
-      ? <CustomGradient
-          testID={`games-lobby-tournaments-section-header-${title}`}
-          colors={isDark ? titleDetails[title].darkStyle.background : titleDetails[title].lightStyle.background}
-          useAngle={true}
-          angle={90}
-          style={styles.Content}
+  const getSectionTitle = (title: string) =>
+    titleDetails[title] ? (
+      <CustomLinearGradient
+        testID={`games-lobby-tournaments-section-header-${title}`}
+        colors={isDark ? titleDetails[title].darkStyle.background : titleDetails[title].lightStyle.background}
+        useAngle={true}
+        angle={90}
+        style={styles.Content}
+      >
+        <Icon
+          name={titleDetails[title].icon}
+          size={20}
+          style={styles.ContentIcon}
+          color={isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color}
+        />
+        <CustomText
+          style={[styles.ContentValue, { color: isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color }]}
         >
-          <Icon name={titleDetails[title].icon} size={20} style={styles.ContentIcon} color={isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color}/>
-          <CustomText style={[styles.ContentValue, { color: isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color }]}>{titleDetails[title].title}</CustomText>
-        </CustomGradient>
-      : null
-  )
+          {titleDetails[title].title}
+        </CustomText>
+      </CustomLinearGradient>
+    ) : null
 
-  const onTourneyPress = useRef((tourney) => {
+  const onTourneyPress = useRef((tourney: TourneyType) => {
     AudioPlayer.playClickSound()
     trackCustomEventFirebase(TRACK_EVENTS.TOURNAMENT_SELECTED, store.AuthStore,
       {
