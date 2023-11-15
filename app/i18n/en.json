@@ -728,7 +728,7 @@
     "lockedAmountInfoHeader": "Locked Balance",
     "lockedAmountInfoMessage": "The amount that will be available to withdraw as the coin criteria associated with bonus code used is met",
     "lockedFtdBonusInfoHeader": "Releasable Bonus",
-    "lockedFtdBonusInfoMessage": "The bonus that will be available to withdraw as the coin criteria associated with bonus code used is met",
+    "lockedFtdBonusInfoMessage": "This bonus is released incrementally to your Withdrawable Balance based on your gameplay and coins generation.",
     "promoBalance": "Bonus Cash",
     "statusMyTransactions": "You can always check the status of your transactions in the My Transactions screen",
     "commissionDisclaimer": "NOTE: As per Government regulations all cash leaderboard prizes will be credited in your Winnings",

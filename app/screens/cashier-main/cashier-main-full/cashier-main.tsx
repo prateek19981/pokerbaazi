@@ -482,10 +482,11 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
             <View style={styles.WithdrawContainer} testID='withdrawable-balance'>
               <View testID='withdrawable-balance-1'>
                 <View style={styles.Flex}>
-                  <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')}`}</CustomText>
+                  <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')} `}</CustomText>
                   <AnimatedNumber
                     value={convertNumberToCommasKLC(withdrawable, false, true)}
                     numberStyle={styles.UnusedAmount}
+                    decimalStyle={styles.DecimalCommaText}
                     height={20}
                     duration={rewardsTransferSuccess ? NUMBER_ANIMATION_DURATION : 0}
                     animateOnLoad={false}

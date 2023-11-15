@@ -20,10 +20,10 @@ import {
   SwipeModal,
   TinyCarouselReanimated
 } from '@components'
-import { addCommasToNumber, convertNumberToCommasKLC, debounce, Device, formatNumber, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, debounce, Device, formatNumber, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { BottomSpace, LimitToOriginalStoreType, LimitType, PaymentMethodModes, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, SelectionPaymentType, UserActions } from '@constants'
+import { LimitToOriginalStoreType, LimitType, PaymentMethodModes, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, SelectionPaymentType, UserActions } from '@constants'
 import { config } from '@config'
 
 import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
@@ -197,10 +197,6 @@ const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRout
     setIsDepositLoading(false)
   }
 
-  const Divider = ({ style = {} }) => {
-    return <CustomView style={[styles.Divider, style]} />
-  }
-
   const onClickErrorNudge = () => {
     if (isKycVerified) {
       navigation.navigate('ResponsibleGaming')
@@ -225,7 +221,7 @@ const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRout
         } else {
           errorMessageHeading = isLimitExceededInitiallly ? `${LimitType[typeAmount]} transaction amount limit exhausted` : `Deposit an amount upto `
           errorMessageHeadingBoldPart = !isLimitExceededInitiallly ? `₹${addCommasToNumber(Math.min(available - consumed, perTxnLimit))}` : ''
-          errorMessageHeadingLastPart = !isLimitExceededInitiallly ? '\nor increase your deposit limit' : ''
+          errorMessageHeadingLastPart = !isLimitExceededInitiallly ? ' or increase your deposit limit' : ''
           errorMessageSubHeading = ''
         }
       } else {
@@ -362,110 +358,7 @@ const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRout
       </CustomText>
     </CustomView>
   )
-
-  // return (
-  //   <CardView style={styles.MainCardView}>
-  //     <View style={styles.CouponContainer}>
-  //       <BetterInput
-  //         style={styles.TextInput}
-  //         placeholderStyle={styles.TitleStyle}
-  //         containerStyle={styles.BetterInputContainer}
-  //         placeholderY={22}
-  //         maxLength={8}
-  //         placeholder={'Amount'}
-  //         value={amountDisplayValue(value)}
-  //         returnKeyType={'done'}
-  //         isUnderline={false}
-  //         leftIcon={<CustomText style={styles.MobilePrefixStaticText}>{'\u20B9'}</CustomText>}
-  //         onChangeText={onAmountChanged}
-  //         setValue={onChangeText}
-  //         defaultValue={defaultValue}
-  //         keyboardType={'number-pad'}
-  //         rightIcon={
-  //           appliedDepositCode ? (
-  //             <View style={styles.CouponView}>
-  //               <CustomText style={styles.CouponCodeText} numberOfLines={1}>{appliedDepositCode}</CustomText>
-  //               <CustomTouchableOpacity onPress={() => store.PaymentStore.updateAppliedDepositCode('')} style={styles.CrossButtonView}>
-  //                 <Icon name={'header-cross-filled'} size={14} color={colors.inverseBlackWhiteColor} />
-  //               </CustomTouchableOpacity>
-  //             </View>
-  //           ) : (
-  //             <CustomTouchableOpacity onPress={() => navigation.navigate('CashierOffers')}>
-  //               <CustomText style={styles.CouponCodeApplyText}>Apply Offer</CustomText>
-  //             </CustomTouchableOpacity>
-  //           )
-  //         }
-  //         contextMenuHidden={true}
-  //       />
-  //     </View>
-
-  //     <View style={styles.SeparatorView} />
-
-  //     <View style={styles.AddDefaultMoneyContainer}>
-  //       {(amountSuggestions || suggestedAddCashAmounts).map((item, index) => {
-  //         return (
-  //           <CustomTouchableOpacity
-  //             key={index}
-  //             onPress={() => pushDefaultValue(String(item.amount || item))}
-  //             style={styles.AddDefaultMoneyView}
-  //           >
-  //             <CustomText style={styles.AddDefaultMoneyText}>
-  //               {'\u20B9'}{convertNumberToCommasKLC(item.amount || item, false, true)}
-  //             </CustomText>
-  //           </CustomTouchableOpacity>
-  //         )
-  //       })}
-  //     </View>
-
-  //     <CustomPressable animated={true} style={styles.AddCashButton} onPress={onAddCash}>
-  //       <CustomText style={styles.AddCashText}>ADD CASH</CustomText>
-  //     </CustomPressable>
-
-  //     <CustomText style={styles.DescriptiveText}>
-  //       By clicking on Add Cash you agree that you are 18+ years of age, will play responsibly and abide by PokerBaazi’s
-  //       <CustomText
-  //         style={styles.DescriptiveRedText}
-  //         onPress={() => navigation.navigate('BrowserView', { uri: config.TERMS_OF_USE, title: 'Terms of Use' })}
-  //       >
-  //         {' '}
-  //         terms and conditions
-  //       </CustomText>
-  //     </CustomText>
-  //   </CardView>
-  // )
 })
-
-const ResponsibleGamingCard = () => {
-
-  const navigation = useNavigation()
-
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-
-  const navigateTo = (screenName) => {
-    navigation.navigate(screenName)
-  }
-
-  return (
-    <CardView isTouchable={true} style={styles.SmallCardView} onPress={() => navigateTo('ResponsibleGaming')}>
-      <View style={styles.SpaceBetweenRow}>
-        <View style={styles.SpaceBetweenRow}>
-          <View style={styles.CardIconOffsetContainer}>
-            <CustomImage source={images['image_lock']} style={styles.CardIconOffset} />
-          </View>
-          {/* <LockIcon style={styles.CardIconOffset} /> */}
-          <View style={styles.ButtonTextContainer}>
-            <CustomText style={styles.OtherGreyStaticText}>Deposit Limits</CustomText>
-            <CustomText style={styles.OtherGreySubText}>Set your deposit limits</CustomText>
-          </View>
-        </View>
-        <View style={styles.ArrowContainer}>
-          <View style={styles.Arrow} />
-        </View>
-      </View>
-    </CardView>
-  )
-}
 
 const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDepositLoading, setIsDepositLoading, onDeposit }: any) => {
   const store = useStores()
@@ -484,16 +377,16 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   const horizontalListRef = useRef(null)
 
   const { allPromoCards } = store.PromoCardStore
-  const { totalBalance, availableLimit, minimumDeposit } = store.CashierStore
+  const { totalBalance, minimumDeposit } = store.CashierStore
   const { kycRemainingSteps } = store.UserStore
 
-  const { appliedDepositCode, minDepositForAppliedCode, amountSuggestions, depositLimits, gstRate, gstRefundRate, gatewayFee, kycStatus, upiList, bankList, walletsList, savedCardsList, selectedPaymentMode, isValidateDepositAmountLoading } = store.PaymentStore
-  const { feeRate, discFeeRate, feeGstRate, lastPaymentMode, lastPaymentModeDetails } = gatewayFee
+  const { appliedDepositCode, minDepositForAppliedCode, depositLimits, gstRate, gstRefundRate, gatewayFee, kycStatus, upiList, bankList, walletsList, savedCardsList, selectedPaymentMode } = store.PaymentStore
+  const { discFeeRate, feeGstRate, lastPaymentMode, lastPaymentModeDetails } = gatewayFee
 
   const { available, consumed, availableCount, consumedCount, typeCount, typeAmount, perTxnLimit } = depositLimits
   // const { available, consumed, availableCount, consumedCount } = { available: 1000, consumed: 1000, availableCount: 5, consumedCount: 2 }
 
-  const { paymentMethodForBottomSheet, showTotalPaybleAmount = true } = store.CashierStore
+  const { paymentMethodForBottomSheet } = store.CashierStore
 
   const featuredPromoCards = allPromoCards.filter(item => item.code && (['MY OFFER', 'FEATURED'].includes(item.couponTag)))
 
@@ -569,7 +462,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
     trackEventCleverTap(TRACK_EVENTS.GST_ON_DEPOSIT_CLICKED, store.AuthStore, { source: store.NavigationState.currentRouteName || "" })
     navigation.navigate('BrowserView', {
       uri: config.FAQ_GST,
-      title: 'FAQ GST',
+      title: 'GST on Deposits',
       showCross: true,
     })
   }
@@ -642,7 +535,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
         })
         break
       case PaymentMethodSections.CARD:
-        if (/^[0-9]{3,4}$/.test(cvv) || paymentMode?.cvvLessSupport) {
+        if (/^[0-9]{3,4}$/.test(cvv)) {
           store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.CARD)
           trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
             clicked_item_text: paymentMode?.name || PaymentMethods.CARD,
@@ -680,33 +573,6 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
     }
     await handleDeposit()
     setIsDepositLoading(false)
-    // if (+value < minimumDeposit || +value < minDepositForAppliedCode) {
-    //   store.ToasterStore.showSnackbar({
-    //     id: ScreenId,
-    //     status: SNACKBAR_STATUS.ERROR,
-    //     error: 'accountApi.addCashMinimumDepositValidation',
-    //     dynamicValues: { AMOUNT: Math.max(minDepositForAppliedCode, minimumDeposit) },
-    //   })
-    // } else {
-    //   const isValid = await store.PaymentStore.validateDepositAmount()
-    //   if (isValid) {
-    //     trackEventCleverTap(TRACK_EVENTS.DEPOSIT_ATTEMPT, store.AuthStore, { amount: store.PaymentStore.amount }, true)
-    //     appliedDepositCode && trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_SUCCESS, store.AuthStore, {
-    //       clicked_item_text: 'Add Cash',
-    //       deposit_code: appliedDepositCode
-    //     })
-    //     if (changeMethod) {
-    //       navigation.navigate('CashierAddCashMethod', { goBackRoute, goBackRouteParams })
-    //       return
-    //     }
-    //     await handleDeposit()
-    //   } else {
-    //     appliedDepositCode && trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_FAILED, store.AuthStore, {
-    //       clicked_item_text: 'Add Cash',
-    //       deposit_code: appliedDepositCode
-    //     })
-    //   }
-    // }
   }
 
   const renderWelcomeCarousel = useCallback(({ item }) => {
@@ -792,7 +658,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
             </CustomText>
           </View>
         </View>
-        <AddCashCardView isDepositLoading={isDepositLoading} setIsDepositLoading={setIsDepositLoading} paymentMode={paymentMode} appliedCodeError={appliedCodeError} isKycVerified={!(!kycStatus || kycRemainingSteps.kycRemainingStep)} isValidDepositAmount={isValidDepositAmount} isLimitExceeded={isLimitExceeded} isLimitExceededInitiallly={isLimitExceededInitiallly} value={value} onChangeText={onChangeText} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} amountPlaceholder={`${available - consumed > minimumDeposit ? `Amount (${'\u20B9'}${minimumDeposit}-${'\u20B9'}${convertNumberToCommasKLC(Math.min(perTxnLimit, available - consumed), false, true)})` : 'Enter Amount'}`}/>
+        <AddCashCardView isDepositLoading={isDepositLoading} setIsDepositLoading={setIsDepositLoading} paymentMode={paymentMode} appliedCodeError={appliedCodeError} isKycVerified={!(!kycStatus || kycRemainingSteps.kycRemainingStep)} isValidDepositAmount={isValidDepositAmount} isLimitExceeded={isLimitExceeded} isLimitExceededInitiallly={isLimitExceededInitiallly} value={value} onChangeText={onChangeText} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} amountPlaceholder={`${available - consumed > minimumDeposit ? `Amount (${'\u20B9'}${minimumDeposit} - ${'\u20B9'}${convertNumberToCommasKLC(Math.min(perTxnLimit, available - consumed), false, true)})` : 'Enter Amount'}`}/>
         {banners ? <TinyCarouselReanimated items={banners} from={'CashierAddCash'} showHowToPlay={false} showLb={false} paginationStyle={styles.PaginationStyle} /> : null}
         {
           promoCards?.length ? (
@@ -884,13 +750,13 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
           <DepositBottomSheet
             paymentMode={paymentMode}
             onDepositPress={() => onAddCash(false)}
-            showCvv={lastPaymentMode === PaymentMethodSections.CARD && !paymentMode?.cvvLessSupport} setCvv={setCvv}
+            showCvv={lastPaymentMode === PaymentMethodSections.CARD} setCvv={setCvv}
             onPayUsingPress={() => onAddCash(true)}
             netPayAmount={addCommasToNumber(parseFloat((amountYouWillGet + totalProcessingFee).toFixed(2)))}
             gstBonus={gstToBeRefunded}
             paymentMethod = {paymentMethodForBottomSheet}
             show={isValidDepositAmount && paymentMode && !appliedCodeError}
-            isPaymentEnabled = {!(lastPaymentMode === PaymentMethodSections.CARD && (paymentMode?.cvvLessSupport ? false : !cvv))}
+            isPaymentEnabled = {!(lastPaymentMode === PaymentMethodSections.CARD && !cvv)}
             isValidDepositAmount = {isValidDepositAmount}
             isDepositLoading={isDepositLoading}
           />
@@ -911,7 +777,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [fetchingDepositLimits, setFetchingDepositLimits] = useState(false)
   const [isDepositLoading, setIsDepositLoading] = useState(false)
 
-  const { isValidateDepositAmountLoading, paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits } = store.PaymentStore
+  const { paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits } = store.PaymentStore
   const { personalInformation, isUpdatingProfileDetails, kycRemainingSteps } = store.UserStore
   const { originalStore } = store.ResponsibleGamingStore.DepositLimitStore
 
@@ -929,7 +795,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     goBackRouteParams
   } = route.params || {}
 
-  const { depositInProcess, isDepositInitiated, onDeposit } = useDeposit()
+  const { depositInProcess, onDeposit } = useDeposit()
 
   const amount = parseInt(route.params?.amount) || ''
 
@@ -1016,7 +882,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     }
   }
   const errorListener = useCallback(async (error) => {
-    Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${error?.customError}`)
+    Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${JSON.stringify(error)}`)
     await store.PaymentStore.clearPaymentState(false)
     await onPaymentGatewayResponse(error)
   }, [])

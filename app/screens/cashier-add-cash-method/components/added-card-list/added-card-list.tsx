@@ -134,7 +134,7 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                     {isSelected ? <Checked /> : null}
                   </View>
                 </View>
-                <BetterCVVInput shouldShowCVV={shouldShowCVV && !card.cvvLessSupport} updateCvv={(cvv) => updateCvv(card, cvv)} />
+                <BetterCVVInput shouldShowCVV={shouldShowCVV} updateCvv={(cvv) => updateCvv(card, cvv)} />
 
               </View>
             </ScrollableItem>

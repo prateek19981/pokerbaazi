@@ -149,8 +149,8 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
     }
   }
 
-  const enableExpand = () => setIsExpandible(true)
-  const disableExpand = () => setIsExpandible(false)
+  const enableExpand = () => setIsExpandable(true)
+  const disableExpand = () => setIsExpandable(false)
 
   const setFormattedExpiry = (text) => {
     const length = text.length

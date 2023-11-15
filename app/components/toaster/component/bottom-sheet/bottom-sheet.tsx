@@ -3,7 +3,7 @@ import BottomSheet from '@gorhom/bottom-sheet'
 
 import { useTheme } from '@theme'
 import { makeStyles } from './bottom-sheet.style'
-import { ImageStyle, TextStyle, View, ViewStyle } from 'react-native'
+import { ImageStyle, TextStyle, View, ViewStyle, useWindowDimensions } from 'react-native'
 import { CustomImage, CustomPressable, CustomText } from '@components'
 import { AppHaptics, images } from '@utils'
 import { useStores } from '@models'
@@ -23,11 +23,12 @@ interface BottomSheetProps {
 }
 
 export const BottomSheetDialog: React.FunctionComponent<BottomSheetProps> = (props) => {
+  const { scale } = useWindowDimensions()
   const {
     header,
     message,
     image,
-    snaps = ['20%'],
+    snaps = [scale > 2 ? '20%' : '25%'],
     remove,
     containerStyle = {},
     indicatorStyle = {},

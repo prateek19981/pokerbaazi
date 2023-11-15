@@ -191,7 +191,11 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     color: colors.palette.white,
     lineHeight: 20
   } as TextStyle,
-
+  DecimalCommaText: {
+    fontSize: 10,
+    color: colors.inverseWhiteBlackColor,
+    height: '100%',
+  } as TextStyle,
   InfoContainer: {
     flexDirection: 'row',
     alignItems: 'center',

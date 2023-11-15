@@ -13,6 +13,7 @@ interface AnimatedNumberProps {
   duration?: number
   animateOnLoad?: boolean
   numberStyle?: TextStyle
+  decimalStyle?: TextStyle
   containerStyle?: ViewStyle
   onAnimationFinished?: () => void
 }
@@ -47,7 +48,7 @@ const NumberElement = ({ value, height, numberStyle, duration = 500, animateOnLo
 }
 
 const AnimatedNumberComponent = (props: AnimatedNumberProps) => {
-  const { value, height, duration, animateOnLoad, containerStyle, numberStyle, onAnimationFinished } = props
+  const { value, height, duration, animateOnLoad, containerStyle, numberStyle, decimalStyle, onAnimationFinished } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -77,7 +78,7 @@ const AnimatedNumberComponent = (props: AnimatedNumberProps) => {
             return (<NumberElement key={`${index}`} value={item} height={finalHeight} numberStyle={numberStyle} duration={duration} animateOnLoad={animateOnLoad} onAnimationFinished={onNumberUpdated}/>)
           } else {
             const isCommaOrDecimal = [',', '.'].includes(item)
-            return <CustomText key={`${index}`} style={[isCommaOrDecimal ? styles.DecimalCommaText : styles.NumberText, numberStyle]}>{item}</CustomText>
+            return <CustomText key={`${index}`} style={[isCommaOrDecimal ? decimalStyle || styles.DecimalCommaText : styles.NumberText, numberStyle]}>{item}</CustomText>
           }
         })
       }

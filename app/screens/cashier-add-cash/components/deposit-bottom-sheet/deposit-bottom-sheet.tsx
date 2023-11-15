@@ -81,7 +81,7 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
                 <CustomView style={styles.RowCenter}>
                   {CardImage ? <CardImage style={styles.CardImage}/> : <CustomImage height={20} width={20} source={imageSource} resizeMode={'contain'} /> }
                   <CustomText numberOfLines={1} style={styles.TotalValueWithDiscount}>
-                    {' ' + paymentMode?.name}
+                    {' ' + (paymentMode?.cardNo || paymentMode?.name)}
                   </CustomText>
                 </CustomView>
               </CustomTouchableOpacity>
