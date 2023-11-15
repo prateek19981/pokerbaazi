@@ -1,6 +1,7 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { fonts } from '@theme'
+import { FILTERS_CONTAINER_HEIGHT } from '../../../home-sit-and-go/home-sit-and-go.styles'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
@@ -19,7 +20,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
     backgroundColor: colors.screenBackgroundColorHigh,
     paddingHorizontal: 20,
-    paddingTop: 0
+    paddingTop: FILTERS_CONTAINER_HEIGHT
   } as ViewStyle,
 
   Content: {
@@ -41,5 +42,32 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     color: colors.tournamentSectionHeaderTextColor,
   } as TextStyle,
+
+  HeaderContainer: {
+    paddingTop: FILTERS_CONTAINER_HEIGHT
+  } as ViewStyle,
+
+  FooterContainer: {
+    marginTop: 16,
+    marginBottom: 100,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  FooterButton: {
+    height: 44,
+    width: 240,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: colors.inverseBlackWhiteColor,
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  FooterText: {
+    fontSize: 13,
+    fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle
 
 })

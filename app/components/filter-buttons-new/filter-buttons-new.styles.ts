@@ -11,6 +11,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.transparent,
   } as ViewStyle,
 
+  ContainerNoViewAll: {
+    marginLeft: -16,
+  } as ViewStyle,
+
   FilterButtonsScroll: {
     paddingRight: 16,
     paddingLeft: 28,
@@ -162,33 +166,38 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   DropDownContentContainer: {
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start',
-    paddingVertical: 16,
+    // justifyContent: 'flex-start',
+    // alignItems: 'flex-start',
   } as ViewStyle,
+
   DropDownText: {
     fontSize: 12,
     marginLeft: 10,
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor
   } as TextStyle,
+
   DropDownItem: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    paddingVertical: 6,
+    paddingVertical: 8,
   } as ViewStyle,
+
   CheckBoxContainerStyle: {
     backgroundColor: colors.palette.transparent,
     borderWidth: 0,
     margin: 0,
     paddingVertical: 4
   } as ViewStyle,
+
   SelectionTitle: {
     fontSize: 14,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.palette.white,
+    marginLeft: 8,
   } as TextStyle,
+
   RadioButtonTitleSelected: {
     color: colors.filterActiveTextColor,
   } as TextStyle,

@@ -3,7 +3,7 @@ import { View } from 'react-native'
 
 import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { GameVariants } from '@constants'
+import { GAME_ID, GameVariantColorPresets, GameVariants, TOURNEY_LIST_STATUS, TourneyListPresets } from '@constants'
 
 import {
   AnimationType,
@@ -23,7 +23,7 @@ import { makeStyles } from './sng-list-compact-item.styles'
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
 const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = (props) => {
-  const { tourney, onPress } = props
+  const { tourney, onPress, isMyTourney = false } = props
   const {
     winAmount,
     playerCount,
@@ -72,7 +72,7 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
     )
   }
 
-  if (![1, 9, 11].includes(+status)) {
+  if (!isMyTourney && ![1, 9, 11].includes(+status)) {
     return null
   }
 
@@ -88,6 +88,11 @@ const SngListCompactItemComponent: FunctionComponent<SngListCompactItemProps> = 
         onPress={() => onPress(tourney)}
         // unstable_pressDelay={150}
       >
+        {isMyTourney && [TOURNEY_LIST_STATUS.FINISHED, TOURNEY_LIST_STATUS.STARTED].includes(status) && (
+          <View style={styles.CompletedBadge}>
+            <CustomText style={styles.GameTypeBadgeText}>{TourneyListPresets[status]?.label}</CustomText>
+          </View>
+        )}
         <View style={styles.UserInfoContainer}>
           <View style={styles.CenterSpacedRow}>
             <CustomText numberOfLines={1} style={styles.EntryTitle}>Prize Pool</CustomText>

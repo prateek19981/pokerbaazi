@@ -33,20 +33,6 @@ import { TOURNAMENT_SCHEDULE } from './constants'
 
 const customProps = {
   title: 'Tournaments',
-  arrowImg: 'header-back',
-  headerIcon1: 'header-question',
-  headerIcon2: 'header-wallet',
-  headerIcon3: 'header-more',
-  dropDownIcon1: 'my-tickets',
-  dropDownIcon2: 'registered-tourneys',
-  dropDownIcon3: 'leader-boards',
-  dropDownIcon4: 'leader-boards',
-  dropDownIcon5: 'leader-boards',
-  dropDownText1: 'My Tickets',
-  dropDownText2: 'Registered Tourneys',
-  dropDownText3: 'Leaderboards',
-  dropDownText4: 'Tutorial',
-  dropDownText5: 'How to play tournaments',
   dropDownHeight: 220,
   dropDownWidth: 200,
 }

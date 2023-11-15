@@ -52,6 +52,15 @@ export const TOURNEY_FILTERS = [
   { title: 'Started', key: 'categoryStarted', enabled: true, order: 6 },
   { title: 'Finished', key: 'categoryFinished', enabled: true, order: 7 },
 ]
+
+export const SNG_FILTERS = [
+  { title: 'Holdem', key: 'holdem', enabled: true, order: 1 },
+  { title: 'PLO', key: 'plo', enabled: true, order: 2 },
+  { title: 'Low', key: 'buyInLow', enabled: true, order: 3 },
+  { title: 'Mid', key: 'buyInMid', enabled: true, order: 4 },
+  { title: 'High', key: 'buyInHigh', enabled: true, order: 5 }
+]
+
 export const buyInDropDownFilters = [
   { key: 'buyInLow', title: 'Low (<₹100)' },
   { key: 'buyInMid', title: 'Mid (₹100-₹1,000)' },

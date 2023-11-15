@@ -7,8 +7,8 @@ export interface TourneysListProps {
   onRefresh: () => void
   isRefreshing: boolean
   isPlaceholderVisible: boolean,
-  tabFocused: boolean
   banners?: any[]
   listType?: string
   onScrollListener?: FunctionType
+  tabFocused: boolean
 }

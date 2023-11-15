@@ -4,6 +4,7 @@ export interface HomeSitAndGoProps {
     params: {
       from?: string
       tab?: string
+      onlyCompleted?: boolean
     }
   }
 }

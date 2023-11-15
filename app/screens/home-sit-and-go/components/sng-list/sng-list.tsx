@@ -1,17 +1,26 @@
 import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
-import { View } from 'react-native'
-import { useNavigation } from '@react-navigation/native'
+import { RefreshControl, View } from 'react-native'
+import { StackActions, useNavigation } from '@react-navigation/native'
 
-import { CustomFlashList, CustomPlotlineWidget, CustomShimmerPlaceholder, CustomText, Icon, MyRegisteredTourneyListCompact } from '@components'
+import {
+  CustomFlashList,
+  CustomPlotlineWidget,
+  CustomShimmerPlaceholder,
+  CustomText,
+  CustomTouchableOpacity,
+  Icon,
+  MyRegisteredTourneyListCompact,
+  TinyCarouselReanimated,
+} from '@components'
 import { translate } from '@translate'
-import { AudioPlayer, insertPlotlineWidgets } from '@utils'
+import { Device, insertPlotlineWidgets } from '@utils'
 import { useTheme } from '@theme'
 import { config } from '@config'
 import { SngListItem } from '../sng-list-item/sng-list-item'
 import { makeStyles } from './sng-list.styles'
-import { LOBBY_TYPE } from '@constants'
+import { GAME_LIST_TYPE, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE } from '@constants'
+import { FILTERS_CONTAINER_HEIGHT } from '../../../home-sit-and-go/home-sit-and-go.styles'
 import { useStores } from '@models'
-import { GAME_LIST_TYPE, PLOTLINE_WIDGET_TYPE } from '@constants'
 
 interface SngListProps {
   list?: any
@@ -20,6 +29,10 @@ interface SngListProps {
   isRefreshing: boolean
   isPlaceholderVisible: boolean
   listType: string
+  onScrollListener?: FunctionType
+  tabFocused: boolean
+  banners?: any[]
+  onlyCompleted?: boolean
 }
 
 enum TITLE {
@@ -53,8 +66,22 @@ const SectionTitle = ({ title }) => {
   return null
 }
 
+const FooterComponent = ({ styles, onPress, onlyCompleted }) => {
+  if (onlyCompleted) {
+    return null
+  }
+  return (
+    <View style={styles.FooterContainer}>
+      <CustomTouchableOpacity style={styles.FooterButton} onPress={onPress}>
+        <CustomText style={styles.FooterText}>View Past Sit & Go's</CustomText>
+      </CustomTouchableOpacity>
+    </View>
+  )
+}
+
 const SngListComponent: FunctionComponent<SngListProps> = props => {
-  const { isPlaceholderVisible, list, isRefreshing, onRefresh, registeredTourneyList, listType } = props
+  const { isPlaceholderVisible, list, isRefreshing, onRefresh, registeredTourneyList, onlyCompleted = false, listType } = props
+  const { onScrollListener, tabFocused, banners } = props
   const navigation = useNavigation()
   const store = useStores()
   const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore.plotlineConfig
@@ -63,21 +90,42 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const tabFocusedRef = useRef(tabFocused)
+  // Note: Keep the value of tabFocused in a reference because renderItem is not being re-rendered again, and it keeps the old value of tabFocused.
+  if (tabFocusedRef.current !== tabFocused) {
+    tabFocusedRef.current = tabFocused
+  }
+
   const onTourneyPress = useRef(tourney => {
-    navigation.navigate('HomeTourneyDetails', {
-      tourney: {
-        status: tourney.status,
-        tourneyId: tourney.tourneyId,
-        serverId: tourney.serverId,
-        gameType: tourney.gameType,
-        serverUrl: tourney.serverUrl,
-        tourneyName: tourney.tourneyName,
-        lobbyId: tourney.lobbyId,
-        gameId: tourney.gameId,
-        tourneyShortName: tourney.tourneyShortName
-      }
-    })
+    if (tabFocusedRef.current) {
+      navigation.navigate('HomeTourneyDetails', {
+        tourney: {
+          status: tourney.status,
+          tourneyId: tourney.tourneyId,
+          serverId: tourney.serverId,
+          gameType: tourney.gameType,
+          serverUrl: tourney.serverUrl,
+          tourneyName: tourney.tourneyName,
+          lobbyId: tourney.lobbyId,
+          gameId: tourney.gameId,
+          tourneyShortName: tourney.tourneyShortName
+        }
+      })
+    }
   }).current
+
+  const onViewPastSng = useRef(() => {
+    const pushAction = StackActions.push('HomeSitAndGo', { onlyCompleted: true })
+    navigation.dispatch(pushAction)
+  }).current
+
+  const HeaderComponent = useMemo(() => {
+    return (
+      <View style={styles.HeaderContainer}>
+        <TinyCarouselReanimated items={banners} from={GAME_LIST_TYPE.SIT_AND_GO} showHowToPlay={false} useHorizontalScroll={Device.isAndroid}/>
+      </View>
+    )
+  }, [])
 
   const renderItem = ({ item }) => {
     if (item.itemType === TITLE.NO_TITLE) {
@@ -147,9 +195,18 @@ const SngListComponent: FunctionComponent<SngListProps> = props => {
       <CustomFlashList
         isLoading={isPlaceholderVisible}
         data={data}
+        onScroll={onScrollListener}
         renderItem={renderItem}
-        isRefreshing={isRefreshing}
-        onRefresh={onRefresh}
+        estimatedItemSize={127}
+        refreshControl={
+          <RefreshControl
+            onRefresh={onRefresh}
+            refreshing={isRefreshing}
+            progressViewOffset={FILTERS_CONTAINER_HEIGHT}
+          />
+        }
+        ListHeaderComponent={HeaderComponent as any}
+        ListFooterComponent={<FooterComponent styles={styles} onPress={onViewPastSng} onlyCompleted={onlyCompleted} /> as any}
         emptyListTitle={translate(`emptyStateMessages.noSitAndGosAvailableHeading`)}
         emptyListMessage={translate(`emptyStateMessages.noSitAndGosAvailableText`)}
         loaderComponent={

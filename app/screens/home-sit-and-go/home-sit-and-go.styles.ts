@@ -1,5 +1,9 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
+import { TAB_BAR_TOURNEY_DETAILS_HEIGHT } from '@navigation'
+
+export const FILTERS_CONTAINER_HEIGHT = 48
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TitleContainer: {
@@ -8,11 +12,24 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center'
   },
   Container: {
-    backgroundColor: colors.screenBackgroundColorHigh,
+    backgroundColor: colors.screenBackgroundColorLow,
     flex: 1,
     height: '100%',
     padding: 0,
   } as ViewStyle,
+
+  FiltersListParentContainer: {
+    flex: 1
+  } as ViewStyle,
+
+  LinearGradientBG: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    top: 0,
+    height: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
+  } as ViewStyle,
+
   ShadowWrapper: {
     // shadowColor: colors.palette.shadowColor,
     // shadowOffset: {
@@ -45,11 +62,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ContentContainer: {
     flex: 1,
     justifyContent: 'space-between',
-  } as ViewStyle,
-  FiltersContainer: {
-    top: 0,
-    marginVertical: 6,
-    zIndex: 1,
   } as ViewStyle,
 
   Wrapper: {
@@ -258,5 +270,31 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-end',
     alignItems: 'center'
-  } as ViewStyle
+  } as ViewStyle,
+
+  TabImage: {
+    width: 24,
+    height: 24,
+  } as ImageStyle,
+
+  TabView: {
+    flexDirection: 'column',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  FiltersContainer: {
+    overflow: 'hidden',
+    position: 'absolute',
+    zIndex: 1,
+    height: FILTERS_CONTAINER_HEIGHT,
+    top: TAB_BAR_TOURNEY_DETAILS_HEIGHT,
+  } as ViewStyle,
+
+  FiltersAnimatedContainer: {
+    backgroundColor: colors.screenBackgroundColorHigh,
+    width: Device.screenWidth,
+    zIndex: 1
+  } as ViewStyle,
+
 })

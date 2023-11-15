@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react'
-import { CheckBox, CustomImage, CustomText, Icon, Tooltip } from '@components'
+import { CheckBox, CustomImage, CustomText, CustomTouchableOpacity, Icon, Tooltip } from '@components'
 import { StyleSheet, View, ViewStyle } from 'react-native'
 import { makeStyles } from './filter-buttons-new.styles'
 import { useTheme } from '@theme'
@@ -19,22 +19,23 @@ interface AnimatedDropdownButtonProps {
   index: number
   icon?: any
   iconStyle?: ViewStyle
+  isSng?: boolean
 }
 
 const customProps = {
-  dropDownHeight: 140,
-  dropDownWidth: 200
+  dropDownHeight: 130,
+  dropDownWidth: 190
 }
 
 export const DropdownButton = observer((props: AnimatedDropdownButtonProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { index, displayTitle, dropDownData, icon, iconStyle } = props
+  const { index, displayTitle, dropDownData, icon, iconStyle, isSng = false } = props
   const store = useStores()
-  const filter = store.HomeTourneysListStore.filterDetails
-  const [form, setForm] = useState<any>(cloneDeep(filter))
-  const totalFilters = store.HomeTourneysListStore.filterDetails.buyInCounter
-  const buyInFiltered = store.HomeTourneysListStore.filterDetails.isBuyInFilterEnabled
+  const filterDetails = isSng ? store.HomeSitAndGoListStore.filterDetails : store.HomeTourneysListStore.filterDetails
+  const [form, setForm] = useState<any>(cloneDeep(filterDetails))
+  const totalFilters = filterDetails.buyInCounter
+  const buyInFiltered = filterDetails.isBuyInFilterEnabled
   const [isSelected, setIsSelected] = useState(!!buyInFiltered)
 
   const getNumSelectedFilters = (options = [], formValue = form) => {
@@ -45,7 +46,7 @@ export const DropdownButton = observer((props: AnimatedDropdownButtonProps) => {
   }
 
   useEffect(() => {
-    setForm(cloneDeep(filter))
+    setForm(cloneDeep(filterDetails))
     if (totalFilters === 0) {
       setIsSelected(false)
     } else {
@@ -60,33 +61,27 @@ export const DropdownButton = observer((props: AnimatedDropdownButtonProps) => {
         filterValue: key,
       }
     )
-    store.HomeTourneysListStore.filterDetails.applyFilter({ [key]: value })
+    filterDetails.applyFilter({ [key]: value })
   }, [])
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
-    {dropDownData.map(({ key, title }, index) => {
-      const isSelected = form[key]
-      return (
-        <View key={`key-${index}`} style={styles.DropDownItem}>
-          <CheckBox
-            checkedIcon={<Icon name={'checkbox-checked'} size={20} color={colors.palette.white} />}
-            uncheckedIcon={<Icon name={'checkbox-unchecked'} size={20} color={colors.palette.white} />}
-            checked={isSelected}
-            containerStyle={styles.CheckBoxContainerStyle}
-            title={title}
-            onPress={() => onPressApplyFilter(!isSelected, key)}
-            textStyle={StyleSheet.flatten(styles.SelectionTitle)}
-          />
-        </View>
-      ) })}
-  </View>
+      {dropDownData.map(({ key, title }, index) => {
+        const isSelected = form[key]
+        return (
+          <CustomTouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => onPressApplyFilter(!isSelected, key)}>
+            <Icon name={isSelected ? 'checkbox-checked' : 'checkbox-unchecked'} size={20} color={colors.palette.white} />
+            <CustomText style={styles.SelectionTitle}>{title}</CustomText>
+          </CustomTouchableOpacity>
+        ) })}
+    </View>
   )
+
   return (
     <Tooltip
       skipAndroidStatusBar={true}
       containerStyle={styles.DropDownContainer}
-      backgroundColor={colors.palette.green04}
+      backgroundColor={colors.tooltipColor}
       overlayColor={colors.palette.transparent}
       popover={renderPopover()}
       closeOnlyOnBackdropPress={true}

@@ -19,6 +19,17 @@ import { makeStyles } from './sng-list-item.styles'
 
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
+const GameTypeBadge = ({ gameId, styles }) => {
+  if (![GAME_ID.HOLD_EM, GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(gameId)) {
+    return null
+  }
+  return (
+    <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
+      <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</CustomText>
+    </View>
+  )
+}
+
 const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
   const { tourney, onViewTapped, onPress, } = props
   const {
@@ -88,6 +99,8 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
     )
   }
 
+  const buyInAmount = `₹${convertNumberToCommasKLC(buyIn, true, false, true)}`
+
   return (
     <CustomShadowedView>
       <Container
@@ -96,44 +109,31 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
         onPress={() => onPress(tourney)}
         style={styles.Container}
       >
-        {[GAME_ID.HOLD_EM, GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(gameId) && (
-          <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
-            <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] ? GameVariants[gameId].toUpperCase() : GameVariants[0].toUpperCase()}</CustomText>
-          </View>
-        )}
+        <GameTypeBadge gameId={gameId} styles={styles}/>
         <View style={styles.UserInfoContainer}>
           <View style={styles.CenterSpacedRow}>
             <CustomText numberOfLines={1} style={styles.EntryTitle}>{tourneyShortName || tourneyName}</CustomText>
-            <CustomText style={styles.EntryTitle}>Entry</CustomText>
+            <CustomText style={styles.EntryTitle}>
+              {`Entry${isEntryTicket ? ': ' : ''}`}<CustomText style={styles.EntryTitleTicket}>{isEntryTicket ? buyInAmount : ''}</CustomText>
+            </CustomText>
           </View>
           <View style={[styles.CenterSpacedRow, styles.TopMargin]}>
             <View style={styles.IconRowWrapper}>
-              <CustomImage source={images['image_small_cup_icon']} style={styles.ContentIcon}/>
+              <CustomImage source={images.image_games_tournament_prize} style={styles.ContentIcon}/>
               {isPrizeTicket ? (
                 <View style={styles.CenterRow}>
                   <CustomText style={styles.ContentValue}>{prizeTicketsCount || ''}</CustomText>
                   <CustomImage source={images['image_prize_ticket_icon']} style={[styles.ContentIcon, styles.TicketAlignment]}/>
                 </View>
               ) : (
-                <CustomText style={styles.ContentValue}>₹{convertNumberToCommasKLC(winAmount, true, false, true)}</CustomText>
+                <CustomText style={styles.ContentValue}>₹{convertNumberToCommasKLC(winAmount, false, true, true)}</CustomText>
               )}
             </View>
-            {isEntryTicket ? (
-              <View style={styles.IconRowWrapper}>
-                <CustomImage style={styles.CashIcon} source={images['image_ticket_icon']} />
-                <CustomText style={styles.BuyInTicketValue}>(Ticket)</CustomText>
-              </View>
-            ) : (
-              <View style={styles.IconRowWrapper}>
-                <CustomImage
-                  style={styles.CashIcon}
-                  source={images['image_cash_games_buyIn_icon']}
-                />
-                <CustomText style={styles.BuyInValue}>
-                  ₹{convertNumberToCommasKLC(buyIn, true, false, true)}
-                </CustomText>
-              </View>
-            )}
+            <View style={[styles.IconRowWrapper, styles.IconRowWrapperBuyIn]}>
+              <CustomText style={styles.BuyInValue}>
+                {isEntryTicket ? 'FREE' : buyInAmount}
+              </CustomText>
+            </View>
           </View>
           <View style={styles.ProgressContainer}>
             <LinearGradientProgress
@@ -188,17 +188,19 @@ const SngListItemComponent: FunctionComponent<SngListItemProps> = (props) => {
               })}
             </View>
           </View>
-          <View
-            style={[
-              styles.RegistrationTextContainer,
-              { backgroundColor: TourneyListPresets[status]?.backgroundColor || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor },
-            ]}
-          >
-            <CustomText style={styles.RegistrationText}>{TourneyListPresets[status]?.label || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomText>
-            <View style={styles.ArrowWrapper}>
-              <View style={styles.Arrow} hitSlop={styles.ArrowPosition} onStartShouldSetResponder={onViewTapped} />
+          {![TOURNEY_LIST_STATUS.REGISTERING].includes(status)
+            ? <View
+              style={[
+                styles.RegistrationTextContainer,
+                { backgroundColor: TourneyListPresets[status]?.backgroundColor || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].backgroundColor },
+              ]}
+            >
+              <CustomText style={styles.RegistrationText}>{TourneyListPresets[status]?.label || TourneyListPresets[TOURNEY_LIST_STATUS.ANNOUNCED].label}</CustomText>
+              <View style={styles.ArrowWrapper}>
+                <View style={styles.Arrow} hitSlop={styles.ArrowPosition} onStartShouldSetResponder={onViewTapped} />
+              </View>
             </View>
-          </View>
+            : null}
         </View>
       </Container>
     </CustomShadowedView>

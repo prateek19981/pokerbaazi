@@ -368,7 +368,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ToolTipContentContainer: {
     borderRadius: 12,
-    backgroundColor: colors.palette.green04,
+    backgroundColor: colors.tooltipColor,
     zIndex: 99,
     padding: 12,
     justifyContent: 'center',
@@ -398,7 +398,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     left: 12,
     height: ARROW_SIZE,
     width: ARROW_SIZE,
-    backgroundColor: colors.palette.green04,
+    backgroundColor: colors.tooltipColor,
     borderLeftColor: colors.palette.transparent,
     borderRightColor: colors.palette.transparent,
     borderBottomColor: colors.palette.white,

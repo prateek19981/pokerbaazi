@@ -136,6 +136,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderRadius: 2
   } as ViewStyle,
 
+  CompletedBadge: {
+    position: 'absolute',
+    top: -8,
+    left: 10,
+    zIndex: 9,
+    backgroundColor: colors.palette.redA80,
+    height: 16,
+    width: 60,
+    justifyContent: 'center',
+    borderRadius: 2
+  } as ViewStyle,
+
   GameTypeBadgeText: {
     textAlign: 'center',
     color: colors.palette.white,

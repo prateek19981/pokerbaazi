@@ -116,7 +116,7 @@ export const MyRegisteredTourneyListCompactComponent: FunctionComponent<MyRegist
 
   const renderItem = useCallback(({ item }) => {
     if (isSng) {
-      return <SngListCompactItem tourney={item} onPress={onTourneyPress} />
+      return <SngListCompactItem tourney={item} onPress={onTourneyPress} isMyTourney={true} />
     } else {
       return <TourneyListItem tourney={item} onPress={onTourneyPress} style={styles.TourneyStyle} />
     }

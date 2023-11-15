@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 import { withEnvironment } from '../extensions/with-environment'
 import { defaultFilterValues, FilterDetail } from './home-sit-and-go-list-filter'
-import { TOURNEY_DETAILS_STATUS } from '@constants'
+import { TOURNEY_DETAILS_STATUS, TOURNEY_LIST_STATUS } from '@constants'
 import { withRootStore } from '../extensions'
 
 export const HomeSitAndGoListModel = types
@@ -20,6 +20,14 @@ export const HomeSitAndGoListModel = types
   .views(self => ({
     get filteredList() {
       return self.filterDetails.filter(self.list)
+    },
+    get headsUpList() {
+      const filteredList = self.filterDetails.filter(self.list)
+      return filteredList.filter(sng => sng.tourneyMaxPlayers === 2)
+    },
+    get multiwayList() {
+      const filteredList = self.filterDetails.filter(self.list)
+      return filteredList.filter(sng => sng.tourneyMaxPlayers > 2)
     },
   }))
   .actions(self => ({
@@ -40,7 +48,7 @@ export const HomeSitAndGoListModel = types
     },
   }))
   .actions(self => ({
-    fetchSngList: flow(function*(lobbyType: number, fetchMyRegisteredTourneys = false) {
+    fetchSngList: flow(function*(lobbyType: number, fetchMyRegisteredTourneys = false, onlyCompleted = false) {
       const fetchListArr = []
       try {
         if (!self.isFetching) {
@@ -61,7 +69,13 @@ export const HomeSitAndGoListModel = types
           }
 
           if (tourneyList?.success) {
-            self.setList(tourneyList.list)
+            self.setList(tourneyList.list?.filter((sng) => {
+              if (onlyCompleted) {
+                return [TOURNEY_LIST_STATUS.FINISHED, TOURNEY_LIST_STATUS.STARTED].includes(sng.status)
+              } else {
+                return ![TOURNEY_LIST_STATUS.FINISHED, TOURNEY_LIST_STATUS.STARTED].includes(sng.status)
+              }
+            }))
           } else {
             self.isFailed = true
           }

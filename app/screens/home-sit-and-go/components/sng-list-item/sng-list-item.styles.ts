@@ -6,7 +6,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     Container: {
       marginHorizontal: 16,
-      marginVertical: 8,
+      marginVertical: 10,
       height: 127,
       backgroundColor: colors.cardViewBackgroundColor,
       borderWidth: 1,
@@ -17,7 +17,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     GameTypeBadge: {
       position: 'absolute',
       top: -8,
-      left: 30,
+      left: 20,
       zIndex: 9,
       backgroundColor: colors.palette.redA80,
       height: 17,
@@ -54,6 +54,11 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       maxWidth: Device.screenWidth - 100,
     } as TextStyle,
 
+    EntryTitleTicket: {
+      color: colors.palette.green04,
+      textDecorationLine: 'line-through',
+    } as TextStyle,
+
     TopMargin: {
       marginTop: 5,
     } as ViewStyle,
@@ -61,6 +66,15 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     IconRowWrapper: {
       flexDirection: 'row',
       alignItems: 'center',
+    } as ViewStyle,
+
+    IconRowWrapperBuyIn: {
+      backgroundColor: colors.palette.green04,
+      borderRadius: 4,
+      width: 70,
+      height: 24,
+      justifyContent: 'center',
+      alignItems: 'center'
     } as ViewStyle,
 
     ContentIcon: {
@@ -101,7 +115,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as TextStyle,
 
     BuyInValue: {
-      color: isDark ? colors.inverseBlackWhiteColor : colors.palette.blackF3F,
+      color: colors.palette.white,
       fontFamily: fonts.medium,
       fontSize: 14,
       marginLeft: 3,
@@ -120,6 +134,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? colors.palette.black2EE6 : colors.palette.greyEDF,
       borderBottomLeftRadius: 16,
       borderBottomRightRadius: 16,
+      height: 28,
     } as ViewStyle,
 
     FooterInfoContainer: {

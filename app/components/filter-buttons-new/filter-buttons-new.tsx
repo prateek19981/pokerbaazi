@@ -14,13 +14,15 @@ import { DropdownButton } from './dropdown-button'
 export interface FilterButtonsProps {
   filters: any
   filterDetails: any
-  onViewAllFiltersPress: () => void | null
+  onViewAllFiltersPress?: () => void | null
   eventName?: string
   mainFilterTitle?: string
+  showViewAll?: boolean
+  isSng?: boolean
 }
 
 export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer((props) => {
-  const { filterDetails, onViewAllFiltersPress, filters, eventName, mainFilterTitle = 'Filter' } = props
+  const { filterDetails, showViewAll = true, onViewAllFiltersPress, filters, eventName, mainFilterTitle = 'Filter', isSng = false } = props
 
   const totalFilterCount = filterDetails.numberOfFilters
 
@@ -98,6 +100,7 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
                 dropDownData={buyInDropDownFilters}
                 icon={filter.icon}
                 iconStyle={filter.iconStyle}
+                isSng={isSng}
               />
             )
           if (filter.enabled) {
@@ -121,16 +124,19 @@ export const FilterButtonsNew: FunctionComponent<FilterButtonsProps> = observer(
   }, [filterValues, filters, filterOrder])
 
   return (
-    <View testID='games-lobby-filter' style={styles.Container}>
-      <FilterButton
-        ref={mainButtonRef}
-        key={'button-filter'}
-        title={mainFilterTitle}
-        filterKey={'view-all'}
-        onPress={onViewAllFiltersPress}
-        totalFilterCount={totalFilterCount}
-        iconPosition={'left'}
-      />
+    <View testID='games-lobby-filter' style={[styles.Container, !showViewAll && styles.ContainerNoViewAll]}>
+      {showViewAll
+        ? <FilterButton
+            ref={mainButtonRef}
+            key={'button-filter'}
+            title={mainFilterTitle}
+            filterKey={'view-all'}
+            onPress={onViewAllFiltersPress}
+            totalFilterCount={totalFilterCount}
+            iconPosition={'left'}
+          />
+        : null
+      }
       {FilterButtons}
     </View>
   )
