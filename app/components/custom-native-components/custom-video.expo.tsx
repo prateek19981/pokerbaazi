@@ -21,11 +21,11 @@ const CustomVideoAndroid = forwardRef((props:any, ref) => {
 
   useImperativeHandle(ref, () => ({
     playAsync: () => {
-      videoRef.current?.setNativeProps({ paused: false })
+      videoRef.current?.resume()
     },
 
     stopAsync: () => {
-      videoRef.current?.setNativeProps({ paused: true })
+      videoRef.current?.pause()
     },
 
     setIsMutedAsync: (muted = true) => {
