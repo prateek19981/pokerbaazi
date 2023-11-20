@@ -212,6 +212,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const showFtdTile = !ftdBonus.ftdStatus && store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier
   const { kycRemainingStep = 4 } = kycRemainingSteps
 
+  const [total, setTotal] = useState(totalBalance)
   const [rewards, setRewards] = useState(commission)
   const [withdrawable, setWithdrawable] = useState(winAmount)
   const [rewardsTransferInProgress, setRewardsTransferInProgress] = useState(false)
@@ -238,6 +239,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     store.CashierStore.getPendingBonus(false)
     setLoading(false)
     setWithdrawable(store.CashierStore.winAmount)
+    setTotal(store.CashierStore.totalBalance)
     setRewards(store.CashierStore.commission)
     setRewardsTransferSuccess(false)
     setRewardsTransferInProgress(false)
@@ -380,6 +382,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     setRewardsTransferInProgress(false)
     await delay(1500)
     setWithdrawable(winAmount + commission)
+    setTotal(total + commission)
   }
 
   const onTransferSuccessHide = () => {
@@ -445,7 +448,13 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         onLayout={(e) => (cashBalanceSectionHeight.value = e.nativeEvent.layout.height)}
       >
         <View style={styles.BalanceContainer} testID='total-amount'>
-          <CustomText style={styles.TotalBalance}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(totalBalance, false, true)}`}</CustomText>
+          <AnimatedNumber
+            value={`${translate('common.rupee')} ${convertNumberToCommasKLC(total, false, true)}`}
+            numberStyle={styles.TotalBalance}
+            height={40}
+            duration={rewardsTransferSuccess ? NUMBER_ANIMATION_DURATION : 0}
+            animateOnLoad={false}
+          />
           <CustomTouchableOpacity
             hitSlop={{ top: 10, bottom: 20, left: 10, right: 10 }}
             onPress={onTransactionNavigation}
@@ -566,7 +575,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         </CardView>
       </Animated.View>
     )
-  }, [isDark, isFocused, totalBalance, depositAmount, bonus, withdrawable, commission, rewards, rewardsTransferSuccess, rewardsTransferInProgress])
+  }, [isDark, isFocused, total, depositAmount, bonus, withdrawable, commission, rewards, rewardsTransferSuccess, rewardsTransferInProgress])
 
   const OtherBalanceSection = useMemo(() => {
     return (
@@ -685,9 +694,9 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         <CustomImage style={styles.HeaderIcon} source={images.image_cashier_wallet} height={35} width={35} />
         <CustomText style={styles.HeaderTitle}>{translate('cashier.title')}</CustomText>
       </Animated.View>
-      <Animated.Text style={[styles.TotalBalance, totalBalanceStyle]}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(totalBalance, false, true)}`}</Animated.Text>
+      <Animated.Text style={[styles.TotalBalance, totalBalanceStyle]}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(total, false, true)}`}</Animated.Text>
     </View>
-  ), [isDark, totalBalance])
+  ), [isDark, total])
 
   return (
     <View style={styles.Container}>
