@@ -10,7 +10,7 @@ export enum TABLE_EVENT {
   USER_STATISTICS = 'game.user_statistics',
   SIT_OUT = 'game.sitout',
   WAITING_LIST = 'game.waiting_list',
-  SHOW_CARDS = 'game.show_cards',
+  SHOW_CARDS_REQUEST = 'game.show_cards',
   AUTO_POST_BB = 'game.auto_post_bb',
   RABBIT = 'game.rabbit_run',
   USER_ACTION = 'game.user_action',
@@ -46,7 +46,8 @@ export enum TABLE_EVENT {
   JOIN_SIMILAR_TABLE = 'game.join_similar_table',
   MESSAGE = 'game.message',
   AOF_REMOVE_CHIPS = 'afgame.hand_end_buyout',
-  EV_CHOP_ACTION = 'game.ev_chop_action'
+  EV_CHOP_ACTION = 'game.ev_chop_action',
+  REVEAL_CARDS_REQUEST = 'game.reveal_cards',
 }
 
 export enum ZOOM_LOBBY_EVENT {

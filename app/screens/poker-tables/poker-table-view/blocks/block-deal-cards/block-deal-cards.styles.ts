@@ -109,6 +109,7 @@ export const styles = StyleSheet.create({
     width: 16,
     alignSelf: 'flex-start',
     position: 'absolute',
+    opacity: 1,
   },
 
   Highlight: {

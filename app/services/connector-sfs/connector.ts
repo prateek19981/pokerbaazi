@@ -28,7 +28,7 @@ import runItTwice from './methods/game-table/table-run-it-twice'
 import playerNotes from './methods/game-table/table-player-notes'
 import advancePlayerAction from './methods/game-table/table-advance-player-action-request'
 import lobbyDummyRequest from './methods/game-table/lobby-dummy-request'
-import showHoleCards from './methods/game-table/table-show-hole-cards'
+import revealCards from './methods/game-table/table-reveal-cards'
 import joinZoomGame from './methods/game-table/join-zoom-game-request'
 import leaveZoomGame from './methods/game-table/table-leave-zoom-game'
 import seatInfo from './methods/game-table/table-seat-info'
@@ -366,7 +366,6 @@ export class RoomHandler extends SfSBaseConnector {
       [TABLE_EVENT.RESERVE_SEAT]: reserveSeat,
       [TABLE_EVENT.TAKE_SEAT]: takeSeat,
       [TABLE_EVENT.LEAVE_SEAT]: leaveSeat,
-      [TABLE_EVENT.SHOW_HOLE_CARDS]: showHoleCards,
       [TABLE_EVENT.CUMULATIVE_WINNER_INFO]: cumulativeWinnerInfo,
       [ZOOM_LOBBY_EVENT.TOP_UP_LOAD]: topUpLoad,
       [TABLE_EVENT.TOP_UP_LOAD]: topUpLoad,
@@ -393,6 +392,8 @@ export class RoomHandler extends SfSBaseConnector {
       [TABLE_EVENT.STRADDLE]: straddle,
       [TABLE_EVENT.MESSAGE]: tableMaintenanceMessage,
       [TABLE_EVENT.EV_CHOP_ACTION]: tableEvChopAction,
+      [TABLE_EVENT.REVEAL_CARDS_REQUEST]: revealCards,
+      [TABLE_EVENT.SHOW_CARDS_REQUEST]: showCardsRequest
     }
   }
 

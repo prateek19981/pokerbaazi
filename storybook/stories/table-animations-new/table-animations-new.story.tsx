@@ -470,6 +470,10 @@ export const NewTableAnimationStory = (props) => {
     return `${randomRank}${randomSuit}`
   }
 
+  const getRandomNumber = (min, max) => {
+    return Math.floor(Math.random() * (max - min + 1)) + min
+  }
+
   const DealCardsUseCase = () => {
 
     const dealCards = async (animation = true) => {
@@ -477,7 +481,7 @@ export const NewTableAnimationStory = (props) => {
         ...user,
         cards: Array(NUMBER_OF_CARDS).fill('AS'),
       }))
-      await blocks.dealCards.current.dealCards(animation, users, 0, 'classic')
+      await blocks.dealCards.current.dealCards(animation, users, 0, 'classic', 'classic')
     }
 
     const openCards = async (animation = true, seatIds = [0, 1, 2, 3, 4, 5, 6, 7]) => {
@@ -504,9 +508,13 @@ export const NewTableAnimationStory = (props) => {
       blocks.dealCards.current.updateCards(frontDeckType, backDeckType)
     }
 
+    const showCard = async (animation = true, cards = [{ index: '0', card: '4C' }]) => {
+      await blocks.dealCards.current.showCards(animation, { seatId: 0, cards }, 0, 'classic')
+    }
+
     return (
       <UseCase text="Should play deal cards animation">
-         <View style={styles.Column}>
+        <View style={styles.Column}>
           <CustomButton
             type={'solid'}
             title={'Deal AND Open'}
@@ -557,10 +565,11 @@ export const NewTableAnimationStory = (props) => {
                 true,
                 USERS.map((user, i) => ({
                   ...user,
-                  cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS + 1, (i + 1) * NUMBER_OF_CARDS + 1),
-                }),
-                ),
-                0, 'classic'
+                  cards: ALL_CARDS.slice(i * NUMBER_OF_CARDS, (i + 1) * NUMBER_OF_CARDS),
+                })),
+                0,
+                'classic',
+                'classic'
               )
             }}
             style={styles.Button}
@@ -571,7 +580,7 @@ export const NewTableAnimationStory = (props) => {
             type={'solid'}
             title={'NULL'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() => blocks.dealCards.current.dealCards(false, USERS, 0, 'classic')}
+            onPress={() => blocks.dealCards.current.dealCards(false, USERS, 0, 'classic', 'classic')}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -633,6 +642,32 @@ export const NewTableAnimationStory = (props) => {
         <View style={styles.Column}>
           <CustomButton
             type={'solid'}
+            title={'Show Card 1'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => showCard(true, [{ index: '0', card: '4C' }])}
+            style={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <CustomButton
+            type={'solid'}
+            title={'Show Card 2'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => showCard(true, [{ index: '0', card: '4C' }, { index: '1', card: 'TD' }])}
+            style={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+          <CustomButton
+            type={'solid'}
+            title={'Show Card Random'}
+            titleStyle={styles.TableButtonTitle}
+            onPress={() => showCard(true, [{ index: getRandomNumber(0, numberOfCards), card: '9S' }])}
+            style={styles.Button}
+            containerStyle={styles.ButtonContainer}
+          />
+        </View>
+        <View style={styles.Column}>
+          <CustomButton
+            type={'solid'}
             title={'updateCards'}
             titleStyle={styles.TableButtonTitle}
             onPress={updateCards}
@@ -640,7 +675,6 @@ export const NewTableAnimationStory = (props) => {
             containerStyle={styles.ButtonContainer}
           />
         </View>
-
       </UseCase>
     )
   }
