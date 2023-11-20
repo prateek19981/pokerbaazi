@@ -141,14 +141,7 @@ const withdrawActions = (self) => ({
     } catch (error) {
       console.log(error?.code, error?.message)
       self.isWithdrawAmountLoading = false
-      if ([ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error?.code)) {
-        return self.rootStore.OtpStore.setOtpError(true)
-      } else if (![ERROR_CODES.OTP_INCORRECT, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED].includes(error?.code)) {
-        return self.rootStore.OtpStore.toggleOTPDialog(screenId, false)
-      } else {
-        console.log(error?.code, error?.message, '=============>')
-        return self.rootStore.onApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
-      }
+      return self.rootStore.onApiError({ error, defaultError: 'withdrawMoneyFailed', sentryLogText: 'withdrawAmount' })
     }
   }),
 
