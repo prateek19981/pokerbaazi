@@ -833,7 +833,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         ]}
         instantWithdraw={instant}
         normalWithdraw={normal}
-        selectedMethod={isInstantWithdrawLimitExhausted(Number(withdrawalAmount)) ? 'normal' : 'instant'}
+        selectedMethod={'normal'}
       />
       {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
             <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
