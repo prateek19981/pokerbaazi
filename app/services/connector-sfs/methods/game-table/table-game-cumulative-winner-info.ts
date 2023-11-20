@@ -50,6 +50,23 @@ function getWinTypeInfo(this: TableConnector, response: any) {
   return result
 }
 
+function getLoserInfo(this:RoomHandler, winnerInfo:any) {
+  const result = []
+
+  const winningSeatIds = []
+  winnerInfo.winnerInfo?.forEach((winner) => {
+    winningSeatIds.push(winner.seatId)
+  })
+
+  this.userList?.forEach((user) => {
+    if (!winningSeatIds.includes(user.seatId)) {
+      result.push({ seatId: user.seatId, timestamp: winnerInfo.timestamp })
+    }
+  })
+
+  return result
+}
+
 async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
   try {
     const gameState: any = {}
@@ -59,6 +76,7 @@ async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
 
     const winTypeInfo = getWinTypeInfo.call(this, response)
     const winnerInfo = getWinnerInfo.call(this, response)
+    const loserInfo = getLoserInfo.call(this, winnerInfo)
 
     gameState.currentBetAmount = 0
     gameState.timestamp = null
@@ -84,6 +102,10 @@ async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
     this.fireAnimationEvent('table-move-chips-win-chips', winnerInfo)
     this.fireAnimationEvent('table-win-type-show', winTypeInfo)
     this.fireAnimationEvent('table-winner-show', winnerInfo)
+
+    loserInfo?.forEach((loser) => {
+      this.fireAnimationEvent('table-deal-cards-dim-cards', loser)
+    })
 
     this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
 
