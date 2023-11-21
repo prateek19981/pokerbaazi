@@ -116,7 +116,7 @@ export const CashierModel = types
     },
 
     addClosedTransactionId: (txnId: string) => {
-      if (!self.closedTransactionIds.includes(txnId)) {
+      if (txnId && !self.closedTransactionIds.includes(txnId)) {
         self.closedTransactionIds = cast([...self.closedTransactionIds, txnId])
       }
     },

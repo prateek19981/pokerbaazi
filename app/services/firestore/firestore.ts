@@ -21,6 +21,7 @@ export class Firestore {
   static init = (rootStore: any) => {
     Logger.info('Initialising root store for Firestore')
     Firestore.rootStore = rootStore
+    firestore().settings({ persistence: true })
   }
 
   /**
