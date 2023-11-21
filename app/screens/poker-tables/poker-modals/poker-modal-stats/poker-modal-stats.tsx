@@ -1,21 +1,20 @@
 import React, { forwardRef, memo, MutableRefObject, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, Icon, GenericErrorLottie, PieChart, SwipeModal } from '@components'
-import { FlatList, getPercent, images } from '@utils'
+import { CustomImage, CustomText, CustomTouchableOpacity, Icon, GenericErrorLottie, SwipeModal } from '@components'
+import { FlatList, images } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-stats.styles'
+import { LOBBY_ID } from '@constants'
 
 interface PokerModalStatsComponentProps {
   username: string
-  isSeated: boolean
   isZoom: boolean
   renderContent: boolean
-  userStats: any
   profitLossData: any
   userTotalCount: number
   time: number
@@ -25,69 +24,63 @@ interface PokerModalStatsComponentProps {
   loaderContainerRef: MutableRefObject<View>
   loaderRef: MutableRefObject<ActivityIndicator>
   commonModalRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
-  isAllInFold: boolean
 }
 
-const ITEM_HEIGHT = 40
-
-const ChartSection = (props) => {
-  const {
-    chartData,
-    headerTitle,
-    numberOfPlayedHands = -1
-  } = props
+const AntiBankingContainer = ({ time, onInfoIconPress }) => {
   return (
-  <>
-    <View style={styles.ListHeaderContainer}>
-      <CustomText style={styles.ListHeaderTextCenter}>{headerTitle}</CustomText>
+    <View style = {styles.AntiBankingTimeContainer}>
+      <CustomText style={styles.AntiBankingTimeText}>
+        {translate('pokerTable.antiBankingTime').replace('__TIME__', String(time))}
+      </CustomText>
+      <CustomTouchableOpacity
+        onPress={onInfoIconPress}
+        hitSlop={styles.InfoIconContainerHitSlop}
+      >
+        <Icon name={'info-icon-big'} color={colors.palette.white} size={12} />
+      </CustomTouchableOpacity>
     </View>
-    <View style={styles.Session}>
-      <View style={styles.PieChartContainer}>
-        <PieChart
-          type={'advance'}
-          radius={36}
-          strokeWidth={14}
-          zoomFactor={1}
-          segmentPercents={chartData.map(item => item.valueInPercent)}
-          segmentColors={chartData.map(item => item.color)}
-        />
-        <CustomImage style = {styles.OuterRingImage} source={images['image_stats_outer_ring']} />
-      </View>
-
-      <View style={styles.CheckBox}>
-        {
-          chartData.map(item => (
-            <View style={styles.SB} key={item.label}>
-              <View style={[styles.ContentSB, { backgroundColor: item.color }]} />
-              <CustomText style={styles.PieChartDescriptionText}>
-                {item.label} : {
-                (item.valueInPercent || item.valueInPercent === 0)
-                  ? `${item.valueInPercent}%`
-                  : '-'
-              }
-              </CustomText>
-            </View>
-          ))
-        }
-        {
-          numberOfPlayedHands
-            ? <CustomText style={styles.HandsPlayedText}>{`${translate('pokerTable.handsPlayed')} : ${numberOfPlayedHands ?? '-'}`}</CustomText>
-            : null
-        }
-      </View>
-    </View>
-  </>
   )
 }
+
+const HeaderContainer = ({ userTotalCount }) => {
+  return (
+    <View style={styles.HeaderContainer}>
+      <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
+      <CustomText style={styles.HeaderText}>
+        {translate('pokerTable.gameResults')}
+      </CustomText>
+      <View style={styles.PlayerCountContainer}>
+        <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
+        <CustomText style={styles.PlayerCountText}>{userTotalCount}</CustomText>
+      </View>
+    </View>
+  )
+}
+
+const ListHeader = memo(() => {
+  return (
+    <View style={[styles.ListHeaderContainer, styles.PV8]}>
+      <CustomText numberOfLines={1} style={styles.ListHeaderTextLeft}>
+        {translate('pokerTable.player')}
+      </CustomText>
+      <CustomText numberOfLines={1} style={styles.ListHeaderTextRight}>
+        {translate('pokerTable.buyIn')}
+      </CustomText>
+      <CustomText numberOfLines={1} style={styles.ListHeaderTextRight}>
+        {translate('pokerTable.winnings')}
+      </CustomText>
+    </View>
+  )
+})
+
+const ITEM_HEIGHT = 40
 
 const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponentProps, ref) => {
   const store = useStores()
   const {
     username,
-    userStats,
     profitLossData,
     userTotalCount,
-    isSeated,
     isZoom,
     time,
     onHide,
@@ -97,19 +90,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     onShow,
     gameBigBlind,
     commonModalRef,
-    isAllInFold
   } = props
-
-  const {
-    wonHands,
-    flopSeen,
-    flopSeenOnBB,
-    flopSeenOnSB,
-    flopSeenOther,
-    noShowDown,
-    showDown,
-    numberOfPlayedHands,
-  } = userStats || { }
 
   const sortedProfitList = profitLossData?.sort((a, b) => {
     const multipleUsernameString = `${username.toLowerCase()}(`
@@ -128,39 +109,6 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
   })
 
   const gameStatsModalRef = useRef(null)
-  const mainContainerRef = useRef<View>(null)
-
-  const flopSeenData = [
-    {
-      label: translate('pokerTable.onSB'),
-      valueInPercent: getPercent(flopSeenOnSB, flopSeen, 0),
-      color: colors.palette.green8B,
-    },
-    {
-      label: translate('pokerTable.onBB'),
-      valueInPercent: getPercent(flopSeenOnBB, flopSeen, 0),
-      color: colors.palette.orange43,
-    },
-    {
-      label: translate('pokerTable.others'),
-      valueInPercent: getPercent(flopSeenOther, flopSeen, 0),
-      color: colors.palette.red4E
-    },
-  ]
-
-  const totalDown = showDown + noShowDown
-
-  const handsWonData = [
-    {
-      label: translate('pokerTable.showdown'),
-      valueInPercent: getPercent(showDown, totalDown, 0),
-      color: colors.palette.green8B,
-    }, {
-      label: translate('pokerTable.noShowdown'),
-      valueInPercent: getPercent(noShowDown, totalDown, 0),
-      color: colors.palette.orange43,
-    },
-  ]
 
   const show = useRef(() => {
     gameStatsModalRef.current?.show()
@@ -208,7 +156,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     )
   }
 
-  const footerComponent = () => {
+  const FooterComponent = () => {
     return !profitLossData?.length ? null : (
       <CustomText style={styles.HelperText}>
         {translate('pokerTable.statsOnlyForCurrentSeatedPlayers')}
@@ -252,50 +200,11 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
       onModalHide={onModalHide}
       onModalShow={onShow}
     >
-      <View ref={mainContainerRef} style={styles.StatsContainer}>
+      <View style={styles.StatsContainer}>
         <View style={styles.GameResultContainer}>
-          <View style={styles.HeaderContainer}>
-            <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-            <CustomText style={styles.HeaderText}>
-              {translate('pokerTable.gameResults')}
-            </CustomText>
-            {
-              isZoom ? (
-                <View style={styles.PlayerCountContainer}>
-                  <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
-                  <CustomText style={styles.PlayerCountText}>{userTotalCount}</CustomText>
-                </View>
-              ) : null
-            }
-          </View>
-          {
-            isZoom
-              ? null
-              : (
-                <View style = {styles.AntiBankingTimeContainer}>
-                  <CustomText style={styles.AntiBankingTimeText}>
-                    {translate('pokerTable.antiBankingTime').replace('__TIME__', String(time))}
-                  </CustomText>
-                  <CustomTouchableOpacity
-                    onPress={onInfoIconPress}
-                    hitSlop={styles.InfoIconContainerHitSlop}
-                  >
-                    <Icon name={'info-icon-big'} color={colors.palette.white} size={12} />
-                  </CustomTouchableOpacity>
-                  </View>
-                )
-          }
-          <View style={[styles.ListHeaderContainer, styles.PV8]}>
-            <CustomText numberOfLines={1} style={styles.ListHeaderTextLeft}>
-              {translate('pokerTable.player')}
-            </CustomText>
-            <CustomText numberOfLines={1} style={styles.ListHeaderTextRight}>
-              {translate('pokerTable.buyIn')}
-            </CustomText>
-            <CustomText numberOfLines={1} style={styles.ListHeaderTextRight}>
-              {translate('pokerTable.winnings')}
-            </CustomText>
-          </View>
+          <HeaderContainer userTotalCount={userTotalCount}/>
+          {isZoom ? null : <AntiBankingContainer time={time} onInfoIconPress={onInfoIconPress} />}
+          <ListHeader />
           <View style={styles.StatsContainer}>
             <FlatList
               style={styles.FlatList}
@@ -310,47 +219,10 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
                   isImage={false}
                 />
               }
-              ListFooterComponent={footerComponent}
+              ListFooterComponent={FooterComponent}
               ItemSeparatorComponent={() => <View style={styles.FlatListSeparator} />}
             />
           </View>
-        </View>
-
-        <View style={styles.SessionStatsContainer}>
-          <View style={styles.HeaderContainer}>
-            <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-            <CustomText style={[styles.HeaderText, styles.MV10]}>{translate('pokerTable.mySessionStats')}</CustomText>
-          </View>
-          {isSeated ? (
-            <>
-              {!isZoom && !isAllInFold &&
-                <ChartSection
-                  headerTitle={translate('pokerTable.flopsSeen').replace('__FLOPS_SEEN__', `${getPercent(flopSeen, numberOfPlayedHands, 0)}% (${flopSeen})`)}
-                  chartData={flopSeenData}
-                  numberOfPlayedHands={numberOfPlayedHands}
-                  newType={true}
-                />
-              }
-              <ChartSection
-                headerTitle={translate('pokerTable.handsWon').replace('__HANDS_WON__', `${getPercent(wonHands, numberOfPlayedHands, 0)}% (${wonHands})`)}
-                chartData={handsWonData}
-                numberOfPlayedHands={numberOfPlayedHands}
-              />
-            </>
-          ) : (
-            <View style={styles.EmptyStatsContainer}>
-              <View style={styles.ListHeaderContainer}>
-                <CustomText style={styles.ListHeaderTextCenter}>
-                  {translate('pokerTable.noStatsAvailable')}
-                </CustomText>
-              </View>
-              <GenericErrorLottie
-                detail={translate(`emptyStateMessages.noSessionStatsAvailable`)}
-                isLottie={false}
-                isImage={false}
-              />
-            </View>
-          )}
         </View>
       </View>
     </SwipeModal>
@@ -361,7 +233,7 @@ interface PokerModalStatsProps {
   componentsRef: SharedComponentsRef
 }
 
-const initialState = { loaded: false, userProfitLossList: [], userTotalCount: 0, gameStats: {}, gameAntiBankingTime: 0, userSeated: false, roomId: null, gameBigBlind: null, isZoom: false, isAllInFold: false }
+const initialState = { loaded: false, userProfitLossList: [], userTotalCount: 0, gameAntiBankingTime: 0, roomId: null, gameBigBlind: null, isZoom: false }
 
 export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => {
   const store = useStores()
@@ -399,24 +271,18 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
     const _table = table.newGameEngine ? table : table.c
     const { userProfitLossList, userTotalCount = 0 } = await _table.getProfitLossDetails()
 
-    let gameStatsData = { gameStats: {} }
-    if (table.userSeated) {
-      const data = await _table.getUserStatistics()
-      if (data?.success) {
-        gameStatsData = data
-      }
-    }
+    const isZoom = table?.lobbyId && table?.lobbyId === LOBBY_ID.ZOOM_GAME
+
+    console.log({ userProfitLossList })
+
     statsData.current = {
       loaded: true,
       userProfitLossList,
-      userTotalCount,
-      gameStats: gameStatsData?.gameStats ?? {},
+      userTotalCount: isZoom ? userTotalCount : userProfitLossList?.length || 0,
       gameAntiBankingTime,
-      userSeated: table.userSeated,
       roomId: table.roomId,
       gameBigBlind,
-      isZoom: table?.lobbyId && table?.lobbyId === 11,
-      isAllInFold: table?.lobbyId && table?.lobbyId === 12
+      isZoom,
     }
     putData()
   }).current
@@ -452,10 +318,8 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
     <PokerModalStatsComponent
       ref={gameStatsModalRef}
       username={store.AuthStore.userNickname}
-      userStats={data?.gameStats}
       profitLossData={data?.userProfitLossList}
       userTotalCount={data?.userTotalCount}
-      isSeated={data?.userSeated}
       isZoom={data?.isZoom}
       time={data?.gameAntiBankingTime}
       gameBigBlind={data?.gameBigBlind}
@@ -465,7 +329,6 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
       commonModalRef={commonModal}
       onHide={onHide}
       onShow={onShow}
-      isAllInFold={data?.isAllInFold}
     />
   )
 })
