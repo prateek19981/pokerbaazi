@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
     width: 74 * Device.tableScale,
     height: 20 * Device.tableScale,
     color: colors.palette.yellowE3,
-    fontFamily: fonts.medium,
+    fontFamily: fonts.semibold,
     fontSize: 15 * Device.tableScale,
     textAlign: 'center',
     includeFontPadding: false,

@@ -36,7 +36,7 @@ export const styles = StyleSheet.create({
   Balance: {
     color: colors.palette.yellow0B,
     fontSize: 11 * Device.tableScale,
-    fontFamily: fonts.regular
+    fontFamily: fonts.medium
   } as TextStyle,
 
   AmountBB: {
