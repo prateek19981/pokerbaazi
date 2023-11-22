@@ -100,10 +100,10 @@ export const SelfExclusion: FunctionComponent<SelfExclusionProps> = observer((pr
         {
           actionText: 'I AGREE, GET OTP',
           action: () => otpRequest(),
+          style: { button: styles.CancelButton, text: styles.CancelText },
         },
         {
           actionText: 'CANCEL',
-          style: { button: styles.CancelButton, text: styles.CancelText },
         },
 
       ],

@@ -4,12 +4,12 @@ import { fonts } from '@theme'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ScreenContainer: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow
+    backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
   MainContainer: {
     flex: 1,
-    backgroundColor: colors.screenBackgroundColorLow
+    backgroundColor: colors.screenBackgroundColorHigh
   } as ViewStyle,
 
   ScrollView: {
@@ -129,25 +129,29 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   CardHeaderText: {
     fontFamily: fonts.medium,
     fontSize: 14,
-    lineHeight: 20,
     color: colors.cardViewPrimaryLabelColor,
-    marginBottom: 4
+    marginBottom: 8,
+    marginLeft: 4,
   } as TextStyle,
 
   CardWrapper: {
     paddingHorizontal: 18,
+    marginTop: 10,
   } as ViewStyle,
 
   CardInner: {
     marginBottom: 18,
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     paddingVertical: 10,
-    paddingHorizontal: 8
+    paddingHorizontal: 16,
+    backgroundColor: colors.cardViewBackgroundColor,
+    borderRadius: 16,
   } as ViewStyle,
 
   ItemContainer: {
-    width: '100%'
+    width: '100%',
+    marginVertical: 6,
   } as ViewStyle,
 
   FieldBetweenMargin: {
@@ -181,14 +185,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TransText: {
     fontSize: 12,
-    lineHeight: 17,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
     color: colors.cardViewPrimaryLabelColor
   } as TextStyle,
 
   DescText: {
     fontSize: 10,
-    lineHeight: 12,
+    marginTop: 4,
     fontFamily: fonts.regular,
     color: colors.palette.grey90
   } as TextStyle,
@@ -199,7 +202,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: 18,
-    backgroundColor: colors.palette.green22,
+    backgroundColor: colors.palette.green04,
     width: '50%',
     alignSelf: 'center',
     marginBottom: 10

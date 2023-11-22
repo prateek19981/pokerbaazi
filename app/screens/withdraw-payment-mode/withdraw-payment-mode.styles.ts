@@ -70,6 +70,10 @@ export const makeStyles = (colors, isDark) =>
       borderRadius: 10,
       opacity: 0.4
     } as ViewStyle,
+    ModeTitleContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    } as ViewStyle,
     ModeTitle: {
       // flex: 1,
       lineHeight: 18,
@@ -116,15 +120,17 @@ export const makeStyles = (colors, isDark) =>
       fontSize: 14
     } as TextStyle,
     DefaultTag: {
+      marginLeft: 8,
       paddingHorizontal: 5,
       padding: 4,
-      backgroundColor: isDark ? colors.palette.black212 : colors.palette.greyF2,
+      backgroundColor: colors.palette.blueF7,
       borderRadius: 4,
-      transform: [{ translateY: 2 }],
+      transform: [{ translateY: -2 }],
     } as ViewStyle,
     DefaultTagText: {
-      fontSize: 8,
-      color: colors.palette.greyA6A,
+      fontSize: 9,
+      fontFamily: fonts.medium,
+      color: colors.palette.white,
     } as TextStyle,
     PlaceholderStyle: {
       backgroundColor: colors.screenBackgroundColorHigh,

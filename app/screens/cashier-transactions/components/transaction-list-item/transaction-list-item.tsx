@@ -222,9 +222,11 @@ export const TransactionListItem = (props: TransactionListItemProps) => {
         </View>
         <View style={styles.CardContent}>
           <View style={styles.TransactionRow}>
-            <CustomText numberOfLines={1} style={styles.LeftTextType}>
-              {transaction.subType}
-            </CustomText>
+            <View style={styles.TypeContainer}>
+              <CustomText numberOfLines={1} style={styles.LeftTextType}>
+                {transaction.subType}
+              </CustomText>
+            </View>
             <View style={styles.AmountContainer}>
               {isReward ? <RewardsStar width={14} height={14} /> : null}
               <CustomText style={isReward ? styles.RewardBalanceText : styles.BalanceText}>

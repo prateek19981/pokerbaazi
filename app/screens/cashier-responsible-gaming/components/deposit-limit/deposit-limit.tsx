@@ -3,7 +3,16 @@ import { Keyboard, Platform, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { BetterInput, CardView, CustomKeyboardAvoidingView, CustomText, CustomTouchableOpacity, Icon, LoadProgress } from '@components'
+import {
+  BetterInput,
+  CardView,
+  CustomKeyboardAvoidingView,
+  CustomShadowedView,
+  CustomText,
+  CustomTouchableOpacity,
+  Icon,
+  LoadProgress,
+} from '@components'
 import { convertNumberToCommasKLC, cooldownDaysCalculator, Device, openResponsibleGamingTermsAndConditions, ScrollView, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -66,9 +75,9 @@ const ListItem = memo((props: ListItemProps) => {
 
   const { title = '', fields = [] } = props || {}
   return (
-    <View style={styles.CardWrapper}>
+    <CustomShadowedView style={styles.CardWrapper}>
       <CustomText style={styles.CardHeaderText}>{title}</CustomText>
-      <CardView style={styles.CardInner}>
+      <View style={styles.CardInner}>
         {fields.map(({ header = '', description = '', value, amount, onChangeText = () => {}, editable, errorText = '' }, index) => {
           return (
             <View key={index} style={[styles.ItemContainer, index !== 0 && styles.FieldBetweenMargin]}>
@@ -82,14 +91,14 @@ const ListItem = memo((props: ListItemProps) => {
                   <ResponsibleGamingInput amount={amount} value={value} onChangeText={onChangeText} editText={editable}/>
                 </View>
               </View>
-              <View style={styles.ErrorContainer}>
-                {!!errorText && editable && (<CustomText numberOfLines={1} style={styles.ErrorText}>{errorText}</CustomText>)}
-              </View>
+              {!!errorText && editable && (<View style={styles.ErrorContainer}>
+                <CustomText numberOfLines={1} style={styles.ErrorText}>{errorText}</CustomText>
+              </View>)}
             </View>
           )
         })}
-      </CardView>
-    </View>
+      </View>
+    </CustomShadowedView>
   )
 })
 

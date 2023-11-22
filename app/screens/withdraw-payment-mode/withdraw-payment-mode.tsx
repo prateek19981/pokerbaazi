@@ -109,15 +109,14 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
           </View>
 
           <CustomView style={styles.TitlesContainer}>
-            <CustomText style={styles.ModeTitle}>
-              {title}
-              {/* {'  '} */}
+            <CustomView style={styles.ModeTitleContainer}>
+              <CustomText style={styles.ModeTitle}>{title}</CustomText>
               {defaultMode && (
                 <CustomView style={styles.DefaultTag}>
                   <CustomText style={styles.DefaultTagText}>DEFAULT</CustomText>
                 </CustomView>
               )}
-            </CustomText>
+            </CustomView>
             {subtitle && (
               <CustomView style={styles.RowDirection}>
                 <CustomText style={styles.ModeSubtitle}>{subtitle} </CustomText>

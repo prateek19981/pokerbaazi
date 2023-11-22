@@ -32,8 +32,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TitleText: {
     fontFamily: fonts.medium,
     color: isDark ? colors.palette.whiteEA : colors.palette.black00,
-    fontSize: 18,
-    lineHeight: 24,
+    fontSize: 16,
     marginBottom: 12,
     textAlign: 'center'
   } as TextStyle,
@@ -42,8 +41,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     color: isDark ? colors.palette.whiteEA : colors.palette.black00,
     fontSize: 14,
-    lineHeight: 19,
-    marginBottom: 11,
+    marginBottom: 12,
     textAlign: 'center',
     paddingHorizontal: 20
   } as TextStyle,
@@ -78,7 +76,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ButtonText: {
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    fontSize: 16
+    fontSize: 14
   } as TextStyle,
 
   MessageListContainer: {

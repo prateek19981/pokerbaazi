@@ -44,7 +44,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   LeftTextType: {
-    fontSize: 14,
+    fontSize: 13,
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
   } as TextStyle,
@@ -97,8 +97,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     textAlign: 'center'
   } as TextStyle,
 
-  AmountContainer: {
+  TypeContainer: {
     flex: 1,
+    justifyContent: 'flex-start',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  AmountContainer: {
     justifyContent: 'flex-end',
     flexDirection: 'row',
   } as ViewStyle,
@@ -106,7 +111,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BalanceText: {
     color: isDark ? colors.palette.whiteEA : colors.palette.black27,
     fontSize: 16,
-    lineHeight: 20,
     fontFamily: fonts.medium,
   } as TextStyle,
 

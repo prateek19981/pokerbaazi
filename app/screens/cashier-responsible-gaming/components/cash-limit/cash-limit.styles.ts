@@ -51,7 +51,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Button: {
-    backgroundColor: isDark ? colors.palette.green04 : colors.palette.green22,
+    backgroundColor: colors.palette.green04,
     borderRadius: 5,
     justifyContent: 'center',
     alignItems: 'center',
