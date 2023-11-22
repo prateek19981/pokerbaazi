@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { View } from 'react-native'
 
-import { convertNumberToCommasKLC, images } from '@utils'
+import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useTheme } from '@theme'
 
 import { CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity } from '../../../custom-native-components'
@@ -12,6 +12,7 @@ import EntryIcon from '../../../common-assets/tournament-entry-icon.svg'
 
 import { GameTableListItemProps } from './cash-game-table-list-item.props'
 import { makeStyles } from './cash-game-table-list-item.styles'
+import { useStores } from '@models'
 
 const GameTag = (props:any) => {
   const { styles, isDark, isTurbo = false, maxPlayersCount = 2 } = props
@@ -46,6 +47,9 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
+  const store = useStores()
+  const { showDebugInfo } = store.DebuggerStore
+
   const {
     onPress,
     isOpenTable = false,
@@ -56,12 +60,16 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
     isAnonymous = false,
     minBuyIn = 0,
     currentPlayersCount = 0,
+    tableId = 0
   } = props
 
   return (
     <CustomShadowedView>
       <CustomTouchableOpacity onPress={onPress} style={styles.CardContainerWrapper}>
         <View style={styles.CardContainer}>
+          {tableId && !Device.isRelease && showDebugInfo ? (
+            <CustomText style={styles.TestLabel}>{tableId}</CustomText>
+          ) : null}
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection={'right'} />}
           <GameTag styles={styles} isDark={isDark} isTurbo={isTurbo} maxPlayersCount={maxPlayersCount} />
           <View style={styles.TableDetailsContainer}>

@@ -11,7 +11,10 @@ import { delay, GameLobbyUtils, images } from '@utils'
 import { GAME_LIST_TYPE } from '@constants'
 
 import { makeStyles } from './home-cash-games-flash.styles'
-import { CARD_HEIGHT_WITH_FOOTER_FLASH } from '../../../../components/game-list/flash/flash-game-list-item/flash-game-list-item.styles'
+import {
+  CARD_HEIGHT,
+  CARD_HEIGHT_WITH_FOOTER,
+} from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.styles'
 
 export interface HomeCashGamesFlashProps {
   route: any
@@ -40,6 +43,8 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
   const [isFetchingData, setFetchingData] = useState(true)
 
   const showBanners = !store.AppStaticConfigStore.playStoreHideDetails
+  const { isCashGameFeaturesEnabled } = store.AppStaticConfigStore
+  const estimatedItemSize = isCashGameFeaturesEnabled ? CARD_HEIGHT_WITH_FOOTER : CARD_HEIGHT
 
   const listBanners = store?.AppConfigStore?.cashGamesList
 
@@ -98,7 +103,7 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
     <View style={styles.Container}>
       <ScreenHeader
         rightComponent={getRightComponent()}
-        title={'⚡ FAST'}
+        title={'🚀 Switch'}
         showTitleDropDown
         onBackButtonPress={onBackButtonPress}
         isLinearGradient={true}
@@ -127,7 +132,7 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
               gameListType={GAME_LIST_TYPE.ZOOM_GAME}
               openTablesConfigIds={store.PokerTables.openTablesConfigIds}
               banners={(listBanners && showBanners) ? listBanners : null}
-              estimatedItemSize={CARD_HEIGHT_WITH_FOOTER_FLASH}
+              estimatedItemSize={estimatedItemSize}
             />
           )
         }

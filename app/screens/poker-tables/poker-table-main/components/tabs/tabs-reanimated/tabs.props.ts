@@ -4,7 +4,7 @@ import Animated from 'react-native-reanimated'
 export interface TabsRef {
   setTabTimer: (tableIndex: number, time: number) => void,
   insertTab: (duration?: number) => void,
-  setGameId: (index: number, gameId: number, isZoom: boolean) => void,
+  setGameId: (index: number, gameId: number) => void,
   removeTab: (index: number, duration?: number) => void,
   hideCards: (index: number, duration?: number) => void,
   showCards: (index: number, cards: string[], duration?: number) => void,

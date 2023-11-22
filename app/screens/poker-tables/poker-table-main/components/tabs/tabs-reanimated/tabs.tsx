@@ -45,7 +45,6 @@ const Tab = forwardRef((props : any, ref) => {
   const visibility = useSharedValue(index === 0 ? 1 : 0)
   const turnIndicatorOpacity = useSharedValue(0)
   const cardsOpacity = useSharedValue(0)
-  const isZoomGame = useSharedValue(0)
   const totalPotAmountOpacity = useSharedValue(0)
 
   const setTabVisibility = useRef((toValue:number, duration = animationDuration) => {
@@ -92,16 +91,11 @@ const Tab = forwardRef((props : any, ref) => {
     tabTimerRef.current?.setNativeProps({ text: `${value}` })
   }).current
 
-  const setTabGameId = useRef((gameId: number, isZoom = false) => {
+  const setTabGameId = useRef((gameId: number) => {
 
-    if (isZoom) {
-      isZoomGame.value = 1
-      tabTitleRef.current?.setNativeProps({ text: '' })
-    } else {
-      isZoomGame.value = 0
-      tabInfo.gameId = gameId
-      tabTitleRef.current?.setNativeProps({ text: gameId === 21 ? 'SUPER' : GameVariants[gameId].toUpperCase() })
-    }
+    tabInfo.gameId = gameId
+    tabTitleRef.current?.setNativeProps({ text: gameId === 21 ? 'SUPER' : GameVariants[gameId].toUpperCase() })
+
     tabCardsRef.forEach(card => {
       card?.setNativeProps({
         style: gameId === GAME_ID.HOLD_EM
@@ -149,10 +143,6 @@ const Tab = forwardRef((props : any, ref) => {
         { translateX: index === 0 ? (1 - centerTabVisibility.value) * 39 : 0 }
       ]
     }
-  }, [])
-
-  const zoomLogoAnimatedStyle = useAnimatedStyle(() => {
-    return { opacity: isZoomGame.value - cardsOpacity.value }
   }, [])
 
   const cardsAnimatedStyle = useAnimatedStyle(() => {
@@ -222,7 +212,6 @@ const Tab = forwardRef((props : any, ref) => {
             underlineColorAndroid={null}
           />
         </Animated.View>
-        <ReanimatedCustomImage source={images['image_flash_logo']} style={[styles.ZoomLogoImage, zoomLogoAnimatedStyle]} resizeMode={'contain'} />
         <CustomTouchableOpacity onPress={() => onTabPress?.(index)} style={styles.Touchable}/>
       </View>
 
@@ -337,10 +326,10 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     tabsInfo[index]?.viewRef?.showTabCards(cards, duration)
   }).current
 
-  const setGameId = useRef((index: number, gameId: number, isZoom = false) => {
+  const setGameId = useRef((index: number, gameId: number) => {
     const tabInfo = tabsInfo[index]
     if ((index >= 0) && (index < maximumTabs) && tabInfo.gameId !== gameId) {
-      tabInfo?.viewRef?.setTabGameId(gameId, isZoom)
+      tabInfo?.viewRef?.setTabGameId(gameId)
     }
   }).current
 

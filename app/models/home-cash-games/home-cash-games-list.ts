@@ -60,7 +60,19 @@ export const HomeCashGamesGroupsListModel = types
   }))
   .views((self) => ({
     get cashGameList() {
-      const filteredListData = self.filterDetails.filter(self.ringList, self.flashList, self.aofList)
+      const filteredListData = self.filterDetails.filter(self.ringList, [], [])
+      filteredListData.forEach((item) => {
+        if (![LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD].includes(item.lobbyId)) {
+          const relatedFlashItem = self.flashList.find((flashItem) => {
+            return flashItem.bigBlind === item.bigBlind && flashItem.gameId === item.gameId && flashItem.coinTypeId === item.coinTypeId
+          })
+          item.flashItemPlayersCount = relatedFlashItem?.playersCount || 0
+          item.hasFlashStake = !!relatedFlashItem
+        } else {
+          item.flashItemPlayersCount = 0
+          item.hasFlashStake = false
+        }
+      })
       self.filterDetails.sortList(filteredListData)
       return filteredListData
     },
@@ -76,6 +88,16 @@ export const HomeCashGamesGroupsListModel = types
     },
     get superHoldemGameList() {
       const filteredListData = self.superHoldemFilterDetails.filter(self.ringList, self.flashList, self.aofList)
+      filteredListData.forEach((item) => {
+        if (item.lobbyId !== LOBBY_ID.ZOOM_GAME) {
+          const relatedFlashItem = self.flashList.find((flashItem) => {
+            return flashItem.bigBlind === item.bigBlind && flashItem.gameId === item.gameId && flashItem.coinTypeId === item.coinTypeId
+          })
+          if (relatedFlashItem) {
+            item.playersCount = item.playersCount + relatedFlashItem.playersCount
+          }
+        }
+      })
       self.superHoldemFilterDetails.sortList(filteredListData)
       return filteredListData.filter(item => item.gameId === GAME_ID.SUPER_HOLD_EM)
     },

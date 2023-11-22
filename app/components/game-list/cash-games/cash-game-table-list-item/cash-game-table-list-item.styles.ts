@@ -99,5 +99,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 26,
     height: 26,
     marginTop: -4,
-  }
+  },
+
+  TestLabel: {
+    fontSize: 8,
+    position: 'absolute',
+    bottom: 4,
+    right: 6,
+    color: colors.inverseBlackWhiteColor,
+  } as TextStyle,
 })

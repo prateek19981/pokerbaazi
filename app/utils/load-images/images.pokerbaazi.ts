@@ -520,7 +520,7 @@ export const images = {
   'image_bulb': getSource(require('../../components/screen-blocker/assets/bulb.webp')),
   'baazi_fair_play': getSource(require('../../components/screen-blocker/assets/baazi-fair-play.webp')),
   'image_zoom_list': getSource(require('../../screens/home-cash-games/assets/zoom-card-icon.png')),
-  'image_flash_logo': getSource(require('../../screens/home-cash-games/assets/flash-icon.webp')),
+  'image_switch_logo_yellow': getSource(require('../../screens/home-cash-games/assets/switch-logo-yellow.webp')),
   'tick_circle': getSource(require('../../components/screen-blocker/assets/tick-circle.webp')),
   'image_aof_tag': getSource(require('../../screens/drawer-hand-history/assets/allin-fold/allin-fold-tag.webp')),
 

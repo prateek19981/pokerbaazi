@@ -3,7 +3,7 @@ import { View, ViewStyle } from 'react-native'
 import { FadeInLeft } from 'react-native-reanimated'
 
 import { convertNumberToCommasKLC, Device, images } from '@utils'
-import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
+import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants, LOBBY_ID } from '@constants'
 import { colors, useTheme } from '@theme'
 import { AnimationType, CustomImage, CustomShadowedView, CustomText, CustomTouchable, CustomTouchableOpacity } from '../../../custom-native-components'
 
@@ -11,6 +11,7 @@ import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 
 import { makeStyles } from './cash-game-list-item.styles'
 import { useStores } from '@models'
+import { CustomLinearGradient } from '../../../custom-linear-gradient'
 
 export interface ListItemProps {
   onPress?: (item: object) => void
@@ -27,6 +28,9 @@ export interface ListItemProps {
 
 const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
 const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
+
+const darkFlashFooterColors = [colors.palette.green03, colors.palette.green195, colors.palette.green03]
+const lightFlashFooterColors = [colors.palette.greenDF, colors.palette.greenEC, colors.palette.greenDF]
 
 const getBlindsText = (item: CashGameGroupType) => {
   if (item) {
@@ -131,6 +135,37 @@ const VipBadge = (props: any) => {
   )
 }
 
+const FlashBadge = ({ styles }) => {
+  return (
+    <View style={styles.ZoomBadge}>
+      <CustomText style={styles.GameTypeBadgeText}>SWITCH</CustomText>
+    </View>
+  )
+}
+
+const FlashFooter = ({ styles, linearGradientColors }) => {
+  return (
+    <CustomLinearGradient
+      style={styles.FlashFooter}
+      colors={linearGradientColors}
+      start={{ x: 0, y: 0 }}
+      end={{ x: 1, y: 0 }}
+    >
+      <CustomText style={styles.FlashFooterText}>🚀 Fold & Switch to a new table instantly</CustomText>
+    </CustomLinearGradient>
+  )
+}
+
+const RITBadge = (props:any) => {
+  const { styles, gameId } = props
+  const position = gameId === GAME_ID.SUPER_HOLD_EM ? { left: 108 } : { left: 86 }
+  return (
+    <View style={{ ...styles.RITBadge, ...position }}>
+      <CustomImage source={images.rit_icon} height={10} width={27}/>
+    </View>
+  )
+}
+
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
 const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
@@ -145,11 +180,13 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     activeTableCount = 0,
     isLoading = false,
     containerStyle,
+    showFlashFooter = false
   } = props
 
   const {
     gameId = 0,
     playersCount = 0,
+    flashItemPlayersCount = 0,
     minBuyIn = 0,
     coinType = COIN_TYPE.CASH,
     imageUrl,
@@ -163,8 +200,12 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     rit,
     rabbit,
     replayer,
-    anonymous
+    anonymous,
+    lobbyId,
+    isRit
   } = item
+
+  const isFlash = lobbyId === LOBBY_ID.ZOOM_GAME
 
   const store = useStores()
   const { showDebugInfo } = store.DebuggerStore
@@ -183,6 +224,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     onLongPress(item)
   }, [item])
 
+  const totalPlayersCount = Number(playersCount) + Number(flashItemPlayersCount)
+
   const dataItems = [
     {
       key: 'blinds',
@@ -199,7 +242,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
       type: 'default',
       iconType: 'image',
       ImageSource: images.image_games_tournament_players,
-      value: playersCount || 0,
+      value: totalPlayersCount || 0,
       label: 'Playing',
       containerStyle: styles.MiddleContent,
       activeTableCount,
@@ -241,9 +284,15 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
           showCustomPracticeBadge && styles.CardViewCustomPractice,
           containerStyle,
           showFooter && styles.CardViewWithFooter,
+          isFlash && styles.FlashCardView,
+          isFlash && showFlashFooter && styles.FlashCardViewWithFooter,
           (gameId === GAME_ID.SUPER_HOLD_EM || imageUrl) && styles.SuperVIPCardView,
         ]}
       >
+        {isFlash && !imageUrl
+          ? <CustomImage resizeMode={'contain'} style={styles.ZoomListBackgroundImg} source={images['image_zoom_list']} />
+          : null
+        }
         {imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null}
 
         {newGameEngine && !Device.isRelease && showDebugInfo ? (
@@ -264,7 +313,12 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
 
         {showCustomPracticeBadge ? <PracticeGameBadge styles={styles} /> : null}
 
+         {isFlash ? <FlashBadge styles={styles} /> : null}
+        {isFlash && isRit ? <RITBadge styles={styles} gameId={gameId} /> : null}
+
         <GameTypeBadge testID={testID} gameId={gameId} styles={styles} />
+
+        {isFlash && showFlashFooter ? <FlashFooter styles={styles} linearGradientColors={isDark ? darkFlashFooterColors : lightFlashFooterColors} /> : null}
 
       </Container>
     </CustomShadowedView>

@@ -8,4 +8,5 @@ export interface GameTableListItemProps {
   isAnonymous?: boolean
   minBuyIn: number
   currentPlayersCount: number
+  tableId?: number
 }

@@ -3,12 +3,21 @@ import { ActivityIndicator, Alert, FlatList, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CashGameTableListItem, CustomImage, CustomText, ScreenHeader } from '@components'
-import { AppHaptics, convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { CashGameTableListFlashItem, CashGameTableListItem, CustomImage, CustomText, ScreenHeader } from '@components'
+import {
+  AppHaptics,
+  convertNumberToCommasKLC,
+  Device,
+  GameLobbyUtils,
+  images,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackEventCleverTap
+} from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CASH_TABLES_FILTERS, GameVariants, LOBBY_ID } from '@constants'
+import { CASH_TABLES_FILTERS, GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
 
 import PlayersIcon from '../../components/common-assets/tournament-players-icon.svg'
 import EntryIcon from '../../components/common-assets/tournament-entry-icon.svg'
@@ -35,6 +44,17 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const { gameId, newGameEngine, listType } = item || {}
 
   const store = useStores()
+
+  const arrFilters = CASH_TABLES_FILTERS
+
+  const { filteredList, filterDetails: filters, isLoading } = store.HomeCashGamesTables
+
+  const { flashGameList } = store.HomeCashGamesGroupsStore
+
+  const flashItem = flashGameList?.find((flashItem) => {
+    return flashItem.bigBlind === item.bigBlind && flashItem.gameId === item.gameId && flashItem.coinTypeId === item.coinTypeId
+  })
+
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -171,6 +191,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         isAnonymous={item.isAnonymous}
         minBuyIn={item?.minBuyIn}
         currentPlayersCount={item.currentPlayersCount}
+        tableId={item?.tableId}
       />
     )
   }
@@ -195,9 +216,20 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     </View>
   ), [])
 
-  const ListHeaderComponent = useMemo(() => (
-    <View style={styles.FlatListContainer} />
-  ), [])
+  const ListHeaderComponent = useMemo(() => {
+    if (flashItem) {
+      const onPress = () => {
+        GameLobbyUtils.onCashItemPress(flashItem, navigation, store, GAME_LIST_TYPE.ZOOM_GAME, '')
+      }
+
+      return (
+        <CashGameTableListFlashItem item={flashItem} onPress={onPress} />
+      )
+    }
+    return (
+      <View style={styles.FlatListContainer} />
+    )
+  }, [flashItem])
 
   const ListFooterComponent = useMemo(() => (
     <View style={styles.FooterContainer} />
@@ -248,6 +280,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }, [])
 
   const ModalHeader = useMemo(() => {
+    const totalPlayersCount = Number(item?.playersCount || 0) + Number(item?.flashItemPlayersCount || 0)
     return (
       <View style={styles.ModalHeader}>
         <View style={styles.ModalHeaderContainer}>
@@ -263,9 +296,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           <View style={styles.ModalHeaderContent}>
             <View style={styles.ModalHeaderContentValues}>
               <PlayersIcon width={14} height={14} style={styles.ContentIconSvg} />
-              <CustomText style={styles.ContentValue}>
-                {item?.playersCount || 0}
-              </CustomText>
+              <CustomText style={styles.ContentValue}>{totalPlayersCount}</CustomText>
             </View>
             <CustomText style={styles.ContentText}>Playing</CustomText>
           </View>

@@ -63,7 +63,7 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
     }
   }, [cards])
 
-  const setGameId = useCallback((index: number, gameId: number, isZoom = false) => {
+  const setGameId = useCallback((index: number, gameId: number) => {
   }, [])
 
   const updateTotalPotAmount = useCallback((index, amount, hidePot) => {

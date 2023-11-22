@@ -40,10 +40,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ZoomTag: {
-    marginLeft: 6,
-    width: 42,
-    height: 17,
-  } as ImageStyle,
+    fontSize: 10,
+    lineHeight: 15,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+    paddingHorizontal: 13,
+    paddingVertical: 1,
+    backgroundColor: colors.palette.green2D,
+    borderRadius: 2,
+    textTransform: 'uppercase',
+    marginLeft: 4,
+  } as TextStyle,
 
   AofTag: {
     marginLeft: 6,

@@ -102,7 +102,7 @@ export const GameLobbyUtils = {
         Alert.alert(`Table with number of seats - ${item.tableSize} is not supported in mobile app`)
         return
       }
-      if (item.lobbyId === LOBBY_ID.RING_GAME && !item.isAutoJoinEnabled) {
+      if (item.hasFlashStake || (item.lobbyId === LOBBY_ID.RING_GAME && !item.isAutoJoinEnabled)) {
         navigation.navigate('HomeCashGamesItemModal', { item })
       } else if ([LOBBY_ID.ZOOM_GAME, LOBBY_ID.RING_GAME].includes(item.lobbyId)) {
         GameLobbyUtils.handleJoinGame(item, store, navigation)

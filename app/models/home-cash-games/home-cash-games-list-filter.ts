@@ -76,9 +76,9 @@ export const HomeCashGamesListFilterModel = types
 
     sortList(filteredArray) {
       if (self.sortBy === CASH_SORT_BY_ENUM.PLAYERS_LOW_TO_HIGH) {
-        return filteredArray.sort((a, b) => a.playersCount - b.playersCount)
+        return filteredArray.sort((a, b) => (a.playersCount + (a.flashItemPlayersCount || 0)) - (b.playersCount + (b.flashItemPlayersCount || 0)))
       } else if (self.sortBy === CASH_SORT_BY_ENUM.PLAYERS_HIGH_TO_LOW) {
-        return filteredArray.sort((a, b) => b.playersCount - a.playersCount)
+        return filteredArray.sort((a, b) => (b.playersCount + (b.flashItemPlayersCount || 0)) - (a.playersCount + (a.flashItemPlayersCount || 0)))
       } else if (self.sortBy === CASH_SORT_BY_ENUM.STAKES_LOW_TO_HIGH) {
         return filteredArray.sort((a, b) => a.bigBlind - b.bigBlind)
       } else if (self.sortBy === CASH_SORT_BY_ENUM.STAKES_HIGH_TO_LOW) {

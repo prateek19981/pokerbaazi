@@ -24,7 +24,6 @@ interface TabsInfoRef {
   gameId: number
   tabTimerRef
   tabTitleRef
-  isZoom: Animated.Value,
   totalPotAmountRef,
   totalPotAmountOpacity: Animated.Value
   totalPotAmountOpacityValue: number,
@@ -53,7 +52,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     cardsOpacity: new Animated.Value(0),
     tabCardsRef: [],
     tabTitleRef: null,
-    isZoom: new Animated.Value(0),
     tabTimerRef: null,
     gameId: 0,
     totalPotAmountRef: null,
@@ -196,18 +194,14 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
     }).start()
   }).current
 
-  const setGameId = useRef((index: number, gameId: number, isZoom = false) => {
+  const setGameId = useRef((index: number, gameId: number) => {
     if (!tabsInfo[index]) return
     const tabInfo = tabsInfo[index]
     if ((index >= 0) && (index < maximumTabs) && tabInfo.gameId !== gameId) {
-      if (isZoom) {
-        tabInfo.isZoom.setValue(1)
-        tabInfo.tabTitleRef?.setNativeProps({ text: '' })
-      } else {
-        tabInfo.isZoom.setValue(0)
-        tabInfo.gameId = gameId
-        tabInfo.tabTitleRef?.setNativeProps({ text: GameVariants[gameId].toUpperCase() })
-      }
+
+      tabInfo.gameId = gameId
+      tabInfo.tabTitleRef?.setNativeProps({ text: GameVariants[gameId].toUpperCase() })
+
       tabInfo?.tabCardsRef?.forEach(card => {
         card?.setNativeProps({
           style: gameId === GAME_ID.HOLD_EM
@@ -352,11 +346,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = memo(forwardRef((props, 
                 editable={false}
                 focusable={false}
                 underlineColorAndroid={null}
-              />
-              <AnimatedCustomImage
-                source={images['image_flash_logo']}
-                style={[styles.ZoomLogoImage, { opacity: Animated.subtract(tabInfo.isZoom, tabInfo.cardsOpacity) }]}
-                resizeMode={'contain'}
               />
               <CustomTouchableOpacity onPress={() => onTabPress?.(index)} style={styles.Touchable}/>
             </View>

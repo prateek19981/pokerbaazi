@@ -13,7 +13,7 @@ import { CustomHorizontalList } from '../custom-horizontal-list'
 import { CashGameListItem } from '../game-list/cash-games/cash-game-list-item/cash-game-list-item'
 
 import { makeStyles } from './recently-played-games.styles'
-import { AofGameListItem, FlashGameListItem } from '../game-list'
+import { AofGameListItem } from '../game-list'
 import { CustomShimmerPlaceholder } from '../custom-shimmer-placeholder'
 
 interface RecentlyPlayedGamesProps {
@@ -84,7 +84,7 @@ export const RecentlyPlayedGames: FunctionComponent<RecentlyPlayedGamesProps> = 
     const list = isAof ? aofGameList : (isFlash ? flashGameList : ringList)
     const GameListItem = isAof
       ? AofGameListItem
-      : isFlash ? FlashGameListItem : CashGameListItem
+      : CashGameListItem
 
     const realCashGamesItem = list?.find(item => {
       return (

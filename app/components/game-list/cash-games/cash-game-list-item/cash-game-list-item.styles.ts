@@ -273,8 +273,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   FlashLogo: {
-    width: 44,
-    height: 22,
+    width: 30,
+    height: 57,
   } as ImageStyle,
 
   RITBadge: {
@@ -431,5 +431,30 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderColor: colors.palette.yellow232,
     backgroundColor: isDark ? colors.palette.black1C : colors.palette.orangeF4,
   } as ViewStyle,
+
+  FlashCardView: {
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.blue2SK,
+  } as ViewStyle,
+
+  FlashCardViewWithFooter: {
+    height: CARD_HEIGHT_WITH_FOOTER,
+    borderWidth: 1,
+    borderColor: isDark ? colors.palette.green03 : colors.palette.greenBB
+  } as ViewStyle,
+
+  FlashFooter: {
+    flex: 1,
+    borderBottomRightRadius: CARD_BORDER_RADIUS,
+    borderBottomLeftRadius: CARD_BORDER_RADIUS,
+    alignItems: 'flex-start',
+    justifyContent: 'center',
+    paddingHorizontal: 12,
+  } as ViewStyle,
+
+  FlashFooterText: {
+    color: isDark ? colors.inverseBlackWhiteColor : colors.palette.black2A3,
+    fontSize: 12,
+    fontFamily: fonts.regular,
+  } as TextStyle,
 
 })
