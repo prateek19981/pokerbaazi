@@ -1,6 +1,4 @@
-import { StyleSheet } from 'react-native'
 import CleverTapService from 'clevertap-react-native'
-import { Device } from '@baazi-games/rn-utils-device'
 
 import { config } from '@config'
 
@@ -55,25 +53,13 @@ export const CleverTap: any = {
 
   getCTUserSegment: () => {
     return new Promise((resolve) => {
-      CleverTapService.getAllDisplayUnits((error, response:any) => {
-        if (response) {
-          if (Device.isIOS) {
-            const flatten = StyleSheet.flatten(response)
-            const clevertapUserSegment = flatten?.custom_kv?.USER_SEGMENT_ID
-            const displayUnitId = flatten?.wzrk_id
-            CleverTap.pushNotificationViewedEventForNativeDisplay(displayUnitId)
-            resolve(clevertapUserSegment)
-          } else {
-            if (response.length) {
-              const flatten = JSON.parse(response)
-              const clevertapUserSegment = flatten?.custom_kv?.USER_SEGMENT_ID
-              const displayUnitId = flatten?.wzrk_id
-              CleverTap.pushNotificationViewedEventForNativeDisplay(displayUnitId)
-              resolve(clevertapUserSegment)
-            } else {
-              resolve(null)
-            }
-          }
+      CleverTapService.getAllDisplayUnits((error, response: any) => {
+        const data = response?.[0]
+        if (data) {
+          const clevertapUserSegment = data.custom_kv?.USER_SEGMENT_ID
+          const displayUnitId = data.wzrk_id
+          CleverTap.pushNotificationViewedEventForNativeDisplay(displayUnitId)
+          resolve(clevertapUserSegment)
         } else {
           resolve(error)
         }
