@@ -605,8 +605,8 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   const amountYouWillGet = +(valueInNum - (gstToBePaid - gstToBeRefunded)).toFixed(2)
 
   const processingFeeActuallyPaid = +((valueInNum * discFeeRate) / 100).toFixed(2)
-  const gstOnProcessingFee = +((processingFeeActuallyPaid * feeGstRate) / 100).toFixed(2)
-  const totalProcessingFee = +(processingFeeActuallyPaid + gstOnProcessingFee).toFixed(2)
+  // const gstOnProcessingFee = +((processingFeeActuallyPaid * feeGstRate) / 100).toFixed(2)
+  const totalProcessingFee = processingFeeActuallyPaid
 
   const isCountLimitAboutToReach = availableCount - consumedCount < count && availableCount > consumedCount
   const isAmountLimitAboutToReach = available && available > consumed && (consumed / available) * 100 > limitPercentage

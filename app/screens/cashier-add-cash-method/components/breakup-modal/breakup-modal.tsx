@@ -20,13 +20,13 @@ export const BreakupInfoModal = (props: BreakupInfoModalProps) => {
 
   const getBreakupData = (gatewayFees:GatewayFees) => {
     const isFree = (discFeeRate:number):boolean => (discFeeRate <= 0)
-    const getRate = (discFeeRate: number):string => (discFeeRate > 0) ? String(getGstIncusiveRates(discFeeRate, gatewayFees.feeGstRate)) : ""
+    const getRate = (discFeeRate: number):string => (discFeeRate > 0) ? String(discFeeRate) : ""
     const getActualRate = (feeRate:number, discFeeRate:number):string => {
-      return (feeRate > 0 && feeRate !== discFeeRate) ? String(getGstIncusiveRates(feeRate, gatewayFees.feeGstRate)) : ""
+      return (feeRate > 0 && feeRate !== discFeeRate) ? String(feeRate) : ""
     }
-    const getGstIncusiveRates = (feeRate, feeGstRate) => {
-      return parseFloat(fixedToDecimal((feeRate + ((parseFloat(feeGstRate) * feeRate) / 100)), 2, true))
-    }
+    // const getGstIncusiveRates = (feeRate, feeGstRate) => {
+    //   return parseFloat(fixedToDecimal((feeRate + ((parseFloat(feeGstRate) * feeRate) / 100)), 2, true))
+    // }
     return {
       gst: gatewayFees.feeGstRate,
       dc: { actualRate: getActualRate(gatewayFees.dc.feeRate, gatewayFees.dc.discFeeRate), rate: getRate(gatewayFees.dc.discFeeRate), isFree: isFree(gatewayFees.dc.discFeeRate) },

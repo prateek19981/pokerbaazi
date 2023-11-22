@@ -37,10 +37,10 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
 
   const processingFeeToBePaid = +((amount * feeRate) / 100).toFixed(2)
   const processingFeeActuallyPaid = +((amount * discFeeRate) / 100).toFixed(2)
-  const gstOnProcessingFee = +((processingFeeActuallyPaid * feeGstRate) / 100).toFixed(2)
-  const gstOnProcessingFeeToBePaid = +((processingFeeToBePaid * feeGstRate) / 100).toFixed(2)
-  const totalProcessingFee = +(processingFeeActuallyPaid + gstOnProcessingFee).toFixed(2)
-  const totalProcessingFeeToBePaid = +(processingFeeToBePaid + gstOnProcessingFeeToBePaid).toFixed(2)
+  // const gstOnProcessingFee = +((processingFeeActuallyPaid * feeGstRate) / 100).toFixed(2)
+  // const gstOnProcessingFeeToBePaid = +((processingFeeToBePaid * feeGstRate) / 100).toFixed(2)
+  const totalProcessingFee = processingFeeActuallyPaid
+  const totalProcessingFeeToBePaid = processingFeeToBePaid
 
   return (
     <CustomView>
