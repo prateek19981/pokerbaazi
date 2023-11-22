@@ -271,9 +271,9 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
 
               <View style={styles.GreyLine} />
 
-            <View style={styles.DefaultSummaryContainer}>
+            <View style={styles.ProcessingFeeContainer}>
               <CustomText numberOfLines={1} style={styles.DefaultSummaryHeading}>
-                Processing Fee
+                Processing Fee (Incl. of GST)
               </CustomText>
               <CustomTouchableOpacity hitSlop={hitSlop} style={styles.InfoIconContainer} onPress={props.onInfoIconPress}>
               <Info />
@@ -290,9 +290,9 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                 </CustomText> : <CustomText numberOfLines={1} style={styles.FreeText}>FREE</CustomText>
               }
             </View>
-            <View style={styles.ProcessingBreakupContainerNull} />
+            {/* <View style={styles.ProcessingBreakupContainerNull} /> */}
 
-            <CustomTouchableOpacity hitSlop={hitSlop} onPress={toggleShowProcessingSummary} activeOpacity={1} style={styles.ShowProcessingContainer}>
+            {/* <CustomTouchableOpacity hitSlop={hitSlop} onPress={toggleShowProcessingSummary} activeOpacity={1} style={styles.ShowProcessingContainer}>
               <CustomText style={styles.ShowProcessingText}>See how this is calculated</CustomText>
               {
               showProcessingSummary ? (
@@ -348,7 +348,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                   </View>
                 </View>
               </View>
-            </Collapsible>
+            </Collapsible> */}
 
             {showLimitedOfferStrip ? (
               <CustomLinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.LimitedOfferGradientContainer}>

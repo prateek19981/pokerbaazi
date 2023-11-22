@@ -13,7 +13,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
     DepositContainer: { width: '100%', marginTop: 7, paddingBottom: 10 },
     DepositRequestedContainer: { width: '100%', marginVertical: 5, paddingHorizontal: 16 },
-    ProcessingFeeContiainer: { flexDirection: 'row', width: '100%', marginBottom: 6, paddingTop: 5, paddingHorizontal: 16 },
+    ProcessingFeeContiainer: { flexDirection: 'row', width: '100%', paddingTop: 5, paddingHorizontal: 16 },
     GreenGradientContainer: { width: '100%', paddingVertical: 10, marginVertical: 5, paddingHorizontal: 16 },
     LimitedOfferContainer: { flexDirection: 'row', alignItems: 'center', width: '100%' },
     PaddingGapHorizontal: { paddingHorizontal: 15 },

@@ -348,7 +348,7 @@ const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRout
         />}
       </CustomView>
       <CustomText style={styles.DescriptiveText}>
-        {`By clicking on PAY you agree that you are 18+ years of age,\nplay responsibly and abide to PokerBaazi’s `}
+        {`By clicking on ${paymentMode ? 'PAY' : 'DEPOSIT'} you agree that you are 18+ years of age,\nplay responsibly and abide to PokerBaazi’s `}
         <CustomText
           style={styles.DescriptiveRedText}
           onPress={() => navigation.navigate('BrowserView', { uri: config.TERMS_OF_USE, title: 'Terms of Use' })}

@@ -292,18 +292,26 @@ export const WithdrawTransactionSummary = observer(() => {
     )
   }
 
+  const withdrawDeductionDialogContent = store.AppStaticConfigStore?.cashierConfig?.withdrawDeductionDialogContent || {
+    subHeading: "Deductions include a withdrawal fee and TDS:",
+    withdrawalFee: "A small fee helps us facilitate safe & secure transactions where you can enjoy seamless, on-demand withdrawals any time.",
+    instant: "__INSTANT_WITHDRAW_FEE__% of withdrawal amount. You can check your instant withdrawal limit in the table below-",
+    standard: "Currently, fee is not applicable on standard withdrawals.",
+    tds: "As per law, it is calculated @__TDS_PERCENTAGE__% of net winnings."
+  }
+
   const renderPopUpForTransactionLimitExceed = () => {
     return (
       <CustomView style={styles.PopUpContent}>
       <CustomScrollView showsVerticalScrollIndicator={false} style={styles.DeductionScrollView}>
         <CustomView>
-          <CustomText style={styles.LeftTextStatus}>{`Deductions include a withdrawal fee and TDS:\n\n`}
+          <CustomText style={styles.LeftTextStatus}>{`${withdrawDeductionDialogContent.subHeading}\n\n`}
           <CustomText style={styles.BoldText}>{''}</CustomText>
           {/* {` As per section 194BA of the Income Tax Act, 1961, TDS is deducted at the rate of 30% on the net winnings and deposited to the Government.\n\n`} */}
           <CustomText style={styles.BoldText}>{'Withdrawal fee: '}</CustomText>
-          {`A small fee helps us facilitate safe & secure transactions where you can enjoy seamless, on-demand withdrawals any time.\n\n`}
+          {`${withdrawDeductionDialogContent.withdrawalFee}\n\n`}
           <CustomText style={styles.BoldText}>{'Fee structure:\n'}</CustomText>
-          <CustomText style={styles.DeductionSubtitle}>{'1. Instant: '}</CustomText>{`${instant?.rateOfFee || 2.25}% of withdrawal amount (1st instant withdrawal of the day FREE). You can check your instant withdrawal limit in the table below-`}
+          <CustomText style={styles.DeductionSubtitle}>{'1. Instant: '}</CustomText>{`${withdrawDeductionDialogContent.instant?.replace('__INSTANT_WITHDRAW_FEE__', instant?.rateOfFee || 2.25)}`}
           </CustomText>
         </CustomView>
         <CustomView style={styles.DetailsView}>
@@ -330,8 +338,8 @@ export const WithdrawTransactionSummary = observer(() => {
         </CustomView>
         <CustomText style={styles.LeftTextStatus}>
           <CustomText style={styles.DeductionSubtitle}>{'2. Standard: '}</CustomText>
-          {'Currently, fee is not applicable on standard withdrawals.\n\n'}
-          <CustomText style={styles.BoldText}>{'TDS:'}</CustomText>{` As per law, it is calculated @${tdsPercentage || 30}% of net winnings.\n`}
+          {`${withdrawDeductionDialogContent.standard}\n\n`}
+          <CustomText style={styles.BoldText}>{'TDS:'}</CustomText>{` ${withdrawDeductionDialogContent.tds?.replace('__TDS_PERCENTAGE__', tdsPercentage || 30)}\n`}
         </CustomText>
       </CustomScrollView>
       </CustomView>

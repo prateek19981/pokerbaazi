@@ -6,6 +6,7 @@ import { CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 import { useTheme } from '@theme'
 import { makeStyles } from './breakup-modal.styles'
 import { useStores } from '@models'
+import { fixedToDecimal } from '@baazi-games/js-common-utils'
 
 interface BreakupInfoModalProps {
   isVisible: boolean,
@@ -17,10 +18,15 @@ export const BreakupInfoModal = (props: BreakupInfoModalProps) => {
   const store = useStores()
   const { gatewayFees }: {gatewayFees: GatewayFees} = store.PaymentStore
 
-  const getBreakupData = (gatewayFees:any = {}) => {
+  const getBreakupData = (gatewayFees:GatewayFees) => {
     const isFree = (discFeeRate:number):boolean => (discFeeRate <= 0)
-    const getRate = (discFeeRate: number):string => (discFeeRate > 0) ? String(discFeeRate) : ""
-    const getActualRate = (feeRate:number, discFeeRate:number):string => (feeRate > 0 && feeRate !== discFeeRate) ? String(feeRate) : ""
+    const getRate = (discFeeRate: number):string => (discFeeRate > 0) ? String(getGstIncusiveRates(discFeeRate, gatewayFees.feeGstRate)) : ""
+    const getActualRate = (feeRate:number, discFeeRate:number):string => {
+      return (feeRate > 0 && feeRate !== discFeeRate) ? String(getGstIncusiveRates(feeRate, gatewayFees.feeGstRate)) : ""
+    }
+    const getGstIncusiveRates = (feeRate, feeGstRate) => {
+      return parseFloat(fixedToDecimal((feeRate + ((parseFloat(feeGstRate) * feeRate) / 100)), 2, true))
+    }
     return {
       gst: gatewayFees.feeGstRate,
       dc: { actualRate: getActualRate(gatewayFees.dc.feeRate, gatewayFees.dc.discFeeRate), rate: getRate(gatewayFees.dc.discFeeRate), isFree: isFree(gatewayFees.dc.discFeeRate) },
@@ -32,9 +38,9 @@ export const BreakupInfoModal = (props: BreakupInfoModalProps) => {
   }
   const breakupData = getBreakupData(gatewayFees)
   const { isVisible, onHide } = props
-  const BreakupModalContent = {
+  const BreakupModalContent = store.AppStaticConfigStore?.cashierConfig?.processingFeeDialogueContent || {
     title: 'Processing Fee Applicable',
-    subheading: `GST applicable @${breakupData.gst}%`,
+    subheading: `GST applicable @__GST_PERCENTAGE__%`,
     description:
       'A processing fee is charged by payment gateways based on your preferred mode of payment like Credit Card/Debit Card/Net Banking/Wallet.\n For UPI, the processing fee is ₹0.',
   }
@@ -69,7 +75,7 @@ export const BreakupInfoModal = (props: BreakupInfoModalProps) => {
         <View style={styles.ModalInfoContainer}>
           <View style={styles.ModalInfoInnerContainer}>
             <CustomText style={styles.ModalHeading}>{BreakupModalContent.title}</CustomText>
-            <CustomText style={styles.ModalSubHeading}>{BreakupModalContent.subheading}</CustomText>
+            {!!BreakupModalContent.subheading && <CustomText style={styles.ModalSubHeading}>{BreakupModalContent.subheading?.replace('__GST_PERCENTAGE__', breakupData.gst)}</CustomText>}
             <CustomText style={styles.ModalDescription}>{BreakupModalContent.description}</CustomText>
             <BreakupComponentItem breakupComponentTitle="UPI" actualRate={breakupData.upi.actualRate} rate={breakupData.upi.rate} isFree={breakupData.upi.isFree} />
             <View style={styles.LineGap} />

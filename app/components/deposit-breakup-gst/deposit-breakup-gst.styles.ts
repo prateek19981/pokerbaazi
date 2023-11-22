@@ -15,7 +15,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     DepositContainerStatus: { backgroundColor: isDark ? colors.palette.black : colors.palette.white, width: '100%', paddingTop: 17, paddingBottom: 8, borderRadius: 8 },
     DepositRequestedContainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 15, marginVertical: 5 },
     GstApplicableContainer: { width: '100%', paddingHorizontal: 15, marginVertical: 5 },
-    ProcessingFeeContiainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 15, marginBottom: 5, paddingTop: 5 },
+    ProcessingFeeContiainer: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 15, marginBottom: 10, marginTop: 5, paddingTop: 5 },
     TotalAmountPaid: { flexDirection: 'row', alignItems: 'center', width: '100%', paddingHorizontal: 15, marginBottom: 10, paddingTop: 5 },
     GreenGradientContainer: { width: '100%', paddingHorizontal: 15, paddingVertical: 10, marginVertical: 5 },
     LimitedOfferContainer: { flexDirection: 'row', alignItems: 'center', width: '100%' },

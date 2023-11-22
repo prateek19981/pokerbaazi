@@ -31,7 +31,7 @@ import LoaderDots from '../assets/loader-dots.json'
 
 import { makeStyles } from './cashier-main.styles'
 
-const TRANSFER_BUTTON_ANIMATION_DURATION = 2000
+const TRANSFER_BUTTON_ANIMATION_DURATION = 1000
 const NUMBER_ANIMATION_DURATION = 1000
 
 export interface CashierMainFullProps {}
@@ -220,6 +220,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
+  const [isAboutToRefresh, setIsAboutToRefresh] = useState(false)
 
   const isInitialDataFetched = useRef(false)
   const coinsLottieRef = useRef(null)
@@ -380,7 +381,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     coinsLottieRef.current?.play()
     setRewards(0)
     setRewardsTransferInProgress(false)
-    await delay(1500)
+    await delay(750)
     setWithdrawable(winAmount + commission)
     setTotal(total + commission)
   }
@@ -408,7 +409,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const cashBalanceSectionContainerStyle = useAnimatedStyle(() => ({
     opacity: interpolate(scrollY.value, [0, cashBalanceSectionHeight.value], [1, 0], Extrapolation.CLAMP),
-    zIndex: scrollY.value ? 0 : 1
+    zIndex: (isAboutToRefresh || isRefreshing) ? 0 : (scrollY.value ? 0 : 1)
   }))
 
   const totalBalanceStyle = useAnimatedStyle(() => ({
@@ -530,7 +531,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                         <CustomLottieView style={styles.StarBlink} source={StarBlink} autoPlay={true} loop={true} speed={2} />
                         <CustomLottieView style={styles.StarBlinkLeft} source={StarBlink} autoPlay={true} loop={true} speed={1} />
                         <CustomLottieView style={styles.StarBlinkRight} source={StarBlink} autoPlay={true} loop={true} speed={1.5} />
-                        {rewardsTransferSuccess ? (<CustomLottieView ref={coinsLottieRef} style={styles.CoinAnimation} source={CoinAnimation} autoPlay={false} loop={false} />) : null}
+                        {rewardsTransferSuccess ? (<CustomLottieView ref={coinsLottieRef} style={styles.CoinAnimation} source={CoinAnimation} autoPlay={false} speed={2} loop={false} />) : null}
                       </>
                     ) : null}
                   </View>
@@ -707,7 +708,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         <View style={styles.ContentContainer}>
           {CashBalanceSection}
           <ScrollView
-            refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={Device.isIOS ? colors.palette.white : colors.palette.transparent}/>}
+            refreshControl={<RefreshControl onTouchStart={() => { setIsAboutToRefresh(true) }} onTouchEnd={() => setIsAboutToRefresh(false)} refreshing={isRefreshing} onRefresh={onRefresh} tintColor={Device.isIOS ? colors.palette.white : colors.palette.transparent}/>}
             showsVerticalScrollIndicator={false}
             scrollEventThrottle={16}
             onScroll={onScroll}

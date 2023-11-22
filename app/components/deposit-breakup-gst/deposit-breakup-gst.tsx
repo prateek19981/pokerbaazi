@@ -140,7 +140,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
         </View>
 
         <View style={styles.ProcessingFeeContiainer}>
-          <CustomText style={styles.ProcessingFeesHeading}>Processing Fee</CustomText>
+          <CustomText style={styles.ProcessingFeesHeading}>Processing Fee (Incl. of GST)</CustomText>
           <View style={styles.FlexGap} />
           {depositData.processingFeesTotalDisc ? <CustomText style={styles.ProcessingFees}>
             +{currencySymbol}
@@ -279,7 +279,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
         <View style={styles.GreyLine} />
 
       <View style={styles.ProcessingFeeContiainer}>
-        <CustomText style={styles.ProcessingFeesHeading}>Processing Fee</CustomText>
+        <CustomText style={styles.ProcessingFeesHeading}>Processing Fee (Incl. of GST)</CustomText>
         <View style={styles.FlexGap} />
         {depositData.processingFeesTotal && depositData.processingFeesTotal > depositData.processingFeesTotalDisc ? <CustomText style={styles.ProcessingFeesActual}>
           +{currencySymbol}
@@ -292,7 +292,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
         </CustomText> : <CustomText style={styles.FreeText}>FREE</CustomText> }
       </View>
 
-      <CustomTouchableOpacity onPress={onIconPress} activeOpacity={1} hitSlop={hitSlop} style={styles.ShowProcessingContainer}>
+      {/* <CustomTouchableOpacity onPress={onIconPress} activeOpacity={1} hitSlop={hitSlop} style={styles.ShowProcessingContainer}>
         <CustomText style={styles.ShowProcessingText}>See how this is calculated</CustomText>
         {showProcessingBreakup ? (
           isDark ? (
@@ -347,7 +347,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
             </View>
           </View>
         </View>
-      </Collapsible>
+      </Collapsible> */}
 
       {showLimitedOfferStrip ? (
         <CustomLinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.GreenGradientContainer}>

@@ -141,8 +141,8 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
             <CustomView style={styles.GreyLine} />
 
           <CustomView style={styles.ProcessingFeeContiainer}>
-            <CustomText style={styles.ProcessingFeesHeading}>Processing Fee
-            {!paymentMode && <CustomText style={styles.ProcessingFeeNote}>{'\nProcessing fee is based on method'}</CustomText>}</CustomText>
+            <CustomText style={styles.ProcessingFeesHeading}>Processing Fee (Incl. of GST)
+            {!paymentMode && <CustomText style={styles.ProcessingFeeNote}>{'\nProcessing fee is based on payment method'}</CustomText>}</CustomText>
             {paymentMode && <>
               <CustomView style={styles.FlexGap} />
               {totalProcessingFeeToBePaid && totalProcessingFeeToBePaid > totalProcessingFee ? <CustomText style={styles.ProcessingFeesActual}>
@@ -157,7 +157,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
             }
           </CustomView>
 
-          {paymentMode && <>
+          {/* {paymentMode && <>
             <CustomTouchableOpacity onPress={onIconPress} activeOpacity={1} hitSlop={hitSlop} style={styles.ShowProcessingContainer}>
               <CustomText style={styles.ShowProcessingText}>See how this is calculated</CustomText>
               {showProcessingBreakup ? (
@@ -214,7 +214,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
                 </CustomView>
               </CustomView>
             </Collapsible>
-          </>}
+          </>} */}
         </CustomView>
       </Collapsible>
     </CustomView>

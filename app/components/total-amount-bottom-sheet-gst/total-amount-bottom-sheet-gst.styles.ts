@@ -252,6 +252,14 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       lineHeight: 15,
       textDecorationLine: 'line-through',
     },
+    ProcessingFeeContainer: {
+      width: '100%',
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingHorizontal: 14,
+      marginVertical: 8,
+    },
     DefaultSummaryContainer: {
       width: '100%',
       flexDirection: 'row',
