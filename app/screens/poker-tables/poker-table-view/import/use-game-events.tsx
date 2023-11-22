@@ -1570,7 +1570,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
       } else if (event === 'table-user-seated') {
         table.setUserSeated(params.userSeated)
-        if (!(table.isPLO && table.isTableAllInFold) && params.userSeated && table.newGameEngine && store.PokerTables.preflopExtraTimerSheetCount < store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerMaxSheetCount) {
+        if (!(table.isPLO && table.isTableAllInFold) && !table.isPrivateTable && params.userSeated && table.newGameEngine && store.PokerTables.preflopExtraTimerSheetCount < store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerMaxSheetCount) {
           store.PokerTables.incrementPreflopExtraTimerSheetCount()
           PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.TIME_BANK)
         }

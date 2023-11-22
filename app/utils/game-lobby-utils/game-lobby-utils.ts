@@ -131,6 +131,27 @@ export const GameLobbyUtils = {
     }
   },
 
+  fetchPrivateTableV2Listing: async (isRefreshing = false, store) => {
+    try {
+      // !isRefreshing && store.HomeCashGamesGroupsStore.clearList()
+      await store.HomePrivateGamesV2Store.fetch()
+    } catch (err) {
+      console.log('fetchCashListing', err)
+    }
+  },
+
+  joinPrivateTable: async (store, inviteCode) => {
+    try {
+      store.setIsTableOpening(true)
+      const data = await store.PokerTables.joinPrivateTable(inviteCode)
+      store.setIsTableOpening(false)
+      return data
+    } catch (err) {
+      console.log('fetchCashListing', err)
+      store.setIsTableOpening(false)
+    }
+  },
+
   onBackButtonPress: (goBackRoute, goBackRouteParams, navigation) => {
     if (goBackRoute) {
       navigation.navigate(goBackRoute, goBackRouteParams)

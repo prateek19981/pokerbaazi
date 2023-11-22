@@ -299,6 +299,13 @@ export const AppDebug = observer(() => {
       value: store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial
     },
     {
+      key: 'enable-private-games-v2',
+      type: 'toggle',
+      title: 'Enable NGE Private Tables',
+      onPress: store.AppStaticConfigStore.togglePrivateGames,
+      value: store.AppStaticConfigStore.privateTableConfig?.ngePrivateGamesEnabled
+    },
+    {
       key: 'enable-light-theme',
       type: 'toggle',
       title: 'Enable Light Theme',

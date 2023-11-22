@@ -951,4 +951,15 @@ export const images = {
   'image_rank_badge': getSource(require('../../components/leaderboard-winnings/assets/rank-badge.webp')),
   'image_lb_trophy': getSource(require('../../components/leaderboard-winnings/assets/trophy.webp')),
   'image_trophy_bg': getSource(require('../../components/leaderboard-winnings/assets/trophy-bg.webp')),
+
+  // Private table images
+  'image_private_home_header': getSource(require('../../screens/home-private-games-v2/assets/private-home-header-image.webp')),
+  'image_private_join_header': getSource(require('../../screens/home-private-games-v2/assets/private-join-header-image.webp')),
+  'image_private_share_header': getSource(require('../../screens/home-private-games-v2/assets/private-share-header-image.webp')),
+  'join_table_cta': getSource(require('../../screens/home-private-games-v2/assets/join-table-cta.webp')),
+  'create_table_cta': getSource(require('../../screens/home-private-games-v2/assets/create-table-cta.webp')),
+  'join_cta': getSource(require('../../screens/home-private-games-v2/assets/join-cta.webp')),
+  'private_plus_icon': getSource(require('../../screens/home-private-games-v2/assets/create-plus-icon.webp')),
+  'private_searchbar': getSource(require('../../screens/home-private-games-v2/assets/search-bar.webp')),
+  'private_delete_icon': getSource(require('../../screens/home-private-games-v2/assets/delete-icon.webp')),
 }

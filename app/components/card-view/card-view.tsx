@@ -12,7 +12,7 @@ const DEFAULT_SPEED = 75
 const SHADOW_RATIO = 1
 
 const AnimatedCardView: React.FunctionComponent<CardViewProps> = memo(props => {
-  const { disabled, style, speed = DEFAULT_SPEED, shadowRatio = SHADOW_RATIO, ...rest } = props
+  const { disabled, style, speed = DEFAULT_SPEED, shadowRatio = SHADOW_RATIO, disableTranslation = false, ...rest } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -47,7 +47,7 @@ const AnimatedCardView: React.FunctionComponent<CardViewProps> = memo(props => {
       styles.Container,
       style,
       disabled ? styles.Disabled : shadow(animatedShadow),
-      { transform: [{ translateY }] },
+      !disableTranslation && { transform: [{ translateY }] },
     ]}>
       <CustomTouchableOpacity
         activeOpacity={1}

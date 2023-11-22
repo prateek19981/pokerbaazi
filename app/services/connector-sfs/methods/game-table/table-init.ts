@@ -1,6 +1,6 @@
 import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
-import { COIN_TYPE, FLOP_STATE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
+import { COIN_TYPE, FLOP_STATE, GAME_ID, GAME_TYPE, LOBBY_ID, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID, HAND_RANK } from '../../constants'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
@@ -470,6 +470,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const isZoomGame = this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME
   const isAllInFold = this.roomProperties.gameType === GAME_TYPE.All_IN_OR_FOLD
   const isSuperHoldem = this.roomProperties.miniGameTypeId === GAME_ID.SUPER_HOLD_EM
+  const isPrivateTable = this.roomProperties.lobbyId === LOBBY_ID.PRIVATE_TABLE
 
   const currentUser = params.seatInfoRsponseData?.seatResponseDataList.filter(user => user.userName === sfsLoginDetails.username) ?? []
   const userSeatId = currentUser[0] ? currentUser[0].seatId - 1 : -1
@@ -506,6 +507,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
     gameOptionStraddleChecked,
     isAllInFold,
     isSuperHoldem,
+    isPrivateTable,
     gameMinBuyIn: this.parseFloat(this.roomProperties.minBuyIn),
     gameMaxBuyIn: this.parseFloat(this.roomProperties.maxBuyIn),
     gameType: this.roomProperties.gameType,

@@ -57,6 +57,11 @@ export const PokerSetTables = observer(() => {
           translate(`tableTourneyMessages.tournamentStarting`),
           translate(`tableTourneyMessages.couldNotStartTourney`),
         )
+      } else {
+        Alert.alert(
+          translate(`commonMessages.maximumTableOpened`),
+          translate(`commonMessages.3TablesAllowed`),
+        )
       }
     }
   }).current
@@ -75,6 +80,8 @@ export const PokerSetTables = observer(() => {
       if (store.NavigationState.currentRouteName !== 'Home') {
         RootNavigation.dispatch(StackActions.popToTop())
       }
+    } else if (event === 'private-table-created') {
+      store.HomePrivateGamesV2Store.addPrivateTable(data)
     } else if (event === 'go-to-table') {
       try {
         const { table } = data
@@ -88,6 +95,11 @@ export const PokerSetTables = observer(() => {
             store.PokerTables.setJoinSimilarInProgress(false)
           } else if (table.lobbyId === LOBBY_ID.ZOOM_GAME) {
             alreadyOpenTable.changeToNewTable(table)
+          } else if (table.lobbyId === LOBBY_ID.PRIVATE_TABLE) {
+            RootNavigation.navigate('PokerTableMain', {
+              openTableIds: [table],
+              disableAnimation: true,
+            })
           }
         } else {
           const listType = table.coinTypeId === 2 ? GAME_LIST_TYPE.PRACTICE_GAME : table.lobbyId === 12 ? GAME_LIST_TYPE.All_IN_OR_FOLD : GAME_LIST_TYPE.CASH_GAME

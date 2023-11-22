@@ -153,5 +153,8 @@ export const coreEnv = {
   GOOGLE_WEB_CLIENT_ID: '88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com',
   STATIC_ASSETS_BASE_URL: 'https://mobile.alphabetabox.com/config',
 
-  POKER_PUZZLE_BASE_URL: "https://gamerush.managemytestbox.com"
+  POKER_PUZZLE_BASE_URL: "https://gamerush.managemytestbox.com",
+
+  // Private Table API
+  PRIVATE_TABLE_API: 'https://pokerbaazi-game-api.alphabetabox.com/',
 }

@@ -71,6 +71,8 @@ import { GameState } from '../../screens/poker-tables/poker-table-main/poker-tab
 import { GAME_TYPE, LOBBY_ID } from '@constants'
 import { ErrorHandler } from '../error-handler'
 import tableEvChopAction from './methods/game-table/table-ev-chop-action'
+import joinPrivateTable from './methods/game-table/join-private-table'
+import privateTableConfig from './methods/game-table/private-table-config'
 
 const RESPONSE_TIMEOUT = 5000
 export const joinedZoomLobby = new Map()
@@ -599,6 +601,7 @@ export class SfsConnector extends SfSBaseConnector {
   topUpUserChips = topUp.requestMethod
   joinGameRequest = joinGameRequest.requestMethod
   getLobbyBalance = getLobbyBalance.requestMethod
+  joinPrivateTable = joinPrivateTable.requestMethod
 
   get isConnected() {
     return this.connected
@@ -739,7 +742,9 @@ export class SfsConnector extends SfSBaseConnector {
       [ZOOM_LOBBY_EVENT.TOP_UP]: topUp,
       [ZOOM_LOBBY_EVENT.SIT_OUT]: sitOut,
       [LOBBY_EVENT.BALANCE_REFRESH]: getLobbyBalance,
-      [LOBBY_EVENT.JOIN_GAME_TABLE]: joinGameRequest
+      [LOBBY_EVENT.JOIN_GAME_TABLE]: joinGameRequest,
+      [LOBBY_EVENT.JOIN_PRIVATE_TABLE]: joinPrivateTable,
+      [LOBBY_EVENT.PRIVATE_INFO]: privateTableConfig
     }
   }
 

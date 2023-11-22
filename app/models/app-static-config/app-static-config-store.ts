@@ -131,7 +131,7 @@ export const AppStaticConfigData = {
   userAvatarConfig,
   badBeatCounterConfig,
   gameAllConfig,
-  pokerTvConfig
+  pokerTvConfig,
 }
 
 export enum AppTheme {
@@ -560,6 +560,10 @@ export const AppStaticConfigModel = types
 
     toggleEnableTutorial: () => {
       self.tutorialEnableConfig = { enableTutorial: !self.tutorialEnableConfig.enableTutorial }
+    },
+
+    togglePrivateGames: () => {
+      self.privateTableConfig = { ...self.privateTableConfig, ngePrivateGamesEnabled: !self.privateTableConfig.ngePrivateGamesEnabled }
     },
 
     toggleNpsEnable: () => {

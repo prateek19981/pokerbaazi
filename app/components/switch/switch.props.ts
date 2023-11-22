@@ -60,4 +60,6 @@ export interface SwitchProps {
    * onToggle for Switch
    */
   onToggle?: FunctionType
+
+  isShowAnimation?: boolean
 }

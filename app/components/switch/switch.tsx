@@ -5,10 +5,83 @@ import { colors } from '@theme'
 import { useStores } from '@models'
 import { AppHaptics } from '@utils'
 
+import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+
 import { CustomTouchableOpacity } from '../custom-native-components'
 
 import { SwitchProps } from '../switch/switch.props'
 import { styles } from './switch.styles'
+
+const AnimatedSwitch: React.FunctionComponent<SwitchProps> = memo(props => {
+  const {
+    value = false,
+    onValueChange,
+    thumbColor = colors.palette.whiteFF,
+    disabled = false,
+    activeTrackColor = colors.palette.green32,
+    inActiveTrackColor = colors.palette.grey3C,
+    thumbStyle,
+    style,
+    hitSlop = { top: 0, left: 0, right: 0, bottom: 0 },
+    onToggle
+  } = props
+
+  const store = useStores()
+
+  const animatedValue = useSharedValue(value ? 1 : 0)
+
+  const animatedStyle = useAnimatedStyle(() => {
+    return {
+      transform: [
+        {
+          translateX: interpolate(
+            animatedValue.value,
+            [0, 1],
+            [0, 20],
+            Extrapolation.CLAMP
+          )
+        }
+      ]
+    }
+  })
+
+  useEffect(() => {
+    setValue(value)
+  }, [value])
+
+  const setValue = useCallback(
+    (value: boolean, shouldVibrate = true) => {
+      store.PokerTables.isVibrationSelected && shouldVibrate && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Medium)
+      animatedValue.value = withTiming(value ? 1 : 0, {
+        duration: 150
+      })
+      onValueChange && onValueChange(value)
+    },
+    [onValueChange],
+  )
+
+  const onPress = () => {
+    if (onToggle) onToggle()
+    setValue(!value)
+  }
+
+  return (
+    <CustomTouchableOpacity
+      {...props}
+      style={[
+        styles.Container,
+        { backgroundColor: value ? activeTrackColor : inActiveTrackColor },
+        style,
+      ]}
+      onPress={onPress}
+      activeOpacity={1}
+      disabled={disabled}
+      hitSlop={hitSlop}
+    >
+      <Animated.View style={[styles.Thumb, { backgroundColor: thumbColor }, thumbStyle, animatedStyle]} />
+    </CustomTouchableOpacity>
+  )
+})
 
 const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   const {
@@ -80,4 +153,17 @@ const SwitchInternal = forwardRef((props: SwitchProps, ref) => {
   )
 })
 
-export const Switch = memo(SwitchInternal)
+export const Switch: React.FunctionComponent<SwitchProps> = memo(props => {
+
+  const { isShowAnimation = false, ...rest } = props
+
+  switch (true) {
+
+    case isShowAnimation:
+      return (<AnimatedSwitch {...rest}/>)
+    default:
+      return (<SwitchInternal {...rest}/>)
+
+  }
+
+})

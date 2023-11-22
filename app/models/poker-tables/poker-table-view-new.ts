@@ -1078,12 +1078,16 @@ const pokerTableViews = (self) => ({
     return self.coinTypeId === COIN_TYPE.PRACTICE
   },
 
+  get isPrivateTable() {
+    return self.lobbyId === LOBBY_ID.PRIVATE_TABLE
+  },
+
   get isTableAllInFold() {
     return self.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
   },
 
   get isTourney() {
-    return ![LOBBY_ID.RING_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD].includes(self.lobbyId)
+    return ![LOBBY_ID.RING_GAME, LOBBY_ID.ZOOM_GAME, LOBBY_ID.ALL_IN_OR_FOLD, LOBBY_ID.PRIVATE_TABLE].includes(self.lobbyId)
   },
 
   get isZoom() {

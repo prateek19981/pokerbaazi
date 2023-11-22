@@ -403,6 +403,10 @@ const pokerTableViews = (self) => ({
     return LOBBY_ID.ZOOM_GAME === self.lobbyId
   },
 
+  get isPrivateTable() {
+    return self.lobbyId === LOBBY_ID.PRIVATE_TABLE
+  },
+
   get isTableAllInFold() {
     return self.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD
   },

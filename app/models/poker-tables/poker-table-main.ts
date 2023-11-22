@@ -756,6 +756,15 @@ const newServerTableMainActions = (self) => ({
     const { balance, practiceBalance } = yield sfsConnector.getLobbyBalance()
     return { balance, practiceBalance }
   }),
+
+  joinPrivateTable: flow(function* (inviteCode) {
+    const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
+    const { table, error } = yield sfsConnector.joinPrivateTable(inviteCode)
+    if (error.errorCode) {
+      return error
+    }
+    return table
+  }),
 })
 
 export const PokerTableMainModel = types

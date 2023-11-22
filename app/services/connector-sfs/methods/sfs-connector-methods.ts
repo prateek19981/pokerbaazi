@@ -86,5 +86,7 @@ export enum LOBBY_EVENT {
   REQUEST_STATUS = 'lobby.request_status',
   DUMMY = 'lobby.dummy',
   LOBBY_MENU = 'lobby.lobby_menu',
-  RESTORE_ZOOM_LOBBY = 'lobby.join_zoom_lobby'
+  RESTORE_ZOOM_LOBBY = 'lobby.join_zoom_lobby',
+  JOIN_PRIVATE_TABLE = 'lobby.join_private_table',
+  PRIVATE_INFO = 'lobby.private_config_info'
 }

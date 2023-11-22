@@ -2,7 +2,8 @@ export const LOBBY_ID = {
   RING_GAME: 1,
   ZOOM_GAME: 11,
   ALL_IN_OR_FOLD: 12,
-  TUTORIAL: 0
+  TUTORIAL: 0,
+  PRIVATE_TABLE: 4
 }
 
 export enum USER_STATE {

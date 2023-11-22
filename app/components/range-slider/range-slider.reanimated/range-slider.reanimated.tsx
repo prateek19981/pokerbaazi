@@ -1,5 +1,5 @@
 import React, { FunctionComponent, forwardRef, useLayoutEffect, useImperativeHandle, useState } from 'react'
-import { View } from 'react-native'
+import { StyleProp, View, ViewStyle } from 'react-native'
 import { PanGestureHandler, TouchableHighlight } from 'react-native-gesture-handler'
 import Animated, {
   useSharedValue,
@@ -37,6 +37,12 @@ export interface RangeSliderReanimatedProps {
   thumbWidth?: number,
   thumbHeight?: number,
   customSliderStyle?: any
+  maxMinIntValue?: number
+  minMaxIntValue?: number
+  getPointerTextValue?: (isMinValue: boolean, minValue, maxValue, single, sliderValue) => string
+  minLabelStyle?: StyleProp<ViewStyle>
+  maxLabelStyle?: StyleProp<ViewStyle>
+  containerStyle?: StyleProp<ViewStyle>
 }
 
 const SLIDER_OFFSET = 26
@@ -67,6 +73,12 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
       thumbWidth = 44,
       thumbHeight = 22,
       customSliderStyle,
+      maxMinIntValue = null,
+      minMaxIntValue = null,
+      getPointerTextValue,
+      minLabelStyle,
+      maxLabelStyle,
+      containerStyle
     }: RangeSliderReanimatedProps,
     ref: React.Ref<any>,
   ) => {
@@ -97,7 +109,7 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
       setMinValue(minIntValue)
       setMaxValue(maxIntValue)
       setSliderValue(validatedRange)
-    }, [min, max, minIntValue, maxIntValue, sliderWidth])
+    }, [min, max, minIntValue, maxIntValue, sliderWidth, rangeValue])
 
     const { colors, isDark } = useTheme()
     const styles = makeStyles(colors, isDarkTheme || isDark, thumbWidth, thumbHeight)
@@ -156,6 +168,8 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
         const translation = isVertical ? ct.startY - event.translationY : ct.startX + event.translationX
         const translatedX = Math.round(translation / positionStep) * positionStep
 
+        if (maxMinIntValue && translatedX > ((maxMinIntValue * positionStep) + SLIDER_OFFSET)) return
+
         if (Math.round(translatedX) > Math.round(secondPosition.value) || firstPosition.value === secondPosition.value - SLIDER_OFFSET) return
         if (translatedX < 0) {
           firstPosition.value = 0
@@ -180,6 +194,8 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
         const translation = isVertical ? ct.startY - event.translationY : ct.startX + event.translationX
         const translatedX = Math.round(translation / positionStep) * positionStep
 
+        if (minMaxIntValue && translatedX < ((minMaxIntValue * positionStep) - SLIDER_OFFSET)) return
+
         if (Math.round(translatedX) < Math.round(firstPosition.value) || secondPosition.value === firstPosition.value + SLIDER_OFFSET) return
         if (translatedX > sliderWidth) {
           secondPosition.value = sliderWidth
@@ -198,6 +214,8 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
     const sliderPositionGestureHandler = useAnimatedGestureHandler({
       onStart: (event) => {
         const translatedX = Math.round(event.x / positionStep) * positionStep
+        const maxTranslation = ((maxMinIntValue || max) * positionStep) + SLIDER_OFFSET
+        const minTranslation = ((minMaxIntValue || min) * positionStep) - SLIDER_OFFSET
 
         if (translatedX > sliderWidth || sliderWidth - event.x < event.x - translatedX) {
           secondPosition.value = sliderWidth
@@ -209,11 +227,21 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
           secondPosition.value = firstPosition.value
           runOnJS(updateSliderValues)(null, firstPosition.value)
         } else if (secondPosition.value - translatedX > translatedX - firstPosition.value && !single) {
-          firstPosition.value = translatedX
-          runOnJS(updateSliderValues)(translatedX)
+          if (maxMinIntValue && translatedX > maxTranslation) {
+            firstPosition.value = maxMinIntValue * positionStep
+            runOnJS(updateSliderValues)(maxMinIntValue * positionStep)
+          } else {
+            firstPosition.value = translatedX
+            runOnJS(updateSliderValues)(translatedX)
+          }
         } else {
-          secondPosition.value = translatedX
-          runOnJS(updateSliderValues)(null, translatedX)
+          if (minMaxIntValue && translatedX < minTranslation) {
+            secondPosition.value = minMaxIntValue * positionStep
+            runOnJS(updateSliderValues)(null, minMaxIntValue * positionStep)
+          } else {
+            secondPosition.value = translatedX
+            runOnJS(updateSliderValues)(null, translatedX)
+          }
         }
       },
       onActive: (event) => {
@@ -316,7 +344,7 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
       <View style={isVertical && [styles.RaiseSliderContainer, { width: sliderWidth + SLIDER_OFFSET }]} pointerEvents={isNoRangeAvailable ? 'none' : 'auto'}>
         <TouchableHighlight>
           <PanGestureHandler onGestureEvent={sliderPositionGestureHandler}>
-            <Animated.View style={[styles.SliderContainer, { width: sliderWidth + (isVertical ? POSITION_OFFSET : 0) }]}>
+            <Animated.View style={[styles.SliderContainer, containerStyle, { width: sliderWidth + (isVertical ? POSITION_OFFSET : 0) }]}>
               <>
                 <View style={[styles.SliderBack, { width: sliderWidth, height: POSITION_OFFSET }]} />
                 <Animated.View style={[sliderStyle, styles.SliderFront, { height: POSITION_OFFSET }, customSliderStyle]} />
@@ -325,12 +353,12 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
                 <PanGestureHandler onGestureEvent={single ? undefined : minPositionGestureHandler}>
                   <Animated.View style={[minPositionStyle, styles.Thumb]}>
                     {!single && <CustomImage source={images[minThumb || maxThumb]} style={styles.ThumbImage} />}
-                    {showMinValue && <Animated.View style={styles.MinLabel}>
+                    {showMinValue && <Animated.View style={[styles.MinLabel, minLabelStyle]}>
                       <CustomTextInput
                         style={[styles.MinLabelText, single && styles.SingleText]}
                         editable={editable}
                         defaultValue={`${minIntValue}${unit}`}
-                        value={`${Math.round(minValue * 100) / 100}${unit}`}
+                        value={typeof getPointerTextValue === 'function' ? getPointerTextValue(true, minValue, maxValue, single, sliderValue) : `${Math.round(minValue * 100) / 100}${unit}`}
                         onChangeText={(text) => handleMinValueChange(text)}
                         onBlur={validateValues}
                       />
@@ -341,12 +369,12 @@ export const RangeSliderReanimated: FunctionComponent<RangeSliderReanimatedProps
               <PanGestureHandler onGestureEvent={maxPositionGestureHandler}>
                 <Animated.View style={[maxPositionStyle, styles.Thumb, isVertical && styles.VerticalThumb]}>
                   <CustomImage source={images[maxThumb]} style={[styles.ThumbImage, isVertical && styles.RaiseThumb]} />
-                  {showMaxValue && <Animated.View style={[styles.MaxLabel, single && showMinValue && styles.SingleMaxLabel]}>
+                  {showMaxValue && <Animated.View style={[styles.MaxLabel, maxLabelStyle, single && showMinValue && styles.SingleMaxLabel]}>
                     <CustomTextInput
                       style={[styles.MaxLabelText, single && styles.NormalText]}
                       editable={editable}
                       defaultValue={`${single ? validatedRange : maxIntValue}${unit}`}
-                      value={`${Math.round((single ? sliderValue : maxValue) * 100) / 100}${unit}`}
+                      value={typeof getPointerTextValue === 'function' ? getPointerTextValue(false, minValue, maxValue, single, sliderValue) : `${Math.round((single ? sliderValue : maxValue) * 100) / 100}${unit}`}
                       onChangeText={(text) => handleMaxValueChange(text)}
                       onBlur={validateValues}
                     />

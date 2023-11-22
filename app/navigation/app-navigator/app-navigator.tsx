@@ -248,11 +248,21 @@ const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="HomeCashGamesAof" component={Screens.HomeCashGamesAof} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeCashGamesFlash" component={Screens.HomeCashGamesFlash} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeCashGamesItemModal" component={Screens.HomeCashGamesItemModal} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomePrivateGames" component={Screens.HomePrivateGames} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" component={Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" component={Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="CashierTdsCertificatePreviewModal" component={Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="HomePrivateGamesShareTableModal" component={Screens.HomePrivateGamesShareTableModal} options={styles.baseModalConfig} />
+          {store.AppStaticConfigStore.privateTableConfig?.ngePrivateGamesEnabled ? (
+            <>
+            <LobbyStack.Screen name="HomePrivateGames" component={Screens.HomePrivateGamesV2} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" component={Screens.HomePrivateGamesJoinTable} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" component={Screens.HomePrivateGamesCreateTable} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomePrivateGamesShareTableModal" component={Screens.HomePrivateGamesShareTable} options={styles.mainScreenConfig} />
+            </>
+          ) : (
+            <>
+            <LobbyStack.Screen name="HomePrivateGames" component={Screens.HomePrivateGames} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" component={Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig} />
+            <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" component={Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig} />
+            <LobbyStack.Screen name="HomePrivateGamesShareTableModal" component={Screens.HomePrivateGamesShareTableModal} options={styles.baseModalConfig} />
+            </>
+          )}<LobbyStack.Screen name="CashierTdsCertificatePreviewModal" component={Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="HomeTourneyBlindsModal" component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="HomeTourney" component={Screens.HomeTourney} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="HomeSitAndGo" component={Screens.HomeSitAndGo} options={styles.mainScreenConfig} />

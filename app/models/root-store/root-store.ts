@@ -72,6 +72,7 @@ import { BadBeatCounterModel } from '../bad-beat-counter'
 import { PokerPuzzleAuthStoreModel } from '../poker-puzzle'
 import { PokerTvModel } from '../poker-tv-store'
 import { TimerModel } from "../timer"
+import { HomePrivateGamesV2Model } from '../home-private-games-v2'
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
@@ -96,6 +97,7 @@ const rootStoreProps = {
 
   HomeTourneysListStore: types.optional(HomeTourneyListModel, {}),
   HomePrivateGamesStore: types.optional(HomePrivateGamesModel, {}),
+  HomePrivateGamesV2Store: types.optional(HomePrivateGamesV2Model, {}),
   HomeCashGamesGroupsStore: types.optional(HomeCashGamesGroupsListModel, {}),
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),

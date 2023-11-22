@@ -39,11 +39,11 @@ export const makeStyles = (colors: any, isDark: boolean, THUMB_WIDTH = 44, THUMB
     bottom: 20,
     position: 'absolute',
     alignItems: 'center',
-    width: 50,
+    width: 70,
   } as ViewStyle,
   MinLabelText: {
     color: colors.palette.redF27,
-    fontSize: 14,
+    fontSize: 13,
   } as TextStyle,
   SingleText: {
     left: 5,
@@ -54,14 +54,15 @@ export const makeStyles = (colors: any, isDark: boolean, THUMB_WIDTH = 44, THUMB
     top: 20,
     position: 'absolute',
     alignItems: 'center',
-    width: 50,
+    width: 75,
+    right: -5
   } as ViewStyle,
   SingleMaxLabel: {
     top: -17,
   } as ViewStyle,
   MaxLabelText: {
     color: colors.palette.green22,
-    fontSize: 14,
+    fontSize: 13,
   } as TextStyle,
   NormalText: {
     color: isDark ? colors.palette.white : colors.palette.black212,
