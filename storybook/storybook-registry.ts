@@ -1,6 +1,7 @@
 import {
   AllComponentsStory,
   AnimatedNumberStory,
+  AppReviewStory,
   AudioRecorderPlayerStory,
   CardIconDecksStory,
   CheckServicesStory,
@@ -25,6 +26,7 @@ import {
 } from './stories'
 
 export const Stories = [
+  { name: 'App Review', component: AppReviewStory },
   { name: 'Social Login', component: SocialLoginStory },
   { name: 'Toaster', component: ToasterStory },
   { name: 'Test Performance', component: TestPerformanceStory },
