@@ -214,7 +214,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
 
   const _highlight = (highlightCards: CardType[]) => {
     cardRefs.current.forEach((cardRef) => {
-      const card = cardRef.getCard()
+      const card = cardRef?.getCard()
       cardRef.setBezel(highlightCards.includes(card))
     })
     animQueue.acknowledgement('Highlight OpenCards')

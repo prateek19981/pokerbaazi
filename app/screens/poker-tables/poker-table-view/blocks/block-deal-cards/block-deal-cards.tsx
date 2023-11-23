@@ -358,7 +358,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
   props: BlockDealCardsProps,
   ref: React.RefObject<BlockDealCardsRef>) => {
 
-  const { points, enableCardFan = true, blocksNotInitialized, onCardPress, duration: DURATION, table } = props
+  const { points, enableCardFan = true, blocksNotInitialized, onCardPress, duration: DURATION } = props
 
   const animQueue = new AsyncQueue()
 
@@ -560,7 +560,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       Array(points.numberOfCards).fill(0).forEach((v, cardIndex) => {
         const cardId = info.seatId + cardIndex * points.numberOfSeats
         const cardRef = cardRefs.current[cardId]
-        previousCard += cardRef.getCard()
+        previousCard += cardRef?.getCard()
       })
 
       const haveCardsChanged = previousCard !== info.cards.join("")
@@ -726,7 +726,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
   const _highlight = (highlightCards: CardType[]) => {
     cardRefs.current.forEach((cardRef) => {
-      const card = cardRef.getCard()
+      const card = cardRef?.getCard()
       cardRef.setBezel(highlightCards.includes(card))
     })
     animQueue.acknowledgement('Deal Cards - highlightCards')
@@ -776,7 +776,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => {
       cardRefs.current.forEach((cardRef) => {
-        const card = cardRef.getCard()
+        const card = cardRef?.getCard()
         if (card && card !== 'CB') {
           cardRef.setDeck(frontDeckType)
         } else {

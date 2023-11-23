@@ -1,4 +1,4 @@
-import React, { forwardRef, useRef, useImperativeHandle, Ref, useCallback, useState, ForwardedRef, memo } from 'react'
+import React, { forwardRef, useRef, useImperativeHandle, Ref, useState, ForwardedRef, memo } from 'react'
 import { TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, useSharedValue, useAnimatedStyle, interpolate, Extrapolate, Easing } from 'react-native-reanimated'
 
@@ -350,7 +350,7 @@ export const BlockDealCardsTutorial: React.FunctionComponent<BlockDealCardsTutor
   props: BlockDealCardsTutorialProps,
   ref: React.RefObject<BlockDealCardsTutorialRef>) => {
 
-  const { points, enableCardFan = true, blocksNotInitialized, onCardPress, duration: DURATION, table } = props
+  const { points, enableCardFan = true, blocksNotInitialized, onCardPress, duration: DURATION } = props
 
   const animQueue = new AsyncQueue()
 
@@ -751,7 +751,7 @@ export const BlockDealCardsTutorial: React.FunctionComponent<BlockDealCardsTutor
 
     updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => {
       cardRefs.current.forEach((cardRef) => {
-        const card = cardRef.getCard()
+        const card = cardRef?.getCard()
         if (card && card !== 'CB') {
           cardRef.setDeck(frontDeckType)
         } else {
@@ -778,7 +778,7 @@ export const BlockDealCardsTutorial: React.FunctionComponent<BlockDealCardsTutor
     setCardBezel: async (params) => {
       const { highlights } = params
       cardRefs.current.forEach((cardRef) => {
-        const card = cardRef.getCard()
+        const card = cardRef?.getCard()
 
         if (card) {
           cardRef.setBezel(highlights.includes(card))

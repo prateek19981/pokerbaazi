@@ -258,13 +258,13 @@ export const BlockOpenCardsTutorial: React.FunctionComponent<BlockOpenCardsTutor
     setOverlayOpacity: async (params): Promise<void> => {
       const toValue = params.show ? 1 : 0
       animateTiming(overlayOpacity, toValue, { duration: 400 })
-      cardRefs.current.map(async card => {
-        if (params.highlights?.includes(card.getCard())) {
-          card.focusHighlightCards(6)
-          card.setHighlight(1)
+      cardRefs.current.map(async cardRef => {
+        if (params.highlights?.includes(cardRef?.getCard())) {
+          cardRef.focusHighlightCards(6)
+          cardRef.setHighlight(1)
         } else {
-          card.focusHighlightCards(1)
-          card.setHighlight(0)
+          cardRef.focusHighlightCards(1)
+          cardRef.setHighlight(0)
         }
       })
     }

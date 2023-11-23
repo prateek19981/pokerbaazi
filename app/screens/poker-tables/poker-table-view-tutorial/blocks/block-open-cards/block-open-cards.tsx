@@ -237,7 +237,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
     },
     highlightCards: (highlightCards: CardType[]) => {
       cardRefs.current.forEach((cardRef) => {
-        const card = cardRef.getCard()
+        const card = cardRef?.getCard()
         cardRef.setBezel(highlightCards.includes(card))
       })
     }
