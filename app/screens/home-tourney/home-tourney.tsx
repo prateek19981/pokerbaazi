@@ -16,7 +16,7 @@ import {
   Tooltip,
   TourneyList,
 } from '@components'
-import { images, TRACK_EVENTS } from '@utils'
+import { images, PACK_VERSION, TRACK_EVENTS, trackEventCleverTapWithJustExtraParams } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
@@ -29,6 +29,7 @@ import { HomeTourneyProps } from './home-tourney.props'
 import { FILTERS_CONTAINER_HEIGHT, makeStyles } from './home-tourney.styles'
 import { HomeTourneyFilterModal } from '../home-tourney-filter-modal/home-tourney-filter-modal'
 import { FilterSearchInput } from '../../components/filter-buttons-new/filter-search-input/filter-search-input'
+import { TOURNAMENT_SCHEDULE } from './constants'
 
 const customProps = {
   title: 'Tournaments',
@@ -46,7 +47,7 @@ const customProps = {
   dropDownText3: 'Leaderboards',
   dropDownText4: 'Tutorial',
   dropDownText5: 'How to play tournaments',
-  dropDownHeight: 180,
+  dropDownHeight: 220,
   dropDownWidth: 200,
 }
 
@@ -74,7 +75,17 @@ const dropDownData = [
     IconName: 'more-about',
     navigateTo: 'BrowserView',
     navigationParams: { uri: config.HOW_TO_PLAY_POKER },
-  }
+  },
+  {
+    title: TOURNAMENT_SCHEDULE,
+    IconName: 'contents',
+    navigateTo: 'BrowserView',
+    navigationParams: {
+      uri: config.TOURNAMENT_SCHEDULE,
+      title: 'Tournament Schedule',
+      showHeader: true,
+    },
+  },
 ]
 
 const TournamentTabIcon = ({ imageUri }) => {
@@ -129,6 +140,13 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   const onToolTipItemPress = useRef(async (navigateTo, title, navigationParams) => {
     await tooltipRef.current.toggleTooltip()
     navigateTo && navigation.navigate(navigateTo, { title, ...navigationParams })
+
+    if (title === TOURNAMENT_SCHEDULE) {
+      trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.TOURNAMENT_SCHEDULE_CLICKED, store.AuthStore, {
+        userId: store.AuthStore.userId,
+        packVersion: PACK_VERSION,
+      }, true, false)
+    }
   }).current
 
   const onBackButtonPress = useRef(() => {
@@ -189,7 +207,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>
       {dropDownData.map(({ IconName, title, navigateTo, navigationParams }, index) => (
-        <CustomTouchableOpacity key={`key-${index}`} style={styles.DropDownItem} onPress={() => onToolTipItemPress(navigateTo, title, navigationParams)}>
+        <CustomTouchableOpacity testID={title === TOURNAMENT_SCHEDULE ? 'tournament_schedule_button' : null} key={`key-${index}`} style={styles.DropDownItem} onPress={() => onToolTipItemPress(navigateTo, title, navigationParams)}>
           <Icon style={styles.IconStyleDropDown} name={IconName} size={16} />
           <CustomText style={styles.DropDownText}>{title}</CustomText>
         </CustomTouchableOpacity>
@@ -213,7 +231,8 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
         <IconHeader icon="header-more"
           color={colors.palette.white}
           size={24}
-          style={[styles.TableRoundButton, styles.IconMore]}/>
+          style={[styles.TableRoundButton, styles.IconMore]}
+          testID="tournament_options" />
       </Tooltip>
     </View>
   )

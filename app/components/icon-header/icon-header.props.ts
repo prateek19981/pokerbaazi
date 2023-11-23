@@ -8,4 +8,5 @@ export interface IconHeaderProps {
   color?: string
   size?: number
   hitSlop?: Insets | undefined
+  testID?: string
 }
