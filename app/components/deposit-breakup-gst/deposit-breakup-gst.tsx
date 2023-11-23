@@ -153,7 +153,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           <View style={styles.FlexGap} />
           <CustomText style={styles.GstApplicable}>
             {currencySymbol}
-            {depositData.totalActual }
+            {depositData.total }
           </CustomText>
         </View>
 
