@@ -26,6 +26,7 @@ export const palette = {
   goldE6: '#E6E2C4',
   goldE3: '#E38E20',
   gold76: '#766300',
+  purple1F: '#1F1C41',
   purple7E: '#7E07AA',
   purple8C: '#6F4F8C',
   purple99: '#461A99',
