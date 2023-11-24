@@ -121,8 +121,6 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
         title={'All In Or Fold'}
         showTitleDropDown
         onBackButtonPress={onBackButtonPress}
-        isLinearGradient={true}
-        linearGradientProps={linearGradientPropsAof}
       />
       <FilterButtonsNew
         filters={AOF_FILTERS}

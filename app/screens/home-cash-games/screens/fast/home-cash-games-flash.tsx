@@ -106,8 +106,6 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
         title={'🚀 Switch'}
         showTitleDropDown
         onBackButtonPress={onBackButtonPress}
-        isLinearGradient={true}
-        linearGradientProps={linearGradientPropsFlash}
       />
       <View style={styles.ListContainer}>
         {

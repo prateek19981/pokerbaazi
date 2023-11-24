@@ -126,8 +126,6 @@ export const HomeCashGamesSuperHoldem: FunctionComponent<HomeCashGamesSuperHolde
         title={'Super Holdem'}
         showTitleDropDown
         onBackButtonPress={onBackButtonPress}
-        isLinearGradient={true}
-        linearGradientProps={linearGradientPropsSuperHoldem}
       />
       <FilterButtonsNew
         filters={SUPER_HOLDEM_FILTERS}
