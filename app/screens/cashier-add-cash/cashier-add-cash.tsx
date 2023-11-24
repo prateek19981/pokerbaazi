@@ -535,7 +535,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
         })
         break
       case PaymentMethodSections.CARD:
-        if (/^[0-9]{3,4}$/.test(cvv)) {
+        if (/^[0-9]{3,4}$/.test(cvv) || paymentMode?.cvvLessSupport) {
           store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.CARD)
           trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
             clicked_item_text: paymentMode?.name || PaymentMethods.CARD,
@@ -750,13 +750,13 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
           <DepositBottomSheet
             paymentMode={paymentMode}
             onDepositPress={() => onAddCash(false)}
-            showCvv={lastPaymentMode === PaymentMethodSections.CARD} setCvv={setCvv}
+            showCvv={lastPaymentMode === PaymentMethodSections.CARD && !paymentMode?.cvvLessSupport} setCvv={setCvv}
             onPayUsingPress={() => onAddCash(true)}
             netPayAmount={addCommasToNumber(parseFloat((amountYouWillGet + totalProcessingFee).toFixed(2)))}
             gstBonus={gstToBeRefunded}
             paymentMethod = {paymentMethodForBottomSheet}
             show={isValidDepositAmount && paymentMode && !appliedCodeError}
-            isPaymentEnabled = {!(lastPaymentMode === PaymentMethodSections.CARD && !cvv)}
+            isPaymentEnabled = {!(lastPaymentMode === PaymentMethodSections.CARD && (paymentMode?.cvvLessSupport ? false : !cvv))}
             isValidDepositAmount = {isValidDepositAmount}
             isDepositLoading={isDepositLoading}
           />

@@ -61,7 +61,7 @@ export const PaymentService = {
 
   payWithCard: async (orderId, clientAuthToken, card) => {
     if (PaymentService.paymentGateway === PaymentModes.JUSPAY) {
-      return await Juspay.getSavedCard(orderId, clientAuthToken, card.cvv, card.paymentOptionId, card.cardIsin)
+      return await Juspay.getSavedCard(orderId, clientAuthToken, card.cvv, card.paymentOptionId, card.cardIsin, card?.cvvLessSupport)
     } else {
       // RazorPay
       return await RazorpayPayment.card(orderId, card.cvv, card.paymentOptionId)

@@ -218,11 +218,12 @@ const JuspayCards = {
   },
 
   getSavedCard: (orderId: string, clientAuthToken: string, cardSecurityCode: string, cardToken: string, cardIsin: string, cvvLessSupport = false) => {
+    const cvvPayload = cvvLessSupport ? {} : { cardSecurityCode }
     const payload = {
       orderId,
       clientAuthToken,
       action: 'cardTxn',
-      cardSecurityCode,
+      ...cvvPayload,
       endUrls: [config.PAYMENT_RETURN_URL],
       cardToken,
       paymentMethod: getCardType(cardIsin),

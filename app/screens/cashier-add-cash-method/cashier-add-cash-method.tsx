@@ -395,7 +395,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         })
         break
       case PaymentMethodSections.CARD:
-        if ((/^[0-9]{3,4}$/.test(selectedCashMethod?.cvv))) {
+        if ((/^[0-9]{3,4}$/.test(selectedCashMethod?.cvv)) || selectedCashMethod?.cvvLessSupport) {
           store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.CARD)
           trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
             clicked_item_text: selectedCashMethod?.name || PaymentMethods.CARD,
