@@ -419,7 +419,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     ;(async () => {
       try {
         await blocks.dealCards?.current?.dealCards(false, userSeats, params.userSeatId ?? -1, theme.backCardType, theme.frontCardType)
-        await blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId, theme.frontCardType)
+        await blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId, theme.frontCardType, true, false)
         store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && await blocks.dealCards?.current?.highlightCards(gameState?.userBestHand)
       } catch (err) {
         onCatch(err)
@@ -1145,7 +1145,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         statusClean(false, true)
         Promise.all([
-          blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId, theme.frontCardType),
+          blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId, theme.frontCardType, true, params.isShowDown),
         ])?.catch(onCatch)
       } else if (event === 'table-deal-cards-deal-cards') {
         play('cardsDeal').then(() => {})
@@ -1162,7 +1162,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         ;(async () => {
           try {
             await blocks.dealCards?.current?.dealCards(shouldAnimate, userSeats, params.userSeatId ?? -1, theme.backCardType, theme.frontCardType)
-            await blocks.dealCards?.current?.openCards(shouldAnimate, userSeats, params.userSeatId, theme.frontCardType, setTableTabCards)
+            await blocks.dealCards?.current?.openCards(shouldAnimate, userSeats, params.userSeatId, theme.frontCardType, true, false, setTableTabCards)
           } catch (err) {
             onCatch(err)
           }

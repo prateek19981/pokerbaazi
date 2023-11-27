@@ -3,7 +3,7 @@ import { RoomHandler } from '../../connector'
 import { REVEAL_CARDS_REQUEST } from '../sfs-connector-methods'
 
 function getShowUserCards(this:RoomHandler, response:any) {
-  const result = { gameHandId: 0, userCards: [], timestamp: 0 }
+  const result = { gameHandId: 0, userCards: [], timestamp: 0, isShowDown: true }
 
   if (response.userCardListMap) {
     const userCardsInfo = response.userCardListMap
