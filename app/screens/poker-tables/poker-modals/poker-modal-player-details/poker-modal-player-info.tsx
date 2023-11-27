@@ -14,7 +14,7 @@ import {
   ModalType,
   SwipeModal,
 } from '@components'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getAvatarIcon, images } from '@utils'
+import { convertNumberToCommasKLC, getAvatarIcon, images } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -72,14 +72,6 @@ const statsInfo = [
   { title: 'Check/Raise', label: 'checkRaise' }
 ]
 
-const tournamentScoreRow = [
-  { title: 'tournamentName', label: 'tournamentName' },
-  { title: 'tournamentRank', label: 'tournamentRank' },
-  { title: 'tournamentDate', label: 'tournamentDate' },
-  { title: 'tournamentPrize', label: 'tournamentPrize' },
-  { title: 'tournamentPrizeImage', label: 'tournamentPrizeImage' },
-]
-
 const tournamentStats = [
   [
     { ref: { current: null }, title: 'Total Winnings', label: 'totalWinnings', preFix: '₹', image: 'image_stats_total_cashes' },
@@ -91,7 +83,7 @@ const tournamentStats = [
   ],
 ]
 
-const tabs = ['Game Stats', 'Career Stats', 'Top Scores', 'Recent Scores']
+const tabs = ['Game Stats', 'Career Stats']
 
 interface ProgressBarProps { }
 
@@ -160,13 +152,9 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
   const tabRef = [
     useRef(null),
     useRef(null),
-    useRef(null),
-    useRef(null)
   ]
   const gameStatTabRef = useRef(null)
   const tournamentStatTabRef = useRef(null)
-  const tournamentTopScoresTabRef = useRef(null)
-  const tournamentRecentsTabRef = useRef(null)
   const tabBarRef = useRef(null)
   const allInFoldStatRef = useRef(null)
   const circularCareerStats = useRef(null)
@@ -194,132 +182,6 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
       hasSeparator: index !== statsInfo.length - 1 && index !== 3
     }
   })).current
-
-  const tournamentTopScores = [
-    useRef(
-      {
-        ref: { current: null },
-        data: tournamentScoreRow.map((item) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
-      }
-    ).current,
-    useRef(
-      {
-        ref: { current: null },
-        data: tournamentScoreRow.map((item) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
-      }
-    ).current,
-    useRef(
-      {
-        ref: { current: null },
-        data: tournamentScoreRow.map((item) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
-      }
-    ).current,
-    useRef(
-      {
-        ref: { current: null },
-        data: tournamentScoreRow.map((item) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
-      }
-    ).current,
-    useRef(
-      {
-        ref: { current: null },
-        data: tournamentScoreRow.map((item) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
-      }
-    ).current
-  ]
-
-  const tournamentRecentScores = [
-    useRef(
-      {
-        ref: { current: null },
-        data: tournamentScoreRow.map((item) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
-      }
-    ).current,
-    useRef(
-      {
-        ref: { current: null },
-        data: tournamentScoreRow.map((item) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
-      }
-    ).current,
-    useRef(
-      {
-        ref: { current: null },
-        data: tournamentScoreRow.map((item) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
-      }
-    ).current,
-    useRef(
-      {
-        ref: { current: null },
-        data: tournamentScoreRow.map((item) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
-      }
-    ).current,
-    useRef(
-      {
-        ref: { current: null },
-        data: tournamentScoreRow.map((item) => {
-          return {
-            title: item.title,
-            label: item.label,
-            ref: { current: null },
-          }
-        })
-      }
-    ).current
-  ]
 
   const infoField = useRef((fieldName) => (
       <View style={styles.RowAlignedText} pointerEvents={'none'}>
@@ -364,49 +226,21 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
 
   const onTabChange = useRef((index) => {
     if (index === 0) {
-      tabRef[3].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[2].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
       tabRef[1].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
       tabRef[0].current?.setNativeProps({ backgroundColor: colors.palette.blueE7 })
       gameStatTabRef.current?.setNativeProps({ display: 'flex' })
       tournamentStatTabRef.current?.setNativeProps({ display: 'none' })
-      tournamentTopScoresTabRef.current?.setNativeProps({ display: 'none' })
-      tournamentRecentsTabRef.current?.setNativeProps({ display: 'none' })
     } else if (index === 1) {
-      tabRef[3].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[2].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
       tabRef[0].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
       tabRef[1].current?.setNativeProps({ backgroundColor: colors.palette.blueE7 })
       gameStatTabRef.current?.setNativeProps({ display: 'none' })
-      tournamentTopScoresTabRef.current?.setNativeProps({ display: 'none' })
-      tournamentRecentsTabRef.current?.setNativeProps({ display: 'none' })
       tournamentStatTabRef.current?.setNativeProps({ display: 'flex' })
-    } else if (index === 2) {
-      tabRef[3].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[0].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[1].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[2].current?.setNativeProps({ backgroundColor: colors.palette.blueE7 })
-      tournamentTopScoresTabRef.current?.setNativeProps({ display: 'flex' })
-      gameStatTabRef.current?.setNativeProps({ display: 'none' })
-      tournamentRecentsTabRef.current?.setNativeProps({ display: 'none' })
-      tournamentStatTabRef.current?.setNativeProps({ display: 'none' })
-    } else if (index === 3) {
-      tabRef[3].current?.setNativeProps({ backgroundColor: colors.palette.blueE7 })
-      tabRef[0].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[1].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tabRef[2].current?.setNativeProps({ backgroundColor: colors.palette.black1C })
-      tournamentRecentsTabRef.current?.setNativeProps({ display: 'flex' })
-      gameStatTabRef.current?.setNativeProps({ display: 'none' })
-      tournamentTopScoresTabRef.current?.setNativeProps({ display: 'none' })
-      tournamentStatTabRef.current?.setNativeProps({ display: 'none' })
     }
   }).current
 
   const setStatisticsData = useRef((stats) => {
     if (stats) {
       const { careerStats, tourneyStats, isAllInFold } = stats
-      const recentActivities = tourneyStats?.recentActivities || null
-      const topScores = tourneyStats?.topScores || null
       const _formatStatsData = formatStatsData(careerStats)
       statsData.forEach(item => {
         item.ref.current?.setNativeProps({ text: _formatStatsData(item.label) })
@@ -419,64 +253,6 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             item.ref.current?.setNativeProps({ text })
           })
         })
-        if (topScores) {
-          tournamentTopScores.forEach((item) => {
-            item.ref.current?.setNativeProps({ display: 'none' })
-          })
-          topScores.forEach((topScore, topScoreIndex) => {
-            const tournamentName = String(topScore?.tournamentName)?.length > 28
-              ? String(topScore?.tournamentName || '')?.split('').splice(0, 25).join('') + '...'
-              : String(topScore?.tournamentName || '')
-            const tournamentTopScore = [
-              tournamentName,
-              String(topScore?.rank || ''),
-              topScore?.date ? formatDate(topScore?.date, DATE_FORMAT.Do_MMM_YYYY) : '',
-              topScore?.prizeCoinTypeId === 8 ? 'Ticket' : convertNumberToCommasKLC(topScore?.prize || 0, true, false, true).toString(),
-              topScore?.prizeCoinTypeId === 8 ? images['image_ticket_icon'] : images['image_stats_tour_cashed']
-            ]
-            tournamentTopScores[topScoreIndex].data.forEach((item, itemIndex) => {
-              if (itemIndex <= 3) {
-                item.ref.current?.setNativeProps({ text: tournamentTopScore[itemIndex] })
-              } else if (itemIndex === 4) {
-                item.ref.current?.setNativeProps({ source: tournamentTopScore[itemIndex] })
-              }
-            })
-            tournamentTopScores[topScoreIndex].ref.current?.setNativeProps({ display: 'flex' })
-          })
-        } else {
-          tournamentTopScores.forEach((item) => {
-            item.ref.current?.setNativeProps({ display: 'none' })
-          })
-        }
-        if (recentActivities) {
-          tournamentRecentScores.forEach((item) => {
-            item.ref.current?.setNativeProps({ display: 'none' })
-          })
-          recentActivities.forEach((recentScore, recentScoreIndex) => {
-            const tournamentName = String(recentScore?.tournamentName)?.length > 28
-              ? String(recentScore?.tournamentName || '')?.split('').splice(0, 25).join('') + '...'
-              : String(recentScore?.tournamentName || '')
-            const tournamentRecentScore = [
-              tournamentName,
-              String(recentScore?.rank || ''),
-              recentScore?.date ? formatDate(recentScore?.date, DATE_FORMAT.Do_MMM_YYYY) : '',
-              recentScore?.prizeCoinTypeId === 8 ? 'Ticket' : convertNumberToCommasKLC(recentScore?.prize || 0, true, false, true).toString(),
-              recentScore?.prizeCoinTypeId === 8 ? images['image_ticket_icon'] : images['image_stats_tour_cashed']
-            ]
-            tournamentRecentScores[recentScoreIndex].data.forEach((item, itemIndex) => {
-              if (itemIndex <= 3) {
-                item.ref.current?.setNativeProps({ text: tournamentRecentScore[itemIndex] })
-              } else if (itemIndex === 4) {
-                item.ref.current?.setNativeProps({ source: tournamentRecentScore[itemIndex] })
-              }
-            })
-            tournamentRecentScores[recentScoreIndex].ref.current?.setNativeProps({ display: 'flex' })
-          })
-        } else {
-          tournamentRecentScores.forEach((item) => {
-            item.ref.current?.setNativeProps({ display: 'none' })
-          })
-        }
       } else {
         tabBarRef.current?.setNativeProps({ display: 'none' })
       }
@@ -515,8 +291,6 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     stakeInBBRef.current?.setNativeProps({ text: `(${infoData.stakeInBB})` })
 
     tournamentStatTabRef.current?.setNativeProps({ display: 'none' })
-    tournamentTopScoresTabRef.current?.setNativeProps({ display: 'none' })
-    tournamentRecentsTabRef.current?.setNativeProps({ display: 'none' })
     if (infoData.isTourney) {
       tabBarRef.current?.setNativeProps({ display: 'flex' })
     } else {
@@ -649,58 +423,6 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
             })
           }
         </View>
-        <ScrollView ref={tournamentTopScoresTabRef} style={styles.TournamentTopScoresContainer}>
-          {
-            tournamentTopScores.map((row, rowIndex) => {
-              return (
-                <View ref={row.ref} style={styles.TournamentScoreContainer} key={`top-score${rowIndex}`}>
-                  <View style={styles.TournamentScoreNameDateContainer}>
-                    <CustomTextInput style={styles.TournamentNameText} numberOfLines={1} ref={row.data[0].ref} editable={false}
-                      underlineColorAndroid={null}
-                      defaultValue={'-'}/>
-                    <CustomTextInput style={styles.TournamentDateText} ref={row.data[2].ref} editable={false}
-                      underlineColorAndroid={null}
-                      defaultValue={'-'}/>
-                  </View>
-                  <View style={styles.TournamentScorePrizeContainer}>
-                    <CustomImage ref={row.data[4].ref} source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
-                    <CustomTextInput style={styles.TournamentPrizeText} ref={row.data[3].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
-                  </View>
-                  <View style={styles.TournamentRankContainer}>
-                    <CustomTextInput style={styles.TournamentRankValueText} ref={row.data[1].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
-                    <CustomText style={styles.TournamentRankLabelText}>Rank</CustomText>
-                  </View>
-                </View>
-              )
-            })
-          }
-        </ScrollView>
-        <ScrollView ref={tournamentRecentsTabRef} style={styles.TournamentRecentScoresContainer}>
-          {
-            tournamentRecentScores.map((row, rowIndex) => {
-              return (
-                <View ref={row.ref} style={styles.TournamentScoreContainer} key={`recent-score${rowIndex}`}>
-                  <View style={styles.TournamentScoreNameDateContainer}>
-                    <CustomTextInput style={styles.TournamentNameText} numberOfLines={1} ref={row.data[0].ref} editable={false}
-                      underlineColorAndroid={null}
-                      defaultValue={'-'}/>
-                    <CustomTextInput style={styles.TournamentDateText} ref={row.data[2].ref} editable={false}
-                      underlineColorAndroid={null}
-                      defaultValue={'-'}/>
-                  </View>
-                  <View style={styles.TournamentScorePrizeContainer}>
-                    <CustomImage ref={row.data[4].ref} source={images['image_stats_tour_cashed']} style={styles.TournamentPrizeImage} />
-                    <CustomTextInput style={styles.TournamentPrizeText} ref={row.data[3].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
-                  </View>
-                  <View style={styles.TournamentRankContainer}>
-                    <CustomTextInput style={styles.TournamentRankValueText} ref={row.data[1].ref} editable={false} underlineColorAndroid={null} defaultValue={'0'} />
-                    <CustomText style={styles.TournamentRankLabelText}>Rank</CustomText>
-                  </View>
-                </View>
-              )
-            })
-          }
-        </ScrollView>
       </>
     )
   }).current

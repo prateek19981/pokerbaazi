@@ -166,7 +166,7 @@ const pokerTableModelHooks = (self) => ({
   getPlayerStats: flow(function*(isTourney, userIds) {
     if (userIds.length) {
       self.rootStore.MyCareerStore.getMyCareerStats(isTourney ? 'tournament' : 'cash', userIds, [self.gameType], true)
-      isTourney && self.rootStore.WinnersStore.fetchWinnerDetails(userIds, ['top_scores', 'recent_activities', 'tournament_lifetime_details'], true)
+      isTourney && self.rootStore.WinnersStore.fetchWinnerDetails(userIds, ['tournament_lifetime_details'], true)
     }
   }),
 

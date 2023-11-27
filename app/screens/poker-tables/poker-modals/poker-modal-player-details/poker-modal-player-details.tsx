@@ -308,7 +308,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       playerInfoModalRef.current.setStatisticsData(statsData)
 
       if (isTourney) {
-        const result = await store.WinnersStore.fetchWinnerDetails([userId], ['top_scores', 'recent_activities', 'tournament_lifetime_details'], true)
+        const result = await store.WinnersStore.fetchWinnerDetails([userId], ['tournament_lifetime_details'], true)
         // Updating tourney stats
         statsData['tourneyStats'] = result[userId] || store.WinnersStore.defaultWinnerData
         playerInfoModalRef.current.setStatisticsData(statsData)
