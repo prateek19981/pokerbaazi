@@ -1,7 +1,15 @@
 import React, { useRef, useState } from 'react'
-import { Animated, ScrollView, View } from 'react-native'
+import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { TouchableOpacity } from 'react-native-gesture-handler'
+import Animated, {
+  Extrapolation,
+  interpolate,
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useDerivedValue,
+  useSharedValue,
+} from 'react-native-reanimated'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -39,25 +47,33 @@ export const LobbyGameProfile: React.FunctionComponent<LobbyGameProfilePropsProp
 
   const [activeTab, setActiveTab] = useState(0)
 
-  const scrollY = useRef(new Animated.Value(0)).current
+  const scrollY = useSharedValue(0, true)
 
-  const headerHeight = scrollY.interpolate({
-    inputRange: [0, HEADER_SCROLL_DISTANCE],
-    outputRange: [HEADER_MAX_HEIGHT, HEADER_MIN_HEIGHT],
-    extrapolate: 'clamp',
+  const headerHeight = useDerivedValue(() => {
+    return interpolate(scrollY.value, [0, HEADER_SCROLL_DISTANCE], [HEADER_MAX_HEIGHT, HEADER_MIN_HEIGHT], Extrapolation.CLAMP)
   })
+
+  const headerContainerStyle = useAnimatedStyle(() => {
+    return { height: headerHeight.value }
+  })
+
+  const onScrollEvent = useAnimatedScrollHandler({
+    onScroll: (event) => {
+      scrollY.value = event.contentOffset.y
+    }
+  }, [])
 
   return (
     <View style={styles.Flex}>
-      <ScrollView
+      <Animated.ScrollView
         style={[styles.Flex, styles.ScrollContainer]}
         contentContainerStyle={styles.ParentScrollContainer}
         scrollEventThrottle={16}
-        onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: false })}
+        onScroll={onScrollEvent}
       >
         <View style={{ marginTop: HEADER_MAX_HEIGHT + HEADER_MIN_HEIGHT + 15 }}>{tabs[activeTab].component}</View>
-      </ScrollView>
-      <Animated.View style={[styles.HeaderContainer, { height: headerHeight }]}>
+      </Animated.ScrollView>
+      <Animated.View style={[styles.HeaderContainer, headerContainerStyle]}>
         <Header
           headerHeight={headerHeight}
           offset={scrollY}

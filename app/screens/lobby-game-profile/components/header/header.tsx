@@ -1,11 +1,11 @@
 import React, { useRef } from 'react'
-import { ActivityIndicator, Animated, View } from 'react-native'
+import { ActivityIndicator, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AnimatedCustomImage, CustomAnimatedText, CustomText, CustomTouchableOpacity, Icon } from '@components'
+import { CustomPressable, CustomReanimatedText, CustomText, CustomTouchableOpacity, Icon, ReanimatedCustomImage } from '@components'
 import { useTheme } from '@theme'
-import { AudioPlayer, DATE_FORMAT, Device, formatDate, images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { AudioPlayer, DATE_FORMAT, Device, formatDate, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
 import LocationIcon from '../../assets/location.svg'
@@ -15,6 +15,7 @@ import MobileIcon from '../../assets/mobile.svg'
 import { HeaderProps } from './header.props'
 import { makeStyles } from './header.styles'
 import { AppLanguage } from '../../../../models/app-state'
+import Animated, { Extrapolation, interpolate, useAnimatedStyle } from 'react-native-reanimated'
 
 export const Header: React.FunctionComponent<HeaderProps> = observer((props) => {
   const { colors } = useTheme()
@@ -36,16 +37,44 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
   const { personalInformation } = store.UserStore
   const { myCareerConfig } = store.AppStaticConfigStore
 
-  const imageOpacity = offset.interpolate({
-    inputRange: [0, HEADER_SCROLL_DISTANCE / 2, HEADER_SCROLL_DISTANCE],
-    outputRange: [1, 0.8, 0],
-    extrapolate: 'clamp',
+  const headerImageStyle = useAnimatedStyle(() => {
+    const translateY = interpolate(offset.value, [0, HEADER_SCROLL_DISTANCE], [0, 0], Extrapolation.CLAMP)
+    const opacity = interpolate(offset.value, [0, HEADER_SCROLL_DISTANCE / 2, HEADER_SCROLL_DISTANCE], [1, 0.8, 0], Extrapolation.CLAMP)
+    const height = HEADER_MAX_HEIGHT + 66 - offset.value
+
+    return {
+      height,
+      opacity,
+      transform: [{ translateY }],
+      maxHeight: HEADER_MAX_HEIGHT + 66,
+    }
   })
 
-  const imageTranslate = offset.interpolate({
-    inputRange: [0, HEADER_SCROLL_DISTANCE],
-    outputRange: [0, 0],
-    extrapolate: 'clamp',
+  const headerUserDetailsStyle = useAnimatedStyle(() => {
+    return {
+      marginTop: headerHeight.value || 0
+    }
+  })
+
+  const headerTitleStyle = useAnimatedStyle(() => {
+    const opacity = offset.value * 0.005
+    return {
+      opacity,
+    }
+  })
+
+  const whatAreStatsStyle = useAnimatedStyle(() => {
+    const opacity = 1 - (offset.value * 0.005)
+    return {
+      opacity,
+    }
+  })
+
+  const overlayViewStyle = useAnimatedStyle(() => {
+    const opacity = 0.5 + (offset.value * 0.1)
+    return {
+      opacity,
+    }
   })
 
   let finalMobile = mobile
@@ -78,20 +107,20 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
       </CustomTouchableOpacity>
       {
         (myCareerConfig?.showWhatAreStats && myCareerConfig?.whatAreStatsLink && myCareerConfig?.whatAreStatsText)
-          ? <CustomTouchableOpacity onPress={onPressWhatAreStats} style={styles.WhatAreStats}>
+          ? <CustomPressable animated={true} useRn={false} onPress={onPressWhatAreStats} style={[styles.WhatAreStats, whatAreStatsStyle]}>
               <View style={styles.WhatAreStatsPlayContainer}>
                 <Icon name='media-play' size={8} color={colors.palette.white} />
               </View>
               <CustomText style={styles.WhatAreStatsText}>{myCareerConfig?.whatAreStatsText}</CustomText>
               <Icon name='ios-arrow-forward' size={15} color={colors.palette.grey9A} />
-            </CustomTouchableOpacity>
+            </CustomPressable>
           : null
       }
-      <CustomAnimatedText style={[styles.HeaderTitle, { opacity: Animated.add(0, Animated.multiply(offset, 0.005)) }]}>
+      <CustomReanimatedText style={[styles.HeaderTitle, headerTitleStyle]}>
         Game Career
-      </CustomAnimatedText>
-      <Animated.View style={[styles.HeaderUserDetails, { marginTop: headerHeight || 0 }]}>
-        <Animated.View style={[styles.OverlayView, { opacity: Animated.add(0.5, Animated.multiply(offset, 0.1)) }]} />
+      </CustomReanimatedText>
+      <Animated.View style={[styles.HeaderUserDetails, headerUserDetailsStyle]}>
+        <Animated.View style={[styles.OverlayView, overlayViewStyle]} />
         <View style={styles.UserNamePhoneDetails}>
           <CustomText style={styles.UserName}>{userName}</CustomText>
           <View style={styles.PhoneNoContainer}>
@@ -122,15 +151,10 @@ export const Header: React.FunctionComponent<HeaderProps> = observer((props) => 
           </View>
         </View>
       </Animated.View>
-      <AnimatedCustomImage
+      <ReanimatedCustomImage
         resizeMode={'cover'}
         source={myCareerConfig?.headerImageUri ? { uri: myCareerConfig?.headerImageUri } : images['image_background_1']}
-        style={[
-          styles.BgImage,
-          { height: Animated.subtract(HEADER_MAX_HEIGHT + 66, Animated.multiply(offset, 1)) },
-          { opacity: imageOpacity, transform: [{ translateY: imageTranslate }] },
-          { maxHeight: HEADER_MAX_HEIGHT + 66 }
-        ]}
+        style={[styles.BgImage, headerImageStyle]}
       />
     </>
   )
