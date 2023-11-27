@@ -25,7 +25,8 @@ import { loaderConfig } from './static-loader-config'
 import { moreConfig } from './static-more-config'
 import { leaderboardConfig } from './static-leaderboard-config'
 import { ftdHomeTileConfig } from './ftd-home-tile'
-import { zoomGameConfig } from './static-zoom-game-config'
+import { fastGameConfig } from './static-fast-game-config'
+import { tournamentConfig } from './static-tournament-config'
 import { allinOrFoldGameConfig } from './allin-fold-game-config'
 import { rewardsConfig } from './static-rewards-config'
 import { biometricsConfig } from './static-biometrics-config'
@@ -81,6 +82,7 @@ export const AppStaticConfigData = {
   cashierConfig,
   chatConfig,
   emojiConfig,
+  fastGameConfig,
   freeAppConfig,
   ftdHomeTileConfig,
   fullHomeConfig: {
@@ -127,13 +129,13 @@ export const AppStaticConfigData = {
   superHoldemGameConfig,
   supportConfig,
   throwableConfig,
+  tournamentConfig,
   tutorialConfig,
   tutorialEnableConfig,
   tutorialUsersData,
   updateUsernameConfig,
   userAvatarConfig,
   badBeatCounterConfig,
-  zoomGameConfig,
 }
 
 export enum AppTheme {
@@ -177,7 +179,9 @@ const staticConfigActions = (self) => ({
 
         if (data.loaderConfig) self.loaderConfig = data.loaderConfig
 
-        if (data.zoomGameConfig) self.zoomGameConfig = data.zoomGameConfig
+        if (data.fastGameConfig) self.fastGameConfig = data.fastGameConfig
+
+        if (data.tournamentConfig) self.tournamentConfig = data.tournamentConfig
 
         if (data.allinOrFoldGameConfig) self.allinOrFoldGameConfig = data.allinOrFoldGameConfig
 
@@ -382,6 +386,7 @@ export const AppStaticConfigModel = types
     chatConfig: types.frozen<any>(AppStaticConfigData.chatConfig),
     drawerStatus: types.optional(types.string, 'closed'),
     emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
+    fastGameConfig: types.frozen<any>(AppStaticConfigData.fastGameConfig),
     freeAppConfig: types.frozen<any>(AppStaticConfigData.freeAppConfig),
     ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
     fullHomeConfig: types.frozen<any>(AppStaticConfigData.fullHomeConfig),
@@ -426,12 +431,12 @@ export const AppStaticConfigModel = types
     superHoldemGameConfig: types.frozen<any>(AppStaticConfigData.superHoldemGameConfig),
     supportConfig: types.frozen<any>(AppStaticConfigData.supportConfig),
     throwableConfig: types.frozen<any>(AppStaticConfigData.throwableConfig),
+    tournamentConfig: types.frozen<any>(AppStaticConfigData.tournamentConfig),
     tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
     tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
     tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
     updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
-    zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
     badBeatCounterConfig: types.frozen<any>(AppStaticConfigData.badBeatCounterConfig),
   })
   .volatile(() => ({
@@ -554,9 +559,6 @@ export const AppStaticConfigModel = types
     },
     toggleAutoTopUp: () => {
       self.gameSettingsConfig = { ...self.gameSettingsConfig, autoTopUpEnabled: !self.gameSettingsConfig.autoTopUpEnabled }
-    },
-    toggleZoomGame: () => {
-      self.zoomGameConfig = { ...self.zoomGameConfig, zoomGameEnabled: !self.zoomGameConfig.zoomGameEnabled }
     },
     toggleAllinOrFoldGame: () => {
       self.allinOrFoldGameConfig = {

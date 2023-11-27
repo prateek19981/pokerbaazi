@@ -44,7 +44,7 @@ export const HomeCashGamesSuperHoldem: FunctionComponent<HomeCashGamesSuperHolde
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
-  const showBanners = !store.AppStaticConfigStore.playStoreHideDetails
+  const showBanners = store.AppStaticConfigStore.superHoldemGameConfig?.showBanners && !store.AppStaticConfigStore.playStoreHideDetails
   const { isCashGameFeaturesEnabled } = store.AppStaticConfigStore
   const estimatedItemSize = isCashGameFeaturesEnabled ? CARD_HEIGHT_WITH_FOOTER : CARD_HEIGHT
 

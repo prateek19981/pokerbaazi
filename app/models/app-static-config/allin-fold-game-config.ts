@@ -11,4 +11,5 @@ export const allinOrFoldGameConfig = {
       imageHeight: 0,
     }
   ],
+  showBanners: true,
 }

@@ -20,6 +20,8 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
 
+  const showBanners = store.AppStaticConfigStore.practiceGamesConfig?.showBanners && !store.AppStaticConfigStore.playStoreHideDetails
+
   const fetchTourneyList = useRef(async (isRefreshing = false) => {
     const loaderSetter = isRefreshing ? setRefreshing : setIsLoading
     loaderSetter(true)
@@ -70,7 +72,7 @@ export const FreerollsTourneyList: React.FunctionComponent<FreerollsTourneyListP
               onRefresh={onTourneyRefresh}
               isRefreshing={isRefreshing}
               isPlaceholderVisible={isLoading}
-              banners={store?.AppConfigStore?.freeRollList}
+              banners={showBanners ? store?.AppConfigStore?.freeRollList : []}
               listType={GAME_LIST_TYPE.FREE_ROLL}
               registeredTourneyList={registeredTourneyList}
               lobbyType={LOBBY_TYPE.PRACTICE_GAME}

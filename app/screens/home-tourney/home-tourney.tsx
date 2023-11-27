@@ -101,6 +101,8 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
   const scrollYPosition = useRef(0)
   const { isFailed, filteredList, plsList, nlpList, satelliteList, isFilterModalVisible, registeredTourneyList } = store.HomeTourneysListStore
 
+  const showBanners = store.AppStaticConfigStore.tournamentConfig?.showBanners
+
   const translateY = useRef(new Animated.Value(0)).current
 
   const [isRefreshing, setRefreshing] = useState(false)
@@ -318,7 +320,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
                       isRefreshing={isRefreshing}
                       isPlaceholderVisible={isLoading}
                       listType={GAME_LIST_TYPE.TOURNAMENT}
-                      banners={store?.AppConfigStore?.tournamentList}
+                      banners={showBanners ? store?.AppConfigStore?.tournamentList : []}
                       registeredTourneyList={registeredTourneyList}
                       lobbyType={LOBBY_TYPE.TOURNEY}
                     />

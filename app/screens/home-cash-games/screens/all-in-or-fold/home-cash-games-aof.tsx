@@ -41,7 +41,7 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
   const [isRefreshing, setRefreshing] = useState(false)
   const [isFetchingData, setFetchingData] = useState(true)
 
-  const showBanners = !store.AppStaticConfigStore.playStoreHideDetails
+  const showBanners = store.AppStaticConfigStore.allinOrFoldGameConfig?.showBanners && !store.AppStaticConfigStore.playStoreHideDetails
 
   const listBanners = store?.AppConfigStore?.allinOrFoldList
 

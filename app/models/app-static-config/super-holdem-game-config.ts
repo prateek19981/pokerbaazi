@@ -1,4 +1,5 @@
 export const superHoldemGameConfig = {
   maxInfoPopUpCount: 3,
-  superHoldemEnabled: true
+  superHoldemEnabled: true,
+  showBanners: true,
 }

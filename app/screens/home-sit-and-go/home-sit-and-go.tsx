@@ -104,7 +104,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
   const isFiltersVisible = useRef(true)
   const scrollYPosition = useRef(0)
 
-  const sngBanners = store?.AppConfigStore?.sitAndGoList
+  const sngBanners = store.AppStaticConfigStore.sitAndGoConfig?.showBanners ? store?.AppConfigStore?.sitAndGoList : []
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)

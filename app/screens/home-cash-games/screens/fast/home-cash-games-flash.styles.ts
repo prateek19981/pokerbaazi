@@ -25,6 +25,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ListContainer: {
     flex: 1,
+    paddingTop: 16,
   } as ViewStyle,
 
   // header

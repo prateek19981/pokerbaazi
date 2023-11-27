@@ -5,4 +5,5 @@ export const practiceGamesConfig = {
   newServerActiveMiniGameTypes: [1, 2, 17, 20],
   oldServerEnabled: true,
   oldServerActiveMiniGameTypes: [1, 2, 17, 20],
+  showBanners: true,
 }

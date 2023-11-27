@@ -80,7 +80,8 @@ export const HomeCashGames: FunctionComponent<HomeCashGamesProps> = observer((pr
 
   const tooltipRef = useRef(null)
 
-  const showBanners = !store.AppStaticConfigStore.playStoreHideDetails
+  const showBannersOnListing = isCashGames ? store.AppStaticConfigStore.cashGameConfig?.showBanners : store.AppStaticConfigStore.practiceGamesConfig?.showBanners
+  const showBanners = showBannersOnListing && !store.AppStaticConfigStore.playStoreHideDetails
   const { isCashGameFeaturesEnabled } = store.AppStaticConfigStore
   const estimatedItemSize = isCashGameFeaturesEnabled ? CARD_HEIGHT_WITH_FOOTER : CARD_HEIGHT
 
