@@ -8,7 +8,7 @@ import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 import { animateTiming, AudioPlayer, images, SoundType } from '@utils'
 import { LOBBY_ID } from '@constants'
 import { config } from '@config'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { ActionButton, ActionButtonAof } from './components'
 import { colors } from '@theme'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
@@ -73,7 +73,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
           await AudioPlayer.playSound(sound, force)
         }
       } catch (err) {
-        Sentry.log(`Cannot play sound: ${JSON.stringify({ err })}`)
+        ErrorHandler.log(`Cannot play sound: ${JSON.stringify({ err })}`)
       }
     }, [table])
 

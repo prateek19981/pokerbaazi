@@ -47,6 +47,5 @@
     "./jest.config.js",
     "./wdio.config.js",
     "./custom.d.ts",
-    "./common.d.ts"
   ]
 }

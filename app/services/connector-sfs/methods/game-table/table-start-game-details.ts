@@ -1,10 +1,11 @@
 import cloneDeep from 'lodash/cloneDeep'
 
+import { ErrorHandler } from '@services'
+import { CURRENT_SEAT_STATE, GAME_ID, NUMBER_OF_CARDS, USER_STATE } from '@constants'
+
 import { RoomHandler } from '../../connector'
 import { GAME_START_REQUEST } from '../sfs-connector-methods'
 import { sfsLoginDetails } from '../../sfs-login-details'
-import { Sentry } from '@services'
-import { CURRENT_SEAT_STATE, GAME_ID, NUMBER_OF_CARDS, USER_STATE } from '@constants'
 
 function getUserStateInfo(this: RoomHandler, params: any) {
   const result = { isFolded: false, isSitOut: false }
@@ -70,7 +71,7 @@ function getCardRank(rank: string) {
   else if (rank === 'king') return 'K'
   else if (rank === 'ace') return 'A'
   else {
-    Sentry.log(`Not found rank in Player Info: ${JSON.stringify({ rank })}`)
+    ErrorHandler.log(`Not found rank in Player Info: ${JSON.stringify({ rank })}`)
     return null
   }
 }
@@ -81,7 +82,7 @@ function getCardSuit(suit: string) {
   else if (suit === 'clubs') return 'C'
   else if (suit === 'diamonds') return 'D'
   else {
-    Sentry.log(`Not found suit in StartGameResponse: ${JSON.stringify({ suit })}`)
+    ErrorHandler.log(`Not found suit in StartGameResponse: ${JSON.stringify({ suit })}`)
     return null
   }
 }

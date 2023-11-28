@@ -6,7 +6,7 @@ import ProgressWebView from 'react-native-progress-webview'
 
 import { CustomKeyboardAvoidingView, CustomLottieView, CustomSafeAreaView, CustomText, ScreenHeader } from '@components'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { useStores } from '@models'
 import { translate } from '@translate'
 
@@ -108,7 +108,7 @@ export const FantasyGameView: React.FunctionComponent<FantasyGameViewProps> = ob
         }
       }
     } catch (error) {
-      Sentry.log(`Error in handling webview post message: ${error}`)
+      ErrorHandler.log(`Error in handling webview post message: ${error}`)
     }
   }
 

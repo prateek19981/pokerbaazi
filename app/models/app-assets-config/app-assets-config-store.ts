@@ -1,5 +1,5 @@
 import { flow, types } from 'mobx-state-tree'
-import { Api, Sentry } from '@services'
+import { Api, ErrorHandler } from '@services'
 import { assetsUpdatedTimestamp } from './last-updated-assets-config'
 import { cashTableThemeNames } from './table-themes-assets-config'
 import { AndroidUtils, Device, IOSUtils } from '@utils'
@@ -57,7 +57,7 @@ const assetsActions = (self) => ({
       }
       self.assetsUpdatedTimestamp = assetsUpdatedTimestamp
     } catch (err) {
-      Sentry.log(`clearAssetsCache error: ${err}`)
+      ErrorHandler.log(`clearAssetsCache error: ${err}`)
     }
   }),
 

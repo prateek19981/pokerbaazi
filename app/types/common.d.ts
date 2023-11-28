@@ -18,3 +18,19 @@ type CustomImageSourceType = {
   uri: string,
   isLocal?: boolean
 }
+
+interface CommonDeviceParamsInterface {
+  device_fingerprint: string
+  app_type: number
+  for_app: number
+  screen_size: string
+  operating_system: string
+  device_type: string
+  device_model: string
+  device_unique_id: string
+  device_ad_identifier: string
+  pack_version: string
+  build_version: string
+  device_token: string
+  user_id_game: string
+}

@@ -10,7 +10,7 @@ import { withEnvironment } from '../extensions/with-environment'
 import { PokerTableViewModel } from '../poker-tables/poker-table-view'
 import { PokerTableViewNewModel } from './poker-table-view-new'
 import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
-import { SnackbarData, SnackbarOptions } from '../toaster'
+import { SnackbarData } from '../toaster'
 
 interface BetOptionValue {numerator:number, denominator:number}
 
@@ -249,7 +249,7 @@ const pokerTableMainActions = (self) => ({
 
   removeTable: flow(function*(openTable: any = null) {
     if (openTable) {
-      // Sentry.log('Removing Table : ' + JSON.stringify(openTable))
+      // ErrorHandler.log('Removing Table : ' + JSON.stringify(openTable))
       self.setActiveTable(self.getNextActiveTable(openTable))
       detach(openTable)
     }

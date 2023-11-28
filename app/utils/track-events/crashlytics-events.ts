@@ -1,6 +1,5 @@
-import { Sentry } from '@baazi-games/rn-services-sentry'
 import crashlytics from '@react-native-firebase/crashlytics'
-import { CommonDeviceParamsInterface } from '../oauth-params'
+import { ErrorHandler } from '@services'
 
 export const crashlyticsRegistration = async (userId: string, username: string, method: string, deviceParams: CommonDeviceParamsInterface) => {
   try {
@@ -13,6 +12,6 @@ export const crashlyticsRegistration = async (userId: string, username: string, 
       }),
     ])
   } catch (e) {
-    Sentry.log(`Exception in crashlyticsRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
+    ErrorHandler.log(`Exception in crashlyticsRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }
 }

@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { useTheme } from '@theme'
 import { DATE_FORMAT, Device, FlatList, formatDate, PACK_VERSION } from '@utils'
 import { config } from '@config'
-import { CodePush, Sentry, Updater } from '@services'
+import { CodePush, ErrorHandler, Updater } from '@services'
 import { useStores } from '@models'
 
 import { CustomLottieView } from '../custom-lottie-view'
@@ -29,7 +29,7 @@ interface UpdateChangeLogProps {
 const enableUpdates = !Device.isDebug
 
 const onUpdaterError = (type?, description?) => {
-  Sentry.log(`type - ${type} = description - ${description}`)
+  ErrorHandler.log(`type - ${type} = description - ${description}`)
 }
 
 const update = new Updater({
@@ -129,7 +129,7 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
     try {
       time = formatDate(item.time, DATE_FORMAT.DD_MMM_YYYY)
     } catch (e) {
-      Sentry.log(`'APP_UPDATE_PARSE_TIME_ERROR': ${e}`)
+      ErrorHandler.log(`'APP_UPDATE_PARSE_TIME_ERROR': ${e}`)
     }
 
     const version = item.version?.split('+')[0] || '9.9.9'
@@ -207,7 +207,7 @@ const AppUpdaterView = observer(({ type, onLaterPress } : any) => {
       }
       await update.install()
     } catch (error) {
-      Sentry.log(`On Update game button press: ${error}`)
+      ErrorHandler.log(`On Update game button press: ${error}`)
     }
     store.AppUpdateStore.setDownloading(false)
   }
@@ -265,7 +265,7 @@ export const AppUpdater = observer(forwardRef((props:UpdateChangeLogProps, ref) 
       try {
         updateInfoResponse = await update.checkForUpdate(type === 'screen')
       } catch (err) {
-        Sentry.log(`Error updating the app: ${err}`)
+        ErrorHandler.log(`Error updating the app: ${err}`)
       }
     }
     if (updateInfoResponse?.silentUpdate && type === 'modal') {

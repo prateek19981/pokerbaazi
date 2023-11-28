@@ -1,10 +1,7 @@
 import analytics from '@react-native-firebase/analytics'
 import { DATE_FORMAT, getFormattedDate } from '@baazi-games/js-common-utils'
 
-import { config } from '@config'
-
-import { Storage } from '@baazi-games/rn-utils-storage'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { convertValuesToString, parseString } from '../helper'
 import { TRACK_EVENTS } from './events'
 import { getCommonParams } from '../oauth-params'
@@ -13,7 +10,7 @@ export const getAppInstanceId = async () => {
   return await analytics().getAppInstanceId()
 }
 
-export const setFireBaseUserProperty = (key, value) => {
+export const setFireBaseUserProperty = (key:string, value: string) => {
   return analytics().setUserProperty(key, String(value))
 }
 
@@ -36,7 +33,7 @@ export const trackCustomEventFirebase = async (eventName = 'customEvent', authDe
     await analytics().logEvent(eventName, data)
 
   } catch (e) {
-    Sentry.log(`trackCustomEventFirebase: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, eventData })}`)
+    ErrorHandler.log(`trackCustomEventFirebase: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, eventData })}`)
   }
 }
 
@@ -49,22 +46,22 @@ export const trackCustomEventFirebaseWithJustEventData = async (eventName = 'cus
     await analytics().logEvent(eventName, data)
 
   } catch (e) {
-    Sentry.log(`trackCustomEventFirebaseWithJustEventData: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, eventData })}`)
+    ErrorHandler.log(`trackCustomEventFirebaseWithJustEventData: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, eventData })}`)
   }
 }
 
-export const trackEventFirebasePurchase = async (authDetails:any, transactionId:string, amount:number, depositCode:string) => {
+export const trackEventFirebasePurchase = async (_authDetails: any, transactionId: string, amount: number, depositCode: string) => {
   try {
     await analytics().logPurchase({
       currency: 'INR',
       coupon: depositCode || '',
       transaction_id: transactionId || '',
-      value: amount || 0
+      value: amount || 0,
     })
   } catch (e) {}
 }
 
-export const trackEventFirebaseRegistration = async (userId, username, signUpCode, method, deviceParams, screenId) => {
+export const trackEventFirebaseRegistration = async (userId: string, username: string, signUpCode: string, method: string, deviceParams: ObjectType, screenId: string) => {
   const eventData = { clicked_item_text: '', clicked_item_section: screenId, invite_code_used: !!signUpCode || '', invite_code: signUpCode }
   try {
     if (userId) {
@@ -72,32 +69,26 @@ export const trackEventFirebaseRegistration = async (userId, username, signUpCod
     }
     await analytics().logSignUp({ method: parseString(method) })
   } catch (e) {
-    Sentry.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
+    ErrorHandler.log(`Exception in trackEventFirebaseRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }
 
   trackCustomEventFirebase(TRACK_EVENTS.SIGNUP_SUCCESS, { username, userId, isLoggedIn: true }, { method: parseString(method), ...eventData })
 }
 
-export const trackEventFirebaseLogin = async (userId, username, method, user, deviceParams) => {
-
+export const trackEventFirebaseLogin = async (userId: string, username: string, method: string, _user: ObjectType, deviceParams: ObjectType) => {
   try {
     if (userId) {
       await analytics().setUserId(parseString(userId))
     }
     await analytics().logLogin({ method: parseString(method) })
   } catch (e) {
-    Sentry.log(`Exception in trackEventFirebaseLogin: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
+    ErrorHandler.log(
+      `Exception in trackEventFirebaseLogin: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`,
+    )
   }
 
   const eventData = { clicked_item_text: 'Login', clicked_item_section: 'LoginScreen', method }
   trackCustomEventFirebase(TRACK_EVENTS.LOGIN, { userId, isLoggedIn: true }, eventData)
-
-}
-
-export const loadFirebaseMessagingTokenFromAsync = async () => {
-  const token = await Storage.loadString(config.FIREBASE_CONFIG.notificationTokenStorageKey)
-  if (token) return token
-  return ''
 }
 
 export const trackScreenViewFirebase = (screenView: string) => {

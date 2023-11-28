@@ -1,4 +1,4 @@
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { translate } from '@translate'
 import { generateBranchObjectLink, REDIRECTION_TYPE, TRACK_EVENTS, trackCustomEventFB, trackCustomEventFirebase } from '@utils'
 import Share from 'react-native-share'
@@ -54,9 +54,9 @@ export const onShare = async (store: any, trackEvent = false, text, section) => 
         }
       })
       .catch((error) => {
-        Sentry.log(`Share my app using refer and earn button: ${error}`)
+        ErrorHandler.log(`Share my app using refer and earn button: ${error}`)
       })
   } catch (error) {
-    Sentry.log(`Share my app using refer and earn button: ${error}`)
+    ErrorHandler.log(`Share my app using refer and earn button: ${error}`)
   }
 }

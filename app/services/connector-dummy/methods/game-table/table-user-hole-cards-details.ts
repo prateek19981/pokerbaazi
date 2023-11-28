@@ -1,11 +1,10 @@
 import cloneDeep from 'lodash/cloneDeep'
 
 import { GAME_ID, NUMBER_OF_CARDS } from '@constants'
+import { ErrorHandler, Logger } from '@services'
 
 import { DummyRoomHandler } from '../../connector'
 import { HOLE_CARDS_REQUEST } from '../dummy-connector-methods'
-import { Logger } from '@baazi-games/rn-services-logger'
-import { Sentry } from '@baazi-games/rn-services-sentry'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -23,7 +22,7 @@ function getCardRank(rank: string) {
   else if (rank === 'king') return 'K'
   else if (rank === 'ace') return 'A'
   else {
-    Sentry.log(`Not found rank in StartGameResponse: ${JSON.stringify({ rank })}`)
+    ErrorHandler.log(`Not found rank in StartGameResponse: ${JSON.stringify({ rank })}`)
     return null
   }
 }
@@ -34,7 +33,7 @@ function getCardSuit(suit: string) {
   else if (suit === 'clubs') return 'C'
   else if (suit === 'diamonds') return 'D'
   else {
-    Sentry.log(`Not found suit in StartGameResponse: ${JSON.stringify({ suit })}`)
+    ErrorHandler.log(`Not found suit in StartGameResponse: ${JSON.stringify({ suit })}`)
     return null
   }
 }

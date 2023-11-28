@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native'
 import { images } from '@utils'
 import { colors } from '@theme'
 import { config } from '@config'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { translate } from '@translate'
 
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
@@ -33,7 +33,7 @@ export const BadgeEarnedModal: React.FunctionComponent<PokerSchoolBadgeEarnedMod
         title: 'badgeEarned'
       })
     } catch (error) {
-      Sentry.log(`On share badge achievement :${JSON.stringify({ error })}`)
+      ErrorHandler.log(`On share badge achievement :${JSON.stringify({ error })}`)
     }
   }
 

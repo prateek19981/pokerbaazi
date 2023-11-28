@@ -1,12 +1,13 @@
 import RNOtpVerify from 'react-native-otp-verify'
 import { Device } from '@baazi-games/rn-utils-device'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 
 const OTP_REGEX = /(\d{6})/g
+
 export const OTPReader = {
   ...RNOtpVerify,
 
-  startListeningForOtp: (otpHandler) => {
+  startListeningForOtp: (otpHandler: FunctionType) => {
     if (Device.isAndroid) {
       RNOtpVerify.getOtp().then(() => RNOtpVerify.addListener((message: string) => {
         try {
@@ -17,7 +18,7 @@ export const OTPReader = {
             }
           }
         } catch (e) {
-          Sentry.log(`OTP listening error: ${e}`)
+          ErrorHandler.log(`OTP listening error: ${e}`)
         }
       }))
     }

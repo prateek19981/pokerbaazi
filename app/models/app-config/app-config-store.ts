@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, Sentry } from '@services'
+import { Api, ErrorHandler } from '@services'
 import { Device, getMillis, isVersionGreaterThanCurrent, isVersionLessThanCurrent } from '@utils'
 import { CustomImagePreload, CustomImageSource } from '@components'
 
@@ -118,8 +118,7 @@ const appStaticActions = (self: any) => ({
 
       }
     } catch (err) {
-      console.error(err)
-      Sentry.log(`Fetch app config: ${err}`)
+      ErrorHandler.log(`Fetch app config: ${err}`)
     }
   }),
 
@@ -129,7 +128,7 @@ const appStaticActions = (self: any) => ({
       self.pokerSchoolIntroConfigData = response.msg
     }
     catch (error) {
-      Sentry.log(`Fetch app remote poker school config: ${error}`)
+      ErrorHandler.log(`Fetch app remote poker school config: ${error}`)
     }
   }),
 
@@ -140,7 +139,7 @@ const appStaticActions = (self: any) => ({
       self.displaySegments = self.displaySegments || self.displaySegments[0]
     }
     catch (error) {
-      Sentry.log(`getUserDisplaySegments: ${error}`)
+      ErrorHandler.log(`getUserDisplaySegments: ${error}`)
     }
   }),
 

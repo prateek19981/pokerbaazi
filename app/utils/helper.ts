@@ -1,31 +1,32 @@
 import { Buffer } from 'buffer'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { Device } from '@utils'
 import { PLOTLINE_WIDGET_KEY_PREFIX, PLOTLINE_WIDGET_TYPE } from '@constants'
 
 type TournamentPrizeItemType = {
-  amount: string,
-  isPrizeTicket: number,
-  rank: string,
+  amount: string
+  isPrizeTicket: number
+  rank: string
   winPercent: number
 }
 
 type TournamentPrizeListType = Array<TournamentPrizeItemType>
 
-export const camelize = (str) => {
-  return str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase())
+export const camelize = (str: string) => {
+  return str.toLowerCase().replace(/[^a-zA-Z0-9]+(.)/g, (_m, chr) => chr.toUpperCase())
 }
-export const getDeepClone = (collectionObj) => {
+export const getDeepClone = (collectionObj: { [key: string]: any }) => {
   if (collectionObj && Object.keys(collectionObj).length) {
     const keys = Object.keys(collectionObj)
     const filterObject = {}
     if (keys.length) {
       for (let i = 0; i < keys.length; i++) {
-        filterObject[camelize(keys[i])] = typeof (collectionObj[keys[i]]) === 'object' && !Array.isArray(collectionObj[keys[i]])
-          ? getDeepClone(collectionObj[keys[i]])
-          : Array.isArray(collectionObj[keys[i]]) && collectionObj[keys[i]].length
-            ? collectionObj[keys[i]].map(item => getDeepClone(item))
-            : collectionObj[keys[i]]
+        filterObject[camelize(keys[i])] =
+          typeof collectionObj[keys[i]] === 'object' && !Array.isArray(collectionObj[keys[i]])
+            ? getDeepClone(collectionObj[keys[i]])
+            : Array.isArray(collectionObj[keys[i]]) && collectionObj[keys[i]].length
+              ? collectionObj[keys[i]].map((item: { [key: string]: any }) => getDeepClone(item))
+              : collectionObj[keys[i]]
       }
     }
     return filterObject
@@ -43,36 +44,34 @@ export const stringifyArray = (arrText = []) => {
   return arr.join(', ')
 }
 
-export const parseJwt = (token) => {
+export const parseJwt = (token: string) => {
   try {
     return JSON.parse(Buffer.from(token.split('.')[1], 'base64').toString())
   } catch (error) {
-    Sentry.log('Token Parsing error', error)
+    ErrorHandler.log('Token Parsing error', error)
   }
   return null
 }
 
-export const parseString = (value:any) => {
+export const parseString = (value: any) => {
   return String(value ?? '')
 }
 
-export const convertValuesToString = (inputObj) => {
+export const convertValuesToString = (inputObj: CommonDeviceParamsInterface) => {
   const outputObj = {}
   if (inputObj) {
-    Object.keys(inputObj).forEach(key => {
+    Object.keys(inputObj).forEach((key) => {
       outputObj[key] = String(inputObj[key])
     })
   }
   return outputObj
 }
 
-export const debounce = (func, delay = 100) => {
-  let timeout
-  return function(...args) {
+export const debounce = (func: FunctionType, delay = 100) => {
+  let timeout: NodeJS.Timeout
+  return function (...args: any) {
     clearTimeout(timeout)
-    timeout = setTimeout(() => {
-      func(...args)
-    }, delay)
+    timeout = setTimeout(() => func(...args), delay)
   }
 }
 

@@ -6,7 +6,7 @@ import { CardView, Carousel, Pagination, CustomImage, CustomTouchableOpacity, Cu
 import { images, Device, CaptureShot, RNShare } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 
 import TopArrow from '../../../../assets/top-arrow.svg'
 
@@ -42,9 +42,9 @@ const RewardsCarouselComponent: React.FunctionComponent<RewardsCarouselProps> = 
       }
       RNShare.open(options)
         .then(() => {})
-        .catch(err => { Sentry.log(`CaptureShot error : ${err}`) })
+        .catch(err => { ErrorHandler.log(`CaptureShot error : ${err}`) })
     }).catch(err => {
-      Sentry.log("Error", err)
+      ErrorHandler.log("Error", err)
     })
   }).current
 

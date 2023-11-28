@@ -8,7 +8,7 @@ import { AppLogo, AppUpdater, CustomLottieView, CustomText, CustomVideo, CustomA
 import { AndroidUtils, animateTiming, appTrackingTransparency, delay, Device, getCommonParams, PACK_VERSION, initSounds, pushNotificationPermission, Storage, images } from '@utils'
 import { colors, initTheme } from '@theme'
 import { useStores } from '@models'
-import { checkAppMaintenance, MaintenanceDataInterface, Sentry } from '@services'
+import { checkAppMaintenance, ErrorHandler, MaintenanceDataInterface } from '@services'
 
 import Loading from '../../poker-tables/poker-modals/poker-modal-player-details/assets/emoji-lotties/emoji-lottie-13.json'
 
@@ -244,7 +244,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     try {
       maintenanceData = await checkAppMaintenance()
     } catch (err) {
-      Sentry.log(`Error in fetching maintenance: ${err}`)
+      ErrorHandler.log(`Error in fetching maintenance: ${err}`)
     }
     setProgress(APP_LAUNCH_PROGRESS.MAINTENANCE.END)
     if (maintenanceData?.enabled) {

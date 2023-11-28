@@ -14,7 +14,7 @@ import { CaptureShot, convertNumberToCommasKLC, Device, images, RNShare } from '
 import { TabNames } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { translate } from '@translate'
 
 import { FilterButtons } from '../filter-buttons/filter-buttons'
@@ -92,9 +92,9 @@ export const Store: React.FunctionComponent<StoreProps> = observer((props) => {
       }
       RNShare.open(options)
         .then(() => {})
-        .catch(err => { Sentry.log(`CaptureShot error : ${err}`) })
+        .catch(err => { ErrorHandler.log(`CaptureShot error : ${err}`) })
     }).catch(err => {
-      Sentry.log("Store onShare Error", err)
+      ErrorHandler.log("Store onShare Error", err)
     })
   }).current
 

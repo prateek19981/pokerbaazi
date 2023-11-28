@@ -1,9 +1,9 @@
 import { Alert } from 'react-native'
 import { flow, Instance, types } from 'mobx-state-tree'
 
-import { Device, getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent, RootNavigation, TUTORIAL_TABLE_JOINED, trackPlotlineScreenViewedEvent } from '@utils'
+import { getActiveRouteName, TRACK_EVENTS, trackScreenView, Logger, trackClevertapScreenViewedEvent, RootNavigation, TUTORIAL_TABLE_JOINED, trackPlotlineScreenViewedEvent } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
-import { ApiService, Sentry, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION } from '@services'
+import { ApiService, ErrorHandler, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 
@@ -30,7 +30,7 @@ import { WalletTransactionModel } from '../wallet-transaction'
 import { LeaderboardModel } from '../leaderboard'
 import { ReferralModel, ReferralData } from '../referral'
 import { WithdrawModel } from '../withdraw'
-import { ToasterModel, SnackbarOptions } from '../toaster'
+import { ToasterModel } from '../toaster'
 import { ChangePasswordModel } from '../change-password'
 import { UserNotificationsModel } from '../user-notifications'
 import { UserTicketsModel } from '../user-tickets'
@@ -352,7 +352,7 @@ const rootNavStateActions = (self) => {
       }
       const screenViewLog = `Screen View - ${JSON.stringify({ currentRouteName, previousRouteName })}`
       Logger.info(screenViewLog)
-      Sentry.addBreadcrumb(screenViewLog)
+      ErrorHandler.addBreadcrumb(screenViewLog)
     },
     resetNavState: flow(function* () {
       self.NavigationState = { state: null }
@@ -407,9 +407,9 @@ const rootCommonAppActions = (self) => {
 
       const sentryErrorMessage = `${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message, errorText })}`
       if (IGNORE_KEYWORDS_REGEX.test(sentryErrorMessage.toLowerCase())) {
-        Sentry.addBreadcrumb(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
+        ErrorHandler.addBreadcrumb(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
       } else {
-        Sentry.log(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
+        ErrorHandler.log(`${sentryLogText}: ${JSON.stringify({ code: error?.code, message: error?.message })}`)
       }
       if (!noSnackbar) {
         self.ToasterStore.showSnackbar(

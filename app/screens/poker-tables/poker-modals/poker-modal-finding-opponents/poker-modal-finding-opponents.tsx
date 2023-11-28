@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 
 import { CustomLottieView } from '@components'
 import { AudioPlayer, Logger, animateTiming } from '@utils'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { config } from '@config'
 import { useStores } from '@models'
 
@@ -39,7 +39,7 @@ export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindi
         }
         state.appState = nextAppState
       } catch (e) {
-        Sentry.log(`'[_handleAppStateChange_ERROR_FINDING_OPPONENTS]': ${e}`)
+        ErrorHandler.log(`'[_handleAppStateChange_ERROR_FINDING_OPPONENTS]': ${e}`)
         Logger.error('[_handleAppStateChange_ERROR_FINDING_OPPONENTS]', e)
       }
     }

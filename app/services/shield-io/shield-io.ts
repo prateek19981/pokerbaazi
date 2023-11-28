@@ -1,5 +1,5 @@
 import { NativeModules } from 'react-native'
-import { Sentry } from '@baazi-games/rn-services-sentry'
+import { ErrorHandler } from '../error-handler'
 
 export enum ShieldEventsName {
   ShieldDeviceResultSuccess = 'ShieldDeviceResultsSuccess',
@@ -14,7 +14,7 @@ export const Shield = {
     try {
       ShieldModule.initShield()
     } catch (err) {
-      Sentry.log(`ShieldModule Error initShield: ${err}`)
+      ErrorHandler.log(`ShieldModule Error initShield: ${err}`)
     }
   },
 
@@ -25,7 +25,7 @@ export const Shield = {
       // Logger.info('shield sessionId', sessionId)
       return sessionId
     } catch (err) {
-      Sentry.log(`ShieldModule Error getSessionId: ${err}`)
+      ErrorHandler.log(`ShieldModule Error getSessionId: ${err}`)
       return sessionId
     }
   },
@@ -41,7 +41,7 @@ export const Shield = {
       // Logger.info('ShieldModule Success sendShieldAttributes', data)
     } catch (err) {
       // Logger.error('ShieldModule Error sendShieldAttributes', err)
-      Sentry.log(`ShieldModule Error sendShieldAttributes: ${err}`)
+      ErrorHandler.log(`ShieldModule Error sendShieldAttributes: ${err}`)
     }
   },
 
@@ -49,7 +49,7 @@ export const Shield = {
     try {
       await ShieldModule.getDeviceResult(onSuccess, onError)
     } catch (error) {
-      Sentry.log(`ShieldModule Error getShieldLatestDeviceResult: ${error}`)
+      ErrorHandler.log(`ShieldModule Error getShieldLatestDeviceResult: ${error}`)
     }
   }
 }

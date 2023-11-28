@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, Sentry } from '@services'
+import { Api, ErrorHandler } from '@services'
 import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, LOBBY_ID, LOBBY_TYPE } from '@constants'
 
 import { checkIsAfter, DATE_FORMAT, getDateFromTime, getFormattedCurrentDateTime, setDate } from '@utils'
@@ -8,13 +8,15 @@ import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { defaultFilterValues, HomeCashGamesListFilterModel } from './home-cash-games-list-filter'
-import { Logger } from '@baazi-games/rn-services-logger'
 
 const transformNGELobbyList = (list, lobbyId, coinTypeId, listType, practiceGamesConfig) => {
   const finalList = []
   const activeMiniGameTypes = coinTypeId === COIN_TYPE.PRACTICE ? practiceGamesConfig?.newServerActiveMiniGameTypes : []
   list.forEach((item) => {
-    if (coinTypeId.includes(item.coinTypeId) && (!activeMiniGameTypes?.length || activeMiniGameTypes.includes(Number(item.miniGameTypeId)))) {
+    if (
+      coinTypeId.includes(item.coinTypeId) &&
+      (!activeMiniGameTypes?.length || activeMiniGameTypes.includes(Number(item.miniGameTypeId)))
+    ) {
       const [address] = item.serverAddress.split(';')
       finalList.push({
         ...item,
@@ -141,13 +143,12 @@ export const HomeCashGamesGroupsListModel = types
         if (self.leaderboardLastUpdated === null || checkIsAfter(currentDateTime, self.leaderboardLastUpdated)) {
           const response = yield Api.getActiveLeaderboards(payload)
           const hour = getFormattedCurrentDateTime(DATE_FORMAT.HH)
-          const nextDateToRefreshAt = setDate(new Date(), { hours: parseInt(hour) + 1, minutes: 0, seconds: 5 })
-          self.leaderboardLastUpdated = nextDateToRefreshAt
+          self.leaderboardLastUpdated = setDate(new Date(), { hours: parseInt(hour) + 1, minutes: 0, seconds: 5 })
           self.activeLeaderboards = response?.msg?.result
         }
       } catch (e) {
         console.log(e)
-        Sentry.log(`Error in fetching active leaderboards -${e}`)
+        ErrorHandler.log(`Error in fetching active leaderboards -${e}`)
       }
     }),
   }))
@@ -223,9 +224,7 @@ export const HomeCashGamesGroupsListModel = types
         })
         return finalNGECashGameList
       } catch (error) {
-        console.log(error)
-        Sentry.log(`fetchNGECashGameList listType: ${listType}, ERROR ${error}`)
-        Logger.error(`fetchNGECashGameList listType: ${listType}, ERROR ${error}`)
+        ErrorHandler.log(`fetchNGECashGameList listType: ${listType}, ERROR ${error}`)
       }
       return []
     }),
@@ -236,8 +235,7 @@ export const HomeCashGamesGroupsListModel = types
           return transformNGELobbyList(response?.msg?.list, lobbyId, coinTypeId, listType, self.rootStore.AppStaticConfigStore.practiceGamesConfig)
         }
       } catch (e) {
-        Logger.error(`Error in fetchZoomList -${e}`)
-        Sentry.log(`Error in fetchZoomList -${e}`)
+        ErrorHandler.log(`Error in fetchZoomList -${e}`)
       }
       return []
     })
@@ -310,8 +308,7 @@ export const HomeCashGamesGroupsListModel = types
           self.ringList = [...(ngeCashGameList || []), ...(ogeCashGameList || [])]
         }
       } catch (error) {
-        Logger.error(`fetch listType: ${listType}, ERROR ${error}`)
-        Sentry.log(`fetch listType: ${listType}, ERROR ${error}`)
+        ErrorHandler.log(`fetch listType: ${listType}, ERROR ${error}`)
       }
       self.isLoading = false
     }),

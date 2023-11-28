@@ -4,7 +4,7 @@ import Animated, { useAnimatedStyle, useSharedValue, interpolate, Easing } from 
 
 import { CustomImage, CustomLottieView } from '@components'
 import { images, animateTiming } from '@utils'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
@@ -91,7 +91,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
           rankAndPaidPlacesRef.current?.showLeaderboardData({ userRank, paidPlaces, promotionName })
         }
       } catch (err) {
-        Sentry.log(`Fetch table leaderboard data ${err})}`)
+        ErrorHandler.log(`Fetch table leaderboard data ${err})}`)
       }
     },
     rotate: async (animate = true): Promise<void> => {

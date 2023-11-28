@@ -13,7 +13,7 @@ import { RootNavigator } from '@navigation'
 import { NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
 import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, PACK_VERSION, setRootNavigation, Storage, RequestTrace } from '@utils'
-import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, Sentry, startNetworkLogging } from '@services'
+import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
 
@@ -98,11 +98,11 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     const commonRequestParams = await getCommonRequestPayload()
 
     const apiLogger = {
-      log: (message) => {
-        Sentry.addBreadcrumb(message)
+      log: (message: string) => {
+        ErrorHandler.addBreadcrumb(message)
       },
-      error: () => {
-        // Sentry.log(message)
+      error: (message) => {
+        ErrorHandler.log(message)
       },
       onRequest: async (request) => {
         try {
@@ -114,7 +114,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
           const requestTrace = await apiTraces.startNetworkTrace(requestUrlWithoutQuery, request.method.toUpperCase(), userAttributes)
           request.metadata = { requestTrace }
         } catch (e) {
-          // Sentry.log(e.message)
+          ErrorHandler.log(e.message)
         }
       },
       onResponse: async (response) => {
@@ -124,19 +124,19 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
             appType: String(Device.appType) ?? '',
             userName: store?.AuthStore?.userNickname ?? '',
             buildType: Device.buildType ?? '',
-            errorMessage: response?.data?.errMessage ?? "",
+            errorMessage: response?.data?.errMessage ?? '',
           }
           const responseAttributes = {
             status: parseInt(response?.status) || 500,
             errorCode: parseInt(response?.data?.errCode) || null,
-            extraParams: JSON.stringify(extraParams)
+            extraParams: JSON.stringify(extraParams),
           }
           const { requestTrace } = response.config.metadata
           await apiTraces.endNetworkTrace(requestTrace, responseAttributes)
         } catch (e) {
-          // Sentry.log(e.message)
+          ErrorHandler.log(e.message)
         }
-      }
+      },
     }
     ApiService.getInstance().init({ configType: Device.isProd ? 'prod' : 'qa', config, commonRequestParams, logger: apiLogger })
     CustomImagePreload([images['image_nps_default_video_banner'], images['image_nps_video_error'], images['pro_user_bg'], images['beg_user_bg']])

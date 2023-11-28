@@ -2,7 +2,7 @@ import { flow, types } from 'mobx-state-tree'
 
 import { GAME_ID, KycDocStatus, KycScreenComponentKey, SNACKBAR_STATUS, STAKE_TYPES, ToasterPriority, TOURNEY_TYPE } from '@constants'
 import { DATE_FORMAT, fixedToDecimal, formatDate, getQueryString, formatHMSToSec, getFormattedCurrentDateTime } from '@utils'
-import { Api, ERROR_CODES, Firestore, Sentry } from '@services'
+import { Api, ERROR_CODES, ErrorHandler, Firestore } from '@services'
 
 import { defaultFilterValues, KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
@@ -792,7 +792,7 @@ const leaderboardWinningActions = (self) => ({
       self.leaderboardWinningsModals = winnings
       yield Firestore.updateUserData({ user_lb_winnings: winnings })
     } catch (e) {
-      Sentry.log(`Update LeaderboardWinnings Modal ERROR ${e}`)
+      ErrorHandler.log(`Update LeaderboardWinnings Modal ERROR ${e}`)
     }
   }),
 })

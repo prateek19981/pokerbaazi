@@ -1,6 +1,6 @@
-import { NativeModules, PermissionsAndroid } from 'react-native'
-import { Sentry } from '@services'
+import { NativeModules, Permission, PermissionsAndroid } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
+import { ErrorHandler } from '@services'
 
 export const AndroidUtils = {
   WRITE_EXTERNAL_STORAGE: PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
@@ -8,19 +8,19 @@ export const AndroidUtils = {
   RECORD_AUDIO: PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
   FINE_LOCATION: PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
 
-  checkPermission: async (permission) => {
+  checkPermission: async (permission: Permission) => {
     if (await PermissionsAndroid.check(permission)) {
       return true
     } else {
-      return await PermissionsAndroid.request(permission) === PermissionsAndroid.RESULTS.GRANTED
+      return (await PermissionsAndroid.request(permission)) === PermissionsAndroid.RESULTS.GRANTED
     }
   },
 
-  checkMultiplePermissions: async (permissions) => {
+  checkMultiplePermissions: async (permissions: Permission[]) => {
     const grants = await PermissionsAndroid.requestMultiple(permissions)
     let permissionGranted = true
 
-    permissions.forEach(permission => {
+    permissions.forEach((permission) => {
       permissionGranted = permissionGranted && grants[permission] === PermissionsAndroid.RESULTS.GRANTED
     })
 
@@ -34,22 +34,22 @@ export const AndroidUtils = {
   getApps: async () => {
     const getAppsResponse = {
       success: false,
-      installedApps: ''
+      installedApps: '',
     }
     try {
       if (Device.isAndroid) {
         const response = await NativeModules.AndroidUtils.getApps()
         const installedApps = JSON.parse(response || '')?.installedApps || ''
         if (installedApps) {
-          const userApps = installedApps.filter((item) => {
-            return (item.isSystem === false)
+          const userApps = installedApps.filter((item: { isSystem: boolean }) => {
+            return item.isSystem === false
           })
           getAppsResponse.success = true
           getAppsResponse.installedApps = userApps
         }
       }
     } catch (error) {
-      Sentry.log(`'[ANDROID_GET_APPS_ERROR]': ${error}`)
+      ErrorHandler.log(`'[ANDROID_GET_APPS_ERROR]': ${error}`)
     }
     return getAppsResponse
   },
@@ -60,5 +60,5 @@ export const AndroidUtils = {
 
   isDeprecatedAndroid: () => {
     return Device.isAndroid && Device.getAndroidVersion() <= 28
-  }
+  },
 }

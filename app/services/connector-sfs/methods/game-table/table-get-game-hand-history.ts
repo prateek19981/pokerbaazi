@@ -1,9 +1,9 @@
 import reverse from 'lodash/reverse'
 import { RoomHandler, SfsConnector } from '../../connector'
-import { Sentry } from '@baazi-games/rn-services-sentry'
 import { GAME_HAND_HISTORY, ZOOM_GAME_HAND_HISTORY } from '../sfs-connector-methods'
 import { roomManager } from '../../room-manager'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { ErrorHandler } from '@services'
 
 function getCardRank(this: SfsConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -11,7 +11,7 @@ function getCardRank(this: SfsConnector, rank: string) {
   else if (rank === '13') return 'K'
   else if (rank === '14') return 'A'
   else {
-    Sentry.log(`Not found rank in HandHistoryResponse: ${JSON.stringify({ rank })}`)
+    ErrorHandler.log(`Not found rank in HandHistoryResponse: ${JSON.stringify({ rank })}`)
     return null
   }
 }

@@ -1,6 +1,6 @@
+import { ErrorHandler } from '@services'
 import { RABBIT_RUN_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
-import { Sentry } from '@baazi-games/rn-services-sentry'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -18,7 +18,7 @@ function getCardRank(rank: string) {
   else if (rank === 'king') return 'K'
   else if (rank === 'ace') return 'A'
   else {
-    Sentry.log(`Not found rank in DealerCardsDetail: ${JSON.stringify({ rank })}`)
+    ErrorHandler.log(`Not found rank in DealerCardsDetail: ${JSON.stringify({ rank })}`)
     return null
   }
 }
@@ -29,7 +29,7 @@ function getCardSuit(this: RoomHandler, suit: string) {
   else if (suit === 'clubs') return 'C'
   else if (suit === 'diamonds') return 'D'
   else {
-    Sentry.log(`Not found suit in DealerCardsDetail: ${JSON.stringify({ suit })}`)
+    ErrorHandler.log(`Not found suit in DealerCardsDetail: ${JSON.stringify({ suit })}`)
     return null
   }
 }

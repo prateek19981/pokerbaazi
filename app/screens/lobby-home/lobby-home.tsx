@@ -8,7 +8,7 @@ import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranc
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CleverTap, getFirebaseNotificationToken, Sentry } from '@services'
+import { CleverTap, ErrorHandler, getFirebaseNotificationToken } from '@services'
 
 import { AppLanguage } from '../../models/app-state'
 import { LeaderboardCongratulations } from '../drawer-leaderboard/leaderboard-components'
@@ -250,7 +250,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
                 const item = JSON.parse(data.data)
                 deeplinkNavigate(navigation, item, store)
               } catch (err) {
-                Sentry.log(`CTNotification Error - ${JSON.stringify(err)}`)
+                ErrorHandler.log(`CTNotification Error - ${JSON.stringify(err)}`)
               }
             }
           })

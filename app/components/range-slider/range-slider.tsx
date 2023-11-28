@@ -4,7 +4,7 @@ import debounce from 'lodash/debounce'
 
 import { isNumber, images, PanGestureHandler, State, TapGestureHandler } from '@utils'
 import { colors } from '@theme'
-import { Logger, Sentry } from '@services'
+import { ErrorHandler, Logger } from '@services'
 
 import { CustomImage } from '../custom-native-components'
 
@@ -56,10 +56,10 @@ export const RangeSliderAnimated = React.memo(
 
     const _roundDigits = Math.floor(step) === step ? 0 : (step?.toString()?.split('.')[1]?.length || 1)
     if (sliderMin > sliderMax) {
-      Sentry.log(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
+      ErrorHandler.log(`Maximum slider value (${sliderMax}) should be greater than minimum slider value (${sliderMin})`)
     }
     if (type === 'range' && valueMin >= valueMax) {
-      Sentry.log(`Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`)
+      ErrorHandler.log(`Maximum range value (${valueMax}) should be greater than minimum range value (${valueMin})`)
     }
     if (((_sliderMax.current - _sliderMin.current) * 100) % (_step.current * 100) !== 0) {
       // Logger.warn(

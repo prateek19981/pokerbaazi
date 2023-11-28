@@ -1,6 +1,6 @@
 import { Logger } from '@baazi-games/rn-services-logger'
 
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { RNBranch } from '../../services/branch'
 import { deeplinkNavigate } from '../deeplink-navigate'
 import { convertValuesToString, parseString } from '../helper'
@@ -73,7 +73,7 @@ export const trackEventBranchRegistration = async (userId, username, signUpCode,
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    Sentry.log(`trackEventBranchRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
+    ErrorHandler.log(`trackEventBranchRegistration: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
   }
 }
 
@@ -92,7 +92,7 @@ export const trackEventBranchPurchase = async (userId, username, signUpCode, met
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    Sentry.log(`trackEventBranchPurchase: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
+    ErrorHandler.log(`trackEventBranchPurchase: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
   }
 }
 
@@ -109,7 +109,7 @@ export const trackCustomBranchEvent = async (eventName = 'customEvent', authDeta
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    Sentry.log(`trackCustomBranchEvent: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, extraParams })}`)
+    ErrorHandler.log(`trackCustomBranchEvent: ${e}, Tried user: ${JSON.stringify({ authDetails, eventName, extraParams })}`)
   }
 }
 
@@ -128,7 +128,7 @@ export const trackEventBranchAddToCart = async (userId, username, signUpCode, me
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    Sentry.log(`trackEventBranchAddToCart: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
+    ErrorHandler.log(`trackEventBranchAddToCart: ${e}, Tried user: ${JSON.stringify({ userId, username, signUpCode, method, deviceParams })}`)
   }
 }
 
@@ -146,7 +146,7 @@ export const trackEventBranchLogin = async (userId, username, method, user, devi
     }
     event.logEvent().then(() => {})
   } catch (e) {
-    Sentry.log(`Exception in trackEventBranchLogin: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
+    ErrorHandler.log(`Exception in trackEventBranchLogin: ${e}, Tried user: ${JSON.stringify({ userId, username, method, deviceParams })}`)
   }
 }
 

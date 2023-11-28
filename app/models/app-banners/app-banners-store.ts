@@ -59,7 +59,7 @@ export const AppBannersModel = types
           }
         }
       } catch (err) {
-        // Sentry.log(`Fetch app banners: ${err}`)
+        // ErrorHandler.log(`Fetch app banners: ${err}`)
       }
     }),
   }))

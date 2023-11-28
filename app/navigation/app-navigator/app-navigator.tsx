@@ -7,10 +7,11 @@ import { observer } from 'mobx-react-lite'
 import { BlurView } from '@react-native-community/blur'
 import { useNavigation } from '@react-navigation/native'
 import RNBootSplash from 'react-native-bootsplash'
+
 import { useStores } from '@models'
 import { Device, getBranchInstallParams, images, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackPokerSchoolEvent, trackEventCleverTap } from '@utils'
 import { colors, useTheme } from '@theme'
-import { Sentry } from '@services'
+import { ErrorHandler, Sentry } from '@services'
 import * as Screens from '@screens'
 
 import {
@@ -42,9 +43,6 @@ import FreeGamesLottie from './assets/school-free-game-footer.json'
 import * as styles from './app-navigator.styles'
 import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
 import { AOFModalBuyIn, LobbyBuyInModal } from '../../screens/home-cash-games/components'
-
-const exitRoutes = ['AppDebug', 'LobbyNavigator', 'GuestWelcome']
-export const canExit = (route: string) => exitRoutes.includes(route)
 
 const lightBlurType = Device.isIOS ? 'xlight' : 'light'
 const darkBlurType = Device.isIOS ? 'extraDark' : 'dark'
@@ -84,14 +82,14 @@ const LobbyTabsNavigator = !Device.isFull ? null : observer((props) => {
     )
   }
 
-  const getTabOptions = useCallback((icon, label) => {
-    const getTextColor = (focused) => ({
+  const getTabOptions = useCallback((icon:string, label: string) => {
+    const getTextColor = (focused: boolean) => ({
       color: focused
         ? colors.bottomTabNavigatorIconColorActive
         : colors.bottomTabNavigatorIconColorInactive
     })
 
-    const getTabIcon = focused => {
+    const getTabIcon = (focused: boolean) => {
       switch (icon) {
         case 'footer-rewards':
           return <View>{focused ? <FooterRewardsActive width={20} height={20} />
@@ -162,14 +160,14 @@ const LobbyFreeTabsNavigator = !Device.isFree ? null : observer((props) => {
   const store = useStores()
   const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
 
-  const getTabOptions = useCallback((icon, label) => {
-    const getTextColor = (focused) => ({
+  const getTabOptions = useCallback((icon: string, label: string) => {
+    const getTextColor = (focused: boolean) => ({
       color: focused
         ? colors.bottomTabNavigatorIconColorActive
         : colors.bottomTabNavigatorIconColorInactive
     })
 
-    const getTabIcon = focused => {
+    const getTabIcon = (focused:boolean) => {
       switch (icon) {
         case 'footer-refer':
           return <CustomImage source={images['image_reward_icon']} width={22} height={22} />
@@ -211,7 +209,7 @@ const LobbyFreeTabsNavigator = !Device.isFree ? null : observer((props) => {
 const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
   const { colors, isDark } = useTheme()
 
-  const getFreeGamesIcon = (focused) => {
+  const getFreeGamesIcon = (focused: boolean) => {
     if (Device.isIOS && !focused) {
       return (
         <BlurView
@@ -233,14 +231,14 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
   }
 
   const store = useStores()
-  const getTabOptions = useCallback((icon, label) => {
-    const getTextColor = (focused) => ({
+  const getTabOptions = useCallback((icon: string, label: string) => {
+    const getTextColor = (focused: boolean) => ({
       color: focused
         ? styles.tabBarOptions.tabBarActiveTintColor
         : styles.tabBarOptions.tabBarInactiveTintColor,
     })
 
-    const getTabIcon = (focused) => {
+    const getTabIcon = (focused: boolean) => {
       switch (icon) {
         case 'footer-courses':
           return (
@@ -276,7 +274,7 @@ const LobbySchoolTabsNavigator = !Device.isSchool ? null : observer((props) => {
     }
   }, [colors, isDark])
 
-  const schoolTabBarListeners = (screenName) => ({
+  const schoolTabBarListeners = (screenName: string) => ({
     tabPress: () => {
       const eventData = { footerValue: screenName + '_clicked' }
       trackPokerSchoolEvent(TRACK_EVENTS.FOOTER_LIST, store.AuthStore, eventData)
@@ -738,10 +736,8 @@ const SwitchTabsNavigator = observer((props) => {
 
   useEffect(() => {
     if (store.AuthStore.isLoggedIn) {
-      Sentry.setUser({
-        id: store.AuthStore.userId,
-        username: store.AuthStore.userNickname,
-      })
+      Sentry.setUser({ id: store.AuthStore.userId, username: store.AuthStore.userNickname })
+      ErrorHandler.setUser({ id: store.AuthStore.userId, username: store.AuthStore.userNickname })
     }
   }, [store.AuthStore.isLoggedIn])
 
@@ -789,7 +785,7 @@ const SwitchTabsNavigator = observer((props) => {
 
 // MainStackNavigator layer is added to resolve the Fragment transaction error
 //  -> Fragment transaction error is occurring on downgrading the react-native-pager-view version to 5.1.10
-//    -> react-native-pager-view version downgraded to version 5.1.10 to fix the buyin slider issue in practice game listing on Android
+//    -> react-native-pager-view version downgraded to version 5.1.10 to fix the buy-in slider issue in practice game listing on Android
 //  This is a hot-fix - Need to find a better solution to this.
 
 // const MainStackNavigator = (props) => {

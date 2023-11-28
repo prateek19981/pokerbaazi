@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { ActivityIndicator } from 'react-native'
 
 import { CustomText, CustomTouchableOpacity } from '@components'
-import { CodePush, Sentry } from '@services'
+import { CodePush, ErrorHandler } from '@services'
 
 import { Box } from '../components/box'
 
@@ -28,7 +28,7 @@ export const CodePushScreen: React.FunctionComponent = () => {
         }
       }
     } catch (err) {
-      Sentry.log(JSON.stringify({ err }))
+      ErrorHandler.log(JSON.stringify({ err }))
       console.error(err)
     }
     setLoading(false)

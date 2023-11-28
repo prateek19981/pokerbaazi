@@ -1,7 +1,7 @@
+import { ErrorHandler } from '@services'
 import { HAND_STRENGTH_REQUEST } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 import { HAND_RANK } from '../../constants'
-import { Sentry } from '@baazi-games/rn-services-sentry'
 
 function getHandRank(this: RoomHandler, handRank) {
   return HAND_RANK[handRank]
@@ -23,7 +23,7 @@ function getCardRank(rank: string) {
   else if (rank === 'king') return 'K'
   else if (rank === 'ace') return 'A'
   else {
-    Sentry.log(`Not found rank in TableHandStrength: ${JSON.stringify({ rank })}`)
+    ErrorHandler.log(`Not found rank in TableHandStrength: ${JSON.stringify({ rank })}`)
     return null
   }
 }
@@ -34,7 +34,7 @@ function getCardSuit(this: RoomHandler, suit: string) {
   else if (suit === 'clubs') return 'C'
   else if (suit === 'diamonds') return 'D'
   else {
-    Sentry.log(`Not found suit in TableHandStrength: ${JSON.stringify({ suit })}`)
+    ErrorHandler.log(`Not found suit in TableHandStrength: ${JSON.stringify({ suit })}`)
     return null
   }
 }

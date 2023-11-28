@@ -1,8 +1,8 @@
-import { TableConnector } from '../../connector'
 import * as RNFS from 'react-native-fs'
-import { Sentry } from '@baazi-games/rn-services-sentry'
+import { ErrorHandler } from '@services'
+import { TableConnector } from '../../connector'
 
-function getMessagePath(voiceMessage, username) {
+function getMessagePath(voiceMessage: string, username: string) {
   if (voiceMessage) {
     const path = `${RNFS.DocumentDirectoryPath}/${username}-${Date.now()}.aac`
     RNFS.writeFile(path, voiceMessage, 'base64').then()
@@ -72,7 +72,7 @@ async function sendChatMessage(this: TableConnector, chatData) {
     )
     return response.ChatMessageResponse
   } catch (e) {
-    Sentry.log(e)
+    ErrorHandler.log(e)
   }
 }
 

@@ -1,4 +1,4 @@
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 
 import { migrateFromV0toV1 } from './migrate-v0-v1'
 import { STORE_VERSION } from '../version-store'
@@ -20,14 +20,14 @@ export const migrateStore: MigrationStoreFunctionType = (data) => {
     const toVersion = STORE_VERSION
 
     while (fromVersion !== toVersion) {
-      Sentry.addBreadcrumb(`Migrating store from version ${fromVersion} to version ${STORE_VERSION}`)
+      ErrorHandler.addBreadcrumb(`Migrating store from version ${fromVersion} to version ${STORE_VERSION}`)
       const migrationMethod = migrations[`v${fromVersion}_v${fromVersion + 1}`]
       if (migrationMethod) {
         const migrationResult = migrationMethod(migratedData)
         migratedData = { ...migratedData, ...migrationResult }
         result.storesMigrated.push(...Object.keys(migrationResult))
       } else {
-        Sentry.addBreadcrumb(`Migration missing from version ${fromVersion} to version ${fromVersion + 1}`)
+        ErrorHandler.addBreadcrumb(`Migration missing from version ${fromVersion} to version ${fromVersion + 1}`)
       }
       fromVersion++
     }

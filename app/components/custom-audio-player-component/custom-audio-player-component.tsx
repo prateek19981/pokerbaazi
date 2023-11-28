@@ -1,6 +1,5 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import RNSound from 'react-native-sound'
-import resolveAssetSource from 'react-native/Libraries/Image/resolveAssetSource'
 
 import { Easing } from 'react-native'
 import { observer } from 'mobx-react-lite'
@@ -8,7 +7,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 
 import { CircularProgress } from '../circular-progress'
-import { Logger, Sentry } from '@services'
+import { ErrorHandler } from '@services'
 
 interface MusicPlaceholderProps {
   children?: any
@@ -74,12 +73,10 @@ export const CustomAudioPlayerComponent = observer(
       let isLoaded = false
       try {
         await resetAudio()
-        isLoaded = await new Promise((resolve, reject) => {
+        isLoaded = await new Promise((resolve) => {
           audioAdapter = new RNSound(sound, RNSound.MAIN_BUNDLE, (error) => {
             if (error) {
-              console.log(error)
-              Sentry.log(`'[loadLocalAudio RNSound]': ${error}`)
-              Logger.error('loadLocalAudio RNSound', error)
+              ErrorHandler.log(`'[loadLocalAudio RNSound]': ${error}`)
               audioAdapter = null
               resolve(false)
             } else {
@@ -93,9 +90,7 @@ export const CustomAudioPlayerComponent = observer(
           audioAdapter = null
         }
       } catch (error) {
-        console.log(error)
-        Sentry.log(`'[loadLocalAudio catch]': ${error}`)
-        Logger.error('loadLocalAudio catch', error)
+        ErrorHandler.log(`'[loadLocalAudio catch]': ${error}`)
       }
       return isLoaded
     }).current

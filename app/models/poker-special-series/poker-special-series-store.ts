@@ -1,6 +1,6 @@
 import { types, flow } from 'mobx-state-tree'
 
-import { Sentry, Api } from '@services'
+import { Api, ErrorHandler } from '@services'
 
 const specialSeriesConfig = {
   '1': {
@@ -50,7 +50,7 @@ export const PokerSpecialSeriesModel = types
         self.setLoading(false)
       } catch (err) {
         self.setLoading(false)
-        Sentry.log(`Fetch special series: ${err}`)
+        ErrorHandler.log(`Fetch special series: ${err}`)
       }
     }),
   }))

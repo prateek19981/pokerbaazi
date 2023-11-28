@@ -4,7 +4,7 @@ import { types, flow } from 'mobx-state-tree'
 import satisfies from 'semver/functions/satisfies'
 import semverParse from 'semver/functions/parse'
 
-import { Api, CleverTap, Logger, Sentry } from '@services'
+import { Api, CleverTap, ErrorHandler, Logger } from '@services'
 import { config } from '@config'
 import { Device } from '@utils'
 
@@ -275,7 +275,7 @@ const staticConfigActions = (self) => ({
         }
       }
     } catch (err) {
-      Sentry.log(`Fetch static app config: ${err}`)
+      ErrorHandler.log(`Fetch static app config: ${err}`)
     }
   }),
 
@@ -316,8 +316,7 @@ const staticConfigActions = (self) => ({
         homeBanners: { ...self.baseHomeConfig.homeBanners, ...self.rootStore.AppConfigStore.homeBanners },
       }
     } catch (err) {
-      Sentry.log(`'[fetchAppStaticConfig_error]': ${err}`)
-      Logger.error('fetchAppStaticConfig_error', err)
+      ErrorHandler.log(`'[fetchAppStaticConfig_error]': ${err}`)
       self.fullHomeConfig = self.baseHomeConfig
     }
   }),

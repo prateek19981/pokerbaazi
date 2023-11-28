@@ -5,7 +5,7 @@ import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, images, getGameListT
 import { GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { config } from '@config'
 import { useStores } from '@models'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { translate } from '@translate'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
@@ -44,7 +44,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         await AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
-      Sentry.log(`Cannot play sound: ${JSON.stringify({ err })}`)
+      ErrorHandler.log(`Cannot play sound: ${JSON.stringify({ err })}`)
     }
   }, [table])
 
@@ -54,7 +54,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Heavy)
       }
     } catch (err) {
-      Sentry.log(`Cannot vibrate: ${JSON.stringify({ err })}`)
+      ErrorHandler.log(`Cannot vibrate: ${JSON.stringify({ err })}`)
     }
   }, [table])
 
@@ -80,7 +80,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     } catch (err) {
       console.log(`Shift Seats: ${JSON.stringify({ err })}`)
-      Sentry.log(`Shift Seats: ${JSON.stringify({ err })}`)
+      ErrorHandler.log(`Shift Seats: ${JSON.stringify({ err })}`)
     }
 
   }
@@ -319,7 +319,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           ])
         }
         else {
-          Sentry.log(`USE_GAME_EVENTS_TABLE_INIT - Player not found at ${seatId}`)
+          ErrorHandler.log(`USE_GAME_EVENTS_TABLE_INIT - Player not found at ${seatId}`)
           return Promise.resolve()
         }
       } else {
@@ -1719,8 +1719,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.handStrengthMeter.current?.reset()
       }
     } catch (e) {
-      console.log(`Error in use game events roomId: ${table.roomId}`, event, params, e)
-      Sentry.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
+      ErrorHandler.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
     }
 
   }, [table, table?.c?.gameState])

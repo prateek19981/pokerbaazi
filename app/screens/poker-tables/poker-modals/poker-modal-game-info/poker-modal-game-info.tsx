@@ -6,7 +6,7 @@ import { styles } from './poker-modal-game-info.style'
 import { CustomText, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
-import { SnackbarData, SnackbarOptions } from '../../../../models/toaster'
+import { SnackbarData } from '../../../../models/toaster'
 import Clipboard from '@react-native-community/clipboard'
 
 export interface PokerModalGameInfoRef {

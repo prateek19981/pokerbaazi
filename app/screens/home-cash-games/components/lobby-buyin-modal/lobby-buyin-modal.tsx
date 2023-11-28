@@ -15,7 +15,7 @@ import {
 } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { COIN_TYPE, GAME_LIST_TYPE, GAME_TYPE, GameVariants, LOBBY_ID } from '@constants'
 import { useStores } from '@models'
 
@@ -191,14 +191,14 @@ const LobbyBuyInModalComponent = memo(
 
     const show = () => {
       if (!buyInRef?.current) {
-        Sentry.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
+        ErrorHandler.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
       }
       buyInRef.current && buyInRef.current.show()
     }
 
     const hide = () => {
       if (!buyInRef?.current) {
-        Sentry.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
+        ErrorHandler.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
       }
       buyInRef.current?.hide()
     }

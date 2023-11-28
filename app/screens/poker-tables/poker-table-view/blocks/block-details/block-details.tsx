@@ -1,16 +1,16 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 
+import { CustomText } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { GameVariants } from '@constants'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 
 import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 
 import { styles } from './block-details.style'
-import { CustomText } from '@components'
 
 export interface BlockDetailsRef {
   setData: (data: ObjectType, animate?: boolean) => Promise<void>
@@ -80,7 +80,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
           rankAndPaidPlacesRef.current?.showLeaderboardData({ userRank, paidPlaces, promotionName })
         }
       } catch (err) {
-        Sentry.log(`Fetch table leaderboard data ${err})}`)
+        ErrorHandler.log(`Fetch table leaderboard data ${err})}`)
       }
     },
   }))

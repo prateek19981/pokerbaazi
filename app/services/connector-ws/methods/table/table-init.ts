@@ -1,8 +1,7 @@
-import { Sentry } from '@baazi-games/rn-services-sentry'
-import { TableConnector } from '../../connector'
 import { translate } from '@translate'
 import { COIN_TYPE, GAME_ID, NUMBER_OF_CARDS } from '@constants'
-import { Logger } from '@baazi-games/rn-services-logger'
+import { Logger, ErrorHandler } from '@services'
+import { TableConnector } from '../../connector'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
 
@@ -12,7 +11,7 @@ function getCardRank(this: TableConnector, rank: string) {
   else if (rank === '13') return 'K'
   else if (rank === '14') return 'A'
   else {
-    Sentry.log(`Not found rank in init: ${JSON.stringify({ rank })}`)
+    ErrorHandler.log(`Not found rank in init: ${JSON.stringify({ rank })}`)
     return null
   }
 }
@@ -23,7 +22,7 @@ function getCardSuit(this: TableConnector, suit: string) {
   else if (suit === 'club') return 'C'
   else if (suit === 'diamond') return 'D'
   else {
-    Sentry.log(`Not found suit in init: ${JSON.stringify({ suit })}`)
+    ErrorHandler.log(`Not found suit in init: ${JSON.stringify({ suit })}`)
     return null
   }
 }

@@ -1,19 +1,11 @@
 import { flow, types } from 'mobx-state-tree'
 
-import {
-  DIALOG_STATE,
-  PaymentMethods, PaymentMethodSections,
-  PaymentModes,
-  PaymentStatus,
-  SNACKBAR_STATUS,
-  ToasterPriority,
-  TransactionSuccessRate,
-  UserActions,
-} from '@constants'
-import { Sentry, Api, ERROR_CODES, ValidateDepositAmountResponse } from '@services'
-import { withRootStore } from '../../models/extensions/with-root-store'
+import { DIALOG_STATE, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, ToasterPriority, TransactionSuccessRate, UserActions } from '@constants'
+import { Api, ERROR_CODES, ValidateDepositAmountResponse, ErrorHandler } from '@services'
 import { trackEventCleverTap, TRACK_EVENTS, Storage } from '@utils'
 import { translate } from '@translate'
+
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 const defaultPaymentStatusInfo = {
   amount: '',
@@ -355,11 +347,10 @@ const paymentActions = (self) => ({
     try {
       const payload = { txn_id: txnId }
       const result = yield Api.getGstInvoiceUrl(payload)
-      // console.log(result)
       const { url } = result?.msg || {}
       return url
     } catch (error) {
-      Sentry.log(`Get gst invoice error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      ErrorHandler.log(`Get gst invoice error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
     }
   }),
 
@@ -406,7 +397,7 @@ const paymentActions = (self) => ({
       // const { suggestions } = result?.msg || {}
       // self.amountSuggestions = suggestions
     } catch (error) {
-      Sentry.log(`Get payment status error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      ErrorHandler.log(`Get payment status error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       // no need to show error as we are getting default value form static config
     }
   }),

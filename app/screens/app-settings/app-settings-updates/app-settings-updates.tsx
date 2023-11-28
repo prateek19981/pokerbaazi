@@ -3,8 +3,9 @@ import { View } from 'react-native'
 
 import { AppUpdater, ScreenHeader } from '@components'
 import { useTheme } from '@theme'
+import { ErrorHandler } from '@services'
+
 import { makeStyles } from './app-settings-updates.styles'
-import { Sentry } from '@services'
 
 interface AppSettingsUpdatesProps {}
 
@@ -19,7 +20,7 @@ export const AppSettingsUpdates: FunctionComponent<AppSettingsUpdatesProps> = ()
       try {
         await appUpdaterRef.current.checkForUpdate()
       } catch (err) {
-        Sentry.log(`Error in checking for updates: ${err}`)
+        ErrorHandler.log(`Error in checking for updates: ${err}`)
       }
     })()
   }, [])

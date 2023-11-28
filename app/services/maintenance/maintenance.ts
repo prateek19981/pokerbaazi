@@ -1,6 +1,6 @@
 import { Device } from '@utils'
-import { Sentry } from '@baazi-games/rn-services-sentry'
 import { Api } from '../account-api'
+import { ErrorHandler } from '../error-handler'
 
 export interface MaintenanceDataInterface {
   enabled: boolean
@@ -19,7 +19,7 @@ export const checkAppMaintenance: () => Promise<MaintenanceDataInterface> = asyn
 
   try {
     const response = await Api.getAppMaintenanceStatus()
-    let maintenanceCheck
+    let maintenanceCheck: { enabled: any; messageDescription: string; messageTitle: string }
 
     if (Device.isIOS) maintenanceCheck = response.msg?.maintenanceCheck?.ios
     else if (Device.isAndroid) maintenanceCheck = response.msg?.maintenanceCheck?.android
@@ -32,7 +32,7 @@ export const checkAppMaintenance: () => Promise<MaintenanceDataInterface> = asyn
     }
   } catch (err) {
     appMaintenance.networkError = err.name === 'APIError'
-    Sentry.log(`Maintenance Error: ${JSON.stringify({ err })}`)
+    ErrorHandler.log(`Maintenance Error: ${JSON.stringify({ err })}`)
   }
 
   return appMaintenance

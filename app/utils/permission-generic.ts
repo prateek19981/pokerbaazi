@@ -1,12 +1,10 @@
-import { request, check, RESULTS, PERMISSIONS, checkNotifications, requestNotifications, NotificationOption } from 'react-native-permissions'
-import { Device } from '@baazi-games/rn-utils-device'
-import { Logger, Sentry } from '@services'
-import { trackEventCleverTap, TRACK_EVENTS } from './track-events'
 import { Platform } from 'react-native'
+import { request, check, RESULTS, PERMISSIONS, checkNotifications, Permission } from 'react-native-permissions'
+import { Device } from '@baazi-games/rn-utils-device'
+import { ErrorHandler, Logger } from '@services'
+import { trackEventCleverTap, TRACK_EVENTS } from './track-events'
 
-const notificationOption:NotificationOption[] = Device.OS === 'ios' ? ['alert', 'sound', 'badge'] : []
-
-export const requestPermission = async (permission, authStore = null) => {
+export const requestPermission = async (permission: Permission, authStore = null) => {
   request(permission).then((result) => {
     authStore && trackEventCleverTap(TRACK_EVENTS.PUSH_PERMISSION, authStore, {
       status: result
@@ -14,7 +12,7 @@ export const requestPermission = async (permission, authStore = null) => {
   })
 }
 
-export const checkPermission = async (permission, authStore = null) => {
+export const checkPermission = async (permission: Permission, authStore = null) => {
   check(permission)
     .then((result) => {
       switch (result) {
@@ -33,30 +31,18 @@ export const checkPermission = async (permission, authStore = null) => {
       }
     })
     .catch((error) => {
-      Sentry.log(`Exception in checkPermission: ${JSON.stringify({ error })}, Tried permission: ${JSON.stringify({ permission })}`)
-    })
-}
-
-export const requestNotificationPermission = async (grantedCallback: ()=>void, blockedCallback:()=>void) => {
-  requestNotifications(notificationOption)
-    .then(({ settings, status }) => {
-      // status can be either blocked or granted , denied is handled in check permission.
-      if (status === RESULTS.BLOCKED) {
-        return blockedCallback()
-      } else if (status === RESULTS.GRANTED) {
-        return grantedCallback()
-      }
+      ErrorHandler.log(`Exception in checkPermission: ${JSON.stringify({ error })}, Tried permission: ${JSON.stringify({ permission })}`)
     })
 }
 
 export const checkNotificationPermission = async (grantedCallback: ()=>void, blockedCallback:()=>void) => {
   checkNotifications()
-    .then(({ settings, status }) => {
+    .then(({ status }) => {
       switch (status) {
         case RESULTS.UNAVAILABLE:
           break
-        case RESULTS.DENIED: // can happen in sdk>=33, when user dismmised permission dialog
-          if (Platform.OS === 'android' && Platform.Version >= 33) {
+        case RESULTS.DENIED: // can happen in sdk>=33, when user dismissed permission dialog
+          if (Device.isAndroid && Number(Platform.Version) >= 33) {
           } else {
             // ios or android <33
             blockedCallback()
@@ -73,7 +59,7 @@ export const checkNotificationPermission = async (grantedCallback: ()=>void, blo
       }
     })
     .catch((error) => {
-      Sentry.log(`Exception in check Notification: ${JSON.stringify({ error })}, Tried permission: notification permission`)
+      ErrorHandler.log(`Exception in check Notification: ${JSON.stringify({ error })}, Tried permission: notification permission`)
     })
 }
 export const appTrackingTransparency = async () => {
@@ -87,15 +73,11 @@ export const pushNotificationPermission = async (authStore = null) => {
 export const debugNotificationPermissionGranted = async () => {
   try {
     if (Platform.OS === 'android') {
-      console.log(Platform.Version)
       const checkRequest = await checkNotifications()
-      console.log('check permission ======>', checkRequest)
-      Logger.log('Checking Notification permission', checkRequest)
+      Logger.log('Checking Notification permission', Device.OS, Platform.Version, checkRequest)
     } else {
-      console.log('ios')
       const checkRequest = await checkNotifications()
-      console.log('check permission ======>', checkRequest)
-      Logger.log('Checking Notification permission', checkRequest)
+      Logger.log('Checking Notification permission', Device.OS, Platform.Version, checkRequest)
     }
   } catch (e) {
     console.log(e)

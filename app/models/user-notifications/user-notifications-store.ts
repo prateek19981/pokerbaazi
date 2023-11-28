@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS } from '@constants'
-import { Sentry, Api } from '@services'
+import { Api, ErrorHandler } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 
@@ -21,7 +21,7 @@ const notificationActions = (self) => ({
       }
     } catch (error) {
       const snackbarData = { status: SNACKBAR_STATUS.ERROR, error: 'accountApi.userNotificationsFailed' }
-      Sentry.log(`Clear notifications error: ${JSON.stringify({ ErrorOnClearingNotifications: snackbarData })}`)
+      ErrorHandler.log(`Clear notifications error: ${JSON.stringify({ ErrorOnClearingNotifications: snackbarData })}`)
       self.showNotificationError(snackbarData)
     }
   }),
@@ -48,12 +48,12 @@ const notificationActions = (self) => ({
           self.notificationOffset = params.offset
         } else {
           const snackbarData = { status: SNACKBAR_STATUS.ERROR, error: 'accountApi.userNotificationsFailed' }
-          Sentry.log(`Get notifications error: ${JSON.stringify({ ErrorOnGettingNotifications: snackbarData })}`)
+          ErrorHandler.log(`Get notifications error: ${JSON.stringify({ ErrorOnGettingNotifications: snackbarData })}`)
         }
       }
     } catch (error) {
       const snackbarData = { status: SNACKBAR_STATUS.ERROR, error: 'accountApi.userNotificationsFailed' }
-      Sentry.log(`Get notifications error: ${JSON.stringify({ ErrorOnGettingNotifications: snackbarData })}`)
+      ErrorHandler.log(`Get notifications error: ${JSON.stringify({ ErrorOnGettingNotifications: snackbarData })}`)
       self.showNotificationError(snackbarData)
     }
   }),
@@ -74,7 +74,7 @@ const notificationActions = (self) => ({
       }
     } catch (error) {
       const snackbarData = { status: SNACKBAR_STATUS.ERROR, error: 'accountApi.userNotificationsFailed' }
-      Sentry.log(`Mark notification read: ${JSON.stringify({ ErrorOnMarkingNotifications: snackbarData })}`)
+      ErrorHandler.log(`Mark notification read: ${JSON.stringify({ ErrorOnMarkingNotifications: snackbarData })}`)
       self.showNotificationError(snackbarData)
     }
   }),

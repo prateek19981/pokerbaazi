@@ -1,14 +1,16 @@
 import React, { useCallback, useRef, useState } from 'react'
-import Accordion from 'react-native-collapsible/Accordion'
 import { View } from 'react-native'
-import { CustomPressable, CustomText, Icon } from '@components'
-import { palette, useTheme } from '@theme'
-import { makeStyles } from './home-faq.styles'
-import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-import { deeplinkNavigate, trackEventCleverTap, TRACK_EVENTS, REDIRECTION_TYPE } from '@utils'
 import { useNavigation } from '@react-navigation/native'
-import { Sentry } from '@services'
+import Accordion from 'react-native-collapsible/Accordion'
+
+import { CustomPressable, CustomText, Icon } from '@components'
+import { deeplinkNavigate, trackEventCleverTap, TRACK_EVENTS, REDIRECTION_TYPE } from '@utils'
+import { palette, useTheme } from '@theme'
+import { useStores } from '@models'
+import { ErrorHandler } from '@services'
+
+import { makeStyles } from './home-faq.styles'
 
 interface HomeFAQProps {
 
@@ -61,7 +63,7 @@ export const HomeFAQ: React.FunctionComponent<HomeFAQProps> = observer(() => {
         }
       }
     } catch (error) {
-      Sentry.log(`Error in FAQ title tracking - ${error}`)
+      ErrorHandler.log(`Error in FAQ title tracking - ${error}`)
     }
     setActiveSections(indexes)
   }

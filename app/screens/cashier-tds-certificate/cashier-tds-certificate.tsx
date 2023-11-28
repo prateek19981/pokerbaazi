@@ -10,7 +10,7 @@ import { images, getLastFourSession, yearlyQuarters, RNShare, Device } from '@ut
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { useTheme } from '@theme'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { SNACKBAR_STATUS } from '@constants'
 
 import { TdsCertificateProps } from './cashier-tds-certificate.props'
@@ -143,7 +143,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
       sourcePaths.forEach(tdsCertificatePath => RNFileSystem.unlink(tdsCertificatePath))
       setDownloading(false)
     }).catch(error => {
-      Sentry.log(`TDS certificate download - ${error}`)
+      ErrorHandler.log(`TDS certificate download - ${error}`)
       showDownloadFailed()
     })
 

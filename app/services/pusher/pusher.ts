@@ -1,9 +1,8 @@
-import { getDecodedToken } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { Pusher, PusherAuthorizerResult, PusherEvent } from '@pusher/pusher-websocket-react-native'
 import { config } from '@config'
-import { IPubSubService, Sentry } from '@services'
+import { ErrorHandler, Logger, IPubSubService } from '@services'
 import { Device } from '@utils'
-import { Logger } from '@baazi-games/rn-services-logger'
+import { getDecodedToken } from '../../services/firebase-oauth/react-hooks/firebase-config'
 
 export const CONNECTION_STATES = {
   CONNECTED: 'CONNECTED',
@@ -33,21 +32,18 @@ export class PusherService implements IPubSubService {
         Logger.log('PUSHER: Already Connected.')
       }
     } catch (error) {
-      Sentry.addBreadcrumb(`Pusher Connection Error: ${String(error)}`)
-      Logger.log(`PUSHER: Connection Error: ${String(error)}`)
+      ErrorHandler.addBreadcrumb(`Pusher Connection Error: ${String(error)}`)
     }
   }
 
-  eventHandler(event) {
+  eventHandler(event: ObjectType) {
     event = JSON.parse(JSON.stringify(event))
     Logger.log('PUSHER: Event - ', event)
     try {
       if (event.eventName in PusherService.events) {
         const callbacks = PusherService.events[event.eventName]
         if (callbacks) {
-          callbacks.forEach(callback => {
-            callback(event)
-          })
+          callbacks.forEach((callback: (data: ObjectType) => void) => callback(event))
         }
       }
     } catch (error) {
@@ -56,10 +52,9 @@ export class PusherService implements IPubSubService {
   }
 
   subscribeEvent(eventName: string, callback: FunctionType) {
-    if (eventName in PusherService.events && PusherService.events[eventName].find(cb => cb === callback)) {
+    if (eventName in PusherService.events && PusherService.events[eventName].find((cb: FunctionType) => cb === callback)) {
       Logger.log('PUSHER: Event already exists')
-    }
-    else if (eventName in PusherService.events) {
+    } else if (eventName in PusherService.events) {
       PusherService.events[eventName].push(callback)
     } else {
       PusherService.events[eventName] = [callback]
@@ -68,7 +63,7 @@ export class PusherService implements IPubSubService {
   }
 
   async unsubscribeEvent(eventName: string, callback: FunctionType) {
-    PusherService.events[eventName] = PusherService.events[eventName].filter(func => func !== callback)
+    PusherService.events[eventName] = PusherService.events[eventName].filter((func: FunctionType) => func !== callback)
     if (PusherService.events[eventName].length === 0)
       delete PusherService.events[eventName]
     Logger.log('PUSHER: Unsubscribed Events: ', PusherService.events)
@@ -95,7 +90,7 @@ export class PusherService implements IPubSubService {
         onSuccess()
       }
     } catch (error) {
-      Sentry.addBreadcrumb(`Pusher Subscribe Error: ${String(error)}`)
+      ErrorHandler.addBreadcrumb(`Pusher Subscribe Error: ${String(error)}`)
       Logger.log(`PUSHER: Subscribe Error ${String(error)}`)
     }
   }
@@ -113,7 +108,7 @@ export class PusherService implements IPubSubService {
         Logger.log('No active channels to trigger events')
       }
     } catch (error) {
-      Sentry.addBreadcrumb(`Pusher Trigger Event Error: ${String(error)}`)
+      ErrorHandler.addBreadcrumb(`Pusher Trigger Event Error: ${String(error)}`)
       Logger.log(`PUSHER: Send Event Error: ${String(error)}`)
     }
   }
@@ -123,7 +118,7 @@ export class PusherService implements IPubSubService {
       if (this.pusher.connectionState === 'CONNECTED')
         await this.pusher?.disconnect()
     } catch (error) {
-      Sentry.addBreadcrumb(`Pusher Disconnect Error: ${String(error)}`)
+      ErrorHandler.addBreadcrumb(`Pusher Disconnect Error: ${String(error)}`)
       Logger.log(`PUSHER: Disconnection Error: ${String(error)}`)
     }
   }
@@ -138,7 +133,7 @@ export class PusherService implements IPubSubService {
         Logger.log('PUSHER: No active channels.')
       }
     } catch (error) {
-      Sentry.addBreadcrumb(`Pusher Unsubscribe Error: ${String(error)}`)
+      ErrorHandler.addBreadcrumb(`Pusher Unsubscribe Error: ${String(error)}`)
       Logger.log(`PUSHER: Unsubscribe Channel Error: ${String(error)}`)
     }
   }
@@ -165,7 +160,7 @@ export class PusherService implements IPubSubService {
       return body
     } catch (error) {
       Logger.log('PUSHER: Authorizer Failed. ', error)
-      Sentry.addBreadcrumb(`Pusher Authorizer Error: ${String(error)}`)
+      ErrorHandler.addBreadcrumb(`Pusher Authorizer Error: ${String(error)}`)
       return null
     }
   }

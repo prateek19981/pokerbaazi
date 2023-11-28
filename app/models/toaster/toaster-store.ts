@@ -100,10 +100,10 @@ interface BottomSheetDialog {
 
 interface BottomSheetOptions {
   translate?: boolean
-  priority?: number
+  priority?: ToasterPriority
 }
 
-const toasterActions = self => ({
+const toasterActions = (self) => ({
   addSnackbar: (message: string, status: string, autoHide: boolean, duration: number) => {
     const alreadyExistIndex = self.snackbars.findIndex((s) => s.message === message)
     if (alreadyExistIndex === -1) {
@@ -115,12 +115,20 @@ const toasterActions = self => ({
     }
   },
 
-  removeSnackbar: id => {
-    self.snackbars = self.snackbars.filter(s => s.id !== id)
+  removeSnackbar: (id) => {
+    self.snackbars = self.snackbars.filter((s) => s.id !== id)
   },
 
-  addDialog: (header: string, message: string | DialogMessageItem[], status: string, note: string, buttons, style, backdropPressDisabled) => {
-    const alreadyExistIndex = self.dialogs.findIndex((d) => (d.message === message && d.header === header))
+  addDialog: (
+    header: string,
+    message: string | DialogMessageItem[],
+    status: string,
+    note: string,
+    buttons,
+    style,
+    backdropPressDisabled,
+  ) => {
+    const alreadyExistIndex = self.dialogs.findIndex((d) => d.message === message && d.header === header)
     if (alreadyExistIndex === -1) {
       const id = generateID()
       self.dialogs = [...self.dialogs, { id, message, status, header, note, buttons, style, backdropPressDisabled }]
@@ -130,73 +138,70 @@ const toasterActions = self => ({
     }
   },
 
-  removeDialog: id => {
-    self.dialogs = self.dialogs.filter(d => d.id !== id)
+  removeDialog: (id) => {
+    self.dialogs = self.dialogs.filter((d) => d.id !== id)
   },
 
   addDialogWithView: (header: string, status: string, note: string, buttons, style, renderCustomView) => {
-    const alreadyExistIndex = self.dialogsWithView.findIndex((d) => (d.header === header))
+    const alreadyExistIndex = self.dialogsWithView.findIndex((d) => d.header === header)
     if (alreadyExistIndex === -1) {
       const id = generateID()
-      self.dialogsWithView = [...self.dialogsWithView, {
-        id,
-        status,
-        header,
-        note,
-        buttons,
-        style,
-        renderCustomView,
-      }]
+      self.dialogsWithView = [
+        ...self.dialogsWithView,
+        {
+          id,
+          status,
+          header,
+          note,
+          buttons,
+          style,
+          renderCustomView,
+        },
+      ]
       return id
     } else {
       return ''
     }
   },
 
-  removeDialogWithView: id => {
-    self.dialogsWithView = self.dialogsWithView.filter(d => d.id !== id)
+  removeDialogWithView: (id) => {
+    self.dialogsWithView = self.dialogsWithView.filter((d) => d.id !== id)
   },
 
   addBottomSheetDialog: (data: BottomSheetDialog) => {
-    const {
-      header,
-      message,
-      image,
-      containerStyle,
-      indicatorStyle,
-      contentContainerStyle,
-      headerStyle,
-      descriptionStyle,
-      imageStyle
-    } = data || {}
+    const { header, message, image, containerStyle, indicatorStyle, contentContainerStyle, headerStyle, descriptionStyle, imageStyle } =
+      data || {}
 
-    const alreadyExistIndex = self.bottomSheetDialogs.findIndex((d) => (d.header === header))
+    const alreadyExistIndex = self.bottomSheetDialogs.findIndex((d) => d.header === header)
     if (alreadyExistIndex === -1) {
       const id = generateID()
-      self.bottomSheetDialogs = [...self.bottomSheetDialogs, {
-        id,
-        header,
-        message,
-        image,
-        containerStyle,
-        indicatorStyle,
-        contentContainerStyle,
-        headerStyle,
-        descriptionStyle,
-        imageStyle
-      }]
+      self.bottomSheetDialogs = [
+        ...self.bottomSheetDialogs,
+        {
+          id,
+          header,
+          message,
+          image,
+          containerStyle,
+          indicatorStyle,
+          contentContainerStyle,
+          headerStyle,
+          descriptionStyle,
+          imageStyle,
+        },
+      ]
       return id
     } else {
       return ''
     }
   },
 
-  removeBottomSheetDialog: id => {
-    self.bottomSheetDialogs = self.bottomSheetDialogs.filter(d => d.id !== id)
+  removeBottomSheetDialog: (id) => {
+    self.bottomSheetDialogs = self.bottomSheetDialogs.filter((d) => d.id !== id)
   },
 
   addNotification: (props: NotificationData) => {
-    const alreadyExist = self.notifications.find((notification) => (notification.messageId === props.messageId && notification.sentTime === props.sentTime))
+    const alreadyExist = self.notifications.find((notification: { messageId: string; sentTime: number }) => notification.messageId === props.messageId && notification.sentTime === props.sentTime)
     if (!alreadyExist) {
       self.notifications = [...self.notifications, { ...props }]
       return props.messageId
@@ -204,8 +209,8 @@ const toasterActions = self => ({
     return ''
   },
 
-  removeNotification: id => {
-    self.notifications = self.notifications.filter(notification => notification.messageId !== id)
+  removeNotification: (id: string) => {
+    self.notifications = self.notifications.filter((notification: { messageId: string }) => notification.messageId !== id)
   },
 
   showNotification: (notificationData: NotificationData) => {
@@ -213,15 +218,7 @@ const toasterActions = self => ({
   },
 
   showDialogWithView: (data: DialogWithViewData, option: DialogWithViewOptions = {}) => {
-    let {
-      header,
-      status,
-      note,
-      buttons,
-      style = {},
-      dynamicValues = {},
-      renderCustomView = null,
-    } = data || {}
+    let { header, status, note, buttons, style = {}, dynamicValues = {}, renderCustomView = null } = data || {}
     const { translate = true, priority = '' } = option || {}
     const stack = self.rootStore.NavigationState?.state?.routeNames
     if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
@@ -276,7 +273,7 @@ const toasterActions = self => ({
 
   showBottomSheetDialog: (data: BottomSheetDialog, options: BottomSheetOptions = {}) => {
     const { header, message, dynamicValues = {} } = data || {}
-    const { translate = true, priority = '' } = options || {}
+    const { translate = true, priority = ToasterPriority.MEDIUM } = options || {}
     const stack = self.rootStore.NavigationState?.state?.routeNames
     if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
       return null
@@ -300,10 +297,3 @@ export const ToasterModel = types.model('ToasterStore')
     notifications: [],
     bottomSheetDialogs: [],
   }))
-
-export interface SnackbarOptions {
-  translate?: boolean,
-  autoHide?: boolean,
-  duration?: number,
-  priority?: string
-}

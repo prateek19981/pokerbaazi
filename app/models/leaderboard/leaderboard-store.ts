@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, Sentry } from '@services'
+import { Api, ErrorHandler } from '@services'
 import { LeaderboardGameType, SNACKBAR_STATUS } from '@constants'
 import { checkDateInBetween, checkIsAfter, DATE_FORMAT, formatDate, getDateInUTC, getMillis, subtractFromDate, TIME_HANDS } from '@utils'
 
@@ -365,7 +365,7 @@ const leaderboardActions = (self) => ({
     } catch (e) {
       self.isLoadingUserList = false
       self.isErrorUserList = true
-      Sentry.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      ErrorHandler.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       self.updateLeaderboardUsers([])
     }
   }),
@@ -393,7 +393,7 @@ const leaderboardActions = (self) => ({
     } catch (e) {
       self.isLoadingUserList = false
       self.isErrorUserList = true
-      Sentry.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      ErrorHandler.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       self.updateMyLeaderboardUsers([])
     }
   }),
@@ -468,7 +468,7 @@ const leaderboardActions = (self) => ({
     } catch (e) {
       self.isLoadingUserList = false
       self.isErrorUserList = true
-      Sentry.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      ErrorHandler.log(`Fetch leaderBoard users list: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       self.updateMyLeaderboardUsers([])
     }
   }),

@@ -33,7 +33,7 @@ class RequestTrace {
       this._addAttributesToTrace(requestTrace, attributes)
       return requestTrace
     } catch (e) {
-      // Sentry.log(`Error in starting trace for api, ${e}`)
+      // ErrorHandler.log(`Error in starting trace for api, ${e}`)
     }
     return null
   }
@@ -49,7 +49,7 @@ class RequestTrace {
       await requestTrace.start()
       return requestTrace
     } catch (e) {
-      // Sentry.log(`Error in starting network trace for api, ${e}`)
+      // ErrorHandler.log(`Error in starting network trace for api, ${e}`)
     }
     return null
   }
@@ -62,7 +62,7 @@ class RequestTrace {
       this._addAttributesToTrace(requestTrace, JSON.parse(attributes.extraParams))
       await requestTrace.stop()
     } catch (e) {
-      // Sentry.log(`Error in stopping trace, ${e}`)
+      // ErrorHandler.log(`Error in stopping trace, ${e}`)
     }
   }
 
@@ -75,7 +75,7 @@ class RequestTrace {
       attributes.status && requestTrace.setHttpResponseCode(Number(attributes?.status))
       await requestTrace.stop()
     } catch (e) {
-      // Sentry.log(`Error in stopping trace, ${e}`)
+      // ErrorHandler.log(`Error in stopping trace, ${e}`)
     }
   }
 
@@ -115,7 +115,7 @@ class RequestTrace {
       this._addAttributesToTrace(requestTrace, attributes)
       await requestTrace.stop()
     } catch (e) {
-      // Sentry.log(`Error in starting trace for api ${requestUrlWithoutQuery}`)
+      // ErrorHandler.log(`Error in starting trace for api ${requestUrlWithoutQuery}`)
     }
     return null
   }

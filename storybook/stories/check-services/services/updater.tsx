@@ -4,7 +4,7 @@ import { Alert, ActivityIndicator, View } from 'react-native'
 import { CustomText, CustomTouchableOpacity } from '@components'
 import { Device } from '@utils'
 import { config } from '@config'
-import { Sentry, Updater } from '@services'
+import { ErrorHandler, Updater } from '@services'
 import { translate } from '@translate'
 
 import { Box } from '../components/box'
@@ -63,7 +63,7 @@ export const UpdaterService: React.FunctionComponent<UpdaterServiceProps> = memo
           Alert.alert(translate(`commonMessages.noNewUpdate`))
         }
       } catch (err) {
-        Sentry.log(JSON.stringify({ err }))
+        ErrorHandler.log(JSON.stringify({ err }))
         // skip this screen if err ?
         console.log('err', err)
       }

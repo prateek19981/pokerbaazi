@@ -8,7 +8,7 @@ import { FRIENDS_INITIAL_PAGE_NUM, FRIENDS_INVITED_FILTERS, FRIENDS_INVITED_ITEM
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 
 import StageIndicators from './components/stage-indicators/stage-indicators'
 import StageLevels from './components/stage-levels/stage-levels'
@@ -288,7 +288,7 @@ const FriendsInvited: FunctionComponent<FriendsInvitedProps> = observer((props) 
         message: FRIENDS_INVITED_NUDGE_MESSAGE[title].replace('__REFERRED_NAME__', referredName).replace('__REFERRER__', referrerName),
       })
     } catch (error) {
-      Sentry.log(error)
+      ErrorHandler.log(error)
     }
   }
 

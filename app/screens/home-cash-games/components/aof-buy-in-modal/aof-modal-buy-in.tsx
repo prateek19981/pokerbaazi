@@ -6,7 +6,6 @@ import { CustomImage, CustomImageBackground, CustomPressable, CustomText, Custom
 import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { Sentry } from '@services'
 import { COIN_TYPE, GAME_LIST_TYPE, GameVariants } from '@constants'
 import { useStores } from '@models'
 
@@ -17,7 +16,7 @@ import { observer } from 'mobx-react-lite'
 
 const AOFModalBuyInComponent = memo(
   forwardRef((props: AOFModalBuyInComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, onModalHide, onPress, buyInData, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, listType } = props
+    const { smallBlind, bigBlind, gameId, onModalHide, onPress, modalLoaderRef, modalLoaderContainerRef, loaderRef, loaderContainerRef, listType } = props
     const store = useStores()
     const navigation = useNavigation()
 
@@ -70,14 +69,14 @@ const AOFModalBuyInComponent = memo(
 
     const show = () => {
       if (!buyInRef?.current) {
-        Sentry.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
+        ErrorHandler.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
       }
       buyInRef.current && buyInRef.current.show()
     }
 
     const hide = () => {
       if (!buyInRef?.current) {
-        Sentry.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
+        ErrorHandler.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
       }
       buyInRef.current?.hide()
     }
@@ -205,9 +204,7 @@ const AOFModalBuyInComponent = memo(
   }),
 )
 
-interface AOFModalBuyInProps {}
-
-export const AOFModalBuyIn = observer((props: AOFModalBuyInProps) => {
+export const AOFModalBuyIn = observer(() => {
   const aofGameBuyIn = useRef(null)
   const modalLoaderRef = useRef<View>(null)
   const modalLoaderContainerRef = useRef<View>(null)
@@ -306,7 +303,7 @@ export const AOFModalBuyIn = observer((props: AOFModalBuyInProps) => {
       const { balance, practiceBalance } = await store.PokerTables.getUserBalance()
       updatedData = { ...data, balance: data.coinTypeId === COIN_TYPE.CASH ? balance : practiceBalance }
     } catch (e) {
-      Sentry.log(`'AOF_GET_USER_BALANCE_ERROR': ${e}`)
+      ErrorHandler.log(`'AOF_GET_USER_BALANCE_ERROR': ${e}`)
       updatedData = { ...data, minBuyIn: undefined, maxBuyIn: undefined, balance: undefined, errorMessage: Device.isRelease ? translate('pokerTable.somethingWentWrong') : e }
     }
     const { smallBlind, bigBlind, tableId } = data

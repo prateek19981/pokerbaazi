@@ -10,7 +10,7 @@ import { convertNumberToCommasKLC, CustomSvg, Device, generateBranchObjectLink, 
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { config } from '@config'
 import { TabNames } from '@constants'
 
@@ -122,7 +122,7 @@ export const LobbyRewardsHeader: React.FunctionComponent<LobbyRewardsHeaderProps
         title: referShareTitle,
       })
     } catch (error) {
-      Sentry.log(`Share my app using refer and earn button: ${error}`)
+      ErrorHandler.log(`Share my app using refer and earn button: ${error}`)
     }
   }
 

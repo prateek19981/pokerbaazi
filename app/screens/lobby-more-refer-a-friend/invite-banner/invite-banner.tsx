@@ -9,7 +9,7 @@ import { CustomImage, CustomText, CustomTouchableButton, CustomTouchableOpacity,
 import { Device, generateBranchObjectLink, images, TRACK_EVENTS, trackEventCleverTap, trackCustomEventFirebase, REDIRECTION_TYPE } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import { TRANSACTION_HIT_SLOP } from '@constants'
 import { useTheme } from '@theme'
 
@@ -54,7 +54,7 @@ export const InviteBanner: React.FunctionComponent<InviteBannerProps> = observer
     Share.shareSingle(shareOptions)
       .then(res => res)
       .catch(error => {
-        error && Sentry.log(`Share my app using refer and earn button: ${error}`)
+        error && ErrorHandler.log(`Share my app using refer and earn button: ${error}`)
       })
   }
 

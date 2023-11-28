@@ -1,7 +1,7 @@
 import { cast, flow, types } from 'mobx-state-tree'
 
 import { DIALOG_STATE, PaymentStatus, SNACKBAR_STATUS } from '@constants'
-import { Api, ERROR_CODES, Sentry } from '@services'
+import { Api, ERROR_CODES, ErrorHandler } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -182,7 +182,7 @@ export const CashierModel = types
         if (showFailedError) {
           self.rootStore.onApiError({ error, defaultError: 'getCashierBalancesFailed', sentryLogText: 'getCashierBalances' })
         } else {
-          Sentry.log(`Get cashier balances failed: ${error}`)
+          ErrorHandler.log(`Get cashier balances failed: ${error}`)
         }
       }
     }),
@@ -204,7 +204,7 @@ export const CashierModel = types
           self.rootStore.UserStore.updateSelectedStateName(msg?.userSelectedState)
         }
       } catch (error) {
-        Sentry.log(`Get bonus data failed: ${error}`)
+        ErrorHandler.log(`Get bonus data failed: ${error}`)
       }
     }),
   }))
@@ -285,11 +285,7 @@ export const CashierModel = types
           }
         }
       } catch (error) {
-        Sentry.log(JSON.stringify({
-          error,
-          defaultError: 'somethingWentWrong',
-          sentryLogText: 'forceFailPayment'
-        }))
+        ErrorHandler.log(JSON.stringify({ error, defaultError: 'somethingWentWrong', sentryLogText: 'forceFailPayment' }))
       }
     }),
 

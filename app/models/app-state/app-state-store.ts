@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { Firestore, Logger, Sentry } from '@services'
+import { ErrorHandler, Firestore, Logger } from '@services'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { DATE_FORMAT, formatDate } from '@baazi-games/js-common-utils'
 
@@ -147,7 +147,7 @@ export const AppStateModel = types
           self.appSessionCount = firebaseUserData.appSessionCount
         }
       } catch (e) {
-        Sentry.log(`updateAppSessionCount ERROR ${e}`)
+        ErrorHandler.log(`updateAppSessionCount ERROR ${e}`)
       }
       const timeLapsedSinceLastSession = date - self.lastSessionTimeStamp
       if (timeLapsedSinceLastSession > APP_SESSION_DURATION) {
@@ -181,13 +181,11 @@ export const AppStateModel = types
           self.aofBuyInCount = firebaseUserData.aofBuyInCount
         }
       } catch (e) {
-        Sentry.log(`updateAoFBuyInCount ERROR ${e}`)
+        ErrorHandler.log(`updateAoFBuyInCount ERROR ${e}`)
       }
       self.aofBuyInCount += 1
       yield Firestore.updateUserData({ aofBuyInCount: self.aofBuyInCount })
-      Logger.info('updateAoFBuyInCount', JSON.stringify({
-        aofBuyInCount: self.aofBuyInCount
-      }, null, 2))
+      Logger.info('updateAoFBuyInCount', JSON.stringify({ aofBuyInCount: self.aofBuyInCount }, null, 2))
     }),
 
     setAoFBuyInCount: flow(function* (value: number) {
@@ -211,13 +209,11 @@ export const AppStateModel = types
           self.aofStackInfoPopUpCount = firebaseUserData.aofStackInfoPopUpCount
         }
       } catch (e) {
-        Sentry.log(`updateAoFStackInfoPopUpCount ERROR ${e}`)
+        ErrorHandler.log(`updateAoFStackInfoPopUpCount ERROR ${e}`)
       }
       self.aofStackInfoPopUpCount += 1
       yield Firestore.updateUserData({ aofStackInfoPopUpCount: self.aofStackInfoPopUpCount })
-      Logger.info('updateAoFStackInfoPopUpCount', JSON.stringify({
-        aofStackInfoPopUpCount: self.aofStackInfoPopUpCount
-      }, null, 2))
+      Logger.info('updateAoFStackInfoPopUpCount', JSON.stringify({ aofStackInfoPopUpCount: self.aofStackInfoPopUpCount }))
     }),
 
     setAoFStackInfoPopUpCount: flow(function* (value: number) {
@@ -241,13 +237,11 @@ export const AppStateModel = types
           self.superHoldemStackInfoPopUpCount = firebaseUserData.superHoldemStackInfoPopUpCount
         }
       } catch (e) {
-        Sentry.log(`updateSuperHoldemStackInfoPopUpCount ERROR ${e}`)
+        ErrorHandler.log(`updateSuperHoldemStackInfoPopUpCount ERROR ${e}`)
       }
       self.superHoldemStackInfoPopUpCount += 1
       yield Firestore.updateUserData({ superHoldemStackInfoPopUpCount: self.superHoldemStackInfoPopUpCount })
-      Logger.info('updateSuperHoldemStackInfoPopUpCount', JSON.stringify({
-        superHoldemStackInfoPopUpCount: self.superHoldemStackInfoPopUpCount
-      }, null, 2))
+      Logger.info('updateSuperHoldemStackInfoPopUpCount', JSON.stringify({ superHoldemStackInfoPopUpCount: self.superHoldemStackInfoPopUpCount }))
     }),
 
     setSuperHoldemStackInfoPopUpCount: flow(function* (value: number) {

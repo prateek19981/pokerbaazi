@@ -47,7 +47,7 @@ import ReminderError from './assets/reminder-error.svg'
 import ReminderSuccess from './assets/reminder-success.svg'
 
 import { HOME_BANNERS_MARGIN_H, makeStyles } from './poker-school-home.styles'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 
 export interface SchoolHomeProps {}
@@ -145,7 +145,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
               const item = JSON.parse(data.data)
               deeplinkNavigate(navigation, item, store)
             } catch (err) {
-              Sentry.log(`CTNotification Error - ${JSON.stringify(err)}`)
+              ErrorHandler.log(`CTNotification Error - ${JSON.stringify(err)}`)
             }
           }
         })

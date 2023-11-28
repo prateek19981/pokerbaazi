@@ -1,14 +1,13 @@
-import React, { useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Alert } from 'react-native'
 import { observer } from 'mobx-react-lite'
+import { StackActions } from '@react-navigation/native'
 
 import { useStores } from '@models'
 import { AudioPlayer, RootNavigation, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { translate } from '@translate'
 import { GameVariants, GAME_LIST_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, SnackbarDuration } from '@constants'
-import { Sentry, Logger } from '@services'
-import { StackActions } from '@react-navigation/native'
-import { SnackbarOptions } from '../../models/toaster'
+import { Logger, ErrorHandler } from '@services'
 
 const ERROR_TOASTER_OPTIONS: SnackbarOptions = {
   priority: ToasterPriority.HIGH,
@@ -106,8 +105,7 @@ export const PokerSetTables = observer(() => {
           openPokerTable(zoomTable)
         }
       } catch (e) {
-        console.error(e)
-        Sentry.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
+        ErrorHandler.log(`Error when navigating to zoom table : ${JSON.stringify(e)}`)
       }
     }
     else if (event === 'join-zoom-game') {

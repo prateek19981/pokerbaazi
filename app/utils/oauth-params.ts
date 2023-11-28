@@ -2,25 +2,9 @@ import { PixelRatio } from 'react-native'
 import ReactNativeIdfaAaid from '@sparkfabrik/react-native-idfa-aaid'
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { BaaziLocationCheck, GameLoginApiRequest, getFirebaseNotificationToken, Sentry, Shield } from '@services'
+import { BaaziLocationCheck, ErrorHandler, GameLoginApiRequest, getFirebaseNotificationToken, Shield } from '@services'
 
 import { BUILD_VERSION, PACK_VERSION } from './version'
-
-export interface CommonDeviceParamsInterface {
-  device_fingerprint: string
-  app_type: number
-  for_app: number
-  screen_size: string
-  operating_system: string
-  device_type: string
-  device_model: string
-  device_unique_id: string
-  device_ad_identifier: string
-  pack_version: string
-  build_version: string
-  device_token: string
-  user_id_game: string
-}
 
 let commonDeviceParams: CommonDeviceParamsInterface = null
 
@@ -32,7 +16,7 @@ const getScreenSize = (): string => {
     const actualScreenWidth = Math.floor(screenWidth * PixelRatio.get())
     return `${screenWidth}x${screenHeight} (${actualScreenWidth}x${actualScreenHeight}) (${PixelRatio.get()}x)`
   } catch (e) {
-    Sentry.log(`getScreenSize: NOT_FOUND`)
+    ErrorHandler.log(`getScreenSize: NOT_FOUND`)
     return 'NOT_FOUND'
   }
 }
@@ -41,7 +25,7 @@ export const getDeviceFingerprintId = (): string => {
   try {
     return Device.uniqueId
   } catch (e) {
-    Sentry.log(`getDeviceFingerprintId: NOT_FOUND`)
+    ErrorHandler.log(`getDeviceFingerprintId: NOT_FOUND`)
     return 'NOT_FOUND'
   }
 }
@@ -50,7 +34,7 @@ const getDeviceId = (): string => {
   try {
     return Device.uniqueId
   } catch (e) {
-    Sentry.log(`getDeviceId: NOT_FOUND`)
+    ErrorHandler.log(`getDeviceId: NOT_FOUND`)
     return 'NOT_FOUND'
   }
 }
@@ -68,7 +52,7 @@ const getOS = (): string => {
   try {
     return Device.systemName + ' ' + Device.systemVersion
   } catch (e) {
-    Sentry.log(`getOS: NOT_FOUND`)
+    ErrorHandler.log(`getOS: NOT_FOUND`)
     return 'NOT_FOUND'
   }
 }
@@ -77,7 +61,7 @@ const getDeviceModel = (): string => {
   try {
     return Device.model
   } catch (e) {
-    Sentry.log(`getDeviceModel: NOT_FOUND`)
+    ErrorHandler.log(`getDeviceModel: NOT_FOUND`)
     return 'NOT_FOUND'
   }
 }
@@ -113,7 +97,7 @@ const getSignInParams = async () => {
       ...commonParams,
     }
   } catch (error) {
-    Sentry.log(`Error while preparing sign in params: ${error}`)
+    ErrorHandler.log(`Error while preparing sign in params: ${error}`)
     // Return required fields with default values
     return {
       app_type: 0,
@@ -142,7 +126,7 @@ const getSignUpParams = async (signUpCode?: string) => {
       ...signUpParams,
     }
   } catch (error) {
-    Sentry.log(`Error while preparing sign up params: ${error}`)
+    ErrorHandler.log(`Error while preparing sign up params: ${error}`)
     // Return required fields with default values
     return {
       app_type: 0,

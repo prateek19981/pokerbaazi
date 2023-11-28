@@ -8,7 +8,7 @@ import { CardView, CustomLottieView, CustomPressable, CustomText, CustomTextInpu
 import { generateBranchObjectLink, REDIRECTION_TYPE, ScrollView } from '@utils'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 
 import { ListItem } from '../list-item/list-item'
 import InviteFriend from '../../assets/invite-friend.json'
@@ -75,7 +75,7 @@ export const HomePrivateGamesShareTableModal: React.FunctionComponent<SharePriva
         title: privateTableShareTitle
       })
     } catch (error) {
-      Sentry.log(`On share table :${JSON.stringify({ error })}`)
+      ErrorHandler.log(`On share table :${JSON.stringify({ error })}`)
     }
   }
 

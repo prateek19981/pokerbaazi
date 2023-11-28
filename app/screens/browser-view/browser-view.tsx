@@ -7,11 +7,11 @@ import tinycolor from 'tinycolor2'
 import { CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader, StatusBar } from '@components'
 import { deeplinkNavigate, Device, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
-import { Sentry, Logger } from '@services'
+import { Logger, ErrorHandler } from '@services'
 import { useStores } from '@models'
+import { config } from '@config'
 
 import { makeStyles } from './browser-view.styles'
-import { config } from '@config'
 
 interface BrowserViewProps {
   route?: any
@@ -75,7 +75,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
       }
 
     } catch (error) {
-      Sentry.log(`Error in handling webview post message: ${error}`)
+      ErrorHandler.log(`Error in handling webview post message: ${error}`)
     }
   }
 

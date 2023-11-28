@@ -93,8 +93,8 @@ import tourneySetUserRegistrationStatus from './methods/tourney/tourney-set-user
 import tourneySpectateTable from './methods/tourney/tourney-spectate-table'
 import tourneyStakeDetails from './methods/tourney/tourney-stake-details'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
-import { Sentry } from '@baazi-games/rn-services-sentry'
 import { FirebasePerformanceTypes } from '@react-native-firebase/perf'
+import { ErrorHandler } from '../error-handler'
 
 export const RESPONSE_TIMEOUT = 15000
 
@@ -217,7 +217,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           this.emit('connect_error', error)
           reject(error)
         } catch (e) {
-          Sentry.error(e)
+          ErrorHandler.log(e)
           Logger.error(this.getTag(), 'socketConnectCallback', error, e)
         }
       }
@@ -254,7 +254,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           }
           await requestTrace.logTrace(socketUrl, `:${errorAttribute.type}`, errorAttribute)
         } catch (e) {
-          // Sentry.error(e)
+          // ErrorHandler.error(e)
         }
       }
 

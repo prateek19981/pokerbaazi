@@ -1,6 +1,6 @@
+import { ErrorHandler } from '@services'
 import { DummyRoomHandler } from '../../connector'
 import { DEALER_CARDS_REQUEST } from '../dummy-connector-methods'
-import { Sentry } from '@baazi-games/rn-services-sentry'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -19,7 +19,7 @@ function getCardRank(rank: string) {
   else if (rank === 'ace') return 'A'
   else if (rank === 'shadow') return 'S'
   else {
-    Sentry.log(`Not found rank in DealerCardsDetail: ${JSON.stringify({ rank })}`)
+    ErrorHandler.log(`Not found rank in DealerCardsDetail: ${JSON.stringify({ rank })}`)
     return null
   }
 }
@@ -31,7 +31,7 @@ function getCardSuit(this: DummyRoomHandler, suit: string) {
   else if (suit === 'diamonds') return 'D'
   else if (suit === 'none') return 'N'
   else {
-    Sentry.log(`Not found suit in DealerCardsDetail: ${JSON.stringify({ suit })}`)
+    ErrorHandler.log(`Not found suit in DealerCardsDetail: ${JSON.stringify({ suit })}`)
     return null
   }
 }

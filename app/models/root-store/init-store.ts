@@ -1,7 +1,7 @@
 import { onSnapshot } from 'mobx-state-tree'
 
 import { Storage, Device } from '@utils'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 
 import { Environment } from '../environment'
 import { RootStore, RootStoreModel } from './root-store'
@@ -71,10 +71,10 @@ export async function initStore() {
 
         if (validationErrors.length) {
           validationErrors.forEach(validationError => {
-            Sentry.addBreadcrumb(`RootStore ${validationError.context.map(context => context.path).join('/')} - ${validationError.message}`)
+            ErrorHandler.addBreadcrumb(`RootStore ${validationError.context.map(context => context.path).join('/')} - ${validationError.message}`)
           })
           rootStore = RootStoreModel.create({}, env)
-          Sentry.log('Root store validation failed')
+          ErrorHandler.log('Root store validation failed')
         } else {
           if (storeMigrationResult.storesMigrated?.length) {
             for (const store of storeMigrationResult.storesMigrated) {
@@ -89,7 +89,7 @@ export async function initStore() {
         rootStore = RootStoreModel.create({}, env)
       }
     } catch (e) {
-      Sentry.log(`Initial root store error: ${e}`)
+      ErrorHandler.log(`Initial root store error: ${e}`)
       await Storage.save(`${ROOT_STATE_STORAGE_KEY}.VersionStore`, { storeVersion: STORE_VERSION }, false)
       rootStore = RootStoreModel.create({}, env)
     }

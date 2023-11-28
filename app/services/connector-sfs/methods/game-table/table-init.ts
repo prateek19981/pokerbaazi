@@ -1,11 +1,10 @@
 import { TABLE_INIT_REQUEST } from '../sfs-connector-methods'
-import { Sentry } from '@baazi-games/rn-services-sentry'
 import { RoomHandler } from '../../connector'
 import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID, HAND_RANK } from '../../constants'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
-import { joinRoomQueue } from '@services'
+import { ErrorHandler, joinRoomQueue } from '@services'
 import { Device } from '@baazi-games/rn-utils-device'
 
 async function tableInitRequest(this:RoomHandler) {
@@ -28,7 +27,7 @@ function getCardRank(rank: string) {
   else if (rank === 'king') return 'K'
   else if (rank === 'ace') return 'A'
   else {
-    Sentry.log(`Not found rank in TableInitNew Engine : ${JSON.stringify({ rank })}`)
+    ErrorHandler.log(`Not found rank in TableInitNew Engine : ${JSON.stringify({ rank })}`)
     return null
   }
 }
@@ -39,7 +38,7 @@ function getCardSuit(this: RoomHandler, suit: string) {
   else if (suit === 'clubs') return 'C'
   else if (suit === 'diamonds') return 'D'
   else {
-    Sentry.log(`Not found suit in init: ${JSON.stringify({ suit })}`)
+    ErrorHandler.log(`Not found suit in init: ${JSON.stringify({ suit })}`)
     return null
   }
 }
@@ -859,7 +858,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     }
 
   } catch (e) {
-    Sentry.log(`Error in table init for smartfox - ${e}`)
+    ErrorHandler.log(`Error in table init for smartfox - ${e}`)
     this.fireAnimationEvent('table-closed', {})
   }
 

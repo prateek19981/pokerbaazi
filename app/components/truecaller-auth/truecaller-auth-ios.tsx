@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { Sentry, useTruecallerAuthIOS } from '@services'
+import { ErrorHandler, useTruecallerAuthIOS } from '@services'
 
 import { CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { CustomDivider } from '../custom-divider'
@@ -47,7 +47,7 @@ export const TruecallerAuthIOS: React.FunctionComponent<TruecallerAuthProps> = o
 
   useEffect(() => {
     if (authError) {
-      Sentry.log(`truecaller-ios-error-${authError.toString()}`)
+      ErrorHandler.log(`truecaller-ios-error-${authError.toString()}`)
     }
   }, [authError])
 

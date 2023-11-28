@@ -3,7 +3,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 
 import { config } from '@config'
 
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 
 export const sounds = {
   check: { file: 'player_action_check.mp3', title: 'Check', icon: '', count: 1 },
@@ -39,7 +39,7 @@ class Sound {
   title: string
   icon: string
 
-  load(source, title, icon, count) {
+  load(source: string, title: string, icon: string, count: number) {
     return new Promise((resolve, reject) => {
       this.filepath = source
       this.title = title
@@ -72,7 +72,7 @@ class Sound {
         await this.stop(freeSoundAdapter)
         await new Promise(resolve => freeSoundAdapter.play(resolve))
       } catch (error) {
-        Sentry.log(`replay error found: ${error}`)
+        ErrorHandler.log(`replay error found: ${error}`)
       }
       this.playing[indexOfFreeSoundAdapter] = false
     }
@@ -86,7 +86,7 @@ class Sound {
     return this.icon
   }
 
-  play(onEnd, soundCategory = 'Playback') {
+  play(onEnd: FunctionType, soundCategory = 'Playback') {
     if (soundCategory) {
       this.adapters[0].setCategory(soundCategory as any)
     }
@@ -133,7 +133,7 @@ class Sound {
         })
       }
     } catch (error) {
-      Sentry.log(`Stop audio error found: ${error}`)
+      ErrorHandler.log(`Stop audio error found: ${error}`)
     }
   }
 
@@ -145,7 +145,7 @@ class Sound {
         this.adapters.forEach(adapter => adapter.release())
       }
     } catch (error) {
-      Sentry.log(`Adapter release error found: ${error}`)
+      ErrorHandler.log(`Adapter release error found: ${error}`)
     }
     this.playing = []
     this.adapters = []
@@ -173,7 +173,7 @@ const loadSound = async (id: SoundType, source?: string | number, title?: string
     await (assets[id] as Sound).load(source, title, icon, count)
     return assets[id]
   } catch (err) {
-    Sentry.log(`Error in loading sounds: id-${id} source- ${source} - ${JSON.stringify(err)}`)
+    ErrorHandler.log(`Error in loading sounds: id-${id} source- ${source} - ${JSON.stringify(err)}`)
   }
 }
 
@@ -190,10 +190,10 @@ export const playSound = async (id: SoundType, force = false): Promise<Sound | v
       sound.replay(force)
       return sound
     } else {
-      Sentry.log(`Audio was not found error occurs :${{ id, error: 'Audio was not found' }}`)
+      ErrorHandler.log(`Audio was not found error occurs :${{ id, error: 'Audio was not found' }}`)
     }
   } catch (err) {
-    Sentry.log(`Play sound through error: ${id} - ${JSON.stringify(err)}`)
+    ErrorHandler.log(`Play sound through error: ${id} - ${JSON.stringify(err)}`)
   }
 }
 

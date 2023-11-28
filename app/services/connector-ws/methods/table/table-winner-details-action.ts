@@ -1,5 +1,4 @@
-import { TableConnector } from '@services'
-import { Sentry } from '@baazi-games/rn-services-sentry'
+import { ErrorHandler, TableConnector } from '@services'
 import _ from 'lodash'
 
 function getCardRank(this: TableConnector, rank: string) {
@@ -8,7 +7,7 @@ function getCardRank(this: TableConnector, rank: string) {
   else if (rank === '13') return 'K'
   else if (rank === '14') return 'A'
   else {
-    Sentry.log(`Not found rank in WinnerResponse: ${JSON.stringify({ rank })}`)
+    ErrorHandler.log(`Not found rank in WinnerResponse: ${JSON.stringify({ rank })}`)
     return null
   }
 }
@@ -19,7 +18,7 @@ function getCardSuit(this: TableConnector, suit: string) {
   else if (suit === 'club') return 'C'
   else if (suit === 'diamond') return 'D'
   else {
-    Sentry.log(`Not found suit in WinnerResponse: ${JSON.stringify({ suit })}`)
+    ErrorHandler.log(`Not found suit in WinnerResponse: ${JSON.stringify({ suit })}`)
     return null
   }
 }

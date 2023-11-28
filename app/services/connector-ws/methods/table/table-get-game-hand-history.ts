@@ -1,8 +1,7 @@
-/* eslint-disable eqeqeq */
 import { getUnixTimeStamp } from '@baazi-games/js-common-utils'
 import { Logger } from '@baazi-games/rn-services-logger'
-import { Sentry } from '@baazi-games/rn-services-sentry'
 import { TableConnector } from '../../connector'
+import { ErrorHandler } from '@services'
 
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -10,7 +9,7 @@ function getCardRank(this: TableConnector, rank: string) {
   else if (rank === '13') return 'K'
   else if (rank === '14') return 'A'
   else {
-    Sentry.log(`Not found rank in HandHistoryResponse: ${JSON.stringify({ rank })}`)
+    ErrorHandler.log(`Not found rank in HandHistoryResponse: ${JSON.stringify({ rank })}`)
     return null
   }
 }
@@ -21,7 +20,7 @@ function getCardSuit(this: TableConnector, suit: string) {
   else if (suit === 'club') return 'C'
   else if (suit === 'diamond') return 'D'
   else {
-    Sentry.log(`Not found suit in HandHistoryResponse: ${JSON.stringify({ suit })}`)
+    ErrorHandler.log(`Not found suit in HandHistoryResponse: ${JSON.stringify({ suit })}`)
     return null
   }
 }
@@ -123,7 +122,7 @@ function validateRound(round: any[]) {
       }
     }
   } catch (e) {
-    Sentry.error(e)
+    ErrorHandler.log(e)
   }
 }
 
@@ -135,17 +134,17 @@ function validateRoundDetails(roundDetails: any, bigBlind: number) {
   if (roundDetails['PRE FLOP']) {
     roundDetails['PRE FLOP'].forEach((playerAction) => {
       const userAction = playerAction.ACTION
-      const amount = playerAction.AMOUNT
+      const amount = Number(playerAction.AMOUNT)
 
       // case for straddle, post bb
       if (userAction === 'OTHER') {
-        if (amount == 0) {
+        if (amount === 0) {
           return // filter out actions with OTHER and 0 amount
         }
 
-        if (amount == bigBlind) {
+        if (amount === bigBlind) {
           playerAction.ACTION = 'POSTBB'
-        } else if (amount == 2 * bigBlind) {
+        } else if (amount === 2 * bigBlind) {
           playerAction.ACTION = 'STRADDLE'
         }
       }
