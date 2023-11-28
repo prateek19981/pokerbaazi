@@ -252,6 +252,18 @@ const pokerTableModelHooks = (self) => ({
       joinRoomQueue.roomJoinAcknowledgement(self.roomId)
       if (data.errorCode === ROOM_JOIN_ERROR.ALREADY_JOINED) {
         if (!self.initialized) {
+          // Case - for handling reopening of tables when user clicks on Try Again
+          // We usually setRoomData when room joining is success
+          // But in some cases there are scenarios where room
+          // join is failed due to room already joined error
+          // and roomData is not set
+          // Example - Three opened tables two belongs to cash-1 server and one belongs to cash-0
+          // There is some issue in cash-0 server due to which user sees reconnecting blocker
+          // and clicks on Try Again, which will try to open the joined tables again, and
+          // we will get `already joined` error and in this case roomData won't be already set
+          if (!self.room.roomData) {
+            self.room.setRoomData(self.connector.sfs, self.connector.sfs.getRoomByName(self.roomId), self.serverAddress)
+          }
           self.room.initRequest()
         }
       } else {

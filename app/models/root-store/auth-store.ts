@@ -220,9 +220,9 @@ const authSessionActions = (self: any) => ({
               const [address] = serverAddress.split(';')
               if (roomName.includes('Lobby_ZOOM_') || parseInt(lobbyId) !== LOBBY_ID.ZOOM_GAME) {
                 if (!userJoinedLobbies[address]) {
-                  userJoinedLobbies[address] = [roomName]
+                  userJoinedLobbies[address] = [{ roomName }]
                 } else {
-                  userJoinedLobbies[address].push(roomName)
+                  userJoinedLobbies[address].push({ roomName })
                 }
               }
             })
@@ -231,7 +231,12 @@ const authSessionActions = (self: any) => ({
       })
 
       if (Object.keys(userJoinedLobbies).length) {
-        yield self.joinMainLobby()
+        const sfsConnector = self.env.getSfsLobbyConnector()
+        if (!sfsConnector.sfs?.isConnected || !sfsConnector.isConnected) {
+          yield self.joinMainLobby()
+        } else {
+          sfsConnector.handleUserJoinedRooms(userJoinedLobbies)
+        }
       }
     } catch (e) {
       ErrorHandler.addBreadcrumb(`Error in fetching smartfox joined rooms - ${e}`)

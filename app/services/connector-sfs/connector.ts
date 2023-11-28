@@ -900,63 +900,69 @@ export class SfsConnector extends SfSBaseConnector {
       const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
       sfsLoginDetails.setSessionId(sessionId)
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
-
-      const userJoinedLobbies = {}
-      const uniqueLobbyNames = new Set<string>()
-      const userJoinedTables = []
-      Object.keys(serverRoomSetMap).forEach((serverAddress) => {
-        if (serverRoomSetMap[serverAddress].length > 0) {
-          serverRoomSetMap[serverAddress].forEach(({ roomName, roomProperties }) => {
-            const [address] = serverAddress.split(';')
-            if (roomName && roomName.includes('Lobby_ZOOM_')) {
-              if (!userJoinedLobbies[address]) {
-                userJoinedLobbies[address] = [roomName]
-              } else {
-                userJoinedLobbies[address].push(roomName)
-              }
-              uniqueLobbyNames.add(roomName)
-            } else {
-              userJoinedTables.push({
-                serverAddress: address,
-                tableName: roomName,
-                lobbyId: roomProperties?.lobbyId,
-                gameId: roomProperties?.miniGameTypeId,
-                numberOfSeats: roomProperties?.tableSize,
-                coinTypeId: roomProperties.coinTypeId
-              })
-            }
-          })
-        }
-      })
-      Logger.info('userJoinedLobbies', userJoinedLobbies)
-      Logger.info('userJoinedTables', userJoinedTables)
-
-      roomManager.getAllRooms().forEach((room) => {
-        if (!uniqueLobbyNames.has(room.lobbyName) && room.gameType === GAME_TYPE.ZOOM_GAME) {
-          room.roomHandler.fireAnimationEvent('table-closed', {})
-        } else if (room?.roomHandler?.room && !userJoinedTables.find(userRoom => userRoom.tableName === room.roomHandler.room.name) && room.gameType !== GAME_TYPE.ZOOM_GAME) {
-          // For reconnection of tables on which current user is not playing
-          const result = {
-            zoomTable: null,
-            error: null,
-          }
-
-          result.zoomTable = {
-            isSuccess: true,
-            lobbyId: room.roomHandler.roomProperties.lobbyId,
-            isZoom: false,
-            roomId: room.roomHandler.room.name,
-            serverAddress: room.roomHandler.serverAddress,
-            newGameEngine: true,
-            isAutoOpen: true,
-          }
-          this.fireLobbyDataEvent('zoom-go-to-table', result)
-        }
-      })
-      this.emit('join-zoom-lobby', { userJoinedLobbies })
-
-      this.autoOpenTables(userJoinedTables)
+      this.handleUserJoinedRooms(serverRoomSetMap)
     }
+  }
+
+  handleUserJoinedRooms(serverRoomSetMap) {
+    const userJoinedLobbies = {}
+    const uniqueLobbyNames = new Set<string>()
+    const userJoinedTables = []
+    Object.keys(serverRoomSetMap).forEach((serverAddress) => {
+      if (serverRoomSetMap[serverAddress].length > 0) {
+        serverRoomSetMap[serverAddress].forEach(({ roomName, roomProperties }) => {
+          const [address] = serverAddress.split(';')
+          if (roomName && roomName.includes('Lobby_ZOOM_')) {
+            if (!userJoinedLobbies[address]) {
+              userJoinedLobbies[address] = [roomName]
+            } else {
+              userJoinedLobbies[address].push(roomName)
+            }
+            uniqueLobbyNames.add(roomName)
+          } else {
+            if (!roomProperties) {
+              roomProperties = JSON.parse(this.sfs.getRoomByName(roomName).getVariable("GameRoomProperties")?.value ?? null)
+            }
+            userJoinedTables.push({
+              serverAddress: address,
+              tableName: roomName,
+              lobbyId: roomProperties?.lobbyId,
+              gameId: roomProperties?.miniGameTypeId,
+              numberOfSeats: roomProperties?.tableSize || roomProperties?.maxSize,
+              coinTypeId: roomProperties?.coinTypeId || roomProperties?.coinType
+            })
+          }
+        })
+      }
+    })
+    Logger.info('userJoinedLobbies', userJoinedLobbies)
+    Logger.info('userJoinedTables', userJoinedTables)
+
+    roomManager.getAllRooms().forEach((room) => {
+      if (!uniqueLobbyNames.has(room.lobbyName) && room.gameType === GAME_TYPE.ZOOM_GAME) {
+        room.roomHandler.fireAnimationEvent('table-closed', {})
+      } else if (room?.roomHandler?.room && !userJoinedTables.find(userRoom => userRoom.tableName === room.roomHandler.room.name) && room.gameType !== GAME_TYPE.ZOOM_GAME) {
+        // For reconnection of tables on which current user is not playing
+        const result = {
+          zoomTable: null,
+          error: null,
+        }
+
+        result.zoomTable = {
+          isSuccess: true,
+          lobbyId: room.roomHandler.roomProperties.lobbyId,
+          isZoom: false,
+          roomId: room.roomHandler.room.name,
+          serverAddress: room.roomHandler.serverAddress,
+          newGameEngine: true,
+          isAutoOpen: true,
+        }
+        this.fireLobbyDataEvent('zoom-go-to-table', result)
+      }
+    })
+    this.emit('join-zoom-lobby', { userJoinedLobbies })
+
+    this.autoOpenTables(userJoinedTables)
   }
 
   /**
