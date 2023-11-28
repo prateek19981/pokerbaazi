@@ -45,11 +45,11 @@ export const PokerModalMissionsCardViewComponent = memo(forwardRef((props: any, 
   const getTableCard = () => {
     switch (cardVariant) {
       case 'progress':
-        return <InProgressView missionData = {missionData} onCrossIconPress={onCrossIconPress} />
+        return missionData ? <InProgressView missionData={missionData} onCrossIconPress={onCrossIconPress} /> : <></>
       case 'earned':
         return <TotalEarnedMoneyView balance={totalBalance} onCrossIconPress={onCrossIconPress} isLoading={isLoading} onActionPress={onActionPress} />
       case 'congrats':
-        return <CongratulationsView onCrossIconPress={onCrossIconPress} missionData={missionData} isLoading={isLoading} onActionPress={onActionPress} />
+        return missionData ? <CongratulationsView onCrossIconPress={onCrossIconPress} missionData={missionData} isLoading={isLoading} onActionPress={onActionPress} /> : <></>
       default:
         return <></>
     }

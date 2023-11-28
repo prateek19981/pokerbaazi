@@ -727,7 +727,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
   const _highlight = (highlightCards: CardType[]) => {
     cardRefs.current.forEach((cardRef) => {
       const card = cardRef?.getCard()
-      cardRef.setBezel(highlightCards.includes(card))
+      cardRef.setBezel(highlightCards?.includes(card))
     })
     animQueue.acknowledgement('Deal Cards - highlightCards')
   }

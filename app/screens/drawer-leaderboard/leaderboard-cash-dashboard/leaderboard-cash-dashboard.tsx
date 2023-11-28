@@ -1,15 +1,15 @@
 import React from 'react'
 import { View } from 'react-native'
-import { ScreenHeader } from '@components'
-import { styles } from './leaderboard-cash-dashboard.styles'
 import { useNavigation } from '@react-navigation/core'
 
+import { ScreenHeader } from '@components'
 import { CASH_LEADERBOARD_TABS } from '@constants'
 import { colors } from '@theme'
 import { useStores } from '@models'
-
 import { TRACK_EVENTS, deeplinkNavigate, trackEventCleverTap } from '@utils'
-import { CashLeaderboardDashboardListingItem, LeaderboardDashboardListingItem, FloatingRedirection } from '../leaderboard-components/'
+
+import { CashLeaderboardDashboardListingItem, LeaderboardDashboardListingItem, FloatingRedirection } from '../leaderboard-components'
+import { styles } from './leaderboard-cash-dashboard.styles'
 
 export interface LeaderboardsProps {
   navigation: any
@@ -61,11 +61,11 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
   const onTabPress = (type) => {
     trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_CASH_DASHBOARD_CLICKED, store.AuthStore, { tab: type }, true)
     store.LeaderboardStore.filterDetails.applyFilter({
-      ...filterDetails.filterData,
+      ...(filterDetails.filterData || {}),
       gameTypeTexas: type === CASH_LEADERBOARD_TABS.holdem.name,
       gameTypePlo: type === CASH_LEADERBOARD_TABS.plo.name,
     })
-    navigation.navigate('AllLeaderboards', { ...route.params, gameType: type })
+    navigation.navigate('AllLeaderboards', { ...(route.params || {}), gameType: type })
   }
 
   const onMyLeaderboardPress = () => {
@@ -78,7 +78,7 @@ export const CashLeaderboardDashboardListing: React.FunctionComponent<Leaderboar
     <View style={styles.Container}>
       <ScreenHeader title={'Cash Leaderboard Dashboard'} onBackButtonPress={onBackButtonPress} containerStyle={styles.HeaderContainer} />
 
-      <View style={styles.rowDirection}>
+      <View style={styles.RowDirection}>
         <CashLeaderboardDashboardListingItem tab={tabs[0]} onPress={onTabPress} />
         <CashLeaderboardDashboardListingItem tab={tabs[1]} onPress={onTabPress} />
       </View>

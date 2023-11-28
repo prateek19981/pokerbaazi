@@ -8,13 +8,15 @@ export const styles = StyleSheet.create({
     height: '100%',
     padding: 0,
   } as ViewStyle,
+
   HeaderContainer: {
     backgroundColor: colors.palette.black24,
     borderBottomWidth: 1,
     borderBottomColor: colors.palette.grey31,
     marginBottom: 10,
-  },
-  rowDirection: {
+  } as ViewStyle,
+
+  RowDirection: {
     flexDirection: 'row',
-  },
+  } as ViewStyle,
 })

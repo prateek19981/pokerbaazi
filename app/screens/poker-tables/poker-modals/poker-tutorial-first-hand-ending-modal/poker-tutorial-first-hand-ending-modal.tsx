@@ -35,7 +35,7 @@ export const PokerTutorialFirstHandEndingModal = observer(
     const hide = () => {
       if (loading) return
       store.PokerTables.activeTable?.setTutorialModalOpened(false)
-      store.PokerTables.activeTable.c.userActionPerformed('firstHandEndingModal')
+      store.PokerTables.activeTable?.c.userActionPerformed('firstHandEndingModal')
       firstRoundModalRef.current?.hide()
     }
 

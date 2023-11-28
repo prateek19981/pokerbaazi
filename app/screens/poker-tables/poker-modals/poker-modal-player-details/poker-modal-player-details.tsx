@@ -182,7 +182,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       trackCustomEventFirebase(TRACK_EVENTS.NOTES_ADDED, store.AuthStore, {
         note: playerNote.current,
         clicked_item_text: 'SAVE',
-        table_id: store.PokerTables.activeTable.roomId,
+        table_id: store.PokerTables.activeTable?.roomId,
         listType: getGameListType(currGameState?.current),
         gameType: GameVariants[currGameState?.current?.gameId]
       })
@@ -199,7 +199,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
       trackCustomEventFirebase(TRACK_EVENTS.COLOR_TAGGED, store.AuthStore, {
         color_code: color,
         clicked_item_text: color ? 'select' : 'unselect',
-        table_id: store.PokerTables.activeTable.roomId,
+        table_id: store.PokerTables.activeTable?.roomId,
         listType: getGameListType(currGameState?.current),
         gameType: GameVariants[currGameState?.current?.gameId]
       })
