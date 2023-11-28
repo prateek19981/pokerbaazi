@@ -88,6 +88,10 @@ export const styles = StyleSheet.create({
     lineHeight: 13
   } as TextStyle,
 
+  AmountBB: {
+    fontSize: 9,
+  } as TextStyle,
+
   TableDetailsValues: {
     fontSize: 12,
     fontFamily: fonts.regular,

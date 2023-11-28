@@ -9,6 +9,7 @@ import { RankingListProps } from './ranking-list.props'
 import { RankingListRow } from '../ranking-list-row/ranking-list-row'
 import { TOURNEY_LIST_STATUS } from '@constants'
 import { ITEM_HEIGHT } from '../ranking-list-row/ranking-list-row.styles'
+import { PokerGameUtils } from '../../../../poker-table-main/utils'
 
 const EmptyList = () => (
   <CustomText style={styles.EmptyList}>No records available</CustomText>
@@ -57,7 +58,7 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
         item={item}
         isHighlight={isHighlight}
         isBounty={isBounty}
-        walletAmount={store.PokerTables.getFormattedBalance(item.walletAmount, gameState?.gameBigBlind, gameState?.isTourney) || '-'}
+        walletAmount={PokerGameUtils.getFormattedGameBalance(item.walletAmount, gameState?.gameBigBlind, table?.isStackBB)}
         showTableIcon={showTableIcon}
         userPrize={userPrize}
         isBusted={isBusted}

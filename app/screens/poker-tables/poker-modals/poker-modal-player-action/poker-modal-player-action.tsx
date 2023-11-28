@@ -14,6 +14,7 @@ import { colors } from '@theme'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { HIDE_ACTION_POSITION, SHOW_ACTION_POSITION } from '../constants'
 import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 const initialActionData = {
   callAmount: null,
@@ -155,8 +156,8 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
           {actionData.fold ? (
             <ActionButton title={'Fold'} onPress={onFoldPress} customStyle={styles.ButtonFold} />
           ) : null}
-          {actionData.callAmount ? (
-            <ActionButton onPress={onCallPress} customStyle={styles.ButtonCall} title={`Call ${getFormattedBalance(actionData.callAmount, actionData.gameBigBlind, table.isStackBB)}`} />
+          {actionData?.callAmount ? (
+            <ActionButton onPress={onCallPress} customStyle={styles.ButtonCall} title={`Call ${PokerGameUtils.getFormattedGameBalance(actionData.callAmount, actionData?.gameBigBlind, table?.isStackBB)}`} />
           ) : null}
           {actionData.check ? (
             <ActionButton title={'Check'} onPress={onCheckPress} customStyle={styles.ButtonCall} />

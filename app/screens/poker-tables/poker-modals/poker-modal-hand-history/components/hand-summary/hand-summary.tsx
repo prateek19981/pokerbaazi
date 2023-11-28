@@ -8,6 +8,7 @@ import { colors } from '@theme'
 import { translate } from '@translate'
 
 import { styles } from './hand-summary.style'
+import { PokerGameUtils } from '../../../../poker-table-main/utils'
 
 export interface HandSummaryProps {
   handHistoryRef?: any
@@ -87,7 +88,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
             </View>
           </View>
           <View style={styles.RightHeaderBox}>
-            <CustomText style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)} ({store.PokerTables.getFormattedBalance(totalPot, bigBlind || props.bigBlind, false, true)})</CustomText>
+            <CustomText style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(totalPot, bigBlind || props.bigBlind, true)})</CustomText>
             <CustomText style={styles.TotalPotText}>Total Pot</CustomText>
           </View>
         </View>
@@ -108,7 +109,7 @@ export const HandSummary = memo(forwardRef((props: HandSummaryProps, ref) => {
             <View style={styles.ItemRightBox}>
               {item?.evChopDetails?.isAvailed && <CustomImageBackground source={images['image_ev_used_bg']} style={styles.EVBorder} resizeMode={'contain'}><CustomText style={styles.EVText}>EV Used</CustomText></CustomImageBackground>}
               <CustomText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText, item?.evChopDetails?.isAvailed ? {} : styles.MarginTop]}>
-                {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({store.PokerTables.getFormattedBalance(item.winningAmount, bigBlind || props.bigBlind, false, true)})
+                {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind || props.bigBlind, true)})
               </CustomText>
               {renderHandText(item)}
             </View>

@@ -6,6 +6,7 @@ import { GAME_LIST_TYPE } from '@constants'
 
 import { PlayerInfo } from './poker-modal-player-info'
 import { EmojiPreset } from './poker-modal-tutorial-player-details.presets'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 interface PokerModalPlayerDetailsProps {
 }
@@ -81,7 +82,7 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props: PokerModalPlay
     const { userId, username, level, avatarId, location, device, stake } = userInfo || {}
 
     const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
-    const stakeInBB = store.PokerTables.getFormattedBalance(stake, gameBigBlind, isTourney, true)
+    const stakeInBB = PokerGameUtils.getFormattedGameBalance(stake, gameBigBlind, true)
 
     if (emojiClickCounter.current !== store.PokerTables.emojiUsed.counter) {
       // Sorting out most frequent emojis to show in front in modal

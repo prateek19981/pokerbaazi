@@ -8,6 +8,7 @@ import { images } from '@utils'
 
 import { TableListProps } from './table-list.props'
 import { ITEM_HEIGHT, styles } from './table-list.styles'
+import { PokerGameUtils } from '../../../../poker-table-main/utils'
 
 const ListHeader = () => (
   <View style={[styles.HeaderContainer, styles.H30]}>
@@ -28,6 +29,11 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
     const disableTableOpening = item.playerCount <= 0 || item.status === 0 || item.status === 5
     const [, tableNumber] = typeof item.tableName === 'string' ? item.tableName.split('#') : [0, 0]
     const isOpenTable = openTablesRoomIds.includes(item.tableId)
+
+    const isBB = table?.isStackBB
+    const minStack = PokerGameUtils.getFormattedGameBalance(item.minStake, gameState?.gameBigBlind, isBB, true).replace('BB', '')
+    const maxStack = PokerGameUtils.getFormattedGameBalance(item.maxStake, gameState?.gameBigBlind, isBB, true).replace('BB', '')
+
     return (
       <CustomTouchableOpacity
         disabled={disableTableOpening}
@@ -50,7 +56,10 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
           <View style={styles.TableContentIcon}>
             <CustomImage source={images['image_chips']} style={styles.MR5} />
             <CustomText style={styles.TableDetails}>
-              {store.PokerTables.getFormattedBalance(item.minStake, gameState?.gameBigBlind, gameState?.isTourney)}/{store.PokerTables.getFormattedBalance(item.maxStake, gameState?.gameBigBlind, gameState?.isTourney)}
+              {minStack}
+              {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
+              {`/${maxStack}`}
+              {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
             </CustomText>
           </View>
         </View>

@@ -10,6 +10,9 @@ import { translate } from '@translate'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-stats.styles'
 import { LOBBY_ID } from '@constants'
+import { PokerGameUtils } from '../../poker-table-main/utils'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 
 interface PokerModalStatsComponentProps {
   username: string
@@ -24,6 +27,7 @@ interface PokerModalStatsComponentProps {
   loaderContainerRef: MutableRefObject<View>
   loaderRef: MutableRefObject<ActivityIndicator>
   commonModalRef: MutableRefObject<{ show: (arg?) => void; hide: () => void }>
+  table: PokerTableView | PokerTableViewNew
 }
 
 const AntiBankingContainer = ({ time, onInfoIconPress }) => {
@@ -90,6 +94,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
     onShow,
     gameBigBlind,
     commonModalRef,
+    table
   } = props
 
   const sortedProfitList = profitLossData?.sort((a, b) => {
@@ -140,7 +145,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
           {item.username}{item?.playerCount > 1 ? `(${item.playerCount})` : ''}
         </CustomText>
         <CustomText numberOfLines={1} style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>
-          {store.PokerTables.getFormattedBalance(item.buyIn, gameBigBlind, false)}
+          {PokerGameUtils.getFormattedGameBalance(item.buyIn, gameBigBlind, table?.isStackBB)}
         </CustomText>
         <CustomText
           numberOfLines={1}
@@ -150,7 +155,7 @@ const PokerModalStatsComponent = memo(forwardRef((props: PokerModalStatsComponen
           ]}
         >
           {isProfit ? '+' : ''}
-          {store.PokerTables.getFormattedBalance(item.profit, gameBigBlind, false)}
+          {PokerGameUtils.getFormattedGameBalance(item.profit, gameBigBlind, table?.isStackBB)}
         </CustomText>
       </View>
     )
@@ -237,6 +242,7 @@ const initialState = { loaded: false, userProfitLossList: [], userTotalCount: 0,
 
 export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => {
   const store = useStores()
+  const table = store.PokerTables.activeTable
   const { commonModal } = props.componentsRef
 
   const [data, setData] = useState(initialState)
@@ -329,6 +335,7 @@ export const PokerModalStats = forwardRef((props: PokerModalStatsProps, ref) => 
       commonModalRef={commonModal}
       onHide={onHide}
       onShow={onShow}
+      table={table}
     />
   )
 })

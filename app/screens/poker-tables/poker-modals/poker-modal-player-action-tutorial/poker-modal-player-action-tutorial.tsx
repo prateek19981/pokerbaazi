@@ -10,6 +10,7 @@ import { PokerModalPlayerActionTutorialProps } from './poker-modal-player-action
 
 import pointerLottie from './assets/finger-gesture.json'
 import pulseLottie from './assets/pulse.json'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalPlayerActionTutorialProps> = memo(
   forwardRef((props, ref) => {
@@ -138,11 +139,7 @@ export const PokerModalPlayerActionTutorial: React.FunctionComponent<PokerModalP
                 activeOpacity={!highlight ? 0.3 : 1}
                 disabledStyle={styles.ButtonDisabled}
                 disabledTitleStyle={styles.TableButtonTitleDisabled}
-                title={`Call ${store.PokerTables.getFormattedBalance(
-                  actionData.callAmount,
-                  gameState?.gameBigBlind,
-                  gameState?.isTourney,
-                )}`}
+                title={`Call ${PokerGameUtils.getFormattedGameBalance(actionData.callAmount, gameState?.gameBigBlind, false)}`}
                 buttonStyle={styles.CommonButton}
                 titleStyle={styles.TableButtonTitle}
                 onPress={onCallPress}

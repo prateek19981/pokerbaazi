@@ -2,7 +2,6 @@ import React, { forwardRef, memo, useCallback, useImperativeHandle, useRef, useS
 import { View } from 'react-native'
 
 import { CheckboxButtonGlow } from '@components'
-import { useStores } from '@models'
 
 import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
 import { styles } from './poker-modal-player-advance-action.styles'
@@ -12,6 +11,7 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import { HIDE_ACTION_POSITION, SHOW_ACTION_POSITION } from '../constants'
 import { animateTiming } from '@utils'
 import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 const ADVANCE_OPTIONS = {
   FOLD: { key: 1, title: 'Fold', amount: 0, isSelected: false },
@@ -36,7 +36,6 @@ const NEW_SERVER_ADVANCE_OPTIONS = {
 
 export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPlayerAdvanceActionProps> = memo(forwardRef((props, ref) => {
   const { table } = props
-  const store = useStores()
   const gameState = table?.c?.gameState || {} as any
   const advanceOptions = useRef(table.newGameEngine ? NEW_SERVER_ADVANCE_OPTIONS : ADVANCE_OPTIONS).current
   const [buttonsData, setButtonsData] = useState([])
@@ -140,7 +139,7 @@ export const PokerModalPlayerAdvanceAction: React.FunctionComponent<PokerModalPl
 
   const getCheckboxTitle = (title, amount) => {
     const amountText = amount
-      ? ` ${store.PokerTables.getFormattedBalance(amount, gameState?.gameBigBlind, gameState?.isTourney)}`
+      ? ` ${PokerGameUtils.getFormattedGameBalance(amount, gameState?.gameBigBlind, table?.isStackBB)}`
       : ''
     return `${title}${amountText}`
   }

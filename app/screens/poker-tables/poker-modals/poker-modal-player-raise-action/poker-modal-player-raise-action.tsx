@@ -18,6 +18,7 @@ import { PokerModalPlayerRaiseActionProps } from './poker-modal-player-raise-act
 import { styles } from './poker-modal-player-raise-action.styles'
 import { TUTORIAL_Z_INDEX } from '../../poker-table-view-tutorial/poker-table-view-tutorial.config'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 const ALL_IN_LABEL = `All-in`
 const POT_LABEL = `Pot`
@@ -284,7 +285,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
                           ? isPLO
                             ? 'Max'
                             : 'All in'
-                          : store.PokerTables.getFormattedBalance(raiseValue, gameState?.gameBigBlind, gameState?.isTourney)?.split('BB')[0]
+                          : PokerGameUtils.getFormattedGameBalance(raiseValue, gameState?.gameBigBlind, table?.isStackBB)?.split('BB')[0]
                       }`}
                       onChangeText={onChangeText}
                       underlineColorAndroid={null}

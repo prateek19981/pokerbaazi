@@ -8,6 +8,7 @@ import { convertNumberToCommasKLC, images } from '@utils'
 import Preset from './tourney-header.presets'
 import { GameTableTournamentHeaderProps } from './tourney-header.props'
 import { styles } from './tourney-header.styles'
+import { PokerGameUtils } from '../../../../poker-table-main/utils'
 
 export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = memo((props) => {
 
@@ -55,14 +56,15 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
   const formatPrizeAmount = convertNumberToCommasKLC(prizeAmount, true, false, true)
   const lateRegValue = lateRegAvailable ? `Ends in ${lateRegEndTime}m` : 'Registration closed'
 
+  const isBB = table?.isStackBB
   const formattedLargestStake = largestStake
-    ? store.PokerTables.getFormattedBalance(largestStake, gameState?.gameBigBlind, gameState?.isTourney)
+    ? PokerGameUtils.getFormattedGameBalance(largestStake, gameState?.gameBigBlind, isBB).replace('BB', '')
     : '-'
   const formattedAverageStake = averageStake
-    ? store.PokerTables.getFormattedBalance(averageStake, gameState?.gameBigBlind, gameState?.isTourney)
+    ? PokerGameUtils.getFormattedGameBalance(averageStake, gameState?.gameBigBlind, isBB).replace('BB', '')
     : '-'
   const formattedSmallestStake = smallestStake
-    ? store.PokerTables.getFormattedBalance(smallestStake, gameState?.gameBigBlind, gameState?.isTourney)
+    ? PokerGameUtils.getFormattedGameBalance(smallestStake, gameState?.gameBigBlind, isBB).replace('BB', '')
     : '-'
 
   const tourneyBadge = Preset[tourneyStatus] || Preset[1]
@@ -159,15 +161,24 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
       <View style={styles.InnerContainer}>
         <View style={styles.EntrantsContainer}>
           <CustomText style={styles.InnerHeader}>Largest</CustomText>
-          <CustomText style={styles.Contents}>{formattedLargestStake}</CustomText>
+          <CustomText style={styles.Contents}>
+            {formattedLargestStake}
+            {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
+          </CustomText>
         </View>
         <View style={styles.LateRegContainer}>
           <CustomText style={styles.InnerHeader}>Average</CustomText>
-          <CustomText style={styles.Contents}>{formattedAverageStake}</CustomText>
+          <CustomText style={styles.Contents}>
+            {formattedAverageStake}
+            {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
+          </CustomText>
         </View>
         <View style={styles.EntrantsContainer}>
           <CustomText style={styles.InnerHeader}>Smallest</CustomText>
-          <CustomText style={styles.Contents}>{formattedSmallestStake}</CustomText>
+          <CustomText style={styles.Contents}>
+            {formattedSmallestStake}
+            {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
+          </CustomText>
         </View>
       </View>
       <View style={styles.InnerContainer}>

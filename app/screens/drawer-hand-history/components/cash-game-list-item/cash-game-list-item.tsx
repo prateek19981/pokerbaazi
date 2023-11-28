@@ -4,15 +4,14 @@ import { View } from 'react-native'
 import { CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useTheme } from '@theme'
-import { useStores } from '@models'
 import { GameVariantColorPresets, GameVariants } from '@constants'
 
 import { makeStyles } from './cash-game-list-item.styles'
+import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 
 export const CashGameItem = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const store = useStores()
 
   const { blinds, buyIn, winLoss, miniGamesTypeId, startGameTime, gameName, onItemPress } = props
   const isZoomGame = gameName === 'zoom'
@@ -40,7 +39,7 @@ export const CashGameItem = (props) => {
       imageSource: images.image_games_tournament_entry,
       label: 'Total Buy-in',
       value: convertNumberToCommasKLC(buyIn, true),
-      subValue: ` (${store.PokerTables.getFormattedBalance(buyIn, bigBlind, false, true)})`,
+      subValue: ` (${PokerGameUtils.getFormattedGameBalance(buyIn, bigBlind, true)})`,
       style: { flex: 1 },
       showIcon: false
     },
@@ -49,7 +48,7 @@ export const CashGameItem = (props) => {
       imageSource: null,
       label: 'Profit/Loss',
       value: convertNumberToCommasKLC(winLoss, true),
-      subValue: ` (${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})`,
+      subValue: ` (${PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true)})`,
       style: { flex: 1 },
       showIcon: true
     }

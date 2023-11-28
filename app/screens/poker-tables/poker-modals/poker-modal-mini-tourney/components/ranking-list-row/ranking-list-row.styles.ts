@@ -80,6 +80,10 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   } as TextStyle,
 
+  AmountBB: {
+    fontSize: 9,
+  } as TextStyle,
+
   BustedLabel: {
     flex: 0.25,
     fontSize: 12,

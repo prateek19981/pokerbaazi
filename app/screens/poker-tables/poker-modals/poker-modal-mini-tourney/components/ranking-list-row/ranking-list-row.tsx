@@ -10,8 +10,13 @@ import { styles } from './ranking-list-row.styles'
 
 const ChipStackContainer = (props: any) => {
   const { isHighlight, walletAmount } = props
+  const isBB = String(walletAmount).includes('BB')
+  const chipStack = String(walletAmount).replace('BB', '')
   return (
-    <CustomText style={[styles.WalletLabel, isHighlight && styles.HighlightText]}>{walletAmount}</CustomText>
+    <CustomText style={[styles.WalletLabel, isHighlight && styles.HighlightText]}>
+      {chipStack}
+      {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
+    </CustomText>
   )
 }
 

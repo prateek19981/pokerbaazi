@@ -8,9 +8,8 @@ import { convertNumberToCommasKLC, Device, trackCustomEventFirebase, TRACK_EVENT
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 
-import Chip from '../../assets/chip.svg'
-
 import { makeStyles } from './detail.styles'
+import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 
 const actionThemeColor = (action) => {
   switch (action) {
@@ -56,7 +55,7 @@ const DetailRow = (props) => {
         <CustomText style={[styles.UserActionText, { color }]}>{action}</CustomText>
       </View>
       {bet && Number(bet) > 0 ? <CustomText style={styles.ChipText}>
-        {convertNumberToCommasKLC(bet, true)} {bigBlind ? `(${store.PokerTables.getFormattedBalance(bet, bigBlind, false, true)})` : ''}
+        {convertNumberToCommasKLC(bet, true)} {bigBlind ? `(${PokerGameUtils.getFormattedGameBalance(bet, bigBlind, true)})` : ''}
       </CustomText> : null}
     </View>
   )

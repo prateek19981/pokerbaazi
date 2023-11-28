@@ -17,6 +17,10 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
   },
 
+  AmountBB: {
+    fontSize: 10,
+  } as TextStyle,
+
   RemainingPlayersContainer: {
     flexDirection: 'row',
     justifyContent: 'center',

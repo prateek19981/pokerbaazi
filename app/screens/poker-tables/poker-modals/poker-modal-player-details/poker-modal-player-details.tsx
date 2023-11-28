@@ -12,6 +12,7 @@ import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { AppLanguage } from '../../../../models/app-state'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 const colorLiterals = [
   colors.palette.white,
@@ -258,7 +259,7 @@ export const PokerModalPlayerDetails = forwardRef((props: PokerModalPlayerDetail
     const { userId, username, level, avatarId, location, device, stake } = userInfo || {}
 
     const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
-    const stakeInBB = store.PokerTables.getFormattedBalance(stake, gameBigBlind, isTourney, true)
+    const stakeInBB = PokerGameUtils.getFormattedGameBalance(stake, gameBigBlind, true)
 
     const isOpponent = userSeatId !== seatId
 

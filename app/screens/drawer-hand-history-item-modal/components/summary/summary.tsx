@@ -9,6 +9,7 @@ import { CustomShadowedView, CustomText, CustomTouchableOpacity, Icon, OverlapCa
 
 import { makeStyles } from './summary.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
+import { PokerGameUtils } from '../../../poker-tables/poker-table-main/utils'
 
 const ITEM_HEIGHT = 115
 
@@ -67,7 +68,7 @@ const HandRecord = props => {
               <CustomText style={[styles.AmountText, !isWinning && styles.AmountTextLoss]}>
                 {convertNumberToCommasKLC(winLoss, true)}
                 <CustomText style={[styles.BbInfoText, !isWinning && styles.BbInfoTextLoss]}>
-                  {bigBlind ? `(${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})` : ''}
+                  {bigBlind ? `(${PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true)})` : ''}
                 </CustomText>
               </CustomText>
               <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
@@ -83,7 +84,6 @@ const HandRecord = props => {
 const HandRitRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const store = useStores()
   const {
     playerCards,
     winLoss,
@@ -155,7 +155,7 @@ const HandRitRecord = props => {
               <CustomText style={[styles.AmountText, !isWinning && styles.AmountTextLoss]}>
                 {convertNumberToCommasKLC(winLoss, true)}
                 <CustomText style={styles.BbInfoText}>
-                  {bigBlind ? `(${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})` : ''}
+                  {bigBlind ? `(${PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true)})` : ''}
                 </CustomText>
               </CustomText>
               <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>

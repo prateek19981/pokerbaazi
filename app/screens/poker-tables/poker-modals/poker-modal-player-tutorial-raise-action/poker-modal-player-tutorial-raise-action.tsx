@@ -16,8 +16,7 @@ import pulseLottie from './assets/pulse.json'
 
 import { PokerModalPlayerTutorialRaiseActionProps } from './poker-modal-player-tutorial-raise-action.props'
 import { styles } from './poker-modal-player-tutorial-raise-action.styles'
-import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
-import { TUTORIAL_Z_INDEX } from '../../poker-table-view-tutorial/poker-table-view-tutorial.config'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 const ALL_IN_LABEL = `All-in`
 const POT_LABEL = `Pot`
@@ -81,7 +80,7 @@ export const PokerModalPlayerTutorialRaiseAction: React.FunctionComponent<PokerM
     const raiseSliderRef = useRef(null)
     const raiseInputRef = useRef(null)
 
-    const isStackBB = (store.PokerTables.isBBTourneySelected && gameState.isTourney) || (store.PokerTables.isBBCashGameSelected && !gameState.isTourney)
+    const isStackBB = false
 
     const updateRaiseValue = (value) => {
       setRaiseValue(table?.isTourney ? parseInt(value) : value)
@@ -297,7 +296,7 @@ export const PokerModalPlayerTutorialRaiseAction: React.FunctionComponent<PokerM
                       value={`${
                         isValueMax
                           ? isPLO ? 'Max' : 'All in'
-                          : store.PokerTables.getFormattedBalance(raiseValue, gameState?.gameBigBlind, gameState?.isTourney)?.split('BB')[0]
+                          : PokerGameUtils.getFormattedGameBalance(raiseValue, gameState?.gameBigBlind, false)?.split('BB')[0]
                       }`}
                       onChangeText={onChangeText}
                       underlineColorAndroid={null}

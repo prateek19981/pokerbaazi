@@ -1,7 +1,7 @@
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Alert } from 'react-native'
 
 export const PokerGameUtils = {
@@ -155,6 +155,20 @@ export const PokerGameUtils = {
         isSng: gameState?.isSng,
         isTournament: gameState?.isTourney,
       })
+    }
+  },
+
+  getFormattedGameBalance: (balance: number, bigBlind: number, convertToBB = true, forceRound = false) => {
+    bigBlind = bigBlind || 1
+
+    if (convertToBB) {
+      if (balance && bigBlind) {
+        return convertNumberToCommasKLC((balance / bigBlind) || 0, false, true, forceRound) + 'BB'
+      } else {
+        return balance ? String(balance) : (bigBlind ? '0BB' : '0')
+      }
+    } else {
+      return balance ? convertNumberToCommasKLC(balance, false, true, forceRound) + '' : '0'
     }
   }
 

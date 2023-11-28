@@ -13,6 +13,7 @@ import { DrawerHandHistoryItemModalTopNavigator } from '../../navigation/hand-hi
 import { useNavigation } from '@react-navigation/core'
 import { HandReplayButton } from '../poker-table-replayer'
 import { makeStyles } from './drawer-hand-history-item-modal.styles'
+import { PokerGameUtils } from '../poker-tables/poker-table-main/utils'
 
 interface DrawerHandHistoryItemModalProps {
   route: {
@@ -85,7 +86,7 @@ export const DrawerHandHistoryItemModal = observer((props:DrawerHandHistoryItemM
           <View style={styles.TextInfoWrapper}>
             <View style={styles.RowCenter}>
               <CustomText style={[styles.CardInfoText, styles.IconTextRightMargin]}>{convertNumberToCommasKLC(winLoss, true)}</CustomText>
-              <CustomText style={styles.BbInfoText}>{bigBlind ? `(${store.PokerTables.getFormattedBalance(winLoss, bigBlind, false, true)})` : ''}</CustomText>
+              <CustomText style={styles.BbInfoText}>{bigBlind ? `(${PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true)})` : ''}</CustomText>
               <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.ArrowIcon}/>
             </View>
             <CustomText style={styles.CardInfoDescText}>Profit/Loss</CustomText>
