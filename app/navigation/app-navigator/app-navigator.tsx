@@ -737,7 +737,7 @@ const SwitchTabsNavigator = observer((props) => {
   useEffect(() => {
     if (store.AuthStore.isLoggedIn) {
       Sentry.setUser({ id: store.AuthStore.userId, username: store.AuthStore.userNickname })
-      ErrorHandler.setUser({ id: store.AuthStore.userId, username: store.AuthStore.userNickname })
+      ErrorHandler.setUser({ id: String(store.AuthStore.userId), username: store.AuthStore.userNickname })
     }
   }, [store.AuthStore.isLoggedIn])
 
