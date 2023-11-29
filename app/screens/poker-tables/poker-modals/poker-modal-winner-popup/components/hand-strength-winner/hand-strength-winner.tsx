@@ -1,0 +1,31 @@
+import React, { FunctionComponent, memo } from 'react'
+import { View } from 'react-native'
+import { HandStrengthWinnerProps } from './hand-strength-winner.props'
+import { CustomLottieView, CustomText } from '@components'
+import { styles } from '../../poker-modal-winner-popup.styles'
+import { HeaderContainer } from '../header-container/header-container'
+import { WinnerInfoDetails } from '../winner-info-details/winner-info-details'
+import Trophy from '../../assets/trophy.json'
+
+const HandStrengthWinnerComponent: FunctionComponent<HandStrengthWinnerProps> = (props) => {
+  const { lottieRef, userNickname, avatarImage, winnerData } = props
+
+  return (
+    <>
+      <CustomLottieView ref={lottieRef} style={styles.Trophy} source={Trophy} autoPlay={false} loop={false} />
+      <View style={styles.PopupContainer}>
+        <HeaderContainer headerText={'You have just hit a'} />
+        <WinnerInfoDetails
+          avatarImage={avatarImage}
+          winnerData={winnerData}
+          userNickname={userNickname}
+          subHeaderText1={winnerData.handStrength}
+          subHeaderText2={''}
+        />
+        <CustomText style={[styles.WinnerInfoText, styles.WinnerInfoTextBold]}>{winnerData.message}</CustomText>
+      </View>
+    </>
+  )
+}
+
+export const HandStrengthWinner = memo(HandStrengthWinnerComponent)

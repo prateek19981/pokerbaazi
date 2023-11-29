@@ -625,6 +625,11 @@
     "downloadFailed": "Invoice download failed"
   },
 
+  "winnerImage": {
+    "downloadSuccess": "Image successfully downloaded",
+    "downloadFailed": "Image download failed"
+  },
+
   "commonMessages": {
     "maximumTableOpened": "Maximum Tables Opened",
     "3TablesAllowed": "You are only allowed to open 3 tables at a time",

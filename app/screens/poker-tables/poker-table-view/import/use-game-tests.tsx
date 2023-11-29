@@ -13,6 +13,7 @@ import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-v
 import { PlayerPoints, SeatShiftAnimationType, StaticPoint, AnimatedPoint, FloatingPoint } from './use-game-points'
 import { getPointCoordinates } from './use-game-points-native'
 import { LayoutType } from './use-game-points-layout'
+import { WinnerDataInterface } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 
 let userSeatId = 0
 
@@ -559,6 +560,30 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     }
     table.c.fireAnimationEvent('table-player-action-show', params)
   }
+  const bigRank: WinnerDataInterface = {
+    handStrength: 'Straight Flush',
+    message: 'Big Rank',
+    potAmount: 1200,
+    handId: '123456',
+    smallBlind: 100,
+    bigBlind: 200,
+    gameId: 1
+  }
+
+  const bigPot: WinnerDataInterface = {
+    handStrength: '',
+    message: 'Big Pot',
+    potAmount: 200000,
+    handId: '987654',
+    smallBlind: 100,
+    bigBlind: 200,
+    gameId: 17
+  }
+
+  const winnerPopupShow = (data) => {
+    modals.winnerPopup?.current?.show(data)
+  }
+
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -569,12 +594,15 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" />
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(bigRank)} title="Winner Big Rank" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(bigPot)} title="Winner Big Pot" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} /> */}
         {/* <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

@@ -25,6 +25,7 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 import { tableBackgrounds, tableDesks } from '../assets'
 import { colors } from '@theme'
 import { PokerGameUtils } from '../../poker-table-main/utils'
+import { WinnerDataInterface } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 
 export const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
 
@@ -1093,6 +1094,46 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           )?.catch(onCatch)
         } else {
           blocks.emoji?.current?.getByIndex(params.emojiSeatId)?.show(params.emojiId, params.emojiSeatId === gameState?.userSeatId)?.catch(onCatch)
+        }
+      } else if (event === 'table-winner-popup-show') {
+        const { userWinType, winningInBB } = params
+        const { handDetails, winningBestHandRank, showWinnerPopups, minimumWinningsInBB } = store.AppStaticConfigStore.gameTableConfig
+
+        const minWinInBBByGameId = minimumWinningsInBB ? Number(minimumWinningsInBB[table?.gameId] || 500) : 500
+        const response: WinnerDataInterface = {
+          handStrength: userWinType?.winType,
+          message: '',
+          handId: gameState.gameHandId,
+          potAmount: gameState.gameTotalPotAmount,
+          smallBlind: gameState.gameSmallBlind,
+          bigBlind: gameState.gameBigBlind,
+          gameId: gameState.gameId,
+        }
+
+        if (showWinnerPopups) {
+          if (response.handStrength) {
+            let formattedHand = response.handStrength?.replaceAll(' ', '_').toLowerCase()
+
+            // Show the best hand strength out of the two in RIT format
+            if (userWinType?.winTypeRIT) {
+              const formattedHandRIT = userWinType?.winTypeRIT?.replaceAll(' ', '_').toLowerCase()
+
+              if (handDetails[formattedHandRIT]?.rank <= handDetails[formattedHand]?.rank) {
+                formattedHand = formattedHandRIT
+                response.handStrength = userWinType?.winTypeRIT
+              }
+            }
+
+            if (handDetails[formattedHand]?.rank <= winningBestHandRank) {
+              response.message = handDetails[formattedHand]?.message
+              modals.winnerPopup?.current?.show(response)
+              return
+            }
+          }
+
+          if (!gameState?.isTourney && minWinInBBByGameId && winningInBB >= minWinInBBByGameId) {
+            modals.winnerPopup?.current?.show(response)
+          }
         }
       } else if (event === 'table-winner-show') {
         params?.winnerInfo?.forEach((winner, winnerIndex) => {

@@ -1,7 +1,10 @@
+import { GAME_ID } from '@constants'
 import { RoomHandler } from '../../connector'
 import { TABLE_EVENT } from '../sfs-connector-methods'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { TableConnector } from '@services'
+
+const WINNER_POPUP_TIMEOUT = 2000 // the delay to show the winner popup after legacy winner animation
 
 function getUserInfo(this:RoomHandler, username:string) {
   const user = this.userList.find(_user => _user.username === username)
@@ -73,6 +76,7 @@ async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
     const collectChips: any = {}
     const stopSpinner: any = {}
     const hideState: any = {}
+    let timeout: any = {}
 
     const winTypeInfo = getWinTypeInfo.call(this, response)
     const winnerInfo = getWinnerInfo.call(this, response)
@@ -108,6 +112,25 @@ async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
     })
 
     this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
+
+    // process if the user is winner
+    const userWinType = winTypeInfo?.winTypeInfo?.find(win => win.seatId === this.gameState.userSeatId)
+    const userWinner = winnerInfo?.winnerInfo?.find(win => win.seatId === this.gameState.userSeatId)
+
+    // do not show the popup when the pot is split
+    const showWinnerPopup = winnerInfo?.winnerInfo?.length === 1 && userWinType && userWinner && GAME_ID[`${this.gameState.gameId}`]
+    if (showWinnerPopup) {
+      const winnerData = {
+        userWinType,
+        winningInBB: this.gameState.gameTotalPotAmount / this.gameState.gameBigBlind
+      }
+
+      // show the popup with delay of 2 seconds
+      clearTimeout(timeout)
+      timeout = setTimeout(() => {
+        this.fireAnimationEvent('table-winner-popup-show', winnerData)
+      }, WINNER_POPUP_TIMEOUT)
+    }
 
     // this event will be used show new feature (hand replayer) animation on game table
     if (this.gameState.userSeated) {

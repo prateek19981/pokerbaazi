@@ -1,0 +1,125 @@
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
+import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+
+export const styles = StyleSheet.create({
+
+  Modal: {
+    zIndex: Z_INDEX_MODALS.WINNER_CONGRATS_POPUP,
+    elevation: Z_INDEX_MODALS.WINNER_CONGRATS_POPUP * 2,
+  } as ViewStyle,
+
+  ModalContainer: {
+    bottom: 0.05 * Device.screenHeight,
+  } as ViewStyle,
+
+  PopupContainer: {
+    width: Device.tableWidth,
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+    zIndex: Z_INDEX_MODALS.WINNER_CONGRATS_POPUP,
+    bottom: -0.1 * Device.screenHeight,
+  } as ViewStyle,
+
+  CloseButton: {
+    backgroundColor: colors.palette.black42,
+    bottom: 0,
+    marginTop: 10,
+    padding: 8,
+    height: 42,
+    width: 42,
+    borderWidth: 1,
+    borderColor: colors.palette.greyA6A,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+    zIndex: Z_INDEX_MODALS.WINNER_CONGRATS_POPUP,
+    elevation: Z_INDEX_MODALS.WINNER_CONGRATS_POPUP * 2,
+  } as ViewStyle,
+
+  CloseImage: {
+    width: 12,
+    height: 12,
+  } as ImageStyle,
+
+  ShareView: {
+    height: 0.6 * Device.screenHeight,
+    alignItems: 'center',
+    backgroundColor: colors.palette.black75,
+  } as ViewStyle,
+
+  ShareViewCapturing: {
+  } as ViewStyle,
+
+  CongratulationsPopup: {
+    position: 'absolute',
+    width: 0.95 * Device.tableWidth,
+    height: '100%',
+    resizeMode: 'contain',
+    zIndex: Z_INDEX_MODALS.WINNER_CONGRATS_POPUP,
+    bottom: -0.07 * Device.screenHeight,
+  } as ImageStyle,
+
+  LightsCelebration: {
+    position: 'absolute',
+    zIndex: 0,
+    bottom: Device.isIOS ? 50 : 70,
+    width: Device.tableWidth,
+  } as ImageStyle,
+
+  Trophy: {
+    height: 0.35 * Device.screenHeight,
+    position: 'absolute',
+    zIndex: 0,
+    top: -(Device.isIOS ? 20 : 30),
+  } as ImageStyle,
+
+  Chip: {
+    height: 0.35 * Device.screenHeight,
+    position: 'absolute',
+    zIndex: 0,
+    top: -(Device.isIOS ? 12.5 : 17.5),
+  } as ImageStyle,
+
+  CoinsContainer: {
+    flexDirection: 'row',
+    position: 'absolute',
+    width: 0.8 * Device.tableWidth,
+    justifyContent: 'space-between',
+    top: 0.1375 * Device.screenHeight,
+    zIndex: 100,
+  } as ViewStyle,
+
+  Coins: {
+    width: 60,
+    height: 40,
+  } as ImageStyle,
+
+  SparklesCelebration: {
+    bottom: 0.18 * Device.screenHeight,
+    position: 'absolute',
+  } as ImageStyle,
+
+  WinnerInfoText: {
+    marginTop: 10,
+    marginBottom: 20,
+    marginHorizontal: 56,
+    color: colors.palette.yellowFFEC,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    textAlign: 'center',
+  } as TextStyle,
+
+  WinnerInfoTextBold: {
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  ActionButtons: {
+    flexDirection: 'row',
+    justifyContent: 'center'
+  } as ViewStyle,
+
+})

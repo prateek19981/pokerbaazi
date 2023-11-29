@@ -40,6 +40,7 @@ export const gameTableComponentsConfig = {
   modalGameInfo: true,
   modalStraddleTable: true,
   modalHandId: true,
+  modalWinnerPopup: true,
   modalRabbitTable: true,
   modalEvChopAction: true,
 

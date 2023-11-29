@@ -221,7 +221,9 @@ export const Z_INDEX_MODALS = {
 
   COMMON_MODAL: 21,
 
-  TABLE_LOGS: 21
+  TABLE_LOGS: 21,
+
+  WINNER_CONGRATS_POPUP: 22,
 
 }
 

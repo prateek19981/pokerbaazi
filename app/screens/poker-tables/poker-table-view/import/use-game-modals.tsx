@@ -30,6 +30,7 @@ import {
   PokerModalEVChopAction,
   PokerModalGameMessage,
   PokerModalRabbit,
+  PokerModalWinnerPopup
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { useStores } from '@models'
@@ -75,6 +76,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     tableInfo: useRef<Blocks>(null),
     evChopAction: useRef<Blocks>(null),
     gameMessage: useRef<Blocks>(null),
+    winnerPopup: useRef<Blocks>(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -117,6 +119,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalRabbitTable) && <PokerModalRabbit ref={modals.rabbit} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalFindingOpponents) && table.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
       {/* {(Device.isRelease || gameTableComponentsConfig.modalZoomBuyIn) && table.isZoom && <LobbyBuyInModal ref={modals.zoomBuyIn}/>} */}
+      {(Device.isRelease || gameTableComponentsConfig.modalWinnerPopup) && table.newGameEngine && !table.isTableAllInFold && <PokerModalWinnerPopup ref={modals.winnerPopup} table={table} />}
 
       {(Device.isRelease || gameTableComponentsConfig.modalUserPostBlinds) && !table.isTourney && !table.isZoom && <PokerModalPlayerPostBlinds ref={modals.postBlinds} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalJoinWaitingList) && !table.isTourney && !table.isZoom && <PokerModalJoinWaitingList ref={modals.joinWaitingList} buyInRef={modals.buyIn} table={table} handleJoinSimilarTable={handleJoinSimilarTable} />}

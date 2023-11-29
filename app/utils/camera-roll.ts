@@ -1,8 +1,8 @@
-import { CameraRoll } from '@react-native-camera-roll/camera-roll'
+import { CameraRoll, SaveToCameraRollOptions } from '@react-native-camera-roll/camera-roll'
 
-const save = (uri: string) => {
+const save = (uri: string, options?: SaveToCameraRollOptions) => {
   return new Promise((resolve, reject) => {
-    CameraRoll.save(uri).then(res => {
+    CameraRoll.save(uri, options).then(res => {
       resolve(res)
     }).catch(e => {
       reject(e)

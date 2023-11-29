@@ -882,6 +882,16 @@ export const images = {
   'heart_empty': getSource(require('../../components/total-amount-bottom-sheet-gst/assets/heart.webp')),
   'heart_empty_dark': getSource(require('../../components/total-amount-bottom-sheet-gst/assets/heart-empty-dark.webp')),
 
+
+  'image_winner_congratulations': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/congratulation/congratulations_popup.webp')),
+  'image_winner_share': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/share/share.webp')),
+  'image_winner_save_to_gallery': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/save-to-gallery/save_to_gallery.webp')),
+  'image_winner_share_button': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/share-button/share_cta.webp')),
+  'image_winner_supporter_left': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/supporter-left/supporter_left.webp')),
+  'image_winner_supporter_right': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/supporter-right/supporter_right.webp')),
+  'image_winner_coins_left': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/coins-left/coins_left.webp')),
+  'image_winner_coins_right': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/coins-right/coins_right.webp')),
+
   // poker shuffled
 
   'nps_bronze': getSource(require('../../components/poker-shuffled-modal/assets/nps-medals/nps-bronze.webp')),

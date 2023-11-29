@@ -1,3 +1,58 @@
 export const gameTableConfig = {
-  showStraddleInMenu: true
+  showStraddleInMenu: true,
+  showWinnerPopups: true,
+  winningBestHandRank: 2, // NOTE: please put up the rank accordingly, Royal Flush holding rank 1
+  minimumWinningsInBB: {
+    "1": 200,
+    "2": 200,
+    "17": 200,
+    "18": 200,
+    "20": 200,
+    "21": 200
+  },
+  // TODO: this function holds the relevant details of each hand;
+  // at later stage, we need to ask the Server to keep the strings same all across
+  handDetails: {
+    'high_card': {
+      rank: 10,
+      message: "Here is a combination that's making you high if not more!"
+    },
+    'one_pair': {
+      rank: 9,
+      message: "Here is a combination that's making you one special if not more!"
+    },
+    'two_pair': {
+      rank: 8,
+      message: "Here is a combination that's making you too special if not more!"
+    },
+    'three_of_a_kind': {
+      rank: 7,
+      message: "Here is a combination that's making you three times special if not more!"
+    },
+    'straight': {
+      rank: 6,
+      message: "Here is a combination that's making you straight if not more!"
+    },
+    'flush': {
+      rank: 5,
+      message: "Here is a combination that's making you blush if not more!"
+    },
+    'full_house': {
+      rank: 4,
+      message: "Here is a combination that's making you full if not more!"
+    },
+    'four_of_a_kind': {
+      rank: 3,
+      message: "Here is a combination that's making you four times special if not more!"
+    },
+    'straight_flush': {
+      rank: 2,
+      message: "Like a shooting star, this is a rare sight straight from the poker gods!"
+    },
+    'royal_flush': {
+      rank: 1,
+      message: "You just made a Royal entry to the Poker Hall of Fame!"
+    },
+  }
+
 }

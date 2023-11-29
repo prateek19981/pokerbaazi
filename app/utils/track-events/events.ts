@@ -395,6 +395,10 @@ export const TRACK_EVENTS = {
   DOWNLOAD_INVOICE: 'download_invoice',
   DEPOSIT_LIKE_BUTTON_CLICKED: 'deposit_like_button_clicked',
 
+  // Winner-Popups events
+  WINNER_HAND_STRENGTH_POPUP: 'winner_hand_strength_popup',
+  WINNER_BIG_POT_POPUP: 'winner_big_pot_popup',
+
   // Hyperverge kyc event
   KYC_STARTED: 'kyc_started',
   KYC_SHIELD_CLICKED: 'kyc_shield_clicked',
