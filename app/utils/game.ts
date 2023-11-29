@@ -1,3 +1,4 @@
+import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { GAME_LIST_TYPE } from '@constants'
 import { GameState } from '../screens/poker-tables/poker-table-main/poker-table-main-state'
 
@@ -12,4 +13,20 @@ export const getGameListType = (gameState: GameState) => {
     else if (gameState?.isTourney) return GAME_LIST_TYPE.TOURNAMENT
   }
   return GAME_LIST_TYPE.CASH_GAME
+}
+
+export const getFormattedBalance = (balance: number, bigBlind: number, isStackBB: boolean, forceBB = false) => {
+  bigBlind = bigBlind || 1
+
+  if (balance) {
+    if (bigBlind && (isStackBB || forceBB)) {
+      return convertNumberToCommasKLC(balance / bigBlind, false, true, false) + 'BB'
+    } else {
+      return convertNumberToCommasKLC(balance, false, true, false) + ''
+    }
+  } else if (forceBB) {
+    return bigBlind ? '0BB' : '0'
+  }
+
+  return '0'
 }

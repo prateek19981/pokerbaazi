@@ -1,6 +1,6 @@
 import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
-import { COIN_TYPE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
+import { COIN_TYPE, FLOP_STATE, GAME_ID, GAME_TYPE, NUMBER_OF_CARDS } from '@constants'
 import { ACTION_ID, HAND_RANK } from '../../constants'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { sfsLoginDetails } from '../../sfs-login-details'
@@ -101,7 +101,7 @@ function getOpenCardsInfo(this: RoomHandler, params: any) {
 
 function getFlopStateInfo(this: RoomHandler, params: any) {
   const openCards = getOpenCardsInfo.call(this, params)
-  return openCards.length > 0 ? 'postFlop' : 'preFlop'
+  return openCards.length > 0 ? FLOP_STATE.POST_FLOP : FLOP_STATE.PRE_FLOP
 }
 
 function getGameNumberOfCards(this:RoomHandler) {
@@ -273,26 +273,40 @@ function getDealerSeatIdInfo(this: RoomHandler, params: any) {
   return params.gameInitResponseData ? params.gameInitResponseData.dealerSeatId - 1 : -1
 }
 
-function getTurnInfo(this: RoomHandler, params: any) {
-  if (params.userTurnResponseData) {
-    const result: any = { }
-    const actionList = params.userTurnResponseData.userTurnOptions
-    result.callAmount = this.parseFloat(actionList[ACTION_ID['Call']])
-    result.fold = actionList[ACTION_ID["Fold"]] === null
-    result.check = actionList[ACTION_ID["Check"]] === null
-    result.allIn = actionList[ACTION_ID['AllIn']] === null
-
-    if (actionList[ACTION_ID["Raise"]]) {
-      const raiseAmount = actionList[ACTION_ID['Raise']]
-      result.raise = {
-        min: this.parseInt(raiseAmount[0]),
-        max: this.parseInt(raiseAmount[1], raiseAmount[0]),
-        roundMaxBet: this.parseFloat(params.userTurnResponseData.roundMaxBet),
-        totalPotAmount: this.parseFloat(params.userTurnResponseData.totalPot),
-      }
-    } else {
-      result.raise = null
+function getTurnInfo(this: RoomHandler, params: any, currentUser: any) {
+  const response = params.userTurnResponseData
+  if (response?.userTurnOptions) {
+    const result: any = {
+      callAmount: null,
+      fold: false,
+      check: false,
+      timestamp: null,
+      allIn: null,
+      roundMaxBet: 0,
+      totalPotAmount: 0,
+      raiseMax: 0,
+      raiseMin: 0,
+      isPotOpen: false,
+      gameBigBlind: 0,
+      userBalance: currentUser?.stake || 0,
     }
+    const actionList = response.userTurnOptions
+    result.callAmount = this.parseFloat(actionList[ACTION_ID.Call])
+    result.fold = actionList[ACTION_ID.Fold] === null
+    result.check = actionList[ACTION_ID.Check] === null
+    result.allIn = actionList[ACTION_ID.AllIn] === null
+
+    if (actionList[ACTION_ID.Raise]) {
+      const raiseAmount = actionList[ACTION_ID.Raise]
+      result.raiseMin = this.parseInt(raiseAmount[0])
+      result.raiseMax = this.parseInt(raiseAmount[1], raiseAmount[0])
+    }
+
+    result.roundMaxBet = this.parseFloat(response.roundMaxBet)
+    result.totalPotAmount = this.parseFloat(response.totalPot)
+    result.gameBigBlind = this.roomProperties.bigBlind
+    const flopState = getFlopStateInfo.call(this, params)
+    result.isPotOpen = !!result.callAmount || this.parseBool(response.preFlopState) || flopState === FLOP_STATE.PRE_FLOP
     result.timestamp = params.timestamp
     return result
   }
@@ -626,7 +640,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const flopState = getFlopStateInfo.call(this, params)
     const dealSeatId = getDealerSeatIdInfo.call(this, params)
     const handStrengthInfo = getHandStrengthInfo.call(this, params)
-    const userTurnOptions = getTurnInfo.call(this, params)
     const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, params)
     const postBlinds = getPostBlindInfo.call(this, params)
     const reservedSeats = getReservedSeats.call(this, params)
@@ -638,8 +651,6 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const waitingListDetails = getWaitingListInfo.call(this, params)
     const userBestHandInfo = getUserBestHandInfo.call(this, params)
     const playerStatus = getPlayerStatus.call(this, params)
-
-    const { isJoinSimilarTableAllowed, maxTablesPerUser } = getJoinSimilarData.call(this, params)
 
     const {
       userSeated,
@@ -681,9 +692,12 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
 
+    const availableExtraTime = getUserExtraTimer.call(this, params)
+
     const currentUser = userSeats.seats.find(user => user.seatId === userSeatId)
 
-    const availableExtraTime = getUserExtraTimer.call(this, params)
+    const { isJoinSimilarTableAllowed, maxTablesPerUser } = getJoinSimilarData.call(this, params)
+    const userTurnOptions = getTurnInfo.call(this, params, currentUser)
 
     const reJoinState = {
       isAutoSitout,

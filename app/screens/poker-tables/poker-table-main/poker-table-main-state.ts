@@ -155,6 +155,10 @@ export class GameState {
 
   seatId = null
 
+  get currentUser(): any {
+    return this.userSeats.find(user => this.userSeatId === user.seatId)
+  }
+
   setGameState = this.setState
   // TODO - Handle notes using only one variable either userNotes or playerUserNotes
   updatePlayerUserNotes({ _userNotes, _playerUserNotes } : Notes) {

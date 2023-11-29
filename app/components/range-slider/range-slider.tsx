@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Animated, View } from 'react-native'
 import debounce from 'lodash/debounce'
 
@@ -13,7 +13,7 @@ import { styles } from './range-slider.styles'
 
 const GESTURE_INACTIVE_STATES = [State.UNDETERMINED, State.CANCELLED, State.FAILED, State.END]
 
-const normalizeSliderMax = (min, max, step) => {
+const normalizeSliderMax = (min:number, max:number, step:number) => {
   const normalisedValue = min + Math.ceil((max - min) / step) * step
   return normalisedValue > max ? max : normalisedValue
 }
@@ -152,19 +152,19 @@ export const RangeSliderAnimated = React.memo(
       [type, horizontal, getValueFromCoordinate, _onSelectedRangeChange, _roundDigits, _onValueChange]
     )
 
-    const onMaxRangeGestureEvent = useRef(
+    const onMaxRangeGestureEvent = useMemo(() => (
       Animated.event([{ nativeEvent: { translationX: animatedRangeMaxX, translationY: animatedRangeMaxY } }], {
         useNativeDriver: true,
         listener: maxRangeGestureEventListener,
-      }),
-    ).current
+      })
+    ), [minRangeGestureEventListener])
 
-    const onMinRangeGestureEvent = useRef(
+    const onMinRangeGestureEvent = useMemo(() => (
       Animated.event([{ nativeEvent: { translationX: animatedRangeMinX, translationY: animatedRangeMinY } }], {
         useNativeDriver: true,
         listener: minRangeGestureEventListener,
-      }),
-    ).current
+      })
+    ), [minRangeGestureEventListener])
 
     const onTapGestureEvent = ({ nativeEvent: { x, y, oldState } }) => {
       if (oldState === State.ACTIVE) {
@@ -298,7 +298,7 @@ export const RangeSliderAnimated = React.memo(
       }
     }
 
-    const setValue = useCallback((newValue) => {
+    const setValue = useCallback((newValue: number) => {
       if (!newValue && newValue !== 0) Logger.error('Value is required')
 
       if (!isGestureActive.current) {
@@ -320,7 +320,7 @@ export const RangeSliderAnimated = React.memo(
       }
     }, [animatedRangeMinX, animatedRangeMinY, horizontal, value, pointToValueRatio.current])
 
-    const setSliderRange = useCallback((sliderMin, sliderMax) => {
+    const setSliderRange = useCallback((sliderMin:number, sliderMax:number) => {
       if (sliderMax === 0 && sliderMin === 0) {
         return
       }

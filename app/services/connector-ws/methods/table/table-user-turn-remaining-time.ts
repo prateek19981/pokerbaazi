@@ -1,5 +1,6 @@
 import { TableConnector } from '@services'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { FLOP_STATE } from '@constants'
 
 function getTimerName(this: TableConnector, response: any) {
   const source = response.classObj
@@ -33,8 +34,16 @@ function getTurnInfo(this: TableConnector, response: any) {
       callAmount: null,
       fold: false,
       check: false,
-      raise: { },
-      timestamp: null
+      allIn: null,
+      raiseMax: 0,
+      raiseMin: 0,
+      roundMaxBet: 0,
+      totalPotAmount: 0,
+      isPotOpen: false,
+      gameBigBlind: 0,
+      currentBetAmount: 0,
+      timestamp: null,
+      userBalance: 0
     }
 
     const actionList = source.showList
@@ -43,15 +52,15 @@ function getTurnInfo(this: TableConnector, response: any) {
     result.check = this.parseBool(actionList.check)
 
     if (this.parseBool(actionList.raised)) {
-      result.raise = {
-        min: actionList.scrollMinVal,
-        max: actionList.scrollMaxVal,
-        roundMaxBet: source.roundMaxBet,
-        totalPotAmount: source.totalPotAmount
-      }
-    } else {
-      result.raise = null
+      result.raiseMin = actionList.scrollMinVal
+      result.raiseMax = actionList.scrollMaxVal
     }
+    result.roundMaxBet = source.roundMaxBet
+    result.totalPotAmount = source.totalPotAmount
+    result.gameBigBlind = this.parseFloat(source.bigBlind) || this.gameState.gameBigBlind
+    result.currentBetAmount = this.parseFloat(source.currentBetAmount ?? (result.roundMaxBet - result.callAmount))
+    result.isPotOpen = !!result.callAmount || this.parseBool(source.preFlopState) || this.gameState.flopState === FLOP_STATE.PRE_FLOP
+    result.userBalance = this.gameState.currentUser?.stake || 0
 
     return result
   }

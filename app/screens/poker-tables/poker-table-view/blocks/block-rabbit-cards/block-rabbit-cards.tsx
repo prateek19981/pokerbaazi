@@ -11,7 +11,7 @@ import { CustomImage, CustomLottieView, CustomPressable, CustomText, ReanimatedC
 import LottieTapToReveal from './assets/tap-to-reveal.json'
 import { useStores } from '@models'
 import { DURATION_TYPE } from '../../poker-table-view.config'
-import { getGameListType } from '../../../../../utils/game-list-type'
+import { getGameListType } from '../../../../../utils/game'
 
 const size = BlockCardSize.Larger
 const cardSizeStyle = {

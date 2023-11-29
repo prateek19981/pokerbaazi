@@ -58,6 +58,7 @@ export const styles = StyleSheet.create({
     borderWidth: 2,
     width: 80,
     marginBottom: 5,
+    height: 40,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -113,11 +114,11 @@ export const styles = StyleSheet.create({
   InputContainer: {
     borderBottomWidth: 0,
     paddingHorizontal: 0,
-    height: 40,
-    minWidth: 10,
     fontSize: 16,
     fontFamily: fonts.regular,
     color: colors.palette.yellow0B,
+    textAlign: 'center',
+    minWidth: 10,
   } as ViewStyle,
 
   InputText: {

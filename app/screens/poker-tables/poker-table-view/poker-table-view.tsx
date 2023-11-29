@@ -10,6 +10,8 @@ import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
+import { useGameTests } from './import/use-game-tests'
+
 import { tableBackgrounds, tableDesks } from './assets'
 
 import { PokerTableViewProps } from './poker-table-view.props'
@@ -23,12 +25,18 @@ import { TableRemoveChipsButton } from './components/table-remove-chips/table-re
 import { CustomImage, CustomPressable } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
 import { GameVariants, TOURNEY_TYPE } from '@constants'
-import { getGameListType } from '../../../utils/game-list-type'
+import { getGameListType } from '../../../utils/game'
 import { TableMissionsProgressButton } from './components/table-missions/table-missions-progress-button/table-missions-progress-button'
 import { TableInfoButton } from './components/table-info-button/table-info-button'
 import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
 
 const PERIMETER_POINTS_COUNT = 100
+
+const TableDebugButtons = ({ points, blocks, modals, table }) => {
+
+  const tests = useGameTests(points, blocks, modals, table)
+  return tests.renderButtons()
+}
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo(props => {
 
@@ -42,7 +50,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
   const modals = useGameModals(table, sharedComponents, handleJoinSimilarTable)
   const blocks = useGameBlocks(table, points, modals, sharedComponents)
   const events = useGameEvents(table, points, blocks, modals, sharedComponents)
-  // const tests = useGameTests(points, blocks, modals, table)
   const appStateRef = useRef(AppState.currentState)
   const appMinimizeTime = useRef(null)
   const appMaximizeTime = useRef(null)
@@ -482,9 +489,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         <TableChatButton sharedComponents={sharedComponents} table={table}/>
         <TableTopUpButton sharedComponents={sharedComponents} table={table} />
         <TableRemoveChipsButton sharedComponents={sharedComponents} table={table} />
-
-        {/* {Device.isDebug ? tests.renderButtons() : null} */}
-
+        {Device.isDebug ? <TableDebugButtons table={table} points={points} blocks={blocks} modals={modals}/> : null}
       </CustomPressable>
 
       {modals.renderModals()}

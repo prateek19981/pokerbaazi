@@ -1,5 +1,6 @@
 import React, { ForwardedRef, forwardRef } from 'react'
 import { Animated, StyleSheet, TextInput, TextInputProps } from 'react-native'
+import Reanimated from 'react-native-reanimated'
 
 import { fonts } from '@theme'
 import AnimatedProps = Animated.AnimatedProps
@@ -21,3 +22,5 @@ export const CustomAnimatedTextInput = forwardRef((props: AnimatedProps<TextInpu
   const { style, ...rest } = props
   return <AnimatedTextInput style={[styles.Default, style]} ref={ref} {...rest} />
 })
+
+export const CustomReanimatedTextInput = Reanimated.createAnimatedComponent(TextInput)

@@ -36,7 +36,7 @@ import { ErrorHandler, Logger } from '@services'
 import { PokerModalBuyInComponentProps, PokerModalBuyInProps } from './poker-modal-buy-in.props'
 import { styles } from './poker-modal-buy-in.styles'
 import { PokerGameUtils } from '../../poker-table-main/utils'
-import { getGameListType } from '../../../../utils/game-list-type'
+import { getGameListType } from '../../../../utils/game'
 import { BUY_IN_OPTIONS } from '../../../../models/poker-tables'
 
 const items = [
@@ -408,7 +408,6 @@ const PokerModalBuyInComponent = memo(forwardRef((props: PokerModalBuyInComponen
       bigBlind: gameBigBlind,
       screenName: store.NavigationState.currentRouteName || "",
     })
-    console.log({ isPracticeGame })
     if (isPracticeGame) {
       store.CashierStore.claimPracticeChips()
     } else {

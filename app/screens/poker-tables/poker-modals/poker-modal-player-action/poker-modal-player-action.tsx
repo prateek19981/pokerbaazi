@@ -166,7 +166,7 @@ export const PokerModalPlayerAction: React.FunctionComponent<PokerModalPlayerAct
           {actionData?.allIn ? (
             <ActionButton title={'All In'} onPress={onAllIn} customStyle={styles.ButtonCall} />
           ) : null}
-          {actionData?.raise ? (
+          {actionData?.raiseMax ? (
             <ActionButton title={'Raise'} onPress={onRaisePress} customStyle={styles.ButtonRaise} />
           ) : null}
         </Animated.View>

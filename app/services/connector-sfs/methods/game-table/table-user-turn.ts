@@ -2,6 +2,7 @@ import { RoomHandler } from '../../connector'
 import { ACTION_ID } from '../../constants'
 import { TABLE_EVENT } from '../sfs-connector-methods'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { FLOP_STATE } from '@constants'
 
 function getTimerName(this: RoomHandler, response: any) {
   if (response.timerName === 'extraTimer') {
@@ -30,35 +31,37 @@ function getCurrentUserSeatId(this: RoomHandler, response: any) {
 
 function getTurnInfo(this: RoomHandler, response: any) {
   if (response.userTurnOptions) {
-    const result = {
+    const result: any = {
       callAmount: null,
       fold: false,
       check: false,
-      raise: {},
       timestamp: null,
-      allIn: null
+      allIn: null,
+      roundMaxBet: 0,
+      totalPotAmount: 0,
+      raiseMax: 0,
+      raiseMin: 0,
+      isPotOpen: false,
+      gameBigBlind: 0,
+      userBalance: 0
     }
-
-    // TODO: just for testing purpose, passed hardcoded value
-    // response.userTurnOptions['6'] = null
-
     const actionList = response.userTurnOptions
-    result.callAmount = this.parseFloat(actionList[ACTION_ID['Call']])
-    result.fold = actionList[ACTION_ID['Fold']] === null
-    result.check = actionList[ACTION_ID['Check']] === null
-    result.allIn = actionList[ACTION_ID['AllIn']] === null
+    result.callAmount = this.parseFloat(actionList[ACTION_ID.Call])
+    result.fold = actionList[ACTION_ID.Fold] === null
+    result.check = actionList[ACTION_ID.Check] === null
+    result.allIn = actionList[ACTION_ID.AllIn] === null
 
-    if (actionList[ACTION_ID['Raise']]) {
-      const raiseAmount = actionList[ACTION_ID['Raise']]
-      result.raise = {
-        min: this.parseInt(raiseAmount[0]),
-        max: this.parseInt(raiseAmount[1], raiseAmount[0]),
-        roundMaxBet: this.parseFloat(response.roundMaxBet),
-        totalPotAmount: this.parseFloat(response.totalPot),
-      }
-    } else {
-      result.raise = null
+    if (actionList[ACTION_ID.Raise]) {
+      const raiseAmount = actionList[ACTION_ID.Raise]
+      result.raiseMin = this.parseInt(raiseAmount[0])
+      result.raiseMax = this.parseInt(raiseAmount[1], raiseAmount[0])
     }
+
+    result.roundMaxBet = this.parseFloat(response.roundMaxBet)
+    result.totalPotAmount = this.parseFloat(response.totalPot)
+    result.gameBigBlind = this.roomProperties.bigBlind
+    result.isPotOpen = !!result.callAmount || this.parseBool(response.preFlopState) || this.gameState.flopState === FLOP_STATE.PRE_FLOP
+    result.userBalance = this.gameState.currentUser?.stake || 0
     result.timestamp = response.timestamp
     return result
   }

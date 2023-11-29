@@ -78,7 +78,7 @@ async function gameRaiseAction(this: TableConnector, betAmount: number) {
     'RaiseRequest', {
       roomId: this.roomId,
       gameType: this.gameType,
-      betAmount: betAmount - this.gameState?.currentBetAmount,
+      betAmount,
       sessionId: session.SESSION_ID,
     }
   )

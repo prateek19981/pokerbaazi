@@ -1,5 +1,5 @@
 import { translate } from '@translate'
-import { COIN_TYPE, GAME_ID, NUMBER_OF_CARDS } from '@constants'
+import { CARD_SUITS, COIN_TYPE, FLOP_STATE, GAME_ID, NUMBER_OF_CARDS } from '@constants'
 import { Logger, ErrorHandler } from '@services'
 import { TableConnector } from '../../connector'
 
@@ -17,26 +17,26 @@ function getCardRank(this: TableConnector, rank: string) {
 }
 
 function getCardSuit(this: TableConnector, suit: string) {
-  if (suit === 'heart') return 'H'
-  else if (suit === 'spade') return 'S'
-  else if (suit === 'club') return 'C'
-  else if (suit === 'diamond') return 'D'
+  if (suit === CARD_SUITS.HEART) return 'H'
+  else if (suit === CARD_SUITS.SPADE) return 'S'
+  else if (suit === CARD_SUITS.CLUB) return 'C'
+  else if (suit === CARD_SUITS.DIAMOND) return 'D'
   else {
     ErrorHandler.log(`Not found suit in init: ${JSON.stringify({ suit })}`)
     return null
   }
 }
 
-function getUserCaption(this: TableConnector, user: any, flopState: 'preFlop' | 'postFlop') {
+function getUserCaption(this: TableConnector, user: any, flopState: keyof typeof FLOP_STATE) {
   if ((this.parseInt(user.status) === 1 || this.parseInt(user.status) === -1) && !this.isTourney) {
     return 'waitingForBlinds'
   } else if (this.parseBool(user.userFold)) {
     return 'fold'
   } else if (this.parseBool(user.userAction)) {
     return this.parseString(user.userAction).toLowerCase()
-  } else if (this.parseBool(user.sb) && flopState === 'preFlop') {
+  } else if (this.parseBool(user.sb) && flopState === FLOP_STATE.PRE_FLOP) {
     return 'sb'
-  } else if (this.parseBool(user.bb) && flopState === 'preFlop') {
+  } else if (this.parseBool(user.bb) && flopState === FLOP_STATE.PRE_FLOP) {
     return 'bb'
   } else if (this.parseBool(user.straddle)) {
     return 'straddle'
@@ -103,7 +103,7 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
 
 function getFlopStateInfo(this: TableConnector, response: any) {
   const openCards = getOpenCardsInfo.call(this, response)
-  return openCards.length > 0 ? 'postFlop' : 'preFlop'
+  return openCards.length > 0 ? FLOP_STATE.POST_FLOP : FLOP_STATE.PRE_FLOP
 }
 
 function getUserSeatInfo(this: TableConnector, response: any) {
@@ -128,7 +128,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
       }
 
       const userState = getUserCaption.call(this, user, flopState)
-      const state = flopState === 'postFlop' && ['sb', 'bb'].includes(userState) ? 'none' : userState
+      const state = flopState === FLOP_STATE.POST_FLOP && ['sb', 'bb'].includes(userState) ? 'none' : userState
 
       const stateArr = ['waitingForBlinds']
       if (this.parseInt(user.userId) !== session.USER_ID) {
@@ -211,13 +211,27 @@ function getDealerSeatIdInfo(this: TableConnector, response: any) {
   return 0
 }
 
-function getTurnInfo(this: TableConnector, response: any) {
+function getTurnInfo(this: TableConnector, response: any, currentUser: any) {
   const source = response.classObj
   Logger.info('getTurnInfo init', source)
   const timerResponse = source.timerResponse
 
   if (timerResponse && timerResponse.playing && timerResponse.showList && timerResponse.loggedInUserId === timerResponse.userId) {
-    const result: any = { }
+    const result: any = {
+      callAmount: null,
+      fold: false,
+      check: false,
+      allIn: null,
+      raiseMax: 0,
+      raiseMin: 0,
+      roundMaxBet: 0,
+      totalPotAmount: 0,
+      isPotOpen: false,
+      gameBigBlind: 0,
+      currentBetAmount: 0,
+      timestamp: null,
+      userBalance: currentUser?.stake || 0
+    }
     const actionsValues = timerResponse.showList
 
     result.callAmount = this.parseFloat(source.timerResponse.callAmount)
@@ -225,16 +239,16 @@ function getTurnInfo(this: TableConnector, response: any) {
     result.check = this.parseBool(actionsValues.check)
 
     if (this.parseBool(actionsValues.raised)) {
-      result.raise = {
-        min: this.parseInt(actionsValues.scrollMinVal),
-        max: this.parseInt(actionsValues.scrollMaxVal),
-        roundMaxBet: this.parseInt(source.roundMaxBet),
-        totalPotAmount: this.parseInt(source.totalPotAmount)
-      }
-    } else {
-      result.raise = null
+      result.raiseMin = actionsValues.scrollMinVal
+      result.raiseMax = actionsValues.scrollMaxVal
     }
 
+    result.roundMaxBet = source.roundMaxBet
+    result.totalPotAmount = source.totalPotAmount
+    result.gameBigBlind = this.parseFloat(source.bigBlind) || this.gameState.gameBigBlind
+    result.currentBetAmount = this.parseFloat(source.currentBetAmount ?? (result.roundMaxBet - result.callAmount))
+    const flopState = getFlopStateInfo.call(this, response)
+    result.isPotOpen = !!result.callAmount || this.parseBool(source.preFlopState) || flopState === FLOP_STATE.PRE_FLOP
     result.timestamp = source.timestamp
     return result
 
@@ -752,7 +766,6 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   const dealSeatId = getDealerSeatIdInfo.call(this, response)
   const waitingListDetails = getWaitingListInfo.call(this, response)
   const handStrength = getHandStrengthInfo.call(this, response)
-  const userTurnOptions = getTurnInfo.call(this, response)
   const userAdvanceTurnOptions = getAdvanceTurnInfo.call(this, response)
   const tourneyMessage = getTourneyMessageInfo.call(this, response)
   const postBlinds = getPostBlindInfo.call(this, response)
@@ -812,7 +825,9 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
 
   const { timerTournament, timerTournamentRemainingMinutes, timerTournamentRemainingLevel } = getTimerTournamentDetails.call(this, response)
 
-  const userCards = userSeats.seats.find(user => user.seatId === userSeatId)?.cards
+  const currentUser = userSeats.seats.find(user => user.seatId === userSeatId)
+  const userCards = currentUser?.cards
+  const userTurnOptions = getTurnInfo.call(this, response, currentUser)
 
   const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
   const reJoinState = {

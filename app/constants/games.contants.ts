@@ -174,3 +174,15 @@ export const defaultPracticeGameTableConfig = {
   bigBlind: 50,
   coinType: 2
 }
+
+export const FLOP_STATE = {
+  PRE_FLOP: 'preFlop',
+  POST_FLOP: 'postFlop'
+}
+
+export const CARD_SUITS = {
+  HEART: 'heart',
+  SPADE: 'spade',
+  CLUB: 'club',
+  DIAMOND: 'diamond'
+}

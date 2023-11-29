@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 130 * Device.tableScale,
     flexDirection: 'row',
+    flexWrap: 'wrap',
     justifyContent: 'center',
     alignItems: 'center',
     zIndex: 1001
@@ -68,7 +69,7 @@ const styles = StyleSheet.create({
 
 })
 
-export const TestStaticPoints = (props: { points: readonly StaticPoint[], color: string }) => {
+const TestStaticPoints = (props: { points: readonly StaticPoint[], color: string }) => {
 
   const result = props.points.map((point, label) => {
 
@@ -92,7 +93,7 @@ export const TestStaticPoints = (props: { points: readonly StaticPoint[], color:
 
 }
 
-export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[], color: string }) => {
+const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly FloatingPoint[], color: string }) => {
 
   const result = []
 
@@ -131,7 +132,7 @@ export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | rea
 
 }
 
-export const TestPerimeter = (props: { points, layoutType: LayoutType, color: string }) => {
+const TestPerimeter = (props: { points, layoutType: LayoutType, color: string }) => {
 
   return props.points.tableConfig[props.layoutType].points.map((point, index) => (
     <Animated.View
@@ -560,9 +561,9 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Centered)} title="Shift #4" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Combined)} title="Shift #5" /> */}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testPlayerShifting} title="Shift #5" debounceDelay={0} />
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} /> */}
