@@ -4,16 +4,11 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, Icon, ScreenBlockerNew, StatusBar, TABS_TYPE } from '@components'
-import { AppHaptics, Device, Logger, TRACK_EVENTS, trackCustomEventFirebase, checkIsAfter } from '@utils'
+import { AppHaptics, Device, Logger, TRACK_EVENTS, trackCustomEventFirebase, checkIsAfter, trackEventCleverTapWithJustExtraParams, parseString } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import {
-  FREEROLL_PRACTICE_TABS,
-  GAME_LIST_TYPE,
-  LOBBY_ID,
-  TOURNEY_TYPE,
-} from '@constants'
+import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, LOBBY_ID, TOURNEY_TYPE } from '@constants'
 
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { PokerTableViewTutorial } from '../poker-table-view-tutorial/poker-table-view-tutorial'
@@ -294,6 +289,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
           blockerRef.current?.show('Cannot connect...')
         } else if (store.PokerTables.isReconnecting) {
           blockerRef.current?.show('Reconnecting...')
+          trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.TABLE_DISCONNECTED, store.AuthStore, {
+            tables: JSON.stringify(store.PokerTables.openTables
+              .filter((table) => table.isReconnecting)
+              .map((table) => ({ roomId: table.roomId, lobbyId: table.lobbyId, serverAddress: table.serverAddress }))),
+            userName: parseString(store.AuthStore?.userNickname),
+            userId: parseString(store.AuthStore?.userId),
+          })
         } else if (!store.PokerTables.isJoinSimilarInProgress) {
           blockerRef.current?.show('Initializing...')
         } else if (store.PokerTables.isJoiningSimilarTable) {

@@ -356,6 +356,7 @@ export const TRACK_EVENTS = {
   AOF_INFO_BUTTON: 'aof_info_button',
   STRADDLE_EVENT: 'straddle_clicked',
   FIND_ME_A_SEAT_EVENT: 'find_me_a_seat_clicked',
+  TABLE_DISCONNECTED: 'table_disconnected',
 
   // my career
   UNDERSTAND_STATS_CLICKED: 'understand_stats_clicked',
