@@ -392,9 +392,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           player.setUsername(user.username)
           player.setBalance(user.stake)
           player.setAvatar(user.avatarId)
+          player.setVisibility(true)
           updateBorder(user.seatId, gameState?.userNotes, user.username, user.userId)
           statusUpdate(user.seatId, user.state, user.isSitOut)
-          player.setVisibility(true)
         }
         else {
           ErrorHandler.log(`USE_GAME_EVENTS_TABLE_INIT - Player not found at ${seatId}`)
@@ -797,8 +797,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         player.setUsername(joinSeat.username)
         player.setBalance(joinSeat.stake)
         player.setAvatar(joinSeat.avatarId)
-        updateBorder(joinSeat.seatId, gameState?.userNotes, joinSeat.username, joinSeat.userId)
         player.setVisibility(true)
+        updateBorder(joinSeat.seatId, gameState?.userNotes, joinSeat.username, joinSeat.userId)
         statusUpdate(joinSeat.seatId, joinSeat.state, joinSeat.isSitOut)
 
         table.getPlayerStats(gameState?.isTourney, [params.joinSeat.userId])
@@ -904,8 +904,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           player.setUsername(user.username)
           player.setBalance(user.stake)
           player.setAvatar(user.avatarId)
-          statusUpdate(user.seatId, user.state, user.isSitOut)
           player.setVisibility(true)
+          statusUpdate(user.seatId, user.state, user.isSitOut)
           player.handStrength([])
           updateBorder(user.seatId, gameState?.userNotes, user.username, user.userId)
         })
@@ -946,8 +946,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             player.setUsername(user.username)
             player.setBalance(user.stake)
             player.setAvatar(user.avatarId)
-            updateBorder(user.seatId, gameState?.userNotes, user.username, user.userId)
             player.setVisibility(true)
+            updateBorder(user.seatId, gameState?.userNotes, user.username, user.userId)
             statusUpdate(user.seatId, user.state, user.isSitOut)
           } else {
             player.setVisibility(false)
