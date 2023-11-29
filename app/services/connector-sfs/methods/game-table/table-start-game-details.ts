@@ -1,7 +1,7 @@
 import cloneDeep from 'lodash/cloneDeep'
 
 import { ErrorHandler } from '@services'
-import { CURRENT_SEAT_STATE, GAME_ID, NUMBER_OF_CARDS, USER_STATE } from '@constants'
+import { CURRENT_SEAT_STATE, FLOP_STATE, GAME_ID, NUMBER_OF_CARDS, USER_STATE } from '@constants'
 
 import { RoomHandler } from '../../connector'
 import { TABLE_EVENT } from '../sfs-connector-methods'
@@ -36,7 +36,7 @@ function getGameStateInfo(this: RoomHandler) {
 
   return {
     handStrength: null,
-    flopState: 'preFlop',
+    flopState: FLOP_STATE.PRE_FLOP,
     userSeated: this.parseBool(userSeated),
     userInGame: this.parseBool(userInGame),
     userSeatId: this.parseInt(userSeatId),

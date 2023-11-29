@@ -1,3 +1,5 @@
+import { CARD_SUITS } from '@constants'
+
 export const getCardRank = (rank: number) => {
   if (rank >= 2 && rank <= 10) return rank
   else if (rank === 11) return 'J'
@@ -9,10 +11,10 @@ export const getCardRank = (rank: number) => {
 }
 
 const getCardSuit = (suit: string) => {
-  if (suit === 'heart') return 'H'
-  else if (suit === 'spade') return 'S'
-  else if (suit === 'club') return 'C'
-  else if (suit === 'diamond') return 'D'
+  if (suit === CARD_SUITS.HEART) return 'H'
+  else if (suit === CARD_SUITS.SPADE) return 'S'
+  else if (suit === CARD_SUITS.CLUB) return 'C'
+  else if (suit === CARD_SUITS.DIAMOND) return 'D'
   return null
 }
 

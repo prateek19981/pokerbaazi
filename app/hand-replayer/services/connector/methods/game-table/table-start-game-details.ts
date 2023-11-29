@@ -3,6 +3,7 @@ import cloneDeep from 'lodash/cloneDeep'
 import { Logger } from '../../../../utils'
 import { Connector } from '../../connector'
 import { GAME_START_REQUEST } from '../connector-methods'
+import { FLOP_STATE } from '@constants'
 
 function getUserStateInfo(this: Connector, params: any) {
   const result = { isFolded: false }
@@ -29,7 +30,7 @@ function getGameStateInfo(this: Connector) {
   const userInGame = !!currentUser[0] && !(currentUser[0]?.state === 'Reserved' || currentUser[0]?.state === 'Sitout')
 
   return {
-    flopState: 'preFlop',
+    flopState: FLOP_STATE.PRE_FLOP,
     userSeated: this.parseBool(userSeated),
     userInGame: this.parseBool(userInGame),
     userSeatId: this.parseInt(userSeatId),

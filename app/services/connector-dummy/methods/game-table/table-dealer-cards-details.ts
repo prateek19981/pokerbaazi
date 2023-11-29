@@ -1,6 +1,7 @@
 import { ErrorHandler } from '@services'
 import { DummyRoomHandler } from '../../connector'
 import { DEALER_CARDS_REQUEST } from '../dummy-connector-methods'
+import { FLOP_STATE } from '@constants'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -108,7 +109,7 @@ async function processDealerCardsDetails(this:DummyRoomHandler, response) {
   const playerBadge: any = {}
   const advanceAction: any = {}
 
-  const flopState = 'postFlop'
+  const flopState = FLOP_STATE.POST_FLOP
   const openCardsInfo = getOpenCardsInfo.call(this, response)
   const ritMessage = showRitMessage.call(this, response)
   gameState.flopState = flopState

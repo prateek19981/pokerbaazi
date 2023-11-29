@@ -74,7 +74,7 @@ async function gameRaiseAction(this: TableConnector, betAmount: number) {
   const lobbyConnector = this.getLobbyConnector()
   const session = lobbyConnector.getSession()
 
-  const response = await this.emitAsync(
+  await this.emitAsync(
     'RaiseRequest', {
       roomId: this.roomId,
       gameType: this.gameType,

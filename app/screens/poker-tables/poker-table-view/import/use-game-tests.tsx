@@ -549,6 +549,10 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     table.c.fireAnimationEvent('table-zoom-players-show', params)
   }
 
+  const testActionButtons = () => {
+    const params = { "callAmount": 10, "fold": true, "check": false, "allIn": null, "raiseMax": 960, "raiseMin": 30, "roundMaxBet": 20, "totalPotAmount": 30, "isPotOpen": true, "gameBigBlind": 10, "timestamp": null, "userStatus": "extraTime" }
+    table.c.fireAnimationEvent('table-player-action-show', params)
+  }
   const cachedButtons = useMemo(() => {
     if (table?.isTutorial) {
       return <></>
@@ -557,6 +561,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
       <>
         <View style={styles.TestContainer}>
           <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats()} title="Shift #1" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={testActionButtons} title="Test Action Buttons" />
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Standard)} title="Shift #2" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Orbiting)} title="Shift #3" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={handleTestShiftSeats(SeatShiftAnimationType.Centered)} title="Shift #4" /> */}

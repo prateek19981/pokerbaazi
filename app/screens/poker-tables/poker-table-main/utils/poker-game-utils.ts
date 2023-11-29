@@ -1,7 +1,6 @@
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
-import { HomeCashGamesFlash } from '@screens'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Alert } from 'react-native'
 

@@ -1,4 +1,5 @@
 import { ErrorHandler, TableConnector } from '@services'
+import { CARD_SUITS, FLOP_STATE } from '@constants'
 
 function getCardRank(this: TableConnector, rank: string) {
   if (rank === '11') return 'J'
@@ -12,10 +13,10 @@ function getCardRank(this: TableConnector, rank: string) {
 }
 
 function getCardSuit(this: TableConnector, suit: string) {
-  if (suit === 'heart') return 'H'
-  else if (suit === 'spade') return 'S'
-  else if (suit === 'club') return 'C'
-  else if (suit === 'diamond') return 'D'
+  if (suit === CARD_SUITS.HEART) return 'H'
+  else if (suit === CARD_SUITS.SPADE) return 'S'
+  else if (suit === CARD_SUITS.CLUB) return 'C'
+  else if (suit === CARD_SUITS.DIAMOND) return 'D'
   else {
     ErrorHandler.log(`Not found suit in StartGameResponse: ${JSON.stringify({ suit })}`)
     return null
@@ -105,7 +106,7 @@ function getGameStateInfo(this: TableConnector, response: any) {
     userSeatId: null,
     handStrength: null,
     isChatBlocked: false,
-    flopState: 'preFlop',
+    flopState: FLOP_STATE.PRE_FLOP,
     userSeated: this.parseBool(source.playerInGame),
     userInGame: this.parseBool(source.playing),
     gameTotalPotAmount: this.parseFloat(source.totalPotAmount),

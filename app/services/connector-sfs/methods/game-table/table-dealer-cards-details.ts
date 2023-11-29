@@ -1,6 +1,7 @@
 import { ErrorHandler } from '@services'
 import { RoomHandler } from '../../connector'
 import { TABLE_EVENT } from '../sfs-connector-methods'
+import { FLOP_STATE } from '@constants'
 
 function getCardRank(rank: string) {
   if (rank === 'one') return '1'
@@ -94,7 +95,7 @@ async function processDealerCardsDetails(this:RoomHandler, response) {
   const playerBadge: any = {}
   const advanceAction: any = {}
 
-  const flopState = 'postFlop'
+  const flopState = FLOP_STATE.POST_FLOP
   const openCardsInfo = getOpenCardsInfo.call(this, response)
   gameState.flopState = flopState
   gameState.openCards = openCardsInfo.cards

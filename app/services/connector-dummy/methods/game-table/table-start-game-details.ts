@@ -3,6 +3,7 @@ import cloneDeep from 'lodash/cloneDeep'
 import { DummyRoomHandler } from '../../connector'
 import { GAME_START_REQUEST } from '../dummy-connector-methods'
 import { Logger } from '@baazi-games/rn-services-logger'
+import { FLOP_STATE } from '@constants'
 
 function getUserStateInfo(this: DummyRoomHandler, params: any) {
   const result = { isFolded: false, isSitOut: false }
@@ -34,7 +35,7 @@ function getGameStateInfo(this: DummyRoomHandler) {
 
   return {
     handStrength: null,
-    flopState: 'preFlop',
+    flopState: FLOP_STATE.PRE_FLOP,
     availableExtraTime: this.parseInt(this.roomProperties.extraTime),
     userSeated: this.parseBool(userSeated),
     userInGame: this.parseBool(userInGame),
