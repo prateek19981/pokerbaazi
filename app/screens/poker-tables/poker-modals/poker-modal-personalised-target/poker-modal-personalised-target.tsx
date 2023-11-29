@@ -119,6 +119,7 @@ export const PokerModalPersonalisedTarget = observer(forwardRef((props: PokerMod
                         imageStyle={styles.MoneyIcon}
                         tourneyDateTextStyle={styles.TourneyDate}
                         numberOfLines={3}
+                        showTournamentStartDate={true}
                         showFullTitle={true}
                       />
                     ))}

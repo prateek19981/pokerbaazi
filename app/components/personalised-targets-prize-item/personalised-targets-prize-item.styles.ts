@@ -16,6 +16,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     padding: 5,
   } as ViewStyle,
 
+  PrizeTextBox: { flex: 1 } as ViewStyle,
+
   PrizeIcon: {
     height: 20,
     width: 20,
@@ -23,7 +25,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   PrizeText: {
-    flex: 1,
     fontSize: 16,
     color: colors.palette.white,
     fontFamily: fonts.medium,

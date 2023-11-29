@@ -78,6 +78,7 @@ export const PersonalisedTargetClaimConfirmationModal = (props: PersonalisedTarg
               textStyle={styles.PrizeText}
               imageStyle={styles.MoneyIcon}
               numberOfLines={3}
+              showTournamentStartDate={true}
               showFullTitle={true}
             />
           ))}

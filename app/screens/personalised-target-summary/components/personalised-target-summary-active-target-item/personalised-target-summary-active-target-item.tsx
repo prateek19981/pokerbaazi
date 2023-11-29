@@ -10,6 +10,7 @@ import { ActiveTargetDataType } from '../../model'
 
 import { styles } from './personalised-target-summary-active-target-item.styles'
 import { DOUBLE_PRIZE_TARGET_HOOD_HEIGHT, SINGLE_PRIZE_TARGET_HOOD_HEIGHT } from '@constants'
+import { Device } from '@baazi-games/rn-utils-device'
 
 type PersonalisedTargetSummaryActiveTargetProps = {
   targetData: ActiveTargetDataType
@@ -46,11 +47,17 @@ export const PersonalisedTargetSummaryActiveTargetItem = (props: PersonalisedTar
       )) || <View />}
     </>
   )
-
-  const getTargetHoodHeight: number =
-    nextMilestoneData && nextMilestoneData.prizes.filter((item) => !!item.value).length > 1
-      ? DOUBLE_PRIZE_TARGET_HOOD_HEIGHT
-      : SINGLE_PRIZE_TARGET_HOOD_HEIGHT
+  const calculateHoodHeight = () => {
+    const filteredPrizes = nextMilestoneData.prizes.filter((item) => !!item.value)
+    return filteredPrizes.reduce((accumulator, currentValue, index) => {
+      if (currentValue.tournamentName && currentValue.tournamentName.length > 20) {
+        return accumulator + index * 32 + Device.screenHeight * 0.02
+      } else {
+        return accumulator + index * 32
+      }
+    }, SINGLE_PRIZE_TARGET_HOOD_HEIGHT)
+  }
+  const getTargetHoodHeight: number = calculateHoodHeight()
 
   return (
     <View style={styles.Container}>

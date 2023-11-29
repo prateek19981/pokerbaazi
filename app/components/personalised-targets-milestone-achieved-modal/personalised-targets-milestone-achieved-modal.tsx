@@ -108,6 +108,7 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
                 textStyle={styles.PrizeText}
                 imageStyle={styles.RewardIcon}
                 numberOfLines={3}
+                showTournamentStartDate={true}
               />
             ))}
           </View>

@@ -42,6 +42,7 @@ export const styles = StyleSheet.create({
     borderRadius: 8,
     zIndex: -1,
     marginTop: 40 + 32 + 40,
+    marginBottom: Device.screenHeight * 0.015,
   },
   HeaderContainer: {
     position: 'absolute',

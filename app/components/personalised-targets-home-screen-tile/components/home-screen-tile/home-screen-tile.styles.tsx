@@ -4,7 +4,7 @@ import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HomeScreenTileContainer: {
-    height: 182,
+    height: 192,
     width: Device.screenWidth - 32,
     marginLeft: 18,
     marginVertical: 14
@@ -56,7 +56,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingRight: 7,
   },
   MiddleView: {
-    height: 100,
+    height: 110,
     width: 344,
     flexDirection: 'row',
     marginTop: -5
@@ -113,6 +113,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
   ProgressContainer: {
     marginHorizontal: 26,
+    paddingTop: 8,
   },
   ProgressContentContainer: {
     marginTop: 8,

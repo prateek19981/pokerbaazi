@@ -70,6 +70,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const isTaxesBreakupExpanded = useRef(false)
 
   const store = useStores()
+  const { dailyTransactionAmountLimit, dailyTransactionAmountLimitUsed, intAmount } = store.WithDrawStore
 
   const getInstantWithdrawDetails = () => {
     const applicableFeeRate = instantWithdraw.rateOfFee
@@ -201,7 +202,10 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
             <CustomText style={styles.InstantWithdrawLimitExhaustedMessage}>
               {isInstantWithdrawLimitUnavailable
                 ? 'Instant Withdrawals unavailable at the moment'
-                : 'You have reached your instant withdrawal limit for today.'}
+                : dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed &&
+                intAmount > dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
+                  ? 'The amount requested is not eligible for instant withdrawal'
+                  : 'You have reached your instant withdrawal limit for today. '}
             </CustomText>
           ) : (
             `${availableCount}/${maxCount} Withdrawal left today`
