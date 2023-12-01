@@ -72,12 +72,12 @@ export const ScrollableItem: React.FunctionComponent<ScrollableItemProps> = (pro
   }), [])
   return (
     <View>
-      <Animated.View {...panResponder.panHandlers} style={[styles.Container, { transform: [{ translateX }] }]}>
-        {props.children}
-      </Animated.View>
       <View style={[styles.BelowButton, { width: maxScrollWidth }]}>
         {props.optionElement}
       </View>
+      <Animated.View {...panResponder.panHandlers} style={[styles.Container, { transform: [{ translateX }] }]}>
+        {props.children}
+      </Animated.View>
     </View>
   )
 }
