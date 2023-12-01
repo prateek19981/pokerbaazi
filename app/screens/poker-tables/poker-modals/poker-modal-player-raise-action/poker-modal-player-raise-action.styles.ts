@@ -11,8 +11,6 @@ export const styles = StyleSheet.create({
     right: 0,
     bottom: actionBottomPlacement,
     zIndex: Z_INDEX_MODALS.PLAYER_RAISE_ACTION,
-    // display: 'none',
-    // position: 'relative',
     opacity: 0
   } as ViewStyle,
 
@@ -23,7 +21,6 @@ export const styles = StyleSheet.create({
   ButtonContainer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
-    // zIndex: 6,
     height: 450,
   } as ViewStyle,
 
@@ -95,7 +92,6 @@ export const styles = StyleSheet.create({
     borderBottomStartRadius: 8,
     borderWidth: 2,
     borderEndWidth: 0,
-    // zIndex: 6,
   } as ViewStyle,
 
   AddButtonContainer: {

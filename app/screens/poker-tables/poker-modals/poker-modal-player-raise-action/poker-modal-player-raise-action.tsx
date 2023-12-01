@@ -55,7 +55,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
     const store = useStores()
 
     const isPLO = [GAME_ID.PLO_4, GAME_ID.PLO_5, GAME_ID.PLO_6].includes(table?.gameId)
-
+    const zIndex = table?.isTutorial ? TUTORIAL_Z_INDEX.PLAYER_RAISE_ACTION : Z_INDEX_MODALS.PLAYER_RAISE_ACTION
     const gameState = table?.c?.gameState
     const user = gameState?.userSeats.filter((user) => gameState?.userSeatId === user.seatId)
     const userBalance = user[0]?.stake
@@ -116,8 +116,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const hide = useRef(() => {
       isRaiseVisible.current = false
-      raiseActionRef.current &&
-        raiseActionRef.current.setNativeProps({ display: 'none', pointerEvents: 'none', style: { position: 'relative', opacity: 0 } })
+      raiseActionRef.current?.setNativeProps({ display: 'none', pointerEvents: 'none', style: { ...styles.Container, position: 'relative', opacity: 0, zIndex } })
       if (table?.isTutorial) {
         movingPointerRef.current?.hide()
       }
@@ -125,9 +124,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const show = useRef(() => {
       isRaiseVisible.current = true
-      raiseActionRef.current &&
-        raiseActionRef.current.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute', opacity: 1 } })
-
+      raiseActionRef.current?.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { ...styles.Container, position: 'absolute', opacity: 1, zIndex } })
       if (table?.isTutorial) {
         movingPointerRef.current?.show()
       }
@@ -266,13 +263,7 @@ export const PokerModalPlayerRaiseAction: React.FunctionComponent<PokerModalPlay
 
     const isValueMax = raiseValue >= values.max && values.max >= Math.floor(userBalance)
     return (
-      <View
-        ref={raiseActionRef}
-        style={[
-          styles.Container,
-          { zIndex: store.PokerTables.activeTable?.isTutorial ? TUTORIAL_Z_INDEX.PLAYER_RAISE_ACTION : Z_INDEX_MODALS.PLAYER_RAISE_ACTION },
-        ]}
-      >
+      <View ref={raiseActionRef} style={[styles.Container, { zIndex }]}>
         <CustomPressable animated={false} onPress={onCloseModal}>
           <View style={styles.SubContainer}>
             <View style={styles.ButtonContainer}>
