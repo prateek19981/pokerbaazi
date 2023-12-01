@@ -1,24 +1,18 @@
 import { Alert, Linking } from 'react-native'
 import { parseBool } from '@baazi-games/js-common-utils'
+import { StackActions } from '@react-navigation/native'
+import { Storage } from '@baazi-games/rn-utils-storage'
 
-import {
-  CASH_LOBBY_LISTING_SCREENS,
-  FREEROLL_PRACTICE_TABS, defaultPracticeGameTableConfig,
-  GUEST_SCREENS,
-  PRACTICE_LOBBY_LISTING_SCREENS,
-  TOURNEY_LISTING_SCREENS,
-  GAME_LIST_TYPE
-} from '@constants'
+import { CASH_LOBBY_LISTING_SCREENS, FREEROLL_PRACTICE_TABS, defaultPracticeGameTableConfig, GUEST_SCREENS, PRACTICE_LOBBY_LISTING_SCREENS, TOURNEY_LISTING_SCREENS, GAME_LIST_TYPE } from '@constants'
 import { config } from '@config'
 import { colors } from '@theme'
 import { ChatBot, RNBranch } from '@services'
+import { RootStore } from '@models'
+import { translate } from '@translate'
 
-import { Storage } from '@baazi-games/rn-utils-storage'
 import { openFullInternalBrowser } from './in-app-browser'
 import { dialPhoneNumber } from './phone-number'
-import { translate } from '@translate'
 import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
-import { StackActions } from '@react-navigation/native'
 
 const LOBBY_LISTING_SCREENS = [
   ...CASH_LOBBY_LISTING_SCREENS,
@@ -40,7 +34,7 @@ export const REDIRECTION_TYPE = {
   EXIT: 'EXIT',
 }
 
-const isAlert = (item) => {
+const isAlert = (item: DeeplinkNavigationDataType) => {
   if (
     !!parseBool(item?.redirectionParams?.extraParams?.showAlert || false) &&
     item?.redirectionParams?.extraParams?.alertText
@@ -51,7 +45,7 @@ const isAlert = (item) => {
   return false
 }
 
-const isTutorialScreen = (item) => {
+const isTutorialScreen = (item: DeeplinkNavigationDataType) => {
   return item.redirectionParams?.redirectionUrl === 'InteractiveTutorial' || item.redirectionParams?.redirectionUrl === 'TutorialStartScreen'
 }
 
@@ -59,7 +53,7 @@ const handleCleverTapEvent = (store: any, source: string) => {
   trackEventCleverTap(TRACK_EVENTS.INTERACTIVE_TUTORIAL_BANNER_CLICKED, store.AuthStore, { source, screenName: store.NavigationState?.currentRouteName })
 }
 
-const handleLobbyListingNavigation = (route, params, navigation, replace = false) => {
+const handleLobbyListingNavigation = (route:string, params: ObjectType, navigation: NavigationType, replace = false) => {
   if (replace) {
     navigation.dispatch(StackActions.replace(route, params))
   } else {
@@ -67,7 +61,7 @@ const handleLobbyListingNavigation = (route, params, navigation, replace = false
   }
 }
 
-export const deeplinkNavigate = async (navigation, item, store, source = '') => {
+export const deeplinkNavigate = async (navigation: NavigationType, item: DeeplinkNavigationDataType, store: RootStore, source = '') => {
   const isLoggedIn = store.AuthStore.isLoggedIn
   const { appSessionCount } = store.AppStateStore
   const { isPracticeChipsClaimed, practiceChips } = store.CashierStore

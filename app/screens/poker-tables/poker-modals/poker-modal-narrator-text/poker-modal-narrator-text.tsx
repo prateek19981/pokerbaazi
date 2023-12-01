@@ -121,7 +121,7 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
      * @param volume : { volume lies between 0(min) to 1(max) }
      */
   const handleMuteUnmuteAudio = (volume?: number) => {
-    audioPlayerRef?.current?.setAudioVolume?.(volume)
+    audioPlayerRef.current?.setAudioVolume?.(volume)
   }
 
   useEffect(() => {

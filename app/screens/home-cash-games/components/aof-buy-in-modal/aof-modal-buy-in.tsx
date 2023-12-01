@@ -1,6 +1,8 @@
 import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import { observer } from 'mobx-react-lite'
+import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
 
 import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomTextInput, SwipeModal } from '@components'
 import { convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
@@ -8,11 +10,10 @@ import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { COIN_TYPE, GAME_LIST_TYPE, GameVariants } from '@constants'
 import { useStores } from '@models'
+import { ErrorHandler } from '@services'
 
 import { AOFModalBuyInComponentProps } from './aof-modal-buy-in.props'
 import { makeStyles } from './aof-modal-buy-in.styles'
-import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
-import { observer } from 'mobx-react-lite'
 
 const AOFModalBuyInComponent = memo(
   forwardRef((props: AOFModalBuyInComponentProps, ref) => {

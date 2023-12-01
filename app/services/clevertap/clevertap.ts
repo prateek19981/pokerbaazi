@@ -1,6 +1,9 @@
+import { NativeModules } from 'react-native'
 import CleverTapService from 'clevertap-react-native'
-
 import { config } from '@config'
+import { ErrorHandler } from '../error-handler'
+
+const CTNotification = NativeModules.CTNotification
 
 export const CleverTap: any = {
 
@@ -66,7 +69,21 @@ export const CleverTap: any = {
       })
     })
   },
+
   pushNotificationViewedEventForNativeDisplay: (displayUnitId: string) => {
     CleverTapService.pushDisplayUnitViewedEventForID(displayUnitId)
+  },
+
+  getNotificationData: (onSuccess) => {
+    CTNotification.readOnceAsync((data) => {
+      if (data?.data) {
+        try {
+          const item = JSON.parse(data.data)
+          onSuccess(item)
+        } catch (err) {
+          ErrorHandler.log(`CTNotification Error - ${JSON.stringify(err)}`)
+        }
+      }
+    })
   }
 }

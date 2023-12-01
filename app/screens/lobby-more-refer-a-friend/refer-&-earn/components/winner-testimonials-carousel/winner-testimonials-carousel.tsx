@@ -29,8 +29,8 @@ export const WinnersTestimonials: React.FC<WinnersTestimonialsProps> = (props: W
   const onProgressChange = useCallback((_, activeItemIndex) => {
     activeItemIndex = Math.round(activeItemIndex) % testimonials.length
     if (currentActiveIndexRef.current !== activeItemIndex) {
-      paginationViewRef[activeItemIndex].setNativeProps({ style: styles.ActiveSnapDot })
-      paginationViewRef[currentActiveIndexRef.current].setNativeProps({ style: styles.InactiveSnapDot })
+      paginationViewRef[activeItemIndex]?.setNativeProps({ style: styles.ActiveSnapDot })
+      paginationViewRef[currentActiveIndexRef.current]?.setNativeProps({ style: styles.InactiveSnapDot })
       currentActiveIndexRef.current = activeItemIndex
     }
   }, [testimonials])

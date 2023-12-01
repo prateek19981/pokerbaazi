@@ -1,5 +1,5 @@
 import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
-import { Alert, BackHandler, NativeEventSubscription, NativeModules, StatusBar, View } from 'react-native'
+import { Alert, BackHandler, NativeEventSubscription, StatusBar, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -8,7 +8,7 @@ import { pendingDeeplink, CustomSvg, deeplinkNavigate, Device, images, initBranc
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CleverTap, ErrorHandler, getFirebaseNotificationToken } from '@services'
+import { CleverTap, getFirebaseNotificationToken } from '@services'
 
 import { AppLanguage } from '../../models/app-state'
 import { LeaderboardCongratulations } from '../drawer-leaderboard/leaderboard-components'
@@ -244,16 +244,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
         if (Device.isAndroid) {
-          NativeModules.CTNotification.readOnceAsync((data) => {
-            if (data?.data) {
-              try {
-                const item = JSON.parse(data.data)
-                deeplinkNavigate(navigation, item, store)
-              } catch (err) {
-                ErrorHandler.log(`CTNotification Error - ${JSON.stringify(err)}`)
-              }
-            }
-          })
+          CleverTap.getNotificationData((data) => deeplinkNavigate(navigation, data, store))
         }
 
         if (iosNotification) {
