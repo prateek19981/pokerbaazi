@@ -215,7 +215,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
       }
     }
 
-    const rabbitCardsLeft = initialLeft + cardSizeStyle.width * (table?.c?.gameState?.openCards?.length || 1)
+    const rabbitCardsLeft = initialLeft + cardSizeStyle.width * (table?.c?.gameState?.openCards?.length || 0)
 
     const containerAnimatedStyle = useAnimatedStyle(() => {
       return {
