@@ -77,17 +77,23 @@ const Replayer: React.FC<ReplayerProps> = (props) => {
 
   const translateY = useSharedValue(Device.controlerHeight)
 
-  useEffect(() => {
+  const onScrollToIndexFailed = (error: { averageItemLength: number; index: number }) => {
+    flatListRef.current?.scrollToOffset({ offset: error.averageItemLength * error.index, animated: true })
     setTimeout(() => {
-      setTableInitialised(true)
-    }, 50)
+      if (flopList.length && flatListRef.current) {
+        flatListRef.current.scrollToIndex({ index: error.index, animated: true })
+      }
+    }, 100)
+  }
+
+  useEffect(() => {
+    setTimeout(() => setTableInitialised(true), 50)
   }, [])
 
   useEffect(() => {
     if (currentFlopIndex >= 0 && currentFlopIndex < flopList.length) {
       flatListRef.current?.scrollToIndex?.({ animated: true, index: currentFlopIndex })
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentFlopIndex])
 
   useEffect(() => {
@@ -216,6 +222,7 @@ const Replayer: React.FC<ReplayerProps> = (props) => {
               renderItem={renderRound}
               horizontal
               showsHorizontalScrollIndicator={false}
+              onScrollToIndexFailed={onScrollToIndexFailed}
             />
           </View>
         </TouchableOpacity>

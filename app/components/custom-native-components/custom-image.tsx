@@ -11,8 +11,8 @@ export interface CustomImageRef {
 export interface CustomImageProps extends CustomFastImageProps {
   source : CustomImageSourceType
   style? : ImageStyle | StyleProp<any>
-  height? : number
-  width? : number
+  height? : number | string
+  width? : number | string
   placeholder? : Source | number
   containerStyle? : ViewStyle
   fadeDuration? : number

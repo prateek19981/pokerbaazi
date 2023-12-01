@@ -1,3 +1,4 @@
+import { ReactElement } from 'react'
 import { StyleProp } from "react-native"
 
 export interface ListItemProps {
@@ -27,5 +28,5 @@ export interface UserListProps {
   selectedCashPromotion: any
   onScrollToIndexFailed?: (info: any) => void
   stakesGroup: string
-  renderInfoIcon?: () => void
+  renderInfoIcon?: () => ReactElement
 }

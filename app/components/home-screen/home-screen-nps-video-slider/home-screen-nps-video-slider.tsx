@@ -22,15 +22,6 @@ const HomeScreenNpsVideoSlider: React.FunctionComponent = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  useEffect(() => {
-    tabTitlesFlatlisRef.current?.scrollToIndex({ index: selectedTabIndex, animated: true })
-  }, [selectedTabIndex])
-
-  // handle home screen scroll video play/pause
-  useEffect(() => {
-    setPlayingVideo(homeScreenNpsVideoSliderPlaying)
-  }, [homeScreenNpsVideoSliderPlaying])
-
   const { homeLobbyConfig } = store.AppStaticConfigStore.specialSeriesConfig
 
   // return if there is not nps video slider data
@@ -41,18 +32,18 @@ const HomeScreenNpsVideoSlider: React.FunctionComponent = observer(() => {
   const { list, title } = homeLobbyConfig.npsVideoSlider
   const currentTab = list?.[selectedTabIndex]
 
-  function onLayout({ nativeEvent }) {
+  const onLayout = ({ nativeEvent }) => {
     store.AppStateStore.setHomeScreenNpsVideoSliderLayout(nativeEvent.layout)
   }
 
-  function handleTabPress(index: number) {
+  const handleTabPress = (index: number) => {
     if (selectedTabIndex !== index) {
       setSelectedTabIndex(index)
       setPlayingVideo(true)
     }
   }
 
-  function renderTabTitle({ item, index }) {
+  const renderTabTitle = ({ item, index }) => {
     const tabPlaying = selectedTabIndex === index
 
     return (
@@ -66,12 +57,12 @@ const HomeScreenNpsVideoSlider: React.FunctionComponent = observer(() => {
     )
   }
 
-  function handleTabActionPress() {
+  const handleTabActionPress = () => {
     setPlayingVideo(false)
     deeplinkNavigate(navigation, currentTab, store)
   }
 
-  function handleVideoPlaybackUpdate(videoEvent: any) {
+  const handleVideoPlaybackUpdate = (videoEvent: any) => {
     const currentTime = Device.isAndroid ? videoEvent.currentTime : videoEvent.positionMillis / 1000
     const duration = Device.isAndroid ? videoEvent.seekableDuration : videoEvent.durationMillis / 1000
 
@@ -86,9 +77,27 @@ const HomeScreenNpsVideoSlider: React.FunctionComponent = observer(() => {
     }
   }
 
-  function handleMutePress() {
+  const handleMutePress = () => {
     setMuted(!muted)
   }
+
+  const onScrollToIndexFailed = (error: { averageItemLength: number; index: number }) => {
+    tabTitlesFlatlisRef.current?.scrollToOffset({ offset: error.averageItemLength * error.index, animated: true })
+    setTimeout(() => {
+      if (list.length && tabTitlesFlatlisRef.current) {
+        tabTitlesFlatlisRef.current.scrollToIndex({ index: error.index, animated: true })
+      }
+    }, 100)
+  }
+
+  useEffect(() => {
+    tabTitlesFlatlisRef.current?.scrollToIndex({ index: selectedTabIndex, animated: true })
+  }, [selectedTabIndex])
+
+  // handle home screen scroll video play/pause
+  useEffect(() => {
+    setPlayingVideo(homeScreenNpsVideoSliderPlaying)
+  }, [homeScreenNpsVideoSliderPlaying])
 
   return (
     <View style={styles.Container} onLayout={onLayout}>
@@ -108,6 +117,7 @@ const HomeScreenNpsVideoSlider: React.FunctionComponent = observer(() => {
                 renderItem={renderTabTitle}
                 horizontal
                 showsHorizontalScrollIndicator={false}
+                onScrollToIndexFailed={onScrollToIndexFailed}
               />
             </View>
 

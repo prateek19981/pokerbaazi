@@ -1,26 +1,17 @@
 import React, { FunctionComponent, memo, useCallback, useEffect, useRef, useState } from 'react'
-import { FlatList, NativeScrollEvent, NativeSyntheticEvent, RefreshControl } from 'react-native'
+import { NativeScrollEvent, NativeSyntheticEvent, RefreshControl } from 'react-native'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
+import { ContactSupportMenu, CustomFlatList, CustomPlotlineWidget } from '@components'
+import { AppHaptics, deeplinkNavigate, Device, PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent } from '@utils'
 import { useStores } from '@models'
-import {
-  AppHaptics,
-  deeplinkNavigate,
-  Device, PLOTLINE_EVENTS,
-  TRACK_EVENTS,
-  trackCustomBranchEvent,
-  trackCustomEventFirebase,
-  trackEventCleverTap,
-  trackPlotlineEvent,
-} from '@utils'
 
 import { ScrollToTopButton, ScrollToTopButtonRef } from '../../scroll-to-top-button'
 import { HomeScreenSection } from '../home-screen-section/home-screen-section'
+import { HomeScreenLoader } from '../home-screen-loader/home-screen-loader'
 
 import { styles } from './home-screen.styles'
-import { HomeScreenLoader } from '../home-screen-loader/home-screen-loader'
-import { ContactSupportMenu, CustomPlotlineWidget } from '@components'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -31,9 +22,9 @@ export interface HomeScreenProps {
 }
 
 const SCROLL_THRESHOLD = 300
-const NPS_VIDEO_SLIDER_THRESHOLD = 300
+// const NPS_VIDEO_SLIDER_THRESHOLD = 300
 
-const keyExtractor = (item, index) => `section-${item.key}-${index}`
+const keyExtractor = (item: { key: any }, index: any) => `section-${item.key}-${index}`
 
 const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props) => {
   const navigation = useNavigation()
@@ -58,7 +49,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const { showSupportButton = false, isCallEnabled = false } = fullHomeConfig?.homeConfig?.supportHomeConfig || {}
   const [isLargeSupportButtonVisible, setLargeSupportButtonVisible] = useState(true)
 
-  const navigateTo = useRef((data, sectionName = '', isHeader = false) => {
+  const navigateTo = useRef((data: DeeplinkNavigationDataType, sectionName = '', isHeader = false) => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
 
     if (data?.redirectionParams?.redirectionUrl === 'Leaderboards') {
@@ -125,8 +116,13 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     )
   }, [fullHomeConfig, showKycTile, appLanguage, showFtdTile, isM0M3User, isUsernameChangeAllowed, userNickname, ftdBonus.ftdFeaturedCode])
 
+  const onScrollToIndexFailed = () => {
+    homeScrollRef.current?.scrollToOffset({ offset: 0, animated: true })
+    setTimeout(() => homeScrollRef.current?.scrollToIndex({ index: 0 }), 100)
+  }
+
   const onScrollPress = useRef(() => {
-    homeScrollRef?.current?.scrollToIndex({ index: 0 })
+    homeScrollRef.current?.scrollToIndex({ index: 0 })
   }).current
 
   // update home screen focus state
@@ -196,7 +192,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   return (
     <>
-      <FlatList
+      <CustomFlatList
         showsVerticalScrollIndicator={false}
         showsHorizontalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />}
@@ -209,6 +205,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         data={fullHomeConfig?.homeConfig?.sections || []}
         renderItem={renderItem}
         keyExtractor={keyExtractor}
+        onScrollToIndexFailed={onScrollToIndexFailed}
       />
       <ScrollToTopButton ref={scrollButtonRef} onPress={onScrollPress} />
       {showSupportButton ? <ContactSupportMenu isCallEnabled={isCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible} /> : null}

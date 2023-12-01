@@ -3,6 +3,7 @@ import DateTimePickerModal, { ReactNativeModalDateTimePickerProps } from 'react-
 
 type RNDateTimePickerModalProps = {
   headerTextIOS : string
+  type : string
 }
 export const RNDateTimePickerModal = (props: RNDateTimePickerModalProps & ReactNativeModalDateTimePickerProps) => (
   <DateTimePickerModal {...props}/>

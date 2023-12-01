@@ -37,6 +37,12 @@ interface CommonDeviceParamsInterface {
 
 interface DeeplinkNavigationDataType {
   redirectionType?: string
+  name?: string
+  buttonText?: string
+  label?: string
+  description?: string
+  image?: string
+  event?: string
   redirectionParams?: {
     gameType: string
     subGameType: string
@@ -54,11 +60,6 @@ interface DeeplinkNavigationDataType {
     showHeader: '0' | '1' | boolean
     extraParams?: ObjectType
   }
-  name?: string
-  label?: string
-  description?: string
-  image?: string
-  event?: string
 }
 
 interface NavigationType {
