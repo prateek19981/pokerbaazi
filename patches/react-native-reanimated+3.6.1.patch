@@ -1,0 +1,113 @@
+diff --git a/node_modules/react-native-reanimated/Common/cpp/ReanimatedRuntime/ReanimatedHermesRuntime.h b/node_modules/react-native-reanimated/Common/cpp/ReanimatedRuntime/ReanimatedHermesRuntime.h
+index 4657038..3b9b7cb 100644
+--- a/node_modules/react-native-reanimated/Common/cpp/ReanimatedRuntime/ReanimatedHermesRuntime.h
++++ b/node_modules/react-native-reanimated/Common/cpp/ReanimatedRuntime/ReanimatedHermesRuntime.h
+@@ -27,12 +27,14 @@
+ #include <hermes/hermes.h>
+ #endif
+ 
++#if HERMES_ENABLE_DEBUGGER
+ #if REACT_NATIVE_MINOR_VERSION >= 73
+ #include <hermes/inspector-modern/chrome/Registration.h>
+ #else
+ #include <hermes/inspector/RuntimeAdapter.h>
+ #include <hermes/inspector/chrome/Registration.h>
+ #endif
++#endif // HERMES_ENABLE_DEBUGGER
+ 
+ namespace reanimated {
+ 
+diff --git a/node_modules/react-native-reanimated/lib/module/createAnimatedComponent/createAnimatedComponent.js b/node_modules/react-native-reanimated/lib/module/createAnimatedComponent/createAnimatedComponent.js
+index c972d50..58ea95d 100644
+--- a/node_modules/react-native-reanimated/lib/module/createAnimatedComponent/createAnimatedComponent.js
++++ b/node_modules/react-native-reanimated/lib/module/createAnimatedComponent/createAnimatedComponent.js
+@@ -363,7 +363,7 @@ export function createAnimatedComponent(Component, options) {
+     // It is called before the component gets rerendered. This way we can access components' position before it changed
+     // and later on, in componentDidUpdate, calculate translation for layout transition.
+     getSnapshotBeforeUpdate() {
+-      if (this._component.getBoundingClientRect !== undefined) {
++      if (IS_WEB && this._component !== null && this._component !== undefined && this._component.getBoundingClientRect !== undefined) {
+         return this._component.getBoundingClientRect();
+       }
+       return null;
+diff --git a/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js b/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js
+index 4b9d274..7618c82 100644
+--- a/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js
++++ b/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js
+@@ -1,6 +1,6 @@
+ 'use strict';
+ 
+-import { useEffect, useRef } from 'react';
++import { useEffect, useState } from 'react'
+ import { cancelAnimation } from '../animation';
+ import { makeMutable } from '../core';
+ 
+@@ -13,15 +13,12 @@ import { makeMutable } from '../core';
+  */
+ export function useSharedValue(initialValue) {
+   let oneWayReadsOnly = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
+-  const ref = useRef(makeMutable(initialValue, oneWayReadsOnly));
+-  if (ref.current === null) {
+-    ref.current = makeMutable(initialValue, oneWayReadsOnly);
+-  }
++  const [mutable] = useState(() => makeMutable(initialValue, oneWayReadsOnly));
+   useEffect(() => {
+     return () => {
+-      cancelAnimation(ref.current);
++      cancelAnimation(mutable);
+     };
+-  }, []);
+-  return ref.current;
++  }, [mutable]);
++  return mutable;
+ }
+ //# sourceMappingURL=useSharedValue.js.map
+diff --git a/node_modules/react-native-reanimated/src/createAnimatedComponent/createAnimatedComponent.tsx b/node_modules/react-native-reanimated/src/createAnimatedComponent/createAnimatedComponent.tsx
+index 7152327..96c269d 100644
+--- a/node_modules/react-native-reanimated/src/createAnimatedComponent/createAnimatedComponent.tsx
++++ b/node_modules/react-native-reanimated/src/createAnimatedComponent/createAnimatedComponent.tsx
+@@ -539,7 +539,8 @@ export function createAnimatedComponent(
+     // and later on, in componentDidUpdate, calculate translation for layout transition.
+     getSnapshotBeforeUpdate() {
+       if (
+-        (this._component as HTMLElement).getBoundingClientRect !== undefined
++        IS_WEB &&
++        (this._component as HTMLElement)?.getBoundingClientRect !== undefined
+       ) {
+         return (this._component as HTMLElement).getBoundingClientRect();
+       }
+diff --git a/node_modules/react-native-reanimated/src/reanimated2/hook/useSharedValue.ts b/node_modules/react-native-reanimated/src/reanimated2/hook/useSharedValue.ts
+index 5227d19..95c825d 100644
+--- a/node_modules/react-native-reanimated/src/reanimated2/hook/useSharedValue.ts
++++ b/node_modules/react-native-reanimated/src/reanimated2/hook/useSharedValue.ts
+@@ -1,5 +1,5 @@
+ 'use strict';
+-import { useEffect, useRef } from 'react';
++import { useEffect, useState } from 'react';
+ import { cancelAnimation } from '../animation';
+ import type { SharedValue } from '../commonTypes';
+ import { makeMutable } from '../core';
+@@ -15,19 +15,12 @@ export function useSharedValue<Value>(
+   initialValue: Value,
+   oneWayReadsOnly = false
+ ): SharedValue<Value> {
+-  const ref = useRef<SharedValue<Value>>(
+-    makeMutable(initialValue, oneWayReadsOnly)
+-  );
+-
+-  if (ref.current === null) {
+-    ref.current = makeMutable(initialValue, oneWayReadsOnly);
+-  }
++  const [mutable] = useState(() => makeMutable(initialValue, oneWayReadsOnly));
+ 
+   useEffect(() => {
+     return () => {
+-      cancelAnimation(ref.current);
++      cancelAnimation(mutable);
+     };
+-  }, []);
+-
+-  return ref.current;
++  }, [mutable]);
++  return mutable;
+ }

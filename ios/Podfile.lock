@@ -1551,11 +1551,12 @@ PODS:
     - React
   - RNPermissions (3.10.1):
     - React-Core
-  - RNReanimated (3.0.0-rc.10):
+  - RNReanimated (3.6.1):
     - DoubleConversion
     - FBLazyVector
     - FBReactNativeSpec
     - glog
+    - hermes-engine
     - RCT-Folly
     - RCTRequired
     - RCTTypeSafety
@@ -1565,6 +1566,7 @@ PODS:
     - React-Core/RCTWebSocket
     - React-CoreModules
     - React-cxxreact
+    - React-hermes
     - React-jsi
     - React-jsiexecutor
     - React-jsinspector
@@ -2250,7 +2252,7 @@ SPEC CHECKSUMS:
   RNKeychain: a65256b6ca6ba6976132cc4124b238a5b13b3d9c
   RNPDF: 8526c7210ff375c29d2461c51945e2f5480f7b60
   RNPermissions: 495257a1ba3a745dae1e30dbfc7e18f080efa736
-  RNReanimated: 3eb05867410b44acaa81dd423945af3093305bd4
+  RNReanimated: c5a0074efffd21f4af324e86b19468758fe39fa2
   RNScreens: 2b19e2471db8a581c83f381f4ea5d43071c9a3bf
   RNSentry: 22ec5cbcdfffeea7fae88695467a3af5f8d94790
   RNShare: 32e97adc8d8c97d4a26bcdd3c45516882184f8b6
