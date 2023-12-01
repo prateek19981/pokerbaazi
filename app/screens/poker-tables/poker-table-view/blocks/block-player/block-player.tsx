@@ -58,7 +58,6 @@ export interface BlockPlayersProps {
 export interface BlockPlayersRef {
   getByIndex: (index: number) => BlockPlayerRef
   getAll: () => BlockPlayerRef[]
-  showPlaceholder: (userData) => void
 }
 
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
@@ -338,6 +337,7 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
     return ({
       position: 'relative',
       display: 'none',
+      zIndex: 0,
       transform: [
         { translateX: point.x },
         { translateY: point.y + 15 * Device.tableScale }
@@ -394,36 +394,13 @@ export const BlockPlayers = forwardRef((props: BlockPlayersProps, ref: Ref<Block
   const { points, duration, blocksNotInitialized, onPress } = props
 
   const playerRefs = useRef<BlockPlayerRef[]>([])
-  const placeholderRef = useRef<BlockPlayerPlaceholderRef>(null)
-  const timeoutRef = useRef(null)
 
   useImperativeHandle(ref, () => ({
     getByIndex: (index) => playerRefs.current[index],
     getAll: () => playerRefs.current,
-    showPlaceholder: async (userData) => {
-
-      clearTimeout(timeoutRef.current)
-
-      const player = playerRefs.current.find(playerRef => playerRef.getUsername() === userData.username)
-
-      player?.setVisibility(false, false)
-
-      placeholderRef.current?.setVisibility(true)
-
-      placeholderRef.current?.setUsername(userData.username)
-      placeholderRef.current?.setAvatar(userData.avatarId)
-      placeholderRef.current?.setBalance(userData.stake)
-
-      timeoutRef.current = setTimeout(() => placeholderRef.current?.setVisibility(false), 100)
-
-      await new Promise(resolve => setTimeout(resolve, 32))
-
-    },
-
   }))
 
   return (<>
     {points.seats?.map((point, seatIndex) => <BlockPlayer key={seatIndex} point={point} seatIndex={seatIndex} duration={duration} onPress={onPress} blocksNotInitialized={blocksNotInitialized} ref={(ref) => { playerRefs.current[seatIndex] = ref }} />)}
-    <BlockPlayerPlaceholder points={points} ref={placeholderRef}/>
   </>)
 })

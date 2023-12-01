@@ -1,6 +1,6 @@
-import React, { useCallback, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
-import { useSharedValue } from 'react-native-reanimated'
+import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import {
   BlockBankChips,
@@ -9,9 +9,11 @@ import {
   BlockDealers,
   BlockDetails,
   BlockEmojis,
-  BlockRabbitCards,
   BlockOpenCards,
+  BlockPlayerPlaceholder,
+  BlockPlayerPlaceholderRef,
   BlockPlayers,
+  BlockRabbitCards,
   BlockRit,
   BlockStatuses,
   BlockTimeExtra,
@@ -20,7 +22,7 @@ import {
   BlockWinners,
 } from '../blocks'
 import { useStores } from '@models'
-import { Device, trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
+import { animateTiming, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view.config'
 import { PlayerPoints } from './use-game-points'
@@ -28,7 +30,7 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { Logger } from '@services'
 
-export const FADE_DURATION = 200 // Should be same as blocker show/hide duration
+const FADE_DURATION = 500
 
 const styles = StyleSheet.create({
   Container: {
@@ -49,10 +51,16 @@ const styles = StyleSheet.create({
 
 export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
   const blocksRef = useRef(null)
-  // const blocksVisibility = useSharedValue(0, true)
-  const blocksNotInitialized = useSharedValue(true, true)
+  const blockPlaceholderRef = useRef<BlockPlayerPlaceholderRef>(null)
 
-  const [areBlocksVisible, setAreBlocksVisible] = useState(false)
+  const blocksNotInitialized = useSharedValue(true, true)
+  const showBlocksValue = useSharedValue(0, true)
+
+  const blocksContainerStyle = useAnimatedStyle(() => {
+    return {
+      opacity: showBlocksValue.value,
+    }
+  })
 
   const store = useStores()
 
@@ -114,25 +122,48 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
     blocksRef.current.measure(() => table.setBlocksReady(true))
   }, [table])
 
-  const showBlocks = (duration = FADE_DURATION) => {
+  const showBlocks = () => {
     blocksNotInitialized.value = false
   }
 
-  const hideBlocks = (duration = FADE_DURATION) => {
+  const hideBlocks = () => {
     blocksNotInitialized.value = true
   }
 
-  const cachedBlocks = useMemo(() => {
-
-    if (!areBlocksVisible) {
-      return null
+  const showHideBlocks = useRef(async (value: boolean, animate = true) => {
+    if (!value && !animate) {
+      cancelAnimation(showBlocksValue)
+      showBlocksValue.value = 0
+    } else {
+      const toValue = value ? 1 : 0
+      if (!animate) {
+        showBlocksValue.value = toValue
+      } else {
+        await animateTiming(showBlocksValue, toValue, { duration: FADE_DURATION })
+      }
     }
+  }).current
+
+  const showPlaceholder = useRef((userData) => {
+    blockPlaceholderRef.current?.setUsername(userData.username)
+    blockPlaceholderRef.current?.setAvatar(userData.avatarId)
+    blockPlaceholderRef.current?.setBalance(userData.stake)
+    blockPlaceholderRef.current?.setVisibility(true)
+  }).current
+
+  const hidePlaceholder = useRef(() => {
+    blockPlaceholderRef.current?.setVisibility(false)
+  }).current
+
+  const cachedBlocks = useMemo(() => {
 
     const gameState = table?.c?.gameState
     const gameTableComponentsConfig = store.AppStaticConfigStore.gameTableComponentsConfig
 
     return (
-      <View ref={blocksRef} style={styles.Container} onLayout={onBlocksLayout}>
+      <>
+      {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && table?.isZoom && <BlockPlayerPlaceholder points={points} ref={blockPlaceholderRef} />}
+      <Animated.View ref={blocksRef} style={[styles.Container, blocksContainerStyle]} onLayout={onBlocksLayout}>
         {(Device.isRelease || gameTableComponentsConfig.blockTimeExtra) && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />}
         {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} table={table} />}
         {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
@@ -150,15 +181,18 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
         {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {(Device.isRelease || gameTableComponentsConfig.blockStatuses) && <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
-      </View>
+      </Animated.View>
+      </>
     )
-  }, [areBlocksVisible])
+  }, [])
 
   return {
     ...blocks,
     showBlocks,
     hideBlocks,
-    setAreBlocksVisible,
+    showHideBlocks,
+    showPlaceholder,
+    hidePlaceholder,
     renderBlocks: () => cachedBlocks
   }
 

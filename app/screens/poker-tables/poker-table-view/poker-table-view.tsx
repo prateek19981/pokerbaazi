@@ -226,11 +226,12 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       (async (_) => {
 
         // Added setTimeout so that we navigate first and then render the blocks
-        if (table.connected) {
-          setTimeout(() => {
-            blocks.setAreBlocksVisible(true)
-          }, 60)
-        }
+        // TODO: DO we need this now ?
+        // if (table.connected) {
+        //   setTimeout(() => {
+        //     blocks.setAreBlocksVisible(true)
+        //   }, 60)
+        // }
 
         if (store.isAppMinimized) {}
 

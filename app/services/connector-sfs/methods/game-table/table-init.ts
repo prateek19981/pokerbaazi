@@ -161,11 +161,14 @@ function getUserCaption(this: RoomHandler, user) {
 }
 
 function getUserSeatInfo(this: RoomHandler, params: any) {
-  const result = { seats: [], timestamp: 0 }
+  const result = { seats: [], timestamp: 0, isGameStarted: true }
 
   const currentUserCards = params.playerInfoResponseData?.playerCards || []
 
   if (params.seatInfoRsponseData) {
+    if (!params.seatInfoRsponseData.isGameStarted && this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME) {
+      result.isGameStarted = false
+    }
     let userList = params.seatInfoRsponseData.seatResponseDataList
     if (!params.gameInitResponseData && this.roomProperties.gameType === GAME_TYPE.ZOOM_GAME) {
       userList = userList.filter(user => user.userName === sfsLoginDetails.username)
@@ -667,6 +670,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     extraTime.availableExtraTime = availableExtraTime
     extraTime.timestamp = null
 
+    gameState.isGameStarted = userSeats.isGameStarted
     gameState.userSeatId = userSeatId
     gameState.dealSeatId = dealSeatId
     gameState.turnSeatId = turnSeatId
