@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
   Amount: {
     position: 'absolute',
     zIndex: Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON,
-    width: 66 * Device.tableScale,
+    minWidth: 66 * Device.tableScale,
     height: 20 * Device.tableScale,
     color: colors.palette.yellowE3,
     fontFamily: fonts.medium,
