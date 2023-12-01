@@ -7,6 +7,7 @@ import { colors } from '@theme'
 
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withDelay, withTiming } from 'react-native-reanimated'
 import { styles } from './animated-info.styles'
+import { Device } from '@utils'
 
 export interface AnimatedInfoProps {
   containerStyle: ViewStyle
@@ -32,7 +33,7 @@ export const AnimatedInfo = React.memo(
       if (animated) {
         width.value = withDelay(
           500,
-          withTiming(280, {}, () => {
+          withTiming(Device.screenWidth * 0.72, {}, () => {
             width.value = withDelay(3000, withTiming(0, { duration: 200 }))
           }),
         )

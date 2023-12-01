@@ -305,6 +305,7 @@ export const LeaderboardListItem = ({ item, listType, promotionType, selectedPro
             backgroundColor={colors.palette.white}
             overlayColor={colors.palette.transparent}
             popover={<CustomText>{`${capitalize(stakesGroup)} ${filteredStakes[stakesGroup]}`}</CustomText>}
+            closeOnlyOnBackdropPress={true}
             >
             <View hitSlop={{ top: 8, left: 8, right: 8, bottom: 8 }}>
               <Icon name="info-icon-big" color={colors.palette.gre7A7} size={14} style={styles.TooltipIcon} />
