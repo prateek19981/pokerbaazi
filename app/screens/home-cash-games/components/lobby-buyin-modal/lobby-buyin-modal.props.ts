@@ -16,4 +16,5 @@ export interface LobbyBuyInModalComponentProps {
   displayLoader: boolean
   keyboardVerticalOffset: number
   listType: GAME_LIST_TYPE
+  screenName: string
 }

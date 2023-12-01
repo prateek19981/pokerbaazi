@@ -1457,7 +1457,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-buy-in-hide') {
         modals.buyIn.current.hide()
       } else if (event === 'table-zoom-buy-in-open') {
-        store.BuyinModalStore.setBuyInModalData(params)
+        store.BuyinModalStore.setBuyInModalData({ ...params, screenName: 'PokerTableMain' })
       } else if (event === 'table-zoom-buy-in-hide') {
         store.BuyinModalStore.setBuyInModalData(null)
       } else if (event === 'table-deal-making-get-data') {

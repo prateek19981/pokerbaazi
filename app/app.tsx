@@ -77,8 +77,9 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
   }
 
   const appInitialize = async () => {
-    await Storage.init({ securely: Device.isProd, logger: Logger })
+    Storage.init({ securely: Device.isProd, logger: Logger })
     store = rootStoreRef.current = await initStore()
+    ErrorHandler.init({ logger: Logger, isRelease: Device.isRelease })
 
     if (!Device.isRelease && store.DebuggerStore.networkLoggingEnabled) {
       startNetworkLogging({ forceEnable: true })

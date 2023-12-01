@@ -84,166 +84,165 @@ const reducer = (state: any, action: any) => {
   }
 }
 
-const LobbyBuyInModalComponent = memo(
-  forwardRef((props: LobbyBuyInModalComponentProps, ref) => {
-    const { smallBlind, bigBlind, gameId, lobbyId, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, displayLoader, keyboardVerticalOffset, listType } = props
-    const store = useStores()
-    const navigation = useNavigation()
+const LobbyBuyInModalComponent = memo(forwardRef((props: LobbyBuyInModalComponentProps, ref) => {
+  const { smallBlind, bigBlind, gameId, screenName, onModalHide, onPress, buyInData, handleBuyInData, modalLoaderRef, modalLoaderContainerRef, displayLoader, keyboardVerticalOffset, listType } = props
+  const store = useStores()
+  const navigation = useNavigation()
 
-    const isPracticeGame = !Device.isFull || listType === GAME_LIST_TYPE.PRACTICE_GAME
-    const addCashButtonWidth = isPracticeGame ? 110 : 85
-    const { colors, isDark } = useTheme()
-    const styles = makeStyles(colors, isDark)
+  const isPracticeGame = !Device.isFull || listType === GAME_LIST_TYPE.PRACTICE_GAME
+  const addCashButtonWidth = isPracticeGame ? 110 : 85
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
-    const buyInRef = useRef(null)
-    const sliderRef = useRef(null)
+  const buyInRef = useRef(null)
+  const sliderRef = useRef(null)
 
-    const initialState = {
-      inputText: '',
-      minBuyInText: '',
-      maxBuyInText: '',
-      topUpMessage: '',
-      balanceText: '',
-      showTrueError: false,
-      showFalseError: false,
-      showAddCash: true,
-    }
+  const initialState = {
+    inputText: '',
+    minBuyInText: '',
+    maxBuyInText: '',
+    topUpMessage: '',
+    balanceText: '',
+    showTrueError: false,
+    showFalseError: false,
+    showAddCash: true,
+  }
 
-    const [buyInState, dispatch] = useReducer(reducer, initialState)
-    const [sliderWidth, setSliderWidth] = useState<number>(0)
+  const [buyInState, dispatch] = useReducer(reducer, initialState)
+  const [sliderWidth, setSliderWidth] = useState<number>(0)
 
-    const setBuyInInput = useRef((value) => {
+  const setBuyInInput = useRef((value) => {
+    dispatch({ type: ACTIONS.INPUT, payload: { inputText: `${value}` } })
+  }).current
+
+  const setSliderContent = useRef((value) => {
+    handleBuyInData({
+      sliderContent: `${value}`,
+    })
+  }).current
+
+  const setMinBuyInRef = useRef((value) => {
+    dispatch({ type: ACTIONS.MIN_BUY_IN, payload: { minBuyInText: `${value}` } })
+  }).current
+
+  const setMaxBuyInRef = useRef((value) => {
+    dispatch({ type: ACTIONS.MAX_BUY_IN, payload: { maxBuyInText: `${value}` } })
+  }).current
+
+  const setTopUpMessageRef = useRef((value) => {
+    dispatch({ type: ACTIONS.TOPUP_MESSAGE, payload: { topUpMessage: `${value}` } })
+  }).current
+
+  const setErrorTrueRef = useRef((value: 'flex' | 'none') => {
+    dispatch({ type: ACTIONS.SHOW_TRUE_ERROR, payload: { showTrueError: value === 'flex' } })
+  }).current
+
+  const setErrorFalseRef = useRef((value: 'flex' | 'none') => {
+    dispatch({ type: ACTIONS.SHOW_FALSE_ERROR, payload: { showFalseError: value === 'flex' } })
+  }).current
+
+  const toggleAddCash = useRef((value : 'flex' | 'none') => {
+    dispatch({ type: ACTIONS.SHOW_ADD_CASH, payload: { showAddCash: value === 'flex' } })
+  }).current
+
+  const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
+    setSliderContent(maxBuyIn)
+    sliderRef.current.setValue(maxBuyIn)
+  }).current
+
+  const setBalance = useRef((balance: number) => {
+    dispatch({ type: ACTIONS.BALANCE, payload: { balanceText: `${convertNumberToCommasKLC(balance)}` } })
+  }).current
+
+  const setSliderValue = (value: number) => {
+    if (buyInData.sliderContent) {
+      setSliderContent(value)
       dispatch({ type: ACTIONS.INPUT, payload: { inputText: `${value}` } })
-    }).current
+    }
+  }
 
-    const setSliderContent = useRef((value) => {
-      handleBuyInData({
-        sliderContent: `${value}`,
+  const validateBuyInAmount = (changeSliderValue = true) => {
+    let validatedValue = buyInData.sliderContent
+    if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
+      validatedValue = String(buyInData.minBuyIn)
+      handleBuyInData({ sliderContent: String(buyInData.minBuyIn), })
+    } else if (parseInt(buyInData.sliderContent) > buyInData.maxBuyIn) {
+      validatedValue = String(buyInData.maxBuyIn)
+      handleBuyInData({ sliderContent: String(buyInData.maxBuyIn), })
+    }
+
+    setBuyInInput(validatedValue)
+    if (changeSliderValue) {
+      sliderRef.current && sliderRef.current.setValue(parseInt(validatedValue))
+    }
+  }
+
+  const changeText = (value: string | any | ((prevState: string) => string)) => {
+    value = value.replace(/\D/g, '')
+    value = value ? parseInt(value) : ''
+    if (value !== '' && !isNaN(value)) {
+      setSliderContent(value)
+      sliderRef.current.setValue(value)
+    }
+
+    setBuyInInput(value)
+  }
+
+  const show = () => {
+    if (!buyInRef?.current) {
+      ErrorHandler.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
+    }
+    buyInRef.current && buyInRef.current.show()
+  }
+
+  const hide = () => {
+    if (!buyInRef?.current) {
+      ErrorHandler.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
+    }
+    buyInRef.current?.hide()
+  }
+
+  const onPressBuyIn = () => {
+    validateBuyInAmount(false)
+    onPress?.(parseInt(buyInData.sliderContent))
+    // setBuyInInput(buyInData.maxBuyIn)
+    // sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
+    // setSliderContent(buyInData.maxBuyIn)
+  }
+
+  const goToAddCash = () => {
+    if (isPracticeGame) {
+      store.CashierStore.claimPracticeChips()
+    } else {
+      trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
+        clicked_item_text: 'ADD CASH',
+        clicked_item_section: 'BuyIn Popup',
+        gameType: GameVariants[gameId],
+        listType,
+        screenName: store.NavigationState.currentRouteName || "",
+        bigBlind
       })
-    }).current
-
-    const setMinBuyInRef = useRef((value) => {
-      dispatch({ type: ACTIONS.MIN_BUY_IN, payload: { minBuyInText: `${value}` } })
-    }).current
-
-    const setMaxBuyInRef = useRef((value) => {
-      dispatch({ type: ACTIONS.MAX_BUY_IN, payload: { maxBuyInText: `${value}` } })
-    }).current
-
-    const setTopUpMessageRef = useRef((value) => {
-      dispatch({ type: ACTIONS.TOPUP_MESSAGE, payload: { topUpMessage: `${value}` } })
-    }).current
-
-    const setErrorTrueRef = useRef((value: 'flex' | 'none') => {
-      dispatch({ type: ACTIONS.SHOW_TRUE_ERROR, payload: { showTrueError: value === 'flex' } })
-    }).current
-
-    const setErrorFalseRef = useRef((value: 'flex' | 'none') => {
-      dispatch({ type: ACTIONS.SHOW_FALSE_ERROR, payload: { showFalseError: value === 'flex' } })
-    }).current
-
-    const toggleAddCash = useRef((value : 'flex' | 'none') => {
-      dispatch({ type: ACTIONS.SHOW_ADD_CASH, payload: { showAddCash: value === 'flex' } })
-    }).current
-
-    const setBuyInData = useRef((minBuyIn: number, maxBuyIn: number) => {
-      setSliderContent(maxBuyIn)
-      sliderRef.current.setValue(maxBuyIn)
-    }).current
-
-    const setBalance = useRef((balance: number) => {
-      dispatch({ type: ACTIONS.BALANCE, payload: { balanceText: `${convertNumberToCommasKLC(balance)}` } })
-    }).current
-
-    const setSliderValue = (value: number) => {
-      if (buyInData.sliderContent) {
-        setSliderContent(value)
-        dispatch({ type: ACTIONS.INPUT, payload: { inputText: `${value}` } })
-      }
+      onModalHide()
+      navigation.navigate('CashierAddCash', { goBackRoute: screenName })
     }
+  }
 
-    const validateBuyInAmount = (changeSliderValue = true) => {
-      let validatedValue = buyInData.sliderContent
-      if (parseInt(buyInData.sliderContent) < buyInData.minBuyIn) {
-        validatedValue = String(buyInData.minBuyIn)
-        handleBuyInData({ sliderContent: String(buyInData.minBuyIn), })
-      } else if (parseInt(buyInData.sliderContent) > buyInData.maxBuyIn) {
-        validatedValue = String(buyInData.maxBuyIn)
-        handleBuyInData({ sliderContent: String(buyInData.maxBuyIn), })
-      }
+  useImperativeHandle(ref, () => ({
+    show,
+    hide,
+    setBuyInInput,
+    setSliderContent,
+    setMinBuyInRef,
+    setMaxBuyInRef,
+    setBuyInData,
+    setBalance,
+    setTopUpMessageRef,
+    setErrorFalseRef,
+    setErrorTrueRef,
+    toggleAddCash,
+  }))
 
-      setBuyInInput(validatedValue)
-      if (changeSliderValue) {
-        sliderRef.current && sliderRef.current.setValue(parseInt(validatedValue))
-      }
-    }
-
-    const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/\D/g, '')
-      value = value ? parseInt(value) : ''
-      if (value !== '' && !isNaN(value)) {
-        setSliderContent(value)
-        sliderRef.current.setValue(value)
-      }
-
-      setBuyInInput(value)
-    }
-
-    const show = () => {
-      if (!buyInRef?.current) {
-        ErrorHandler.log(`Screen: poker-modal-buy-in, method: show, ref: buyInRef, refValue: ${buyInRef}`)
-      }
-      buyInRef.current && buyInRef.current.show()
-    }
-
-    const hide = () => {
-      if (!buyInRef?.current) {
-        ErrorHandler.log(`Screen: poker-modal-buy-in, method: hide, ref: buyInRef, refValue: ${buyInRef}`)
-      }
-      buyInRef.current?.hide()
-    }
-
-    const onPressBuyIn = () => {
-      validateBuyInAmount(false)
-      onPress?.(parseInt(buyInData.sliderContent))
-      // setBuyInInput(buyInData.maxBuyIn)
-      // sliderRef.current && sliderRef.current.setValue(buyInData.maxBuyIn)
-      // setSliderContent(buyInData.maxBuyIn)
-    }
-
-    const goToAddCash = () => {
-      if (isPracticeGame) {
-        store.CashierStore.claimPracticeChips()
-      } else {
-        trackCustomEventFirebase(TRACK_EVENTS.ADD_CASH_BUTTON_CLICK, store.AuthStore, {
-          clicked_item_text: 'ADD CASH',
-          clicked_item_section: 'BuyIn Popup',
-          gameType: GameVariants[gameId],
-          listType,
-          screenName: store.NavigationState.currentRouteName || "",
-          bigBlind
-        })
-        onModalHide()
-        navigation.navigate('CashierAddCash', { goBackRoute: 'HomeCashGames', goBackRouteParams: { gameListType: GAME_LIST_TYPE.CASH_GAME, applyFilters: lobbyId === LOBBY_ID.ZOOM_GAME, flash: lobbyId === LOBBY_ID.ZOOM_GAME } })
-      }
-    }
-
-    useImperativeHandle(ref, () => ({
-      show,
-      hide,
-      setBuyInInput,
-      setSliderContent,
-      setMinBuyInRef,
-      setMaxBuyInRef,
-      setBuyInData,
-      setBalance,
-      setTopUpMessageRef,
-      setErrorFalseRef,
-      setErrorTrueRef,
-      toggleAddCash,
-    }))
-
-    return (
+  return (
       <SwipeModal
         tag={'ZoomGameBuyIn'}
         ref={buyInRef}
@@ -355,8 +354,8 @@ const LobbyBuyInModalComponent = memo(
           </View>
         </CustomPressable>
       </SwipeModal>
-    )
-  }),
+  )
+}),
 )
 
 interface ZoomModalBuyInProps {
@@ -380,7 +379,8 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
     gameId: 1,
     reservedSeatId: 2,
     lobbyId: 1,
-    listType: null
+    listType: null,
+    screenName: null
   })
 
   const [buyInData, setBuyInState] = useState({
@@ -539,8 +539,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
       updatedData = await showRing(data)
     }
 
-    const { smallBlind, bigBlind, tableId, lobbyId, listType } = data
-    setData({ ...data, smallBlind, bigBlind, tableId, lobbyId, listType })
+    setData({ ...data })
     hideModalLoader()
     updateModalUI(updatedData)
   }).current
@@ -633,6 +632,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
       gameId={data.gameId || 1} // gameId not coming in response
       lobbyId={data.lobbyId}
       listType={data.listType}
+      screenName={data.screenName}
       onModalHide={hide}
       onPress={onBuyInPress}
       buyInData={buyInData}

@@ -17,18 +17,15 @@ interface LoggerType {
 
 interface CustomOptions {
   logger?: LoggerType
-  isDebug: boolean
   isRelease: boolean
 }
 
 export const ErrorHandler = {
   Logger: undefined,
-  isDebug: false,
   isRelease: false,
 
   init: (customOptions : CustomOptions) => {
     ErrorHandler.Logger = customOptions.logger
-    ErrorHandler.isDebug = customOptions.isDebug
     ErrorHandler.isRelease = customOptions.isRelease
   },
 
