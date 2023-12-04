@@ -1,4 +1,4 @@
-import React, { FunctionComponent } from 'react'
+import React, { FunctionComponent, useRef } from 'react'
 import { View } from 'react-native'
 
 import { convertNumberToCommasKLC, FlatList } from '@utils'
@@ -23,13 +23,24 @@ const ListHeader = () => (
 
 export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => {
   const { stakeDetails, currentLevel = '' } = props
+  const flatListRef = useRef(null)
+
   const currentLevels = currentLevel.split('/')
   const currentStakeIndex = stakeDetails.findIndex((item) =>
     (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
   )
 
+  const onScrollToIndexFailed = (error: { averageItemLength: number; index: number }) => {
+    flatListRef.current?.scrollToOffset({ offset: error.averageItemLength * error.index, animated: true })
+    setTimeout(() => {
+      if (stakeDetails.length && flatListRef.current) {
+        flatListRef.current.scrollToIndex({ index: error.index, animated: true })
+      }
+    }, 100)
+  }
+
   const renderItem = ({ item }: {item: PokerTableStakeDetails}) => {
-    let isHighlight
+    let isHighlight: boolean
     if (currentLevels.length > 1) {
       isHighlight = (Number(currentLevels[0]) === item.smallBlind && Number(currentLevels[1]) === item.bigBlind)
     }
@@ -51,10 +62,12 @@ export const BlindList: FunctionComponent<GameTableBlindListProps> = (props) => 
     <>
       <ListHeader/>
       <FlatList
+        ref={flatListRef}
         initialScrollIndex={currentStakeIndex > 0 ? currentStakeIndex : 0}
         data={stakeDetails}
         renderItem={renderItem}
         showsVerticalScrollIndicator={false}
+        onScrollToIndexFailed={onScrollToIndexFailed}
         keyExtractor={item => String(item.level)}
         ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No blind structure available</CustomText>}
         style={styles.ListContainer}

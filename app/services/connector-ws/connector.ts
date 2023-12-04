@@ -217,8 +217,7 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
           this.emit('connect_error', error)
           reject(error)
         } catch (e) {
-          ErrorHandler.log(e)
-          Logger.error(this.getTag(), 'socketConnectCallback', error, e)
+          ErrorHandler.log(`${this.getTag()} - socketConnectCallback - ${error} - ${e.message}`)
         }
       }
 

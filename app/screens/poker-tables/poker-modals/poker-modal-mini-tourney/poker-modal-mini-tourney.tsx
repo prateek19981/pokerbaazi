@@ -141,7 +141,7 @@ interface MiniTourneyData {
 
 const initialState = { loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null, error: false }
 
-export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyProps, ref) => {
+export const PokerModalMiniTourney = forwardRef((_props: PokerModalMiniTourneyProps, ref) => {
 
   const store = useStores()
   const navigation = useNavigation()
@@ -169,7 +169,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
     loaderRef?.current?.setNativeProps({ animating: true })
   }).current
 
-  const onTablePress = useCallback(async item => {
+  const onTablePress = useCallback(async (item: { tableId: any; gameType: any }) => {
     const isOpenTable = openTablesRoomIds.includes(item.tableId)
     if (isOpenTable) {
       miniTourneyRef.current?.hide()
@@ -184,10 +184,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
             Alert.alert(
               translate('commonMessages.maximumTableOpened'),
               translate('commonMessages.3TablesAllowed'),
-              [
-                { text: 'OK', onPress: () => { } },
-              ],
-            )
+              [{ text: 'OK', onPress: () => {} }])
           }
         } else {
           Logger.warn('Current app does not support 9-player tables!')
@@ -206,8 +203,8 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
 
   const getMiniTourneyData = useRef(async () => {
     const table = store.PokerTables.activeTable
-    const gameState = store.PokerTables.activeTable.c.gameState
-    const { tourneyId, gameType } = table || { }
+    const gameState = table?.c.gameState
+    const { tourneyId, gameType } = table || {}
     const gameMiniTourney = await table.c.getTourneyDetails(tourneyId, gameType)
     if (gameMiniTourney?.success) {
       const { gameTourneyStakeDetails } = gameState
@@ -237,7 +234,7 @@ export const PokerModalMiniTourney = forwardRef((props: PokerModalMiniTourneyPro
   }).current
 
   const show = async () => {
-    if (store.PokerTables.activeTable && store.PokerTables.activeTable.connected) {
+    if (store.PokerTables.activeTable?.connected) {
       loaderShow()
       miniTourneyRef.current?.show()
       await getMiniTourneyData()
