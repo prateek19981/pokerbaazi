@@ -18,21 +18,23 @@ import {
   AppBlockModal,
   BannerModal,
   BonusModal,
+  CashierPaymentPending,
   CustomImage,
   CustomLottieView,
   CustomText,
+  EnableNotification,
   IconFooter,
+  MissionsDailyTaskModal,
+  NpsTabBarIcon,
   PersonalisedTargetsBottomModal,
   PersonalisedTargetsMilestoneAchievedModal,
+  PokerShuffledModal,
+  ScreenBlockerLobby,
+  ScreenBlockerLobbyType,
   ScreenBlockerNew,
   UsernameUpdateConfirmationModal,
   UsernameUpdateModal,
   VideoHome,
-  NpsTabBarIcon,
-  CashierPaymentPending,
-  EnableNotification,
-  MissionsDailyTaskModal,
-  PokerShuffledModal,
 } from '@components'
 
 import { Storybook } from '../../../storybook'
@@ -336,22 +338,23 @@ const LobbyStackNavigator = !Device.isFull
   : observer((props) => {
     const store = useStores()
     const blockerRef = useRef<ScreenBlockerType>(null)
-
-    useEffect(() => {
-      if (store.CashierStore.practiceGameAutoJoinLoader) {
-        blockerRef.current && blockerRef.current.show('Initializing...')
-      } else {
-        blockerRef.current && blockerRef.current.hide()
-      }
-    }, [store.CashierStore.practiceGameAutoJoinLoader])
+  const blockerLobbyRef = useRef<ScreenBlockerLobbyType>(null)
 
     const show = useRef(() => {
-      blockerRef.current && blockerRef.current.show('Reconnecting...')
+      blockerLobbyRef.current?.setIsBlockerVisible(true)
     }).current
 
     const hide = useRef(() => {
-      blockerRef.current && blockerRef.current.hide()
+      blockerLobbyRef.current?.setIsBlockerVisible(false)
     }).current
+
+    useEffect(() => {
+      if ((store.isTableOpening || store.CashierStore.practiceGameAutoJoinLoader) && store.lobbyConnector?.isConnected) {
+        blockerRef.current?.show('Initializing...')
+      } else if (!store.isTableOpening && !store.CashierStore.practiceGameAutoJoinLoader && store.lobbyConnector?.isConnected) {
+        setTimeout(blockerRef.current?.hide, 200)
+      }
+    }, [store.isTableOpening, store.CashierStore.practiceGameAutoJoinLoader, store.lobbyConnector?.isConnected])
 
     useEffect(() => {
       if (store.lobbyConnector) {
@@ -368,29 +371,17 @@ const LobbyStackNavigator = !Device.isFull
       }
     }, [store.lobbyConnector])
 
-    useEffect(() => {
-      if (store.isTableOpening && store.lobbyConnector?.isConnected) {
-        blockerRef.current && blockerRef.current.show('Initializing...')
-      } else if (!store.isTableOpening && store.lobbyConnector?.isConnected) {
-        setTimeout(hide, 200)
-      }
-    }, [store.isTableOpening])
-
     return (
-        <>
-          <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} />
-          <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-            {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
-              <>
-                <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
-                <LobbyStack.Screen
-                  name="LoadingExperience"
-                  component={Screens.LoadingExperience}
-                  options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }}
-                />
-              </>
-            ) : null}
-            <LobbyStack.Screen name="LobbyNavigator" component={LobbyTabsNavigator} options={styles.mainScreenConfig} />
+    <>
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
+      <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+        {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
+          <>
+            <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }} />
+          </>
+        ) : null}
+        <LobbyStack.Screen name="LobbyNavigator" component={LobbyTabsNavigator} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="HomeCashGames" component={Screens.HomeCashGames} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="HomeCashGamesSuperHoldem" component={Screens.HomeCashGamesSuperHoldem} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="HomeCashGamesAof" component={Screens.HomeCashGamesAof} options={styles.mainScreenConfig} />
@@ -514,6 +505,7 @@ const LobbyStackNavigator = !Device.isFull
       <UsernameUpdateConfirmationModal/>
       <PokerShuffledModal/>
       <ScreenBlockerNew defaultVisible={false} ref={blockerRef} backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}/>
+      <ScreenBlockerLobby ref={blockerLobbyRef} />
       <Screens.PokerSetTables />
       <Screens.AuthorizationGame />
       <VideoHome />
@@ -527,54 +519,53 @@ const LobbyStackNavigator = !Device.isFull
     )
   })
 
-const LobbyFreeStackNavigator = !Device.isFree
-  ? null
-  : observer((props) => {
-    const store = useStores()
-    const blockerRef = useRef(null)
+const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
+  const store = useStores()
+  const blockerRef = useRef(null)
+  const blockerLobbyRef = useRef<ScreenBlockerLobbyType>(null)
 
-    const show = useCallback(() => {
-      blockerRef.current && blockerRef.current.show('Reconnecting...')
-    }, [blockerRef])
+  const show = useRef(() => {
+    blockerLobbyRef.current?.setIsBlockerVisible(true)
+  }).current
 
-    const hide = useCallback(() => {
-      blockerRef.current && blockerRef.current.hide()
-    }, [blockerRef])
+  const hide = useRef(() => {
+    blockerLobbyRef.current?.setIsBlockerVisible(false)
+  }).current
 
-    useEffect(() => {
+  useEffect(() => {
+    if ((store.isTableOpening || store.CashierStore.practiceGameAutoJoinLoader) && store.lobbyConnector?.isConnected) {
+      blockerRef.current?.show('Initializing...')
+    } else if (!store.isTableOpening && !store.CashierStore.practiceGameAutoJoinLoader && store.lobbyConnector?.isConnected) {
+      setTimeout(blockerRef.current?.hide, 200)
+    }
+  }, [store.isTableOpening, store.CashierStore.practiceGameAutoJoinLoader, store.lobbyConnector?.isConnected])
+
+  useEffect(() => {
+    if (store.lobbyConnector) {
+      store.lobbyConnector.on('connected', hide)
+      store.lobbyConnector.on('disconnect', show)
+      store.lobbyConnector.isConnected && hide()
+    }
+
+    return () => {
       if (store.lobbyConnector) {
-        store.lobbyConnector.on('connected', hide)
-        store.lobbyConnector.on('disconnect', show)
-        store.lobbyConnector.isConnected && hide()
+        store.lobbyConnector.off('connected', hide)
+        store.lobbyConnector.off('disconnect', show)
       }
+    }
+  }, [store.lobbyConnector])
 
-      return () => {
-        if (store.lobbyConnector) {
-          store.lobbyConnector.off('connected', hide)
-          store.lobbyConnector.off('disconnect', show)
-        }
-      }
-    }, [store.lobbyConnector])
-
-    useEffect(() => {
-      if (store.isTableOpening && store.lobbyConnector?.isConnected) {
-        blockerRef.current && blockerRef.current.show('Initializing...')
-      } else if (!store.isTableOpening && store.lobbyConnector?.isConnected) {
-        setTimeout(hide, 200)
-      }
-    }, [store.isTableOpening])
-
-    return (
-        <>
-          <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} />
-          <LobbyFreeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-            {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
-              <>
-                <LobbyFreeStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
-                <LobbyFreeStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }} />
-              </>
-            ) : null}
-            <LobbyFreeStack.Screen name="LobbyNavigator" component={LobbyFreeTabsNavigator} options={styles.mainScreenConfig} />
+  return (
+    <>
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
+      <LobbyFreeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
+          <>
+            <LobbyFreeStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
+            <LobbyFreeStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }} />
+          </>
+      ) : null}
+        <LobbyFreeStack.Screen name="LobbyNavigator" component={LobbyFreeTabsNavigator} options={styles.mainScreenConfig} />
             <LobbyFreeStack.Screen name="HomeCashGames" component={Screens.HomeCashGames} options={styles.mainScreenConfig} />
             <LobbyFreeStack.Screen name="HomeCashGamesSuperHoldem" component={Screens.HomeCashGamesSuperHoldem} options={styles.mainScreenConfig} />
             <LobbyFreeStack.Screen name="HomeCashGamesAof" component={Screens.HomeCashGamesAof} options={styles.mainScreenConfig} />
@@ -598,14 +589,15 @@ const LobbyFreeStackNavigator = !Device.isFree
             {/* <LobbyFreeStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/> */}
             <LobbyFreeStack.Screen name="AppSettingsUpdates" component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig} />
             <LobbyFreeStack.Screen name="TutorialStartScreen" component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
-        <LobbyFreeStack.Screen name='SelfExclusion' component={Screens.SelfExclusion} options={styles.mainScreenConfig}/>
-      </LobbyFreeStack.Navigator>
+            <LobbyFreeStack.Screen name='SelfExclusion' component={Screens.SelfExclusion} options={styles.mainScreenConfig}/>
+          </LobbyFreeStack.Navigator>
           <ActiveTableBadge />
           <AppBlockModal />
           <BannerModal />
           <UsernameUpdateModal />
           <UsernameUpdateConfirmationModal />
           <ScreenBlockerNew defaultVisible={false} ref={blockerRef} />
+          <ScreenBlockerLobby ref={blockerLobbyRef} />
           <Screens.PokerSetTables />
           <Screens.AuthorizationGame />
           <VideoHome />
@@ -613,60 +605,53 @@ const LobbyFreeStackNavigator = !Device.isFree
     )
   })
 
-const LobbySchoolStackNavigator = !Device.isSchool
-  ? null
-  : observer((props) => {
-    const store = useStores()
-    const blockerRef = useRef(null)
+const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => {
+  const store = useStores()
+  const blockerRef = useRef(null)
+  const blockerLobbyRef = useRef<ScreenBlockerLobbyType>(null)
 
-    const show = useCallback(() => {
-      blockerRef.current && blockerRef.current.show('Reconnecting...')
-    }, [blockerRef])
+  const show = useRef(() => {
+    blockerLobbyRef.current?.setIsBlockerVisible(true)
+  }).current
 
-    const hide = useCallback(() => {
-      blockerRef.current && blockerRef.current.hide()
-    }, [blockerRef])
+  const hide = useRef(() => {
+    blockerLobbyRef.current?.setIsBlockerVisible(false)
+  }).current
 
-    useEffect(() => {
+  useEffect(() => {
+    if ((store.isTableOpening || store.CashierStore.practiceGameAutoJoinLoader) && store.lobbyConnector?.isConnected) {
+      blockerRef.current?.show('Initializing...')
+    } else if (!store.isTableOpening && !store.CashierStore.practiceGameAutoJoinLoader && store.lobbyConnector?.isConnected) {
+      setTimeout(blockerRef.current?.hide, 200)
+    }
+  }, [store.isTableOpening, store.CashierStore.practiceGameAutoJoinLoader, store.lobbyConnector?.isConnected])
+
+  useEffect(() => {
+    if (store.lobbyConnector) {
+      store.lobbyConnector.on('connected', hide)
+      store.lobbyConnector.on('disconnect', show)
+      store.lobbyConnector.isConnected && hide()
+    }
+
+    return () => {
       if (store.lobbyConnector) {
-        store.lobbyConnector.on('connected', hide)
-        store.lobbyConnector.on('disconnect', show)
-        store.lobbyConnector.isConnected && hide()
+        store.lobbyConnector.off('connected', hide)
+        store.lobbyConnector.off('disconnect', show)
       }
+    }
+  }, [store.lobbyConnector])
 
-      return () => {
-        if (store.lobbyConnector) {
-          store.lobbyConnector.off('connected', hide)
-          store.lobbyConnector.off('disconnect', show)
-        }
-      }
-    }, [store.lobbyConnector])
-
-    useEffect(() => {
-      if (store.isTableOpening && store.lobbyConnector?.isConnected) {
-        blockerRef.current && blockerRef.current.show('Initializing...')
-      } else if (!store.isTableOpening && store.lobbyConnector?.isConnected) {
-        setTimeout(hide, 200)
-      }
-    }, [store.isTableOpening])
-
-    return (
-        <>
-          <StatusBar
-            barStyle={'light-content'}
-            translucent={true}
-            animated={true}
-            hidden={Device.isAndroid}
-            networkActivityIndicatorVisible={true}
-          />
-          <LobbySchoolStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-            {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
-              <>
-                <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
-                <LobbyStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }} />
-              </>
-            ) : null}
-            <LobbySchoolStack.Screen name="LobbyNavigator" component={LobbySchoolTabsNavigator} options={styles.mainScreenConfig} />
+  return (
+    <>
+      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} networkActivityIndicatorVisible={true} />
+      <LobbySchoolStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+      {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
+          <>
+            <LobbySchoolStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
+            <LobbySchoolStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }} />
+          </>
+      ) : null}
+        <LobbySchoolStack.Screen name="LobbyNavigator" component={LobbySchoolTabsNavigator} options={styles.mainScreenConfig} />
             <LobbySchoolStack.Screen name="DrawerMyInfo" component={Screens.DrawerMyInfo} options={styles.mainScreenConfig} />
             <LobbySchoolStack.Screen name="DrawerMyInfoModal" component={Screens.DrawerMyInfoModal} options={styles.baseModalConfig} />
             <LobbySchoolStack.Screen name="DrawerAccountSecurity" component={Screens.DrawerAccountSecurity} options={styles.mainScreenConfig} />
@@ -698,8 +683,8 @@ const LobbySchoolStackNavigator = !Device.isSchool
             <LobbySchoolStack.Screen name="Cashier" component={Screens.CashierMain} options={styles.mainScreenConfig} />
             <LobbySchoolStack.Screen name="CashierVerifyAccount" component={Screens.CashierVerifyAccount} options={styles.mainScreenConfig} />
             <LobbySchoolStack.Screen name="TutorialStartScreen" component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
-        <LobbySchoolStack.Screen name='SelfExclusion' component={Screens.SelfExclusion} options={styles.mainScreenConfig}/>
-      </LobbySchoolStack.Navigator>
+            <LobbySchoolStack.Screen name='SelfExclusion' component={Screens.SelfExclusion} options={styles.mainScreenConfig}/>
+          </LobbySchoolStack.Navigator>
           <ActiveTableBadge />
           {/* Uncomment next line for badge module */}
           {/* <PokerSchoolWelcomeModal/> */}
@@ -708,6 +693,7 @@ const LobbySchoolStackNavigator = !Device.isSchool
           <UsernameUpdateModal />
           <UsernameUpdateConfirmationModal />
           <ScreenBlockerNew defaultVisible={false} ref={blockerRef} />
+          <ScreenBlockerLobby ref={blockerLobbyRef} />
           <Screens.PokerSetTables />
           <Screens.AuthorizationGame />
           <VideoHome />

@@ -28,8 +28,8 @@ interface ActiveTableBadgeProps {
   style?: any
 }
 
-const BottomTabScreens = [
-  'Home', 'Refer & Earn', 'Transactions', 'Friends Invited', 'Winners', 'Cashier', 'More', 'Referral', // Lobby Screens
+export const BottomTabScreens = [
+  'Home', 'Cashier', 'More', 'Referral', 'MyCareerTab', // Lobby Screens
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
   'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary'
 ]
