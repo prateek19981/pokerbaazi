@@ -130,6 +130,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const branchUnsubscribe = useRef(null)
 
   const getRequiredDetails = async (isInitialDataFetched: boolean) => {
+    store.PokerShuffledStore.fetchPokerShuffleData()
     store.CashierStore.getCashierData(false, false)
     const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'personalized_target', 'current_lb_stats']
     if (ftdHomeTileConfig?.showBannerOnHome) {

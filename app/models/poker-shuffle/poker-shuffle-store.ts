@@ -1,10 +1,9 @@
 import { flow, types } from 'mobx-state-tree'
-import { withRootStore } from '../extensions'
 import { Api } from '@services'
-import { getFormattedCards } from '@utils'
+import { withRootStore } from '../extensions'
 
-const CACHE_AGE = 60 * 60 * 1000
 const pokerShuffleActions = (self) => ({
+
   setShuffleModalVisible: (value: boolean, showGeneric = false) => {
     if (self.isShuffleModalVisible !== value) {
       self.isShuffleModalVisible = value
@@ -24,123 +23,19 @@ const pokerShuffleActions = (self) => ({
     }
   },
 
-  setPokerShuffleGenericData: (data: any) => {
-    self.withdrawInterval = data.withdrawInterval || self.withdrawInterval
-    self.mostUsedByAllEmojiId = data.mostUsedByAllEmojiId || self.mostUsedByAllEmojiId
-    self.mostUsedByAllThrowableId = data.mostUsedByAllThrowableId || self.mostUsedByAllThrowableId
-    self.overallTourneyStats = data.overallTourneyStats || self.overallTourneyStats
-  },
-
   fetchPokerShuffleData: flow(function* () {
-    if (self.shuffleLastUpdated + CACHE_AGE < Date.now()) {
+
+    const { shuffleRefreshTimestamp, shuffleEnabled } = self.rootStore.AppStaticConfigStore.pokerShuffleConfig
+    //  TODO: Remove next line before deployment
+    self.shuffleLastUpdated = 0
+
+    if (shuffleEnabled && self.shuffleLastUpdated <= shuffleRefreshTimestamp) {
       try {
         const { msg } = yield Api.getPokerShuffleData()
-        const data = msg?.response?.data
-
-        if (data) {
+        if (msg) {
           self.shuffleLastUpdated = Date.now()
-
-          self.isNewUser = data.is_new_user
-          self.favouriteEmojiId = data.favourite_emoji_id
-
-          if (data.best_rival) {
-            self.bestRival = {
-              userId: data.best_rival.user_id,
-              username: data.best_rival.username,
-              avatarId: data.best_rival.avatar_id,
-            }
-          }
-
-          if (data.fav_opp) {
-            self.favouriteOpponent = {
-              userId: data.fav_opp.user_id,
-              username: data.fav_opp.username,
-              avatarId: data.fav_opp.avatar_id,
-            }
-          }
-
-          if (data.best_friend) {
-            self.bestFriend = {
-              userId: data.best_friend.user_id,
-              username: data.best_friend.username,
-              avatarId: data.best_friend.avatar_id,
-              handsCount: data.best_friend.hands_count,
-            }
-          }
-
-          if (data.career_stats?.cash) {
-            const cashStatsResponse = data.career_stats?.cash
-            self.careerStatsCash = {
-              cashWonAmount: cashStatsResponse.cash_won_amount,
-              handsCount: cashStatsResponse.played_hands_count,
-            }
-            if (cashStatsResponse.best_hand) {
-              self.careerStatsCash = {
-                ...self.careerStatsCash,
-                bestHand: {
-                  wonAmount: cashStatsResponse.best_hand.won_amount,
-                  date: cashStatsResponse.best_hand.date,
-                  miniGameTypeId: cashStatsResponse.best_hand.minigames_type_id,
-                  gameType: cashStatsResponse.best_hand.game_type,
-                  holeCards: getFormattedCards(cashStatsResponse.best_hand.hole_cards),
-                  tableCards: getFormattedCards(cashStatsResponse.best_hand.table_cards),
-                  tableCardsRit: getFormattedCards(cashStatsResponse.best_hand.table_cards_rit),
-                },
-              }
-            }
-          }
-
-          if (data.career_stats?.tour) {
-            const tourneyStatsResponse = data.career_stats?.tour
-            self.careerStatsTourney = {
-              tourneyWonAmount: tourneyStatsResponse.won_amount,
-              tourneyCashedCount: tourneyStatsResponse.cashed_count,
-              tourneyPlayedCount: tourneyStatsResponse.played_count,
-              tourneyWonCount: tourneyStatsResponse.won_count,
-            }
-            if (tourneyStatsResponse.biggest_won) {
-              self.careerStatsTourney = {
-                ...self.careerStatsTourney,
-                tourneyBiggestWon: {
-                  amount: tourneyStatsResponse.biggest_won.amount,
-                  name: tourneyStatsResponse.biggest_won.name,
-                  startDate: tourneyStatsResponse.biggest_won.start_date,
-                },
-              }
-            }
-
-            if (tourneyStatsResponse.biggest_played) {
-              self.careerStatsTourney = {
-                tourneyBiggestPlayed: {
-                  amount: tourneyStatsResponse.biggest_played.amount,
-                  name: tourneyStatsResponse.biggest_played.name,
-                  startDate: tourneyStatsResponse.biggest_played.start_date,
-                },
-              }
-            }
-          }
-
-          if (data.state_heroes) {
-            self.stateHeroes = {
-              state: data.state_heroes.state,
-              tourneyHeroes: data.state_heroes.tour_users
-                ?.filter((hero) => hero.username)
-                .map((hero) => ({
-                  userId: hero.user_id,
-                  username: hero.username,
-                  rank: hero.rank,
-                  avatarId: hero.avatar_id,
-                })),
-              cashHeroes: data.state_heroes.cash_users
-                ?.filter((hero) => hero.username)
-                .map((hero) => ({
-                  userId: hero.user_id,
-                  username: hero.username,
-                  rank: hero.rank,
-                  avatarId: hero.avatar_id,
-                })),
-            }
-          }
+          self.personalData = msg.personalData
+          self.publicData = msg.publicData
         }
       } catch (error) {
         console.log(error)
@@ -151,14 +46,7 @@ const pokerShuffleActions = (self) => ({
   clearPokerShuffleData: () => {
     self.isShuffleModalVisible = false
     self.shuffleLastUpdated = 0
-    self.isNewUser = true
-    self.bestRival = null
-    self.favouriteOpponent = null
-    self.bestFriend = null
-    self.favouriteEmojiId = null
-    self.careerStatsCash = null
-    self.careerStatsTourney = null
-    self.stateHeroes = null
+    self.personalData = null
   },
 })
 export const PokerShuffledModel = types
@@ -169,29 +57,50 @@ export const PokerShuffledModel = types
     isShuffleModalVisible: false,
     showGeneric: false,
   }))
+  .views((self: any) => ({
+    get isPersonalVisible() {
+      const visiblity = self?.personalData?.noDaysPlayed
+      return visiblity
+    },
+  }))
   .props({
     shuffleLastUpdated: 0,
-    isNewUser: true,
     isAudioPlaying: true,
-    bestRival: types.frozen(null),
-    favouriteOpponent: types.frozen(null),
-    bestFriend: types.frozen(null),
-    favouriteEmojiId: types.frozen(null),
-    careerStatsCash: types.frozen(null),
-    careerStatsTourney: types.frozen(null),
-    stateHeroes: types.frozen(null),
-    withdrawInterval: 30,
-    mostUsedByAllEmojiId: 2,
-    mostUsedByAllThrowableId: 102,
-    overallTourneyStats: types.frozen({
-      minAmount: '1 LAC',
-      usersWonMinAmount: 1286,
-      totalDistributedAmount: '311 Crore',
-      topPerformer: {
-        username: 'K C Rohit (Huskaral)',
-        tourneyName: 'G.O.A.T 2022',
-        prizeWon: '94.68 LAC',
-        imageUrl: 'https://mobile.pokerbaazi.com/config/assets/others/goat-winner.jpg'
+    personalData: types.frozen(null),
+    publicData: types.frozen({
+      withdrawalDuration: 27,
+      numberOfRoyalFlush: 7627,
+      mostUsedEmojiId: 2,
+      mostUsedEmojiIdPercentage: 50.8,
+      mostUsedThrowableId: 102,
+      mostUsedThrowableIdPercentage: 77.24,
+      prizeMoneyDistributed: "4.96 CR",
+      prizeMoneyIncreasedPercentage: 59,
+      winners10Lac: 96,
+      winners20Lac: 24,
+      winners30Lac: 17,
+      winners1Lac: 5063,
+
+      goatWinner: {
+        username: 'Arun Vijay Mutgi',
+        amount: "1.49 CR",
+        imageUrl: "https://3rd-party-bucket.s3.ap-south-1.amazonaws.com/shuffle-nps-winner/goat_23.webp",
+        location: 'Karnataka, Bangalore'
       },
-    }),
+      leaderboards: {
+        totalPrize: 838901000,
+        prizeLow: 205805000,
+        prizeHigh: 185135000,
+        prizeMicro: 40471000,
+        prizeMid: 332580000,
+        prizeVip: 74910000,
+      },
+      topStates: {
+        mostTourneyPlayed: ["West Bengal", "Delhi", "Maharashtra"],
+        mostTourneyCashed: ["West Bengal", "Uttar Pradesh", "Delhi"],
+        mostTourneyWin: ["West Bengal", "Rajasthan", "Delhi"],
+        mostLeaderboardWinnings: ["Maharashtra", "Delhi", "Uttar Pradesh"],
+        biggestPotWon: ["Delhi", "Karnataka", "Haryana"]
+      }
+    })
   })

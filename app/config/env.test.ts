@@ -5,7 +5,8 @@ export const coreEnv = {
   // Authentication environment
   AUTH_ENV: 'qa',
 
-  API_BASE_URL: `https://${QA_SERVER}main.alphabetabox.com`,
+  GAME_API_BASE_URL: `https://${QA_SERVER}main.alphabetabox.com`,
+  API_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com',
 
   // Old connector
   OLD_LOBBY: `wss://${QA_SERVER}main.alphabetabox.com`,

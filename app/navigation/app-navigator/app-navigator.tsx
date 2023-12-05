@@ -32,7 +32,8 @@ import {
   NpsTabBarIcon,
   CashierPaymentPending,
   EnableNotification,
-  MissionsDailyTaskModal
+  MissionsDailyTaskModal,
+  PokerShuffledModal
 } from '@components'
 
 import { Storybook } from '../../../storybook'
@@ -469,6 +470,7 @@ const LobbyStackNavigator = !Device.isFull ? null : observer((props) => {
       <PersonalisedTargetsBottomModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
+      <PokerShuffledModal/>
       <ScreenBlockerNew defaultVisible={false} ref={blockerRef} backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}/>
       <Screens.PokerSetTables />
       <Screens.AuthorizationGame />

@@ -1,11 +1,18 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { CustomImageStyle } from '@components'
+import { HEIGHT } from '../../styles'
 
 export const styles = StyleSheet.create({
+  ActiveBadge: {
+    ...StyleSheet.absoluteFillObject,
+    zIndex: 1000,
+    // alignSelf: 'stretch'
+  },
+
   Container: {
     position: 'absolute',
-    top: 90,
+    top: 100,
     bottom: 40,
     left: 30,
     right: 20,
@@ -31,7 +38,7 @@ export const styles = StyleSheet.create({
 
   HeaderButton: {
     padding: 5,
-    margin: 3,
+    margin: 6,
   } as ViewStyle,
 
   ShareButton: {
@@ -39,8 +46,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Share: {
-    width: 184,
-    height: 47,
+    width: 184 * HEIGHT / 812,
+    height: 47 * HEIGHT / 812,
   } as CustomImageStyle,
 
   Slash: {

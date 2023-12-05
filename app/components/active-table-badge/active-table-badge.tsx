@@ -23,6 +23,7 @@ import { Animated, View } from 'react-native'
 import { getGameNameFromGameState } from '@screens'
 
 interface ActiveTableBadgeProps {
+  onShuffleModal?: boolean
   handReplayer?: boolean
   style?: any
 }
@@ -59,7 +60,7 @@ const NormalScreens = [
 const showProps = { display: 'flex', style: { position: 'absolute' } }
 const hideProps = { display: 'none', style: { position: 'relative' } }
 
-export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(({ handReplayer = false, style }) => {
+export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(({ onShuffleModal = false, handReplayer = false, style }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -71,6 +72,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const translateX = useRef(new Animated.Value(0)).current
   const isBadgeOpen = useRef(false) // used for hand player
 
+  const { isShuffleModalVisible, setShuffleModalVisible } = store.PokerShuffledStore
   const isVibrationSelected = store.PokerTables.isVibrationSelected
   const currentRouteName = store.NavigationState.currentRouteName
   const openTables = store.PokerTables?.openTables?.filter((table) => !table.isTableExiting)
@@ -84,8 +86,9 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     store.HomeCashGamesGroupsStore.isFilterModalVisible ||
     store.HomeTourneysListStore.isFilterModalVisible ||
     store.PersonalisedTargetStore.isFilterModalVisible
+  const showOnShuffleModal = !isShuffleModalVisible || onShuffleModal
   const isVisible =
-    !isFiltersVisible && isAllowedScreen && activeTablesCount && !store.isTableFocused
+  showOnShuffleModal && !isFiltersVisible && isAllowedScreen && activeTablesCount && !store.isTableFocused
 
   const openGameTables = useRef(() => {
     if (handReplayer && !isBadgeOpen.current) {
@@ -109,6 +112,7 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     if (store.NavigationState.currentRouteName !== 'Home') {
       navigation.dispatch(StackActions.popToTop())
     }
+    setShuffleModalVisible(false)
   }).current
 
   const openBadge = useRef(() => {
@@ -154,25 +158,24 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   useEffect(() => {
     if (currentRouteName !== 'PokerTableMain') {
       Animated.timing(translateY, {
-        toValue: isBottomTab ? -45 : 0,
+        toValue: isBottomTab || isShuffleModalVisible ? -45 : 0,
         duration: 250,
         useNativeDriver: true,
       }).start()
     }
-  }, [isBottomTab, isAllowedScreen])
+  }, [isBottomTab, isAllowedScreen, isShuffleModalVisible])
 
   useEffect(() => {
     if (isUserTurn && isVibrationSelected) {
       AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Heavy)
     }
   }, [isUserTurn])
-
   return useMemo(() => {
     return isVisible ? (
       <CustomPressable
         useRn={true}
         animationType={AnimationType.OPACITY}
-        style={[styles.OpenTable, style, containerStyle]}
+        style={[isShuffleModalVisible ? styles.OpenTableForShuffledActive : styles.OpenTable, style, containerStyle]}
         onPress={openGameTables}
       >
         <CustomText style={styles.OpenTableText}>
@@ -184,5 +187,5 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
         </View>
       </CustomPressable>
     ) : null
-  }, [isVisible, activeTablesCount])
+  }, [isVisible, activeTablesCount, showOnShuffleModal])
 })

@@ -1,5 +1,4 @@
 import { Audio } from 'expo-av'
-
 const playerInstance = new Audio.Sound()
 
 const loadedSounds = {}
@@ -33,6 +32,12 @@ const AudioPlayer = {
   removeProgressListener: () => {
     playerInstance.setOnPlaybackStatusUpdate(null)
   },
+
+  // To Play Local Files (JS Bundle)
+  createAsync: async (audioURL, isLooping: boolean) => {
+    const { sound } = await Audio.Sound.createAsync(audioURL, { isLooping })
+    return sound
+  }
 }
 
 export const ExpoAudioPlayer = AudioPlayer

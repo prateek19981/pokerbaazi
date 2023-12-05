@@ -3,7 +3,8 @@ export const coreEnv = {
   // Authentication environment
   AUTH_ENV: 'prod',
 
-  API_BASE_URL: 'https://prodmain.pokerbaazi.com',
+  GAME_API_BASE_URL: 'https://prodmain.pokerbaazi.com',
+  API_BASE_URL: 'https://nxtgenapi.pokerbaazi.com',
 
   // Old connector
   OLD_LOBBY: 'wss://prodmain.pokerbaazi.com',

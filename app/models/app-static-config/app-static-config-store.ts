@@ -64,71 +64,73 @@ import { gameTableConfig } from './game-table-config'
 import { notificationConfig } from './notification-config'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { plotlineConfig } from './static-plotline-config'
+import { pokerShuffleConfig } from './static-poker-shuffle-config'
 
 export const AppStaticConfigData = {
-  chatConfig,
-  cashierConfig,
-  registerScreenConfig,
-  mainBannersDefault,
+  achievementsConfig,
+  allinOrFoldGameConfig,
   apiErrorConfig,
-  socialMediaConfig,
-  specialThemeAnthemConfig,
-  satelliteDescriptionConfig,
-  kycConfig,
-  homeConfig,
-  fullHomeConfig: {
-    homeConfig,
-    homeBanners: {},
-  },
   baseHomeConfig: {
     homeConfig,
     homeBanners: {},
   },
-  loaderConfig,
-  moreConfig,
-  leaderboardConfig,
-  ftdHomeTileConfig,
-  zoomGameConfig,
-  allinOrFoldGameConfig,
-  rewardsConfig,
   biometricsConfig,
-  practiceGamesConfig,
-  sitAndGoConfig,
   cashGameConfig,
-  homeVideoConfig,
-  learnVideoConfig,
-  updateUsernameConfig,
-  howToPlayPokerTileConfig,
+  cashierConfig,
+  chatConfig,
+  emojiConfig,
   freeAppConfig,
-  responsibleGamingConfig,
+  ftdHomeTileConfig,
+  fullHomeConfig: {
+    homeConfig,
+    homeBanners: {},
+  },
+  gameSettingsConfig,
+  gameTableComponentsConfig,
+  gameTableConfig,
+  handReplayerConfig,
+  highlightCardsConfig,
+  homeConfig,
+  homeFaqConfig,
+  homeVideoConfig,
+  howToPlayPokerTileConfig,
+  joinWaitListConfig,
+  kycConfig,
+  leaderboardConfig,
+  learnVideoConfig,
+  loaderConfig,
+  mainBannersDefault,
+  missionsConfig,
+  moreConfig,
+  myCareerConfig,
+  ngeEnvConfig,
+  ngeSelectedEnvConfig,
+  notificationConfig,
+  personalisedTargetHomeConfig,
+  plotlineConfig,
+  pokerShuffleConfig,
+  practiceGamesConfig,
   privateTableConfig,
+  rabbitCardsConfig,
+  registerScreenConfig,
+  responsibleGamingConfig,
+  rewardsConfig,
+  satelliteDescriptionConfig,
+  sessionConfig,
+  sitAndGoConfig,
+  snowfallConfig,
+  socialMediaConfig,
+  specialSeriesConfig,
+  specialThemeAnthemConfig,
+  superHoldemGameConfig,
+  supportConfig,
+  throwableConfig,
   tutorialConfig,
   tutorialEnableConfig,
   tutorialUsersData,
-  myCareerConfig,
-  emojiConfig,
-  throwableConfig,
+  updateUsernameConfig,
   userAvatarConfig,
-  ngeSelectedEnvConfig,
-  personalisedTargetHomeConfig,
-  snowfallConfig,
-  sessionConfig,
-  homeFaqConfig,
-  achievementsConfig,
-  specialSeriesConfig,
-  gameTableComponentsConfig,
-  handReplayerConfig,
-  supportConfig,
-  rabbitCardsConfig,
-  missionsConfig,
-  gameSettingsConfig,
-  ngeEnvConfig,
-  joinWaitListConfig,
-  superHoldemGameConfig,
-  highlightCardsConfig,
-  notificationConfig,
-  gameTableConfig,
-  plotlineConfig,
+  zoomGameConfig,
 }
 
 export enum AppTheme {
@@ -240,6 +242,8 @@ const staticConfigActions = (self) => ({
 
         if (data.plotlineConfig) self.plotlineConfig = data.plotlineConfig
 
+        if (data.pokerShuffleConfig) self.pokerShuffleConfig = data.pokerShuffleConfig
+
         const homeConfig = data.homeConfig
 
         if (homeConfig) {
@@ -321,7 +325,7 @@ const staticConfigActions = (self) => ({
     }
   }),
 
-  getErrorText: function (error, defaultErrorMessage = '') {
+  getErrorText: function (error: { message: string; code: string }, defaultErrorMessage = '') {
     const errorMessage = (error?.message?.split('.') || [])[0] || defaultErrorMessage
     const errorCode = error?.code + ''
     const message = camelCase(errorMessage)
@@ -337,69 +341,70 @@ const staticConfigActions = (self) => ({
 
 export const AppStaticConfigModel = types
   .model('AppStaticConfig', {
-    mainBanners: types.frozen(AppStaticConfigData.mainBannersDefault),
-    registerScreenConfig: types.frozen<any>(AppStaticConfigData.registerScreenConfig),
-    chatConfig: types.frozen<any>(AppStaticConfigData.chatConfig),
-    cashierConfig: types.frozen<any>(AppStaticConfigData.cashierConfig),
-    rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
+    achievementsConfig: types.frozen<any>(AppStaticConfigData.achievementsConfig),
+    allinOrFoldGameConfig: types.frozen<any>(AppStaticConfigData.allinOrFoldGameConfig),
+    apiErrorConfig: types.frozen<any>(AppStaticConfigData.apiErrorConfig),
     appTheme: types.optional(
-      types.enumeration<AppTheme>(Object.values(AppTheme)),
+      types.enumeration(Object.values(AppTheme)),
       Device.isFull ? AppTheme.DEFAULT : Device.isFree ? AppTheme.DARK : AppTheme.LIGHT,
     ),
-    apiErrorConfig: types.frozen<any>(AppStaticConfigData.apiErrorConfig),
-    socialMediaConfig: types.frozen<any>(AppStaticConfigData.socialMediaConfig),
-    specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
-    satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
-    kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
-    homeConfig: types.frozen<any>(AppStaticConfigData.homeConfig),
-    fullHomeConfig: types.frozen<any>(AppStaticConfigData.fullHomeConfig),
     baseHomeConfig: types.frozen<any>(AppStaticConfigData.baseHomeConfig),
-    loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
-    moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
-    leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
-    ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
-    howToPlayPokerTileConfig: types.frozen<any>(AppStaticConfigData.howToPlayPokerTileConfig),
-    freeAppConfig: types.frozen<any>(AppStaticConfigData.freeAppConfig),
-    zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
-    allinOrFoldGameConfig: types.frozen<any>(AppStaticConfigData.allinOrFoldGameConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
-    practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
-    sitAndGoConfig: types.frozen<any>(AppStaticConfigData.sitAndGoConfig),
     cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
-    homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
-    learnVideoConfig: types.frozen<any>(AppStaticConfigData.learnVideoConfig),
-    updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
-    supportConfig: types.frozen<any>(AppStaticConfigData.supportConfig),
-    responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
-    optionsOpen: types.optional(types.boolean, true),
+    cashierConfig: types.frozen<any>(AppStaticConfigData.cashierConfig),
+    chatConfig: types.frozen<any>(AppStaticConfigData.chatConfig),
     drawerStatus: types.optional(types.string, 'closed'),
-    privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
-    tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
-    tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
-    myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
     emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
-    throwableConfig: types.frozen<any>(AppStaticConfigData.throwableConfig),
-    userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
-    ngeSelectedEnvConfig: types.frozen(AppStaticConfigData.ngeSelectedEnvConfig),
-    personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
-    sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
-    snowfallConfig: types.frozen<any>(AppStaticConfigData.snowfallConfig),
-    homeFaqConfig: types.frozen<any>(AppStaticConfigData.homeFaqConfig),
-    achievementsConfig: types.frozen<any>(AppStaticConfigData.achievementsConfig),
-    tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
-    specialSeriesConfig: types.frozen<any>(AppStaticConfigData.specialSeriesConfig),
-    gameTableComponentsConfig: types.frozen<any>(AppStaticConfigData.gameTableComponentsConfig),
-    handReplayerConfig: types.frozen<any>(AppStaticConfigData.handReplayerConfig),
-    rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
-    missionsConfig: types.frozen<any>(AppStaticConfigData.missionsConfig),
+    freeAppConfig: types.frozen<any>(AppStaticConfigData.freeAppConfig),
+    ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
+    fullHomeConfig: types.frozen<any>(AppStaticConfigData.fullHomeConfig),
     gameSettingsConfig: types.frozen<any>(AppStaticConfigData.gameSettingsConfig),
-    ngeEnvConfig: types.frozen<any>(AppStaticConfigData.ngeEnvConfig),
-    joinWaitListConfig: types.frozen<any>(AppStaticConfigData.joinWaitListConfig),
-    superHoldemGameConfig: types.frozen<any>(AppStaticConfigData.superHoldemGameConfig),
-    highlightCardsConfig: types.frozen<any>(AppStaticConfigData.highlightCardsConfig),
-    notificationConfig: types.frozen<any>(AppStaticConfigData.notificationConfig),
+    gameTableComponentsConfig: types.frozen<any>(AppStaticConfigData.gameTableComponentsConfig),
     gameTableConfig: types.frozen<any>(AppStaticConfigData.gameTableConfig),
+    handReplayerConfig: types.frozen<any>(AppStaticConfigData.handReplayerConfig),
+    highlightCardsConfig: types.frozen<any>(AppStaticConfigData.highlightCardsConfig),
+    homeConfig: types.frozen<any>(AppStaticConfigData.homeConfig),
+    homeFaqConfig: types.frozen<any>(AppStaticConfigData.homeFaqConfig),
+    homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
+    howToPlayPokerTileConfig: types.frozen<any>(AppStaticConfigData.howToPlayPokerTileConfig),
+    joinWaitListConfig: types.frozen<any>(AppStaticConfigData.joinWaitListConfig),
+    kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
+    leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
+    learnVideoConfig: types.frozen<any>(AppStaticConfigData.learnVideoConfig),
+    loaderConfig: types.frozen<any>(AppStaticConfigData.loaderConfig),
+    mainBanners: types.frozen(AppStaticConfigData.mainBannersDefault),
+    missionsConfig: types.frozen<any>(AppStaticConfigData.missionsConfig),
+    moreConfig: types.frozen<any>(AppStaticConfigData.moreConfig),
+    myCareerConfig: types.frozen<any>(AppStaticConfigData.myCareerConfig),
+    ngeEnvConfig: types.frozen<any>(AppStaticConfigData.ngeEnvConfig),
+    ngeSelectedEnvConfig: types.frozen(AppStaticConfigData.ngeSelectedEnvConfig),
+    notificationConfig: types.frozen<any>(AppStaticConfigData.notificationConfig),
+    optionsOpen: types.optional(types.boolean, true),
+    personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
     plotlineConfig: types.frozen<any>(AppStaticConfigData.plotlineConfig),
+    pokerShuffleConfig: types.frozen<any>(AppStaticConfigData.pokerShuffleConfig),
+    practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
+    privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
+    rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
+    registerScreenConfig: types.frozen<any>(AppStaticConfigData.registerScreenConfig),
+    responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
+    rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
+    satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
+    sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
+    sitAndGoConfig: types.frozen<any>(AppStaticConfigData.sitAndGoConfig),
+    snowfallConfig: types.frozen<any>(AppStaticConfigData.snowfallConfig),
+    socialMediaConfig: types.frozen<any>(AppStaticConfigData.socialMediaConfig),
+    specialSeriesConfig: types.frozen<any>(AppStaticConfigData.specialSeriesConfig),
+    specialThemeAnthemConfig: types.frozen<any>(AppStaticConfigData.specialThemeAnthemConfig),
+    superHoldemGameConfig: types.frozen<any>(AppStaticConfigData.superHoldemGameConfig),
+    supportConfig: types.frozen<any>(AppStaticConfigData.supportConfig),
+    throwableConfig: types.frozen<any>(AppStaticConfigData.throwableConfig),
+    tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
+    tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
+    tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
+    updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
+    userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
+    zoomGameConfig: types.frozen<any>(AppStaticConfigData.zoomGameConfig),
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,
@@ -418,35 +423,39 @@ export const AppStaticConfigModel = types
     get cashGameListTags() {
       let tableTags = {}
       if (self.cashGameConfig.tagsEnabled) {
-        self.cashGameConfig?.tagInfo?.forEach((tagInfoItem) => {
-          const key = `${tagInfoItem?.gameId}_${tagInfoItem?.bigBlind}`
-          tableTags = {
-            ...tableTags,
-            [key]: {
-              imageUrl: tagInfoItem?.imageUrl,
-              imageWidth: tagInfoItem?.imageWidth,
-              imageHeight: tagInfoItem?.imageHeight,
-            },
-          }
-        })
+        self.cashGameConfig?.tagInfo?.forEach(
+          (tagInfoItem: { gameId: any; bigBlind: any; imageUrl: any; imageWidth: any; imageHeight: any }) => {
+            const key = `${tagInfoItem?.gameId}_${tagInfoItem?.bigBlind}`
+            tableTags = {
+              ...tableTags,
+              [key]: {
+                imageUrl: tagInfoItem?.imageUrl,
+                imageWidth: tagInfoItem?.imageWidth,
+                imageHeight: tagInfoItem?.imageHeight,
+              },
+            }
+          },
+        )
       }
       return tableTags
     },
     get cashGameFeatures() {
       let features = {}
       if (self.cashGameConfig?.features?.enabled) {
-        self.cashGameConfig?.features?.featureConfig?.forEach((featureItem) => {
-          const key = `${featureItem?.gameId}_${featureItem?.bigBlind}`
-          features = {
-            ...features,
-            [key]: {
-              lbPrize: featureItem?.lbPrize,
-              rit: featureItem?.rit,
-              turbo: featureItem?.turbo,
-              anonymous: featureItem?.anonymous,
-            },
-          }
-        })
+        self.cashGameConfig?.features?.featureConfig?.forEach(
+          (featureItem: { gameId: any; bigBlind: any; lbPrize: any; rit: any; turbo: any; anonymous: any }) => {
+            const key = `${featureItem?.gameId}_${featureItem?.bigBlind}`
+            features = {
+              ...features,
+              [key]: {
+                lbPrize: featureItem?.lbPrize,
+                rit: featureItem?.rit,
+                turbo: featureItem?.turbo,
+                anonymous: featureItem?.anonymous,
+              },
+            }
+          },
+        )
       }
       return features
     },
@@ -456,7 +465,7 @@ export const AppStaticConfigModel = types
     get cashGameBuyInPercent() {
       let buyInData = {}
       if (self.cashGameConfig.buyInEnabled) {
-        self.cashGameConfig?.buyInInfo?.forEach((buyIn) => {
+        self.cashGameConfig?.buyInInfo?.forEach((buyIn: { gameId: any; bigBlind: any; buyInPercent: any }) => {
           const key = `${buyIn?.gameId}_${buyIn?.bigBlind}`
           buyInData = {
             ...buyInData,

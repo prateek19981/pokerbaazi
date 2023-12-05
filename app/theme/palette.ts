@@ -735,6 +735,7 @@ export const palette = {
   blueCC: '#1D77CC',
   blue031: '#031654',
   blue07: '#071D63',
+  blueC98: '#011C98',
 
   red: '#FF0000',
   red242: 'rgba(242, 118, 24, 0.39)',
@@ -956,5 +957,37 @@ export const palette = {
   platinum: '#3F3F3F',
 
   primaryColor: '#0076E3',
-  almostTransparent: 'rgba(0,0,0,0.01)'
+  almostTransparent: 'rgba(0,0,0,0.01)',
+  // shuffled
+
+  green026: "#026D77",
+  green004: "#00484F",
+
+  goldCA: "#CAA22B",
+  goldF2: "#F2D97A",
+  goldCA9: "#CA952B",
+  goldFA0: "#FA0",
+
+  purple: "#8F2064",
+  purpleFF: "#FF34B0",
+  purpleLight: '#BF1E80',
+  purpleDark: '#670D44',
+
+  blue02: "#021768",
+  blue204: "#204EFF",
+  blue001: "#001154",
+  blueLight: '#012098',
+  blueDark: '#011667',
+
+  orangeE5: '#E55A1B',
+  orangeLight: '#FF793C',
+  orangeDark: '#B84916',
+  orangeAB4: "#AB4314",
+  orangeFF7: "#FF7333",
+
+  chalk: "#C7BE99",
+  chalkDBD: "#DBD2B1",
+  chalk9B9: "#9B9683",
+  chalkLight: '#E6DDBA',
+  chalkDark: '#B0AA91',
 }

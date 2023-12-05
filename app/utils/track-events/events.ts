@@ -102,6 +102,12 @@ const CASHIER_MAIN_EVENTS = {
   KYC_LIMIT_EXCEEDED: 'KYC_LIMIT_EXCEEDED'
 }
 
+const SHUFFLED_EVENTS = {
+  SHUFFLED_SCREEN_VIEWED: 'shuffle_screen_viewed',
+  SHUFFLED_SHARE_BUTTON_CLICKED: 'shuffle_share_button_clicked',
+  SHUFFLED_CLOSED: 'shuffle_closed',
+}
+
 export const TRACK_EVENTS = {
 
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
@@ -298,7 +304,6 @@ export const TRACK_EVENTS = {
   MILESTONE_POP_UP_CLAIM_CLICKED: 'milestone_pop_up_claim_clicked',
 
   // Poker shuffled events
-  POKER_SHUFFLED_SHARE_CLICKED: 'poker_shuffled_share_clicked',
   SCREEN_VIEWED: 'SCREEN_VIEWED',
 
   // Poker school events
@@ -382,7 +387,8 @@ export const TRACK_EVENTS = {
   ...HAND_REPLAYER_EVENTS,
   ...MISSIONS_EVENTS,
   ...DEV_EVENTS,
-  ...CASHIER_MAIN_EVENTS
+  ...CASHIER_MAIN_EVENTS,
+  ...SHUFFLED_EVENTS
 }
 
 export const EVENT_INITIATIONS = {

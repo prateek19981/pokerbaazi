@@ -32,7 +32,7 @@ export const AppDebug = observer(() => {
   const { isM0M3User, appSessionCount, resetNotificationValues } = store.AppStateStore
   const { displaySegments, userCurrentSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled, selectedTabsType } = store.DebuggerStore
-
+  const { publicData, personalData } = store.PokerShuffledStore
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
   const navigateTo = useRef((item: { redirectionParams: { redirectionUrl: string } }) => {
@@ -338,6 +338,40 @@ export const AppDebug = observer(() => {
       redirectionParams: { redirectionUrl: '+919876543210' }
     },
   ]
+  publicData && navigationItems.push({
+    key: 'pokershuffledPublic',
+    type: 'navigation',
+    title: 'Poker Shuffled Public',
+    onPress: () => {
+      deeplinkNavigate(navigation, {
+        redirectionType: REDIRECTION_TYPE.MODAL,
+        redirectionParams: {
+          redirectionUrl: 'PokerShuffledModal',
+          extraParams: {
+            showGeneric: true
+          }
+        }
+      }, store, '')
+      store.DebuggerStore.setShowDebugModal(false)
+    }
+  })
+  personalData && personalData?.noDaysPlayed && navigationItems.push({
+    key: 'pokershuffledPrivate',
+    type: 'navigation',
+    title: 'Poker Shuffled Private',
+    onPress: () => {
+      deeplinkNavigate(navigation, {
+        redirectionType: REDIRECTION_TYPE.MODAL,
+        redirectionParams: {
+          redirectionUrl: 'PokerShuffledModal',
+          extraParams: {
+            showGeneric: false
+          }
+        }
+      }, store, '')
+      store.DebuggerStore.setShowDebugModal(false)
+    }
+  })
 
   const segmentItems = useMemo(() => {
     const segmentsItemsData = [{

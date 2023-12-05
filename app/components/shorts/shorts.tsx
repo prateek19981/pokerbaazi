@@ -1,15 +1,27 @@
 import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Animated, View } from 'react-native'
+import { Animated as RNAnimated, View } from 'react-native'
 
 import { SwipeModal } from '@baazi-games/rn-components-swipe-modal'
-import { CustomPressable } from '../custom-native-components'
+import { CustomImage, CustomPressable } from '../custom-native-components'
 
 import { INDICATOR_MARGIN, INDICATOR_SPACING, styles, WIDTH } from './shorts.styles'
+import { Gesture, GestureDetector, images, PACK_VERSION, TRACK_EVENTS, trackEventCleverTapWithJustExtraParams } from '@utils'
+import { useStores } from '@models'
+import Animated, { FadeIn, Easing, runOnJS } from 'react-native-reanimated'
 
 interface IndicatorProps {
-  playing: Animated.Value
+  playing: RNAnimated.Value
   index: number
   width: number
+}
+
+const IntroFramesDurationMap = {
+  PokerShuffledIntroSingleBiggestWin: 5000,
+  PokerShuffledIntroTopStates: 5000,
+  PokerShuffleIntroSelf: 5000,
+  PokerShuffledIntroFriend: 5000,
+  PokerShuffledIntroTourney: 5000,
+  PokerShuffledIntroExtras: 5000
 }
 
 const Indicator = (props: IndicatorProps) => {
@@ -32,7 +44,7 @@ const Indicator = (props: IndicatorProps) => {
 
   return (
     <View style={styles.IndicatorBackground}>
-      <Animated.View style={[styles.Indicator, animatedStyle]} />
+      <RNAnimated.View style={[styles.Indicator, animatedStyle]} />
     </View>
   )
 }
@@ -44,26 +56,31 @@ interface ShortsProps {
 }
 
 export const Shorts = forwardRef((props:ShortsProps, ref) => {
-  const { screens = [], duration = 5000, onActiveIndexChanged } = props
+  const { screens = [], onActiveIndexChanged } = props
+  const store = useStores()
 
   const [activeIndex, setActiveIndex] = useState(0)
+  const { Component: FrameComponent, props: frameProps, key: frameKey } = screens[activeIndex] || {}
 
   const indicatorWidth = (WIDTH - INDICATOR_MARGIN - INDICATOR_SPACING) / screens.length
 
-  const playing = useRef(new Animated.Value(0)).current
+  const playing = useRef(new RNAnimated.Value(0)).current
   const scrollView = useRef(null)
   const startTime = useRef(0)
   const pauseTime = useRef(0)
   const currentIndex = useRef(0)
-  const timingAnimationRef = useRef<Animated.CompositeAnimation>(null)
+  const timingAnimationRef = useRef<RNAnimated.CompositeAnimation>(null)
   const indicatorsRef = useRef<View>(null)
+  const currentPlayingScreen = useRef(null)
 
   const start = useCallback(() => {
     if (currentIndex.current < screens.length) {
-      timingAnimationRef.current = Animated.timing(playing, {
+      const animationDuration = IntroFramesDurationMap[screens[currentIndex?.current]?.key] || 10000
+      timingAnimationRef.current = RNAnimated.timing(playing, {
         toValue: currentIndex.current + 1,
-        duration: pauseTime.current ? duration - (pauseTime.current - startTime.current) : duration,
+        duration: pauseTime.current ? animationDuration - (pauseTime.current - startTime.current) : animationDuration,
         useNativeDriver: true,
+        easing: Easing.linear
       })
 
       pauseTime.current = 0
@@ -75,6 +92,15 @@ export const Shorts = forwardRef((props:ShortsProps, ref) => {
           start()
         }
       })
+    }
+    if (currentPlayingScreen.current !== screens[currentIndex.current]?.key) {
+      currentPlayingScreen.current = screens[currentIndex.current]?.key
+      trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.SHUFFLED_SCREEN_VIEWED, store.AuthStore, {
+        userId: store.AuthStore.userId,
+        username: store.AuthStore.userNickname,
+        packVersion: PACK_VERSION,
+        screen_name: currentPlayingScreen.current
+      }, true)
     }
   }, [screens.length])
 
@@ -106,8 +132,9 @@ export const Shorts = forwardRef((props:ShortsProps, ref) => {
     start()
   }, [])
 
-  const onPress = useCallback((event) => {
-    if (event.nativeEvent.locationX < WIDTH / 2) {
+  const onPress = useCallback((pressSide: 'left'|'right') => {
+
+    if (pressSide === 'left') {
       if (currentIndex.current > 0) {
         playPrevious()
       }
@@ -142,7 +169,7 @@ export const Shorts = forwardRef((props:ShortsProps, ref) => {
     indicatorsRef.current?.setNativeProps({ display: 'flex' })
   }
 
-  useImperativeHandle(ref, () => ({ showIndicators, hideIndicators }))
+  useImperativeHandle(ref, () => ({ showIndicators, hideIndicators, start, pause }))
 
   useEffect(() => {
     restartPlaying()
@@ -157,46 +184,36 @@ export const Shorts = forwardRef((props:ShortsProps, ref) => {
     onActiveIndexChanged?.(activeIndex, screens[activeIndex])
   }, [activeIndex])
 
-  const screensToRender = [screens[activeIndex - 1], screens[activeIndex], screens[activeIndex + 1]]
-
+  const pressLeft = useRef(() => onPress('left')).current
+  const pressRight = useRef(() => onPress('right')).current
   return (
     <SwipeModal isVisible={true} showHeader={false} enableSwipe={false} >
-      <Animated.ScrollView
+      <RNAnimated.ScrollView
         ref={scrollView}
-        horizontal={true}
         showsHorizontalScrollIndicator={false}
         snapToInterval={WIDTH}
         disableIntervalMomentum={true}
         keyboardDismissMode="on-drag"
         onScroll={onScrollEvent}
-        scrollEventThrottle={100}
+        scrollEventThrottle={16.67}
         decelerationRate={'fast'}
         bounces={false}
+        style={styles.ScrollViewBackground}
+        scrollEnabled={false}
       >
-        {
-          screensToRender.map((screen, index) => {
-            if (screen) {
-              const { Component, props = {} } = screen
-              return (
-                <CustomPressable
-                  style={styles.ScreenContainer}
-                  key={`screens-${index}`}
-                  onPressIn={pause}
-                  onPressOut={start}
-                  onLongPress={() => null}
-                  onPress={onPress}
-                  debounceDelay={100}
-                  disabled={screens.length < 2}
-                >
-                  <Component {...props}/>
-                </CustomPressable>
-              )
-            }
-            return null
-          })
-        }
-      </Animated.ScrollView>
+        <AnimatedFrame Component={FrameComponent} props={frameProps} screenKey = {frameKey}/>
+      </RNAnimated.ScrollView>
 
+      {/* forward and backward tap */}
+      <View style={styles.TapContainer}>
+        <View style={styles.LogoContainer}>
+          <CustomImage resizeMode={'contain'} style={styles.Logo} source={images.pokerbaazi_text_logo} />
+        </View>
+        <TapAndHoldButton onPressIn={pause} onPressOut={start} onPress={pressLeft} disabled={screens.length < 2} />
+        <TapAndHoldButton onPressIn={pause} onPressOut={start} onPress={pressRight} disabled={screens.length < 2} />
+      </View>
+
+      {/* indicators */}
       <View ref={indicatorsRef} style={styles.IndicatorContainer}>
         {screens.map((_, index) => (
           <Indicator key={`indicator-${index}`} index={index} playing={playing} width={indicatorWidth} />
@@ -205,3 +222,42 @@ export const Shorts = forwardRef((props:ShortsProps, ref) => {
     </SwipeModal>
   )
 })
+
+const AnimatedFrame = ({ Component, props = {}, screenKey }) => {
+  if (Component) {
+    return (
+      <Animated.View
+        style={styles.ScreenContainer}
+        key={`screens-${screenKey}`}
+        entering={ FadeIn.duration(600).easing(Easing.ease)}
+      >
+        <Component {...props}/>
+      </Animated.View>
+    )
+  }
+  return null
+}
+
+const TapAndHoldButton = (props:TapAndHoldButtonProps) => {
+  const { onPressIn, onPressOut, onPress, disabled } = props
+  if (disabled) { return <></> }
+  const panGesture = Gesture.Pan()
+    .onBegin(() => { runOnJS(onPressIn)() })
+    .onFinalize(() => { runOnJS(onPressOut)() })
+  const tapGesture = Gesture.Tap()
+    .onEnd((_event, success) => { if (success) { runOnJS(onPress)() } })
+  const gesture = Gesture.Exclusive(panGesture, tapGesture)
+  return (
+    <View style={styles.TapButtons}>
+      <GestureDetector gesture={gesture}>
+        <View style={styles.TapButtons} />
+      </GestureDetector>
+    </View>
+  )
+}
+interface TapAndHoldButtonProps {
+  onPressIn: () => void
+  onPressOut: ()=>void
+  onPress: ()=>void
+  disabled: boolean
+}

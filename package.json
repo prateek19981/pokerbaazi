@@ -15,7 +15,7 @@
     "format:ts": "prettier --write '**/*.ts{,x}'",
     "hack:types-react-native": "rimraf node_modules/@types/react-native/node_modules/@types",
     "lint": "eslint app storybook --fix --ext .js,.ts,.tsx",
-    "patch": "patch-package",
+    "patch": "patch-package --partial",
     "postinstall": "npm-run-all -s solidarity patch hack:* pods",
     "pods": "npx pod-install",
     "solidarity": "solidarity",
@@ -32,7 +32,7 @@
     "prepare": "husky install"
   },
   "dependencies": {
-    "@baazi-games/js-api-services": "0.1.44",
+    "@baazi-games/js-api-services": "0.1.48",
     "@baazi-games/js-common-utils": "0.2.21",
     "@baazi-games/rn-components-swipe-modal": "0.2.5",
     "@baazi-games/rn-services-logger": "0.1.7",

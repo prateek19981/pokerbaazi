@@ -40,7 +40,7 @@ export const trackEventCleverTap = async(eventName, authDetails: any, extraParam
   plotlineEvent && trackPlotlineEvent(eventName, extraParams)
 }
 
-export const trackEventCleverTapWithJustExtraParams = async(eventName, authDetails: any, extraParams:any = {}, firebaseEvent = true, plotlineEvent = false) => {
+export const trackEventCleverTapWithJustExtraParams = async(eventName: string, authDetails: any, extraParams:any = {}, firebaseEvent = true, plotlineEvent = false) => {
 
   CleverTap.recordEvent(eventName, extraParams)
   firebaseEvent && trackCustomEventFirebaseWithJustEventData(eventName, authDetails, extraParams)
