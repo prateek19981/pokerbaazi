@@ -147,7 +147,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         await AudioPlayer.playSound(sound, force)
       }
     } catch (err) {
-      ErrorHandler.log(`Cannot play sound: ${JSON.stringify({ err })}`)
+      ErrorHandler.log(`Cannot play sound: ${err}`)
     }
   }, [table])
 
@@ -157,7 +157,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Heavy)
       }
     } catch (err) {
-      ErrorHandler.log(`Cannot vibrate: ${JSON.stringify({ err })}`)
+      ErrorHandler.log(`Cannot vibrate: ${err}`)
     }
   }, [table])
 
@@ -182,7 +182,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       if (animate) table.setShiftSeats(2)
 
     } catch (err) {
-      ErrorHandler.log(`Shift Seats: ${JSON.stringify({ err })}`)
+      ErrorHandler.log(`Shift Seats: ${err}`)
     }
 
   }
@@ -592,7 +592,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     if (!table.isAlive) return
 
-    const onCatch = (err) => Logger.log(`Error in use game events roomId: ${roomId} Event -${event} Params - ${params}  Error - ${JSON.stringify(err)}`)
+    const onCatch = (err) => {
+      ErrorHandler.log(`Error in use game events roomId: ${roomId} Event -${event} Params - ${params}  Error - ${err}`)
+    }
 
     try {
       const gameState = table?.c?.gameState
@@ -1682,7 +1684,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.narratorText?.current?.toggleAudio(params)
       }
     } catch (e) {
-      ErrorHandler.log(`Error in use game events roomId: ${table.roomId} - ${e} - ${JSON.stringify({ event, params })}`)
+      onCatch(e)
     }
 
   }, [table, table?.c?.gameState])
