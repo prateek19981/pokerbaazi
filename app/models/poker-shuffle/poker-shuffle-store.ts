@@ -26,8 +26,6 @@ const pokerShuffleActions = (self) => ({
   fetchPokerShuffleData: flow(function* () {
 
     const { shuffleRefreshTimestamp, shuffleEnabled } = self.rootStore.AppStaticConfigStore.pokerShuffleConfig
-    //  TODO: Remove next line before deployment
-    self.shuffleLastUpdated = 0
 
     if (shuffleEnabled && self.shuffleLastUpdated <= shuffleRefreshTimestamp) {
       try {

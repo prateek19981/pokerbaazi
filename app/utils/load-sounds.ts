@@ -28,7 +28,6 @@ export const sounds = {
   specialThemeAnthem: { file: 'special_theme_anthem.mp3', title: 'End Boss', icon: 'image_nps_music_icon', count: 1 },
   generic: { file: 'generic.mp3', title: 'Generic Default', icon: '', count: 1 },
   tourneyTheme: { file: 'tourney_theme.mp3', title: 'Tourney Theme', icon: '', count: 1 },
-  shuffled: { file: 'shuffled.mp3', title: 'Shuffled Theme', icon: '', count: 1 },
 }
 
 export type SoundType = keyof typeof sounds
