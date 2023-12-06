@@ -1,51 +1,78 @@
-import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { TextInput } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
+import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import Animated, { cancelAnimation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { DURATION_TYPE } from '../../poker-table-view.config'
-import { Device, animateSpring, animateTiming } from '@utils'
+import { animateSpring, Device } from '@utils'
 import { styles } from './block-chat-bubble.styles'
-import { PlayerPoints, AnimatedPoint } from '../../import/use-game-points'
+import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
+import { CustomText } from '@components'
+import { View } from 'react-native'
 
 export interface BlockChatBubbleRef {
   show: (animate: boolean, message: string) => Promise<void>
-  hide: (animate?: boolean) => Promise<void>
+  hide: (animate?: boolean) => void
 }
 
 export interface BlockChatBubbleProps {
   ref?: Ref<BlockChatBubbleRef>
   point: AnimatedPoint
   duration: DURATION_TYPE
-  visible?: boolean
   blocksNotInitialized: Animated.SharedValue<boolean>,
 }
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
-const MAX_MESSAGE_LENGTH = 46
 
 export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = forwardRef((props, ref) => {
-  const { point, blocksNotInitialized, visible = false, duration: DURATION } = props
+  const { point, blocksNotInitialized, duration: DURATION } = props
 
-  const visibility = useSharedValue(visible ? 1 : 0, true)
+  const visibility = useSharedValue(0, true)
+  const [chatMessage, setChatMessage] = useState('')
 
-  const messageRef = useRef(null)
-  const positionX = useSharedValue(0, true)
-  const positionY = useSharedValue(0, true)
-  const tableWidth = (Device.tableWidth / 2) * Device.tableScale
+  const params = point.params
+  const seatShiftTimeline = point.seatShiftTimeline
 
   const containerStyle = useAnimatedStyle(() => {
-    const opacity = visibility.value
-    const translateY = positionY.value
-    const translateX = positionX.value
+
+    const coords = getPointCoordinates(params.value, seatShiftTimeline)
+
+    let offsetX = 40
+
+    if (coords.translateX < 0) {
+      offsetX = 40
+    } else if (coords.translateX > 0) {
+      offsetX = -40
+    }
+
+    const translateX = interpolate(visibility.value, [0, 1], [coords.translateX, coords.translateX + offsetX])
+    const translateY = interpolate(visibility.value, [0, 1], [coords.translateY, coords.translateY - (50 * Device.tableScale)])
+    const opacity = interpolate(visibility.value, [0, 0.5, 1], [0, 0, 1])
+
+    const scale = visibility.value
+
     return Device.isIOS || blocksNotInitialized.value ? {
       transform: [
         { translateX },
-        { translateY }
+        { translateY },
+        { scale },
       ],
       opacity,
     } : {
       translateX,
       translateY,
       opacity,
+      scaleX: scale,
+      scaleY: scale
+    }
+  })
+
+  const arrowStyle = useAnimatedStyle(() => {
+    const coords = getPointCoordinates(params.value, seatShiftTimeline)
+    const translateX = Device.tableScale * (coords.translateX > 0 ? 80 : 10)
+
+    return Device.isIOS || blocksNotInitialized.value ? {
+      transform: [
+        { translateX },
+      ],
+    } : {
+      translateX,
     }
   })
 
@@ -53,50 +80,35 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
 
     show: async (animate: boolean, message: string) => {
 
-      const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
-      if (message.length > MAX_MESSAGE_LENGTH) {
-        message = message.substring(0, MAX_MESSAGE_LENGTH - 3).replace(/\s*$/, '') + '...'
+      if (message) {
+        cancelAnimation(visibility)
+        visibility.value = 0
+
+        setChatMessage(String(message))
+        await animateSpring(visibility, 1)
+        await animateSpring(visibility, 0, { delay: DURATION.CHAT_BUBBLE_DELAY })
+        setChatMessage('')
       }
-      messageRef?.current?.setNativeProps({ text: `${message}` })
-
-      const x = coords.translateX - interpolate(coords.translateX, [-tableWidth, 0, tableWidth], [-28 * Device.tableScale, -28 * Device.tableScale, 40 * Device.tableScale])
-      const y = coords.translateY - (60 * Device.tableScale)
-      positionX.value = x - 5
-      positionY.value = y + 20
-
-      const animateVisibility = async () => {
-        await animateTiming(visibility, 1, animate && { duration: DURATION.CHAT_BUBBLE_SHOW })
-        await animateTiming(visibility, 0, { delay: DURATION.CHAT_BUBBLE_DELAY, duration: DURATION.CHAT_BUBBLE_HIDE })
-      }
-
-      await Promise.all([
-        animateVisibility(),
-        animateSpring(positionX, x),
-        animateSpring(positionY, y)
-      ])
-      positionX.value = x - 5
-      positionY.value = y + 20
     },
 
-    hide: async (animate = true) => {
-      await animateTiming(visibility, 0, animate && { duration: DURATION.CHAT_BUBBLE_HIDE })
+    hide: (animate = true) => {
+      visibility.value = 0
     },
   }))
 
+  if (!chatMessage) {
+    return null
+  }
+
   return (
     <Animated.View style={[containerStyle, styles.MessageView]}>
-     <AnimatedTextInput
-       style={styles.Message}
-       ref={messageRef}
-       pointerEvents={'none'}
-       editable={false}
-       multiline={true}
-       scrollEnabled={false}
-       underlineColorAndroid={null}
-       textAlignVertical={'center'}
-       allowFontScaling={false}
-     />
-   </Animated.View>
+      <View style={styles.MessageInnerView}>
+        <View style={styles.MessageContentView}>
+           <CustomText style={styles.Message} allowFontScaling={false} numberOfLines={2} ellipsizeMode={'tail'}>{chatMessage}</CustomText>
+        </View>
+        <Animated.View style={[styles.Arrow, arrowStyle]} />
+      </View>
+    </Animated.View>
   )
 })
 

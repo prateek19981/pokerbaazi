@@ -1082,7 +1082,7 @@ export const NewTableAnimationStory = (props) => {
     const playerRandom = () => {
       blocks.players.current.getAll().forEach((player, index) => {
         player.setAvatar(index + 1)
-        player.getBountyChip().show('888.88')
+        // player.getBountyChip().show('888.88')
         player.setUsername(`User-${index}`)
         player.setBalance(`${Math.round(Math.random() * 1000)}L`)
       })
@@ -1371,9 +1371,13 @@ export const NewTableAnimationStory = (props) => {
 
   const ChatsBubbleUseCase = () => {
     const show = (animation) => {
+      const messages = [
+        'Hello',
+        'Hello guys, How is everyone doing today ?'
+      ]
       points.seats.forEach((_, seatIndex) => {
         const bountyChip = blocks.chatBubble.current.getByIndex(seatIndex)
-        bountyChip.show(animation, '123456789112345678')
+        bountyChip.show(animation, messages[seatIndex % 2])
       })
     }
     const hide = (animation) => {
@@ -1589,6 +1593,7 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <ChatsBubbleUseCase/>
             <DealCardsUseCase/>
             <CardsHandStrengthUseCase/>
             <PlayerUseCase/>
@@ -1599,7 +1604,6 @@ export const NewTableAnimationStory = (props) => {
             <BankUseCase/>
             <OpenCardsUseCase/>
             <RitUseCase/>
-            <ChatsBubbleUseCase/>
             <TimingUseCase/>
             <DealerUseCase/>
             <ResetUseCase/>
