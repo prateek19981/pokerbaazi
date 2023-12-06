@@ -664,12 +664,16 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           }) || []),
           Promise.all(blocks.player?.current?.getAll()?.map(async (player) => {
             const status = player.getStatus()
-            await Promise.all([
+            const animArray = [
               player.handStrength(shouldAnimate, []),
               status.resetBadge(shouldAnimateOnReset),
               status.resetPlayerTurn(shouldAnimateOnReset),
               status.resetBlackout(shouldAnimateOnReset),
-            ])
+            ]
+            if (table?.isZoom) {
+              animArray.push(status.resetNote(false))
+            }
+            await Promise.all(animArray)
           }) || []),
           Promise.all(blocks.status?.current?.getAll()?.map(async (status) => {
             await status.reset(shouldAnimateOnReset)
