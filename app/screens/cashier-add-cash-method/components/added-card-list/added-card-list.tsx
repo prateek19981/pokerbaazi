@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Animated, Easing, View } from 'react-native'
 
-import { BetterInput, CustomImage, CustomText, CustomTouchableOpacity, ScrollableItem } from '@components'
+import { BetterInput, CustomImage, CustomText, CustomTouchableOpacity, CustomView, ScrollableItem } from '@components'
 import { getCardImage, getCardType, getCardTypeFormLogo, images } from '@utils'
 import { useTheme } from '@theme'
 
@@ -129,7 +129,13 @@ export const AddedCardList: React.FunctionComponent<AddedCardListProps> = (props
                       <SVG style={styles.MasterCardImage} />
                     </View>
                     <View style={styles.Flex}>
-                      <CustomText style={styles.CardNumberText}>{card.cardNo.replace(/^.{8}/g, '•••• •••• ')}</CustomText>
+                      <CustomText style={styles.CardNumberText}>{card.cardNo}</CustomText>
+                      {card?.cvvLessSupport && (
+                        <>
+                          <CustomView style={styles.VerticalLine} />
+                          <CustomText style={styles.SecuredStyle}>Secured</CustomText>
+                        </>
+                      )}
                     </View>
                     {isSelected ? <Checked /> : null}
                   </View>

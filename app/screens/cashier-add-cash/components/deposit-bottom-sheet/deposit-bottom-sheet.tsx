@@ -15,7 +15,7 @@ import CelebrationIcon from '../../../cashier-add-cash-method/assets/celebration
 import { makeStyles } from './deposit-bottom-sheet.styles'
 
 export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
-  const { onDepositPress, show, netPayAmount, paymentMode, setCvv, showCvv, onPayUsingPress, gstBonus, isPaymentEnabled, isDepositLoading } = props
+  const { onDepositPress, show, netPayAmount, paymentMode, setCvv, showCvv, cvvLessSupport, onPayUsingPress, gstBonus, isPaymentEnabled, isDepositLoading } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
@@ -83,6 +83,12 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
                   <CustomText numberOfLines={1} style={styles.TotalValueWithDiscount}>
                     {' ' + (paymentMode?.cardNo || paymentMode?.name)}
                   </CustomText>
+                  {cvvLessSupport && (
+                    <>
+                      <CustomView style={styles.VerticalLine} />
+                      <CustomText style={styles.SecuredStyle}>Secured</CustomText>
+                    </>
+                  )}
                 </CustomView>
               </CustomTouchableOpacity>
               {showCvv && <CustomView style={styles.BetterCvvInputContainer}>
@@ -134,4 +140,5 @@ interface DepositBottomSheetProps {
   isPaymentEnabled: boolean
   isValidDepositAmount: boolean
   isDepositLoading: boolean
+  cvvLessSupport?: boolean
 }

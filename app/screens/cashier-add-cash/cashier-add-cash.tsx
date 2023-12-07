@@ -750,6 +750,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
           <DepositBottomSheet
             paymentMode={paymentMode}
             onDepositPress={() => onAddCash(false)}
+            cvvLessSupport={paymentMode?.cvvLessSupport}
             showCvv={lastPaymentMode === PaymentMethodSections.CARD && !paymentMode?.cvvLessSupport} setCvv={setCvv}
             onPayUsingPress={() => onAddCash(true)}
             netPayAmount={addCommasToNumber(parseFloat((amountYouWillGet + totalProcessingFee).toFixed(2)))}

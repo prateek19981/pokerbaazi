@@ -76,7 +76,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
   Flex: {
     flex: 1,
-    justifyContent: 'center',
+    marginTop: 4,
+    flexDirection: 'row',
+    alignItems: 'center'
   },
 
   CardImageContainer: {
@@ -107,7 +109,19 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 16,
     fontFamily: fonts.medium,
     color: isDark ? colors.palette.whiteEA : colors.palette.grey8C,
-    marginTop: 4
+  } as TextStyle,
+
+  VerticalLine: {
+    height: 14,
+    width: 1,
+    backgroundColor: colors.palette.green4E,
+    marginHorizontal: 6,
+  } as ViewStyle,
+
+  SecuredStyle: {
+    color: colors.palette.green4E,
+    fontFamily: fonts.medium,
+    fontSize: 16,
   } as TextStyle,
 
   DashContainer: {

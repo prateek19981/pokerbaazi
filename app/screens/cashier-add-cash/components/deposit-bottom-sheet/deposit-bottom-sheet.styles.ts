@@ -104,6 +104,17 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.medium,
       fontSize: 14,
     },
+    VerticalLine: {
+      height: 12,
+      width: 1,
+      backgroundColor: colors.palette.green4E,
+      marginHorizontal: 5,
+    } as ViewStyle,
+    SecuredStyle: {
+      color: colors.palette.green4E,
+      fontFamily: fonts.medium,
+      fontSize: 14,
+    } as TextStyle,
     RowCenter: {
       flexDirection: 'row',
       alignItems: 'center',
