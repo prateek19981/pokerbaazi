@@ -7,7 +7,7 @@ const OTP_REGEX = /(\d{6})/g
 export const OTPReader = {
   ...RNOtpVerify,
 
-  startListeningForOtp: (otpHandler: FunctionType) => {
+  startListeningForOtp: (otpHandler: (otp: string, message: string) => void) => {
     if (Device.isAndroid) {
       RNOtpVerify.getOtp().then(() => RNOtpVerify.addListener((message: string) => {
         try {
@@ -22,5 +22,5 @@ export const OTPReader = {
         }
       }))
     }
-  },
+  }
 }

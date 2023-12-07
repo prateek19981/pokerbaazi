@@ -2,10 +2,6 @@
   xmlns:tools="http://schemas.android.com/tools"
   package="com.baazigames.pokerbaazi">
 
-
-<!--  <uses-permission android:name="android.permission.RECEIVE_SMS" tools:node="remove"/>-->
-<!--  <uses-permission android:name="android.permission.READ_SMS" tools:node="remove"/>-->
-
   <uses-feature android:name="android.hardware.camera" android:required="false" />
 
   <uses-permission android:name="android.permission.INTERNET" />
@@ -46,21 +42,12 @@
     >
 
     <meta-data android:name="com.truecaller.android.sdk.PartnerKey" android:value="@string/truecaller_partnerKey"/>
-
+<!--    <meta-data android:name="com.truecaller.android.sdk.ClientId" android:value="@string/truecaller_client_id"/>-->
     <meta-data android:name="com.facebook.sdk.ApplicationId" android:value="@string/facebook_app_id" />
     <meta-data android:name="com.facebook.sdk.ClientToken" android:value="@string/facebook_client_token"/>
-
-    <meta-data
-      android:name="com.google.firebase.messaging.default_notification_icon"
-      android:resource="@mipmap/ic_stat_notification_icon" />
-    <meta-data
-      android:name="com.google.firebase.messaging.default_notification_color"
-      android:resource="@color/colorPrimary"
-      tools:replace="android:resource"
-      />
-
+    <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@mipmap/ic_stat_notification_icon" />
+    <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/colorPrimary" tools:replace="android:resource"/>
     <meta-data android:name="google_analytics_automatic_screen_reporting_enabled" android:value="false" tools:replace="android:value" />
-
     <meta-data android:name="CLEVERTAP_INAPP_EXCLUDE" android:value="RNBootSplashActivity" />
     <meta-data android:name="CLEVERTAP_ACCOUNT_ID" android:value="@string/clevertap_account_id"/>
     <meta-data android:name="CLEVERTAP_TOKEN" android:value="@string/clevertap_token"/>
@@ -68,9 +55,13 @@
     <meta-data android:name="CLEVERTAP_USE_GOOGLE_AD_ID" android:value="1"/>
     <meta-data android:name="CLEVERTAP_XIAOMI_APP_KEY" android:value="@string/xiaomi_app_key" />
     <meta-data android:name="CLEVERTAP_XIAOMI_APP_ID" android:value="@string/xiaomi_app_id" />
-    <meta-data
-      android:name="com.google.android.gms.ads.AD_MANAGER_APP"
-      android:value="true"/>
+    <meta-data android:name="com.google.android.gms.ads.AD_MANAGER_APP" android:value="true"/>
+
+    <!-- Branch init -->
+    <meta-data android:name="io.branch.sdk.BranchKey" android:value="@string/BranchKey" />
+    <!-- Branch testing (TestMode "true" to simulate fresh installs on dev environment) -->
+    <meta-data android:name="io.branch.sdk.TestMode" android:value="false" />
+    <!-- Branch install referrer tracking (optional) -->
 
     <activity
       android:name="com.baazigames.pokerbaazi.MainActivity"
@@ -153,10 +144,7 @@
       android:authorities="${applicationId}.provider"
       android:exported="false"
       android:grantUriPermissions="true">
-      <meta-data
-        android:name="android.support.FILE_PROVIDER_PATHS"
-        android:resource="@xml/filepaths"
-        tools:replace="android:resource"/>
+      <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/filepaths" tools:replace="android:resource"/>
     </provider>
 
     <!-- Define a FacebookContentProvider for sharing content over facebook app -->
@@ -172,10 +160,7 @@
       </intent-filter>
     </receiver>
 
-    <service
-      android:name="com.clevertap.android.sdk.pushnotification.fcm.FcmMessageListenerService"
-      android:exported="true"
-      >
+    <service android:name="com.clevertap.android.sdk.pushnotification.fcm.FcmMessageListenerService" android:exported="true">
       <intent-filter>
         <action android:name="com.google.firebase.MESSAGING_EVENT"/>
       </intent-filter>
@@ -188,9 +173,7 @@
         <action android:name="android.intent.action.VIEW" />
         <category android:name="android.intent.category.DEFAULT" />
         <category android:name="android.intent.category.BROWSABLE" />
-        <data
-            android:host="connect"
-            android:scheme="plotline-a1048" />
+        <data android:host="connect" android:scheme="plotline-a1048" />
       </intent-filter>
     </activity>
   </application>

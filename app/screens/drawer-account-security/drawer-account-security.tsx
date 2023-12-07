@@ -55,7 +55,7 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
     setIsLoading(false)
   }
 
-  const onOtpSubmitHandler = async (otp) => {
+  const onOtpSubmitHandler = async (otp: string) => {
     setIsLoading(true)
     const payload = {
       otp,
@@ -90,26 +90,31 @@ export const DrawerAccountSecurity: React.FunctionComponent<DrawerAccountSecurit
     </View>
   )
 
-  const getRightComponent = () => (
-    <View style={styles.HeaderRightComponentContainer}>
-      <Tooltip
-        skipAndroidStatusBar={true}
-        ref={tooltipRef}
-        containerStyle={styles.DropDownContainer}
-        backgroundColor={colors.inverseWhiteBlackColor}
-        overlayColor={colors.palette.transparent}
-        popover={renderPopover()}
-        height={60}
-        width={160}
-      >
-        <IconHeader icon="header-more" color={colors.palette.white} size={24} style={[styles.TableRoundButton, styles.IconMore]}/>
-      </Tooltip>
-    </View>
-  )
+  const getRightComponent = () => {
+    if (Device.isIOS || Device.isFree || Device.isSchool) {
+      return (
+        <View style={styles.HeaderRightComponentContainer}>
+          <Tooltip
+            skipAndroidStatusBar={true}
+            ref={tooltipRef}
+            containerStyle={styles.DropDownContainer}
+            backgroundColor={colors.inverseWhiteBlackColor}
+            overlayColor={colors.palette.transparent}
+            popover={renderPopover()}
+            height={60}
+            width={160}
+          >
+            <IconHeader icon="header-more" color={colors.palette.white} size={24} style={[styles.TableRoundButton, styles.IconMore]} />
+          </Tooltip>
+        </View>
+      )
+    }
+    return null
+  }
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader containerStyle={styles.ScreenHeader} title={'Account Security'} rightComponent={Device.isIOS ? getRightComponent() : null} />
+      <ScreenHeader containerStyle={styles.ScreenHeader} title={'Account Security'} rightComponent={getRightComponent()} />
       {isLoading ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
       {isLoadingTwoStepStatus
         ? (<LoadProgress visible={true} containerStyle={styles.TwoStepLoader}/>)

@@ -986,11 +986,15 @@ const authSignUpInOTP = (self: any) => ({
   signInTrueCaller: flow(function* (userData: Record<any, any>) {
     try {
       ErrorHandler.addBreadcrumb(`Trying to sign-in using Truecaller`)
-      userData.extras = yield getSignInParams()
+      const payload = {
+        code: userData.authorizationCode,
+        code_verifier: userData.codeVerifier,
+        extras: yield getSignInParams()
+      }
 
-      if (self.referralCode) userData.extras.sign_up_code = self.referralCode
+      if (self.referralCode) payload.extras.sign_up_code = self.referralCode
       const appInstanceId = getAppInstanceId()
-      const result = yield Api.postUserSignInTrueCaller({ ...userData, appInstanceId })
+      const result = yield Api.postUserSignInTrueCaller({ ...payload, appInstanceId })
       const response = self.validateResponse(result.msg)
 
       if (response?.data && !response?.error) {

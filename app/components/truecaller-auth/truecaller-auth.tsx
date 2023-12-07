@@ -76,7 +76,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   useEffect(() => {
     (async () => {
       if (!isAppMinimized) {
-        setTrueCallerUsable(Device.isAndroid && await TruecallerAuthService.isSDKUsable())
+        // setTrueCallerUsable(Device.isAndroid && await TruecallerAuthService.isSDKUsable())
       }
     })()
   }, [isAppMinimized])

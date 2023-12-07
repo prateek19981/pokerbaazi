@@ -8,6 +8,42 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:88513268070:android:8813b26f5909c4e853a0a7",
+        "android_client_info": {
+          "package_name": "com.baazigames.poker.bb.qa"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmodSp7M1CbPUnA1k5xo9kPM106bpzzxg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "88513268070-1jp4ns32bom8q2fvgded7nl50c7qntsp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.baazigames.pokerbaaziqa.debug"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:88513268070:android:682f560fbcaa54af53a0a7",
         "android_client_info": {
           "package_name": "com.baazigames.pokerbaaziqa.free"
@@ -58,6 +94,42 @@
             "certificate_hash": "f2256b86f4a1018d2d9d495d4469f6984e38880b"
           }
         },
+        {
+          "client_id": "88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmodSp7M1CbPUnA1k5xo9kPM106bpzzxg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "88513268070-1jp4ns32bom8q2fvgded7nl50c7qntsp.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.baazigames.pokerbaaziqa.debug"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:88513268070:android:0a3284eefb43077a53a0a7",
+        "android_client_info": {
+          "package_name": "com.baazigames.pokerbaaziqa.practice"
+        }
+      },
+      "oauth_client": [
         {
           "client_id": "88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com",
           "client_type": 3
