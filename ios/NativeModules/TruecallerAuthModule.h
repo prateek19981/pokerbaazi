@@ -1,15 +1,11 @@
-#import <React/RCTBridgeModule.h>
-#import <Foundation/Foundation.h>
-#import <React/RCTBridgeModule.h>
-#import <React/RCTEventEmitter.h>
-#import "TrueSDK/TrueSDK.h"
+#import "React/RCTBridgeModule.h"
 
+@interface RCT_EXTERN_MODULE(TrueCallerAuthModule, NSObject)
 
+//RCT_EXTERN_METHOD(isSDKUsable: (RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseRejectBlock)reject)
+//RCT_EXTERN_METHOD(authenticate: (RCTPromiseResolveBlock)resolve rejecter:(RCTPromiseRejectBlock)reject)
 
-@interface TruecallerAuthModule : RCTEventEmitter <RCTBridgeModule,TCTrueSDKDelegate>
-
-@property  RCTResponseSenderBlock globalCallback;
-@property (retain,nonatomic)  NSString *appKey;
-@property (retain,nonatomic)  NSString *appLink;
+RCT_EXTERN_METHOD(isSDKUsable)
+RCT_EXTERN_METHOD(authenticate)
 
 @end

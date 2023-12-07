@@ -18,6 +18,7 @@ import com.clevertap.android.sdk.pushnotification.PushConstants;
 import com.facebook.react.ReactActivity;
 import com.facebook.react.ReactActivityDelegate;
 import com.facebook.react.ReactRootView;
+import com.truecaller.android.sdk.oAuth.TcSdk;
 import com.zoontek.rnbootsplash.RNBootSplash;
 
 import expo.modules.ReactActivityDelegateWrapper;
@@ -101,6 +102,7 @@ public class MainActivity extends ReactActivity {
   @Override
   protected void onDestroy() {
     super.onDestroy();
+    TcSdk.clear();
     android.os.Process.killProcess(android.os.Process.myPid());
   }
 

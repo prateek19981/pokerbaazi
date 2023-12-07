@@ -31,7 +31,7 @@ import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTNotificationPack
 import com.baazigames.pokerbaazi.nativemodules.ctnotification.CTSaveNotification;
 import com.baazigames.pokerbaazi.nativemodules.haptikChatbot.HaptikChatBotPackage;
 import com.baazigames.pokerbaazi.nativemodules.shield.ShieldPackage;
-import com.baazigames.pokerbaazi.nativemodules.truecaller.TruecallerAuthPackage;
+import com.baazigames.pokerbaazi.nativemodules.truecaller.TrueCallerAuthPackage;
 import com.baazigames.pokerbaazi.nativemodules.utils.UtilsPackage;
 import com.baazigames.pokerbaazi.newarchitecture.MainApplicationReactNativeHost;
 
@@ -62,7 +62,7 @@ public class MainApplicationReactNativeHost extends ReactNativeHost {
         packages.add(new UtilsPackage());
         packages.add(new CTNotificationPackage());
         packages.add(new ShieldPackage());
-        packages.add(new TruecallerAuthPackage());
+        packages.add(new TrueCallerAuthPackage());
         packages.add(new HaptikChatBotPackage());
         packages.add(new AppUtilPackage());
 

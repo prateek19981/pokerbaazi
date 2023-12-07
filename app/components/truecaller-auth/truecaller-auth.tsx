@@ -43,22 +43,21 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
     if (buttonClicked) {
       trackEventCleverTap(TRACK_EVENTS.TRUECALLER_INITIATED_BY_USER, store.AuthStore)
     }
-    const authResp = await TruecallerAuthService.authenticate()
-    const { data: userData = {}, error = '' } = authResp
+    const trueCallerAuthResponse = await TruecallerAuthService.authenticate()
 
     isAuthenticationInProgress.current = false
 
-    if (userData && Object.keys(userData).length > 0) {
-      onSubmit(userData)
+    if (trueCallerAuthResponse?.success) {
+      onSubmit(trueCallerAuthResponse)
 
     } else {
-      if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
+      if (trueCallerAuthResponse?.errorCode === TRUECALLER_ERROR_CODES.ERROR_TYPE_NETWORK) {
         buttonClicked && store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'authApi.networkError' })
 
-      } else if ([TRUECALLER_ERROR_CODES.ERROR_TYPE_INVALID_ACCOUNT_STATE, TRUECALLER_ERROR_CODES.APP_NOT_INSTALLED_OR_NOT_LOGGED_IN].includes(error)) {
+      } else if ([TRUECALLER_ERROR_CODES.ERROR_TYPE_INVALID_ACCOUNT_STATE, TRUECALLER_ERROR_CODES.APP_NOT_INSTALLED_OR_NOT_LOGGED_IN].includes(trueCallerAuthResponse?.errorCode)) {
         buttonClicked && store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.truecallerNotLoggedInError' })
 
-      } else if (error === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
+      } else if (trueCallerAuthResponse?.errorCode === TRUECALLER_ERROR_CODES.ERROR_TYPE_USER_DENIED) {
         trackCustomEventFirebase(TRACK_EVENTS.TRUECALLER_DENIED, store.AuthStore)
       } else {
         // buttonClicked && store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.somethingWentWrong' })
@@ -76,7 +75,7 @@ export const TruecallerAuth: React.FunctionComponent<TruecallerAuthProps> = obse
   useEffect(() => {
     (async () => {
       if (!isAppMinimized) {
-        // setTrueCallerUsable(Device.isAndroid && await TruecallerAuthService.isSDKUsable())
+        setTrueCallerUsable(Device.isAndroid && await TruecallerAuthService.isSDKUsable())
       }
     })()
   }, [isAppMinimized])
