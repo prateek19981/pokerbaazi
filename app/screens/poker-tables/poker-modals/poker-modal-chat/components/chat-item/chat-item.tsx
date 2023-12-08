@@ -1,51 +1,90 @@
-import React, { memo, useEffect, useRef, useState } from 'react'
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Easing, View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { LongPressGestureHandler, PanGestureHandler, State } from 'react-native-gesture-handler'
+import Animated, {
+  Extrapolation,
+  FadeInDown,
+  interpolate,
+  runOnJS,
+  useAnimatedStyle,
+  useSharedValue,
+  withSpring,
+} from 'react-native-reanimated'
+import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 
 import { useStores } from '@models'
-import { AudioRecorderPlayer, Device, getAvatarIcon, images, animateSpring, animateTiming } from '@utils'
-import { CircularProgress, CustomLinearGradient, CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
+import { AudioRecorderPlayer, Device, getAvatarIcon, images } from '@utils'
+import { CustomImage, CustomText, IconAvatar } from '@components'
 import { colors } from '@theme'
 
 import { styles } from './chat-item.style'
 import { ChatItemProps } from './chat-item.props'
+import { ReplyContainer } from '../reply-container/reply-container'
+import { AudioMessageContainer } from '../audio-message-container/audio-message-container'
+import { MESSAGE_TYPE } from '../../poker-modal-chat.props'
+import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
+import { Timestamp } from '../timestamp/timestamp'
+import { EmojiMessage } from '../emoji-message/emoji-message'
+
+const usernameColors = [
+  colors.palette.greenF00,
+  colors.palette.yellow0B,
+  colors.palette.pinkFFA,
+  colors.palette.orange05,
+]
+
+const swipeVelocityMultiplier = Device.isAndroid ? 2 : 1.5
+
+const ContextMenuActions: Array<ContextMenuAction> = [
+  { title: "Copy", systemIcon: 'doc.on.doc' },
+  { title: "Reply", systemIcon: 'arrow.down.message' }
+]
+
+if (Device.isIOS) {
+  ContextMenuActions.push({ title: "Report", systemIcon: 'exclamationmark.bubble', subtitle: 'Coming Soon', disabled: true, destructive: true })
+}
+
+const SWIPE_THRESHOLD_FOR_REPLY = 40
 
 export const ChatItem = memo((props: ChatItemProps) => {
   const {
     avatarId,
     username,
     message,
+    messageType,
     isSelf,
     onReplyToMessage,
     replyMessage,
     replyUsername,
     replyMessageType,
-    onLongPress,
+    onLongPressOptionSelection,
     path,
     voiceDuration,
-    currentAudio,
-    setAudio,
+    timestamp,
+    isSwipeable,
+    vibrate
   } = props
 
+  const usernameColor = usernameColors[avatarId % usernameColors.length]
+  const isEmoji = messageType === MESSAGE_TYPE.EMOJI
+
   const store = useStores()
-  const translateX = useSharedValue(0)
-  const opacity = useSharedValue(0)
-  const isSwiped = useRef(false)
+  const translateX = useSharedValue(0, true)
   const animatedCircularRef = useRef(null)
+  const isReplying = useRef(false)
+
   const [playing, setPlaying] = useState(false)
+  const [currentAudio, setAudio] = useState(null)
+
   const replyingToMessageType = path ? 'AUDIO' : 'TEXT'
   const filePath = Device.isIOS ? `file://${path}` : path
 
-  const replyChatStyle = useAnimatedStyle(() => {
-    return {
-      opacity: opacity.value,
-      transform: [{ translateX: translateX.value - 30 }],
-    }
+  const messageBlockStyle = useAnimatedStyle(() => {
+    return { transform: [{ translateX: translateX.value }] }
   })
 
-  const reverseStyle = useAnimatedStyle(() => {
-    return { transform: [{ translateX: translateX.value }] }
+  const replyStyle = useAnimatedStyle(() => {
+    const opacity = interpolate(translateX.value, [0, 60], [0, 1], Extrapolation.CLAMP)
+    return { opacity }
   })
 
   useEffect(() => {
@@ -54,25 +93,45 @@ export const ChatItem = memo((props: ChatItemProps) => {
     }
   }, [currentAudio])
 
-  const onGestureEvent = useRef(({ nativeEvent }) => {
-    if (nativeEvent.translationX > 0) {
-      if (!isSwiped.current) isSwiped.current = true
-      animateSpring(translateX, nativeEvent.translationX)
-      animateTiming(opacity, 1, { duration: 100 })
+  const setIsReplying = useRef((value: boolean) => {
+    if (isReplying.current !== value) {
+      isReplying.current = value
+      if (value) {
+        vibrate()
+      }
     }
   }).current
 
-  const onHandlerStateChange = useRef(({ nativeEvent }) => {
-    if (nativeEvent.state === State.END && isSwiped.current) {
-      animateSpring(translateX, 0)
-      animateTiming(opacity, 0)
+  const dragFinish = useRef((force) => {
+    if (isReplying.current || force) {
+      if (force && !isReplying.current) {
+        vibrate()
+      }
       const msg = path ? `Voice Message ${voiceDuration}s` : message
       onReplyToMessage(username, msg, replyingToMessageType)
-      isSwiped.current = false
     }
   }).current
 
-  const onAudioClick = async () => {
+  const panGesture = useMemo(() => Gesture.Pan()
+    .activeOffsetX([-10, 10])
+    .activeOffsetY([-100, 100])
+    .enabled(isSwipeable && !isEmoji)
+    .onStart(() => {
+      runOnJS(setIsReplying)(false)
+    })
+    .onChange(({ translationX }) => {
+      if (translationX > 0) {
+        translateX.value = translationX
+        runOnJS(setIsReplying)(translationX > SWIPE_THRESHOLD_FOR_REPLY)
+      }
+    })
+    .onEnd(({ translationX, velocityX }) => {
+      runOnJS(dragFinish)(translationX > SWIPE_THRESHOLD_FOR_REPLY)
+      translateX.value = withSpring(0, { velocity: (velocityX * swipeVelocityMultiplier), overshootClamping: true })
+    })
+  , [])
+
+  const onAudioClick = useCallback(() => {
     if (AudioRecorderPlayer.path === filePath) {
       if (playing) {
         AudioRecorderPlayer.pausePlayer()
@@ -97,104 +156,61 @@ export const ChatItem = memo((props: ChatItemProps) => {
         }
       })
     }
-  }
-  return (
-    <PanGestureHandler
-      onGestureEvent={onGestureEvent}
-      onHandlerStateChange={onHandlerStateChange}
-      activeOffsetX={0}
-      activeOffsetY={500}
-    >
-      <LongPressGestureHandler
-        onHandlerStateChange={({ nativeEvent }) => {
-          if (nativeEvent.state === State.ACTIVE) {
-            const msg = path ? `Voice Message ${voiceDuration}s` : message
-            onLongPress(username, msg, replyingToMessageType)
-          }
-        }}
-        minDurationMs={800}
-      >
-        <View style={styles.ChatMessageBlock}>
-          <ReanimatedCustomImage
-            source={images['image_reply_chat']}
-            style={[styles.ReplyChatImg, replyChatStyle]}
-          />
-          <Animated.View
-            style={[
-              styles.FlatListItemContainer,
-              isSelf && styles.FlexReverse,
-              reverseStyle,
-            ]}
-          >
-            <IconAvatar icon={getAvatarIcon(avatarId, store)} style={styles.AvatarStyle} />
-            <CustomLinearGradient
-              colors={
-                isSelf
-                  ? [colors.palette.blue007, colors.palette.blue2A]
-                  : [colors.palette.grey2B, colors.palette.grey45]
-              }
-              style={styles.BalloonOpponent}
-              useAngle={true}
-              angle={isSelf ? 238 : 253}
-              angleCenter={{ x: 0.5, y: 0.5 }}
-            >
-              {!isSelf && <CustomText style={styles.GreyText}>{username}</CustomText>}
+  }, [playing])
 
-              {!!replyUsername && (
-                <View
-                  style={[
-                    styles.ReplyContainer,
-                    styles.RepliedContainer,
-                    { backgroundColor: isSelf ? colors.palette.blueBA : colors.palette.blue2B },
-                  ]}
-                >
-                  <View
-                    style={[
-                      styles.ReplyInnerContainer,
-                      { borderLeftColor: isSelf ? colors.palette.blue9D : colors.palette.blue82 },
-                    ]}
-                  >
-                    <CustomText style={[styles.ReplyUserNameText, styles.GreyText]}>{replyUsername}</CustomText>
-                    <View style={[styles.RowCentred, replyMessageType === 'AUDIO' && styles.AudioMessage]}>
-                      {replyMessageType === 'AUDIO' && (
-                        <CustomImage source={images['image_audio_note_small']} style={styles.AudioNoteSmallImg} />
-                      )}
-                      <CustomText numberOfLines={1} style={styles.ReplyMessageText}>
-                        {replyMessage}
-                      </CustomText>
-                    </View>
-                  </View>
-                </View>
-              )}
-              {!path && <CustomText style={[styles.ChatText, isSelf && styles.AudioText]}>{message}</CustomText>}
-              {!!path && (
-                <View style={styles.RowCentred}>
-                  <CustomTouchableOpacity onPress={onAudioClick} style={styles.CircularWrapper}>
-                    <View style={styles.MusicControlButton}>
-                      <CustomImage
-                        source={playing ? images['image_pause_icon'] : images['image_play_icon']}
-                        style={styles.MusicControlIcon}
-                        resizeMode={'contain'}
-                      />
-                    </View>
-                    <CircularProgress
-                      size={14}
-                      width={2}
-                      value={0}
-                      ref={animatedCircularRef}
-                      tintColor={colors.palette.orange}
-                      backgroundColor={colors.palette.whiteO1}
-                    />
-                  </CustomTouchableOpacity>
-                  <View style={styles.DurationContainer}>
-                    <CustomText style={styles.DurationText}>{voiceDuration}s</CustomText>
-                  </View>
-                </View>
-              )}
-            </CustomLinearGradient>
-          </Animated.View>
+  const onContextMenuPress = useRef(({ nativeEvent }) => {
+    if (!isEmoji) {
+      const msg = path ? `Voice Message ${voiceDuration}s` : message
+      onLongPressOptionSelection(username, msg, replyingToMessageType, nativeEvent?.index || 0)
+    }
+  }).current
+
+  const AudioOrTextMessage = () => {
+    let tagText = ''
+    let messageText = String(message)
+    const text = messageText?.split('@')
+    if (text[0] === "") {
+      const breakMessage = messageText.split(' ')
+      const username = breakMessage[0] || ''
+      const pendingMessage = messageText.replace(username, '')
+      tagText = `${username}`
+      messageText = pendingMessage
+    }
+
+    return (
+      <ContextMenu
+        actions={ContextMenuActions}
+        onPress={onContextMenuPress}
+        previewBackgroundColor={colors.palette.transparent}
+      >
+        <View style={[styles.BalloonOpponent, isSelf && styles.BalloonSelf]}>
+          <CustomText style={[styles.UsernameText, !isSelf && { color: usernameColor }]}>{isSelf ? 'You' : username}</CustomText>
+          {!!replyUsername && <ReplyContainer isSelf={isSelf} replyMessage={replyMessage} replyUsername={replyUsername} replyMessageType={replyMessageType} />}
+          {!path && <CustomText style={[styles.ChatText, isSelf && styles.AudioText]}><CustomText style={styles.TagText}>{tagText}</CustomText>{messageText}</CustomText>}
+          {!!path && <AudioMessageContainer animatedCircularRef={animatedCircularRef} onAudioClick={onAudioClick} playing={playing} voiceDuration={voiceDuration} />}
+          <Timestamp timestamp={timestamp} />
         </View>
-      </LongPressGestureHandler>
-    </PanGestureHandler>
+      </ContextMenu>
+    )
+  }
+
+  return (
+    <>
+      {!isEmoji
+        ? <Animated.View style={[styles.ReplyChatImgContainer, replyStyle]}>
+            <CustomImage source={images['image_reply_chat']} style={styles.ReplyChatImg} />
+          </Animated.View>
+        : null
+      }
+      <GestureDetector gesture={panGesture}>
+        <Animated.View entering={FadeInDown} style={[styles.ChatMessageContainer, isSelf && styles.FlexReverse, messageBlockStyle]}>
+          <IconAvatar icon={getAvatarIcon(avatarId, store)} style={styles.AvatarStyle} showRing={true} />
+          {isEmoji
+            ? <EmojiMessage username={username} usernameColor={usernameColor} message={message} timestamp={timestamp} isSelf={isSelf} />
+            : <AudioOrTextMessage />
+          }
+        </Animated.View>
+      </GestureDetector>
+    </>
   )
 })

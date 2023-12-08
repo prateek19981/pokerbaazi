@@ -1,2 +1,6 @@
 export * from './recording-animation/recording-animation'
 export * from './chat-item/chat-item'
+export * from './chat-modals'
+export * from './chat-action-component'
+export * from './reply-outer-container'
+export * from './chat-blocked-component'

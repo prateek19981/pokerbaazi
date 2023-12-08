@@ -1359,6 +1359,8 @@ PODS:
     - React-Core
   - react-native-cameraroll (6.0.2):
     - React-Core
+  - react-native-context-menu-view (1.14.1):
+    - React
   - react-native-customui (2.2.3):
     - razorpay-customui-pod
     - React
@@ -1708,6 +1710,7 @@ DEPENDENCIES:
   - "react-native-blur (from `../node_modules/@react-native-community/blur`)"
   - react-native-branch (from `../node_modules/react-native-branch`)
   - "react-native-cameraroll (from `../node_modules/@react-native-camera-roll/camera-roll`)"
+  - react-native-context-menu-view (from `../node_modules/react-native-context-menu-view`)
   - react-native-customui (from `../node_modules/react-native-customui`)
   - react-native-document-picker (from `../node_modules/react-native-document-picker`)
   - react-native-fbsdk-next (from `../node_modules/react-native-fbsdk-next`)
@@ -1951,6 +1954,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-branch"
   react-native-cameraroll:
     :path: "../node_modules/@react-native-camera-roll/camera-roll"
+  react-native-context-menu-view:
+    :path: "../node_modules/react-native-context-menu-view"
   react-native-customui:
     :path: "../node_modules/react-native-customui"
   react-native-document-picker:
@@ -2197,6 +2202,7 @@ SPEC CHECKSUMS:
   react-native-blur: cfdad7b3c01d725ab62a8a729f42ea463998afa2
   react-native-branch: 1f580cc94b3511ccec071a3adc9d2b9924946b85
   react-native-cameraroll: 2a5be165d8799664f658569496f1e08178dc3eab
+  react-native-context-menu-view: ea9e2d0f86859a143f1fd73a96a062ced5159567
   react-native-customui: 9dba346bc2889b1983ae56f5d5e6faf2164de99c
   react-native-document-picker: b4f4a23b73f864ce17965b284c0757648993805b
   react-native-fbsdk-next: c78dede90e3c50ab6936a7d56c43e1a9eb37e25a

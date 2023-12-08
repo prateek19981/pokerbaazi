@@ -333,8 +333,6 @@ export const images = {
 
   'emoji_image_new_tag': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-player-details/assets/emoji-images/emoji-image-new-tag.webp')),
 
-  'image_paper_plane': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-chat/assets/paper-plane.png')),
-  'image_report_abuse': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-chat/assets/report-abuse.png')),
   'image_audio_note': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-chat/assets/audio-note.png')),
   'image_block_sign': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-chat/assets/block-sign.png')),
   'image_audio_note_small': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-chat/assets/audio-note-small.png')),
@@ -882,7 +880,6 @@ export const images = {
   'heart_selected': getSource(require('../../components/total-amount-bottom-sheet-gst/assets/heart-selected.webp')),
   'heart_empty': getSource(require('../../components/total-amount-bottom-sheet-gst/assets/heart.webp')),
   'heart_empty_dark': getSource(require('../../components/total-amount-bottom-sheet-gst/assets/heart-empty-dark.webp')),
-
 
   'image_winner_congratulations': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/congratulation/congratulations_popup.webp')),
   'image_winner_share': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/share/share.webp')),

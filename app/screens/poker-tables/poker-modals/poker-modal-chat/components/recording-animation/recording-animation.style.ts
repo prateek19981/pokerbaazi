@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   RowCentred: {
     flexDirection: 'row',
     alignItems: 'center',
-  },
+  } as ViewStyle,
 
   WaveBar: {
     height: 1,

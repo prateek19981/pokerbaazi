@@ -13,7 +13,7 @@ function getMessagePath(voiceMessage: string, username: string) {
 
 function chatMessageInfo(this: TableConnector, response: any) {
   const source = response.classObj
-  const result = { username: null, avatarId: null, seatId: null, userId: null, message: null, replyUsername: null, replyMessage: null, path: null, replyMessageType: null, voiceDuration: null }
+  const result = { username: null, avatarId: null, seatId: null, userId: null, message: null, replyUsername: null, replyMessage: null, path: null, replyMessageType: null, voiceDuration: null, timestamp: Date.now() }
   result.username = this.parseString(source.userName)
   result.message = this.parseString(source.message)
   result.replyUsername = this.parseString(source.replyToUsername)

@@ -45,6 +45,7 @@ function chatMessageInfo(this: DummyRoomHandler, params: any) {
     path: null,
     replyMessageType: null,
     voiceDuration: null,
+    timestamp: Date.now()
   }
   const { seatId, userId } = getCurrentUserSeatId.call(this, params)
   result.username = this.parseString(params.userName)

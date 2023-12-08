@@ -26,6 +26,7 @@ import { tableBackgrounds, tableDesks } from '../assets'
 import { colors } from '@theme'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { WinnerDataInterface } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
+import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
 
 export const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
 
@@ -1087,15 +1088,40 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         const message = params.chatMessage.path ? `Voice Message ${params.chatMessage.voiceDuration}s` : params.chatMessage.message
         blocks.chatBubble?.current?.getByIndex(params.chatMessage.seatId)?.show(shouldAnimate, message)?.catch(onCatch)
       } else if (event === 'table-emoji-show') {
-        if (!shouldAnimate) return null
-        if (params.showOnAllPlayers && gameState?.isTourney) {
-          Promise.all(
-            gameState?.userSeats?.map(user => {
-              return blocks.emoji?.current?.getByIndex(user.seatId)?.show(params.emojiId, params.emojiSeatId === gameState?.userSeatId)
-            })
-          )?.catch(onCatch)
+
+        const isSelf = params.emojiSeatId === gameState?.userSeatId
+        const isAllowed = isSelf || (!store.PokerTables.isChatMuteAll && !(params.emojiSeatId === -1 && store.PokerTables.isSpectatorChatMuted))
+
+        if (shouldAnimate && params.showOnAllPlayers && gameState?.isTourney) {
+          gameState?.userSeats?.forEach((user) => {
+            blocks.emoji?.current?.getByIndex(user.seatId)?.show(params.emojiId, isSelf)?.catch(onCatch)
+          })
         } else {
-          blocks.emoji?.current?.getByIndex(params.emojiSeatId)?.show(params.emojiId, params.emojiSeatId === gameState?.userSeatId)?.catch(onCatch)
+          if (isAllowed) {
+            const userSeat = gameState?.userSeats?.find((user) => user.seatId === params.emojiSeatId)
+            if (userSeat) {
+              const result = {
+                username: userSeat.username,
+                avatarId: userSeat.avatarId,
+                seatId: userSeat.seatId,
+                userId: userSeat.userId,
+                message: params.emojiId,
+                messageType: MESSAGE_TYPE.EMOJI,
+                replyUsername: null,
+                replyMessage: null,
+                path: null,
+                replyMessageType: null,
+                voiceDuration: null,
+                timestamp: Date.now(),
+              }
+              gameState?.setState({ chatMessages: [result, ...(gameState.chatMessages || [])].slice(0, 20) })
+              sharedComponents.chat?.current?.addMessage()
+            }
+
+            if (shouldAnimate) {
+              blocks.emoji?.current?.getByIndex(params.emojiSeatId)?.show(params.emojiId, isSelf)?.catch(onCatch)
+            }
+          }
         }
       } else if (event === 'table-winner-popup-show') {
         const { userWinType, winningInBB } = params

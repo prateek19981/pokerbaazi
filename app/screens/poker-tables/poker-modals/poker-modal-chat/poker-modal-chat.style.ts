@@ -1,38 +1,26 @@
-import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { MODAL_WIDTH } from '../constants'
 
-const chatContainerHeight = Device.isIOS ? 105 : 85
-
 export const styles = StyleSheet.create({
-  FlexOne: {
-    flex: 1,
-  },
-  MainContainer: {
-    width: MODAL_WIDTH,
-    backgroundColor: colors.palette.blue112,
-    height: Device.screenHeight,
-    paddingTop: 20,
+  ChatContentContainer: {
+    paddingBottom: 100,
   } as ViewStyle,
 
-  ChatActionContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.palette.black1C,
-    paddingLeft: 10,
-    minHeight: Device.isIOS ? 85 : 65,
-    maxHeight: Device.isIOS ? 135 : 115,
-    paddingVertical: 10,
+  FlexOne: {
+    flex: 1,
+  } as ViewStyle,
+
+  MainContainer: {
+    width: MODAL_WIDTH,
+    backgroundColor: colors.modalBackgroundColor,
+    height: Device.screenHeight,
   } as ViewStyle,
 
   Modal: {
     zIndex: Z_INDEX_MODALS.CHAT,
-  } as ViewStyle,
-
-  ChatActionIcon: {
-    marginLeft: 10,
   } as ViewStyle,
 
   FlatListContainerStyle: {
@@ -46,317 +34,25 @@ export const styles = StyleSheet.create({
     alignSelf: 'flex-end',
   } as ViewStyle,
 
-  ModalSheetStyle: {
-    width: MODAL_WIDTH,
-    height: Device.screenHeight - chatContainerHeight,
-  } as ViewStyle,
-
-  CloseOptionModal: {
-    justifyContent: 'flex-end',
-    height: Device.screenHeight - chatContainerHeight,
-    paddingHorizontal: 25,
-  } as ViewStyle,
-
-  InputContainer: {
-    // width: Device.horizontalScale(200),z/
-    minHeight: 40,
-    display: 'flex',
-    flexDirection: 'row',
-  } as ViewStyle,
-
-  InputContainerGradient: {
-    width: '100%',
-    display: 'flex',
-    flexDirection: 'row',
-    borderRadius: 20,
-    backgroundColor: colors.palette.grey2B,
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    paddingRight: 9,
-  },
-
-  InputStyle: {
-    flex: 1,
-    paddingHorizontal: 16,
-    paddingLeft: 9,
-    paddingVertical: 6,
-    fontFamily: fonts.regular,
-    fontSize: 12,
-    color: colors.palette.white,
-    maxWidth: MODAL_WIDTH - 50,
-    marginRight: 30,
-  } as TextStyle,
-
   SelfBalloon: {
     backgroundColor: colors.palette.blue,
     borderBottomLeftRadius: 20,
     borderBottomRightRadius: 0,
   } as ViewStyle,
 
-  ChatPhrasesSeparator: {
-    borderBottomColor: colors.palette.white60,
-    borderBottomWidth: 1,
-  } as ViewStyle,
-
-  ChatPhrasesFooter: {
-    borderRadius: 15,
-  } as ViewStyle,
-
-  ChatPhrasesContainer: {
-    flex: 1,
-    flexDirection: 'row',
-    height: 50,
-    alignItems: 'center',
-    backgroundColor: colors.palette.blue0F3,
-    paddingRight: 12,
-    paddingLeft: 10,
-    justifyContent: 'space-between',
-  } as ViewStyle,
-
-  ChatPhrasesText: {
-    fontSize: 14,
-    color: colors.palette.white,
-    lineHeight: 20,
-    fontFamily: fonts.regular,
-    textAlign: 'center',
-    includeFontPadding: false,
-  } as TextStyle,
-
-  ChatPhrasesTextWidth: {
-    width: '90%',
-  },
-
-  SendChatLogo: {
-    height: 16,
-    width: 16,
-  } as ViewStyle,
-
-  SendButtonContainer: {
-    position: 'absolute',
-    right: 2,
-  },
-
-  SendButton: {
-    height: 28,
-    width: 28,
-  },
-
-  ChatPhrasesFooterContainer: {
-    backgroundColor: colors.palette.blue53,
-    height: 50,
-    justifyContent: 'center',
-    alignItems: 'center',
-    borderRadius: 13,
-  } as ViewStyle,
-
-  ChatPhrasesFooterText: {
-    fontSize: 14,
-    color: colors.palette.white,
-    lineHeight: 20,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  ChatPhrasesFooterWrapper: {
-    height: 63,
-    justifyContent: 'flex-end',
-  } as ViewStyle,
-
-  ChatOptionsBottomRadius: {
-    borderBottomLeftRadius: 13,
-    borderBottomRightRadius: 13,
-  } as ViewStyle,
-
-  ChatOptionsTopRadius: {
-    borderTopLeftRadius: 13,
-    borderTopRightRadius: 13,
-  } as ViewStyle,
-
-  TextAlign: {
-    textAlign: 'left',
-  } as TextStyle,
-
-  CheckBoxImage: {
-    tintColor: colors.palette.grey57,
-    height: 20,
-    width: 20,
-    marginRight: 24,
-  } as ImageStyle,
-
-  CheckBoxActiveImage: {
-    tintColor: colors.palette.blue01,
-    height: 20,
-    width: 20,
-    marginRight: 24,
-  } as ImageStyle,
-
   InvertedEmptyListComponent: {
     transform: [{ scaleY: -1 }],
   } as ViewStyle,
-
-  TagText: {
-    color: colors.palette.greyCC,
-    fontSize: 16,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  UserListAvatarStyle: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: 32,
-    height: 32,
-    borderRadius: 32,
-  },
-
-  UserNameText: {
-    marginLeft: 16,
-  },
-
-  UserListContainer: {
-    justifyContent: 'flex-start',
-  },
-
-  ChatOptionText: {
-    marginLeft: 0,
-  },
 
   ReplySection: {
     display: 'flex'
   } as ViewStyle,
 
-  ChatBlock: {
-    height: 84,
-    display: 'none',
-    backgroundColor: colors.palette.black00,
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingBottom: 24
-  },
-
-  BlockSignImage: {
-    height: 24,
-    width: 24,
-    marginHorizontal: 14
-  },
-
-  ChatBlockContainer: {
-    width: '80%'
-  },
-
-  BlockTitle: {
-    fontFamily: fonts.medium,
-    fontSize: 12,
-    color: colors.palette.white,
-    marginBottom: 3
-  },
-
-  BlockDescription: {
-    fontFamily: fonts.regular,
-    fontSize: 10,
-    color: colors.palette.white,
-  },
-
   Row: { flexDirection: 'row' },
-
-  JustifyContentSB: {
-    justifyContent: 'space-between',
-  },
-
-  MessageOptionContainer: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
-    alignItems: 'center',
-    width: '100%',
-    display: 'none',
-  },
-
-  MessageOptionBlock: { alignItems: 'center' },
-
-  MessageOptionText: {
-    color: colors.palette.greyCC,
-    fontSize: 10,
-  },
-  MessageOptionIcon: {
-    width: 33,
-    height: 33,
-  },
 
   AnimatedProgress: {
     backgroundColor: colors.palette.white,
     borderRadius: 20,
-  },
-
-  TimerText: {
-    padding: 0,
-    color: colors.palette.blue82,
-    fontSize: 12,
-    width: 55,
-    textAlign: 'center',
-  },
-
-  SendAudioImage: {
-    flex: 1,
-    flexDirection: 'row',
-    justifyContent: 'flex-end',
-  },
-
-  AudioContainer: {
-    display: 'none',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-
-  SendMsgIconContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    position: 'absolute',
-    right: 0,
-  },
-
-  BinImage: {
-    width: 40,
-    height: 40,
-  },
-
-  CopyOption: {
-    display: 'none',
-  },
-
-  TagUserContainer: {
-    marginLeft: 10,
-  },
-
-  StartRecordButtonContainer: {
-    position: 'absolute',
-    right: -2,
-  },
-
-  StartRecordButton: {
-    width: 36,
-    height: 36,
-  },
-
-  ReplyContainer: {
-    height: 48,
-    backgroundColor: colors.palette.blue1C,
-    flexDirection: 'row',
-    paddingVertical: 8,
-    paddingHorizontal: 4,
-    display: 'none',
-  } as ViewStyle,
-
-  ReplyInnerContainer: {
-    borderLeftWidth: 1,
-    borderLeftColor: colors.palette.blue09,
-    paddingLeft: 10,
-    width: '100%',
-  } as ViewStyle,
-
-  ReplyUserNameText: {
-    fontSize: 10,
-    marginBottom: 4,
-    color: colors.palette.blue82,
-    padding: 0,
   },
 
   RowCentred: {
@@ -364,10 +60,68 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
 
-  ReplyMessageText: {
-    fontSize: 10,
-    color: colors.palette.greyCC,
-    padding: 0,
-    width: '80%',
+  LoaderContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  HeaderStyle: {
+    position: 'absolute',
+    width: MODAL_WIDTH,
+    top: 0,
+    right: 0,
+    paddingTop: Device.statusBarHeight,
+    height: 40 + Device.statusBarHeight,
+    paddingBottom: 10,
+    paddingHorizontal: 10,
+    paddingRight: 20,
+    alignItems: 'center',
+    flexDirection: 'row',
+    justifyContent: 'space-between'
+  } as ViewStyle,
+
+  HeaderStyleAndroid: {
+    backgroundColor: colors.palette.black75,
+  } as ViewStyle,
+
+  BlurView: {
+    position: 'absolute',
+    width: MODAL_WIDTH,
+    paddingTop: Device.statusBarHeight,
+    height: 40 + Device.statusBarHeight,
+  } as ViewStyle,
+
+  TipContainer: {
+    width: MODAL_WIDTH - 70,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TipImage: {
+    width: 30,
+    height: 30,
   },
+
+  TipTextStyle: {
+    flex: 1,
+    color: colors.palette.greyCC,
+    fontSize: 11,
+  } as TextStyle,
+
+  ChatActionIcon: {
+
+  } as ViewStyle,
+
+  MutedContainer: {
+    backgroundColor: colors.palette.black00,
+    paddingVertical: 10,
+    paddingHorizontal: 10,
+  } as ViewStyle,
+
+  MutedTextStyle: {
+    color: colors.palette.greyCC,
+    fontSize: 11,
+  } as TextStyle
 })

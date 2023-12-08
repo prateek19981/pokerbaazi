@@ -1,86 +1,89 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors } from '@theme'
+import { colors, fonts } from '@theme'
+import { MODAL_WIDTH } from '../../../constants'
 
+const BALLOON_BORDER_RADIUS = 24
 export const styles = StyleSheet.create({
 
-  ChatMessageBlock: {
+  ChatMessageContainer: {
     flexDirection: 'row',
     marginVertical: 20,
-  },
+    width: MODAL_WIDTH,
+    paddingHorizontal: 10,
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start'
+  } as ViewStyle,
+
+  ReplyChatImgContainer: {
+    backgroundColor: colors.palette.whiteEA,
+    position: 'absolute',
+    left: 10,
+    top: 20,
+    borderRadius: 20,
+    padding: 6,
+    marginTop: 8,
+  } as ViewStyle,
 
   ReplyChatImg: {
     height: 20,
     width: 20,
-    position: 'absolute',
   },
-
-  FlatListItemContainer: {
-    flexDirection: 'row',
-    marginHorizontal: 10,
-    // marginVertical: 20,
-  } as ViewStyle,
 
   FlexReverse: {
     flexDirection: 'row-reverse',
-  },
+  } as ViewStyle,
 
   AvatarStyle: {
     justifyContent: 'center',
     alignItems: 'center',
     width: 30,
     height: 30,
-    marginTop: 30,
     borderRadius: 30,
   } as ImageStyle,
 
   BalloonOpponent: {
-    width: 240,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    minWidth: 150,
+    maxWidth: MODAL_WIDTH - 70,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
     marginLeft: 10,
-    borderBottomRightRadius: 20,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    backgroundColor: colors.palette.gray39,
+    borderBottomRightRadius: BALLOON_BORDER_RADIUS,
+    borderBottomLeftRadius: BALLOON_BORDER_RADIUS,
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: BALLOON_BORDER_RADIUS,
+    backgroundColor: colors.palette.grey45,
     justifyContent: 'center',
   } as ViewStyle,
 
-  GreyText: { color: colors.palette.greyCC },
-
-  ReplyContainer: {
-    height: 48,
-    backgroundColor: colors.palette.blue1C,
-    flexDirection: 'row',
-    paddingVertical: 8,
-    paddingHorizontal: 4,
-    display: 'none',
+  BalloonSelf: {
+    borderTopLeftRadius: BALLOON_BORDER_RADIUS,
+    borderTopRightRadius: 0,
+    marginRight: 10,
+    backgroundColor: colors.palette.blueAFF
   } as ViewStyle,
 
-  RepliedContainer: {
-    display: 'flex',
-    marginTop: 7,
-    marginBottom: 5,
-  },
-
-  ReplyInnerContainer: {
-    borderLeftWidth: 1,
-    borderLeftColor: colors.palette.blue09,
-    paddingLeft: 10,
-    width: '100%',
+  BalloonOpponentEmoji: {
+    backgroundColor: colors.palette.transparent,
+    alignItems: 'flex-start',
+    paddingTop: 0,
+    paddingHorizontal: 0,
   } as ViewStyle,
 
-  ReplyUserNameText: {
-    fontSize: 10,
-    marginBottom: 4,
-    color: colors.palette.blue82,
-    padding: 0,
+  BalloonSelfEmoji: {
+    alignItems: 'flex-end'
+  } as ViewStyle,
+
+  Emoji: {
+    height: 60,
+    width: 60,
+    // backgroundColor: 'green',
+    marginVertical: 8,
   },
 
-  ReplyMessageText: {
-    fontSize: 10,
-    color: colors.palette.greyCC,
-    padding: 0,
-    width: '80%',
+  UsernameText: {
+    color: colors.palette.white,
+    fontSize: 12,
+    fontFamily: fonts.semibold
   },
 
   RowCentred: {
@@ -89,57 +92,27 @@ export const styles = StyleSheet.create({
   },
 
   ChatText: {
-    paddingTop: 5,
+    marginVertical: 2,
+    fontSize: 14,
     color: colors.palette.white,
+  } as TextStyle,
+
+  TagText: {
+    color: colors.palette.orange05,
+    fontFamily: fonts.medium,
   } as TextStyle,
 
   AudioText: {
     paddingTop: 0,
   },
 
-  CircularWrapper: {
-    position: 'relative',
-    overflow: 'hidden',
-    width: 40,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
+  TimestampContainer: {
+    alignItems: 'flex-end',
   } as ViewStyle,
 
-  MusicControlIcon: {
-    height: 10,
-    width: 10,
-    resizeMode: 'contain',
-  } as ImageStyle,
-
-  MusicControlButton: {
-    position: 'absolute',
-    zIndex: 100,
-    justifyContent: 'center',
-    alignItems: 'center',
-    width: 40,
-    height: 40,
-  } as ViewStyle,
-
-  DurationContainer: {
-    height: 16,
-    width: 32,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: colors.palette.white,
-    borderRadius: 16,
-    marginLeft: 10,
-  },
-
-  DurationText: { fontSize: 10 },
-
-  AudioMessage: {
-    left: -8,
-  },
-
-  AudioNoteSmallImg: {
-    width: 20,
-    height: 20,
-  },
+  TimeStamp: {
+    fontSize: 9,
+    color: colors.palette.white
+  } as TextStyle
 
 })
