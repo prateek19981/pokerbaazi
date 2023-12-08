@@ -110,4 +110,10 @@ export const styles = StyleSheet.create({
     marginVertical: -8,
     fontSize: 10,
   } as TextStyle,
+
+  LoaderContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
 })
