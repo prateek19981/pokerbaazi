@@ -13,8 +13,7 @@ export const styles = StyleSheet.create({
     paddingTop: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop || 4) / 2,
     paddingBottom: Device.insetBottom / 3,
     alignSelf: 'flex-end',
-    borderColor: colors.palette.black13,
-    backgroundColor: colors.palette.blue112,
+    backgroundColor: colors.modalBackgroundColor,
     justifyContent: 'space-between',
   } as ViewStyle,
 
@@ -101,7 +100,7 @@ export const styles = StyleSheet.create({
   },
 
   ListHeaderContainer: {
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.modalHeaderBackgroundColor,
     flexDirection: 'row',
     paddingHorizontal: 10,
     justifyContent: 'space-around',
@@ -212,8 +211,8 @@ export const styles = StyleSheet.create({
 
   FlatListSeparator: {
     width: '100%',
-    height: 0.5,
-    backgroundColor: colors.palette.black45,
+    height: 1,
+    backgroundColor: colors.palette.grey34,
   } as ViewStyle,
 
   Session: {
@@ -275,5 +274,11 @@ export const styles = StyleSheet.create({
     height: '100%',
     position: 'absolute',
     resizeMode: 'contain'
-  }
+  },
+
+  LoaderContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
 })
