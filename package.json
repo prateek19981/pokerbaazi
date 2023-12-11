@@ -1,6 +1,6 @@
 {
   "private": true,
-  "name": "new-poker-base",
+  "name": "pokerbaazi-mobile-app",
   "version": "3.53.0+release.soft",
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
@@ -13,10 +13,9 @@
     "format:json": "prettier --write '**/*.json'",
     "format:md": "prettier --write '**/*.md'",
     "format:ts": "prettier --write '**/*.ts{,x}'",
-    "hack:types-react-native": "rimraf node_modules/@types/react-native/node_modules/@types",
     "lint": "eslint app storybook --fix --ext .js,.ts,.tsx",
-    "patch": "patch-package --partial",
-    "postinstall": "npm-run-all -s solidarity patch hack:* pods",
+    "patch": "patch-package",
+    "postinstall": "npm-run-all -s solidarity patch pods",
     "pods": "npx pod-install",
     "solidarity": "solidarity",
     "test": "jest",
