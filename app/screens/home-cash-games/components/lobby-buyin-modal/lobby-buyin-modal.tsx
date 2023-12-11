@@ -516,7 +516,7 @@ export const LobbyBuyInModal = observer((props: ZoomModalBuyInProps) => {
       await joinZoomLobby
       Logger.info('lobby-modal-buy-in', 'joined zoom lobby')
       Logger.info('lobby-modal-buy-in', 'Going to get user balance info')
-      const response = await store.zoomLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
+      const response = await store.ngeLobbyConnector[data.serverAddress].getUserBalanceInfo(data.roomName)
       Logger.info('lobby-modal-buy-in', 'Got user balance info', response)
       updatedData = { ...data, ...response }
     } catch (e) {

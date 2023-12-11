@@ -47,7 +47,8 @@ const pokerTableInitState = () => ({
   isTableClosed: false,
   shiftSeatsProgress: 0,
   isTableExiting: false,
-  isDetached: false
+  isDetached: false,
+  pingDisconnect: false
 })
 
 const pokerTableGameState = (self) => ({
@@ -284,6 +285,10 @@ const pokerTableSetActions = (self) => ({
   setTableExiting(value:boolean) {
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
+
+  setPingDisconnect(value:boolean) {
+    if (value !== self.pingDisconnect) self.pingDisconnect = value
+  }
 
 })
 

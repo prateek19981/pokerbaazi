@@ -514,7 +514,7 @@ const pokerTableSettingsActions = self => ({
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       avatarId
     )
-    self.env.sfsMainLobbyConnector?.setTableSettings(
+    self.env.ngeMainLobbyConnector?.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
       requiredBuyInPreferences,
@@ -655,13 +655,13 @@ const newServerTableMainActions = (self) => ({
   joinZoomLobbyServer: flow(function* (zoomLobbyAddress) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
 
-    const zoomLobbyConnector = config.SFS_SERVER.address === zoomLobbyAddress ? sfsConnector : self.env.getSfsConnector(zoomLobbyAddress)
+    const ngeLobbyConnector = config.SFS_SERVER.address === zoomLobbyAddress ? sfsConnector : self.env.getSfsConnector(zoomLobbyAddress)
     if (config.SFS_SERVER.address === zoomLobbyAddress && !self.env.sfsConnector[zoomLobbyAddress]) {
       self.env.sfsConnector[zoomLobbyAddress] = sfsConnector
     }
-    self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, zoomLobbyAddress)
-    yield zoomLobbyConnector.makeConnectionToServer()
-    return zoomLobbyConnector
+    self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, zoomLobbyAddress)
+    yield ngeLobbyConnector.makeConnectionToServer()
+    return ngeLobbyConnector
   }),
 
   joinZoomLobby: flow(function* (zoomLobbyName, zoomLobbyAddress) {
@@ -695,10 +695,10 @@ const newServerTableMainActions = (self) => ({
         prevUniquePlayerId = null,
         bigBlind = 0
       } = data
-      const zoomLobbyConnector = yield self.joinZoomLobbyServer(serverAddress)
-      const currentRoom = zoomLobbyConnector.sfs.getRoomByName(roomName)
+      const ngeLobbyConnector = yield self.joinZoomLobbyServer(serverAddress)
+      const currentRoom = ngeLobbyConnector.sfs.getRoomByName(roomName)
       if (currentRoom?._isJoined) {
-        return yield zoomLobbyConnector.joinZoomGameRequest({
+        return yield ngeLobbyConnector.joinZoomGameRequest({
           buyInAmount,
           roomName,
           reJoin,
@@ -711,7 +711,7 @@ const newServerTableMainActions = (self) => ({
       // Join the Zoom lobby before sending the request for game table in case of bust out
         const onRoomJoined = async ({ _roomName }) => {
           if (_roomName === roomName) {
-            const v = await zoomLobbyConnector.joinZoomGameRequest({
+            const v = await ngeLobbyConnector.joinZoomGameRequest({
               buyInAmount,
               roomName,
               reJoin,
@@ -723,9 +723,9 @@ const newServerTableMainActions = (self) => ({
             console.log(`value returned here ${v} - onRoomJoined called joinZoomGameRequest`)
           }
         }
-        zoomLobbyConnector.once('room_joined', onRoomJoined)
+        ngeLobbyConnector.once('room_joined', onRoomJoined)
         console.log(`JOINZOOMGAMEREQUEST - sending request for joining room again - ${roomName}`)
-        const value = yield zoomLobbyConnector.joinRoomRequest(roomName)
+        const value = yield ngeLobbyConnector.joinRoomRequest(roomName)
         console.log(`${value} - value in JOINZOOMGAMEREQUEST`)
       }
     } catch (e) {

@@ -49,6 +49,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleOpenMenu = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const table = store.PokerTables.activeTable
+    if ((table?.pingDisconnect || table?.isReconnecting) && !table?.isTableClosed) return
     const gameState = table?.c?.gameState
     if (gameState?.isBuyInOpen) {
       table.closeTableBuyIn()
@@ -69,6 +70,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const handleOpenStat = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     const table = store.PokerTables.activeTable
+    if ((table?.pingDisconnect || table?.isReconnecting) && !table?.isTableClosed) return
     const gameState = table?.c?.gameState
     if (gameState?.isTourney) {
       sharedComponents?.componentsRef?.miniTourney?.current?.show()
@@ -95,7 +97,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [])
 
   const handleJoinSimilarTable = useRef(async () => {
-    await PokerGameUtils.handleJoinSimilar(store, navigation, blockerRef)
+    const activeTable = store.PokerTables?.activeTable
+    if (!(activeTable?.pingDisconnect || activeTable?.isReconnecting)) {
+      await PokerGameUtils.handleJoinSimilar(store, navigation, blockerRef)
+    }
   }).current
 
   const onBlockerTimeout = useRef(() => {
@@ -110,7 +115,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
       store.PokerTables.exitTable(activeTable, false)
       activeTable.toggleTutorialPlay(false)
     }
-    store.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+    store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
     store.PokerTables.setLoadUserTables(true)
     store.PokerTables.clearNotReadyTables()
     blockerRef.current?.hideButton()
@@ -288,7 +293,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         } else if (store.PokerTables.isCannotConnect) {
           blockerRef.current?.show('Cannot connect...')
         } else if (store.PokerTables.isReconnecting) {
-          blockerRef.current?.show('Reconnecting...')
+          // TODO [Bhavya] - Confirm if event need to be sent for ping disconnect
           trackEventCleverTapWithJustExtraParams(TRACK_EVENTS.TABLE_DISCONNECTED, store.AuthStore, {
             tables: JSON.stringify(store.PokerTables.openTables
               .filter((table) => table.isReconnecting)
@@ -303,7 +308,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         }
       } else if (store.PokerTables.blocksReady || !store.PokerTables.openTables.length) {
         Logger.log(`PokerTableMain - UNBLOCK`)
-        store.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+        store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
         blockerRef.current?.hide()
       }
     }, [

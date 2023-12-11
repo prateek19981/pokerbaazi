@@ -132,7 +132,7 @@ export abstract class SfSBaseConnector extends EventEmitter.EventEmitter {
   }
 
   public fireLobbyDataEvent(type, params) {
-    return this.emit('zoomLobbyConnector', 'data', type, params)
+    return this.emit('ngeLobbyConnector', 'data', type, params)
   }
 
   public fireAnimationEvent(type, params) {
@@ -552,6 +552,9 @@ export class SfsConnector extends SfSBaseConnector {
   private socketConnectionTrace = null
   private socketReConnectionTrace = null
 
+  private pingPongTimeOut: NodeJS.Timeout | null = null
+  private pingReceived: boolean = true
+
   startSocketConnectionTrace = async (identifier, attributes) => {
     Logger.log('======> init connection trace', identifier)
     this.socketConnectionTrace = await this.requestTrace.startTrace(identifier, attributes)
@@ -836,9 +839,6 @@ export class SfsConnector extends SfSBaseConnector {
       }
     } else {
       Logger.log(`Disconnected from ${this.address}`)
-      if (this.address === config.SFS_SERVER.address) {
-        sfsLoginDetails.setSessionId(null)
-      }
       if (!this.willReconnect) {
         this?.removeAllListeners()
       }
@@ -847,9 +847,8 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   async getConnection(evtParams: any) {
-    await this.logTrace('connected', { ...sfsLoginDetails })
-
     if (evtParams?.success) {
+      await this.logTrace('connected', { ...sfsLoginDetails })
       await this.stopSocketReConnectionTrace()
       await this.stopSocketConnectionTrace()
 
@@ -859,11 +858,7 @@ export class SfsConnector extends SfSBaseConnector {
       this.emit('connected', evtParams)
       this.isLoginInProgress = true
       this.reconnectAttemptCount = 0
-      if (sfsLoginDetails.sessionId && this.address !== config.SFS_SERVER.address) {
-        this.loginRequest(sfsLoginDetails.username, sfsLoginDetails.sessionId, sfsLoginDetails.firebaseToken)
-      } else {
-        this.loginRequest(sfsLoginDetails.username, null, sfsLoginDetails.firebaseToken)
-      }
+      this.loginRequest(sfsLoginDetails.username, sfsLoginDetails.firebaseToken)
       Logger.log(`Connected to SmartFoxServer 2X! - ${this.address}`)
     } else {
       Logger.info('reconnectAttemptCount', this.reconnectAttemptCount)
@@ -894,15 +889,13 @@ export class SfsConnector extends SfSBaseConnector {
       if (!response?.success) {
         ErrorHandler.log(`Failed to join room Lobby of ${this.address} - ${JSON.stringify({ response })}`)
       }
-      this.emit('login_success', { reconnected: this.willReconnect, ...evtParams })
+      this.emit('login_success', evtParams)
 
     }
 
     this.willReconnect = false
 
-    if (!sfsLoginDetails.sessionId || this.address === config.SFS_SERVER.address) {
-      const sessionId = JSON.parse(evtParams.data._dataHolder.get('data').value).sessionId
-      sfsLoginDetails.setSessionId(sessionId)
+    if (this.address === config.SFS_SERVER.address) {
       const serverRoomSetMap = JSON.parse(evtParams.data._dataHolder.get('data').value).serverRoomSetMap
       this.handleUserJoinedRooms(serverRoomSetMap)
     }
@@ -924,17 +917,19 @@ export class SfsConnector extends SfSBaseConnector {
             }
             uniqueLobbyNames.add(roomName)
           } else {
-            if (!roomProperties) {
-              roomProperties = JSON.parse(this.sfs.getRoomByName(roomName).getVariable("GameRoomProperties")?.value ?? null)
+            if (!roomManager.getRoomUsingRoomId(roomName)) {
+              if (!roomProperties) {
+                roomProperties = JSON.parse(this.sfs.getRoomByName(roomName).getVariable("GameRoomProperties")?.value ?? null)
+              }
+              userJoinedTables.push({
+                serverAddress: address,
+                tableName: roomName,
+                lobbyId: roomProperties?.lobbyId,
+                gameId: roomProperties?.miniGameTypeId,
+                numberOfSeats: roomProperties?.tableSize || roomProperties?.maxSize,
+                coinTypeId: roomProperties?.coinTypeId || roomProperties?.coinType
+              })
             }
-            userJoinedTables.push({
-              serverAddress: address,
-              tableName: roomName,
-              lobbyId: roomProperties?.lobbyId,
-              gameId: roomProperties?.miniGameTypeId,
-              numberOfSeats: roomProperties?.tableSize || roomProperties?.maxSize,
-              coinTypeId: roomProperties?.coinTypeId || roomProperties?.coinType
-            })
           }
         })
       }
@@ -945,23 +940,6 @@ export class SfsConnector extends SfSBaseConnector {
     roomManager.getAllRooms().forEach((room) => {
       if (!uniqueLobbyNames.has(room.lobbyName) && room.gameType === GAME_TYPE.ZOOM_GAME) {
         room.roomHandler.fireAnimationEvent('table-closed', {})
-      } else if (room?.roomHandler?.room && !userJoinedTables.find(userRoom => userRoom.tableName === room.roomHandler.room.name) && room.gameType !== GAME_TYPE.ZOOM_GAME) {
-        // For reconnection of tables on which current user is not playing
-        const result = {
-          table: null,
-          error: null,
-        }
-
-        result.table = {
-          isSuccess: true,
-          lobbyId: room.roomHandler.roomProperties.lobbyId,
-          isZoom: false,
-          roomId: room.roomHandler.room.name,
-          serverAddress: room.roomHandler.serverAddress,
-          newGameEngine: true,
-          isAutoOpen: true,
-        }
-        this.fireLobbyDataEvent('go-to-table', result)
       }
     })
     this.emit('join-zoom-lobby', { userJoinedLobbies })
@@ -1061,9 +1039,25 @@ export class SfsConnector extends SfSBaseConnector {
   onPingPong(message) {
     this.sendExtensionRequest(LOBBY_EVENT.DUMMY, null)
 
+    if (!this.pingReceived) {
+      this.emit('server-ping', { pingDropped: false })
+      this.pingReceived = true
+    }
+
+    if (this.pingPongTimeOut) {
+      clearTimeout(this.pingPongTimeOut)
+    }
+    this.pingPongTimeOut = setTimeout(() => {
+      Logger.log(`ping drop - ${this.address}`)
+      this.emit('server-ping', { pingDropped: true })
+      this.pingReceived = false
+    }, 5000)
+
     if (!Device.isRelease) {
       roomManager.getAllRooms().forEach((room) => {
-        room.roomHandler.fireAnimationEvent('table-update-server-latency', { serverLatency: message?.lagValue?.toFixed(2) })
+        if (room.roomHandler.serverAddress === this.address) {
+          room.roomHandler.fireAnimationEvent('table-update-server-latency', { serverLatency: message?.lagValue?.toFixed(2) })
+        }
       })
       Logger.log(`Latency: ${message?.lagValue}, Server Address: ${this.address}`)
     }
@@ -1095,10 +1089,6 @@ export class SfsConnector extends SfSBaseConnector {
     Logger.log(`Server Connected - ${this.sfs?.isConnected} isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
     if (!this.isConnectionInProgress && !this.isLoginInProgress && !this.sfs?.isConnected) {
       this.removeAllSfsListeners()
-      // when reconnecting we want to get the latest session id from main lobby
-      if (this.address === config.SFS_SERVER.address) {
-        sfsLoginDetails.setSessionId(null)
-      }
       this.connected = false
       this.initSFS()
     }

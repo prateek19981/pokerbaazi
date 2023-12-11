@@ -682,8 +682,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         garbageCollection()
 
-        // blocks.player?.current?.clean(false, false, true)
-        // !gameState?.isZoomGame && blocks.timing?.current?.getByIndex().hideExtraTimer()
         !gameState?.isZoomGame && blocks.timeExtra?.current?.hide(false)?.catch(onCatch)
 
         modals.handStrengthMeter.current?.reset()
@@ -693,6 +691,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         if (syncTable) table.initialize() // Sending initRequest again here, because we missed last 'table-reset' event
 
         if (event === 'table-closed') {
+
+          gameState?.setState({ userInGame: false, userSeated: false })
+
           setPlayerSeatEmpty(true)
 
           Promise.all(
@@ -707,6 +708,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           )?.catch(onCatch)
 
           table?.setTableClosed(true)
+          blocks.hidePlaceholder()
           modals.tourneyMessage?.current?.show({ hideMessage: false, message: translate(`tableTourneyMessages.tableClosed`) })
           sharedComponents.tabs?.current?.hideTabCards(table.tableIndex, null)
           sharedComponents.tabs?.current?.toggleTabTimer(table.tableIndex, false, 0)

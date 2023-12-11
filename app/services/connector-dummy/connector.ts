@@ -75,7 +75,7 @@ export abstract class DummyBaseConnector extends EventEmitter.EventEmitter {
   }
 
   public fireLobbyDataEvent(type, params) {
-    return this.emit('zoomLobbyConnector', 'data', type, params)
+    return this.emit('ngeLobbyConnector', 'data', type, params)
   }
 
   public fireAnimationEvent(type, params) {

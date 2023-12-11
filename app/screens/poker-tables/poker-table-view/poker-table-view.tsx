@@ -1,6 +1,6 @@
 import React, { useEffect, useCallback, useRef, memo } from 'react'
 import { AppState, AppStateStatus, StyleSheet, View } from 'react-native'
-import { useFocusEffect } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { autorun } from 'mobx'
 
 import { useStores } from '@models'
@@ -22,13 +22,16 @@ import { TableLeaderboardButton } from './components/table-leaderboard-button'
 import { TableFTDBonusButton } from './components/table-bonus-button/table-bonus-button'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
-import { CustomImage, CustomPressable } from '@components'
+import { CustomImage, CustomPressable, ScreenBlockerNew } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
 import { GameVariants, TOURNEY_TYPE } from '@constants'
 import { getGameListType } from '../../../utils/game'
 import { TableMissionsProgressButton } from './components/table-missions/table-missions-progress-button/table-missions-progress-button'
 import { TableInfoButton } from './components/table-info-button/table-info-button'
 import { TableTopUpButton } from './components/table-top-up-button/table-top-up-button'
+import { translate } from '@translate'
+import { colors } from '@theme'
+import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -43,6 +46,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
   const { roomId, sharedComponents, handleJoinSimilarTable } = props
   const store = useStores()
   const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
+  const blockerRef = useRef<ScreenBlockerType>(null)
+  const navigation = useNavigation()
 
   const prevRoomId = useRef<number>(null)
 
@@ -231,7 +236,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
         // 00 - If isReconnecting is false, do nothing
         else if (table.isReconnecting) {
-          // table.newGameEngine && store.isSfsLobbyConnected && table.connect()
+          // table.newGameEngine && store.isNgeMainLobbyConnected && table.connect()
 
           Logger.log(`PokerTableView - 00 - isReconnecting - do nothing, roomId: ${table.roomId}`)
 
@@ -414,6 +419,22 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
   }, [])
 
+  useEffect(() => {
+    const disposer = autorun(() => {
+      (async (_) => {
+        if (!table.isTableClosed && (table.pingDisconnect || table.isReconnecting)) {
+          blockerRef.current?.show("Reconnecting....")
+        } else {
+          blockerRef.current?.hide()
+        }
+      })(`${table.pingDisconnect}, ${table.isReconnecting}, ${table.isTableClosed}`)
+
+    })
+    return () => {
+      disposer()
+    }
+  }, [])
+
   const onTableLongPress = useRef(() => {
     const gameState = table?.c?.gameState
 
@@ -424,6 +445,25 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
     }
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
     sharedComponents?.theme?.current?.show(themeConfig)
+  }).current
+
+  const onBlockerTimeout = useRef(() => {
+    blockerRef.current?.showButton()
+  }).current
+
+  const onBlockerButtonPress = useRef(() => {
+    const activeTable = store.PokerTables?.activeTable
+    if (activeTable?.isTutorial) {
+      store.AppStateStore.setTutorialCompleted(false)
+      activeTable.setTableExiting(true)
+      store.PokerTables.exitTable(activeTable, false)
+      activeTable.toggleTutorialPlay(false)
+    }
+    store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+    store.PokerTables.setLoadUserTables(true)
+    store.PokerTables.clearNotReadyTables()
+    blockerRef.current?.hideButton()
+    navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
   }).current
 
   return (
@@ -463,6 +503,16 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       </CustomPressable>
 
       {modals.renderModals()}
+
+      <ScreenBlockerNew
+        ref={blockerRef}
+        onOpen={sharedComponents.hideAllModals}
+        timeout={15000}
+        onTimeout={onBlockerTimeout}
+        buttonText={translate('pokerTable.retry')}
+        onButtonPress={onBlockerButtonPress}
+        backgroundColor={colors.palette.black00D9}
+      />
 
     </View>
   )

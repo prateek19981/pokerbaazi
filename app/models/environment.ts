@@ -9,7 +9,7 @@ export class Environment {
 
   lobbyConnector: LobbyConnector
   tourneyConnector: TourneyConnector
-  sfsMainLobbyConnector: SfsConnector
+  ngeMainLobbyConnector: SfsConnector
   sfsConnector: SFSConnectorInterface
 
   constructor() {
@@ -57,10 +57,10 @@ export class Environment {
   }
 
   getSfsLobbyConnector() {
-    if (!this.sfsMainLobbyConnector) {
-      this.sfsMainLobbyConnector = new SfsConnector(config.SFS_SERVER.address)
+    if (!this.ngeMainLobbyConnector) {
+      this.ngeMainLobbyConnector = new SfsConnector(config.SFS_SERVER.address)
     }
-    return this.sfsMainLobbyConnector
+    return this.ngeMainLobbyConnector
   }
 
   getSfsConnector(address) {

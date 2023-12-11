@@ -86,7 +86,7 @@ export const PokerSetTables = observer(() => {
         if (alreadyOpenTable) {
           if (store.PokerTables.isJoinSimilarInProgress && table.lobbyId === LOBBY_ID.RING_GAME) {
             store.PokerTables.setJoinSimilarInProgress(false)
-          } else {
+          } else if (table.lobbyId === LOBBY_ID.ZOOM_GAME) {
             alreadyOpenTable.changeToNewTable(table)
           }
         } else {
@@ -174,39 +174,39 @@ export const PokerSetTables = observer(() => {
 
   useEffect(() => {
     (async () => {
-      if (store.AuthStore.isLoggedIn && store.isSfsLobbyConnected) {
-        if (Object.keys(store.zoomLobbyConnector).length > 0) {
-          Object.keys(store.zoomLobbyConnector).forEach((address) => {
-            if (store.isZoomLobbyConnected[address] || store.isZoomLobbyConnected[address] === undefined) {
-              if (store.zoomLobbyConnector[address].listeners('zoomLobbyConnector').length === 0) {
-                store.zoomLobbyConnector[address].on('zoomLobbyConnector', handleTourneyStarting)
+      if (store.AuthStore.isLoggedIn && store.isNgeMainLobbyConnected) {
+        if (Object.keys(store.ngeLobbyConnector).length > 0) {
+          Object.keys(store.ngeLobbyConnector).forEach((address) => {
+            if (store.isNgeLobbyConnected[address] || store.isNgeLobbyConnected[address] === undefined) {
+              if (store.ngeLobbyConnector[address].listeners('ngeLobbyConnector').length === 0) {
+                store.ngeLobbyConnector[address].on('ngeLobbyConnector', handleTourneyStarting)
               }
             } else {
-              store.zoomLobbyConnector[address]?.removeListener('zoomLobbyConnector', handleTourneyStarting)
+              store.ngeLobbyConnector[address]?.removeListener('ngeLobbyConnector', handleTourneyStarting)
             }
           })
         }
 
       } else {
-        if (Object.keys(store.zoomLobbyConnector).length > 0) {
-          Object.keys(store.zoomLobbyConnector).forEach((address) => {
-            store.zoomLobbyConnector[address]?.removeListener('zoomLobbyConnector', handleTourneyStarting)
+        if (Object.keys(store.ngeLobbyConnector).length > 0) {
+          Object.keys(store.ngeLobbyConnector).forEach((address) => {
+            store.ngeLobbyConnector[address]?.removeListener('ngeLobbyConnector', handleTourneyStarting)
           })
         }
       }
 
     })()
-  }, [store.AuthStore.isLoggedIn, store.isSfsLobbyConnected, store.zoomLobbyCount])
+  }, [store.AuthStore.isLoggedIn, store.isNgeMainLobbyConnected, store.ngeLobbyCount])
 
   useEffect(() => {
     (async () => {
-      if (store.AuthStore.isLoggedIn && store.sfsMainLobbyConnector) {
-        store.sfsMainLobbyConnector.on('zoomLobbyConnector', handleTourneyStarting)
+      if (store.AuthStore.isLoggedIn && store.ngeMainLobbyConnector) {
+        store.ngeMainLobbyConnector.on('ngeLobbyConnector', handleTourneyStarting)
       } else {
-        store.sfsMainLobbyConnector && store.sfsMainLobbyConnector.removeListener('zoomLobbyConnector', handleTourneyStarting)
+        store.ngeMainLobbyConnector && store.ngeMainLobbyConnector.removeListener('ngeLobbyConnector', handleTourneyStarting)
       }
     })()
-  }, [store.AuthStore.isLoggedIn, store.sfsMainLobbyConnector])
+  }, [store.AuthStore.isLoggedIn, store.ngeMainLobbyConnector])
 
   useEffect(() => {
     (async () => {

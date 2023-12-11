@@ -185,7 +185,7 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
 
         // 00 - If isReconnecting is false, do nothing
         else if (table.isReconnecting) {
-          // table.newGameEngine && store.isSfsLobbyConnected && table.connect()
+          // table.newGameEngine && store.isNgeMainLobbyConnected && table.connect()
 
           Logger.log(`PokerTableViewTutorial - 00 - isReconnecting - do nothing, roomId: ${table.roomId}`)
 

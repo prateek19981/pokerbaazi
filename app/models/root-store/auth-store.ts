@@ -191,15 +191,15 @@ const authSessionActions = (self: any) => ({
           yield self.joinMainLobby()
         } else {
           Object.keys(userJoinedLobbies).forEach(async (address) => {
-            const zoomLobbyConnector = config.SFS_SERVER.address === address ? sfsConnector : self.env.getSfsConnector(address)
+            const ngeLobbyConnector = config.SFS_SERVER.address === address ? sfsConnector : self.env.getSfsConnector(address)
             if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
               self.env.sfsConnector[address] = sfsConnector
             }
-            self.rootStore.setZoomLobbyConnector(zoomLobbyConnector, address)
-            if (!zoomLobbyConnector?.sfs?.isConnected || !zoomLobbyConnector?.isConnected) {
-              await zoomLobbyConnector.makeConnectionToServer()
+            self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, address)
+            if (!ngeLobbyConnector?.sfs?.isConnected || !ngeLobbyConnector?.isConnected) {
+              await ngeLobbyConnector.makeConnectionToServer()
             }
-            zoomLobbyConnector.setZoomLobbyData(userJoinedLobbies[address])
+            ngeLobbyConnector.setZoomLobbyData(userJoinedLobbies[address])
           })
         }
       }
@@ -489,19 +489,19 @@ const authSessionActions = (self: any) => ({
     // Logout from firebase
     yield signOutFirebase()
     self.env?.lobbyConnector?.logout()
-    self.env?.sfsMainLobbyConnector?.logout()
+    self.env?.ngeMainLobbyConnector?.logout()
     Object.values(self.env?.sfsConnector).forEach((connector: SfsConnector) => {
       connector.logout()
     })
 
     self.env?.lobbyConnector?.disconnect()
-    self.env?.sfsMainLobbyConnector?.disconnect()
+    self.env?.ngeMainLobbyConnector?.disconnect()
     Object.values(self.env?.sfsConnector).forEach((connector: SfsConnector) => {
       connector.disconnect()
     })
 
     delete self.env.lobbyConnector
-    delete self.env?.sfsMainLobbyConnector
+    delete self.env?.ngeMainLobbyConnector
     Object.keys(self.env?.sfsConnector).forEach((port) => {
       delete self.env.sfsConnector[port]
     })
@@ -519,13 +519,13 @@ const authSessionActions = (self: any) => ({
     Object.values(self.env?.sfsConnector).forEach((connector: SfsConnector) => {
       connector?.disconnect()
     })
-    self.env?.sfsMainLobbyConnector?.disconnect()
+    self.env?.ngeMainLobbyConnector?.disconnect()
 
     delete self.env?.lobbyConnector
     Object.keys(self.env?.sfsConnector).forEach((port) => {
       delete self.env?.sfsConnector[port]
     })
-    delete self.env?.sfsMainLobbyConnector
+    delete self.env?.ngeMainLobbyConnector
 
     return true
   }),

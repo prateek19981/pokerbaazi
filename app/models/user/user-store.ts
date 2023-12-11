@@ -415,7 +415,7 @@ const userActions = (self) => ({
         self.rootStore.AuthStore.setAvatarIcon(profileDetails.personalInformation?.avatarImg)
         self.rootStore.PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
         self.rootStore.AppStaticConfigStore.newGameServerEnabled &&
-          self.env.sfsMainLobbyConnector?.setTableSettings(
+          self.env.ngeMainLobbyConnector?.setTableSettings(
             settings[SETTINGS_OPTIONS.muckHand].isSelected,
             settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
             requiredBuyInPreferences,

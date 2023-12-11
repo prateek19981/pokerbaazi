@@ -64,7 +64,8 @@ const pokerTableInitState = () => ({
   shiftSeatsProgress: 0,
 
   isTableExiting: false,
-  isDetached: false
+  isDetached: false,
+  pingDisconnect: false
 })
 
 const pokerTableGameState = (self) => ({
@@ -99,11 +100,11 @@ const pokerTableModelHooks = (self) => ({
     try {
       Logger.log(`PokerTableViewNew::beforeDetach, roomId: ${self.roomId}`)
       roomManager.deleteRoom(self.uniquePlayerId)
-      // self.connector?.removeListener('connected', self.connectedListener)
       self.connector?.removeListener('disconnected', self.disconnectedListener)
       self.connector?.removeListener('connection_failed', self.disconnectedListener)
       self.connector?.removeListener('login_success', self.connectedListener)
       self.connector?.removeListener('room_join_error', self.roomJoinFailureListener)
+      self.connector?.removeListener('server-ping', self.serverPingListener)
       self.room?.removeListener('auto_quit_table', self.quitTableListener)
       self.room?.removeListener('zoom-lobby-player-status', self.sitOutListener)
       self.isDetached = true
@@ -121,11 +122,10 @@ const pokerTableModelHooks = (self) => ({
     }
     self.initializeRoom()
     if (!self.connector?.listeners('connected').length) {
-      // self.connector.on('connected', self.connectedListener)
       self.connector.on('disconnected', self.disconnectedListener)
-      self.connector.on('connection_failed', self.disconnectedListener)
       self.connector.on('login_success', self.connectedListener)
       self.connector.on('room_join_error', self.roomJoinFailureListener)
+      self.connector.on('server-ping', self.serverPingListener)
     }
     if (!self.room.listeners('auto_quit_table').length) {
       self.room.on('auto_quit_table', self.quitTableListener)
@@ -228,6 +228,7 @@ const pokerTableModelHooks = (self) => ({
   connectedListener: () => {
     if (isAlive(self)) {
       self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
+      self.setPingDisconnect(false)
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.CONNECTED)
     }
@@ -238,11 +239,12 @@ const pokerTableModelHooks = (self) => ({
       Logger.log(`Disconnected listener ${self.serverAddress}`)
       self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
       // self.setInitialized(false)
-      self.rootStore.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(true)
+      self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(true)
       if (!self.connector.isConnectionInProgress && !self.connector.isLoginInProgress) {
         self.connector.removeAllSfsListeners()
       }
       self.connector.connected = false
+      !self.isZoom && self.connector.onReconnect()
     }
   },
 
@@ -283,6 +285,10 @@ const pokerTableModelHooks = (self) => ({
         self.room.fireAnimationEvent('table-closed', {})
       }
     }
+  },
+
+  serverPingListener: ({ pingDropped } : {pingDropped: boolean}) => {
+    self.setPingDisconnect(pingDropped)
   },
 
   quitTableListener: (data) => {
@@ -337,7 +343,7 @@ const pokerTableModelHooks = (self) => ({
             self.room.setUserList([])
           }
 
-          self.rootStore.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+          self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
           self.room.setSeatAnimShown(false)
           if (self.rootStore.PokerTables?.openTables?.length === 0) {
             self.rootStore.PokerTables.setJoinSimilarInProgress(false)
@@ -617,7 +623,7 @@ const pokerTableModelHooks = (self) => ({
         self.setConnectStatus(CONNECT_STATUS.NONE)
 
       }
-      self.rootStore.sfsMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
+      self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
       self.lobbyId === LOBBY_ID.ZOOM_GAME && self.setShiftingTable(true)
       self.setInitialized(false)
       self.setConnectStatus(CONNECT_STATUS.NONE)
@@ -650,11 +656,14 @@ const pokerTableModelHooks = (self) => ({
     } else {
       if (!self.connector.isLoginInProgress) {
         // Checking table availability after reconnection
-        Logger.log(`isReconnectedAfterJoiningTable - ${self.rootStore.sfsMainLobbyConnector?.isReconnectedAfterJoiningTable}`)
-
-        if (self.rootStore.sfsMainLobbyConnector?.isReconnectedAfterJoiningTable) {
-          // yield self.connector.joinRoomRequest(self.roomId)
-        } else {
+        Logger.log(`isReconnectedAfterJoiningTable - ${self.rootStore.ngeMainLobbyConnector?.isReconnectedAfterJoiningTable}`)
+        // Case - Reconnection for Fast Tables
+        // For fast tables reconnection we are relying on
+        // main lobby connection(check `handleUserJoinedRooms` in connector.ts)
+        // as user could have been moved to another room during disconnection.
+        // Note - Reconnection of both fast lobby server and table is handled
+        // on the basis of the information available in joined rooms(serverRoomSetMap) in main lobby
+        if (!(self.rootStore.ngeMainLobbyConnector?.isReconnectedAfterJoiningTable && self.isZoom)) {
           if (self.connector.connected && self.connector.sfs.isConnected) {
             Logger.log(`Adding ${self.roomId} to queue`)
             yield joinRoomQueue.enqueue(self.connector.joinRoomRequest.bind(self.connector, self.roomId), self.roomId)
@@ -716,7 +725,7 @@ const pokerTableModelHooks = (self) => ({
   quitLobby: () => {
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].quitLobby(self.uniquePlayerId, zoomLobbyProperties.lobbyName)
+      self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].quitLobby(self.uniquePlayerId, zoomLobbyProperties.lobbyName)
     } else {
       self.c.leaveSeat()
     }
@@ -829,6 +838,10 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.isTableExiting) self.isTableExiting = value
   },
 
+  setPingDisconnect(value:boolean) {
+    if (value !== self.pingDisconnect) self.pingDisconnect = value
+  }
+
 })
 
 const pokerTableEventActions = (self) => ({
@@ -869,7 +882,7 @@ const pokerTableEventActions = (self) => ({
         }
         self.room.fireAnimationEvent('table-zoom-buy-in-open', zoomBuyIn)
       } else {
-        self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
+        self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
           buyInAmount: self.sitOutAmount,
           roomName: zoomLobbyProperties.lobbyName,
           reJoin: true,
@@ -909,7 +922,7 @@ const pokerTableEventActions = (self) => ({
         if (buyInAmount < zoomLobbyProperties.minBuyIn) buyInAmount = zoomLobbyProperties.minBuyIn
         if (buyInAmount > zoomLobbyProperties.maxBuyIn) buyInAmount = zoomLobbyProperties.maxBuyIn
 
-        return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
+        return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].joinZoomGameRequest({
           buyInAmount,
           roomName: zoomLobbyProperties.lobbyName,
           reJoin: false,
@@ -920,7 +933,7 @@ const pokerTableEventActions = (self) => ({
       }
     } else {
       self.c.joinSimilar()
-      const result = await self.rootStore.sfsMainLobbyConnector.joinGameRequest({ sendRequest: false, isJoinSimilar: true })
+      const result = await self.rootStore.ngeMainLobbyConnector.joinGameRequest({ sendRequest: false, isJoinSimilar: true })
       if (result.roomId === self.roomId) {
         // If user gets a seat on same table on which user was spectator
         // then not showing join similar blocker
@@ -933,7 +946,7 @@ const pokerTableEventActions = (self) => ({
   async getProfitLossDetails() {
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getProfitLossDetails(self.uniquePlayerId, self.lobbyRoomName)
+      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].getProfitLossDetails(self.uniquePlayerId, self.lobbyRoomName)
     } else {
       return await self.c.getProfitLossDetails()
     }
@@ -942,7 +955,7 @@ const pokerTableEventActions = (self) => ({
   async getUserStatistics() {
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserStatistics(self.uniquePlayerId, self.lobbyRoomName)
+      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserStatistics(self.uniquePlayerId, self.lobbyRoomName)
     } else {
       return await self.c.getUserStatistics()
     }
@@ -951,7 +964,7 @@ const pokerTableEventActions = (self) => ({
   async getGameHandHistory() {
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId, self.lobbyRoomName)
+      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].getGameHandHistory(self.uniquePlayerId, self.lobbyRoomName)
     } else {
       return await self.c.getGameHandHistory()
     }
@@ -960,7 +973,7 @@ const pokerTableEventActions = (self) => ({
   async userSitOut(doSitOut, sitOutType) {
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(doSitOut, sitOutType, self.uniquePlayerId, self.lobbyRoomName)
+      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].userSitOut(doSitOut, sitOutType, self.uniquePlayerId, self.lobbyRoomName)
     } else {
       return await self.c.userSitOut(doSitOut, sitOutType, null, self.roomId)
     }
@@ -973,7 +986,7 @@ const pokerTableEventActions = (self) => ({
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
       Logger.log('zoomLobbyProperties', zoomLobbyProperties)
       Logger.log('lobbyName', self.lobbyRoomName)
-      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserTopUpAvailability(seatId, isOverride, self.uniquePlayerId, self.lobbyRoomName)
+      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].getUserTopUpAvailability(seatId, isOverride, self.uniquePlayerId, self.lobbyRoomName)
 
     } else {
       return await self.c.getUserTopUpAvailability(seatId, isOverride, null, self.roomId)
@@ -983,7 +996,7 @@ const pokerTableEventActions = (self) => ({
   async topUpUserChips(topupAmount) {
     if (self.isZoom) {
       const zoomLobbyProperties = joinedZoomLobby.get(self.zoomConfigId)
-      return await self.rootStore.zoomLobbyConnector[zoomLobbyProperties.lobbyAddress].topUpUserChips(topupAmount, self.uniquePlayerId, self.lobbyRoomName)
+      return await self.rootStore.ngeLobbyConnector[zoomLobbyProperties.lobbyAddress].topUpUserChips(topupAmount, self.uniquePlayerId, self.lobbyRoomName)
     } else {
       return await self.c.topUpUserChips(topupAmount, null, self.roomId)
     }
