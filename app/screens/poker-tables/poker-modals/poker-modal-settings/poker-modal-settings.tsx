@@ -18,6 +18,7 @@ const SLIDER_OFFSET = 42
 const SLIDER_WIDTH = Device.screenWidth - SLIDER_OFFSET
 
 enum TAB_ITEMS {
+  NONE = 'none',
   BASIC = 'Basic',
   BUY_IN ='Buy-in',
   BETTING_OPTIONS = 'Betting Options'
@@ -32,8 +33,9 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
 
   const { autoTopUpEnabled, defaultBuyinEnabled } = store.AppStaticConfigStore.gameSettingsConfig
 
-  const [selectedTab, setSelectedTab] = useState<any>(TAB_ITEMS.BASIC)
+  const [selectedTab, setSelectedTab] = useState<any>(TAB_ITEMS.NONE)
   const [activeTable, setActiveTable] = useState<any>(null)
+  const [isVisible, setVisible] = useState<boolean>(false)
   const { isTourney, newGameEngine, isTableAllInFold } = activeTable || {}
 
   const settingsRef = useRef(null)
@@ -92,10 +94,13 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
     })
 
     settingsRef.current?.hide()
+    setSelectedTab(TAB_ITEMS.NONE)
+    setVisible(false)
   }
 
   const show = () => {
-    settingsRef.current?.show()
+    setSelectedTab(TAB_ITEMS.BASIC)
+    setVisible(true)
   }
 
   const hide = () => {
@@ -139,9 +144,12 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
     }
   }, [selectedTab, isTourney, activeTable])
 
+  if (!isVisible) return null
+
   return (
     <SwipeModal
       tag={'PokerModalSettings'}
+      isVisible={true}
       ref={settingsRef}
       onBackdropPress={onModalHide}
       onModalHide={onModalHide}
