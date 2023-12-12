@@ -18,22 +18,24 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   Container: {
-    paddingTop: Device.insetTop || 12,
     height: '100%',
-    backgroundColor: colors.palette.green29,
-    // paddingBottom: Device.insetBottom,
+    backgroundColor: colors.modalBackgroundColor,
   } as ViewStyle,
 
   Divider: {
-    backgroundColor: colors.palette.greyDivider,
+    backgroundColor: colors.palette.grey69,
     opacity: 0.3,
   } as ViewStyle,
 
   UserInfoContainer: {
     flexDirection: 'row',
+    paddingTop: Device.statusBarHeight,
+    height: 60 + Device.statusBarHeight,
+    paddingHorizontal: 16,
+    justifyContent: 'space-between',
+    alignContent: 'center',
     alignItems: 'center',
-    // paddingTop: 24,
-    paddingBottom: 24,
+    backgroundColor: colors.modalHeaderBackgroundColor,
   } as ViewStyle,
 
   AvatarImage: {
@@ -44,7 +46,9 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   UserDetails: {
-    flexDirection: 'column',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
 
   UserNickname: {
@@ -132,7 +136,7 @@ export const styles = StyleSheet.create({
   CashierButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: colors.palette.black1C,
+    backgroundColor: colors.modalHeaderBackgroundColor,
     paddingTop: 24,
     paddingLeft: 24,
     paddingBottom: Device.insetBottom ? Device.insetBottom : 24,

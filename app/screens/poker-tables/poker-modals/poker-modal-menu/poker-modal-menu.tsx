@@ -12,6 +12,7 @@ import {
   HowToPlayTile,
   Icon,
   IconAvatar,
+  ModalType,
   SwipeModal,
 } from '@components'
 import { AppHaptics, delay, Device, EVENT_INITIATIONS, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
@@ -112,18 +113,17 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     setActiveItems(copyList)
   }
 
-  const onPressUserInfo = () => {
+  const onPressUserInfo = async () => {
     hide()
-    requestAnimationFrame(() => {
-      PokerGameUtils.handleProfile(navigation, store, "")
-    })
+    await delay(MODAL_CLOSING_DURATION)
+    PokerGameUtils.handleProfile(navigation, store, "")
   }
 
   const goBack = () => {
     PokerGameUtils.goBackFromTable(navigation, gameState)
   }
 
-  const onThemeSettingsPress = () => {
+  const onThemeSettingsPress = async () => {
     hide()
     const themeConfig = {
       themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState?.isAllInFold && !gameState.isZoomGame,
@@ -142,9 +142,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         isTournament: gameState?.isTourney
       },
     )
-    requestAnimationFrame(() => {
-      themeRef.current?.show(themeConfig)
-    })
+    await delay(MODAL_CLOSING_DURATION)
+    themeRef.current?.show(themeConfig)
   }
 
   const hideCommonModal = () => {
@@ -178,23 +177,22 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
   }
 
-  const onLeaveSeatPress = () => {
+  const onLeaveSeatPress = async () => {
     hide()
-    requestAnimationFrame(() => {
-      if (commonModalRef?.current) {
-        commonModalRef.current.show({
-          message: translate('pokerTable.leaveSeatInfoMessage'),
-          note: translate(gameState.isZoomGame ? 'pokerTable.leaveSeatInfoNoteSwitch' : 'pokerTable.leaveSeatInfoNote'),
-          buttons: [
-            { label: 'Leave Seat', handler: leaveSeatHandler, customStyle: { backgroundColor: colors.palette.green04 } },
-            { label: 'Cancel', handler: hideCommonModal },
-          ],
-        })
-      }
-    })
+    await delay(MODAL_CLOSING_DURATION)
+    if (commonModalRef?.current) {
+      commonModalRef.current.show({
+        message: translate('pokerTable.leaveSeatInfoMessage'),
+        note: translate(gameState.isZoomGame ? 'pokerTable.leaveSeatInfoNoteSwitch' : 'pokerTable.leaveSeatInfoNote'),
+        buttons: [
+          { label: 'Leave Seat', handler: leaveSeatHandler, customStyle: { backgroundColor: colors.palette.green04 } },
+          { label: 'Cancel', handler: hideCommonModal },
+        ],
+      })
+    }
   }
 
-  const onTableSettingsPress = () => {
+  const onTableSettingsPress = async () => {
     hide()
     trackEventCleverTap(TRACK_EVENTS.GAME_MENU_SETTINGS_CLICKED, store.AuthStore,
       {
@@ -208,14 +206,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         isTournament: gameState?.isTourney
       },
     )
-    requestAnimationFrame(() => {
-      if (settingsRef?.current) {
-        settingsRef.current.show()
-      }
-    })
+    await delay(MODAL_CLOSING_DURATION)
+    settingsRef.current?.show()
   }
 
-  const onTopUpPress = () => {
+  const onTopUpPress = async () => {
     hide()
     trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_TOPUP_CLICKED, store.AuthStore,
       {
@@ -229,11 +224,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         isTournament: gameState?.isTourney
       },
     )
-    requestAnimationFrame(() => {
-      if (topUpRef?.current) {
-        topUpRef.current.show(gameState)
-      }
-    })
+    await delay(MODAL_CLOSING_DURATION)
+    topUpRef.current?.show(gameState)
   }
 
   const reBuy = () => {
@@ -288,8 +280,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
   }
 
-  const cashierHandler = () => {
+  const cashierHandler = async () => {
     hide()
+    await delay(MODAL_CLOSING_DURATION)
     PokerGameUtils.handleCashier(navigation, store, EVENT_INITIATIONS.TABLE_MENU)
   }
 
@@ -430,17 +423,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={onPressUserInfo}>
-        <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} showRing={true} />
         <View style={styles.UserDetails}>
+          <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} showRing={true} />
           <CustomText style={styles.UserNickname}>{authDetails.userNickname}</CustomText>
-          {/* <View style={styles.UserLevel}> */}
-          {/*  <CustomImage style={styles.UserLevelIcon} source={images['image_user_level']} /> */}
-          {/*  <CustomText style={styles.UserLevelText}>{authDetails.userLevel}</CustomText> */}
-          {/* </View> */}
         </View>
-        <View style={styles.ProfileArrow}>
-          <Icon name={'more-arrow'} color={colors.palette.white} size={16} />
-        </View>
+        <Icon name={'more-arrow'} color={colors.palette.white} size={16} />
       </CustomTouchableOpacity>
 
       <Divider style={styles.Divider} />
@@ -615,7 +602,9 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               addCashTextStyle={styles.AddCashText}
               addIconWrapper={styles.AddIconWrapper}
               addIconSize={14}
-              onPressAddCash={() => {
+              onPressAddCash={async () => {
+                hide()
+                await delay(MODAL_CLOSING_DURATION)
                 PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.HEADER_ADD_CASH)
               }}
             />
@@ -630,27 +619,42 @@ interface PokerModalMenuProps {
   componentsRef: SharedComponentsRef
 }
 
+interface MenuDataInterface {
+  gameState: ObjectType
+  activeTable: any
+  isVisible: boolean
+}
+
+const InitialMenuData: MenuDataInterface = {
+  gameState: {},
+  activeTable: null,
+  isVisible: false
+}
+
 export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const store = useStores()
   const navigation = useNavigation()
 
   const { settings, theme, topUp, commonModal, removeChips, tabs } = props.componentsRef || {}
   const gameMenuModalRef = useRef(null)
-  const [gameState, setGameState] = useState({})
-
-  const [activeTable, setActiveTable] = useState<any>(null)
+  const [menuData, setMenuData] = useState<MenuDataInterface>(InitialMenuData)
 
   const show = useRef(() => {
     const currentlyActiveTable = store.PokerTables.activeTable
     store.CashierStore?.getCashierData(false, false)
-    setGameState(currentlyActiveTable?.c?.gameState)
-    setActiveTable(currentlyActiveTable)
-    gameMenuModalRef.current?.show()
+    setMenuData({
+      activeTable: currentlyActiveTable,
+      gameState: currentlyActiveTable?.c?.gameState,
+      isVisible: true
+    })
   }).current
 
   const hide = useRef(async() => {
-    await gameMenuModalRef.current?.hide()
-    setGameState({})
+    gameMenuModalRef.current?.hide()
+  }).current
+
+  const onModalHide = useRef(() => {
+    setMenuData(InitialMenuData)
   }).current
 
   const exitZoomTable = useRef(() => {
@@ -661,11 +665,19 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
 
   useImperativeHandle(ref, () => ({ show, hide, exitZoomTable }))
 
+  if (!menuData.isVisible) {
+    return null
+  }
+
   return (
     <SwipeModal
+      isVisible={true}
+      renderContent={true}
+      lazy={false}
       tag={'PokerModalMainMenu'}
       ref={gameMenuModalRef}
       onBackdropPress={hide}
+      onModalHide={onModalHide}
       slideDirection={'left'}
       showHeader={false}
       modalStyle={styles.Modal}
@@ -673,9 +685,10 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
       animationDuration={MODAL_CLOSING_DURATION}
       containerStyle={styles.PokerMenuModal}
       animatedContainerStyle={styles.PokerMenuModal}
+      modalType={ModalType.REANIMATED}
     >
       <PokerModalMenuComponent
-        activeTable={activeTable}
+        activeTable={menuData.activeTable}
         hide={hide}
         settingsRef={settings}
         themeRef={theme}
@@ -683,7 +696,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
         commonModalRef={commonModal}
         removeChipsRef={removeChips}
         tabsRef={tabs}
-        gameState={gameState}
+        gameState={menuData.gameState}
       />
     </SwipeModal>
   )
