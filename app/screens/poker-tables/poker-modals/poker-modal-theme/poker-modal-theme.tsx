@@ -1,62 +1,71 @@
-import React, { forwardRef, MutableRefObject, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { ScrollView } from 'react-native-gesture-handler'
 
-import { CustomImage, CustomImageRef, CustomPressable, CustomText, IconCard, SwipeModal } from '@components'
+import { CustomImage, CustomPressable, CustomText, IconCard, SwipeModal } from '@components'
 import { useStores } from '@models'
-import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { delay, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from '@translate'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { styles } from './poker-modal-theme.styles'
 import { ModalAnimation, ModalType } from '@baazi-games/rn-components-swipe-modal'
 
-const tabPreviews = {
-  classic: images['image_table_preview_1'],
-  modern: images['image_table_preview_2'],
-  futuristic: images['image_table_preview_3'],
-  retro: images['image_table_preview_4'],
-  theme5: images['image_table_preview_5'],
-  theme6: images['image_table_preview_6'],
+enum TAB_ITEMS {
+  THEMES = 'Themes',
+  CARDS ='Cards',
+  CARD_BACK = 'Card Back',
+  NONE = 'none'
 }
 
-const tabThumbs = {
-  classic: images['image_table_thumb_1'],
-  modern: images['image_table_thumb_2'],
-  futuristic: images['image_table_thumb_3'],
-  retro: images['image_table_thumb_4'],
-  theme5: images['image_table_thumb_5'],
-  theme6: images['image_table_thumb_6'],
-}
-
-const tabItems = [
-  { name: 'Themes', isActive: true },
-  { name: 'Cards', isActive: false },
-  { name: 'Card Back', isActive: false },
-]
-
-const cardsTabItems = [
+const cardsThemeData = [
   { key: 'classic', name: 'Classic', isActive: false, card: 'KD' },
   { key: 'fullColor', name: 'Minimal', isActive: false, card: 'KD' },
   { key: 'fourColor', name: '4 Color', isActive: false, card: 'KD' },
   { key: 'bigFoot', name: 'Full Color', isActive: false, card: 'KD' },
 ]
 
-const cardBackTabItems = [
+const cardBackThemeData = [
   { key: 'classic', name: 'Classic', isActive: false, card: 'CB' },
   { key: 'fullColor', name: 'Green', isActive: false, card: 'CB' },
   { key: 'fourColor', name: 'Retro', isActive: false, card: 'CB' },
   { key: 'bigFoot', name: 'Black', isActive: false, card: 'CB' },
 ]
 
+interface ThemeConfigData {
+  themeEnabled: boolean
+  cardEnabled: boolean
+  cardBackEnabled: boolean
+}
+
+interface ThemeData extends ThemeConfigData {
+  selectedTab: TAB_ITEMS
+  selectedTheme: number
+  selectedCards: number
+  selectedCardBack: number
+  themeEnabled: boolean
+  cardEnabled: boolean
+  cardBackEnabled: boolean
+}
+
 interface PokerModalThemeRef {
-  show: (themeConfig) => void
+  show: (themeConfig: ThemeConfigData) => void
   hide: () => void
 }
 
 interface PokerModalThemeProps {
   componentsRef: SharedComponentsRef
-  ref:PokerModalThemeRef
+  ref: PokerModalThemeRef
+}
+
+const InitialThemeModalData: ThemeData = {
+  selectedTab: TAB_ITEMS.NONE,
+  selectedTheme: 0,
+  selectedCards: 0,
+  selectedCardBack: 0,
+  themeEnabled: false,
+  cardEnabled: false,
+  cardBackEnabled: false
 }
 
 export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => {
@@ -64,150 +73,73 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
 
   const themeTabItems = store.AppAssetsConfigStore.themeTabItems
 
+  const tableThemeData = themeTabItems.map((themeDeskItem, index) => {
+    return { ...themeDeskItem, imageSource: images[`image_table_preview_${index + 1}`] }
+  })
+
+  const [themeModalData, setThemeModalData] = useState<ThemeData>(InitialThemeModalData)
   const themeModalRef = useRef(null)
-  const tabRefs = useRef([]).current
-  const bottomBarRefs = useRef([]).current
-  const deskRefs = useRef([]).current
-  const cardRefs = useRef([]).current
-  const cardBackRefs = useRef([]).current
-  const currentDeskRef = useRef<CustomImageRef>(null)
-  const currentCardTheme = useRef(null)
-  const currentCardBackTheme = useRef(null)
-  const themeConfig = useRef({ themeEnabled: true, cardEnabled: true, cardBackEnabled: true })
-  const footerButtonRef = useRef(null)
-  const footerTextRef = useRef(null)
 
-  const tabItemsList = useRef(tabItems).current
-  const themeItemsList = useRef(themeTabItems).current
-  const cardsItemsList = useRef(cardsTabItems).current
-  const cardBackItemsList = useRef(cardBackTabItems).current
+  const setSelectedTab = useCallback((selectedTab: TAB_ITEMS) => {
+    setThemeModalData({ ...themeModalData, selectedTab })
+  }, [themeModalData])
 
-  const selectedTabIndex = useRef(-1)
-  const selectedThemeIndex = useRef(-1)
-  const selectedCardIndex = useRef(-1)
-  const selectedCardBackIndex = useRef(-1)
+  const setSelectedTheme = useCallback((selectedTheme: number) => {
+    setThemeModalData({ ...themeModalData, selectedTheme })
+  }, [themeModalData])
 
-  const setThemeImage = useRef((ref: MutableRefObject<CustomImageRef>, themeList, themeIndex: number) => {
-    if (!ref.current) return
+  const setSelectedCards = useCallback((selectedCards: number) => {
+    setThemeModalData({ ...themeModalData, selectedCards })
+  }, [themeModalData])
 
-    ref.current.setNativeProps({ source: tabPreviews[themeList[themeIndex].key] })
+  const setSelectedCardsBack = useCallback((selectedCardBack: number) => {
+    setThemeModalData({ ...themeModalData, selectedCardBack })
+  }, [themeModalData])
 
-  }).current
+  const applyTheme = useCallback(() => {
+    const selectedThemeName = tableThemeData[themeModalData.selectedTheme].name
+    const selectedThemeKey = tableThemeData[themeModalData.selectedTheme].key
 
-  const setSelectedTheme = useRef((newThemeIndex: number) => {
-    if (newThemeIndex < 0) newThemeIndex = 0
+    const selectedCardsName = cardsThemeData[themeModalData.selectedCards].name
+    const selectedCardsKey = cardsThemeData[themeModalData.selectedCards].key
 
-    if (selectedThemeIndex.current !== newThemeIndex && themeConfig.current.themeEnabled) {
-      if (selectedThemeIndex.current > -1) {
-        themeItemsList[selectedThemeIndex.current].isActive = false
-        setThemeImage(currentDeskRef, themeItemsList, selectedThemeIndex.current)
-        deskRefs[selectedThemeIndex.current]?.setNativeProps({ style: styles.ThemeBorderBlack })
-      }
-      setThemeImage(currentDeskRef, themeItemsList, newThemeIndex)
+    const selectedCardBackName = cardBackThemeData[themeModalData.selectedCardBack].name
+    const selectedCardBackKey = cardBackThemeData[themeModalData.selectedCardBack].key
 
-      themeItemsList[newThemeIndex].isActive = true
-      deskRefs[newThemeIndex]?.setNativeProps({ style: styles.ThemeBorderBlue })
-      selectedThemeIndex.current = newThemeIndex
-    }
-  }).current
-
-  const setSelectedCards = useRef((newCardIndex) => {
-    if (newCardIndex < 0) newCardIndex = 0
-    if (selectedCardIndex.current !== newCardIndex && themeConfig.current.cardEnabled) {
-      if (selectedCardIndex.current > -1) {
-        cardsItemsList[selectedCardIndex.current].isActive = false
-        const cardInfo = cardsItemsList[selectedCardIndex.current]
-        currentCardTheme.current?.setIcon(cardInfo.card, cardInfo.key)
-        cardRefs[selectedCardIndex.current]?.setNativeProps({ style: styles.ThemeBorderBlack })
-      }
-
-      const cardInfo = cardsItemsList[newCardIndex]
-      currentCardTheme.current?.setIcon(cardInfo.card, cardInfo.key)
-      cardsItemsList[newCardIndex].isActive = true
-
-      cardRefs[newCardIndex]?.setNativeProps({ style: styles.ThemeBorderBlue })
-
-      selectedCardIndex.current = newCardIndex
-    }
-  }).current
-
-  const setSelectedCardsBack = useRef((newCardBackIndex) => {
-    if (newCardBackIndex < 0) newCardBackIndex = 0
-    if (selectedCardBackIndex.current !== newCardBackIndex && themeConfig.current.cardBackEnabled) {
-      if (selectedCardBackIndex.current > -1) {
-        cardBackItemsList[selectedCardBackIndex.current].isActive = false
-
-        const cardInfo = cardBackItemsList[selectedCardBackIndex.current]
-        currentCardBackTheme.current?.setIcon(cardInfo.card, cardInfo.key)
-        cardBackRefs[selectedCardBackIndex.current]?.setNativeProps({ style: styles.ThemeBorderBlack })
-      }
-
-      const cardInfo = cardBackItemsList[newCardBackIndex]
-      currentCardBackTheme.current?.setIcon(cardInfo.card, cardInfo.key)
-
-      cardBackItemsList[newCardBackIndex].isActive = true
-      cardBackRefs[newCardBackIndex]?.setNativeProps({ style: styles.ThemeBorderBlue })
-
-      selectedCardBackIndex.current = newCardBackIndex
-    }
-  }).current
-
-  const getValue = () => {
-    if (store.PokerTables.pokerTableSettings.currentTheme) {
-      const { backgroundType, frontCardType, backCardType } = store.PokerTables.pokerTableSettings.currentTheme
-      setSelectedTheme(themeTabItems ? themeTabItems.findIndex(theme => theme.key === backgroundType) : 0)
-      setSelectedCards(cardsTabItems ? cardsTabItems.findIndex(card => card.key === frontCardType) : 0)
-      setSelectedCardsBack(cardBackTabItems ? cardBackTabItems.findIndex(cardBack => cardBack.key === backCardType) : 0)
-    }
-  }
-
-  const applyTheme = () => {
     trackCustomEventFirebase(TRACK_EVENTS.GAME_THEME_APPLIED, store.AuthStore,
       {
-        tableThemeName: themeItemsList[selectedThemeIndex.current].name,
-        cardFrontThemeName: cardsItemsList[selectedCardIndex.current].name,
-        cardBackThemeName: cardBackItemsList[selectedCardBackIndex.current].name
+        tableThemeName: selectedThemeName,
+        cardFrontThemeName: selectedCardsName,
+        cardBackThemeName: selectedCardBackName
       }
     )
-    store.PokerTables.setThemeSettings(
-      themeItemsList[selectedThemeIndex.current].key,
-      cardsItemsList[selectedCardIndex.current].key,
-      cardBackItemsList[selectedCardBackIndex.current].key
-    )
-
+    store.PokerTables.setThemeSettings(selectedThemeKey, selectedCardsKey, selectedCardBackKey)
     themeModalRef.current?.hide()
-  }
+  }, [themeModalData])
 
-  const resetThemes = () => {
+  const resetThemes = useCallback(() => {
     store.PokerTables.setThemeSettings(
-      themeItemsList[0].key,
-      cardsItemsList[0].key,
-      cardBackItemsList[0].key
+      tableThemeData[0].key,
+      cardsThemeData[0].key,
+      cardBackThemeData[0].key
     )
+    setThemeModalData({ ...themeModalData, selectedTheme: 0, selectedCards: 0, selectedCardBack: 0 })
+  }, [themeModalData])
 
-    setSelectedTheme(0)
-    setSelectedCards(0)
-    setSelectedCardsBack(0)
-  }
-
-  useEffect(() => {
-    getValue()
-  }, [])
-
-  const TableThemes = () => {
+  const TableThemes = useMemo(() => {
     return (
       <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
         {
-          themeItemsList.map((item, index) => {
+          tableThemeData.map((item, index) => {
+            const isActive = index === themeModalData.selectedTheme
             return (
               <CustomPressable
                 useRn={true}
-                key={'tab' + index}
-                ref={ref => { deskRefs[index] = ref }}
+                key={'table-theme-' + item.key}
                 onPress={() => setSelectedTheme(index)}
-                style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
+                style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
               >
-                <CustomImage style={styles.SmallTableImg} source={tabThumbs[item.key]} />
+                <CustomImage style={styles.SmallTableImg} source={item.imageSource} />
                 <CustomText style={styles.ThemesLabel}>{item.name}</CustomText>
               </CustomPressable>
             )
@@ -215,20 +147,20 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
         }
         </ScrollView>
     )
-  }
+  }, [themeModalData])
 
-  const CardsFace = () => {
+  const CardsFace = useMemo(() => {
     return (
       <>
         {
-          cardsItemsList.map((item, index) => {
+          cardsThemeData.map((item, index) => {
+            const isActive = index === themeModalData.selectedCards
             return (
               <CustomPressable
                 useRn={true}
-                ref={ref => { cardRefs[index] = ref }}
                 onPress={() => { setSelectedCards(index) }}
-                key={'tab' + item.name}
-                style={[styles.Themes, item.isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
+                key={'card-theme-' + item.key}
+                style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
               >
                 <View style={styles.ThemesSmallImageContainer}>
                   <IconCard card={item.card} deckType={item.key} style={styles.SmallCardImg}/>
@@ -240,20 +172,20 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
         }
       </>
     )
-  }
+  }, [themeModalData])
 
-  const CardsBack = () => {
+  const CardsBack = useMemo(() => {
     return (
       <>
         {
-          cardBackItemsList.map((item, index) => {
+          cardBackThemeData.map((item, index) => {
+            const isActive = index === themeModalData.selectedCardBack
             return (
               <CustomPressable
                 useRn={true}
-                ref={ref => { cardBackRefs[index] = ref }}
                 onPress={() => setSelectedCardsBack(index)}
                 key={'tab' + index}
-                style={[styles.Themes, styles.ThemeBorderBlack]}
+                style={[styles.Themes, isActive ? styles.ThemeBorderBlue : styles.ThemeBorderBlack]}
               >
                 <View style={styles.ThemesSmallImageContainer}>
                   <IconCard deckType={item.key} style={styles.SmallCardImg}/>
@@ -265,128 +197,146 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
         }
       </>
     )
-  }
+  }, [themeModalData])
 
-  const Footer = () => (
-    <View style={styles.Bottom}>
-      <View ref={footerButtonRef} style={styles.FooterButton}>
-        <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonRed]} onPress={resetThemes}>
-          <CustomText style={styles.ButtonText}>Reset</CustomText>
-        </CustomPressable>
-        <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
-          <CustomText style={styles.ButtonText}>Apply</CustomText>
-        </CustomPressable>
+  const Footer = useMemo(() => {
+    const isDisabled =
+      (themeModalData.selectedTab === TAB_ITEMS.THEMES && !themeModalData.themeEnabled) ||
+      (themeModalData.selectedTab === TAB_ITEMS.CARDS && !themeModalData.cardEnabled) ||
+      (themeModalData.selectedTab === TAB_ITEMS.CARD_BACK && !themeModalData.cardBackEnabled)
+
+    return (
+      <View style={styles.Bottom}>
+        {
+          isDisabled
+            ? <View style={styles.FooterText}>
+                <CustomText style={styles.DisableText}>{translate('tableTourneyMessages.tourneyThemeDisabled')}</CustomText>
+              </View>
+            : <View style={styles.FooterButton}>
+                <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonRed]} onPress={resetThemes}>
+                  <CustomText style={styles.ButtonText}>Reset</CustomText>
+                </CustomPressable>
+                <CustomPressable useRn={true} style={[styles.ButtonContainer, styles.ButtonGreen]} onPress={applyTheme}>
+                  <CustomText style={styles.ButtonText}>Apply</CustomText>
+                </CustomPressable>
+              </View>
+        }
       </View>
-      <View ref={footerTextRef} style={styles.FooterText}>
-        <CustomText style={styles.DisableText}>{translate('tableTourneyMessages.tourneyThemeDisabled')}</CustomText>
-      </View>
-    </View>
-  )
+    )
+  }, [themeModalData])
 
-  const updateConfig = () => {
-    const { themeEnabled = true, cardEnabled = true, cardBackEnabled = true } = themeConfig.current
-    footerButtonRef.current && footerButtonRef.current.setNativeProps({ display: 'flex' })
-    footerTextRef.current && footerTextRef.current.setNativeProps({ display: 'none' })
-    if (
-      (!themeEnabled && selectedTabIndex.current === 0) ||
-      (!cardEnabled && selectedTabIndex.current === 1) ||
-      (!cardBackEnabled && selectedTabIndex.current === 2)
-    ) {
-      footerButtonRef.current && footerButtonRef.current.setNativeProps({ display: 'none' })
-      footerTextRef.current && footerTextRef.current.setNativeProps({ display: 'flex' })
-    }
-  }
-
-  const updateTabActiveItems = newIndex => {
-    if (newIndex !== selectedTabIndex.current) {
-      if (selectedTabIndex.current > -1) {
-        tabItemsList[selectedTabIndex.current].isActive = false
-        tabRefs[selectedTabIndex.current]?.setNativeProps({ display: 'none' })
-        bottomBarRefs[selectedTabIndex.current]?.setNativeProps({ opacity: 0 })
-      }
-      tabItemsList[newIndex].isActive = true
-      tabRefs[newIndex]?.setNativeProps({ display: 'flex' })
-      bottomBarRefs[newIndex]?.setNativeProps({ opacity: 1 })
-      selectedTabIndex.current = newIndex
-      updateConfig()
-    }
-  }
-
-  const ThemePreview = () => {
+  const ThemePreview = useMemo(() => {
+    const imageSource = tableThemeData[themeModalData.selectedTheme].imageSource
     return (
       <View style={styles.TableView}>
-        <CustomImage style={styles.ThemeImage} ref={currentDeskRef} source={tabPreviews[themeItemsList[0].key] } resizeMode={'contain'}/>
+        <CustomImage style={styles.ThemeImage} source={imageSource} resizeMode={'contain'}/>
         <View style={styles.CardView}>
-          <IconCard ref={currentCardTheme} style={styles.CardPreviewImage}/>
-          <IconCard ref={currentCardBackTheme} style={styles.CardPreviewImage}/>
+          <IconCard card={'KD'} deckType={cardsThemeData[themeModalData.selectedCards].key} style={styles.CardPreviewImage}/>
+          <IconCard deckType={cardsThemeData[themeModalData.selectedCardBack].key} style={styles.CardPreviewImage}/>
         </View>
       </View>
     )
-  }
-  const ThemeTabs = () => {
+  }, [themeModalData])
+
+  const ThemeTabs = useMemo(() => {
+    const tabs = [TAB_ITEMS.THEMES, TAB_ITEMS.CARDS, TAB_ITEMS.CARD_BACK]
     return (
       <>
         <View style={styles.TabContainer}>
-          {tabItemsList.map((item, index) => (
-            <CustomPressable
-              useRn={true}
-              key={`theme-tab-${index}`}
-              style={styles.Tabs}
-              onPress={() => updateTabActiveItems(index)}
-            >
-              <CustomText style={styles.TabItems}>{item.name}</CustomText>
-              <View ref={ref => { bottomBarRefs[index] = ref }} style={styles.BlueBarView} />
+          {tabs.map((item) => (
+            <CustomPressable useRn={true} key={`theme-tab-${item}`} style={styles.Tabs} onPress={() => setSelectedTab(item)}>
+              <CustomText style={styles.TabItems}>{item}</CustomText>
+              {item === themeModalData.selectedTab ? <View style={styles.BlueBarView} /> : null}
             </CustomPressable>
           ))}
         </View>
-        <View style={styles.TabComponentContainer}>
-          <View ref ={ref => { tabRefs[0] = ref }} style={styles.TabComponent}><TableThemes/></View>
-          <View ref ={ref => { tabRefs[1] = ref }} style={styles.TabComponent}><CardsFace/></View>
-          <View ref ={ref => { tabRefs[2] = ref }} style={styles.TabComponent}><CardsBack/></View>
-        </View>
       </>
     )
-  }
+  }, [themeModalData])
 
-  useEffect(() => {
-    updateTabActiveItems(0)
-  }, [])
+  const TabContent = useMemo(() => {
+    let ContentComponent
+    switch (themeModalData.selectedTab) {
+      case TAB_ITEMS.THEMES:
+        ContentComponent = TableThemes
+        break
+      case TAB_ITEMS.CARDS:
+        ContentComponent = CardsFace
+        break
+      case TAB_ITEMS.CARD_BACK:
+        ContentComponent = CardsBack
+        break
+      default:
+        ContentComponent = TableThemes
+    }
 
-  const show = (configData) => {
-    themeConfig.current = { ...themeConfig.current, ...configData }
-    updateConfig()
-    themeModalRef.current?.show()
-  }
+    return (
+      <View style={styles.TabComponentContainer}>
+        <View style={styles.TabComponent}>
+          {ContentComponent}
+        </View>
+      </View>
+    )
+  }, [themeModalData])
 
-  const hide = () => {
+  const show = useRef((configData: ThemeConfigData) => {
+    let selectedTheme = 0
+    let selectedCardBack = 0
+    let selectedCards = 0
+    if (store.PokerTables.pokerTableSettings.currentTheme) {
+      const { backgroundType, frontCardType, backCardType } = store.PokerTables.pokerTableSettings.currentTheme
+      selectedTheme = tableThemeData.findIndex((item) => item.key === backgroundType) || 0
+      selectedCards = cardsThemeData.findIndex((item) => item.key === frontCardType) || 0
+      selectedCardBack = cardBackThemeData.findIndex((item) => item.key === backCardType) || 0
+    }
+
+    setThemeModalData({
+      selectedTab: TAB_ITEMS.THEMES,
+      selectedTheme,
+      selectedCards,
+      selectedCardBack,
+      ...configData
+    })
+  }).current
+
+  const hide = useRef(() => {
     themeModalRef.current?.hide()
-  }
+  }).current
+
+  const onModalHide = useRef(async () => {
+    await delay(500)
+    setThemeModalData(InitialThemeModalData)
+  }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
+  if (themeModalData.selectedTab === TAB_ITEMS.NONE) {
+    return null
+  }
+
   return (
     <SwipeModal
+      isVisible={true}
       ref={themeModalRef}
       onBackdropPress={hide}
-      onModalHide={hide}
+      onModalHide={onModalHide}
       showHeader={false}
-      // animationOffset={-300}
       modalStyle={styles.ModalStyle}
       containerStyle={styles.Modal}
       modalType={ModalType.REANIMATED}
-      inOutAnimation={ModalAnimation.SPRING}
-      springConfig={{ mass: 0.45 }}
+      inOutAnimation={ModalAnimation.SLIDE}
+      animationOffset={-150}
       tag={'PokerModalTheme'}
-      onModalOpening={getValue}
     >
       <View style={styles.Container}>
         <View style={styles.Header}>
           <View style={styles.Nudge} />
           <CustomText style={styles.Title}>Table Themes</CustomText>
         </View>
-        <ThemePreview/>
-        <ThemeTabs/>
-        <Footer/>
+        {ThemePreview}
+        {ThemeTabs}
+        {TabContent}
+        {Footer}
       </View>
     </SwipeModal>
   )
