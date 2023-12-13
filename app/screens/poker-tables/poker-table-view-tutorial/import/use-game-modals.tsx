@@ -13,7 +13,6 @@ import {
   PokerModalRejoin,
   PokerModalTourneyMessage,
   PokerModalHandStrengthMeter,
-  PokerModalHandId,
   PokerModalNarratorText,
   PokerModalReviewHandRanking,
   PokerModalCloseTutorial,
@@ -99,8 +98,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
 
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && <PokerModalTourneyMessage ref={modals.tourneyMessage} sharedComponents={sharedComponents} />}
       {(Device.isRelease || gameTableComponentsConfig.modalMeter) && <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter}/>}
-
-      {(Device.isRelease || gameTableComponentsConfig.modalHandId) && !Device.isRelease && <PokerModalHandId ref={modals.handId}/>}
 
       {/* Tutorial specific modals */}
       {(Device.isRelease || gameTableComponentsConfig.modalUserTutorialAction) && <PokerModalPlayerActionTutorial ref={modals.playerTutorialAction} table={table} onRaisePress={showRaiseActions} />}
