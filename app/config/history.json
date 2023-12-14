@@ -1,5 +1,14 @@
 [
   {
+    "time": "2023-12-14T12:23:21.942Z",
+    "version": "3.55.0+release.soft",
+    "changes": [
+      "Performance improvements & bug fixes"
+    ],
+    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.55.0.apk"
+  },
+  {
     "time": "2023-12-13T11:17:27.626Z",
     "version": "3.54.0+release.hard",
     "changes": [
