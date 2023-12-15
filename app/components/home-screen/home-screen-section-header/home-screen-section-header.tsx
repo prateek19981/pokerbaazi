@@ -1,8 +1,8 @@
-import React, { FunctionComponent, memo, useRef } from 'react'
+import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 
 import { useTheme } from '@theme'
-import { Device, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { Device, trackEventCleverTap, TRACK_EVENTS, getTestId } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 
@@ -89,7 +89,17 @@ const HomeScreenSectionHeaderComponent: FunctionComponent<HomeScreenSectionHeade
       : null
   )
 
-  const testID = `${section.key}_${section.sectionRedirection?.redirectionText}`
+  const testID = useMemo(() => {
+    const deeplinkParams = section.sectionRedirection?.deeplinkParams
+    return getTestId(
+      'HEADER',
+      section.key,
+      deeplinkParams?.redirectionType,
+      deeplinkParams?.redirectionParams?.gameType,
+      deeplinkParams?.redirectionParams?.subGameType,
+      deeplinkParams?.redirectionParams?.redirectionUrl
+    )
+  }, [section])
 
   const Redirection = () => (
     section.sectionRedirection?.redirectionAvailable ? (

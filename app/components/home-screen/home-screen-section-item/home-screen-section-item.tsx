@@ -1,5 +1,5 @@
-import React, { memo, useRef } from 'react'
-import { Device, getDateDifferenceWithInputFormat, secondsToDhms, TIME_HANDS, DATE_FORMAT } from '@utils'
+import React, { memo, useMemo, useRef } from 'react'
+import { Device, getDateDifferenceWithInputFormat, secondsToDhms, TIME_HANDS, DATE_FORMAT, getTestId } from '@utils'
 import { useTheme } from '@theme'
 
 import { AnimationType, CustomImage, CustomText, CustomTouchable, CustomTouchableOpacity } from '../../custom-native-components'
@@ -95,11 +95,20 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
     borderRadius = parseInt(section.itemBorderRadius)
   }
 
+  const testID = useMemo(() => {
+    return getTestId(
+      'ITEM',
+      section.key,
+      item?.redirectionType,
+      item?.redirectionParams?.gameType,
+      item?.redirectionParams?.subGameType,
+      item?.redirectionParams?.redirectionUrl
+    )
+  }, [item, section])
+
   if (item.redirectionParams?.extraParams?.lang && item.redirectionParams?.extraParams?.lang !== appLanguage) {
     return null
   }
-
-  const testID = `${item.name ?? ''}_${item?.redirectionParams?.gameType ?? ''}_${item?.redirectionParams?.subGameType ?? ''}`
 
   return (
     <Container

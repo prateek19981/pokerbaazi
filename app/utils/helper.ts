@@ -133,3 +133,10 @@ export const insertPlotlineWidgets = (list: any, indexes: Array<number>, listTyp
   })
   return list
 }
+
+/**
+ * This method takes the sting parameters and returns testId
+ */
+export const getTestId = (...args:string[]) => {
+  return args.filter(item => item).join('_').toUpperCase().replace(/[^a-zA-Z0-9_]/g, '')
+}
