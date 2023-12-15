@@ -115,9 +115,6 @@ target 'PokerBaazi' do
   # 'StoreKit',
 ])
 
-  # Pods for ShieldFraud
-  pod 'ShieldFraud'
-
   pod 'TrueSDK'
   pod 'HPWebKit'
   pod 'Firebase', :modular_headers => true

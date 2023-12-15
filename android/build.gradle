@@ -53,7 +53,6 @@ allprojects {
     maven { url 'https://maven.juspay.in/jp-build-packages/hyper-sdk/' }
     maven { url 'https://www.jitpack.io' }
     maven { url 'https://artifacts.netcore.co.in/artifactory/android' }
-    maven { url "https://cashshield-sdk.s3.amazonaws.com/release/" }
     maven { url "https://jcenter.bintray.com" }
     mavenCentral {
       // We don't want to fetch react-native from Maven Central as there are

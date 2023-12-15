@@ -142,7 +142,6 @@
 		B7CBC1F02A3CDE8A00D915F4 /* h1d22_hi.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = B7CBC1EF2A3CDE8A00D915F4 /* h1d22_hi.mp3 */; };
 		B8E78FE728A3754B007FF107 /* AppUtil.m in Sources */ = {isa = PBXBuildFile; fileRef = B8E78FE628A3754B007FF107 /* AppUtil.m */; };
 		B8E78FE928A37585007FF107 /* AppUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E78FE828A37585007FF107 /* AppUtil.swift */; };
-		BB3BE2A3282B80B800853717 /* ShieldModule.m in Sources */ = {isa = PBXBuildFile; fileRef = BB3BE2A2282B80B800853717 /* ShieldModule.m */; };
 		BB7BE2852664A29800DDE3EF /* AdServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB7BE2842664A29800DDE3EF /* AdServices.framework */; };
 		BBFE5CF62615FCC9007F2A41 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */; };
 /* End PBXBuildFile section */
@@ -330,8 +329,6 @@
 		B8692EADE9F1858710473177 /* Pods-PokerBaazi-CleverTapNotification.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.release.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.release.xcconfig"; sourceTree = "<group>"; };
 		B8E78FE628A3754B007FF107 /* AppUtil.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppUtil.m; sourceTree = "<group>"; };
 		B8E78FE828A37585007FF107 /* AppUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUtil.swift; sourceTree = "<group>"; };
-		BB3BE2A1282B803700853717 /* ShieldModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ShieldModule.h; sourceTree = "<group>"; };
-		BB3BE2A2282B80B800853717 /* ShieldModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = ShieldModule.m; sourceTree = "<group>"; };
 		BB7BE2842664A29800DDE3EF /* AdServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdServices.framework; path = System/Library/Frameworks/AdServices.framework; sourceTree = SDKROOT; };
 		BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		EB6C05C7FEFB851D8ADD2120 /* Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig"; sourceTree = "<group>"; };
@@ -527,8 +524,6 @@
 			children = (
 				54D1E33A2866EDDC00C22200 /* IOSUtils.h */,
 				54D1E3392866EDDC00C22200 /* IOSUtils.m */,
-				BB3BE2A2282B80B800853717 /* ShieldModule.m */,
-				BB3BE2A1282B803700853717 /* ShieldModule.h */,
 				24B9546D2AD512F1001A6F86 /* TrueCallerAuthModule.m */,
 				24B9546B2AD50B88001A6F86 /* TrueCallerAuthModule.swift */,
 				84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */,
@@ -1150,7 +1145,6 @@
 				B8E78FE928A37585007FF107 /* AppUtil.swift in Sources */,
 				84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */,
 				54D1E33B2866EDDD00C22200 /* IOSUtils.m in Sources */,
-				BB3BE2A3282B80B800853717 /* ShieldModule.m in Sources */,
 				24B9546E2AD512F1001A6F86 /* TrueCallerAuthModule.m in Sources */,
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
 				37E334872586364A00268BED /* generate-bridging-header.swift in Sources */,

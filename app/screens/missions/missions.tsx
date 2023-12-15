@@ -45,18 +45,14 @@ export const Missions = observer(() => {
   const { totalEarnedCoins = 0 } = rewardInfo || {}
   const { isUserEligibleForMissions } = store.AppStateStore
 
-  const onSuccess = (result : any) => {
+  const getShieldScore = async () => {
+    const result = await Shield.getShieldLatestDeviceResult()
     if (result) {
-      const response: any = Device.isAndroid ? JSON.parse(result) : result
-      const deviceScore = response?.device_intelligence?.device_score
+      const deviceScore = result.device_intelligence?.device_score
       if (deviceScore !== undefined && deviceScore !== null && deviceScore < minShieldScore) {
         store.AppStateStore.setUserEligibilityForMissions(false)
       }
     }
-  }
-
-  const onError = (error : any) => {
-    Logger.log(`ShieldModule: getShieldLatestDeviceScore ${error} `)
   }
 
   useEffect(() => {
@@ -64,7 +60,7 @@ export const Missions = observer(() => {
       setIsLoading(true)
       await store.MissionsStore.fetchActiveMissions()
       await store.MissionsStore.fetchRewardsWonForMissions()
-      await Shield.getShieldLatestDeviceResult(onSuccess, onError)
+      getShieldScore()
       setIsLoading(false)
     })()
   }, [])

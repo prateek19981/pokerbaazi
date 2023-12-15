@@ -1372,6 +1372,9 @@ PODS:
     - React-Core
   - react-native-safe-area-context (4.7.4):
     - React-Core
+  - react-native-shield-fraud-plugin (1.0.8):
+    - React
+    - ShieldFraud
   - react-native-video (6.0.0-alpha.9):
     - React-Core
     - react-native-video/Video (= 6.0.0-alpha.9)
@@ -1579,7 +1582,7 @@ PODS:
   - Sentry/HybridSDK (8.14.2):
     - SentryPrivate (= 8.14.2)
   - SentryPrivate (8.14.2)
-  - ShieldFraud (1.5.31)
+  - ShieldFraud (1.5.33)
   - SocketRocket (0.6.1)
   - sparkfabrik-react-native-idfa-aaid (1.0.2):
     - React
@@ -1682,6 +1685,7 @@ DEPENDENCIES:
   - react-native-performance (from `../node_modules/react-native-performance`)
   - react-native-performance-stats (from `../node_modules/react-native-performance-stats`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
+  - react-native-shield-fraud-plugin (from `../node_modules/react-native-shield-fraud-plugin`)
   - react-native-video (from `../node_modules/react-native-video`)
   - react-native-view-shot (from `../node_modules/react-native-view-shot`)
   - react-native-webview (from `../node_modules/react-native-webview`)
@@ -1730,7 +1734,6 @@ DEPENDENCIES:
   - RNSVG (from `../node_modules/react-native-svg`)
   - RNVectorIcons (from `../node_modules/react-native-vector-icons`)
   - RNZipArchive (from `../node_modules/react-native-zip-archive`)
-  - ShieldFraud
   - "sparkfabrik-react-native-idfa-aaid (from `../node_modules/@sparkfabrik/react-native-idfa-aaid`)"
   - TrueSDK
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
@@ -1936,6 +1939,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-performance-stats"
   react-native-safe-area-context:
     :path: "../node_modules/react-native-safe-area-context"
+  react-native-shield-fraud-plugin:
+    :path: "../node_modules/react-native-shield-fraud-plugin"
   react-native-video:
     :path: "../node_modules/react-native-video"
   react-native-view-shot:
@@ -2170,6 +2175,7 @@ SPEC CHECKSUMS:
   react-native-performance: cef2b618d47b277fb5c3280b81a3aad1e72f2886
   react-native-performance-stats: 6b797310a9f72412b8f9f010e0cf1de0274d1c42
   react-native-safe-area-context: 2cd91d532de12acdb0a9cbc8d43ac72a8e4c897c
+  react-native-shield-fraud-plugin: e05f61d3cc77f42b68b1a426d010891511934a7a
   react-native-video: 3f353064d26413114d218fe984fc9c0bc99dd120
   react-native-view-shot: 6b7ed61d77d88580fed10954d45fad0eb2d47688
   react-native-webview: 8fc09f66a1a5b16bbe37c3878fda27d5982bb776
@@ -2224,7 +2230,7 @@ SPEC CHECKSUMS:
   SDWebImageWebPCoder: 908b83b6adda48effe7667cd2b7f78c897e5111d
   Sentry: e0ea366f95ebb68f26d6030d8c22d6b2e6d23dd0
   SentryPrivate: 949a21fa59872427edc73b524c3ec8456761d97f
-  ShieldFraud: 33afd25a84f19661473fa9cd36080189347fd6c3
+  ShieldFraud: 0642f6bcd65f9aed38d9d2696f01b84ad1aa0e03
   SocketRocket: f32cd54efbe0f095c4d7594881e52619cfe80b17
   sparkfabrik-react-native-idfa-aaid: 6822d5752b64fd8dd004487220e892232a23974d
   SSZipArchive: 62d4947b08730e4cda640473b0066d209ff033c9
@@ -2233,6 +2239,6 @@ SPEC CHECKSUMS:
   Yoga: 56413d530d1808044600320ced5baa883acedc44
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: 9c300333a9f397f3cc32844a43b7d37742649f30
+PODFILE CHECKSUM: 84b4df1f111467313c609828dcf1f0aee5a73645
 
 COCOAPODS: 1.14.3

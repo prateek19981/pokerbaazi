@@ -1,65 +1,71 @@
-import { NativeModules } from 'react-native'
-import { ErrorHandler } from '../error-handler'
+import ShieldFraud from 'react-native-shield-fraud-plugin'
 import { Device } from '@baazi-games/rn-utils-device'
-
-export enum ShieldEventsName {
-  ShieldDeviceResultSuccess = 'ShieldDeviceResultsSuccess',
-  ShieldDeviceResultFailure = 'ShieldDeviceResultsFailure'
-}
-
-const ShieldModule = NativeModules.ShieldModule
+import { Logger } from '@utils'
+import { ErrorHandler } from '../error-handler'
 
 export const Shield = {
 
-  initShieldModule: () => {
+  sessionId: '',
+
+  init: async () => {
     if (Device.isFull) {
-      try {
-        ShieldModule.initShield()
-      } catch (err) {
-        ErrorHandler.log(`ShieldModule Error initShield: ${err}`)
-      }
+      await ShieldFraud.initShield({ siteID: Device.shieldSiteId, secretKey: Device.shieldScretKey })
     }
+  },
+
+  isSDKReady: async () => {
+    !Shield.sessionId && await Shield.init()
+    return new Promise((resolve) => {
+      if (Device.isFull) {
+        setTimeout(() => resolve(false), 2000)
+        ShieldFraud.isSDKready((isReady: boolean) => resolve(isReady))
+      } else {
+        resolve(false)
+      }
+    })
   },
 
   getSessionId: async () => {
-    let sessionId = ''
     if (Device.isFull) {
-      try {
-        sessionId = await ShieldModule.getSessionId()
-        // Logger.info('shield sessionId', sessionId)
-        return sessionId
-      } catch (err) {
-        ErrorHandler.log(`ShieldModule Error getSessionId: ${err}`)
-        return sessionId
+      if (!Shield.sessionId && await Shield.isSDKReady()) {
+        Shield.sessionId = await ShieldFraud.getSessionId()
       }
     }
-    return sessionId
+    return Shield.sessionId
   },
 
-  sendShieldAttributes: async (screenName = "", userId, username, method, deviceParams) => {
+  sendShieldAttributes: async (screenName = '', userId: string, username: string, method: string, deviceParams: ObjectType) => {
     if (Device.isFull) {
-      try {
+      if (await Shield.isSDKReady()) {
         const data = {
           user_id: String(userId || ''),
           username: String(username || ''),
           method: String(method || ''),
         }
-        ShieldModule.sendAttributes(screenName, data)
-        // Logger.info('ShieldModule Success sendShieldAttributes', data)
-      } catch (err) {
-        // Logger.error('ShieldModule Error sendShieldAttributes', err)
-        ErrorHandler.log(`ShieldModule Error sendShieldAttributes: ${err}`)
+        ShieldFraud.sendAttributes(screenName, data)
       }
     }
   },
 
-  getShieldLatestDeviceResult: async (onSuccess, onError) => {
-    if (Device.isFull) {
-      try {
-        await ShieldModule.getDeviceResult(onSuccess, onError)
-      } catch (error) {
-        ErrorHandler.log(`ShieldModule Error getShieldLatestDeviceResult: ${error}`)
-      }
-    }
+  getShieldLatestDeviceResult: async () => {
+    return new Promise((resolve) => {
+      ShieldFraud.isSDKready(async (isReady: boolean) => {
+        if (isReady) {
+          const onSuccess = (data: ObjectType) => {
+            try {
+              if (typeof data === 'string') data = JSON.parse(data)
+              resolve(data)
+            } catch (error) {
+              resolve(null)
+              ErrorHandler.log(`ShieldModule: getShieldLatestDeviceResult ${error}`)
+            }
+          }
+          const onError = (error: ObjectType) => {
+            Logger.log(`ShieldModule: getShieldLatestDeviceScore ${error} `)
+          }
+          ShieldFraud.getLatestDeviceResult().then(onSuccess).catch(onError)
+        }
+      })
+    })
   }
 }

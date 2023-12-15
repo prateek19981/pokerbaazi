@@ -31,6 +31,8 @@ public class BuildConfigModule extends ReactContextBaseJavaModule {
     constants.put("PUSHER_APP_KEY", BuildConfig.PUSHER_APP_KEY);
     constants.put("RAZORPAY_KEY", BuildConfig.RAZORPAY_KEY);
     constants.put("PLOTLINE_API_KEY", BuildConfig.PLOTLINE_API_KEY);
+    constants.put("SHIELD_SITE_ID", BuildConfig.SHIELD_SITE_ID);
+    constants.put("SHIELD_SECRET_KEY", BuildConfig.SHIELD_SECRET_KEY);
     return constants;
   }
 }

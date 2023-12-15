@@ -6,21 +6,25 @@ RCT_EXPORT_MODULE()
 
 -(NSDictionary *)constantsToExport {
     NSBundle *mainBundle = [NSBundle mainBundle];
-    NSString *versionName = [mainBundle objectForInfoDictionaryKey: @"CFBundleShortVersionString"];
-    NSString *buildType = (NSString *) [mainBundle objectForInfoDictionaryKey:@"BUILD_TYPE"] ?: @"";
-    NSString *mode = (NSString *) [mainBundle objectForInfoDictionaryKey:@"MODE"] ?: @"";
-    NSString *appType = (NSString *) [mainBundle objectForInfoDictionaryKey:@"APP_TYPE"] ?: @"";
-    NSString *pusherAppKey = (NSString *) [mainBundle objectForInfoDictionaryKey:@"PUSHER_APP_KEY"] ?: @"";
-    NSString *razorpayKey = (NSString *) [mainBundle objectForInfoDictionaryKey:@"RAZORPAY_KEY"] ?: @"";
-    NSString *plotlineApiKey = (NSString *) [mainBundle objectForInfoDictionaryKey:@"PLOTLINE_API_KEY"] ?: @"";
+    NSString *MODE = (NSString *) [mainBundle objectForInfoDictionaryKey:@"MODE"] ?: @"";
+    NSString *BUILD_TYPE = (NSString *) [mainBundle objectForInfoDictionaryKey:@"BUILD_TYPE"] ?: @"";
+    NSString *VERSION_NAME = [mainBundle objectForInfoDictionaryKey: @"CFBundleShortVersionString"];
+    NSString *APP_TYPE = (NSString *) [mainBundle objectForInfoDictionaryKey:@"APP_TYPE"] ?: @"";
+    NSString *PUSHER_APP_KEY = (NSString *) [mainBundle objectForInfoDictionaryKey:@"PUSHER_APP_KEY"] ?: @"";
+    NSString *RAZORPAY_KEY = (NSString *) [mainBundle objectForInfoDictionaryKey:@"RAZORPAY_KEY"] ?: @"";
+    NSString *PLOTLINE_API_KEY = (NSString *) [mainBundle objectForInfoDictionaryKey:@"PLOTLINE_API_KEY"] ?: @"";
+    NSString *SHIELD_SITE_ID = (NSString *) [mainBundle objectForInfoDictionaryKey:@"SHIELD_SITE_ID"] ?: @"";
+    NSString *SHIELD_SECRET_KEY = (NSString *) [mainBundle objectForInfoDictionaryKey:@"SHIELD_SECRET_KEY"] ?: @"";
     return @{
-        @"MODE": mode,
-        @"BUILD_TYPE": buildType,
-        @"VERSION_NAME": versionName,
-        @"APP_TYPE": appType,
-        @"PUSHER_APP_KEY": pusherAppKey,
-        @"RAZORPAY_KEY": razorpayKey,
-        @"PLOTLINE_API_KEY": plotlineApiKey
+        @"MODE": MODE,
+        @"BUILD_TYPE": BUILD_TYPE,
+        @"VERSION_NAME": VERSION_NAME,
+        @"APP_TYPE": APP_TYPE,
+        @"PUSHER_APP_KEY": PUSHER_APP_KEY,
+        @"RAZORPAY_KEY": RAZORPAY_KEY,
+        @"PLOTLINE_API_KEY": PLOTLINE_API_KEY,
+        @"SHIELD_SITE_ID": SHIELD_SITE_ID,
+        @"SHIELD_SECRET_KEY": SHIELD_SECRET_KEY
     };
 }
 
