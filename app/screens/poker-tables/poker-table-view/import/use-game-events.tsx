@@ -666,7 +666,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           player.handStrength([])
           // player.resetAllInTriangle(shouldAnimateOnReset)
           if (table?.isZoom) {
-            status.resetNote(false)
+            status.resetNote()
           }
         })
 

@@ -18,14 +18,14 @@ function processShowCard(this: RoomHandler, params) {
 
 function showCardsRequest(this: RoomHandler, showCardsList) {
   const params = { showCardsList }
-  this.sendExtensionRequest(TABLE_EVENT.SHOW_CARDS, params, this.room)
+  this.sendExtensionRequest(TABLE_EVENT.SHOW_CARDS_REQUEST, params, this.room)
 }
 
 export default {
   requestMethod: showCardsRequest,
   responseHandlers: [
     {
-      triggerAction: SHOW_CARDS_REQUEST,
+      triggerAction: TABLE_EVENT.SHOW_CARDS_REQUEST,
       processMethod: processShowCard,
     },
   ],

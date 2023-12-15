@@ -1,6 +1,6 @@
 import { getFormattedCards } from './utils'
 import { RoomHandler } from '../../connector'
-import { REVEAL_CARDS_REQUEST } from '../sfs-connector-methods'
+import { TABLE_EVENT } from '../sfs-connector-methods'
 
 function getShowUserCards(this:RoomHandler, response:any) {
   const result = { gameHandId: 0, userCards: [], timestamp: 0, isShowDown: true }
@@ -34,7 +34,7 @@ async function processRevealCards(this:RoomHandler, response: any) {
 
 export default {
   responseHandlers: [{
-    triggerAction: REVEAL_CARDS_REQUEST,
+    triggerAction: TABLE_EVENT.REVEAL_CARDS_REQUEST,
     processMethod: processRevealCards
   }]
 }

@@ -188,8 +188,6 @@ export interface BlockPlayerPlaceholderRef {
 
 export interface BlockPlayerPlaceholderProps {
   points: PlayerPoints
-  blocksNotInitialized: Animated.SharedValue<boolean>
-
 }
 export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderProps, ref: ForwardedRef<BlockPlayerPlaceholderRef>) => {
 
