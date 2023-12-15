@@ -1088,8 +1088,8 @@ PODS:
     - PayUIndia-CommonUI (~> 1.2)
     - PayUIndia-Networking (~> 4.1)
     - PayUIndia-PayUParams (~> 5.0)
-  - Plotline (3.3.0)
-  - plotline-engage (4.1.5):
+  - Plotline (3.3.7)
+  - plotline-engage (4.2.3):
     - Plotline
     - React-Core
   - PromisesObjC (2.3.1)
@@ -2139,8 +2139,8 @@ SPEC CHECKSUMS:
   PayUIndia-PayUParams: a4029a34a95e3c1b6ab4b4103f8723ff7323cb20
   PayUIndia-PG-SDK: 11612a1cdf6df1e2c24ed7bdcee3f57fcb7a9842
   PayUIndia-UPICore: c6210a61c3321e2181dc62f22315713a232c6960
-  Plotline: 74c34723d61e31ea548270d074bcdc54b46194f5
-  plotline-engage: 8966d11d18f0e6da30d1bf58abf20b9134ac390c
+  Plotline: e7f8581dc7fde10488d198bf32e15a7319083789
+  plotline-engage: 27b0b310c4b67b69a12df59911a071c294c4d5a2
   PromisesObjC: c50d2056b5253dadbd6c2bea79b0674bd5a52fa4
   PromisesSwift: 28dca69a9c40779916ac2d6985a0192a5cb4a265
   pusher-websocket-react-native: 54901c6013a1ea68526a487db3ce23331f687686

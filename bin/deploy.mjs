@@ -307,7 +307,7 @@ async function saveChanges() {
     update['ipa_url'] = config.type === 'staging-test' ? IPA_TEST_URL : IPA_PROD_URL
     update['apk_url'] = APK_URL.replaceAll('$TYPE$', config.type).replaceAll('$VERSION$', config.version)
 
-    if (isHard && isRelease) await updateAndroidBuildVersionCode(config.version)
+    if (isRelease) await updateAndroidBuildVersionCode(config.version)
 
     const updatedHistoryJson = historyFileJson.filter(historyItem => historyItem.version.includes('release'))
     updatedHistoryJson.unshift(update)
