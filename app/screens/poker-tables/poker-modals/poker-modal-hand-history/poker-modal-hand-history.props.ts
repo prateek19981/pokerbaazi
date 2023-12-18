@@ -1,18 +1,35 @@
 import { PokerTableHandHistoryItemModel } from '../../poker-table-main/poker-table-main-state.props'
-import { MutableRefObject } from 'react'
-import { ActivityIndicator, View } from 'react-native'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
-export interface PokerModalHandHistoryComponentProps {
-  handHistory: PokerTableHandHistoryItemModel[]
-  onHide: () => void
-  renderContent: boolean
-  gameId: number
-  onShow: () => void
-  loaderContainerRef: MutableRefObject<View>
-  loaderRef: MutableRefObject<ActivityIndicator>
+export interface PokerModalHandHistoryRef {
+  show: () => void
+  hide: () => void
 }
 
 export interface PokerModalHandHistoryProps {
   componentsRef: SharedComponentsRef
+}
+
+export interface PokerModalHandHistoryDataRef {
+  loaded: boolean
+  handHistory: PokerTableHandHistoryItemModel[]
+  gameSmallBlind: number
+  gameBigBlind: number
+  gameId: number
+  roomId: any
+}
+
+export const InitialHandHistoryData: PokerModalHandHistoryDataRef = {
+  loaded: false,
+  handHistory: [],
+  gameSmallBlind: 1,
+  gameBigBlind: 2,
+  gameId: 1,
+  roomId: 0,
+}
+
+export enum TAB_ITEMS {
+  DETAILS = 'Details',
+  SUMMARY ='Summary',
+  NONE = 'none'
 }

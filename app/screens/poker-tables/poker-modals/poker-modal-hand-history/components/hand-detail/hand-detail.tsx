@@ -1,14 +1,15 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { Text, View } from 'react-native'
+import React, { memo } from 'react'
+import { View } from 'react-native'
 
-import { CustomImage, CustomImageBackground, CustomText, GenericErrorLottie, IconCard } from '@components'
+import { CustomImageBackground, CustomText, IconCard } from '@components'
 import { convertNumberToCommasKLC, images, ScrollView } from '@utils'
 import { useStores } from '@models'
-import { translate } from '@translate'
 import { colors } from '@theme'
 
 import { styles } from './hand-detail.style'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
+import { PokerModalHandHistoryDataRef } from '../../poker-modal-hand-history.props'
+import { HandText } from '../hand-text/hand-text'
 
 const getActionColorTheme = (action) => {
   switch (action) {
@@ -55,13 +56,12 @@ const playerActionText = (action) => {
 }
 
 export interface HandDetailProps {
-  handHistoryRef?: any
-  bigBlind?: any
+  data?: PokerModalHandHistoryDataRef
+  handIndex?: number
   showEvChop?: boolean
 }
 
-const HoleCards = (props) => {
-  const { holeCards } = props
+const HoleCards = ({ holeCards }) => {
   const cards = []
   for (let i = 0; i < holeCards.length; i++) {
     cards.push(<IconCard key={`key${i}`} card={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15, }]} />)
@@ -73,55 +73,15 @@ const HoleCards = (props) => {
   )
 }
 
-export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
+export const HandDetail = memo((props: HandDetailProps) => {
+  const { data, handIndex } = props
   const store = useStores()
-  const [handIndex, setHandIndex] = useState(-1)
-  let { roundDetails = {}, communityCards = [], playerDetails = [], communityCardsRIT = [], totalPot = 0, bigBlind, showEvChop = true, totalEVChop = 0 } = props.handHistoryRef.current?.[handIndex] || { }
+  let { roundDetails = {}, communityCards = [], playerDetails = [], communityCardsRIT = [], totalPot = 0, bigBlind = data.gameBigBlind || 1, showEvChop = true, totalEVChop = 0 } = data.handHistory?.[handIndex] || { }
   roundDetails = Object.entries(roundDetails)
   const lastRound = roundDetails.findLast(([roundName, roundInfo]) => roundInfo.length !== 0)
-  const noRecordAvailable = useRef<Text>(null)
-  const summaryRef = useRef<View>(null)
-  const updateHandIndex = useRef((index: number) => { setHandIndex(index) }).current
-
-  const renderHandText = (item) => {
-    if (item.isFold) {
-      return <CustomText style={[styles.EventText, styles.FoldText]}>FOLD</CustomText>
-    } else if (item.isMuck) {
-      return <CustomText style={[styles.EventText, styles.MuckText]}>MUCK</CustomText>
-    } else {
-      return (
-        <View style={styles.HandTextView}>
-          {item.handRank?.map((hand, index) => (
-            <CustomText key={`${hand.rank}-${index}`} style={[styles.WinTypeText, !hand.isWin && styles.LoseTypeText]}>
-              {hand.rank}
-              {index !== item.handRank.length - 1 && ','}
-            </CustomText>
-          ))}
-        </View>
-      )
-    }
-  }
-
-  const setNoRecordAvailable = (bool: boolean) => {
-    noRecordAvailable.current &&
-    noRecordAvailable.current.setNativeProps({ display: bool ? 'flex' : 'none' })
-    summaryRef.current &&
-    summaryRef.current.setNativeProps({ display: !bool ? 'flex' : 'none' })
-  }
-
-  useImperativeHandle(ref, () => ({ updateHandIndex, handIndex, setNoRecordAvailable }))
 
   return (
     <ScrollView style={styles.ScrollView} contentContainerStyle={styles.ScrollViewContentContainer} showsVerticalScrollIndicator={false}>
-      <View ref={noRecordAvailable} style={styles.Center}>
-        <GenericErrorLottie
-          detail={translate(`emptyStateMessages.noHandHistoryAvailableText`)}
-          lottieSource={images['image_no_results']}
-          isLottie={false}
-          isImage={true}
-        />
-      </View>
-
       {roundDetails.map(([roundName, roundInfo]) => {
         if (!roundInfo || roundInfo.length === 0) return null
         return (
@@ -152,7 +112,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
                       <CustomText style={[styles.EventText, { backgroundColor, color }]}>{playerActionText(infoRow.userAction)}</CustomText>
 
                     </View>
-                    <CustomText style={styles.ItemText} >{`${Number(infoRow.amount) === 0 ? '' : convertNumberToCommasKLC(infoRow.amount, false, true, false)}`} {Number(infoRow.amount) === 0 ? '' : `(${PokerGameUtils.getFormattedGameBalance(infoRow.amount, bigBlind || props.bigBlind, true)})`}</CustomText>
+                    <CustomText style={styles.ItemText} >{`${Number(infoRow.amount) === 0 ? '' : convertNumberToCommasKLC(infoRow.amount, false, true, false)}`} {Number(infoRow.amount) === 0 ? '' : `(${PokerGameUtils.getFormattedGameBalance(infoRow.amount, bigBlind, true)})`}</CustomText>
                   </View>
                 </View>
               )
@@ -172,7 +132,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
                 <View style={styles.EVUserRow}>
                   <CustomText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</CustomText>
                   <CustomText style={styles.EVPointText}>
-                    {convertNumberToCommasKLC(item.evChopDetails.amountWon, true, false, item.evChopDetails.amountWon >= 100)} ({store.PokerTables.getFormattedBalance(item.evChopDetails.amountWon, bigBlind || props.bigBlind, false, true)})
+                    {convertNumberToCommasKLC(item.evChopDetails.amountWon, true, false, item.evChopDetails.amountWon >= 100)} ({PokerGameUtils.getFormattedGameBalance(item.evChopDetails.amountWon, bigBlind, true)})
                   </CustomText>
                 </View>
                 <View style={styles.EVStatsRow}>
@@ -187,7 +147,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
           })}
       </View>
       <View style={styles.ItemShowdownHeader}>
-        <View ref={summaryRef} style={styles.SummaryItemHeader}>
+        <View style={styles.SummaryItemHeader}>
           <CustomText style={styles.ItemHeaderText}>Summary</CustomText>
         </View>
         {playerDetails.length > 0 && (
@@ -209,7 +169,7 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
               </View>
             </View>
             <View style={styles.RightHeaderBox}>
-              <CustomText style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(totalPot, bigBlind || props.bigBlind, true)})</CustomText>
+              <CustomText style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(totalPot, bigBlind, true)})</CustomText>
               <CustomText style={styles.TotalPotText}>Total Pot</CustomText>
             </View>
           </View>
@@ -228,9 +188,9 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
               <View style={styles.ItemRightBox}>
               {item?.evChopDetails?.isAvailed && <CustomImageBackground source={images['image_ev_used_bg']} style={styles.EVBorder} resizeMode={'contain'}><CustomText style={styles.EVText}>EV Used</CustomText></CustomImageBackground>}
                 <CustomText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText, item?.evChopDetails?.isAvailed ? {} : styles.MarginTop]}>
-                  {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind || props.bigBlind, true)})
+                  {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})
                 </CustomText>
-                {renderHandText(item)}
+                <HandText item={item}/>
               </View>
             </View>
           )
@@ -238,4 +198,4 @@ export const HandDetail = memo(forwardRef((props: HandDetailProps, ref) => {
       </View>
     </ScrollView>
   )
-}))
+})

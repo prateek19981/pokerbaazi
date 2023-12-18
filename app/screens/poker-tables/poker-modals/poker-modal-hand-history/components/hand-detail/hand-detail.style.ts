@@ -5,7 +5,7 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   ScrollView: {
     flex: 1,
-    backgroundColor: colors.palette.black18,
+    backgroundColor: colors.modalBackgroundColor,
   } as ViewStyle,
 
   ScrollViewContentContainer: {
@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ItemHeader: {
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.modalHeaderBackgroundColor,
     height: 40,
     width: '100%',
     paddingLeft: 8,
@@ -92,19 +92,6 @@ export const styles = StyleSheet.create({
     width: 90,
     paddingRight: 15,
   } as ViewStyle,
-
-  EventText: {
-    fontFamily: fonts.regular,
-    fontSize: 10,
-    lineHeight: 15,
-    color: colors.palette.white,
-    width: 40,
-    height: 15,
-    marginVertical: 2,
-    backgroundColor: colors.palette.black46,
-    textAlign: 'center',
-    marginRight: 22,
-  } as TextStyle,
 
   ItemHeaderCardContainer: {
     flexDirection: 'row'
@@ -210,17 +197,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.green8B
   } as TextStyle,
 
-  WinTypeText: {
-    fontFamily: fonts.medium,
-    fontSize: 10,
-    lineHeight: 17,
-    color: colors.palette.yellow85
-  } as TextStyle,
-
-  LoseTypeText: {
-    color: colors.palette.white
-  } as TextStyle,
-
   HoleCardsContainer: {
     flexDirection: 'row',
     marginTop: 7,
@@ -249,7 +225,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 20,
     borderBottomWidth: 1,
     borderColor: colors.palette.grey34,
-    backgroundColor: colors.palette.black1C,
+    backgroundColor: colors.modalHeaderBackgroundColor,
     flexDirection: 'row'
   } as ViewStyle,
 
@@ -300,20 +276,17 @@ export const styles = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth
   } as ViewStyle,
 
-  HandTextView: {
-    flexDirection: 'row',
-    justifyContent: 'center'
-  } as ViewStyle,
-
-  FoldText: {
-    color: colors.palette.black21,
-    backgroundColor: colors.palette.green36,
-    marginRight: 0
-  } as TextStyle,
-
-  MuckText: {
-    backgroundColor: colors.palette.black,
-    marginRight: 0
+  EventText: {
+    fontFamily: fonts.regular,
+    fontSize: 10,
+    lineHeight: 15,
+    color: colors.palette.white,
+    width: 40,
+    height: 15,
+    marginVertical: 2,
+    backgroundColor: colors.palette.black46,
+    textAlign: 'center',
+    marginRight: 22,
   } as TextStyle,
 
   EVStatsContainer: {

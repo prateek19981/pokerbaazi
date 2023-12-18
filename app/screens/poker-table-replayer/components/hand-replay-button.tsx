@@ -1,7 +1,7 @@
-import { CustomText, Icon } from '@components'
+import { CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { colors } from '@theme'
 import React, { useEffect } from 'react'
-import { TouchableOpacity, View } from 'react-native'
+import { View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, cancelAnimation, withRepeat, withSpring, withTiming, withSequence, withDelay } from 'react-native-reanimated'
 import { styles, AnimatedButtonSize } from './hand-replay-button.styles'
 
@@ -15,7 +15,7 @@ interface Props {
 const HandReplayText = 'Replay Hand'
 
 export const HandReplayButton: React.FC<Props> = ({ style, onPress, animate = false, shortButton = false }) => {
-  const animatedValue = useSharedValue(1)
+  const animatedValue = useSharedValue(1, true)
 
   function startAnimation() {
     animatedValue.value = withRepeat(withSequence(withTiming(1.8, { duration: 1000 }), withDelay(100, withTiming(1, { duration: 0 }))), -1)
@@ -37,7 +37,7 @@ export const HandReplayButton: React.FC<Props> = ({ style, onPress, animate = fa
   }))
 
   return (
-    <TouchableOpacity style={[styles.Container, style]} onPress={onPress} activeOpacity={0.9}>
+    <CustomTouchableOpacity style={[styles.Container, style]} onPress={onPress}>
       {!shortButton && (
         <View style={styles.HandReplayTextContainer}>
           <CustomText style={styles.HandReplayText}>{HandReplayText}</CustomText>
@@ -51,6 +51,6 @@ export const HandReplayButton: React.FC<Props> = ({ style, onPress, animate = fa
           </View>
         </Animated.View>
       </View>
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }

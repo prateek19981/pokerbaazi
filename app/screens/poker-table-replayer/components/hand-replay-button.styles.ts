@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     height: 48,
     aspectRatio: 1,
     borderRadius: 25,
-    backgroundColor: colors.palette.black18
+    backgroundColor: colors.modalHeaderBackgroundColor
   },
   PlayButtonContainerShort: {
     backgroundColor: colors.palette.blueFD5,
@@ -41,7 +41,7 @@ export const styles = StyleSheet.create({
   HandReplayTextContainer: {
     height: 48,
     borderRadius: 24,
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.modalHeaderBackgroundColor,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',

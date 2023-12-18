@@ -5,7 +5,7 @@ import { Device } from '@utils'
 export const styles = StyleSheet.create({
   ScrollView: {
     height: '100%',
-    backgroundColor: colors.palette.black18,
+    backgroundColor: colors.modalBackgroundColor,
   } as ViewStyle,
 
   ScrollContentContainer: {
@@ -42,7 +42,7 @@ export const styles = StyleSheet.create({
     paddingLeft: 20,
     borderBottomWidth: 1,
     borderColor: colors.palette.grey34,
-    backgroundColor: colors.palette.black1C,
+    backgroundColor: colors.modalHeaderBackgroundColor,
     flexDirection: 'row'
   } as ViewStyle,
 

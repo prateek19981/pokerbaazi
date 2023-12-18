@@ -8,12 +8,12 @@ export const styles = StyleSheet.create({
   ModalContainer: {
     flex: 1,
     width: MODAL_WIDTH,
-    backgroundColor: colors.palette.black1C,
+    backgroundColor: colors.modalBackgroundColor,
   } as ViewStyle,
 
   SafeAreaContainer: {
     height: '100%',
-    backgroundColor: colors.palette.black1C,
+    backgroundColor: colors.modalHeaderBackgroundColor,
   } as ViewStyle,
 
   AbsoluteCenter: {
@@ -53,7 +53,7 @@ export const styles = StyleSheet.create({
   HeaderContainer: {
     // height: 95,
     // paddingTop: 20,
-    backgroundColor: colors.palette.black1C,
+    backgroundColor: colors.modalHeaderBackgroundColor,
     justifyContent: 'space-between',
     borderBottomWidth: 1
   } as ViewStyle,
@@ -70,7 +70,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   StakeText: {
-    color: colors.palette.white,
+    color: colors.palette.greyCC,
     fontSize: 11,
     fontFamily: fonts.regular,
   } as TextStyle,
@@ -84,20 +84,73 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   IdText: {
-    color: colors.palette.grey82,
+    color: colors.palette.white,
     fontSize: 11,
-    fontFamily: fonts.regular,
+    fontFamily: fonts.medium,
   } as TextStyle,
+
+  FullFex: {
+    flex: 1,
+  } as ViewStyle,
+
+  RowDirectionBox: {
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  Tab: {
+    height: '100%'
+  } as ViewStyle,
 
   TabContainer: {
     flex: 1,
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  TabLabelContainer: {
+    justifyContent: 'center',
+    flex: 1
+  } as ViewStyle,
+
+  TabBar: {
+    flex: 1,
+    alignItems: 'center',
+    height: 38,
+    marginTop: 3,
+    backgroundColor: colors.modalHeaderBackgroundColor
+  } as ViewStyle,
+
+  TabLabelText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    lineHeight: 20
+  } as TextStyle,
+
+  BlueBarView: {
+    backgroundColor: colors.palette.blueE7,
+    width: 53,
+    height: 3,
+    position: 'absolute',
+    bottom: 0,
+  },
+
+  TabItems: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.white,
+  },
+
+  ActiveTabIndicator: {
+    height: 3,
+    width: 45,
+    borderRadius: 4
   } as ViewStyle,
 
   FooterContainer: {
     flexDirection: 'row',
     height: 60 + Device.insetBottom / 2,
     paddingHorizontal: 32,
-    backgroundColor: colors.palette.black1C,
+    backgroundColor: colors.modalHeaderBackgroundColor,
     justifyContent: 'space-around',
     alignItems: 'center',
   } as ViewStyle,
@@ -139,6 +192,19 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 56,
     left: 16,
+  } as ViewStyle,
+
+  Center: {
+    height: Device.windowHeight / 2 + 80,
+    justifyContent: 'center',
+    alignItems: 'center',
+    display: 'none'
+  } as ViewStyle,
+
+  LoaderContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
 })

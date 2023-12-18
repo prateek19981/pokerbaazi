@@ -1,9 +1,15 @@
-
 export interface PokerTableChatHistoryItemModel {
   seatId: number,
   avatarId: number,
   username: string,
   message: string,
+}
+
+export interface EvChopDetailsData {
+  isAvailed?: boolean
+  equity?: number
+  potAmount?: number
+  amountWon?: number
 }
 
 export interface PokerTableHandHistoryPlayerDetails {
@@ -14,6 +20,7 @@ export interface PokerTableHandHistoryPlayerDetails {
   holeCards: string[],
   cardFlip: boolean,
   winningAmount: number,
+  evChopDetails?: EvChopDetailsData
 }
 
 export interface PokerTableHandHistoryUserAction {
@@ -43,6 +50,8 @@ export interface PokerTableHandHistoryItemModel {
   totalPot: number
   bigBlind?: number
   smallBlind?: number
+  totalEVChop?: number
+  showEvChop?: boolean
 }
 
 export interface PokerTableUserNoteModel {
