@@ -7,7 +7,7 @@ export const ITEM_HEIGHT = 40
 export const styles = StyleSheet.create({
   ListHeader: {
     height: 30,
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.palette.black11,
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -47,7 +47,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContainer: {
-    backgroundColor: colors.palette.black2F,
+    backgroundColor: colors.modalBackgroundColor,
   } as ViewStyle,
 
   FlashListContentContainer: {
@@ -101,7 +101,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: ITEM_HEIGHT,
     borderBottomWidth: 0.5,
-    borderBottomColor: colors.palette.black45,
+    borderBottomColor: colors.palette.grey34,
     justifyContent: 'center',
     alignItems: 'center',
     width: MODAL_WIDTH,

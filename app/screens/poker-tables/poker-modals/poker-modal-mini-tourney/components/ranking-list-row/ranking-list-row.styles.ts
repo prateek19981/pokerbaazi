@@ -112,8 +112,8 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     height: ITEM_HEIGHT,
     borderBottomWidth: 0.5,
-    borderBottomColor: colors.palette.black45,
-    backgroundColor: colors.palette.black2F,
+    borderBottomColor: colors.palette.grey34,
+    backgroundColor: colors.modalBackgroundColor,
   } as ViewStyle,
 
   SubContainerDisabled: {

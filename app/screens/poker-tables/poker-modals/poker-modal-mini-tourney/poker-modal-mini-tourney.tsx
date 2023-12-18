@@ -1,11 +1,11 @@
-import React, { forwardRef, memo, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Alert, View } from 'react-native'
+import React, { forwardRef, memo, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { ActivityIndicator, Alert, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomText, CustomTouchableOpacity, GenericErrorLottie, ModalType, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import { AppHaptics, Device, images } from '@utils'
+import { AppHaptics, delay, Device, images } from '@utils'
 import { Logger } from '@services'
 
 import { TourneyHeader } from './components/tourney-header/tourney-header'
@@ -13,162 +13,98 @@ import { RankingList } from './components/ranking-list/ranking-list'
 import { PrizeList } from './components/prize-list/prize-list'
 import { TableList } from './components/table-list/table-list'
 import { BlindList } from './components/blind-list/blind-list'
-import { PokerTableMiniTourneyModel, PokerTableStakeDetails } from '../../poker-table-main/poker-table-main-state.props'
 
-import { PokerModalMiniTourneyComponentProps, PokerModalMiniTourneyContainerStyleProps, PokerModalMiniTourneyProps } from './poker-modal-mini-tourney.props'
+import { InitialMiniTourneyData, MiniTourneyData, PokerModalMiniTourneyProps, TAB_ITEMS } from './poker-modal-mini-tourney.props'
 import { styles } from './poker-modal-mini-tourney.styles'
 import { colors } from '@theme'
 
-const TABS = {
-  RANKING: 'Ranking',
-  PRIZE: 'Prize',
-  TABLES: 'Tables',
-  BLINDS: 'Blinds',
-}
+const Loader = () => (
+  <View style={styles.LoaderContainer}>
+    <ActivityIndicator color={colors.palette.white} size={'large'} />
+  </View>
+)
 
-const PokerModalMiniTourneyComponent = memo(forwardRef((props: PokerModalMiniTourneyComponentProps, ref) => {
-  const { data, stakeDetails, onTablePress, onHide, renderContent, showLoader, setShowLoader, onShow, error } = props
+export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourneyProps, ref) => {
+
+  const [miniTourneyData, setMiniTourneyData] = useState<MiniTourneyData>(InitialMiniTourneyData)
+  const [selectedTab, setSelectedTab] = useState<TAB_ITEMS>(TAB_ITEMS.NONE)
 
   const pokerMiniTourneyModalRef = useRef(null)
+  const isModalOpen = useRef(false)
+  const miniTourneyDataRef = useRef<MiniTourneyData>(null)
 
   const store = useStores()
+  const navigation = useNavigation()
 
-  const { tourneyDetails, playerEntriesList, tableList, prizeList, isAddOnAvailable, gameLevel, clubbedPrizeList } = data || { }
+  const { tourneyDetails, playerEntriesList, tableList, prizeList, isAddOnAvailable, gameLevel, clubbedPrizeList } = miniTourneyData.gameMiniTourney || { }
 
-  const [selectedTab, setSelectedTab] = useState<string>(TABS.RANKING)
-
-  const loaderContainerStyle: PokerModalMiniTourneyContainerStyleProps = useMemo(() => {
-    return showLoader ? { display: 'flex', position: 'absolute' } : { display: 'none', position: 'relative' }
-  }, [showLoader])
-
-  const onTabPress = () => {
+  const onTabPress = useRef(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-  }
+  }).current
+
+  const onPress = useRef((tab: TAB_ITEMS) => {
+    setSelectedTab(tab)
+    onTabPress()
+  }).current
+
+  const putData = useRef(() => {
+    if (isModalOpen.current && miniTourneyDataRef.current) {
+      setMiniTourneyData(miniTourneyDataRef.current)
+    }
+  }).current
+
+  const getData = useRef(async () => {
+    const table = store.PokerTables.activeTable
+    const gameState = table?.c.gameState
+    const { tourneyId, gameType } = table || {}
+    const gameMiniTourney = await table.c.getTourneyDetails(tourneyId, gameType)
+    if (gameMiniTourney?.success) {
+      const { gameTourneyStakeDetails } = gameState
+      miniTourneyDataRef.current = {
+        loaded: true,
+        gameMiniTourney: gameMiniTourney.data,
+        gameTourneyStakeDetails,
+        roomId: table.roomId,
+        error: false,
+      }
+    } else {
+      miniTourneyDataRef.current = { ...InitialMiniTourneyData, loaded: true, roomId: table.roomId, error: true }
+    }
+    putData()
+  }).current
 
   const show = useRef(() => {
-    pokerMiniTourneyModalRef.current?.show()
+    setSelectedTab(TAB_ITEMS.RANKING)
+    getData()
   }).current
 
   const hide = useRef(() => {
     pokerMiniTourneyModalRef.current?.hide()
   }).current
 
-  useImperativeHandle(ref, () => ({ show, hide }))
-
-  const onPress = useRef((tab: string) => {
-    setSelectedTab(tab)
-    onTabPress()
+  const onModalHide = useRef(() => {
+    setSelectedTab(TAB_ITEMS.NONE)
+    setMiniTourneyData(InitialMiniTourneyData)
+    isModalOpen.current = false
+    miniTourneyDataRef.current = null
   }).current
 
-  const SelectedTabData = useCallback(() => {
-    switch (selectedTab) {
-      case TABS.PRIZE:
-        return <PrizeList clubbedPrizeList={clubbedPrizeList} playerEntriesList={playerEntriesList} />
-      case TABS.TABLES:
-        return <TableList tableList={tableList} onTablePress={onTablePress} />
-      case TABS.BLINDS:
-        return <BlindList stakeDetails={stakeDetails} currentLevel={tourneyDetails?.currentLevel} />
-      case TABS.RANKING:
-        return <RankingList
-          isBounty={tourneyDetails?.isBounty}
-          playerEntriesList={playerEntriesList}
-          lateRegAvailable={tourneyDetails?.lateRegAvailable}
-          prizeList={prizeList}
-          remainingPlayers={tourneyDetails?.remainingPlayers}
-          status={tourneyDetails?.status}
-          onTablePress={onTablePress}
-        />
-      default:
-        return null
-    }
-  }, [selectedTab, data])
-
-  return (
-    <SwipeModal
-      tag={'PokerModalMiniTourney'}
-      ref={pokerMiniTourneyModalRef}
-      loaderContainerStyle={loaderContainerStyle}
-      showLoader={showLoader}
-      onBackdropPress={hide}
-      showHeader={false}
-      horizontal={true}
-      slideDirection={'right'}
-      animationOffset={-150}
-      animationInDuration={250}
-      animationOutDuration={250}
-      modalStyle={styles.Modal}
-      animatedContainerStyle={styles.ModalContainer}
-      contentContainerStyle={styles.ModalContainer}
-      lazy={true}
-      renderContent={renderContent}
-      onModalHide={onHide}
-      onModalShow={onShow}
-      modalType={Device.isAndroid ? ModalType.NON_GESTURE : ModalType.REANIMATED}
-    >
-      <View style={styles.InsetTopView}/>
-      {!error
-        ? <View style={styles.Container} onLayout={() => setShowLoader(false)}>
-          <TourneyHeader tourneyDetails={tourneyDetails} isAddOnAvailable={isAddOnAvailable} gameLevel={gameLevel} prizeList={prizeList} />
-          <View style={styles.BottomContainer}>
-            <View style={styles.TabsContainer}>
-              {Object.values(TABS).map((tab) => <CustomTouchableOpacity key={tab} onPress={() => onPress(tab)} style={styles.TabBar} activeOpacity={1}>
-                  <View style={styles.TabLabelContainer} >
-                    <CustomText style={styles.TabLabelText}>{tab}</CustomText>
-                  </View>
-                  <View style={[styles.ActiveTabIndicator, { backgroundColor: selectedTab === tab ? colors.palette.blueE7 : colors.palette.black1C }]} />
-                </CustomTouchableOpacity>
-              )}
-            </View>
-            <SelectedTabData />
-          </View>
-        </View>
-        : <GenericErrorLottie
-          containerStyle={styles.LottieError}
-          detail={translate(`pokerTable.miniTourneyFailed`)}
-          lottieSource={images['image_no_results']}
-          isLottie={false}
-          isImage={true}
-        />
-      }
-    </SwipeModal>
-  )
-}))
-
-interface MiniTourneyData {
-  loaded: boolean,
-  error: boolean,
-  gameMiniTourney: PokerTableMiniTourneyModel[],
-  gameTourneyStakeDetails: PokerTableStakeDetails[],
-  roomId: number|null
-}
-
-const initialState = { loaded: false, gameMiniTourney: [], gameTourneyStakeDetails: [], roomId: null, error: false }
-
-export const PokerModalMiniTourney = forwardRef((_props: PokerModalMiniTourneyProps, ref) => {
-
-  const store = useStores()
-  const navigation = useNavigation()
-  const table = store.PokerTables.activeTable
-  const gameState = table?.c?.gameState || {}
-
-  const [data, setData] = useState<MiniTourneyData>(initialState)
-  const [showLoader, setShowLoader] = useState<boolean>(false)
-
-  const miniTourneyRef = useRef(null)
-
-  const isModalOpen = useRef(false)
-  const miniTourneyData = useRef(null)
+  const onModalShow = useRef(async () => {
+    isModalOpen.current = true
+    putData()
+  }).current
 
   const onTablePress = useRef(async (tableId) => {
     const isOpenTable = store.PokerTables.openTablesRoomIds.includes(tableId)
     if (isOpenTable) {
-      miniTourneyRef.current?.hide()
+      hide()
     } else {
       const { success, data: tableInfo } = await store.PokerTables.activeTable.c.spectateTourneyTable(tableId, 2, store.AuthStore.userNickname)
       if (success) {
         if (tableInfo && tableInfo.maxPlayers <= 8) {
           if (store.PokerTables.canJoinTables) {
-            miniTourneyRef.current?.hide()
+            hide()
+            await delay(200)
             navigation.navigate('PokerTableMain', { openTableIds: [tableInfo], disableAnimation: true })
           } else {
             Alert.alert(
@@ -183,72 +119,94 @@ export const PokerModalMiniTourney = forwardRef((_props: PokerModalMiniTourneyPr
     }
   }).current
 
-  const putData = useRef(() => {
-    if (isModalOpen.current && miniTourneyData.current) {
-      setData(miniTourneyData.current)
-      setShowLoader(false)
-    }
-  }).current
-
-  const getMiniTourneyData = useRef(async () => {
-    const table = store.PokerTables.activeTable
-    const gameState = table?.c.gameState
-    const { tourneyId, gameType } = table || {}
-    const gameMiniTourney = await table.c.getTourneyDetails(tourneyId, gameType)
-    if (gameMiniTourney?.success) {
-      const { gameTourneyStakeDetails } = gameState
-      miniTourneyData.current = {
-        loaded: true,
-        gameMiniTourney: gameMiniTourney.data,
-        gameTourneyStakeDetails,
-        roomId: table.roomId,
-        error: false,
-      }
-    } else {
-      miniTourneyData.current = { ...initialState, loaded: true, roomId: table.roomId, error: true }
-    }
-    putData()
-  }).current
-
-  const onShow = useRef(async () => {
-    isModalOpen.current = true
-    putData()
-  }).current
-
-  const onHide = useRef(() => {
-    isModalOpen.current = false
-    miniTourneyData.current = null
-    setShowLoader(false)
-    setData(initialState)
-  }).current
-
-  const show = useCallback(async () => {
-    if (store.PokerTables.activeTable?.connected) {
-      setShowLoader(true)
-      miniTourneyRef.current?.show()
-      await getMiniTourneyData()
-    }
-  }, [store.PokerTables.activeTable])
-
-  const hide = useRef(() => {
-    miniTourneyRef.current?.hide()
-    setShowLoader(false)
-  }).current
-
   useImperativeHandle(ref, () => ({ show, hide }))
 
+  const MiniTourneyTabs = useMemo(() => {
+    const TABS = [TAB_ITEMS.RANKING, TAB_ITEMS.PRIZE, TAB_ITEMS.TABLES, TAB_ITEMS.BLINDS]
+    return (
+      <>
+        <View style={styles.TabsContainer}>
+          {Object.values(TABS).map((item) => <CustomTouchableOpacity key={`mini-tourney-tab-${item}`} onPress={() => onPress(item)} style={styles.TabBar} activeOpacity={1}>
+              <View style={styles.TabLabelContainer} >
+                <CustomText style={styles.TabLabelText}>{item}</CustomText>
+              </View>
+              <View style={[styles.ActiveTabIndicator, { backgroundColor: selectedTab === item ? colors.palette.blueE7 : colors.modalHeaderBackgroundColor }]} />
+            </CustomTouchableOpacity>
+          )}
+        </View>
+      </>
+    )
+  }, [selectedTab])
+
+  const SelectedTabData = useMemo(() => {
+    switch (selectedTab) {
+      case TAB_ITEMS.PRIZE:
+        return <PrizeList clubbedPrizeList={clubbedPrizeList} playerEntriesList={playerEntriesList} />
+      case TAB_ITEMS.TABLES:
+        return <TableList tableList={tableList} onTablePress={onTablePress} />
+      case TAB_ITEMS.BLINDS:
+        return <BlindList stakeDetails={miniTourneyData.gameTourneyStakeDetails} currentLevel={tourneyDetails?.currentLevel} />
+      case TAB_ITEMS.RANKING:
+        return <RankingList
+          isBounty={tourneyDetails?.isBounty}
+          playerEntriesList={playerEntriesList}
+          lateRegAvailable={tourneyDetails?.lateRegAvailable}
+          prizeList={prizeList}
+          remainingPlayers={tourneyDetails?.remainingPlayers}
+          status={tourneyDetails?.status}
+          onTablePress={onTablePress}
+        />
+      default:
+        return null
+    }
+  }, [selectedTab, miniTourneyData])
+
+  if (selectedTab === TAB_ITEMS.NONE) {
+    return null
+  }
+
   return (
-    <PokerModalMiniTourneyComponent
-      ref={miniTourneyRef}
-      data={data.gameMiniTourney}
-      stakeDetails={gameState?.gameTourneyStakeDetails || []}
-      onTablePress={onTablePress}
-      renderContent={data.loaded}
-      error={data.error}
-      showLoader={showLoader}
-      setShowLoader={setShowLoader}
-      onHide={onHide}
-      onShow={onShow}
-    />
+    <SwipeModal
+      isVisible={true}
+      tag={'PokerModalMiniTourney'}
+      ref={pokerMiniTourneyModalRef}
+      onBackdropPress={hide}
+      showHeader={false}
+      horizontal={true}
+      slideDirection={'right'}
+      animationOffset={-150}
+      animationInDuration={250}
+      animationOutDuration={250}
+      modalStyle={styles.Modal}
+      animatedContainerStyle={styles.ModalContainer}
+      contentContainerStyle={styles.ModalContainer}
+      onModalHide={onModalHide}
+      onModalShow={onModalShow}
+      enableSwipe={Device.isIOS}
+      modalType={ModalType.REANIMATED}
+    >
+      {!miniTourneyData.loaded
+        ? <Loader />
+        : <>
+            <View style={styles.InsetTopView}/>
+            {!miniTourneyData.error
+              ? <View style={styles.Container}>
+                  <TourneyHeader tourneyDetails={tourneyDetails} isAddOnAvailable={isAddOnAvailable} gameLevel={gameLevel} prizeList={prizeList} />
+                  <View style={styles.BottomContainer}>
+                    {MiniTourneyTabs}
+                    {SelectedTabData}
+                  </View>
+                </View>
+              : <GenericErrorLottie
+                  containerStyle={styles.LottieError}
+                  detail={translate(`pokerTable.miniTourneyFailed`)}
+                  lottieSource={images['image_no_results']}
+                  isLottie={false}
+                  isImage={true}
+                />
+            }
+          </>
+      }
+    </SwipeModal>
   )
-})
+}))

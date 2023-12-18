@@ -49,10 +49,10 @@ export const styles = StyleSheet.create({
 
   LoaderContainer: {
     flex: 1,
-    backgroundColor: colors.palette.black2F,
     width: MODAL_WIDTH,
+    backgroundColor: colors.modalBackgroundColor,
     justifyContent: 'center',
-    alignItems: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   AbsolutePosition: {
@@ -81,7 +81,7 @@ export const styles = StyleSheet.create({
 
   LottieError: {
     flex: 1,
-    backgroundColor: colors.palette.black11
+    backgroundColor: colors.modalBackgroundColor
   } as ViewStyle,
 
   TabsContainer: {
@@ -93,7 +93,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     height: 38,
     marginTop: 0,
-    backgroundColor: colors.palette.black1C
+    backgroundColor: colors.modalHeaderBackgroundColor
   } as ViewStyle,
 
   TabLabelContainer: {

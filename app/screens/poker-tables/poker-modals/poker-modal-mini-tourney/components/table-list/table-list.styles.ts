@@ -7,7 +7,7 @@ export const ITEM_HEIGHT = 40
 export const styles = StyleSheet.create({
   CardWrapper: {
     borderBottomWidth: 0.5,
-    borderColor: colors.palette.black45,
+    borderColor: colors.palette.grey34,
     flexDirection: 'row',
     height: ITEM_HEIGHT,
     width: MODAL_WIDTH,
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
 
   DisabledCardWrapper: {
     borderBottomWidth: 0.5,
-    borderColor: colors.palette.black45,
+    borderColor: colors.palette.grey34,
     flexDirection: 'row',
     height: ITEM_HEIGHT,
     opacity: 0.5,
@@ -31,7 +31,7 @@ export const styles = StyleSheet.create({
   HeaderContainer: {
     flexDirection: 'row',
     height: ITEM_HEIGHT,
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.palette.black11,
     justifyContent: 'center',
     alignItems: 'center',
     width: MODAL_WIDTH,
@@ -137,7 +137,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ListContainer: {
-    backgroundColor: colors.palette.black2F,
+    backgroundColor: colors.modalBackgroundColor,
   } as ViewStyle,
 
   FlashListContentContainer: {

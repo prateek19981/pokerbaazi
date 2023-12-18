@@ -6,7 +6,7 @@ export const styles = StyleSheet.create({
   ListHeader: {
     flexDirection: 'row',
     height: 30,
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.palette.black11,
     justifyContent: 'flex-start',
     alignItems: 'center',
     width: MODAL_WIDTH,
@@ -60,7 +60,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ListContainer: {
-    backgroundColor: colors.palette.black2F
+    backgroundColor: colors.modalBackgroundColor
   } as ViewStyle,
 
   FlashListContentContainer: {

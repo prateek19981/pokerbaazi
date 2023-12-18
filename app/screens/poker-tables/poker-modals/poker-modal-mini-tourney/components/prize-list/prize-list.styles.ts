@@ -10,18 +10,18 @@ export const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     height: ITEM_HEIGHT,
-    backgroundColor: colors.palette.black2D,
+    backgroundColor: colors.modalBackgroundColor,
     justifyContent: 'space-between',
     alignItems: 'center',
     borderBottomWidth: 0.5,
-    borderColor: colors.palette.black45,
+    borderColor: colors.palette.grey34,
     paddingHorizontal: Device.horizontalScale(20)
   } as ViewStyle,
 
   HeaderContainer: {
     flexDirection: 'row',
     height: ITEM_HEIGHT,
-    backgroundColor: colors.palette.black46,
+    backgroundColor: colors.palette.black11,
     alignItems: 'center',
     paddingRight: Device.horizontalScale(16),
     paddingLeft: Device.horizontalScale(20)
@@ -69,7 +69,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ListContainer: {
-    backgroundColor: colors.palette.black2F,
+    backgroundColor: colors.modalBackgroundColor,
   } as ViewStyle,
 
   FlashListContentContainer: {

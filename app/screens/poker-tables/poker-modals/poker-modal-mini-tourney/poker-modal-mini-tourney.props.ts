@@ -5,19 +5,31 @@ export interface PokerModalMiniTourneyProps {
   componentsRef: SharedComponentsRef
 }
 
-export interface PokerModalMiniTourneyComponentProps {
-  data
-  stakeDetails: PokerTableStakeDetails[]
-  onTablePress: (arg) => Promise<void>
-  renderContent: boolean
-  error: boolean
-  onHide: () => void
-  onShow: () => void
-  showLoader: boolean
-  setShowLoader: (arg: boolean) => void
-}
-
 export interface PokerModalMiniTourneyContainerStyleProps {
   display: 'flex' | 'none' | undefined,
   position: 'relative' | 'absolute' | undefined,
+}
+
+export enum TAB_ITEMS {
+  RANKING= 'Ranking',
+  PRIZE= 'Prize',
+  TABLES= 'Tables',
+  BLINDS= 'Blinds',
+  NONE = 'None'
+}
+
+export interface MiniTourneyData {
+  gameMiniTourney: ObjectType
+  gameTourneyStakeDetails: Array<any>
+  roomId: any,
+  error: boolean
+  loaded: boolean
+}
+
+export const InitialMiniTourneyData: MiniTourneyData = {
+  gameMiniTourney: {},
+  gameTourneyStakeDetails: [],
+  roomId: null,
+  error: false,
+  loaded: false
 }

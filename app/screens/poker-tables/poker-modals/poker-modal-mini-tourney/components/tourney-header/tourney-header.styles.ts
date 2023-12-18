@@ -77,7 +77,7 @@ export const styles = StyleSheet.create({
   },
 
   BountyContainer: {
-    backgroundColor: colors.palette.black11,
+    backgroundColor: colors.modalBackgroundColor,
   },
 
   BlindsUpContainer: { flexDirection: 'row', alignItems: 'center' },
@@ -106,7 +106,7 @@ export const styles = StyleSheet.create({
 
   Separator: {
     height: 8,
-    backgroundColor: colors.palette.black2EE6,
+    backgroundColor: colors.modalBackgroundColor,
   },
 
   InnerHeader: {
@@ -147,7 +147,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TourneyNameHeader: {
-    backgroundColor: colors.palette.black11,
+    backgroundColor: colors.modalHeaderBackgroundColor,
     paddingTop: Device.insetTop,
   } as ViewStyle,
 })
