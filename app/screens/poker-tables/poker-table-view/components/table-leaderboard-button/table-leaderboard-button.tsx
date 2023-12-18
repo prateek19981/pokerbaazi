@@ -179,14 +179,6 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
     timeout.current = setTimeout(updateLeaderBoardStatus, 60000)
   }
 
-  // useEffect(() => {
-
-  //   updateLeaderBoardStatus()
-
-  //   return () => clearTimeout(timeout.current)
-
-  // }, [leaderboardData?.leaderboardId])
-
   useEffect(() => {
     table.c?.fireAnimationEvent('table-details-show-leaderboard-data', { userRank: 0, paidPlaces: 0, promotionName: '' })
     if (leaderboardData?.leaderboardId) {
@@ -228,7 +220,10 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
 
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     if (leaderboardData?.leaderboardId) {
-      sharedComponents?.leaderboard?.current?.show(leaderboardData, gameState)
+      sharedComponents?.leaderboard?.current?.show({
+        leaderboardData,
+        isTourney: gameState.isTourney
+      })
     } else {
       navigation.navigate('Leaderboards', {
         screen: 'Cash',

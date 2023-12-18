@@ -12,6 +12,8 @@ export const styles = StyleSheet.create({
 
   rowDirection: {
     flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
   infoSection: {
@@ -48,10 +50,10 @@ export const styles = StyleSheet.create({
     marginBottom: 10,
   },
   Description: {
-    fontSize: 12,
-    color: colors.palette.gray,
+    fontSize: 11,
+    marginLeft: 2,
+    color: colors.palette.greyC2,
     fontFamily: fonts.regular,
-    paddingVertical: 2,
   },
   PrizeContainer: {
     flexDirection: 'row',

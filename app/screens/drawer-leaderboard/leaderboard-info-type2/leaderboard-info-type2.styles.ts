@@ -6,10 +6,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     flex: 1,
-    backgroundColor: colors.palette.black24,
+    backgroundColor: colors.modalBackgroundColor,
   },
   HeaderContainer: {
-    backgroundColor: colors.palette.grey28
+    backgroundColor: colors.modalHeaderBackgroundColor
   },
   LeaderboardInfoSection: {
     alignContent: 'center',
@@ -73,7 +73,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ListHeaderContainer: {
     flex: 1,
     marginBottom: 15,
-    backgroundColor: colors.palette.black24
+    backgroundColor: colors.modalBackgroundColor
   } as ViewStyle,
 
   floatView: {

@@ -9,12 +9,20 @@ const leaderboardContainerHeight = Device.isIOS ? 105 : 85
 export const styles = StyleSheet.create({
   MainContainer: {
     width: MODAL_WIDTH,
-    backgroundColor: colors.palette.blue112,
+    backgroundColor: colors.modalBackgroundColor,
     height: Device.screenHeight,
   } as ViewStyle,
+
+  LoaderContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
   LeaderboardContainer: {
     flex: 1,
   },
+
   Modal: {
     zIndex: Z_INDEX_MODALS.CHAT,
   } as ViewStyle,

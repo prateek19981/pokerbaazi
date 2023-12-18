@@ -34,7 +34,7 @@ const getCountDown = (startTime, endTime) => {
 
 const WinnersDefault = (props: WinnersDefaultProps) => {
   const { leaderboardTypeDetails, currentUser } = props
-  const pointsCriteria = leaderboardTypeDetails.pointCriteria !== 'coins' ? 'POINTS' : 'COINS'
+  const pointsCriteria = leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'
   const navigation = useNavigation()
 
   const { rank = '', points = '', prize = '' } = currentUser
@@ -53,7 +53,7 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         <GradientText style={styles.PrizeMoney}>
           {'\u20B9'} {convertNumberToCommasKLC(prizePool, false, true)}
         </GradientText>
-        <CustomText style={styles.PrizeText}><CustomText style={styles.PrizeTextDivider}>|</CustomText> RANKS </CustomText>
+        <CustomText style={styles.PrizeText}><CustomText style={styles.PrizeTextDivider}>|</CustomText> PAID </CustomText>
         <GradientText style={styles.PrizeMoney}>{paidPlaces}</GradientText>
       </View>
 
@@ -63,15 +63,15 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         <View style={styles.infoSection}>
           {rank ? <GradientText style={styles.TitleText}>#{rank}</GradientText> : <CustomText style={styles.TitleText}>N/R</CustomText> }
           <View style={styles.rowDirection}>
-            <CustomImage source={images['image_rank_icon']} height={20} width={20} resizeMode="contain" />
-            <CustomText style={styles.Description}>{' My RANK'}</CustomText>
+            <CustomImage source={images['image_rank_icon']} height={16} width={16} resizeMode="contain" />
+            <CustomText style={styles.Description}>{' My Rank'}</CustomText>
           </View>
         </View>
         <View style={styles.InfoDivider}></View>
         <View style={styles.infoSection}>
           <CustomText style={styles.TitleText}>{convertNumberToCommasKLC(points)}</CustomText>
           <View style={styles.rowDirection}>
-            <CustomImage source={images['image_coin_stack_icon']} height={20} width={20} resizeMode="contain"/>
+            <CustomImage source={images.image_games_chip} height={16} width={16} resizeMode="contain"/>
             <CustomText style={styles.Description}>{` My ${pointsCriteria}`}</CustomText>
           </View>
         </View>
@@ -79,8 +79,8 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         <View style={[styles.infoSection, styles.WinningContainer]}>
           <CustomText style={styles.TitleText}>{'\u20B9'} {convertNumberToCommasKLC(prize)}</CustomText>
           <View style={styles.rowDirection}>
-            <CustomImage source={images['image_cash']} height={20} width={20} resizeMode="contain" />
-            <CustomText style={styles.Description}>{' My WINNINGS'}</CustomText>
+            <CustomImage source={images.image_games_tournament_entry} height={16} width={16} resizeMode="contain" />
+            <CustomText style={styles.Description}>{' My Winnings'}</CustomText>
           </View>
         </View>
       </View>

@@ -1,40 +1,61 @@
-import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
-import { View } from 'react-native'
+import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import { ActivityIndicator, View } from 'react-native'
 
 import { ModalType, SwipeModal } from '@components'
 
 import { styles } from './poker-modal-leaderboard.styles'
-import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { LeaderboardInfoType2 } from '../../../../screens/drawer-leaderboard/leaderboard-info-type2'
-interface PokerModalLeaderboardProps {
-  componentsRef: SharedComponentsRef
-}
+import {
+  InitialLeaderboardData,
+  LeaderboardData,
+  PokerModalLeaderboardProps,
+  PokerModalLeaderboardRef,
+} from './poker-modal-leaderboard.props'
+import { colors } from '@theme'
+import { Device } from '@utils'
 
-export const PokerModalLeaderboard = forwardRef((props: PokerModalLeaderboardProps, ref) => {
+const Loader = () => (
+  <View style={styles.LoaderContainer}>
+    <ActivityIndicator color={colors.palette.white} size={'large'} />
+  </View>
+)
+
+export const PokerModalLeaderboard = forwardRef((props: PokerModalLeaderboardProps, ref: Ref<PokerModalLeaderboardRef>) => {
 
   const leaderboardModalRef = useRef(null)
+  const [data, setData] = useState<LeaderboardData>(InitialLeaderboardData)
+  const [isVisible, setIsVisible] = useState<boolean>(false)
+  const leaderboardModalData = useRef<LeaderboardData>(null)
 
-  const [leaderboardData, setLeaderboardData] = useState<any>({})
-  const [gameStateData, setGameState] = useState<any>({})
+  const { leaderboardId, groupId } = data?.leaderboardData || {}
 
-  const { leaderboardId, groupId } = leaderboardData || {}
+  const onModalShow = useRef(async () => {
+    setData(leaderboardModalData.current)
+  }).current
 
-  const hide = () => {
-    setLeaderboardData({})
-    setGameState({})
+  const onModalHide = useRef(() => {
+    setIsVisible(false)
+    setData(InitialLeaderboardData)
+  }).current
+
+  const hide = useRef(() => {
     leaderboardModalRef.current?.hide()
-  }
+  }).current
 
-  const show = (data, gameState) => {
-    setLeaderboardData(data)
-    setGameState(gameState)
-    leaderboardModalRef.current?.show()
-  }
+  const show = useRef((data: LeaderboardData) => {
+    leaderboardModalData.current = data
+    setIsVisible(true)
+  }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
+  if (!isVisible) {
+    return null
+  }
+
   return (
     <SwipeModal
+      isVisible={true}
       tag={'PokerModalLeaderboard'}
       ref={leaderboardModalRef}
       onBackdropPress={hide}
@@ -44,24 +65,28 @@ export const PokerModalLeaderboard = forwardRef((props: PokerModalLeaderboardPro
       animationInDuration={250}
       animationOutDuration={250}
       showHeader={false}
-      lazy={true}
+      enableSwipe={Device.isIOS}
       modalStyle={styles.Modal}
       containerStyle={styles.ModalContainer}
       contentContainerStyle={styles.MainContainer}
-      onModalHide={hide}
-      modalType={ModalType.ANIMATED}
+      onModalHide={onModalHide}
+      onModalShow={onModalShow}
+      modalType={ModalType.REANIMATED}
     >
-      <View style={styles.LeaderboardContainer}>
-        {leaderboardId ? (
-          <LeaderboardInfoType2
-            gameType={gameStateData?.isTourney ? 'tournament' : 'cash'}
-            groupId={groupId}
-            startDate={leaderboardData?.startDate * 1000}
-            overrideParams={[{ key: 'leaderboard_id', value: leaderboardId }]}
-            closeModal={hide}
-          />
-        ) : null}
-      </View>
+      {!data.leaderboardData
+        ? <Loader />
+        : <View style={styles.LeaderboardContainer}>
+            {leaderboardId ? (
+              <LeaderboardInfoType2
+                gameType={data?.isTourney ? 'tournament' : 'cash'}
+                groupId={groupId}
+                startDate={data?.leaderboardData?.startDate * 1000}
+                overrideParams={[{ key: 'leaderboard_id', value: leaderboardId }]}
+                closeModal={hide}
+              />
+            ) : null}
+          </View>
+      }
     </SwipeModal>
   )
 })

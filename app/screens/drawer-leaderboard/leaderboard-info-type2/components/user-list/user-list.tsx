@@ -199,7 +199,7 @@ const ListEmptyComponent = ({ gameType, isActive, updateNote, promotionUri }) =>
 }
 
 const ListItem = memo((props: ListItemProps) => {
-  const { username, rank, points, prize, isPodium, index } = props
+  const { username, rank, points, prize, isPodium } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -216,7 +216,7 @@ const ListItem = memo((props: ListItemProps) => {
           <CustomText style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(points, true, false)}</CustomText>
         </View>
         <View style={styles.PrizeColumn}>
-          <CustomImage source={images.image_buyIn_icon} style={styles.PrizeIcon} />
+          <CustomImage source={images.image_games_tournament_entry} style={styles.PrizeIcon} />
           <CustomText style={styles.TextPrimaryLevel}>
             {translate('common.rupee')}{isPodium ? (prize || 0) : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
           </CustomText>

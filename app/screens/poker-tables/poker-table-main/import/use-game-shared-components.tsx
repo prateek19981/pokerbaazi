@@ -8,6 +8,7 @@ import {
   PokerModalCommon,
   PokerModalHandHistory,
   PokerModalLeaderboard,
+  PokerModalLeaderboardRef,
   PokerModalMenu,
   PokerModalMiniTourney, PokerModalMissions,
   PokerModalPersonalisedTarget,
@@ -54,7 +55,7 @@ export interface SharedComponentsRef {
   miniTourney: MutableRefObject<Modal>
   handHistory: MutableRefObject<Modal>
   chat: MutableRefObject<Modal>
-  leaderboard: MutableRefObject<Modal>
+  leaderboard: MutableRefObject<PokerModalLeaderboardRef>
   topUp: MutableRefObject<Modal>
   topUpButton: MutableRefObject<TableTopUpButtonRef[]>
   tabs: MutableRefObject<Tabs>
