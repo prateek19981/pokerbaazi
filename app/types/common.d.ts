@@ -44,21 +44,22 @@ interface DeeplinkNavigationDataType {
   image?: string
   event?: string
   redirectionParams?: {
-    gameType: string
-    subGameType: string
-    tournamentId: string
-    tournamentServerId: string
-    tournamentServerUrl: string
-    tournamentName: string
-    redirectionUrl: string
+    gameType?: string
+    subGameType?: string
+    tournamentId?: string
+    tournamentServerId?: string
+    tournamentServerUrl?: string
+    tournamentName?: string
+    redirectionUrl?: string
     inviteCode?: string
     signUpCode?: string
-    browserRedirection: string
-    fullBrowser: string
-    headerColor: string
-    browserHeaderName: string
-    showHeader: '0' | '1' | boolean
+    browserRedirection?: string
+    fullBrowser?: string
+    headerColor?: string
+    browserHeaderName?: string
+    showHeader?: '0' | '1' | boolean
     extraParams?: ObjectType
+    data?: ObjectType
   }
 }
 

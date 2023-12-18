@@ -7,7 +7,7 @@ import tinycolor from 'tinycolor2'
 import { CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader, StatusBar } from '@components'
 import { deeplinkNavigate, Device, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
-import { Logger, ErrorHandler } from '@services'
+import { ErrorHandler } from '@services'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -15,6 +15,14 @@ import { makeStyles } from './browser-view.styles'
 
 interface BrowserViewProps {
   route?: any
+}
+
+interface ParamsType {
+  type: string
+  eventName: string
+  redirectionType: string
+  eventParams: ObjectType
+  videoIsPlaying: boolean
 }
 
 const MESSAGE_TYPE = {
@@ -54,9 +62,8 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
   const isDarkBg = tinycolor(headerColor).getBrightness() <= 128
 
   const handleBrowserMessage = ({ nativeEvent: { data: message } }) => {
-    Logger.log('handleBrowserMessage ==> ', uri, message)
     try {
-      const params: any = JSON.parse(message)
+      const params: ParamsType = JSON.parse(message)
 
       if (params.type === MESSAGE_TYPE.GA_EVENT) {
         if (params.eventName) {
@@ -93,6 +100,9 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
 
     if (uri === config.HOW_TO_PLAY_POKER) {
       trackEventCleverTap(TRACK_EVENTS.HOW_PLAY_POKER_CLICKED, store.AuthStore)
+    }
+    if (uri.includes(config.POKER_SHOTS_URL)) {
+      store.UserStore.updatePokerShotsLastLogin()
     }
     return () => {
       store.AudioPlayerStore.setForcePause(false)

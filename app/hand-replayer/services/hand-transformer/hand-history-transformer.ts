@@ -1,7 +1,7 @@
 /* eslint-disable eqeqeq */
 import { cloneDeep } from 'lodash'
 import { GameEvent, HandHistory, RoomProperty, RoundStartIndex, TableCards, UserSeat } from '../../typings'
-import { Logger } from '../../utils'
+import { Logger, modifyCardsValue } from '../../utils'
 import { formatAction, formatCard, getGameId, getRITCards } from '../../views/replayer/utils'
 import { HandHistotyEvents } from './hand-history-events'
 
@@ -522,7 +522,6 @@ export const parseAPIHandHistory = (handData: any, detailList: any, summaryList:
     return null
   }
 
-  const { handId } = handData
   const playerDetails: any[] = []
   summaryList.forEach((p: any) => {
     let winningAmount = parseFloat(p.winLoss)
@@ -576,7 +575,7 @@ export const parseAPIHandHistory = (handData: any, detailList: any, summaryList:
   })
 
   const handHistory = {
-    handId,
+    handId: handData.handId,
     numberOfPlayers: summaryList.length ?? 0,
     hasRit: handData.tableRit,
     numberOfHoleCards: handData.playerCards?.length ?? 2,
@@ -716,4 +715,67 @@ export const parseNGEHandHistory = (hand: any) => {
     smallBlind,
   }
   return handHistory
+}
+
+export const parseAPIResponseHandHistory = (handDetails: any) => {
+  const { details, summary } = handDetails.hand_detail || {}
+
+  const summaryList = summary?.map((item) => {
+    return {
+      userId: item.user_id,
+      username: item.username,
+      position: item.position,
+      winType: item.win_type,
+      winLoss: item.win_loss,
+      isMuckEnabled: item.is_muck_enabled,
+      round: item.round,
+      playerCards: modifyCardsValue(item.player_cards || []),
+      startingChips: item.starting_chips,
+      seatId: item.seat_id,
+      evUsed: item?.ev_chop_details?.is_availed || false,
+      evProfitLoss: item?.ev_chop_details?.profit_loss || 0,
+      potAmount: item?.ev_chop_details?.equity_pot_details?.pot_amount || 0,
+      equityPercentage: item?.ev_chop_details?.equity_pot_details?.equity_percentage || 0,
+      evRoundName: item?.ev_chop_details?.round_name || null,
+      amountWon: item?.ev_chop_details?.amount_won || null,
+      fees: item?.ev_chop_details?.fees || null,
+    }
+  }) || []
+
+  const { pre_flop: preFlop, flop, turn, river } = details
+  const detailList = {}
+  Object.entries({ preFlop, flop, turn, river }).forEach((item) => {
+    const [key, value] = item
+    const usersAction = value?.users_action?.map((item) => {
+      return {
+        action: item.action,
+        bet: item.bet,
+        position: item.position,
+        username: item.username,
+        userId: item.user_id,
+      }
+    }) || []
+    detailList[key] = {
+      tableCards: modifyCardsValue(value?.table_cards || []),
+      usersAction,
+    }
+  })
+
+  const handData = {
+    handId: handDetails.hand_id,
+    smallBlind: handDetails.small_blind,
+    bigBlind: handDetails.big_blind,
+    ante: handDetails.ante,
+    blinds: `${handDetails.small_blind}/${handDetails.big_blind}`,
+    evUsed: handDetails.ev_used,
+    tableRit: handDetails.table_rit,
+    playerCards: modifyCardsValue(handDetails.player_cards),
+    tableCards: modifyCardsValue(handDetails.table_cards),
+    tableRitCards: modifyCardsValue(handDetails.table_rit_cards),
+    startDateTime: handDetails.start_datetime,
+    winLoss: handDetails.win_loss,
+    gameType: handDetails.game_type
+  }
+
+  return parseAPIHandHistory(handData, detailList, summaryList)
 }

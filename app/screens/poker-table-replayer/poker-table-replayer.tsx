@@ -10,7 +10,7 @@ import { Logger } from '@services'
 import { colors } from '@theme'
 import { trackCustomEventFirebase, TRACK_EVENTS } from '@utils'
 
-import { parseAPIHandHistory, PokerTableReplayer as PTReplayer, transformHandHistory } from '../../hand-replayer'
+import { parseAPIHandHistory, PokerTableReplayer as PTReplayer, transformHandHistory, parseAPIResponseHandHistory } from '../../hand-replayer'
 import { getGameListName, getGameNameType, getUserAvatar } from './utils'
 
 import { CrossIconSize, styles } from './poker-table-replayer.styles'
@@ -20,25 +20,28 @@ const Config: any = {
   Logger
 }
 
+interface RouteParams {
+  index?: number
+  handHistoryList?: any[]
+  isAPIHandHistory: boolean
+  isPokerShotsHandHistory: boolean
+  tableId: any
+  gameName: any
+  miniGamesTypeId: any
+  handData: any
+}
+
 interface PokerTableReplayerProps {
   route: {
-    params: {
-      index?: number
-      handHistoryList?: any[]
-      isAPIHandHistory: boolean
-      tableId: any
-      gameName: any
-      miniGamesTypeId: any
-    }
+    params: RouteParams
   }
 }
 
 export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route }) => {
 
   const index = route?.params?.index ?? -1
-  const handHistoryList = route?.params?.handHistoryList ?? []
-  const isAPIHandHistory = route?.params?.isAPIHandHistory ?? false
-  const gameName = route?.params?.gameName
+
+  const { handHistoryList, handData, isAPIHandHistory, isPokerShotsHandHistory, gameName } = route?.params || {}
 
   const navigation = useNavigation()
   const [tableVisible, setTableVisible] = useState(false)
@@ -61,12 +64,11 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
   }
 
   function handleClosePress() {
-    trackCustomEventFirebase(TRACK_EVENTS.HAND_HISTORY_CLOSED, store.AuthStore, getCommonEventParams())
-
     // In case of Player launched from PokerTable Hand History,
     // navigation.goBack() was causing issue and hiding Hand History Modal
     // navigation.navigate works fine with params hideHandHistoryModal:false
-    isAPIHandHistory ? navigation.goBack() : navigation.navigate('PokerTableMain', { hideHandHistoryModal: false })
+    (isAPIHandHistory || isPokerShotsHandHistory) ? navigation.goBack() : navigation.navigate('PokerTableMain', { hideHandHistoryModal: false })
+    trackCustomEventFirebase(TRACK_EVENTS.HAND_HISTORY_CLOSED, store.AuthStore, getCommonEventParams())
   }
 
   function playHandIndex(index: number) {
@@ -85,7 +87,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
   }
 
   function handleNextPress() {
-    if (currentHandIndex < handHistoryList.length - 1) {
+    if (currentHandIndex < (handHistoryList?.length || 0) - 1) {
       trackCustomEventFirebase(TRACK_EVENTS.HAND_NAVIGATION_CLICKED, store.AuthStore, {
         ...getCommonEventParams(),
         action: 'next'
@@ -112,7 +114,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
   async function updateHandHistoryDetails() {
     try {
       setLoading(true)
-      let hand = handHistoryList?.[currentHandIndex]
+      let hand = handHistoryList?.[currentHandIndex] || handData
 
       if (isAPIHandHistory) { // if Hand history is from api
         const { handId } = hand
@@ -120,10 +122,12 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
         await store.GamingHistoryStore.getHandHistoryDetail(type, handId)
         const { detailList, summaryList } = store.GamingHistoryStore.handsData[handId]
         hand = parseAPIHandHistory(hand, detailList, summaryList)
+      } else if (isPokerShotsHandHistory) {
+        hand = parseAPIResponseHandHistory(handData)
       }
       setHandDetails(transformHandHistory(hand, userNickname, avatarId))
     } catch (e) {
-      Logger.error('Handplayer -> updateHandHistoryDetails error', e)
+      Logger.error('Hand Player -> updateHandHistoryDetails error', e)
       setHandDetails(null)
     }
     setLoading(false)
@@ -133,7 +137,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
     if (tableVisible) {
       updateHandHistoryDetails()
     }
-  }, [currentHandIndex, tableVisible, handHistoryList, gameName])
+  }, [currentHandIndex, tableVisible, handHistoryList, gameName, handData])
 
   useEffect(() => {
     setCurrentHandIndex(index)
@@ -153,7 +157,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
     }, []),
   )
 
-  const disableNext = currentHandIndex === handHistoryList.length - 1
+  const disableNext = !handHistoryList?.length || currentHandIndex === handHistoryList?.length - 1
   const disablePrev = currentHandIndex === 0
 
   return (

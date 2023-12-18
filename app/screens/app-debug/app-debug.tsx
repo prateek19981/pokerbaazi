@@ -36,10 +36,10 @@ export const AppDebug = observer(() => {
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
   const navigateTo = useRef((item: { redirectionParams: { redirectionUrl: string } }) => {
-    if (item.redirectionParams?.redirectionUrl === config.POKER_SHOTS) {
-      item.redirectionParams.redirectionUrl = item.redirectionParams.redirectionUrl
-        .replace('__USER_ID__', store.AuthStore.userId)
-        .replace('__AUTH_TOKEN__', ApiService.getInstance().getAuthToken())
+    if (item.redirectionParams?.redirectionUrl === config.POKER_SHOTS_URL) {
+      item.redirectionParams.redirectionUrl = item.redirectionParams.redirectionUrl +
+        config.POKER_SHOTS_PARAMS.replace('__USER_ID__', store.AuthStore.userId)
+          .replace('__AUTH_TOKEN__', ApiService.getInstance().getAuthToken())
     }
     deeplinkNavigate(navigation, item, store)
     store.DebuggerStore.setShowDebugModal(false)
@@ -294,7 +294,7 @@ export const AppDebug = observer(() => {
       type: 'navigation',
       title: 'PokerShots',
       redirectionType: REDIRECTION_TYPE.WEBLINK,
-      redirectionParams: { redirectionUrl: config.POKER_SHOTS, browserRedirection: 'internal' }
+      redirectionParams: { redirectionUrl: config.POKER_SHOTS_URL, browserRedirection: 'internal' }
     },
     {
       key: 'fantasy-cricket',

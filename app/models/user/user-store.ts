@@ -82,7 +82,7 @@ const userActions = (self) => ({
     }
   },
 
-  updateSelectedStateName: (state) => {
+  updateSelectedStateName: (state: string) => {
     const updatedAddress = { ...self.addressProof.address, state }
     self.addressProof = { ...self.addressProof, address: updatedAddress }
   },
@@ -190,7 +190,7 @@ const userActions = (self) => ({
     self.isLoadingProfileDetails = true
   },
 
-  getActiveTargetOnTable: (roomId) => {
+  getActiveTargetOnTable: (roomId: string) => {
     self.isLoadingPersonalisedTargetTablePopupData = true
     let targetId = null
     const table = self.rootStore.PokerTables.openTables.find((table) => table?.roomId === roomId)
@@ -583,7 +583,7 @@ const userActions = (self) => ({
   getUpiId: flow(function* () {
     try {
       const result = yield Api.getUpiId()
-      const { upi, message = '' } = result?.msg?.data || {}
+      const { upi } = result?.msg?.data || {}
 
       self.associatedUpi = upi
       return result?.msg?.data || {}
@@ -625,6 +625,14 @@ const userActions = (self) => ({
       return { data, error: '' }
     } catch (apiError) {
       return { error: apiError?.message }
+    }
+  }),
+
+  updatePokerShotsLastLogin: flow(function* () {
+    try {
+      yield Api.postPokerShotsLastLogin({ user_id: self.rootStore.AuthStore.userId })
+    } catch (error) {
+      ErrorHandler.addBreadcrumb(error)
     }
   }),
 

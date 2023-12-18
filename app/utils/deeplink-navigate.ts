@@ -13,6 +13,7 @@ import { translate } from '@translate'
 import { openFullInternalBrowser } from './in-app-browser'
 import { dialPhoneNumber } from './phone-number'
 import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
+import { modifyCardsValue } from '../hand-replayer'
 
 const LOBBY_LISTING_SCREENS = [
   ...CASH_LOBBY_LISTING_SCREENS,
@@ -31,6 +32,7 @@ export const REDIRECTION_TYPE = {
   CHAT_BOT: 'CHAT_BOT',
   GAMELISTING: 'GAMELISTING',
   TOURNAMENT: 'TOURNAMENT',
+  HAND_REPLAYER: 'HAND_REPLAYER',
   EXIT: 'EXIT',
 }
 
@@ -242,5 +244,15 @@ export const deeplinkNavigate = async (navigation: NavigationType, item: Deeplin
         ...item.redirectionParams.extraParams
       })
     }
+  } else if (item.redirectionType === REDIRECTION_TYPE.HAND_REPLAYER) {
+    if (typeof item.redirectionParams.data === 'string') {
+      item.redirectionParams.data = JSON.parse(item.redirectionParams.data)
+    }
+    const handData = Array.isArray(item.redirectionParams.data) ? item.redirectionParams.data[0] : item.redirectionParams.data
+    navigation.navigate('PokerTableReplayer', {
+      isPokerShotsHandHistory: true,
+      gameName: 'ring',
+      handData,
+    })
   }
 }
