@@ -35,7 +35,8 @@ export const Emojis = observer(forwardRef((props: EmojisProps, ref: ForwardedRef
   const emojisUsed = store.PokerTables.emojiUsed
   const emojiConfig = store.AppStaticConfigStore.emojiConfig
 
-  const [selectedSectionId, setSelectedSectionId] = useState(store.PokerTables.selectedEmojiSectionId)
+  const defaultEmojiSectionId = Object.keys(emojiConfig?.sections)?.filter(sectionKey => emojiConfig?.sections[sectionKey].enabled)[0] || store.PokerTables.selectedEmojiSectionId
+  const [selectedSectionId, setSelectedSectionId] = useState(defaultEmojiSectionId)
 
   const emojis = EmojiPreset.emojis
     .filter(emoji => emojiConfig.sections[selectedSectionId]?.emojis?.includes(emoji.id))
@@ -70,6 +71,9 @@ export const Emojis = observer(forwardRef((props: EmojisProps, ref: ForwardedRef
       <View style={styles.LottieHeaderContainer}>
         {
           Object.keys(emojiConfig?.sections).map(sectionKey => {
+            if (!emojiConfig?.sections[sectionKey].enabled) {
+              return null
+            }
             let imageUrl = emojiConfig?.sections[sectionKey].imageUrl
             if (!imageUrl) {
               const sectionConfig = EmojiPreset.emojis.find(item => item.id === Number(emojiConfig?.sections[sectionKey].imageId))
