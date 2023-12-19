@@ -91,6 +91,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.modalBackgroundColor,
     borderColor: colors.palette.black1A,
     width: POPUP_WIDTH,
+    height: 374,
     borderTopLeftRadius: BORDER_RADIUS_TOP,
     borderTopRightRadius: BORDER_RADIUS_TOP,
     paddingBottom: Device.insetBottom || 14
@@ -98,6 +99,12 @@ export const styles = StyleSheet.create({
 
   ModalContainer: {
     justifyContent: 'flex-end',
+  } as ViewStyle,
+
+  LoaderContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center'
   } as ViewStyle,
 
   Modal: {
