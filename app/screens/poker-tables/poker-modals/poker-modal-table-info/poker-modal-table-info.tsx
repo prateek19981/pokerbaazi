@@ -53,20 +53,22 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
 
   const show = useRef((data) => {
     setData(data)
-    infoModalRef?.current && infoModalRef?.current?.show()
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
+  if (!modalData.loaded) {
+    return null
+  }
+
   return (
     <SwipeModal
+      isVisible={true}
       ref={infoModalRef}
       tag={'PokerModalTableInfo'}
       onBackdropPress={hide}
       onModalHide={onHide}
       showHeader={false}
-      renderContent={modalData?.loaded}
-      lazy={true}
       contentContainerStyle={styles.Container}
       containerStyle={styles.ModalContainer}
       modalStyle={styles.Modal}
