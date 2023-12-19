@@ -41,6 +41,35 @@ export const styles = StyleSheet.create({
     includeFontPadding: false
   } as TextStyle,
 
+  SecondHeaderText: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    textAlign: 'center',
+    marginVertical: 10,
+    includeFontPadding: false
+  } as ViewStyle,
+
+  SecondHeaderContentText: {
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    textAlign: 'center',
+    marginVertical: 20,
+    marginHorizontal: 24,
+    includeFontPadding: false
+  } as ViewStyle,
+
+  SecondHeaderFooterText: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    textAlign: 'center',
+    marginBottom: 20,
+    marginHorizontal: 24,
+    includeFontPadding: false
+  } as ViewStyle,
+
   ContentText: {
     color: colors.modalContentTextColor,
     fontFamily: fonts.regular,

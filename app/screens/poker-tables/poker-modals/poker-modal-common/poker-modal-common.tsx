@@ -2,15 +2,14 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomPressable, CustomText, ModalAnimation, ModalType, SwipeModal } from '@components'
+import { CustomText, CustomTouchableOpacity, ModalAnimation, ModalType, SwipeModal } from '@components'
 
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { Device, EVENT_INITIATIONS } from '@utils'
+import { delay, Device, EVENT_INITIATIONS, parseBool } from '@utils'
 import { useStores } from '@models'
 import { PokerGameUtils } from '../../poker-table-main/utils'
-import { SecondHeader, SecondHeaderRef } from "./second-header/second-header"
 
 interface PokerModalCommonComponentProps {
   state?: PokerTableState
@@ -19,16 +18,23 @@ interface PokerModalCommonComponentProps {
 }
 
 enum MESSAGE_ID {
-  IP_BLOCK = 298,
   NO_BALANCE = 299
-
 }
 // TODO - Refactor to make it dynamic for multiple messages and header - by Bhavya
 
-const initialModalData = {
-  header: '',
-  description: '',
-  note: ''
+interface ButtonData {
+  label?: string
+  handler?: FunctionType
+  debounceDelay?: number
+  customStyle?: any
+  customTextStyle?: any
+}
+
+interface SecondHeaderData {
+  secondHeader?: string
+  secondDescription?: string
+  footerText?: string
+  isVisible?: boolean
 }
 
 enum TEXT_ALIGNMENT {
@@ -36,32 +42,30 @@ enum TEXT_ALIGNMENT {
   CENTER = 'center'
 }
 
+interface ModalData {
+  header?: string
+  description?: string
+  note?: string
+  secondHeaderData?: SecondHeaderData
+  buttons?: ButtonData[]
+  descriptionAlignment?: TEXT_ALIGNMENT
+}
+
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
 
-  const navigation = useNavigation()
-  const [buttons, setButtons] = useState([])
-
-  const commonModalRef = useRef(null)
-  const [modalData, setModalData] = useState(initialModalData)
-  const [descriptionAlignment, setDescriptionAlignment] = useState<TEXT_ALIGNMENT>(TEXT_ALIGNMENT.CENTER)
-  const secondHeaderRef = useRef<SecondHeaderRef>(null)
-
-  const messageId = useRef<number>(null)
   const store = useStores()
+  const navigation = useNavigation()
+  const commonModalRef = useRef(null)
 
-  const toggleDescriptionAlignment = (alignment: TEXT_ALIGNMENT) => {
-    if (descriptionAlignment !== alignment) {
-      setDescriptionAlignment(alignment)
-    }
-  }
+  const [modalData, setModalData] = useState<ModalData>(null)
 
   const hide = useRef(() => {
     commonModalRef.current?.hide()
-    messageId.current = null
   }).current
 
-  const buyChips = useRef(() => {
+  const buyChips = useRef(async () => {
     hide()
+    await delay(100)
     if (Device.isFull) {
       PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.GAME_TABLE)
     } else {
@@ -70,62 +74,55 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   }).current
 
   const setData = useRef((data) => {
-    if (data.id === MESSAGE_ID.NO_BALANCE) {
-      const buttons = [
-        { label: Device.isFull ? 'Add Cash' : 'Claim Chips', handler: buyChips },
-        { label: 'Leave seat', handler: data.leaveSeatAction },
-      ]
 
-      if (!data.isAllInFold) {
-        buttons.unshift({ label: 'Top-up', handler: data.topUpAction })
-      }
-
-      data = {
-        buttons,
-        description: data.message,
-        header: 'Rebuy',
-        id: MESSAGE_ID.NO_BALANCE,
-        note: ''
-      }
-    } else {
-      data = {
-        buttons: data.buttons?.length ? data.buttons : [{ label: 'Okay', handler: hide }],
-        description: data.message,
-        header: data.header || 'Info',
-        secondHeader: data.secondHeader,
-        secondDescription: data.secondDescription,
-        footerText: data.footerText,
-        leftAlign: data.leftAlign || false,
-        note: data.note || ''
+    const result: ModalData = {
+      buttons: data.id === MESSAGE_ID.NO_BALANCE
+        ? [
+            { label: Device.isFull ? 'Add Cash' : 'Claim Chips', handler: buyChips },
+            { label: 'Leave seat', handler: data.leaveSeatAction }
+          ]
+        : data.buttons?.length ? data.buttons : [{ label: 'Okay', handler: hide }],
+      description: data.message,
+      header: data.id === MESSAGE_ID.NO_BALANCE ? 'Rebuy' : data.header || 'Info',
+      note: data.id === MESSAGE_ID.NO_BALANCE ? '' : data.note || '',
+      descriptionAlignment: parseBool(data.leftAlign) ? TEXT_ALIGNMENT.LEFT : TEXT_ALIGNMENT.CENTER,
+      secondHeaderData: {
+        secondHeader: data.secondHeader || '',
+        secondDescription: data.secondDescription || '',
+        footerText: data.footerText || ''
       }
     }
 
-    if (data.secondHeader && data.secondDescription) {
-      secondHeaderRef.current?.show(data.secondHeader || '', data.secondDescription || '', data.footerText || '')
-    } else {
-      secondHeaderRef.current?.hide()
+    if (!data.isAllInFold && data.id === MESSAGE_ID.NO_BALANCE) {
+      result.buttons.unshift({ label: 'Top-up', handler: data.topUpAction })
     }
 
-    toggleDescriptionAlignment(data.leftAlign ? TEXT_ALIGNMENT.LEFT : TEXT_ALIGNMENT.CENTER)
-    setModalData({ header: data.header || '', description: data.description || '', note: data.note || '' })
-
-    messageId.current = data.id
-    setButtons(data.buttons)
+    if (result) {
+      setModalData(result)
+    }
   }).current
 
   const show = useRef((data) => {
     setData(data)
-    commonModalRef?.current && commonModalRef.current.show()
+  }).current
+
+  const onModalHide = useRef(() => {
+    setModalData(null)
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
+  if (!modalData) {
+    return null
+  }
+
   return (
     <SwipeModal
       ref={commonModalRef}
+      isVisible={true}
       tag={'PokerModalCommon'}
       onBackdropPress={hide}
-      onModalHide={hide}
+      onModalHide={onModalHide}
       showHeader={false}
       contentContainerStyle={styles.Container}
       containerStyle={styles.ModalContainer}
@@ -138,8 +135,10 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       <View style={styles.Header} >
         <CustomText style={styles.HeaderText}>{modalData.header}</CustomText>
       </View>
-      <CustomText style={[styles.ContentText, { textAlign: descriptionAlignment }]}>{modalData.description}</CustomText>
-      <SecondHeader ref={secondHeaderRef} />
+      <CustomText style={[styles.ContentText, { textAlign: modalData.descriptionAlignment }]}>{modalData.description}</CustomText>
+      {modalData.secondHeaderData.secondHeader ? <CustomText style={styles.SecondHeaderText}>{modalData.secondHeaderData.secondHeader}</CustomText> : null}
+      {modalData.secondHeaderData.secondDescription ? <CustomText style={styles.SecondHeaderContentText}>{modalData.secondHeaderData.secondDescription}</CustomText> : null}
+      {modalData.secondHeaderData.footerText ? <CustomText style={styles.SecondHeaderFooterText}>{modalData.secondHeaderData.footerText}</CustomText> : null}
       {modalData?.note
         ? <View style={styles.NoteContainer}>
             <CustomText style={styles.NoteHeading}>Note: </CustomText>
@@ -148,24 +147,20 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         : null
       }
       <View style={styles.ButtonsContainer}>
-        {buttons.length
-          ? buttons.map((item, index) => (
-            <CustomPressable
-              key={index}
-              style={[styles.ButtonContainer, buttons.length > 2 && styles.ButtonContainerMore, item?.customStyle]}
+        {modalData.buttons.length
+          ? modalData.buttons.map((item, index) => (
+            <CustomTouchableOpacity
+              key={`$common-modal-button-${item.label || index}`}
+              style={[styles.ButtonContainer, modalData.buttons.length > 2 && styles.ButtonContainerMore, item?.customStyle]}
               onPress={item.handler}
-              useRn={true}
               debounceDelay={item.debounceDelay}
             >
               <CustomText style={[styles.ButtonText, item?.customTextStyle]}>{item.label}</CustomText>
-            </CustomPressable>
+            </CustomTouchableOpacity>
           ))
           : null
         }
       </View>
-
     </SwipeModal>
   )
-}),
-() => true
-)
+}), () => true)
