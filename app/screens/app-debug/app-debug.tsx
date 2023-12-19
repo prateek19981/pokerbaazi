@@ -2,6 +2,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Alert, ScrollView, View } from 'react-native'
+import Share from 'react-native-share'
 
 import { CustomImage, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
 import { config } from '@config'
@@ -14,6 +15,17 @@ import { translate } from '@translate'
 
 import { AppTheme } from '../../models/app-static-config'
 import { makeStyles } from './app-debug.styles'
+
+interface MenuItem {
+  disabled?: boolean
+  type?: string
+  key?: string
+  onPress?: FunctionType
+  title?: string
+  subTitle?: string
+  value?: boolean
+  redirectionParams?: { redirectionUrl: string }
+}
 
 export const AppDebug = observer(() => {
   const store = useStores()
@@ -31,11 +43,11 @@ export const AppDebug = observer(() => {
   const { rewardsConfig, biometricsConfig, ngeSelectedEnvConfig, ngeEnvConfig } = store.AppStaticConfigStore
   const { isM0M3User, appSessionCount, resetNotificationValues } = store.AppStateStore
   const { displaySegments, userCurrentSegment } = store.AppConfigStore
-  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled, selectedTabsType } = store.DebuggerStore
+  const { showResourceUsageModal, showDebugButton, networkLoggingEnabled, logsEnabled, storyBookEnabled, gameTableDebugEnabled, selectedTabsType } = store.DebuggerStore
   const { publicData, personalData } = store.PokerShuffledStore
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
-  const navigateTo = useRef((item: { redirectionParams: { redirectionUrl: string } }) => {
+  const navigateTo = useRef((item: MenuItem) => {
     if (item.redirectionParams?.redirectionUrl === config.POKER_SHOTS_URL) {
       item.redirectionParams.redirectionUrl = item.redirectionParams.redirectionUrl +
         config.POKER_SHOTS_PARAMS.replace('__USER_ID__', store.AuthStore.userId)
@@ -69,7 +81,6 @@ export const AppDebug = observer(() => {
   }).current
 
   const openTutorial = useRef(() => {
-    // if (store.AuthStore.tutorialShow) {
     if (store.PokerTables.openTables.length < 1) {
       store.DebuggerStore.setShowDebugModal(false)
       navigation.navigate('TutorialStartScreen')
@@ -78,10 +89,9 @@ export const AppDebug = observer(() => {
         { text: translate(`commonMessages.continue`), onPress: () => {} },
       ])
     }
-    // }
   }).current
 
-  const openVideoPlayer = () => {
+  const onOpenVideoPlayerPress = () => {
     const { learnVideoConfig } = store.AppStaticConfigStore
     if (learnVideoConfig?.videoUrlEn) {
       const width = 200
@@ -90,8 +100,33 @@ export const AppDebug = observer(() => {
     }
   }
 
+  const onShareLogsPress = async () => {
+    const logFiles = await Logger.getLogFiles()
+    if (logFiles?.length) {
+      try {
+        const result = await Share.open({
+          title: 'Error Logs',
+          urls: logFiles.map((file: { path: string }) => file.path),
+        })
+        if (result?.success) {
+          store.ToasterStore.showSnackbar({ status: SnackbarStatus.SUCCESS, error: 'Logs shared successfully!' }, { translate: false })
+        }
+      } catch (error) {
+        store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: String(error) }, { translate: false })
+        console.log('error', error)
+      }
+    } else {
+      store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'No logs to share' }, { translate: false })
+    }
+  }
+
+  const onDeleteLogsPress = async () => {
+    await Logger.deleteFiles()
+    store.ToasterStore.showSnackbar({ status: SnackbarStatus.SUCCESS, error: 'Logs deleted successfully!' }, { translate: false })
+  }
+
   const onChangeIconPress = async () => {
-    const res: {[key: string]: any} | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
+    const res: {[key: string]: string} | null = imageChanged ? await setDefaultIcon() : await setNewIcon()
     if (res?.error && !res?.data) {
       return store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: res?.error }, { translate: false })
     }
@@ -104,7 +139,7 @@ export const AppDebug = observer(() => {
     setNativeData(response)
   }
 
-  const changeNgeEnv = (item) => {
+  const changeNgeEnv = (item: { address: string; apiUrl: string; useSSL: boolean; key: string }) => {
     config.SFS_SERVER.address = item.address
     apiConfig.POKER_NEW_GAME_BASE_URL = item.apiUrl
     config.SFS_SERVER.useSSL = item.useSSL
@@ -118,6 +153,13 @@ export const AppDebug = observer(() => {
       title: 'Storybooks',
       onPress: store.DebuggerStore.toggleStorybookEnabled,
       value: storyBookEnabled
+    },
+    {
+      key: 'game-table-debug',
+      type: 'toggle',
+      title: 'Debug Game Table',
+      onPress: store.DebuggerStore.toggleGameTableDebugEnabled,
+      value: gameTableDebugEnabled
     },
     {
       key: 'resource-usage',
@@ -211,48 +253,6 @@ export const AppDebug = observer(() => {
       value: store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial
     },
     {
-      key: 'enable-animated-tabs',
-      type: 'toggle',
-      title: 'Enable Tabs - Animated',
-      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED),
-      value: selectedTabsType === TABS_TYPE.ANIMATED
-    },
-    {
-      key: 'enable-animated-ref-tabs',
-      type: 'toggle',
-      title: 'Enable Tabs - Animated Ref',
-      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED_REF),
-      value: selectedTabsType === TABS_TYPE.ANIMATED_REF
-    },
-    {
-      key: 'enable-reanimated-tabs',
-      type: 'toggle',
-      title: 'Enable Tabs - Reanimated',
-      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED),
-      value: selectedTabsType === TABS_TYPE.REANIMATED
-    },
-    {
-      key: 'enable-reanimated-gesture-tabs',
-      type: 'toggle',
-      title: 'Enable Tabs - Reanimated Gesture',
-      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED_GESTURE),
-      value: selectedTabsType === TABS_TYPE.REANIMATED_GESTURE
-    },
-    {
-      key: 'enable-default-tabs',
-      type: 'toggle',
-      title: 'Enable Tabs - Default Tab View',
-      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.DEFAULT),
-      value: selectedTabsType === TABS_TYPE.DEFAULT
-    },
-    {
-      key: 'enable-material-tabs',
-      type: 'toggle',
-      title: 'Enable Tabs - Material Tab View',
-      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.MATERIAL),
-      value: selectedTabsType === TABS_TYPE.MATERIAL
-    },
-    {
       key: 'enable-light-theme',
       type: 'toggle',
       title: 'Enable Light Theme',
@@ -328,7 +328,7 @@ export const AppDebug = observer(() => {
       key: 'open-floating-player',
       type: 'navigation',
       title: 'Open Floating Player',
-      onPress: openVideoPlayer,
+      onPress: onOpenVideoPlayerPress,
     },
     {
       key: 'dial-pad',
@@ -337,9 +337,21 @@ export const AppDebug = observer(() => {
       redirectionType: REDIRECTION_TYPE.DIAL_NUMBER,
       redirectionParams: { redirectionUrl: '+919876543210' }
     },
+    {
+      key: 'share-logs',
+      type: 'navigation',
+      title: 'Share Logs',
+      onPress: onShareLogsPress,
+    },
+    {
+      key: 'delete-logs',
+      type: 'navigation',
+      title: 'Delete Logs',
+      onPress: onDeleteLogsPress,
+    },
   ]
   publicData && navigationItems.push({
-    key: 'pokershuffledPublic',
+    key: 'poker-shuffled-public',
     type: 'navigation',
     title: 'Poker Shuffled Public',
     onPress: () => {
@@ -356,7 +368,7 @@ export const AppDebug = observer(() => {
     }
   })
   personalData && personalData?.noDaysPlayed && navigationItems.push({
-    key: 'pokershuffledPrivate',
+    key: 'poker-shuffled-private',
     type: 'navigation',
     title: 'Poker Shuffled Private',
     onPress: () => {
@@ -389,13 +401,13 @@ export const AppDebug = observer(() => {
       onPress: () => getNativeDisplayData()
     }]
 
-    displaySegments.forEach((segment, index) => {
+    displaySegments.forEach((segment: { segmentKey: string; segmentName: string }, index: number) => {
       segmentsItemsData.push({
         key: `${segment.segmentKey}-${index}`,
         type: 'custom',
         title: segment.segmentName,
         subTitle: segment.segmentKey,
-        onPress: () => store.AppStaticConfigStore.fetchAppStaticConfig(false, segment.segmentKey)
+        onPress: () => store.AppStaticConfigStore.fetchAppStaticConfig(false, segment.segmentKey),
       })
     })
     return segmentsItemsData
@@ -435,31 +447,78 @@ export const AppDebug = observer(() => {
     }
   ]
 
-  const ngeEnvItems = ngeEnvConfig.ngeEnvList.map((item) => {
+  const ngeEnvItems = ngeEnvConfig.ngeEnvList.map((item: { key: string }) => {
     return {
       ...item,
       onPress: changeNgeEnv,
       type: 'toggle',
-      value: item.key === ngeSelectedEnvConfig.env
+      value: item.key === ngeSelectedEnvConfig.env,
     }
   })
 
-  const gameTableComponents = Object.keys(store.AppStaticConfigStore.gameTableComponentsConfig).map(key => ({
-    key,
-    type: 'toggle',
-    title: key.charAt(0).toUpperCase() + key.replace(/([A-Z])/g, " $1").slice(1),
-    value: store.AppStaticConfigStore.gameTableComponentsConfig[key],
-    onPress: () => store.AppStaticConfigStore.toggleGameTableComponents(key)
-  }))
+  const gameTableComponents = useMemo(() => {
+    if (!gameTableDebugEnabled) return []
+    const items = Object.keys(store.AppStaticConfigStore.gameTableComponentsConfig).map(key => ({
+      key,
+      type: 'toggle',
+      title: key.charAt(0).toUpperCase() + key.replace(/([A-Z])/g, " $1").slice(1),
+      value: store.AppStaticConfigStore.gameTableComponentsConfig[key],
+      onPress: () => store.AppStaticConfigStore.toggleGameTableComponents(key)
+    }))
+    items.push({
+      key: 'enable-animated-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Animated',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED),
+      value: selectedTabsType === TABS_TYPE.ANIMATED
+    },
+    {
+      key: 'enable-animated-ref-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Animated Ref',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.ANIMATED_REF),
+      value: selectedTabsType === TABS_TYPE.ANIMATED_REF
+    },
+    {
+      key: 'enable-reanimated-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Reanimated',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED),
+      value: selectedTabsType === TABS_TYPE.REANIMATED
+    },
+    {
+      key: 'enable-reanimated-gesture-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Reanimated Gesture',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.REANIMATED_GESTURE),
+      value: selectedTabsType === TABS_TYPE.REANIMATED_GESTURE
+    },
+    {
+      key: 'enable-default-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Default Tab View',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.DEFAULT),
+      value: selectedTabsType === TABS_TYPE.DEFAULT
+    },
+    {
+      key: 'enable-material-tabs',
+      type: 'toggle',
+      title: 'Enable Tabs - Material Tab View',
+      onPress: () => store.DebuggerStore.setSelectedTabsType(TABS_TYPE.MATERIAL),
+      value: selectedTabsType === TABS_TYPE.MATERIAL
+    })
+
+    return items
+  }, [gameTableDebugEnabled])
 
   const tabs = [
     { key: 'toggle', title: 'Toggle', selected: activeTab === 'toggle' },
     { key: 'navigation', title: 'Navigation', selected: activeTab === 'navigation' },
-    { key: 'gameTable', title: 'Game Table', selected: activeTab === 'gameTable' },
     { key: 'segment', title: 'Segments', selected: activeTab === 'segment' },
     { key: 'custom', title: 'Custom', selected: activeTab === 'custom' },
   ]
 
+  gameTableDebugEnabled && tabs.push({ key: 'gameTable', title: 'Game Table', selected: activeTab === 'gameTable' })
   Device.isTest && tabs.push({ key: 'qaEnv', title: 'QA Env', selected: activeTab === 'qaEnv' })
 
   const menuItems = {
@@ -471,7 +530,7 @@ export const AppDebug = observer(() => {
     ...(Device.isTest && { qaEnv: ngeEnvItems })
   }
 
-  const handleValueChange = (text) => {
+  const handleValueChange = (text: string) => {
     appSessionCountValueRef.current = Number(text)
   }
 
@@ -527,22 +586,23 @@ export const AppDebug = observer(() => {
 
   return (
     <View style={styles.Container}>
-
       <View style={styles.TabsContainer}>
-        {
-          tabs.map(tab => {
-            if (!tab.key) return null
-            return (
-           <CustomTouchableOpacity key={tab.key} style={tab.selected ? styles.SelectedTabContainer : styles.TabContainer} onPress={() => setActiveTab(tab.key)}>
+        {tabs.map((tab) => {
+          if (!tab.key) return null
+          return (
+            <CustomTouchableOpacity
+              key={tab.key}
+              style={tab.selected ? styles.SelectedTabContainer : styles.TabContainer}
+              onPress={() => setActiveTab(tab.key)}
+            >
               <CustomText style={styles.TabLabel}>{tab.title}</CustomText>
             </CustomTouchableOpacity>
-            ) })
-        }
+          )
+        })}
       </View>
-      <ScrollView contentContainerStyle={styles.SubContainer} showsVerticalScrollIndicator={false} >
-
-        {
-          menuItems[activeTab]?.map(menuItem => {
+      <ScrollView contentContainerStyle={styles.SubContainer} showsVerticalScrollIndicator={false}>
+        {menuItems[activeTab]?.map(
+          (menuItem: MenuItem) => {
             if (menuItem.disabled) return null
             const isToggle = menuItem.type === 'toggle'
             const isNavigation = menuItem.type === 'navigation'
@@ -563,17 +623,19 @@ export const AppDebug = observer(() => {
                   {menuItem.title ? <CustomText style={styles.MenuItemTitle}>{menuItem.title}</CustomText> : null}
                   {menuItem.subTitle ? <CustomText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomText> : null}
                 </View>
-                {
-                  ['app-session-count', 'aof-info-popup-count', 'rabbit-tap-count', 'super-holdem-info-popup-count'].includes(menuItem.key)
-                    ? <ResetContent type={menuItem.key} />
-                    : isToggle
-                      ? <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
-                      : <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
-                }
+                {['app-session-count', 'aof-info-popup-count', 'rabbit-tap-count', 'super-holdem-info-popup-count'].includes(
+                  menuItem.key,
+                ) ? (
+                  <ResetContent type={menuItem.key} />
+                    ) : isToggle ? (
+                  <Switch style={styles.MenuItemSwitch} value={menuItem.value} disabled={true} />
+                    ) : (
+                  <Icon style={styles.MenuItemIcon} name={'more-arrow'} />
+                    )}
               </CustomTouchableOpacity>
             )
-          })
-        }
+          },
+        )}
       </ScrollView>
     </View>
   )

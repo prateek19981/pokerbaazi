@@ -10,6 +10,7 @@ export const DebuggerModel = types
     networkLoggingEnabled: true,
     logsEnabled: false,
     storyBookEnabled: false,
+    gameTableDebugEnabled: false,
     selectedTabsType: Device.isAndroid ? TABS_TYPE.REANIMATED : TABS_TYPE.REANIMATED_GESTURE
   })
   .volatile(() => ({
@@ -49,6 +50,10 @@ export const DebuggerModel = types
 
     toggleStorybookEnabled: () => {
       self.storyBookEnabled = !self.storyBookEnabled
+    },
+
+    toggleGameTableDebugEnabled: () => {
+      self.gameTableDebugEnabled = !self.gameTableDebugEnabled
     },
 
     setSelectedTabsType: (value) => {
