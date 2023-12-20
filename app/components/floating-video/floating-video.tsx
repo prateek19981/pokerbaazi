@@ -30,7 +30,7 @@ const TopButtons = (props: {onClose: FunctionType, onFullScreen: FunctionType}) 
 
 const FloatingVideoComponent = observer(() => {
   const store = useStores()
-
+  const { isShuffleModalVisible = false } = store.PokerShuffledStore
   const { floatingVideoPlayerDetails } = store.AppStateStore
 
   const MAX_TRANSLATE_X = Device.screenWidth - floatingVideoPlayerDetails.videoWidth
@@ -113,8 +113,7 @@ const FloatingVideoComponent = observer(() => {
       translateY.setValue(startY.current)
     }
   }, [floatingVideoPlayerDetails])
-
-  if (!floatingVideoPlayerDetails.isVisible || !floatingVideoPlayerDetails.videoUrl || AndroidUtils.isDeprecatedAndroid()) {
+  if (isShuffleModalVisible || !floatingVideoPlayerDetails.isVisible || !floatingVideoPlayerDetails.videoUrl || AndroidUtils.isDeprecatedAndroid()) {
     return null
   }
 

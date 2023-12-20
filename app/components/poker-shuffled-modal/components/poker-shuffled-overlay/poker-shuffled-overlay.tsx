@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { ActiveTableBadge, CustomImage, CustomTouchableOpacity, Icon } from '@components'
-import { images, ExpoAudioPlayer } from '@utils'
+import { images, ExpoAudioPlayer, debounce } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 
@@ -30,7 +30,7 @@ export const PokerShuffledOverlay = observer(forwardRef(({ onPressShare, onClose
   })
 
   const animateShareButton = () => {
-    shareButtonValue.value = withDelay(6000, withTiming(1, { duration: 200, easing: Easing.linear }))
+    shareButtonValue.value = withDelay(5000, withTiming(1, { duration: 200, easing: Easing.linear }))
   }
 
   const resetShareButtonAnimation = () => {
@@ -103,7 +103,7 @@ export const PokerShuffledOverlay = observer(forwardRef(({ onPressShare, onClose
 
       {showShareButton ? (
         <Animated.View style={shareButtonStyle}>
-          <CustomTouchableOpacity ref={shareButton} style={styles.ShareButton} onPress={onPressShare}>
+          <CustomTouchableOpacity ref={shareButton} style={styles.ShareButton} onPress={debounce(onPressShare, 500)}>
             <CustomImage style={styles.Share} source={images.share_button_public} />
           </CustomTouchableOpacity>
         </Animated.View>

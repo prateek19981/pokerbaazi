@@ -35,7 +35,7 @@ export const SLIDING_DOUBLE_BACKGROUND_TRANSLATION = 100
 
 export const TEXT_SEPRATOR = '&'
 export const typeWritingText = {
-  mostUsedEmoji: `It was also the ${TEXT_SEPRATOR}@POSITION most used${TEXT_SEPRATOR}\nemoji this year `,
+  mostUsedEmoji: `It was also the${TEXT_SEPRATOR} @POSITION most used${TEXT_SEPRATOR}\nemoji this year `,
   mostUsedThrowable: `It was thrown by ${TEXT_SEPRATOR}@PERCENTAGE%${TEXT_SEPRATOR} of the\nplayers this year`,
   rival: `@USERNAME ${TEXT_SEPRATOR}\nstole your wins`,
   favouriteOpponent: `You repeatedly beat\n${TEXT_SEPRATOR} @USERNAME ${TEXT_SEPRATOR}\n at the tables`,
@@ -46,10 +46,8 @@ export const typeWritingText = {
   badgeGlory: `for being in the ${TEXT_SEPRATOR}Top @PERCENTAGE% ${TEXT_SEPRATOR}of\nconsistent competitors`,
   badgeTitan: `for being in the ${TEXT_SEPRATOR}Top @PERCENTAGE%${TEXT_SEPRATOR} of\n skilled victorious players`,
   badgeDominator: `for dominating the rankings as\none of the${TEXT_SEPRATOR} Top 20% Podium finishers`,
-  introSelf: `Going ${TEXT_SEPRATOR}all-in${TEXT_SEPRATOR} with your\n ${TEXT_SEPRATOR}highlights${TEXT_SEPRATOR} from this year`,
   introFriend: `A quick look at ${TEXT_SEPRATOR}how you vibed${TEXT_SEPRATOR} \nwith other players`,
   introTourney: `Jumping into your\n ${TEXT_SEPRATOR}tournament journey`,
-  introExtras: `Finally, give it up for the\n${TEXT_SEPRATOR}heroes${TEXT_SEPRATOR} from your hood!`,
   introTopStates: `States${TEXT_SEPRATOR}\nthat went all-in`,
   royalFlushes: `Who would’ve thought a \n${TEXT_SEPRATOR}Royal Flush${TEXT_SEPRATOR} would be hit`,
   publicEmoji: `The Most Popular Game Face`,

@@ -1,10 +1,10 @@
 import { View, ViewStyle } from 'react-native'
 import React from 'react'
 import { backgroundColorConfig } from '../../shuffled-constants'
-import { convertNumberToCommasKLC, delay, images } from '@utils'
+import { addSpaceInNumberAndKLC, images } from '@utils'
 import { CustomImage, CustomLottieView, CustomText, GradientText, RadialGradientBackground } from '@components'
 import { PokerShuffledSingleSlidingImage } from '../poker-shuffled-sliding-single-background'
-import Animated, { BounceIn, SlideInDown, SlideInLeft, SlideInRight, SlideInUp } from 'react-native-reanimated'
+import Animated, { BounceIn, SlideInDown, SlideInLeft, SlideInRight } from 'react-native-reanimated'
 import { styles } from './poker-shuffled-highest-win-hand.styles'
 import { TitlePattern } from '../title-pattern'
 import { translate } from '@translate'
@@ -118,7 +118,7 @@ export const PokerShuffledHighestWinHand = observer(() => {
               <CustomText style={styles.DescriptionWhite}>{'You won'}</CustomText>
             </Animated.View>
             <Animated.View entering={SlideInRight.duration(ANIMATION_TIME).delay(DELAY.win)}>
-              <GradientText style={styles.AmountGradient}>{translate('common.rupee')} {convertNumberToCommasKLC(Math.round(personalData?.biggestWinAmount))}</GradientText>
+              <GradientText style={styles.AmountGradient}>{translate('common.rupee')}{addSpaceInNumberAndKLC(Math.round(personalData?.biggestWinAmount))}</GradientText>
             </Animated.View>
           </View>
         </View>

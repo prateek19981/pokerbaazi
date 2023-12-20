@@ -3,7 +3,7 @@ import React, { useEffect } from 'react'
 import { styles } from './poker-shuffled-intro-leaderboard.styles'
 import { CustomImage, RadialGradientBackground, CustomText, GradientText } from '@components'
 import { ANIMATION_DURATION, backgroundColorConfig, typeWritingText } from '../../shuffled-constants'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { addSpaceInNumberAndKLC, images } from '@utils'
 import { PokerShuffledSingleSlidingImage } from '../poker-shuffled-sliding-single-background'
 import Animated, {
   BounceIn,
@@ -56,7 +56,7 @@ export const PokerShuffledIntroLeaderboard = observer(() => {
           </Animated.View>
 
           <Animated.View entering={BounceIn.delay(2000)}>
-            <GradientText style={styles.RecapTitle}>{translate('common.rupee')} {`${convertNumberToCommasKLC(Math.round(totalPrize))}`.toUpperCase() }</GradientText>
+            <GradientText style={styles.RecapTitle}>{translate('common.rupee')}{`${addSpaceInNumberAndKLC(Math.round(totalPrize))}`.toUpperCase() }</GradientText>
           </Animated.View>
 
           <Animated.View entering={FadeIn.duration(1000).delay(2000)} style={styles.LineGroupContainer}>

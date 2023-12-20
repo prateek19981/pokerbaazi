@@ -72,7 +72,7 @@ export const PokerShuffledModel = types
       mostUsedEmojiIdPercentage: 50.8,
       mostUsedThrowableId: 102,
       mostUsedThrowableIdPercentage: 77.24,
-      prizeMoneyDistributed: "4.96 CR",
+      prizeMoneyDistributed: "496 CR",
       prizeMoneyIncreasedPercentage: 59,
       winners10Lac: 96,
       winners20Lac: 24,

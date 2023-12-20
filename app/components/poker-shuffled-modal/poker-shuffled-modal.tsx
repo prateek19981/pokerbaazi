@@ -18,9 +18,7 @@ import {
   PokerShuffledBestFriend,
   PokerShuffledOverlay,
   PokerShuffledBadgeGrinder,
-  PokerShuffledIntroSelf,
   PokerShuffledTourneyPlayed,
-  PokerShuffledNpsGold,
   PokerShuffledMostUsedEmoji,
   PokerShuffledRecap,
   PokerShuffledWelcome,
@@ -37,9 +35,6 @@ import {
   PokerShuffledFavouriteOpponent,
   PokerShuffledRival,
   PokerShuffledBadgePlayerSlayer,
-  PokerShuffledIntroExtras,
-  PokerShuffledNpsBronze,
-  PokerShuffledNpsSilver,
   PokerShuffledEnd,
   PokerShuffledEndPublic,
   PokerShuffledWithdrawls,
@@ -86,6 +81,8 @@ export const PokerShuffledModal = observer(() => {
     activeScreenKey.current = screen?.key
     overlayRef?.current?.resetShareButtonAnimation()
     overlayRef?.current?.animateShareButton()
+    overlayRef?.current?.showButtons()
+    shortsRef?.current?.showIndicators()
   }
 
   const getBranchData = async () => {
@@ -228,7 +225,6 @@ export const PokerShuffledModal = observer(() => {
       screens.push({ key: 'PokerShuffledStatesMostTournamentPodium', Component: PokerShuffledStatesMostTournamentPodium, props: commonProps })
       screens.push({ key: 'PokerShuffledStatesLeaderboardsWinnings', Component: PokerShuffledStatesLeaderboardsWinnings, props: commonProps })
       screens.push({ key: 'PokerShuffledStatesBiggestPot', Component: PokerShuffledStatesBiggestPot, props: commonProps })
-      // screens.push({ key: 'PokerShuffledStatesBiggest', Component: PokerShuffledStatesBiggestPot, props: commonProps })
       // royal flushes
       screens.push({ key: 'PokerShuffledRoyalFlushes', Component: PokerShuffledRoyalFlushes, props: commonProps })
       // most used public emoji
@@ -249,7 +245,6 @@ export const PokerShuffledModal = observer(() => {
          (personalData?.emojiId && personalData?.emojiPosition) ||
          (personalData?.throwableId && personalData?.throwablePercentage)) {
 
-        screens.push({ key: 'PokerShuffleIntroSelf', Component: PokerShuffledIntroSelf, props: commonProps })
         personalData?.noDaysPlayed &&
           screens.push({ key: 'PokerShuffleDaysSpent', Component: PokerShuffledDaysSpent, props: commonProps })
         personalData?.daysPlayedBadge && personalData?.daysPlayedBadgePercentage &&
@@ -303,22 +298,6 @@ export const PokerShuffledModal = observer(() => {
           screens.push({ key: 'PokerShuffledTourneyTopSpot', Component: PokerShuffledTourneyTopSpot, props: commonProps })
         personalData?.tourRankHolderBadge &&
           screens.push({ key: 'PokerShuffledBadgeDominator', Component: PokerShuffledBadgeDominator, props: commonProps })
-      }
-
-      // //  extra frame
-      if (
-        (personalData?.stateHeroList && personalData?.stateHeroList?.[0]?.userRealName && personalData?.stateHeroList?.[0]?.userState && personalData?.stateHeroList?.[0]?.userMedalRank) ||
-        (personalData?.stateHeroList && personalData?.stateHeroList?.[1]?.userRealName && personalData?.stateHeroList?.[1]?.userState && personalData?.stateHeroList?.[1]?.userMedalRank) ||
-        (personalData?.stateHeroList && personalData?.stateHeroList?.[2]?.userRealName && personalData?.stateHeroList?.[2]?.userState && personalData?.stateHeroList?.[2]?.userMedalRank)
-      ) {
-
-        screens.push({ key: 'PokerShuffledIntroExtras', Component: PokerShuffledIntroExtras, props: commonProps })
-        personalData?.stateHeroList && personalData?.stateHeroList?.[0]?.userRealName && personalData?.stateHeroList?.[0]?.userState && personalData?.stateHeroList?.[0]?.userMedalRank &&
-          screens.push({ key: 'PokerShuffledNpsGold', Component: PokerShuffledNpsGold, props: commonProps })
-        personalData?.stateHeroList && personalData?.stateHeroList?.[1]?.userRealName && personalData?.stateHeroList?.[1]?.userState && personalData?.stateHeroList?.[1]?.userMedalRank &&
-          screens.push({ key: 'PokerShuffledNpsSilver', Component: PokerShuffledNpsSilver, props: commonProps })
-        personalData?.stateHeroList && personalData?.stateHeroList?.[2]?.userRealName && personalData?.stateHeroList?.[2]?.userState && personalData?.stateHeroList?.[2]?.userMedalRank &&
-          screens.push({ key: 'PokerShuffledNpsBronze', Component: PokerShuffledNpsBronze, props: commonProps })
       }
 
       if ((personalData?.rivalUserName) ||

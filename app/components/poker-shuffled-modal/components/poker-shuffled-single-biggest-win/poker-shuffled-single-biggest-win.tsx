@@ -44,10 +44,7 @@ export const PokerShuffledSingleBiggestWin = observer(() => {
           </CustomText>
         </Animated.View>
         <Animated.View entering={SlideInRight.delay(500)}>
-          <GradientText style={styles.GradientBold72}>
-            {translate('common.rupee')}
-            {amount}
-          </GradientText>
+          <GradientText style={styles.GradientBold72}>{translate('common.rupee')}{amount}</GradientText>
         </Animated.View>
         <Animated.View entering={BounceIn.delay(500)} style={styles.FlexRowCenterSelf}>
           <CustomImage source={images.marker_icon} style={styles.Marker} />

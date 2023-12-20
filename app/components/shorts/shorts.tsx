@@ -16,12 +16,25 @@ interface IndicatorProps {
 }
 
 const IntroFramesDurationMap = {
-  PokerShuffledIntroSingleBiggestWin: 5000,
-  PokerShuffledIntroTopStates: 5000,
-  PokerShuffleIntroSelf: 5000,
-  PokerShuffledIntroFriend: 5000,
-  PokerShuffledIntroTourney: 5000,
-  PokerShuffledIntroExtras: 5000
+  PokerShuffledIntroSingleBiggestWin: 4000,
+  PokerShuffledTopStates: 4000,
+  PokerShuffledIntroFriend: 4000,
+  PokerShuffledIntroTourney: 4000,
+  PokerShuffledPublicWelcome: 3000,
+  PokerShuffledPrivateWelcome: 3000,
+
+  PokerShuffledWithdrawls: 7000,
+  PokerShuffledMostUsedEmoji: 7000,
+  PokerShuffledMostUsedThrowable: 7000,
+  PokerShuffledTourneyPlayed: 7000,
+  PokerShuffledTourneyCashed: 7000,
+  PokerShuffledTourneyBigWin: 7000,
+  PokerShuffledTourneyTopSpot: 7000,
+
+  PokerShuffledBestFriend: 7000,
+  PokerShuffledFavouriteOpponent: 7000,
+  PokerShuffledRival: 7000,
+
 }
 
 const Indicator = (props: IndicatorProps) => {

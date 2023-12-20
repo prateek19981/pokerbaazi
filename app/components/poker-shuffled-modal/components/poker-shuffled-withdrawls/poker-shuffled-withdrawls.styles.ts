@@ -49,7 +49,7 @@ export const styles = StyleSheet.create({
 
   TextBlackRegular17: {
     textAlign: 'center',
-    fonts: fonts.regular,
+    fontFamily: fonts.regular,
     color: colors.palette.black00,
     fontSize: Math.min(17, 17 * HEIGHT_SCALE),
     lineHeight: Math.min(17, 17 * HEIGHT_SCALE),

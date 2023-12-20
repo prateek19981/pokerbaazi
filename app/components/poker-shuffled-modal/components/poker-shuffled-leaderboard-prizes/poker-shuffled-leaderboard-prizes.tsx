@@ -3,7 +3,7 @@ import React, { useEffect } from 'react'
 import { styles } from './poker-shuffled-leaderboard-prizes.styles'
 import { CustomImage, RadialGradientBackground, CustomText } from '@components'
 import { ANIMATION_DURATION, backgroundColorConfig } from '../../shuffled-constants'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { addSpaceInNumberAndKLC, images } from '@utils'
 import { PokerShuffledSingleSlidingImage } from '../poker-shuffled-sliding-single-background'
 import Animated, {
   BounceIn,
@@ -36,7 +36,7 @@ export const PokerShuffledLeaderboardPrizes = observer(() => {
       imageUri: images.chip_diamond,
       stakeGroup: 'Micro Stakes',
       stake: '[2/5 and 5/10]',
-      prize: `${convertNumberToCommasKLC(Math.round(prizeMicro))}`.toUpperCase()
+      prize: `${addSpaceInNumberAndKLC(Math.round(prizeMicro))}`.toUpperCase()
     },
     {
       key: 'low',
@@ -44,7 +44,7 @@ export const PokerShuffledLeaderboardPrizes = observer(() => {
       imageUri: images.chip_heart,
       stakeGroup: 'Low Stakes',
       stake: '[10/25 and 25/50]',
-      prize: `${convertNumberToCommasKLC(Math.round(prizeLow))}`.toUpperCase()
+      prize: `${addSpaceInNumberAndKLC(Math.round(prizeLow))}`.toUpperCase()
     },
     {
       key: 'mid',
@@ -52,7 +52,7 @@ export const PokerShuffledLeaderboardPrizes = observer(() => {
       imageUri: images.chip_club,
       stakeGroup: 'Mid Stakes',
       stake: '[50/100 and 100/200]',
-      prize: `${convertNumberToCommasKLC(Math.round(prizeMid))}`.toUpperCase()
+      prize: `${addSpaceInNumberAndKLC(Math.round(prizeMid))}`.toUpperCase()
     },
     {
       key: 'high',
@@ -60,7 +60,7 @@ export const PokerShuffledLeaderboardPrizes = observer(() => {
       imageUri: images.chip_spade,
       stakeGroup: 'High Stakes',
       stake: '[250/500]',
-      prize: `${convertNumberToCommasKLC(Math.round(prizeHigh))}`.toUpperCase()
+      prize: `${addSpaceInNumberAndKLC(Math.round(prizeHigh))}`.toUpperCase()
     },
     {
       key: 'vip',
@@ -68,7 +68,7 @@ export const PokerShuffledLeaderboardPrizes = observer(() => {
       imageUri: images.chip_vip,
       stakeGroup: 'VIP Stakes',
       stake: '[500/1000]',
-      prize: `${convertNumberToCommasKLC(Math.round(prizeVip))}`.toUpperCase()
+      prize: `${addSpaceInNumberAndKLC(Math.round(prizeVip))}`.toUpperCase()
     },
   ]
   useEffect(() => {
@@ -111,7 +111,7 @@ export const PokerShuffledLeaderboardPrizes = observer(() => {
                     {item.stakeGroup}
                   </CustomText>
                   <CustomText numberOfLines={2} style={styles.TextPrize}>
-                    {translate(`common.rupee`)} {item.prize}
+                    {translate(`common.rupee`)}{item.prize}
                   </CustomText>
                   <CustomText numberOfLines={2} style={styles.TextStake}>
                     {item.stake}

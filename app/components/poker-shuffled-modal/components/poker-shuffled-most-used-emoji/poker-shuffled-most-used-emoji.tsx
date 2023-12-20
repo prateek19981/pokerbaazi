@@ -59,7 +59,7 @@ export const PokerShuffledMostUsedEmoji = observer(() => {
 const Description = () => {
   const store = useStores()
   const { personalData } = store.PokerShuffledStore
-  const displayText = useTypewriter(typeWritingText.mostUsedEmoji.replace('@POSITION', personalData.emojiPosition === 'Top' ? '' : personalData.emojiPosition), 50, DELAY.descriptionText)
+  const displayText = useTypewriter(typeWritingText.mostUsedEmoji.replace(' @POSITION', personalData.emojiPosition === 'Top' ? '' : ` ${personalData.emojiPosition}`), 50, DELAY.descriptionText)
 
   return (
         <View style={styles.DescriptionContainer}>

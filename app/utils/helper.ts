@@ -1,6 +1,6 @@
 import { Buffer } from 'buffer'
 import { ErrorHandler } from '@services'
-import { Device } from '@utils'
+import { Device, convertNumberToCommasKLC, isNumber } from '@utils'
 import { PLOTLINE_WIDGET_KEY_PREFIX, PLOTLINE_WIDGET_TYPE } from '@constants'
 
 type TournamentPrizeItemType = {
@@ -139,4 +139,31 @@ export const insertPlotlineWidgets = (list: any, indexes: Array<number>, listTyp
  */
 export const getTestId = (...args:string[]) => {
   return args.filter(item => item).join('_').toUpperCase().replace(/[^a-zA-Z0-9_]/g, '')
+}
+
+/**
+ * this function takes klc utils function output and inserts space between number and klc.
+ */
+export const addSpaceInNumberAndKLC = (
+  value: number | string,
+  forceKLC = false,
+  forceComma = false,
+  forceRound = false,
+  allowTrailingZeros = true) => {
+  try {
+    const klcNumber = convertNumberToCommasKLC(value, forceKLC, forceComma, forceRound, allowTrailingZeros)
+
+    let spacedNumber = ""
+    if (typeof klcNumber === "string") {
+      spacedNumber = klcNumber
+      if (klcNumber.includes('K')) { spacedNumber = klcNumber.replace('K', ' K') }
+      if (klcNumber.includes('L')) { spacedNumber = klcNumber.replace('L', ' L') }
+      if (klcNumber.includes('C')) { spacedNumber = klcNumber.replace('C', ' C') }
+      return spacedNumber
+    } else {
+      return klcNumber
+    }
+  } catch (e) {
+    return value
+  }
 }

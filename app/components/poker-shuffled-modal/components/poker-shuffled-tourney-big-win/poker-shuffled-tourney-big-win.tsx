@@ -2,7 +2,7 @@ import { View } from 'react-native'
 import React from 'react'
 import { gradientColors, styles } from './poker-shuffled-tourney-big-win.styles'
 import { backgroundColorConfig } from '../../shuffled-constants'
-import { convertNumberToCommasKLC, images } from '@utils'
+import { addSpaceInNumberAndKLC, images } from '@utils'
 import { CustomLottieView, CustomText, GradientText, RadialGradientBackground } from '@components'
 import { PokerShuffledDoubleSlidingImage } from '../poker-shuffled-sliding-double-background'
 import Animated, { SlideInLeft, SlideInRight } from 'react-native-reanimated'
@@ -45,7 +45,7 @@ export const PokerShuffledTourneyBigWin = observer(() => {
         </Animated.View>
         <Animated.View entering={SlideInRight.duration(600)}>
           <GradientText style={styles.DescriptionTourneyGradient} angle={115} gradientColors={gradientColors}>
-            {translate('common.rupee')}{convertNumberToCommasKLC(Math.round(personalData.biggestTourWinAmount))}
+            {translate('common.rupee')}{addSpaceInNumberAndKLC(Math.round(personalData.biggestTourWinAmount))}
           </GradientText>
         </Animated.View>
         <Animated.View entering={SlideInLeft.duration(600)}>

@@ -3,7 +3,7 @@ import React, { useEffect } from 'react'
 import { styles } from './poker-shuffled-recap.styles'
 import { CustomImage, RadialGradientBackground, CustomText, GradientText, CustomLottieView, IconAvatar } from '@components'
 import { ANIMATION_DURATION, backgroundColorConfig } from '../../shuffled-constants'
-import { convertNumberToCommasKLC, getAvatarIcon, images } from '@utils'
+import { addSpaceInNumberAndKLC, getAvatarIcon, images } from '@utils'
 import { PokerShuffledSingleSlidingImage } from '../poker-shuffled-sliding-single-background'
 import Animated, {
   BounceIn,
@@ -42,8 +42,8 @@ export const PokerShuffledRecap = observer(() => {
   const recapItems = []
   personalData?.rivalUserName && recapItems.push({ key: 'rival', lottieRef: null, rotatingBackground: "rotating_spade_blue", imageUri: personalData.rivalAvatarImg, defaultImageUri: images.nps_user_default, description: 'Rival No. 1', value: personalData?.rivalUserName })
   personalData?.favOpponentUserName && recapItems.push({ key: 'opponent', lottieRef: null, rotatingBackground: "rotating_heart_blue", imageUri: personalData.favOpponentAvatarImg, defaultImageUri: images.user_default, description: 'Fav Opponent ', value: personalData?.favOpponentUserName })
-  personalData?.biggestWinAmount && recapItems.push({ key: 'pot', lottieRef: biggestPotLottieRef, rotatingBackground: "rotating_club_blue", imageUri: require('../../assets/lotties/biggest-pot-won.json'), defaultImageUri: images.biggest_pot, description: 'Biggest Pot Won', value: `${translate('common.rupee')} ${convertNumberToCommasKLC(Math.round(personalData?.biggestWinAmount))}` })
-  personalData?.biggestTourWinAmount && recapItems.push({ key: 'tournament', lottieRef: biggestTourLottieRef, rotatingBackground: "rotating_diamond_blue", imageUri: require('../../assets/lotties/cash.json'), defaultImageUri: images.biggest_tournament, description: 'Biggest Tournament Winning', value: `${translate('common.rupee')} ${convertNumberToCommasKLC(Math.round(personalData?.biggestTourWinAmount))}` })
+  personalData?.biggestWinAmount && recapItems.push({ key: 'pot', lottieRef: biggestPotLottieRef, rotatingBackground: "rotating_club_blue", imageUri: require('../../assets/lotties/biggest-pot-won.json'), defaultImageUri: images.biggest_pot, description: 'Biggest Pot Won', value: `${translate('common.rupee')}${addSpaceInNumberAndKLC(Math.round(personalData?.biggestWinAmount))}` })
+  personalData?.biggestTourWinAmount && recapItems.push({ key: 'tournament', lottieRef: biggestTourLottieRef, rotatingBackground: "rotating_diamond_blue", imageUri: require('../../assets/lotties/cash.json'), defaultImageUri: images.biggest_tournament, description: 'Biggest Tournament Winning', value: `${translate('common.rupee')}${addSpaceInNumberAndKLC(Math.round(personalData?.biggestTourWinAmount))}` })
 
   useEffect(() => {
     rotatingImageSharedValue.value = withTiming(1, {

@@ -17,19 +17,13 @@ export * from './poker-shuffled-badge-dominator'
 export * from './poker-shuffled-badge-player-slayer'
 export * from './poker-shuffled-badge-glory-hunter'
 
-export * from './poker-shuffled-intro-self'
 export * from './poker-shuffled-intro-tourney'
 export * from './poker-shuffled-intro-friend'
-export * from './poker-shuffled-intro-extras'
 
 export * from './poker-shuffled-tourney-played'
 export * from './poker-shuffled-tourney-cashed'
 export * from './poker-shuffled-tourney-big-win'
 export * from './poker-shuffled-tourney-top-spot'
-
-export * from './poker-shuffled-nps-gold'
-export * from './poker-shuffled-nps-bronze'
-export * from './poker-shuffled-nps-silver'
 
 export * from './poker-shuffled-most-used-emoji'
 export * from './poker-shuffled-most-used-throwable'
