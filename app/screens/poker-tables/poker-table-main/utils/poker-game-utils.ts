@@ -1,8 +1,47 @@
 import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
-import { convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { Alert } from 'react-native'
+import { SharedComponentsRef } from '../import/use-game-shared-components'
+import { translate } from '@translate'
+import { sfsLoginDetails } from '@services'
+import { colors } from '@theme'
+
+export enum InfoType {
+  SUPER_HOLDEM = 'superholdem',
+  AOF = 'aof',
+}
+
+const SuperHoldemInfoMessages = [
+  {
+    image: images['image_super_rule_1'],
+    text: translate('pokerTable.superRule1')
+  },
+  {
+    image: images['image_super_rule_2'],
+    text: translate('pokerTable.superRule2')
+  }
+]
+
+const AofInfoMessages = [
+  {
+    image: images['image_aof_rule_1'],
+    text: translate('pokerTable.aofRule1')
+  },
+  {
+    image: images['image_aof_rule_2'],
+    text: translate('pokerTable.aofRule2')
+  },
+  {
+    image: images['image_aof_rule_3'],
+    text: translate('pokerTable.aofRule3')
+  },
+  {
+    image: images['image_aof_rule_4'],
+    text: translate('pokerTable.aofRule4')
+  }
+]
 
 export const PokerGameUtils = {
 
@@ -170,6 +209,63 @@ export const PokerGameUtils = {
     } else {
       return balance ? convertNumberToCommasKLC(balance, false, true, forceRound) + '' : '0'
     }
+  },
+
+  showInfoPopup: (sharedComponents: SharedComponentsRef, isVibrationSelected = false, gameState: any = {}, modals, infoType: InfoType) => {
+    const buttons = []
+    let note = ''
+    let message = []
+    let header = ''
+    let imageRatio = 1
+    let imageWidth = 1
+    let imageHeight = 1
+    let headerBackground = ''
+    if (infoType === InfoType.AOF) {
+      buttons.push({ label: 'Understood', handler: () => sharedComponents?.commonModalTableInfo?.current?.hide(), customStyle: {}, customTextStyle: {} })
+      const currentUser = gameState?.userSeats?.find((user) => user.username === sfsLoginDetails.username)
+      if (currentUser) {
+        buttons.push({
+          label: 'Configure Offload Chips\nBehaviour',
+          handler: () => {
+            sharedComponents?.commonModalTableInfo?.current?.hide()
+            modals?.removeChips?.current?.show()
+          },
+          customStyle: {
+            backgroundColor: colors.palette.transparent
+          },
+          customTextStyle: {
+            color: colors.palette.blueA2,
+            textDecorationLine: 'underline',
+          }
+        })
+      }
+      message = AofInfoMessages
+      header = translate('pokerTable.aofHeader')
+      imageRatio = 3
+      imageWidth = 48
+      imageHeight = 48
+      headerBackground = images['image_aof_header_bg']
+    } else if (infoType === InfoType.SUPER_HOLDEM) {
+      buttons.push({ label: 'Understood', handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
+      note = translate('pokerTable.superNote')
+      message = SuperHoldemInfoMessages
+      header = translate('pokerTable.superHoldemHeader')
+      imageRatio = 2
+      imageWidth = 100
+      imageHeight = 70
+    }
+
+    sharedComponents?.commonModalTableInfo?.current?.show({
+      header,
+      message,
+      buttons,
+      note,
+      imageRatio,
+      imageWidth,
+      imageHeight,
+      headerBackground,
+      leftAlign: true,
+    })
   }
 
 }

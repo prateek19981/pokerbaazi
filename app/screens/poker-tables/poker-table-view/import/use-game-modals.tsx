@@ -5,36 +5,39 @@ import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 import {
-  PokerModalPlayerAction,
-  PokerModalPlayerRaiseAction,
-  PokerModalPlayerAdvanceAction,
-  PokerModalCommon,
-  PokerModalPlayerPostBlinds,
-  PokerModalJoinWaitingList,
-  PokerModalRejoin,
-  PokerModalTourneyBreak,
-  PokerModalRebuy,
   PokerModalAddon,
-  PokerModalWinner,
-  PokerModalTourneyMessage,
   PokerModalAddOnAction,
   PokerModalBuyIn,
-  PokerModalDealAction,
+  PokerModalCommon,
   PokerModalDeal,
+  PokerModalDealAction,
   PokerModalDealMessage,
-  PokerModalHandStrength,
-  PokerModalHandStrengthMeter,
   PokerModalFindingOpponents,
   PokerModalGameInfo,
+  PokerModalHandStrength,
+  PokerModalHandStrengthMeter,
+  PokerModalJoinWaitingList,
+  PokerModalPlayerAction,
+  PokerModalPlayerAdvanceAction,
+  PokerModalPlayerPostBlinds,
+  PokerModalPlayerRaiseAction,
+  PokerModalRabbit,
+  PokerModalRebuy,
+  PokerModalRejoin,
+  PokerModalRemoveChips,
+  PokerModalRemoveChipsRef,
   PokerModalStraddle,
+  PokerModalTourneyBreak,
+  PokerModalTourneyMessage,
+  PokerModalWinner,
+  PokerModalWinnerPopup,
   PokerModalEVChopAction,
   PokerModalGameMessage,
-  PokerModalRabbit,
-  PokerModalWinnerPopup
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { useStores } from '@models'
 import { GameVariants } from '@constants'
+
 interface Blocks {
   show: (...args) => void
   hide: (...args) => void
@@ -76,7 +79,8 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     tableInfo: useRef<Blocks>(null),
     evChopAction: useRef<Blocks>(null),
     gameMessage: useRef<Blocks>(null),
-    winnerPopup: useRef<Blocks>(null)
+    winnerPopup: useRef<Blocks>(null),
+    removeChips: useRef<PokerModalRemoveChipsRef>(null)
   }
 
   const showRaiseActions = useRef(() => {
@@ -142,7 +146,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
           ? <PokerModalHandStrengthMeter modals={modals} table={table} ref={modals.handStrengthMeter} />
           : <PokerModalHandStrength modals={modals} table={table} ref={modals.handStrengthMeter} />
       )}
-
+      {(Device.isRelease || gameTableComponentsConfig.modalRemoveChips) && <PokerModalRemoveChips ref={modals.removeChips} table={table} />}
       {(!Device.isRelease && showDebugInfo && gameTableComponentsConfig.modalGameInfo) && <PokerModalGameInfo ref={modals.gameInfo} table={table} />}
 
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}

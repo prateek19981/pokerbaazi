@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import React, { ForwardedRef, forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, Keyboard, StatusBar, TextInput, TextInputProps, View } from 'react-native'
 
 import {
@@ -12,13 +12,19 @@ import {
   SwipeModal,
 } from '@components'
 import { images } from '@utils'
-import { useStores } from '@models'
 import { colors } from '@theme'
 import { GameVariants } from '@constants'
 import { sfsLoginDetails } from '@services'
 import { translate } from '@translate'
 
-import { InitialModalData, InitialSliderData, ModalData, PokerModalRemoveChipsProps, SliderData } from './poker-modal-remove-chips.props'
+import {
+  InitialModalData,
+  InitialSliderData,
+  ModalData,
+  PokerModalRemoveChipsProps,
+  PokerModalRemoveChipsRef,
+  SliderData,
+} from './poker-modal-remove-chips.props'
 import { styles } from './poker-modal-remove-chips.styles'
 import Animated, { useAnimatedProps, useSharedValue } from 'react-native-reanimated'
 
@@ -44,9 +50,9 @@ const Loader = () => (
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
-export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsProps, ref) => {
-  const store = useStores()
-  const _table = store.PokerTables.activeTable
+export const PokerModalRemoveChips = memo(forwardRef((props: PokerModalRemoveChipsProps, ref: ForwardedRef<PokerModalRemoveChipsRef>) => {
+
+  const { table } = props
 
   const sliderRef = useRef(null)
   const removeChipsModalRef = useRef(null)
@@ -82,8 +88,11 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
     rangeSliderDataRef.sliderContent = `${value}`
   }).current
 
-  const updateBuyInData = useRef((data) => {
-    const { gameMinBuyIn, currentUser, gameBigBlind, gameSmallBlind, gameId, removeChips } = data
+  const updateData = useRef(() => {
+    const gameState = table?.c?.gameState || {} as any
+    const currentUser = gameState?.userSeats?.find((user) => user.username === sfsLoginDetails.username)
+
+    const { gameMinBuyIn, gameBigBlind, gameSmallBlind, gameId, removeChips } = gameState
     let extraChips = +(currentUser?.stake - gameMinBuyIn).toFixed(2)
     if (extraChips < 0) {
       extraChips = 0
@@ -105,13 +114,13 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
     putData()
   }).current
 
-  const show = useRef((gameState) => {
+  const show = useRef(() => {
+    const gameState = table?.c?.gameState || {} as any
     if (!gameState.isAllInFold) {
       return
     }
     StatusBar.setHidden(false)
-    const currentUser = gameState.userSeats.find((user) => user.username === sfsLoginDetails.username)
-    updateBuyInData({ ...gameState, currentUser })
+    updateData()
     setIsVisible(true)
   }).current
 
@@ -125,7 +134,10 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
     if (enableAutoBuyout !== modalData.removeChips) {
       setModalData({ ...modalData, removeChips: enableAutoBuyout })
     }
-    _table.c.removeUserChips(enableAutoBuyout, maxChips)
+
+    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+    // @ts-expect-error
+    table?.c?.removeUserChips(enableAutoBuyout, maxChips)
   }, [modalData])
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -286,4 +298,4 @@ export const PokerModalRemoveChips = forwardRef((props: PokerModalRemoveChipsPro
       </CustomTouchableOpacity>}
     </SwipeModal>
   )
-})
+}))

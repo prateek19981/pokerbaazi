@@ -35,7 +35,6 @@ interface PokerModalMenuComponentProps {
   themeRef: MutableRefObject<{ show: (themeConfig: any) => void }>
   topUpRef: MutableRefObject<{ show: (arg?: any) => void }>
   commonModalRef: MutableRefObject<{ show: (arg?: any) => void; hide: () => void }>
-  removeChipsRef: MutableRefObject<{ show: (arg?: any) => void; hide: () => void }>
   tabsRef: MutableRefObject<{ onTabPress: (arg: any) => void }>
   gameState: any
 }
@@ -44,7 +43,7 @@ const isOFC = false
 const DEBOUNCE_DELAY = 1000
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo((props) => {
-  const { activeTable, hide, settingsRef, themeRef, topUpRef, commonModalRef, removeChipsRef, gameState } = props
+  const { activeTable, hide, settingsRef, themeRef, topUpRef, commonModalRef, gameState } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -406,7 +405,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const handleOpenRemoveChipsModal = () => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     hide()
-    removeChipsRef?.current && removeChipsRef?.current.show(gameState)
+    activeTable.c?.fireAnimationEvent('table-show-remove-chips', { })
   }
 
   const onHtpPress = useRef(() => {
@@ -635,7 +634,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { settings, theme, topUp, commonModal, removeChips, tabs } = props.componentsRef || {}
+  const { settings, theme, topUp, commonModal, tabs } = props.componentsRef || {}
   const gameMenuModalRef = useRef(null)
   const [menuData, setMenuData] = useState<MenuDataInterface>(InitialMenuData)
 
@@ -694,7 +693,6 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
         themeRef={theme}
         topUpRef={topUp}
         commonModalRef={commonModal}
-        removeChipsRef={removeChips}
         tabsRef={tabs}
         gameState={menuData.gameState}
       />

@@ -5,15 +5,14 @@ import {
   AudioPlayer,
   convertNumberToCommasKLC,
   getGameListType,
-  images,
   PLOTLINE_EVENTS,
   SoundType,
   trackPlotlineEvent,
 } from '@utils'
-import { GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority, CURRENT_SEAT_STATE } from '@constants'
+import { CURRENT_SEAT_STATE, GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
-import { ErrorHandler, sfsLoginDetails, Logger } from '@services'
+import { ErrorHandler, Logger } from '@services'
 import { translate } from '@translate'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
@@ -23,8 +22,7 @@ import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 import { autorun } from 'mobx'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { tableBackgrounds, tableDesks } from '../assets'
-import { colors } from '@theme'
-import { PokerGameUtils } from '../../poker-table-main/utils'
+import { InfoType, PokerGameUtils } from '../../poker-table-main/utils'
 import { WinnerDataInterface } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
 
@@ -53,85 +51,6 @@ const getBetRoundNameForRabbitCards = (cardLength) => {
     default:
       return 'turn'
   }
-}
-
-export const showSuperHoldemInfoPopup = (sharedComponents: SharedComponentsRef, isVibrationSelected = false, gameState: any = {}) => {
-  isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-
-  sharedComponents?.commonModalTableInfo?.current?.show({
-    header: translate('pokerTable.superHoldemHeader'),
-    message: [
-      {
-        image: images['image_super_rule_1'],
-        text: translate('pokerTable.superRule1')
-      },
-      {
-        image: images['image_super_rule_2'],
-        text: translate('pokerTable.superRule2')
-      }
-    ],
-    note: translate('pokerTable.superNote'),
-    imageRatio: 2,
-    imageWidth: 100,
-    imageHeight: 70,
-    leftAlign: true,
-    buttons: [
-      { label: 'Understood', handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() },
-    ],
-  })
-}
-
-export const showAOFInfoPopup = (sharedComponents: SharedComponentsRef, isVibrationSelected = false, gameState: any = {}) => {
-
-  const buttons = [
-    { label: 'Understood', handler: () => sharedComponents?.commonModalTableInfo?.current?.hide(), customStyle: {}, customTextStyle: {} }
-  ]
-  const currentUser = gameState?.userSeats?.find((user) => user.username === sfsLoginDetails.username)
-  if (currentUser) {
-    buttons.push({
-      label: 'Configure Offload Chips\nBehaviour',
-      handler: () => {
-        sharedComponents?.commonModalTableInfo?.current?.hide()
-        sharedComponents?.removeChips?.current?.show(gameState)
-      },
-      customStyle: {
-        backgroundColor: colors.palette.transparent
-      },
-      customTextStyle: {
-        color: colors.palette.blueA2,
-        textDecorationLine: 'underline',
-      }
-    })
-  }
-
-  isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-  sharedComponents?.commonModalTableInfo?.current?.show({
-    header: translate('pokerTable.aofHeader'),
-    message: [
-      {
-        image: images['image_aof_rule_1'],
-        text: translate('pokerTable.aofRule1')
-      },
-      {
-        image: images['image_aof_rule_2'],
-        text: translate('pokerTable.aofRule2')
-      },
-      {
-        image: images['image_aof_rule_3'],
-        text: translate('pokerTable.aofRule3')
-      },
-      {
-        image: images['image_aof_rule_4'],
-        text: translate('pokerTable.aofRule4')
-      }
-    ],
-    imageRatio: 3,
-    imageWidth: 48,
-    imageHeight: 48,
-    headerBackground: images['image_aof_header_bg'],
-    leftAlign: true,
-    buttons,
-  })
 }
 
 export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, blocks, modals, sharedComponents: SharedComponentsRef) => {
@@ -352,7 +271,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     if (params.isAllInFold && params.userSeated && store.AppStateStore.showAofInfoStackPopUp) {
       store.AppStateStore.updateAoFStackInfoPopUpCount()
-      showAOFInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, table.c.gameState)
+      PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.AOF)
     }
 
     // const currentUserData = seats.find(user => user.seatId === params.userSeatId)
@@ -779,11 +698,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           // blocks.commonValues?.current?.setCurrentUserSeated(true)
           if (table.isTableAllInFold && store.AppStateStore.showAofInfoStackPopUp) {
             store.AppStateStore.updateAoFStackInfoPopUpCount()
-            showAOFInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, table.c.gameState)
+            PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.AOF)
           }
           else if (params.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
             store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
-            showSuperHoldemInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, table.c.gameState)
+            PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.SUPER_HOLDEM)
           }
           currentUserSeatedRef.current = true
         }
@@ -1600,7 +1519,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         table.setUserSeated(params.userSeated)
         if (table.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
           store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
-          showSuperHoldemInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, table.c.gameState)
+          PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.SUPER_HOLDEM)
         }
       } else if (event === 'table-final-table') {
         const finalTableThemeId = gameState?.finalTableThemeId || 0
@@ -1646,6 +1565,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.straddle?.current.show()
       } else if (event === 'table-hide-straddle-button') {
         modals.straddle?.current.hide()
+      } else if (event === 'table-show-remove-chips') {
+        modals.removeChips?.current?.show()
       } else if (event === 'table-show-narrator-modal') {
         modals.narratorText?.current?.show()
       }

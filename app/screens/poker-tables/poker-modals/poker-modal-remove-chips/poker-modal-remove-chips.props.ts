@@ -1,10 +1,13 @@
-export interface RemoveChipsModalProps {
-  removeChipsData: any
-  onModalHide: () => void
-  onPress: (enableAutoBuyout: boolean, maxChips: number) => void
-}
+import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 
 export interface PokerModalRemoveChipsProps {
+  table: PokerTableView | PokerTableViewNew
+}
+
+export interface PokerModalRemoveChipsRef {
+  show: () => void
+  hide: () => void
 }
 
 export interface ModalData {

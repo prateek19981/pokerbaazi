@@ -6,53 +6,45 @@ import { getGameListType, images, TRACK_EVENTS, trackEventCleverTap } from '@uti
 
 import { styles } from './table-info-button.styles'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
-import { GAME_ID, GameVariants, LOBBY_ID } from '@constants'
+import { GameVariants } from '@constants'
 import { useStores } from '@models'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
-import { showAOFInfoPopup, showSuperHoldemInfoPopup } from '../../import/use-game-events'
+import { InfoType, PokerGameUtils } from '../../../poker-table-main/utils'
 
 interface TableInfoButtonProps {
   sharedComponents : SharedComponentsRef
   table: PokerTableViewNew
+  modals: any
 }
 
 export const TableInfoButton: React.FunctionComponent<TableInfoButtonProps> = observer((props) => {
-  const { table, sharedComponents } = props
+  const { table, sharedComponents, modals } = props
   const store = useStores()
 
   let eventName = ''
-  let showInfoPopup = null
-  let showButton = false
-  if (table.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-    showButton = true
+  let infoModalType = null
+  if (table?.isTableAllInFold) {
     eventName = TRACK_EVENTS.AOF_INFO_BUTTON
-    showInfoPopup = showAOFInfoPopup
-  } else if (table.gameId === GAME_ID.SUPER_HOLD_EM) {
-    showButton = true
+    infoModalType = InfoType.AOF
+  } else if (table?.isSuperHoldem) {
     eventName = TRACK_EVENTS.SUPER_HOLDEM_INFO_BUTTON
-    showInfoPopup = showSuperHoldemInfoPopup
+    infoModalType = InfoType.SUPER_HOLDEM
   }
 
   const handleOpenInfoButtonModal = useRef(() => {
-    if (showButton) {
-      const gameState = table?.c?.gameState
-      trackEventCleverTap(eventName, store.AuthStore, {
-        hand_id: gameState?.gameHandId,
-        table_id: table.roomId,
-        gameType: GameVariants[table.gameId],
-        listType: getGameListType(gameState)
-      })
-      showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState)
-    }
+    const gameState = table?.c?.gameState
+    trackEventCleverTap(eventName, store.AuthStore, {
+      hand_id: gameState?.gameHandId,
+      table_id: table.roomId,
+      gameType: GameVariants[table.gameId],
+      listType: getGameListType(gameState)
+    })
+    PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, infoModalType)
   }).current
 
-  if (showButton) {
-    return (
-      <CustomTouchableOpacity style={styles.TableInfoButton} onPress={handleOpenInfoButtonModal}>
-        <CustomImage source={images['image_table_info']} style={styles.InfoIcon} />
-      </CustomTouchableOpacity>
-    )
-  } else {
-    return null
-  }
+  return (
+    <CustomTouchableOpacity style={styles.TableInfoButton} onPress={handleOpenInfoButtonModal}>
+      <CustomImage source={images['image_table_info']} style={styles.InfoIcon} />
+    </CustomTouchableOpacity>
+  )
 })

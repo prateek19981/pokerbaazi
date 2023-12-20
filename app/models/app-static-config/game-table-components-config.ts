@@ -43,6 +43,7 @@ export const gameTableComponentsConfig = {
   modalWinnerPopup: true,
   modalRabbitTable: true,
   modalEvChopAction: true,
+  modalRemoveChips: true,
 
   // Tutorial specific modals
   modalUserTutorialAction: true,
@@ -65,7 +66,6 @@ export const gameTableComponentsConfig = {
   modalChat: true,
   modalTopUp: true,
   modalCommon: true,
-  modalRemoveChips: true,
   modalPersonalisedTarget: true,
   modalTutorialPlayerDetails: true,
   modalMissions: true

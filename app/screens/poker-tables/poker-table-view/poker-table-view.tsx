@@ -24,7 +24,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
 import { CustomImage, CustomPressable, ScreenBlockerNew } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
-import { GameVariants, TOURNEY_TYPE } from '@constants'
+import { GAME_ID, GameVariants, TOURNEY_TYPE } from '@constants'
 import { getGameListType } from '../../../utils/game'
 import { TableMissionsProgressButton } from './components/table-missions/table-missions-progress-button/table-missions-progress-button'
 import { TableInfoButton } from './components/table-info-button/table-info-button'
@@ -481,8 +481,11 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
       }
       <TableFTDBonusButton table={table} />
       <TableCoinsPopupButton sharedComponents={sharedComponents} table={table} />
-       <TableMissionsProgressButton table={table} sharedComponents={sharedComponents} />
-      <TableInfoButton sharedComponents={sharedComponents} table={table} />
+      <TableMissionsProgressButton table={table} sharedComponents={sharedComponents} />
+      {table?.isTableAllInFold || table?.isSuperHoldem
+        ? <TableInfoButton sharedComponents={sharedComponents} table={table} modals={modals} />
+        : null
+      }
 
       <CustomPressable animated={false} style={styles.TableContainer} onLongPress={onTableLongPress}>
 
@@ -498,7 +501,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         <TableHandHistoryButton sharedComponents={sharedComponents} table={table}/>
         <TableChatButton sharedComponents={sharedComponents} table={table}/>
         <TableTopUpButton ref={(ref) => { sharedComponents.topUpButton.current[roomId] = ref }} sharedComponents={sharedComponents} table={table} />
-        <TableRemoveChipsButton sharedComponents={sharedComponents} table={table} />
+        {table?.isTableAllInFold ? <TableRemoveChipsButton table={table} /> : null}
         {Device.isDebug ? <TableDebugButtons table={table} points={points} blocks={blocks} modals={modals}/> : null}
       </CustomPressable>
 
