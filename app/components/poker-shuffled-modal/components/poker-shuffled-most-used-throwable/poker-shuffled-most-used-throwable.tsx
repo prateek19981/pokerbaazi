@@ -8,7 +8,7 @@ import Animated, { BounceIn, ZoomIn } from 'react-native-reanimated'
 import { styles } from './poker-shuffled-most-used-throwable.styles'
 import { TitlePattern } from '../title-pattern'
 import { useLottieReinit, useTypewriter } from '../../hooks'
-import { getLottieSource } from '../../../../../app/screens/poker-tables/poker-modals/poker-modal-player-details'
+import { getLottieSource } from '../../../../../app/screens/poker-tables/poker-modals/poker-modal-user-info'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 // lottie used

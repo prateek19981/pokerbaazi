@@ -2,7 +2,7 @@ import { FlatList, images } from '@utils'
 import React, { ForwardedRef, forwardRef, useImperativeHandle, useRef } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { EmojiPreset } from '../../poker-modal-player-details.presets'
+import { UserInfoEmojiPreset } from '../../../poker-modal-user-info/poker-modal-user-info.presets'
 import { CustomImage, CustomTouchableOpacity } from '@components'
 import { styles } from './throwing-objects.styles'
 import { View } from 'react-native'
@@ -26,7 +26,7 @@ export const ThrowingObjects = observer(forwardRef((props: ThrowingObjectsProps,
   const newTagList = store.AppStaticConfigStore.throwableConfig?.newTag
   const throwableConfig = store.AppStaticConfigStore.throwableConfig
 
-  const throwables = EmojiPreset.throwingObjects
+  const throwables = UserInfoEmojiPreset.throwingObjects
     .filter((throwable) => throwableConfig?.throwables.includes(throwable.id))
     .sort((throwable1, throwable2) => {
       const diff = throwableUsed[`emojiId-${throwable2.id}`] - throwableUsed[`emojiId-${throwable1.id}`]

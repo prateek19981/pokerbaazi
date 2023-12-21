@@ -1,7 +1,10 @@
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../extensions'
 import { Api } from '@baazi-games/js-api-services'
-import { Sentry } from '@baazi-games/rn-services-sentry'
+import { BadBeatSummaryData, InitialBadBeatSummaryData } from '../../screens/poker-tables/poker-modals/poker-modal-user-info'
+import { Logger } from '@utils'
+
+const CACHE_MAX_AGE = 0
 
 const badBeatCounterActions = (self) => ({
   fetchBadBeatData: flow(function* () {
@@ -18,12 +21,49 @@ const badBeatCounterActions = (self) => ({
         self.runMeterScore = data.runMeterScore
       }
     } catch (err) {
-      Sentry.log(`Fetch bad beat data: ${err}`)
+      Logger.log(`Fetch bad beat data: ${err}`)
     }
   }),
 
+  getBadBeatSummaryData: flow(function* (userIds: number[]) {
+    try {
+      const userIdsParam = userIds.filter((userId) => {
+        let dataRequired = false
+        const lastUpdated = self.badBeatSummaryData?.[userId]?.lastUpdated || 0
+        dataRequired = dataRequired || Date.now() - lastUpdated > CACHE_MAX_AGE
+        return dataRequired
+      })
+
+      const params = { userIds: userIdsParam }
+
+      if (userIdsParam.length) {
+        const response = yield Api.getBadBeatSummary(params)
+        const badBeatSummaryUsersData = response?.msg || {}
+
+        if (badBeatSummaryUsersData) {
+          Object.keys(badBeatSummaryUsersData).forEach((userId) => {
+            const updatedData: BadBeatSummaryData = {
+              runMeterValue: badBeatSummaryUsersData[userId].runMeterScore,
+              badBeatsGiven: badBeatSummaryUsersData[userId].totalBadBeatsGiven,
+              badBeatsReceived: badBeatSummaryUsersData[userId].totalBadBeatsReceived,
+              showdownHands: badBeatSummaryUsersData[userId].totalShowdownHands,
+            }
+            if (self.badBeatSummaryData[userId]) {
+              self.badBeatSummaryData = { ...self.badBeatSummaryData, [userId]: { ...self.badBeatSummaryData[userId], ...updatedData } }
+            } else {
+              self.badBeatSummaryData = { ...self.badBeatSummaryData, [userId]: { ...InitialBadBeatSummaryData, ...updatedData } }
+            }
+          })
+        }
+      }
+    } catch (err) {
+      Logger.log(`Fetch bad beat summary data: ${err}`)
+    }
+    return self.badBeatSummaryData
+  }),
+
   setSelectedBadBeatTypeAndList: (type: string) => {
-    let badBeatList = []
+    let badBeatList: any[]
     self.selectedBadBeatType = type
     if (type === 'given') {
       badBeatList = self.recentBadBeatsGiven
@@ -85,7 +125,8 @@ export const BadBeatCounterModel = types
     },
     isUserBadBeatAvailable: false,
     selectedBadBeatType: 'given',
-    selectedBadBeatList: []
+    selectedBadBeatList: [],
+    badBeatSummaryData: {},
   }))
   .extend(withRootStore)
   .actions(badBeatCounterActions)

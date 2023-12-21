@@ -47,3 +47,6 @@
 -keep class com.facebook.applinks.** { *; }
 -keepclassmembers class com.facebook.applinks.** { *; }
 -keep class com.facebook.FacebookSdk { *; }
+
+# react-native-skia
+-keep public class com.shopify.reactnative.skia.* {*;}

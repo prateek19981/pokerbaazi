@@ -10,7 +10,7 @@ import { colors, initTheme } from '@theme'
 import { useStores } from '@models'
 import { checkAppMaintenance, ErrorHandler, MaintenanceDataInterface } from '@services'
 
-import Loading from '../../poker-tables/poker-modals/poker-modal-player-details/assets/emoji-lotties/emoji-lottie-13.json'
+import Loading from '../../poker-tables/poker-modals/poker-modal-user-info/assets/emoji-lotties/emoji-lottie-13.json'
 
 import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
 

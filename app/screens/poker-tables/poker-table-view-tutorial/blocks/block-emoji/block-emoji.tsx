@@ -8,7 +8,7 @@ import { useStores } from "@models"
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../../poker-table-view-tutorial/poker-table-view-tutorial.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { getLottieSource } from '../../../poker-modals/poker-modal-player-details'
+import { getLottieSource } from '../../../poker-modals/poker-modal-user-info'
 
 import { styles } from './block-emoji.styles'
 

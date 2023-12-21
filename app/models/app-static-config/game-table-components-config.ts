@@ -60,6 +60,7 @@ export const gameTableComponentsConfig = {
   modalSettings: true,
   modalTheme: true,
   modalPlayerDetails: true,
+  modalUserInfo: true,
   modalGameTableStats: true,
   modalMiniTourney: true,
   modalHandHistory: true,

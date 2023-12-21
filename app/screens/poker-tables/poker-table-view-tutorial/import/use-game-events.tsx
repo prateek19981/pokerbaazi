@@ -336,7 +336,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     blocks.details?.current?.setData(params)?.catch(onCatch)
 
-    table.getPlayerStats(gameState?.isTourney, params.userSeats.map(user => user.userId))
   }
 
   useEffect(() => {
@@ -723,7 +722,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             statusUpdate(shouldAnimate, joinSeat.seatId, joinSeat.state, joinSeat.isSitOut),
           ])
         })?.catch(onCatch)
-        table.getPlayerStats(gameState?.isTourney, [params.joinSeat.userId])
       } else if (event === 'table-player-status') {
         ['fold', 'check'].includes(params.status) && play(params.status)
         if (params.status === 'allin' && gameState?.isAllInFold && store.PokerTables.isDealerVoiceSelected) {
@@ -899,10 +897,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }))?.catch(onCatch)
 
         const otherUserSeats = seats.filter(user => user.seatId !== params.userSeatId)
-
-        if (!table.isTutorial) {
-          table.getPlayerStats(gameState?.isTourney, otherUserSeats.map(user => user.userId))
-        }
       } else if (event === 'table-zoom-players-hide') {
         if (params.userWasSeated) {
           // blocks.commonValues?.current?.setCurrentUserSeated(false)

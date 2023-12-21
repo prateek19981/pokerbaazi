@@ -1,0 +1,99 @@
+import React, { memo, useEffect } from 'react'
+import { UserInfoProps } from './user-info.props'
+import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
+import { styles } from './user-info.styles'
+import { View } from 'react-native'
+import { getAvatarIcon, images } from '@utils'
+import { useStores } from '@models'
+import { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
+
+const runMeterValues = [0.333, 0.667, 1, 1.333, 1.667]
+
+const getRunMeterImage = (value: number) => {
+
+  if (value === -1) {
+    return undefined
+  }
+
+  const closest = runMeterValues.reduce((prev, curr) => {
+    return (Math.abs(curr - value) < Math.abs(prev - value) ? curr : prev)
+  })
+  console.log(closest)
+
+  switch (closest) {
+    case runMeterValues[0]:
+      return images.image_run_meter_very_cold
+    case runMeterValues[1]:
+      return images.image_run_meter_cold
+    case runMeterValues[3]:
+      return images.image_run_meter_hot
+    case runMeterValues[4]:
+      return images.image_run_meter_very_hot
+    default:
+      return images.image_run_meter_neutral
+  }
+}
+
+export const UserInfo = memo((props: UserInfoProps) => {
+
+  const store = useStores()
+
+  const {
+    onEditAvatar,
+    isOpponent = false,
+    username = '',
+    location = '',
+    stake = '',
+    stakeInBB = '',
+    device = '',
+    avatarId = 0,
+    runMeterValue = 1,
+  } = props
+
+  const runMeterAnimatedValue = useSharedValue(0)
+
+  const runMeterImageStyle = useAnimatedStyle(() => {
+    return {
+      transform: [
+        { scaleX: runMeterAnimatedValue.value },
+        { scaleY: runMeterAnimatedValue.value }
+      ]
+    }
+  })
+
+  useEffect(() => {
+    if (runMeterValue > -1) {
+      runMeterAnimatedValue.value = withSpring(1, { duration: 300 })
+    }
+  }, [runMeterValue])
+
+  return (
+    <View style={styles.Container}>
+      <View style={styles.UserAvatarInfoContainer}>
+        <View style={styles.AvatarContainer}>
+          <IconAvatar showRing={true} icon={getAvatarIcon(avatarId, store)} style={styles.PlayerIconStyle} />
+          {!isOpponent
+            ? <CustomTouchableOpacity style={styles.EditAvatarContainer} onPress={onEditAvatar}>
+                <CustomImage source={images['image_edit_avatar']} style={styles.EditAvatar} />
+              </CustomTouchableOpacity>
+            : null
+          }
+        </View>
+        <View style={styles.UserInfoContainer}>
+          <View style={styles.UsernameContainer}>
+            <CustomText style={styles.UserDetailText}>{username}</CustomText>
+            <ReanimatedCustomImage source={getRunMeterImage(runMeterValue)} style={[styles.RunMeterImage, runMeterImageStyle]} />
+          </View>
+          <View style={styles.StakesContainer}>
+            <CustomText style={[styles.UserDetailText, styles.StakeText]}>{`₹${stake}`}</CustomText>
+            <CustomText style={[styles.UserDetailText, styles.StakeInBBText]}>{`(${stakeInBB})`}</CustomText>
+          </View>
+        </View>
+      </View>
+      <View style={styles.LocationDeviceContainer}>
+        <CustomText style={styles.UserDetailText}>{location}</CustomText>
+        <CustomText style={styles.DeviceText}>{`Device: ${device}`}</CustomText>
+      </View>
+    </View>
+  )
+})

@@ -13,12 +13,13 @@ import {
   PokerModalMiniTourney,
   PokerModalMissions,
   PokerModalPersonalisedTarget,
-  PokerModalPlayerDetails,
   PokerModalSettings,
   PokerModalStats,
   PokerModalTableInfo,
   PokerModalTheme,
   PokerModalTopup,
+  PokerModalUserInfo,
+  PokerModalUserInfoRef,
 } from '../../poker-modals'
 
 import { TableTabs } from '../components/table-tabs/table-tabs'
@@ -51,6 +52,7 @@ export interface SharedComponentsRef {
   settings: MutableRefObject<Modal>
   theme: MutableRefObject<Modal>
   playerDetails: MutableRefObject<Modal>
+  userInfo: MutableRefObject<PokerModalUserInfoRef>
   stats: MutableRefObject<Modal>
   miniTourney: MutableRefObject<Modal>
   handHistory: MutableRefObject<Modal>
@@ -78,6 +80,7 @@ export const useGameSharedComponents = function() {
     settings: useRef<Modal>(null),
     theme: useRef<Modal>(null),
     playerDetails: useRef<Modal>(null),
+    userInfo: useRef<PokerModalUserInfoRef>(null),
     stats: useRef<Modal>(null),
     miniTourney: useRef<Modal>(null),
     handHistory: useRef<Modal>(null),
@@ -101,7 +104,8 @@ export const useGameSharedComponents = function() {
       {(Device.isRelease || gameTableComponentsConfig.modalMenu) && <PokerModalMenu ref={componentsRef.menu} componentsRef={componentsRef} />}
       {(Device.isRelease || gameTableComponentsConfig.modalSettings) && <PokerModalSettings ref={componentsRef.settings} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalTheme) && <PokerModalTheme ref={componentsRef.theme} componentsRef={componentsRef}/>}
-      {(Device.isRelease || gameTableComponentsConfig.modalPlayerDetails) && <PokerModalPlayerDetails ref={componentsRef.playerDetails} componentsRef={componentsRef}/>}
+      {/* {(Device.isRelease || gameTableComponentsConfig.modalPlayerDetails) && <PokerModalPlayerDetails ref={componentsRef.playerDetails} componentsRef={componentsRef}/>} */}
+      {(Device.isRelease || gameTableComponentsConfig.modalUserInfo) && <PokerModalUserInfo ref={componentsRef.userInfo} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalGameTableStats) && <PokerModalStats ref={componentsRef.stats} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalMiniTourney) && <PokerModalMiniTourney ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalHandHistory) && <PokerModalHandHistory ref={componentsRef.handHistory} componentsRef={componentsRef}/>}
@@ -117,19 +121,20 @@ export const useGameSharedComponents = function() {
 
   const tableTabs = (props) => <TableTabs ref={componentsRef.tabs} {...props}/>
 
-  const hideAllModals = () => {
+  const hideAllModals = useRef(() => {
     componentsRef.missions?.current?.hide()
     componentsRef.menu?.current?.hide()
     componentsRef.settings?.current?.hide()
     componentsRef.theme?.current?.hide()
-    componentsRef.playerDetails?.current?.hide()
+    // componentsRef.playerDetails?.current?.hide()
+    componentsRef.userInfo?.current?.hide()
     componentsRef.stats?.current?.hide()
     componentsRef.miniTourney?.current?.hide()
     componentsRef.handHistory?.current?.hide()
     componentsRef.chat?.current?.hide()
     componentsRef.topUp?.current?.hide()
     componentsRef.personalisedTarget?.current?.hide()
-  }
+  }).current
 
   return {
     componentsRef,

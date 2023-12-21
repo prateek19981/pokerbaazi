@@ -2,7 +2,7 @@ import { FlatList } from '@utils'
 import React, { ForwardedRef, forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-import { EmojiPreset } from '../../poker-modal-player-details.presets'
+import { UserInfoEmojiPreset } from '../../../poker-modal-user-info/poker-modal-user-info.presets'
 import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
 import { NO_OF_EMOJIS_PER_ROW, styles } from './emojis.styles'
 import { POPUP_WIDTH } from '../../../constants'
@@ -38,13 +38,13 @@ export const Emojis = observer(forwardRef((props: EmojisProps, ref: ForwardedRef
   const defaultEmojiSectionId = Object.keys(emojiConfig?.sections)?.filter(sectionKey => emojiConfig?.sections[sectionKey].enabled)[0] || store.PokerTables.selectedEmojiSectionId
   const [selectedSectionId, setSelectedSectionId] = useState(defaultEmojiSectionId)
 
-  const emojis = EmojiPreset.emojis
+  const emojis = UserInfoEmojiPreset.emojis
     .filter(emoji => emojiConfig.sections[selectedSectionId]?.emojis?.includes(emoji.id))
     .sort((emoji1, emoji2) => {
       return emojisUsed[`emojiId-${emoji2.id}`] - emojisUsed[`emojiId-${emoji1.id}`]
     })
 
-  const emptyEmojiList = !emojis?.length ? EmojiPreset.emojis.map((emoji) => ({ ...emoji, disabled: true })) : []
+  const emptyEmojiList = !emojis?.length ? UserInfoEmojiPreset.emojis.map((emoji) => ({ ...emoji, disabled: true })) : []
 
   const width = POPUP_WIDTH / Object.keys(emojiConfig?.sections).length
 
@@ -76,8 +76,8 @@ export const Emojis = observer(forwardRef((props: EmojisProps, ref: ForwardedRef
             }
             let imageUrl = emojiConfig?.sections[sectionKey].imageUrl
             if (!imageUrl) {
-              const sectionConfig = EmojiPreset.emojis.find(item => item.id === Number(emojiConfig?.sections[sectionKey].imageId))
-              imageUrl = sectionConfig?.image || EmojiPreset.emojis[0].image
+              const sectionConfig = UserInfoEmojiPreset.emojis.find(item => item.id === Number(emojiConfig?.sections[sectionKey].imageId))
+              imageUrl = sectionConfig?.image || UserInfoEmojiPreset.emojis[0].image
             } else {
               imageUrl = { uri: imageUrl }
             }

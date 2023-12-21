@@ -6,6 +6,7 @@ import { CONNECT_STATUS, CONNECTION_ERROR, GameVariantsCards, LOBBY_ID, COIN_TYP
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
+import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 
 const pokerTableProps = {
   id: types.identifier,
@@ -163,11 +164,10 @@ const pokerTableModelHooks = (self) => ({
     self.setReplacingTable(false)
   }),
 
-  getPlayerStats: flow(function*(isTourney, userIds) {
-    if (userIds.length) {
-      self.rootStore.MyCareerStore.getMyCareerStats(isTourney ? 'tournament' : 'cash', userIds, [self.gameType], true)
-      isTourney && self.rootStore.WinnersStore.fetchWinnerDetails(userIds, ['tournament_lifetime_details'], true)
-    }
+  getGamePlayerStats: flow(function* (userIds) {
+    PokerModalUserInfoUtils.getGameStats(userIds, [self.gameType], self.isTourney, self.isZoom, self.isTableAllInFold, self.rootStore.MyCareerStore)
+    PokerModalUserInfoUtils.getCareerStats(userIds, self.isTourney, self.rootStore.WinnersStore)
+    // PokerModalUserInfoUtils.getBadBeatSummary(userIds, self.rootStore.BadBeatCounterStore)
   }),
 
   replaceTable: flow(function*(roomId: number) {

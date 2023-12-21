@@ -1,0 +1,73 @@
+import React, { memo, useMemo, useState } from 'react'
+import { PLAYER_STATS_TAB_ITEMS, PlayerStatsProps, PlayerStatsTabItems } from './player-stats.props'
+import { styles } from './player-stats.styles'
+import { View } from 'react-native'
+import { CustomText, CustomTouchableOpacity } from '@components'
+import { GameStats } from '../game-stats'
+import { CareerStats } from '../career-stats'
+import { AofStats } from '../aof-stats'
+import { BadBeatCounterGame } from '../bbc'
+
+export const PlayerStats = memo((props: PlayerStatsProps) => {
+
+  const {
+    onInfoIconPress,
+    onPressWhatAreStats,
+    isAllInFold = false,
+    isTourney = false,
+    careerData,
+    statsData,
+    badBeatSummaryData,
+    setIsAnimShown,
+    isAnimShown = false
+  } = props
+
+  const [selectedTab, setSelectedTab] = useState<PLAYER_STATS_TAB_ITEMS>(PLAYER_STATS_TAB_ITEMS.GAME_STATS)
+
+  const PlayerStatsTabs = useMemo(() => {
+    return (
+        <>
+          <View style={styles.TabContainer}>
+            {PlayerStatsTabItems.map((item) => {
+              if (!isTourney && item === PLAYER_STATS_TAB_ITEMS.CAREER_STATS) {
+                return null
+              }
+              return (
+                <CustomTouchableOpacity onPress={() => setSelectedTab(item)}
+                  key={`player-stats-tab-${item}`}
+                  style={styles.TabLabelContainer}>
+                  <View style={styles.TabLabelContainer}>
+                    <CustomText style={styles.TabLabelText}>{item}</CustomText>
+                  </View>
+                  {item === selectedTab ? <View style={styles.ActiveTabIndicator} /> : null}
+                </CustomTouchableOpacity>
+              )
+            })}
+          </View>
+        </>
+    )
+  }, [selectedTab, isTourney])
+
+  const StatsContent = useMemo(() => {
+    switch (selectedTab) {
+      case PLAYER_STATS_TAB_ITEMS.CAREER_STATS:
+        return <CareerStats careerData={careerData} />
+      case PLAYER_STATS_TAB_ITEMS.BBC:
+        return <BadBeatCounterGame badBeatSummaryData={badBeatSummaryData} setIsAnimShown={setIsAnimShown} isAnimShown={isAnimShown} onInfoIconPress={onInfoIconPress} />
+      case PLAYER_STATS_TAB_ITEMS.GAME_STATS:
+        return isAllInFold
+          ? <AofStats onInfoIconPress={onInfoIconPress} statsData={statsData} />
+          : <GameStats onInfoIconPress={onInfoIconPress} onPressWhatAreStats={onPressWhatAreStats} statsData={statsData} />
+      default:
+        return null
+    }
+
+  }, [isAllInFold, selectedTab, careerData, statsData, badBeatSummaryData, isAnimShown])
+
+  return (
+    <View testID='game-table-player-info-player-stats' style={styles.PlayerStatsContainer}>
+      {PlayerStatsTabs}
+      {StatsContent}
+    </View>
+  )
+})

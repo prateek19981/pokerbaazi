@@ -372,7 +372,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     blocks.details?.current?.setData(params)?.catch(onCatch)
 
-    table.getPlayerStats(gameState?.isTourney, params.userSeats.map(user => user.userId))
+    table.getGamePlayerStats(params.userSeats.map(user => user.userId))
 
     if (table?.isZoom && !params.isGameStarted) {
       // Don't show blocks yet. We expect next event as 'table-zoom-players-show' in which we will show all blocks
@@ -724,7 +724,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         updateBorder(joinSeat.seatId, gameState?.userNotes, joinSeat.username, joinSeat.userId)
         statusUpdate(joinSeat.seatId, joinSeat.state, joinSeat.isSitOut)
 
-        table.getPlayerStats(gameState?.isTourney, [params.joinSeat.userId])
+        table.getGamePlayerStats([params.joinSeat.userId])
       } else if (event === 'table-player-status') {
         ['fold', 'check'].includes(params.status) && play(params.status)
         if (params.status === 'allin' && gameState?.isAllInFold && store.PokerTables.isDealerVoiceSelected) {
@@ -879,10 +879,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         })
 
         const otherUserSeats = seats.filter(user => user.seatId !== params.userSeatId)
-
-        if (!table.isTutorial) {
-          table.getPlayerStats(gameState?.isTourney, otherUserSeats.map(user => user.userId))
-        }
 
         await blocks.showHideBlocks(true, true)
         blocks.hidePlaceholder()

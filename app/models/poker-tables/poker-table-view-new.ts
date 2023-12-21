@@ -19,6 +19,7 @@ import {
 import { sfsLoginDetails } from '../../services/connector-sfs/sfs-login-details'
 import { BUY_IN_OPTIONS } from './poker-table-main'
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
+import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 
 const pokerTableProps = {
   roomId: types.string,
@@ -697,11 +698,10 @@ const pokerTableModelHooks = (self) => ({
 
   }),
 
-  getPlayerStats: flow(function* (isTourney, userIds) {
-    if (userIds.length) {
-      const gameType = self.isTourney ? 'tournament' : self.isZoom ? 'zoom' : self.isTableAllInFold ? 'allin-fold' : 'cash'
-      self.rootStore.MyCareerStore.getMyCareerStats(gameType, userIds, [self.room.roomProperties.miniGameTypeId], true)
-    }
+  getGamePlayerStats: flow(function* (userIds) {
+    PokerModalUserInfoUtils.getGameStats(userIds, [self.room.roomProperties.miniGameTypeId], self.isTourney, self.isZoom, self.isTableAllInFold, self.rootStore.MyCareerStore)
+    PokerModalUserInfoUtils.getCareerStats(userIds, self.isTourney, self.rootStore.WinnersStore)
+    // PokerModalUserInfoUtils.getBadBeatSummary(userIds, self.rootStore.BadBeatCounterStore)
   }),
 
   getUserBalanceInfo: flow(function* () {

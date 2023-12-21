@@ -129,6 +129,7 @@ interface CircularProgressProps {
   style?: ViewStyle
   renderCap?: () => Element
   initialValue?: number
+  arcSweepAngle?: number
 }
 
 const AnimatedCircularProgress = Animated.createAnimatedComponent(CircularProgressComponent)
@@ -143,6 +144,7 @@ export const CircularProgress = forwardRef((props: CircularProgressProps, ref: F
     defaultEasing = Easing.linear,
     onAnimationComplete,
     initialValue = 0,
+    arcSweepAngle = 360,
     ...rest
   } = props
 
@@ -153,12 +155,18 @@ export const CircularProgress = forwardRef((props: CircularProgressProps, ref: F
 
     const useNativeDriver = false
 
-    Animated.timing(animatedProgress, {
-      toValue,
-      easing,
-      duration,
-      useNativeDriver,
-    }).start(onAnimationComplete)
+    if (duration) {
+      Animated.timing(animatedProgress, {
+        toValue,
+        easing,
+        duration,
+        useNativeDriver,
+      }).start(onAnimationComplete)
+    } else {
+      animatedProgress.setValue(toValue)
+      onAnimationComplete && onAnimationComplete()
+    }
+
   }).current
 
   const animateColor = useMemo(() => {
@@ -174,5 +182,5 @@ export const CircularProgress = forwardRef((props: CircularProgressProps, ref: F
 
   useImperativeHandle(ref, () => ({ animate }))
 
-  return <AnimatedCircularProgress size={Number(size) * 2} fill={animatedProgress} tintColor={animateColor} {...rest} />
+  return <AnimatedCircularProgress size={Number(size) * 2} fill={animatedProgress} tintColor={animateColor} arcSweepAngle={arcSweepAngle} {...rest} />
 })

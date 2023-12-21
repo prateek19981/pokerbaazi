@@ -100,7 +100,9 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
         }
       } else {
         Logger.info('PLAYER_DETAILS SHOW', modals?.buyIn?.current)
-        sharedComponents?.playerDetails?.current.show(seatId, gameState)
+        sharedComponents?.userInfo?.current.show(seatId, table)
+        // sharedComponents?.playerDetails?.current.show(seatId, gameState)
+
       }
     }
   }, [table])

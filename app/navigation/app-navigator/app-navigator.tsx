@@ -338,7 +338,7 @@ const LobbyStackNavigator = !Device.isFull
   : observer((props) => {
     const store = useStores()
     const blockerRef = useRef<ScreenBlockerType>(null)
-  const blockerLobbyRef = useRef<ScreenBlockerLobbyType>(null)
+    const blockerLobbyRef = useRef<ScreenBlockerLobbyType>(null)
 
     const show = useRef(() => {
       blockerLobbyRef.current?.setIsBlockerVisible(true)
@@ -602,8 +602,8 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
           <Screens.AuthorizationGame />
           <VideoHome />
         </>
-    )
-  })
+  )
+})
 
 const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => {
   const store = useStores()
@@ -698,8 +698,8 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
           <Screens.AuthorizationGame />
           <VideoHome />
         </>
-    )
-  })
+  )
+})
 
 const GuestStackNavigator = observer((props) => {
   const store = useStores()

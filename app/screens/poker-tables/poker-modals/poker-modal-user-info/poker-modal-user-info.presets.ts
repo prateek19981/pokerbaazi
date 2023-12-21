@@ -1,6 +1,6 @@
 import { images } from '@utils'
 
-export const EmojiPreset = {
+export const UserInfoEmojiPreset = {
   emojis: [
     { image: images.emoji_image_0, id: 0 },
     { image: images.emoji_image_1, id: 1 },
