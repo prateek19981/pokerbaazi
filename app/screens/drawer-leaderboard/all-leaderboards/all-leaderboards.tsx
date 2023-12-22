@@ -101,6 +101,7 @@ export const AllLeaderboards: React.FunctionComponent<AllLeaderboardsProp> = obs
         animatedStyles={{ stake: animatedStakeStyle, label: animateLabelStyle }}
         onStakeSelection={onStakeSelection}
         promotionIndex={index}
+        gameType={props.route.params?.gameType}
       />
     )
     return null

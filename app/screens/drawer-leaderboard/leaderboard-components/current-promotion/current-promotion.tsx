@@ -7,7 +7,7 @@ import { colors } from '@theme'
 
 import { styles } from './current-promotion.styles'
 import { useMemo } from 'react'
-import { STAKE_TYPES } from '@constants'
+import { CASH_LEADERBOARD_TABS, STAKE_TYPES } from '@constants'
 import Animated from 'react-native-reanimated'
 
 export interface CurrentPromotionProps {
@@ -25,6 +25,7 @@ export interface CurrentPromotionProps {
   onPress?: () => void
   onStakeSelection?: (data: any, index: number) => void
   promotionIndex?: number
+  gameType?: string
 }
 
 const stakeChipsConfig = {
@@ -57,15 +58,19 @@ const stakeChipsConfig = {
 
 const stakesOrder = [stakeChipsConfig.micro.name, stakeChipsConfig.low.name, stakeChipsConfig.mid.name, stakeChipsConfig.high.name, stakeChipsConfig.vip.name]
 
-const StakeChips = ({ data, animatedStyles, onStakeSelection }) => {
+const StakeChips = ({ data, animatedStyles, onStakeSelection, gameType }) => {
 
   const stakes = useMemo(() => {
     const leaderboardStakes = { }
-    data?.leaderboardGroup?.forEach((group: { stakesGroup: string | number; stake: any }) => {
-      leaderboardStakes[group.stakesGroup] = group.stake
+    data?.leaderboardGroup?.forEach((group: { stakesGroup: string | number; stake: any, gameType: string}) => {
+      if (gameType === CASH_LEADERBOARD_TABS.plo.name && group.gameType === CASH_LEADERBOARD_TABS.plo.name) {
+        leaderboardStakes[group.stakesGroup] = group.stake
+      } else if (group.gameType !== CASH_LEADERBOARD_TABS.plo.name) {
+        leaderboardStakes[group.stakesGroup] = group.stake
+      }
     })
     return leaderboardStakes
-  }, [data])
+  }, [data, gameType])
 
   if (!Object.keys(stakes)?.length) return null
 
@@ -99,7 +104,7 @@ const StakeChips = ({ data, animatedStyles, onStakeSelection }) => {
                 </CustomReanimatedText>
               )}
 
-              <CustomReanimatedText style={[styles.StakeBlinds, animatedStyles?.stake]}>
+              <CustomReanimatedText style={[styles.StakeBlinds, animatedStyles?.stake, stakes[stakeKey].length > 15 && styles.VipStakeBlinds]}>
                 {stakes[stakeKey].replace(',', '\n').replace(' ', '')}
               </CustomReanimatedText>
             </CustomTouchableOpacity>
@@ -123,7 +128,8 @@ export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = 
     animatedStyles,
     onPress,
     onStakeSelection,
-    promotionIndex
+    promotionIndex,
+    gameType
   } = props
 
   const onStakePress = (chipData: any) => {
@@ -155,7 +161,7 @@ export const CurrentPromotion: React.FunctionComponent<CurrentPromotionProps> = 
             </View>
           </View>
         </View>
-         <StakeChips data={data} animatedStyles={animatedStyles} onStakeSelection={onStakePress} />
+         <StakeChips data={data} animatedStyles={animatedStyles} onStakeSelection={onStakePress} gameType={gameType} />
       </CustomLinearGradient>
     </CustomTouchableOpacity>
   )

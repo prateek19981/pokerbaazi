@@ -133,6 +133,10 @@ export const styles = StyleSheet.create({
     right: 10,
     left: 10,
     color: colors.palette.white,
-  } as TextStyle
+  } as TextStyle,
+
+  VipStakeBlinds: {
+    fontSize: 8
+  }
 
 })

@@ -395,5 +395,8 @@ export const makeStyles = (colors: any, stake: string) =>
       position: 'absolute',
       top: 1,
       right: 0
+    },
+    ToolTipContainerStyle: {
+      width: 'auto'
     }
   })
