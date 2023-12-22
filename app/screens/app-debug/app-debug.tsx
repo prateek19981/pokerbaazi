@@ -106,7 +106,7 @@ export const AppDebug = observer(() => {
       try {
         const result = await Share.open({
           title: 'Error Logs',
-          urls: logFiles.map((file: { path: string }) => file.path),
+          urls: logFiles.map((file: { path: string }) => (Device.isAndroid ? 'file://' : '') + file.path),
         })
         if (result?.success) {
           store.ToasterStore.showSnackbar({ status: SnackbarStatus.SUCCESS, error: 'Logs shared successfully!' }, { translate: false })
