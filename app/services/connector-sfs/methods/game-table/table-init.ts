@@ -160,6 +160,28 @@ function getUserCaption(this: RoomHandler, user) {
   }
 }
 
+function getPlayerStatus(this: RoomHandler, params: any) {
+  const result:{
+    seatId: number;
+    status: null;
+    timestamp: number;
+  }[] = []
+  if (params.seatInfoRsponseData?.seatResponseDataList) {
+
+    const userList: any = params.seatInfoRsponseData?.seatResponseDataList
+    userList.forEach(user => {
+      const status = { seatId: 0, status: null, timestamp: 0 }
+      status.seatId = this.parseInt(user.seatId) - 1
+      if (user.caption === 'Inuse' && (['SB', 'BB'].includes(user.lastAction))) {
+        status.status = this.roomProperties?.gameType === GAME_TYPE.ZOOM_GAME ? user.lastAction.toLowerCase() : user.isPlaying ? 'none' : 'waitingForBlinds'
+        status.timestamp = params.timestamp
+      }
+      result.push(status)
+    })
+  }
+  return result
+}
+
 function getUserSeatInfo(this: RoomHandler, params: any) {
   const result = { seats: [], timestamp: 0, isGameStarted: true }
 
@@ -615,6 +637,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     const removeChipsData = getRemoveChipsData.call(this, params)
     const waitingListDetails = getWaitingListInfo.call(this, params)
     const userBestHandInfo = getUserBestHandInfo.call(this, params)
+    const playerStatus = getPlayerStatus.call(this, params)
 
     const { isJoinSimilarTableAllowed, maxTablesPerUser } = getJoinSimilarData.call(this, params)
 
@@ -785,6 +808,11 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     if (extraTimeSeat.status) {
       this.fireAnimationEvent('table-player-status', extraTimeSeat)
     }
+
+    // Show SB and BB status
+    playerStatus.forEach(seats => {
+      seats?.status && this.fireAnimationEvent('table-player-status', seats)
+    })
 
     // Show/Hide user action
     if (userInGame && !isFolded && !isSitOut && userTurnOptions) {
