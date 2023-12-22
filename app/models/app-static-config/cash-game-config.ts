@@ -1,5 +1,3 @@
-import { GAME_TYPE } from "@constants"
-
 export const cashGameConfig = {
   tagsEnabled: true,
   tagInfo: [
@@ -60,11 +58,13 @@ export const cashGameConfig = {
   funBannersEnabled: true,
   practiceTableConfig: {
     configId: 0,
-    buyInAmount: 5000,
-    gameType: GAME_TYPE.RING_GAME,
-    bigblind: 50,
-    miniGameType: 1,
+    buyInAmount: 6000,
+    gameType: 'Ring',
+    bigBlind: 50,
+    miniGameTypeId: 1,
     coinType: 2,
+    autoJoinPracticeTableMinSessionCount: 10,
+    autoJoinPracticeTableMinBuyInAmount: 6000,
   },
   ngeListingConfig: {
     autoJoinTables: [

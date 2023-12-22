@@ -44,10 +44,10 @@ export const PokerTutorialSecondHandEndingModal = observer(
     }
 
     const joinPracticeTable = async() => {
-      const { configId, buyInAmount, gameType, bigblind, miniGameType, coinType } = store.AppStaticConfigStore.cashGameConfig.practiceTableConfig
+      const { configId, buyInAmount, gameType, bigBlind, miniGameTypeId, coinType } = store.AppStaticConfigStore.cashGameConfig.practiceTableConfig || {}
 
       setLoading(true)
-      await store.PokerTables.joinGameRequest(configId, buyInAmount, gameType, bigblind, miniGameType, coinType)
+      await store.PokerTables.joinGameRequest(configId, buyInAmount, gameType, bigBlind, miniGameTypeId, coinType)
       setLoading(false)
     }
 

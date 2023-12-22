@@ -3,7 +3,7 @@ import { parseBool } from '@baazi-games/js-common-utils'
 import { StackActions } from '@react-navigation/native'
 import { Storage } from '@baazi-games/rn-utils-storage'
 
-import { CASH_LOBBY_LISTING_SCREENS, FREEROLL_PRACTICE_TABS, defaultPracticeGameTableConfig, GUEST_SCREENS, PRACTICE_LOBBY_LISTING_SCREENS, TOURNEY_LISTING_SCREENS, GAME_LIST_TYPE } from '@constants'
+import { CASH_LOBBY_LISTING_SCREENS, FREEROLL_PRACTICE_TABS, GUEST_SCREENS, PRACTICE_LOBBY_LISTING_SCREENS, TOURNEY_LISTING_SCREENS, GAME_LIST_TYPE } from '@constants'
 import { config } from '@config'
 import { colors } from '@theme'
 import { ChatBot, RNBranch } from '@services'
@@ -13,14 +13,13 @@ import { translate } from '@translate'
 import { openFullInternalBrowser } from './in-app-browser'
 import { dialPhoneNumber } from './phone-number'
 import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
-import { modifyCardsValue } from '../hand-replayer'
+import { GameLobbyUtils } from '@utils'
 
 const LOBBY_LISTING_SCREENS = [
   ...CASH_LOBBY_LISTING_SCREENS,
   ...TOURNEY_LISTING_SCREENS,
   ...PRACTICE_LOBBY_LISTING_SCREENS,
 ]
-const SHOW_PRACTICE_CHIPS_CLAIM_DIALOG = false
 
 export const REDIRECTION_TYPE = {
   SCREEN: 'SCREEN',
@@ -65,16 +64,6 @@ const handleLobbyListingNavigation = (route:string, params: ObjectType, navigati
 
 export const deeplinkNavigate = async (navigation: NavigationType, item: DeeplinkNavigationDataType, store: RootStore, source = '') => {
   const isLoggedIn = store.AuthStore.isLoggedIn
-  const { appSessionCount } = store.AppStateStore
-  const { isPracticeChipsClaimed, practiceChips } = store.CashierStore
-
-  const { configId, gameType, buyInAmount, miniGameTypeId, bigBlind, coinType } = defaultPracticeGameTableConfig
-
-  const autoJoinPracticeTableHandler = async () => {
-    store.CashierStore.setPracticeGameAutoJoinLoader(true)
-    await store.PokerTables.joinGameRequest(configId, buyInAmount, gameType, bigBlind, miniGameTypeId, coinType)
-    store.CashierStore.setPracticeGameAutoJoinLoader(false)
-  }
 
   if (isAlert(item)) {
     return
@@ -192,7 +181,6 @@ export const deeplinkNavigate = async (navigation: NavigationType, item: Deeplin
         )
       }
     }
-
   } else if (item.redirectionType === REDIRECTION_TYPE.GAMELISTING) {
     if (item.redirectionParams.gameType) {
       const replace = LOBBY_LISTING_SCREENS.includes(store.NavigationState.currentRouteName)
@@ -209,22 +197,8 @@ export const deeplinkNavigate = async (navigation: NavigationType, item: Deeplin
       } else if (item.redirectionParams.gameType === 'FREEROLL') {
         // Check for Practice Games only (Auto Join logic is for Practice games only)
         if (item?.redirectionParams?.subGameType === 'TAB2') {
-          if (appSessionCount <= 10) {
-            if (practiceChips < 6000) {
-              if (isPracticeChipsClaimed) {
-                navigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.practice.name })
-              } else {
-                store.CashierStore.claimPracticeChips(SHOW_PRACTICE_CHIPS_CLAIM_DIALOG)
-                autoJoinPracticeTableHandler()
-              }
-            } else if (practiceChips > 6000) {
-              autoJoinPracticeTableHandler()
-            }
-          } else {
-            navigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.practice.name })
-          }
-        }
-        else {
+          GameLobbyUtils.handlePracticeGamesNavigation(store, navigation)
+        } else {
           navigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.freeroll.name, ...item.redirectionParams.extraParams })
         }
       } else if (item.redirectionParams.gameType === 'PRIVATE_GAMES') {

@@ -166,15 +166,6 @@ export const API_GAME_NAME_TYPES = {
   ring: 'zoompoker'
 }
 
-export const defaultPracticeGameTableConfig = {
-  configId: 0,
-  gameType: GAME_TYPE.RING_GAME,
-  buyInAmount: 6000,
-  miniGameTypeId: 1,
-  bigBlind: 50,
-  coinType: 2
-}
-
 export const FLOP_STATE = {
   PRE_FLOP: 'preFlop',
   POST_FLOP: 'postFlop'

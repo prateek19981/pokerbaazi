@@ -1,8 +1,24 @@
-import { COIN_TYPE, GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
+import {
+  COIN_TYPE,
+  FREEROLL_PRACTICE_TABS,
+  GAME_LIST_TYPE,
+  GameVariants,
+  LOBBY_ID,
+} from '@constants'
 import { Alert } from 'react-native'
 import { translate } from '@translate'
 import { CommonActions, StackActions } from '@react-navigation/native'
 import { PLOTLINE_EVENTS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent } from '../track-events'
+import { RootStore } from '@models'
+
+interface PracticeTableConfigType {
+  configId: number,
+  buyInAmount: number,
+  gameType: string,
+  bigBlind: number,
+  miniGameTypeId: number,
+  coinType: number,
+}
 
 export const GameLobbyUtils = {
 
@@ -126,4 +142,32 @@ export const GameLobbyUtils = {
     return true
   },
 
+  handleAutoJoinPracticeTable: async (store: RootStore, tableConfig: PracticeTableConfigType) => {
+    const { configId, gameType, buyInAmount, miniGameTypeId, bigBlind, coinType } = tableConfig
+    store.CashierStore.setPracticeGameAutoJoinLoader(true)
+    await store.PokerTables.joinGameRequest(configId, buyInAmount, gameType, bigBlind, miniGameTypeId, coinType)
+    store.CashierStore.setPracticeGameAutoJoinLoader(false)
+  },
+
+  handlePracticeGamesNavigation: (store: RootStore, navigation: NavigationType) => {
+    const SHOW_PRACTICE_CHIPS_CLAIM_DIALOG = false
+    const { appSessionCount } = store.AppStateStore
+    const { isPracticeChipsClaimed, practiceChips } = store.CashierStore
+    const { practiceTableConfig } = store.AppStaticConfigStore?.cashGameConfig || {}
+    const { autoJoinPracticeTableMinSessionCount, autoJoinPracticeTableMinBuyInAmount } = practiceTableConfig || {}
+    if (appSessionCount <= autoJoinPracticeTableMinSessionCount) {
+      if (practiceChips < autoJoinPracticeTableMinBuyInAmount) {
+        if (isPracticeChipsClaimed) {
+          navigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.practice.name })
+        } else {
+          store.CashierStore.claimPracticeChips(SHOW_PRACTICE_CHIPS_CLAIM_DIALOG)
+          GameLobbyUtils.handleAutoJoinPracticeTable(store, practiceTableConfig)
+        }
+      } else if (practiceChips > autoJoinPracticeTableMinBuyInAmount) {
+        GameLobbyUtils.handleAutoJoinPracticeTable(store, practiceTableConfig)
+      }
+    } else {
+      navigation.navigate('HomePracticeGames', { screen: FREEROLL_PRACTICE_TABS.practice.name })
+    }
+  }
 }
