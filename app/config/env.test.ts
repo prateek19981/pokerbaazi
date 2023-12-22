@@ -146,5 +146,5 @@ export const coreEnv = {
   // M-SITE PAGES
   BALANCE_MECHANICS: 'https://staticwebtest.alphabetabox.com/depositwithdrawfaq',
 
-  STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.pokerbaazi.com/config/'
+  STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.pokerbaazi.com/config'
 }

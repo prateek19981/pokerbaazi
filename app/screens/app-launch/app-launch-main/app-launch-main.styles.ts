@@ -85,6 +85,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   ImageSplash: {
+    position: 'absolute',
     width: '100%',
     height: '100%'
   } as ImageStyle

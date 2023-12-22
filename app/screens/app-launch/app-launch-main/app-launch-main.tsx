@@ -299,7 +299,8 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
 
   return (
     <>
-      <View style={styles.Container} onLayout={appLaunchTasks}>
+      <View style={styles.Container}>
+        <CustomImage source={images.image_app_launch_splash_placeholder} style={styles.ImageSplash} resizeMode={'cover'} onLoad={appLaunchTasks}/>
         {
           SPLASH_TYPE === SplashTypeEnum.VIDEO
             ? <VideoSplash onVideoCompleted={onVideoCompleted} styles={styles}/>
