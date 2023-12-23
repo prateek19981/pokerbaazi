@@ -53,8 +53,8 @@ function getTurnInfo(this: RoomHandler, response: any) {
 
     if (actionList[ACTION_ID.Raise]) {
       const raiseAmount = actionList[ACTION_ID.Raise]
-      result.raiseMin = this.parseInt(raiseAmount[0])
-      result.raiseMax = this.parseInt(raiseAmount[1], raiseAmount[0])
+      result.raiseMin = this.parseFloat(raiseAmount[0])
+      result.raiseMax = this.parseFloat(raiseAmount[1], raiseAmount[0])
     }
 
     result.roundMaxBet = this.parseFloat(response.roundMaxBet)

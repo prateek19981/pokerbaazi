@@ -9,9 +9,15 @@ export const styles = StyleSheet.create({
   Container: {
     left: 0,
     right: 0,
+    top: 0,
     bottom: actionBottomPlacement,
     zIndex: Z_INDEX_MODALS.PLAYER_RAISE_ACTION,
-    opacity: 0
+    opacity: 0,
+  } as ViewStyle,
+
+  Backdrop: {
+    flex: 1,
+    justifyContent: 'flex-end',
   } as ViewStyle,
 
   SubContainer: {

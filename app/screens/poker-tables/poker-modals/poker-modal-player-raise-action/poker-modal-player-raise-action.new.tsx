@@ -1,10 +1,9 @@
-import React, { forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Keyboard, TouchableWithoutFeedback, View } from 'react-native'
-import { observer } from 'mobx-react-lite'
-import { useAnimatedProps, useSharedValue } from 'react-native-reanimated'
+import { AnimateProps, useAnimatedProps, useSharedValue } from 'react-native-reanimated'
 
 import { AnimationType, CustomPressable, CustomReanimatedTextInput, CustomText, RangeSlider } from '@components'
-import { AudioPlayer, Device, getFormattedBalance, SoundType } from '@utils'
+import { AudioPlayer, Device, getFormattedBalance } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -112,34 +111,33 @@ const PresetLabels = ({ table, actionData, onPresetButtonPress }) => {
   )
 }
 
-export const PokerModalPlayerRaiseAction = observer(forwardRef((props:PokerModalPlayerRaiseActionProps, ref) => {
+export const PokerModalPlayerRaiseAction = memo(forwardRef((props:PokerModalPlayerRaiseActionProps, ref) => {
 
   const { table, onCloseModal } = props
 
   const store = useStores()
 
+  const actionData = useRef<ActionData>(initialActionData)
+  const raiseActionRef = useRef(null)
+  const textInputRef = useRef(null)
   const isRaiseVisible = useRef(false)
+  const raiseValueRef = useRef(0)
   const raiseValueAnimated = useSharedValue('0')
 
   const [sliderValue, setSliderValue] = useState(0)
   const [isEditing, setEditing] = useState(false)
   const [stepData, setStepData] = useState({ value: 1, count: 0 })
-
-  const actionData = useRef<ActionData>(initialActionData)
-  const raiseValueRef = useRef(0)
-  const raiseActionRef = useRef(null)
-  const textInputRef = useRef(null)
-
-  const keyboardListeners = useRef({ show: null, hide: null }).current
+  const [isStackBB, setStackBB] = useState(table.isStackBB)
 
   const { gameBigBlind = 1, raiseMin, raiseMax, userBalance } = actionData.current
   const isValueMax = raiseValueRef.current >= raiseMax && raiseValueRef.current >= Math.floor(userBalance)
-  const raiseSuffix = table.isStackBB ? (isValueMax && !isEditing) ? '' : 'BB' : ''
+  const raiseSuffix = isStackBB ? (isValueMax && !isEditing) ? '' : 'BB' : ''
+  const isValueChangeAllowed = !!stepData.count
 
   const textInputAnimatedProps = useAnimatedProps(() => {
     return {
-      text: raiseValueAnimated.value
-    }
+      text: raiseValueAnimated.value,
+    } as AnimateProps<any>
   })
 
   Logger.log('PokerModalPlayerRaiseAction ==============>', { isEditing, raiseMin, raiseMax, stepData, gameBigBlind, sliderValue, userBalance })
@@ -153,22 +151,22 @@ export const PokerModalPlayerRaiseAction = observer(forwardRef((props:PokerModal
     return table.isTourney ? Math.floor(value) : value
   }
 
-  const updateRaiseValue = (value: number, force = false) => {
+  const updateRaiseValue = (value: number, isEditing = false) => {
     const { raiseMin, raiseMax, userBalance, gameBigBlind, stepData } = actionData.current
     value = isEditing ? value : validateRaiseValue(value)
-    if (value !== raiseValueRef.current || force) {
-      play('raiseBar')
-    }
-    raiseValueRef.current = value
+
+    if (value !== raiseValueRef.current && isRaiseVisible.current) play()
+
+    raiseValueRef.current = Number(value.toFixed(2))
 
     const isValueMax = raiseValueRef.current >= raiseMax && raiseValueRef.current >= Math.floor(userBalance)
 
     raiseValueAnimated.value = isEditing
-      ? `${table.isStackBB ? raiseValueRef.current / gameBigBlind : raiseValueRef.current}`
+      ? `${isStackBB ? raiseValueRef.current / gameBigBlind : raiseValueRef.current}`
       : `${
         isValueMax
           ? table.isPLO ? MAX_LABEL : ALL_IN_LABEL
-          : getFormattedBalance(raiseValueRef.current, gameBigBlind, table.isStackBB).replace('BB', '')
+          : getFormattedBalance(raiseValueRef.current, gameBigBlind, isStackBB).replace('BB', '')
       }`
     setSliderValue(Math.ceil((raiseValueRef.current - raiseMin) / stepData.value))
   }
@@ -177,18 +175,15 @@ export const PokerModalPlayerRaiseAction = observer(forwardRef((props:PokerModal
     return isRaiseVisible.current
   }
 
-  const play = useCallback(
-    async (sound: SoundType) => {
-      try {
-        if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
-          await AudioPlayer.playSound(sound, true)
-        }
-      } catch (err) {
-        Logger.error('Cannot play sound: ', sound, err)
+  const play = useCallback(async () => {
+    try {
+      if (table.isAudible && !store.isAppMinimized && config.ENABLE_AUDIO) {
+        AudioPlayer.playSound('raiseBar', true)
       }
-    },
-    [table, store.isAppMinimized],
-  )
+    } catch (err) {
+      console.error('Cannot play sound: raiseBar', err)
+    }
+  }, [store.isAppMinimized])
 
   const onRaiseRequest = async () => {
     // when we instantly press 'Raise' button after changing slider value,
@@ -207,17 +202,8 @@ export const PokerModalPlayerRaiseAction = observer(forwardRef((props:PokerModal
   const onChangeText = (text: string) => {
     if (!text || /^[0-9]+(\.[0-9]{0,2})?$/.test(text)) {
       const value = text ? parseFloat(text) : 0
-      updateRaiseValue(table.isStackBB ? value * gameBigBlind : value)
+      updateRaiseValue(isStackBB ? value * gameBigBlind : value, true)
     }
-  }
-
-  const onKeyboardShow = () => {
-    setEditing(true)
-  }
-
-  const onKeyboardHide = () => {
-    setEditing(false)
-    updateRaiseValue(raiseValueRef.current, true)
   }
 
   const onSliderValueChange = (value: number) => {
@@ -227,12 +213,22 @@ export const PokerModalPlayerRaiseAction = observer(forwardRef((props:PokerModal
 
   const onSliderIncrease = () => {
     textInputRef.current?.blur()
-    updateRaiseValue(raiseValueRef.current + (0.5 * gameBigBlind))
+    isValueChangeAllowed && updateRaiseValue(raiseValueRef.current + (0.5 * gameBigBlind))
   }
 
   const onSliderDecrease = () => {
     textInputRef.current?.blur()
-    updateRaiseValue(raiseValueRef.current - (0.5 * gameBigBlind))
+    isValueChangeAllowed && updateRaiseValue(raiseValueRef.current - (0.5 * gameBigBlind))
+  }
+
+  const onTextInputFocus = () => {
+    updateRaiseValue(raiseValueRef.current, true)
+    setEditing(true)
+  }
+
+  const onTextInputBlur = () => {
+    updateRaiseValue(raiseValueRef.current, false)
+    setEditing(false)
   }
 
   const setData = (data: ActionData) => {
@@ -251,7 +247,8 @@ export const PokerModalPlayerRaiseAction = observer(forwardRef((props:PokerModal
 
   const show = () => {
     isRaiseVisible.current = true
-    updateRaiseValue(raiseValueRef.current, true)
+    setStackBB(table.isStackBB)
+    updateRaiseValue(raiseValueRef.current)
     textInputRef.current?.blur()
     raiseActionRef.current?.setNativeProps({ display: 'flex', pointerEvents: 'auto', style: { position: 'absolute', opacity: 1 } })
   }
@@ -263,64 +260,62 @@ export const PokerModalPlayerRaiseAction = observer(forwardRef((props:PokerModal
   }
 
   useEffect(() => {
-    if (Device.isIOS) {
-      keyboardListeners.show = Keyboard.addListener('keyboardWillShow', onKeyboardShow)
-      keyboardListeners.hide = Keyboard.addListener('keyboardWillHide', onKeyboardHide)
-    } else {
-      keyboardListeners.show = Keyboard.addListener('keyboardDidShow', onKeyboardShow)
-      keyboardListeners.hide = Keyboard.addListener('keyboardDidHide', onKeyboardHide)
-    }
 
-    return () => {
-      keyboardListeners.show?.remove()
-      keyboardListeners.hide?.remove()
-    }
+    const keyboardHideListener = Keyboard.addListener(Device.isIOS ? 'keyboardWillHide' : 'keyboardDidHide', textInputRef.current?.blur)
+
+    return () => keyboardHideListener?.remove()
+
   }, [])
 
   useImperativeHandle(ref, () => ({ show, hide, setData, isRaiseActionVisible, updateStack }))
 
   return (
     <View ref={raiseActionRef} style={styles.Container}>
-      <CustomPressable animated={false} onPress={onCloseModal}>
+      <CustomPressable animated={false} onPress={onCloseModal} style={styles.Backdrop}>
         <View style={styles.SubContainer}>
           <View style={styles.ButtonContainer}>
             <View style={styles.RaiseMultipleContainer}>
               <PresetLabels table={table} actionData={actionData.current} onPresetButtonPress={updateRaiseValue} />
             </View>
-            <TouchableWithoutFeedback onPress={onTextInputContainerPress}>
               <View style={styles.RaiseContainer}>
-                <View style={styles.SliderTextContainer}>
-                  <CustomReanimatedTextInput
-                    ref={textInputRef}
-                    testID="game-table-raise-bar-input"
-                    keyboardType={'number-pad'}
-                    returnKeyType={'done'}
-                    style={styles.InputContainer}
-                    onChangeText={onChangeText}
-                    underlineColorAndroid={null}
-                    editable={true}
-                    animatedProps={textInputAnimatedProps}
-                  />
-                   {raiseSuffix ? <CustomText style={styles.InputText}>{raiseSuffix}</CustomText> : null}
-                </View>
-                <View style={styles.SliderContainer}>
-                  <RangeSlider
-                    activeColor={colors.palette.blue}
-                    inActiveColor={colors.palette.grey36}
-                    horizontal={false}
-                    sliderMin={0}
-                    sliderMax={stepData.count}
-                    handleSize={25}
-                    barWidth={6}
-                    snapping={true}
-                    value={sliderValue}
-                    containerStyle={styles.Slider}
-                    onValueChange={onSliderValueChange}
-                    debounceDelay={0}
-                  />
-                </View>
+                <TouchableWithoutFeedback onPress={isValueChangeAllowed ? onTextInputContainerPress : null}>
+                  <View style={styles.SliderTextContainer}>
+                    <CustomReanimatedTextInput
+                      ref={textInputRef}
+                      testID="game-table-raise-bar-input"
+                      keyboardType={'number-pad'}
+                      returnKeyType={'done'}
+                      style={styles.InputContainer}
+                      onChangeText={onChangeText}
+                      underlineColorAndroid={null}
+                      editable={isValueChangeAllowed}
+                      onFocus={onTextInputFocus}
+                      onBlur={onTextInputBlur}
+                      animatedProps={textInputAnimatedProps}
+                    />
+                     {raiseSuffix ? <CustomText style={styles.InputText}>{raiseSuffix}</CustomText> : null}
+                  </View>
+                </TouchableWithoutFeedback>
+                <TouchableWithoutFeedback>
+                  <View style={styles.SliderContainer} pointerEvents={'box-none'}>
+                    <RangeSlider
+                      activeColor={colors.palette.blue}
+                      inActiveColor={colors.palette.grey36}
+                      horizontal={false}
+                      sliderMin={0}
+                      sliderMax={isValueChangeAllowed ? stepData.count : 1}
+                      handleSize={25}
+                      barWidth={6}
+                      snapping={true}
+                      value={isValueChangeAllowed ? sliderValue : 1}
+                      containerStyle={styles.Slider}
+                      onValueChange={onSliderValueChange}
+                      debounceDelay={0}
+                      disabled={!isValueChangeAllowed}
+                    />
+                  </View>
+                </TouchableWithoutFeedback>
               </View>
-            </TouchableWithoutFeedback>
             <CustomPressable useRn={true} animationType={AnimationType.OPACITY} onPress={onRaiseRequest} style={styles.ButtonRaise}>
               <CustomText style={styles.RaiseButtonTitle}>Raise</CustomText>
             </CustomPressable>

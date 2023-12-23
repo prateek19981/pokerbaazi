@@ -239,8 +239,8 @@ function getTurnInfo(this: TableConnector, response: any, currentUser: any) {
     result.check = this.parseBool(actionsValues.check)
 
     if (this.parseBool(actionsValues.raised)) {
-      result.raiseMin = actionsValues.scrollMinVal
-      result.raiseMax = actionsValues.scrollMaxVal
+      result.raiseMin = this.parseFloat(actionsValues.scrollMinVal)
+      result.raiseMax = this.parseFloat(actionsValues.scrollMaxVal)
     }
 
     result.roundMaxBet = source.roundMaxBet

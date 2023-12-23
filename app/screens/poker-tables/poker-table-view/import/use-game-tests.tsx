@@ -550,7 +550,19 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   }
 
   const testActionButtons = () => {
-    const params = { "callAmount": 10, "fold": true, "check": false, "allIn": null, "raiseMax": 960, "raiseMin": 30, "roundMaxBet": 20, "totalPotAmount": 30, "isPotOpen": true, "gameBigBlind": 10, "timestamp": null, "userStatus": "extraTime" }
+    const params = {
+      "callAmount": 10,
+      "fold": true,
+      "check": false,
+      "allIn": null,
+      "raiseMax": 960,
+      "userBalance": 960,
+      "raiseMin": 30,
+      "roundMaxBet": 20,
+      "totalPotAmount": 30,
+      "isPotOpen": true,
+      "gameBigBlind": 10,
+    }
     table.c.fireAnimationEvent('table-player-action-show', params)
   }
   const cachedButtons = useMemo(() => {
