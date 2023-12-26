@@ -50,7 +50,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
     initialScrollOffset: 0,
   }).current
 
-  const setActiveTabIndex = useRef((index, animated = true) => {
+  const setActiveTabIndex = useRef((index: number) => {
     activeIndex.value = index
     scrollX.value = -(index * width)
 
@@ -61,6 +61,12 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
   }).current
 
+  const setTabPositionData = useRef((index: number) => {
+    activeIndex.value = index
+    tabPositionData.activeIndex = index
+    onActiveIndexChange?.(tabPositionData.activeIndex)
+  }).current
+
   useEffect(() => {
 
     tabPositionData.initialScrollOffset = isCircularRequired ? width : 0
@@ -68,9 +74,9 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
     initialScrollOffset.value = tabPositionData.initialScrollOffset
 
     if (currentTabsLength.value > tabsData.length) {
-      setActiveTabIndex(Math.min(tabPositionData.activeIndex, tabsData.length - 1), false)
+      setActiveTabIndex(Math.min(tabPositionData.activeIndex, tabsData.length - 1))
     } else {
-      setActiveTabIndex(tabsData.length - 1, false)
+      setActiveTabIndex(tabsData.length - 1)
     }
     currentTabsLength.value = tabsData.length
 
@@ -132,9 +138,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
       const newIndex = (Math.round(-(scrollX.value / width)) + currentTabsLength.value) % currentTabsLength.value
       if (newIndex !== activeIndex.value) {
-        tabPositionData.activeIndex = newIndex
-        activeIndex.value = newIndex
-        runOnJS(onActiveIndexChange)(newIndex)
+        runOnJS(setTabPositionData)(newIndex)
       }
     }, [isCircularRequired])
 
