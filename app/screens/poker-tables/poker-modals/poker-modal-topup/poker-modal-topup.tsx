@@ -42,204 +42,203 @@ interface TopupDataRef {
 
 const SLIDER_OFFSET = 16
 
-const PokerModalTopupComponent = memo(
-  forwardRef((props: PokerModalTopUpProps, ref) => {
-    const { overrideTopUp, onTopUpPress, gameBigBlind, gameSmallBlind, gameId, isPracticeGame } = props
-    const addCashButtonWidth = isPracticeGame ? 110 : 85
+const PokerModalTopupComponent = forwardRef((props: PokerModalTopUpProps, ref) => {
+  const { overrideTopUp, onTopUpPress, gameBigBlind, gameSmallBlind, gameId, isPracticeGame } = props
+  const addCashButtonWidth = isPracticeGame ? 110 : 85
 
-    const navigation = useNavigation()
-    const store = useStores()
+  const navigation = useNavigation()
+  const store = useStores()
 
-    const topUpRef = useRef(null)
-    const inputRef = useRef(null)
-    const topUpMessageRef = useRef(null)
-    const sliderRef = useRef(null)
+  const topUpRef = useRef(null)
+  const inputRef = useRef(null)
+  const topUpMessageRef = useRef(null)
+  const sliderRef = useRef(null)
 
-    const loaderContainerRef = useRef<View>(null)
-    const loaderRef = useRef<ActivityIndicator>(null)
-    const errorTrueRef = useRef<View>(null)
-    const errorFalseRef = useRef<View>(null)
-    const addCashButtonRef = useRef<View>(null)
-    const overrideTopupRef = useRef<View>(null)
-    const emoticonRef = useRef<View>(null)
-    const minBuyInText = useRef(null)
-    const maxBuyInText = useRef(null)
-    const promoBalanceText = useRef(null)
-    const promoBalanceTextErrorCase = useRef(null)
-    const balanceTextRef = useRef(null)
-    const balanceContainerRef = useRef<View>(null)
+  const loaderContainerRef = useRef<View>(null)
+  const loaderRef = useRef<ActivityIndicator>(null)
+  const errorTrueRef = useRef<View>(null)
+  const errorFalseRef = useRef<View>(null)
+  const addCashButtonRef = useRef<View>(null)
+  const overrideTopupRef = useRef<View>(null)
+  const emoticonRef = useRef<View>(null)
+  const minBuyInText = useRef(null)
+  const maxBuyInText = useRef(null)
+  const promoBalanceText = useRef(null)
+  const promoBalanceTextErrorCase = useRef(null)
+  const balanceTextRef = useRef(null)
+  const balanceContainerRef = useRef<View>(null)
 
-    const [sliderWidth, setSliderWidth] = useState<number>(0)
-    const topUpData = useRef<TopupDataRef>({
-      minBuyIn: 0,
-      maxBuyIn: 0,
-      isTopUpAllowed: false,
-      sliderContent: '',
-      override: false,
-      errorCode: 0,
-    }).current
+  const [sliderWidth, setSliderWidth] = useState<number>(0)
+  const topUpData = useRef<TopupDataRef>({
+    minBuyIn: 0,
+    maxBuyIn: 0,
+    isTopUpAllowed: false,
+    sliderContent: '',
+    override: false,
+    errorCode: 0,
+  }).current
 
-    const setPromoBalanceText = useRef((value) => {
-      promoBalanceText.current?.setNativeProps({ text: `${value}` })
-      promoBalanceTextErrorCase.current?.setNativeProps({ text: `${value}` })
-    }).current
+  const setPromoBalanceText = useRef((value) => {
+    promoBalanceText.current?.setNativeProps({ text: `${value}` })
+    promoBalanceTextErrorCase.current?.setNativeProps({ text: `${value}` })
+  }).current
 
-    const setBalance = useRef((balance) => {
-      if (balance) {
-        balanceContainerRef.current && balanceContainerRef.current.setNativeProps({ display: 'flex' })
-        balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
-      } else {
-        balanceContainerRef.current && balanceContainerRef.current.setNativeProps({ display: 'none' })
-      }
-    }).current
-
-    const setTopUpInput = useRef((value) => {
-      inputRef.current?.setNativeProps({ text: `${value}` })
-    }).current
-
-    const setSliderContent = useRef((value) => {
-      topUpData.sliderContent = `${value}`
-    }).current
-
-    const hide = useRef(() => {
-      StatusBar.setHidden(true)
-      topUpRef.current?.hide()
-      loaderRef.current?.setNativeProps({ animating: false })
-      Keyboard.dismiss()
-    }).current
-
-    const closeModal = () => {
-      hide()
-      setTopUpInput(topUpData.maxBuyIn)
-      sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
-      setSliderContent(topUpData.maxBuyIn)
+  const setBalance = useRef((balance) => {
+    if (balance) {
+      balanceContainerRef.current && balanceContainerRef.current.setNativeProps({ display: 'flex' })
+      balanceTextRef.current?.setNativeProps({ text: `${convertNumberToCommasKLC(balance)}` })
+    } else {
+      balanceContainerRef.current && balanceContainerRef.current.setNativeProps({ display: 'none' })
     }
+  }).current
 
-    const setIsLoading = useRef((loading) => {
-      if (loading) {
-        loaderContainerRef.current?.setNativeProps({ display: 'flex' })
-        loaderRef.current?.setNativeProps({ animating: true })
-        errorFalseRef.current?.setNativeProps({ display: 'none' })
+  const setTopUpInput = useRef((value) => {
+    inputRef.current?.setNativeProps({ text: `${value}` })
+  }).current
+
+  const setSliderContent = useRef((value) => {
+    topUpData.sliderContent = `${value}`
+  }).current
+
+  const hide = useRef(() => {
+    StatusBar.setHidden(true)
+    topUpRef.current?.hide()
+    loaderRef.current?.setNativeProps({ animating: false })
+    Keyboard.dismiss()
+  }).current
+
+  const closeModal = () => {
+    hide()
+    setTopUpInput(topUpData.maxBuyIn)
+    sliderRef.current && sliderRef.current.setValue(topUpData.maxBuyIn)
+    setSliderContent(topUpData.maxBuyIn)
+  }
+
+  const setIsLoading = useRef((loading) => {
+    if (loading) {
+      loaderContainerRef.current?.setNativeProps({ display: 'flex' })
+      loaderRef.current?.setNativeProps({ animating: true })
+      errorFalseRef.current?.setNativeProps({ display: 'none' })
+      errorTrueRef.current?.setNativeProps({ display: 'none' })
+      addCashButtonRef.current?.setNativeProps({ display: 'none' })
+      emoticonRef.current?.setNativeProps({ display: 'none' })
+      overrideTopupRef.current?.setNativeProps({ display: 'none' })
+    } else {
+      loaderContainerRef.current?.setNativeProps({ display: 'none' })
+      loaderRef.current?.setNativeProps({ animating: false })
+
+      if (topUpData.isTopUpAllowed) {
+        errorFalseRef.current?.setNativeProps({ display: 'flex' })
         errorTrueRef.current?.setNativeProps({ display: 'none' })
         addCashButtonRef.current?.setNativeProps({ display: 'none' })
         emoticonRef.current?.setNativeProps({ display: 'none' })
         overrideTopupRef.current?.setNativeProps({ display: 'none' })
       } else {
-        loaderContainerRef.current?.setNativeProps({ display: 'none' })
-        loaderRef.current?.setNativeProps({ animating: false })
-
-        if (topUpData.isTopUpAllowed) {
-          errorFalseRef.current?.setNativeProps({ display: 'flex' })
-          errorTrueRef.current?.setNativeProps({ display: 'none' })
-          addCashButtonRef.current?.setNativeProps({ display: 'none' })
-          emoticonRef.current?.setNativeProps({ display: 'none' })
-          overrideTopupRef.current?.setNativeProps({ display: 'none' })
+        if (topUpData.errorCode === 105) {
+          closeModal()
+          store.ToasterStore.showSnackbar(
+            { status: SnackbarStatus.REQUESTED, error: 'pokerTable.topUpNotSitting' },
+            { priority: ToasterPriority.HIGH },
+          )
         } else {
-          if (topUpData.errorCode === 105) {
-            closeModal()
-            store.ToasterStore.showSnackbar(
-              { status: SnackbarStatus.REQUESTED, error: 'pokerTable.topUpNotSitting' },
-              { priority: ToasterPriority.HIGH },
-            )
-          } else {
-            errorTrueRef.current?.setNativeProps({ display: 'flex' })
-            errorFalseRef.current?.setNativeProps({ display: 'none' })
-            if (topUpData.errorCode === 101) {
-              addCashButtonRef.current?.setNativeProps({ display: 'flex' })
-              emoticonRef.current?.setNativeProps({ display: 'none' })
-              overrideTopupRef.current?.setNativeProps({ display: 'none' })
-              topUpMessageRef.current?.setNativeProps({ text: translate('pokerTable.topUpMinBalance') })
-            } else if (topUpData.errorCode === 104) {
-              addCashButtonRef.current?.setNativeProps({ display: 'flex' })
-              emoticonRef.current?.setNativeProps({ display: 'none' })
-              overrideTopupRef.current?.setNativeProps({ display: 'none' })
-              topUpMessageRef.current?.setNativeProps({ text: translate('pokerTable.topUpInsufficientFunds') })
-            } else if (topUpData.errorCode === 102) {
-              addCashButtonRef.current?.setNativeProps({ display: 'none' })
-              emoticonRef.current?.setNativeProps({ display: 'flex' })
-              overrideTopupRef.current?.setNativeProps({ display: 'none' })
-              topUpMessageRef.current?.setNativeProps({ text: translate('pokerTable.topUpMaxBuyIn') })
-            } else if (topUpData.override) {
-              addCashButtonRef.current?.setNativeProps({ display: 'none' })
-              emoticonRef.current?.setNativeProps({ display: 'none' })
-              overrideTopupRef.current?.setNativeProps({ display: 'flex' })
-              topUpMessageRef.current?.setNativeProps({ text: translate('pokerTable.topUpOverride') })
-            }
+          errorTrueRef.current?.setNativeProps({ display: 'flex' })
+          errorFalseRef.current?.setNativeProps({ display: 'none' })
+          if (topUpData.errorCode === 101) {
+            addCashButtonRef.current?.setNativeProps({ display: 'flex' })
+            emoticonRef.current?.setNativeProps({ display: 'none' })
+            overrideTopupRef.current?.setNativeProps({ display: 'none' })
+            topUpMessageRef.current?.setNativeProps({ text: translate('pokerTable.topUpMinBalance') })
+          } else if (topUpData.errorCode === 104) {
+            addCashButtonRef.current?.setNativeProps({ display: 'flex' })
+            emoticonRef.current?.setNativeProps({ display: 'none' })
+            overrideTopupRef.current?.setNativeProps({ display: 'none' })
+            topUpMessageRef.current?.setNativeProps({ text: translate('pokerTable.topUpInsufficientFunds') })
+          } else if (topUpData.errorCode === 102) {
+            addCashButtonRef.current?.setNativeProps({ display: 'none' })
+            emoticonRef.current?.setNativeProps({ display: 'flex' })
+            overrideTopupRef.current?.setNativeProps({ display: 'none' })
+            topUpMessageRef.current?.setNativeProps({ text: translate('pokerTable.topUpMaxBuyIn') })
+          } else if (topUpData.override) {
+            addCashButtonRef.current?.setNativeProps({ display: 'none' })
+            emoticonRef.current?.setNativeProps({ display: 'none' })
+            overrideTopupRef.current?.setNativeProps({ display: 'flex' })
+            topUpMessageRef.current?.setNativeProps({ text: translate('pokerTable.topUpOverride') })
           }
         }
       }
-    }).current
+    }
+  }).current
 
-    const setTopUpData = useRef(
-      (minBuyIn: number, maxBuyIn: number, isTopUpAllowed: boolean, override: boolean, topUpMessage: string, errorCode: number) => {
-        minBuyInText.current?.setNativeProps({ text: `${minBuyIn}` })
-        maxBuyInText.current?.setNativeProps({ text: `${maxBuyIn}` })
+  const setTopUpData = useRef(
+    (minBuyIn: number, maxBuyIn: number, isTopUpAllowed: boolean, override: boolean, topUpMessage: string, errorCode: number) => {
+      minBuyInText.current?.setNativeProps({ text: `${minBuyIn}` })
+      maxBuyInText.current?.setNativeProps({ text: `${maxBuyIn}` })
 
-        topUpData.minBuyIn = minBuyIn
-        topUpData.maxBuyIn = maxBuyIn
-        topUpData.sliderContent = `${maxBuyIn}`
-        sliderRef.current && sliderRef.current.setValue(maxBuyIn)
-        topUpData.isTopUpAllowed = isTopUpAllowed
-        topUpData.override = override
-        topUpData.errorCode = errorCode
+      topUpData.minBuyIn = minBuyIn
+      topUpData.maxBuyIn = maxBuyIn
+      topUpData.sliderContent = `${maxBuyIn}`
+      sliderRef.current && sliderRef.current.setValue(maxBuyIn)
+      topUpData.isTopUpAllowed = isTopUpAllowed
+      topUpData.override = override
+      topUpData.errorCode = errorCode
 
-        topUpMessageRef.current && topUpMessageRef.current.setNativeProps({ text: topUpMessage })
-      },
-    ).current
+      topUpMessageRef.current && topUpMessageRef.current.setNativeProps({ text: topUpMessage })
+    },
+  ).current
 
-    const show = () => {
-      topUpRef?.current && topUpRef.current.show()
+  const show = () => {
+    topUpRef?.current && topUpRef.current.show()
+  }
+
+  useImperativeHandle(ref, () => ({
+    show,
+    hide,
+    setTopUpInput,
+    setSliderContent,
+    setIsLoading,
+    setBalance,
+    setTopUpData,
+    setPromoBalanceText,
+  }))
+
+  const validateTopUpAmount = () => {
+    if (parseInt(topUpData.sliderContent) < topUpData.minBuyIn) {
+      topUpData.sliderContent = String(topUpData.minBuyIn)
+    } else if (parseInt(topUpData.sliderContent) > topUpData.maxBuyIn) {
+      topUpData.sliderContent = String(topUpData.maxBuyIn)
     }
 
-    useImperativeHandle(ref, () => ({
-      show,
-      hide,
-      setTopUpInput,
-      setSliderContent,
-      setIsLoading,
-      setBalance,
-      setTopUpData,
-      setPromoBalanceText,
-    }))
+    inputRef.current && inputRef.current.setNativeProps({ text: `${topUpData.sliderContent}` })
+    sliderRef.current && sliderRef.current.setValue(parseInt(topUpData.sliderContent))
+  }
 
-    const validateTopUpAmount = () => {
-      if (parseInt(topUpData.sliderContent) < topUpData.minBuyIn) {
-        topUpData.sliderContent = String(topUpData.minBuyIn)
-      } else if (parseInt(topUpData.sliderContent) > topUpData.maxBuyIn) {
-        topUpData.sliderContent = String(topUpData.maxBuyIn)
-      }
+  const setSliderValue = (value: number) => {
+    setSliderContent(value)
+    inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
+  }
 
-      inputRef.current && inputRef.current.setNativeProps({ text: `${topUpData.sliderContent}` })
-      sliderRef.current && sliderRef.current.setValue(parseInt(topUpData.sliderContent))
-    }
+  const changeText = (value: string | any | ((prevState: string) => string)) => {
+    value = value.replace(/[^0-9]/g, '')
+    value = value ? parseInt(value) : ''
 
-    const setSliderValue = (value: number) => {
+    if (value !== '') {
       setSliderContent(value)
-      inputRef.current && inputRef.current.setNativeProps({ text: `${value}` })
+      sliderRef.current.setValue(value)
     }
 
-    const changeText = (value: string | any | ((prevState: string) => string)) => {
-      value = value.replace(/[^0-9]/g, '')
-      value = value ? parseInt(value) : ''
+    setSliderValue(value)
+  }
 
-      if (value !== '') {
-        setSliderContent(value)
-        sliderRef.current.setValue(value)
-      }
-
-      setSliderValue(value)
+  const goToAddCash = () => {
+    closeModal()
+    if (isPracticeGame) {
+      store.CashierStore.claimPracticeChips()
+    } else {
+      PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.TOP_UP_MODAL)
     }
+  }
 
-    const goToAddCash = () => {
-      closeModal()
-      if (isPracticeGame) {
-        store.CashierStore.claimPracticeChips()
-      } else {
-        PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.TOP_UP_MODAL)
-      }
-    }
-
-    return (
+  return (
       <SwipeModal
         tag={'PokerModalTopUp'}
         ref={topUpRef}
@@ -401,9 +400,8 @@ const PokerModalTopupComponent = memo(
           </View>
         </CustomPressable>
       </SwipeModal>
-    )
-  }),
-)
+  )
+})
 
 export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => {
   const store = useStores()
@@ -475,6 +473,11 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
       topUpModalRef.current && topUpModalRef.current.setPromoBalanceText('')
     }
 
+    const table = store.PokerTables.activeTable.newGameEngine ? store.PokerTables.activeTable : store.PokerTables.activeTable.c
+    const topUpData = await table.getUserTopUpAvailability(userSeatId, 0)
+
+    if (topUpData?.success) updateModalUI(topUpData)
+
     setData({
       gameBigBlind,
       gameSmallBlind,
@@ -482,11 +485,6 @@ export const PokerModalTopup = forwardRef((props: PokerModalTopupProps, ref) => 
       isPracticeGame: isPracticeGame || !Device.isFull,
     })
 
-    const table = store.PokerTables.activeTable.newGameEngine ? store.PokerTables.activeTable : store.PokerTables.activeTable.c
-    const topUpData = await table.getUserTopUpAvailability(userSeatId, 0)
-    if (topUpData?.success) {
-      topUpData && updateModalUI(topUpData)
-    }
   }
 
   const hide = () => {
