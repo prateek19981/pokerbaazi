@@ -1,4 +1,5 @@
 import { TableConnector } from '@services'
+import { WinnerPopupType } from '../../../../screens/poker-tables/poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 
 function processBountyDetails(this: TableConnector, response: any) {
   const lobbyConnector = this.getLobbyConnector()
@@ -7,16 +8,16 @@ function processBountyDetails(this: TableConnector, response: any) {
   const source = response.classObj
 
   const bountyDetails = {
-    earnedBountyAmount: this.parseFloat(source.bountyAmount),
-    eliminatedUsersCount: this.parseInt(source.playerCount),
+    bounty: this.parseFloat(source.bountyAmount),
+    participants: this.parseInt(source.playerCount),
     gameHandId: this.parseInt(source.playGroupId),
-    isBounty: true,
-    timestamp: null
+    winnerPopupType: WinnerPopupType.BOUNTY_WIN
   }
 
   // Animation event
   // Bounty modal is hide manually
-  this.fireAnimationEvent('table-tourney-bounty-show', bountyDetails)
+  this.fireAnimationEvent('table-tournament-winner-popup-show', bountyDetails)
+  // this.fireAnimationEvent('table-tourney-bounty-show', bountyDetails)
   this.fireAnimationEvent('table-deal-making-list-hide', {})
 
 }

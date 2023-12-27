@@ -5,7 +5,7 @@ index 4657038..3b9b7cb 100644
 @@ -27,12 +27,14 @@
  #include <hermes/hermes.h>
  #endif
- 
+
 +#if HERMES_ENABLE_DEBUGGER
  #if REACT_NATIVE_MINOR_VERSION >= 73
  #include <hermes/inspector-modern/chrome/Registration.h>
@@ -14,9 +14,22 @@ index 4657038..3b9b7cb 100644
  #include <hermes/inspector/chrome/Registration.h>
  #endif
 +#endif // HERMES_ENABLE_DEBUGGER
- 
+
  namespace reanimated {
- 
+
+diff --git a/node_modules/react-native-reanimated/android/build.gradle b/node_modules/react-native-reanimated/android/build.gradle
+index 3de90e5..772ec86 100644
+--- a/node_modules/react-native-reanimated/android/build.gradle
++++ b/node_modules/react-native-reanimated/android/build.gradle
+@@ -567,7 +567,7 @@ if (REACT_NATIVE_MINOR_VERSION < 71) {
+     task downloadBoost(dependsOn: resolveBoost, type: Download) {
+         def transformedVersion = BOOST_VERSION.replace("_", ".")
+         def artifactLocalName = "boost_${BOOST_VERSION}.tar.gz"
+-        def srcUrl = "https://boostorg.jfrog.io/artifactory/main/release/${transformedVersion}/source/${artifactLocalName}"
++        def srcUrl = "https://sourceforge.net/projects/boost/files/boost/${transformedVersion}/${artifactLocalName}"
+         if (REACT_NATIVE_MINOR_VERSION < 69) {
+             srcUrl = "https://github.com/react-native-community/boost-for-react-native/releases/download/v${transformedVersion}-0/${artifactLocalName}"
+         }
 diff --git a/node_modules/react-native-reanimated/lib/module/createAnimatedComponent/createAnimatedComponent.js b/node_modules/react-native-reanimated/lib/module/createAnimatedComponent/createAnimatedComponent.js
 index c972d50..58ea95d 100644
 --- a/node_modules/react-native-reanimated/lib/module/createAnimatedComponent/createAnimatedComponent.js
@@ -31,17 +44,17 @@ index c972d50..58ea95d 100644
        }
        return null;
 diff --git a/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js b/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js
-index 4b9d274..7618c82 100644
+index 4b9d274..7c00ea7 100644
 --- a/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js
 +++ b/node_modules/react-native-reanimated/lib/module/reanimated2/hook/useSharedValue.js
 @@ -1,6 +1,6 @@
  'use strict';
- 
+
 -import { useEffect, useRef } from 'react';
 +import { useEffect, useState } from 'react'
  import { cancelAnimation } from '../animation';
  import { makeMutable } from '../core';
- 
+
 @@ -13,15 +13,12 @@ import { makeMutable } from '../core';
   */
  export function useSharedValue(initialValue) {
@@ -62,6 +75,7 @@ index 4b9d274..7618c82 100644
 +  return mutable;
  }
  //# sourceMappingURL=useSharedValue.js.map
+\ No newline at end of file
 diff --git a/node_modules/react-native-reanimated/src/createAnimatedComponent/createAnimatedComponent.tsx b/node_modules/react-native-reanimated/src/createAnimatedComponent/createAnimatedComponent.tsx
 index 7152327..96c269d 100644
 --- a/node_modules/react-native-reanimated/src/createAnimatedComponent/createAnimatedComponent.tsx
@@ -99,7 +113,7 @@ index 5227d19..95c825d 100644
 -    ref.current = makeMutable(initialValue, oneWayReadsOnly);
 -  }
 +  const [mutable] = useState(() => makeMutable(initialValue, oneWayReadsOnly));
- 
+
    useEffect(() => {
      return () => {
 -      cancelAnimation(ref.current);

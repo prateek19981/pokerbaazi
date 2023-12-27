@@ -10,7 +10,6 @@ import { useGamePoints } from './import/use-game-points'
 import { useGameModals } from './import/use-game-modals'
 import { useGameBlocks } from './import/use-game-blocks'
 import { useGameEvents } from './import/use-game-events'
-import { useGameTests } from './import/use-game-tests'
 
 import { tableBackgrounds, tableDesks } from './assets'
 
@@ -32,6 +31,7 @@ import { TableTopUpButton } from './components/table-top-up-button/table-top-up-
 import { translate } from '@translate'
 import { colors } from '@theme'
 import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
+import { useGameTests } from './import/use-game-tests'
 
 const PERIMETER_POINTS_COUNT = 100
 
@@ -494,7 +494,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
         <TableChatButton sharedComponents={sharedComponents} table={table}/>
         <TableTopUpButton ref={(ref) => { sharedComponents.topUpButton.current[roomId] = ref }} sharedComponents={sharedComponents} table={table} />
         {table?.isTableAllInFold ? <TableRemoveChipsButton table={table} /> : null}
-        {Device.isDebug ? <TableDebugButtons table={table} points={points} blocks={blocks} modals={modals}/> : null}
+        <TableDebugButtons table={table} points={points} blocks={blocks} modals={modals}/>
       </CustomPressable>
 
       {modals.renderModals()}

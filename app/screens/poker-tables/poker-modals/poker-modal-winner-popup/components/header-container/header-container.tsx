@@ -7,10 +7,10 @@ import { View } from 'react-native'
 import { images } from '@utils'
 
 const HeaderContainerComponent: FunctionComponent<HeaderContainerProps> = (props) => {
-  const { headerText } = props
+  const { headerText, isTicket = false, isTourney = false } = props
 
   return (
-    <View style={styles.HeaderContainer}>
+    <View style={[styles.HeaderContainer, isTourney && styles.TourneyHeaderContainer, isTicket && styles.TicketHeaderContainer]}>
       <CustomImage style={styles.Supporters} source={images.image_winner_supporter_left} />
       <CustomText style={styles.HeaderText}>{headerText}</CustomText>
       <CustomImage style={styles.Supporters} source={images.image_winner_supporter_right} />

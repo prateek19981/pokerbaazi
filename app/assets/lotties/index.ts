@@ -10,6 +10,10 @@ export const Lotties = {
   WinnerPopupChip: require('./dot-lottie/poker-table/modals/winner-popup/winner-popup-chip.lottie'),
   WinnerPopupTrophy: require('./dot-lottie/poker-table/modals/winner-popup/winner-popup-trophy.lottie'),
   WinnerPopupGCeleb: require('./dot-lottie/poker-table/modals/winner-popup/winner-popup-golden-celebration.lottie'),
+  WinnerPopupTCeleb: require('./dot-lottie/poker-table/modals/winner-popup/winner-popup-tourney-celebration.lottie'),
+  WinnerPopupTRank1: require('./dot-lottie/poker-table/modals/winner-popup/winner-popup-tourney-rank-1.lottie'),
+  WinnerPopupTRank2: require('./dot-lottie/poker-table/modals/winner-popup/winner-popup-tourney-rank-2.lottie'),
+  WinnerPopupTRank3: require('./dot-lottie/poker-table/modals/winner-popup/winner-popup-tourney-rank-3.lottie'),
 
   /**  Emoji */
   Emoji0: require('./dot-lottie/emojis/emoji-lottie-0.lottie'),

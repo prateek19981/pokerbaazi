@@ -151,7 +151,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalUserActionRaise) && <PokerModalPlayerRaiseAction ref={modals.raiseAction} table={table} onCloseModal={showMainActions} />}
 
       {/** Modals */}
-      {(Device.isRelease || gameTableComponentsConfig.modalWinnerPopup) && table.newGameEngine && !table.isTableAllInFold && <PokerModalWinnerPopup ref={modals.winnerPopup} table={table} />}
       {(Device.isRelease || gameTableComponentsConfig.modalTourneyBreak) && table.isTourney && <PokerModalTourneyBreak ref={modals.tourneyBreak}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalDeal) && table.isTourney && <PokerModalDeal ref={modals.deal} table={table} modals={modals}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalBuyIn) && !table.isTourney && !table.isZoom && <PokerModalBuyIn ref={modals.buyIn} table={table} sharedComponents={sharedComponents}/>}
@@ -159,6 +158,7 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalAddOnModal) && table.isTourney && <PokerModalAddon ref={modals.addOn} table={table}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalWinnerModal) && table.isTourney && <PokerModalWinner ref={modals.bounty} />}
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalCommon ref={modals.commonMessage} table={table} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalWinnerPopup) && (table.newGameEngine || table.isTourney) && !table.isTableAllInFold && <PokerModalWinnerPopup ref={modals.winnerPopup} table={table} />}
 
     </>
   ), [])

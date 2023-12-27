@@ -25,7 +25,7 @@ const PotWinnerComponent: FunctionComponent<PotWinnerProps> = (props) => {
 
   return (
     <>
-      <CustomLottieView ref={lottieRef} style={styles.Chip} source={Lotties.WinnerPopupChip} autoPlay={false} loop={false} />
+      <CustomLottieView ref={lottieRef} style={styles.Chip} onAnimationLoaded={() => lottieRef?.current?.play()} source={Lotties.WinnerPopupChip} autoPlay={false} loop={false} />
       <View style={styles.CoinsContainer}>
         <CustomImage style={styles.Coins} source={images.image_winner_coins_left} />
         <CustomImage style={styles.Coins} source={images.image_winner_coins_right} />

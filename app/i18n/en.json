@@ -466,6 +466,15 @@
     "searchPlaceholderEntries": "Search Player"
   },
 
+  "tourneyWinnerMessages": {
+    "tourneyWinner": "Hi! Big News - I just scooped up a sweet win at poker worth ₹__AMOUNT__💸 on PokerBaazi. You too can win 💰Crores💰 worth of Rewards every month!!\nGive it a try using this referral link __DOWNLOAD_LINK__",
+    "tourneyPlayer": "I just participated in a poker tournament on PokerBaazi. It was fierce yet fun, a great boost to adrenaline🙌. You too can play & win 💰Crores💰 worth of Rewards every month!!\nGive it a try using this referral link __DOWNLOAD_LINK__",
+    "satelliteWinner": "Hi! Big News - I just whipped an Entry Ticket🎫 to a poker tournament on PokerBaazi. You too can play & win 💰Crores💰 worth of Rewards every month!!\nGive it a try using this referral link __DOWNLOAD_LINK__",
+    "satellitePlayer": "I just participated in a poker tournament on PokerBaazi. It was fierce yet fun, a great boost to adrenaline🙌. You too can play & win from a prize pool of 💰crores💰 every month!!\nGive it a try using this referral link __DOWNLOAD_LINK__",
+    "freerollWinner": "Hi! Big News - I just pulled off a sweet win at poker worth 💰₹__AMOUNT__💰 by participating in Freeroll Tournament on PokerBaazi, and guess what? It was for Free!! You can try & win too💵🤑, give it a try using this referral link __DOWNLOAD_LINK__",
+    "freerollPlayer": "I just participated in a Free Entry poker tournament on PokerBaazi. It was fierce yet fun, a great boost to adrenaline🙌. You too can play & win from a prize pool of lacs every month!!\nGive it a try using this referral link __DOWNLOAD_LINK__"
+  },
+
   "pokerTable": {
     "joinWaitlist": "Join waitlist",
     "topUp": "Top-up",

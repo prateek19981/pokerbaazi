@@ -8,6 +8,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
   } as ViewStyle,
 
+  TourneyHeaderContainer: {
+    marginBottom: -10,
+  } as ViewStyle,
+
+  TicketHeaderContainer: {
+    marginVertical: 10,
+  } as ViewStyle,
+
   Supporters: {
     height: 6,
     width: 40,
@@ -19,7 +27,8 @@ export const styles = StyleSheet.create({
     textTransform: 'uppercase',
     textAlign: 'center',
     color: colors.palette.white,
-    marginVertical: 24,
+    marginVertical: 12,
     marginHorizontal: 10,
   } as TextStyle,
+
 })

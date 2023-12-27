@@ -3,6 +3,8 @@ import { translate } from '@translate'
 import { TOURNEY_MESSAGES } from '@constants'
 
 import { convertNumberToCommasKLC } from '../../../../utils'
+import { WinnerPopupType } from '../../../../screens/poker-tables/poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
+import { topRanks } from '@screens'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
 
@@ -12,7 +14,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
   const hideMessageState: any = { }
   const message = this.parseString(source.message)
   const messageId = this.parseInt(source.messageId)
-
+  console.log('source', JSON.stringify(source, null, 4))
   gameState.gameTableMessagesDetails = {
     id: messageId,
     headerLabel: 'Info',
@@ -36,14 +38,26 @@ function processTourneyMessage(this: TableConnector, response: any) {
     gameState.gameTableMessagesDetails.isAddOn = this.parseInt(source.breakType) === 2
 
   } else if (messageId === TOURNEY_MESSAGES.WINNER) {
+    const rank = this.parseInt(source.rank)
+    let winnerPopupType = WinnerPopupType.NONE
+
+    if (topRanks.includes(rank)) {
+      winnerPopupType = WinnerPopupType.TOURNAMENT_WINNER
+    } else {
+      winnerPopupType = WinnerPopupType.TOURNAMENT_BUST_OUT
+    }
 
     const winnerDetails: any = {
-      rank: this.parseInt(source.rank),
+      rank,
       prize: source.prize,
       isBounty: false,
+      bounty: source.totalUserBounty,
+      participants: source.totalTournamentParticipants,
       isChildTournament: source.prizeCoinTypeId === 8,
-      isSattyTicketRefund: this.parseBool(source.isSattyTicketRefund)
+      isSattyTicketRefund: this.parseBool(source.isSattyTicketRefund),
+      winnerPopupType
     }
+
     if (winnerDetails.isChildTournament || winnerDetails.isSattyTicketRefund) {
       winnerDetails.ticketTournamentName = source.tournamentName
       winnerDetails.ticketTournamentStartTime = source.tournamentTimestamp
@@ -232,7 +246,8 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
   // Show tourney winner
   if (gameState.showTourneyWinner) {
-    this.fireAnimationEvent('table-tourney-winner-show', gameState)
+    this.fireAnimationEvent('table-tournament-winner-popup-show', { ...gameState.gameTourneyWinnerDetails })
+    // this.fireAnimationEvent('table-tourney-winner-show', gameState)
     this.fireAnimationEvent('table-deal-making-action-hide', {})
     this.fireAnimationEvent('table-deal-making-list-hide', {})
   }

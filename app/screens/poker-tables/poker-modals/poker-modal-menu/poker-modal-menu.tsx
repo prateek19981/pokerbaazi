@@ -25,6 +25,7 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 import { MODAL_WIDTH } from '../constants'
 import { styles } from './poker-modal-menu.styles'
 import { PokerGameUtils } from '../../poker-table-main/utils'
+import { topRanks } from '../'
 
 const MODAL_CLOSING_DURATION = 200
 
@@ -55,7 +56,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
   const straddleImageRef = useRef<CustomImageRef>(null)
   const ritImageRef = useRef<CustomImageRef>(null)
 
-  const tourneyOptionRef = useRef<Array<{view: View, image: CustomImageRef}>>([1, 2, 3].map(() => ({
+  const tourneyOptionRef = useRef<Array<{view: View, image: CustomImageRef}>>(topRanks.map(() => ({
     view: null,
     image: null,
   }))).current

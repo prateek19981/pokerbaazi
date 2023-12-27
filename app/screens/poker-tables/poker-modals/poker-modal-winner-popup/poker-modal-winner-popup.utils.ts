@@ -67,20 +67,26 @@ export const PokerModalWinnerPopupUtils = {
     }
   },
 
-  share: async (store, viewShotRef, winnerData) => {
+  share: async (store, viewShotRef, event, message) => {
     try {
-      trackEventCleverTap(winnerData.handStrength ? TRACK_EVENTS.WINNER_HAND_STRENGTH_POPUP : TRACK_EVENTS.WINNER_BIG_POT_POPUP,
+      trackEventCleverTap(event,
         store.AuthStore, {
           action: 'shared'
         }
       )
       const uri = await PokerModalWinnerPopupUtils.captureViewShot(viewShotRef)
       if (uri) {
-        const shareData = { message: winnerData.handStrength ? `` : ``, }
-        await RNShare.open({ url: uri, ...shareData })
+        const shareData = {
+          url: uri,
+          message,
+          title: 'PokerBaazi.com',
+          subject: 'PokerBaazi Winner',
+          type: 'image/jpeg',
+        }
+        await RNShare.open(shareData)
       }
     } catch (e) {
-
+      console.log('error in sharing', e)
     }
   }
 }

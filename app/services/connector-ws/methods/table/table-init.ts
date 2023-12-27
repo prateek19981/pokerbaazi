@@ -1,7 +1,9 @@
 import { translate } from '@translate'
-import { CARD_SUITS, COIN_TYPE, FLOP_STATE, GAME_ID, NUMBER_OF_CARDS } from '@constants'
+import { CARD_SUITS, COIN_TYPE, FLOP_STATE, GAME_ID, NUMBER_OF_CARDS, TOURNEY_MESSAGES } from '@constants'
 import { Logger, ErrorHandler } from '@services'
 import { TableConnector } from '../../connector'
+import { WinnerPopupType } from '../../../../screens/poker-tables/poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
+import { topRanks } from '@screens'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
 
@@ -442,11 +444,11 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
     gameTableMessagesDetails.headerLabel = 'Info'
     gameTableMessagesDetails.time = null
 
-    if (messageId === 301) {
+    if (messageId === TOURNEY_MESSAGES.IGNORE) {
 
       // Ignore response with messageId 301
 
-    } else if (messageId === 306 || messageId === 307) {
+    } else if (messageId === TOURNEY_MESSAGES.BREAK_TIME || messageId === TOURNEY_MESSAGES.BREAK_TIME_2) {
 
       showTableMessages = false
       showTourneyBreak = true
@@ -454,18 +456,32 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
       tourneyBreakTimer = (this.parseInt(source.remainingMinutes) + this.parseInt(source.remainingSeconds) / 60) || null
       gameTableMessagesDetails.isAddOn = this.parseInt(source.breakType) === 2
 
-    } else if (messageId === 308) {
+    } else if (messageId === TOURNEY_MESSAGES.WINNER) {
+      const rank = this.parseInt(source.rank)
+      let winnerPopupType = WinnerPopupType.NONE
+
+      if (topRanks.includes(rank)) {
+        winnerPopupType = WinnerPopupType.TOURNAMENT_WINNER
+      } else {
+        winnerPopupType = WinnerPopupType.TOURNAMENT_BUST_OUT
+      }
 
       if (this.parseInt(source.prize) || source.prizeCoinTypeId === 8) {
         showTourneyWinner = true
-        gameTourneyWinnerDetails.rank = source.rank
+        gameTourneyWinnerDetails.rank = rank
         gameTourneyWinnerDetails.prize = source.prize
         gameTourneyWinnerDetails.isBounty = false
         gameTourneyWinnerDetails.isChildTournament = source.prizeCoinTypeId === 8
+        gameTourneyWinnerDetails.winnerPopupType = winnerPopupType
+        gameTourneyWinnerDetails.bounty = source.totalUserBounty
+        gameTourneyWinnerDetails.participants = source.totalTournamentParticipants
 
         if (gameTourneyWinnerDetails.isChildTournament) {
           gameTourneyWinnerDetails.ticketTournamentName = source.tournamentName
           gameTourneyWinnerDetails.ticketTournamentStartTime = source.tournamentTimestamp
+          gameTourneyWinnerDetails.serverUrl = source.serverUrl
+          gameTourneyWinnerDetails.serverId = source.serverId
+          gameTourneyWinnerDetails.tournamentId = source.tournamentId
         }
       } else {
         gameTableMessagesDetails.headerLabel = ''
@@ -476,43 +492,43 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
     } else {
 
-      if (messageId === 302) {
+      if (messageId === TOURNEY_MESSAGES.TABLE_CLOSED) {
 
         gameTableMessagesDetails.hideMessage = false
         gameTableMessagesDetails.message = 'Table closed'
 
-      } else if (messageId === 304) {
+      } else if (messageId === TOURNEY_MESSAGES.FINISHED) {
 
         gameTableMessagesDetails.hideMessage = false
         gameTableMessagesDetails.message = 'Tournament finished'
 
-      } else if (messageId === 305) {
+      } else if (messageId === TOURNEY_MESSAGES.BREAK_STARTING) {
         gameTableMessagesDetails.hideMessage = true // Hide this message when break starts, so not passing time here
         gameTableMessagesDetails.message = 'Break will start when hands on all tables are finished'
 
-      } else if (messageId === 309) {
+      } else if (messageId === TOURNEY_MESSAGES.HAND_STARTING) {
         gameTableMessagesDetails.headerLabel = ''
         gameTableMessagesDetails.hideMessage = true
         gameTableMessagesDetails.message = message
         gameTableMessagesDetails.time = Number(message.match(/\d+/)[0] || 0) * 1000
 
-      } else if (messageId === 310) {
+      } else if (messageId === TOURNEY_MESSAGES.CANCELLED) {
 
         gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.tournamentCancelled`)
         gameTableMessagesDetails.hideMessage = false
         gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentCancelledDesc`)
 
-      } else if (messageId === 312) {
+      } else if (messageId === TOURNEY_MESSAGES.RESCHEDULED) {
         gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.tournamentReschedule`)
         gameTableMessagesDetails.hideMessage = false
         gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentRescheduleDesc`)
 
-      } else if (messageId === 313) {
+      } else if (messageId === TOURNEY_MESSAGES.TIMES_UP) {
         gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.tournamentTimesUp`)
         gameTableMessagesDetails.hideMessage = false
         gameTableMessagesDetails.message = translate(`tableTourneyMessages.tournamentTimesUpDesc`)
 
-      } else if (messageId === 315) {
+      } else if (messageId === TOURNEY_MESSAGES.IN_THE_MONEY) {
 
         gameTableMessagesDetails.hideMessage = true
         gameTableMessagesDetails.message = 'In the money'
@@ -522,7 +538,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
         this.fireAnimationEvent('table-emoji-show', emojiState)
 
-      } else if (messageId === 317) {
+      } else if (messageId === TOURNEY_MESSAGES.MULTI_DAY_LAST_LEVEL) {
         gameTableMessagesDetails.hideMessage = false
         gameTableMessagesDetails.message = translate(`tableTourneyMessages.multiDayLastLevel`)
       }
@@ -1022,7 +1038,8 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
 
   // Show/Hide tourney winner
   if (tourneyMessage.showTourneyWinner) {
-    this.fireAnimationEvent('table-tourney-winner-show', tourneyMessage)
+    this.fireAnimationEvent('table-tournament-winner-popup-show', { ...tourneyMessage, winnerPopupType: WinnerPopupType.TOURNAMENT_WINNER })
+    // this.fireAnimationEvent('table-tourney-winner-show', tourneyMessage)
   }
 
   // Show/Hide addOn button

@@ -12,6 +12,7 @@ import { AnimatedPoint, FloatingPoint, PlayerPoints, SeatShiftAnimationType, Sta
 import { getPointCoordinates } from './use-game-points-native'
 import { LayoutType } from './use-game-points-layout'
 import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
+import { CustomButton } from '@components'
 
 let userSeatId = 0
 
@@ -583,11 +584,149 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     smallBlind: 100,
     bigBlind: 200,
     gameId: 17,
-    minWinInBBByGameId: 200,
     winnerPopupType: WinnerPopupType.BIG_POT
   }
 
+  const tournamentWinner1: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+    winAmount: 20000,
+    participants: 255,
+    rank: 1,
+    gameId: 1,
+    bounty: 1200,
+    winnerPopupType: WinnerPopupType.TOURNAMENT_WINNER
+  }
+
+  const tournamentWinner2: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+    winAmount: 20000,
+    participants: 255,
+    rank: 2,
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.TOURNAMENT_WINNER
+  }
+
+  const tournamentWinner3: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+    winAmount: 20000,
+    participants: 255,
+    rank: 3,
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.TOURNAMENT_WINNER
+  }
+
+  const boWithMoney: any = {
+    tournamentName: '(RE Satty) 500X Daily',
+    winAmount: 20000,
+    participants: 255,
+    rank: 10,
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
+  }
+
+  const boWithMoney2: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+    winAmount: 20000,
+    participants: 255,
+    rank: 125,
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
+  }
+
+  const boWithOutMoney: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+    winAmount: 0,
+    participants: 255,
+    rank: 1254,
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
+  }
+
+  const boWithTicket: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac Daily',
+    winAmount: 0,
+    participants: 255,
+    rank: 12545,
+    ticket: {
+      name: '(RE Satty) 500X Daily 1 lac',
+      date: '26th June, 20:30',
+      serverUrl: 'null',
+      serverId: 0,
+      tournamentId: 1
+    },
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
+  }
+
+  const boWithTicket2: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+    winAmount: 0,
+    participants: 255,
+    rank: 12543,
+    bounty: 0,
+    ticket: {
+      name: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+      date: '26th June, 20:30',
+      serverUrl: 'null',
+      serverId: 0,
+      tournamentId: 1
+    },
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
+  }
+
+  const boWithBounty: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+    winAmount: 20000,
+    participants: 255,
+    rank: 125,
+    bounty: 12000,
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
+  }
+
+  const immediateBounty: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+    participants: 23,
+    bounty: 120,
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.BOUNTY_WIN
+  }
+
+  const sngWinner1: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+    winAmount: 20000,
+    participants: 0,
+    bounty: 0,
+    rank: 1,
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.SIT_N_GO
+  }
+
+  const sngWinner: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+    winAmount: 20000,
+    participants: 0,
+    bounty: 0,
+    rank: 3,
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.SIT_N_GO
+  }
+
+  const sngOutOfMoney: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+    winAmount: 0,
+    participants: 0,
+    bounty: 0,
+    rank: 2,
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.SIT_N_GO
+  }
+
   const winnerPopupShow = (data) => {
+    // modals.tourneyBreak?.current?.show({ message: 'Showing message' })
+    // modals.tourneyMessage?.current?.show({ message: 'Showing message' })
+    // modals.gameMessage?.current?.show({ message: 'Showing message' })
     modals.winnerPopup?.current?.show(data)
   }
 
@@ -608,8 +747,21 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(bigRank)} title="Winner Big Rank" /> */}
-          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(bigPot)} title="Winner Big Pot" /> */}
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(bigRank)} title="Winner Big Rank" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(bigPot)} title="Winner Big Pot" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(tournamentWinner1)} title="Tourney Winner 1" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(tournamentWinner2)} title="Tourney Winner 2" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(tournamentWinner3)} title="Tourney Winner 3" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(boWithMoney)} title="Bust-Out Money" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(boWithMoney2)} title="Bust-Out Money 2" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(boWithOutMoney)} title="Bust-Out WO Money" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(boWithTicket)} title="Bust-Out Ticket" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(boWithTicket2)} title="Bust-Out Ticket 2" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(boWithBounty)} title="Bust-Out Bounty" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(immediateBounty)} title="Immediate Bounty" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(sngWinner1)} title="SNG Winner 1" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(sngWinner)} title="SNG Winner" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(sngOutOfMoney)} title="SNG Out of Money" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} /> */}
         {/* <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

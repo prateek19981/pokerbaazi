@@ -23,6 +23,14 @@ export const styles = StyleSheet.create({
     bottom: -0.1 * Device.screenHeight,
   } as ViewStyle,
 
+  BustOutCongratulationsContainer: {
+    bottom: -0.08 * Device.screenHeight,
+  } as ViewStyle,
+
+  BustOutContainer: {
+    bottom: -0.15 * Device.screenHeight,
+  } as ViewStyle,
+
   CloseButton: {
     backgroundColor: colors.palette.black42,
     bottom: 0,
@@ -46,9 +54,8 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   ShareView: {
-    height: 0.6 * Device.screenHeight,
+    height: 0.62 * Device.screenHeight,
     alignItems: 'center',
-    backgroundColor: colors.palette.black75,
   } as ViewStyle,
 
   ShareViewCapturing: {
@@ -63,10 +70,27 @@ export const styles = StyleSheet.create({
     bottom: -0.07 * Device.screenHeight,
   } as ImageStyle,
 
+  TournamentBustOutCongratulationsPopup: {
+    bottom: -0.08 * Device.screenHeight,
+  } as ImageStyle,
+
+  TournamentBustOutPopup: {
+    bottom: -0.13 * Device.screenHeight,
+  } as ImageStyle,
+
+  TournamentCongratulationsPopup: {
+    bottom: -0.09 * Device.screenHeight,
+  } as ImageStyle,
+
+  TournamentBountyPopup: {
+    width: 0.85 * Device.tableWidth,
+    bottom: -0.0925 * Device.screenHeight,
+  } as ImageStyle,
+
   LightsCelebration: {
     position: 'absolute',
-    zIndex: 0,
-    bottom: Device.isIOS ? 50 : 70,
+    zIndex: Z_INDEX_MODALS.COMMON_MODAL,
+    bottom: 100 + (Device.isIOS ? 0 : 20),
     width: Device.tableWidth,
     height: '100%',
   } as ImageStyle,
@@ -75,16 +99,16 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: 0.35 * Device.screenHeight,
     position: 'absolute',
-    zIndex: 0,
-    top: -(Device.isIOS ? 20 : 30),
+    zIndex: Z_INDEX_MODALS.COMMON_MODAL,
+    top: -(Device.isIOS ? 35 : 50),
   } as ImageStyle,
 
   Chip: {
     width: '100%',
     height: 0.35 * Device.screenHeight,
     position: 'absolute',
-    zIndex: 0,
-    top: -(Device.isIOS ? 12.5 : 17.5),
+    zIndex: Z_INDEX_MODALS.COMMON_MODAL,
+    top: -(Device.isIOS ? 20 : 35),
   } as ImageStyle,
 
   CoinsContainer: {
@@ -93,7 +117,7 @@ export const styles = StyleSheet.create({
     width: 0.8 * Device.tableWidth,
     justifyContent: 'space-between',
     top: 0.1375 * Device.screenHeight,
-    zIndex: 100,
+    zIndex: Z_INDEX_MODALS.WINNER_CONGRATS_POPUP,
   } as ViewStyle,
 
   Coins: {
@@ -105,6 +129,14 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     bottom: 0.18 * Device.screenHeight,
+    position: 'absolute',
+    zIndex: Z_INDEX_MODALS.COMMON_MODAL,
+  } as ImageStyle,
+
+  TourneyCelebration: {
+    width: '100%',
+    height: '100%',
+    zIndex: Z_INDEX_MODALS.WINNER_CONGRATS_POPUP,
     position: 'absolute',
   } as ImageStyle,
 
@@ -124,7 +156,17 @@ export const styles = StyleSheet.create({
 
   ActionButtons: {
     flexDirection: 'row',
-    justifyContent: 'center'
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    alignSelf: 'center',
+    zIndex: Z_INDEX_MODALS.WINNER_CONGRATS_POPUP,
+    width: 0.9 * Device.tableWidth,
+    height: 40,
+  } as ViewStyle,
+
+  CommonButtons: {
+    justifyContent: 'space-around',
+    marginTop: -10,
   } as ViewStyle,
 
   SubHeader: {

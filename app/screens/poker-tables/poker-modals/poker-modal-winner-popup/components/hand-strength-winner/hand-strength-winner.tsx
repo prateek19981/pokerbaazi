@@ -12,7 +12,7 @@ const HandStrengthWinnerComponent: FunctionComponent<HandStrengthWinnerProps> = 
 
   return (
     <>
-      <CustomLottieView ref={lottieRef} style={styles.Trophy} source={Lotties.WinnerPopupTrophy} autoPlay={false} loop={false} />
+      <CustomLottieView ref={lottieRef} style={styles.Trophy} onAnimationLoaded={() => lottieRef?.current?.play()} source={Lotties.WinnerPopupTrophy} autoPlay={false} loop={false} />
       <View style={styles.PopupContainer}>
         <HeaderContainer headerText={'You have just hit a'} />
         <WinnerInfoDetails

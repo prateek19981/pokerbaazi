@@ -8,19 +8,30 @@ export interface PokerModalWinnerPopupProps {
 export enum WinnerPopupType {
   BIG_POT = 'big_pot',
   BIG_HAND_STRENGTH = 'big_hand_strength',
-  NONE = 'none'
+  NONE = 'none',
+  TOURNAMENT_WINNER = 'tournament_winner',
+  TOURNAMENT_BUST_OUT = 'tournament_bust_out',
+  SIT_N_GO = 'sit_n_go',
+  BOUNTY_WIN = 'bounty_win'
 }
 
 export interface WinnerDataInterface {
-  handStrength: string
-  message: string
-  potAmount: number
-  handId: string | number
-  gameId: string | number
-  smallBlind: string | number
-  bigBlind: string | number
-  minWinInBBByGameId: number
   winnerPopupType: WinnerPopupType
+  minWinInBBByGameId?: number
+  handStrength?: string
+  message?: string
+  potAmount?: number
+  handId?: string | number
+  gameId?: string | number
+  smallBlind?: string | number
+  bigBlind?: string | number
+  winAmount?: number
+  participants?: number
+  tournamentName?: string
+  rank?: number
+  ticket?: any
+  bounty?: number
+  isChildTournament?: boolean
 }
 
 export const screenId = 'WinnerModalPopup'
@@ -39,5 +50,12 @@ export const InitialWinnerData: WinnerDataInterface = {
   smallBlind: 1,
   bigBlind: 1,
   minWinInBBByGameId: 150,
-  winnerPopupType: WinnerPopupType.NONE
+  winnerPopupType: WinnerPopupType.NONE,
+  participants: 0,
+  winAmount: 0,
+  tournamentName: '',
+  rank: 0,
+  ticket: null,
+  bounty: 0,
+  isChildTournament: false,
 }
