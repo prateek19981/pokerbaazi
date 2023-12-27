@@ -16,6 +16,7 @@ import {
   PokerModalWinnerPopupProps,
   PokerModalWinnerPopupRef,
   WinnerDataInterface,
+  WinnerPopupType,
 } from './poker-modal-winner-popup.types'
 import { PokerModalWinnerPopupUtils } from './poker-modal-winner-popup.utils'
 import { FooterButton, HandStrengthWinner, PotWinner } from './components'
@@ -87,18 +88,20 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   }, [winnerData])
 
   const WinnerPopup = useCallback(() => {
-    const { handStrength, message, potAmount } = winnerData
+    const { handStrength, message, potAmount, winnerPopupType } = winnerData
 
-    if (handStrength && message) {
+    if (handStrength && message && winnerPopupType === WinnerPopupType.BIG_HAND_STRENGTH) {
       return <HandStrengthWinner lottieRef={chipRef} userNickname={userNickname} avatarImage={avatarImage} winnerData={winnerData} />
-    } else if (potAmount) {
+    } else if (potAmount && winnerPopupType === WinnerPopupType.BIG_POT) {
       return <PotWinner lottieRef={chipRef} userNickname={userNickname} avatarImage={avatarImage} winnerData={winnerData} />
     } else return null
   }, [winnerData])
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  if (!winnerData.handStrength && !winnerData.potAmount) return null
+  if (winnerData.winnerPopupType === WinnerPopupType.NONE) {
+    return null
+  }
 
   return (
     <SwipeModal
@@ -121,7 +124,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
           <WinnerPopup />
         </ViewShot>
         <View style={styles.ActionButtons}>
-          <FooterButton onPress={onDownload} text={'Download'} iconImage={images.image_winner_save_to_gallery} />
+          <FooterButton onPress={onDownload} text={'Save'} iconImage={images.image_winner_save_to_gallery} />
           <FooterButton onPress={onShare} text={'Share'} iconImage={images.image_winner_share} />
         </View>
       </View>

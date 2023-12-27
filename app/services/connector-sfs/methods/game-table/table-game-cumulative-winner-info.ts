@@ -117,12 +117,13 @@ async function processCumulativeWinnerInfo(this:RoomHandler, response: any) {
     const userWinType = winTypeInfo?.winTypeInfo?.find(win => win.seatId === this.gameState.userSeatId)
     const userWinner = winnerInfo?.winnerInfo?.find(win => win.seatId === this.gameState.userSeatId)
 
-    // do not show the popup when the pot is split
-    const showWinnerPopup = winnerInfo?.winnerInfo?.length === 1 && userWinType && userWinner && GAME_ID[`${this.gameState.gameId}`]
+    // Only show popup when user is one of the winners
+    const showWinnerPopup = userWinner && GAME_ID[`${this.gameState.gameId}`]
     if (showWinnerPopup) {
       const winnerData = {
         userWinType,
-        winningInBB: this.gameState.gameTotalPotAmount / this.gameState.gameBigBlind
+        winningInBB: this.gameState.gameTotalPotAmount / this.gameState.gameBigBlind,
+        noOfWinners: winnerInfo?.winnerInfo?.length || 0,
       }
 
       // show the popup with delay of 2 seconds

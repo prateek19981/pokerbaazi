@@ -122,4 +122,41 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   } as ViewStyle,
 
+  SubHeader: {
+    paddingVertical: 4,
+    paddingHorizontal: 30,
+    borderRadius: 100,
+    backgroundColor: colors.palette.blackT80,
+    alignSelf: 'center',
+    borderWidth: 0.8,
+    borderColor: colors.palette.greyC2,
+    marginBottom: -20,
+    zIndex: 2,
+    elevation: 5,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  SubHeaderText: {
+    fontSize: 20,
+    fontFamily: fonts.semibold,
+    textAlign: 'center',
+    color: colors.palette.orange505,
+  } as TextStyle,
+
+  SubHeaderTextBB: {
+    fontSize: 14,
+    fontFamily: fonts.semibold,
+    textAlign: 'center',
+    color: colors.palette.orange505,
+  } as TextStyle,
+
+  SubHeaderTextPlus: {
+    fontSize: 20,
+    fontFamily: fonts.semibold,
+    textAlign: 'center',
+    color: colors.palette.orange505,
+  } as TextStyle,
+
 })

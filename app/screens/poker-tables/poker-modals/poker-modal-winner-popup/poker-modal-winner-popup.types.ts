@@ -5,6 +5,12 @@ export interface PokerModalWinnerPopupProps {
   table: PokerTableViewNew | PokerTableView
 }
 
+export enum WinnerPopupType {
+  BIG_POT = 'big_pot',
+  BIG_HAND_STRENGTH = 'big_hand_strength',
+  NONE = 'none'
+}
+
 export interface WinnerDataInterface {
   handStrength: string
   message: string
@@ -13,6 +19,8 @@ export interface WinnerDataInterface {
   gameId: string | number
   smallBlind: string | number
   bigBlind: string | number
+  minWinInBBByGameId: number
+  winnerPopupType: WinnerPopupType
 }
 
 export const screenId = 'WinnerModalPopup'
@@ -29,5 +37,7 @@ export const InitialWinnerData: WinnerDataInterface = {
   handId: '',
   gameId: 1,
   smallBlind: 1,
-  bigBlind: 1
+  bigBlind: 1,
+  minWinInBBByGameId: 150,
+  winnerPopupType: WinnerPopupType.NONE
 }

@@ -10,10 +10,10 @@ import { ErrorHandler } from '@services'
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 
-import { PlayerPoints, SeatShiftAnimationType, StaticPoint, AnimatedPoint, FloatingPoint } from './use-game-points'
+import { AnimatedPoint, FloatingPoint, PlayerPoints, SeatShiftAnimationType, StaticPoint } from './use-game-points'
 import { getPointCoordinates } from './use-game-points-native'
 import { LayoutType } from './use-game-points-layout'
-import { WinnerDataInterface } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
+import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 
 let userSeatId = 0
 
@@ -562,12 +562,14 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
   }
   const bigRank: WinnerDataInterface = {
     handStrength: 'Straight Flush',
-    message: 'Big Rank',
+    message: 'Like a shooting star, this is a rare sight straight from the poker gods!',
     potAmount: 1200,
     handId: '123456',
     smallBlind: 100,
     bigBlind: 200,
-    gameId: 1
+    gameId: 1,
+    minWinInBBByGameId: 150,
+    winnerPopupType: WinnerPopupType.BIG_HAND_STRENGTH
   }
 
   const bigPot: WinnerDataInterface = {
@@ -577,7 +579,9 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     handId: '987654',
     smallBlind: 100,
     bigBlind: 200,
-    gameId: 17
+    gameId: 17,
+    minWinInBBByGameId: 200,
+    winnerPopupType: WinnerPopupType.BIG_POT
   }
 
   const winnerPopupShow = (data) => {

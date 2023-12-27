@@ -1,9 +1,16 @@
 export const gameTableConfig = {
   showStraddleInMenu: true,
   showWinnerPopups: true,
-  winningBestHandRank: 2, // NOTE: please put up the rank accordingly, Royal Flush holding rank 1
+  winningBestHandRank: {
+    "1": 4,
+    "2": 3,
+    "17": 3,
+    "18": 3,
+    "20": 3,
+    "21": 3
+  },
   minimumWinningsInBB: {
-    "1": 200,
+    "1": 150,
     "2": 200,
     "17": 200,
     "18": 200,
