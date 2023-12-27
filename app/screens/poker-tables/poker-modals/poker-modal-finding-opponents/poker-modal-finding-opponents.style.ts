@@ -1,29 +1,42 @@
-import { StyleSheet, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { colors, fonts } from '@theme'
 
-const LOTTIE_RATIO = 0.15
-const MARGIN_TOP_RATIO = 0.38
-const LOTTIE_SIZE = Device.tableHeight * LOTTIE_RATIO
-const CONTAINER_MARGIN_HORIZONTAL = (Device.screenWidth - LOTTIE_SIZE) / 2
+const MARGIN_TOP_RATIO = 0.54
+const CONTAINER_WIDTH = 240 * Device.tableScale
+const CONTAINER_HEIGHT = 40 * Device.tableScale
+const CONTAINER_MARGIN_HORIZONTAL = (Device.screenWidth - CONTAINER_WIDTH) / 2
 const CONTAINER_MARGIN_TOP = Device.tableShift + (Device.tableHeight * MARGIN_TOP_RATIO)
 
+export const ContainerColors = [
+  colors.palette.transparent,
+  colors.palette.black35,
+  colors.palette.black42,
+  colors.palette.black35,
+  colors.palette.transparent
+]
+
 export const styles = StyleSheet.create({
+
   Container: {
     flex: 1,
-    flexDirection: 'column',
-    display: 'none',
+    flexDirection: 'row',
     alignContent: 'center',
-    justifyContent: "center",
+    justifyContent: 'center',
     alignItems: 'center',
-    zIndex: Z_INDEX_MODALS.JOIN_WAITING_LIST,
-    position: 'relative',
+    position: 'absolute',
     marginLeft: CONTAINER_MARGIN_HORIZONTAL,
-    marginTop: CONTAINER_MARGIN_TOP
+    marginTop: CONTAINER_MARGIN_TOP,
+    width: CONTAINER_WIDTH,
+    height: CONTAINER_HEIGHT,
+    zIndex: Z_INDEX_MODALS.JOIN_WAITING_LIST,
   } as ViewStyle,
 
-  FindingLottie: {
-    height: LOTTIE_SIZE,
-    width: LOTTIE_SIZE,
-  },
+  FindingText: {
+    fontSize: 12 * Device.tableScale,
+    fontFamily: fonts.medium,
+    color: colors.palette.blueBED,
+    marginHorizontal: 10 * Device.tableScale,
+  } as TextStyle
 })

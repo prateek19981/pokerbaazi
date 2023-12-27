@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { StackActions } from '@react-navigation/native'
 
 import { useStores } from '@models'
-import { AudioPlayer, RootNavigation, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { RootNavigation, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { translate } from '@translate'
 import { GameVariants, GAME_LIST_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, SnackbarDuration } from '@constants'
 import { Logger, ErrorHandler } from '@services'
@@ -90,9 +90,6 @@ export const PokerSetTables = observer(() => {
             alreadyOpenTable.changeToNewTable(table)
           }
         } else {
-          if (store.PokerTables.isSoundSelected && table.lobbyId === LOBBY_ID.ZOOM_GAME) {
-            AudioPlayer.playSoundNew('zoomTableOpen', false)
-          }
           const listType = table.coinTypeId === 2 ? GAME_LIST_TYPE.PRACTICE_GAME : table.lobbyId === 12 ? GAME_LIST_TYPE.All_IN_OR_FOLD : GAME_LIST_TYPE.CASH_GAME
           !table.isAutoOpen && trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
             gameType: GameVariants[table.gameId],
@@ -121,9 +118,6 @@ export const PokerSetTables = observer(() => {
         } else if (dummyBuyInTable) {
           dummyBuyInTable.replaceDummyBuyInTable(data.table)
         } else {
-          if (store.PokerTables.isSoundSelected) {
-            AudioPlayer.playSoundNew('zoomTableOpen', false)
-          }
           const listType = data.table.lobbyId === 11 ? GAME_LIST_TYPE.ZOOM_GAME : data.table.coinTypeId === 2 ? GAME_LIST_TYPE.PRACTICE_GAME : data.table.lobbyId === 12 ? GAME_LIST_TYPE.All_IN_OR_FOLD : GAME_LIST_TYPE.CASH_GAME
           !data.table.isAutoOpen && trackEventCleverTap(TRACK_EVENTS.BUYIN, store.AuthStore, {
             gameType: GameVariants[data.table.gameId],

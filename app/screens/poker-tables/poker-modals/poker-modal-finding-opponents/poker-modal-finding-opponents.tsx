@@ -1,95 +1,48 @@
-import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
-import { AppState, View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import { ActivityIndicator } from 'react-native'
 
-import { CustomLottieView } from '@components'
-import { AudioPlayer, Logger, animateTiming } from '@utils'
-import { ErrorHandler } from '@services'
-import { config } from '@config'
-import { useStores } from '@models'
-
-import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
-import findingOpponents from './assets/finding-opponent-lottie.json'
+import { CustomLinearGradient, CustomText } from '@components'
 
 import { PokerModalFindingOpponentsProps } from './poker-modal-finding-opponents.props'
-import { styles } from './poker-modal-finding-opponents.style'
+import { ContainerColors, styles } from './poker-modal-finding-opponents.style'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { animateTiming } from '@utils'
+import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
+import { colors } from '@theme'
 
-const AnimatedView = Animated.createAnimatedComponent(View)
+export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindingOpponentsProps> = memo(forwardRef((props, ref) => {
 
-export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindingOpponentsProps> = memo(
-  forwardRef((props, ref) => {
-    const containerRef = useRef<View>(null)
-    const lottieRef = useRef<any>(null)
-    const isVisible = useRef(false)
-    const animatedValue = useSharedValue(0)
-    const state = useRef({ appState: null }).current
-    const store = useStores()
+  const [isVisible, setIsVisible] = useState<boolean>(false)
+  const modalVisibility = useSharedValue(0, true)
 
-    const containerStyle = useAnimatedStyle(() => {
-      return {
-        opacity: animatedValue.value,
-        transform: [{ scale: animatedValue.value }]
-      }
-    }, [])
-
-    const _handleAppStateChange = nextAppState => {
-      try {
-        if (isVisible.current && state.appState?.match(/inactive|background/) && nextAppState === 'active') {
-          lottieRef?.current?.play()
-        }
-        state.appState = nextAppState
-      } catch (e) {
-        ErrorHandler.log(`'[_handleAppStateChange_ERROR_FINDING_OPPONENTS]': ${e}`)
-        Logger.error('[_handleAppStateChange_ERROR_FINDING_OPPONENTS]', e)
-      }
+  const containerStyle = useAnimatedStyle(() => {
+    return {
+      opacity: modalVisibility.value
     }
+  }, [isVisible])
 
-    useEffect(() => {
-      const appStateListener = AppState.addEventListener('change', _handleAppStateChange)
-      return () => {
-        appStateListener.remove()
-      }
-    }, [])
+  const show = useRef(async () => {
+    setIsVisible(true)
+    await animateTiming(modalVisibility, 1, { duration: DURATION_BLOCKS.FINDING_OPPONENTS_SHOW })
+  }).current
 
-    const show = useRef(async () => {
-      if (!isVisible.current) {
-        isVisible.current = true
-        containerRef.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        if (store.PokerTables.isSoundSelected && !store.isAppMinimized && config.ENABLE_AUDIO) {
-          AudioPlayer.playSoundNew('zoomFastFold', false)
-        }
-        await animateTiming(animatedValue, 1, {
-          duration: DURATION_BLOCKS.FINDING_OPPONENTS_SHOW,
-          delay: DURATION_BLOCKS.FINDING_OPPONENTS_DELAY
-        })
-        lottieRef?.current?.play()
-      }
-    }).current
+  const hide = useRef(async () => {
+    await animateTiming(modalVisibility, 0, { duration: DURATION_BLOCKS.FINDING_OPPONENTS_HIDE })
+    setIsVisible(false)
+  }).current
 
-    const hide = useRef(async () => {
-      if (isVisible.current) {
-        isVisible.current = false
-        await animateTiming(animatedValue, 0, {
-          duration: DURATION_BLOCKS.FINDING_OPPONENTS_HIDE
-        })
-        containerRef.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
-        lottieRef.current?.pause()
-        lottieRef.current?.reset()
-      }
-    }).current
+  useImperativeHandle(ref, () => ({ show, hide }))
 
-    useImperativeHandle(ref, () => ({ show, hide }))
+  if (!isVisible) {
+    return null
+  }
 
-    return (
-      <AnimatedView ref={containerRef} style={[styles.Container, containerStyle]}>
-        <CustomLottieView
-          ref={lottieRef}
-          loop={true}
-          source={findingOpponents}
-          style={styles.FindingLottie}
-        />
-      </AnimatedView>
-    )
-  }),
-  () => true,
-)
+  return (
+    <Animated.View style={[styles.Container, containerStyle]}>
+      <CustomLinearGradient style={styles.Container} colors={ContainerColors} useAngle={true} angle={90}>
+        <CustomText style={styles.FindingText}>Finding New Players</CustomText>
+        <ActivityIndicator color={colors.palette.blueBED} size={'small'} />
+      </CustomLinearGradient>
+    </Animated.View>
+  )
+}))

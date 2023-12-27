@@ -100,8 +100,8 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
     }
 
     const table = store.PokerTables.activeTable
-    const gameState = table.c.gameState
-    const miniGamesTypeId = gameState.gameId
+    const gameState = table?.c?.gameState
+    const miniGamesTypeId = gameState?.gameId
 
     navigation.navigate('PokerTableMain', { openTableIds: null, disableAnimation: true, hideHandHistoryModal: handReplayer })
     trackCustomEventFirebase(TRACK_EVENTS.ACTIVE_TABLE_BADGE_CLICKED, store.AuthStore, {
