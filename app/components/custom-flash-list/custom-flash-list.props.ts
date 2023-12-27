@@ -1,6 +1,7 @@
 import React, { Ref } from 'react'
 import { RefreshControlProps, ViewStyle, StyleProp, LayoutChangeEvent } from 'react-native'
 import { FlashList } from '@shopify/flash-list'
+import ViewToken from '@shopify/flash-list/src/viewability/ViewToken'
 
 export interface CustomFlashListRef {
   show?: () => void
@@ -58,4 +59,8 @@ export interface CustomFlashListProps {
   keyboardShouldPersistTaps?: boolean | 'always' | 'never' | 'handled'
   onLayout?: (event: LayoutChangeEvent) => void
   animated?: boolean
+  onViewableItemsChanged?:
+    | ((info: { viewableItems: ViewToken[]; changed: ViewToken[] }) => void)
+    | null
+    | undefined;
 }

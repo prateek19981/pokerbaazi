@@ -6,6 +6,7 @@ export interface ListItemProps {
   prize: string
   isPodium: boolean
   isCurrentUser: boolean
+  highlightCurrentUser?: boolean
   showEmptyComponentInList: boolean
   onPress?: FunctionType
 }

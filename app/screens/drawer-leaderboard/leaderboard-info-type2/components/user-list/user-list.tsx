@@ -1,9 +1,9 @@
-import React, { memo, useMemo } from 'react'
+import React, { memo, useMemo, useRef, useState } from 'react'
 import { ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomFlashList, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie } from '@components'
-import { DATE_FORMAT, convertNumberToCommasKLC, formatDate, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { config } from '@config'
@@ -26,7 +26,7 @@ enum LIST_SECTIONS {
   RANK = 'RANK'
 }
 
-const Badge = ({ rank }) => {
+const Badge = ({ rank, isCurrentUser = false }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -34,7 +34,7 @@ const Badge = ({ rank }) => {
     case 1 : return <GoldMedal height={30} width={30}/>
     case 2 : return <SilverMedal height={30} width={30}/>
     case 3 : return <BronzeMedal height={30} width={30}/>
-    default: return <CustomText style={styles.TextParagraph}>{rank}</CustomText>
+    default: return <CustomText style={[styles.TextParagraph, isCurrentUser && styles.TextSelf]}>{rank}</CustomText>
   }
 
 }
@@ -199,25 +199,25 @@ const ListEmptyComponent = ({ gameType, isActive, updateNote, promotionUri }) =>
 }
 
 const ListItem = memo((props: ListItemProps) => {
-  const { username, rank, points, prize, isPodium } = props
+  const { username, rank, points, prize, isPodium, isCurrentUser } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const UserView = () => (
     <>
-      <View style={styles.CardContainer}>
+      <View style={[styles.CardContainer, isCurrentUser && styles.CardContainerSelfHighlight]}>
         <View style={styles.RankColumn}>
-          <Badge rank={rank}/>
+          <Badge rank={rank} isCurrentUser={isCurrentUser} />
         </View>
         <View style={styles.PlayerColumn}>
-          <CustomText style={styles.TextPrimary} numberOfLines={1} ellipsizeMode={'tail'}>{username || '-'}</CustomText>
+          <CustomText style={[styles.TextPrimary, isCurrentUser && styles.TextSelf]} numberOfLines={1} ellipsizeMode={'tail'}>{username || '-'}</CustomText>
         </View>
         <View style={styles.CoinsColumn}>
-          <CustomText style={styles.TextPrimaryBlack}>{convertNumberToCommasKLC(points, true, false)}</CustomText>
+          <CustomText style={[styles.TextPrimaryBlack, isCurrentUser && styles.TextSelf]}>{convertNumberToCommasKLC(points, true, false)}</CustomText>
         </View>
         <View style={styles.PrizeColumn}>
           <CustomImage source={images.image_games_tournament_entry} style={styles.PrizeIcon} />
-          <CustomText style={styles.TextPrimaryLevel}>
+          <CustomText style={[styles.TextPrimaryLevel, isCurrentUser && styles.TextSelf]}>
             {translate('common.rupee')}{isPodium ? (prize || 0) : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
           </CustomText>
         </View>
@@ -253,6 +253,8 @@ const UserListComponent = (props: UserListProps) => {
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const [floatView, setFloatView] = useState(true)
 
   const store = useStores()
   const { currentUser, leaderboardUserList, topUsers, isPodium, isDummyList, isErrorUserList, howItWorks, updateNote } =
@@ -367,6 +369,35 @@ const UserListComponent = (props: UserListProps) => {
     )
   }
 
+  const StickySelfRow = useMemo(() => {
+    if (floatView && currentUser?.username) {
+      return (
+        <View style={styles.StickyContainer}>
+          <ListItem
+            username={currentUser.username}
+            points={currentUser.points || '0'}
+            prize={currentUser.prize || 0}
+            index={3456}
+            rank={currentUser.rank || '-'}
+            showEmptyComponentInList={showEmptyComponentInList}
+            isPodium={isPodium}
+            isCurrentUser={true}
+          />
+        </View>
+      )
+    }
+    return null
+  }, [floatView])
+
+  const onViewableItemsChanged = useRef(({ viewableItems }) => {
+    const currentIndex = viewableItems.findIndex((item) => item.item.rank === currentUser.rank)
+    if (currentIndex > -1) {
+      setFloatView(false)
+    } else if (currentIndex < 0) {
+      setFloatView(true)
+    }
+  }).current
+
   const showEmptyView = listItems.length === 2 && gameType === 'cash'
 
   return (
@@ -388,8 +419,10 @@ const UserListComponent = (props: UserListProps) => {
             estimatedItemSize={60}
             stickyHeaderIndices={showEmptyComponentInList ? [2] : [1]}
             containerStyle={styles.ListContainer}
+            onViewableItemsChanged={onViewableItemsChanged}
           />
         )}
+      {StickySelfRow}
     </>
   )
 }

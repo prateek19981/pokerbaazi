@@ -6,6 +6,15 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: '100%'
   } as ViewStyle,
 
+  StickyContainer: {
+    position: 'absolute',
+    flex: 1,
+    width: '100%',
+    left: 0,
+    bottom: 0,
+    backgroundColor: colors.palette.greyC37,
+  } as ViewStyle,
+
   TextPrimaryBlack: {
     fontSize: 14,
     color: colors.text,
@@ -53,6 +62,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
+  TextSelf: {
+    color: colors.palette.yellow85
+  } as TextStyle,
+
   TextPrimaryLevel: {
     fontSize: 14,
     color: colors.text,
@@ -63,6 +76,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 56,
     flexDirection: 'row',
     borderBottomWidth: 1,
+  } as ViewStyle,
+
+  CardContainerSelfHighlight: {
+    backgroundColor: colors.palette.greyC37,
   } as ViewStyle,
 
   CardGradientContainer: {
