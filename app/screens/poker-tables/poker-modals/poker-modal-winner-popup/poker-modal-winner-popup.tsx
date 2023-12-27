@@ -38,6 +38,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   const sparklesRef = useRef(null)
 
   const [winnerData, setWinnerData] = useState<WinnerDataInterface>(InitialWinnerData)
+  const [isSharing, setIsSharing] = useState<boolean>(false)
 
   const { avatarImage, userNickname } = store.AuthStore
 
@@ -104,12 +105,16 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
     }
   }, [winnerData])
 
-  const getDownloadUrl = useRef(async () => {
+  const getDownloadUrl = useRef(async (referralCode = null) => {
     const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
-    const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`)
+    const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace(
+      '__REFERRAL_CODE__',
+      referralCode,
+    )
     const referShareCustomMetadata = {
       'redirection_type': REDIRECTION_TYPE.SCREEN,
       'redirection_url': 'GuestLoginMobileNumber',
+      'sign_up_code': referralCode,
     }
 
     const downloadData = await generateBranchObjectLink(
@@ -132,7 +137,9 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
     let message = ''
     const gameState = table?.c?.gameState
 
-    const downloadUrl = await getDownloadUrl()
+    setIsSharing(true)
+    const referralCode = await store.ReferralStore.fetchReferralCode()
+    const downloadUrl = referralCode ? await getDownloadUrl(referralCode.referralCode) : 'NA'
 
     if (isChildTournament) { // Sattelite or Qualifier tournament
       if (ticket) message = translate('tourneyWinnerMessages.satelliteWinner').replace('__DOWNLOAD_LINK__', downloadUrl)
@@ -146,6 +153,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
     }
 
     await PokerModalWinnerPopupUtils.share(store, viewShotRef, eventName, message)
+    setIsSharing(false)
   }, [winnerData, table])
 
   const onDownload = useCallback(async () => {
@@ -250,15 +258,15 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       }
     } else {
       return {
-        onPress: onShare,
-        text: 'Share',
+        onPress: isSharing ? null : onShare,
+        text: isSharing ? 'Sharing...' : 'Share',
         icon: images.image_winner_share,
         image: null,
         buttonStyle,
         textColor: buttonStyle?.textColor,
       }
     }
-  }, [winnerData, buttonStyle])
+  }, [winnerData, buttonStyle, isSharing])
 
   useImperativeHandle(ref, () => ({ show, hide }))
 

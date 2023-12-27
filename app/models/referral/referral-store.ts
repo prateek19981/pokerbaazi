@@ -91,6 +91,7 @@ export const ReferralModel = types
         const { msg } = yield Api.getReferralCode()
         const { referralCodeData } = msg
         updateReferralCodeData(referralCodeData)
+        return referralCodeData
       } catch (error) {
         self.rootStore.onApiError({ error, defaultError: 'getReferralCodeFailed', sentryLogText: 'getReferralCode' })
       }
