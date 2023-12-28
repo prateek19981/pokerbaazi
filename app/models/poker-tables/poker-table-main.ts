@@ -446,24 +446,6 @@ const pokerTableMainViews = (self) => ({
   get isChatMuteAll() {
     return self.pokerTableSettings.chatSettings?.muteAll
   },
-
-  getFormattedBalance(balance: number, bigBlind: number, isTourney: boolean, force = false) {
-    if (balance && bigBlind) {
-      if (
-        (self.isBBTourneySelected && isTourney) ||
-        (self.isBBCashGameSelected && !isTourney && self.activeTable?.lobbyId !== LOBBY_ID.TUTORIAL) ||
-        force
-      ) {
-        return convertNumberToCommasKLC(balance / bigBlind || 0, false, true, false) + 'BB'
-      } else {
-        return convertNumberToCommasKLC(balance, false, true, false)
-      }
-    } else if (force) {
-      return balance || (bigBlind ? '0BB' : '0')
-    } else {
-      return '0'
-    }
-  }
 })
 
 const pokerTableMainProps = {

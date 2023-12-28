@@ -2,8 +2,8 @@ import React, { forwardRef, memo, useCallback, useEffect, useImperativeHandle, u
 import { Keyboard, TouchableWithoutFeedback, View } from 'react-native'
 import { AnimateProps, useAnimatedProps, useSharedValue } from 'react-native-reanimated'
 
-import { AnimationType, CustomPressable, CustomReanimatedTextInput, CustomText, RangeSlider } from '@components'
-import { AudioPlayer, Device, getFormattedBalance } from '@utils'
+import { CustomPressable, CustomReanimatedTextInput, CustomText, CustomTouchableOpacity, RangeSlider } from '@components'
+import { AudioPlayer, Device } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -13,6 +13,7 @@ import { PresetButton, SliderButton } from './components'
 
 import { PokerModalPlayerRaiseActionProps } from './poker-modal-player-raise-action.props'
 import { styles } from './poker-modal-player-raise-action.styles'
+import { PokerGameUtils } from '../../poker-table-main/utils'
 
 const ALL_IN_LABEL = `All-in`
 const POT_LABEL = `Pot`
@@ -166,7 +167,7 @@ export const PokerModalPlayerRaiseAction = memo(forwardRef((props:PokerModalPlay
       : `${
         isValueMax
           ? table.isPLO ? MAX_LABEL : ALL_IN_LABEL
-          : getFormattedBalance(raiseValueRef.current, gameBigBlind, isStackBB).replace('BB', '')
+          : PokerGameUtils.getFormattedGameBalance(raiseValueRef.current, gameBigBlind, isStackBB).replace('BB', '')
       }`
     setSliderValue(Math.ceil((raiseValueRef.current - raiseMin) / stepData.value))
   }
@@ -316,9 +317,9 @@ export const PokerModalPlayerRaiseAction = memo(forwardRef((props:PokerModalPlay
                   </View>
                 </TouchableWithoutFeedback>
               </View>
-            <CustomPressable useRn={true} animationType={AnimationType.OPACITY} onPress={onRaiseRequest} style={styles.ButtonRaise}>
+            <CustomTouchableOpacity onPress={onRaiseRequest} style={styles.ButtonRaise}>
               <CustomText style={styles.RaiseButtonTitle}>Raise</CustomText>
-            </CustomPressable>
+            </CustomTouchableOpacity>
           </View>
           <View style={styles.SliderButtonContainer}>
             <SliderButton title={'+'} onPress={onSliderIncrease} customStyle={styles.AddButtonContainer} />

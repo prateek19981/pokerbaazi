@@ -14,19 +14,3 @@ export const getGameListType = (gameState: GameState) => {
   }
   return GAME_LIST_TYPE.CASH_GAME
 }
-
-export const getFormattedBalance = (balance: number, bigBlind: number, isStackBB: boolean, forceBB = false) => {
-  bigBlind = bigBlind || 1
-
-  if (balance) {
-    if (bigBlind && (isStackBB || forceBB)) {
-      return convertNumberToCommasKLC(balance / bigBlind, false, true, false) + 'BB'
-    } else {
-      return convertNumberToCommasKLC(balance, false, true, false) + ''
-    }
-  } else if (forceBB) {
-    return bigBlind ? '0BB' : '0'
-  }
-
-  return '0'
-}

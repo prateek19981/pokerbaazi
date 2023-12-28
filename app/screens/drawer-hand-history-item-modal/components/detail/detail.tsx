@@ -85,7 +85,7 @@ const DetailItem = (props) => {
             <View style={styles.EVUserRow}>
               <CustomText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{username}</CustomText>
               <CustomText style={styles.EVPointText}>
-                {convertNumberToCommasKLC(amountWon, true, false, parseFloat(amountWon) >= 100)} ({store.PokerTables.getFormattedBalance(amountWon, bigBlind || props.bigBlind, false, true)})
+                {convertNumberToCommasKLC(amountWon, true, false, parseFloat(amountWon) >= 100)} ({PokerGameUtils.getFormattedGameBalance(amountWon, bigBlind || props.bigBlind, true)})
               </CustomText>
             </View>
             <View style={styles.EVStatsRow}>
@@ -136,7 +136,7 @@ export const Detail = observer((props:DetailProps) => {
     <ScrollView style={styles.FullFlex}>
       {preFlop?.usersAction && <DetailItem type={'PRE FLOP'} {...preFlop} bigBlind={bigBlind} summaryData={evRoundName === 'PREFLOP' ? summaryData : null} store={store} />}
       {flop?.usersAction && <DetailItem type={'FLOP'} {...flop} bigBlind={bigBlind} summaryData={evRoundName === 'FLOP' ? summaryData : null} store={store} />}
-      {turn?.usersAction && <DetailItem type={'TURN'} {...turn} bigBlind={bigBlind}summaryData={evRoundName === 'TURN' ? summaryData : null} store={store} />}
+      {turn?.usersAction && <DetailItem type={'TURN'} {...turn} bigBlind={bigBlind} summaryData={evRoundName === 'TURN' ? summaryData : null} store={store} />}
       {river?.usersAction && <DetailItem type={'RIVER'} {...river} bigBlind={bigBlind} summaryData={evRoundName === 'RIVER' ? summaryData : null} store={store} />}
     </ScrollView>
   )
