@@ -329,7 +329,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
     gameState.setGameState({ gameOptionStraddleChecked: !gameState?.gameOptionStraddleChecked })
     straddleImageRef.current?.setNativeProps({ style: gameState?.gameOptionStraddleChecked ? styles.CheckBoxActiveImage : styles.CheckBoxImage })
-    activeTable.c.setStraddle(gameState?.gameOptionStraddleChecked)
+    activeTable.c.setStraddle(gameState?.gameOptionStraddleChecked, true)
   }
 
   const updateStepAwayData = () => {

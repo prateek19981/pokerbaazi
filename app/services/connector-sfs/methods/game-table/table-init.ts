@@ -468,7 +468,7 @@ function getGameStateInfo(this: RoomHandler, params: any) {
   const userSeated = !!currentUser[0] && !(currentUser[0]?.caption === 'Reserved')
   const userInGame = !!currentUser[0] && currentUser[0]?.isPlaying && !(currentUser[0]?.caption === 'Reserved' || currentUser[0]?.caption === 'Sitout')
   const gameOptionRitChecked = this.parseBool(params.runItTwiceResponseData?.runItTwice)
-  const gameOptionStraddleChecked = this.parseBool(params.straddleResponseData?.straddle)
+  const gameOptionStraddleChecked = this.parseBool(params.straddleResponseData?.straddle && params.straddleResponseData?.sessionStraddle)
 
   return {
     userSeated: this.parseBool(userSeated),
