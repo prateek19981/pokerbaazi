@@ -6,10 +6,10 @@ import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-n
 import { animateTiming, images } from '@utils'
 import { CustomImage, CustomText } from '../custom-native-components'
 import { ActivityIndicator, View } from 'react-native'
-import { BottomTabScreens } from '../active-table-badge'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors } from '@theme'
+import { BottomTabScreens } from '@constants'
 
 const defaultBlockerMessage = 'Unstable network. Trying to reconnect...'
 

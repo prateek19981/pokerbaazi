@@ -2,12 +2,12 @@ import React, { FunctionComponent, useEffect, useMemo, useRef } from 'react'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { AppHaptics, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { AppHaptics, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import {
+  BottomTabScreens,
   CASH_LOBBY_LISTING_SCREENS,
-  FREEROLL_PRACTICE_TABS,
   HAND_HISTORY_TABS,
   LEADERBOARD_TABS,
   POKER_SCHOOL_SCREENS,
@@ -26,16 +26,6 @@ interface ActiveTableBadgeProps {
   onShuffleModal?: boolean
   handReplayer?: boolean
   style?: any
-}
-
-export const BottomTabScreens = [
-  'Home', 'Cashier', 'More', 'Referral', 'MyCareerTab', // Lobby Screens
-  'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
-  'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary'
-]
-
-if (Device.isSchool) {
-  BottomTabScreens.push(FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name)
 }
 
 const NormalScreens = [

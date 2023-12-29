@@ -505,6 +505,7 @@ export const images = {
   'image_withdrawable_earnings': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/withdrawable-earnings.webp')),
   'image_refer_nudge_icon': getSource(require('../../screens/lobby-more-refer-a-friend/friends-invited/assets/nudge-icon.png')),
   'image_reward_icon': getSource(require('../../screens/lobby-rewards/assets/refer-a-friend.png')),
+  'image_footer_referral_icon': getSource(require('../../components/navigation/icon-footer-tab/assets/footer-refer-icon.webp')),
   'image_flash_icon': getSource(require('../../screens/cashier-withdraw-funds-v2/assets/flash-icon.webp')),
 
   'image_placeholder': getSource(require('../../components/custom-native-components/assets/placeholder-image.jpg')),
@@ -785,7 +786,7 @@ export const images = {
   'image_player_background': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/player.webp')),
   'image_timer_frame': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-timing/assets/time-frame.png')),
 
-  'image_nps_bottom_icon': getSource(require('../../components/nps-tab-bar-icon/assets/nps-bottom-icon.webp')),
+  'image_nps_bottom_icon': getSource(require('../../components/navigation/tab-bar-icon-nps/assets/nps-bottom-icon.png')),
   'image_nps_default_video_banner': getSource(require('../../screens/nps-home-screen/assets/default-video-banner.webp')),
   'image_nps_video_error': getSource(require('../../screens/nps-home-screen/assets/nps-video-error.webp')),
   'image_back_shadow': getSource(require('../../screens/nps-home-screen/assets/back-shadow.webp')),

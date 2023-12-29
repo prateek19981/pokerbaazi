@@ -1,39 +1,42 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { Device } from '@utils'
-import { colors, fonts } from '@theme'
+import { fonts } from '@theme'
 
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   SupportButtonContainer: {
-    height: 40,
+    height: 50,
+    borderRadius: 25,
     alignSelf: 'flex-end',
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    borderRadius: 8,
+    justifyContent: 'flex-end',
     borderWidth: 1.25,
     borderColor: colors.palette.blue04T40,
-    paddingHorizontal: 4,
-    marginBottom: 15,
-    marginRight: 15,
-    backgroundColor: colors.palette.white,
-    bottom: (Device.isIOS ? Device.insetBottom + 44 : 58),
+    backgroundColor: isDark ? colors.palette.whiteT85 : colors.palette.blackT85,
+    position: 'absolute',
+    bottom: 100,
+    left: 10,
+  } as ViewStyle,
 
-    shadowColor: colors.palette.blue67,
-    shadowOffset: {
-      width: 0,
-      height: 6,
-    },
-    shadowOpacity: 0.39,
-    shadowRadius: 8.30,
-    elevation: 13,
+  IconContainer: {
+    width: 50,
+    height: 50,
+    alignItems: 'center',
+    justifyContent: 'center',
+    position: 'absolute',
+    top: 0,
+    left: 0
   } as ViewStyle,
 
   SupportLabel: {
+    position: 'absolute',
+    left: 45,
+    top: 16,
+    width: 75,
     fontSize: 14,
     fontFamily: fonts.regular,
-    color: colors.palette.blue67,
-    textAlign: 'right'
+    color: colors.inverseWhiteBlackColor,
+    textAlign: 'left'
   } as TextStyle,
 
   CallUsImage: {
@@ -49,44 +52,40 @@ export const styles = StyleSheet.create({
   SupportMenuContainer: {
     backgroundColor: colors.palette.transparent,
     margin: 0,
-    alignItems: 'flex-end',
+    alignItems: 'flex-start',
     justifyContent: 'flex-end',
-    paddingBottom: (Device.isIOS ? Device.insetBottom + 44 : 58) + 15,
+    paddingBottom: 100,
   } as ViewStyle,
 
   MenuItemContainer: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginRight: 7.5,
-    marginTop: 10,
+    justifyContent: 'center'
   } as ViewStyle,
 
-  MenuIcon: {
-    height: 40,
-    width: 40,
+  MenuItemContainerView: {
+    backgroundColor: isDark ? colors.palette.whiteT85 : colors.palette.blackT85,
+    borderRadius: 25,
+    left: 10,
+    marginTop: 20,
+  } as ViewStyle,
+
+  Icon: {
+    height: 50,
+    width: 50,
+    borderRadius: 25,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: colors.palette.white,
-    borderRadius: 8,
-    borderWidth: 1.25,
-    borderColor: colors.palette.blue04T40,
-    marginLeft: 12,
     overflow: 'hidden'
   } as ViewStyle,
 
   CrossIcon: {
-    height: 40,
-    width: 40,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.palette.grey646,
-    borderRadius: 8,
-    marginLeft: 12,
-    overflow: 'hidden',
-  } as TextStyle,
+    minWidth: 0,
+  } as ViewStyle,
 
   MenuTitle: {
-    color: colors.palette.white,
+    marginRight: 20,
+    color: colors.inverseWhiteBlackColor,
     fontFamily: fonts.medium
   } as TextStyle
 

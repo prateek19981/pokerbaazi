@@ -1,33 +1,33 @@
-import React, { FunctionComponent, useEffect, useMemo, useRef } from 'react'
-import { observer } from 'mobx-react-lite'
-
 import { images } from '@utils'
+import React, { FunctionComponent, useEffect, useMemo, useRef } from 'react'
+
+import { CustomLottieView } from '../../custom-lottie-view'
+import { CustomImageBackground } from '../../custom-native-components'
+import { styles } from './tab-bar-icon-nps.style'
+import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
-
-import { CustomLottieView } from '../custom-lottie-view'
-import { CustomImageBackground } from '../custom-native-components'
-import { styles } from './nps-tab-bar-icon.styles'
 import MedalLottie from './assets/nps-medal-animation.json'
-
-interface NpsTabBarIconProps {}
 
 const ACTIVE_SCREENS = ['Home', 'Referral', 'Cashier', 'More']
 
-export const NpsTabBarIcon: FunctionComponent<NpsTabBarIconProps> = observer(() => {
+interface NpsTabBarIconProps {}
+
+export const TabBarIconNps: FunctionComponent<NpsTabBarIconProps> = observer(() => {
   const store = useStores()
   const medalLottieRef = useRef(null)
+  const { isAppMinimized } = store
 
   const currentRouteName = store.NavigationState.currentRouteName
   const playLottie = ACTIVE_SCREENS.includes(currentRouteName)
 
   useEffect(() => {
-    if (playLottie) {
-      medalLottieRef?.current?.play()
+    if (playLottie && !isAppMinimized) {
+      medalLottieRef.current?.play()
     } else {
-      medalLottieRef?.current?.pause()
-      medalLottieRef?.current?.reset()
+      medalLottieRef.current?.pause()
+      medalLottieRef.current?.reset()
     }
-  }, [playLottie])
+  }, [isAppMinimized, playLottie])
 
   return useMemo(() => {
     return (

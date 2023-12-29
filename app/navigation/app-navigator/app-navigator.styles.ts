@@ -1,7 +1,6 @@
 import { NativeStackNavigationOptions } from '@react-navigation/native-stack'
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors, fonts } from '@theme'
+import { colors } from '@theme'
 import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs'
 
 export const mainScreenConfig: NativeStackNavigationOptions = {
@@ -69,34 +68,4 @@ export const schoolTabBarOptions: BottomTabNavigationOptions = {
   tabBarItemStyle: { height: 45 },
 }
 
-export const rewardsTab: ViewStyle = { ...StyleSheet.absoluteFillObject, top: 18, left: 15 }
-export const tabBarLabelStyle: TextStyle = {
-  fontSize: 10,
-  fontFamily: fonts.regular,
-}
-
 export const safeAreaInsets = { bottom: Device.isIOS ? null : 10 }
-
-export const tabBarBlurView: ViewStyle = {
-  height: 100,
-}
-
-export const tabBarNormalView: ViewStyle = {
-  height: 100,
-  opacity: 0.95,
-}
-
-export const schoolFreeGames: ViewStyle = {
-  borderRadius: 50,
-  width: 100,
-  height: 100,
-  justifyContent: 'center',
-  paddingBottom: 30,
-  marginBottom: -10,
-  alignItems: 'center'
-}
-
-export const schoolFreeGamesLottie = {
-  width: 120,
-  height: 120
-}

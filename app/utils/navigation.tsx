@@ -1,6 +1,12 @@
 import React, { useEffect, useRef } from 'react'
 import { BackHandler } from 'react-native'
 import { NavigationContainerRef, NavigationState, PartialState } from '@react-navigation/native'
+import { TabItem } from '@constants'
+import { TabBarBackground, TabBarIcon, TabBarLabel } from '@components'
+import RNBootSplash from 'react-native-bootsplash'
+import { getBranchInstallParams, TRACK_EVENTS, trackCustomEventFirebase } from './track-events'
+import { trackPokerSchoolEvent } from './poker-school-event'
+import { AppHaptics } from './index'
 
 export const RootNavigation = {
   navigate: (name: string, params?: any) => ({ name, params }),
@@ -86,3 +92,55 @@ export function useBackButtonHandler(
     return () => BackHandler.removeEventListener('hardwareBackPress', onBackPress)
   }, [ref])
 }
+
+export const getTabOptions = (tabItem: TabItem, tabBarBadgeValue: number = null) => {
+
+  const tabBarStyle = tabItem.label ? { position: 'absolute' } : { display: 'none' }
+
+  return {
+    tabBarTestID: tabItem.icon,
+    tabBarStyle,
+    tabBarIcon: ({ focused }) => <TabBarIcon focused={focused} tabItem={tabItem} />,
+    tabBarLabel: ({ focused }) => <TabBarLabel focused={focused} tabItem={tabItem} />,
+    tabBarLabelPosition: 'below-icon',
+    tabBarShowLabel: true,
+    tabBarBadge: tabBarBadgeValue,
+    tabBarBackground: () => <TabBarBackground />,
+  } as any
+}
+
+export const hideSplash = async () => {
+  const splashVisibilityStatus = await RNBootSplash.getVisibilityStatus()
+  if (splashVisibilityStatus === 'visible') {
+    RNBootSplash.hide({ fade: true })
+  }
+}
+
+export const appOpenScript = async (authStore) => {
+  const installParams = await getBranchInstallParams()
+  if (installParams['~channel']) {
+    trackCustomEventFirebase(TRACK_EVENTS.TVC_CAMPAIGN, authStore, {
+      utm_source: installParams['~channel'] || '',
+      utm_medium: installParams['~feature'] || '',
+      utm_campaign: installParams['~campaign'] || '',
+    })
+    trackCustomEventFirebase(TRACK_EVENTS.CAMPAIGN_DETAILS, authStore, {
+      source: installParams['~channel'] || '',
+      medium: installParams['~feature'] || '',
+      campaign: installParams['~campaign'] || '',
+    })
+  }
+}
+
+export const schoolTabBarListeners = (screenName: string, authStore: any) => ({
+  tabPress: () => {
+    const eventData = { footerValue: screenName + '_clicked' }
+    trackPokerSchoolEvent(TRACK_EVENTS.FOOTER_LIST, authStore, eventData)
+  },
+})
+
+export const mainTabBarListeners = () => ({
+  tabPress: () => {
+    AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
+  }
+})

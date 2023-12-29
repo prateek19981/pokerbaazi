@@ -1,11 +1,14 @@
 import * as React from 'react'
-import { View } from 'react-native'
-
+import { StyleProp, View, ViewStyle } from 'react-native'
 import { useTheme } from '@theme'
+import { Icon } from '../../icon'
 
-import { Icon } from '../icon'
-
-import { IconFooterProps } from './icon-footer.props'
+interface IconFooterProps {
+  icon: string
+  active?: boolean
+  style?: StyleProp<ViewStyle>
+  isDarkTheme?: boolean
+}
 
 export const IconFooter: React.FunctionComponent<IconFooterProps> = (props) => {
   const { icon, active, style } = props
@@ -13,7 +16,7 @@ export const IconFooter: React.FunctionComponent<IconFooterProps> = (props) => {
   const { colors } = useTheme()
 
   return (
-    <View {...props} style={style}>
+    <View style={style}>
       {
         iconName
           ? <Icon

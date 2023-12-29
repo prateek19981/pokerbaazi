@@ -1,0 +1,6 @@
+export * from './tab-bar-background/tab-bar-background'
+export * from './tab-bar-label/tab-bar-label'
+export * from './tab-bar-icon/tab-bar-icon'
+export * from './tab-bar-icon-nps/tab-bar-icon-nps'
+export * from './icon-footer/icon-footer'
+export * from './icon-footer-tab/icon-footer-tab'

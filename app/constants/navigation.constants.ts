@@ -1,3 +1,5 @@
+import { Device } from '@baazi-games/rn-utils-device'
+
 export const FREEROLL_PRACTICE_TABS = {
   freeroll: {
     name: 'Freerolls',
@@ -63,8 +65,108 @@ export const CASH_LOBBY_LISTING_SCREENS = ['HomeCashGames', 'HomeCashGamesAof', 
 export const TOURNEY_LISTING_SCREENS = ['HomeTourney', 'TAB1', 'TAB2', 'TAB3', 'TAB4', 'HomeTourneyRegistered', 'HomeSitAndGo']
 export const PRACTICE_LOBBY_LISTING_SCREENS = ['HomePracticeGames', FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name]
 export const POKER_SCHOOL_SCREENS = ['PokerSchoolFreeLessons', 'PokerSchoolIndividualCourse', 'PokerSchoolVideoPlayer', 'PokerSchoolFreeQuizzes']
-
 export const GUEST_SCREENS = ['GuestLoginMobileNumber', 'GuestLoginCredentials', 'GuestRegisterInvite']
+
+export const BottomTabScreens = [
+  'Home', 'Cashier', 'More', 'Referral', 'MyCareerTab', // Lobby Screens
+  'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
+  'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary'
+]
+
+if (Device.isSchool) {
+  BottomTabScreens.push(FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name)
+}
+
+export interface TabItem {
+  icon: string
+  label: string
+  key: string
+}
+
+export interface TabItemsData {
+  [key: string]: TabItem
+}
+
+export const FooterTabsMain: TabItemsData = {
+  Home: {
+    icon: 'footer-home',
+    label: 'Home',
+    key: 'home',
+  },
+  Rewards: {
+    icon: 'footer-refer',
+    label: 'Rewards',
+    key: 'rewards',
+  },
+  Referral: {
+    icon: 'footer-refer',
+    label: 'Invite & Earn',
+    key: 'referral',
+  },
+  NpsHomeScreen: {
+    icon: 'footer-nps',
+    label: '',
+    key: 'nps-home',
+  },
+  Winners: {
+    icon: 'footer-winners',
+    label: 'Winners',
+    key: 'winners',
+  },
+  Career: {
+    icon: 'footer-career',
+    label: 'My Career',
+    key: 'my-career',
+  },
+  Cashier: {
+    icon: 'footer-cashier',
+    label: 'Wallet',
+    key: 'cashier',
+  },
+  More: {
+    icon: 'footer-more',
+    label: 'More',
+    key: 'more',
+  }
+}
+export const FooterTabsFree: TabItemsData = {
+  Home: FooterTabsMain.Home,
+  Profile: {
+    icon: 'footer-profile',
+    label: 'Profile',
+    key: 'profile',
+  },
+  Winners: FooterTabsMain.Winners,
+  Cashier: FooterTabsMain.Cashier,
+  More: FooterTabsMain.More,
+}
+export const FooterTabsSchool: TabItemsData = {
+  Home: {
+    icon: 'footer-home',
+    label: 'Home',
+    key: 'school-home',
+  },
+  Courses: {
+    icon: 'footer-courses',
+    label: 'Courses',
+    key: 'school-courses',
+  },
+  PracticeGames: {
+    icon: 'footer-free-games',
+    label: 'Free Games',
+    key: 'practice-games',
+  },
+  Learning: {
+    icon: 'footer-learning',
+    label: 'My Learning',
+    key: 'school-learning',
+  },
+  Feeds: {
+    icon: 'footer-feeds',
+    label: 'feeds',
+    key: 'school-feeds',
+  }
+}
 
 export const MESSAGE_TYPE = {
   NAVIGATION: 'NAVIGATION',

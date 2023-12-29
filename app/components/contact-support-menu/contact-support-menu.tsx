@@ -3,23 +3,25 @@ import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Reanimated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import Modal from 'react-native-modal'
 
-import { deeplinkNavigate, Device, TRACK_EVENTS, trackEventCleverTap, animateTiming, REDIRECTION_TYPE } from '@utils'
+import { animateTiming, deeplinkNavigate, Device, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
-import { colors } from '@theme'
+import { useTheme } from '@theme'
 import { config } from '@config'
 
-import { CustomPressable, CustomReanimatedText, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import {
+  AnimationType,
+  CustomPressable,
+  CustomReanimatedText,
+  CustomShadowedView,
+  CustomText,
+  CustomTouchableOpacity,
+} from '../custom-native-components'
 import { Icon } from '../icon'
 
-import { styles } from './contact-support-menu.styles'
-
-const BUTTON_STATE = {
-  SMALL: 0,
-  LARGE: 1,
-}
+import { makeStyles } from './contact-support-menu.styles'
 
 const MENU_STATE = {
   CLOSE: 0,
@@ -35,6 +37,9 @@ interface SupportMenuProps {
 
 const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
   const { isSupportCallAllowed, onClose } = props
+
+  const { isDark, colors } = useTheme()
+  const styles = makeStyles(colors, isDark)
 
   const navigation = useNavigation()
   const store = useStores()
@@ -94,19 +99,19 @@ const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
   const menuItems = useMemo(() => {
 
     const items = [
-      { key: 'mail', title: 'Write to us', icon: 'icon-mail', iconSize: 18, iconColor: colors.palette.blue67, style: styles.MenuIcon, onPress: onMailPress },
-      { key: 'chat', title: 'Chat with us', icon: 'icon-chat', iconSize: 18, iconColor: colors.palette.blue67, style: styles.MenuIcon, onPress: onChatPress }
+      { key: 'mail', title: 'Write to us', icon: 'icon-mail', iconSize: 18, iconColor: colors.inverseWhiteBlackColor, style: styles.Icon, onPress: onMailPress },
+      { key: 'chat', title: 'Chat with us', icon: 'icon-chat', iconSize: 18, iconColor: colors.inverseWhiteBlackColor, style: styles.Icon, onPress: onChatPress }
     ]
 
     if (isSupportCallAllowed) {
-      items.push({ key: 'call', title: 'Talk to us', icon: 'icon-call', iconSize: 18, iconColor: colors.palette.blue67, style: styles.MenuIcon, onPress: onCallPress })
+      items.push({ key: 'call', title: 'Talk to us', icon: 'icon-call', iconSize: 18, iconColor: colors.inverseWhiteBlackColor, style: styles.Icon, onPress: onCallPress })
     }
 
-    items.push({ key: 'close', title: '', icon: 'icon-cross-round', iconSize: 18, iconColor: colors.palette.white, style: styles.CrossIcon, onPress: onClosePress })
+    items.push({ key: 'close', title: '', icon: 'icon-cross-round', iconSize: 18, iconColor: colors.inverseWhiteBlackColor, style: { ...styles.Icon, ...styles.CrossIcon }, onPress: onClosePress })
 
     return items
 
-  }, [isSupportCallAllowed])
+  }, [isSupportCallAllowed, isDark])
 
   const itemStyle = useAnimatedStyle(() => {
     return {
@@ -130,16 +135,17 @@ const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
       animationOutTiming={DURATION}
       onBackButtonPress={onClosePress}
       onBackdropPress={onClosePress}
+      backdropColor={colors.palette.transparent}
     >
       {
         menuItems.map(menuItem => {
           return (
             <CustomTouchableOpacity key={menuItem.key} style={styles.MenuItemContainer} onPress={menuItem.onPress}>
-              <Reanimated.View style={[styles.MenuItemContainer, itemStyle]}>
-                <CustomText style={styles.MenuTitle}>{menuItem.title}</CustomText>
+              <Reanimated.View style={[styles.MenuItemContainer, styles.MenuItemContainerView, itemStyle]}>
                 <View style={menuItem.style}>
                   <Icon name={menuItem.icon} size={menuItem.iconSize} color={menuItem.iconColor} />
                 </View>
+                {menuItem.title ? <CustomText style={styles.MenuTitle}>{menuItem.title}</CustomText> : null}
               </Reanimated.View>
             </CustomTouchableOpacity>
           )
@@ -151,26 +157,29 @@ const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
 
 export const ContactSupportMenu = observer(({ isCallEnabled = false, isFullButtonVisible = true }: any) => {
 
+  const { isDark, colors } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
   const store = useStores()
   const { isSupportCallAllowed } = store.UserStore
   const isCallAllowed = isCallEnabled && isSupportCallAllowed
 
-  const buttonStateAnimated = useSharedValue(BUTTON_STATE.LARGE, true)
+  const isLarge = useSharedValue(0, true)
 
   const supportMenuRef = useRef(null)
 
   const textStyle = useAnimatedStyle(() => {
-    return {
-      width: 75 * buttonStateAnimated.value
-    }
+    const opacity = interpolate(isLarge.value, [0, 1], [0, 1])
+    return { opacity }
   }, [])
 
-  const animateButton = useRef(async (isLarge) => {
-    if (isLarge) {
-      await animateTiming(buttonStateAnimated, BUTTON_STATE.LARGE, { duration: DURATION })
-    } else {
-      await animateTiming(buttonStateAnimated, BUTTON_STATE.SMALL, { duration: DURATION })
-    }
+  const containerStyle = useAnimatedStyle(() => {
+    const width = interpolate(isLarge.value, [0, 1], [50, 135])
+    return { width }
+  }, [])
+
+  const animateButton = useRef(async (isFullButtonVisible) => {
+    await animateTiming(isLarge, isFullButtonVisible ? 1 : 0, { duration: DURATION })
   }).current
 
   const onPress = useRef(async () => {
@@ -190,14 +199,22 @@ export const ContactSupportMenu = observer(({ isCallEnabled = false, isFullButto
     <>
       {store.AuthStore.userNickname && Device.isFull ? (
         <>
-          <CustomPressable
-            hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
-            onPress={onPress}
-            style={styles.SupportButtonContainer}
-          >
-            <Icon name={'icon-support'} size={25} color={colors.palette.blue67}/>
-            <CustomReanimatedText style={[styles.SupportLabel, textStyle]} numberOfLines={1}>Contact us</CustomReanimatedText>
-          </CustomPressable>
+          <CustomShadowedView>
+            <CustomPressable
+              useRn={false}
+              animated={true}
+              animationType={AnimationType.OPACITY}
+              hitSlop={{ top: 10, left: 10, bottom: 10, right: 10 }}
+              onPress={onPress}
+              activeOpacity={0.85}
+              style={[styles.SupportButtonContainer, containerStyle]}
+            >
+              <View style={styles.IconContainer}>
+                <Icon name={'icon-support'} size={25} color={colors.inverseWhiteBlackColor}/>
+              </View>
+              <CustomReanimatedText style={[styles.SupportLabel, textStyle]} numberOfLines={1}>Contact us</CustomReanimatedText>
+            </CustomPressable>
+          </CustomShadowedView>
 
           <SupportMenu ref={supportMenuRef} isSupportCallAllowed={isCallAllowed}/>
 
