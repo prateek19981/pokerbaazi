@@ -99,7 +99,7 @@ const AOFModalBuyInComponent = memo(
           bigBlind
         })
         closeModal()
-        navigation.navigate('CashierAddCash', { goBackRoute: 'HomeCashGames', goBackRouteParams: { gameListType: GAME_LIST_TYPE.All_IN_OR_FOLD } })
+        navigation.navigate('CashierAddCash')
       }
     }
 
