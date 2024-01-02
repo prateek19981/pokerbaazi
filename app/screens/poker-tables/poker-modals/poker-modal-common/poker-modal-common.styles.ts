@@ -84,7 +84,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.modalButtonBackgroundColor,
     minWidth: 140,
     height: 44,
-    marginHorizontal: 12,
+    marginHorizontal: 8,
     paddingHorizontal: 10,
     borderRadius: 10,
     justifyContent: 'center',
@@ -92,7 +92,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ButtonContainerMore: {
-    minWidth: 90,
+    minWidth: 100,
   } as ViewStyle,
 
   ButtonText: {

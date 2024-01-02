@@ -185,6 +185,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
         note: translate(gameState.isZoomGame ? 'pokerTable.leaveSeatInfoNoteSwitch' : 'pokerTable.leaveSeatInfoNote'),
         buttons: [
           { label: 'Leave Seat', handler: leaveSeatHandler, customStyle: { backgroundColor: colors.palette.green04 } },
+          { label: 'Leave & Exit', handler: exitTableHandler, customStyle: { backgroundColor: colors.palette.redAE3 } },
           { label: 'Cancel', handler: hideCommonModal },
         ],
       })
