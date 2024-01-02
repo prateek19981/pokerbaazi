@@ -1,17 +1,27 @@
 import React, { memo, useRef } from 'react'
 import { View } from 'react-native'
 
-import { GameVariantColorPresets, GameVariants, COIN_TYPE } from '@constants'
+import { GameVariantColorPresets, GameVariants, COIN_TYPE, GAME_LIST_TYPE } from '@constants'
 import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 
 import { CardView } from '../../../card-view/card-view'
 import { CustomImage, CustomText } from '../../../custom-native-components'
 
-import { ListItemProps } from './cash-game-list-item-free.props'
 import { makeStyles } from './cash-game-list-item-free.styles'
 
-const getBlindsText = (item) => {
+export interface ListItemProps {
+  onPress?: (item: object) => void
+  onLongPress?: (item: object) => void
+  item?: CashGameGroupType
+  isLoading?: boolean
+  index?: number
+  isPlaceholder: boolean
+  gameListType?: GAME_LIST_TYPE
+  activeTableCount?: number
+}
+
+const getBlindsText = (item: CashGameGroupType) => {
   if (item) {
     const smallBlindText = convertNumberToCommasKLC(item.smallBlind || 1, true, false, false, false)
     const bigBlindText = convertNumberToCommasKLC(item.bigBlind || 1, true, false, false, false)
@@ -69,7 +79,6 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const styles = makeStyles(colors, isDark)
 
   const { item, onPress, activeTableCount = 0, onLongPress } = props
-  console.log("free item", item)
   const isPracticeGame = item.coinType === COIN_TYPE.PRACTICE
 
   const { gameId = 0, playersCount = 0, minBuyIn = 0 } = item

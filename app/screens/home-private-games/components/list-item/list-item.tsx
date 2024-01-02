@@ -1,14 +1,23 @@
 import React, { memo } from 'react'
 import { View } from 'react-native'
 
-import { CardView, CustomImage, CustomPressable, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomPressable, CustomText, CustomTouchableOpacity } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
 import { GameVariants, GameVariantColorPresets } from '@constants'
 import { useTheme } from '@theme'
 
-import { ListItemProps } from './list-item.props'
-import { makeStyles } from './list-item.style'
+import { makeStyles } from './list-item.styles'
+
+interface ListItemProps {
+  onPress?: (item: object) => void
+  item?: CashGameTableType
+  isLoading?: boolean
+  index?: number
+  sharePrivateTable: (item: any) => void
+  isShareableContent?: boolean
+  modalShow: (id: any) => void
+}
 
 const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { colors, isDark } = useTheme()
@@ -17,7 +26,7 @@ const ListItemComponent: React.FunctionComponent<ListItemProps> = (props) => {
   const { item, onPress, sharePrivateTable, modalShow, isShareableContent = true } = props
   const { id = 0, gameId = 0, bigBlind = 1, smallBlind = 1, playersCount = 0, minBuyIn = 0 } = item
 
-  const getContentValue = (item) => {
+  const getContentValue = (item: CashGameTableType) => {
     if (item) {
       return (`${convertNumberToCommasKLC(smallBlind, true, false, false, false)}/${convertNumberToCommasKLC(bigBlind, true, false, false, false)}`)
     } else {

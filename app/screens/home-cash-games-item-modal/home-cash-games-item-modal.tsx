@@ -1,55 +1,55 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, FlatList, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CashGameTableListItem, CustomImage, CustomText, ScreenHeader } from '@components'
-import {
-  AppHaptics,
-  convertNumberToCommasKLC,
-  Device,
-  images,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-  trackEventCleverTap,
-} from '@utils'
+import { AppHaptics, convertNumberToCommasKLC, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { CASH_TABLES_FILTERS, GameVariants, LOBBY_ID } from '@constants'
 
-import { CashGamesModalProps } from './home-cash-games-item-modal.props'
-import { makeStyles } from './home-cash-games-item-modal.styles'
 import PlayersIcon from '../../components/common-assets/tournament-players-icon.svg'
 import EntryIcon from '../../components/common-assets/tournament-entry-icon.svg'
 import { FilterButton } from '../../components/filter-buttons-new/filter-button'
 import { QuickJoin } from './components/quick-join/quick-join'
 
+import { makeStyles } from './home-cash-games-item-modal.styles'
+
+interface CashGamesModalProps {
+  route: {
+    params: {
+      item?: CashGameGroupType
+      gameType?: number
+    }
+  }
+}
+
 const ITEM_HEIGHT = 65
+
+const getItemLayout = (_data: CashGameTableType[], index: number) => ({ length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index })
 
 export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps> = observer(props => {
   const { item, gameType = 1 } = props.route.params
   const { gameId, newGameEngine, listType } = item || {}
+
   const store = useStores()
-
-  const arrFilters = CASH_TABLES_FILTERS
-
-  const { filteredList, filterDetails: filters, isLoading } = store.HomeCashGamesTables
-
   const navigation = useNavigation()
-
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const { filteredList, filterDetails, isLoading } = store.HomeCashGamesTables
 
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 
   const [isFetchingData, setFetchingData] = useState(true)
 
-  const buttonsRef = arrFilters.map(() => useRef(null))
+  const buttonsRef = useRef(CASH_TABLES_FILTERS.map(() => null)).current
 
   const gameTitle = gameId ? GameVariants[gameId].toUpperCase() : ''
 
-  const navigateToTableNavigator = async (item?) => {
+  const navigateToTableNavigator = async (item?: CashGameTableType) => {
 
     store.setIsTableOpening(true)
 
@@ -74,36 +74,22 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           isPrivate: item.isPrivate,
           isAnonymous: item.isAnonymous,
           gameType: item.gameId ? GameVariants[item.gameId] : GameVariants[item.gameType],
-          listType,
-          screenName: store.NavigationState.currentRouteName || ""
+          screenName: store.NavigationState.currentRouteName || "",
+          listType
         },
       )
 
       openTableIds.push({
-        id: item.id,
-        roomId: item.roomId,
-        serverId: item.serverId,
-        tourneyId: item.tourneyId,
-        gameType: item.gameType,
+        ...item,
         lobbyId: item.lobbyId || LOBBY_ID.RING_GAME,
-        serverUrl: item.serverUrl,
         numberOfSeats: item.maxPlayersCount,
-        newGameEngine,
-        gameId,
-        gameTitle,
         isSitOutDummyTable: false,
         isDummy: false,
         startingPlayerChips: 0,
-        uniquePlayerId: item.uniquePlayerId,
-        zoomConfigId: item.zoomConfigId,
-        serverAddress: item.serverAddress,
-        coinTypeId: item.coinTypeId,
+        gameTitle,
       })
 
-      if (item.newGameEngine) {
-        await store.AuthStore.joinMainLobby()
-      }
-
+      if (item.newGameEngine) await store.AuthStore.joinMainLobby()
     }
 
     navigation.navigate('PokerTableMain', { openTableIds, disableAnimation: false })
@@ -111,20 +97,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
       navigation.dispatch(StackActions.popToTop())
     }
   }
-
-  useEffect(() => {
-    if (item.newGameEngine) {
-      (async () => {
-        store.AuthStore.joinMainLobby()
-        if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
-          await store.HomeCashGamesTables.getTableList(item.configId, item.lobbyId)
-        } else {
-          await store.HomeCashGamesTables.getCashTableList(item.smallBlind, item.bigBlind, item.gameId, item.coinType)
-        }
-        setFetchingData(false)
-      })()
-    }
-  }, [])
 
   useEffect(() => {
     (async () => {
@@ -136,29 +108,24 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   }, [store.isLobbyConnected])
 
   useEffect(() => {
-
+    if (item.newGameEngine) {
+      (async () => {
+        CASH_TABLES_FILTERS.map((filter, index) => buttonsRef[index]?.toggleFilter(filterDetails[filter.key] ? 1 : 0))
+        store.AuthStore.joinMainLobby()
+        if (item.lobbyId === LOBBY_ID.ALL_IN_OR_FOLD) {
+          await store.HomeCashGamesTables.getTableList(item.configId, item.lobbyId)
+        } else {
+          await store.HomeCashGamesTables.getCashTableList(item.smallBlind, item.bigBlind, item.gameId, item.coinType)
+        }
+        setFetchingData(false)
+      })()
+    }
     return () => {
       store.HomeCashGamesTables.clearList()
     }
   }, [])
 
-  const getRightComponent = () => (
-    <CustomText style={styles.RightComponent}>
-      {filteredList?.length ? `${filteredList.length} table${filteredList.length > 1 ? 's' : ''}` : ``}
-    </CustomText>
-  )
-
-  const getTitleComponent = () => (
-    <View style={styles.CenterComponent}>
-      <CustomText style={styles.CenterComponentText}>{gameTitle}</CustomText>
-    </View>
-  )
-
-  const getItemLayout = useCallback((data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }, [ITEM_HEIGHT])
-
-  const onItemPress = useRef(async (item) => {
+  const onItemPress = useRef(async (item: CashGameTableType) => {
     if (item.tableSize > 8) {
       Alert.alert(`Table with number of seats - ${item.tableSize} is not supported in mobile app`)
       return
@@ -175,18 +142,23 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
         translate(`commonMessages.3TablesAllowed`),
         [
           { text: translate(`commonMessages.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
-          { text: translate(`commonMessages.continue`), onPress: () => { } }
+          { text: translate(`commonMessages.continue`), onPress: () => null }
         ]
       )
     }
   }).current
 
+  const onFilterButtonPress = useRef(async (key: string, index: number) => {
+    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
+    const currentValue = filterDetails[key]
+    await buttonsRef[index]?.toggleFilter(currentValue ? 0 : 1)
+    filterDetails.set(key, !currentValue)
+  }).current
+
   const renderItem = ({ item }) => {
     const isOpenTable = openTablesRoomIds.includes(item.roomId)
 
-    const onPress = () => {
-      onItemPress(item)
-    }
+    const onPress = () => onItemPress(item)
 
     return (
       <CashGameTableListItem
@@ -203,13 +175,25 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     )
   }
 
-  const ListEmptyComponent = () => (
+  const RightComponent = useMemo(() => (
+    <CustomText style={styles.RightComponent}>
+      {filteredList?.length ? `${filteredList.length} table${filteredList.length > 1 ? 's' : ''}` : ``}
+    </CustomText>
+  ), [filteredList])
+
+  const TitleComponent = useMemo(() => (
+    <View style={styles.CenterComponent}>
+      <CustomText style={styles.CenterComponentText}>{gameTitle}</CustomText>
+    </View>
+  ), [gameTitle])
+
+  const ListEmptyComponent = useMemo(() => (
     <View style={styles.EmptyList}>
       <CustomText style={styles.TextCaption}>
         All tables for your selected stakes are occupied, but should be available soon. How about a few hands at other stakes?
       </CustomText>
     </View>
-  )
+  ), [])
 
   const ListHeaderComponent = useMemo(() => (
     <View style={styles.FlatListContainer} />
@@ -243,24 +227,17 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     return <ActivityIndicator size="large" animating={true} color={colors.inverseLoaderColor} />
   }, [filteredList, isLoading, isFetchingData])
 
-  const handleFilterButtonPress = useRef(async (key, index) => {
-    store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-    const currentValue = filters[key]
-    await buttonsRef[index].current.toggleFilter(currentValue ? 0 : 1)
-    filters.set(key, !currentValue)
-  }).current
-
   const FiltersContainer = useMemo(() => {
-    return arrFilters.length ? (
+    return CASH_TABLES_FILTERS.length ? (
       <View style={styles.FilterButtonContainer}>
-        {arrFilters.map(({ title, key }, index) => {
+        {CASH_TABLES_FILTERS.map(({ title, key }, index) => {
           return (
             <FilterButton
-              ref={buttonsRef[index]}
+              ref={(ref) => (buttonsRef[index] = ref)}
               key={'button-' + index}
               title={title}
               filterKey={key}
-              onPress={() => { handleFilterButtonPress(key, index) }}
+              onPress={() => onFilterButtonPress(key, index) }
               totalFilterCount={0}
               iconPosition={'right'}
             />
@@ -307,11 +284,7 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   return (
     <View style={styles.Container}>
-      <ScreenHeader
-        rightComponent={getRightComponent()}
-        centerComponent={getTitleComponent()}
-        containerStyle={styles.HeaderContainer}
-      />
+      <ScreenHeader rightComponent={RightComponent} centerComponent={TitleComponent} containerStyle={styles.HeaderContainer} />
       {ModalHeader}
       <QuickJoin item={item} />
       {TableListing}

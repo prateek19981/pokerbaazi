@@ -1,18 +1,30 @@
 import React, { memo, useCallback } from 'react'
-import { View } from 'react-native'
+import { View, ViewStyle } from 'react-native'
+import { FadeInLeft } from 'react-native-reanimated'
 
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants } from '@constants'
 import { colors, useTheme } from '@theme'
 import { AnimationType, CustomImage, CustomText, CustomTouchable, CustomTouchableOpacity } from '../../../custom-native-components'
-
-import { HomeCashGamesItemInterface, ListItemProps } from './flash-game-list-item.props'
-import { makeStyles } from './flash-game-list-item.styles'
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
-import { FadeInLeft } from 'react-native-reanimated'
+
+import { makeStyles } from './flash-game-list-item.styles'
 
 const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
 const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
+
+interface ListItemProps {
+  onPress?: (item: object) => void
+  onLongPress?: (item: object) => void
+  item?: CashGameGroupType
+  isLoading?: boolean
+  index?: number
+  isPlaceholder: boolean
+  gameListType?: GAME_LIST_TYPE
+  activeTableCount?: number
+  isRecentlyPlayed?: boolean
+  containerStyle?: ViewStyle
+}
 
 const PracticeBadge = () => {
   const styles = makeStyles(colors, false)
@@ -23,7 +35,7 @@ const PracticeBadge = () => {
   )
 }
 
-const getBlindsText = (item: HomeCashGamesItemInterface) => {
+const getBlindsText = (item: CashGameGroupType) => {
   if (item) {
     const smallBlindText = convertNumberToCommasKLC(item.smallBlind || 1, true, false, false, false)
     const bigBlindText = convertNumberToCommasKLC(item.bigBlind || 1, true, false, false, false)

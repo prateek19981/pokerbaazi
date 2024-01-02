@@ -13,7 +13,7 @@ import { ErrorHandler } from '@services'
 import { ListItem } from '../list-item/list-item'
 import InviteFriend from '../../assets/invite-friend.json'
 
-import { makeStyles } from './share-table.style'
+import { makeStyles } from './share-table.styles'
 
 export interface SharePrivateTableProps {
   navigation: any

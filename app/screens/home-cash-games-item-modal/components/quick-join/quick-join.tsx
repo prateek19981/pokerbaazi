@@ -1,18 +1,18 @@
 import React from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
+import { FadeInRight } from 'react-native-reanimated'
 
 import { AnimationType, CustomImage, CustomText, CustomTouchable, Icon } from '@components'
 import { GameLobbyUtils, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { GameVariants, LOBBY_ID } from '@constants'
+
 import { makeStyles } from './quick-join.styles'
-import { HomeCashGamesItemInterface } from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.props'
-import { FadeInRight } from 'react-native-reanimated'
 
 interface QuickJoinProps {
-  item: HomeCashGamesItemInterface
+  item: CashGameGroupType
 }
 
 export const QuickJoin: React.FunctionComponent<QuickJoinProps> = props => {

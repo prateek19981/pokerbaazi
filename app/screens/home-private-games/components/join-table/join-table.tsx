@@ -10,7 +10,7 @@ import { Device } from '@utils'
 import { translate } from '@translate'
 import { GameVariants } from '@constants'
 
-import { makeStyles } from './join-table.style'
+import { makeStyles } from './join-table.styles'
 
 export interface JoinTableProps {
   navigation: any

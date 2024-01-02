@@ -9,7 +9,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 
-import { makeStyles } from './create-table.style'
+import { makeStyles } from './create-table.styles'
 
 export interface CreateTableProps {
   navigation: any
