@@ -3,7 +3,7 @@ import { CustomText, CustomView } from "@components"
 import { useTheme } from "@theme"
 import { makeStyles } from "./withdraw-limit-table.styles"
 
-export const WithdrawLimitTable = ({ containerStyle, withdrawalCountLimits }) => {
+export const WithdrawLimitTable = ({ containerStyle, withdrawalCountLimits, withdrawCountLimitThreshold }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -12,8 +12,8 @@ export const WithdrawLimitTable = ({ containerStyle, withdrawalCountLimits }) =>
 
   const renderLimitCell = (available, total, style = {}) => {
     return (
-        <CustomView style={[styles.ColumnFlex, styles.RowItemContainer, style, available < 3 && styles.ErrorContainer]}>
-            <CustomText style={[styles.SubHeading, available < 3 && styles.ErrorText]}>{available}/{total}</CustomText>
+        <CustomView style={[styles.ColumnFlex, styles.RowItemContainer, style, available < withdrawCountLimitThreshold && styles.ErrorContainer]}>
+            <CustomText style={[styles.SubHeading, available < withdrawCountLimitThreshold && styles.ErrorText]}>{available}/{total}</CustomText>
         </CustomView>
     )
   }

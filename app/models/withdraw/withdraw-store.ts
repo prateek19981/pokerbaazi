@@ -70,7 +70,7 @@ const withdrawActions = (self) => ({
 
     } finally {
       if (self.withdrawalCountLimits) {
-        const withdrawLimitsDiscVisitCountLimit = 3
+        const withdrawLimitsDiscVisitCountLimit = self.rootStore.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawLimitsNoteDisplayCount || 3
         if (self.withdrawLimitsNoteDisplayCount <= withdrawLimitsDiscVisitCountLimit + 1) {
           const withdrawLimitsDiscVisitCount = self.withdrawLimitsNoteDisplayCount === 0 ? yield Storage.load('WITHDRAW_LIMITS_NOTE_DISPLAY_COUNT') : self.withdrawLimitsNoteDisplayCount
           self.withdrawLimitsNoteDisplayCount = (withdrawLimitsDiscVisitCount || 0) + 1

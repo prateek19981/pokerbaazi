@@ -82,6 +82,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
 
   const store = useStores()
   const { dailyTransactionAmountLimit, dailyTransactionAmountLimitUsed, intAmount } = store.WithDrawStore
+  const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
 
   const getInstantWithdrawDetails = () => {
     const applicableFeeRate = instantWithdraw.rateOfFee
@@ -216,7 +217,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
 
   const renderFooter = (availableCount: number, maxCount: number, isInstantWithdraw) => {
     const withdrawCountLimits = isInstantWithdraw ? instantLimits : standardLimits
-    const isLowWithdrawCounts = withdrawCountLimits && withdrawCountLimits?.least_available?.available < 3
+    const isLowWithdrawCounts = withdrawCountLimits && withdrawCountLimits?.least_available?.available < withdrawCountLimitThreshold
     return (
       <CustomView style={styles.WithdrawModeFooter}>
         <CustomText style={[styles.SelectedModeSubText, isLowWithdrawCounts && styles.SelectedModeSubTextError]}>
@@ -252,7 +253,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
             : <CaretDown height={8} width={8} style={!isWithdrawLimitTableCollapsed && styles.CaretUp}/>}
         </CustomTouchableOpacity>
         <Collapsible collapsed={isWithdrawLimitTableCollapsed}>
-          <WithdrawLimitTable withdrawalCountLimits={withdrawalCountLimits} containerStyle={styles.WithdrawLimitsTable} />
+          <WithdrawLimitTable withdrawalCountLimits={withdrawalCountLimits} containerStyle={styles.WithdrawLimitsTable} withdrawCountLimitThreshold={withdrawCountLimitThreshold} />
         </Collapsible>
       </CustomView>
     )

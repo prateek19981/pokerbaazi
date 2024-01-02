@@ -200,6 +200,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const { kycRemainingSteps, personalInformation } = store.UserStore
 
   const showWithdrawUpiBadge = store.AppStaticConfigStore?.cashierConfig?.showWithdrawUpiBadge || false
+  const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
 
   const bankDetails = kycRemainingSteps.docDetails.bankDetails
   const verifiedUpi = bankDetails?.upiStatus === KycDocStatus.SUCCESS ? bankDetails?.upi : ''
@@ -241,7 +242,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       setShowWithdrawSettingsNote(false)
     }
     if (!isLoading && withdrawalCountLimits && withdrawLimitsNoteDisplayCount) {
-      const withdrawLimitsDiscVisitCountLimit = 3 // +store.AppStaticConfigStore.cashierConfig?.withdrawLimitsDiscVisitCountLimit
+      const withdrawLimitsDiscVisitCountLimit = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawLimitsNoteDisplayCount || 3
       if (withdrawLimitsNoteDisplayCount > withdrawLimitsDiscVisitCountLimit + 1) {
         setShowWithdrawSettingsNote(false)
       }
@@ -625,7 +626,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           <CustomText style={styles.SemiBoldText}>{'Monthly:'}</CustomText>
           {' 1st to 30th or 31st'}
         </CustomText>
-        <WithdrawLimitTable withdrawalCountLimits={withdrawalCountLimits} containerStyle={styles.WithdrawLimitsTableContainer} />
+        <WithdrawLimitTable withdrawalCountLimits={withdrawalCountLimits} containerStyle={styles.WithdrawLimitsTableContainer} withdrawCountLimitThreshold={withdrawCountLimitThreshold} />
       </CustomView>
     )
   }
@@ -648,7 +649,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const isLowWithdrawCounts = () => {
     const instantLimits = withdrawalCountLimits?.instant
     const standardLimits = withdrawalCountLimits?.standard
-    return withdrawalCountLimits && (+instantLimits?.least_available?.available < 3 || +standardLimits?.least_available?.available < 3)
+    return withdrawalCountLimits && (+instantLimits?.least_available?.available < withdrawCountLimitThreshold || +standardLimits?.least_available?.available < withdrawCountLimitThreshold)
   }
 
   const isExhaustedWithdrawCounts = () => {
