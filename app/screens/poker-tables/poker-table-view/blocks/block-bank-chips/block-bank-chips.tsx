@@ -612,7 +612,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
         chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: true, active: true }
       })
 
-      await animateTiming(collectProgress, 1, animate && { delay: duration * 0.5, duration })
+      // await animateTiming(collectProgress, 1, animate && { delay: duration * 0.5, duration })
+      collectProgress.value = 1
       collectProgress.value = 0
       winChips.forEach(chip => {
         if (chip) {

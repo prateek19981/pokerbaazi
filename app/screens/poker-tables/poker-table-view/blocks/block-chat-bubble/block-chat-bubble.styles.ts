@@ -4,7 +4,7 @@ import { colors, fonts } from '@theme'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 export const ARROW_SIZE = 10 * Device.tableScale
-const CHAT_BUBBLE_COLOR = colors.palette.blueAFF
+const CHAT_BUBBLE_COLOR = colors.palette.blackT80
 
 export const styles = StyleSheet.create({
   MessageView: {

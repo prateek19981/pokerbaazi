@@ -36,6 +36,7 @@ import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blo
 const PERIMETER_POINTS_COUNT = 100
 
 const TableDebugButtons = ({ points, blocks, modals, table }) => {
+  return null
 
   const tests = useGameTests(points, blocks, modals, table)
   return tests.renderButtons()
