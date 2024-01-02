@@ -278,11 +278,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
       justifyContent: 'space-between',
     },
+    CaretRight: { marginRight: 5 },
+    CaretRightDiff: { marginLeft: 17 },
     DefaultSummaryHeading: {
       color: isDark ? colors.palette.white : colors.palette.black212,
       fontFamily: fonts.regular,
       fontSize: 12,
-      lineHeight: 15,
       marginRight: 5
     },
     SubText: {

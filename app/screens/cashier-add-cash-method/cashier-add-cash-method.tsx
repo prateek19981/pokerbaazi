@@ -64,9 +64,10 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     amountToBeCredited = 0
   } = store.PaymentStore
 
+  const { rate = 0, refundRate = 0, amountToBeRefunded = 0, } = gst || {}
+
   const [showGstModal, shouldShowFreeGstModal] = useState(shouldShowGstFreePopup)
 
-  const { rate = 0, refundRate = 0, amountToBeRefunded = 0, } = gst || {}
   const { depositInProcess, isDepositInitiated, onDeposit } = useDeposit()
 
   const isPayU = selectedPaymentMode === PaymentModes.PAYU
@@ -226,7 +227,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
         totalRequestedAmountInKLC={totalRequestedAmountInKLC}
         rate={rate}
         refundRate={refundRate}
-        visible={showGstModal}
+        visible={showGstModal && isAllGstRefunded}
         onClose={() => {
           shouldShowFreeGstModal(false)
         }}
@@ -606,7 +607,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
           <AddNewButton
             onPress={() => navigation.navigate('CashierAddCard') }
             title={isPayU ? 'PAY VIA CARD' : 'Add Credit & Debit Cards'}
-            subTitle={isPayU ? 'Pay via credit / debit card' : 'Visa, Master Card, Rupay, Diners Club'}
+            subTitle={isPayU ? 'Pay via credit / debit card' : 'Visa, Master Card, Rupay'}
             showDashLine={savedCardsList?.length > 0}
           />
         </View>
@@ -667,7 +668,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
               <View style={styles.headerContainer}>
                 <CustomText style={styles.HeaderText}>Amount to be added</CustomText>
                 <View style={styles.FlexGap}/>
-                <CustomText style={styles.HeaderPaymentText}>₹{ convertNumberToCommasKLC((amountToBeRefunded + amountToBeCredited), false, true)}</CustomText>
+                <CustomText style={styles.HeaderPaymentText}>₹{ addCommasToNumber(amount)}</CustomText>
               </View>
 
               <ScrollView style={styles.InnerContainer} keyboardShouldPersistTaps='handled'>

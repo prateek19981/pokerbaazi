@@ -6,6 +6,7 @@ import { useTheme } from '@theme'
 import { makeStyles } from './deposit-breakup-gst.styles'
 
 import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite, DownloadIcon, DownloadIconDark } from './assets'
+import CaretRight from '../../screens/cashier-add-cash/components/deposit-dynamic-breakup/assets/caret-right.svg'
 import Collapsible from 'react-native-collapsible'
 import { TransactionStatus } from '@constants'
 import { fixedToDecimal } from '@baazi-games/js-common-utils'
@@ -73,6 +74,8 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
   } = depositData?.processingFeeBreakup || {}
   const { gst, amountToBeCredited = 0, gstApplicableOnDeposit = false } = data
   const { rate = 0, amountToBeRefunded = 0, amount: gstAmount = 0 } = gst || {}
+  const gstPaid = +(gstAmount - amountToBeRefunded).toFixed(2)
+  const isGstBorneByUser = gstAmount !== amountToBeRefunded
 
   const ifLimitedOffer = depositData?.limitedOffer > 0
   const showLimitedOfferStrip = !gstApplicableOnDeposit && ifLimitedOffer
@@ -130,14 +133,14 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           </CustomText>
         </View>
 
-        <View style={styles.DepositRequestedContainer}>
-          <CustomText style={styles.LimitedOfferHeading}>GST Bonus Cash</CustomText>
+        {!!amountToBeRefunded && <View style={styles.DepositRequestedContainer}>
+          <CustomText style={styles.LimitedOfferHeading}>Discount</CustomText>
           <View style={styles.FlexGap} />
           <CustomText style={styles.LimitedOffer}>
             +{currencySymbol}
             {amountToBeRefunded}
           </CustomText>
-        </View>
+        </View>}
 
         <View style={styles.ProcessingFeeContiainer}>
           <CustomText style={styles.ProcessingFeesHeading}>Processing Fee (Incl. of GST)</CustomText>
@@ -231,7 +234,40 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
         <CustomText style={styles.SubText}>{`@${rate}% on all Deposits`}</CustomText>
       </View>
 
-      <View style={styles.GstApplicableContainer}>
+      {isGstBorneByUser && !!amountToBeRefunded && <>
+        <View style={styles.GstApplicableContainer}>
+          <CustomView style={styles.Row}>
+            <CaretRight style={styles.CaretRight} />
+            <CustomText style={styles.GstApplicableHeading}>
+              GST paid by you
+            </CustomText>
+            <View style={styles.FlexGap} />
+            <CustomText style={styles.GstApplicable}>
+              {currencySymbol}
+              {gstPaid}
+            </CustomText>
+          </CustomView>
+        </View>
+        <View style={styles.GstApplicableContainer}>
+          <CustomView style={styles.Row}>
+            <CaretRight style={styles.CaretRight} />
+            <CustomText style={styles.GstApplicableHeading}>
+              GST paid by PokerBaazi
+            </CustomText>
+            <CustomView style={styles.TaxComputationIndex}>
+              <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+            </CustomView>
+            <View style={styles.FlexGap} />
+            <CustomText style={styles.LimitedOffer}>
+              {currencySymbol}
+              {amountToBeRefunded}
+            </CustomText>
+          </CustomView>
+          <CustomText style={[styles.SubText, styles.CaretRightDiff]}>{`Credited to your Deposit balance`}</CustomText>
+        </View>
+      </>}
+
+      {!isGstBorneByUser && <View style={styles.GstApplicableContainer}>
         <CustomView style={styles.Row}>
           <CustomText style={styles.GstApplicableHeading}>
             Discount
@@ -246,7 +282,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
           </CustomText>
         </CustomView>
         <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
-      </View>
+      </View>}
 
       <CustomLinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} style={styles.GreenGradientContainer}>
         <View style={styles.LimitedOfferContainer}>
@@ -258,16 +294,18 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
             <CustomView style={styles.TaxComputationIndex}>
               <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
             </CustomView>
-          <CustomText style={styles.GstApplicableHeading}>+</CustomText>
-          <CustomView style={styles.TaxComputationIndex}>
-            <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
-          </CustomView>
+          { !!amountToBeRefunded && <>
+            <CustomText style={styles.GstApplicableHeading}>+</CustomText>
+            <CustomView style={styles.TaxComputationIndex}>
+              <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+            </CustomView>
+          </>}
           <View style={styles.FlexGap} />
 
-          <CustomText numberOfLines={1} style={styles.GstApplicableActual}>
+          {amountYouShouldGet < amountYouWillGet && <CustomText numberOfLines={1} style={styles.GstApplicableActual}>
             {currencySymbol}
             {amountYouShouldGet}
-          </CustomText>
+          </CustomText>}
 
           <CustomText style={styles.AmountYouWillGet}>
             {' '}{currencySymbol}

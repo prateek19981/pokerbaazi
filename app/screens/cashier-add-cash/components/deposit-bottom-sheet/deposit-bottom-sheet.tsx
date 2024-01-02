@@ -56,8 +56,7 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
     <CustomKeyboardAvoidingView behavior="padding" enabled={Device.isIOS ? enabled : true}>
       {show ? (<Animated.View entering={SlideInDown.springify().damping(17)} style={styles.SheetContainer}>
         <CustomTouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()} style={styles.SheetView}>
-          {/* <Collapsible collapsed={!gstBonus}> */}
-          <CustomLinearGradient
+          {!!gstBonus && <CustomLinearGradient
             colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']}
             angle={180}
             style={styles.GstPaidContainer}
@@ -67,8 +66,7 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
               <CustomLottieView source={HurrayLottie} style={styles.HurrayLottie} resizeMode="contain" autoPlay />
             </CustomView>
             <CustomText style={styles.GstPaidText}>{`₹${gstBonus} GST paid by PokerBaazi on your behalf`}</CustomText>
-          </CustomLinearGradient>
-          {/* </Collapsible> */}
+          </CustomLinearGradient>}
           <CustomView style={styles.AmountAndMethodContainer}>
             <CustomView style={styles.TotalAmountContainer}>
               <CustomTouchableOpacity hitSlop={hitSlop} onPress={onPayUsingPress} activeOpacity={1}>
@@ -97,15 +95,6 @@ export const DepositBottomSheet = (props: DepositBottomSheetProps) => {
             </CustomView>
 
             <View style={styles.ButtonContainer}>
-              {/* <TouchableOpacity
-                disabled={!isPaymentEnabled}
-                style={[styles.ButtonStyle, !isPaymentEnabled && styles.ButtonStyleDisabled]}
-                onPress={onDepositPress}
-              >
-                <CustomText numberOfLines={1} style={[styles.ButtonTextStyle, !isPaymentEnabled && styles.DisabledButtonTextStyle]}>
-                  PAY { netPayAmount && (currencySymbol + netPayAmount)}
-                </CustomText>
-              </TouchableOpacity> */}
               <CustomButton
                 testID="cashier-add-cash-pay-button"
                 onPress={onDepositPress}

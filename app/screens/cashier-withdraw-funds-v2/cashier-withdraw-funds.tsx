@@ -85,7 +85,9 @@ import StandardCharteredBankIcon from './assets/scbl-icon.svg'
 import UCOBankIcon from './assets/uco-bank.svg'
 import UjjivanSmallFinanceBankIcon from './assets/usfb-icon.svg'
 import UnionBankofIndiaIcon from './assets/union-bank.svg'
-
+import Collapsible from 'react-native-collapsible'
+import { WithdrawLimitTable } from './components/withdraw-limits-table'
+import SettingFilledIcon from "./assets/setting-filled-icon.svg"
 const screenId = 'Withdraw.main'
 
 const getIcon = (value) => {
@@ -190,7 +192,9 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     userFlag,
     minimumWithdrawLimit: minimumWithdrawAllowed,
     upiTransactionAmountLimit,
-    isEligibleForDailyFirstFreeWithdrawal
+    isEligibleForDailyFirstFreeWithdrawal,
+    withdrawalCountLimits,
+    withdrawLimitsNoteDisplayCount
   } = store.WithDrawStore
   const { sendingOTP, isOtpRequesting } = store.OtpStore
   const { kycRemainingSteps, personalInformation } = store.UserStore
@@ -205,9 +209,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
   const [withdrawState, setWithdrawState] = useState(WithdrawConfig[WithdrawType.EMPTY])
   const [isLoading, setLoading] = useState(true)
-  // const [isFetchedWithdrawLimits, setIsFetchedWithdrawLimits] = useState(false)
   const timeoutRef = useRef(null)
-  // const [instantWithdraw, setInstantWithdraw] = useState(false)
+  const [showWithdrawSettingsNote, setShowWithdrawSettingsNote] = useState(true)
+  const [isInputFocused, setIsInputFocused] = useState(false)
+  const [isVisibleWithdrawalTypeModal, setIisVisibleWithdrawalTypeModal] = useState(false)
 
   const animatedValue = useRef(new Animated.Value(0)).current
   const showAlert = Number(withdrawalAmount) > Number(winBalance) && Number(withdrawalAmount) <= Number(withdrawableAmount)
@@ -231,13 +236,22 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     return closeWithdrawTypeModal
   }, [])
 
-  // useEffect(() => {
-  //   (async () => {
-  //     await store.WithDrawStore.getWithdrawLimits()
-  //     setIsFetchedWithdrawLimits(true)
-  //   })()
-  //   return clearTimeout(timeoutRef.current)
-  // }, [])
+  useEffect(() => {
+    if (!isLoading && !withdrawalCountLimits) {
+      setShowWithdrawSettingsNote(false)
+    }
+    if (!isLoading && withdrawalCountLimits && withdrawLimitsNoteDisplayCount) {
+      const withdrawLimitsDiscVisitCountLimit = 3 // +store.AppStaticConfigStore.cashierConfig?.withdrawLimitsDiscVisitCountLimit
+      if (withdrawLimitsNoteDisplayCount > withdrawLimitsDiscVisitCountLimit + 1) {
+        setShowWithdrawSettingsNote(false)
+      }
+      if (withdrawLimitsNoteDisplayCount === withdrawLimitsDiscVisitCountLimit + 1) {
+        setTimeout(() => {
+          setShowWithdrawSettingsNote(false)
+        }, 3000)
+      }
+    }
+  }, [withdrawalCountLimits, withdrawLimitsNoteDisplayCount, isLoading])
 
   useEffect(() => {
     Animated.timing(animatedValue, {
@@ -257,6 +271,16 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   useEffect(() => {
     store.LockedAmountStore.getWithDrawableBalance(screenId)
   }, [])
+
+  useEffect(() => {
+    if (isTDSDialogOpen) {
+      setIisVisibleWithdrawalTypeModal(true)
+    } else {
+      setTimeout(() => {
+        setIisVisibleWithdrawalTypeModal(false)
+      }, 250)
+    }
+  }, [isTDSDialogOpen])
 
   const withdrawAmount = async () => {
     await store.WithDrawStore.postWithdrawAmount(withdrawalAmount, withdrawableAmount)
@@ -288,11 +312,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const getPerTransactionAmountLimitText = () => {
     const dailyTransactionAmountLimitRemaining = dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
-    // if (dailyTransactionAmountLimitRemaining > perTransactionAmountLimit) {
-    //   return convertNumberToCommasKLC(perTransactionAmountLimit, false, true) + ' per transaction'
-    // } else {
     return addCommasToNumber(Math.min(perTransactionAmountLimit, dailyTransactionAmountLimitRemaining))
-    // }
+
   }
 
   const isUpiLimitExceeded = () => {
@@ -372,18 +393,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       selected_amount: withdrawalAmount,
     })
     const task = InteractionManager.runAfterInteractions(() => {
-      // if (isFraud) {
-      //   store.ToasterStore.showDialog(
-      //     {
-      //       id: screenId,
-      //       status: DIALOG_STATE.REQUESTED,
-      //       header: translate('accountApi.fraudWithdrawHeader'),
-      //       message: translate('accountApi.fraudWithdrawMessage').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID),
-      //       style: styles.SupportMailText,
-      //     },
-      //     { translate: false },
-      //   )
-      // }
       timeoutRef.current = setTimeout(() => {
         setWithdrawalAmount('')
         navigation.navigate('CashierWithdrawTransactionSummary')
@@ -416,13 +425,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       true
     )
     closeWithdrawTypeModal()
-    // otpRequest()
     store.WithDrawStore.withdrawMoney(screenId, '', false, false, bankDetails.defaultMethod, isInstantWithdraw)
   }
-
-  // const goToTdsPolicy = () => {
-  //   navigation.navigate('BrowserView', { uri: config.TDS_POLICY, title: 'TDS policy' })
-  // }
 
   const goToWithdrawalSummary = () => {
     trackEventCleverTap(TRACK_EVENTS.WITHDRAWAL_SCREEN_TABS_CLICKED, store.AuthStore, { tabs: 'withdrawal_summary' }, true, true)
@@ -461,12 +465,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       style: styles.SupportMailText,
       renderCustomView: renderPopUpForTransactionLimitExceed,
     })
-    // store.ToasterStore.showDialog({
-    //   id: screenId,
-    //   status: DIALOG_STATE.NONE,
-    //   header: 'accountApi.DeductionsInfoHeader',
-    //   message: 'accountApi.DeductionsInfoMessage',
-    // })
   }
 
   const renderBalanceSummary = () => {
@@ -474,9 +472,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   }
 
   const renderLimitItem = (item, index) => {
-    // if (item.coinsGeneratedMin > 1000000) {
-    //   return null
-    // }
     const min = item.coinsGeneratedMin > 0 ? convertNumberToCommasKLC(item.coinsGeneratedMin) : ""
     const max = index !== withdrawLimits.length - 1 ? addCommasToNumber(item.coinsGeneratedMax) : ""
     const separator = item.coinsGeneratedMin === 0 ? "Upto " : index === withdrawLimits.length - 1 ? " & Above" : " - "
@@ -528,17 +523,13 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 </View>
                 {withdrawLimits && (
                   withdrawLimits.map(renderLimitItem)
-                  // <FlatList data={withdrawLimits}
-                  //   renderItem={renderLimitItem}
-                  //   showsVerticalScrollIndicator={false}
-                  //   accessible={false} />
                 )}
               </View>
             </View>
           </View>
           <CustomText style={styles.LeftTextStatus}>
             <CustomText style={styles.DeductionSubtitle}>{'2. Standard: '}</CustomText>
-            {`${withdrawDeductionDialogContent.standard}\n\n`}
+            {`${normal?.rateOfFee ? `${normal?.rateOfFee}% of withdrawal amount` : withdrawDeductionDialogContent.standard}\n\n`}{}
             <CustomText style={styles.BoldText}>{'TDS:'}</CustomText>{` ${withdrawDeductionDialogContent.tds?.replace('__TDS_PERCENTAGE__', tdsPercentage || 30)}\n`}
           </CustomText>
         </CustomScrollView>
@@ -577,7 +568,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const DailyTransactionLimitProgress = () => {
     if (!dailyTransactionAmountLimitUsed || !instantWithdrawalAvailableCount || dailyTransactionAmountLimit === perTransactionAmountLimit || dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed <= 0)
       return null
-    // const dailyLimitUsedPercent = Math.min(100, (dailyTransactionAmountLimitUsed * 100) / dailyTransactionAmountLimit)
     return (
       <CustomView testID='cashier-withdraw-funds-daily-transaction-progress'>
         <CustomView style={[styles.DailyLimitContainer, styles.CenteredRow]}>
@@ -623,6 +613,80 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     return <CustomView style={[styles.Divider, style]} />
   }
 
+  const renderPopUpForWithdrawLimits = () => {
+    return (
+      <CustomView style={styles.WithdrawLimitsPopup}>
+        <CustomText style={styles.WithdrawLimitNote}>
+          {'This is how your withdrawal count is determined based on different durations-\n'}
+          <CustomText style={styles.SemiBoldText}>{'Daily:'}</CustomText>
+          {' 00:00:00 to 23:59:59\n'}
+          <CustomText style={styles.SemiBoldText}>{'Weekly:'}</CustomText>
+          {' Mon to Sun\n'}
+          <CustomText style={styles.SemiBoldText}>{'Monthly:'}</CustomText>
+          {' 1st to 30th or 31st'}
+        </CustomText>
+        <WithdrawLimitTable withdrawalCountLimits={withdrawalCountLimits} containerStyle={styles.WithdrawLimitsTableContainer} />
+      </CustomView>
+    )
+  }
+
+  const openWithdrawLimitsPopup = () => {
+    Keyboard.dismiss()
+    store.ToasterStore.showDialogWithView({
+      id: screenId,
+      status: DIALOG_STATE.SETTINGS,
+      header: 'accountApi.WithdrawLimitsPopupHeader',
+      style: styles.SupportMailText,
+      renderCustomView: renderPopUpForWithdrawLimits,
+    })
+  }
+
+  const isExhaustedStandardWithdrawCounts = () => {
+    return withdrawalCountLimits && +withdrawalCountLimits?.standard?.least_available?.available < 1
+  }
+
+  const isLowWithdrawCounts = () => {
+    const instantLimits = withdrawalCountLimits?.instant
+    const standardLimits = withdrawalCountLimits?.standard
+    return withdrawalCountLimits && (+instantLimits?.least_available?.available < 3 || +standardLimits?.least_available?.available < 3)
+  }
+
+  const isExhaustedWithdrawCounts = () => {
+    const instantLimits = withdrawalCountLimits?.instant
+    const standardLimits = withdrawalCountLimits?.standard
+    return withdrawalCountLimits && +instantLimits?.least_available?.available < 1 && +standardLimits?.least_available?.available < 1
+  }
+
+  const renderWithdrawLimitValidations = () => {
+    return (
+      <Collapsible collapsed={!(isExhaustedWithdrawCounts() || (isLowWithdrawCounts() && !isInputFocused && !withdrawalAmount))}>
+        <CustomView style={styles.WithdrawLimitContainer}>
+          <CustomView>
+            <CustomView style={[styles.WithdrawLimitValidationContainer, isExhaustedWithdrawCounts() && styles.WithdrawLimitExhaustedBorder]}>
+              <CustomText style={styles.WithdrawLimitValidationText}>{isExhaustedWithdrawCounts() ? 'You have exhausted your withdrawal counts' : 'You have last few withdrawals left'}</CustomText>
+              <CustomTouchableOpacity onPress={openWithdrawLimitsPopup} style={styles.CenteredRow}>
+                <CustomText style={styles.WithdrawLimitActionText}>{'Know More'}</CustomText>
+                <Icon name={'table-arrow-up'} size={12} color={colors.palette.blueF7} style={styles.RightIcon} />
+              </CustomTouchableOpacity>
+              <CustomView style={styles.WithdrawLimitTrinagleContainer}>
+                <CustomView style={[styles.WithdrawLimitTriangle, isExhaustedWithdrawCounts() && styles.WithdrawLimitExhaustedBorderBottom]}/>
+                <CustomView style={styles.WithdrawLimitTriangleInside}/>
+              </CustomView>
+            </CustomView>
+          </CustomView>
+        </CustomView>
+      </Collapsible>
+    )
+  }
+
+  const HeaderRightComponent = (
+    <CustomTouchableOpacity onPress={openWithdrawLimitsPopup}>
+      <CustomView style={styles.SettingsIconContainer}>
+      <SettingFilledIcon/>
+      </CustomView>
+    </CustomTouchableOpacity>
+  )
+
   const introducingGradient = isDark ? [colors.palette.blueA48, colors.palette.blueA48] : [colors.palette.blue4A, colors.palette.blue3A0]
   const upiDisableOpacityStyle = { opacity: 0.2 }
 
@@ -632,11 +696,23 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   return (
     <CustomView style={styles.Flex}>
-      <ScreenHeader title={'Withdraw'} />
+      <ScreenHeader title={'Withdraw'} rightComponent={withdrawalCountLimits && HeaderRightComponent} />
       {isLoading ? (
         <LoadProgress visible={true} />
       ) : (
         <>
+          <Collapsible collapsed={!showWithdrawSettingsNote} duration={500}>
+            <CustomTouchableOpacity onPress={openWithdrawLimitsPopup} style={styles.WithdrawSettingsNoteContainer} activeOpacity={0.7}>
+              <CustomView style={[styles.SettingsIconContainer, styles.NoteSettingsIconBackgroundColor]}>
+                <Icon name={'table-drawer-table-settings'} size={18} color={colors.palette.redF27} />
+              </CustomView>
+              <CustomText style={styles.WithdrawSettingsNote}>{'Your withdrawal settings have been updated'}</CustomText>
+              <CustomView style={styles.TriangleContainer}>
+                <CustomView style={styles.Triangle}/>
+                <CustomView style={styles.TriangleInside}/>
+              </CustomView>
+            </CustomTouchableOpacity>
+          </Collapsible>
           <CustomScrollView showsVerticalScrollIndicator={false}>
             {isEligibleForDailyFirstFreeWithdrawal && instantWithdrawalAvailableCount > 0 && (
               <CustomLinearGradient colors={introducingGradient} style={styles.IntroducingContainer} useAngle={true} angle={90}>
@@ -670,28 +746,33 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                     }}
                     placeholderStyle={styles.placeHolderStyle}
                     value={withdrawalAmount.replace(/\s/g, '')}
-                    containerStyle={styles.WithdrawInput}
+                    containerStyle={[styles.WithdrawInput, isExhaustedWithdrawCounts() ? styles.WithdrawLimitExhaustedBorder : isLowWithdrawCounts() && styles.WithdrawLimitLowCountBorder]}
                     style={styles.InputStyle}
                     isUnderline={false}
                     placeholder={`Min. Amount ₹${minimumWithdrawAllowed}`}
                     isAnimationRequired={false}
                     keyboardType="number-pad"
                     leftIcon={withdrawalAmount ? '₹' : ''}
+                    onFocus={() => setIsInputFocused(true)}
+                    onBlur={() => setIsInputFocused(false)}
                   />
-                  {withdrawState.error ? (
-                    <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawErrorText}>
-                      {withdrawState.error}
-                    </CustomText>
-                  ) : (
-                    withdrawState.note &&
-                    !(withdrawState.type === WithdrawType.INSTANT_WITHDRAW_LIMIT_EXHAUST && isInstantWithdrawLimitExhaustedInitially()) && (
+                  {renderWithdrawLimitValidations()}
+                  {!(isExhaustedWithdrawCounts() || (isLowWithdrawCounts() && !withdrawalAmount && !isInputFocused)) &&
+                  <CustomView style={styles.MarginTop}>
+                    {withdrawState.error ? (
+                      <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawErrorText}>
+                        {withdrawState.error}
+                      </CustomText>
+                    ) : (
+                      withdrawState.note &&
+                    !(withdrawState.type === WithdrawType.INSTANT_WITHDRAW_LIMIT_EXHAUST && (isInstantWithdrawLimitExhaustedInitially() || isExhaustedStandardWithdrawCounts())) && (
                       <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawNoteText}>
                         {withdrawState.note}
                       </CustomText>
-                    )
-                  )}
+                      )
+                    )}
+                  </CustomView>}
                 </CustomView>
-
                 <Divider />
 
                 <CustomButton
@@ -701,7 +782,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                   type="solid"
                   style={styles.ProceedButton}
                   titleStyle={styles.ProceedButtonText}
-                  disabled={!(withdrawState.instantWithdraw || withdrawState.normalWithdraw)}
+                  disabled={(!(withdrawState.instantWithdraw || withdrawState.normalWithdraw) || isExhaustedWithdrawCounts())}
                   disabledContainerStyle={styles.DisabledProceedButton}
                   disabledTitleStyle={styles.DisabledProceedButtonText}
                 />
@@ -814,7 +895,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         </>
       )}
 
-      <WithdrawTypeModal
+      {isVisibleWithdrawalTypeModal && <WithdrawTypeModal
         isVisible={isTDSDialogOpen}
         onClose={closeWithdrawTypeModal}
         onConfirm={onTdsProceed}
@@ -842,7 +923,8 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
         instantWithdraw={instant}
         normalWithdraw={normal}
         selectedMethod={'normal'}
-      />
+        withdrawalCountLimits={withdrawalCountLimits}
+      />}
       {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
             <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
       )}

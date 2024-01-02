@@ -6,7 +6,8 @@ export enum DIALOG_STATE {
   FAILURE = 'failure',
   SORRY = 'sorry',
   BONUS_CODE_APPLIED = 'bonusCodeApplied',
-  TICKET = 'tourneyTicket'
+  TICKET = 'tourneyTicket',
+  SETTINGS = 'settings'
 }
 
 export enum SNACKBAR_STATUS {

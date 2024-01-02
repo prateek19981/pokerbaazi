@@ -4,10 +4,12 @@ import Collapsible from 'react-native-collapsible'
 import {
   CustomButton,
   CustomLinearGradient,
+  CustomScrollView,
   CustomText,
   CustomTouchableOpacity,
   CustomView,
   Icon,
+  ModalType,
   SwipeModal,
 } from '@components'
 import { useTheme } from '@theme'
@@ -21,6 +23,8 @@ import ThunderboltIcon from '../../assets/thurnder-bolt-icon.svg'
 import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
+import { CaretDown, CaretDownWhite } from '../../../../components/deposit-breakup-gst/assets'
+import { WithdrawLimitTable } from '../withdraw-limits-table'
 
 type WithdrawTypeModalProps = {
   isVisible: boolean
@@ -36,6 +40,7 @@ type WithdrawTypeModalProps = {
   taxes: number
   openDeductionInfo: FunctionType
   isInstantWithdrawLimitUnavailable: boolean
+  withdrawalCountLimits: any
 }
 
 const Mode = {
@@ -60,14 +65,20 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     isInstantWithdrawLimitExhausted,
     isInstantWithdrawLimitUnavailable,
     taxes,
-    openDeductionInfo
+    openDeductionInfo,
+    withdrawalCountLimits
   } = props
+
+  const instantLimits = withdrawalCountLimits?.instant
+  const standardLimits = withdrawalCountLimits?.standard
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const [mode, setMode] = useState(selectedMethod)
   const [isTaxCollapsed, setTaxCollapsed] = useState(true)
   const isTaxesBreakupExpanded = useRef(false)
+  const [isWithdrawLimitTableCollapsed, setIsWithdrawLimitTableCollapsed] = useState(true)
 
   const store = useStores()
   const { dailyTransactionAmountLimit, dailyTransactionAmountLimitUsed, intAmount } = store.WithDrawStore
@@ -99,6 +110,14 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     return { applicableFeeRate, applicableFeeAmount, finalFeeRate, finalFeeAmount, amount: normalWithdraw.amount }
   }
 
+  const isStandardWithdrawDisable = () => {
+    return withdrawalCountLimits && standardLimits?.least_available?.available < 1
+  }
+
+  const isInstantWithdrawDisable = () => {
+    return (isInstantWithdrawLimitExhausted || instantLimits?.least_available?.available < 1)
+  }
+
   const onProceed = () => {
     onConfirm(mode === Mode.instant, isTaxesBreakupExpanded.current)
   }
@@ -110,11 +129,12 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   }
 
   const onModalOpen = () => {
-    setMode(Mode.normal)
+    isStandardWithdrawDisable() ? (!isInstantWithdrawDisable() ? setMode(Mode.instant) : setMode('')) : setMode(Mode.normal)
   }
 
   const onModalClose = () => {
     onClose()
+    setIsWithdrawLimitTableCollapsed(true)
     setTaxCollapsed(true)
   }
 
@@ -179,7 +199,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
                     </CustomText>
                   )}
                   {fee > 0 ? (
-                    <CustomText style={styles.RedText}>{'\u20B9' + fee}</CustomText>
+                    <CustomText style={withdrawalCountLimits ? styles.BlackMediumText : styles.RedText}>{'\u20B9' + fee}</CustomText>
                   ) : (
                     <CustomText style={styles.GreenText}>{'FREE'}</CustomText>
                   )}
@@ -189,28 +209,51 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
             </CustomView>
           </CustomTouchableOpacity>
         </CustomLinearGradient>
-        {renderFooter && renderFooter(instantAvailableCount, instantMaxCount)}
+        {renderFooter && renderFooter(instantAvailableCount, instantMaxCount, type === Mode.instant)}
       </CustomView>
     )
   }
 
-  const renderFooter = (availableCount: number, maxCount: number) => {
+  const renderFooter = (availableCount: number, maxCount: number, isInstantWithdraw) => {
+    const withdrawCountLimits = isInstantWithdraw ? instantLimits : standardLimits
+    const isLowWithdrawCounts = withdrawCountLimits && withdrawCountLimits?.least_available?.available < 3
     return (
       <CustomView style={styles.WithdrawModeFooter}>
-        <CustomText style={styles.SelectedModeSubText}>
-          {isInstantWithdrawLimitExhausted ? (
-            <CustomText style={styles.InstantWithdrawLimitExhaustedMessage}>
+        <CustomText style={[styles.SelectedModeSubText, isLowWithdrawCounts && styles.SelectedModeSubTextError]}>
+          {isInstantWithdrawLimitExhausted && isInstantWithdraw ? (
+            <CustomText style={withdrawCountLimits ? styles.SelectedModeSubTextError : styles.InstantWithdrawLimitExhaustedMessage}>
               {isInstantWithdrawLimitUnavailable
                 ? 'Instant Withdrawals unavailable at the moment'
-                : dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed &&
-                intAmount > dailyTransactionAmountLimit - dailyTransactionAmountLimitUsed
-                  ? 'The amount requested is not eligible for instant withdrawal'
-                  : 'You have reached your instant withdrawal limit for today. '}
+                : 'The amount requested is not eligible for instant withdrawal'}
             </CustomText>
-          ) : (
-            `${availableCount}/${maxCount} Withdrawal left today`
+          ) : (withdrawCountLimits
+            ? `${withdrawCountLimits?.least_available?.available}/${withdrawCountLimits?.least_available?.total} ${withdrawCountLimits?.least_available?.type} withdrawals left`
+            : `${availableCount}/${maxCount} Withdrawal left today`
           )}
         </CustomText>
+      </CustomView>
+    )
+  }
+
+  const renderWithdrawLimits = () => {
+    return (
+      <CustomView style={styles.WithdrawLimitsContainer}>
+        <CustomTouchableOpacity
+          style={[styles.ViewWithdrawLimits, !isWithdrawLimitTableCollapsed && styles.ViewWithdrawLimitBorderBottom]}
+          onPress={() => setIsWithdrawLimitTableCollapsed(!isWithdrawLimitTableCollapsed)}
+          activeOpacity={0.9}
+        >
+          <CustomView style={styles.SettingsIconContainer}>
+            <Icon name={'table-drawer-table-settings'} size={18} color={colors.palette.redF27} />
+          </CustomView>
+          <CustomText style={styles.ViewWithdrawCountText}>{'View your withdrawal count break down'}</CustomText>
+          {isDark
+            ? <CaretDownWhite height={8} width={8} style={!isWithdrawLimitTableCollapsed && styles.CaretUp}/>
+            : <CaretDown height={8} width={8} style={!isWithdrawLimitTableCollapsed && styles.CaretUp}/>}
+        </CustomTouchableOpacity>
+        <Collapsible collapsed={isWithdrawLimitTableCollapsed}>
+          <WithdrawLimitTable withdrawalCountLimits={withdrawalCountLimits} containerStyle={styles.WithdrawLimitsTable} />
+        </Collapsible>
       </CustomView>
     )
   }
@@ -230,107 +273,113 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
       isVisible={isVisible}
       containerStyle={styles.ModalContainer}
       enableSwipe={true}
+      modalType={ModalType.ANIMATED}
     >
       <CustomView style={styles.ContentContainer}>
-        <CustomText style={styles.Heading}>Select withdrawal type</CustomText>
-        <WithdrawMode
-          testId={'withdraw-type-standard'}
-          title={'Standard Withdrawal'}
-          subtitle={'Processed by the end of next calendar day'}
-          applicableFee={normalWithdrawDetails.applicableFeeAmount}
-          fee={normalWithdrawDetails.finalFeeAmount}
-          feeText={normalWithdrawDetails.finalFeeAmount > 0 && 'Fee Applicable'}
-          recommended={true}
-          onPress={() => setMode(Mode.normal)}
-          selected={mode === Mode.normal}
-          type={Mode.normal}
-        />
+        <CustomScrollView>
+          <CustomText style={styles.Heading}>Select withdrawal type</CustomText>
+          {withdrawalCountLimits && renderWithdrawLimits()}
+          <WithdrawMode
+            testId={'withdraw-type-standard'}
+            title={'Standard Withdrawal'}
+            subtitle={'Processed by the end of next calendar day'}
+            applicableFee={normalWithdrawDetails.applicableFeeAmount}
+            fee={normalWithdrawDetails.finalFeeAmount}
+            feeText={normalWithdrawDetails.finalFeeAmount > 0 && 'Fee Applicable'}
+            recommended={true}
+            onPress={() => setMode(Mode.normal)}
+            selected={mode === Mode.normal}
+            type={Mode.normal}
+            renderFooter={!!withdrawalCountLimits && renderFooter}
+            disabled={isStandardWithdrawDisable()}
+          />
 
-        <WithdrawMode
-          testId={'withdraw-type-instant'}
-          title={'Instant Withdrawal'}
-          subtitle={'Usually processed within 10 seconds'}
-          applicableFee={instantWithdrawDetails.applicableFeeAmount}
-          fee={instantWithdrawDetails.finalFeeAmount}
-          feeText={instantWithdrawDetails.finalFeeAmount > 0 && 'Fee Applicable'}
-          renderFooter={renderFooter}
-          selected={mode === Mode.instant}
-          onPress={() => setMode(Mode.instant)}
-          disabled={isInstantWithdrawLimitExhausted}
-          type={Mode.instant}
-        />
+          <WithdrawMode
+            testId={'withdraw-type-instant'}
+            title={'Instant Withdrawal'}
+            subtitle={'Usually processed within 10 seconds'}
+            applicableFee={instantWithdrawDetails.applicableFeeAmount}
+            fee={instantWithdrawDetails.finalFeeAmount}
+            feeText={instantWithdrawDetails.finalFeeAmount > 0 && 'Fee Applicable'}
+            renderFooter={renderFooter}
+            selected={mode === Mode.instant}
+            onPress={() => setMode(Mode.instant)}
+            disabled={isInstantWithdrawDisable()}
+            type={Mode.instant}
+          />
 
-        <CustomView style={styles.BreakupContainer} testID="withdraw-type-deductions">
-          <CustomView style={styles.HorizontalPadding}>
-            <CustomView style={styles.RowCentered}>
-              <CustomText style={styles.BreakupHeaderText}>Deductions </CustomText>
-              <CustomTouchableOpacity onPress={openDeductionInfo} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
-                <Icon name={'info-icon-cashier'} size={16} color={colors.palette.grey909} />
+          <CustomView style={styles.BreakupContainer} testID="withdraw-type-deductions">
+            <CustomView style={styles.HorizontalPadding}>
+              <CustomView style={styles.RowCentered}>
+                <CustomText style={styles.BreakupHeaderText}>Deductions </CustomText>
+                <CustomTouchableOpacity onPress={openDeductionInfo} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}>
+                  <Icon name={'info-icon-cashier'} size={16} color={colors.palette.grey909} />
+                </CustomTouchableOpacity>
+              </CustomView>
+              <CustomView style={[styles.RowCentered, styles.JustifyBetween, styles.TaxContainer]}>
+                <CustomText style={styles.BreakupTexts}>Taxes </CustomText>
+                <CustomText style={styles.BreakupTexts}>
+                  {(Number(taxes) > 0 ? '-' : '') + '\u20B9'}
+                  {taxes}
+                </CustomText>
+              </CustomView>
+              <CustomTouchableOpacity style={[styles.RowCentered, styles.TaxesBreakupButton]} onPress={onPressTaxes}>
+                <CustomText style={styles.TaxesBreakupButtonText}>{'See how this is calculated  '}</CustomText>
+                {isDark ? (
+                  <ArrowDownWhiteIcon style={!isTaxCollapsed && styles.Rotate180} />
+                ) : (
+                  <ArrowDownIcon style={!isTaxCollapsed && styles.Rotate180} />
+                )}
               </CustomTouchableOpacity>
             </CustomView>
-            <CustomView style={[styles.RowCentered, styles.JustifyBetween, styles.TaxContainer]}>
-              <CustomText style={styles.BreakupTexts}>Taxes </CustomText>
-              <CustomText style={styles.BreakupTexts}>
-                {(Number(taxes) > 0 ? '-' : '') + '\u20B9'}
-                {taxes}
-              </CustomText>
-            </CustomView>
-            <CustomTouchableOpacity style={[styles.RowCentered, styles.TaxesBreakupButton]} onPress={onPressTaxes}>
-              <CustomText style={styles.TaxesBreakupButtonText}>{'See how this is calculated  '}</CustomText>
-              {isDark ? (
-                <ArrowDownWhiteIcon style={!isTaxCollapsed && styles.Rotate180} />
-              ) : (
-                <ArrowDownIcon style={!isTaxCollapsed && styles.Rotate180} />
-              )}
-            </CustomTouchableOpacity>
-          </CustomView>
 
-          <Collapsible collapsed={isTaxCollapsed} style={styles.TaxesContainer}>
-            {taxBreakup.map(({ info, value, isNegative }, index) => (
-              <Fragment key={`info-${index}`}>
-                <CustomView style={styles.TaxesItemContainer}>
-                  <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
-                  <CustomText style={styles.BreakupDetailTexts}>
-                    {isNegative ? '-' : ''}
-                    {'\u20B9'}
-                    {addCommasToNumber(fixedToDecimal(value, 2, true, true))}
-                  </CustomText>
+            <Collapsible collapsed={isTaxCollapsed} style={styles.TaxesContainer}>
+              {taxBreakup.map(({ info, value, isNegative }, index) => (
+                <Fragment key={`info-${index}`}>
+                  <CustomView style={styles.TaxesItemContainer}>
+                    <CustomText style={styles.BreakupDetailTexts}>{info}</CustomText>
+                    <CustomText style={styles.BreakupDetailTexts}>
+                      {isNegative ? '-' : ''}
+                      {'\u20B9'}
+                      {addCommasToNumber(fixedToDecimal(value, 2, true, true))}
+                    </CustomText>
+                  </CustomView>
+                </Fragment>
+              ))}
+            </Collapsible>
+
+            <CustomView style={styles.HorizontalPadding}>
+              <CustomView style={styles.BreakupItemContainer}>
+                <CustomText style={styles.BreakupTexts}>
+                  {`${mode === Mode.instant ? 'Instant' : 'Standard'} withdrawal fee ${
+                    withdrawDetails.applicableFeeRate ? '@' + withdrawDetails.applicableFeeRate + '%' : ''
+                  }`}
+                </CustomText>
+                <CustomView style={styles.RowCentered}>
+                  {withdrawDetails.applicableFeeAmount > withdrawDetails.finalFeeAmount && withdrawDetails.applicableFeeAmount > 0 && (
+                    <CustomText style={[styles.LineThroughBreakupDetail, styles.LightGreySmallText]}>
+                      -₹{withdrawDetails.applicableFeeAmount}
+                    </CustomText>
+                  )}
+                  {withdrawDetails.finalFeeAmount > 0 ? (
+                    <CustomText style={withdrawalCountLimits ? styles.BlackMediumText : styles.RedText}>{'-' + '\u20B9' + withdrawDetails.finalFeeAmount}</CustomText>
+                  ) : (
+                    <CustomText style={styles.GreenText}>{'FREE'}</CustomText>
+                  )}
                 </CustomView>
-              </Fragment>
-            ))}
-          </Collapsible>
+              </CustomView>
 
-          <CustomView style={styles.HorizontalPadding}>
-            <CustomView style={styles.BreakupItemContainer}>
-              <CustomText style={styles.BreakupTexts}>
-                {`${mode === Mode.instant ? 'Instant' : 'Standard'} withdrawal fee ${
-                  withdrawDetails.applicableFeeRate ? '@' + withdrawDetails.applicableFeeRate + '%' : ''
-                }`}
+              <CustomText ellipsizeMode={'clip'} numberOfLines={1} style={styles.DottedLine}>
+                ------------------------------------------------------------------------------------------------------------------------------
               </CustomText>
-              <CustomView style={styles.RowCentered}>
-                {withdrawDetails.applicableFeeAmount > withdrawDetails.finalFeeAmount && withdrawDetails.applicableFeeAmount > 0 && (
-                  <CustomText style={[styles.LineThroughBreakupDetail, styles.LightGreySmallText]}>
-                    -₹{withdrawDetails.applicableFeeAmount}
-                  </CustomText>
-                )}
-                {withdrawDetails.finalFeeAmount > 0 ? (
-                  <CustomText style={styles.RedText}>{'-' + '\u20B9' + withdrawDetails.finalFeeAmount}</CustomText>
-                ) : (
-                  <CustomText style={styles.GreenText}>{'FREE'}</CustomText>
-                )}
+
+              <CustomView style={styles.TobePaidContainer}>
+                <CustomText style={styles.BoldText}>{'Withdrawal Amount'}</CustomText>
+                <CustomText style={styles.BoldText}>₹{withdrawDetails.amount}</CustomText>
               </CustomView>
             </CustomView>
-
-            <CustomText ellipsizeMode={'clip'} numberOfLines={1} style={styles.DottedLine}>
-              ------------------------------------------------------------------------------------------------------------------------------
-            </CustomText>
-
-            <CustomView style={styles.TobePaidContainer}>
-              <CustomText style={styles.BoldText}>{'Withdrawal Amount'}</CustomText>
-              <CustomText style={styles.BoldText}>₹{withdrawDetails.amount}</CustomText>
-            </CustomView>
           </CustomView>
-        </CustomView>
+        </CustomScrollView>
 
         <CustomButton
           testID={'withdraw-type-withdraw-button'}
@@ -339,6 +388,8 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
           type="solid"
           style={styles.WithdrawButton}
           titleStyle={styles.WithdrawButtonText}
+          disabled={isStandardWithdrawDisable() && isInstantWithdrawDisable()}
+          disabledContainerStyle={styles.DisabledProceedButton}
         />
       </CustomView>
     </SwipeModal>

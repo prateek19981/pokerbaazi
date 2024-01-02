@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { SNACKBAR_STATUS } from '@constants'
-import { formatNumber } from '@utils'
+import { Storage, formatNumber } from '@utils'
 import { Logger, Api, ERROR_CODES } from '@services'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -57,6 +57,7 @@ const withdrawActions = (self) => ({
     self.isExemptedFromInstantWithdrawalFee = data.is_exempted_from_instant_withdrawal_fee || false
     self.isEligibleForDailyFirstFreeWithdrawal = data.is_eligible_for_daily_first_free_withdrawal || false
     self.userFlag = data.userFlag || 0
+    self.withdrawalCountLimits = data.withdrawal_count_limits
   },
 
   getWithdrawLimits: flow(function* () {
@@ -67,6 +68,18 @@ const withdrawActions = (self) => ({
       Logger.log(error)
       self.rootStore.onApiError({ error, defaultError: 'withdrawLimitExceeded', sentryLogText: 'withdrawLimits' })
 
+    } finally {
+      if (self.withdrawalCountLimits) {
+        const withdrawLimitsDiscVisitCountLimit = 3
+        if (self.withdrawLimitsNoteDisplayCount <= withdrawLimitsDiscVisitCountLimit + 1) {
+          const withdrawLimitsDiscVisitCount = self.withdrawLimitsNoteDisplayCount === 0 ? yield Storage.load('WITHDRAW_LIMITS_NOTE_DISPLAY_COUNT') : self.withdrawLimitsNoteDisplayCount
+          self.withdrawLimitsNoteDisplayCount = (withdrawLimitsDiscVisitCount || 0) + 1
+
+          if (!withdrawLimitsDiscVisitCount || withdrawLimitsDiscVisitCount <= withdrawLimitsDiscVisitCountLimit + 1) {
+            yield Storage.save('WITHDRAW_LIMITS_NOTE_DISPLAY_COUNT', (withdrawLimitsDiscVisitCount || 0) + 1)
+          }
+        }
+      }
     }
   }),
 
@@ -279,5 +292,8 @@ export const WithdrawModel = types
     upiTransactionAmountLimit: 100000,
     isExemptedFromInstantWithdrawalFee: false,
     isEligibleForDailyFirstFreeWithdrawal: false,
-    userFlag: 0
+    userFlag: 0,
+    withdrawalCountLimits: null,
+    withdrawLimitsNoteDisplayCount: 0,
+    isWithdrawLimitsInfoNoteVisible: false
   }))

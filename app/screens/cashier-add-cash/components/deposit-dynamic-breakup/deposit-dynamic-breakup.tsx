@@ -6,17 +6,16 @@ import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
-import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from './assets'
+import { CaretRight } from './assets'
 import CelebrationIcon from '../../../cashier-add-cash-method/assets/celebration-icon.svg'
+import CoinIcon from '../../assets/rupee-ellipse.svg'
+import Info from '../../../../components/total-amount-bottom-sheet-gst/assets/info-icon.svg'
 
 import { makeStyles } from './deposit-dynamic-breakup.styles'
 
-export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayFee = {}, paymentMode }: any) => {
+export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayFee = {}, paymentMode, userGstCollectionRate, onInfoIconPress }: any) => {
 
-  const { feeRate, discFeeRate, feeGstRate } = gatewayFee
-
-  // const amountYouWillGet = Number((Number(amountToBeCredited) + Number(amountToBeRefunded))?.toFixed(2))
-  // const amountYouShouldGet = Number(amountToBeCredited)
+  const { feeRate, discFeeRate, feeGstRate, maxCap } = gatewayFee
 
   const currencySymbol = '₹'
   const { colors, isDark } = useTheme()
@@ -32,24 +31,44 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
 
   const gstToBePaid = +((amount * gstRate) / (100 + gstRate)).toFixed(2)
   const gstToBeRefunded = +((gstToBePaid * gstRefundRate) / 100).toFixed(2)
-  const amountYouWillGet = +(amount - (gstToBePaid - gstToBeRefunded)).toFixed(2)
+  const gstBorneByUser = userGstCollectionRate ? +((amount * userGstCollectionRate) / (100 + gstRate)).toFixed(2) : 0
+  const gstRefundedByUs = userGstCollectionRate ? +(gstToBePaid - gstBorneByUser).toFixed(2) : gstToBePaid
+  const amountYouWillGet = +(amount - (userGstCollectionRate ? gstBorneByUser : (gstToBePaid - gstToBeRefunded))).toFixed(2)
   const amountYouShouldGet = +(amount - gstToBePaid).toFixed(2)
 
   const processingFeeToBePaid = +((amount * feeRate) / 100).toFixed(2)
   const processingFeeActuallyPaid = +((amount * discFeeRate) / 100).toFixed(2)
-  // const gstOnProcessingFee = +((processingFeeActuallyPaid * feeGstRate) / 100).toFixed(2)
-  // const gstOnProcessingFeeToBePaid = +((processingFeeToBePaid * feeGstRate) / 100).toFixed(2)
   const totalProcessingFee = processingFeeActuallyPaid
   const totalProcessingFeeToBePaid = processingFeeToBePaid
+
+  const gstNoteColors = !userGstCollectionRate ? (isDark ? ['rgba(0, 186, 242, 0.16)', 'rgba(32, 142, 247, 0.00)'] : ['rgba(0, 186, 242, 0.06)', 'rgba(32, 142, 247, 0.00)'])
+    : (isDark ? ['rgba(242, 118, 24, 0.16)', 'rgba(242, 118, 24, 0.16)'] : ['rgba(242, 118, 24, 0.08)', 'rgba(242, 118, 24, 0.00)'])
 
   return (
     <CustomView>
       <CustomView style={styles.SpaceBetweenRow}>
         <CustomView style={styles.Row}>
-          <CustomText style={styles.AmountAddedText}>{'Deposit Request'}</CustomText>
-          <CustomView style={styles.TaxComputationIndex}>
-            <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
-          </CustomView>
+          {userGstCollectionRate && collapsed ? <>
+            <CustomText style={styles.GstApplicableHeading}>You Will Get</CustomText>
+            <CustomView style={styles.TaxComputationIndex}>
+              <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
+            </CustomView>
+            <CustomText style={styles.GstApplicableHeading}>-</CustomText>
+            <CustomView style={styles.TaxComputationIndex}>
+              <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
+            </CustomView>
+            {(!!userGstCollectionRate && userGstCollectionRate < gstRate) && (<>
+              <CustomText style={styles.GstApplicableHeading}>+</CustomText>
+              <CustomView style={styles.TaxComputationIndex}>
+                <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+              </CustomView>
+            </>)}
+          </>
+            : <><CustomText style={styles.AmountAddedText}>{'Deposit Request'}</CustomText>
+            <CustomView style={styles.TaxComputationIndex}>
+              <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
+            </CustomView>
+          </>}
           <CustomTouchableOpacity style={styles.ChevronIconContainer} onPress={() => {
             trackEventCleverTap(TRACK_EVENTS.DEPOSIT_REQUEST_CLICK, store.AuthStore)
             setCollapsed(!collapsed)
@@ -57,25 +76,23 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
             <Icon name={'play'} size={6} color={isDark ? colors.palette.white : colors.palette.black00} style={collapsed ? styles.ChevronUpIcon : styles.ChevronDownIcon}/>
           </CustomTouchableOpacity>
         </CustomView>
-        <CustomText style={styles.Amount}>{currencySymbol}{amount}</CustomText>
+        <CustomText style={styles.Amount}>{currencySymbol}{userGstCollectionRate && collapsed ? amountYouWillGet : amount}</CustomText>
       </CustomView>
-      {gstRefundRate === 100 && <Collapsible collapsed={!collapsed}>
-        <CustomLinearGradient colors={ isDark ? ['rgba(0, 186, 242, 0.16)', 'rgba(32, 142, 247, 0.00)'] : ['rgba(0, 186, 242, 0.06)', 'rgba(32, 142, 247, 0.00)']} angle={180} style={styles.Gst100PercentContainer}>
-            <CelebrationIcon width={14} height={14} />
-            <CustomText style={styles.Gst100PercentText}>{'Get 100% of requested amount as Deposit Balance'}</CustomText>
-        </CustomLinearGradient>
+      {<Collapsible collapsed={!collapsed}>
+        <CustomTouchableOpacity activeOpacity={1} onPress={() => {
+          if (userGstCollectionRate && userGstCollectionRate < gstRate) {
+            setCollapsed(!collapsed)
+          }
+        }}>
+          <CustomLinearGradient colors={ gstNoteColors } angle={180} style={styles.Gst100PercentContainer}>
+              {userGstCollectionRate ? <CoinIcon width={14} height={14} />
+                : <CelebrationIcon width={14} height={14} />}
+              <CustomText style={styles.Gst100PercentText}>{userGstCollectionRate ? `${userGstCollectionRate}% of GST levied. Tap to see break down.` : 'Get 100% of requested amount as Deposit Balance'}</CustomText>
+          </CustomLinearGradient>
+        </CustomTouchableOpacity>
       </Collapsible>}
       <Collapsible collapsed={collapsed}>
         <CustomView style={styles.DepositContainer}>
-          {/* <CustomView style={styles.DepositRequestedContainer}>
-            <CustomText style={styles.GstApplicableHeading}>Deposit Amount (excl. Govt. Tax)</CustomText>
-            <CustomView style={styles.FlexGap} />
-            <CustomText style={styles.GstApplicable}>
-              {currencySymbol}
-              {depositData.depositRequested}
-            </CustomText>
-          </CustomView> */}
-
           <CustomView style={styles.DepositRequestedContainer}>
             <CustomView style={styles.Row}>
               <CustomText style={styles.GstApplicableHeading}>
@@ -93,7 +110,41 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
             <CustomText style={styles.SubText}>{`@${gstRate}% on all Deposits`}</CustomText>
           </CustomView>
 
-          <CustomView style={styles.DepositRequestedContainer}>
+          {!!userGstCollectionRate && userGstCollectionRate < gstRate && <>
+            <CustomView style={styles.DepositRequestedContainer}>
+              <CustomView style={styles.Row}>
+                <CaretRight style={styles.CaretRight} />
+                <CustomText style={styles.GstApplicableHeading}>
+                  GST paid by you
+                </CustomText>
+                <CustomView style={styles.FlexGap} />
+                <CustomText style={styles.GstApplicable}>
+                  {currencySymbol}
+                  {gstBorneByUser}
+                </CustomText>
+              </CustomView>
+            </CustomView>
+
+            <CustomView style={styles.DepositRequestedContainer}>
+              <CustomView style={styles.Row}>
+                <CaretRight style={styles.CaretRight} />
+                <CustomText style={styles.GstApplicableHeading}>
+                  GST paid by PokerBaazi
+                </CustomText>
+                <CustomView style={styles.TaxComputationIndex}>
+                  <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+                </CustomView>
+                <CustomView style={styles.FlexGap} />
+                <CustomText style={styles.LimitedOffer}>
+                  {currencySymbol}
+                  {gstRefundedByUs}
+                </CustomText>
+              </CustomView>
+              <CustomText style={[styles.SubText, styles.CaretRightDiff]}>{`Credited to your Deposit balance`}</CustomText>
+            </CustomView>
+          </>}
+
+          {!userGstCollectionRate && <CustomView style={styles.DepositRequestedContainer}>
             <CustomView style={styles.Row}>
               <CustomText style={styles.GstApplicableHeading}>
                 Discount
@@ -108,7 +159,7 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
               </CustomText>
             </CustomView>
             <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
-          </CustomView>
+          </CustomView>}
 
           <CustomLinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} style={styles.GreenGradientContainer}>
             <CustomView style={styles.LimitedOfferContainer}>
@@ -117,13 +168,15 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
                   <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
                 </CustomView>
               <CustomText style={styles.GstApplicableHeading}>-</CustomText>
-                <CustomView style={styles.TaxComputationIndex}>
-                  <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
-                </CustomView>
-              <CustomText style={styles.GstApplicableHeading}>+</CustomText>
               <CustomView style={styles.TaxComputationIndex}>
-                <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+                <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
               </CustomView>
+              {((!!userGstCollectionRate && userGstCollectionRate < gstRate) || !userGstCollectionRate) && (<>
+                <CustomText style={styles.GstApplicableHeading}>+</CustomText>
+                <CustomView style={styles.TaxComputationIndex}>
+                  <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+                </CustomView>
+              </>)}
               <CustomView style={styles.FlexGap} />
 
               {amountYouShouldGet < amountYouWillGet && <CustomText numberOfLines={1} style={styles.GstApplicableActual}>
@@ -141,81 +194,27 @@ export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayF
             <CustomView style={styles.GreyLine} />
 
           <CustomView style={styles.ProcessingFeeContiainer}>
-            <CustomText style={styles.ProcessingFeesHeading}>Processing Fee (Incl. of GST)
-            {!paymentMode && <CustomText style={styles.ProcessingFeeNote}>{'\nProcessing fee is based on payment method'}</CustomText>}</CustomText>
-            {paymentMode && <>
-              <CustomView style={styles.FlexGap} />
-              {totalProcessingFeeToBePaid && totalProcessingFeeToBePaid > totalProcessingFee ? <CustomText style={styles.ProcessingFeesActual}>
-                +{currencySymbol}
-                {totalProcessingFeeToBePaid}{' '}
-              </CustomText> : null}
-              {
-              totalProcessingFee ? <CustomText style={styles.ProcessingFees}>
-                +{currencySymbol}
-                {totalProcessingFee}
-              </CustomText> : <CustomText style={styles.FreeText}>FREE</CustomText> }</>
-            }
+            <CustomView style={styles.Row}>
+              <CustomText style={styles.ProcessingFeesHeading}>Processing Fee (Incl. of GST)</CustomText>
+              <CustomTouchableOpacity hitSlop={hitSlop} style={styles.InfoIconContainer} onPress={onInfoIconPress}>
+                <Info />
+              </CustomTouchableOpacity>
+              {paymentMode && <>
+                <CustomView style={styles.FlexGap} />
+                {totalProcessingFeeToBePaid && totalProcessingFeeToBePaid > totalProcessingFee ? <CustomText style={styles.ProcessingFeesActual}>
+                  +{currencySymbol}
+                  {totalProcessingFeeToBePaid}{' '}
+                </CustomText> : null}
+                {
+                totalProcessingFee ? <CustomText style={styles.ProcessingFees}>
+                  +{currencySymbol}
+                  {totalProcessingFee > maxCap ? maxCap : totalProcessingFee}
+                </CustomText> : <CustomText style={styles.FreeText}>FREE</CustomText> }</>
+              }
+            </CustomView>
+            {!paymentMode && <CustomText style={styles.ProcessingFeeNote}>{'Processing fee is based on payment method'}</CustomText>}
           </CustomView>
-
-          {/* {paymentMode && <>
-            <CustomTouchableOpacity onPress={onIconPress} activeOpacity={1} hitSlop={hitSlop} style={styles.ShowProcessingContainer}>
-              <CustomText style={styles.ShowProcessingText}>See how this is calculated</CustomText>
-              {showProcessingBreakup ? (
-                isDark ? (
-                  <CaretUpWhite style={styles.CaretIcon} />
-                ) : (
-                  <CaretUp style={styles.CaretIcon} />
-                )
-              ) : isDark ? (
-                <CaretDownWhite style={styles.CaretIcon} />
-              ) : (
-                <CaretDown style={styles.CaretIcon} />
-              )}
-            </CustomTouchableOpacity>
-
-            <Collapsible collapsed={!showProcessingBreakup}>
-              <CustomView style={styles.ProcessingBreakupMargins}>
-                <CustomView style={styles.ProcessingBreakupContainer}>
-                  <CustomView style={styles.ProcessingFeeInsideContainer}>
-                    <CustomText numberOfLines={1} style={styles.ProcessingFeeInsideHeading}>
-                      {feeRate ? `Processing Fee @${feeRate}%` : `Processing Fee`}
-                    </CustomText>
-                    <CustomView style={styles.FlexGap} />
-
-                    {processingFeeToBePaid && processingFeeToBePaid > processingFeeActuallyPaid ? <CustomText numberOfLines={1} style={styles.ProcessingFeeInsideActual}>
-                      {currencySymbol}
-                      {processingFeeToBePaid}{' '}
-                    </CustomText> : null }
-                    {
-                      processingFeeActuallyPaid ? <CustomText numberOfLines={1} style={styles.ProcessingFeeInside}>
-                        {currencySymbol}
-                        {processingFeeActuallyPaid}
-                      </CustomText> : <CustomText numberOfLines={1} style={styles.FreeText}>FREE</CustomText>
-                    }
-                  </CustomView>
-                  <CustomText style={styles.ProcessingMode}>Mode: {paymentMode}</CustomText>
-                  <CustomView style={styles.GstContainer}>
-                    <CustomText numberOfLines={1} style={styles.GstHeading}>
-                      GST on processing fee @{feeGstRate}%
-                    </CustomText>
-                    <CustomView style={styles.FlexGap} />
-                    {
-                      gstOnProcessingFeeToBePaid && gstOnProcessingFeeToBePaid > gstOnProcessingFee ? <CustomText numberOfLines={1} style={styles.GstActual}>
-                      {currencySymbol}
-                      {gstOnProcessingFeeToBePaid}{' '}
-                    </CustomText> : null }
-                    {
-                      gstOnProcessingFee ? <CustomText numberOfLines={1} style={styles.Gst}>
-                        {currencySymbol}
-                        {gstOnProcessingFee}
-                      </CustomText> : <CustomText numberOfLines={1} style={styles.FreeText}>FREE</CustomText>
-                    }
-                  </CustomView>
-                </CustomView>
-              </CustomView>
-            </Collapsible>
-          </>} */}
-        </CustomView>
+          </CustomView>
       </Collapsible>
     </CustomView>
   )

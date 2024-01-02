@@ -145,7 +145,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: isDark ? colors.palette.white : colors.palette.black212,
       fontSize: 12,
       fontFamily: fonts.regular,
-      lineHeight: 16,
     },
     GstApplicableActual: {
       color: colors.palette.grey909,
@@ -171,6 +170,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.regular,
       fontSize: 10
     },
+    CaretRight: { marginRight: 5 },
+    CaretRightDiff: { marginLeft: 17 },
     DownloadInvoiceContainer: {
       flexDirection: 'row',
       alignItems: 'center',

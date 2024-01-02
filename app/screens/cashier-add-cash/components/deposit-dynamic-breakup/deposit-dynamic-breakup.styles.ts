@@ -11,9 +11,9 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderRadius: 8,
       overflow: 'hidden',
     },
-    DepositContainer: { width: '100%', marginTop: 7, paddingBottom: 10 },
+    DepositContainer: { width: '100%', paddingBottom: 10 },
     DepositRequestedContainer: { width: '100%', marginVertical: 5, paddingHorizontal: 16 },
-    ProcessingFeeContiainer: { flexDirection: 'row', width: '100%', paddingTop: 5, paddingHorizontal: 16 },
+    ProcessingFeeContiainer: { width: '100%', paddingTop: 5, paddingHorizontal: 16 },
     GreenGradientContainer: { width: '100%', paddingVertical: 10, marginVertical: 5, paddingHorizontal: 16 },
     LimitedOfferContainer: { flexDirection: 'row', alignItems: 'center', width: '100%' },
     PaddingGapHorizontal: { paddingHorizontal: 15 },
@@ -36,6 +36,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? colors.palette.black00 : colors.palette.black212 + '08',
       marginHorizontal: 16
     },
+    CaretRight: { marginRight: 5 },
+    CaretRightDiff: { marginLeft: 17 },
     CaretIcon: { color: isDark ? colors.palette.gre7A7 : colors.palette.greyA2 },
     ShowProcessingText: { color: isDark ? colors.palette.white : colors.palette.black212, fontSize: 12, fontFamily: fonts.regular, lineHeight: 16, marginRight: 3 },
     ProcessingBreakupMargins: { marginBottom: 8, borderRadius: 7, overflow: 'hidden', marginHorizontal: 16 },
@@ -148,7 +150,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: isDark ? colors.palette.white : colors.palette.black212,
       fontSize: 12,
       fontFamily: fonts.regular,
-      lineHeight: 16,
     },
     GstApplicableActual: {
       color: colors.palette.grey909,
@@ -198,7 +199,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     SpaceBetweenRow: {
       flexDirection: 'row',
       justifyContent: 'space-between',
-      paddingHorizontal: 16
+      paddingHorizontal: 16,
+      marginBottom: 10
     } as ViewStyle,
 
     Row: {
@@ -250,10 +252,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
 
     Gst100PercentContainer: {
-      // height: 26,
       paddingVertical: 7,
-      marginTop: 10,
-      // marginBottom: -10,
       alignItems: 'center',
       justifyContent: 'center',
       flexDirection: 'row'
@@ -264,5 +263,9 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontSize: 10,
       fontFamily: fonts.medium,
       marginLeft: 4
-    }
+    },
+    InfoIconContainer: {
+      height: 16,
+      width: 16,
+    },
   })

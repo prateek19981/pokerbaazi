@@ -31,7 +31,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     DeductionSubtitle: {
       color: isDark ? colors.palette.white : colors.palette.black00,
-      // fontFamily: fonts.medium
     } as TextStyle,
 
     DetailsView: { flexDirection: 'row', width: '100%', justifyContent: 'space-between', paddingBottom: 20 },

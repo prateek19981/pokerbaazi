@@ -9,10 +9,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as ViewStyle,
     ContentContainer: {
       backgroundColor: isDark ? colors.palette.black81C : colors.palette.white,
-      paddingTop: 20,
       paddingBottom: 10,
       borderTopLeftRadius: 16,
       borderTopRightRadius: 16,
+      maxHeight: Device.screenHeight * 0.75
     },
     Heading: {
       color: isDark ? colors.palette.white : colors.palette.black,
@@ -20,6 +20,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.medium,
       paddingHorizontal: 15,
       paddingVertical: 5,
+      marginTop: 20
     },
     RowCentered: {
       flexDirection: 'row',
@@ -85,12 +86,14 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.medium,
       color: isDark ? colors.palette.greyD3D : colors.palette.gre7A7,
     } as TextStyle,
+    SelectedModeSubTextError: {
+      color: colors.palette.redD5
+    },
     InstantWithdrawLimitExhaustedMessage: {
       color: isDark ? colors.palette.white : colors.palette.black212,
     },
     BreakupContainer: {
       backgroundColor: isDark ? colors.palette.black00 : colors.palette.black212 + '08',
-      // paddingHorizontal: 15,
       paddingVertical: 14,
       marginVertical: 14,
       marginTop: 20,
@@ -127,6 +130,14 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       fontFamily: fonts.medium,
       fontSize: 14,
     } as TextStyle,
+
+    DisabledProceedButton: {
+      padding: 14,
+      margin: 14,
+      borderRadius: 8,
+      backgroundColor: isDark ? colors.palette.black80 : colors.palette.greyA6A,
+    } as ViewStyle,
+
     BlueText: {
       color: colors.palette.blueF7,
     } as TextStyle,
@@ -232,10 +243,51 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       transform: [{ rotate: '180deg' }]
     },
     LottieView: {
-      // position: 'absolute',
-      // top: 0,
-      // right: 150
       marginTop: -24,
       marginLeft: 10
+    },
+    SettingsIconContainer: {
+      borderRadius: 4,
+      padding: 5,
+      backgroundColor: isDark ? colors.palette.brown5B : colors.palette.pinkE1
+    },
+    ViewWithdrawLimits: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: isDark ? colors.palette.brown4A : colors.palette.whiteF6,
+      paddingVertical: 4,
+      paddingLeft: 5,
+      paddingRight: 16,
+      margin: -1,
+      borderWidth: 1,
+      borderColor: isDark ? colors.palette.brown62 : colors.palette.pinkE1,
+      borderRadius: 8
+    },
+    WithdrawLimitsContainer: {
+      marginHorizontal: 16,
+      marginVertical: 10,
+      borderWidth: 1,
+      borderRadius: 8,
+      borderColor: isDark ? colors.palette.brown62 : colors.palette.pinkE1,
+    },
+    ViewWithdrawCountText: {
+      marginLeft: 4,
+      color: isDark ? colors.palette.white : colors.palette.black212,
+      fontSize: 12,
+      flex: 1
+    },
+    WithdrawLimitsTable: {
+      padding: 16
+    },
+    CaretUp: {
+      transform: [{ rotate: '180deg' }]
+    },
+    ViewWithdrawLimitBorderBottom: {
+      borderBottomLeftRadius: 0,
+      borderBottomRightRadius: 0
+    },
+    BlackMediumText: {
+      color: isDark ? colors.palette.white : colors.palette.black212,
+      fontFamily: fonts.medium
     }
   })

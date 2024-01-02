@@ -118,6 +118,7 @@
     "realCashInfoNote": "You cannot withdraw your bonus balance",
     "withdrawableBalanceInfoHeader": "Withdrawable Balance",
     "withdrawableBalanceInfoNote": "You may withdraw your winnings anytime",
+    "WithdrawLimitsPopupHeader": "Withdrawal Count",
     "depositBalanceInfoHeader": "Deposit Cash",
     "DeductionsInfoHeader": "Deductions",
     "DeductionsInfoMessage": "Dorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis.",

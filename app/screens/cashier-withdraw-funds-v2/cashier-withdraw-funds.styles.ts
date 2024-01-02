@@ -15,8 +15,131 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     FlexDirectionRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      // paddingHorizontal: 10
     } as ViewStyle,
+    SettingsIconContainer: {
+      borderRadius: 4,
+      padding: 5
+    },
+    NoteSettingsIconBackgroundColor: {
+      backgroundColor: isDark ? colors.palette.brown5B : colors.palette.pinkE1
+    },
+    HeaderSettingsIconBackgroundColor: {
+      backgroundColor: isDark ? colors.palette.black212 : colors.palette.blue54
+    },
+    WithdrawSettingsNoteContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 16,
+      paddingVertical: 8,
+      backgroundColor: isDark ? colors.palette.brown4A : colors.palette.whiteF6,
+      borderWidth: 1,
+      borderColor: isDark ? colors.palette.brown62 : colors.palette.pinkE1
+    },
+    WithdrawSettingsNote: {
+      marginLeft: 8,
+      fontSize: 12,
+      color: isDark ? colors.palette.white : colors.palette.black212
+    },
+
+    WithdrawLimitContainer: {
+      paddingTop: 7,
+      marginTop: 3
+    },
+
+    WithdrawLimitTrinagleContainer: {
+      position: 'absolute',
+      left: 40,
+      top: -7,
+      width: 14,
+      height: 7,
+    },
+
+    WithdrawLimitTriangle: {
+      width: 14,
+      height: 7,
+      backgroundColor: colors.palette.transparent,
+      borderStyle: "solid",
+      borderLeftWidth: 7,
+      borderRightWidth: 7,
+      borderBottomWidth: 7,
+      borderRightColor: colors.palette.transparent,
+      borderLeftColor: colors.palette.transparent,
+      borderBottomColor: isDark ? colors.palette.brown64 : colors.palette.orangeFDC,
+    },
+
+    WithdrawLimitTriangleInside: {
+      width: 14,
+      height: 7,
+      zIndex: 1,
+      backgroundColor: colors.palette.transparent,
+      borderStyle: "solid",
+      borderLeftWidth: 7,
+      borderRightWidth: 7,
+      borderBottomWidth: 7,
+      borderRightColor: colors.palette.transparent,
+      borderLeftColor: colors.palette.transparent,
+      marginTop: -5,
+      borderBottomColor: isDark ? colors.palette.red2b : colors.palette.white,
+    },
+
+    TriangleContainer: {
+      position: 'absolute',
+      right: 28,
+      top: -10,
+      width: 14,
+      height: 7
+    },
+
+    Triangle: {
+      width: 14,
+      height: 7,
+      backgroundColor: colors.palette.transparent,
+      borderStyle: "solid",
+      borderLeftWidth: 7,
+      borderRightWidth: 7,
+      borderBottomWidth: 10,
+      borderRightColor: colors.palette.transparent,
+      borderLeftColor: colors.palette.transparent,
+      borderBottomColor: isDark ? colors.palette.brown62 : colors.palette.pinkE1,
+    },
+
+    TriangleInside: {
+      width: 14,
+      height: 7,
+      zIndex: 1,
+      backgroundColor: colors.palette.transparent,
+      borderStyle: "solid",
+      borderLeftWidth: 7,
+      borderRightWidth: 7,
+      borderBottomWidth: 10,
+      borderRightColor: colors.palette.transparent,
+      borderLeftColor: colors.palette.transparent,
+      borderBottomColor: isDark ? colors.palette.brown4A : colors.palette.whiteF6,
+      marginTop: -8
+    },
+
+    MarginTop: {
+      marginTop: 10
+    },
+
+    WithdrawLimitsPopup: {
+      paddingHorizontal: -20,
+      marginHorizontal: -20,
+      width: '100%',
+      marginBottom: 20,
+      marginTop: 16
+    },
+
+    WithdrawLimitNote: {
+      color: isDark ? colors.palette.greyF2 : colors.palette.greyFC,
+      marginBottom: 20,
+      marginHorizontal: 4,
+      lineHeight: 20
+    },
+
+    WithdrawLimitsTableContainer: {
+    },
+
     IntroducingContainer: {
       padding: 6,
       flexDirection: 'row',
@@ -107,6 +230,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderColor: colors.palette.blue733,
       padding: 14,
       borderRadius: 8,
+      marginBottom: 0
     } as ViewStyle,
     placeHolderStyle: {
       fontSize: 20,
@@ -163,7 +287,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     CenteredRow: {
       flexDirection: 'row',
-      // justifyContent: 'space-between',
       alignItems: 'center',
     } as ViewStyle,
 
@@ -191,15 +314,8 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingVertical: 12,
     } as ViewStyle,
     UpiBannerContainer: {
-      // flexDirection: 'row',
       backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyF3F,
-      // padding: 5,
-      // // borderRadius: 16,
-      // justifyContent: 'center',
-      // alignItems: 'center',
       paddingVertical: 16,
-      // marginHorizontal: -20,
-      // marginBottom: -15
     } as TextStyle,
 
     UpiIconContainer: {
@@ -211,8 +327,6 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
     BankIconContainer: {
       borderWidth: 1,
-      // paddingVertical: 8,
-      // paddingHorizontal: 8,
       borderRadius: 8,
       width: 48,
       height: 48,
@@ -251,7 +365,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     },
     Divider: {
       padding: 0.4,
-      backgroundColor: isDark ? colors.palette.white15 : colors.palette.white,
+      backgroundColor: isDark ? colors.palette.white20 : colors.palette.white,
     } as ViewStyle,
     DividerMargin: {
       marginVertical: 10,
@@ -320,9 +434,12 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: isDark ? colors.palette.white : colors.palette.black00,
       fontFamily: fonts.medium
     } as TextStyle,
+    SemiBoldText: {
+      fontFamily: fonts.semibold,
+      lineHeight: 26
+    },
     DeductionSubtitle: {
       color: isDark ? colors.palette.white : colors.palette.black00,
-      // fontFamily: fonts.medium
     } as TextStyle,
     DetailsView: { flexDirection: 'row', width: '100%', justifyContent: 'space-between', paddingBottom: 20 },
     PopUpRightContent: { width: '95%', paddingTop: 2 },
@@ -460,5 +577,50 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       marginLeft: 6,
       padding: 10,
       paddingHorizontal: 12
+    },
+
+    RightIcon: {
+      transform: [{ rotate: '90deg' }]
+    },
+
+    WithdrawLimitValidationContainer: {
+      paddingHorizontal: 14,
+      paddingVertical: 10,
+      borderRadius: 8,
+      backgroundColor: isDark ? colors.palette.red2b : colors.palette.white,
+      borderColor: isDark ? colors.palette.brown64 : colors.palette.orange249,
+      borderWidth: 1,
+      marginHorizontal: 10,
+      marginBottom: 5,
+      flexDirection: 'row',
+      alignItems: 'center'
+    },
+
+    WithdrawLimitActionText: {
+      color: colors.palette.blueF7,
+      fontSize: 12,
+      fontFamily: fonts.medium,
+      marginRight: 4
+    },
+
+    WithdrawLimitValidationText: {
+      fontSize: 12,
+      color: isDark ? colors.palette.white : colors.palette.black212,
+      marginRight: 8,
+      flex: 1
+    },
+
+    WithdrawLimitLowCountBorder: {
+      borderWidth: 1,
+      borderColor: colors.palette.orange249,
+    },
+
+    WithdrawLimitExhaustedBorder: {
+      borderWidth: 1,
+      borderColor: colors.palette.redEC,
+    },
+
+    WithdrawLimitExhaustedBorderBottom: {
+      borderBottomColor: colors.palette.redEC,
     }
   })

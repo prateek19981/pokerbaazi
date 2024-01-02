@@ -368,8 +368,23 @@ const paymentActions = (self) => ({
     }
   }),
 
+  transformGatewayFeeResponse: (data) => {
+    let gatewayFees = {}
+    Object.keys(data?.gateway_fee_payment_mode_wise).forEach(item => {
+      const fee = {
+        discFeeRate: data?.gateway_fee_payment_mode_wise?.[item]?.disc_fee_rate || 0,
+        feeRate: data?.gateway_fee_payment_mode_wise?.[item]?.fee_rate || 0,
+        maxCap: data?.gateway_fee_payment_mode_wise?.[item]?.max_cap || 0
+      }
+      if (typeof data?.gateway_fee_payment_mode_wise[item] === "object") {
+        gatewayFees[item] = fee
+      }
+    })
+    gatewayFees = { ...gatewayFees, feeGstRate: data?.gateway_fee_payment_mode_wise.fee_gst_rate }
+    return gatewayFees
+  },
+
   updateDepositLimits: (data) => {
-    // console.log('data', data)
     self.amountSuggestions = data.suggestions
     self.dailyTotalDepositUpi = data.daily_total_deposit_upi
     self.gstRate = data.gst_rate
@@ -388,6 +403,8 @@ const paymentActions = (self) => ({
     self.depositLimits.typeCount = data.deposit_limits?.type_count
     self.depositLimits.perTxnLimit = data.deposit_limits?.per_txn_limit
     self.kycStatus = data.kyc_status
+    self.userGstCollectionRate = data.user_gst_collection_rate || 0
+    self.gatewayFees = self.transformGatewayFeeResponse(data)
   },
 
   getAddCashAmountSuggestions: flow(function* () {
@@ -652,4 +669,5 @@ export const PaymentModel = types
       perTxnLimit: 0
     },
     kycStatus: false,
+    userGstCollectionRate: 0
   }))

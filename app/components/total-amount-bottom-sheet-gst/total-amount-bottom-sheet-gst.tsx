@@ -13,6 +13,7 @@ import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from '../deposit-bre
 import CelebrationIcon from '../../screens/cashier-add-cash-method/assets/celebration-icon.svg'
 import HeartLottie from './assets/heart.json'
 import HurrayLottie from './assets/hurray.json'
+import CaretRight from '../../screens/cashier-add-cash/components/deposit-dynamic-breakup/assets/caret-right.svg'
 
 const emptyHeart = (isDark) => {
   return isDark ? images.heart_empty_dark : images.heart_empty
@@ -25,6 +26,8 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
   const store = useStores()
   const { gatewayFees, gst, amountToBeCredited = 0, gstApplicableOnDeposit = false }: PaymentStoreForBottomSheet = store.PaymentStore
   const { rate = 0, amountToBeRefunded = 0, amount: gstAmount = 0 } = gst || {}
+  const gstPaid = +(gstAmount - amountToBeRefunded).toFixed(2)
+  const isGstBorneByUser = gstAmount !== amountToBeRefunded
 
   const getDepositDataFrom = (gatewayFees: GatewayFees) => {
     let gatewayFee: {
@@ -166,7 +169,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
       <TouchableOpacity activeOpacity={1} onPress={() => Keyboard.dismiss()}>
 
         {
-          !showTotalSummary
+          !showTotalSummary && !!amountToBeRefunded
             ? <CustomLinearGradient colors={['rgba(165, 255, 231, 0.15)', 'rgba(183, 240, 225, 0.15) 100%)']} angle={180} style={styles.GstPaidContainer}>
               <CustomView>
               <CelebrationIcon />
@@ -210,7 +213,41 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
               <CustomText style={styles.SubText}>{`@${rate}% on all Deposits`}</CustomText>
             </View>
 
-            <View style={styles.DefaultSummaryContainerWithoutRow}>
+            {isGstBorneByUser && !!amountToBeRefunded && <>
+              <View style={styles.DefaultSummaryContainerWithoutRow}>
+                <CustomView style={styles.RowSpaceBetween}>
+                  <CaretRight style={styles.CaretRight} />
+                  <CustomText style={styles.DefaultSummaryHeading}>
+                    GST paid by you
+                  </CustomText>
+                  <View style={styles.FlexGap} />
+                  <CustomText numberOfLines={1} style={styles.DefaultSummaryValue}>
+                    {currencySymbol}
+                    {gstPaid}
+                  </CustomText>
+                </CustomView>
+              </View>
+
+              <View style={styles.DefaultSummaryContainerWithoutRow}>
+                <CustomView style={styles.RowSpaceBetween}>
+                  <CaretRight style={styles.CaretRight} />
+                  <CustomText style={styles.DefaultSummaryHeading}>
+                    GST paid by PokerBaazi
+                  </CustomText>
+                  <CustomView style={styles.TaxComputationIndex}>
+                    <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+                  </CustomView>
+                  <View style={styles.FlexGap} />
+                  <CustomText numberOfLines={1} style={styles.LimitedOfferValueStyle}>
+                    {currencySymbol}
+                    {amountToBeRefunded}
+                  </CustomText>
+                </CustomView>
+                <CustomText style={[styles.SubText, styles.CaretRightDiff]}>{`Credited to your Deposit balance`}</CustomText>
+              </View>
+            </>}
+
+            {!isGstBorneByUser && <View style={styles.DefaultSummaryContainerWithoutRow}>
               <CustomView style={styles.RowSpaceBetween}>
                 <CustomText style={styles.DefaultSummaryHeading}>
                   Discount
@@ -237,7 +274,7 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                 </CustomTouchableOpacity>
               </CustomView>
               <CustomText style={styles.SubText}>{'credited to your Deposit Balance'}</CustomText>
-            </View>
+            </View>}
 
             <CustomLinearGradient colors={[isDark ? 'rgba(0, 169, 75, 0.15)' : colors.palette.green00A, isDark ? 'rgba(32, 142, 247, 0.00)' : colors.palette.green2080]} angle={isDark ? 180 : 0} style={styles.LimitedOfferGradientContainer}>
               <View style={styles.DefaultSummaryContainer}>
@@ -248,19 +285,21 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                 <CustomText style={styles.TaxComputationIndexText}>A</CustomText>
               </CustomView>
               <CustomText style={styles.DefaultSummaryHeading}>-</CustomText>
-                <CustomView style={styles.TaxComputationIndex}>
-                  <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
-                </CustomView>
-              <CustomText style={styles.DefaultSummaryHeading}>+</CustomText>
               <CustomView style={styles.TaxComputationIndex}>
-                <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+                <CustomText style={styles.TaxComputationIndexText}>B</CustomText>
               </CustomView>
+              {!!amountToBeRefunded && <>
+                <CustomText style={styles.DefaultSummaryHeading}>+</CustomText>
+                <CustomView style={styles.TaxComputationIndex}>
+                  <CustomText style={styles.TaxComputationIndexText}>C</CustomText>
+                </CustomView>
+              </>}
               <View style={styles.FlexGap} />
 
-              <CustomText numberOfLines={1} style={styles.DefaultSummaryValueNoDiscount}>
+              {amountYouShouldGet < amountYouWillGet && <CustomText numberOfLines={1} style={styles.DefaultSummaryValueNoDiscount}>
                 {currencySymbol}
                 {amountYouShouldGet}
-              </CustomText>
+              </CustomText>}
 
               <CustomText numberOfLines={1} style={styles.DefaultSummaryValueBold}>
                 {currencySymbol}
@@ -276,8 +315,8 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                 Processing Fee (Incl. of GST)
               </CustomText>
               <CustomTouchableOpacity hitSlop={hitSlop} style={styles.InfoIconContainer} onPress={props.onInfoIconPress}>
-              <Info />
-            </CustomTouchableOpacity>
+                <Info />
+              </CustomTouchableOpacity>
               <View style={styles.FlexGap} />
               { depositData.processingFeesTotal && depositData.processingFeesTotal > depositData.processingFeesTotalDisc ? <CustomText numberOfLines={1} style={styles.DefaultSummaryValueNoDiscount}>
                 {currencySymbol}

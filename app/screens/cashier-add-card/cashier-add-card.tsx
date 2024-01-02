@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { BetterInput, CardView, CheckBox, CustomKeyboardAvoidingView, CustomSafeAreaView, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ProcessingFeeStrip, ScreenHeader, TotalAmountBottomSheet, TotalAmountBottomSheetGst } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, Device, getCardType, trackEventCleverTap, TRACK_EVENTS, getCardImage, debounce } from '@utils'
+import { convertNumberToCommasKLC, Device, getCardType, trackEventCleverTap, TRACK_EVENTS, getCardImage, debounce, addCommasToNumber } from '@utils'
 import { BottomSpace, DIALOG_STATE, PaymentMethodModes, PaymentMethods, PaymentModes } from '@constants'
 import { PaymentService } from '@services'
 
@@ -281,12 +281,8 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
         <View style={styles.HeaderContainer}>
           <CustomText style={styles.HeaderText}>Amount to be added</CustomText>
           <View style={styles.FlexGap} />
-          <CustomText style={styles.HeaderPaymentText}>₹{ convertNumberToCommasKLC((amountToBeRefunded + amountToBeCredited), false, true)}</CustomText>
+          <CustomText style={styles.HeaderPaymentText}>₹{ addCommasToNumber(amount)}</CustomText>
         </View>
-        {/* <View style={styles.AddAmountContainer}>
-        <CustomText style={styles.AddAmountText}>Amount to be added</CustomText>
-        <CustomText style={styles.AddAmountValue}>₹{convertNumberToCommasKLC(amount, true)}</CustomText>
-      </View> */}
         <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps='handled'>
           <CardView style={styles.Form}>
             <BetterInput

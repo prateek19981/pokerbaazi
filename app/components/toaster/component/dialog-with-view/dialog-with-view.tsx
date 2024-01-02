@@ -11,8 +11,10 @@ import BlueInfoIcon from '../../assets/blue-info-icon.svg'
 import OrangeInfoIcon from '../../assets/orange-info-icon.svg'
 import SuccessInfoIcon from '../../assets/success-info-icon.svg'
 import Ticket from '../../assets/ticket-icon.svg'
+import SettingsIcon from '../../assets/settings-info-blue.svg'
 import { useTheme } from '@theme'
 import { makeStyles } from './dialog-with-view.style'
+import { DIALOG_STATE } from '@constants'
 
 interface DialogWithViewMessageItem {
   label: string,
@@ -40,6 +42,7 @@ const getInfoIcon = (status) => {
     case 'failure': return <OrangeInfoIcon height={76} width={76}/>
     case 'success': return <SuccessInfoIcon height={76} width={76}/>
     case 'tourneyTicket': return <Ticket height={76} width={76}/>
+    case DIALOG_STATE.SETTINGS: return <SettingsIcon height={76} width={76}/>
     default: return <BlueInfoIcon height={76} width={76}/>
   }
 }

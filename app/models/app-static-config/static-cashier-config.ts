@@ -73,4 +73,5 @@ export const cashierConfig = {
     count: 3,
     limitPercentage: 75
   },
+  withdrawLimitsDiscVisitCountLimit: 3
 }

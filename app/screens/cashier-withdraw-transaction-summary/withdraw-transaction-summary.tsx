@@ -338,7 +338,7 @@ export const WithdrawTransactionSummary = observer(() => {
         </CustomView>
         <CustomText style={styles.LeftTextStatus}>
           <CustomText style={styles.DeductionSubtitle}>{'2. Standard: '}</CustomText>
-          {`${withdrawDeductionDialogContent.standard}\n\n`}
+            {`${normal?.rateOfFee ? `${normal?.rateOfFee}% of withdrawal amount` : withdrawDeductionDialogContent.standard}\n\n`}{}
           <CustomText style={styles.BoldText}>{'TDS:'}</CustomText>{` ${withdrawDeductionDialogContent.tds?.replace('__TDS_PERCENTAGE__', tdsPercentage || 30)}\n`}
         </CustomText>
       </CustomScrollView>
