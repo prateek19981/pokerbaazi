@@ -581,12 +581,13 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           }
         })
 
+        blocks.userChips?.current?.reset()
+        blocks.bankChips?.current?.reset()
+
         Promise.all([
           blocks.openCards?.current?.reset(shouldAnimateOnReset),
           blocks.rabbitCards?.current?.reset(),
           blocks.dealCards?.current?.reset(shouldAnimateOnReset),
-          blocks.userChips?.current?.reset(shouldAnimateOnReset),
-          blocks.bankChips?.current?.reset(shouldAnimateOnReset),
           blocks.rit?.current?.reset(shouldAnimateOnReset),
           blocks.timing?.current?.getByIndex()?.reset(shouldAnimateOnReset),
           sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, '0', true),
@@ -952,26 +953,15 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         blocks.userChips?.current?.betChips(shouldAnimate, userChips)?.catch(onCatch)
       } else if (event === 'table-move-chips-win-chips') {
-        (async () => {
-          try {
-            // await blocks.bankChips?.current?.isWait()
-            // await Promise.all([
-            //   blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo),
-            //   blocks.dealCards?.current.bump(shouldAnimate, params.winnerInfo),
-            //   Promise.all(params.winnerInfo.map(({ seatId }) => blocks.player?.current?.getByIndex(seatId)?.bump(shouldAnimate)))
-            // ])
-            // await play('chipDistribution', false)
-            const isSelfWinner = params.winnerInfo?.find(winner => winner.seatId === gameState?.userSeatId)
-            await blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo, play, (isSelfWinner && gameState?.isAllInFold) ? 'winnerAof' : 'chipDistribution')
-          } catch (err) {
-            onCatch(err)
-          }
-        })()
+        try {
+          const isSelfWinner = params.winnerInfo?.find(winner => winner.seatId === gameState?.userSeatId)
+          blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo, play, (isSelfWinner && gameState?.isAllInFold) ? 'winnerAof' : 'chipDistribution')
+        } catch (err) {
+          onCatch(err)
+        }
       } else if (event === 'table-move-chips-collect-chips') {
-        Promise.all([
-          blocks.userChips?.current?.collectChips(shouldAnimate, play),
-          blocks.bankChips?.current?.collectChips(shouldAnimate, chipsRef.current)
-        ])?.catch(onCatch)
+        blocks.userChips?.current?.collectChips(play)
+        blocks.bankChips?.current?.collectChips(chipsRef.current)
         chipsRef.current = []
       } else if (event === 'table-move-chips-update-pot-amounts') {
         potsRef.current = params.gamePots ? [...params.gamePots] : []

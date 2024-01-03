@@ -3,7 +3,6 @@ import { ViewStyle, StyleProp, Pressable, TextInput, TextInputProps } from 'reac
 import Animated, {
   SharedValue,
   AnimateStyle,
-  Extrapolate,
   interpolate,
   useSharedValue,
   useAnimatedStyle,
@@ -28,14 +27,13 @@ export interface BlockBankWinRef {
 export interface BlockBankWinProps {
   ref?: Ref<BlockBankWinRef>,
   bank: StaticPoint,
-  collectProgress: SharedValue<number>,
   blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 const AnimatedPress = Animated.createAnimatedComponent(Pressable)
 
 export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardRef((props, ref) => {
-  const { bank, blocksNotInitialized, collectProgress } = props
+  const { bank, blocksNotInitialized } = props
 
   const chipImageSource = images['image_chip_default']
   const timeline = useSharedValue<number>(0, true)
@@ -44,10 +42,9 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
   const ContainerStyle = useAnimatedStyle(() => {
     if (!position.value.active) return { opacity: 0 }
 
-    const active = interpolate(timeline.value + collectProgress.value, [0, 1], [0, 1], Extrapolate.CLAMP)
-    const opacity = interpolate(active, [0, 0.05, 0.95, 1], position.value.reverse ? [0, 1, 0, 0] : [0, 1, 0, 0])
-    const translateX = interpolate(active, [0, 1], position.value.reverse ? [position.value.x, bank.x] : [bank.x, position.value.x])
-    const translateY = interpolate(active, [0, 1], position.value.reverse ? [position.value.y, bank.y] : [bank.y, position.value.y])
+    const opacity = interpolate(timeline.value, [0, 0.01, 0.95, 1], position.value.reverse ? [0, 1, 1, 0] : [0, 1, 1, 0])
+    const translateX = interpolate(timeline.value, [0, 1], position.value.reverse ? [position.value.x, bank.x] : [bank.x, position.value.x])
+    const translateY = interpolate(timeline.value, [0, 1], position.value.reverse ? [position.value.y, bank.y] : [bank.y, position.value.y])
 
     return Device.isIOS || blocksNotInitialized.value ? {
       opacity,
@@ -351,14 +348,14 @@ interface Seat {
 
 export interface BlockBankChipsRef {
   winChips: (animate: boolean, seats: Seat[], play: FunctionType, soundName: string) => Promise<void>
-  collectChips: (animate: boolean, seats: { seatId: number}[]) => Promise<void>
+  collectChips: (seats: { seatId: number}[]) => void
   updatePotsAmounts: (
     animate: boolean,
     amounts: { potsRit: Array<number | string>; pots: Array<number | string> },
     normalize: (value: string | number) => string
   ) => Promise<void>
   updateTotalPotAmount: (animate: boolean, totalPotAmount: number, hidePot?: boolean) => Promise<void>
-  reset: (animate: boolean) => Promise<void>
+  reset: () => void
 }
 
 export interface BlockBankChipsProps {
@@ -397,7 +394,6 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   } = props
 
   const store = useStores()
-  const collectProgress = useSharedValue<number>(0, true)
   const totalPotComponentRef = useRef<TotalPotRef>(null)
 
   const { current: winChips } = useRef<BlockBankWinRef[]>([])
@@ -476,8 +472,6 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
         const chip = winChips[Number(seatId)]
         const point = points.seats[Number(seatId)]
 
-        // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-        // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
         const params = point.params
         const seatShiftTimeline = point.seatShiftTimeline
 
@@ -593,29 +587,23 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       totalPotComponentRef.current?.updateTotalPotAmount(animate, amount, hidePot)
     },
 
-    collectChips: async (animate = true, chips = []) => {
+    collectChips: (chips = []) => {
       isLock.current = true
 
-      const duration = DURATION.USER_CHIPS_COLLECTION / 2
+      // const duration = DURATION.USER_CHIPS_COLLECTION / 2
 
-      chips.forEach(({ seatId }) => {
+      chips?.forEach(({ seatId }) => {
         const chip = winChips[Number(seatId)]
-        const point = points.chips[Number(seatId)]
-
-        // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-        // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
-        const params = point.params
-        const seatShiftTimeline = point.seatShiftTimeline
-
-        const coords = getPointCoordinates(params.value, seatShiftTimeline)
-
-        chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: true, active: true }
+        if (chip) {
+          const point = points.chips[Number(seatId)]
+          const params = point.params
+          const seatShiftTimeline = point.seatShiftTimeline
+          const coords = getPointCoordinates(params.value, seatShiftTimeline)
+          chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: true, active: true }
+        }
       })
 
-      // await animateTiming(collectProgress, 1, animate && { delay: duration * 0.5, duration })
-      collectProgress.value = 1
-      collectProgress.value = 0
-      winChips.forEach(chip => {
+      winChips?.forEach(chip => {
         if (chip) {
           chip.timeline.value = 0
           chip.position.value = { x: 0, y: 0, reverse: false, active: false }
@@ -623,13 +611,11 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       })
 
       isLock.current = false
-
       queueRef.current.forEach(resolve => resolve(true))
-
       queueRef.current = []
     },
 
-    reset: async (animate = true) => {
+    reset: () => {
       isLock.current = true
       totalPotComponentRef.current?.reset()
       isLock.current = false
@@ -651,7 +637,6 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       <BlockBankWin
         key={key}
         bank={points.bank}
-        collectProgress={collectProgress}
         blocksNotInitialized={blocksNotInitialized}
         ref={(ref) => { winChips[index] = ref }}
       />
