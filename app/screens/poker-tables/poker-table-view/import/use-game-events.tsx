@@ -285,6 +285,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     // Formatting total pot amount
     const totalPotAmount = PokerGameUtils.getFormattedGameBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB)
+    const totalPotAmountRounded = PokerGameUtils.getFormattedGameBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB, true)
     const hideTotalPot = params.gameTotalPotAmount === 0
 
     // if (params.isZoomGame && params.userSeated) await blocks.player?.current?.showPlaceholder(currentUserData)
@@ -345,7 +346,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       blocks.dealCards?.current?.dimCards(false, params.userSeatId).catch(onCatch)
     }
 
-    sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot || !gameState?.userSeated)
+    sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
 
     Promise.all([
       // blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId),
@@ -444,8 +445,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               }
 
               const totalPotAmount = PokerGameUtils.getFormattedGameBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB)
+              const totalPotAmountRounded = PokerGameUtils.getFormattedGameBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB, true)
               const hideTotalPot = gameState?.gameTotalPotAmount === 0
-              sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot || !gameState?.userSeated)
+              sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
 
               await Promise.all([
                 blocks.bankChips?.current?.updateTotalPotAmount(true, totalPotAmount, hideTotalPot),
@@ -977,9 +979,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       } else if (event === 'table-move-chips-update-total-pot-amount') {
         const totalPotAmount = PokerGameUtils.getFormattedGameBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB)
+        const totalPotAmountRounded = PokerGameUtils.getFormattedGameBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB, true)
         const hideTotalPot = params.gameTotalPotAmount === 0
         blocks.bankChips?.current?.updateTotalPotAmount(shouldAnimate, totalPotAmount, hideTotalPot)?.catch(onCatch)
-        sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot || !gameState?.userSeated)
+        sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
       } else if (event === 'table-chat-bubble-show' && !store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll) {
         // For Voice
         const message = params.chatMessage.path ? `Voice Message ${params.chatMessage.voiceDuration}s` : params.chatMessage.message

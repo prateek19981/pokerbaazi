@@ -39,7 +39,7 @@ export const CashGameItem = (props) => {
       imageSource: images.image_games_tournament_entry,
       label: 'Total Buy-in',
       value: convertNumberToCommasKLC(buyIn, true),
-      subValue: ` (${PokerGameUtils.getFormattedGameBalance(buyIn, bigBlind, true)})`,
+      subValue: ` (${PokerGameUtils.getFormattedGameBalance(buyIn, bigBlind, true, true)})`,
       style: { flex: 1 },
       showIcon: false
     },
@@ -48,7 +48,7 @@ export const CashGameItem = (props) => {
       imageSource: null,
       label: 'Profit/Loss',
       value: convertNumberToCommasKLC(winLoss, true),
-      subValue: ` (${PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true)})`,
+      subValue: ` (${PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true, true)})`,
       style: { flex: 1 },
       showIcon: true
     }
