@@ -1,5 +1,6 @@
 export interface UserInfoProps {
   onEditAvatar: FunctionType
+  onRunMeterPress: FunctionType
   isOpponent: boolean
   username: string
   location: string

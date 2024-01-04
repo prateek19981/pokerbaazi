@@ -1,5 +1,16 @@
 import { BadBeatSummaryData, CareerData, StatsData } from '../../poker-modal-user-info.props'
 
+export enum PLAYER_STATS_TAB_ITEMS {
+  GAME_STATS = 'Game Stats',
+  CAREER_STATS = 'Career Stats',
+  BBC = 'Bad Beat Counter',
+  NONE = 'none'
+}
+
+export interface PlayerStatsRef {
+  setSelectedTab?: (tab: PLAYER_STATS_TAB_ITEMS) => void
+}
+
 export interface PlayerStatsProps {
   isAllInFold: boolean
   isTourney: boolean
@@ -10,13 +21,6 @@ export interface PlayerStatsProps {
   badBeatSummaryData: BadBeatSummaryData
   setIsAnimShown: FunctionType
   isAnimShown: boolean
-}
-
-export enum PLAYER_STATS_TAB_ITEMS {
-  GAME_STATS = 'Game Stats',
-  CAREER_STATS = 'Career Stats',
-  BBC = 'Bad Beat Counter',
-  NONE = 'none'
 }
 
 export const PlayerStatsTabItems: PLAYER_STATS_TAB_ITEMS[] = [

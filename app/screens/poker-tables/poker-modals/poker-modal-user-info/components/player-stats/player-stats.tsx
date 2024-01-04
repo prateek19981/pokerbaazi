@@ -1,5 +1,5 @@
-import React, { memo, useMemo, useState } from 'react'
-import { PLAYER_STATS_TAB_ITEMS, PlayerStatsProps, PlayerStatsTabItems } from './player-stats.props'
+import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useMemo, useState } from 'react'
+import { PLAYER_STATS_TAB_ITEMS, PlayerStatsProps, PlayerStatsRef, PlayerStatsTabItems } from './player-stats.props'
 import { styles } from './player-stats.styles'
 import { View } from 'react-native'
 import { CustomText, CustomTouchableOpacity } from '@components'
@@ -8,7 +8,7 @@ import { CareerStats } from '../career-stats'
 import { AofStats } from '../aof-stats'
 import { BadBeatCounterGame } from '../bbc'
 
-export const PlayerStats = memo((props: PlayerStatsProps) => {
+export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: ForwardedRef<PlayerStatsRef>) => {
 
   const {
     onInfoIconPress,
@@ -23,6 +23,10 @@ export const PlayerStats = memo((props: PlayerStatsProps) => {
   } = props
 
   const [selectedTab, setSelectedTab] = useState<PLAYER_STATS_TAB_ITEMS>(PLAYER_STATS_TAB_ITEMS.GAME_STATS)
+
+  useImperativeHandle(ref, () => ({
+    setSelectedTab
+  }))
 
   const PlayerStatsTabs = useMemo(() => {
     return (
@@ -70,4 +74,4 @@ export const PlayerStats = memo((props: PlayerStatsProps) => {
       {StatsContent}
     </View>
   )
-})
+}))

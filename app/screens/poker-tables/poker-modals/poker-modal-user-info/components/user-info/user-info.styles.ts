@@ -66,10 +66,13 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
+  RunMeterImageContainer: {
+    marginLeft: 10,
+  } as ViewStyle,
+
   RunMeterImage: {
     width: 20,
     height: 20,
-    marginLeft: 6,
   },
 
   StakeText: {

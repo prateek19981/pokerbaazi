@@ -22,7 +22,16 @@ import {
   StatsData,
 } from './poker-modal-user-info.props'
 import { styles } from './poker-modal-user-info.styles'
-import { Emojis, PlayerNotes, PlayerNotesEdit, PlayerStats, ThrowingObjects, UserInfo } from './components'
+import {
+  Emojis,
+  PLAYER_STATS_TAB_ITEMS,
+  PlayerNotes,
+  PlayerNotesEdit,
+  PlayerStats,
+  PlayerStatsRef,
+  ThrowingObjects,
+  UserInfo,
+} from './components'
 import { PokerModalUserInfoUtils } from './poker-modal-user-info.utils'
 import { PokerGameUtils } from '../../poker-table-main/utils'
 import { AppLanguage } from '../../../../models/app-state'
@@ -36,6 +45,8 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const navigation = useNavigation()
 
   const userInfoModalRef = useRef(null)
+  const playerStatsRef = useRef<PlayerStatsRef>(null)
+
   const currentTable = useRef(null)
   const [playerInfoModalData, setPlayerInfoModalData] = useState<PlayerInfoData>(InitialPlayerInfoData)
   const playerInfoModalDataRef = useRef<PlayerInfoData>(null)
@@ -247,6 +258,10 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     setEditMode(false)
   }).current
 
+  const onRunMeterPress = useRef(() => {
+    playerStatsRef.current?.setSelectedTab(PLAYER_STATS_TAB_ITEMS.BBC)
+  }).current
+
   const UserInfoComponent = useMemo(() => {
     return (
       <UserInfo
@@ -259,6 +274,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
         stakeInBB={playerInfoModalData.stakeInBB}
         avatarId={playerInfoModalData.avatarId}
         runMeterValue={playerInfoModalData.runMeterValue}
+        onRunMeterPress={onRunMeterPress}
       />
     )
   }, [playerInfoModalData])
@@ -269,6 +285,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     }
     return (
       <PlayerStats
+        ref={playerStatsRef}
         isAllInFold={playerInfoModalData.isAllInFold}
         isTourney={playerInfoModalData.isTourney}
         onInfoIconPress={onInfoIconPress}

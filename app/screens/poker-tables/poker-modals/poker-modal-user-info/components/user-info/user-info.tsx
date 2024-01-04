@@ -39,6 +39,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
 
   const {
     onEditAvatar,
+    onRunMeterPress,
     isOpponent = false,
     username = '',
     location = '',
@@ -81,7 +82,9 @@ export const UserInfo = memo((props: UserInfoProps) => {
         <View style={styles.UserInfoContainer}>
           <View style={styles.UsernameContainer}>
             <CustomText style={styles.UserDetailText}>{username}</CustomText>
-            <ReanimatedCustomImage source={getRunMeterImage(runMeterValue)} style={[styles.RunMeterImage, runMeterImageStyle]} />
+            <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
+              <ReanimatedCustomImage source={getRunMeterImage(runMeterValue)} style={[styles.RunMeterImage, runMeterImageStyle]} />
+            </CustomTouchableOpacity>
           </View>
           <View style={styles.StakesContainer}>
             <CustomText style={[styles.UserDetailText, styles.StakeText]}>{`₹${stake}`}</CustomText>
