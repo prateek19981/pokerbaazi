@@ -123,9 +123,6 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
         (table.isAnimationShiftSeats && event !== 'table-player-show') ||
         (table.newGameEngine && table.eventQueueManager.checkInitEvent() && (event === "table-zoom-players-show" || event === "table-hide-finding-opponents"))
       ) {
-        // if (table.isAnimationShiftSeats) {
-        //   console.log('===== YZ: Add Event to Queue: ', event)
-        // }
         table.eventQueueManager.addEventToQueue(event, params)
       } else {
         table.eventQueueManager.emit('model', event, params)
@@ -176,8 +173,6 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
     Logger.log(`PokerTableViewTutorial - MOUNT`)
 
     const disposer1 = autorun(() => {
-
-      // console.log('testing: ', table.connected, table.initialized, table.blocksReady, table.hideBlocker);
 
       (async (_) => {
 
@@ -312,7 +307,6 @@ export const PokerTableViewTutorial: React.FunctionComponent<PokerTableViewTutor
           table.c?.gameState?.isTableActive &&
           table.isAnimationShiftSeatsFinished
         ) {
-          // console.log('===== YZ: Execute Event Queue')
           table.eventQueueManager.executeEventQueue(false)
 
           if (table.isAnimationShiftSeatsFinished) {

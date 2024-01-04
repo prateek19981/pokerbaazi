@@ -295,10 +295,8 @@ const paymentActions = (self) => ({
           return self.rootStore.onApiError({ error, dynamicValues, defaultError: 'validateDepositAmountFailed', sentryLogText: 'validateDepositAmount' })
       }
     } finally {
-      // console.log("isValidDepositAmount", isValidDepositAmount, self.gstApplicableOnDeposit, !self.shouldShowGstFreePopup)
       if (isValidDepositAmount && self.gstApplicableOnDeposit && !self.shouldShowGstFreePopup) {
         const shouldNotShowGstFreePopup = yield Storage.load('SHOULD_NOT_SHOW_GST_POPUP')
-        // console.log('shouldNotShowGstFreePopup', shouldNotShowGstFreePopup)
         if (!shouldNotShowGstFreePopup) {
           self.shouldShowGstFreePopup = true
           yield Storage.save('SHOULD_NOT_SHOW_GST_POPUP', true)

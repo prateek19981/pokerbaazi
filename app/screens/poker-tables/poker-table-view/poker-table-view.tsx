@@ -221,8 +221,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
     const disposer1 = autorun(() => {
 
-      // console.log('testing: ', table.connected, table.initialized, table.blocksReady, table.hideBlocker);
-
       (async (_) => {
 
         // Added setTimeout so that we navigate first and then render the blocks
@@ -360,7 +358,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
           table.c?.gameState?.isTableActive &&
           table.isAnimationShiftSeatsFinished
         ) {
-          // console.log('===== YZ: Execute Event Queue')
           table.eventQueueManager.executeEventQueue(false)
 
           if (table.isAnimationShiftSeatsFinished) {

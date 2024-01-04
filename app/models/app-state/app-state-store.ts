@@ -174,9 +174,6 @@ export const AppStateModel = types
       } catch (e) {
         console.log(e)
       }
-      console.log('setAppSessionCount', JSON.stringify({
-        appSessionCount: self.appSessionCount
-      }, null, 2))
     }),
 
     updateAoFBuyInCount: flow(function* () {
@@ -202,9 +199,6 @@ export const AppStateModel = types
       } catch (e) {
         console.log(e)
       }
-      console.log('setAOFBuyInCount', JSON.stringify({
-        aofBuyInCount: self.aofBuyInCount
-      }, null, 2))
     }),
 
     updateAoFStackInfoPopUpCount: flow(function* () {
@@ -230,9 +224,6 @@ export const AppStateModel = types
       } catch (e) {
         console.log(e)
       }
-      console.log('setAoFStackInfoPopUpCount', JSON.stringify({
-        aofStackInfoPopUpCount: self.aofStackInfoPopUpCount
-      }, null, 2))
     }),
 
     updateSuperHoldemStackInfoPopUpCount: flow(function* () {
@@ -258,9 +249,6 @@ export const AppStateModel = types
       } catch (e) {
         console.log(e)
       }
-      console.log('setAoFStackInfoPopUpCount', JSON.stringify({
-        superHoldemStackInfoPopUpCount: self.superHoldemStackInfoPopUpCount
-      }, null, 2))
     }),
 
     setSplashVisible: (value: boolean) => {

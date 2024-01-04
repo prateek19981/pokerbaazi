@@ -18,7 +18,6 @@ const getRunMeterImage = (value: number) => {
   const closest = runMeterValues.reduce((prev, curr) => {
     return (Math.abs(curr - value) < Math.abs(prev - value) ? curr : prev)
   })
-  console.log(closest)
 
   switch (closest) {
     case runMeterValues[0]:

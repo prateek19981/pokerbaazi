@@ -2,6 +2,7 @@ import * as React from 'react'
 import { View } from 'react-native'
 import { Defs, RadialGradient, Rect, Stop, Svg } from 'react-native-svg'
 import { styles, HEIGHT, WIDTH } from './radial-gradient-background.styles'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 /**
  * A component to render a background with a radial gradient using SVG in React Native.
@@ -17,7 +18,7 @@ export const RadialGradientBackground = (props: RadialGradientBackgroundProps): 
 
   // render fail cases
   if (colors.length < 2) {
-    console.log('gradient requires atleast two color formats')
+    Logger.error('gradient requires atleast two color formats')
     return null
   }
 

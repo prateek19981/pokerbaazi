@@ -162,10 +162,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
       const { hasUserEnrolledForBiometrics, isBiometricsEnforced } = store.BiometricsStore
       const { isLoggedIn } = store.AuthStore
 
-      // console.log('startApp', JSON.stringify({ isLoggedIn, hasUserEnrolledForBiometrics, isBiometricsEnabled, isBiometricsEnforced }, null, 2))
-
       if (isLoggedIn && isBiometricsEnforced && !hasUserEnrolledForBiometrics) {
-        // console.log('resetting')
         store.AuthStore.reset(true, false)
         store.BiometricsStore.toggleBiometrics(false, false)
       }

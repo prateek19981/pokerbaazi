@@ -172,7 +172,6 @@ export const WithdrawTransactionSummary = observer(() => {
   }
 
   const onRefresh = useRef(async () => {
-    console.log('refreshing')
     if (lastWithdrawTxnId) {
       const result: WithdrawStatusResponseType = await store.PaymentStore.getWithdrawPaymentStatus(lastWithdrawTxnId)
       result && setWithdrawStatusData(result)

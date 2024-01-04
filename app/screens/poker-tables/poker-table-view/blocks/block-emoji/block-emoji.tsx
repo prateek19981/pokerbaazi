@@ -179,7 +179,6 @@ export const BlockEmoji: React.FunctionComponent<BlockEmojiProps> = forwardRef((
         loop={true}
         ref={lottieRef}
         source={undefined}
-        // onAnimationFinish={() => console.log('BlockEmoji: Lottie-Finish')}
       />
     </Animated.View>
   )

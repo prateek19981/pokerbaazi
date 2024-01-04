@@ -468,7 +468,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
             })
           } catch (err) {
-            console.log('betChips ', err)
+            console.log('betChips Error', err)
           }
         }
       })(`${table.isStackBB} ${table.c?.gameState?.gameBigBlind}`)
@@ -964,7 +964,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           onCatch(err)
         }
       } else if (event === 'table-move-chips-collect-chips') {
-        blocks.userChips?.current?.collectChips(play)
+        blocks.userChips?.current?.collectChips()
         blocks.bankChips?.current?.collectChips(chipsRef.current)
         chipsRef.current = []
       } else if (event === 'table-move-chips-update-pot-amounts') {

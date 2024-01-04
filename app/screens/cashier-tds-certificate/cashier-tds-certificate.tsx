@@ -74,7 +74,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
       const result = await RNFileSystem.downloadFile({ fromUrl, toFile, background: true }).promise
       return { ...result, toFile }
     } catch (error) {
-      console.log(`TDS certificate download - ${error}`)
+      ErrorHandler.log(`TDS certificate download - ${error}`)
     }
     return null
   }
@@ -137,7 +137,7 @@ export const CashierTdsCertificate: React.FunctionComponent<TdsCertificateProps>
           showDownloadSuccess()
         }
       } catch (error) {
-        console.log(`TDS certificate zip - ${error}`)
+        ErrorHandler.log(`TDS certificate zip - ${error}`)
         showDownloadFailed()
       }
       sourcePaths.forEach(tdsCertificatePath => RNFileSystem.unlink(tdsCertificatePath))

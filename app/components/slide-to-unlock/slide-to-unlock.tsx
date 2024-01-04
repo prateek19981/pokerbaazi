@@ -79,7 +79,6 @@ export const SlideToUnlock: FunctionComponent<SlideToUnlockProps> = memo(forward
   const handleComplete = async (isToggled) => {
     if (isToggled !== toggled) {
       setToggled(isToggled)
-      // console.log('Reached here', { isToggled })
       onComplete(isToggled)
     }
   }

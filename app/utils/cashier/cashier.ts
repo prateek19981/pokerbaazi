@@ -166,8 +166,6 @@ const saveFile = async (filePath: string) => {
 
 const openDownloadedFile = async (filePath) => {
   try {
-    // const statResult = await RNFileSystem.stat(filePath)
-    // console.log('statResult', statResult, statResult.isDirectory(), filePath)
     await RNShare.open({
       url: `file://${filePath}`,
       type: 'application/*',

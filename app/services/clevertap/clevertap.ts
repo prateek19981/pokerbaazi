@@ -15,7 +15,9 @@ export const CleverTap: any = {
     CleverTapService.enableDeviceNetworkInfoReporting(true)
 
     // getInitialUrl is called to fix the CleverTap InApp listener issue
-    CleverTapService.getInitialUrl((data) => console.log(data))
+    CleverTapService.getInitialUrl((data) => {
+
+    })
   },
 
   createNotificationChannel: () => {

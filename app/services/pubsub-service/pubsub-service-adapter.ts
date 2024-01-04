@@ -33,7 +33,6 @@ export class PubSubServiceAdapter implements IPubSubService {
   // Singleton Implementation for PubSubServiceAdapter class
   static getInstance(service:string) {
     if (!this.instance) {
-      console.log('Creating New Instance of the service...')
       switch (service) {
         case ACTIVE_SERVICE:
           this.service = new PusherService()
@@ -42,7 +41,6 @@ export class PubSubServiceAdapter implements IPubSubService {
         default:
           this.service = null
           this.instance = null
-          console.log('No services found')
           break
       }
     }

@@ -22,11 +22,6 @@ export const Tabs: React.FunctionComponent<TabsProps> = forwardRef((props, ref) 
   const [turnTimers, setTurnTimers] = useState([])
   const [isJoinSimilarActive, setJoinSimilarActive] = useState(false)
 
-  // useEffect(() => { console.log('cards') }, [cards])
-  // useEffect(() => { console.log('pots') }, [pots])
-  // useEffect(() => { console.log('turnTimers') }, [turnTimers])
-  // useEffect(() => { console.log('isJoinSimilarActive') }, [isJoinSimilarActive])
-
   const insertTab = useCallback((duration) => {
   }, [])
 

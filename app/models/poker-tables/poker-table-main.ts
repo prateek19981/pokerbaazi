@@ -697,13 +697,13 @@ const newServerTableMainActions = (self) => ({
               prevUniquePlayerId,
               bigBlind
             })
-            console.log(`value returned here ${v} - onRoomJoined called joinZoomGameRequest`)
+            Logger.log(`value returned here ${v} - onRoomJoined called joinZoomGameRequest`)
           }
         }
         ngeLobbyConnector.once('room_joined', onRoomJoined)
-        console.log(`JOINZOOMGAMEREQUEST - sending request for joining room again - ${roomName}`)
+        Logger.log(`JOINZOOMGAMEREQUEST - sending request for joining room again - ${roomName}`)
         const value = yield ngeLobbyConnector.joinRoomRequest(roomName)
-        console.log(`${value} - value in JOINZOOMGAMEREQUEST`)
+        Logger.log(`${value} - value in JOINZOOMGAMEREQUEST`)
       }
     } catch (e) {
       Logger.log(e, 'Error in Joining game')

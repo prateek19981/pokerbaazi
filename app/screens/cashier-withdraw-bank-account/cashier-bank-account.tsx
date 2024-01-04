@@ -72,7 +72,6 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
   }
   const { errorText } = BankButtonAndErrorText(isEditable ? KycDocStatus.UPDATE : documentStatus)
   const onSuccess = () => {
-    console.log("onSuccess")
     navigation.goBack()
   }
   const onEditSubmit = async () => {
@@ -100,7 +99,6 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
       if (kycResponse.code && kycResponse.message) {
         store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: kycResponse.message }, { translate: false })
       }
-      console.log('calling')
       const { account: data = {} } = await store.UserStore.getProfileDetails(screenId, ['account_detail'])
       if (accountNumber === data?.accountNumber && bankName === data?.bankName && ifscNumber === data?.ifscCode) {
         onSuccess()

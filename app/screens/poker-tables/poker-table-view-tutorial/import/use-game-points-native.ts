@@ -19,8 +19,6 @@ export function initializeTable(tableId: string, tableConfig: any, paramConfig: 
   const tables = global['PointsRepository']
   tables[tableId] = { ...tableConfig, ...paramConfig }
 
-  // console.log('Tables/initializeTable: ', tableId, Object.keys(tables))
-
 }
 
 export function destroyTable(tableId: string) {
@@ -28,9 +26,6 @@ export function destroyTable(tableId: string) {
 
   const tables = global['PointsRepository']
   delete tables[tableId]
-
-  // console.log('Table/destroyTable: ', tableId, Object.keys(tables))
-
 }
 
 export function initializePoint(tableId: string, layoutType: LayoutType, seatId: number | SharedValue<number>, seatShiftActual: SharedValue<number>, seatShiftTarget: SharedValue<number>): PointParams {
@@ -43,8 +38,6 @@ export function initializePoint(tableId: string, layoutType: LayoutType, seatId:
   // animated points get initialized.
   if (!tableId || !tables || !tables[tableId])
     return null
-
-  // console.log('Tables/initializePoint: ', tableId, Object.keys(tables))
 
   const table = tables[tableId]
   const theRealSeatId = seatId['value'] !== undefined ? seatId['value'] : seatId
@@ -74,8 +67,6 @@ export function getPointCoordinates(params: PointParams, seatShiftActual: Shared
   // useAnimatedStyle's trigger.
   if (!params || !tables || !tables[params.tableId])
     return { translateX: 0, translateY: 0 }
-
-  // console.log('Tables/getPointCoordinates: ', params.tableId, Object.keys(tables), params, seatShiftActual.value, seatShiftTarget.value, seatShiftTimeline.value, spreadingTimeline.value)
 
   const cacheAllowed = seatShiftTimeline.value === 0 && spreadingTimeline.value === 1
   const cachePresent = global['PointsCache'][params.type][params.min] !== undefined

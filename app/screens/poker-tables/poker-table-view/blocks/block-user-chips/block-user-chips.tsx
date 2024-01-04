@@ -99,7 +99,7 @@ interface Seat {
 
 export interface BlockUserChipsRef {
   betChips: (seats: Seat[]) => void
-  collectChips: (play: any) => void
+  collectChips: () => void
   reset: () => void
 }
 
@@ -126,22 +126,13 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
       })
     },
 
-    collectChips: (play) => {
-      let playSound = false
+    collectChips: () => {
       chipsRefs.current?.forEach((chipRef) => {
         if (chipRef?.betProgress) {
           chipRef.betProgress.value = 0
         }
-        const betAmount = chipRef.getAmount()
-        if (betAmount && ![].includes(betAmount)) {
-          playSound = true
-        }
         chipRef?.setAmount('', true)
       })
-
-      if (play && playSound) {
-        play('chipCollection').then(() => {})
-      }
     },
 
     reset: () => {

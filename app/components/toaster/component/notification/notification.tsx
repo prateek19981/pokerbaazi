@@ -51,7 +51,6 @@ export const Notification: React.FunctionComponent<NotificationProps> = (props) 
   }, [])
 
   const handlePress = () => {
-    console.log(redirectionData)
     clearTimeout(timeoutRef.current)
     timeoutRef.current = null
     setVisible(false)
