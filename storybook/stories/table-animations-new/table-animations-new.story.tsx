@@ -967,7 +967,7 @@ export const NewTableAnimationStory = (props) => {
   const CardsHandStrengthUseCase = () => {
     const show = () => {
       points.seats.forEach(async (point, seatIndex) => {
-        await blocks.dealCards.current.showPercentage(true, seatIndex, `24.36%`, !!Math.round(Math.random()))
+        await blocks.dealCards.current.showPercentage(seatIndex, `24.36%`, !!Math.round(Math.random()))
       })
     }
     const hide = () => {

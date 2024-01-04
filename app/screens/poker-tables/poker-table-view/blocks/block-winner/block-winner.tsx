@@ -93,7 +93,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
       setIsButton(isWinTheButton)
     }
 
-    // Sync with player bump animate
+    // Sync with chip distribution
     const delay = DURATION.BANK_CHIPS_WIN_MERGE + DURATION.BANK_CHIPS_WIN_DISTRIBUTE
 
     const isBB = amount.includes('BB')

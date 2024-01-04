@@ -1,27 +1,37 @@
-import React, { forwardRef, useRef, useImperativeHandle, Ref, useCallback, useState, ForwardedRef } from 'react'
-import { TextInput } from 'react-native'
+import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import Animated, {
-  SharedValue,
-  useSharedValue,
-  useAnimatedStyle,
-  interpolate,
-  Extrapolate,
   Easing,
+  Extrapolate,
+  interpolate,
+  SharedValue,
+  useAnimatedStyle,
   useDerivedValue,
+  useSharedValue,
 } from 'react-native-reanimated'
 
-import { Device, animateTiming, AsyncQueue, images } from '@utils'
+import { animateTiming, AsyncQueue, Device, images } from '@utils'
 import { CustomImage, CustomReanimatedShadowedView, ReanimatedCustomImage } from '@components'
 import { colors } from '@theme'
 
-import { DURATION_TYPE } from '../../poker-table-view.config'
-import { StaticPoint, AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
+import { DURATION_BLOCKS, DURATION_TYPE } from '../../poker-table-view.config'
+import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { cards, SHOW_CARD_ICON, ALL_DECKS, ALL_CARDS, DeckType, CardType, cardFans } from './block-deal-cards.assets'
+import { ALL_CARDS, ALL_DECKS, cards, CardType, DeckType, SHOW_CARD_ICON } from './block-deal-cards.assets'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
 
-import { styles, PERCENTAGE_WIDTH, CARD_WIDTH, CARD_HEIGHT, DEAL_CARD_PLAYER_OFFSET_HORIZONTAL, DEAL_CARD_OFFSET_HORIZONTAL, DEAL_CARD_SCALE, DEAL_CARD_SCALE_OPEN, DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL, DEAL_CARD_SCALE_OPEN_USER_CURRENT } from './block-deal-cards.styles'
+import {
+  CARD_HEIGHT,
+  CARD_WIDTH,
+  DEAL_CARD_OFFSET_HORIZONTAL,
+  DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL,
+  DEAL_CARD_PLAYER_OFFSET_HORIZONTAL,
+  DEAL_CARD_SCALE,
+  DEAL_CARD_SCALE_OPEN,
+  DEAL_CARD_SCALE_OPEN_USER_CURRENT,
+  styles,
+} from './block-deal-cards.styles'
+import { BlockCardsFan, BlockCardsFanRef, HandEquity, HandEquityRef } from './components'
 
 export { ALL_DECKS, ALL_CARDS, DeckType, CardType, CARD_HEIGHT, CARD_WIDTH }
 
@@ -62,122 +72,6 @@ const dealingAnimationRange = (cardIndex: number, seatId: number, numberOfCards:
 const dealingOpenValue = (cardIndex: number, numberOfCards: number) => {
   return (cardIndex + 1) / numberOfCards
 }
-
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
-
-export interface BlockHandStrengthRef {
-  reset: (animate?: boolean) => Promise<void>
-  show: (text: string, isUserCurrent: boolean, maxWinPercent?: boolean, animate?: boolean) => Promise<void>
-  hide: (animate?: boolean) => Promise<void>
-}
-
-export interface BlockHandStrengthProps {
-  ref?: Ref<BlockHandStrengthRef>
-  duration: DURATION_TYPE
-  point: AnimatedPoint,
-  numberOfCards: number
-  visibility?: boolean
-  blocksNotInitialized: Animated.SharedValue<boolean>,
-}
-
-export const BlockHandStrength: React.FunctionComponent<BlockHandStrengthProps> = forwardRef((props, ref) => {
-  const { duration: DURATION, blocksNotInitialized, point, numberOfCards, visibility = false } = props
-
-  const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
-  const visibilityRef = useRef(!!visibility)
-  const positionX = useSharedValue(0, true)
-
-  const percentageColor = useSharedValue<string>(colors.palette.red515, true)
-  const percentageRef = useRef(null)
-
-  const percentageStyle = useAnimatedStyle(() => {
-    return Device.isIOS || blocksNotInitialized.value ? {
-      transform: [{ translateX: positionX.value }],
-      opacity: visibilityProgress.value,
-      backgroundColor: percentageColor.value,
-    } : {
-      translateX: positionX.value,
-      opacity: visibilityProgress.value,
-      backgroundColor: percentageColor.value,
-    }
-  })
-
-  useImperativeHandle(ref, () => ({
-    reset: async (animate = true) => {
-      visibilityRef.current = false
-      await animateTiming(visibilityProgress, 0, animate && { duration: DURATION.RESET })
-    },
-
-    show: async (text: string, isUserCurrent = false, maxWinPercent = false, animate = true) => {
-      const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
-
-      const scale = isUserCurrent ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN
-      positionX.value = coords.translateX <= 0
-        ? ((numberOfCards) * (CARD_WIDTH / 2) + (CARD_WIDTH * scale) / 2)
-        : -PERCENTAGE_WIDTH
-
-      percentageRef?.current?.setNativeProps({ text: `${text}` })
-      percentageColor.value = maxWinPercent ? colors.palette.green0F : colors.palette.red515
-
-      if (visibilityRef.current) return
-      visibilityRef.current = true
-      await animateTiming(visibilityProgress, 1, animate && { duration: DURATION.PERCENTAGE_SHOW })
-
-    },
-
-    hide: async (animate = true) => {
-      visibilityRef.current = false
-      await animateTiming(visibilityProgress, 0, animate && { duration: DURATION.PERCENTAGE_HIDE })
-    }
-  }))
-
-  return (
-    <AnimatedTextInput
-      editable={false}
-      underlineColorAndroid={null}
-      ref={percentageRef}
-      style={[styles.Percentage, percentageStyle]}
-      pointerEvents={'none'}
-    />
-  )
-})
-
-export interface BlockCardsFanRef {
-  setDeck: (backDeck: DeckType) => void
-}
-
-export interface BlockCardsFanProps {
-  ref?: Ref<BlockDealCardRef>
-  numberOfCards: number
-  fanCardOpen: Animated.SharedValue<number>,
-  seatId: number
-}
-
-export const BlockCardsFan = forwardRef((props: BlockCardsFanProps, ref :ForwardedRef<BlockCardsFanRef>) => {
-
-  const { numberOfCards, fanCardOpen, seatId } = props
-
-  const [source, setSource] = useState(cardFans['classic'][numberOfCards])
-
-  const cardStyle = useAnimatedStyle(() => {
-    return {
-      opacity: fanCardOpen.value,
-      transform: [
-        { scale: fanCardOpen.value },
-      ]
-    }
-  })
-
-  useImperativeHandle(ref, () => ({
-    setDeck: (backDeckType) => setSource(cardFans[backDeckType][numberOfCards])
-  }))
-
-  return (
-    <Animated.View testID={`game-table-block-deal-cards-fan-${seatId}`} style={[styles.CardFan, cardStyle]} pointerEvents={'none'}>
-      <CustomImage style={styles.CardFan} resizeMode={'contain'} source={source} />
-    </Animated.View>
-  )
-})
 
 export interface BlockDealCardRef {
   getCard: () => CardType
@@ -384,11 +278,11 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
         showCardRotation.value = 0
 
         // 90deg rotation of current card
-        await animateTiming(showCardRotation, 1, { duration: 275 })
+        await animateTiming(showCardRotation, 1, { duration: DURATION_BLOCKS.DEAL_CARDS_ROTATE })
 
         cardImageRef.current?.setNativeProps({ source: cards[deckValueRef.current][value] })
         showCardRotation.value = 2 // 270deg rotation
-        await animateTiming(showCardRotation, 3, { duration: 275 })
+        await animateTiming(showCardRotation, 3, { duration: DURATION_BLOCKS.DEAL_CARDS_ROTATE })
       } else {
         cardImageRef.current?.setNativeProps({ source: cards[deckValueRef.current][value] })
       }
@@ -431,10 +325,10 @@ export interface BlockDealCardsRef {
   showCards: (animate: boolean, userSeats: any, userCurrentSeatId: number, frontDeckType: DeckType, onFinished?: () => void) => Promise<void>
   dimCards: (animate: boolean, seatId: number) => Promise<void>
   updateCards: (frontDeckType: DeckType, backDeckType: DeckType) => void
-  reset: (animate: boolean) => Promise<void>
+  reset: () => void
   removeCards: (animate: boolean, seatId: number) => Promise<void>
-  showPercentage: (animate: boolean, seatId, text, maxWinPercent) => Promise<void>,
-  hidePercentage: () => Promise<void>,
+  showPercentage: (seatId, text, maxWinPercent) => void
+  hidePercentage: () => void
   bump: (animate: boolean, seatId: any) => Promise<void>
 }
 
@@ -463,7 +357,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
   const cardRefs = useRef<BlockDealCardRef[]>([])
   const cardFanRefs = useRef<BlockCardsFanRef[]>([])
-  const handStrengthRefs = useRef<BlockHandStrengthRef[]>([])
+  const handStrengthRefs = useRef<HandEquityRef[]>([])
   const showCardDetails = useRef({})
 
   const showCardDetailsValue = useRef(false)
@@ -684,11 +578,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
       const haveCardsChanged = previousCard !== info.cards.join("")
 
-      const animateOpenProgresss = async (update?: () => void) => {
-        await animateTiming(seat.openProgress, 0.5, { duration }, update)
-        await animateTiming(seat.openProgress, 1, { duration })
-      }
-
       // points.numberOfCards === info.cards.length - This condition is added for show cards case
       // for current user whose hole cards are already shown and now users request to show selected
       // cards to other users
@@ -790,37 +679,22 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
   }
 
-  const _reset = async (animate = true) => {
+  const _reset = () => {
     showCardDetailsValue.current = false
 
-    const duration = DURATION.RESET
+    seatValues.forEach((seat) => {
+      seat.openBool.value = 0
+      seat.openValue = false
+      seat.openProgress.value = 0
+      seat.visible.value = 0
+      seat.blackout.value = 0
+      seat.isUserCurrent.value = 0
+      seat.fanCardOpen.value = 0
+      seat.fanCardOpenValue = false
+      seat.isUserCurrentValue = false
+    })
 
-    await Promise.all(
-      seatValues.map(async (seat) => {
-        const end = () => {
-          seat.openBool.value = 0
-          seat.openValue = false
-          seat.openProgress.value = 0
-          seat.visible.value = 0
-          seat.blackout.value = 0
-          seat.isUserCurrent.value = 0
-          seat.fanCardOpen.value = 0
-          seat.fanCardOpenValue = false
-          seat.isUserCurrentValue = false
-        }
-
-        if (animate) {
-          return animateTiming(seat.visible, 0, { duration }, end)
-        }
-
-        seat.visible.value = 0
-        end()
-
-      }).concat(
-        handStrengthRefs.current.map((percentage) => percentage.reset(animate))
-      )
-    )
-
+    handStrengthRefs.current.forEach((percentage) => percentage.reset())
     showCardDetails.current = {}
 
     cardRefs.current.forEach((card) => {
@@ -933,9 +807,9 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       animQueue.enqueue(_removeCards.bind(null, animate, seatId), 'Deal Card - removeCards')
     },
 
-    reset: async (animate = true) => {
+    reset: () => {
       animQueue.flush()
-      animQueue.enqueue(_reset.bind(null, animate), 'Deal Card - reset ')
+      animQueue.enqueue(_reset.bind(null), 'Deal Card - reset ')
     },
 
     dimCards: async (animate = true, seatId) => {
@@ -954,18 +828,15 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       cardFanRefs.current?.forEach(cardFanRef => cardFanRef.setDeck(backDeckType))
     },
 
-    showPercentage: async (animate: boolean, seatId, text, maxWinPercent) => {
+    showPercentage: (seatId, text, maxWinPercent) => {
       const percentage = handStrengthRefs.current[seatId]
       const seat = seatValues[seatId]
       if (!seat || !percentage) return
-
-      await percentage.show(text, seat.isUserCurrentValue, maxWinPercent, animate)
+      percentage.show(text, seat.isUserCurrentValue, maxWinPercent)
     },
 
-    hidePercentage: async (animation = true) => {
-      await Promise.all(
-        handStrengthRefs.current.map((percentage) => percentage.hide(animation))
-      )
+    hidePercentage: () => {
+      handStrengthRefs.current.forEach((percentage) => percentage.hide())
     },
 
     highlightCards: async (highlightCards) => {
@@ -1006,12 +877,10 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     })
 
     dealCards.push(
-      <BlockHandStrength
+      <HandEquity
         key={`block-hand-strength-${seatIndex}`}
         point={point}
-        duration={DURATION}
         numberOfCards={points.numberOfCards}
-        blocksNotInitialized={blocksNotInitialized}
         ref={(ref) => { handStrengthRefs.current[seatIndex] = ref }}
       />
     )

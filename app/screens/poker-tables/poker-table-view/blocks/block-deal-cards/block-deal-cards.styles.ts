@@ -1,5 +1,5 @@
 import { StyleSheet, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { colors } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
@@ -12,9 +12,6 @@ export const DEAL_CARD_SCALE_OPEN_USER_CURRENT = 1
 export const DEAL_CARD_OFFSET_HORIZONTAL = (CARD_WIDTH / 2)
 export const DEAL_CARD_PLAYER_OFFSET_HORIZONTAL = 20 * Device.tableScale
 export const DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL = 17 * Device.tableScale
-
-export const PERCENTAGE_WIDTH = 38 * Device.tableScale
-export const PERCENTAGE_HEIGHT = 14 * Device.tableScale
 
 export const styles = StyleSheet.create({
 
@@ -56,12 +53,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
   },
 
-  CardFan: {
-    width: 40,
-    height: 29,
-    zIndex: Z_INDEX_BLOCKS.DEAL_CARDS,
-  },
-
   Bezel: {
     position: 'absolute',
     top: 0,
@@ -84,24 +75,6 @@ export const styles = StyleSheet.create({
 
   Blackout: {
     backgroundColor: colors.palette.black00,
-  },
-
-  Percentage: {
-    position: 'absolute',
-    zIndex: Z_INDEX_BLOCKS.PERCENTAGE,
-    borderRadius: 2 * Device.tableScale,
-    textAlign: 'center',
-    fontSize: 10 * Device.tableScale,
-    fontFamily: fonts.medium,
-    color: colors.palette.white,
-    backgroundColor: colors.palette.red121,
-    height: PERCENTAGE_HEIGHT,
-    width: PERCENTAGE_WIDTH,
-    paddingTop: 0,
-    paddingBottom: 0,
-    includeFontPadding: false,
-    top: 2,
-    left: 0
   },
 
   ShowCardIcon: {

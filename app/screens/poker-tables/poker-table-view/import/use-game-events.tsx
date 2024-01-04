@@ -85,8 +85,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       await points.shiftSeats(seatId, animate ? SeatShiftAnimationType.Orbiting : null)
 
+      blocks.dealCards?.current.hidePercentage()
+
       await Promise.all([
-        blocks.dealCards?.current.hidePercentage(animate),
         ...blocks.emoji?.current?.getAll()?.map(emoji => emoji.hide(animate)) as any [],
         ...blocks.chatBubble?.current?.getAll()?.map(bubble => bubble.hide(animate)) as any []
       ])
@@ -347,6 +348,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     }
 
     sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
+    blocks.userChips?.current?.betChips(userChips)
 
     Promise.all([
       // blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId),
@@ -356,7 +358,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         pots,
         potsRit
       }, (value) => PokerGameUtils.getFormattedGameBalance(value, gameState?.gameBigBlind, table?.isStackBB)),
-      blocks.userChips?.current?.betChips(false, userChips),
     ])?.catch(onCatch)
 
     if (params.dealSeatId > -1) {
@@ -449,10 +450,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               const hideTotalPot = gameState?.gameTotalPotAmount === 0
               sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
 
+              blocks.userChips?.current?.betChips(userChips)
+
               await Promise.all([
                 blocks.bankChips?.current?.updateTotalPotAmount(true, totalPotAmount, hideTotalPot),
                 !gameState?.isHandFinished && blocks.bankChips?.current?.updatePotsAmounts(true, potsInfo, (value) => PokerGameUtils.getFormattedGameBalance(value, gameState?.gameBigBlind, table?.isStackBB)),
-                blocks.userChips?.current?.betChips(true, userChips),
               ])
             }
 
@@ -585,11 +587,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         blocks.userChips?.current?.reset()
         blocks.bankChips?.current?.reset()
+        blocks.dealCards?.current?.reset()
 
         Promise.all([
           blocks.openCards?.current?.reset(shouldAnimateOnReset),
           blocks.rabbitCards?.current?.reset(),
-          blocks.dealCards?.current?.reset(shouldAnimateOnReset),
           blocks.rit?.current?.reset(shouldAnimateOnReset),
           blocks.timing?.current?.getByIndex()?.reset(shouldAnimateOnReset),
           sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, '0', true),
@@ -937,7 +939,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
         })
       } else if (event === 'table-move-chips-bet-chips') {
-        play('betChips', true).then(() => {})
         const currentChipsArr = chipsRef.current
         params.betChipsInfo.forEach(chips => {
           const seatId = chips.seatId
@@ -953,7 +954,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           return { ...user, amount }
         })
 
-        blocks.userChips?.current?.betChips(shouldAnimate, userChips)?.catch(onCatch)
+        play('betChips', true).then(() => {})
+        blocks.userChips?.current?.betChips(userChips)
       } else if (event === 'table-move-chips-win-chips') {
         try {
           const isSelfWinner = params.winnerInfo?.find(winner => winner.seatId === gameState?.userSeatId)
@@ -1121,9 +1123,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
 
         statusClean(false, true)
-        Promise.all([
-          blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId, theme.frontCardType, true, params.isShowDown),
-        ])?.catch(onCatch)
+        blocks.dealCards?.current?.openCards(shouldAnimate, userCards, gameState?.userSeatId, theme.frontCardType, true, params.isShowDown)
       } else if (event === 'table-deal-cards-deal-cards') {
         play('cardsDeal').then(() => {})
         const setTableTabCards = () => {
@@ -1148,7 +1148,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-deal-cards-show-cards') {
         await blocks.dealCards?.current?.showCards(shouldAnimate, params, gameState?.userSeatId, theme.backCardType)
       } else if (event === 'table-deal-cards-remove-cards') {
-        // blocks.dealCards?.current?.removeCards(shouldAnimate, params.seatId)?.catch(onCatch)
         blocks.dealCards?.current?.removeCards(false, params.seatId)?.catch(onCatch)
       } else if (event === 'table-deal-cards-dim-cards') {
         blocks.dealCards?.current?.dimCards(shouldAnimate, params.seatId)?.catch(onCatch)
@@ -1212,16 +1211,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         if (maxWinPercentSeatId && counts[winPercentagesInfo[maxWinPercentSeatId]] > 1) {
           maxWinPercentSeatId = ''
         }
-        Promise.all(
-          points.seats.map(async (point, seatIndex) => {
-            if (winPercentagesInfo[seatIndex]) {
-              const color = (Number(maxWinPercentSeatId) === seatIndex || winPercentagesInfo[seatIndex] >= 50)
-              const text = `${winPercentagesInfo[seatIndex]}%`
-              await blocks.dealCards?.current?.showPercentage(shouldAnimate, seatIndex, text, color)
-            }
-          })
-        )?.catch(onCatch)
-        // blocks.dealHandStrength?.current?.showPercentage(true, winPercentagesInfo)
+
+        points.seats.forEach((point, seatIndex) => {
+          if (winPercentagesInfo[seatIndex]) {
+            const color = (Number(maxWinPercentSeatId) === seatIndex || winPercentagesInfo[seatIndex] >= 50)
+            const text = `${winPercentagesInfo[seatIndex]}%`
+            blocks.dealCards?.current?.showPercentage(seatIndex, text, color)
+          }
+        })
       } else if (event === 'table-top-up-show-status') {
         if (params?.isTopUpSuccess) {
           sharedComponents?.topUpButton?.current[table.roomId]?.topUpSuccess()

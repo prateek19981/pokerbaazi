@@ -94,9 +94,6 @@ export interface BlockBankChipRef {
   setPosition?:(point: StaticPoint, animationConfig?: AnimationConfig) => Promise<void>
   getVisibility?: () => boolean
   setVisibility?: (value: number | boolean, animationConfig?: AnimationConfig, animationType?: BlockBankChipVisibilityAnimationType) => Promise<void>
-  getScale?: () => number
-  setScale?: (value: number, animationConfig?: AnimationConfig) => Promise<void>
-  bumpChip?: (animationConfig?: AnimationConfig) => Promise<void>
   getType: () => ChipType,
   setType: (chip: ChipType | typeof RANDOM) => void,
   getAmount: () => string
@@ -108,7 +105,6 @@ export interface BlockBankChipProps {
   type?: ChipType
   visibility?: boolean
   amount?: number,
-  scale?: number,
   position?: StaticPoint
   supportAmount?: boolean,
   style?: StyleProp<AnimateStyle<StyleProp<ViewStyle>>>
@@ -145,7 +141,6 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
   const {
     style,
     visibility = true,
-    scale = 1.00,
     position = { x: 0, y: 0 },
     type = ChipType.Default,
     blocksNotInitialized,
@@ -158,7 +153,6 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
   const visibilityProgress = useSharedValue(visibility ? 1 : 0, true)
   const visibilityType = useSharedValue<BlockBankChipVisibilityAnimationType>(BlockBankChipVisibilityAnimationType.Default, true)
   const visibilityTypeRef = useRef<BlockBankChipVisibilityAnimationType>(BlockBankChipVisibilityAnimationType.Default)
-  const scaleProgress = useSharedValue(scale, true)
   const amountText = useSharedValue<string>('', true)
   const [isBB, setIsBB] = useState(false)
   const bankRef = useRef({
@@ -169,14 +163,12 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
   const chipImageRef = useRef(null)
   const chipValueRef = useRef<ChipType>(type)
 
-  const scaleValueRef = useRef<number>(scale)
   const positionValueRef = useRef<StaticPoint>({ x: 0, y: 0 })
   const visibilityValueRef = useRef<boolean>(visibility)
 
   const containerStyle = useAnimatedStyle(() => {
     const translateX = positionX.value
     const translateY = positionY.value
-    const scale = scaleProgress.value
     const opacity = visibilityType.value === BlockBankChipVisibilityAnimationType.Default ? visibilityProgress.value : 1
     const offset = visibilityType.value === BlockBankChipVisibilityAnimationType.Default ? 0 : (1 - visibilityProgress.value) * (BET_CHIP_AMOUNT_WIDTH / 2)
 
@@ -185,14 +177,11 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       transform: [
         { translateX: translateX + offset },
         { translateY },
-        { scale }
       ],
     } : {
       opacity,
       translateX: translateX + offset,
       translateY,
-      scaleX: scale,
-      scaleY: scale,
     }
   })
 
@@ -238,13 +227,11 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     reset: () => {
       positionX.value = 0
       positionY.value = 0
-      scaleProgress.value = 1
       visibilityProgress.value = 0
       visibilityType.value = BlockBankChipVisibilityAnimationType.Default
       visibilityTypeRef.current = BlockBankChipVisibilityAnimationType.Default
       amountText.value = ''
       bankRef.current.amount = ''
-      scaleValueRef.current = 1
       visibilityValueRef.current = false
       positionValueRef.current = { x: 0, y: 0 }
     },
@@ -252,7 +239,6 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
     getVariables: () => ({
       positionX,
       positionY,
-      scaleProgress,
       visibilityType,
       visibilityProgress,
     }),
@@ -310,23 +296,6 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
       visibilityValueRef.current = value
 
       await animateTiming(visibilityProgress, toValue, animationConfig)
-    },
-
-    getScale: () => scaleValueRef.current,
-
-    setScale: async (value: number, animationConfig?: AnimationConfig): Promise<void> => {
-      if (value === scaleValueRef.current) {
-        return
-      }
-
-      scaleValueRef.current = value
-
-      await animateTiming(scaleProgress, value, animationConfig)
-    },
-
-    bumpChip: async (animationConfig?: AnimationConfig): Promise<void> => {
-      await animateTiming(scaleProgress, 1.2, animationConfig)
-      await animateTiming(scaleProgress, 1, animationConfig)
     },
 
   }))
@@ -540,10 +509,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
           const animationConfig = animate && { duration: DURATION.BANK_CHIPS_SHOW }
 
-          await Promise.all([
-            chip.setScale(0, false),
-            chip.setPosition(points.bank, false),
-          ])
+          await chip.setPosition(points.bank, false)
 
           chip.setType(type)
           chip.setAmount(amount)
@@ -561,24 +527,15 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
             visibility(),
           ])
 
-          await chip.bumpChip(animationConfig)
-
           return
         }
 
         if (isRowFirst) {
           // Update
           const animationConfig = animate && { duration: DURATION.BANK_CHIPS_UPDATE }
-          const oldChipAmount = chip.getAmount()
-
           chip.setType(type)
           chip.setAmount(amount)
-
-          await Promise.all([
-            amount !== oldChipAmount && chip.bumpChip(animationConfig),
-            chip.setPosition(position, animationConfig)
-          ])
-
+          await chip.setPosition(position, animationConfig)
         }
       }))
     },

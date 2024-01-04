@@ -1,12 +1,11 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { StyleProp, TextInput, TextInputProps, ViewStyle } from 'react-native'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
-import { DURATION_TYPE } from '../../poker-table-view.config'
-import { BET_CHIP_AMOUNT_WIDTH, BET_CHIP_WIDTH, styles } from './block-user-chips.style'
+import { styles } from './block-user-chips.style'
 import Animated, { AnimateStyle, SharedValue, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming, Device, images } from '@utils'
+import { Device, images } from '@utils'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { CustomText, ReanimatedCustomImage } from '@components'
+import { CustomImage, CustomText } from '@components'
 
 export interface BlockUserChipRef {
   betProgress: SharedValue<number>,
@@ -25,7 +24,7 @@ const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 const chipImageSource = images['image_chip_default']
 
 export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwardRef((props, ref) => {
-  const { style, point, blocksNotInitialized } = props
+  const { point, blocksNotInitialized } = props
 
   const [isBB, setIsBB] = useState(false)
   const bankRef = useRef({
@@ -50,29 +49,12 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
       transform: [
         { translateX },
         { translateY },
-        { scale: betProgress.value },
       ],
     } : {
       opacity: betProgress.value,
       translateX,
       translateY,
-      scaleX: betProgress.value,
-      scaleY: betProgress.value,
     }
-  })
-
-  const amountStyle = useAnimatedStyle(() => {
-    const translateX = !betProgress.value ? BET_CHIP_WIDTH : 0
-    return Device.isIOS || blocksNotInitialized.value
-      ? { transform: [{ translateX }] }
-      : { translateX }
-  })
-
-  const chipStyle = useAnimatedStyle(() => {
-    const translateX = !betProgress.value ? BET_CHIP_AMOUNT_WIDTH : 0
-    return Device.isIOS || blocksNotInitialized.value
-      ? { transform: [{ translateX }] }
-      : { translateX }
   })
 
   const textAnimatedProps = useAnimatedProps(() => {
@@ -101,9 +83,9 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
   }))
 
   return (
-    <Animated.View style={[styles.Container, containerStyle, style]}>
-      <ReanimatedCustomImage pointerEvents={'none'} style={[styles.Chip, chipStyle]} source={chipImageSource} />
-      <AnimatedTextInput pointerEvents={'none'} animatedProps={textAnimatedProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}>
+    <Animated.View style={[styles.Container, containerStyle]}>
+      <CustomImage pointerEvents={'none'} style={styles.Chip} source={chipImageSource} />
+      <AnimatedTextInput pointerEvents={'none'} animatedProps={textAnimatedProps} style={styles.Amount} editable={false} underlineColorAndroid={null}>
         {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
       </AnimatedTextInput>
     </Animated.View>
@@ -116,49 +98,32 @@ interface Seat {
 }
 
 export interface BlockUserChipsRef {
-  betChips: (animate: boolean, seats: Seat[]) => Promise<void>
+  betChips: (seats: Seat[]) => void
   collectChips: (play: any) => void
   reset: () => void
 }
 
 export interface BlockUserChipsProps {
   ref?: Ref<BlockUserChipsRef>
-  duration: DURATION_TYPE
   points: PlayerPoints,
   blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forwardRef((props, ref) => {
-  const {
-    points,
-    duration,
-    blocksNotInitialized,
-  } = props
+  const { points, blocksNotInitialized } = props
 
   const chipsRefs = useRef<BlockUserChipRef[]>([])
 
   useImperativeHandle(ref, () => ({
-    betChips: async (animate = true, chips = []) => {
+    betChips: (chips = []) => {
       if (!chips?.length) return
-
-      await Promise.all(
-        chips.map(async ({ seatId, amount }) => {
-          const chipRef = chipsRefs.current[seatId]
-
-          if (!chipRef) {
-            return null
-          }
-
-          const currentAmount = chipRef.getAmount()
+      chips.forEach(({ seatId, amount }) => {
+        const chipRef = chipsRefs.current[seatId]
+        if (chipRef) {
           chipRef.setAmount(amount)
-          if (currentAmount && currentAmount !== amount) {
-            await animateTiming(chipRef.betProgress, 1.1, animate && { duration: duration.USER_CHIPS_BUMP })
-            chipRef.betProgress.value = 1
-            return
-          }
           chipRef.betProgress.value = 1
-        })
-      )
+        }
+      })
     },
 
     collectChips: (play) => {
