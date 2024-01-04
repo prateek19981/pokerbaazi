@@ -59,8 +59,6 @@ export const WinType = forwardRef((props: WinTypeProps, ref: Ref<WinTypeRef>) =>
 
   useImperativeHandle(ref, () => ({ handStrength }))
 
-  console.log('--------------------->Re-Render WIN_TYPE')
-
   return (
     <Animated.View style={[styles.TypesContainer, typesStyle]}>
       <CustomImage style={styles.TypesBackground} resizeMode={'stretch'} source={winTypeBackground} />

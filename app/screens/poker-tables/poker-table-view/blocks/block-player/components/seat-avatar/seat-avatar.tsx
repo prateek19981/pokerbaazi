@@ -42,7 +42,6 @@ export const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvata
 
   const setAvatar = useCallback((avatarId: number) => {
     if (avatarId !== seatAvatarId) {
-      console.log('setAvatar', { oldAvatar: seatAvatarId, newAvatar: avatarId })
       setSeatAvatarId(avatarId)
     }
   }, [seatAvatarId])

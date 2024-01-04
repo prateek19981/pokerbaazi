@@ -42,7 +42,6 @@ const SeatBadgeComponent = forwardRef((props: SeatBadgeProps, ref: Ref<SeatBadge
     value = value || ''
     if (badgeDataRef.badgeUsername !== value) {
       badgeDataRef.badgeUsername = value
-      console.log('setUsername', { oldValue: badgeDataRef.badgeUsername, newValue: value })
       setBadgeUsername(value)
     }
   }).current
@@ -54,13 +53,11 @@ const SeatBadgeComponent = forwardRef((props: SeatBadgeProps, ref: Ref<SeatBadge
 
     if (badgeDataRef.badgeBalance.balance !== value) {
       isUpdateRequired = true
-      console.log('setBalance badgeBalance', { oldValue: badgeDataRef.badgeBalance.balance, newValue: value })
       badgeDataRef.badgeBalance.balance = value
     }
 
     if (badgeDataRef.badgeBalance.isBB !== isBB) {
       isUpdateRequired = true
-      console.log('setBalance isAmountInBB', { oldValue: badgeDataRef.badgeBalance.isBB, newValue: isBB })
       badgeDataRef.badgeBalance.isBB = isBB
     }
 
@@ -77,7 +74,6 @@ const SeatBadgeComponent = forwardRef((props: SeatBadgeProps, ref: Ref<SeatBadge
 
     if (badgeDataRef.borderColor !== newColor) {
       badgeDataRef.borderColor = newColor
-      console.log('updateBorder', { oldValue: badgeDataRef.borderColor, newValue: newColor })
       setBorderColor(newColor)
     }
   }).current
@@ -98,9 +94,6 @@ const SeatBadgeComponent = forwardRef((props: SeatBadgeProps, ref: Ref<SeatBadge
     updateBorder
 
   }))
-
-  console.log('--------------------->Re-Render Badge for: ', badgeUsername)
-  console.log('-')
 
   return (
     <View style={[styles.Badge, { borderColor }]} pointerEvents={'none'}>

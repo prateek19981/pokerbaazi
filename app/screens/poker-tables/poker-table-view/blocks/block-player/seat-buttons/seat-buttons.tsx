@@ -21,7 +21,6 @@ export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButto
   const seatButtonRef = useRef<SeatType>(SeatType.None)
 
   const setType = useRef((type: SeatType) => {
-    console.log('setType', { type, seatButtonRef: seatButtonRef.current })
     if (seatButtonRef.current !== type) {
       seatButtonRef.current = type
       setSeatButton(type)
@@ -36,8 +35,6 @@ export const SeatButton = forwardRef((props: SeatButtonProps, ref: Ref<SeatButto
     getType,
     setType
   }))
-
-  console.log('----> Re-Render SeatButton', { seatButton })
 
   return (
     <CustomImage style={styles.SeatButton} source={SEAT_TYPES[seatButton]} />

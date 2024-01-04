@@ -81,8 +81,6 @@ export const Seat = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
 
   }))
 
-  console.log('--------------------->Re-Render SEAT for: ', seatBadgeRef.current?.getUsername())
-
   return (
     <View ref={seatContainerRef} testID={testID} pointerEvents={'none'} style={[styles.Players, containerStyle]}>
       <SeatAvatar ref={seatAvatarRef} />

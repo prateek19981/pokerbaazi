@@ -78,8 +78,6 @@ const TotalPotComponent = forwardRef((props: TotalPotProps, ref: Ref<TotalPotRef
 
   }))
 
-  console.log('Re-Render Total Pot')
-
   return (
     <AnimatedPressable key={'total-pot-amount'} style={[styles.TotalPotContainer, animatedStyle]} onPress={store.PokerTables.formatBalance}>
       <CustomText style={styles.Pot}>Pot</CustomText>
