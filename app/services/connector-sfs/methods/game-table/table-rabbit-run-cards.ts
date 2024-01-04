@@ -65,9 +65,15 @@ function getOpenCardsInfo(this: RoomHandler, response: any) {
 
 async function processRabbitRunRequest(this: RoomHandler, response: any) {
   const openCardsInfo = getOpenCardsInfo.call(this, response)
+
+  const hideState: any = {}
+  hideState.gameHandId = this.parseInt(this.gameHandId)
+  hideState.timestamp = response.timestamp || null
+
   if (!response.isNewClientResponse) {
     this.fireAnimationEvent('table-rabbit-show', openCardsInfo)
   }
+  this.fireAnimationEvent('table-player-advance-action-hide', hideState)
 }
 
 async function rabbitRunRequest(this: RoomHandler) {
