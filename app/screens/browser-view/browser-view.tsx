@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { KeyboardAvoidingView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import ProgressWebView from 'react-native-progress-webview'
@@ -7,7 +7,7 @@ import tinycolor from 'tinycolor2'
 import { CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader, StatusBar } from '@components'
 import { deeplinkNavigate, Device, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
-import { ErrorHandler } from '@services'
+import { ErrorHandler, getNewFirebaseToken } from '@services'
 import { useStores } from '@models'
 import { config } from '@config'
 
@@ -28,12 +28,19 @@ interface ParamsType {
 const MESSAGE_TYPE = {
   NAVIGATION: 'NAVIGATION',
   GA_EVENT: 'GA_EVENT',
-  CT_EVENT: 'CT_EVENT'
+  CT_EVENT: 'CT_EVENT',
+  REFRESH_TOKEN: 'REFRESH_TOKEN'
 }
 
 export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }) => {
+  const store = useStores()
+  const navigation = useNavigation()
+
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
+
+  const webViewRef = useRef(null)
+  const [isLoading, setLoading] = useState(true)
 
   const {
     uri,
@@ -52,16 +59,11 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     goBackRouteParams
   } = route.params || {}
 
-  const [isLoading, setLoading] = useState(true)
-  const store = useStores()
-
-  const navigation = useNavigation()
-
   const ContainerView = avoidKeyboard ? KeyboardAvoidingView : View
 
   const isDarkBg = tinycolor(headerColor).getBrightness() <= 128
 
-  const handleBrowserMessage = ({ nativeEvent: { data: message } }) => {
+  const handleBrowserMessage = async ({ nativeEvent: { data: message } }) => {
     try {
       const params: ParamsType = JSON.parse(message)
 
@@ -73,8 +75,10 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         if (params.eventName) {
           trackEventCleverTap(params.eventName, store.AuthStore, params.eventParams || {})
         }
+      } else if (params.type === MESSAGE_TYPE.REFRESH_TOKEN) {
+        const authToken = await getNewFirebaseToken()
+        webViewRef.current?.postMessage(JSON.stringify({ authToken }))
       }
-
       store.AudioPlayerStore.setForcePause(params.videoIsPlaying)
 
       if (params.redirectionType) {
@@ -133,6 +137,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
       <StatusBar barStyle={isDarkBg ? 'light-content' : 'dark-content'} translucent={true}/>
       <View style={styles.WebViewContainer}>
         <ProgressWebView
+          ref={webViewRef}
           source={{ uri, method, headers, body }}
           javaScriptEnabled={true}
           domStorageEnabled={true}

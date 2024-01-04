@@ -1,4 +1,5 @@
 import { ApiService } from '@baazi-games/js-api-services'
+import { Logger } from '@baazi-games/rn-services-logger'
 import { getDecodedToken, getFirebaseUser } from '../firebase-oauth/react-hooks/firebase-config'
 
 export * from '@baazi-games/js-api-services'
@@ -8,21 +9,21 @@ const getDecodedTokenResult = async () => {
     await getDecodedToken()
     return ''
   } catch (error) {
-    console.log('failed to get decodedToken', error)
-    // issuedAtTime, expirationTime
+    Logger.log('failed to get decodedToken', error)
     return {}
   }
 }
 
-const getNewFirebaseToken = async () => {
+export const getNewFirebaseToken = async () => {
   try {
     const user: any = await getFirebaseUser()
     return await user.getIdToken(true)
   } catch (error) {
-    console.log('failed to get new firebaseToken', error)
+    Logger.log('failed to get new firebaseToken', error)
     return ''
   }
 }
+
 export const updateFirebaseConfig = () => {
   ApiService.getInstance().firebaseConfig(getDecodedTokenResult, getNewFirebaseToken)
 }
