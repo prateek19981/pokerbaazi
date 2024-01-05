@@ -10,3 +10,13 @@ export interface PokerModalRabbitProps {
   ref: Ref<PokerModalRabbitRef>
   table: PokerTableView
 }
+
+export interface RabbitButtonData {
+  visible: boolean
+  showTapEmoji: boolean
+}
+
+export const InitialRabbitButtonData: RabbitButtonData = {
+  visible: false,
+  showTapEmoji: false
+}

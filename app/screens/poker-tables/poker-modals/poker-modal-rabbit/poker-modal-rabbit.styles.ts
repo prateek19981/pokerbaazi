@@ -31,4 +31,32 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     includeFontPadding: false,
   } as TextStyle,
+
+  TapToRevealContainer: {
+    position: 'absolute',
+    bottom: actionBottomPlacement + BUTTON_HEIGHT,
+    left: 16,
+    zIndex: Z_INDEX_MODALS.STRADDLE,
+    alignSelf: 'center',
+    justifyContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  TapLottieContainer: {
+    transform: [{ rotate: '180deg' }],
+  } as ViewStyle,
+
+  TapLottie: {
+    width: BUTTON_HEIGHT,
+    height: BUTTON_HEIGHT,
+  },
+
+  TapText: {
+    color: colors.palette.white,
+    fontSize: 11,
+    fontFamily: fonts.semibold,
+    textAlign: 'center',
+    marginBottom: 4,
+  } as TextStyle,
 })
