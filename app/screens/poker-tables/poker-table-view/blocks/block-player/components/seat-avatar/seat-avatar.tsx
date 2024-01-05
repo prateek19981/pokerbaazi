@@ -5,6 +5,7 @@ import { CustomImage } from '@components'
 import { animateTiming, getAvatarIcon, images } from '@utils'
 import { styles } from './seat-avatar.styles'
 import { useStores } from '@models'
+import { DURATION_BLOCKS } from '../../../../poker-table-view.config'
 
 const avatarRing = images.image_frame_avatar
 
@@ -49,9 +50,8 @@ export const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvata
   useImperativeHandle(ref, () => ({
 
     flip: () => {
-      const duration = 250
       flipProgress.value = 0
-      animateTiming(flipProgress, 1, { duration, easing: Easing.linear })
+      animateTiming(flipProgress, 1, { duration: DURATION_BLOCKS.PLAYER_AVATAR_FLIP, easing: Easing.linear })
     },
 
     getAvatar: () => {
