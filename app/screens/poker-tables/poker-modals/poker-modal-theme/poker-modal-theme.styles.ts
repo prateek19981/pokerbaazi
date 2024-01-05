@@ -2,6 +2,7 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { Device } from '@utils'
+import { POPUP_WIDTH } from '../constants'
 
 const FOOTER_PADDING_BOTTOM = Device.insetBottom || 14
 const FOOTER_PADDING_TOP = 10
@@ -172,6 +173,8 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.modalBackgroundColor,
     borderTopLeftRadius: 50,
     borderTopRightRadius: 50,
+    width: POPUP_WIDTH,
+    marginHorizontal: (Device.screenWidth - POPUP_WIDTH) / 2,
   },
 
   Modal: {

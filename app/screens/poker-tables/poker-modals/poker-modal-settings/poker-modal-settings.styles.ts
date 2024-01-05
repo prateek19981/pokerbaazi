@@ -1,6 +1,8 @@
 import { colors, fonts } from '@theme'
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
+import { POPUP_WIDTH } from '../constants'
+import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   TabContainer: {
@@ -47,6 +49,8 @@ export const styles = StyleSheet.create({
     borderTopLeftRadius: 40,
     borderTopRightRadius: 40,
     height: '100%',
+    width: POPUP_WIDTH,
+    marginHorizontal: (Device.screenWidth - POPUP_WIDTH) / 2,
   } as ViewStyle,
 
   HeaderContainer: {
