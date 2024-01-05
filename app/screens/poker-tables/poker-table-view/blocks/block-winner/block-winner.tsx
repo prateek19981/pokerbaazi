@@ -1,8 +1,8 @@
 import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { StyleProp, ViewStyle } from 'react-native'
-import { Device, images, animateTiming } from '@utils'
-import { CustomImage, CustomLottieView, CustomText } from '@components'
+import { animateTiming, Device, images } from '@utils'
+import { CustomFastText, CustomImage, CustomLottieView } from '@components'
 import { styles } from './block-winner.styles'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
@@ -135,9 +135,9 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 
   return (
     <Animated.View style={[styles.Container, parentContainerStyle, containerStyle]} pointerEvents={'none'}>
-      <CustomText style={styles.Amount}>
-        {amountData.amount}{amountData.amount && amountData.isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
-      </CustomText>
+      <CustomFastText style={styles.Amount}>
+        {amountData.amount}{amountData.amount && amountData.isBB ? <CustomFastText style={[styles.Amount, styles.AmountBB]}>BB</CustomFastText> : null}
+      </CustomFastText>
       {!isButton ? <CustomImage style={styles.Backer} resizeMode={'contain'} source={glowSource} /> : null}
       <CustomLottieView ref={lottieRef} style={[styles.LottieContainer, lottieStyle]} source={lottieSource} loop={true} />
     </Animated.View>

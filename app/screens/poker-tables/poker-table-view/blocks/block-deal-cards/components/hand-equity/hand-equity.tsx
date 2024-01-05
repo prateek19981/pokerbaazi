@@ -2,7 +2,7 @@ import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { getPointCoordinates } from '../../../../import/use-game-points-native'
 import { CARD_WIDTH, DEAL_CARD_SCALE_OPEN, DEAL_CARD_SCALE_OPEN_USER_CURRENT } from '../../block-deal-cards.styles'
 import { colors } from '@theme'
-import { CustomText } from '@components'
+import { CustomFastText } from '@components'
 import { HandEquityProps, InitialPercentageValue, PercentageValueInterface } from './hand-equity.props'
 import { PERCENTAGE_WIDTH, styles } from './hand-equity.styles'
 
@@ -43,6 +43,6 @@ export const HandEquity: React.FunctionComponent<HandEquityProps> = forwardRef((
   }
 
   return (
-    <CustomText style={[styles.Percentage, percentageStyle]}>{percentage.text}</CustomText>
+    <CustomFastText style={[styles.Percentage, percentageStyle]}>{percentage.text}</CustomFastText>
   )
 })

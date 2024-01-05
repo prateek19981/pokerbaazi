@@ -1,6 +1,6 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 
-import { CustomImage, CustomText } from '@components'
+import { CustomFastText, CustomImage } from '@components'
 import { images } from '@utils'
 import { styles } from './seat-badge.styles'
 import { colors } from '@theme'
@@ -97,11 +97,11 @@ const SeatBadgeComponent = forwardRef((props: SeatBadgeProps, ref: Ref<SeatBadge
 
   return (
     <View style={[styles.Badge, { borderColor }]} pointerEvents={'none'}>
-      <CustomText style={[styles.CommonBadgeText, styles.Username]} numberOfLines={1}>{badgeUsername}</CustomText>
+      <CustomFastText style={[styles.CommonBadgeText, styles.Username]} numberOfLines={1}>{badgeUsername}</CustomFastText>
       <CustomImage source={SeatDividerImage} style={styles.Divider} />
-      <CustomText style={[styles.CommonBadgeText, styles.Balance]} numberOfLines={1}>
-        {badgeBalance.balance}{badgeBalance.isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
-      </CustomText>
+      <CustomFastText style={[styles.CommonBadgeText, styles.Balance]} numberOfLines={1}>
+        {badgeBalance.balance}{badgeBalance.isBB ? <CustomFastText style={[styles.CommonBadgeText, styles.Balance, styles.AmountBB]}>BB</CustomFastText> : null}
+      </CustomFastText>
     </View>
   )
 })

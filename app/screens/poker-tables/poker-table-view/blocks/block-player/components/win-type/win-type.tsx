@@ -1,6 +1,6 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 
-import { CustomImage, CustomText } from '@components'
+import { CustomFastText, CustomImage } from '@components'
 import { animateTiming, Device, images } from '@utils'
 import { styles } from './win-type.styles'
 import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
@@ -62,7 +62,7 @@ export const WinType = forwardRef((props: WinTypeProps, ref: Ref<WinTypeRef>) =>
   return (
     <Animated.View style={[styles.TypesContainer, typesStyle]}>
       <CustomImage style={styles.TypesBackground} resizeMode={'stretch'} source={winTypeBackground} />
-      <CustomText style={styles.Types} numberOfLines={2}>{winTypeText}</CustomText>
+      <CustomFastText style={styles.Types} numberOfLines={2}>{winTypeText}</CustomFastText>
     </Animated.View>
   )
 })

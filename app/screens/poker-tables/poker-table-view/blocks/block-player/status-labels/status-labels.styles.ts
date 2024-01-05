@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, TextStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../../poker-table-view.config'
@@ -32,15 +32,20 @@ export const styles = StyleSheet.create({
   NoteIndicator: {
     fontSize: 8,
     fontWeight: 'bold',
-    backgroundColor: colors.palette.lighterGrey,
-    borderRadius: 2.5 * Device.tableScale,
+    color: colors.palette.white,
+    backgroundColor: colors.palette.grey11,
+    borderWidth: 1.3 * Device.tableScale,
+    borderColor: colors.palette.grey70,
     position: 'absolute',
-    height: 10 * Device.tableScale,
-    width: 10 * Device.tableScale,
     textAlign: 'center',
     zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
-    top: (PLAYER_HEIGHT / 2)
-  },
+    top: (PLAYER_HEIGHT / 2),
+    paddingHorizontal: 2 * Device.tableScale,
+    transform: [
+      { translateX: (PLAYER_WIDTH * -0.49) },
+      { translateY: (PLAYER_WIDTH * 0.35), },
+    ],
+  } as TextStyle,
 
   FontSmall: {
     paddingVertical: 2 * Device.tableScale,

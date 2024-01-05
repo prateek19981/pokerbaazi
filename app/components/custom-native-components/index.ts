@@ -1,5 +1,6 @@
 export * from './custom-view'
 export * from './custom-text'
+export * from './custom-fast-text'
 export * from './custom-text-input'
 export * from './custom-touchable-opacity'
 export * from './custom-flat-list'

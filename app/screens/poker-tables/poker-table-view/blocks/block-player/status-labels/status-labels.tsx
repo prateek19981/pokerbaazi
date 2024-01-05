@@ -1,12 +1,12 @@
-import React, { forwardRef, useRef, useImperativeHandle, Ref, useState } from 'react'
-import { StyleProp, TextInput, ViewStyle } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue } from 'react-native-reanimated'
+import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import { StyleProp, ViewStyle } from 'react-native'
+import Animated, { interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CustomText, ReanimatedCustomImage } from '@components'
+import { CustomFastText, ReanimatedCustomImage } from '@components'
 import { Device, images } from '@utils'
 
 import { DURATION_TYPE } from '../../../poker-table-view.config'
-import { styles, PLAYER_WIDTH } from './status-labels.styles'
+import { styles } from './status-labels.styles'
 
 export interface StatusLabelsVars {
   playerTurnValue: React.MutableRefObject<string>,
@@ -79,18 +79,16 @@ const badges = {
   [StatusLabelsType.DisconnectedTime]: { title: 'Disconnect Time', style: { ...styles.BadgeDisconnectedTime, ...styles.FontSmall } }
 }
 
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
-
 export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<StatusLabelsRef>) => {
   const { style, blocksNotInitialized } = props
 
   const blackoutProgress = useSharedValue(0, true)
   const badgeProgress = useSharedValue(0, true)
 
-  const noteIndicatorValue = useSharedValue(0, true)
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
 
   const [badgeData, setBadgeData] = useState(badges[StatusLabelsType.None])
+  const [isNoteVisible, setIsNoteVisible] = useState<boolean>(false)
 
   const [statusIcon, setStatusIcon] = useState(images[ICON_SIT_OUT])
 
@@ -108,25 +106,6 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       transform: [{ scale }]
     } : {
       opacity: blackoutProgress.value * 0.5,
-      scaleX: scale,
-      scaleY: scale,
-    }
-  })
-
-  const noteIndicatorStyle = useAnimatedStyle(() => {
-    const scale = interpolate(noteIndicatorValue.value, [0, 1], [0.75, 1])
-
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity: noteIndicatorValue.value,
-      transform: [
-        { translateX: (PLAYER_WIDTH * -0.49) },
-        { translateY: (PLAYER_WIDTH * 0.35), },
-        { scale },
-      ],
-    } : {
-      opacity: noteIndicatorValue.value,
-      translateX: (PLAYER_WIDTH * -0.49),
-      translateY: (PLAYER_WIDTH * 0.35),
       scaleX: scale,
       scaleY: scale,
     }
@@ -163,11 +142,11 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     },
 
     setNoteVisibility: (value = false) => {
-      noteIndicatorValue.value = value ? 1 : 0
+      setIsNoteVisible(value)
     },
 
     resetNote: () => {
-      noteIndicatorValue.value = 0
+      setIsNoteVisible(false)
     },
 
     resetBadge: () => {
@@ -186,7 +165,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     reset: () => {
       blackoutProgress.value = 0
       badgeProgress.value = 0
-      noteIndicatorValue.value = 0
+      setIsNoteVisible(false)
       playerTurnValue.current = null
       setBadgeData(badges[StatusLabelsType.None])
     },
@@ -194,7 +173,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     hide: () => {
       blackoutProgress.value = 0
       badgeProgress.value = 0
-      noteIndicatorValue.value = 0
+      setIsNoteVisible(false)
       playerTurnValue.current = null
       setBadgeData(badges[StatusLabelsType.None])
     },
@@ -205,8 +184,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
       <ReanimatedCustomImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
       <ReanimatedCustomImage source={statusIcon} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
-      {!!badgeData.title && <CustomText style={[styles.Badge, badgeData.style]} numberOfLines={1}>{badgeData.title}</CustomText>}
-      <AnimatedTextInput style={[styles.NoteIndicator, noteIndicatorStyle]} numberOfLines={1} editable={false} underlineColorAndroid={null} value={'N'}/>
+      {!!badgeData.title && <CustomFastText style={[styles.Badge, badgeData.style]} numberOfLines={1}>{badgeData.title}</CustomFastText>}
+      {isNoteVisible ? <CustomFastText style={styles.NoteIndicator}>N</CustomFastText> : null}
       {props.children}
     </Animated.View>
   )

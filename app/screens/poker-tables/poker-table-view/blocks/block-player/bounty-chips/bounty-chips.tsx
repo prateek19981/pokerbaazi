@@ -3,7 +3,7 @@ import Animated from 'react-native-reanimated'
 import { images } from '@utils'
 import { styles } from './bounty-chips.styles'
 import { DURATION_TYPE } from '../../../poker-table-view.config'
-import { CustomImage, CustomText } from '@components'
+import { CustomFastText, CustomImage } from '@components'
 import { View } from 'react-native'
 
 export interface BountyChipsRef {
@@ -45,7 +45,7 @@ export const BountyChips: React.FunctionComponent<BountyChipsProps> = forwardRef
   return (
     <View style={styles.Container} >
       <CustomImage source={images['image_bounty_chip']} style={styles.Image} />
-      <CustomText style={styles.Text} numberOfLines={1}>{amount}</CustomText>
+      <CustomFastText style={styles.Text} numberOfLines={1}>{amount}</CustomFastText>
     </View>
   )
 })
