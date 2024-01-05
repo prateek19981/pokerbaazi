@@ -329,7 +329,6 @@ export interface BlockDealCardsRef {
   removeCards: (animate: boolean, seatId: number) => Promise<void>
   showPercentage: (seatId, text, maxWinPercent) => void
   hidePercentage: () => void
-  bump: (animate: boolean, seatId: any) => Promise<void>
 }
 
 export interface BlockDealCardsProps {
@@ -390,8 +389,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
     const isUserCurrent = useSharedValue(0, true)
     const isUserCurrentValue = true
     // eslint-disable-next-line react-hooks/rules-of-hooks
-    const scaleProgress = useSharedValue(0, true)
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const fanCardOpen = useSharedValue(0, true)
     const fanCardOpenValue = false
 
@@ -418,10 +415,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
       const opacity = visible.value * openToggle
 
-      const scaleBump = interpolate(scaleProgress.value, [0, 0.25, 1], [1, 1.35, 1])
-
-      const scaleOpenAndBump = scaleBump * openToggle
-
       const translateX = offsetPointCards + (openProgress.value * isUserCurrent.value * DEAL_CARD_PLAYER_CURRENT_OFFSET_HORIZONTAL)
 
       return Device.isIOS || blocksNotInitialized.value ? {
@@ -429,20 +422,20 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         transform: [
           { translateY: coords.translateY },
           { translateX: coords.translateX },
-          { translateX: translateX * scaleBump },
-          { scale: scaleOpenAndBump }
+          { translateX },
+          { scale: openToggle }
         ]
       } : {
         opacity,
         translateY: coords.translateY,
-        translateX: coords.translateX + translateX * scaleBump,
-        scaleX: scaleOpenAndBump,
-        scaleY: scaleOpenAndBump,
+        translateX: coords.translateX + translateX,
+        scaleX: openToggle,
+        scaleY: openToggle,
       }
 
     })
 
-    return { openProgress, openBool, openValue, isUserCurrentValue, visible, blackout, isUserCurrent, fanCardOpen, fanCardOpenValue, scaleProgress, style }
+    return { openProgress, openBool, openValue, isUserCurrentValue, visible, blackout, isUserCurrent, fanCardOpen, fanCardOpenValue, style }
   })
 
   const _dealCards = async (animate, userSeats = [], userCurrentSeatId = -1, backDeckType: DeckType, frontDeckType: DeckType, onFinished) => {
@@ -782,25 +775,6 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
 
     showCards: async (animate = true, userSeats = [], userCurrentSeatId = -1, frontDeckType: DeckType, onFinished) => {
       animQueue.enqueue(_showCards.bind(null, animate, userSeats, userCurrentSeatId, frontDeckType, onFinished), 'Deal Card - showCards')
-    },
-
-    bump: async (animate = true, userSeats = []): Promise<void> => {
-
-      const duration = DURATION.WINNER_BUMP_DURATION
-      const delay = DURATION.WINNER_BUMP_DELAY
-
-      await Promise.all(
-        userSeats.map(async (user: any) => {
-          const seat = seatValues[user.seatId]
-
-          if (!seat) return
-
-          seat.scaleProgress.value = 0
-
-          await animateTiming(seat.scaleProgress, 1, animate && { delay, duration, easing: Easing.bounce })
-        })
-      )
-
     },
 
     removeCards: async (animate = true, seatId: number) => {
