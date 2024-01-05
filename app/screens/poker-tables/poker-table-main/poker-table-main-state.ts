@@ -210,10 +210,10 @@ export class GameState {
     this.setState(params)
     Logger.log(`Data events - ${event}`, JSON.stringify(params))
     if (event === 'table-bet-chips') {
-      Logger.error('gameState 1', this.userSeatId, params.betChipsInfo)
+      Logger.log('gameState 1', this.userSeatId, params.betChipsInfo)
       if (params.betChipsInfo) {
         const user = params.betChipsInfo.find((user) => user.seatId === this.userSeatId)
-        Logger.error('gameState 2', user)
+        Logger.log('gameState 2', user)
 
         if (user) {
           this.currentBetAmount = user.amount
