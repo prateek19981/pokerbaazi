@@ -45,7 +45,8 @@ const storesToBackup = [
   'AppStateStore',
   'PokerShuffledStore',
   'PaymentStore',
-  'BadBeatCounterStore'
+  'BadBeatCounterStore',
+  'WithDrawStore'
 ]
 
 if (!Device.isRelease) {

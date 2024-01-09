@@ -6,7 +6,6 @@ import { CustomText, CustomTouchableOpacity, SwipeModal } from '@components'
 import { useTheme } from '@theme'
 import { makeStyles } from './breakup-modal.styles'
 import { useStores } from '@models'
-import { fixedToDecimal } from '@baazi-games/js-common-utils'
 
 interface BreakupInfoModalProps {
   isVisible: boolean,

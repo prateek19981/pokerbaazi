@@ -152,7 +152,7 @@ export const PaymentNudge: React.FunctionComponent<PaymentNudgeProps> = (props) 
             autoplay={false}
             showPaginationDots={true}
             paginationStyle={styles.PaginationDots}
-            height={36}
+            height={40}
             loop={false}
           />
         ) : (

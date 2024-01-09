@@ -2,8 +2,8 @@ import React, { useCallback, useEffect, useReducer, useRef, useState } from 'rea
 import { Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { BetterInput, CardView, CheckBox, CustomButton, CustomImage, CustomText, CustomTouchableOpacity, CustomView, Icon, ScreenHeader } from '@components'
-import { images, TRACK_EVENTS, validate, getAppInstanceId, Device, trackEventCleverTap } from '@utils'
+import { BetterInput, CardView, CheckBox, CustomButton, CustomText, CustomView, Icon, ScreenHeader } from '@components'
+import { TRACK_EVENTS, validate, getAppInstanceId, Device, trackEventCleverTap } from '@utils'
 import {
   DIALOG_STATE,
   SNACKBAR_STATUS,
@@ -33,7 +33,7 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { releaseDocument = '', isEditable = false, onFormSubmit } = props || {}
+  const { releaseDocument = '', isEditable = false } = props || {}
   const { kycInfo, account } = store.UserStore
   const { documentStatus, documentComment } = kycInfo[KycScreenComponentKey.BANK]
   const cAccountNumberRef = useRef(null)
@@ -78,25 +78,10 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
       dispatch({ value: bankAccountDefaultForm.inputValues[key], errorMsg: '', input: key })
     }
   }
-  const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
-    store.ToasterStore.showDialog({ id: screenId, status, header, message, note, buttons }, { translate: false })
-  }
-  const { buttonText, errorText } = BankButtonAndErrorText(isEditable ? KycDocStatus.UPDATE : documentStatus)
+  const { errorText } = BankButtonAndErrorText(isEditable ? KycDocStatus.UPDATE : documentStatus)
   const onSuccess = () => {
     console.log("onSuccess")
     navigation.goBack()
-    // openDialog(
-    //   'Update Bank Success',
-    //   'All your pending withdrawal requests will be credited to your previous bank account unless reverted',
-    //   null,
-    //   DIALOG_STATE.SUCCESS,
-    //   [
-    //     {
-    //       actionText: 'OKAY',
-    //       action: () => {},
-    //     },
-    //   ],
-    // )
   }
   const onEditSubmit = async () => {
     Keyboard.dismiss()
@@ -133,42 +118,6 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
     setIsLoading(false)
   }
 
-  const onSubmit = async () => {
-    Keyboard.dismiss()
-    if (!hasValidValues()) return null
-    const payload = {
-      doc_type: 'bank',
-      acc_no: formState.inputValues.accountNumber,
-      ifsc_code: formState.inputValues.ifscNumber,
-      bank_name: formState.inputValues.bankName,
-      app_instance_id: await getAppInstanceId(),
-      app_type: Device.appType,
-    }
-    setIsLoading(true)
-    trackEventCleverTap(TRACK_EVENTS.KYC_BANK_DETAILS_SUBMITTED, store.AuthStore, {
-      status: documentStatus,
-    })
-    const kycResponse = await store.UserStore.initKyc(screenId, payload)
-    if (kycResponse) {
-      if (kycResponse.message) {
-        store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: kycResponse.message }, { translate: false })
-      }
-      await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
-      resetForm()
-    }
-    const kyc = await store.UserStore.getKycRemainingSteps()
-    const { pan, address, bankDetails } = kyc?.docDetails || {}
-    if (
-      (pan?.documentStatus === KycDocStatus.SUCCESS &&
-        address?.documentStatus === KycDocStatus.SUCCESS &&
-        bankDetails?.documentStatus === KycDocStatus.SUCCESS &&
-        releaseDocument === BonusReleaseDocType.KYC) ||
-      (bankDetails?.documentStatus === KycDocStatus.SUCCESS && releaseDocument === BonusReleaseDocType.BANK)
-    ) {
-      navigation.navigate('PanVerifySuccessBonus', { releaseDocument })
-    }
-    setIsLoading(false)
-  }
   const textChangeHandler = (inputIdentifier, text) => {
     if (!/[^a-z0-9]/gi.test(text)) {
       dispatch({ value: text.toUpperCase(), input: inputIdentifier, errorMsg: '' })

@@ -368,51 +368,22 @@ const paymentActions = (self) => ({
     }
   }),
 
-  transformGatewayFeeResponse: (data) => {
-    let gatewayFees = {}
-    Object.keys(data?.gateway_fee_payment_mode_wise).forEach(item => {
-      const fee = {
-        discFeeRate: data?.gateway_fee_payment_mode_wise?.[item]?.disc_fee_rate || 0,
-        feeRate: data?.gateway_fee_payment_mode_wise?.[item]?.fee_rate || 0,
-        maxCap: data?.gateway_fee_payment_mode_wise?.[item]?.max_cap || 0
-      }
-      if (typeof data?.gateway_fee_payment_mode_wise[item] === "object") {
-        gatewayFees[item] = fee
-      }
-    })
-    gatewayFees = { ...gatewayFees, feeGstRate: data?.gateway_fee_payment_mode_wise.fee_gst_rate }
-    return gatewayFees
-  },
-
   updateDepositLimits: (data) => {
-    self.amountSuggestions = data.suggestions
-    self.dailyTotalDepositUpi = data.daily_total_deposit_upi
-    self.gstRate = data.gst_rate
-    self.gstRefundRate = data.gst_refund_rate
-    self.gatewayFee.discFeeRate = data.gateway_fee?.disc_fee_rate
-    self.gatewayFee.feeGstRate = data.gateway_fee?.fee_gst_rate
-    self.gatewayFee.feeRate = data.gateway_fee?.fee_rate
-    self.gatewayFee.maxCap = data.gateway_fee?.max_cap
-    self.gatewayFee.lastPaymentMode = data.gateway_fee?.last_payment_mode
-    self.gatewayFee.lastPaymentModeDetails = data.gateway_fee?.last_payment_mode_details
-    self.depositLimits.available = data.deposit_limits?.available
-    self.depositLimits.consumed = data.deposit_limits?.consumed
-    self.depositLimits.availableCount = data.deposit_limits?.available_count
-    self.depositLimits.consumedCount = data.deposit_limits?.consumed_count
-    self.depositLimits.typeAmount = data.deposit_limits?.type_amount
-    self.depositLimits.typeCount = data.deposit_limits?.type_count
-    self.depositLimits.perTxnLimit = data.deposit_limits?.per_txn_limit
-    self.kycStatus = data.kyc_status
-    self.userGstCollectionRate = data.user_gst_collection_rate || 0
-    self.gatewayFees = self.transformGatewayFeeResponse(data)
+    self.amountSuggestions = data.amountSuggestions
+    self.dailyTotalDepositUpi = data.dailyTotalDepositUpi
+    self.gstRate = data.gstRate
+    self.gstRefundRate = data.gstRefundRate
+    self.gatewayFee = data.gatewayFee
+    self.depositLimits = data.depositLimits
+    self.kycStatus = data.kycStatus
+    self.userGstCollectionRate = data.userGstCollectionRate
+    self.gatewayFees = data.gatewayFees
   },
 
   getAddCashAmountSuggestions: flow(function* () {
     try {
       const result = yield Api.getAddCashAmountSuggestionsV2()
-      result?.msg?.response?.data && self.updateDepositLimits(result?.msg?.response?.data)
-      // const { suggestions } = result?.msg || {}
-      // self.amountSuggestions = suggestions
+      result?.msg && self.updateDepositLimits(result?.msg)
     } catch (error) {
       ErrorHandler.log(`Get payment status error: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
       // no need to show error as we are getting default value form static config

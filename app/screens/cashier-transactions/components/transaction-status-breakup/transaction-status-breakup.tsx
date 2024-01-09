@@ -5,7 +5,6 @@ import { CustomText } from '@components'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './transaction-status-breakup.styles'
-import { convertNumberToCommasKLC } from '@utils'
 
 type ViewStatusProps = {
   data: any

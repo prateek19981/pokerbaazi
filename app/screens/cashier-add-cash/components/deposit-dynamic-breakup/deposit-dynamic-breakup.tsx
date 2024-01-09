@@ -15,18 +15,14 @@ import { makeStyles } from './deposit-dynamic-breakup.styles'
 
 export const DepositDynamicBreakup = ({ amount, gstRate, gstRefundRate, gatewayFee = {}, paymentMode, userGstCollectionRate, onInfoIconPress }: any) => {
 
-  const { feeRate, discFeeRate, feeGstRate, maxCap } = gatewayFee
+  const { feeRate, discFeeRate, maxCap } = gatewayFee
 
   const currencySymbol = '₹'
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const [showProcessingBreakup, setShowProcessingBreakup] = useState(false)
   const [collapsed, setCollapsed] = useState(true)
   const store = useStores()
 
-  const onIconPress = () => {
-    setShowProcessingBreakup((val) => !val)
-  }
   const hitSlop = { top: 10, bottom: 10, right: 10, left: 10 }
 
   const gstToBePaid = +((amount * gstRate) / (100 + gstRate)).toFixed(2)

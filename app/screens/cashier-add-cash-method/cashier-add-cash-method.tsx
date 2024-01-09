@@ -1,14 +1,14 @@
-import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
+import React, { Fragment, useEffect, useMemo, useState } from 'react'
 import { Keyboard, ScrollView, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomText, CustomTouchableOpacity, LoadProgress, ScreenHeader, TotalAmountBottomSheetGst, ProcessingFeeStrip, TotalAmountBottomSheet } from '@components'
 import { addCommasToNumber, AppHaptics, convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { BottomSpace, DialogStatus, PaymentMethodModes, PaymentMethods, PaymentMethodSections, PaymentModes, PaymentStatus, SelectionPaymentType, SNACKBAR_STATUS, UserActions } from '@constants'
+import { BottomSpace, DialogStatus, PaymentMethodModes, PaymentMethods, PaymentMethodSections, PaymentModes, SelectionPaymentType, SNACKBAR_STATUS } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
-import { PaymentService, Logger } from '@services'
+import { PaymentService } from '@services'
 import { useTheme } from '@theme'
 
 import { AddedCardList, AddNewButton, BreakupInfoModal, Loader, PayOption, GstFreePopup } from './components'
@@ -80,36 +80,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
     return true
   }
 
-  // const onPaymentGatewayResponse = async (juspayResponse?: any) => {
-  //   const status = await store.PaymentStore.getCurrentPaymentStatus(juspayResponse)
-  //   if (juspayResponse?.errorMessage === UserActions.USER_ABORTED) {
-  //     navigation.dispatch(StackActions.pop())
-  //   } else {
-  //     navigation.dispatch(StackActions.popToTop())
-  //   }
-  //   if (![PaymentStatus.SUCCESS, PaymentStatus.FAILED, PaymentStatus.REFUND_INITIATED].includes(status)) {
-  //     store.PaymentStore.updateRedirectionParams({ goBackRoute, goBackRouteParams })
-  //     navigation.navigate('Home')
-  //   } else {
-  //     navigation.navigate('CashierPaymentStatus', { goBackRoute, goBackRouteParams })
-  //   }
-  // }
-
-  // const errorListener = useCallback(async (error) => {
-  //   Logger.log(`Payment failed with - ${selectedPaymentMode}, got response: ${error?.customError}`)
-  //   await store.PaymentStore.clearPaymentState(false)
-  //   await onPaymentGatewayResponse(error)
-  // }, [])
-
-  // const successListener = useCallback(async (response) => {
-  //   Logger.log(`Payment success with - ${selectedPaymentMode}, got response: ${JSON.stringify(response)}`)
-  //   store.PaymentStore.clearPaymentState(true)
-  //   await onPaymentGatewayResponse()
-  // }, [])
-
   const onInfoIconPress = () => {
     Keyboard.dismiss()
-    // setSelectedCashMethod(null)
     setShowDepositBreakupModal(true)
   }
 
@@ -234,25 +206,6 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       />
     )
   }
-
-  // const openGstFreePopUp = () => {
-  //   // console.log ('shouldShowGstFreePopup', shouldShowGstFreePopup)
-  //   if (shouldShowGstFreePopup) {
-  //     store.ToasterStore.showDialogWithView({
-  //       id: ScreenId,
-  //       status: DIALOG_STATE.NONE,
-  //       header: 'accountApi.GstFreePopUpHeader',
-  //       renderCustomView: renderGstFreeDetails,
-  //       buttons: [
-  //         {
-  //           actionText: 'Continue To Deposit',
-  //           action: () => {},
-  //           style: { button: {}, text: {} },
-  //         },
-  //       ]
-  //     })
-  //   }
-  // }
 
   const onPaytmAllInOne = async () => {
     trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
@@ -466,10 +419,7 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
 
   // card section
   const onSavedCardPress = (card) => {
-    if (selectedCashMethod && selectedCashMethod?.code === card?.code) {
-      // setSelectedCashMethod(null)
-      // setSelectedPaymentType('')
-    } else {
+    if (!(selectedCashMethod && selectedCashMethod?.code === card?.code)) {
       setSelectedCashMethod(card)
       setSelectedPaymentType(PaymentMethodSections.CARD)
     }
@@ -500,14 +450,8 @@ export const CashierAddCashMethod: React.FunctionComponent<CashierAddCashMethodP
       if (!isValid) {
         navigation.goBack()
       }
-      // const paymentMode = await store.PaymentStore.getPaymentStoreData()
-      // PaymentService.init(paymentMode, errorListener, successListener)
-      // await initiatePaymentSDK()
-      // const upiList = await PaymentService.getAvailableUpiApps()
-      // store.PaymentStore.updateUpiList(upiList)
       setLoading(false)
     })()
-    // return PaymentService.terminate()
   }, [])
 
   const RecommendedSection = useMemo(() => {

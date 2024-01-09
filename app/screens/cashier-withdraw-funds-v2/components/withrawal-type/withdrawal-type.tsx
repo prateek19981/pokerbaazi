@@ -81,7 +81,6 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const [isWithdrawLimitTableCollapsed, setIsWithdrawLimitTableCollapsed] = useState(true)
 
   const store = useStores()
-  const { dailyTransactionAmountLimit, dailyTransactionAmountLimitUsed, intAmount } = store.WithDrawStore
   const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
 
   const getInstantWithdrawDetails = () => {

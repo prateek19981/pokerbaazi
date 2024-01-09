@@ -20,19 +20,15 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
     descriptiveText,
     style,
     containerStyle,
-    placeholderStyle,
     leftIcon,
     rightIcon = null,
-    placeholderY = 15,
     setValue = () => null,
     defaultValue,
-    isAnimationRequired = true,
     allowSpacedValue = false,
     onFocus,
     focussed,
     onBlur,
     autoCapitalize,
-    placeholderInsideTextInput = null,
     errorTextStyle = null,
     placeholderTextColor = null,
     ...rest
@@ -150,7 +146,6 @@ export const PaymentTextInput: React.FunctionComponent<PaymentTextInputProps> = 
         placeholder={placeholder}
         autoCapitalize={autoCapitalize}
         placeholderTextColor={placeholderTextColor}
-        // placeholderStyle={placeholderStyle}
       />
     </View>
   )

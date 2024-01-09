@@ -3,7 +3,7 @@ import { Linking, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import { CustomButton, CustomText, CustomTouchableOpacity, Icon, CustomView, DepositBreakup, DepositBreakupGst, CardView } from '@components'
-import { addCommasToNumber, animateTiming, convertNumberToCommasKLC, DATE_FORMAT, downloadFile, getFormattedDate } from '@utils'
+import { addCommasToNumber, animateTiming, DATE_FORMAT, downloadFile, getFormattedDate } from '@utils'
 import { DIALOG_STATE, getTransactionStatusConfig, SNACKBAR_STATUS, TransactionStatus, TransactionSubType, TransactionType } from '@constants'
 import { useTheme } from '@theme'
 import { translate } from '@translate'

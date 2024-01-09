@@ -194,7 +194,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     upiTransactionAmountLimit,
     isEligibleForDailyFirstFreeWithdrawal,
     withdrawalCountLimits,
-    withdrawLimitsNoteDisplayCount
+    withdrawLimitsNoteDisplayedCount
   } = store.WithDrawStore
   const { sendingOTP, isOtpRequesting } = store.OtpStore
   const { kycRemainingSteps, personalInformation } = store.UserStore
@@ -241,18 +241,18 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     if (!isLoading && !withdrawalCountLimits) {
       setShowWithdrawSettingsNote(false)
     }
-    if (!isLoading && withdrawalCountLimits && withdrawLimitsNoteDisplayCount) {
+    if (!isLoading && withdrawalCountLimits && withdrawLimitsNoteDisplayedCount) {
       const withdrawLimitsDiscVisitCountLimit = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawLimitsNoteDisplayCount || 3
-      if (withdrawLimitsNoteDisplayCount > withdrawLimitsDiscVisitCountLimit + 1) {
+      if (withdrawLimitsNoteDisplayedCount > withdrawLimitsDiscVisitCountLimit + 1) {
         setShowWithdrawSettingsNote(false)
       }
-      if (withdrawLimitsNoteDisplayCount === withdrawLimitsDiscVisitCountLimit + 1) {
+      if (withdrawLimitsNoteDisplayedCount === withdrawLimitsDiscVisitCountLimit + 1) {
         setTimeout(() => {
           setShowWithdrawSettingsNote(false)
         }, 3000)
       }
     }
-  }, [withdrawalCountLimits, withdrawLimitsNoteDisplayCount, isLoading])
+  }, [withdrawalCountLimits, withdrawLimitsNoteDisplayedCount, isLoading])
 
   useEffect(() => {
     Animated.timing(animatedValue, {
@@ -836,27 +836,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                 />
               </CustomView>
             )}
-
-            {/* <Divider /> */}
-
-            {/* <CustomView style={styles.CommonPadding}>
-            <CustomTouchableOpacity onPress={goToWithdrawalSummary} style={[styles.OthersSectionContainer, styles.FlexDirectionRow]}>
-              <CustomText style={styles.SimpleText}>{'Withdrawal Summary '}</CustomText>
-              <Icon name={'ios-arrow-forward'} color={isDark ? colors.palette.white : colors.palette.black212} size={14} />
-            </CustomTouchableOpacity>
-
-            <CustomTouchableOpacity onPress={goToAccountLedger} style={[styles.OthersSectionContainer, styles.FlexDirectionRow]}>
-              <CustomText style={styles.SimpleText}>{'Tax Ledger '}</CustomText>
-              <Icon name={'ios-arrow-forward'} color={isDark ? colors.palette.white : colors.palette.black212} size={14} />
-            </CustomTouchableOpacity>
-
-            <CustomTouchableOpacity onPress={goToBalanceMechanics} style={[styles.OthersSectionContainer, styles.FlexDirectionRow]}>
-              <CustomText style={styles.SimpleText}>{'FAQs '}</CustomText>
-              <Icon name={'ios-arrow-forward'} color={isDark ? colors.palette.white : colors.palette.black212} size={14} />
-            </CustomTouchableOpacity>
-          </CustomView> */}
             <CustomView style={styles.OthersSection}>
-              {/* {withdrawalCardView()} */}
               {tab({
                 onPress: goToWithdrawalSummary,
                 title: 'Withdrawal Summary',
@@ -881,17 +861,6 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             </CustomView>
 
             <CustomImage source={images.image_cashier_footer} style={styles.FooterImage} />
-            {/* <View style={styles.PaddingBottom} /> */}
-
-            {/* <OtpModal
-        enabled={isOTPDialogOpen[screenId]}
-        phoneNo={String(personalInformation.mobile)}
-        email={personalInformation.email}
-        onOTPSubmit={onOTPSubmit}
-        onResend={otpRequest}
-        onClose={() => store.OtpStore.toggleOTPDialog(screenId, false)}
-        isIncorrectOtp={otpError}
-      /> */}
           </CustomScrollView>
         </>
       )}

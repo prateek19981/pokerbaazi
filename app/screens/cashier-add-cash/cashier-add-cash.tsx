@@ -134,7 +134,6 @@ const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRout
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const [defaultValue, pushDefaultValue] = useState('')
   const [showRupeeIcon, setShowRupeeIcon] = useState<boolean>(false)
   const [showLessAmountErrorMessage, setShowLessAmountErrorMessage] = useState<boolean>(false)
   const [commaSepratedAmount, setCommaSepratedAmount] = useState(getCommaSeparatedAmount(amount + ''))
@@ -281,7 +280,6 @@ const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRout
               setShowLessAmountErrorMessage(true)
             }}
             setValue={onChangeText}
-            defaultValue={defaultValue}
             returnKeyType={'done'}
             rightIcon={appliedDepositCode ? (<CustomView style={[styles.CouponAppliedContainer, appliedCodeError && styles.CouponAppliedErrorContainer]}>
               <CustomText style={[styles.CouponApplied, appliedCodeError && styles.CouponAppliedError]}>{(!value && appliedDepositCode.length > 8) ? appliedDepositCode.substr(0, 6) + '...' : appliedDepositCode}</CustomText>
@@ -361,7 +359,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   const { kycRemainingSteps } = store.UserStore
 
   const { appliedDepositCode, minDepositForAppliedCode, depositLimits, gstRate, gstRefundRate, gatewayFee, kycStatus, upiList, bankList, walletsList, savedCardsList, selectedPaymentMode, gatewayFees } = store.PaymentStore
-  const { discFeeRate, feeGstRate, lastPaymentMode, lastPaymentModeDetails } = gatewayFee
+  const { discFeeRate, lastPaymentMode, lastPaymentModeDetails } = gatewayFee
 
   const { available, consumed, availableCount, consumedCount, typeCount, typeAmount, perTxnLimit } = depositLimits
 
@@ -582,11 +580,9 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
 
   const gstToBePaid = +((valueInNum * gstRate) / (100 + gstRate)).toFixed(2)
   const gstToBeRefunded = +((gstToBePaid * gstRefundRate) / 100).toFixed(2)
-  const amountYouWillGet = +(valueInNum - (gstToBePaid - gstToBeRefunded)).toFixed(2)
 
   const processingFeeActuallyPaid = +((valueInNum * discFeeRate) / 100).toFixed(2)
   const netPayAmount = +(valueInNum + processingFeeActuallyPaid).toFixed(2)
-  const totalProcessingFee = processingFeeActuallyPaid
 
   const isCountLimitAboutToReach = availableCount - consumedCount < count && availableCount > consumedCount
   const isAmountLimitAboutToReach = available && available > consumed && (consumed / available) * 100 > limitPercentage

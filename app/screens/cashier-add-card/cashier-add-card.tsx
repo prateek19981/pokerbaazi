@@ -5,7 +5,7 @@ import { observer } from 'mobx-react-lite'
 import { BetterInput, CardView, CheckBox, CustomKeyboardAvoidingView, CustomSafeAreaView, CustomText, CustomTouchableOpacity, Icon, LoadProgress, ProcessingFeeStrip, ScreenHeader, TotalAmountBottomSheet, TotalAmountBottomSheetGst } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, Device, getCardType, trackEventCleverTap, TRACK_EVENTS, getCardImage, debounce, addCommasToNumber } from '@utils'
+import { Device, getCardType, trackEventCleverTap, TRACK_EVENTS, getCardImage, debounce, addCommasToNumber } from '@utils'
 import { BottomSpace, DIALOG_STATE, PaymentMethodModes, PaymentMethods, PaymentModes } from '@constants'
 import { PaymentService } from '@services'
 
@@ -52,8 +52,7 @@ export const CashierAddCard: React.FunctionComponent<AddCardProps> = observer(()
   const prevSixDigit = useRef('')
   const memoisedCard = useRef({})
   const enableErrorHandle = useRef(false) // needed this ref for resolving glitch in error message.
-  const { amount, selectedPaymentMode, appliedDepositCode, getCardInfo, gst, amountToBeCredited = 0, gstApplicableOnDeposit } = store.PaymentStore
-  const { amountToBeRefunded = 0, } = gst || {}
+  const { amount, selectedPaymentMode, appliedDepositCode, getCardInfo, gstApplicableOnDeposit } = store.PaymentStore
 
   const isPayU = selectedPaymentMode === 'payu_seamless'
   const isRazorPay = selectedPaymentMode === PaymentModes.RAZORPAY

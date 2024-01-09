@@ -71,13 +71,10 @@ const withdrawActions = (self) => ({
     } finally {
       if (self.withdrawalCountLimits) {
         const withdrawLimitsDiscVisitCountLimit = self.rootStore.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawLimitsNoteDisplayCount || 3
-        if (self.withdrawLimitsNoteDisplayCount <= withdrawLimitsDiscVisitCountLimit + 1) {
-          const withdrawLimitsDiscVisitCount = self.withdrawLimitsNoteDisplayCount === 0 ? yield Storage.load('WITHDRAW_LIMITS_NOTE_DISPLAY_COUNT') : self.withdrawLimitsNoteDisplayCount
-          self.withdrawLimitsNoteDisplayCount = (withdrawLimitsDiscVisitCount || 0) + 1
+        const withdrawLimitsDiscVisitCount = self.withdrawLimitsNoteDisplayedCount
 
-          if (!withdrawLimitsDiscVisitCount || withdrawLimitsDiscVisitCount <= withdrawLimitsDiscVisitCountLimit + 1) {
-            yield Storage.save('WITHDRAW_LIMITS_NOTE_DISPLAY_COUNT', (withdrawLimitsDiscVisitCount || 0) + 1)
-          }
+        if (!withdrawLimitsDiscVisitCount || withdrawLimitsDiscVisitCount <= withdrawLimitsDiscVisitCountLimit + 1) {
+          self.withdrawLimitsNoteDisplayedCount = (withdrawLimitsDiscVisitCount || 0) + 1
         }
       }
     }
@@ -294,6 +291,8 @@ export const WithdrawModel = types
     isEligibleForDailyFirstFreeWithdrawal: false,
     userFlag: 0,
     withdrawalCountLimits: null,
-    withdrawLimitsNoteDisplayCount: 0,
     isWithdrawLimitsInfoNoteVisible: false
   }))
+  .props({
+    withdrawLimitsNoteDisplayedCount: 0
+  })

@@ -62,13 +62,12 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
     }
   }, [appliedDepositCode])
 
-  const applyForCoupon = async ({ code = '', minDeposit = 0 }) => {
+  const applyForCoupon = async ({ code = '' }) => {
     trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_APPLIED, store.AuthStore, {
       clicked_item_text: 'Apply',
       deposit_code: code,
     })
     if (code) {
-      // store.PaymentStore.updateAppliedDepositCode(code, minDeposit)
       const result = await store.PromoCardStore.checkPromoCard(code)
       const { code: couponCode, min_deposit: couponMinDeposit } = result || {}
       couponCode && trackCustomEventFirebase(TRACK_EVENTS.DEPOSIT_CODE_SUCCESS, store.AuthStore, {

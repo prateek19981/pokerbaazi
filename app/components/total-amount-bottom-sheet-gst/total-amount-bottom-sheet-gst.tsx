@@ -9,7 +9,6 @@ import { BottomSpace, PaymentMethodModes } from '@constants'
 import { useStores } from '@models'
 import Collapsible from 'react-native-collapsible'
 import { TRACK_EVENTS, convertNumberToCommasKLC, images, trackEventCleverTap } from '@utils'
-import { CaretDown, CaretDownWhite, CaretUp, CaretUpWhite } from '../deposit-breakup/assets'
 import CelebrationIcon from '../../screens/cashier-add-cash-method/assets/celebration-icon.svg'
 import HeartLottie from './assets/heart.json'
 import HurrayLottie from './assets/hurray.json'
@@ -119,7 +118,6 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
   const depositData = getDepositDataFrom(gatewayFees)
   const userAmountForInvalidPaymentMethod = paymentMethod === 'unknown' ? convertNumberToCommasKLC((amountToBeRefunded + amountToBeCredited), false, true) : depositData?.total
 
-  const { processingFeesRate = 0, processingFees = 0, processingFeesDisc = 0, mode = '', gstOnProcessingFee = 0, gstOnProcessingFeeRate = 0, gstOnProcessingFeeDisc = 0 } = depositData?.processingFeeBreakup || {}
   const ifLimitedOffer = depositData?.limitedOffer > 0
   const showLimitedOfferStrip = !gstApplicableOnDeposit && ifLimitedOffer
 
@@ -136,12 +134,6 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
   const toggleShowSummary = () => {
     Keyboard.dismiss()
     setShowTotalSummary((value) => !value)
-  }
-
-  const toggleShowProcessingSummary = () => {
-    Keyboard.dismiss()
-    setShowProcessingSummary((value) => !value)
-    trackEventCleverTap(TRACK_EVENTS.SEE_HOW_IT_IS_CALCULATED_DEPOSIT, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
   }
 
   useEffect(() => {
@@ -329,65 +321,6 @@ export const TotalAmountBottomSheetGst = (props: TotalAmountBottomSheetProps) =>
                 </CustomText> : <CustomText numberOfLines={1} style={styles.FreeText}>FREE</CustomText>
               }
             </View>
-            {/* <View style={styles.ProcessingBreakupContainerNull} /> */}
-
-            {/* <CustomTouchableOpacity hitSlop={hitSlop} onPress={toggleShowProcessingSummary} activeOpacity={1} style={styles.ShowProcessingContainer}>
-              <CustomText style={styles.ShowProcessingText}>See how this is calculated</CustomText>
-              {
-              showProcessingSummary ? (
-                isDark ? (
-                  <CaretUpWhite style={styles.CaretIconStyle} />
-                ) : (
-                  <CaretUp style={styles.CaretIconStyle} />
-                )
-              ) : isDark ? (
-                <CaretDownWhite style={styles.CaretIconStyle} />
-              ) : (
-                <CaretDown style={styles.CaretIconStyle} />
-              )
-              }
-            </CustomTouchableOpacity>
-
-            <Collapsible collapsed={ !showProcessingSummary}>
-              <View style={styles.ProcessingBreakupMargin}>
-                <View style={styles.ProcessingBreakupContainer}>
-                  <View style={styles.ProcessingSummaryContainer}>
-                    <CustomText numberOfLines={1} style={styles.ProcessingSummaryHeading}>
-                    {processingFeesRate ? `Processing Fee @${processingFeesRate}%` : `Processing Fee`}
-                    </CustomText>
-                    <View style={styles.FlexGap} />
-                    { processingFees && processingFees > processingFeesDisc ? <CustomText numberOfLines={1} style={styles.ProcessingSummaryValueNoDiscount}>
-                      {currencySymbol}
-                      {processingFees}
-                    </CustomText> : null }
-                    {
-                    processingFeesDisc ? <CustomText numberOfLines={1} style={styles.ProcessingSummaryValue}>
-                      {currencySymbol}
-                      {processingFeesDisc}
-                    </CustomText> : <CustomText numberOfLines={1} style={styles.FreeText}>FREE</CustomText>
-                    }
-                  </View>
-
-                  <CustomText style={styles.ModeText}>Mode: {mode}</CustomText>
-                  <View style={styles.ProcessingSummaryContainer}>
-                    <CustomText numberOfLines={1} style={styles.ProcessingSummaryHeading}>
-                      GST on processing fee @{gstOnProcessingFeeRate}%
-                    </CustomText>
-                    <View style={styles.FlexGap} />
-                    { gstOnProcessingFee && gstOnProcessingFee > gstOnProcessingFeeDisc ? <CustomText numberOfLines={1} style={styles.ProcessingSummaryValueNoDiscount}>
-                      {currencySymbol}
-                      {gstOnProcessingFee}
-                    </CustomText> : null}
-                    {
-                    gstOnProcessingFeeDisc ? <CustomText numberOfLines={1} style={styles.ProcessingSummaryValue}>
-                      {currencySymbol}
-                      {gstOnProcessingFeeDisc}
-                    </CustomText> : <CustomText numberOfLines={1} style={styles.FreeText}>FREE</CustomText>
-                    }
-                  </View>
-                </View>
-              </View>
-            </Collapsible> */}
 
             {showLimitedOfferStrip ? (
               <CustomLinearGradient colors={[colors.palette.green00A, colors.palette.green2080]} style={styles.LimitedOfferGradientContainer}>

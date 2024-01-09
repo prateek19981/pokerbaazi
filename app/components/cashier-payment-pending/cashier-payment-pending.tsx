@@ -247,7 +247,7 @@ export const CashierPaymentPending = observer(() => {
   useEffect(() => {
     (async () => { if ([PaymentStatus.FAILED, PaymentStatus.SUCCESS, PaymentStatus.REFUND_INITIATED].includes(currentPaymentStatus?.toLowerCase())) {
       if (showPendingTransactionModal) {
-        const status = await store.PaymentStore.getCurrentPaymentStatus()
+        await store.PaymentStore.getCurrentPaymentStatus()
         navigation.navigate('CashierPaymentStatus', store.PaymentStore.redirectionParams)
         store.AppStateStore.setShowPendingTransactionModal(false)
         store.CashierStore.addClosedTransactionId(paymentParameters.txnId)
