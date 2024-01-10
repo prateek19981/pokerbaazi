@@ -3,21 +3,21 @@ import { View } from 'react-native'
 
 import { convertNumberToCommasKLC } from '@utils'
 import { translate } from '@translate'
-import { CustomFlashList, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomFastText, CustomFlashList, CustomTouchableOpacity } from '@components'
 
 import { GameTablePrizeListProps } from './prize-list.props'
 import { ITEM_HEIGHT, styles } from './prize-list.styles'
 
 const ListHeader = () => (
   <View style={[styles.HeaderContainer, styles.H30]}>
-    <CustomText style={styles.TableDetailsRankHeader}>Rank</CustomText>
-    <CustomText style={styles.TableDetailsPrize}>Prizes</CustomText>
+    <CustomFastText style={styles.TableDetailsRankHeader}>Rank</CustomFastText>
+    <CustomFastText style={styles.TableDetailsPrize}>Prizes</CustomFastText>
   </View>
 )
 
 const EmptyList = () => (
   <View style={styles.EmptyListContainer}>
-    <CustomText style={styles.EmptyListText}>Survivors will qualify for the Final</CustomText>
+    <CustomFastText style={styles.EmptyListText}>Survivors will qualify for the Final</CustomFastText>
   </View>
 )
 
@@ -27,14 +27,14 @@ export const PrizeList: FunctionComponent<GameTablePrizeListProps> = ({ clubbedP
     const { rank, amount, isPrizeTicket } = item
     return (
       <CustomTouchableOpacity activeOpacity={1} style={styles.CardWrapper}>
-        <CustomText style={styles.TableDetailsRank}>{rank}</CustomText>
-        <CustomText style={styles.TableDetailsPrize}>
+        <CustomFastText style={styles.TableDetailsRank}>{rank}</CustomFastText>
+        <CustomFastText style={styles.TableDetailsPrize}>
           {
             isPrizeTicket
               ? translate('tourney.ticket')
               : `${convertNumberToCommasKLC(+amount, true, false, true)}`
           }
-        </CustomText>
+        </CustomFastText>
       </CustomTouchableOpacity>
     )
   }

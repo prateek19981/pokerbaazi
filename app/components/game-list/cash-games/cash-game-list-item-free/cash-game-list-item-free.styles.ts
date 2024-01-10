@@ -117,6 +117,13 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 8,
   } as ImageStyle,
 
+  PlayingIconValue: {
+    color: colors.palette.white,
+    marginLeft: 4,
+    fontFamily: fonts.medium,
+    fontSize: 12,
+  } as TextStyle,
+
   GameTypeBadge: {
     minWidth: 64,
     height: 20,

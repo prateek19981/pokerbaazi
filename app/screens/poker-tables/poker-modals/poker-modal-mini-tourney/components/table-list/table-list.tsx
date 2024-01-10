@@ -1,7 +1,7 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, IconHighlightActiveTable, Icon, CustomFlashList } from '@components'
+import { CustomImage, CustomTouchableOpacity, IconHighlightActiveTable, Icon, CustomFlashList, CustomFastText } from '@components'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { images } from '@utils'
@@ -12,9 +12,9 @@ import { PokerGameUtils } from '../../../../poker-table-main/utils'
 
 const ListHeader = () => (
   <View style={[styles.HeaderContainer, styles.H30]}>
-    <CustomText style={[styles.TableDetails, styles.TableHeaderText]}>Table</CustomText>
-    <CustomText style={[styles.TableDetails, styles.TableHeaderTextPlayers]}>Players</CustomText>
-    <CustomText style={[styles.TableDetails, styles.TableHeaderTextMinMax]}>Min/Max</CustomText>
+    <CustomFastText style={[styles.TableDetails, styles.TableHeaderText]}>Table</CustomFastText>
+    <CustomFastText style={[styles.TableDetails, styles.TableHeaderTextPlayers]}>Players</CustomFastText>
+    <CustomFastText style={[styles.TableDetails, styles.TableHeaderTextMinMax]}>Min/Max</CustomFastText>
   </View>
 )
 
@@ -43,24 +43,24 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
         {isOpenTable && <IconHighlightActiveTable icon='yellow' iconDirection={'left'}/>}
         <View style={styles.TableDetailsContainer}>
           <View style={styles.TableCircle}>
-            <CustomText style={styles.TableDetails}>{tableNumber}</CustomText>
+            <CustomFastText style={styles.TableDetails}>{tableNumber}</CustomFastText>
           </View>
         </View>
         <View style={styles.TableDetailsContainerPlayers}>
           <View style={styles.TableContentIcon}>
             <Icon name={'player-icon'} color={colors.palette.white} size={10} style={styles.MR5}/>
-            <CustomText style={styles.TableDetails}>{item.playerCount}</CustomText>
+            <CustomFastText style={styles.TableDetails}>{item.playerCount}</CustomFastText>
           </View>
         </View>
         <View style={styles.TableDetailsContainerMinMax}>
           <View style={styles.TableContentIcon}>
             <CustomImage source={images['image_chips']} style={styles.MR5} />
-            <CustomText style={styles.TableDetails}>
+            <CustomFastText style={styles.TableDetails}>
               {minStack}
-              {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
+              {isBB ? <CustomFastText style={[styles.TableDetails, styles.AmountBB]}>BB</CustomFastText> : null}
               {`/${maxStack}`}
-              {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
-            </CustomText>
+              {isBB ? <CustomFastText style={[styles.TableDetails, styles.AmountBB]}>BB</CustomFastText> : null}
+            </CustomFastText>
           </View>
         </View>
         <View style={[styles.TableDetailsContainer, styles.Flex01]}>
@@ -80,7 +80,7 @@ export const TableList: FunctionComponent<TableListProps> = memo((props) => {
         estimatedItemSize={ITEM_HEIGHT}
         showsVerticalScrollIndicator={false}
         keyExtractor={item => String(item.tableId)}
-        ListEmptyComponent={() => <CustomText style={styles.EmptyList}>No records available !</CustomText>}
+        ListEmptyComponent={() => <CustomFastText style={styles.EmptyList}>No records available !</CustomFastText>}
         containerStyle={styles.ListContainer}
         contentContainerStyle={styles.FlashListContentContainer}
       />

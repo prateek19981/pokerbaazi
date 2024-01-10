@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useMemo, useRef, useState
 import { ActivityIndicator, Alert, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomText, CustomTouchableOpacity, GenericErrorLottie, ModalType, SwipeModal } from '@components'
+import { CustomFastText, CustomTouchableOpacity, GenericErrorLottie, ModalType, SwipeModal } from '@components'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { AppHaptics, delay, Device, images } from '@utils'
@@ -128,7 +128,7 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
         <View style={styles.TabsContainer}>
           {Object.values(TABS).map((item) => <CustomTouchableOpacity key={`mini-tourney-tab-${item}`} onPress={() => onPress(item)} style={styles.TabBar} activeOpacity={1}>
               <View style={styles.TabLabelContainer} >
-                <CustomText style={styles.TabLabelText}>{item}</CustomText>
+                <CustomFastText style={styles.TabLabelText}>{item}</CustomFastText>
               </View>
               <View style={[styles.ActiveTabIndicator, { backgroundColor: selectedTab === item ? colors.palette.blueE7 : colors.modalHeaderBackgroundColor }]} />
             </CustomTouchableOpacity>

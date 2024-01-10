@@ -5,7 +5,14 @@ import { FadeInLeft } from 'react-native-reanimated'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { COIN_TYPE, GAME_ID, GAME_LIST_TYPE, GameVariantColorPresets, GameVariants, LOBBY_ID } from '@constants'
 import { colors, useTheme } from '@theme'
-import { AnimationType, CustomImage, CustomShadowedView, CustomText, CustomTouchable, CustomTouchableOpacity } from '../../../custom-native-components'
+import {
+  AnimationType,
+  CustomFastText,
+  CustomImage,
+  CustomShadowedView,
+  CustomTouchable,
+  CustomTouchableOpacity,
+} from '../../../custom-native-components'
 
 import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 
@@ -64,9 +71,9 @@ const DataItem = (props: any) => {
     return (
       <View testID={`${testID}-${label}-big-label`} style={containerStyle}>
         <View style={styles.BigLabelContainer}>
-          <CustomText style={styles.BigLabelContentValue}>{value}</CustomText>
+          <CustomFastText style={styles.BigLabelContentValue}>{value}</CustomFastText>
         </View>
-        <CustomText style={styles.BigLabelContentText}>{label}</CustomText>
+        <CustomFastText style={styles.BigLabelContentText}>{label}</CustomFastText>
       </View>
     )
   } else {
@@ -81,22 +88,22 @@ const DataItem = (props: any) => {
         </View>
         <View style={styles.PlayingCountContainer}>
           {!isDataLoading ? (
-            <CustomText testID={`${testID}-${label}-${value}`} style={styles.ContentValue}>
+            <CustomFastText testID={`${testID}-${label}-${value}`} style={styles.ContentValue}>
               {value}
-            </CustomText>
+            </CustomFastText>
           ) : (
             <CustomShimmerPlaceholder style={styles.ShimmerValuePlaceholder} shimmerColors={shimmerColors} />
           )}
           {showActiveTableBadge ? (
             <View testID={`${testID}-${label}-active-badge`} style={styles.PlayingIconWrapper}>
               <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
-              <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
+              <CustomFastText style={styles.PlayingIconValue}>{activeTableCount}</CustomFastText>
             </View>
           ) : null}
         </View>
-        <CustomText testID={`${testID}-${label}`} style={styles.ContentText}>
+        <CustomFastText testID={`${testID}-${label}`} style={styles.ContentText}>
           {label}
-        </CustomText>
+        </CustomFastText>
       </View>
     )
   }
@@ -108,7 +115,7 @@ const GameTypeBadge = ({ gameId = 1, styles, testID }) => {
       testID={`${testID}-game-type-badge`}
       style={[styles.GameTypeBadge, GameVariantColorPresets[gameId], gameId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}
     >
-      <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomText>
+      <CustomFastText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomFastText>
     </View>
   )
 }
@@ -118,9 +125,9 @@ const PracticeGameBadge = (props: any) => {
   return (
     <View style={styles.PracticeGameContainer}>
       <View style={styles.PracticeGameBadge}>
-        <CustomText style={styles.PracticeGameBadgeText}>PRACTICE GAME</CustomText>
+        <CustomFastText style={styles.PracticeGameBadgeText}>PRACTICE GAME</CustomFastText>
       </View>
-      <CustomText style={styles.PracticeGameBadgeHelperText}>Play for free & practice your skills</CustomText>
+      <CustomFastText style={styles.PracticeGameBadgeHelperText}>Play for free & practice your skills</CustomFastText>
     </View>
   )
 }
@@ -139,7 +146,7 @@ const VipBadge = (props: any) => {
 const FlashBadge = ({ styles }) => {
   return (
     <View style={styles.ZoomBadge}>
-      <CustomText style={styles.GameTypeBadgeText}>SWITCH</CustomText>
+      <CustomFastText style={styles.GameTypeBadgeText}>SWITCH</CustomFastText>
     </View>
   )
 }
@@ -152,7 +159,7 @@ const FlashFooter = ({ styles, linearGradientColors }) => {
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 0 }}
     >
-      <CustomText style={styles.FlashFooterText}>🚀 Fold & Switch to a new table instantly</CustomText>
+      <CustomFastText style={styles.FlashFooterText}>🚀 Fold & Switch to a new table instantly</CustomFastText>
     </CustomLinearGradient>
   )
 }
@@ -297,9 +304,9 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
         {imageUrl ? <VipBadge styles={styles} imageUrl={imageUrl} imageWidth={imageWidth} imageHeight={imageHeight} /> : null}
 
         {newGameEngine && !Device.isRelease && showDebugInfo ? (
-          <CustomText style={styles.TestLabel}>
+          <CustomFastText style={styles.TestLabel}>
             {roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}
-          </CustomText>
+          </CustomFastText>
         ) : null}
 
         <View style={styles.DetailsContainer}>

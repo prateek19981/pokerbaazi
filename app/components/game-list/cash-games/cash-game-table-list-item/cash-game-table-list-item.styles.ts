@@ -107,5 +107,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     bottom: 4,
     right: 6,
     color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.regular,
   } as TextStyle,
 })

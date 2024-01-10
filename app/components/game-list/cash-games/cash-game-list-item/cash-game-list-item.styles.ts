@@ -301,6 +301,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: 12,
     left: 8,
     color: colors.inverseBlackWhiteColor,
+    fontFamily: fonts.regular
   } as TextStyle,
 
   PracticeIndicator: {
@@ -366,6 +367,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     fontSize: 10,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   CardBackground: {

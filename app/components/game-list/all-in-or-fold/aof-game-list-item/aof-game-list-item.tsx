@@ -1,7 +1,7 @@
 import React, { memo, useCallback } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchable, CustomTouchableOpacity } from '../../../custom-native-components'
+import { CustomFastText, CustomImage, CustomTouchable, CustomTouchableOpacity } from '../../../custom-native-components'
 import { COIN_TYPE, GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
 import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
@@ -31,9 +31,9 @@ const DataItem = (props: any) => {
     return (
       <View testID={`games-lobby-aof-item-${roomName}-${label}-big-label`} style={containerStyle}>
         <View style={styles.BigLabelContainer}>
-          <CustomText style={styles.BigLabelContentValue}>{value}</CustomText>
+          <CustomFastText style={styles.BigLabelContentValue}>{value}</CustomFastText>
         </View>
-        <CustomText style={styles.BigLabelContentText}>{label}</CustomText>
+        <CustomFastText style={styles.BigLabelContentText}>{label}</CustomFastText>
       </View>
     )
   } else {
@@ -43,15 +43,15 @@ const DataItem = (props: any) => {
           <CustomImage testID={`games-lobby-aof-item-${roomName}-${label}-image`} style={styles.ContentIcon} source={imageSource} />
         </View>
         <View style={styles.Row}>
-          <CustomText testID={`games-lobby-aof-item-${roomName}-${label}-${value}`} style={styles.ContentValue}>{value}</CustomText>
+          <CustomFastText testID={`games-lobby-aof-item-${roomName}-${label}-${value}`} style={styles.ContentValue}>{value}</CustomFastText>
           {showActiveTableBadge ? (
             <View testID={`games-lobby-aof-item-${roomName}-${label}-active-badge`} style={styles.PlayingIconWrapper}>
               <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
-              <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
+              <CustomFastText style={styles.PlayingIconValue}>{activeTableCount}</CustomFastText>
             </View>
           ) : null}
         </View>
-        <CustomText testID={`games-lobby-aof-item-${roomName}-${label}`} style={styles.ContentText}>{label}</CustomText>
+        <CustomFastText testID={`games-lobby-aof-item-${roomName}-${label}`} style={styles.ContentText}>{label}</CustomFastText>
       </View>
     )
   }
@@ -61,7 +61,7 @@ const GameTypeBadge = (props: any) => {
   const { styles, gameId } = props
   return (
     <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId], gameId === GAME_ID.SUPER_HOLD_EM && styles.GameTypeBadgeSuperHoldem]}>
-      <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomText>
+      <CustomFastText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomFastText>
     </View>
   )
 }
@@ -137,7 +137,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
         ? <AofDarkBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
         : <AofBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
       }
-      {!Device.isRelease && showDebugInfo ? <CustomText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomText> : null}
+      {!Device.isRelease && showDebugInfo ? <CustomFastText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomFastText> : null}
       <CustomImage resizeMode={'contain'} style={styles.AofImageRight} source={images['image_aof_fold_tile']} />
       <CustomImage resizeMode={'contain'} style={styles.AofImageLeft} source={images['image_aof_allin_tile']} />
       <View style={styles.Row}>

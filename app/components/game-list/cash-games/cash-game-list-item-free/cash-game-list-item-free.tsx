@@ -6,7 +6,7 @@ import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, images } from '@utils'
 
 import { CardView } from '../../../card-view/card-view'
-import { CustomImage, CustomText } from '../../../custom-native-components'
+import { CustomFastText, CustomImage } from '../../../custom-native-components'
 
 import { makeStyles } from './cash-game-list-item-free.styles'
 
@@ -38,9 +38,9 @@ const DataItem = (props:any) => {
     return (
       <View testID={`${testID}-${label}-big-label`} style={containerStyle}>
         <View style={styles.BigLabelContainer}>
-          <CustomText style={styles.BigLabelContentValue}>{value}</CustomText>
+          <CustomFastText style={styles.BigLabelContentValue}>{value}</CustomFastText>
         </View>
-        <CustomText style={styles.BigLabelContentText}>{label}</CustomText>
+        <CustomFastText style={styles.BigLabelContentText}>{label}</CustomFastText>
       </View>
     )
   }
@@ -50,15 +50,15 @@ const DataItem = (props:any) => {
         <CustomImage testID={`${testID}-${label}-image`} style={styles.ContentIcon} source={imageSource} />
       </View>
       <View style={styles.DataContainer}>
-        <CustomText testID={`${testID}-${label}-${value}`} style={styles.ContentValue}>{value}</CustomText>
+        <CustomFastText testID={`${testID}-${label}-${value}`} style={styles.ContentValue}>{value}</CustomFastText>
         {showActiveTableBadge ? (
           <View testID={`${testID}-${label}-active-badge`} style={styles.PlayingIconWrapper}>
             <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
-            <CustomText style={styles.PlayingIconValue}>{activeTableCount}</CustomText>
+            <CustomFastText style={styles.PlayingIconValue}>{activeTableCount}</CustomFastText>
           </View>
         ) : null}
       </View>
-      <CustomText testID={`${testID}-${label}`} style={styles.ContentText}>{label}</CustomText>
+      <CustomFastText testID={`${testID}-${label}`} style={styles.ContentText}>{label}</CustomFastText>
     </View>
   )
 }
@@ -68,7 +68,7 @@ const GameTypeBadge = (props:any) => {
 
   return (
     <View style={[styles.GameTypeBadge, GameVariantColorPresets[gameId]]}>
-      <CustomText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomText>
+      <CustomFastText style={styles.GameTypeBadgeText}>{GameVariants[gameId] || GameVariants[1]}</CustomFastText>
     </View>
   )
 }

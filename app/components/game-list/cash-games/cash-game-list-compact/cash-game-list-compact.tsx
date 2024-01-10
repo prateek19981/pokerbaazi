@@ -9,7 +9,7 @@ import { countOccurrences, images, TRACK_EVENTS, trackCustomEventFirebase } from
 
 import { CashGameListItem } from '../../cash-games/cash-game-list-item/cash-game-list-item'
 import { CustomHorizontalList } from '../../../custom-horizontal-list'
-import { CustomImage, CustomText } from '../../../custom-native-components'
+import { CustomFastText, CustomImage } from '../../../custom-native-components'
 
 import { makeStyles } from './cash-game-list-compact.styles'
 
@@ -100,7 +100,7 @@ export const CashGameListCompact: FunctionComponent<CashGameListCompactProps> = 
     <View style={styles.SectionContainer}>
       <Animated.View style={[styles.AnimatedDescription, opacityStyle]}>
         <CustomImage source={images.image_games_recommended} style={styles.RecommendedStyle}/>
-        <CustomText style={styles.SectionMainTitleNew}>Recommended{`\n`}for beginners</CustomText>
+        <CustomFastText style={styles.SectionMainTitleNew}>Recommended{`\n`}for beginners</CustomFastText>
       </Animated.View>
       <CustomHorizontalList
         keyExtractor={(item, index) => (`BEGINNER-${String(index)}`)}

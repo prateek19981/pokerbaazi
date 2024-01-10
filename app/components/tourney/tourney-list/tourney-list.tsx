@@ -7,12 +7,12 @@ import { colors, useTheme } from "@theme"
 import { AudioPlayer, Device, insertPlotlineWidgets, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from "@translate"
 import { useStores } from "@models"
-import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE } from '@constants'
+import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE, TourneyType } from '@constants'
 import { config } from "@config"
 
 import { CustomFlashList } from "../../custom-flash-list"
 import { SngListCompact } from "../../sng"
-import { CustomText, CustomTouchableOpacity } from "../../custom-native-components"
+import { CustomFastText, CustomTouchableOpacity } from '../../custom-native-components'
 import { CustomPlotlineWidget } from '../../custom-plotline-widget'
 import { CustomShimmerPlaceholder } from "../../custom-shimmer-placeholder"
 import { TourneyListItem } from "../tourney-list-item/tourney-list-item"
@@ -100,12 +100,12 @@ const SngListComponent = observer((props: any) => {
     <View style={styles.SectionContainer}>
       <View style={styles.SectionHeader}>
         <View testID="games-lobby-tournaments-sng-title" style={styles.SectionHeaderTextContainer}>
-          <CustomText style={styles.SectionMainTitle}>Sit & Go</CustomText>
-          <CustomText style={styles.SectionSubTitle}>⚡ Try this quick tournament format</CustomText>
+          <CustomFastText style={styles.SectionMainTitle}>Sit & Go</CustomFastText>
+          <CustomFastText style={styles.SectionSubTitle}>⚡ Try this quick tournament format</CustomFastText>
         </View>
         <CustomTouchableOpacity testID="games-lobby-tournaments-sng-view-all" onPress={onHeaderPress}>
           <View style={styles.SectionHeaderRedirectionContainer}>
-            <CustomText style={styles.SectionRedirectionText}>View All</CustomText>
+            <CustomFastText style={styles.SectionRedirectionText}>View All</CustomFastText>
             <SectionRedirection fill={colors.inverseBlackWhiteColor} width={20} />
           </View>
         </CustomTouchableOpacity>
@@ -132,7 +132,7 @@ const SectionTitle = ({ title }) => {
           size={20}
           style={styles.ContentIcon}
           color={isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color} />
-        <CustomText style={[styles.ContentValue, { color: isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color }]}>{titleDetails[title].title}</CustomText>
+        <CustomFastText style={[styles.ContentValue, { color: isDark ? titleDetails[title].darkStyle.color : titleDetails[title].lightStyle.color }]}>{titleDetails[title].title}</CustomFastText>
       </CustomLinearGradient>
     )
   }

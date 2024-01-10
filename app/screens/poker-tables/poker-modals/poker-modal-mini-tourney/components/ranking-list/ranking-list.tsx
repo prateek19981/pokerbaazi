@@ -1,7 +1,7 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomFlashList, CustomText } from '@components'
+import { CustomFastText, CustomFlashList } from '@components'
 import { useStores } from '@models'
 
 import { styles } from './ranking-list.styles'
@@ -12,7 +12,7 @@ import { ITEM_HEIGHT } from '../ranking-list-row/ranking-list-row.styles'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
 
 const EmptyList = () => (
-  <CustomText style={styles.EmptyList}>No records available</CustomText>
+  <CustomFastText style={styles.EmptyList}>No records available</CustomFastText>
 )
 
 export const RankingList: FunctionComponent<RankingListProps> = memo((props) => {
@@ -25,11 +25,11 @@ export const RankingList: FunctionComponent<RankingListProps> = memo((props) => 
   const ListHeader = () => {
     return (
       <View style={styles.ListHeader}>
-        <CustomText style={styles.RankHeader}>Rank</CustomText>
-        <CustomText style={styles.NameHeader}>Name</CustomText>
-        <CustomText style={styles.ChipHeader}>Chip-stack</CustomText>
+        <CustomFastText style={styles.RankHeader}>Rank</CustomFastText>
+        <CustomFastText style={styles.NameHeader}>Name</CustomFastText>
+        <CustomFastText style={styles.ChipHeader}>Chip-stack</CustomFastText>
         {isBounty && (
-          <CustomText style={styles.BountyHeader}>Bounty</CustomText>
+          <CustomFastText style={styles.BountyHeader}>Bounty</CustomFastText>
         )}
       </View>
     )

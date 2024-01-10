@@ -1,7 +1,7 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomImageBackground, CustomPressable, CustomText, IconHeader, Icon, CustomImage } from '@components'
+import { CustomImageBackground, CustomPressable, IconHeader, Icon, CustomImage, CustomFastText } from '@components'
 import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
 import { colors } from '@theme'
 
@@ -13,16 +13,16 @@ const ChipStackContainer = (props: any) => {
   const isBB = String(walletAmount).includes('BB')
   const chipStack = String(walletAmount).replace('BB', '')
   return (
-    <CustomText style={[styles.WalletLabel, isHighlight && styles.HighlightText]}>
+    <CustomFastText style={[styles.WalletLabel, isHighlight && styles.HighlightText]}>
       {chipStack}
-      {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
-    </CustomText>
+      {isBB ? <CustomFastText style={[styles.WalletLabel, isHighlight && styles.HighlightText, styles.AmountBB]}>BB</CustomFastText> : null}
+    </CustomFastText>
   )
 }
 
 const BustedContainer = (props: any) => {
   const { isHighlight } = props
-  return <CustomText style={[styles.BustedLabel, isHighlight && styles.HighlightText]}>ELIMINATED</CustomText>
+  return <CustomFastText style={[styles.BustedLabel, isHighlight && styles.HighlightText]}>ELIMINATED</CustomFastText>
 }
 
 const PrizeContainer = (props: any) => {
@@ -37,20 +37,20 @@ const PrizeContainer = (props: any) => {
           color={isHighlight ? colors.palette.yellow85 : colors.palette.white}
           style={styles.MoneyIconStyle}
         />
-        <CustomText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>Ticket</CustomText>
+        <CustomFastText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>Ticket</CustomFastText>
       </View>
     )
   } else {
     return (
       <View style={styles.PrizeLabelContainer}>
         <CustomImage style={styles.MoneyIconStyle} source={images.image_games_tournament_entry} />
-        <CustomText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>{`${convertNumberToCommasKLC(
+        <CustomFastText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>{`${convertNumberToCommasKLC(
           +userPrize.amount,
           true,
           false,
           true,
-        )}`}</CustomText>
-        <CustomText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>{`(${fixedToDecimal(userPrize.winPercent, 3, true, false)}%)`}</CustomText>
+        )}`}</CustomFastText>
+        <CustomFastText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>{`(${fixedToDecimal(userPrize.winPercent, 3, true, false)}%)`}</CustomFastText>
       </View>
     )
   }
@@ -82,8 +82,8 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
 
   return (
     <View style={[styles.SubContainer, isFadeOut && styles.SubContainerDisabled]}>
-      <CustomText style={[styles.RankLabel, isHighlight && styles.HighlightText]}>{item.rank || '-'}</CustomText>
-      <CustomText numberOfLines={1} style={[styles.UsernameLabel, isHighlight && styles.HighlightText, !showTableIcon && styles.UsernameLabelMoreFlex, userPrize && styles.UsernameLabelLessFlex]}>{item.userName || '-'}</CustomText>
+      <CustomFastText style={[styles.RankLabel, isHighlight && styles.HighlightText]}>{item.rank || '-'}</CustomFastText>
+      <CustomFastText numberOfLines={1} style={[styles.UsernameLabel, isHighlight && styles.HighlightText, !showTableIcon && styles.UsernameLabelMoreFlex, userPrize && styles.UsernameLabelLessFlex]}>{item.userName || '-'}</CustomFastText>
       {
         showTableIcon && item.tableId
           ? <CustomPressable
@@ -99,7 +99,7 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
           : null
       }
       <ThirdRowContent userPrize={userPrize} isBusted={isBusted} isHighlight={isHighlight} walletAmount={walletAmount} />
-      {isBounty && <CustomText style={styles.BountyLabel}>{item.bountyAmount}</CustomText>}
+      {isBounty && <CustomFastText style={styles.BountyLabel}>{item.bountyAmount}</CustomFastText>}
       {!showTableIcon ? <View style={[styles.Badge, !userPrize && styles.BustedBadge]} /> : null}
     </View>
   )

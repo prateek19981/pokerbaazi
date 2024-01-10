@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { colors, useTheme } from '@theme'
 
-import { CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity } from '../../../custom-native-components'
+import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity } from '../../../custom-native-components'
 
 import { GameTableListFLashItemProps } from './cash-game-table-list-flash-item.props'
 import { makeStyles } from './cash-game-table-list-flash-item.styles'
@@ -14,9 +14,9 @@ import { CustomLinearGradient } from '../../../custom-linear-gradient'
 
 const DebugTag = ({ styles, roomName, configId, coinType }) => {
   return (
-    <CustomText style={styles.TestLabel}>
+    <CustomFastText style={styles.TestLabel}>
       {roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}
-    </CustomText>
+    </CustomFastText>
   )
 }
 
@@ -28,7 +28,7 @@ const FlashFooter = ({ styles, linearGradientColors }) => {
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 0 }}
     >
-      <CustomText style={styles.FlashFooterText}>🚀 Fold & Switch to a new table instantly</CustomText>
+      <CustomFastText style={styles.FlashFooterText}>🚀 Fold & Switch to a new table instantly</CustomFastText>
     </CustomLinearGradient>
   )
 }
@@ -77,15 +77,15 @@ const CashGameTableListFlashItemComponent: React.FunctionComponent<GameTableList
           <View style={styles.TableDetailsContainer}>
             <View style={styles.MinBuyinContainer}>
               <CustomImage source={images.image_games_tournament_entry} style={styles.ContentIconSvgRow}/>
-              <CustomText style={styles.TableDetails}>{minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomText>
+              <CustomFastText style={styles.TableDetails}>{minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomFastText>
             </View>
-            <CustomText style={styles.TableDetailsValues}>Min Buy-in</CustomText>
+            <CustomFastText style={styles.TableDetailsValues}>Min Buy-in</CustomFastText>
           </View>
           <View style={styles.TableDetailsContainer}>
-            <CustomText style={styles.TableDetails}>
+            <CustomFastText style={styles.TableDetails}>
               {playersCount}
-            </CustomText>
-            <CustomText style={styles.TableDetailsValues}>Players</CustomText>
+            </CustomFastText>
+            <CustomFastText style={styles.TableDetailsValues}>Players</CustomFastText>
           </View>
           <View style={styles.BottomTableDetailsContainer} />
         </View>

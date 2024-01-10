@@ -5,7 +5,7 @@ import { useStores } from '@models'
 import { deeplinkNavigate, Device, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useNavigation } from '@react-navigation/native'
 import { CustomHorizontalList } from '../../custom-horizontal-list'
-import { CustomImage, CustomText, CustomTouchable, CustomTouchableOpacity } from '../../custom-native-components'
+import { CustomFastText, CustomImage, CustomTouchable, CustomTouchableOpacity } from '../../custom-native-components'
 import { makeStyles } from './game-list-fun-formats.styles'
 import Reanimated, { Extrapolation, FadeInLeft, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
@@ -91,7 +91,7 @@ export const GameListFunFormats: FunctionComponent<GameListFunFormatsProps> = (p
     >
       <ReanimatedView style={[styles.AnimatedDescription, opacityStyle]}>
         <CustomImage source={images['emoji_image_14']} style={styles.FunImage}/>
-        <CustomText style={styles.SectionMainTitle}>Try these{`\n`}fun formats</CustomText>
+        <CustomFastText style={styles.SectionMainTitle}>Try these{`\n`}fun formats</CustomFastText>
       </ReanimatedView>
       <CustomHorizontalList
         keyExtractor={(item, index) => (`BEGINNER-${String(index)}`)}

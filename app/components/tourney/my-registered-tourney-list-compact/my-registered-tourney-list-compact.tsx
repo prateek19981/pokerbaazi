@@ -8,7 +8,7 @@ import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { GameVariants, LOBBY_TYPE } from '@constants'
 import { config } from '@config'
 
-import { CustomText, CustomTouchableOpacity } from '../../custom-native-components'
+import { CustomFastText, CustomTouchableOpacity } from '../../custom-native-components'
 import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
 import { CustomHorizontalList } from '../../custom-horizontal-list'
 
@@ -44,11 +44,11 @@ const SectionHeader = ({ onPress, title }) => {
   return (
     <View style={styles.SectionHeader}>
       <View testID="games-lobby-tournaments-my-tournaments-title" style={styles.SectionHeaderTextContainer}>
-        <CustomText style={styles.SectionMainTitle}>{title}</CustomText>
+        <CustomFastText style={styles.SectionMainTitle}>{title}</CustomFastText>
       </View>
       <CustomTouchableOpacity testID="games-lobby-tournaments-my-tournaments-view-all" onPress={onPress}>
         <View style={styles.SectionHeaderRedirectionContainer}>
-          <CustomText style={styles.SectionRedirectionText}>View All</CustomText>
+          <CustomFastText style={styles.SectionRedirectionText}>View All</CustomFastText>
           <SectionRedirection fill={colors.inverseBlackWhiteColor} width={20} />
         </View>
       </CustomTouchableOpacity>

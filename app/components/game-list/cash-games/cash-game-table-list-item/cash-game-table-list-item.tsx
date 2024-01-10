@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useTheme } from '@theme'
 
-import { CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity } from '../../../custom-native-components'
+import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity } from '../../../custom-native-components'
 import { IconHighlightActiveTable } from '../../../icon-highlight-active-table'
 import { Icon } from '../../../icon'
 
@@ -68,38 +68,38 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
       <CustomTouchableOpacity onPress={onPress} style={styles.CardContainerWrapper}>
         <View style={styles.CardContainer}>
           {tableId && !Device.isRelease && showDebugInfo ? (
-            <CustomText style={styles.TestLabel}>{tableId}</CustomText>
+            <CustomFastText style={styles.TestLabel}>{tableId}</CustomFastText>
           ) : null}
           {isOpenTable && <IconHighlightActiveTable icon={'white'} iconDirection={'right'} />}
           <GameTag styles={styles} isDark={isDark} isTurbo={isTurbo} maxPlayersCount={maxPlayersCount} />
           <View style={styles.TableDetailsContainer}>
-            <CustomText style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</CustomText>
-            <CustomText style={styles.TableDetailsValues}>Avg Stack</CustomText>
+            <CustomFastText style={styles.TableDetails}>{convertNumberToCommasKLC(averageStackValue, true, false, true)}</CustomFastText>
+            <CustomFastText style={styles.TableDetailsValues}>Avg Stack</CustomFastText>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
               {runItTwice && (<CustomImage source={images['rit_icon']} height={13} width={32}/>)}
             </View>
-            <CustomText style={styles.TableDetailsValuesRit}>{runItTwice ? 'Run it Twice' : '' }</CustomText>
+            <CustomFastText style={styles.TableDetailsValuesRit}>{runItTwice ? 'Run it Twice' : '' }</CustomFastText>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
               {isAnonymous && (<CustomImage source={images['anonymous_available_icon']} style={styles.AnonymousIcon} />)}
             </View>
-            <CustomText style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</CustomText>
+            <CustomFastText style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</CustomFastText>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.MinBuyinContainer}>
               <EntryIcon width={16} height={16} style={styles.ContentIconSvgRow}/>
-              <CustomText style={styles.TableDetails}>{minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomText>
+              <CustomFastText style={styles.TableDetails}>{minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomFastText>
             </View>
-            <CustomText style={styles.TableDetailsValues}>Min Buy-in</CustomText>
+            <CustomFastText style={styles.TableDetailsValues}>Min Buy-in</CustomFastText>
           </View>
           <View style={styles.TableDetailsContainer}>
-            <CustomText style={styles.TableDetails}>
+            <CustomFastText style={styles.TableDetails}>
               {currentPlayersCount}/{maxPlayersCount}
-            </CustomText>
-            <CustomText style={styles.TableDetailsValues}>Players</CustomText>
+            </CustomFastText>
+            <CustomFastText style={styles.TableDetailsValues}>Players</CustomFastText>
           </View>
           <View style={styles.BottomTableDetailsContainer}>
             <Icon name={'more-arrow'} size={10} color={isDark ? colors.palette.white : colors.palette.black00}/>
