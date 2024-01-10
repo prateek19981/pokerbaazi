@@ -1,0 +1,9 @@
+import { StyleSheet } from 'react-native'
+import { SECTION_VERTICAL_MARGIN } from '@constants'
+import { colors } from '@theme'
+
+export const styles = StyleSheet.create({
+  CarousalContainer: { marginVertical: SECTION_VERTICAL_MARGIN },
+  PaginationStyle: { marginVertical: SECTION_VERTICAL_MARGIN },
+  DividerStyle: { backgroundColor: colors.palette.greyA33, height: 2 }
+})

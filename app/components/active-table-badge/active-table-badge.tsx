@@ -10,7 +10,7 @@ import {
   CASH_LOBBY_LISTING_SCREENS,
   HAND_HISTORY_TABS,
   LEADERBOARD_TABS,
-  POKER_SCHOOL_SCREENS,
+  POKER_SCHOOL_SCREENS, POKER_TV_TABS,
   PRACTICE_LOBBY_LISTING_SCREENS,
   TOURNEY_LISTING_SCREENS,
 } from '@constants'
@@ -46,6 +46,10 @@ const NormalScreens = [
   'Missions',
   'BadBeatCounter',
   'MyBadBeatList',
+  'PokerTvHome',
+  'PokerTvVideoDetails',
+  'PokerTvVideoListing',
+  POKER_TV_TABS.pokerTv.name, POKER_TV_TABS.learn.name // Poker TV
 ]
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(({ handReplayer = false, style }) => {

@@ -952,6 +952,17 @@ export const images = {
   'image_ev_used_bg': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-hand-history/assets/ev-used-bg.webp')),
   'image_drawer_ev_line_bg': getSource(require('../../screens/drawer-hand-history-item-modal/assets/ev-chop-line-bg.webp')),
   'image_drawer_ev_line_bg_dark': getSource(require('../../screens/drawer-hand-history-item-modal/assets/ev-chop-line-bg-dark.webp')),
+  // poker-tv
+  'play_icon': getSource(require('../../components/video-component/assets/play-icon.png')),
+  'series_icon': getSource(require('../../components/video-component/assets/series-icon.png')),
+  'share_icon': getSource(require('../../components/video-component/assets/share-icon.png')),
+  'thumbnail_sample': getSource(require('../../components/video-component//assets/thumbnail.png')),
+  'image_learn_tab_icon': getSource(require('../../navigation/poker-tv-navigator/assets/learn-tab-icon.webp')),
+  'image_learn_tab_icon_focused': getSource(require('../../navigation/poker-tv-navigator/assets/learn-tab-icon-focused.webp')),
+  'image_poker_tv_tab_icon': getSource(require('../../navigation/poker-tv-navigator/assets/poker-tv-tab-icon.webp')),
+  'image_poker_tv_tab_icon_focused': getSource(require('../../navigation/poker-tv-navigator/assets/poker-tv-tab-icon-focused.webp')),
+  'image_translate_english': getSource(require('../../screens/poker-tv-video-details/assets/translate-english.webp')),
+  'image_translate_hindi': getSource(require('../../screens/poker-tv-video-details/assets/translate-hindi.webp')),
 
   'image_run_meter_very_cold': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/run-meter-very-cold.webp')),
   'image_run_meter_cold': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/run-meter-cold.webp')),

@@ -1,0 +1,460 @@
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data.ts
+new file mode 100644
+index 0000000..0185c8c
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data.ts
+@@ -0,0 +1,122 @@
++import ApiService from '../network/api-service'
++ import { config } from '../config'
++ import { API_PATH, API_OK } from '../network/api-constants'
++ import { getQueryString } from '../utils'
++
++  /**
++   * Functions to transform Poker Tv Composite Types
++   */
++
++  function transformShorts (shorts: PokerTvShorts) {
++      return shorts.map((item: PokerTvShortsItem) =>({
++          id: item?.id,
++          title: item?.title || '' ,
++          description: item?.description || '' ,
++          hosting: item?.hosting || '' ,
++          tags: item?.tags || [],
++          thumbnailUrl: item?.thumbnail_url || '' ,
++          url: item?.url || '' ,
++          youtubeId: item?.youtube_id || '' ,
++        }))
++    }
++
++  function transformVideos (videos: PokerTvVideos) {
++      return videos.map((item: PokerTvVideoItem) =>({
++          id: item?.id,
++          title: item?.title || '' ,
++          description: item?.description || '' ,
++          hosting: item?.hosting || '' ,
++          tags: item?.tags || [],
++          thumbnailUrl: item?.thumbnail_url || '',
++          url: item?.url ||  '',
++          videoDuration: item?.video_duration || '' ,
++          youtubeId: item?.youtube_id || '' ,
++          startingAt: item?.starting_at,
++          percentageCompleted: item?.percentage_completed,
++          videoDurationWatched: item?.video_duration_watched,
++          seriesId: item?.series_id,
++          subSeriesId: item?.sub_series_id
++      }))
++    }
++
++  function transformSeries (subSeries: PokerTvSubSeries) {
++      return subSeries.map((item: PokerTvSeriesItem) =>({
++          id: item?.id,
++          title: item?.title ||  '',
++          description: item?.description,
++          thumbnailUrl: item?.thumbnail_url,
++          type: item?.type,
++          shorts: item?.shorts ? transformShorts(item?.shorts) : null,
++          videos: item?.videos ? transformVideos(item?.videos) : null,
++        }))
++    }
++
++  function transformBanners (banners: PokerTvBanners){
++      return banners?.map((item: PokerTvBannerItem) => ({
++          id: item?.id,
++          title: item?.title || '' ,
++          description: item?.description,
++          thumbnailUrl: item?.thumbnail_url,
++          type: item?.type,
++          redirectionLink: item?.redirection_link,
++          liveVideo: item?.live_video,
++          short: item?.short,
++          video: item?.video,
++          series: item?.series
++      }))
++    }
++
++  export class GetPokerTvHomeData implements BaseApiHandler {
++  /**
++  * Function to invoke GET API to fetch Poker Tv Home Screen Data
++  **/
++  async invoke(payload: PokerTvHomeRequest): Promise<APIResult> {
++        const queryString = getQueryString(payload)
++          const result = await ApiService.getInstance().get(
++            `${API_PATH.GET_POKER_TV_HOME_DATA}?${queryString}`,
++            {
++              baseURL: config.POKER_TV_ENDPOINT,
++              transformResponse: this.transformResponse,
++            },
++        )
++        const { data = {}, kind = ''} = result
++        if (kind === API_OK) {
++            return { kind, msg: data }
++            } else {
++            throw new Error(result)
++          }
++      }
++
++  transformResponse = ({ response }) : PokerTvHomeScreenResponse | {} => {
++    const { poker_tv, learn } = response?.data
++    const pokerTvSectionResponse = poker_tv?.sections?.map((item: PokerTvSectionItem)=>({
++          id: item?.id,
++          title: item?.title || '' ,
++          subTitle: item?.sub_title,
++          description: item?.description,
++          sectionType: item?.section_type,
++          isFlattened: item?.is_flattened || true,
++          subSeries: item?.sub_series ? transformSeries(item?.sub_series) : [],
++          subSeriesType: item?.sub_series_type,
++          banners: item?.banners ? transformBanners(item?.banners) : [],
++          thumbnailUrl: item?.thumbnail_url
++      }))
++
++      const learnSectionResponse = learn?.sections?.map((item: PokerTvSectionItem)=>({
++          id: item?.id,
++          title: item?.title || '' ,
++          subTitle: item?.sub_title,
++          description: item?.description,
++          sectionType: item?.section_type,
++          isFlattened: item?.is_flattened || true,
++          subSeries: item?.sub_series ? transformSeries(item?.sub_series) : [],
++          subSeriesType: item?.sub_series_type,
++          banners: item?.banners ? transformBanners(item?.banners) : [],
++          thumbnailUrl: item?.thumbnail_url
++      }))
++      return  {
++        pokerTv: pokerTvSectionResponse,
++        learn: learnSectionResponse
++    }
++  }
++}
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-series-data.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-series-data.ts
+new file mode 100644
+index 0000000..92a3226
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-series-data.ts
+@@ -0,0 +1,83 @@
++import ApiService from '@baazi-games/js-api-services/src/network/api-service'
++ import { config } from '@baazi-games/js-api-services/src/config'
++ import { API_PATH, API_OK } from '@baazi-games/js-api-services/src/network/api-constants'
++ import { getQueryString } from '@baazi-games/js-api-services/src/utils'
++
++  /**
++   * Functions to transform Poker Tv Composite Types
++   */
++
++  function transformShorts (shorts: PokerTvShorts) {
++      return shorts.map((item: PokerTvShortsItem) =>({
++          id: item?.id,
++          title: item?.title || '' ,
++          description: item?.description || '' ,
++          hosting: item?.hosting || '' ,
++          tags: item?.tags || [],
++          thumbnailUrl: item?.thumbnail_url || '' ,
++          url: item?.url || '' ,
++          youtubeId: item?.youtube_id || '' ,
++        }))
++    }
++
++  function transformVideos (videos: PokerTvVideos) {
++
++      return videos.map((item: PokerTvVideoItem) =>({
++          id: item?.id,
++          title: item?.title || '' ,
++          description: item?.description || '' ,
++          hosting: item?.hosting || '' ,
++          tags: item?.tags || [],
++          thumbnailUrl: item?.thumbnail_url || '',
++          url: item?.url ||  '',
++          videoDuration: item?.video_duration || '' ,
++          youtubeId: item?.youtube_id || '' ,
++          //
++          startingAt: item?.starting_at || '',
++          percentageCompleted: item?.percentage_completed || 0,
++          videoDurationWatched: item?.video_duration_watched || 0,
++      }))
++    }
++  function transformSeries (subSeries: PokerTvSubSeries) {
++      return subSeries.map((item: PokerTvSeriesItem) =>({
++          id: item?.id,
++          title: item?.title ||  '',
++          description: item?.description,
++          thumbnailUrl: item?.thumbnail_url,
++          type: item?.type,
++          shorts: item?.shorts ? transformShorts(item?.shorts) : null,
++          videos: item?.videos ? transformVideos(item?.videos) : null,
++        }))
++    }
++
++
++  export class GetPokerTvSeriesData implements BaseApiHandler {
++  /**
++  * Function to invoke GET API to fetch Poker Tv section Data
++  **/
++  async invoke(payload: PokerTvSeriesDataRequest): Promise<APIResult> {
++        const queryString = getQueryString(payload)
++          const result = await ApiService.getInstance().get(
++            `${API_PATH.GET_POKER_TV_SECTION_DATA}?${queryString}`,
++            {
++              baseURL: config.POKER_TV_ENDPOINT,
++              transformResponse: this.transformResponse,
++            },
++        )
++        const { data = {}, kind = ''} = result
++
++        if (kind === API_OK) {
++            return { kind, msg: data }
++            } else {
++            throw new Error(result)
++          }
++      }
++
++  transformResponse = ({ response }) : PokerTvSeriesDataResponse | {} => {
++
++    const seriesData = response?.data
++    return {
++      seriesData:  transformSeries([seriesData])[0]
++      }
++  }
++}
+diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/post-video-watched-activity-poker-tv.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-video-watched-activity-poker-tv.ts
+new file mode 100644
+index 0000000..ac64cb4
+--- /dev/null
++++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/post-video-watched-activity-poker-tv.ts
+@@ -0,0 +1,30 @@
++import ApiService from '@baazi-games/js-api-services/src/network/api-service'
++import { config } from '@baazi-games/js-api-services/src/config'
++import { API_PATH, API_OK } from '@baazi-games/js-api-services/src/network/api-constants'
++
++  export class PostVideoWatchedActivityPokerTv implements BaseApiHandler {
++  /**
++  * Function to post video watched activity in poker tv
++  **/
++  async invoke(payload: VideoWatchedActivityPokerTvRequest): Promise<APIResult> {
++          const result = await ApiService.getInstance().post(
++              API_PATH.POST_VIDEO_WATCHED_ACTIVITY,
++              payload,
++              {
++              baseURL: config.POKER_TV_ENDPOINT,
++              transformResponse: this.transformResponse,
++            },
++        )
++        const { data = {}, kind = ''} = result
++
++        if (kind === API_OK) {
++            return { kind, msg: data }
++            } else {
++            throw new Error(result)
++          }
++      }
++
++  transformResponse = ({ response }) : PokerTvUserActivityResponse | {} => {
++    return {  }
++  }
++}
+diff --git a/node_modules/@baazi-games/js-api-services/src/config/env.prod.ts b/node_modules/@baazi-games/js-api-services/src/config/env.prod.ts
+index b2caa09..a0d461c 100644
+--- a/node_modules/@baazi-games/js-api-services/src/config/env.prod.ts
++++ b/node_modules/@baazi-games/js-api-services/src/config/env.prod.ts
+@@ -12,6 +12,7 @@ export const coreEnv = {
+   REWARDS_API: 'https://nxtgenapi.pokerbaazi.com/br2/reward',
+   MISSIONS_API_ENDPOINT: 'https://nxtgenapi.pokerbaazi.com/gwmsn',
+   U_PROFILE_API: 'https://nxtgenapi.alphabetabox.com/uprofile',
++  POKER_TV_ENDPOINT: 'https://pokertv.pokerbaazi.com/api/poker-tv/',
+ 
+   // Add cash api
+   WEB_ACCOUNT_URI: 'https://account.pokerbaazi.com',
+diff --git a/node_modules/@baazi-games/js-api-services/src/config/env.test.ts b/node_modules/@baazi-games/js-api-services/src/config/env.test.ts
+index 9e0bb6f..a47c807 100644
+--- a/node_modules/@baazi-games/js-api-services/src/config/env.test.ts
++++ b/node_modules/@baazi-games/js-api-services/src/config/env.test.ts
+@@ -14,6 +14,7 @@ export const coreEnv = {
+   REWARDS_API: 'https://nxtgenapiqa.alphabetabox.com/br2/reward',
+   MISSIONS_API_ENDPOINT: 'https://nxtgenapiqa.alphabetabox.com/gwmsn',
+   U_PROFILE_API: 'https://nxtgenapiqa.alphabetabox.com/uprofile',
++  POKER_TV_ENDPOINT: 'https://poker-tv-qa.alphabetabox.com/api/poker-tv',
+ 
+   // Add cash api
+   WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com',
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+index 84d5146..cb099ee 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
+@@ -208,6 +208,11 @@ export const API_PATH = {
+   CREATE_PRIVATE_TABLE: '/v1/pvt-table/create-table',
+   GET_PRIVATE_TABLE_LIST: '/v1/pvt-table/listing',
+   DELETE_PRIVATE_TABLE: '/v1/pvt-table/delete-table',
++
++  // Poker TV Endpoints
++  GET_POKER_TV_HOME_DATA: '/homepage',
++  GET_POKER_TV_SECTION_DATA : '/series',
++  POST_VIDEO_WATCHED_ACTIVITY: '/user-activity',
+ }
+ 
+ // Axios config
+diff --git a/node_modules/@baazi-games/js-api-services/src/network/api.ts b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+index 418573a..9a0e18f 100644
+--- a/node_modules/@baazi-games/js-api-services/src/network/api.ts
++++ b/node_modules/@baazi-games/js-api-services/src/network/api.ts
+@@ -184,6 +184,9 @@ import { PostHyperKycResponse } from '../api-invokes/post-hyper-kyc-response'
+ import { PostCreatePrivateTable } from '../api-invokes/post-create-private-table'
+ import { GetPrivateTableList } from '../api-invokes/get-private-table-list'
+ import { DeletePrivateTable } from '../api-invokes/delete-private-table'
++import { GetPokerTvHomeData } from '../api-invokes/get-poker-tv-home-data'
++import { GetPokerTvSeriesData } from '../api-invokes/get-poker-tv-series-data'
++import { PostVideoWatchedActivityPokerTv } from '../api-invokes/post-video-watched-activity-poker-tv'
+ 
+ /**
+  * Manages all requests to the API.
+@@ -1495,4 +1498,25 @@ export class Api {
+   static async deletePrivateTable(payload): Promise<APIResult> {
+     return new DeletePrivateTable().invoke(payload)
+   }
++
++  /**
++   * Get Poker TV Home Data
++   */
++  static async getPokerTvHomeData(payload: PokerTvHomeRequest): Promise<APIResult> {
++    return new GetPokerTvHomeData().invoke(payload)
++  }
++
++  /**
++   * Get Poker tv Section Specific data 
++   */
++  static async getPokerTvSeriesData(payload: PokerTvSeriesDataRequest): Promise<APIResult> {
++  return new GetPokerTvSeriesData().invoke(payload)
++  }
++
++    /**
++   * Post Pokertv video watched User Activity
++   */
++    static async postVideoWatchedActivityPokerTv(payload: VideoWatchedActivityPokerTvRequest): Promise<APIResult> {
++      return new PostVideoWatchedActivityPokerTv().invoke(payload)
++      }
+ }
+diff --git a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+index 18b6f52..17dda03 100644
+--- a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
++++ b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
+@@ -2094,6 +2094,26 @@ interface CardTypeResponse {
+   cardType: string
+ }
+ 
++type PokerTvHomeRequest = {
++  section?: string,
++  language?: string
++}
++
++type PokerTvSeriesDataRequest = {
++  limit: number, 
++  offset: number, 
++  section: 'poker_tv' | 'learn'
++  language?: 'en' | 'hi'
++}
++
++type VideoWatchedActivityPokerTvRequest = {
++  video_id :  number 
++  series_id :  number 
++  sub_series_id :  number 
++  video_duration_watched : number   
++  finished_video :  boolean
++  section:  'poker_tv' | 'learn'
++}
+ 
+ type ActivateSendOtp = commonRequestParamsType & {
+   'user_id': string
+@@ -2620,6 +2640,95 @@ interface PokerShuffleResponse {
+   publicData: PokerShufflePublicData
+ }
+ 
++/**
++ * Poker Tv Individual Item Types
++ */
++interface PokerTvVideoItem {
++  id: number
++  tags?: Array<string>
++  youtube_id:  string
++  url:  string
++  title:  string
++  hosting:  string
++  thumbnail_url: string
++  description?:  string
++  video_duration?: number
++  starting_at?: string
++  percentage_completed?: number
++  video_duration_watched?: number
++  series_id?: number
++  sub_series_id?: number
++  }
++
++interface PokerTvShortsItem {
++  id: number,
++  tags?: [],
++  youtube_id:  string,
++  url:  string,
++  thumbnail_url: string,
++  title:  string,
++  hosting:  string,
++  description?:  string,
++  }
++
++interface PokerTvSeriesItem {
++  id: number
++  title: string
++  shorts?: PokerTvShorts
++  videos?: PokerTvVideos
++  type: 'videos' | 'shorts' | 'mix'
++  description?: string
++  thumbnail_url?: string
++  }
++
++interface PokerTvSectionItem {
++  id: number
++  title: string
++  sub_title?: string
++  description?: string
++  section_type: PokerTvSectionType
++  is_flattened: boolean
++  sub_series?: Array<PokerTvSeriesItem>
++  sub_series_type?: string
++  banners?: PokerTvBanners
++  thumbnail_url?: string
++  }
++
++interface PokerTvBannerItem {
++  id: 1
++  title: string
++  type:  string
++  redirection_link:  string
++  thumbnail_url: string
++  description: string
++  video: PokerTvVideoItem
++  short: PokerTvShortsItem
++  live_video: PokerTvVideoItem
++  series: PokerTvSubSeries
++}
++
++type PokerTvSectionType = 'series' | 'carousal'
++
++/**
++* Poker TV Composite Types
++*/
++
++type PokerTvVideos = Array<PokerTvVideoItem>
++type PokerTvShorts = Array<PokerTvShortsItem>
++type PokerTvSections = Array<PokerTvSectionItem>
++type PokerTvBanners = Array<PokerTvBannerItem>
++type PokerTvSubSeries = Array<PokerTvSeriesItem>
++interface PokerTvHomeScreenResponse {
++  pokerTv: Array<PokerTvSections>
++  learn: Array<PokerTvSections>
++}
++interface PokerTvSeriesDataResponse {
++  seriesData: Array<PokerTvSeriesItem>
++}
++interface PokerTvUserActivityResponse {
++
++}
++
+ type GetDataArrayRequest = GetRequestArrayInterface<'offset'| 'limit', number>
+ 
+ type PendingBonusRequest = GetRequestArrayInterface<'bonus_type'| 'txn_status_type', string>

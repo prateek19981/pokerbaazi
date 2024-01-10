@@ -1,0 +1,269 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react'
+import { styles } from './poker-tv-video-details.styles'
+import {
+  VideoComponent,
+  CustomView,
+  CustomText,
+  CustomScrollView,
+  CustomImage,
+  CustomTouchableOpacity,
+  ScreenHeader,
+  PLAYER_STATES, CollapsibleText,
+} from '@components'
+import { PokerTvVideoDetailsProps, TagsRowProps } from './poker-tv-video-details.props'
+import { translate } from '@translate'
+import { TRACK_EVENTS, getTimeInSecondsForDuration, images, trackEventCleverTap } from '@utils'
+import { GenericList } from '../poker-tv-home/components/poker-tv-series/poker-tv-series'
+import { PokerTvYoutubeIframe } from './components/poker-tv-youtube-iframe'
+import { TITLE_TYPE } from '@constants'
+import { useStores } from '@models'
+import { AppLanguage } from '../../models/app-state'
+import { observer } from 'mobx-react-lite'
+
+const TagsRow = (props: TagsRowProps) => {
+  const { tagsData = [], onTagPress } = props
+  if (!tagsData.length) {
+    return <></>
+  }
+  return (
+    <CustomScrollView
+      style={styles.TagsScrollContainer}
+      contentContainerStyle={styles.TagsContentContainer}
+      horizontal
+      showsHorizontalScrollIndicator={false}
+      bounces={false}
+    >
+      {tagsData.map((item) => {
+        const onPress = () => {
+          onTagPress(item)
+        }
+        return (
+          <CustomTouchableOpacity activeOpacity={0} disabled key={item} style={styles.SingleTagContainer} onPress={onPress}>
+            <CustomText style={styles.Tag}>{'#' + item}</CustomText>
+          </CustomTouchableOpacity>
+        )
+      })}
+    </CustomScrollView>
+  )
+}
+
+export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) => {
+  const playerRef = useRef(null)
+  const { sectionId = 0, subSeriesId = 0, video, sectionTitle = '' } = props?.route?.params || {}
+  const {
+    id = 0,
+    tags = [],
+    title = '',
+    url = '',
+    description = '',
+    youtubeId = '',
+    percentageCompleted = 0,
+    videoDuration = '',
+    thumbnailUrl = '',
+  } = video
+
+  const start = percentageCompleted * getTimeInSecondsForDuration(videoDuration) // in seconds
+  const store = useStores()
+
+  const [play, setPlay] = useState(true)
+  const [showOverlay, setShowOverlay] = useState(true)
+  const { appLanguage } = store.AppStateStore
+  const { fetchSubSeriesData, videoListingData, selectedTab, postUserActivity } = store.PokerTvStore
+
+  const onTranslatePress = () => {
+    trackEventCleverTap(TRACK_EVENTS.LANG_CHANGED_POKER_TV, store.AuthStore, {
+      lang: appLanguage,
+      series_name: sectionTitle,
+    })
+    store.AppStateStore.toggleAppLanguage()
+  }
+
+  const [upcomingData, setUpcomingData] = useState(null)
+
+  const onSharePress = () => { }
+
+  const onTagPress = (tag) => {}
+
+  const resetPlay = () => {
+    setTimeout(() => {
+      playerRef.current?.seekTo(1, true)
+      setPlay(false)
+    }, 100)
+  }
+  const onVideoUnstarted = () => {
+    !showOverlay && setShowOverlay(true)
+  }
+  const onVideoBuffer = () => {
+    setPlay(true)
+  }
+  const onVideoPlay = () => {
+    setPlay(true)
+    showOverlay && setShowOverlay(false)
+  }
+  const onVideoPause = () => {
+    setPlay(false)
+  }
+  const onVideoEnd = () => {
+    setPlay(false)
+    resetPlay()
+  }
+  const onChangeStateCustom = useCallback((state: PLAYER_STATES) => {
+    switch (state) {
+      case PLAYER_STATES.ENDED:
+        onVideoEnd()
+        break
+      case PLAYER_STATES.UNSTARTED:
+        onVideoUnstarted()
+        break
+      case PLAYER_STATES.PAUSED:
+        onVideoPause()
+        break
+      case PLAYER_STATES.BUFFERING:
+        onVideoBuffer()
+        break
+      case PLAYER_STATES.PLAYING:
+        onVideoPlay()
+        break
+      default:
+        break
+    }
+  }, [])
+
+  const updateUpcomingData = () => {
+    const videos = videoListingData?.videos || []
+    const currentVideoIndex = videos.findIndex(item => String(item.id) === String(id))
+    const upcomingVideos = currentVideoIndex !== -1 ? videos.slice(currentVideoIndex + 1) : videos
+    const upcomingVideoData = {
+      ...videoListingData,
+      videos: upcomingVideos
+    }
+    setUpcomingData(upcomingVideoData)
+  }
+
+  const getVideoListingData = async () => {
+    // setIsLoading(true)
+    await fetchSubSeriesData(subSeriesId, 'sub_series', store.AppStateStore.appLanguage)
+    // setIsLoading(false)
+  }
+
+  useEffect(() => {
+    getVideoListingData()
+    // return () => { creating circular dependencies
+    //   clearVideoListingData()
+    // }
+  }, [subSeriesId])
+
+  useEffect(() => {
+    updateUpcomingData()
+  }, [id, videoListingData])
+
+  useEffect(() => {
+    return () => {
+      postUserActivity(id)
+    }
+  }, [])
+
+  useEffect (() => {
+
+    if (!store.isLobbyConnected || store.isAppMinimized) {
+      setPlay(false)
+    } else {
+      setPlay(true)
+    }
+  }, [store.isLobbyConnected, store.isAppMinimized])
+
+  return (
+    <CustomView style={styles.Container}>
+      <ScreenHeader title={title} isModal={false} containerStyle={styles.HeaderContainerStyle} />
+      {/* video player */}
+      <CustomView style={styles.VideoPlayerContainer}>
+        <VideoComponent
+          showOverlay={showOverlay}
+          PlayerComponent={
+            <PokerTvYoutubeIframe
+              title={title}
+              ref={playerRef}
+              eventData={{
+                sectionTitle,
+                videoUrl: url,
+                subseriesName: videoListingData.title,
+              }}
+              videoStaticData = {{
+                finishedVideo: false,
+                section: selectedTab,
+                seriesId: sectionId,
+                subSeriesId,
+                videoDurationWatched: 0,
+                videoId: id
+              }}
+              play={play}
+              videoId={youtubeId}
+              height={'100%'}
+              width={'100%'}
+              onChangeStateCustom={onChangeStateCustom}
+              initialPlayerParams={{ start, loop: false }}
+            />
+          }
+          type="videos-playing"
+          overlay={{
+            title: '',
+            showPlayIcon: false,
+            showLoadingIndicator: true,
+            thumbnail: { uri: thumbnailUrl },
+            duration: '',
+            overlayPressOpacity: 0,
+          }}
+        />
+        <CustomTouchableOpacity style={styles.TapBlocker} />
+      </CustomView>
+      <CustomView style={styles.VideoDetails}>
+        {/* title and description */}
+        <CustomView style={styles.VideoDescription}>
+           <CustomText style={styles.TitleStyle}>{title}</CustomText>
+          <CollapsibleText
+            numberOfLines={3}
+            expandButtonText={'Read More'}
+            collapseButtonText={'Read Less'}
+            textStyle={styles.DescriptionStyle}
+            text={description}
+            collapseButtonTextStyle={{ ...styles.DescriptionStyle, ...styles.ReadMoreStyle }}
+            expandButtonTextStyle={{ ...styles.DescriptionStyle, ...styles.ReadMoreStyle }}
+          />
+        </CustomView>
+        {/* tags */}
+        <CustomView>
+          <TagsRow tagsData={tags} onTagPress={onTagPress} />
+        </CustomView>
+        {/* share and translate */}
+        <CustomView style={styles.ShareAndTranslateContainer}>
+          <CustomTouchableOpacity style={styles.ShareContainer} onPress={onSharePress}>
+            {/* share image */}
+            <CustomImage source={images['share_icon']} style={styles.ShareIcon} />
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity style={styles.TranslateContainer} onPress={onTranslatePress}>
+            {/* share translate Image */}
+            <CustomText style={styles.TranslateText}>{translate(appLanguage === AppLanguage.ENGLISH ? 'pokerTv.translateToHindi' : 'pokerTv.translateToEnglish')}</CustomText>
+            <CustomImage source={images[appLanguage === AppLanguage.ENGLISH ? 'image_translate_english' : 'image_translate_hindi']} height={20} width={20} />
+          </CustomTouchableOpacity>
+        </CustomView>
+        {/* upcoming section - title might cause error. */}
+        <CustomView style={styles.Line} />
+        <GenericList
+          titleType={TITLE_TYPE.mainTitle}
+          title={'Upcoming'}
+          item={{
+            shorts: [],
+            videos: upcomingData?.videos || [],
+            id: upcomingData?.id || 0,
+            title: upcomingData?.title || '',
+            description: upcomingData?.description || '',
+          }}
+          listType={'videos'}
+          sectionId={sectionId}
+          sectionTitle={sectionTitle}
+          tab={''}
+        />
+</CustomView>
+    </CustomView>
+  )
+})

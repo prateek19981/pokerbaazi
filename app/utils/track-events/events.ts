@@ -388,6 +388,13 @@ export const TRACK_EVENTS = {
   DOWNLOAD_INVOICE: 'download_invoice',
   DEPOSIT_LIKE_BUTTON_CLICKED: 'deposit_like_button_clicked',
 
+  // poker tv
+  VIDEO_CATEGORY_CLICKED: 'video_category_clicked',
+  CATEGORY_SECTION_CLICKED: 'category_section_clicked',
+  TAB_CHANGED: 'tab_changed',
+  LANG_CHANGED_POKER_TV: 'lang_changed_poker_tv',
+  VIEW_ALL: 'view_all',
+
   // Winner-Popups events
   WINNER_HAND_STRENGTH_POPUP: 'winner_hand_strength_popup',
   WINNER_BIG_POT_POPUP: 'winner_big_pot_popup',

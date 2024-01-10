@@ -22,6 +22,7 @@ export interface TinyCarouselProps {
   from?: string
   showLb?: boolean
   showHowToPlay?: boolean
+  paginationDotsColor?: string
 }
 
 const LEADERBOARD_TYPE = [
@@ -41,7 +42,8 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
     width = Device.windowWidth - 40,
     showPaginationDots = true,
     from = "",
-    showHowToPlay = false
+    showHowToPlay = false,
+    paginationDotsColor
   } = props
 
   const itemHeight = height || (width / 5)
@@ -107,7 +109,7 @@ const TinyCarouselComponent: React.FunctionComponent<TinyCarouselProps> = (props
   const renderTinyPagination = useCallback(
     ({ data, animatedIndex }) => {
       return data?.length > 1 ? (<View style={styles.PaginationContainer}>
-        <Pagination animatedIndex={animatedIndex} total={data.length} />
+        <Pagination paginationDotsColor={paginationDotsColor} animatedIndex={animatedIndex} total={data.length} />
       </View>) : null
     },
     [],

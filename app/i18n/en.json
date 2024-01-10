@@ -1187,5 +1187,12 @@
     "playerA": "Player A",
     "playerB": "Player B",
     "bbcHint": "Bad beat occurs when a player is highly likely to win a hand at showdown, but ends up tying or loosing it.",
+  },
+  "pokerTv": {
+    "live": "Live",
+    "translateToHindi": "हिंदी में देखें",
+    "translateToEnglish": "View in English",
+    "emptyListMessage": "No Data Available",
+    "selectSection": "Select Section"
   }
 }

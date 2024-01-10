@@ -2,6 +2,10 @@ import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
+  PokerTvContainer: {
+    flexDirection: 'row',
+  },
+
   AudioButtonsContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',

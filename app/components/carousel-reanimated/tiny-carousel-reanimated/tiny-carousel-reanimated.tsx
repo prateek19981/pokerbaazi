@@ -31,6 +31,13 @@ export interface TinyCarouselReanimatedComponentProps {
   autoPlayInterval?: number
   useHorizontalScroll?: boolean
   paginationStyle?: ViewStyle
+  paginationActiveColor?: string
+  paginationInactiveColor?: string
+  paginationActiveOpacity?: number
+  paginationInactiveOpacity?: number
+  paginationDotStyle?: ViewStyle
+  paginationDotActiveScale?: number
+  paginationDotInactiveScale?: number
 }
 
 const LEADERBOARD_TYPE = [
@@ -79,7 +86,14 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
     scrollAnimationDuration = 500,
     autoPlayInterval = 2000,
     useHorizontalScroll = false,
-    paginationStyle
+    paginationStyle,
+    paginationActiveColor,
+    paginationInactiveColor,
+    paginationActiveOpacity = 1,
+    paginationInactiveOpacity = 0.2,
+    paginationDotStyle = {},
+    paginationDotActiveScale = 1.5,
+    paginationDotInactiveScale = 0.9
   } = props
 
   const itemHeight = height || (width / 5)
@@ -146,12 +160,13 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
               <Pagination
                 length={banners.length}
                 progressValue={progressValue}
-                inactiveColor={colors.paginationDotsColor}
-                activeColor={colors.paginationDotsColor}
-                activeScaleSize={1}
-                inactiveScaleSize={0.9}
-                activeOpacity={1}
-                inactiveOpacity={0.2}
+                inactiveColor={paginationInactiveColor || colors.paginationDotsColor}
+                activeColor={paginationActiveColor || colors.paginationDotsColor}
+                activeScaleSize={paginationDotActiveScale}
+                inactiveScaleSize={paginationDotInactiveScale}
+                activeOpacity={paginationActiveOpacity}
+                inactiveOpacity={paginationInactiveOpacity}
+                dotStyle={paginationDotStyle}
               />
             </View>
           ) : null}

@@ -9,6 +9,7 @@ export const Pagination = memo((props: PaginationProps) => {
   const {
     total,
     animatedIndex,
+    paginationDotsColor
   } = props
 
   const { colors, isDark } = useTheme()
@@ -25,7 +26,7 @@ export const Pagination = memo((props: PaginationProps) => {
       const additionalStyle = {
         opacity,
         marginLeft: i === 0 ? 0 : 8,
-        backgroundColor: colors.paginationDotsColor,
+        backgroundColor: paginationDotsColor || colors.paginationDotsColor,
       }
 
       dotsList.push((

@@ -165,6 +165,9 @@ export const palette = {
   gray7E: '#7E7D7D',
   gray62: '#624174',
   gray34: '#343434',
+  grey0A: '#0A0C1788',
+  black1619: '#161930',
+  blackTransparent: '#00000000',
   black00: '#000000',
   black60D: '#00060D',
   black: '#1d1d1d',
@@ -191,6 +194,8 @@ export const palette = {
   black29: 'rgba(29, 29, 29, 1)',
   black28: 'rgba(28, 28, 28, 0.80)',
   blackH90: 'rgba(3, 3, 9, 0.90)',
+  blackH24: 'rgba(0, 0, 0, 0.24)',
+  blackH48: 'rgba(0, 0, 0, 0.48)',
   black0D: '#0000000D',
   black0067: '#00000067',
   black0090: '#00000090',
@@ -427,6 +432,7 @@ export const palette = {
   grey16: 'rgba(255, 255, 255, 0.16)',
   grey8F8: '#F8F8F8',
   grey4FA: '#F1F4FA',
+  greyA33: '#171A33',
   grey113: '#11375D',
 
   orange: '#FBA928',
@@ -571,6 +577,7 @@ export const palette = {
   green113: 'rgba(0, 255, 113, 0.05)',
   greenEA: '#EFFEEA',
 
+  blue1D2: '#1D2240',
   blue54: '#021554',
   blue845: '#092845',
   blue827: '#091827',
@@ -785,6 +792,7 @@ export const palette = {
   blue22: '#0C1B22',
   blue17: '#172328',
   blue0518: '#051828',
+  blue01F: '#0E101F',
   blue0718: '#071845',
   blue0716: '#07163E',
 

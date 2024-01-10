@@ -1,0 +1,20 @@
+diff --git a/node_modules/@baazi-games/js-common-utils/src/date.ts b/node_modules/@baazi-games/js-common-utils/src/date.ts
+index 256772b..b780050 100644
+--- a/node_modules/@baazi-games/js-common-utils/src/date.ts
++++ b/node_modules/@baazi-games/js-common-utils/src/date.ts
+@@ -570,3 +570,14 @@ export const getCountDownInDHMSFormat = (millis : number,  format = COUNTDOWN_FO
+     }
+       return ''
+ }
++
++export const getTimeInSecondsForDuration = (time: string) => {
++  const parsedTime = moment(time, 'HH:mm:ss', true);
++
++  if (parsedTime.isValid()) {
++    const seconds = parsedTime.seconds() + parsedTime.minutes() * 60 + parsedTime.hours() * 3600;
++    return seconds;
++  } else {
++    return 0; // Invalid time format
++  }
++}
+\ No newline at end of file

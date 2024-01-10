@@ -1,15 +1,14 @@
 import React from 'react'
 import { View } from 'react-native'
 
-import { CardView, CustomButton, CustomImage, CustomLottieView, PieChart, RangeSlider, Icon, Switch } from '@components'
+import { VideoComponent, CardView, CustomButton, CustomImage, CustomLottieView, PieChart, RangeSlider, Icon, Switch } from '@components'
 import { colors } from '@theme'
-import { AudioPlayer } from '@utils'
+import { AudioPlayer, images } from '@utils'
 
 import WheelLottie from './assets/lottie.json'
 import SvgImage from './assets/svg-image.svg'
 import IconObject from '../../../app/components/icon/IcoMoon-Config.json'
 import { Story, UseCase } from '../../views'
-
 import { styles } from './all-components.story.styles'
 
 const cardImage = { uri: 'image_card' }
@@ -17,6 +16,85 @@ const cardImage = { uri: 'image_card' }
 export const AllComponentsStory = () => {
   return (
     <Story>
+      <UseCase text = "PokerComponents">
+      </UseCase>
+
+        <View style={styles.PokerTvContainer}>
+            {
+            new Array(4).fill('').map((item, index) => {
+              return <VideoComponent
+              key={index}
+              videoSrc=''
+              type = 'carousel'
+              overlay={{
+                thumbnail: images.thumbnail_sample,
+                title: 'Overlay Title Video',
+                showLiveIcon: true
+              }}
+              /> })}
+        </View>
+
+        <View style={styles.PokerTvContainer}>
+            {
+            new Array(4).fill('').map((item, index) => {
+              return <VideoComponent
+              key={index}
+              videoSrc=''
+              type = 'sub-series'
+              overlay={{
+                thumbnail: images.thumbnail_sample,
+                title: 'Overlay Title Video',
+                numberOfVideos: "10",
+              }}
+              /> })}
+        </View>
+
+        <View style={styles.PokerTvContainer}>
+            {
+            new Array(4).fill('').map((item, index) => {
+              return <VideoComponent
+              key={index}
+              videoSrc=''
+              type='shorts-list'
+              overlay={{
+                thumbnail: images.thumbnail_sample,
+                title: 'Overlay Title Video',
+              }}
+              /> })}
+        </View>
+
+        <View style={styles.PokerTvContainer}>
+            {
+            new Array(4).fill('').map((item, index) => {
+              return <VideoComponent
+              key={index}
+              videoSrc=''
+              type = 'videos-horizontal-list'
+              overlay={{
+                thumbnail: images.thumbnail_sample,
+                title: 'Overlay Title Video',
+                duration: '22.12',
+                progress: 0.4,
+                showProgress: true
+              }}
+              /> })}
+        </View>
+
+        <View style={{}}>
+            {
+            new Array(2).fill('').map((item, index) => {
+              return <VideoComponent
+              key={index}
+              videoSrc=''
+              type = 'videos-vertical-list'
+              overlay={{
+                thumbnail: images.thumbnail_sample,
+                title: 'Overlay Title Video',
+                duration: '22.12'
+              }}
+              /> })}
+        </View>
+
       <UseCase text="Should play audio clips">
         <View style={styles.AudioButtonsContainer}>
           <CustomButton

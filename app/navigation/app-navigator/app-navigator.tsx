@@ -306,6 +306,9 @@ const LobbyStackNavigator = !Device.isFull
               <LobbyStack.Screen name='PokerPuzzleGame' component={PokerRushNavigator} options={{ animation: 'none' }} />
             </LobbyStack.Group>
           )}
+            <LobbyStack.Screen name="PokerTvHome" component={Screens.PokerTvHome} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="PokerTvVideoDetails" component={Screens.PokerTvVideoDetails} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="PokerTvVideoListing" component={Screens.PokerTvVideoListing} options={styles.mainScreenConfig} />
 
           {store.AppStaticConfigStore.specialSeriesConfig?.specialSeriesEnabled && (
             <LobbyStack.Screen name="LobbyWinners" component={Screens.LobbyWinners} options={styles.mainScreenConfig} />

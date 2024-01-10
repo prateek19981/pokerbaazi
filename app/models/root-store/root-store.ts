@@ -70,6 +70,7 @@ import { MissionsModel } from '../missions'
 import { BuyinModalModel } from '../buyin-modal'
 import { BadBeatCounterModel } from '../bad-beat-counter'
 import { PokerPuzzleAuthStoreModel } from '../poker-puzzle'
+import { PokerTvModel } from '../poker-tv-store'
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
@@ -133,6 +134,7 @@ const rootStoreProps = {
   BuyinModalStore: types.optional(BuyinModalModel, {}),
 
   PokerPuzzleAuthStore: types.optional(PokerPuzzleAuthStoreModel, {}),
+  PokerTvStore: types.optional(PokerTvModel, {})
 }
 
 const rootStoreVolatileProps = () => ({

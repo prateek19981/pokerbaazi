@@ -65,6 +65,7 @@ import { bottomTabsConfig } from './bottom-tabs-config'
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { plotlineConfig } from './static-plotline-config'
 import { pokerRushConfig } from "./static-poker-config"
+import { pokerTvConfig } from './poker-tv-config'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -130,6 +131,7 @@ export const AppStaticConfigData = {
   userAvatarConfig,
   badBeatCounterConfig,
   gameAllConfig,
+  pokerTvConfig
 }
 
 export enum AppTheme {
@@ -237,6 +239,8 @@ const staticConfigActions = (self) => ({
         if (data.badBeatCounterConfig) self.badBeatCounterConfig = data.badBeatCounterConfig
 
         if (data.gameAllConfig) self.gameAllConfig = data.gameAllConfig
+
+        if (data.pokerTvConfig) self.pokerTvConfig = data.pokerTvConfig
 
         const homeConfig = data.homeConfig
 
@@ -396,6 +400,7 @@ export const AppStaticConfigModel = types
     tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
     badBeatCounterConfig: types.frozen<any>(AppStaticConfigData.badBeatCounterConfig),
+    pokerTvConfig: types.frozen<any>(AppStaticConfigData.pokerTvConfig),
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

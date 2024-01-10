@@ -17,4 +17,10 @@ export interface PaginationProps {
    * Theme of color dots
    */
   theme?: 'dark' | 'light'
+
+  /**
+   * Color of pagination dots
+   */
+  paginationDotsColor?: string
+
 }

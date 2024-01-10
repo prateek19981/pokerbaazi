@@ -121,7 +121,9 @@ export * from './buttons'
 export * from './enable-notification'
 export * from './custom-plotline-widget'
 export * from './custom-progress-bar'
-
+export * from './custom-carousel'
+export * from './video-component'
+export * from './collapsible-text'
 // POKER SCHOOL COMPONENTS
 export * from './poker-school-bottom-list-modal'
 export * from './poker-school-quiz-card'

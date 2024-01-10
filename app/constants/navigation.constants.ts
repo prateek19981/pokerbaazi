@@ -184,3 +184,14 @@ export const MESSAGE_TYPE = {
   CT_EVENT: 'CT_EVENT',
   REFRESH_TOKEN: 'REFRESH_TOKEN'
 }
+
+export const POKER_TV_TABS = {
+  learn: {
+    name: 'learn',
+    label: 'Learn'
+  },
+  pokerTv: {
+    name: 'poker_tv',
+    label: 'Poker TV'
+  }
+}
