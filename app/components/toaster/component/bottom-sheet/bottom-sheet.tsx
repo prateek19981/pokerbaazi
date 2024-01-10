@@ -9,17 +9,18 @@ import { AppHaptics, images } from '@utils'
 import { useStores } from '@models'
 
 interface BottomSheetProps {
-  header: string
-  message: string
-  image: string
-  snaps: Array<string>
-  remove: FunctionType
-  containerStyle: ViewStyle
-  indicatorStyle: ViewStyle
-  contentContainerStyle: ViewStyle
-  headerStyle: TextStyle
-  descriptionStyle: TextStyle
-  imageStyle: ImageStyle
+  header?: string
+  message?: string
+  image?: string
+  snaps?: Array<string>
+  remove?: FunctionType
+  containerStyle?: ViewStyle
+  indicatorStyle?: ViewStyle
+  contentContainerStyle?: ViewStyle
+  headerStyle?: TextStyle
+  descriptionStyle?: TextStyle
+  imageStyle?: ImageStyle
+  children?: any
 }
 
 export const BottomSheetDialog: React.FunctionComponent<BottomSheetProps> = (props) => {
@@ -35,7 +36,8 @@ export const BottomSheetDialog: React.FunctionComponent<BottomSheetProps> = (pro
     contentContainerStyle = {},
     headerStyle = {},
     descriptionStyle = {},
-    imageStyle = {}
+    imageStyle = {},
+    children
   } = props
 
   const snapPoints = useMemo(() => snaps, [])
@@ -58,13 +60,15 @@ export const BottomSheetDialog: React.FunctionComponent<BottomSheetProps> = (pro
   return (
     <CustomPressable animated={false} onPress={closeBottomSheet} style={[styles.Container, containerStyle]}>
       <BottomSheet backgroundStyle={styles.BottomSheet} ref={bottomSheetRef} handleIndicatorStyle={[styles.HandleIndicatorStyle, indicatorStyle]} onClose={remove} enablePanDownToClose={true} snapPoints={snapPoints}>
-        <View style={[styles.ContentContainer, contentContainerStyle]}>
-          <View style={styles.TextContainer}>
-            <CustomText style={[styles.Header, headerStyle]}>{header}</CustomText>
-            <CustomText style={[styles.Message, descriptionStyle]}>{message}</CustomText>
+        {children || (
+          <View style={[styles.ContentContainer, contentContainerStyle]}>
+            <View style={styles.TextContainer}>
+              <CustomText style={[styles.Header, headerStyle]}>{header}</CustomText>
+              <CustomText style={[styles.Message, descriptionStyle]}>{message}</CustomText>
+            </View>
+            <CustomImage style={[styles.SheetImage, imageStyle]} source={images[image]} />
           </View>
-          <CustomImage style={[styles.SheetImage, imageStyle]} source={images[image]} />
-        </View>
+        )}
       </BottomSheet>
     </CustomPressable>
   )

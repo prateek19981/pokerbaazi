@@ -62,8 +62,8 @@ export const GameListFunFormats: FunctionComponent<GameListFunFormatsProps> = (p
     )
   }, [])
 
-  const onScrollListener = useRef((e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const newScrollXPosition = e?.nativeEvent?.contentOffset?.x
+  const onScrollListener = useRef((event: { contentOffset: { x: number } }) => {
+    const newScrollXPosition = event.contentOffset.x
     if (newScrollXPosition !== scrollXPosition.current) {
       animatedValue.value = newScrollXPosition
       scrollXPosition.current = newScrollXPosition
@@ -84,11 +84,7 @@ export const GameListFunFormats: FunctionComponent<GameListFunFormatsProps> = (p
   }
 
   return (
-    <Container
-      testID='game-list-fun-format-item'
-      style={styles.SectionContainer}
-      entering={FadeInLeft.springify()}
-    >
+    <Container testID='game-list-fun-format-item' style={styles.SectionContainer} entering={FadeInLeft.springify()}>
       <ReanimatedView style={[styles.AnimatedDescription, opacityStyle]}>
         <CustomImage source={images['emoji_image_14']} style={styles.FunImage}/>
         <CustomFastText style={styles.SectionMainTitle}>Try these{`\n`}fun formats</CustomFastText>

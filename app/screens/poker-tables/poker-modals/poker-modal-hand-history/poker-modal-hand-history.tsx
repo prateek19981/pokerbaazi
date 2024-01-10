@@ -58,9 +58,9 @@ export const PokerModalHandHistory = memo(forwardRef((props: PokerModalHandHisto
 
   const handleHandHistoryReplay = useCallback(() => {
     const table = store.PokerTables.activeTable
-    const gameState = table.c.gameState
+    const gameState = table?.c?.gameState
     const gameName = getGameNameFromGameState(gameState)
-    const miniGamesTypeId = gameState.gameId
+    const miniGamesTypeId = gameState?.gameId
 
     const handHistoryList = cloneDeep(data.handHistory).reverse()
     const index = handHistoryList.length - handIndex - 1
@@ -71,8 +71,8 @@ export const PokerModalHandHistory = memo(forwardRef((props: PokerModalHandHisto
         big_blind: gameState?.gameBigBlind,
         list_type: gameName,
         game_type: miniGamesTypeId,
-        table_id: table.id,
-        hand_id: hand.handId,
+        table_id: table?.id,
+        hand_id: hand?.handId,
       },
     )
     navigation.navigate('PokerTableReplayer', { index, handHistoryList, tableId: table.id, gameName, miniGamesTypeId })

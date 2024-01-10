@@ -13,7 +13,7 @@ import { useTheme } from '@theme'
 import { makeStyles, TIMER_WIDTH } from './cashier-payment-pending.styles'
 import { Lotties } from '@assets'
 
-const ANIMATION_CONFIG = { damping: 8, mass: 0.5, stiffness: 80 }
+const ANIMATION_CONFIG: ObjectType = { damping: 8, mass: 0.5, stiffness: 80 }
 
 const BOTTOM_OFFSET = (Device.isIOS ? Device.insetBottom + 44 : 58)
 
@@ -154,7 +154,7 @@ export const CashierPaymentPending = observer(() => {
   const { time, transactionTimedOut, totalSecondsRemaining } = useMemo(() => {
 
     const timestamp = Math.max(Date.now(), currentTimestamp - 1000)
-    const startedTime = getMillis(currentPaymentDetail?.createdDate || Date.now())
+    const startedTime = Number(getMillis(currentPaymentDetail?.createdDate || Date.now()))
     const remainingTime = depositTimeout - (timestamp - Number(startedTime))
     const totalSecondsRemaining = Math.max(Math.round(remainingTime / 1000), 0)
     const seconds = Math.max(totalSecondsRemaining % 60, 0)
@@ -203,7 +203,7 @@ export const CashierPaymentPending = observer(() => {
     store.AppStateStore.setShowPendingTransactionModal(false)
   }).current
 
-  const onCloseNudgePress = useRef((txnId) => {
+  const onCloseNudgePress = useRef((txnId: string) => {
     store.CashierStore.addClosedTransactionId(txnId)
   }).current
 
@@ -230,17 +230,6 @@ export const CashierPaymentPending = observer(() => {
       })
     }
   }, [showPendingTransactionModal])
-
-  // useEffect(() => {
-  //   if ([PaymentStatus.FAILED, PaymentStatus.SUCCESS, PaymentStatus.REFUND_INITIATED].includes(currentPaymentStatus?.toLowerCase())) {
-  //     if (showPendingTransactionModal) {
-  //       navigation.navigate('CashierPaymentStatus', store.PaymentStore.redirectionParams)
-  //       store.AppStateStore.setShowPendingTransactionModal(false)
-  //       store.CashierStore.addClosedTransactionId(paymentParameters.txnId)
-  //     }
-  //     animationTimeline.value = 0
-  //   }
-  // }, [currentPaymentStatus, paymentParameters])
 
   useEffect(() => {
     (async () => { if ([PaymentStatus.FAILED, PaymentStatus.SUCCESS, PaymentStatus.REFUND_INITIATED].includes(currentPaymentStatus?.toLowerCase())) {

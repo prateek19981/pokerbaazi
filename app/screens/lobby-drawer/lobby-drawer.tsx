@@ -121,7 +121,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
                     </CustomText>
                     <CustomImage source={images['edit_icon']} style={styles.EditUsernameIcon} />
                   </CustomTouchableOpacity>
-                  : null
+                  : <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={[styles.UserNickname, styles.UserNicknameProfile]}>Profile Information</CustomText>
               }
             </View>
             <View style={styles.ProfileArrow}>
@@ -132,17 +132,16 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
         <View style={styles.Divider}/>
         <ScrollView showsVerticalScrollIndicator={false} {...props}>
           <ProfileDrawerTile onPress={() => onPressNavigateToScreen('PersonalisedTargetSummary', { goBackRoute: null })}/>
-          <CustomTouchableOpacity testID='lobby-drawer-my-profile' style={styles.Button} onPress={() => {
-            onPressNavigateToScreen('DrawerMyInfo', { goBackRoute: null })
-            Device.isSchool && trackPokerSchoolEvent(TRACK_EVENTS.HAMBURGER_MENU_CLICKED, store.AuthStore, { hamburger_menu_options: 'my_profile' })
-          }}>
-            <Icon name={'lobby-drawer-my-profile'} size={20} style={styles.MenuIconColor} />
-            <CustomText style={styles.MenuItemText}>My Profile</CustomText>
-          </CustomTouchableOpacity>
           {Device.isFull && (
             <CustomTouchableOpacity testID={'lobby-drawer-cashier'} style={styles.Button} onPress={() => onPressNavigateToScreen('Cashier')}>
               <Icon name={'lobby-drawer-cashier'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Wallet</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          {Device.isFull && (
+            <CustomTouchableOpacity testID={'lobby-drawer-cashier'} style={styles.Button} onPress={() => onPressNavigateToScreen('BadBeatCounter')}>
+              <CustomImage source={images.image_bbc_icon} style={styles.BBCIcon} />
+              <CustomText style={styles.MenuItemText}>Bad Beat Counter</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
@@ -158,9 +157,9 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity testID={'lobby-drawer-my-transactions'} style={styles.Button} onPress={() => onPressNavigateToScreen('CashierTransactions')}>
-              <Icon name={'lobby-drawer-my-transactions'} size={20} style={styles.MenuIconColor} />
-              <CustomText style={styles.MenuItemText}>My Transactions</CustomText>
+            <CustomTouchableOpacity testID={'lobby-drawer-winners'} style={styles.Button} onPress={() => onPressNavigateToScreen('Referral')}>
+              <CustomImage source={images.image_footer_referral_icon} style={styles.ReferralIcon} />
+              <CustomText style={styles.MenuItemText}>Invite Friends</CustomText>
             </CustomTouchableOpacity>
           )}
           {
@@ -168,7 +167,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
               ? (
                 <CustomTouchableOpacity testID={'lobby-drawer-mission-marathon'} style={styles.Button} onPress={() => onPressNavigateToScreen('Missions')}>
                   <CustomImage source={isDark ? images['image_mission_dart_light'] : images['image_mission_dart']} style={styles.MissionIcon} />
-                  <CustomText style={styles.MenuItemText}>Mission Marathon</CustomText>
+                  <CustomText style={styles.MenuItemText}>Daily Tasks</CustomText>
                   <CustomView style={styles.NewLottie}>
                     <CustomLottieView source={NewTagLottie} autoPlay={true} loop={true} />
                   </CustomView>

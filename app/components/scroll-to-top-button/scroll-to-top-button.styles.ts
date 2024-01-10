@@ -11,17 +11,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     alignContent: 'center',
-  } as ViewStyle,
-
-  ScrollToTopContainerNonBlur: {
     backgroundColor: isDark ? colors.palette.white75 : colors.palette.black75
   } as ViewStyle,
 
   IconBack: {
     height: 32,
     width: 32,
-    transform: [
-      { rotate: '90deg', }
-    ]
+    transform: [{ rotate: '90deg' }]
   } as ViewStyle,
 })

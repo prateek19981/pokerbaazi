@@ -1,16 +1,16 @@
-import React, { FunctionComponent, useCallback, useEffect, useRef } from 'react'
-import { View } from 'react-native'
+import React, { ReactElement, useCallback, useEffect, useRef } from 'react'
+import { View, ViewStyle } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { LOBBY_TYPE } from '@constants'
+import { LOBBY_TYPE, TourneyType } from '@constants'
 import { config } from '@config'
 
 import { SngListCompactItem } from '../sng-list-compact-item'
-import { CustomTouchableOpacity, CustomText } from '../../custom-native-components'
+import { CustomText, CustomTouchableOpacity } from '../../custom-native-components'
 import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
 import { CustomHorizontalList } from '../../custom-horizontal-list'
 
@@ -19,6 +19,8 @@ import { makeStyles } from './sng-list-compact.styles'
 interface SngListCompactProps {
   showCustomScrollbar?: boolean
   sngList?: any
+  HeaderComponent: ReactElement
+  containerStyle: ViewStyle
 }
 
 const FooterComponent = (props: any) => {
@@ -34,7 +36,7 @@ const FooterComponent = (props: any) => {
     </CustomTouchableOpacity>
   )
 }
-export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((props) => {
+export const SngListCompact = observer((props:SngListCompactProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const navigation = useNavigation()
@@ -43,7 +45,9 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
 
   const {
     showCustomScrollbar = true,
-    sngList = store.HomeSitAndGoListStore.homeList
+    sngList = store.HomeSitAndGoListStore.homeList,
+    HeaderComponent,
+    containerStyle
   } = props
 
   useEffect(() => {
@@ -54,7 +58,7 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
     })()
   }, [isFocused, store.isLobbyConnected])
 
-  const onTourneyPress = useRef(tourney => {
+  const onTourneyPress = useRef((tourney: TourneyType) => {
     AudioPlayer.playClickSound()
     trackCustomEventFirebase(TRACK_EVENTS.SNG_COMPACT_LIST_TOURNEY_CLICKED, store.AuthStore,
       {
@@ -105,9 +109,11 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
   }
 
   return (
+    <View style={containerStyle}>
+      {HeaderComponent}
       <CustomHorizontalList
         testID='games-lobby-tournaments-sng-horizontal-list'
-        keyExtractor={(item, index) => (`SIT_AND_GO-${String(index)}`)}
+        keyExtractor={(_, index:number) => (`SIT_AND_GO-${String(index)}`)}
         containerStyle={styles.SectionBannerContainer}
         contentContainerStyle={styles.SngScrollableView}
         scrollEnabled={sngList?.length > 1}
@@ -116,6 +122,7 @@ export const SngListCompact: FunctionComponent<SngListCompactProps> = observer((
         ListEmptyComponent={EmptyListComponent}
         ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAllSng} />}
         showIndicator={showCustomScrollbar}
-    />
+      />
+    </View>
   )
 })

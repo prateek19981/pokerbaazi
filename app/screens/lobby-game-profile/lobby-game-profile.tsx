@@ -2,17 +2,11 @@ import React, { useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { TouchableOpacity } from 'react-native-gesture-handler'
-import Animated, {
-  Extrapolation,
-  interpolate,
-  useAnimatedScrollHandler,
-  useAnimatedStyle,
-  useDerivedValue,
-  useSharedValue,
-} from 'react-native-reanimated'
+import Animated, { Extrapolation, interpolate, useAnimatedScrollHandler, useAnimatedStyle, useDerivedValue, useSharedValue } from 'react-native-reanimated'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
+import { CustomText } from '@components'
 
 import { Header } from './components/header/header'
 import { CashGames } from './components/cash-games/cash-games'
@@ -20,20 +14,28 @@ import { Tournaments } from './components/tournaments/tournaments'
 import { Career } from './components/career/career'
 import { Zoom } from './components/zoom/zoom'
 
-import { LobbyGameProfilePropsProps } from './lobby-game-profile.props'
 import { makeStyles } from './lobby-game-profile.styles'
-import { CustomText } from '@components'
 
 const HEADER_MAX_HEIGHT = 244
 const HEADER_MIN_HEIGHT = 66 + 30
 const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT
 
-export const LobbyGameProfile: React.FunctionComponent<LobbyGameProfilePropsProps> = observer(({ route }) => {
+interface LobbyGameProfilePropsProps {
+  route: {
+    params: {
+      userId: number
+      userName: string
+    }
+  }
+}
+
+export const LobbyGameProfile = observer((props: LobbyGameProfilePropsProps) => {
+  const { route } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const tabScrollRef = useRef(null)
+  const tabScrollRef = useRef<ScrollView>(null)
 
   const userId = route?.params?.userId || store.AuthStore.userId
   const userName = route?.params?.userName || store.AuthStore.userNickname
@@ -88,20 +90,20 @@ export const LobbyGameProfile: React.FunctionComponent<LobbyGameProfilePropsProp
             tabs.map((tab, index) => {
               const isActiveTab = index === activeTab
               return (
-                  <TouchableOpacity
-                    key={`${tab.name}-${index}`}
-                    onPress={() => {
-                      setActiveTab(index)
-                      tabScrollRef.current?.scrollTo({ x: index >= 2 ? 1000 : 0, animated: true })
-                    }}
-                    activeOpacity={1}
-                    style={styles.TabContainer}
-                  >
-                    <CustomText style={[styles.TabTitle, { color: isActiveTab ? colors.palette.white : colors.tabBarInactiveTextColor }]}>
-                      {tab.name}
-                    </CustomText>
-                    { isActiveTab ? <View style={styles.ActiveTabIndicator} /> : null }
-                  </TouchableOpacity>
+                <TouchableOpacity
+                  key={`${tab.name}-${index}`}
+                  onPress={() => {
+                    setActiveTab(index)
+                    tabScrollRef.current?.scrollTo({ x: index >= 2 ? 1000 : 0, animated: true })
+                  }}
+                  activeOpacity={1}
+                  style={styles.TabContainer}
+                >
+                  <CustomText style={[styles.TabTitle, { color: isActiveTab ? colors.palette.white : colors.tabBarInactiveTextColor }]}>
+                    {tab.name}
+                  </CustomText>
+                  { isActiveTab ? <View style={styles.ActiveTabIndicator} /> : null }
+                </TouchableOpacity>
               )
             }
             )}

@@ -1,6 +1,6 @@
 import * as React from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
-import { useTheme } from '@theme'
+import { colors, darkColors } from '@theme'
 import { Icon } from '../../icon'
 
 interface IconFooterProps {
@@ -8,12 +8,13 @@ interface IconFooterProps {
   active?: boolean
   style?: StyleProp<ViewStyle>
   isDarkTheme?: boolean
+  size?: number
 }
 
 export const IconFooter: React.FunctionComponent<IconFooterProps> = (props) => {
-  const { icon, active, style } = props
+  const { icon, active, style, size = 20, isDarkTheme = false } = props
   const iconName = icon.toLowerCase() + (active ? '-active' : '-inactive')
-  const { colors } = useTheme()
+  const realColors = isDarkTheme ? darkColors : colors
 
   return (
     <View style={style}>
@@ -21,11 +22,11 @@ export const IconFooter: React.FunctionComponent<IconFooterProps> = (props) => {
         iconName
           ? <Icon
             name={iconName}
-            size={20}
+            size={size}
             color={
               active
-                ? colors.bottomTabNavigatorIconColorActive
-                : colors.bottomTabNavigatorIconColorInactive
+                ? realColors.bottomTabNavigatorIconColorActive
+                : realColors.bottomTabNavigatorIconColorInactive
             }
           />
           : null

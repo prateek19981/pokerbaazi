@@ -1,32 +1,23 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { Device } from '@utils'
-
-const CARD_MARGIN_HORIZONTAL = 16
-const CARD_BORDER_RADIUS = 16
-const AOF_SVG_ASPECT_RATIO = 344 / 88
-const AOF_TILE_ASPECT_RATIO = 193 / 320
-export const AOF_SVG_WIDTH = Math.min(Device.screenWidth, 500) - (CARD_MARGIN_HORIZONTAL * 2)
-export const AOF_SVG_HEIGHT = AOF_SVG_WIDTH / AOF_SVG_ASPECT_RATIO
-const AOF_TILE_OFFSET = 9
-const AOF_TILE_HEIGHT = AOF_SVG_HEIGHT - AOF_TILE_OFFSET
-const AOF_TILE_WIDTH = AOF_TILE_HEIGHT * AOF_TILE_ASPECT_RATIO
+import { CARD_BORDER_RADIUS, CARD_HEIGHT, CARD_MARGIN_HORIZONTAL } from '../../cash-games/cash-game-list-item/cash-game-list-item.styles'
 
 export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     Container: {
       borderRadius: CARD_BORDER_RADIUS,
       borderCurve: 'continuous',
-      width: AOF_SVG_WIDTH,
-      height: AOF_SVG_HEIGHT,
+      height: CARD_HEIGHT,
       marginHorizontal: CARD_MARGIN_HORIZONTAL,
       marginVertical: 12,
-      backgroundColor: colors.palette.transparent,
+      backgroundColor: colors.cardViewBackgroundColor,
       flexDirection: 'column',
     } as ViewStyle,
 
-    Row: {
-      flexDirection: 'row',
+    SuperVIPCardView: {
+      borderWidth: 1,
+      borderColor: colors.palette.yellow232,
+      backgroundColor: isDark ? colors.palette.black1C : colors.palette.orangeF4,
     } as ViewStyle,
 
     PlaceholderGameTypeBadge: {
@@ -64,8 +55,22 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       justifyContent: 'center'
     } as ViewStyle,
 
+    AofTag: {
+      width: 55,
+      height: 17,
+      position: 'absolute',
+      overflow: 'hidden',
+      elevation: 1000,
+      top: -8,
+      right: 10,
+    },
+
     GameTypeBadgeSuperHoldem: {
       minWidth: 90,
+    } as ViewStyle,
+
+    DetailsContainer: {
+
     } as ViewStyle,
 
     ContentContainer: {
@@ -74,28 +79,20 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       alignItems: 'center',
       paddingHorizontal: 16,
       width: '100%',
-      height: AOF_SVG_HEIGHT,
+      height: CARD_HEIGHT,
       overflow: 'visible',
-      borderRadius: 8,
-      borderCurve: 'continuous',
     } as ViewStyle,
 
     TopContent: {
       width: 100,
-      left: 70,
-      bottom: AOF_TILE_OFFSET,
     } as ViewStyle,
 
     MiddleContent: {
-      width: 100,
-      top: AOF_TILE_OFFSET,
-      left: 30,
+      width: 60,
     } as ViewStyle,
 
     BottomContent: {
       width: 80,
-      top: AOF_TILE_OFFSET,
-      right: 16,
     } as ViewStyle,
 
     GameTypeBadgeText: {
@@ -147,72 +144,14 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: isDark ? colors.palette.greyC1 : colors.palette.grey9E,
     } as TextStyle,
 
-    AofImageRight: {
-      position: 'absolute',
-      bottom: 0,
-      right: 0,
-      width: AOF_TILE_WIDTH,
-      height: AOF_TILE_HEIGHT,
-      overflow: 'hidden',
-    } as ImageStyle,
-
-    AofImageLeft: {
-      position: 'absolute',
-      top: 0,
-      left: 0,
-      width: AOF_TILE_WIDTH,
-      height: AOF_TILE_HEIGHT,
-      overflow: 'hidden',
-    } as ImageStyle,
-
-    FlashLogo: {
-      width: 44,
-      height: 22,
-    } as ImageStyle,
-
-    RITBlock: {
-      borderRadius: 4,
-      borderCurve: 'continuous',
-      borderWidth: 1,
-      borderColor: isDark ? colors.palette.black46 : colors.palette.greyCC,
-      backgroundColor: isDark ? colors.palette.black27 : colors.palette.whiteEA,
-      flexDirection: 'row',
-      justifyContent: 'center',
-      alignItems: 'center',
-      marginRight: 6,
-      paddingVertical: 4,
-      paddingHorizontal: 12,
-    } as ViewStyle,
-
     TestLabel: {
       fontSize: 8,
       position: 'absolute',
-      top: 14,
-      right: 40,
+      top: 12,
+      left: 8,
       color: colors.inverseBlackWhiteColor,
-      fontFamily: fonts.regular,
+      fontFamily: fonts.regular
     } as TextStyle,
-
-    CardViewCustomPractice: {
-      backgroundColor: isDark ? colors.palette.black00 : colors.palette.blue2SK,
-    } as ViewStyle,
-
-    CardViewZoom: {
-      backgroundColor: isDark ? colors.palette.black1A : colors.palette.blue2SK,
-    } as ViewStyle,
-
-    PracticeIndicator: {
-      backgroundColor: colors.palette.red4E,
-      width: 8,
-      borderTopLeftRadius: 12,
-      borderBottomLeftRadius: 12,
-    } as ViewStyle,
-
-    BottomContentFree: {
-      // width: 80,
-      flexDirection: 'column',
-      marginRight: 30,
-    } as ViewStyle,
 
     BigLabelContentValue: {
       textAlign: 'center',
@@ -330,5 +269,26 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       position: 'absolute',
       top: 0,
       left: 0,
-    }
+    },
+
+    AofLG: {
+      position: 'absolute',
+      width: '100%',
+      height: CARD_HEIGHT,
+      borderRadius: CARD_BORDER_RADIUS,
+      borderCurve: 'continuous',
+    } as ViewStyle,
+
+    AofBorder: {
+      position: 'absolute',
+      width: '100%',
+      height: CARD_HEIGHT,
+      backgroundColor: colors.palette.transparent,
+      borderRadius: CARD_BORDER_RADIUS,
+      borderCurve: 'continuous',
+      borderLeftWidth: 6,
+      borderRightWidth: 6,
+      borderLeftColor: colors.palette.redA80,
+      borderRightColor: colors.palette.blue04,
+    } as ViewStyle,
   })

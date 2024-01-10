@@ -1,16 +1,16 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { FlatList, RefreshControl, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CheckBox, CustomText, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, LoadProgress, PokerSchoolCourseCard, ScreenHeader, StatusBar, SwipeModal, Icon } from '@components'
-import { images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { colors } from '@theme'
+import { CheckBox, CustomText, CustomTouchableOpacity, GenericErrorLottie, HeaderAddCashButton, Icon, LoadProgress, PokerSchoolCourseCard, ScreenHeader, StatusBar, SwipeModal } from '@components'
 import { useStores } from '@models'
+import { colors } from '@theme'
 import { translate } from '@translate'
+import { images, randomNumberGenerator, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
-import { styles } from './poker-school-courses.style'
 import { FilterButtons } from './filter-buttons/filter-buttons'
+import { styles } from './poker-school-courses.style'
 
 export interface SchoolCoursesProps {
   route: {
@@ -20,7 +20,7 @@ export interface SchoolCoursesProps {
   }
 }
 
-export const PokerSchoolCourses: FunctionComponent<SchoolCoursesProps> = observer(({ route }) => {
+export const PokerSchoolCourses = observer(({ route }: SchoolCoursesProps) => {
   const navigation = useNavigation()
   const isFocused = useIsFocused()
   const store = useStores()

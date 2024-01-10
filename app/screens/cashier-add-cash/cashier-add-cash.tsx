@@ -3,30 +3,13 @@ import { Keyboard, ScrollView, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  CardView,
-  CircularProgress,
-  CustomButton,
-  CustomHorizontalList,
-  CustomImage,
-  CustomReanimatedText,
-  CustomText,
-  CustomTouchableOpacity,
-  CustomView,
-  Icon,
-  LoadProgress,
-  ScreenHeader,
-  SwipeModal,
-  TinyCarouselReanimated
-} from '@components'
+import { BetterInput, CardView, CircularProgress, CustomButton, CustomHorizontalList, CustomImage, CustomReanimatedText, CustomText, CustomTouchableOpacity, CustomView, Icon, LoadProgress, ScreenHeader, SwipeModal, TinyCarouselReanimated } from '@components'
 import { addCommasToNumber, convertNumberToCommasKLC, debounce, Device, formatNumber, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { LimitToOriginalStoreType, LimitType, PaymentMethodModes, PaymentMethodSections, PaymentModes, PaymentStatus, SNACKBAR_STATUS, SelectionPaymentType, UserActions } from '@constants'
 import { config } from '@config'
 
-import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
 import { OfferListItemNew } from '../cashier-offers/components/offer-list-item-new'
 
 import { makeStyles } from './cashier-add-cash.styles'
@@ -49,6 +32,7 @@ import { useDeposit } from '../cashier-add-cash-method/deposit-hook'
 import { PaymentTextInput } from './components/payment-text-input'
 import { ZoomIn } from 'react-native-reanimated'
 import { BreakupInfoModal } from '../cashier-add-cash-method/components'
+import { SVGS } from '@assets'
 
 const ScreenId = 'Cashier.AddCash'
 
@@ -637,7 +621,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
                 <CustomTouchableOpacity testID='cashier-add-cash-featured-offers-view-all' onPress={() => navigation.navigate('CashierOffers')}>
                   <View style={styles.SectionHeaderRedirectionContainer}>
                     <CustomText style={styles.SectionRedirectionText}>See All</CustomText>
-                    <SectionRedirection fill={isDark ? '#FFF' : '#000'} width={20} />
+                    <SVGS.ArrowLongRight fill={isDark ? '#FFF' : '#000'} width={20} />
                   </View>
                 </CustomTouchableOpacity>
               </View>

@@ -1,18 +1,17 @@
 import React, { memo, useCallback } from 'react'
 import { View } from 'react-native'
 
-import { CustomFastText, CustomImage, CustomTouchable, CustomTouchableOpacity } from '../../../custom-native-components'
+import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchable, CustomTouchableOpacity } from '../../../custom-native-components'
 import { COIN_TYPE, GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
 import { useTheme } from '@theme'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 
-import AofBg from './assets/aof-bg.svg'
-import AofDarkBg from './assets/aof-dark-bg.svg'
-
 import { AofListItemProps, HomeAllInOrFoldGamesItemInterface } from './aof-game-list-item.props'
-import { AOF_SVG_HEIGHT, AOF_SVG_WIDTH, makeStyles } from './aof-game-list-item.styles'
+import { makeStyles } from './aof-game-list-item.styles'
 import { FadeInLeft } from 'react-native-reanimated'
 import { useStores } from '@models'
+import { CARD_BORDER_RADIUS, CARD_HEIGHT } from '../../cash-games/cash-game-list-item/cash-game-list-item.styles'
+import { CustomLinearGradient } from '../../../custom-linear-gradient'
 
 const getBlindsText = (item: HomeAllInOrFoldGamesItemInterface) => {
   if (item) {
@@ -72,7 +71,13 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { item, onPress, onLongPress, activeTableCount = 0 } = props
+  const {
+    item,
+    onPress,
+    onLongPress,
+    activeTableCount = 0,
+    containerStyle,
+  } = props
 
   const {
     gameId = 0,
@@ -81,6 +86,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     coinType = COIN_TYPE.CASH,
     configId,
     roomName,
+    imageUrl,
   } = item
 
   const store = useStores()
@@ -125,30 +131,36 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
   ]
 
   return (
-    <Container
-      testID={`games-lobby-aof-item-${roomName}`}
-      useRn={false}
-      entering={FadeInLeft.springify()}
-      onPress={onItemPress}
-      onLongPress={onItemLongPress}
-      style={styles.Container}
-    >
-      { isDark
-        ? <AofDarkBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
-        : <AofBg width={AOF_SVG_WIDTH} height={AOF_SVG_HEIGHT} style={styles.AofBg} />
-      }
-      {!Device.isRelease && showDebugInfo ? <CustomFastText style={styles.TestLabel}>{roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}</CustomFastText> : null}
-      <CustomImage resizeMode={'contain'} style={styles.AofImageRight} source={images['image_aof_fold_tile']} />
-      <CustomImage resizeMode={'contain'} style={styles.AofImageLeft} source={images['image_aof_allin_tile']} />
-      <View style={styles.Row}>
+    <CustomShadowedView>
+      <Container
+        testID={`games-lobby-aof-item-${roomName}`}
+        useRn={false}
+        entering={FadeInLeft.springify()}
+        onPress={onItemPress}
+        onLongPress={onItemLongPress}
+        style={[styles.Container, containerStyle]}
+      >
+        <CustomLinearGradient
+          style={styles.AofLG}
+          colors={[colors.palette.redCDD, colors.palette.blueDCF]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+        />
+        <View style={styles.AofBorder} />
+        {!Device.isRelease && showDebugInfo ? (
+          <CustomFastText style={styles.TestLabel}>
+            {roomName} || {configId} || {coinType === COIN_TYPE.CASH ? 'Cash' : 'Play Chips'}
+          </CustomFastText>
+        ) : null}
         <View style={styles.ContentContainer}>
           {dataItems.map((dataItem) => (
             <DataItem key={dataItem.key} {...dataItem} styles={styles} roomName={roomName}/>
           ))}
         </View>
-      </View>
-      <GameTypeBadge gameId={gameId} styles={styles} />
-    </Container>
+        <CustomImage source={images.image_aof_tag} style={styles.AofTag} />
+        <GameTypeBadge gameId={gameId} styles={styles} />
+      </Container>
+    </CustomShadowedView>
   )
 }
 

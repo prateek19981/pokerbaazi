@@ -18,15 +18,12 @@ interface HowToPlayTileProps {
 }
 
 export const HowToPlayTile: React.FunctionComponent<HowToPlayTileProps> = (props) => {
-  const {
-    onPress,
-    containerStyle,
-    width = Device.screenWidth - 32,
-    source = 'UNKNOWN',
-  } = props
+  const { onPress, containerStyle, width = Device.screenWidth - 32, source = 'UNKNOWN' } = props
+
   const store = useStores()
   const navigation = useNavigation()
   const height = width * (210 / 990)
+
   const onContainerPress = () => {
     if (onPress) {
       onPress()

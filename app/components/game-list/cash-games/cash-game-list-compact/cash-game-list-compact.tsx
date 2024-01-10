@@ -76,8 +76,8 @@ export const CashGameListCompact: FunctionComponent<CashGameListCompactProps> = 
     )
   }, [beginnerGameList])
 
-  const onScrollListener = useRef((e: NativeSyntheticEvent<NativeScrollEvent>) => {
-    const newScrollXPosition = e?.nativeEvent?.contentOffset?.x
+  const onScrollListener = useRef((event: { contentOffset: { x: number } }) => {
+    const newScrollXPosition = event.contentOffset.x
     if (newScrollXPosition !== scrollXPosition.current) {
       animatedValue.setValue(newScrollXPosition)
       scrollXPosition.current = newScrollXPosition

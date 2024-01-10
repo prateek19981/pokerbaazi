@@ -9,6 +9,7 @@ import { translate } from "@translate"
 import { useStores } from "@models"
 import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE, TourneyType } from '@constants'
 import { config } from "@config"
+import { SVGS } from '@assets'
 
 import { CustomFlashList } from "../../custom-flash-list"
 import { SngListCompact } from "../../sng"
@@ -20,12 +21,11 @@ import { CustomLinearGradient } from "../../custom-linear-gradient"
 import { TinyCarouselReanimated } from "../../carousel-reanimated"
 import { Icon } from '../../icon'
 
-import SectionRedirection from "../../common-assets/section-redirection.svg"
+import { MyRegisteredTourneyListCompact } from '../my-registered-tourney-list-compact'
 
 import { FILTERS_CONTAINER_HEIGHT } from "../../../screens/home-tourney/home-tourney.styles"
 import { TourneysListProps } from "./tourney-list.props"
 import { makeStyles } from "./tourney-list.styles"
-import { MyRegisteredTourneyListCompact } from '../my-registered-tourney-list-compact'
 
 enum TITLE {
   MY_TOURNEY = -3,
@@ -106,7 +106,7 @@ const SngListComponent = observer((props: any) => {
         <CustomTouchableOpacity testID="games-lobby-tournaments-sng-view-all" onPress={onHeaderPress}>
           <View style={styles.SectionHeaderRedirectionContainer}>
             <CustomFastText style={styles.SectionRedirectionText}>View All</CustomFastText>
-            <SectionRedirection fill={colors.inverseBlackWhiteColor} width={20} />
+            <SVGS.ArrowLongRight fill={colors.inverseBlackWhiteColor} width={20} />
           </View>
         </CustomTouchableOpacity>
       </View>

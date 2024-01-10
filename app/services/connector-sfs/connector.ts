@@ -911,22 +911,23 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   handleUserJoinedRooms(serverRoomSetMap) {
-    const userJoinedLobbies = {}
-    const uniqueLobbyNames = new Set<string>()
-    const userJoinedTables = []
-    Object.keys(serverRoomSetMap).forEach((serverAddress) => {
-      if (serverRoomSetMap[serverAddress].length > 0) {
-        serverRoomSetMap[serverAddress].forEach(({ roomName, roomProperties }) => {
-          const [address] = serverAddress.split(';')
-          if (roomName && roomName.includes('Lobby_ZOOM_')) {
-            if (!userJoinedLobbies[address]) {
-              userJoinedLobbies[address] = [roomName]
+    try {
+      const userJoinedLobbies = {}
+      const uniqueLobbyNames = new Set<string>()
+      const userJoinedTables = []
+      Object.keys(serverRoomSetMap).forEach((serverAddress) => {
+        if (serverRoomSetMap[serverAddress].length > 0) {
+          serverRoomSetMap[serverAddress].forEach(({ roomName, roomProperties }) => {
+            const [address] = serverAddress.split(';')
+            if (roomName && roomName.includes('Lobby_ZOOM_')) {
+              if (!userJoinedLobbies[address]) {
+                userJoinedLobbies[address] = [roomName]
+              } else {
+                userJoinedLobbies[address].push(roomName)
+              }
+              uniqueLobbyNames.add(roomName)
             } else {
-              userJoinedLobbies[address].push(roomName)
-            }
-            uniqueLobbyNames.add(roomName)
-          } else {
-            if (!roomManager.getRoomUsingRoomId(roomName)) {
+              if (!roomManager.getRoomUsingRoomId(roomName)) {
               if (!roomProperties) {
                 roomProperties = JSON.parse(this.sfs.getRoomByName(roomName).getVariable("GameRoomProperties")?.value ?? null)
               }
@@ -938,51 +939,59 @@ export class SfsConnector extends SfSBaseConnector {
                 numberOfSeats: roomProperties?.tableSize || roomProperties?.maxSize,
                 coinTypeId: roomProperties?.coinTypeId || roomProperties?.coinType
               })
+              }
             }
-          }
-        })
-      }
-    })
-    Logger.info('userJoinedLobbies', userJoinedLobbies)
-    Logger.info('userJoinedTables', userJoinedTables)
+          })
+        }
+      })
+      Logger.info('userJoinedLobbies', userJoinedLobbies)
+      Logger.info('userJoinedTables', userJoinedTables)
 
-    roomManager.getAllRooms().forEach((room) => {
-      if (!uniqueLobbyNames.has(room.lobbyName) && room.gameType === GAME_TYPE.ZOOM_GAME) {
-        room.roomHandler.fireAnimationEvent('table-closed', {})
-      }
-    })
-    this.emit('join-zoom-lobby', { userJoinedLobbies })
+      roomManager.getAllRooms().forEach((room) => {
+        if (!uniqueLobbyNames.has(room.lobbyName) && room.gameType === GAME_TYPE.ZOOM_GAME) {
+          room.roomHandler.fireAnimationEvent('table-closed', {})
+        }
+      })
 
-    this.autoOpenTables(userJoinedTables)
+      this.emit('join-zoom-lobby', { userJoinedLobbies })
+      this.autoOpenTables(userJoinedTables)
+
+    } catch (err) {
+      Logger.error('ERROR IN [handleUserJoinedRooms]', err)
+    }
   }
 
   /**
  * Handles auto opening and reconnection of user joined tables other than flash for new game server
  */
   autoOpenTables(joinedTables:Array<{serverAddress:string, tableName:string, lobbyId:number, gameId:number, numberOfSeats:number, coinTypeId:number}>) {
-    joinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
-      const result = {
-        table: null,
-        error: null,
-      }
-      const uniquePlayerId = Date.now()
+    try {
+      joinedTables.filter(table => table.lobbyId !== LOBBY_ID.ZOOM_GAME).forEach((table) => {
+        const result = {
+          table: null,
+          error: null,
+        }
+        const uniquePlayerId = Date.now()
 
-      result.table = {
-        uniquePlayerId,
-        isSuccess: true,
-        lobbyId: table.lobbyId,
-        isZoom: false,
-        id: String(uniquePlayerId) + uuid(),
-        roomId: table.tableName,
-        serverAddress: table.serverAddress || '',
-        newGameEngine: true,
-        gameId: table.gameId || 1,
-        numberOfSeats: table.numberOfSeats,
-        coinTypeId: table.coinTypeId,
-        isAutoOpen: true,
-      }
-      this.fireLobbyDataEvent('go-to-table', result)
-    })
+        result.table = {
+          uniquePlayerId,
+          isSuccess: true,
+          lobbyId: table.lobbyId,
+          isZoom: false,
+          id: String(uniquePlayerId) + uuid(),
+          roomId: table.tableName,
+          serverAddress: table.serverAddress || '',
+          newGameEngine: true,
+          gameId: table.gameId || 1,
+          numberOfSeats: table.numberOfSeats,
+          coinTypeId: table.coinTypeId,
+          isAutoOpen: true,
+        }
+        this.fireLobbyDataEvent('go-to-table', result)
+      })
+    } catch (err) {
+      Logger.error('ERROR IN [autoOpenTables]', err)
+    }
   }
 
   public closeExtraTables(zoomConfigId : string|number, userTables: any[]) {

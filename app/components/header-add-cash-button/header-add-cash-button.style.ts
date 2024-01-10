@@ -1,38 +1,9 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
-  LoaderContainer: {
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center'
-  } as ViewStyle,
 
-  AddIconWrapper: {
-    height: 14,
-    width: 14,
-    borderRadius: 7,
-    backgroundColor:
-    colors.palette.green22,
-    justifyContent: 'center',
-    alignItems: 'center'
-  } as ViewStyle,
-
-  AmountText: {
-    color: colors.inverseBlackWhiteColor,
-    marginRight: 2,
-    fontSize: 12,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  AddCashText: {
-    color: colors.inverseBlackWhiteColor,
-    marginRight: 2,
-    fontSize: 10,
-    fontFamily: fonts.regular,
-  } as TextStyle,
-
-  AddCashButton: {
+  Container: {
     borderRadius: 20,
     backgroundColor: colors.palette.transparent,
     justifyContent: 'space-between',
@@ -40,19 +11,34 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     marginRight: 5,
     paddingHorizontal: 5,
-    width: 70,
-    height: 26
+    minWidth: 120,
   } as ViewStyle,
 
-  AddChipsButton: {
-    borderRadius: 20,
-    backgroundColor: colors.palette.blue99F,
+  WalletImage: {
+    height: 20,
+    width: 20,
+    marginTop: -2,
+    marginEnd: 5,
+  } as ImageStyle,
+
+  AmountContainer: {
+    justifyContent: 'center',
     alignItems: 'center',
-    justifyContent: 'space-between',
-    flexDirection: 'row',
-    marginRight: 5,
-    paddingEnd: 5,
-    width: 85,
+    minWidth: 70,
+  } as TextStyle,
+
+  AmountText: {
+    color: colors.palette.white,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  AddIconWrapper: {
+    borderRadius: 7,
+    backgroundColor: colors.palette.white,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: 5,
   } as ViewStyle,
 
   ChipIcon: {
@@ -66,10 +52,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     height: 32,
     width: 24,
-  },
-
-  IconWallet: {
     marginRight: 20,
     marginLeft: 18,
-  },
+  } as ViewStyle,
+
 })

@@ -1,20 +1,47 @@
 import React, { memo, ReactNode, useRef } from 'react'
-import { View } from 'react-native'
+import { StatusBarProps, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
+import { HeaderProps } from '@components'
 import { colors, commonStyles, useTheme } from '@theme'
 import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent, PLOTLINE_EVENTS } from '@utils'
-import { useStores } from '@models'
+import { StoreRef, useStores } from '@models'
 
 import { Header } from '../rn-elements/rn-elements'
 import { IconAvatar } from '../icon-avatar/icon-avatar'
 import { IconHeader } from '../icon-header/icon-header'
 import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 
-import { ScreenHeaderProps } from './screen-header.props'
 import { makeStyles } from './screen-header.styles'
 import { CustomLinearGradient } from '../custom-linear-gradient'
+
+export interface ScreenHeaderProps extends HeaderProps {
+  title?: string
+  showBackButton?: boolean
+  onBackButtonPress?: () => void
+  avatarImage?: any
+  showUsername?: boolean
+  onUserAvatarPress?: () => void
+  showTitleDropDown?: boolean
+  backButtonColor?: string
+  titleColor?: string
+  barStyle?: any
+  isModal?: boolean
+  isLinearGradient?: boolean
+  linearGradientProps?: object
+  titleIcon?: string
+  statusBarProps?: StatusBarProps
+}
+
+const DefaultStatusBarProps: StatusBarProps = {
+  animated: false,
+  hidden: false,
+  barStyle: 'light-content',
+  translucent: true,
+  networkActivityIndicatorVisible: true,
+  showHideTransition: 'fade'
+}
 
 const BackButtonComponent = ({ backButtonColor, onBackButtonPress, isModal, styles }) => {
   return (<IconHeader
@@ -76,19 +103,19 @@ const UserAvatarComponent = observer((props: any) => {
   const { userNickname, totalPlayers } = store.AuthStore
 
   return (
-    <CustomTouchableOpacity testID='left-drawer-avatar'
-      style={[styles.UserAvatarComponentContainer, leftContainerStyle]}
-      onPress={onAvatarPress}>
+    <CustomTouchableOpacity testID='left-drawer-avatar' style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
       <IconAvatar icon={avatarImage} showRing={true} style={styles.IconAvatar} />
       {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       {showUsername &&
         <View style={styles.UserNameContainer}>
           <CustomText style={styles.UserNicknameText} numberOfLines={1}>{userNickname}</CustomText>
           {!Device.isSchool && totalPlayers && totalPlayers > 100
-            ? <View style={styles.OnlinePlayerCountContainer}>
-              <View style={styles.OnlineIcon} />
-              <CustomText style={styles.OnlinePlayerCount} numberOfLines={1}>{totalPlayers} Online</CustomText>
-            </View> : <></>
+            ? (
+              <View style={styles.OnlinePlayerCountContainer}>
+                <View style={styles.OnlineIcon} />
+                <CustomText style={styles.OnlinePlayerCount} numberOfLines={1}>{totalPlayers} Online</CustomText>
+              </View>
+              ) : <></>
           }
         </View>
       }
@@ -118,7 +145,6 @@ const HeaderLeftComponent = observer((props: any) => {
     ((avatarImage && !Device.isFull) && <FreeUserAvatarComponent onAvatarPress={onAvatarPress} isUsernameChangeAllowed={isUsernameChangeAllowed} {...props} />) ||
     (avatarImage && <UserAvatarComponent onAvatarPress={onAvatarPress} isUsernameChangeAllowed={isUsernameChangeAllowed} {...props} />) ||
     (showBackButton && <BackButtonComponent backButtonColor={backButtonColor} onBackButtonPress={onBackButtonPress || navigation.goBack} isModal={isModal} styles={styles}/>)
-
   )
 })
 
@@ -130,23 +156,20 @@ const HeaderRightComponent = ({ styles, rightComponent }) => (
 
 const HeaderCenterComponent = ({ styles, title, titleIcon }) => {
 
-  const navigation = useNavigation()
-
   if (titleIcon) {
-    return <View
-      style={styles.CenterContainer}
-      >
-      <CustomImage style={styles.HeaderIcon} source={images[titleIcon]} height={35} width={35} />
-      <CustomText style={commonStyles.HeaderTitle}>{title}</CustomText>
-    </View>
+    return (
+      <View style={styles.CenterContainer}>
+        <CustomImage style={styles.HeaderIcon} source={images[titleIcon]} height={35} width={35} />
+        <CustomText style={commonStyles.HeaderTitle}>{title}</CustomText>
+      </View>
+    )
   }
 
   return (
     <CustomTouchableOpacity disabled={!Device.isFull}
       style={styles.CenterContainer}
       onPress={() => {
-        AudioPlayer.playClickSound()
-        navigation.navigate('HomeNavigationModal', { activeRoute: title })
+        StoreRef.store.AppStateStore.setShowAllGamesModal(true)
       }}>
       <CustomText style={commonStyles.HeaderTitle}>{title}</CustomText>
       {Device.isFull && <View style={styles.Triangle} />}
@@ -176,7 +199,8 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = observ
     isModal = false,
     isLinearGradient = false,
     linearGradientProps = {},
-    titleIcon = null
+    titleIcon = null,
+    statusBarProps = DefaultStatusBarProps
   } = props
 
   return (
@@ -189,6 +213,7 @@ const ScreenHeaderComponent: React.FunctionComponent<ScreenHeaderProps> = observ
         isModal && Device.isIOS ? styles.IosModalContainer : null,
         containerStyle
       ]}
+      statusBarProps={statusBarProps}
       leftComponent={leftComponent || <HeaderLeftComponent styles={styles} {...props} />}
       rightComponent={<HeaderRightComponent styles={styles} rightComponent={rightComponent} />}
       centerComponent={centerComponent || ((showTitleDropDown || titleIcon) && <HeaderCenterComponent styles={styles} title={title} titleIcon={titleIcon} />) || getTitleComponent(titleColor, title, styles)}

@@ -1,34 +1,20 @@
 import React, { useEffect, useRef, useState } from 'react'
-import {
-  CustomLottieView,
-  CustomPressable,
-  CustomText,
-  CustomView,
-  CustomLinearGradient,
-  Icon,
-  Tooltip,
-  CustomShimmerPlaceholder,
-  ShimmerType,
-} from '@components'
-import { makeStyles } from './missions-active-task-card.styles'
-import { useTheme } from '@theme'
-import CoinRupeeLottie from '../assets/coin-rupee.json'
-import { MissionsProgressBar } from '../missions-progress-bar/missions-progress-bar'
-import { translate } from '@translate'
-import { useNavigation } from '@react-navigation/native'
-import { useGameTableOpen } from '../../../screens/poker-tables/poker-table-main/utils/use-game-table-open'
 import { ActivityIndicator } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
+
+import { CustomLottieView, CustomPressable, CustomText, CustomView, CustomLinearGradient, Icon, Tooltip, CustomShimmerPlaceholder, ShimmerType } from '@components'
+import { getCountDownInDHMSFormat, COUNTDOWN_FORMAT, convertNumberToCommasKLC, trackEventCleverTap, TRACK_EVENTS, getTextHeight } from '@utils'
 import { toolTipProps, DefaultGradientColors, MissionsTimerShimmerPlaceholderColors } from '@constants'
+import { useTheme } from '@theme'
+import { translate } from '@translate'
 import { TimerService } from '@services'
 import { useStores } from '@models'
-import {
-  getCountDownInDHMSFormat,
-  COUNTDOWN_FORMAT,
-  convertNumberToCommasKLC,
-  trackEventCleverTap,
-  TRACK_EVENTS,
-  getTextHeight,
-} from '@utils'
+import { Lotties } from '@assets'
+
+import { useGameTableOpen } from '../../../screens/poker-tables/poker-table-main/utils/use-game-table-open'
+import { MissionsProgressBar } from '../missions-progress-bar'
+
+import { makeStyles } from './missions-active-task-card.styles'
 
 interface MissionsActiveTaskCardProps {
   id: number
@@ -180,7 +166,7 @@ export const MissionsActiveTaskCard = (props: MissionsActiveTaskCardProps) => {
         <CustomLinearGradient angle={90} useAngle={true} style={styles.CardBottom} colors={DefaultGradientColors}>
           <CustomView style={styles.InnerContainer}>
             <CustomView style={styles.CoinLottie}>
-              <CustomLottieView source={CoinRupeeLottie} autoPlay={true} loop={true} />
+              <CustomLottieView source={Lotties.CoinRupee} autoPlay={true} loop={true} />
             </CustomView>
             <CustomView>
               <CustomText style={styles.EarnText}>{translate(taskType === 'ftd' ? 'missions.winTextFTD' : 'missions.winText')}</CustomText>

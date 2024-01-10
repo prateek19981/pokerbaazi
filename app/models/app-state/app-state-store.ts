@@ -1,9 +1,10 @@
 import { flow, types } from 'mobx-state-tree'
-import { withRootStore } from '../extensions'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+
+import { TRACK_EVENTS, trackEventCleverTap, DATE_FORMAT, formatDate } from '@utils'
 import { ErrorHandler, Firestore, Logger } from '@services'
+
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
-import { DATE_FORMAT, formatDate } from '@baazi-games/js-common-utils'
+import { withRootStore } from '../extensions'
 
 const APP_SESSION_DURATION = 1800000
 
@@ -29,7 +30,6 @@ export const AppStateModel = types
     animatedHandHistoryIconShown: types.optional(types.boolean, false),
     lastSessionDate: types.optional(types.string, ''),
     isHowItWorksCardSeen: types.optional(types.boolean, false),
-    modalLastSeenTimestamp: types.optional(types.string, ''),
     isUserEligibleForMissions: types.optional(types.boolean, true),
     superHoldemStackInfoPopUpCount: types.optional(types.number, 0),
     lastNotificationShownTimestamp: types.optional(types.string, ''),
@@ -57,6 +57,7 @@ export const AppStateModel = types
     isDrawerOpen: false,
     tutorialCompleted: false,
     showNpsShortVideo: false,
+    showAllGamesModal: false,
     appLaunchChecksComplete: false,
     homeScreenNpsVideoSliderPlaying: false,
     homeScreenNpsVideoSliderLayout: {},
@@ -145,12 +146,11 @@ export const AppStateModel = types
     updateLastSessionDate: (newDate) => {
       self.lastSessionDate = newDate
     },
+
     setHowItWorksCardSeen: (value: boolean) => {
       self.isHowItWorksCardSeen = value
     },
-    updateModalLastSeenTimestamp: (value: string) => {
-      self.modalLastSeenTimestamp = value
-    },
+
     setShowHowToPlayPokerModal: (value: boolean) => {
       if (self.showHowToPlayPokerModal !== value) {
         self.showHowToPlayPokerModal = value
@@ -192,7 +192,7 @@ export const AppStateModel = types
         }
         yield Firestore.updateUserData({ appSessionCount: value })
       } catch (e) {
-        console.log(e)
+        ErrorHandler.log(e)
       }
     }),
 
@@ -217,7 +217,7 @@ export const AppStateModel = types
         }
         yield Firestore.updateUserData({ aofBuyInCount: value })
       } catch (e) {
-        console.log(e)
+        ErrorHandler.log(e)
       }
     }),
 
@@ -242,7 +242,7 @@ export const AppStateModel = types
         }
         yield Firestore.updateUserData({ aofStackInfoPopUpCount: value })
       } catch (e) {
-        console.log(e)
+        ErrorHandler.log(e)
       }
     }),
 
@@ -267,7 +267,7 @@ export const AppStateModel = types
         }
         yield Firestore.updateUserData({ superHoldemStackInfoPopUpCount: value })
       } catch (e) {
-        console.log(e)
+        ErrorHandler.log(e)
       }
     }),
 
@@ -386,33 +386,9 @@ export const AppStateModel = types
     setCurrentlyActiveListenerTutorial: (value: string) => {
       self.currentlyActiveListenerTutorial = value
     },
+
     setTutorialMiniJourneyEvent: (value: string) => {
       self.tutorialMiniJourneyEvent = value
-    },
-
-    shouldShowMissionsDailyTaskModal () {
-      if (self.modalLastSeenTimestamp) {
-        const newDate: any = new Date()
-        const lastDate: any = new Date(self.modalLastSeenTimestamp)
-        // Check for a new calendar day
-        const tempDate1: any = new Date(formatDate(newDate, DATE_FORMAT.YYYY_MM_DD))
-        const tempDate2: any = new Date(formatDate(lastDate, DATE_FORMAT.YYYY_MM_DD))
-        const differenceInMS = Math.abs(tempDate1 - tempDate2)
-        const diffInDays = Math.floor(differenceInMS / (1000 * 60 * 60 * 24))
-
-        // Check if minimum difference is 3 hours
-        const diffInMilliseconds = Math.abs(newDate - lastDate)
-        const diffInHours = Math.floor(diffInMilliseconds / (3600000))
-        if (diffInDays >= 1 && diffInHours >= 3) {
-          self.modalLastSeenTimestamp = new Date().toString()
-          return true
-        } else {
-          return false
-        }
-      } else {
-        self.modalLastSeenTimestamp = new Date().toString()
-        return true
-      }
     },
 
     setUserEligibilityForMissions (value: boolean) {
@@ -426,4 +402,11 @@ export const AppStateModel = types
     setBadBeatPageVisitCount: (value: number) => {
       self.badBeatPageVisitCount = value
     },
+
+    setShowAllGamesModal: (value: boolean) => {
+      if (self.showAllGamesModal !== value) {
+        self.showAllGamesModal = value
+      }
+    },
+
   }))

@@ -108,10 +108,13 @@ export const Lotties = {
   FooterMenuDark: require('./dot-lottie/footer-icons/footer-menu-dark.lottie'),
   FooterMenuLight: require('./dot-lottie/footer-icons/footer-menu-light.lottie'),
   FooterRefer: require('./dot-lottie/footer-icons/footer-refer.lottie'),
+  FooterPokerTv: require('./dot-lottie/footer-icons/footer-poker-tv.lottie'),
 
   /** Others */
   AppUpdates: require('./dot-lottie/update.lottie'),
   AppMaintenance: require('./dot-lottie/maintenance.lottie'),
   AppNoInternet: require('./dot-lottie/no-internet.lottie'),
 
+  Bell: require('./json/bell-lottie.json'),
+  CoinRupee: require('./json/coin-rupee.json'),
 }

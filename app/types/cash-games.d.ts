@@ -3,7 +3,7 @@ enum COIN_TYPE {
   CASH = 1
 }
 
-interface CashGameGroupType {
+type CashGameGroupType = {
   coinTypeId: COIN_TYPE
   newGameEngine?: boolean
   configId?: number

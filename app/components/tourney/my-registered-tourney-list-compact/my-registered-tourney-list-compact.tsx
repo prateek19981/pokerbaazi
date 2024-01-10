@@ -2,19 +2,19 @@ import React, { FunctionComponent, memo, useCallback, useMemo, useRef } from 're
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { useTheme } from '@theme'
-import { useStores } from '@models'
+import { SngListCompactItem, TourneyListItem } from '@components'
 import { TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { GameVariants, LOBBY_TYPE } from '@constants'
+import { useTheme } from '@theme'
+import { useStores } from '@models'
 import { config } from '@config'
+import { SVGS } from '@assets'
 
 import { CustomFastText, CustomTouchableOpacity } from '../../custom-native-components'
 import { CustomShimmerPlaceholder } from '../../custom-shimmer-placeholder'
 import { CustomHorizontalList } from '../../custom-horizontal-list'
 
 import { makeStyles } from './my-registered-tourney-list-compact.styles'
-import { SngListCompactItem, TourneyListItem } from '@components'
-import SectionRedirection from '../../common-assets/section-redirection.svg'
 
 interface MyRegisteredTourneyListCompactProps {
   showCustomScrollbar?: boolean
@@ -49,7 +49,7 @@ const SectionHeader = ({ onPress, title }) => {
       <CustomTouchableOpacity testID="games-lobby-tournaments-my-tournaments-view-all" onPress={onPress}>
         <View style={styles.SectionHeaderRedirectionContainer}>
           <CustomFastText style={styles.SectionRedirectionText}>View All</CustomFastText>
-          <SectionRedirection fill={colors.inverseBlackWhiteColor} width={20} />
+          <SVGS.ArrowLongRight fill={colors.inverseBlackWhiteColor} width={20} />
         </View>
       </CustomTouchableOpacity>
     </View>

@@ -1,4 +1,3 @@
-import { observer } from 'mobx-react-lite'
 import React, { useCallback } from 'react'
 
 import { CustomTouchableOpacity, Icon } from '@components'
@@ -25,7 +24,7 @@ export const TableHandHistoryButton: React.FunctionComponent<TableHandHistoryBut
 
   const handleHandHistory = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-    const { gameState } = table.c
+    const gameState = table?.c?.gameState
     trackCustomEventFirebase(TRACK_EVENTS.GAME_HAND_HISTORY_CLICKED, store.AuthStore,
       {
         miniGameTypeId: table?.gameId,
@@ -38,13 +37,13 @@ export const TableHandHistoryButton: React.FunctionComponent<TableHandHistoryBut
         isTournament: gameState?.isTourney,
         list_type: getGameNameFromGameState(gameState),
         game_type: table?.gameId,
-        table_id: table.id,
+        table_id: table?.id,
       },
     )
     sharedComponents.handHistory.current && sharedComponents.handHistory.current.show()
   }, [])
 
-  if (table.isTableClosed || table.isTutorial) {
+  if (!table || table?.isTableClosed || table?.isTutorial) {
     return null
   } else {
     return (

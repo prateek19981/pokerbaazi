@@ -101,7 +101,7 @@ const userActions = (self) => ({
       if (activeTarget) {
         self.personalisedModalTargetIdToBeSeen = activeTarget?.targetId
         self.personalisedTargetModalData = activeTarget
-        self.isPersonalisedTargetModalSeen = activeTarget.isSeen
+        self.isPersonalisedTargetModalSeen = false
         self.isModalDataLoading = false
       }
     }

@@ -3,6 +3,7 @@ export const cashierConfig = {
   bannedState: ['Andhra Pradesh', 'Assam', 'Gujarat', 'Odisha', 'Telangana'],
   suggestedAddCashAmounts: [1000, 3000, 5000],
   isCommissionWithdrawEnabled: false,
+  showFTDBanner: true,
   messages: {
     commissionDescription: 'This represents the amount of withdrawable rewards received, subject to 30% TDS.\nThis can also be transferred to your cash',
     commissionEnterAmountDescription: 'You can either withdraw all with 30% tds or transfer to poker wallet',

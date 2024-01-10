@@ -72,7 +72,7 @@ const dropDownDataFree = [
 
 const finalDropDownData = Device.isFull ? dropDownData : dropDownDataFree
 
-export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = props => {
+export const HomePracticeGames = props => {
   const showAvatar = Device.isSchool || props?.route?.params?.from === 'Lobby'
   const navigation = useNavigation()
   const store = useStores()
@@ -80,7 +80,6 @@ export const HomePracticeGames: FunctionComponent<HomePracticeGamesProps> = prop
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  StatusBar.setBarStyle('light-content', false)
 
   const renderPopover = () => (
     <View style={styles.DropDownContentContainer}>

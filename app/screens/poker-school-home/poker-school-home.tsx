@@ -19,7 +19,7 @@ import {
   PokerSchoolQuizCard,
   ScreenHeader,
   SwipeModal,
-  UpdateUsernameTileView,
+  UpdateUsernameBanner,
 } from '@components'
 import {
   AppHaptics,
@@ -48,7 +48,7 @@ import ReminderSuccess from './assets/reminder-success.svg'
 
 import { HOME_BANNERS_MARGIN_H, makeStyles } from './poker-school-home.styles'
 import { ErrorHandler } from '@services'
-import SectionRedirection from '../lobby-home/assets/section-redirection.svg'
+import { SVGS } from '@assets'
 
 export interface SchoolHomeProps {}
 
@@ -537,7 +537,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
                     {section.sectionRedirection?.redirectionText}
                   </CustomText>
                 }
-                <SectionRedirection
+                <SVGS.ArrowLongRight
                   fill={homeConfigTheme.redirectionIconStyle.fill ? homeConfigTheme.redirectionIconStyle.fill : '#000'}
                   width={homeConfigTheme.redirectionIconStyle.width ? homeConfigTheme.redirectionIconStyle.width : 20}/>
               </Animated.View>
@@ -578,7 +578,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
           if (isUsernameChangeAllowed && userNickname) {
             return (
               <View key={`section-${section.key}-${index}`} style={styles.SectionContainer} onTouchEnd={() => { AudioPlayer.playClickSound() }}>
-                <UpdateUsernameTileView/>
+                <UpdateUsernameBanner/>
               </View>
             )
           }

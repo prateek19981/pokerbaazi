@@ -90,8 +90,8 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
       big_blind: gameState?.gameBigBlind,
       list_type: getGameNameFromGameState(gameState),
       game_type: miniGamesTypeId,
-      table_id: table.id,
-      hand_id: gameState.gameHandId,
+      table_id: table?.id,
+      hand_id: gameState?.gameHandId,
     },)
     if (store.NavigationState.currentRouteName !== 'Home') {
       navigation.dispatch(StackActions.popToTop())

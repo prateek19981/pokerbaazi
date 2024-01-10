@@ -1,13 +1,17 @@
 import React, { useState } from 'react'
+import { ActivityIndicator } from 'react-native'
+
 import { CustomImage, CustomPressable, CustomText, CustomView, GradientText } from '@components'
-import { makeStyles } from './missions-total-earned-reward-card.styles'
+import { defaultCashGameTableConfig, DefaultTextGradientColors } from '@constants'
 import { useTheme, fonts, colors } from '@theme'
 import { images, convertNumberToCommasKLC } from '@utils'
 import { translate } from '@translate'
-import { useGameTableOpen } from '../../../screens/poker-tables/poker-table-main/utils/use-game-table-open'
-import { ActivityIndicator } from 'react-native'
 import { useStores } from '@models'
-import { defaultCashGameTableConfig, DefaultTextGradientColors } from '@constants'
+
+import { useGameTableOpen } from '../../../screens/poker-tables/poker-table-main/utils/use-game-table-open'
+
+import { makeStyles } from './missions-total-earned-reward-card.styles'
+
 interface MissionsTotalEarnedRewardCardProps {
   onActionPress?: FunctionType
   cardVariant: 'default' | 'home' | 'missions'

@@ -5,11 +5,11 @@ import { Alert, ScrollView, View } from 'react-native'
 import Share from 'react-native-share'
 
 import { CustomImage, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, Icon, Switch, TABS_TYPE } from '@components'
+import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device, debugNotificationPermissionGranted } from '@utils'
 import { config } from '@config'
 import { SnackbarStatus } from '@constants'
 import { useStores } from '@models'
-import { deeplinkNavigate, images, Storage, REDIRECTION_TYPE, Device, debugNotificationPermissionGranted } from '@utils'
-import { ApiService, CleverTap, config as apiConfig, Logger, UpdateAppIcon } from '@services'
+import { CleverTap, config as apiConfig, Logger, UpdateAppIcon } from '@services'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 
@@ -18,13 +18,11 @@ import { makeStyles } from './app-debug.styles'
 
 interface MenuItem extends DeeplinkNavigationDataType {
   disabled?: boolean
-  type?: string
   key?: string
   onPress?: FunctionType
   title?: string
   subTitle?: string
   value?: boolean
-  redirectionParams?: { redirectionUrl: string }
 }
 
 export const AppDebug = observer(() => {
@@ -63,11 +61,16 @@ export const AppDebug = observer(() => {
     store.DebuggerStore.setShowNetworkLogs(true)
   }).current
 
+  const handleOpenPokerRush = useRef(() => {
+    store.DebuggerStore.setShowDebugModal(false)
+    navigation.navigate('PokerPuzzle')
+  }).current
+
   const onPressMoM3 = useRef(() => {
     store?.AppStateStore?.isM0M3User
       ? store?.AppStateStore?.setAppSessionCount(1000)
       : store?.AppStateStore?.setAppSessionCount(0)
-    store?.AppStaticConfigStore?.fetchAppStaticConfig()
+    store?.AppStaticConfigStore?.fetchAppStaticConfig(true, store.AppStateStore.userSessionType)
   }).current
 
   const onPressWelcomeScreenShow = () => {
@@ -313,6 +316,12 @@ export const AppDebug = observer(() => {
       redirectionParams: { redirectionUrl: 'Storybook' }
     },
     {
+      key: 'poker-rush',
+      type: 'navigation',
+      title: 'Poker Rush',
+      onPress: handleOpenPokerRush,
+    },
+    {
       key: 'network-logs',
       type: 'navigation',
       title: 'Network Logs',
@@ -547,7 +556,7 @@ export const AppDebug = observer(() => {
 
   const onPressAppSessionCountSave = () => {
     store.AppStateStore.setAppSessionCount(Number(appSessionCountValueRef.current))
-    store.AppStaticConfigStore.fetchAppStaticConfig()
+    store.AppStaticConfigStore.fetchAppStaticConfig(true, store.AppStateStore.userSessionType)
   }
 
   const onPressFlopFlipSave = () => {

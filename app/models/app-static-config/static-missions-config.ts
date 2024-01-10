@@ -41,12 +41,6 @@ export const missionsConfig = {
       content: 'Yes, you can complete multiple missions to claim multiple rewards. All you have to do is successfully complete the mission within the given time duration.',
     }
   ],
-  homeScreenBanner: {
-    homeBannerOrder: 3.1,
-    showBannerOnHome: false,
-    showBannerOnCashier: false,
-    key: 'MISSIONS_HOME_BANNER',
-  },
   mSiteRedirectionParams: {
     redirectionType: 'WEBLINK',
     redirectionParams: {

@@ -20,6 +20,8 @@ export const IconFooterTab: React.FunctionComponent<IconFooterTabProps> = observ
   const { tabItem, focused, style, isLottie = false } = props
   const { isDark } = useTheme()
 
+  const isRealDark = [FooterTabsMain.PokerTV.key, FooterTabsMain.PokerShots.key].includes(tabItem.key) || isDark
+
   const store = useStores()
   const { isAppMinimized } = store
   const currentRouteName = store.NavigationState.currentRouteName
@@ -28,7 +30,10 @@ export const IconFooterTab: React.FunctionComponent<IconFooterTabProps> = observ
   const showLottie = (focused && isLottie && !isAppMinimized && playLottie)
 
   if (!showLottie) {
-    return <IconFooter icon={tabItem.icon} active={focused} style={style} />
+    if (tabItem.key === FooterTabsMain.PokerTV.key) {
+      return <IconFooter icon={tabItem.icon} active={focused} style={style} size={23} isDarkTheme={isRealDark} />
+    }
+    return <IconFooter icon={tabItem.icon} active={focused} style={style} isDarkTheme={isRealDark} />
   }
 
   let lottieIcon
@@ -36,17 +41,17 @@ export const IconFooterTab: React.FunctionComponent<IconFooterTabProps> = observ
   let lottieSpeed = 1
   switch (tabItem.key) {
     case FooterTabsMain.Home.key:
-      lottieIcon = isDark ? Lotties.FooterHomeDark : Lotties.FooterHomeLight
+      lottieIcon = isRealDark ? Lotties.FooterHomeDark : Lotties.FooterHomeLight
       lottieSpeed = 1.7
       lottieStyle = styles.LottieHome
       break
     case FooterTabsMain.More.key:
-      lottieIcon = isDark ? Lotties.FooterMenuDark : Lotties.FooterMenuLight
+      lottieIcon = isRealDark ? Lotties.FooterMenuDark : Lotties.FooterMenuLight
       lottieStyle = styles.LottieMore
       lottieSpeed = 4
       break
     case FooterTabsMain.Cashier.key:
-      lottieIcon = isDark ? Lotties.FooterCashierDark : Lotties.FooterCashierLight
+      lottieIcon = isRealDark ? Lotties.FooterCashierDark : Lotties.FooterCashierLight
       lottieStyle = styles.LottieCashier
       lottieSpeed = 2
       break
@@ -54,6 +59,11 @@ export const IconFooterTab: React.FunctionComponent<IconFooterTabProps> = observ
       lottieIcon = Lotties.FooterRefer
       lottieStyle = styles.LottieReferral
       lottieSpeed = 1.5
+      break
+    case FooterTabsMain.PokerTV.key:
+      lottieIcon = Lotties.FooterPokerTv
+      lottieStyle = styles.LottiePokerTv
+      lottieSpeed = 2.2
   }
 
   if (!lottieIcon) {

@@ -1,21 +1,63 @@
 import { flow, types } from 'mobx-state-tree'
+
+import { Logger, TRACK_EVENTS, trackEventCleverTap, DATE_FORMAT, formatDate } from '@utils'
+import { TOURNEY_TYPE } from '@constants'
 import { Api } from '@services'
 
 import { withRootStore } from '../extensions/with-root-store'
-import { Logger, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { TOURNEY_TYPE } from '@constants'
+
+const transformMissionItem = (missionItem) => {
+  return {
+    id: missionItem.id,
+    title: missionItem.title,
+    description: missionItem.description,
+    bigBlind: missionItem.big_blind,
+    taskType: missionItem.task_level,
+    rewardType: missionItem.reward_type,
+    rewardsAmount: missionItem.rewards_amount || 0,
+    endTime: missionItem.end_time,
+    targetValue: missionItem.target_value || 0,
+    currentProgress: missionItem.current_progress || 0,
+    cashGameTypeId: missionItem.cash_game_type_id,
+    miniGamesTypeId: missionItem.mini_game_type_id,
+    minShieldScore: missionItem.min_shield_score,
+    tournamentTypeId: missionItem.tournament_type_id
+  }
+}
 
 const missionsActions = (self) => ({
 
-  handleDailyTaskModalDisplay: (show = false) => {
-    if (show) {
-      const shouldModalBeVisible = self.rootStore.AppStateStore.shouldShowMissionsDailyTaskModal()
-      if (shouldModalBeVisible) {
-        self.showDailyTaskModal = true
+  shouldShowMissionsDailyTaskModal () {
+    if (self.modalLastSeenTimestamp) {
+      const newDate: any = new Date()
+      const lastDate: any = new Date(self.modalLastSeenTimestamp)
+      // Check for a new calendar day
+      const tempDate1: any = new Date(formatDate(newDate, DATE_FORMAT.YYYY_MM_DD))
+      const tempDate2: any = new Date(formatDate(lastDate, DATE_FORMAT.YYYY_MM_DD))
+      const differenceInMS = Math.abs(tempDate1 - tempDate2)
+      const diffInDays = Math.floor(differenceInMS / (1000 * 60 * 60 * 24))
+
+      // Check if minimum difference is 3 hours
+      const diffInMilliseconds = Math.abs(newDate - lastDate)
+      const diffInHours = Math.floor(diffInMilliseconds / (3600000))
+      if (diffInDays >= 1 && diffInHours >= 3) {
+        self.modalLastSeenTimestamp = new Date().toString()
+        return true
+      } else {
+        return false
       }
     } else {
-      self.showDailyTaskModal = false
+      self.modalLastSeenTimestamp = new Date().toString()
+      return true
     }
+  },
+
+  setShowDailyTaskModal: (value : boolean) => {
+    self.showDailyTaskModal = value && self.shouldShowMissionsDailyTaskModal()
+  },
+
+  setShowDailyTaskNudge: (value: boolean) => {
+    self.showDailyTaskNudge = value
   },
 
   fetchActiveMissions: flow(function* () {
@@ -23,7 +65,8 @@ const missionsActions = (self) => ({
       const apiResp = yield Api.getActiveMissions()
       self.activeMissions = apiResp.msg
       if (self.activeMissions?.missions.length) {
-        self.handleDailyTaskModalDisplay(true)
+        self.setShowDailyTaskModal(true)
+        self.showDailyTaskModal && self.setShowDailyTaskNudge(true)
       }
     } catch (error) {
       Logger.log(error)
@@ -39,30 +82,9 @@ const missionsActions = (self) => ({
     }
   }),
 
-  transformMissionItem: (missionItem) => {
-    return {
-      id: missionItem.id,
-      title: missionItem.title,
-      description: missionItem.description,
-      bigBlind: missionItem.big_blind,
-      taskType: missionItem.task_level,
-      rewardType: missionItem.reward_type,
-      rewardsAmount: missionItem.rewards_amount || 0,
-      endTime: missionItem.end_time,
-      targetValue: missionItem.target_value || 0,
-      currentProgress: missionItem.current_progress || 0,
-      cashGameTypeId: missionItem.cash_game_type_id,
-      miniGamesTypeId: missionItem.mini_game_type_id,
-      minShieldScore: missionItem.min_shield_score,
-      tournamentTypeId: missionItem.tournament_type_id
-    }
-  },
-
   addMissionAssignedViaPusher: (data: any[]) => {
     if (data.length) {
-      data.forEach((item) => {
-        self.activeMissions?.missions.push(self.transformMissionItem(item))
-      })
+      data.forEach((item) => self.activeMissions?.missions.push(transformMissionItem(item)))
     }
     self.activeMissions = Object.assign({}, self.activeMissions)
   },
@@ -156,15 +178,37 @@ const missionsActions = (self) => ({
       }
     }
   },
+
   removeAchievedMission: (missionId: number) => {
     self.activeMissions.missions = self.activeMissions.missions.filter(item => item.id !== missionId)
+  },
+
+})
+
+const missionsViews = (self: InstanceType<any>) => ({
+
+  get isMissionEnabledForUser() {
+    return (
+      self.rootStore.AppStaticConfigStore?.missionsConfig?.missionsEnabled &&
+      self.rootStore.AppStateStore.isUserEligibleForMissions &&
+      !self.rootStore.UserStore.isPersonalisedTargetAvailable
+    )
+  },
+
+  get isMissionNudgeActive() {
+    return self.isMissionEnabledForUser && !self.showDailyTaskModal && self.showDailyTaskNudge
   }
+
 })
 
 export const MissionsModel = types
-  .model('MissionsStore')
+  .model('MissionsStore', {
+    showDailyTaskNudge: types.optional(types.boolean, false),
+    modalLastSeenTimestamp: types.optional(types.string, '')
+  })
   .extend(withRootStore)
   .actions(missionsActions)
+  .views(missionsViews)
   .volatile(() => ({
     activeMissions: {},
     rewardsWon: {},

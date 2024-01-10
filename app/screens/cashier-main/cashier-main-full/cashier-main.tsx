@@ -209,7 +209,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   } = store.CashierStore
 
   const { bonusExpiry = '', isBonusApplicable = false } = postSignupBonusCode
-  const showFtdTile = !ftdBonus.ftdStatus && store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier
+  const showFtdTile = !ftdBonus.ftdStatus && store.AppStaticConfigStore.cashierConfig.showFTDBanner
 
   const [total, setTotal] = useState(totalBalance)
   const [rewards, setRewards] = useState(commission)
@@ -233,7 +233,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const initCashierInfo = useCallback(async () => {
     await store.UserStore.getCashierRelatedData()
     await store.CashierStore.getCashierData(false)
-    if (store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier) {
+    if (store.AppStaticConfigStore.cashierConfig.showFTDBanner) {
       store.UserStore.getProfileDetails("Cashier", ['ftd_details'])
     }
     store.CashierStore.getPendingBonus(false)

@@ -6,10 +6,8 @@ import { addCommasToNumber, fixedToDecimal, getCountDownTime, images } from '@ut
 import { colors } from '@theme'
 import { translate } from '@translate'
 
-import { ActiveTargetDataType } from '../../model'
-
 import { styles } from './personalised-target-summary-active-target-item.styles'
-import { DOUBLE_PRIZE_TARGET_HOOD_HEIGHT, SINGLE_PRIZE_TARGET_HOOD_HEIGHT } from '@constants'
+import { SINGLE_PRIZE_TARGET_HOOD_HEIGHT } from '@constants'
 import { Device } from '@baazi-games/rn-utils-device'
 
 type PersonalisedTargetSummaryActiveTargetProps = {

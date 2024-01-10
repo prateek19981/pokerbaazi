@@ -24,7 +24,6 @@ import { kycConfig } from './static-kyc-config'
 import { loaderConfig } from './static-loader-config'
 import { moreConfig } from './static-more-config'
 import { leaderboardConfig } from './static-leaderboard-config'
-import { ftdHomeTileConfig } from './ftd-home-tile'
 import { fastGameConfig } from './static-fast-game-config'
 import { tournamentConfig } from './static-tournament-config'
 import { allinOrFoldGameConfig } from './allin-fold-game-config'
@@ -33,8 +32,6 @@ import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameConfig } from './cash-game-config'
 import { homeVideoConfig } from './home-video-config'
 import { learnVideoConfig } from './learn-video-config'
-import { updateUsernameConfig } from './static-update-username-config'
-import { howToPlayPokerTileConfig } from './how-to-play-poker-tile-config'
 import { freeAppConfig } from './free-app-config'
 import { responsibleGamingConfig } from './responsible-gaming-config'
 import { privateTableConfig } from './private-table-config'
@@ -46,7 +43,6 @@ import { emojiConfig } from './static-emoji-config'
 import { throwableConfig } from './static-throwable-config'
 import { ngeSelectedEnvConfig, ngeEnvConfig } from './static-nge-env-config'
 import { userAvatarConfig } from './static-user-avatar-config'
-import { personalisedTargetHomeConfig } from './personalised-target-home-config'
 import { snowfallConfig } from './snowfall-config'
 import { sessionConfig } from './session-config'
 import { achievementsConfig } from './achievements-config'
@@ -63,9 +59,12 @@ import { highlightCardsConfig } from './highlight-cards-config'
 import { gameTableConfig } from './game-table-config'
 import { notificationConfig } from './notification-config'
 import { badBeatCounterConfig } from './bad-beat-counter-config'
+import { gameAllConfig } from './game-all-config'
+import { bottomTabsConfig } from './bottom-tabs-config'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { plotlineConfig } from './static-plotline-config'
+import { pokerRushConfig } from "./static-poker-config"
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -76,13 +75,13 @@ export const AppStaticConfigData = {
     homeBanners: {},
   },
   biometricsConfig,
+  bottomTabsConfig,
   cashGameConfig,
   cashierConfig,
   chatConfig,
   emojiConfig,
   fastGameConfig,
   freeAppConfig,
-  ftdHomeTileConfig,
   fullHomeConfig: {
     homeConfig,
     homeBanners: {},
@@ -95,7 +94,6 @@ export const AppStaticConfigData = {
   homeConfig,
   homeFaqConfig,
   homeVideoConfig,
-  howToPlayPokerTileConfig,
   joinWaitListConfig,
   kycConfig,
   leaderboardConfig,
@@ -108,8 +106,8 @@ export const AppStaticConfigData = {
   ngeEnvConfig,
   ngeSelectedEnvConfig,
   notificationConfig,
-  personalisedTargetHomeConfig,
   plotlineConfig,
+  pokerRushConfig,
   practiceGamesConfig,
   privateTableConfig,
   rabbitCardsConfig,
@@ -129,9 +127,9 @@ export const AppStaticConfigData = {
   tutorialConfig,
   tutorialEnableConfig,
   tutorialUsersData,
-  updateUsernameConfig,
   userAvatarConfig,
   badBeatCounterConfig,
+  gameAllConfig,
 }
 
 export enum AppTheme {
@@ -143,11 +141,14 @@ export enum AppTheme {
 const staticConfigActions = (self) => ({
   fetchConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
     try {
+
       const response = yield Api.getAppStaticConfig({ segmentKey, isRelease: Device.isRelease })
       const data = response?.msg
-
       if (data) {
-        self.moreConfig = AppStaticConfigData.moreConfig
+
+        self.moreConfig = data.moreConfig || AppStaticConfigData.moreConfig
+        self.throwableConfig = data.throwableConfig || AppStaticConfigData.throwableConfig
+        self.bottomTabsConfig = data.bottomTabsConfig || AppStaticConfigData.bottomTabsConfig
 
         if (data.sessionConfig) self.sessionConfig = data.sessionConfig
 
@@ -163,13 +164,7 @@ const staticConfigActions = (self) => ({
 
         if (data.leaderboardConfig) self.leaderboardConfig = data.leaderboardConfig
 
-        if (data.ftdHomeTileConfig) self.ftdHomeTileConfig = data.ftdHomeTileConfig
-
-        if (data.howToPlayPokerTileConfig) self.howToPlayPokerTileConfig = data.howToPlayPokerTileConfig
-
         if (data.freeAppConfig) self.freeAppConfig = data.freeAppConfig
-
-        if (data.updateUsernameConfig) self.updateUsernameConfig = data.updateUsernameConfig
 
         if (data.specialThemeAnthemConfig) self.specialThemeAnthemConfig = data.specialThemeAnthemConfig
 
@@ -209,12 +204,6 @@ const staticConfigActions = (self) => ({
 
         if (data.emojiConfig) self.emojiConfig = data.emojiConfig
 
-        if (data.throwableConfig) {
-          self.throwableConfig = data.throwableConfig
-        } else {
-          self.throwableConfig = AppStaticConfigData.throwableConfig
-        }
-
         if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
 
         if (data.homeFaqConfig) self.homeFaqConfig = data.homeFaqConfig
@@ -228,12 +217,6 @@ const staticConfigActions = (self) => ({
         if (data.rabbitCardsConfig) self.rabbitCardsConfig = data.rabbitCardsConfig
 
         if (data.gameSettingsConfig) self.gameSettingsConfig = data.gameSettingsConfig
-
-        if (data.moreConfig) {
-          self.moreConfig = data.moreConfig
-        } else {
-          self.moreConfig = AppStaticConfigData.moreConfig
-        }
 
         if (data.missionsConfig) self.missionsConfig = data.missionsConfig
 
@@ -249,13 +232,15 @@ const staticConfigActions = (self) => ({
 
         if (data.plotlineConfig) self.plotlineConfig = data.plotlineConfig
 
+        if (data.pokerRushConfig) self.pokerRushConfig = data.pokerRushConfig
+
         if (data.badBeatCounterConfig) self.badBeatCounterConfig = data.badBeatCounterConfig
+
+        if (data.gameAllConfig) self.gameAllConfig = data.gameAllConfig
 
         const homeConfig = data.homeConfig
 
-        if (data.homeConfig.bottomTabs) self.homeConfig = { ...homeConfig, bottomTabs: data.homeConfig.bottomTabs }
-
-        if (homeConfig) {
+        if (homeConfig?.sections) {
           const sections = [...homeConfig.sections].map((section) => {
             return section
           })
@@ -264,27 +249,6 @@ const staticConfigActions = (self) => ({
               order: self.leaderboardConfig.homeBannerOrder,
               key: self.leaderboardConfig.key,
             })
-          }
-          if (self.ftdHomeTileConfig.showBannerOnHome) {
-            sections.push({
-              order: self.ftdHomeTileConfig.homeBannerOrder,
-              key: self.ftdHomeTileConfig.key,
-            })
-          }
-          if (self.updateUsernameConfig.showBannerOnHome) {
-            sections.push({ order: self.updateUsernameConfig.homeBannerOrder, key: self.updateUsernameConfig.key })
-          }
-          if (self.howToPlayPokerTileConfig.showBannerOnHome) {
-            sections.push({ order: self.howToPlayPokerTileConfig.homeBannerOrder, key: self.howToPlayPokerTileConfig.key })
-          }
-          if (self.personalisedTargetHomeConfig) {
-            sections.push({ order: self.personalisedTargetHomeConfig.homeBannerOrder, key: self.personalisedTargetHomeConfig.key })
-          }
-          if (self.missionsConfig.homeScreenBanner) {
-            sections.push({ order: self.missionsConfig.homeScreenBanner.homeBannerOrder, key: self.missionsConfig.homeScreenBanner.key })
-          }
-          if (self.badBeatCounterConfig.badBeatCounterHomeBanner && self.badBeatCounterConfig.badBeatCounterHomeBanner.showBannerOnHome) {
-            sections.push({ order: self.badBeatCounterConfig.badBeatCounterHomeBanner.homeBannerOrder, key: self.badBeatCounterConfig.badBeatCounterHomeBanner.key })
           }
           sections.sort((a, b) => a.order - b.order)
           self.homeConfig = { ...homeConfig, sections }
@@ -335,7 +299,8 @@ const staticConfigActions = (self) => ({
           forceFetchSegmentKey || cleverTapUserSegment || localUserSegment || self.rootStore.AppConfigStore.userSegmentKey
         Logger.info(JSON.stringify({ localUserSegment, cleverTapUserSegment, finalUserSegment }, null, 2))
         self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
-        if (finalUserSegment && finalUserSegment !== DEFAULT_SEGMENT_KEY) {
+        if (finalUserSegment && finalUserSegment !== DEFAULT_SEGMENT_KEY && (self.lastFetchedConfig !== finalUserSegment || force)) {
+          self.lastFetchedConfig = finalUserSegment
           yield Promise.all([
             new Promise((resolve) => self.fetchConfig(finalUserSegment).then(resolve)),
             new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(finalUserSegment).then(resolve)),
@@ -377,6 +342,7 @@ export const AppStaticConfigModel = types
     ),
     baseHomeConfig: types.frozen<any>(AppStaticConfigData.baseHomeConfig),
     biometricsConfig: types.frozen<any>(AppStaticConfigData.biometricsConfig),
+    bottomTabsConfig: types.frozen<any>(AppStaticConfigData.bottomTabsConfig),
     cashGameConfig: types.frozen<any>(AppStaticConfigData.cashGameConfig),
     cashierConfig: types.frozen<any>(AppStaticConfigData.cashierConfig),
     chatConfig: types.frozen<any>(AppStaticConfigData.chatConfig),
@@ -384,8 +350,8 @@ export const AppStaticConfigModel = types
     emojiConfig: types.frozen<any>(AppStaticConfigData.emojiConfig),
     fastGameConfig: types.frozen<any>(AppStaticConfigData.fastGameConfig),
     freeAppConfig: types.frozen<any>(AppStaticConfigData.freeAppConfig),
-    ftdHomeTileConfig: types.frozen<any>(AppStaticConfigData.ftdHomeTileConfig),
     fullHomeConfig: types.frozen<any>(AppStaticConfigData.fullHomeConfig),
+    gameAllConfig: types.frozen<any>(AppStaticConfigData.gameAllConfig),
     gameSettingsConfig: types.frozen<any>(AppStaticConfigData.gameSettingsConfig),
     gameTableComponentsConfig: types.frozen<any>(AppStaticConfigData.gameTableComponentsConfig),
     gameTableConfig: types.frozen<any>(AppStaticConfigData.gameTableConfig),
@@ -394,7 +360,6 @@ export const AppStaticConfigModel = types
     homeConfig: types.frozen<any>(AppStaticConfigData.homeConfig),
     homeFaqConfig: types.frozen<any>(AppStaticConfigData.homeFaqConfig),
     homeVideoConfig: types.frozen<any>(AppStaticConfigData.homeVideoConfig),
-    howToPlayPokerTileConfig: types.frozen<any>(AppStaticConfigData.howToPlayPokerTileConfig),
     joinWaitListConfig: types.frozen<any>(AppStaticConfigData.joinWaitListConfig),
     kycConfig: types.frozen<any>(AppStaticConfigData.kycConfig),
     leaderboardConfig: types.frozen<any>(AppStaticConfigData.leaderboardConfig),
@@ -408,8 +373,8 @@ export const AppStaticConfigModel = types
     ngeSelectedEnvConfig: types.frozen(AppStaticConfigData.ngeSelectedEnvConfig),
     notificationConfig: types.frozen<any>(AppStaticConfigData.notificationConfig),
     optionsOpen: types.optional(types.boolean, true),
-    personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
     plotlineConfig: types.frozen<any>(AppStaticConfigData.plotlineConfig),
+    pokerRushConfig: types.frozen<any>(AppStaticConfigData.pokerRushConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
     rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
@@ -429,12 +394,12 @@ export const AppStaticConfigModel = types
     tutorialConfig: types.frozen<any>(AppStaticConfigData.tutorialConfig),
     tutorialEnableConfig: types.frozen<any>(AppStaticConfigData.tutorialEnableConfig),
     tutorialUsersData: types.frozen<any>(AppStaticConfigData.tutorialUsersData),
-    updateUsernameConfig: types.frozen<any>(AppStaticConfigData.updateUsernameConfig),
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
     badBeatCounterConfig: types.frozen<any>(AppStaticConfigData.badBeatCounterConfig),
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,
+    lastFetchedConfig: '',
   }))
   .extend(withRootStore)
   .actions(staticConfigActions)

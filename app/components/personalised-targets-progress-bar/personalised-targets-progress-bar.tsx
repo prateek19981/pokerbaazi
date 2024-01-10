@@ -44,20 +44,16 @@ export const PersonalisedTargetsProgressBar = (props: ProgressBarProps) => {
     </View>
   )
 
-  if (Device.isDebug) {
-    return null
-  }
-
   return (
     <>
       {
         isAnimated ? (
           <View style={[styles.Container, progressBackgroundColor ? { backgroundColor: progressBackgroundColor } : null]}>
-              <AnimatedLinearGradient
-                colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]}
-                style={[styles.Progress, animatedProgressStyle]}
-              />
-              {progress < 100 && showProgressIndicator ? <ProgressIndicator /> : null}
+            <AnimatedLinearGradient
+              colors={[colors.palette.yellowFFC0, colors.palette.yellowFF8]}
+              style={[styles.Progress, animatedProgressStyle]}
+            />
+            {progress < 100 && showProgressIndicator ? <ProgressIndicator /> : null}
           </View>
         ) : (
           <View style={[styles.Container, progressBackgroundColor ? { backgroundColor: progressBackgroundColor } : null]}>

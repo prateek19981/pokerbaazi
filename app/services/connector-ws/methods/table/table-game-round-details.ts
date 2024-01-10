@@ -59,6 +59,10 @@ function getOpenCardsInfo(this: TableConnector, response: any) {
   const source = response.classObj
   const result = { openCards: [], timestamp: 0, handStrength: null }
 
+  if (!source) {
+    return result
+  }
+
   const dealerCards = this.parseString(source.dealerCards || '')
   const dealerCardsRit = this.parseString(source.dealerCardsRit || '')
 

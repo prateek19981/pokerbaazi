@@ -1,143 +1,167 @@
-import { StyleSheet, ViewStyle } from 'react-native'
-import { fonts } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
 
-export const makeStyles = (colors: any) => StyleSheet.create({
+export const styles = StyleSheet.create({
+
   Container: {
-    height: 100,
-    margin: 16,
-    backgroundColor: colors.palette.blue191,
-    borderRadius: 12,
-    overflow: 'hidden'
-  },
-  DateTimeContainer: {
+    marginTop: 16,
+    marginHorizontal: 16,
+    backgroundColor: colors.palette.white,
+  } as ViewStyle,
+
+  EndsInContainer: {
+    borderTopEndRadius: 8,
+    alignSelf: 'flex-end',
+    right: -6,
+  } as ViewStyle,
+
+  EndsInTextContainer: {
+    borderTopEndRadius: 8,
+    borderWidth: 0.5,
+    borderColor: colors.palette.redD5,
+    backgroundColor: colors.palette.white,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    zIndex: 1
+  } as ViewStyle,
+
+  EndsInText: {
+    fontSize: 12,
+    fontFamily: fonts.regular,
+    color: colors.palette.redD5
+  } as TextStyle,
+
+  RibbonBackground: {
+    position: 'absolute',
+    overflow: 'hidden',
+    width: 5,
+    bottom: -5,
+    right: 0,
+    zIndex: 0
+  } as ViewStyle,
+
+  RibbonView: {
+    backgroundColor: colors.palette.redD5,
+    right: 0,
+    height: 10,
+    width: 10,
+    transform: [
+      { translateX: -8 },
+      { rotate: '45deg' },
+    ],
+  } as ViewStyle,
+
+  TitleText: {
+    fontSize: 14,
+    color: colors.palette.black,
+    fontFamily: fonts.medium,
+    marginHorizontal: 16
+  } as TextStyle,
+
+  ProgressContainer: {
     flexDirection: 'row',
+    marginTop: 10,
+    marginHorizontal: 16,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  ProgressBarContainer: {
+    flex: 1
+  } as ViewStyle,
+
+  ProgressBar: {
+    height: 12,
+    borderWidth: 1,
+    borderColor: colors.palette.red2652,
+    backgroundColor: colors.palette.red2629,
+    borderRadius: 6,
+    marginTop: 6,
+  } as ViewStyle,
+
+  ProgressTextContainer: {
+    position: 'absolute',
+    fontSize: 10,
+    borderWidth: 0.5,
+    borderColor: colors.palette.redD5,
+    backgroundColor: colors.palette.redF9F4,
+    borderRadius: 3,
+    padding: 4,
+  } as ViewStyle,
+
+  ProgressText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.redD5,
+  } as TextStyle,
+
+  MissionProgressText: {
+    marginTop: 6,
+    fontSize: 15,
+    fontFamily: fonts.medium,
+    color: colors.palette.black,
+    marginLeft: 10,
+  } as TextStyle,
+
+  FooterContainer: {
+    flexDirection: 'row',
+    backgroundColor: colors.palette.red2629,
+    alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 16,
-    height: 24,
-    alignItems: 'center'
-  },
-  TnCText: {
-    fontSize: 10,
-    color: colors.palette.greyF2,
-    textDecorationLine: 'underline'
-  },
-  EndsIn: {
+    paddingVertical: 8,
+    marginTop: 16
+  } as ViewStyle,
+
+  FooterSubContainer: {
+    flexDirection: 'row',
+  } as ViewStyle,
+
+  CoinRupeeLottie: {
+    height: 32,
+    width: 32,
+    marginRight: 10,
+  } as ViewStyle,
+
+  PrizeLabelText: {
     fontSize: 12,
     fontFamily: fonts.medium,
-    color: colors.palette.white
-  },
-  HighlightedText: {
-    color: colors.palette.redF27
-  },
-  TitleAndProgressContainer: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    height: 48
-  },
-  ProgressContainer: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 15,
-    height: 32,
-    width: 32
-  },
-  Progress: {
-    color: colors.palette.white,
-    fontSize: 12
-  },
-  TitleContainer: {
-    flex: 3,
-    marginRight: 10
-  },
-  Title: {
-    fontSize: 12,
-    color: colors.palette.white
-  },
-  Button: {
-    height: 24,
-    backgroundColor: colors.palette.lightblue,
-    borderRadius: 6,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 8,
-    width: 90
-  },
-  ButtonText: {
-    fontSize: 12,
-    color: colors.palette.white
-  },
-  Text: {
-    fontSize: 14,
-    color: colors.palette.white
+    color: colors.palette.grey646,
+  } as TextStyle,
 
-  },
-  PrizeAndLottieContainer: {
-    height: 28,
-    paddingHorizontal: 16,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center'
-  },
-  CoinLottie: {
-    height: 20,
-    width: 20,
-    marginRight: 5
-  },
-  EarnedMoney: {
-    flexDirection: 'row',
-    alignItems: 'center'
-  },
-  Money: {
-    fontSize: 14,
-    color: colors.palette.orange,
+  PrizeValueText: {
+    fontSize: 18,
     fontFamily: fonts.bold,
-    letterSpacing: 0.21
-  },
-  ViewAllButton: {
-    flexDirection: 'row',
-    alignItems: 'center'
-  },
-  ArrowIcon: {
-    transform: [{ rotate: '90deg' }],
-    marginLeft: 5
-  },
-  CircularProgress: {
-    position: 'absolute',
-  },
-  InnerContainer: {
-    flexDirection: 'row',
-    alignItems: 'center'
-  },
-  Uppercase: {
-    textTransform: 'uppercase',
-    marginRight: 3
-  },
-  ToolTipContentContainer: {
-    justifyContent: 'flex-start',
-    alignItems: 'flex-start',
-  },
-  ToolTipContent: {
-    fontSize: 10,
+    color: colors.palette.orange,
+  } as TextStyle,
+
+  PrizeTypeText: {
+    fontSize: 18,
+    fontFamily: fonts.medium,
+    color: colors.palette.orange,
+  } as TextStyle,
+
+  ActionButton: {
+    backgroundColor: colors.palette.blue67,
+    borderRadius: 4,
+    paddingVertical: 5,
+    paddingHorizontal: 10
+  } as TextStyle,
+
+  ActionButtonText: {
     color: colors.palette.white,
-    letterSpacing: 0.4,
-    paddingHorizontal: 5,
-  },
-  DropDownContainer: {
-    shadowColor: colors.palette.shadowColor,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 4.5,
-    borderWidth: 1,
-    borderColor: colors.palette.blueA62
-  } as ViewStyle,
-  DummyView: {
-    opacity: 0,
+    textTransform: 'uppercase',
+  } as TextStyle,
+
+  ActionButtonLoader: {
     position: 'absolute',
-  }
+    backgroundColor: colors.palette.blueF7,
+    borderRadius: 4,
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+    alignItems: 'center',
+    justifyContent: 'center'
+  } as TextStyle,
+
 })

@@ -93,7 +93,7 @@ export function useBackButtonHandler(
   }, [ref])
 }
 
-export const getTabOptions = (tabItem: TabItem, tabBarBadgeValue: number = null) => {
+export const getTabOptions = (tabItem: TabItem, tabBarBadgeValue: number|null = null) => {
 
   const tabBarStyle = tabItem.label ? { position: 'absolute' } : { display: 'none' }
 
@@ -105,7 +105,7 @@ export const getTabOptions = (tabItem: TabItem, tabBarBadgeValue: number = null)
     tabBarLabelPosition: 'below-icon',
     tabBarShowLabel: true,
     tabBarBadge: tabBarBadgeValue,
-    tabBarBackground: () => <TabBarBackground />,
+    tabBarBackground: () => <TabBarBackground tabItem={tabItem} />,
   } as any
 }
 

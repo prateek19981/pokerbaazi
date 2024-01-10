@@ -1,7 +1,20 @@
 import * as React from 'react'
-import { Animated, View } from 'react-native'
-import { CustomScrollBarStateProps } from './custom-scroll-bar.props'
+import { ColorValue, View } from 'react-native'
+import Reanimated, { SharedValue, useAnimatedStyle } from 'react-native-reanimated'
 import { useTheme } from '@theme'
+
+export interface CustomScrollBarStateProps {
+  visibleWidth: SharedValue<number>
+  wholeWidth: SharedValue<number>
+  indicator: SharedValue<number>
+  indicatorWidth?: number
+  indicatorHeight?: number
+  containerWidth?: number
+  containerHeight?: number
+  indicatorColor?: ColorValue
+  backgroundColor?: ColorValue
+  borderRadius?: number
+}
 
 export const CustomScrollBar: React.FunctionComponent<CustomScrollBarStateProps> = (props) => {
   const { colors } = useTheme()
@@ -19,37 +32,23 @@ export const CustomScrollBar: React.FunctionComponent<CustomScrollBarStateProps>
     borderRadius = 100,
   } = props
 
-  return (
-    <View style={{
-      backgroundColor,
-      height: containerHeight,
-      width: containerWidth,
+  const indicatorStyle = useAnimatedStyle(() => {
+    // Added 0.1 to handle the case where wholeWidth and visibleWidth are equal
+    const divisor = (indicator.value / (0.1 + wholeWidth.value - visibleWidth.value))
+    const value = (containerWidth - indicatorWidth) * Math.max(Math.min(divisor, 1), 0)
+
+    return {
+      backgroundColor: indicatorColor,
+      height: indicatorHeight,
       borderRadius,
-    }}>
-      <Animated.View style={{
-        backgroundColor: indicatorColor,
-        height: indicatorHeight,
-        borderRadius,
-        width: indicatorWidth,
-        transform: [{
-          translateX: Animated.multiply(
-            containerWidth - indicatorWidth, // const indicator scroll length
-            Animated.divide( // scrolling progress: 0 .. 1
-              indicator,
-              Animated.add(0.1, // added  to handle the case where wholeWidth and visibleWidth are equal
-                Animated.subtract( // dynamic content scroll length
-                  wholeWidth,
-                  visibleWidth
-                )
-              )
-            ).interpolate({ // clamp
-              inputRange: [0, 1],
-              outputRange: [0, 1],
-              extrapolate: 'clamp',
-            }),
-          ),
-        }],
-      }} />
+      width: indicatorWidth,
+      transform: [{ translateX: value }]
+    }
+  })
+
+  return (
+    <View style={{ backgroundColor, height: containerHeight, width: containerWidth, borderRadius }}>
+      <Reanimated.View style={indicatorStyle} />
     </View>
   )
 }

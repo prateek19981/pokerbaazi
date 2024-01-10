@@ -47,7 +47,7 @@ const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
   const [isVisible, setVisible] = useState(false)
   const menuVisibility = useSharedValue(1, true)
 
-  const animateMenu = async (isVisible) => {
+  const animateMenu = async (isVisible: boolean) => {
     if (isVisible) {
       setVisible(true)
       await animateTiming(menuVisibility, MENU_STATE.OPEN, { duration: DURATION })
@@ -178,7 +178,7 @@ export const ContactSupportMenu = observer(({ isCallEnabled = false, isFullButto
     return { width }
   }, [])
 
-  const animateButton = useRef(async (isFullButtonVisible) => {
+  const animateButton = useRef(async (isFullButtonVisible: boolean) => {
     await animateTiming(isLarge, isFullButtonVisible ? 1 : 0, { duration: DURATION })
   }).current
 

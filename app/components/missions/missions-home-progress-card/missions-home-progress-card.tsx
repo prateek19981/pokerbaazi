@@ -1,171 +1,159 @@
-import React, { useRef, useState } from 'react'
-import { CustomView, CustomText, CustomLinearGradient, CustomPressable, CustomLottieView, Icon, CircularProgress, Tooltip } from '@components'
-import { useTheme } from '@theme'
-import { makeStyles } from './missions-home-progress-card.styles'
-import { translate } from '@translate'
-import CoinRupeeLottie from '../assets/coin-rupee.json'
-import { useNavigation } from '@react-navigation/native'
-import { ActivityIndicator } from 'react-native'
-import { useGameTableOpen } from '../../../screens/poker-tables/poker-table-main/utils/use-game-table-open'
-import { useStores } from '@models'
-import { toolTipProps, DefaultGradientColors } from '@constants'
+import React, { ReactElement, useCallback, useMemo, useRef, useState } from 'react'
+import { ActivityIndicator, View, ViewStyle } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { MissionsTotalEarnedRewardCard } from '../missions-total-earned-reward-card/missions-total-earned-reward-card'
-import { DATE_FORMAT, formatDate } from '@baazi-games/js-common-utils'
-import { TRACK_EVENTS, trackEventCleverTap, getTextHeight } from '@utils'
+import { useNavigation } from '@react-navigation/core'
 
-type toolTipContentType = 'default' | 'coin'
+import { CardView, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView } from '@components'
+import { TRACK_EVENTS, trackEventCleverTap, COUNTDOWN_FORMAT, getCountDownInDHMSFormat, getDateDiffInMilliseconds } from '@utils'
+import { colors } from '@theme'
+import { translate } from '@translate'
+import { useStores } from '@models'
+import { Lotties } from '@assets'
 
-export const MissionsHomeProgressCard = observer(() => {
+import { useGameTableOpen } from '../../../screens/poker-tables/poker-table-main/utils/use-game-table-open'
+import { MissionsTotalEarnedRewardCard } from '../missions-total-earned-reward-card'
+
+import { styles } from './missions-home-progress-card.styles'
+
+const TASK_TYPE = {
+  FTD: 'ftd',
+  HAND: 'hand',
+}
+
+interface MissionsHomeProgressCardProps {
+  HeaderComponent: ReactElement
+  containerStyle: ViewStyle
+}
+
+interface MissionCardProps {
+  mission: ObjectType
+  onActionComplete?: FunctionType
+}
+
+export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardProps) => {
+
   const store = useStores()
-  const { activeMissions } = store.MissionsStore
-  const missions = activeMissions?.missions
-  const { colors } = useTheme()
-  const styles = makeStyles(colors)
   const navigation = useNavigation()
-  const circleRef = useRef(null)
-  const [isLoading, setIsLoading] = useState(false)
   const { navigateToGameTable } = useGameTableOpen()
-  const { isPersonalisedTargetAvailable } = store.UserStore
-  const { isUserEligibleForMissions } = store.AppStateStore
-  const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
 
-  if (!missionsEnabled || isPersonalisedTargetAvailable || !isUserEligibleForMissions) {
-    return <></>
-  } else if (!missions?.length) {
-    return <MissionsTotalEarnedRewardCard cardVariant={'home'} />
-  }
-  const { rewardType = '', endTime = '', title = '', rewardsAmount = 0, taskType = '', description = '', cashGameTypeId, bigBlind, miniGamesTypeId, currentProgress = 0, targetValue = 0 } = missions?.[0] || {}
+  const [isLoading, setIsLoading] = useState(false)
 
-  const navigateToMissionsScreen = () => {
-    navigation.navigate('Missions')
-  }
+  const {
+    rewardType = '',
+    endTime = '',
+    title = '',
+    rewardsAmount = 0,
+    taskType = '',
+    cashGameTypeId,
+    bigBlind,
+    miniGamesTypeId,
+    currentProgress = 0,
+    targetValue = 0,
+  } = mission || {}
 
-  const onActionPress = async () => {
-    setIsLoading(true)
-    trackEventCleverTap(TRACK_EVENTS.MILESTONE_BUTTON_CLICKED, store.AuthStore, {
-      milestone_name: title,
-      task_level: taskType,
-      screen_name: 'Home'
-    }, true)
-    if (taskType === 'ftd') {
+  const isFTD = taskType === TASK_TYPE.FTD
+
+  const onCardPress = useRef(() => navigation.navigate('Missions')).current
+
+  const onActionPress = useCallback(async () => {
+    trackEventCleverTap(TRACK_EVENTS.MILESTONE_BUTTON_CLICKED,
+      store.AuthStore,
+      {
+        milestone_name: title,
+        task_level: taskType,
+        screen_name: 'Home',
+      },
+      true,
+    )
+    if (isFTD) {
       navigation.navigate('CashierAddCash')
     } else {
+      setIsLoading(true)
       await navigateToGameTable(cashGameTypeId, bigBlind, miniGamesTypeId)
+      setIsLoading(false)
     }
-    setIsLoading(false)
-  }
+  }, [isFTD, cashGameTypeId, bigBlind, miniGamesTypeId])
 
-  const animateProgress = (progress: number) => {
-    if (progress && progress > 0 && progress <= 100) {
-      circleRef?.current?.animate(+progress)
-    } else {
-      circleRef?.current?.animate(0.00001)
-    }
-  }
-
-  const getHeight = () => {
-    const height = getTextHeight(description, 50, 15)
-    return height + 20
-  }
-
-  const getProgressPercentage = () => {
-    if (targetValue !== 0) {
-      const progress = (currentProgress / targetValue) * 100
-      // Added a setTimeout here to enable Progress ring update during State Transition of Component
-      setTimeout(() => {
-        animateProgress(+progress)
-      }, 100)
-      return Math.floor(+progress)
+  const progressPercentage = useMemo(() => {
+    if (targetValue) {
+      return Math.floor(+(currentProgress / targetValue) * 100)
     }
     return 0
-  }
+  }, [currentProgress, targetValue])
 
-  const renderPopover = (type : toolTipContentType) => {
-    return (
-      <CustomView style={styles.ToolTipContentContainer} >
-        <CustomText style={styles.ToolTipContent}>{type === 'coin' ? translate(rewardType === 'rcc' ? "missions.rccText" : "missions.rcbText") : description}</CustomText>
-      </CustomView>
-    )
+  return (
+    <CardView style={styles.Container} onPress={onCardPress} isTouchable={true}>
+      <View style={styles.EndsInContainer}>
+        <View style={styles.EndsInTextContainer}>
+          <CustomText style={styles.EndsInText}>{getCountDownInDHMSFormat(getDateDiffInMilliseconds(Date.now(), endTime), COUNTDOWN_FORMAT.hm)}</CustomText>
+        </View>
+        <View style={styles.RibbonBackground}>
+          <View style={styles.RibbonView} />
+        </View>
+      </View>
+      <CustomText style={styles.TitleText} numberOfLines={2}>{title}</CustomText>
+      {
+        isFTD ? null : (
+          <View style={styles.ProgressContainer}>
+            <View style={styles.ProgressBarContainer}>
+              <View style={styles.ProgressBar} />
+              <View style={[styles.ProgressTextContainer, { start: `${progressPercentage - progressPercentage * 0.1}%` }]}>
+                <CustomText style={styles.ProgressText}>{progressPercentage}%</CustomText>
+              </View>
+            </View>
+            <CustomText style={styles.MissionProgressText}>{currentProgress}/{targetValue}</CustomText>
+          </View>
+        )
+      }
+
+      <View style={styles.FooterContainer}>
+        <View style={styles.FooterSubContainer}>
+          <CustomLottieView source={Lotties.CoinRupee} style={styles.CoinRupeeLottie} autoPlay={true} loop={true} />
+          <View>
+            <CustomText style={styles.PrizeLabelText}>
+              {`${translate(isFTD ? `missions.winTextFTD` : `missions.winText`)}`}
+            </CustomText>
+            <CustomText style={styles.PrizeValueText}>
+              {translate('common.rupee')}{rewardsAmount}
+              <CustomText style={styles.PrizeTypeText}>
+                {` ${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}
+              </CustomText>
+            </CustomText>
+          </View>
+        </View>
+        <CustomTouchableOpacity style={styles.ActionButton} onPress={onActionComplete || onActionPress}>
+          <CustomText style={styles.ActionButtonText}>
+            {translate(isFTD ? 'missions.depositNow' : 'missions.playNow')}
+          </CustomText>
+          {isLoading ? (
+            <CustomView style={styles.ActionButtonLoader}>
+              <ActivityIndicator size={'small'} color={colors.palette.white} />
+            </CustomView>
+          ) : null}
+        </CustomTouchableOpacity>
+      </View>
+    </CardView>
+  )
+}
+
+export const MissionsHomeProgressCard = observer((props: MissionsHomeProgressCardProps) => {
+
+  const { HeaderComponent, containerStyle } = props
+
+  const store = useStores()
+  const { activeMissions, isMissionEnabledForUser } = store.MissionsStore
+  const missions = activeMissions?.missions || []
+
+  if (!isMissionEnabledForUser) {
+    return <></>
+  } else if (!missions.length) {
+    return <MissionsTotalEarnedRewardCard cardVariant={'home'} />
   }
 
   return (
-    <>
-        <CustomView style={styles.Container}>
-          <CustomLinearGradient angle={-90} useAngle={true} style={styles.DateTimeContainer} colors={DefaultGradientColors}>
-          <Tooltip
-          skipAndroidStatusBar={true}
-          containerStyle={styles.DropDownContainer}
-          backgroundColor={colors.palette.blue191}
-          overlayColor={colors.palette.transparent}
-          popover={renderPopover('default')}
-          closeOnlyOnBackdropPress={true}
-          height={getHeight()}
-          width={toolTipProps.toolTipWidth}
-        >
-            <CustomText style={styles.TnCText}>{ translate("missions.termsAndConditions")}</CustomText>
-            </Tooltip>
-            <CustomText style={styles.EndsIn}>{`${translate("missions.endsOn")} - `}
-              <CustomText style={[styles.EndsIn, styles.HighlightedText]}>{formatDate(endTime, DATE_FORMAT.DD_MM_YYYY_hh_mm_A)}</CustomText>
-            </CustomText>
-          </CustomLinearGradient>
-          <CustomView style={styles.TitleAndProgressContainer}>
-            <CustomView style={styles.ProgressContainer}>
-               <CircularProgress
-                ref={circleRef}
-                size={19}
-                width={2}
-                maxValue={100}
-                style={styles.CircularProgress}
-                tintColor={colors.palette.orange7F}
-                backgroundColor={colors.palette.yellow52C}
-                defaultDuration={0}
-               />
-              <CustomText style={styles.Progress}>{`${getProgressPercentage()}%`}</CustomText>
-            </CustomView>
-            <CustomView style={styles.TitleContainer}>
-              <CustomText style={styles.Title} numberOfLines={2}>{title}</CustomText>
-            </CustomView>
-            {
-              isLoading ? (
-                <CustomView style={styles.Button}>
-                  <ActivityIndicator size={'small'} color={colors.palette.white} />
-                </CustomView>
-              ) : (
-                <CustomPressable onPress={onActionPress} style={styles.Button}>
-                  <CustomText style={styles.ButtonText}>{translate(taskType === 'ftd' ? "missions.depositNow" : "missions.playNow")}</CustomText>
-                </CustomPressable>
-              )
-            }
-          </CustomView>
-          <CustomLinearGradient angle={90} useAngle={true} style={styles.PrizeAndLottieContainer} colors={DefaultGradientColors}>
-            <CustomView style={styles.InnerContainer}>
-              <CustomView style={styles.CoinLottie}>
-                <CustomLottieView source={CoinRupeeLottie} autoPlay={true} loop={true} />
-              </CustomView>
-              <CustomView style={styles.EarnedMoney}>
-                <CustomText style={styles.Money}>{`${translate(taskType === 'ftd' ? `missions.winTextFTD` : `missions.winText`)} \u20B9${rewardsAmount} `}</CustomText>
-                <CustomText style={styles.Money}>{`${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}</CustomText>
-                <Tooltip
-          skipAndroidStatusBar={true}
-          containerStyle={styles.DropDownContainer}
-          backgroundColor={colors.palette.blue191}
-          overlayColor={colors.palette.transparent}
-          popover={renderPopover('coin')}
-          closeOnlyOnBackdropPress={true}
-          height={toolTipProps.toolTipHeight}
-          width={toolTipProps.toolTipWidth}
-        >
-                <Icon name={'info-icon-small'} size={16} color={colors.palette.orange}/>
-                </Tooltip>
-              </CustomView>
-            </CustomView>
-            <CustomPressable onPress={navigateToMissionsScreen} style={styles.ViewAllButton}>
-              <CustomText style={styles.Text}>{translate("missions.viewAll")}</CustomText>
-              <Icon style={styles.ArrowIcon} name={'arrow-up'} size={16} color={colors.palette.white}/>
-            </CustomPressable>
-          </CustomLinearGradient>
-        </CustomView>
-      </>
+    <View style={containerStyle}>
+      {HeaderComponent}
+      <MissionDailyTaskCard mission={missions[0]}/>
+    </View>
   )
 })

@@ -16,6 +16,7 @@ interface PersonalisedTargetsPrizeItemProps {
   imageStyle?: ImageStyle
   textStyle?: TextStyle
   tourneyDateTextStyle?: TextStyle
+  textContainerStyle?: ViewStyle
   showTournamentStartDate?: boolean
 }
 
@@ -53,7 +54,7 @@ export const getPrizeString = (prize, showFullTitle) => {
 }
 
 const PersonalisedTargetsPrizeItemComponent = (props: PersonalisedTargetsPrizeItemProps) => {
-  const { prize, numberOfLines = 2, showTournamentStartDate = false, showFullTitle, containerStyle, imageStyle, textStyle, tourneyDateTextStyle } = props
+  const { prize, numberOfLines = 2, showTournamentStartDate = false, showFullTitle, containerStyle, imageStyle, textStyle, tourneyDateTextStyle, textContainerStyle } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -62,13 +63,13 @@ const PersonalisedTargetsPrizeItemComponent = (props: PersonalisedTargetsPrizeIt
   return (
     <View style={[styles.PrizeContainer, containerStyle]}>
       <CustomImage source={images[prizeImages[prize.type]]} style={[styles.PrizeIcon, imageStyle]} resizeMode={'contain'} />
-      <View style={styles.PrizeTextBox}>
+      <View style={[styles.PrizeTextBox, textContainerStyle]}>
         <CustomText numberOfLines={numberOfLines} style={[styles.PrizeText, textStyle]}>
           {getPrizeString(prize, showFullTitle)}
         </CustomText>
         {showStartDate ? <CustomText style={[styles.PrizeText, textStyle, styles.TourneyStartDate, tourneyDateTextStyle]}>{`STARTING AT ${getFormattedDate(prize.tournamentStartDate, DATE_FORMAT.MMM_D_YYYY_HH_MM_AMPM)}`}</CustomText> : null}
       </View>
-      </View>
+    </View>
   )
 }
 

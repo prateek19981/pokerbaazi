@@ -7,13 +7,12 @@ import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomEventFirebas
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { config } from '@config'
+import { SVGS } from '@assets'
+import { LEADERBOARD_TABS } from '@constants'
 
 import { CustomPressable, CustomText } from '../custom-native-components'
 
-import SectionRedirection from '../common-assets/section-redirection.svg'
-
 import { styles } from './leaderboard-daily-winnings-cash-list.styles'
-import { LEADERBOARD_TABS } from '@constants'
 
 type DailyWinningsProps = {
   leaderboardType: 'LEADERBOARD_WINNINGS' | 'LEADERBOARD_VIEW_ALL' | 'LEADERBOARD_WHAT'
@@ -58,7 +57,7 @@ const TitleContainer = (props:any) => {
         </CustomText>
         <View style={styles.RedirectionContainer}>
           <CustomText style={styles.WinningSubTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
-          <SectionRedirection fill={colors.palette.white} width={12}/>
+          <SVGS.ArrowLongRight fill={colors.palette.white} width={12}/>
         </View>
       </View>
     )
@@ -66,14 +65,14 @@ const TitleContainer = (props:any) => {
     return (
       <View style={styles.WinningSingleTitleContainer}>
         <CustomText style={styles.SingleTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
-        <SectionRedirection style={styles.RedirectionStyle} fill={colors.palette.white} width={20}/>
+        <SVGS.ArrowLongRight style={styles.RedirectionStyle} fill={colors.palette.white} width={20}/>
       </View>
     )
   } else if (leaderboardType === 'LEADERBOARD_WHAT') {
     return (
       <View style={styles.WinningSingleTitleContainer}>
         <CustomText style={styles.SingleTitleText}>{leaderboardInfo[leaderboardType].subTitle}</CustomText>
-        <SectionRedirection style={styles.RedirectionStyle} fill={colors.palette.white} width={20}/>
+        <SVGS.ArrowLongRight style={styles.RedirectionStyle} fill={colors.palette.white} width={20}/>
       </View>
     )
   }

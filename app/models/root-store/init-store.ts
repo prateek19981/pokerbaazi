@@ -24,7 +24,7 @@ export const createEnvironment = () => {
   return new Environment()
 }
 
-let rootStore: RootStore
+export const StoreRef: { store: RootStore } = { store: null }
 
 const storesToBackup = [
   'VersionStore',
@@ -45,7 +45,8 @@ const storesToBackup = [
   'AppStateStore',
   'PaymentStore',
   'BadBeatCounterStore',
-  'WithDrawStore'
+  'WithDrawStore',
+  'MissionsStore'
 ]
 
 if (!Device.isRelease) {
@@ -53,7 +54,7 @@ if (!Device.isRelease) {
 }
 
 export async function initStore() {
-  if (!rootStore) {
+  if (!StoreRef.store) {
     const env = createEnvironment()
     try {
       let dataFromStorage : any = {}
@@ -74,7 +75,7 @@ export async function initStore() {
           validationErrors.forEach(validationError => {
             ErrorHandler.addBreadcrumb(`RootStore ${validationError.context.map(context => context.path).join('/')} - ${validationError.message}`)
           })
-          rootStore = RootStoreModel.create({}, env)
+          StoreRef.store = RootStoreModel.create({}, env)
           ErrorHandler.log('Root store validation failed')
         } else {
           if (storeMigrationResult.storesMigrated?.length) {
@@ -83,20 +84,20 @@ export async function initStore() {
             }
           }
           // await Storage.save(`${ROOT_STATE_STORAGE_KEY}.VersionStore`, { storeVersion: 0 }, false)
-          rootStore = RootStoreModel.create(dataFromStorage, env)
+          StoreRef.store = RootStoreModel.create(dataFromStorage, env)
         }
       } else {
         await Storage.save(`${ROOT_STATE_STORAGE_KEY}.VersionStore`, { storeVersion: STORE_VERSION }, false)
-        rootStore = RootStoreModel.create({}, env)
+        StoreRef.store = RootStoreModel.create({}, env)
       }
     } catch (e) {
       ErrorHandler.log(`Initial root store error: ${e}`)
       await Storage.save(`${ROOT_STATE_STORAGE_KEY}.VersionStore`, { storeVersion: STORE_VERSION }, false)
-      rootStore = RootStoreModel.create({}, env)
+      StoreRef.store = RootStoreModel.create({}, env)
     }
 
     storesToBackup.forEach((store) => {
-      onSnapshot(rootStore[store], (snapshot: any) => {
+      onSnapshot(StoreRef.store[store], (snapshot: any) => {
         let save = snapshot
         if (store === 'PokerTables') {
           save = {
@@ -111,5 +112,5 @@ export async function initStore() {
       })
     })
   }
-  return rootStore
+  return StoreRef.store
 }

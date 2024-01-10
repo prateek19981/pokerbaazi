@@ -8,7 +8,7 @@ import { useKeepAwake } from 'expo-keep-awake'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { PortalProvider } from '@gorhom/portal'
 
-import { CustomImagePreload, CustomSafeAreaAssets, CustomThemeProvider, FloatingVideo, Toaster } from '@components'
+import { CustomImagePreload, CustomSafeAreaAssets, FloatingVideo, Toaster } from '@components'
 import { RootNavigator } from '@navigation'
 import { NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
@@ -177,7 +177,8 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     return (
       <GestureHandlerRootView style={GestureRootViewStyle}>
         <RootStoreProvider value={store}>
-          <CustomThemeProvider>
+          {/* Uncomment to support dark theme */}
+          {/* <CustomThemeProvider> */}
             <BottomSheetModalProvider>
               <CustomSafeAreaAssets.SafeAreaProvider initialMetrics={CustomSafeAreaAssets.initialWindowMetrics}>
                 <PortalProvider>
@@ -190,7 +191,7 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
                 <FloatingVideo />
               </CustomSafeAreaAssets.SafeAreaProvider>
             </BottomSheetModalProvider>
-          </CustomThemeProvider>
+          {/* </CustomThemeProvider> */}
         </RootStoreProvider>
       </GestureHandlerRootView>
     )

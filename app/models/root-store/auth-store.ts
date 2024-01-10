@@ -252,7 +252,7 @@ const authSessionActions = (self: any) => ({
 
       const gameUserId = yield getFirebaseCustomClaimsUserId(user)
       if (gameUserId) {
-        ErrorHandler.addBreadcrumb({ gameUserId })
+        ErrorHandler.addBreadcrumb(`Got gameUserId from firebase : ${gameUserId}`)
         if (
           !self.env.lobbyConnector ||
           !self.env.lobbyConnector.isConnected ||

@@ -35,7 +35,6 @@ interface PokerModalMenuComponentProps {
   themeRef: MutableRefObject<{ show: (themeConfig: any) => void }>
   topUpRef: MutableRefObject<{ show: (arg?: any) => void }>
   commonModalRef: MutableRefObject<{ show: (arg?: any) => void; hide: () => void }>
-  tabsRef: MutableRefObject<{ onTabPress: (arg: any) => void }>
   gameState: any
 }
 
@@ -420,6 +419,12 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     }
   }).current
 
+  const onPressAddCash = useRef(async () => {
+    hide()
+    await delay(MODAL_CLOSING_DURATION)
+    PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.HEADER_ADD_CASH)
+  }).current
+
   return (
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={onPressUserInfo}>
@@ -592,7 +597,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
       <Divider style={styles.Divider} />
       {Device.isFull && (
         <CustomTouchableOpacity onPress={cashierHandler} style={styles.CashierButton} debounceDelay={DEBOUNCE_DELAY}>
-          <Icon name={'table-cashier'} color={colors.palette.white} size={24} />
+          <CustomImage source={images.header_wallet} style={styles.CashierWalletIcon} />
           <CustomText style={styles.CashierText}>Wallet</CustomText>
           <View style={styles.ProfileArrow}>
             <HeaderAddCashButton
@@ -602,11 +607,8 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
               addCashTextStyle={styles.AddCashText}
               addIconWrapper={styles.AddIconWrapper}
               addIconSize={14}
-              onPressAddCash={async () => {
-                hide()
-                await delay(MODAL_CLOSING_DURATION)
-                PokerGameUtils.handleAddCash(navigation, store, EVENT_INITIATIONS.HEADER_ADD_CASH)
-              }}
+              showWalletIcon={false}
+              onPressAddCash={onPressAddCash}
             />
           </View>
         </CustomTouchableOpacity>
@@ -635,7 +637,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { settings, theme, topUp, commonModal, tabs } = props.componentsRef || {}
+  const { settings, theme, topUp, commonModal } = props.componentsRef || {}
   const gameMenuModalRef = useRef(null)
   const [menuData, setMenuData] = useState<MenuDataInterface>(InitialMenuData)
 
@@ -694,7 +696,6 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
         themeRef={theme}
         topUpRef={topUp}
         commonModalRef={commonModal}
-        tabsRef={tabs}
         gameState={menuData.gameState}
       />
     </SwipeModal>

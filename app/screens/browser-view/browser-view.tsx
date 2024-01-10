@@ -10,6 +10,7 @@ import { useTheme } from '@theme'
 import { ErrorHandler } from '@services'
 import { useStores } from '@models'
 import { config } from '@config'
+import { MESSAGE_TYPE } from '@constants'
 
 import { makeStyles } from './browser-view.styles'
 import { MESSAGE_TYPE } from '@constants'
@@ -133,6 +134,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           allowsFullscreenVideo={true}
           // For media autoplay
           mediaPlaybackRequiresUserAction={Device.isAndroid ? false : undefined}
+          webviewDebuggingEnabled={!Device.isRelease}
         />
        {
         isLoading ? (

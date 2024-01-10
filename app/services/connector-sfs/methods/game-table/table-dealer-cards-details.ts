@@ -67,8 +67,8 @@ function getRitCards(this:RoomHandler, cards) {
 function getOpenCardsInfo(this: RoomHandler, response: any) {
   const result = { openCards: [], timestamp: 0, handStrength: null }
 
-  const nonRitCardsArr = Object.values(response.dealerCards).flat()
-  const ritCards = getRitCards.call(this, response.dealerCardsRit)
+  const nonRitCardsArr = Object.values(response?.dealerCards).flat()
+  const ritCards = getRitCards.call(this, response?.dealerCardsRit)
   const nonRitCards = getFormattedCards.call(this, nonRitCardsArr)
 
   if (nonRitCards) {
@@ -85,7 +85,7 @@ function getOpenCardsInfo(this: RoomHandler, response: any) {
     }
   }
 
-  result.timestamp = response.timestamp
+  result.timestamp = response?.timestamp
 
   return result
 }
@@ -103,10 +103,10 @@ async function processDealerCardsDetails(this:RoomHandler, response) {
   gameState.timestamp = null
 
   playerBadge.isNextRound = true
-  playerBadge.gameHandId = this.parseInt(response.gameHandId)
-  playerBadge.timestamp = response.timestamp
+  playerBadge.gameHandId = this.parseInt(response?.gameHandId)
+  playerBadge.timestamp = response?.timestamp
 
-  advanceAction.timestamp = response.timestamp
+  advanceAction.timestamp = response?.timestamp
 
   // Data event
   this.gameState.setState(gameState)

@@ -1,7 +1,8 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import { Animated } from 'react-native'
+import Reanimated, { useSharedValue } from 'react-native-reanimated'
 
 import { useTheme } from '@theme'
+import { animateTiming } from '@utils'
 
 import { IconHeader } from '../icon-header'
 import { CustomTouchableOpacity } from '../custom-native-components'
@@ -26,43 +27,28 @@ export const ScrollToTopButton = forwardRef((props:ScrollToTopButtonProps, ref: 
   const styles = makeStyles(colors, isDark)
   const { containerStyle, onPress } = props
 
-  const scrollRef = useRef(null)
-  const animatedScrollScale = useRef(new Animated.Value(0)).current
+  const animatedScrollScale = useSharedValue(0)
 
   const animatedStyle = {
     transform: [{ scale: animatedScrollScale }],
   }
 
   const show = useRef(() => {
-    Animated.timing(animatedScrollScale, {
-      toValue: 1,
-      duration: TimingConfig.duration,
-      useNativeDriver: true
-    }).start()
+    animateTiming(animatedScrollScale, 1, { duration: TimingConfig.duration })
   }).current
 
   const hide = useRef(() => {
-    Animated.timing(animatedScrollScale, {
-      toValue: 0,
-      duration: TimingConfig.duration,
-      useNativeDriver: true
-    }).start()
+    animateTiming(animatedScrollScale, 0, { duration: TimingConfig.duration })
+
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
   return (
-    <Animated.View style={animatedStyle}>
-      <CustomTouchableOpacity
-        style={[
-          styles.ScrollToTopContainer,
-          styles.ScrollToTopContainerNonBlur,
-          containerStyle,
-        ]}
-        onPress={onPress}
-      >
+    <Reanimated.View style={animatedStyle}>
+      <CustomTouchableOpacity style={[styles.ScrollToTopContainer, containerStyle,]} onPress={onPress}>
         <IconHeader icon={'header-back'} size={34} color={colors.inverseWhiteBlackColor} style={styles.IconBack} />
       </CustomTouchableOpacity>
-    </Animated.View>
+    </Reanimated.View>
   )
 })

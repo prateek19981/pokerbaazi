@@ -222,7 +222,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     await store.AuthStore.init()
     appTrackingTransparency()
     pushNotificationPermission()
-    store.AppStaticConfigStore.fetchDefaultAppStaticConfig()
+    store.AppStaticConfigStore.fetchAppStaticConfig()
 
     if (!Device.isRelease) {
       store.AppStaticConfigStore.validateGameTableComponentsConfig()

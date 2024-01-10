@@ -69,6 +69,7 @@ import { translate } from '@translate'
 import { MissionsModel } from '../missions'
 import { BuyinModalModel } from '../buyin-modal'
 import { BadBeatCounterModel } from '../bad-beat-counter'
+import { PokerPuzzleAuthStoreModel } from '../poker-puzzle'
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
@@ -130,6 +131,8 @@ const rootStoreProps = {
   BadBeatCounterStore: types.optional(BadBeatCounterModel, {}),
   MissionsStore: types.optional(MissionsModel, {}),
   BuyinModalStore: types.optional(BuyinModalModel, {}),
+
+  PokerPuzzleAuthStore: types.optional(PokerPuzzleAuthStoreModel, {}),
 }
 
 const rootStoreVolatileProps = () => ({
@@ -238,31 +241,31 @@ const rootAppStateActions = (self) => {
 
           self.ngeMainLobbyConnector?.on('join-zoom-lobby', (data) => {
 
-            /** Exiting the tutorial if user has already joined rooms for new game server  */
-            const tableToExit = self.PokerTables.activeTable
-            if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL && Object.values(data).length) {
-              const { showTutorialErrorMessage } = self.PokerTables
+            try {
+              /** Exiting the tutorial if user has already joined rooms for new game server  */
+              const tableToExit = self.PokerTables.activeTable
+              if (tableToExit && tableToExit.lobbyId === LOBBY_ID.TUTORIAL && Object.values(data).length) {
+                const { showTutorialErrorMessage } = self.PokerTables
 
-              if (showTutorialErrorMessage) {
-                tableToExit.c.fireAnimationEvent('table-close-tutorial', { navigateToHome: showTutorialErrorMessage })
-                Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
-                  {
-                    text: translate(`commonMessages.continue`),
-                    onPress: () => {
-                      RootNavigation.navigate('PokerTableMain', { openTableIds: [], disableAnimation: true })
+                if (showTutorialErrorMessage) {
+                  tableToExit.c.fireAnimationEvent('table-close-tutorial', { navigateToHome: showTutorialErrorMessage })
+                  Alert.alert(translate(`tutorial.alreadyJoined`), translate(`tutorial.alreadyActiveTable`), [
+                    {
+                      text: translate(`commonMessages.continue`),
+                      onPress: () => {
+                        RootNavigation.navigate('PokerTableMain', { openTableIds: [], disableAnimation: true })
+                      },
                     },
-                  },
-                ])
-              } else {
-                self.PokerTables.setShowTutorialErrorMessage(true)
+                  ])
+                } else {
+                  self.PokerTables.setShowTutorialErrorMessage(true)
+                }
               }
+              self.AppStateStore.setShowAllGamesModal(false)
+              self.AuthStore.joinZoomLobbies(data.userJoinedLobbies)
+            } catch (err) {
+              Logger.error('ERROR IN [join-zoom-lobby]', err)
             }
-
-            if (self.NavigationState.currentRouteName === 'HomeNavigationModal') {
-              RootNavigation.goBack()
-            }
-
-            self.AuthStore.joinZoomLobbies(data.userJoinedLobbies)
           })
         }
       }

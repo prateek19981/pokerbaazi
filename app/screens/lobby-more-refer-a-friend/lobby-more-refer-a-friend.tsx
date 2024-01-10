@@ -8,17 +8,16 @@ import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { DIALOG_STATE } from '@constants'
 import { useStores } from '@models'
 import { translate } from '@translate'
+import { useTheme } from '@theme'
 
 import ReferAndEarn from './refer-&-earn/refer-&-earn'
 import Transactions from './transaction-raf/transaction-raf'
 import FriendsInvited from './friends-invited/friends-invited'
 import HowItWorks from './how-it-works/how-it-works'
 
-import { ReferralProps } from './lobby-more-refer-a-friend.props'
 import { makeStyles } from './lobby-more-refer-a-friend.styles'
-import { useTheme } from '@theme'
 
-export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
+export const Referral = observer(() => {
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -29,14 +28,14 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
     trackEventCleverTap(TRACK_EVENTS.RAF_SCREEN_OPEN, store.AuthStore)
   }, [])
 
-  const openDialog = (header, message, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
+  const openDialog = (header: string, message: string, note = '', status = DIALOG_STATE.NONE, buttons = []) => {
     store.ToasterStore.showDialog({
       id: translate('inviteAndEarn.inviteAndEarn'),
       status,
       header,
       message,
       note,
-      buttons,
+      buttons
     })
   }
 
@@ -58,7 +57,7 @@ export const Referral: React.FunctionComponent<ReferralProps> = observer(() => {
     )
   }
 
-  const onTabChange = (tabName) => {
+  const onTabChange = (tabName: string) => {
     setActiveTab(tabName)
   }
 

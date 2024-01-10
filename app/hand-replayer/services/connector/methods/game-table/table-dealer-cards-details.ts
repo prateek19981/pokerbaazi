@@ -63,10 +63,10 @@ function getRitCards(this: Connector, cards: any) {
 function getOpenCardsInfo(this: Connector, response: any) {
   const result: any = { openCards: [], timestamp: 0, highlights: [] }
 
-  const nonRitCardsArr = Object.values(response.dealerCards).flat()
-  const ritCards = getRitCards.call(this, response.dealerCardsRit)
+  const nonRitCardsArr = Object.values(response?.dealerCards).flat()
+  const ritCards = getRitCards.call(this, response?.dealerCardsRit)
   const nonRitCards = getFormattedCards.call(this, nonRitCardsArr)
-  if (response.highlights) {
+  if (response?.highlights) {
     result.highlights.push(...response.highlights)
   }
 
@@ -84,16 +84,16 @@ function getOpenCardsInfo(this: Connector, response: any) {
     }
   }
 
-  result.timestamp = response.timestamp
+  result.timestamp = response?.timestamp
 
   return result
 }
 
 function showRitMessage(this: Connector, response: any) {
   const result = { runItTwice: false, timestamp: null }
-  if (Object.keys(response.dealerCardsRit).length > 0) {
+  if (Object.keys(response?.dealerCardsRit).length > 0) {
     result.runItTwice = true
-    result.timestamp = response.timestamp
+    result.timestamp = response?.timestamp
   }
   return result
 }
@@ -113,9 +113,9 @@ async function processDealerCardsDetails(this: Connector, response: any, animate
 
   playerBadge.isNextRound = true
   playerBadge.gameHandId = this.parseInt(this.gameHandId)
-  playerBadge.timestamp = response.timestamp
+  playerBadge.timestamp = response?.timestamp
 
-  advanceAction.timestamp = response.timestamp
+  advanceAction.timestamp = response?.timestamp
 
   if (ritMessage.runItTwice) {
     this.fireAnimationEvent('table-rit-show', ritMessage, animate)

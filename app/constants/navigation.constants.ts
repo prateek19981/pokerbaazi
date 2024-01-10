@@ -68,7 +68,7 @@ export const POKER_SCHOOL_SCREENS = ['PokerSchoolFreeLessons', 'PokerSchoolIndiv
 export const GUEST_SCREENS = ['GuestLoginMobileNumber', 'GuestLoginCredentials', 'GuestRegisterInvite']
 
 export const BottomTabScreens = [
-  'Home', 'Cashier', 'More', 'Referral', 'MyCareerTab', // Lobby Screens
+  'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerTV', // Lobby Screens
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
   'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary'
 ]
@@ -118,6 +118,11 @@ export const FooterTabsMain: TabItemsData = {
     label: 'My Career',
     key: 'my-career',
   },
+  PokerShots: {
+    icon: 'footer-career',
+    label: 'PokerShots',
+    key: 'poker-shots',
+  },
   Cashier: {
     icon: 'footer-cashier',
     label: 'Wallet',
@@ -127,6 +132,11 @@ export const FooterTabsMain: TabItemsData = {
     icon: 'footer-more',
     label: 'More',
     key: 'more',
+  },
+  PokerTV: {
+    icon: 'footer-poker-tv',
+    label: 'Poker TV',
+    key: 'poker-tv',
   }
 }
 export const FooterTabsFree: TabItemsData = {

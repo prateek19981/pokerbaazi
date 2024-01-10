@@ -7,7 +7,7 @@ import { CustomImagePreload, CustomImageSource } from '@components'
 const defaultTinyCarouselData = { tinyCarousel1: [{}, {}, {}] }
 export const DEFAULT_SEGMENT_KEY = Device.isFull ? 'base' : ''
 
-const getActiveBanners = (banners: any[]) => {
+const getActiveBanners = (banners: DeeplinkNavigationDataType[]) => {
   return banners.filter((banner) => {
 
     const bannerStartTime = banner.startTime
@@ -19,8 +19,8 @@ const getActiveBanners = (banners: any[]) => {
     if (!bannerStartTime && !bannerEndTime && !bannerMinVersion && !bannerMaxVersion) return true
 
     // Checking is banner active using start and end time
-    const startTime = getMillis(bannerStartTime)
-    const endTime = getMillis(bannerEndTime)
+    const startTime = Number(getMillis(bannerStartTime))
+    const endTime = Number(getMillis(bannerEndTime))
     const currentTime = Date.now()
 
     const isBannerActive = (!startTime || currentTime >= startTime) && (!endTime || currentTime <= endTime)
@@ -66,6 +66,9 @@ const appStaticActions = (self: any) => ({
         if (data.cashierBanners) self.cashierBanners = getActiveBanners(data.cashierBanners)
         if (data.cashierAddCashBanners) self.cashierAddCashBanners = getActiveBanners(data.cashierAddCashBanners)
         if (data.appAllGames) self.appAllGames = getActiveBanners(data.appAllGames)
+        if (data.appAllGamesPopular) self.appAllGamesPopular = getActiveBanners(data.appAllGamesPopular)
+        if (data.appAllGamesQuickFun) self.appAllGamesQuickFun = getActiveBanners(data.appAllGamesQuickFun)
+        if (data.appAllGamesFree) self.appAllGamesFree = getActiveBanners(data.appAllGamesFree)
         if (data.npsNativeScreen) self.npsNativeScreen = getActiveBanners(data.npsNativeScreen)
 
         const homeBanners: any = {}
@@ -91,6 +94,9 @@ const appStaticActions = (self: any) => ({
         homeBanners.homeSpecialHighlight3 = getActiveBanners(data.homeSpecialHighlight3 || self.homeBanners.homeSpecialHighlight3 || [])
         homeBanners.homeFtd = getActiveBanners(data.homeFtd || self.homeBanners.homeFtd || [])
         homeBanners.homeKyc = getActiveBanners(data.homeKyc || self.homeBanners.homeKyc || [])
+        homeBanners.homePrivateTable = getActiveBanners(data.homePrivateTable || self.homeBanners.homePrivateTable || [])
+        homeBanners.homeUpcomingTournaments = getActiveBanners(data.homeUpcomingTournaments || self.homeBanners.homeUpcomingTournaments || [])
+        homeBanners.homePokerShots = getActiveBanners(data.homePokerShots || self.homeBanners.homePokerShots || [])
 
         Object.keys(homeBanners).forEach(bannerCategory => {
           homeBanners[bannerCategory] = getActiveBanners(homeBanners[bannerCategory])
@@ -103,10 +109,19 @@ const appStaticActions = (self: any) => ({
         })
 
         self.appAllGames?.forEach((banner: { imageUri: string }) => {
-          if (banner.imageUri) {
-            const uri = banner.imageUri
-            bannersToPreload.push({ uri, priority: 'high', cache: 'immutable' })
-          }
+          if (banner.imageUri) bannersToPreload.push({ uri: banner.imageUri, priority: 'high', cache: 'immutable' })
+        })
+
+        self.appAllGamesPopular?.forEach((banner: { imageUri: string }) => {
+          if (banner.imageUri) bannersToPreload.push({ uri: banner.imageUri, priority: 'high', cache: 'immutable' })
+        })
+
+        self.appAllGamesQuickFun?.forEach((banner: { imageUri: string }) => {
+          if (banner.imageUri) bannersToPreload.push({ uri: banner.imageUri, priority: 'high', cache: 'immutable' })
+        })
+
+        self.appAllGamesFree?.forEach((banner: { imageUri: string }) => {
+          if (banner.imageUri) bannersToPreload.push({ uri: banner.imageUri, priority: 'high', cache: 'immutable' })
         })
 
         if (bannersToPreload?.length) {
@@ -192,12 +207,18 @@ export const AppConfigData = {
     homeSpecialHighlight2: [],
     homeSpecialHighlight3: [],
     homeFtd: [],
-    homeKyc: []
+    homeKyc: [],
+    homeUpcomingTournaments: [],
+    homePrivateTable: [],
+    homePokerShots: [],
   },
   rafTestimonial: [],
   cashierBanners: [],
   cashierAddCashBanners: [],
   appAllGames: [],
+  appAllGamesPopular: [],
+  appAllGamesQuickFun: [],
+  appAllGamesFree: [],
   pokerSchoolIntroConfigData: {}
 }
 
@@ -223,6 +244,9 @@ export const AppConfigModel = types
     cashierBanners: types.maybe(types.frozen()),
     cashierAddCashBanners: types.maybe(types.frozen()),
     appAllGames: types.maybe(types.frozen()),
+    appAllGamesPopular: types.maybe(types.frozen()),
+    appAllGamesQuickFun: types.maybe(types.frozen()),
+    appAllGamesFree: types.maybe(types.frozen()),
     npsNativeScreen: types.maybe(types.frozen()),
     pokerSchoolIntroConfigData: types.maybe(types.frozen()),
     userCurrentSegment: types.maybe(types.frozen({ segmentKey: DEFAULT_SEGMENT_KEY }))

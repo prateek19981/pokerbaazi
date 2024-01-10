@@ -56,7 +56,6 @@ export const Nudge: React.FunctionComponent<NudgeProps> = (props) => {
     icon = 'image_payment_nudge_icon',
     containerStyle,
     showLoader,
-    showShadow = true,
     showDismissIcon = true,
     showActionItem = true,
     onContainerPress,

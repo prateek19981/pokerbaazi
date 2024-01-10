@@ -39,6 +39,9 @@ export const getGameListName = (gameName: string) => {
 }
 
 export const getGameNameFromGameState = (gameState: any) => {
+  if (!gameState) {
+    return ''
+  }
   let gameName = ''
   if (gameState.isAllInFold) {
     gameName = 'AllInfold'

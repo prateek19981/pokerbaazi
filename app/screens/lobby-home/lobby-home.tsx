@@ -1,47 +1,18 @@
-import React, { FunctionComponent, useEffect, useMemo, useRef, useState } from 'react'
+import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
 import { Alert, BackHandler, NativeEventSubscription, StatusBar, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CustomAudio,
-  CustomImageBackground,
-  CustomLottieView,
-  CustomTouchableOpacity,
-  HeaderAddCashButton,
-  HomeScreen,
-  IconHeader,
-  Nudge,
-  ScreenHeader,
-  CustomPlotlineWidget,
-} from '@components'
-import {
-  pendingDeeplink,
-  CustomSvg,
-  deeplinkNavigate,
-  Device,
-  images,
-  initBranch,
-  parseBool,
-  Storage,
-  trackScreenView,
-  pushNotificationPermission,
-  IOSUtils,
-  AndroidUtils,
-  AudioPlayer,
-  trackEventCleverTap,
-  TRACK_EVENTS,
-  initPlotline,
-  logoutPlotline,
-  getAppInstanceId,
-} from '@utils'
+import { AndroidUtils, deeplinkNavigate, Device, getAppInstanceId, initBranch, initPlotline, IOSUtils, logoutPlotline, pendingDeeplink, pushNotificationPermission, Storage, trackScreenView, } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { CleverTap, getFirebaseNotificationToken } from '@services'
+import { CleverTap, ErrorHandler, getFirebaseNotificationToken } from '@services'
 
 import { AppLanguage } from '../../models/app-state'
 import { LeaderboardCongratulations } from '../drawer-leaderboard/leaderboard-components'
+import { HomeScreenMain } from './components'
+
 import { makeStyles } from './lobby-home.styles'
 
 const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']
@@ -51,95 +22,6 @@ export interface LobbyHomeProps {
   toolTip?: boolean
 }
 
-const HeaderRightComponent = observer(() => {
-  const navigation = useNavigation()
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-  const store = useStores()
-
-  const { isNewNotificationsAvailable } = store.UserNotificationsStore
-  const navigateToNotifications = useRef(() => {
-    navigation.navigate('UserNotifications')
-  }).current
-
-  return (
-    <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton
-        showBalance
-        addChipsButtonStyle={Device.isFree ? styles.AddCashButtonFree : styles.AddCashButton}
-        amountTextStyle={Device.isFree ? null : styles.AmountText}
-        onPressAddCash={() => {
-          AudioPlayer.playClickSound()
-          trackEventCleverTap(TRACK_EVENTS.HOME_HEADER_ADD_CASH_BUTTON_CLICK, store.AuthStore)
-          navigation.navigate('CashierAddCash')
-        }}
-      />
-      {Device.isFull && (
-        <CustomTouchableOpacity testID={'header-notification'} onPress={navigateToNotifications}>
-          <IconHeader
-            icon="header-notification"
-            color={isDark ? colors.palette.white : colors.palette.black}
-            size={24}
-            style={styles.TableRoundButton}
-          />
-          {isNewNotificationsAvailable && (
-            <CustomSvg.Svg height="8" width="8" style={styles.NotificationDot}>
-              <CustomSvg.Circle cx="4" cy="4" r="4" fill={colors.palette.red06} />
-            </CustomSvg.Svg>
-          )}
-        </CustomTouchableOpacity>
-      )}
-    </View>
-  )
-})
-
-const HeaderCenterComponent = React.memo(
-  ({ specialThemeAnthemConfig }: any) => {
-    if (specialThemeAnthemConfig?.enabled && specialThemeAnthemConfig.audioUri) {
-      return (
-        <>
-          <CustomAudio.Player audioUri={specialThemeAnthemConfig.audioUri} isLooping={specialThemeAnthemConfig.isLooping} />
-          <CustomAudio.Progress title={specialThemeAnthemConfig.audioTitle} imageUri={specialThemeAnthemConfig.imageUri} />
-        </>
-      )
-    } else {
-      return <></>
-    }
-  },
-  () => true,
-)
-
-const LeftIconComponent = ({ isFocused, styles }) => {
-  if (isFocused) {
-    return <CustomLottieView style={styles.LottieView} source={require('../../components/toaster/assets/lotties/notification-message.lottie')} loop={true} autoPlay={true} />
-  } else {
-    return <View style={styles.LottieView} />
-  }
-}
-
-const UpdatePrompt = React.memo(({ showUpdatePrompt, toggleUpdatePrompt, isFocused }: any) => {
-  const navigation = useNavigation()
-
-  const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-
-  const onUpdatePromptPress = useRef(() => navigation.navigate('AppSettingsUpdates')).current
-
-  return showUpdatePrompt ? (
-    <Nudge
-      title={'New Update Available'}
-      description={`Check out what's new`}
-      actionText={'View Details'}
-      onContainerPress={onUpdatePromptPress}
-      onActionItemPress={onUpdatePromptPress}
-      onClose={toggleUpdatePrompt}
-      containerStyle={styles.UpdateNudgeContainer}
-      showDismissIcon={false}
-      LeftIconComponent={() => <LeftIconComponent styles={styles} isFocused={isFocused} />}
-    />
-  ) : null
-})
-
 export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
@@ -147,26 +29,19 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const styles = makeStyles(colors, isDark)
   const [isRefreshing, setRefreshing] = useState(false)
   const [isInitialConfigLoading, setIsInitialConfigLoading] = useState(true)
-  const [showUpdatePrompt, setShowUpdatePrompt] = useState(parseBool(store.AppUpdateStore.showUpdateNudge))
   const isInitialDataFetched = useRef(false)
   const isExitingApp = useRef(false)
   const isFocused = useIsFocused()
 
-  const { fullHomeConfig, specialThemeAnthemConfig, ftdHomeTileConfig, missionsConfig = {} } = store.AppStaticConfigStore
-  const { plotlineWidgetOnHomeScreenHeaderBottom } = fullHomeConfig.homeConfig || {}
+  const { fullHomeConfig, missionsConfig = {} } = store.AppStaticConfigStore
   const { missionsEnabled = false } = missionsConfig
   const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
-
-  const { avatarImage } = store.AuthStore
 
   const branchUnsubscribe = useRef(null)
 
   const getRequiredDetails = async (isInitialDataFetched: boolean) => {
     store.CashierStore.getCashierData(false, false)
-    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'personalized_target', 'current_lb_stats']
-    if (ftdHomeTileConfig?.showBannerOnHome) {
-      params.push('ftd_details')
-    }
+    const params = ['daily_lb_winnings', 'username_status', 'post_signup_bonus_code', 'personalized_target', 'current_lb_stats', 'ftd_details']
     if (!isInitialDataFetched) {
       store.CashierStore.getPendingBonus(true)
       store.UserNotificationsStore.getNotificationsStatus()
@@ -194,10 +69,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     setRefreshing(false)
     getRequiredDetails(false)
   }).current
-
-  const toggleUpdatePrompt = () => {
-    setShowUpdatePrompt(!showUpdatePrompt)
-  }
 
   const handleDeviceLanguage = () => {
     const deviceLanguage = Device.isIOS ? IOSUtils.getDeviceDefaultLanguage() : AndroidUtils.getDeviceDefaultLanguage()
@@ -241,11 +112,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isFocused])
 
   useEffect(() => {
-    if (isFocused) {
-      StatusBar.setHidden(false, 'fade')
-      StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', false)
-    }
-  }, [isDark, isFocused])
+    StatusBar.setHidden(false, 'none')
+    StatusBar.setBarStyle('light-content', false)
+  }, [isFocused])
 
   useEffect(() => {
     (async () => {
@@ -271,7 +140,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         const iosNotification = await Storage.load('IOS_NOTIFICATION', false)
 
         if (Device.isAndroid) {
-          CleverTap.getNotificationData((data) => deeplinkNavigate(navigation, data, store))
+          CleverTap.getNotificationData((data: DeeplinkNavigationDataType) => deeplinkNavigate(navigation, data, store))
         }
 
         if (iosNotification) {
@@ -286,7 +155,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
         // Init plotline
         initPlotline(navigation, store)
       } catch (err) {
-        console.log('ERROR', err)
+        ErrorHandler.log('ERROR', err)
       }
     })()
     return () => {
@@ -295,38 +164,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
     }
   }, [])
 
-  const HeaderComponent = useMemo(() => {
-    return (
-      <>
-        <ScreenHeader
-          rightComponent={<HeaderRightComponent />}
-          centerComponent={<HeaderCenterComponent specialThemeAnthemConfig={specialThemeAnthemConfig} />}
-          avatarImage={avatarImage}
-          containerStyle={styles.HeaderContainer}
-          showUsername={!specialThemeAnthemConfig?.enabled}
-          leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
-          barStyle={isDark ? 'light-content' : 'dark-content'}
-        />
-        {plotlineWidgetOnHomeScreenHeaderBottom && <CustomPlotlineWidget testID={`homeScreenHeader_bottom`} />}
-      </>
-    )
-  }, [avatarImage, specialThemeAnthemConfig?.enabled, isDark])
-
-  const HomeScreenComponent = useMemo(() => {
-    return <HomeScreen isRefreshing={isRefreshing} onRefresh={getAppConfig} isLoading={isInitialConfigLoading} />
-  }, [isRefreshing, isDark, isInitialConfigLoading])
-
   return (
-    <View style={[styles.Container, homeConfigTheme.homeContainerStyle, styles.ContainerBackground]}>
-      <CustomImageBackground source={images['cash_background']} style={styles.ImageContainer}>
-        {
-          <>
-            {HeaderComponent}
-            {HomeScreenComponent}
-            <UpdatePrompt showUpdatePrompt={showUpdatePrompt} toggleUpdatePrompt={toggleUpdatePrompt} isFocused={isFocused} />
-          </>
-        }
-      </CustomImageBackground>
+    <View style={[styles.Container, homeConfigTheme.homeContainerStyle]}>
+      <HomeScreenMain isRefreshing={isRefreshing} onRefresh={getAppConfig} isLoading={isInitialConfigLoading} />
       {store.UserStore.leaderboardWinningsModals.length ? (
         <LeaderboardCongratulations data={store.UserStore.leaderboardWinningsModals} />
       ) : null}

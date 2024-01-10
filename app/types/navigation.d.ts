@@ -1,66 +1,154 @@
-interface TabItemType {
-    name: string
-    component: string
-    options: ObjectType
-  }
-  interface ExtraParamsType {
-    lang?: string
-    title?: string
-    headerColor?: string
-    showGeneric?: boolean
-    startTime?: string
-    endTime?: string
-    width?: string
-    height?: string
-  }
-  interface RedirectionParamsType {
-    gameType?: string
-    subGameType?: string
-    tournamentId?: string
-    tournamentServerId?: string
-    tournamentServerUrl?: string
-    tournamentName?: string
-    redirectionUrl?: string
-    inviteCode?: string
-    signUpCode?: string
-    browserRedirection?: string
-    fullBrowser?: string
-    headerColor?: string
-    browserHeaderName?: string
-    showHeader?: '0' | '1' | boolean
-    extraParams: ExtraParamsType
-    data?: ObjectType
-  }
-  interface DeeplinkNavigationDataType {
-    redirectionType?: string
-    name?: string
-    key?: string
-    buttonText?: string
-    label?: string
-    description?: string
-    image?: string
-    imageUri?: string
-    mainTitle?: string
-    event?: string
-    redirectionParams?: RedirectionParamsType
-    height?: number
-    width?: number,
-    type?: string
-    eventName?: string
-    eventParams?: ObjectType
-    videoIsPlaying?: boolean
-    items?: DeeplinkNavigationDataType[]
-  }
-  interface NavigationType {
-    key?: string
-    index?: number
-    routeNames?: any
-    history?: any
-    routes?: any
-    type?: string
-    stale?: false
-    dispatch?: FunctionType
-    goBack?: () => void
-    navigate: (screenName: string, params?: ObjectType) => void
-    push?: (screenName: string, params?: ObjectType) => void
-  }
+type TabItemType = {
+  name?: string
+  component?: string
+  options?: ObjectType
+}
+
+type ExtraParamsType = {
+  lang?: string
+  title?: string
+  headerColor?: string
+  showGeneric?: boolean
+  startTime?: string
+  endTime?: string
+  width?: string
+  height?: string
+  minVersion?: string
+  maxVersion?: string
+  videoWidth?: string
+  videoHeight?: string
+  videoUrl?: string
+  superHoldem?: string
+  flash?: string
+  tournamentId?: string
+  tournamentServerId?: string
+  tournamentServerUrl?: string
+  tournamentName?: string
+  showAlert?: string
+  alertText?: string
+  fullBrowser?: string
+  imageResizeMode: 'contain' | 'cover' | 'stretch' | 'center'
+  marginTop?: string
+  marginBottom?: string
+  marginLeft?: string
+  marginRight?: string
+}
+
+type RedirectionParamsType = {
+  gameType?: string
+  subGameType?: string
+  tournamentId?: string
+  tournamentServerId?: string
+  tournamentServerUrl?: string
+  tournamentName?: string
+  redirectionUrl?: string
+  inviteCode?: string
+  signUpCode?: string
+  browserRedirection?: string
+  fullBrowser?: string
+  headerColor?: string
+  browserHeaderName?: string
+  showHeader?: '0' | '1' | boolean
+  extraParams?: ExtraParamsType
+  data?: ObjectType
+}
+
+type DeeplinkNavigationDataType = {
+  redirectionType?: string
+  name?: string
+  key?: string
+  buttonText?: string
+  label?: string
+  description?: string
+  image?: string
+  imageUri?: string
+  mainTitle?: string
+  event?: string
+  redirectionParams?: RedirectionParamsType
+  height?: number
+  width?: number,
+  borderRadius?: number,
+  type?: string
+  eventName?: string
+  eventParams?: ObjectType
+  videoIsPlaying?: boolean
+  items?: DeeplinkNavigationDataType[]
+  startTime?: string
+  endTime?: string
+  minVersion?: string
+  maxVersion?: string
+}
+
+type NavigationType = {
+  key?: string
+  index?: number
+  routeNames?: any
+  history?: any
+  routes?: any
+  type?: string
+  stale?: false
+  dispatch?: FunctionType
+  goBack?: () => void
+  navigate: (screenName: string, params?: ObjectType) => void
+  push?: (screenName: string, params?: ObjectType) => void
+}
+
+// --------------------------------------------------------------------------------
+
+interface TextStyleType {
+  color?: string
+  fontWeight?: string
+  fontSize?: number
+}
+
+interface ViewStyleType {
+  height?: number
+  width?: number
+}
+
+interface SectionRedirectionType {
+  redirectionAvailable?: boolean
+  redirectionText?: string
+  redirectionTextStyle?: TextStyleType
+  redirectionContainerStyle?: ViewStyleType
+  deeplinkParams?: DeeplinkNavigationDataType
+}
+
+interface HomeSectionType {
+  key?: string
+  order?: number
+  newUserOrder?: number
+  force?: boolean
+  mainTitle?: string
+  subTitle?: string
+  mainTitleStyle?: TextStyleType
+  subTitleStyle?: TextStyleType
+  sectionRedirection?: SectionRedirectionType
+  isTabView?: boolean
+  isCarousel?: boolean
+  itemsPerRow?: number
+  itemShadow?: boolean
+  marginRight?: number
+  marginBottom?: number
+  showTitle?: boolean
+  buttonTextStyle?: any
+  sectionHeight?: number
+  marginTop?: number
+  marginBottom?: number
+  marginLeft?: number
+  marginRight?: number
+  screenMargin?: number
+  itemHeight?: number
+  itemWidth?: number
+  touchableType?: string
+  activeOpacity?: number
+  isTabItem?: boolean
+  isHorizontal?: boolean
+  showCustomScrollbar?: boolean
+  forceDimensionsOverride?: boolean
+  imageResizeMode?: 'contain' | 'cover' | 'stretch' | 'center'
+  itemBorderRadius?: number
+  itemsKey?: string
+  itemsContainerStyle?: any
+  items?: HomeSectionType[]
+}

@@ -3,16 +3,27 @@ import { View } from 'react-native'
 
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 import { useTheme } from '@theme'
+import { useStores } from '@models'
+import { SVGS } from '@assets'
 
 import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchableOpacity } from '../../../custom-native-components'
 import { IconHighlightActiveTable } from '../../../icon-highlight-active-table'
 import { Icon } from '../../../icon'
 
-import EntryIcon from '../../../common-assets/tournament-entry-icon.svg'
-
-import { GameTableListItemProps } from './cash-game-table-list-item.props'
 import { makeStyles } from './cash-game-table-list-item.styles'
-import { useStores } from '@models'
+
+export interface GameTableListItemProps {
+  onPress: (item: object) => void
+  isOpenTable?: boolean
+  isTurbo?: boolean
+  maxPlayersCount: number
+  averageStackValue: number
+  runItTwice?: boolean
+  isAnonymous?: boolean
+  minBuyIn: number
+  currentPlayersCount: number
+  tableId?: number
+}
 
 const GameTag = (props:any) => {
   const { styles, isDark, isTurbo = false, maxPlayersCount = 2 } = props
@@ -38,7 +49,7 @@ const GameTagBg = (props:any) => {
   const { styles, isTurbo = false } = props
 
   return isTurbo
-    ? <CustomImage resizeMode={'contain'} style={styles.TurboBackgroundImg} source={images['image_turbo_tag_bg']} />
+    ? <CustomImage resizeMode={'contain'} style={styles.TurboBackgroundImg} source={images.image_turbo_tag_bg} />
     : null
 }
 
@@ -78,19 +89,19 @@ const GameTableListItemComponent: React.FunctionComponent<GameTableListItemProps
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {runItTwice && (<CustomImage source={images['rit_icon']} height={13} width={32}/>)}
+              {runItTwice && (<CustomImage source={images.rit_icon} height={13} width={32}/>)}
             </View>
             <CustomFastText style={styles.TableDetailsValuesRit}>{runItTwice ? 'Run it Twice' : '' }</CustomFastText>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.TableContentIcon}>
-              {isAnonymous && (<CustomImage source={images['anonymous_available_icon']} style={styles.AnonymousIcon} />)}
+              {isAnonymous && (<CustomImage source={images.anonymous_available_icon} style={styles.AnonymousIcon} />)}
             </View>
             <CustomFastText style={styles.TableDetailsValuesMiddle}>{isAnonymous ? 'Anonymous' : ''}</CustomFastText>
           </View>
           <View style={styles.TableDetailsContainer}>
             <View style={styles.MinBuyinContainer}>
-              <EntryIcon width={16} height={16} style={styles.ContentIconSvgRow}/>
+              <SVGS.Money width={16} height={16} style={styles.ContentIconSvgRow}/>
               <CustomFastText style={styles.TableDetails}>{minBuyIn && convertNumberToCommasKLC(minBuyIn, true, false, true)}</CustomFastText>
             </View>
             <CustomFastText style={styles.TableDetailsValues}>Min Buy-in</CustomFastText>

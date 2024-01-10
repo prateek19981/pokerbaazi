@@ -1,4 +1,5 @@
 import { COIN_TYPE, GAME_LIST_TYPE } from '@constants'
+import { ViewStyle } from 'react-native'
 
 export interface HomeAllInOrFoldGamesItemInterface {
   coinTypeId: COIN_TYPE
@@ -38,4 +39,5 @@ export interface AofListItemProps {
   isPlaceholder: boolean
   gameListType?: GAME_LIST_TYPE
   activeTableCount?: number
+  containerStyle?: ViewStyle
 }

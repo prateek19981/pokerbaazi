@@ -47,7 +47,7 @@ export const coreEnv = {
   },
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://devbaazi-upload-pb-prod.s3.ap-south-1.amazonaws.com/prod/miniBanner/',
+    baseUrl: 'https://devbaazi-upload-pb-prod.s3.ap-south-1.amazonaws.com/prod/miniBanner/v3/',
     configFileName: 'miniBanner.json?V=10',
     timeout: 15000,
   },
@@ -57,7 +57,7 @@ export const coreEnv = {
     timeout: 15000,
   },
   APP_STATIC_CONFIG: {
-    baseUrl: 'https://mobile.pokerbaazi.com/config/v2/',
+    baseUrl: 'https://mobile.pokerbaazi.com/config/v3/',
     configFileName: 'app-static-config.json',
     stagingConfigFileName: 'app-static-config-staging.json',
     timeout: 15000,
@@ -129,4 +129,7 @@ export const coreEnv = {
   HYPER_KYC_APP_KEY: '5m4afxcjzgd8lp43zx5t',
   GOOGLE_WEB_CLIENT_ID: '845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com',
   STATIC_ASSETS_BASE_URL: 'https://mobile.pokerbaazi.com/config',
+  STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.pokerbaazi.com/config',
+
+  POKER_PUZZLE_BASE_URL: "https://gamerush.managemytestbox.com"
 }

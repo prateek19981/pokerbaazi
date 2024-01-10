@@ -106,6 +106,27 @@ export const remoteImages = {
 export const images = {
   ...remoteImages,
   ...cardImages,
+
+  // Common Assets
+  'image_games_tournament_prize': getSource(require('../../assets/images/tournament-prize-icon.webp')),
+  'image_games_tournament_entry': getSource(require('../../assets/images/tournament-entry-icon.webp')),
+  'image_games_tournament_players': getSource(require('../../assets/images/tournament-players-icon.webp')),
+  'image_games_rupee': getSource(require('../../assets/images/rupee.webp')),
+  'image_games_recommended': getSource(require('../../assets/images/recommended.webp')),
+  'image_table_link': getSource(require('../../assets/images/table-link-image.webp')),
+  'logo_pb_blue_white': getSource(require('../../assets/images/pb-logo-blue-white.webp')),
+  'logo_pb_blue_black': getSource(require('../../assets/images/pb-logo-blue-black.webp')),
+  'logo_pb_white_white': getSource(require('../../assets/images/pb-logo-white-white.webp')),
+
+  // Home Screen
+  'image_nps_music_icon': getSource(require('../../screens/lobby-home/assets/nps-icon.webp')),
+  'image_payment_nudge_icon': getSource(require('../../screens/lobby-home/assets/transaction-icon.webp')),
+  'image_placeholder_dark': getSource(require('../../screens/lobby-home/assets/placeholder-image-dark.webp')),
+  'image_placeholder_light': getSource(require('../../screens/lobby-home/assets/placeholder-image-light.webp')),
+  'username_alert': getSource(require('../../screens/lobby-home/assets/alert.webp')),
+
+  'header_wallet': getSource(require('../../screens/lobby-home/assets/header-wallet.webp')),
+
   'image_app_launch_splash_placeholder': getSource(require('../../screens/app-launch/app-launch-main/assets/splash-image.webp')),
   'image_avatar_1': getSource(require('../../components/icon-avatar/assets/avatar-1.webp')),
   'image_avatar_2': getSource(require('../../components/icon-avatar/assets/avatar-2.webp')),
@@ -176,15 +197,9 @@ export const images = {
   'image_blind_structure': getSource(require('../../screens/home-tourney-details/assets/blind-structure.webp')),
   'image_game_cards': getSource(require('../../screens/home-tourney-details/assets/game-cards.png')),
   'image_games_chip': getSource(require('../../screens/home-tourney-details/assets/games-chip.webp')),
-  'image_games_tournament_prize': getSource(require('../../components/common-assets/tournament-prize-icon.webp')),
-  'image_games_tournament_entry': getSource(require('../../components/common-assets/tournament-entry-icon.webp')),
-  'image_games_tournament_players': getSource(require('../../components/common-assets/tournament-players-icon.webp')),
-  'image_games_rupee': getSource(require('../../components/common-assets/rupee.webp')),
-  'image_games_recommended': getSource(require('../../components/common-assets/recommended.webp')),
   'image_money': getSource(require('../../screens/home-tourney-details/assets/money.png')),
   'image_question': getSource(require('../../screens/home-tourney-details/assets/question.png')),
   'image_star': getSource(require('../../screens/home-tourney-details/assets/star.png')),
-  'image_table_link': getSource(require('../../components/common-assets/table-link-image.webp')),
   'image_bug': getSource(require('../../screens/lobby-drawer/assets/bug.webp')),
   'image_bounty_won': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner/assets/bounty-won-image.png')),
   'image_bounty_ko': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner/assets/bounty-knocked-out-image.png')),
@@ -409,7 +424,6 @@ export const images = {
 
   'image_play_icon': getSource(require('../../components/audio-player-component/assets/play.png')),
   'image_pause_icon': getSource(require('../../components/audio-player-component/assets/pause.png')),
-  'image_nps_music_icon': getSource(require('../../screens/lobby-home/assets/special-anthem/nps-icon.webp')),
   'image_stats_total_cashes': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/stats-total-cashes.png')),
   'image_stats_tour_cashed': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/stats-tour-cashed.png')),
   'image_stats_tour_played': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/stats-tour-played.png')),
@@ -433,7 +447,6 @@ export const images = {
   'image_kyc_pending_icon': getSource(require('../../screens/drawer-kyc/assets/pending.png')),
   'image_kyc_pending_next_icon': getSource(require('../../screens/drawer-kyc/assets/pending-next-step.png')),
   'image_kyc_done_icon': getSource(require('../../screens/drawer-kyc/assets/green-tick.png')),
-  'image_payment_nudge_icon': getSource(require('../../screens/lobby-home/assets/transaction-icon/transaction-icon.webp')),
   'image_exclusive_ribbon_icon': getSource(require('../../screens/cashier-add-cash/assets/exclusive-ribbon/exclusive_bg.png')),
   'image_gift_card': getSource(require('../../screens/cashier-gift-card/assets/gift-card.webp')),
 
@@ -486,8 +499,6 @@ export const images = {
 
   'image_placeholder': getSource(require('../../components/custom-native-components/assets/placeholder-image.jpg')),
   'image_placeholder_transparent': getSource(require('../../components/custom-native-components/assets/placeholder-image-transparent.png')),
-  'image_placeholder_dark': getSource(require('../../screens/lobby-home/assets/placeholder-image/placeholder-image-dark.webp')),
-  'image_placeholder_light': getSource(require('../../screens/lobby-home/assets/placeholder-image/placeholder-image-light.webp')),
 
   'image_satellite_step_satty': getSource(require('../../screens/home-tourney-satellite-explanation/assets/step-satty.webp')),
   'image_satellite_tickets': getSource(require('../../screens/home-tourney-satellite-explanation/assets/tickets.webp')),
@@ -545,8 +556,8 @@ export const images = {
 
   'secure_check': getSource(require('../../screens/guest-screens/guest-login-credentials/assets/secure_check.png')),
   'signup_brand_logo': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/sign-up-brand-logo.webp')),
-  'username_alert': getSource(require('../../screens/lobby-home/assets/alert/alert.webp')),
-  'edit_username_home_tile_bg': getSource(require('../../components/update-username-tile-view/assets/edit_username_home_tile_bg.webp')),
+  'update_username_background': getSource(require('../../components/update-username-banner/assets/update-username-background.webp')),
+  'update_username_avatar_background': getSource(require('../../components/update-username-banner/assets/update-username-avatar-background.webp')),
   'username_update_success': getSource(require('../../screens/guest-screens/guest-reset-password-success/assets/verified.png')),
   'edit_icon': getSource(require('../../screens/lobby-drawer/assets/edit_icon.png')),
   'bonus_image': getSource(require('../../screens/post-signup-bonus/assets/bonus_image.png')),
@@ -555,9 +566,6 @@ export const images = {
   'how_to_play_tile_background': getSource(require('../../components/how-to-play-tile-view/assets/learn-video.webp')),
   'logo_pb': getSource(require('../../screens/guest-screens/guest-welcome/assets/pb-logo.png')),
   'logo_pb_white': getSource(require('../../screens/guest-screens/guest-login-mobile-number/assets/pokerbaazi-logo-white.webp')),
-  'logo_pb_blue_white': getSource(require('../../components/common-assets/pb-logo-blue-white.webp')),
-  'logo_pb_blue_black': getSource(require('../../components/common-assets/pb-logo-blue-black.webp')),
-  'logo_pb_white_white': getSource(require('../../components/common-assets/pb-logo-white-white.webp')),
   'welcome_page': getSource(require('../../screens/welcome-user/assets/welcome-page.webp')),
   'image_pokerbaazi': getSource(require('../../screens/welcome-user/assets/pokerbaazi.webp')),
   'beg_player_button': getSource(require('../../screens/welcome-user/assets/beg-player-button.webp')),
@@ -583,11 +591,7 @@ export const images = {
   'image_personalised_target': getSource(require('../../components/personalised-targets-profile-drawer-tile/assets/personalised-target.webp')),
   'image_target_icon': getSource(require('../../components/personalised-targets-profile-drawer-tile/assets/target-icon.webp')),
   'image_right_arrow_icon': getSource(require('../../components/personalised-targets-profile-drawer-tile/assets/right-target-arrow.webp')),
-  'image_star_background': getSource(require('../../components/personalised-targets-bottom-modal/assets/star-background.webp')),
-  'image_you_are_chosen': getSource(require('../../components/personalised-targets-bottom-modal/assets/you-are-chosen.webp')),
-  'button_start_earning': getSource(require('../../components/personalised-targets-bottom-modal/assets/button-start-earning.webp')),
-  'image_cash_icon': getSource(require('../../components/personalised-targets-bottom-modal/assets/target-cash-icon.webp')),
-  'image_home_screen_tile': getSource(require('../../components/personalised-targets-home-screen-tile/components/home-screen-tile/assets/personalised-targets-home-screen-tile.webp')),
+  'target_background': getSource(require('../../components/personalised-targets-bottom-modal/assets/target-background.webp')),
   'target_details_bg': getSource(require('../../screens/personalised-targets-target-details/assets/target-details-bg.webp')),
   'close_circle_icon': getSource(require('../../screens/personalised-targets-target-details/assets/close-circle.webp')),
   'target_coins': getSource(require('../../screens/personalised-targets-target-details/assets/target-coins.webp')),
@@ -613,7 +617,8 @@ export const images = {
   'recent_claim_target_icon': getSource(require('../../screens/personalised-target-summary/assets/recent-claim-icon.webp')),
   'target_trophy': getSource(require('../../screens/personalised-target-summary/assets/target-trophy.webp')),
   'no_active_target': getSource(require('../../screens/personalised-target-summary/assets/no-active-target.webp')),
-  'image_coins_stack': getSource(require('../../components/personalised-targets-home-screen-tile/components/home-screen-tile/assets/coins-stack.webp')),
+  'image_coins_stack': getSource(require('../../components/personalised-targets-home-screen-tile/assets/coins-stack.webp')),
+  'image_target': getSource(require('../../components/personalised-targets-home-screen-tile/assets/target.webp')),
   'image_ticket_stub_bg': getSource(require('../../screens/personalised-targets-all-tickets/assets/ticket-stub-bg.webp')),
   'image_dotted_divider': getSource(require('../../screens/personalised-targets-all-tickets/assets/dotted-divider-line.webp')),
   'no_claimed_details': getSource(require('../../screens/personalised-targets-coins-ledger/assets/no-claimed-details.webp')),
@@ -797,6 +802,7 @@ export const images = {
   'image_highlight_overlay': getSource(require('../../screens/poker-tables/poker-table-view/assets/highlighter-overlay.webp')),
   'image_cash_item_leaderboard': getSource(require('../../components/game-list/cash-games/cash-game-list-item/assets/leaderboard-icon.webp')),
 
+  'image_bbc_icon': getSource(require('../../screens/lobby-drawer/assets/bbc-icon.webp')),
   'image_fingerprint_thumb': getSource(require('../../components/slide-to-unlock/assets/fingerprint-button.webp')),
   'image_biometrics_background': getSource(require('../../screens/authorization/authorization-biometrics/assets/biometrics-bg.webp')),
 

@@ -3,9 +3,9 @@ import { fonts } from '@theme'
 
 export const CARD_HEIGHT = 84
 export const CARD_HEIGHT_WITH_FOOTER = 116
-const CARD_HEIGHT_CUSTOM_PRACTICE = 116
-const CARD_MARGIN_HORIZONTAL = 16
-const CARD_BORDER_RADIUS = 16
+export const CARD_HEIGHT_CUSTOM_PRACTICE = 116
+export const CARD_MARGIN_HORIZONTAL = 16
+export const CARD_BORDER_RADIUS = 16
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 

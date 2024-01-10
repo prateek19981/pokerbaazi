@@ -3,25 +3,14 @@ import { ActivityIndicator, Alert, FlatList, View } from 'react-native'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
-import { CashGameTableListFlashItem, CashGameTableListItem, CustomImage, CustomText, ScreenHeader } from '@components'
-import {
-  AppHaptics,
-  convertNumberToCommasKLC,
-  Device,
-  GameLobbyUtils,
-  images,
-  TRACK_EVENTS,
-  trackCustomEventFirebase,
-  trackEventCleverTap
-} from '@utils'
+import { CashGameTableListFlashItem, CashGameTableListItem, CustomImage, CustomText, ScreenHeader, FilterButton } from '@components'
+import { AppHaptics, convertNumberToCommasKLC, Device, GameLobbyUtils, images, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
 import { CASH_TABLES_FILTERS, GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
+import { SVGS } from '@assets'
 
-import PlayersIcon from '../../components/common-assets/tournament-players-icon.svg'
-import EntryIcon from '../../components/common-assets/tournament-entry-icon.svg'
-import { FilterButton } from '../../components/filter-buttons-new/filter-button'
 import { QuickJoin } from './components/quick-join/quick-join'
 
 import { makeStyles } from './home-cash-games-item-modal.styles'
@@ -290,14 +279,14 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
           </View>
           <View style={styles.ModalHeaderContent}>
             <View style={styles.ModalHeaderContentValues}>
-              <PlayersIcon width={14} height={14} style={styles.ContentIconSvg} />
+              <SVGS.Player width={14} height={14} style={styles.ContentIconSvg} />
               <CustomText style={styles.ContentValue}>{totalPlayersCount}</CustomText>
             </View>
             <CustomText style={styles.ContentText}>Playing</CustomText>
           </View>
           <View style={styles.ModalHeaderContent}>
             <View style={styles.ModalHeaderContentValues}>
-              <EntryIcon width={14} height={14} style={styles.ContentIconSvg} />
+              <SVGS.Money width={14} height={14} style={styles.ContentIconSvg} />
               <CustomText style={styles.ContentValue}>{item && convertNumberToCommasKLC(item.minBuyIn, true, false, true)}</CustomText>
             </View>
             <CustomText style={[styles.ContentText, styles.AlignSelf]}>Min Buy-in</CustomText>

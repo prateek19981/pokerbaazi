@@ -1,0 +1,93 @@
+import React, { useRef, useState } from 'react'
+import { View } from 'react-native'
+import Reanimated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+
+import { CustomFastText, CustomTouchableOpacity, ReanimatedCarousel, ReanimatedCarouselRef } from '@components'
+import { Device } from '@utils'
+
+import { styles, TAB_BAR_MARGIN } from './home-screen-tab-view.styles'
+
+interface HomeTabViewProps {
+  data: ObjectType
+  renderItem: FunctionType
+}
+
+const panGestureHandlerProps = { activeOffsetX: [-10, 10], activeOffsetY: [-1000000, 1000000] }
+const tabBarWidth = Device.screenWidth - TAB_BAR_MARGIN * 2
+const PAGE_WIDTH = Device.screenWidth
+
+const TabTitle = ({ focused, item }) => {
+  return <CustomFastText style={focused ? styles.SelectedText : styles.NotSelectedText}>{item.mainTitle}</CustomFastText>
+}
+
+const HomeTabScreen = ({ data, height, renderItem }) => {
+  return (
+    <View style={[styles.TabScreenContainer, { height, width: Device.screenWidth }, data.screenStyle]}>
+      {data.items.map((item: DeeplinkNavigationDataType) => renderItem?.(item, data))}
+    </View>
+  )
+}
+
+const CustomHomeTabView = ({ tabsData, renderScreen }) => {
+
+  const progressValue = useSharedValue<number>(0, true)
+  const carouselRef = useRef<ReanimatedCarouselRef>(null)
+  const [selectedTabIndex, setSelectedTabIndex] = useState(0)
+
+  const indicatorStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ translateX: interpolate(progressValue.value, [0, tabsData.length], [TAB_BAR_MARGIN, Device.screenWidth - TAB_BAR_MARGIN]) }]
+    }
+  })
+
+  const onTabPress = useRef((index: number) => {
+    carouselRef.current?.scrollTo({ index, animated: true, onFinished: () => setSelectedTabIndex(index) })
+  }).current
+
+  const onProgressChange = useRef((_, absoluteProgress) => {
+    progressValue.value = absoluteProgress
+  }).current
+
+  const onSnapToItem = useRef((index) => {
+    setSelectedTabIndex(index)
+  }).current
+
+  return (
+    <>
+      <View style={styles.TabBar}>
+        {tabsData.map((item: DeeplinkNavigationDataType, index: number) => (
+          <CustomTouchableOpacity key={item.key} style={styles.TabBarItem} onPress={() => onTabPress(index)}>
+            <TabTitle focused={index === selectedTabIndex} item={item} />
+          </CustomTouchableOpacity>
+        ))}
+      </View>
+      <Reanimated.View style={[styles.TabBarIndicator, { width: tabBarWidth / tabsData.length }, indicatorStyle]}/>
+      <ReanimatedCarousel
+        ref={carouselRef}
+        data={tabsData}
+        renderItem={renderScreen}
+        width={PAGE_WIDTH}
+        panGestureHandlerProps={panGestureHandlerProps}
+        onProgressChange={onProgressChange}
+        autoPlay={false}
+        onSnapToItem={onSnapToItem}
+        loop={false}
+        style={styles.CarouselStyle}
+      />
+    </>
+  )
+}
+
+export const HomeScreenTabView = (props: HomeTabViewProps) => {
+  const { data, renderItem } = props
+  const height = data.sectionHeight * Device.screenWidth / 430
+
+  return (
+    <View style={{ height }}>
+      <CustomHomeTabView
+        tabsData={data.items}
+        renderScreen={({ item }) => <HomeTabScreen key={item.key} renderItem={renderItem} data={item} height={height} />}
+      />
+    </View>
+  )
+}

@@ -142,6 +142,12 @@ export const styles = StyleSheet.create({
     paddingBottom: Device.insetBottom ? Device.insetBottom : 24,
   } as ViewStyle,
 
+  CashierWalletIcon: {
+    width: 24,
+    height: 24,
+    marginTop: -2,
+  },
+
   CashierText: {
     marginLeft: 17,
     fontSize: 16,

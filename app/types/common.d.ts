@@ -19,7 +19,7 @@ type CustomImageSourceType = {
   isLocal?: boolean
 }
 
-interface CommonDeviceParamsInterface {
+type CommonDeviceParamsInterface = {
   device_fingerprint: string
   app_type: number
   for_app: number

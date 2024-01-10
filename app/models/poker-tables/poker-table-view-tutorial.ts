@@ -634,7 +634,7 @@ const pokerTableModelHooks = (self) => ({
         break
       case 'game.dealer_cards':
         {
-          const round = Object.keys(event.previousParams.dealerCards).length
+          const round = Object.keys(event.previousParams?.dealerCards).length
           const index = [0, 3, 4][round]
           self.room.fireAnimationEvent('table-open-cards-hide', { index })
           self.room.handleExtensionResponse({ cmd: 'game.dealer_cards', params: event.previousParams })

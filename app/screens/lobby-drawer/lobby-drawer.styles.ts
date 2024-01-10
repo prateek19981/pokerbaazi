@@ -45,9 +45,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   UserNickname: {
+    fontFamily: fonts.medium,
+    fontSize: 14,
     marginLeft: 8,
     color: colors.palette.white,
-  } as ViewStyle,
+  } as TextStyle,
+
+  UserNicknameProfile: {
+    fontFamily: fonts.regular,
+    marginTop: 2,
+    fontSize: 12,
+  } as TextStyle,
 
   UserLevel: {
     flexDirection: 'row',
@@ -91,6 +99,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   MenuIconColor: {
     color: colors.inverseBlackWhiteColor,
+  },
+
+  BBCIcon: {
+    height: 12,
+    width: 20,
+  },
+
+  ReferralIcon: {
+    height: 20,
+    width: 20
   },
 
   MenuItemText: {

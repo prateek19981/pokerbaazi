@@ -50,13 +50,13 @@ export const coreEnv = {
   },
 
   APP_REMOTE_CONFIG: {
-    baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.ap-south-1.amazonaws.com/miniBanner/',
+    baseUrl: 'https://pb-3-0-baazi-upload-qa.s3.ap-south-1.amazonaws.com/miniBanner/v3/',
     configFileName: 'miniBanner.json',
     timeout: 15000,
   },
 
   APP_STATIC_CONFIG: {
-    baseUrl: 'https://mobile.alphabetabox.com/config/',
+    baseUrl: 'https://mobile.alphabetabox.com/config/v3/',
     configFileName: 'app-static-config.json',
     stagingConfigFileName: 'app-static-config.json',
     timeout: 15000,
@@ -151,6 +151,7 @@ export const coreEnv = {
   GOOGLE_WEB_CLIENT_ID: '88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com',
   STATIC_ASSETS_BASE_URL: 'https://mobile.alphabetabox.com/config',
 
-  STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.pokerbaazi.com/config'
+  STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.alphabetabox.com/config',
 
+  POKER_PUZZLE_BASE_URL: "https://gamerush.managemytestbox.com"
 }

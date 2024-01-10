@@ -1,4 +1,4 @@
-interface SnackbarOptions {
+type SnackbarOptions = {
   translate?: boolean,
   autoHide?: boolean,
   duration?: number,

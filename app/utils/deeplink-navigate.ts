@@ -170,6 +170,8 @@ export const deeplinkNavigate = async (navigation: NavigationType, item: Deeplin
         const videoHeight = Number(item.redirectionParams.extraParams?.videoHeight || 300)
         store.AppStateStore.showFloatingVideoPlayer(true, videoUrl, videoWidth, videoHeight)
       }
+    } else if (item.redirectionParams.redirectionUrl === 'HomeNavigationModal') {
+      store.AppStateStore.setShowAllGamesModal(true)
     } else if (isTutorialScreen(item)) {
       handleCleverTapEvent(store, source)
 

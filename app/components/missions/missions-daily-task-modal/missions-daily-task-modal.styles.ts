@@ -1,43 +1,82 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
-import { fonts } from "@theme"
 import { Device } from '@utils'
+import { fonts } from '@theme'
 
 export const makeStyles = (colors: any) => StyleSheet.create({
-  ContainerStyle: {
+
+  Container: {
+    flex: 1,
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
+  } as ViewStyle,
+
+  ContainerBackground: {
+    backgroundColor: colors.palette.transparent
+  } as ViewStyle,
+
+  HandleIndicatorStyle: {
+    display: 'none'
+  } as ViewStyle,
+
+  Backdrop: {
+    width: Device.screenWidth,
+    flex: 1,
     justifyContent: 'flex-end',
-  },
-  ModalContainer: {
-    backgroundColor: colors.palette.blue161,
-    maxHeight: Device.screenHeight * 0.7,
-    borderTopRightRadius: 16,
-    borderTopLeftRadius: 16,
-    paddingBottom: 16
-  },
-  ModalHeader: {
-    height: 48,
-    backgroundColor: colors.palette.blue191,
-    borderTopRightRadius: 16,
-    borderTopLeftRadius: 16,
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: 10,
-    paddingLeft: 20,
-  },
+  } as ViewStyle,
+
+  ContentContainer: {
+    backgroundColor: colors.palette.white,
+    borderTopStartRadius: 20,
+    borderTopEndRadius: 20
+  } as ViewStyle,
+
+  TopHandle: {
+    height: 5,
+    width: 54,
+    marginTop: 15,
+    alignSelf: 'center',
+    backgroundColor: colors.palette.black,
+    borderRadius: 3
+  } as ViewStyle,
+
+  HeaderGradient: {
+    borderTopEndRadius: 16,
+    borderTopStartRadius: 16
+  } as ViewStyle,
+
   HeaderContainer: {
     flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  HeaderBar: {
+    height: 2,
+    width: 25
+  } as ViewStyle,
+
   HeaderText: {
-    color: colors.palette.white,
+    paddingVertical: 10,
+    marginHorizontal: 10,
+    textAlign: 'center',
+    fontFamily: fonts.bold,
+    fontSize: 25
+  } as TextStyle,
+
+  SubHeaderText: {
+    paddingVertical: 10,
+    textAlign: 'center',
     fontFamily: fonts.medium,
-    fontSize: 18,
-    marginRight: 8
-  },
-  ListContainer: {
-    maxHeight: Device.screenHeight * 0.7,
-    paddingBottom: 50
-  }
+    color: colors.palette.grey646,
+    fontSize: 15
+  } as TextStyle,
+
+  Footer: {
+    height: 80
+  } as ViewStyle
+
 })

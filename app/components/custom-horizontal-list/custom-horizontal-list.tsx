@@ -1,41 +1,58 @@
 import React, { forwardRef, useImperativeHandle, useRef } from 'react'
-import { Animated, View } from 'react-native'
+import { FlatListProps, View, ViewStyle } from 'react-native'
+import Reanimated, { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 
 import { CustomScrollBar } from '@components'
-import { CustomHorizontalListProps } from './custom-horizontal-list.props'
+import { FlatList } from 'react-native-gesture-handler'
+
+export interface CustomHorizontalListProps extends FlatListProps<any> {
+  data: any[]
+  showIndicator?: boolean
+  containerStyle?: ViewStyle | ViewStyle[]
+  onScroll?: FunctionType
+  indicatorBackgroundColor?: string
+}
+
+const ReanimatedFlatList = Reanimated.createAnimatedComponent(FlatList)
 
 const CustomHorizontalListComponent = forwardRef((props: CustomHorizontalListProps, ref) => {
 
-  const { showIndicator = true, containerStyle, onScroll, ...rest } = props
+  const { showIndicator = true, containerStyle, onScroll, indicatorBackgroundColor, ...rest } = props
 
-  const flatlistRef = useRef()
+  const flatListRef = useRef(null)
 
-  const indicator = useRef(new Animated.Value(0)).current
-  const wholeWidth = useRef(new Animated.Value(0)).current
-  const visibleWidth = useRef(new Animated.Value(0)).current
+  const indicator = useSharedValue(0, true)
+  const wholeWidth = useSharedValue(0, true)
+  const visibleWidth = useSharedValue(0, true)
 
-  const scrollToOffset = (offset) => {
-    flatlistRef.current?.scrollToOffset({ offset, animated: true })
+  const scrollToOffset = (offset: number) => {
+    flatListRef.current?.scrollToOffset({ offset, animated: true })
   }
+
+  const onScrollListener = useAnimatedScrollHandler((event) => {
+    indicator.value = event.contentOffset.x
+    onScroll && runOnJS(onScroll)(event)
+  })
 
   useImperativeHandle(ref, () => ({ scrollToOffset }))
 
   return (
     <View style={containerStyle}>
-      <Animated.FlatList
-        ref={flatlistRef}
+      <ReanimatedFlatList
+        ref={flatListRef}
         horizontal={true}
         showsHorizontalScrollIndicator={false}
         showsVerticalScrollIndicator={false}
-        onContentSizeChange={showIndicator && ((width) => { wholeWidth.setValue(width) })}
-        onLayout={showIndicator && (({ nativeEvent: { layout: { width } } }) => { visibleWidth.setValue(width) })}
-        scrollEventThrottle={16}
-        onScroll={showIndicator && Animated.event([{ nativeEvent: { contentOffset: { x: indicator } } }], { useNativeDriver: true, listener: onScroll })}
+        onContentSizeChange={showIndicator && ((width) => { wholeWidth.value = width })}
+        onLayout={showIndicator && (({ nativeEvent: { layout: { width } } }) => { visibleWidth.value = width })}
+        scrollEventThrottle={showIndicator ? 16 : null}
+        onScroll={showIndicator && onScrollListener}
         {...rest}
       />
       {
         showIndicator && (
           <CustomScrollBar
+            backgroundColor={indicatorBackgroundColor}
             indicator={indicator}
             visibleWidth={visibleWidth}
             wholeWidth={wholeWidth}

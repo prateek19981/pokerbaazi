@@ -18,8 +18,10 @@ interface HeaderAddCashButtonProps {
   addChipsButtonStyle?: any
   amountTextStyle?: any
   addCashTextStyle?: any
+  amountContainerStyle?: any
   addIconWrapper?: any
   addIconSize?: number
+  showWalletIcon?: boolean
   onPressAddCash?: FunctionType
   addPracticeChips?: FunctionType
 }
@@ -30,17 +32,17 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
   const {
     showBalance = false,
     addChipsButtonStyle = {},
+    amountContainerStyle = {},
     amountTextStyle = {},
     addCashTextStyle = {},
-    addIconWrapper = {},
-    addIconSize = 12,
     onPressAddCash = () => {
       AudioPlayer.playClickSound()
       navigation.navigate('CashierAddCash')
     },
     addPracticeChips = () => {
       store.CashierStore.claimPracticeChips()
-    }
+    },
+    showWalletIcon = true
   } = props || {}
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -56,41 +58,43 @@ export const HeaderAddCashButton = observer((props: HeaderAddCashButtonProps) =>
           navigation.navigate('LobbyNavigator', { screen: 'Cashier' })
         }}
         size={24}
-        style={[styles.TableRoundButton, styles.IconWallet]}
+        style={styles.TableRoundButton}
       />
     )
   }
 
   if (Device.isFull) {
     return (
-      <CustomTouchableOpacity testID='header-add-cash' disabled={!isBalanceInitiallyFetched} style={[styles.AddCashButton, addChipsButtonStyle]} onPress={onPressAddCash}>
-        {isBalanceInitiallyFetched ? (
-          totalBalance > 10
-            ? <CustomText style={[styles.AmountText, amountTextStyle]}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</CustomText>
-            : <CustomText style={[styles.AddCashText, addCashTextStyle]}>ADD CASH</CustomText>
-        ) : (
-          <View style={styles.LoaderContainer}>
-            <ActivityIndicator size={'small'} color={colors.inverseLoaderColor} />
-          </View>
-        )}
-        <View style={[styles.AddIconWrapper, addIconWrapper]}>
-          <Icon name={'addition'} color={colors.palette.white} size={addIconSize}/>
+      <CustomTouchableOpacity testID='header-add-cash' disabled={!isBalanceInitiallyFetched} style={[styles.Container, addChipsButtonStyle]} onPress={onPressAddCash}>
+        {showWalletIcon ? <CustomImage source={images.header_wallet} style={styles.WalletImage} /> : null}
+        <View style={[styles.AmountContainer, amountContainerStyle]}>
+          {
+            isBalanceInitiallyFetched
+              ? totalBalance > 10
+                ? <CustomText style={[styles.AmountText, amountTextStyle]}>₹{convertNumberToCommasKLC(totalBalance, true, false)}</CustomText>
+                : <CustomText style={[styles.AmountText, addCashTextStyle]}>ADD CASH</CustomText>
+              : <ActivityIndicator size={'small'} color={colors.palette.white} />
+          }
+        </View>
+        <View style={styles.AddIconWrapper}>
+          <Icon name={'addition'} color={colors.palette.black} size={15}/>
         </View>
       </CustomTouchableOpacity>
     )
   } else {
     return (
-      <CustomTouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.AddChipsButton, addChipsButtonStyle]} onPress={addPracticeChips}>
+      <CustomTouchableOpacity disabled={!isBalanceInitiallyFetched} style={[styles.Container, addChipsButtonStyle]} onPress={addPracticeChips}>
         <CustomImage style={styles.ChipIcon} source={images['image_chip']}/>
-        {isBalanceInitiallyFetched ? (
-          <CustomText style={[styles.AmountText, amountTextStyle]}>{convertNumberToCommasKLC(practiceChips, true, false)}</CustomText>
-        ) : (
-          <View style={styles.LoaderContainer}>
-            <ActivityIndicator size={'small'}/>
-          </View>
-        )}
+        <View style={styles.AmountContainer}>
+          {
+            isBalanceInitiallyFetched
+              ? <CustomText style={[styles.AmountText, amountTextStyle]}>{convertNumberToCommasKLC(practiceChips, true, false)}</CustomText>
+              : <ActivityIndicator size={'small'}/>
+          }
+        </View>
+
         <View style={styles.AddIconWrapper}>
-          <Icon name={'addition'} color={colors.palette.white} size={12}/>
+          <Icon name={'addition'} color={colors.palette.black} size={15}/>
         </View>
       </CustomTouchableOpacity>
     )

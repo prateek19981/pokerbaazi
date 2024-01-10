@@ -52,6 +52,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 36,
     width: 36,
     borderRadius: 18,
+    borderWidth: 1,
+    borderColor: colors.palette.white
   },
 
   UserAvatarComponentContainer: {
@@ -63,7 +65,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   UserNicknameText: {
     fontSize: 14,
     lineHeight: 14.4,
-    color: colors.inverseBlackWhiteColor,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
   } as TextStyle,
 
@@ -89,7 +91,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   OnlinePlayerCount: {
     fontSize: 11,
     lineHeight: 14,
-    color: isDark ? colors.palette.greyCC : colors.palette.grey646,
+    color: colors.palette.white,
     fontFamily: fonts.regular,
   } as TextStyle,
 

@@ -16,7 +16,6 @@ import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
 import { TinyCarouselReanimated } from '../../../carousel-reanimated'
 import { AofGameListItem } from '../../all-in-or-fold'
 import { CashGameListCompact } from '../cash-game-list-compact/cash-game-list-compact'
-import { GameListFunFormats } from '../../game-list-fun-formats'
 import { CARD_HEIGHT_WITH_FOOTER } from '../cash-game-list-item/cash-game-list-item.styles'
 import { FlatList } from 'react-native'
 import { useStores } from '@models'
@@ -64,7 +63,7 @@ const Loader = () => (
 )
 
 const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
-  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, banners, funBanners, estimatedItemSize = CARD_HEIGHT_WITH_FOOTER } = props
+  const { isLoading, list = [], onRefresh, onItemPress, onLongPress, isRefreshing, gameListType, openTablesConfigIds, banners, estimatedItemSize = CARD_HEIGHT_WITH_FOOTER } = props
   const store = useStores()
   const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore.plotlineConfig
   const {
@@ -75,7 +74,6 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
 
   const data = useMemo(() => {
     const mergedData = [...list]
-    mergedData.splice(3, 0, { lobbyId: 'FUN_FORMATS' })
 
     let plotlineCashListWidgets = []
     switch (gameListType) {
@@ -99,10 +97,6 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
   }, [list])
 
   const renderItem = useCallback(({ item }) => {
-
-    if (item.lobbyId === 'FUN_FORMATS') {
-      return <GameListFunFormats funBanners={funBanners} />
-    }
 
     if (item.itemType === PLOTLINE_WIDGET_TYPE) {
       return <CustomPlotlineWidget testID={item.testID}/>

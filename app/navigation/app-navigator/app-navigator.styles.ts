@@ -68,4 +68,4 @@ export const schoolTabBarOptions: BottomTabNavigationOptions = {
   tabBarItemStyle: { height: 45 },
 }
 
-export const safeAreaInsets = { bottom: Device.isIOS ? null : 10 }
+export const safeAreaInsets = Device.isIOS ? { } : { bottom: 10 }

@@ -1,108 +1,84 @@
-import React from 'react'
-import { CustomFlatList, CustomText, CustomView, Icon } from '@components'
-import { useTheme } from '@theme'
-import { ModalAnimation, ModalType, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
-import { makeStyles } from './missions-daily-task-modal.styles'
-import { MissionsActiveTaskCard } from '../missions-active-task-card/missions-active-task-card'
-import { MissionsTotalEarnedRewardCard } from '../missions-total-earned-reward-card/missions-total-earned-reward-card'
-import { MissionsHowItWorksCard } from '../missions-how-it-works-card/missions-how-it-works-card'
-import { translate } from '@translate'
-import { useStores } from '@models'
+import React, { useMemo, useRef } from 'react'
+import { View } from 'react-native'
+import BottomSheet from '@gorhom/bottom-sheet'
 import { observer } from 'mobx-react-lite'
-import { deeplinkNavigate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { useNavigation } from '@react-navigation/native'
+
+import { CustomFlatList, CustomLinearGradient, CustomText, CustomTouchableOpacity, GradientText, MissionDailyTaskCard } from '@components'
+import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { useTheme } from '@theme'
+import { useStores } from '@models'
+
+import { makeStyles } from './missions-daily-task-modal.styles'
+
+const keyExtractor = (item: { id: any }, index: any) => `missions-active-tab-item-${item.id}-${index}`
 
 export const MissionsDailyTaskModal = observer(() => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
   const store = useStores()
-  const navigation = useNavigation()
-  const { activeMissions = {}, showDailyTaskModal } = store.MissionsStore
-  const { isHowItWorksCardSeen, isUserEligibleForMissions } = store.AppStateStore
-  const { mSiteRedirectionParams = {}, missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
-  const { isPersonalisedTargetAvailable } = store.UserStore
-  const missions = activeMissions?.missions
 
-  if (!missionsEnabled || !showDailyTaskModal || isPersonalisedTargetAvailable || !isUserEligibleForMissions) {
-    return <></>
-  }
+  const { activeMissions = {}, showDailyTaskModal, isMissionEnabledForUser } = store.MissionsStore
+  const missions = activeMissions?.missions
+  const bottomSheetRef = useRef<BottomSheet>(null)
 
   const closeModal = () => {
-    if (!isHowItWorksCardSeen) {
-      store.AppStateStore.setHowItWorksCardSeen(true)
-    }
-    trackEventCleverTap(TRACK_EVENTS.MILESTONE_SCREEN_CLOSE, store.AuthStore, {
-      screen_name: 'Daily Task UI'
-    }, true)
-    store.MissionsStore.handleDailyTaskModalDisplay(false)
+    trackEventCleverTap(TRACK_EVENTS.MILESTONE_SCREEN_CLOSE, store.AuthStore, { screen_name: 'Daily Task UI' })
+    bottomSheetRef.current.close()
   }
 
-  const navigateToLink = () => {
-    if (mSiteRedirectionParams) {
-      deeplinkNavigate(navigation, mSiteRedirectionParams, store)
-    }
-    closeModal()
+  const onClose = () => {
+    store.MissionsStore.setShowDailyTaskModal(false)
   }
 
-  const HeaderComponent = () => (
-    <>
-      <MissionsTotalEarnedRewardCard cardVariant={'default'} onActionPress={closeModal} />
-      {
-        !isHowItWorksCardSeen ? <MissionsHowItWorksCard /> : null }
-    </>
-  )
+  const ListHeader = useMemo(() => (
+    <CustomLinearGradient colors={[colors.palette.yellowFBE, colors.palette.yellowFBE, colors.palette.white]} style={styles.HeaderGradient}>
+      <View style={styles.TopHandle}/>
+      <View style={styles.HeaderContainer}>
+        <CustomLinearGradient colors={[colors.palette.yellowFFE1, colors.palette.orangeE9B]} style={styles.HeaderBar}/>
+          <GradientText angle={90} gradientColors={[colors.palette.orangeE7A, colors.palette.red885]} style={styles.HeaderText}>
+            Daily Task
+          </GradientText>
+        <CustomLinearGradient colors={[colors.palette.orangeE9B, colors.palette.yellowFFE1]} style={styles.HeaderBar}/>
+      </View>
+      <CustomText style={styles.SubHeaderText}>
+        You have been assigned new task
+      </CustomText>
+    </CustomLinearGradient>
+  ), [])
 
-  const keyExtractor = (item: { id: any }, index: any) => `missions-active-tab-item-${item.id}-${index}`
+  const ListFooter = useMemo(() => <View style={styles.Footer}/>, [])
 
-  const renderItem = ({ item }) => {
+  const renderItem = useRef(({ item }) => {
+    return (<MissionDailyTaskCard mission={item} onActionComplete={closeModal} />)
+  }).current
+
+  if (showDailyTaskModal && isMissionEnabledForUser) {
+
     return (
-      <MissionsActiveTaskCard
-        id={item.id}
-        taskType={item.taskType}
-        endTime={item.endTime}
-        title={item.title}
-        rewardsAmount={item.rewardsAmount}
-        bigBlind={item.bigBlind}
-        rewardType={item.rewardType}
-        targetValue={item.targetValue}
-        currentProgress={item.currentProgress}
-        cashGameTypeId={item.cashGameTypeId}
-        description={item.description}
-        miniGamesTypeId={item.miniGamesTypeId}
-        onActionComplete={closeModal}
-      />
+      <BottomSheet
+        ref={bottomSheetRef}
+        backgroundStyle={styles.ContainerBackground}
+        handleIndicatorStyle={styles.HandleIndicatorStyle}
+        onClose={onClose}
+        enablePanDownToClose={true}
+        snapPoints={['100%']}
+      >
+        <View style={styles.Container}>
+          <CustomTouchableOpacity activeOpacity={1} style={styles.Backdrop} onPress={closeModal} >
+            <CustomTouchableOpacity style={styles.ContentContainer} activeOpacity={1}>
+              <CustomFlatList
+                data={missions}
+                renderItem={renderItem}
+                keyExtractor={keyExtractor}
+                ListHeaderComponent={ListHeader}
+                ListFooterComponent={ListFooter}
+              />
+            </CustomTouchableOpacity>
+          </CustomTouchableOpacity>
+        </View>
+      </BottomSheet>
     )
   }
-  return (
-      <SwipeModal
-        enableSwipe={false}
-        showHeader={false}
-        isVisible={showDailyTaskModal}
-        inOutAnimation={ModalAnimation.SLIDE}
-        slideDirection={'bottom'}
-        containerStyle={styles.ContainerStyle}
-        animationOffset={-350}
-        animationDuration={500}
-        tag={'MissionsDailyTaskModal'}
-        onBackdropPress={closeModal}
-        modalType={ModalType.ANIMATED}
-      >
-        <CustomView style={styles.ModalContainer}>
-          <CustomView style={styles.ModalHeader}>
-            <CustomView style={styles.HeaderContainer}>
-              <CustomText style={styles.HeaderText}>{ translate("missions.dailyTask")}</CustomText>
-              <Icon onPress={navigateToLink} name={'header-question'} size={22} color={colors.palette.greyC9}/>
-            </CustomView>
-            <Icon onPress={closeModal} name={'header-cross'} size={25} color={colors.palette.greyC9}/>
-          </CustomView>
-          <CustomView style={styles.ListContainer}>
-            <CustomFlatList
-              data={missions}
-              renderItem={renderItem}
-              keyExtractor={keyExtractor}
-              ListHeaderComponent={HeaderComponent}
-            />
-          </CustomView>
-          </CustomView>
-      </SwipeModal>
-  ) })
+
+  return null
+})

@@ -427,6 +427,7 @@ export const palette = {
   grey16: 'rgba(255, 255, 255, 0.16)',
   grey8F8: '#F8F8F8',
   grey4FA: '#F1F4FA',
+  grey113: '#11375D',
 
   orange: '#FBA928',
   orangeT11: '#FBA92811',
@@ -784,6 +785,8 @@ export const palette = {
   blue22: '#0C1B22',
   blue17: '#172328',
   blue0518: '#051828',
+  blue0718: '#071845',
+  blue0716: '#07163E',
 
   redEC: '#EC6F66',
   red2424: 'rgba(242, 24, 24, 0.20)',
@@ -808,6 +811,9 @@ export const palette = {
   redFF: '#FF2800',
   redFF3: '#FF3A23',
   redD5: '#D53649',
+  redF9F4: '#FFF9F4',
+  red2629: '#FF8F2629',
+  red2652: '#FF8F2652',
   redAE3: '#AE340F',
   redCC0: '#CC0000',
   redE85: '#E8563C',
@@ -878,6 +884,7 @@ export const palette = {
   red54: '#541F3B',
   red61E: '#B3261E',
   red4F4: '#FFF4F4',
+  red885: '#885305',
 
   yellow60: '#EFBD60',
   yellow005: 'rgba(254, 191, 0, 0.05)',
@@ -968,6 +975,8 @@ export const palette = {
   yellow2514: 'rgba(251, 169, 40, 0.40)',
   yellowE6: '#FEF9E6',
   yellowF7: '#F7D955',
+  yellowFBE: '#FBEDCD',
+  yellowFFE1: '#FFE182',
 
   cyan2C: '#2C98FF',
   cyan37: '#3797F1',
@@ -1044,6 +1053,8 @@ export const palette = {
   orangeAB4: '#AB4314',
   orangeFF7: '#FF7333',
   orangeFEC: '#FECB65',
+  orangeE9B: '#E9B000',
+  orangeE7A: '#E7A500',
 
   chalk: '#C7BE99',
   chalkDBD: '#DBD2B1',
