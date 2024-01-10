@@ -29,6 +29,8 @@ interface CashGameGroupType {
   rabbit?: boolean
   replayer?: boolean
   anonymous?: boolean
+  flashItemPlayersCount?: number
+  hasFlashStake?: boolean
 }
 
 interface CashGameTableType {
@@ -68,4 +70,5 @@ interface CashGameTableType {
   tourneyId: number
   uniquePlayerId: number
   zoomConfigId: number
+  showFlashFooter?: boolean
 }

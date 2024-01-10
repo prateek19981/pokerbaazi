@@ -45,11 +45,8 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
 
   const store = useStores()
 
-  const arrFilters = CASH_TABLES_FILTERS
-
-  const { filteredList, filterDetails: filters, isLoading } = store.HomeCashGamesTables
-
   const { flashGameList } = store.HomeCashGamesGroupsStore
+  const { filteredList, filterDetails, isLoading } = store.HomeCashGamesTables
 
   const flashItem = flashGameList?.find((flashItem) => {
     return flashItem.bigBlind === item.bigBlind && flashItem.gameId === item.gameId && flashItem.coinTypeId === item.coinTypeId
@@ -58,8 +55,6 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
   const navigation = useNavigation()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
-  const { filteredList, filterDetails, isLoading } = store.HomeCashGamesTables
 
   const openTablesRoomIds = store.PokerTables.openTablesRoomIds
 

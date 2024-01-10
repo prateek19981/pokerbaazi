@@ -24,6 +24,7 @@ export interface ListItemProps {
   activeTableCount?: number
   isRecentlyPlayed?: boolean
   containerStyle?: ViewStyle
+  showFlashFooter?: boolean
 }
 
 const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
