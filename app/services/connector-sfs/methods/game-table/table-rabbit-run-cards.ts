@@ -67,7 +67,7 @@ async function processRabbitRunRequest(this: RoomHandler, response: any) {
   const openCardsInfo = getOpenCardsInfo.call(this, response)
 
   const hideState: any = {}
-  hideState.gameHandId = this.parseInt(this.gameHandId)
+  hideState.gameHandId = this.parseInt(response.gameHandId)
   hideState.timestamp = response.timestamp || null
 
   if (!response.isNewClientResponse) {

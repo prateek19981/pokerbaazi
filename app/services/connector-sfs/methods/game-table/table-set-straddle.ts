@@ -1,14 +1,14 @@
 import { TABLE_EVENT } from '../sfs-connector-methods'
 import { RoomHandler } from '../../connector'
 
-function processStraddle(this: RoomHandler, response: { straddle?: any, timestamp?: any }) {
+function processStraddle(this: RoomHandler, response: { straddle?: any, timestamp?: any, gameHandId?: any }) {
   // Server is sending params as null for showing Straddle option
   // this check is for timestamp key as it will be the only key
   // once the event get processed in handleExtensionResponse
   // TODO - Ask server to send a key for showing straddle option instead of null
 
   const hideState: any = {}
-  hideState.gameHandId = this.parseInt(this.gameHandId)
+  hideState.gameHandId = this.parseInt(response.gameHandId)
   hideState.timestamp = response.timestamp || null
 
   if (response.straddle) {

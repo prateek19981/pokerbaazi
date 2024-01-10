@@ -451,7 +451,7 @@ export class RoomHandler extends SfSBaseConnector {
       } else if (evtParams.cmd === TABLE_EVENT.TABLE_INIT) {
         this.tableInitialized = !!parsedResult?.seatInfoRsponseData
       }
-      Logger.info(`RoomHandler - 2 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} params - ${JSON.stringify(parsedResult) || {}}`)
+      Logger.info(`RoomHandler - 2 Backend - Event - ${evtParams.cmd}  Table Name - ${evtParams?.room?.name} gameHandId - ${gameHandId} params - ${JSON.stringify(parsedResult) || {}}`)
 
       this.setGameHandId(evtParams)
       const eventName = evtParams.cmd

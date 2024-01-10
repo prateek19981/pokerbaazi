@@ -14,7 +14,7 @@ function getShowUserCards(this:RoomHandler, response:any) {
       result.userCards.push({ cards, seatId })
     })
   }
-  result.gameHandId = this.parseInt(this.gameHandId)
+  result.gameHandId = this.parseInt(response.gameHandId)
   result.timestamp = response.timestamp
 
   return result
