@@ -27,7 +27,6 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     fontFamily: fonts.medium,
     fontSize: 12 * Device.tableScale,
-    height: 17 * Device.tableScale,
     color: colors.palette.white,
     marginLeft: 4 * Device.tableScale
   } as TextStyle,

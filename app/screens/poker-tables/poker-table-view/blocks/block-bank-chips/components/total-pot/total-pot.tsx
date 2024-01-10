@@ -1,13 +1,12 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 
-import { CustomText } from '@components'
+import { CustomFastText } from '@components'
 import { styles } from './total-pot.styles'
 import { useStores } from '@models'
-import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { Pressable, TextInput, TextInputProps } from 'react-native'
+import { Pressable } from 'react-native'
 
 export interface TotalPotRef {
-  updateTotalPotAmount: (animate: boolean, totalPotAmount: number, hidePot?: boolean) => void
+  updateTotalPotAmount: (amount: string) => void
   reset: () => void
 }
 
@@ -15,76 +14,45 @@ export interface TotalPotProps {
   ref: Ref<TotalPotRef>
 }
 
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
-const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
+const InitialBankData = {
+  bankAmount: '',
+  isBB: false
+}
 
 const TotalPotComponent = forwardRef((props: TotalPotProps, ref: Ref<TotalPotRef>) => {
 
   const store = useStores()
 
-  const [isBB, setIsBB] = useState(false)
-  const potDataRef = useRef({
-    potAmount: '',
-    isBB: false
-  })
+  const [bank, setBank] = useState(InitialBankData)
+  const bankRef = useRef(InitialBankData)
 
-  const amountText = useSharedValue<string>('', true)
-  const visibility = useSharedValue<number>(0, true)
-
-  const textAnimatedProps = useAnimatedProps(() => {
-    return { text: amountText.value } as TextInputProps
-  })
-
-  const animatedStyle = useAnimatedStyle(() => {
-    return {
-      opacity: visibility.value
+  const updateTotalPotAmount = useRef((amount: string) => {
+    const isBB = String(amount).includes('BB')
+    const bankAmount = String(amount).replace('BB', '')
+    if (bankRef.current.bankAmount !== bankAmount || bankRef.current.isBB !== isBB) {
+      setBank({ bankAmount, isBB })
+      bankRef.current = { bankAmount, isBB }
     }
-  })
-
-  const setTotalPotAmount = useRef((amount) => {
-
-    const reset = ['', '0BB', 0, '0'].includes(amount)
-
-    if (reset) {
-      visibility.value = 0
-      potDataRef.current.potAmount = amount
-      amountText.value = ''
-    } else {
-      const isBB = String(amount).includes('BB')
-
-      if (potDataRef.current.potAmount !== amount) {
-        potDataRef.current.potAmount = amount
-        amountText.value = String(amount).replace('BB', '')
-      }
-
-      if (potDataRef.current.isBB !== isBB) {
-        potDataRef.current.isBB = isBB
-        setIsBB(isBB)
-      }
-      visibility.value = 1
-    }
-
   }).current
 
-  useImperativeHandle(ref, () => ({
-    updateTotalPotAmount: (animate, amount, hidePot) => {
-      if (!amount) return null
-      setTotalPotAmount(amount)
-    },
+  const reset = useRef(() => {
+    updateTotalPotAmount('')
+  }).current
 
-    reset: () => {
-      setTotalPotAmount('')
-    },
+  useImperativeHandle(ref, () => ({ updateTotalPotAmount, reset }))
 
-  }))
+  if (!bank.bankAmount) {
+    return null
+  }
 
   return (
-    <AnimatedPressable key={'total-pot-amount'} style={[styles.TotalPotContainer, animatedStyle]} onPress={store.PokerTables.formatBalance}>
-      <CustomText style={styles.Pot}>Pot</CustomText>
-      <AnimatedTextInput pointerEvents={'none'} animatedProps={textAnimatedProps} style={styles.TotalPot} editable={false} underlineColorAndroid={null}>
-        {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
-      </AnimatedTextInput>
-    </AnimatedPressable>
+    <Pressable key={'total-pot-amount'} style={styles.TotalPotContainer} onPress={store.PokerTables.formatBalance}>
+      <CustomFastText style={styles.Pot}>Pot</CustomFastText>
+      <CustomFastText style={styles.TotalPot}>
+        {bank.bankAmount}
+        {bank.isBB ? <CustomFastText style={[styles.TotalPot, styles.AmountBB]}>BB</CustomFastText> : null}
+      </CustomFastText>
+    </Pressable>
   )
 })
 

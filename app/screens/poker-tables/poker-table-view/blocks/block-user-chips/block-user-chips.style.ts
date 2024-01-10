@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device, toRound } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
@@ -29,7 +29,8 @@ export const styles = StyleSheet.create({
     height: BET_CHIP_HEIGHT,
     width: BET_CHIP_WIDTH,
     zIndex: Z_INDEX_BLOCKS.MOVE_CHIPS,
-  },
+    backgroundColor: colors.palette.blackT30,
+  } as ViewStyle,
 
   Amount: {
     position: 'absolute',
@@ -38,10 +39,7 @@ export const styles = StyleSheet.create({
     fontSize: 12 * Device.tableScale,
     fontFamily: fonts.medium,
     paddingLeft: CHIP_SIZE,
-    height: BET_CHIP_HEIGHT,
     width: BET_CHIP_WIDTH,
-    borderRadius: BET_CHIP_HEIGHT / 2,
-    backgroundColor: colors.palette.blackT30,
     marginLeft: CHIP_SIZE_LEFT_MARGIN,
   } as TextStyle,
 
