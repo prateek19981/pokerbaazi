@@ -1,7 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
-import { isAndroid } from 'react-native-share/lib/typescript/src/helpers/platform'
 
 export const HandInfoCardHeight = 338.58 * Device.tableScale
 export const HandInfoCardMargin = 25 * Device.tableScale
@@ -113,12 +112,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16
   },
-  CardsViewContainer: {
+  TieContainer: {
+    color: colors.palette.greyD3D,
+    marginTop: 8,
   },
   CardsViewTitle: {
     fontSize: 12 * Device.tableScale,
     color: colors.palette.greyD3D,
-    fontFamily: fonts.medium
+    fontFamily: fonts.semibold
   },
   CommunityTitle: {
     maxWidth: 'auto',
@@ -171,6 +172,11 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black60,
   },
   DefaultCardStyle: { borderWidth: 2, opacity: 1, shadowRadius: 10, borderColor: colors.palette.black75 },
+  HighlightedCardStyle: {
+    borderWidth: 1.5,
+    padding: 0.5,
+    shadowRadius: 10,
+  },
   EquityContainer: {
     height: 15,
     alignItems: 'center',

@@ -23,7 +23,7 @@ export const BadBeatHandListHeader: React.FC<BadBeatHandListHeaderProps> = ({ on
 
   return (
     <View style={styles.Main}>
-      <CustomVideo playInBackground={true} useTextureView={false} disableFocus={true} resizeMode={ResizeMode.COVER} source={HeaderAnimation} shouldPlay isLooping style={styles.VideoPlayer} />
+      <CustomVideo playInBackground={true} useTextureView={false} disableFocus={true} resizeMode={ResizeMode.COVER} source={HeaderAnimation} shouldPlay isLooping style={styles.VideoPlayer} sendVideoProgressEvent={false} />
       <Pressable style={styles.ImageContainer} onPress={onGivenPress}>
         <CustomImage resizeMode="contain" source={images[givenImage]} style={givenImageStyle} />
       </Pressable>

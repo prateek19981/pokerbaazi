@@ -1,73 +1,64 @@
 import { CustomImage, CustomImageBackground, CustomText } from '@components'
 import { images } from '@utils'
-import React, { forwardRef, useEffect, useImperativeHandle, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Image, ImageBackground, View } from 'react-native'
-import { getAllInTypeIcon, getDeckCardIcon, getGameTypeBanner, getHandRankIcon } from '../../bad-beat-counter.utils'
+import { getAllInTypeIcon, getDeckCardIcon, getGameTypeBanner, getHandRankIcon, handWinner } from '../../bad-beat-counter.utils'
 import { styles } from './bad-beat-hand-info-card.styles'
 import { addKLCToNumber, convertNumberToCommasKLC, fixedToDecimal } from '@baazi-games/js-common-utils'
 import { translate } from '@translate'
-import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { colors } from '@theme'
 import { BAD_BEAT_CARD_TYPES } from '@constants'
 
-interface AnimatedCardProps {
+interface CardProps {
   card: { cardSuit: string; cardValue: string; selected: boolean }
   isWin: boolean
-  animatedValue: any
   index: number
   isStacked: boolean
 }
 
-const AnimatedCard: React.FC<AnimatedCardProps> = ({ card, index, isStacked, isWin, animatedValue }) => {
+const Card: React.FC<CardProps> = ({ card, index, isStacked, isWin }) => {
   const stackStyle = isStacked ? { marginLeft: index === 0 ? 0 : -15 } : { marginLeft: 0 }
-  const animatedStyle = useAnimatedStyle(() => {
-    if (card?.selected) {
-      const color = colors.palette[isWin ? 'orangeFE8' : 'blue47D']
-      return {
-        shadowColor: color,
-        borderColor: color,
-        borderWidth: interpolate(animatedValue.value, [0, 1], [0, 1.5]),
-        padding: interpolate(animatedValue.value, [0, 1], [0, 0.5]),
-        shadowRadius: interpolate(animatedValue.value, [0, 1], [0, 10]),
-      }
-    } else {
-      return styles.DefaultCardStyle
-    }
-  })
+  const color = colors.palette[isWin ? 'orangeFE8' : 'blue47D']
+
+  const cardStyle = card?.selected ? { shadowColor: color, borderColor: color, ...styles.HighlightedCardStyle } : styles.DefaultCardStyle
+
   return (
-    <Animated.View style={[stackStyle, styles.CardImageContainer, animatedStyle]}>
-      {
-        card?.selected
-          ? <CustomImage style={styles.CardImage} resizeMode={'cover'} source={images[getDeckCardIcon(card)]} />
-          : (<CustomImageBackground source={images[getDeckCardIcon(card)]} style={styles.CardImage} resizeMode={'cover'}>
-                <View style={styles.Overlay}></View>
-          </CustomImageBackground>)
-      }
-    </Animated.View>
+    <View style={[stackStyle, styles.CardImageContainer, cardStyle]}>
+      {card?.selected ? (
+        <CustomImage style={styles.CardImage} resizeMode={'cover'} source={images[getDeckCardIcon(card)]} />
+      ) : (
+        <CustomImageBackground source={images[getDeckCardIcon(card)]} style={styles.CardImage} resizeMode={'cover'}>
+          <View style={styles.Overlay}></View>
+        </CustomImageBackground>
+      )}
+    </View>
   )
 }
 
-const EquityTag = ({ playerTag, winner, equity }) => {
+const EquityTag = ({ playerTag, winner, equity, isTie }) => {
   const equityStyle = playerTag === BAD_BEAT_CARD_TYPES.PLAYER_A_CARDS ? styles.PlayerAContainerStyle : styles.PlayerBContainerStyle
   return (
-    <View style={[styles.EquityContainer, equityStyle, { backgroundColor: winner ? colors.palette.green04 : colors.palette.redE8 }]}>
+    <View
+      style={[
+        styles.EquityContainer,
+        equityStyle,
+        { backgroundColor: isTie ? colors.palette.yellow60 : winner ? colors.palette.green04 : colors.palette.redE8 },
+      ]}
+    >
       <CustomText style={styles.EquityText}>{`${fixedToDecimal(equity, 2, true, false)}%`}</CustomText>
     </View>
   )
 }
 
 interface BadBeatHandInfoCardProps {
-  ref: any
   data: any
-  deckCardsMode: 'default' | 'highlight'
-  isPlatformBadBeatAvailable: boolean
+  isUserBadBeats: boolean
   index?: number
   selectedBadBeatType?: 'given' | 'received'
 }
 
-export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = forwardRef((props, ref) => {
-  const { data = {}, deckCardsMode, isPlatformBadBeatAvailable, index, selectedBadBeatType } = props
-  const animatedValue = useSharedValue(deckCardsMode === 'default' ? 0 : 1)
+export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = (props) => {
+  const { data = {}, isUserBadBeats, index, selectedBadBeatType } = props
 
   const {
     timestamp,
@@ -76,8 +67,6 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = forwardRe
     bigBlind,
     communityCards,
     playerACards,
-    playerAEquity,
-    playerBEquity,
     playerBCards,
     profitLoss,
     tournamentTitle,
@@ -86,11 +75,18 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = forwardRe
     roundType = 'PREFLOP',
     playerAUsername,
     playerBUsername,
+    playerAEquity,
+    playerBEquity,
+    playerAWinPercentage,
+    playerBWinPercentage,
+    playerATiePercentage,
+    badBeatGivenBy,
   } = data
   const [gameTypeBannerAspectRatio, setGameTypeBannerAspectRatio] = useState(-1)
 
   const gameTypeBanner = images[getGameTypeBanner(gameType)]
-  const isWin = isPlatformBadBeatAvailable ? profitLoss > 0 : selectedBadBeatType === 'given'
+  const isPlayerAHandWinnner = handWinner(isUserBadBeats, selectedBadBeatType, playerAUsername, badBeatGivenBy, profitLoss)
+
   const gameStakeIcon = tournamentTitle ? 'image_bad_beat_cup' : 'image_bad_beat_coin'
   const gameStakesTitle = tournamentTitle || `${smallBlind}/${bigBlind}`
   const arrowIcon = profitLoss > 0 ? 'image_bad_beat_arrow_green' : 'image_bad_beat_arrow_red'
@@ -102,31 +98,25 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = forwardRe
     })
   }, [gameTypeBanner])
 
-  useEffect(() => {
-    animatedValue.value = deckCardsMode === 'highlight' ? 1 : 0
-  }, [deckCardsMode, data])
-
-  useImperativeHandle(ref, () => ({
-    animate: () => {
-      animatedValue.value = 0
-      animatedValue.value = withTiming(1, { duration: 800 })
-    },
-  }))
-
   const renderDeckCards = (id: string, cards: any[]) => {
     const isCommunityCards = id === BAD_BEAT_CARD_TYPES.COMMUNITY_CARDS
     const isStacked = cards?.length > 2 && !isCommunityCards
     return (
-      <View style={styles.CardsViewContainer}>
-        <View style={styles.CardContainer}>
-          {cards?.map((card: any, index: number) => {
-            const key = `${getDeckCardIcon(card)} + ${index}`
-            return <AnimatedCard key={key} index={index} isStacked={isStacked} card={card} isWin={isWin} animatedValue={animatedValue} />
-          })}
-        </View>
+      <View style={styles.CardContainer}>
+        {cards?.map((card: any, index: number) => {
+          const key = `${getDeckCardIcon(card)} + ${index}`
+          return <Card key={key} index={index} isStacked={isStacked} card={card} isWin={isPlayerAHandWinnner} />
+        })}
       </View>
     )
   }
+
+  const isPlayerAWinner =
+    playerAWinPercentage && playerBWinPercentage ? playerAWinPercentage > playerBWinPercentage : playerAEquity > playerBEquity
+  const isPlayerBWinner =
+    playerAWinPercentage && playerBWinPercentage ? playerBWinPercentage > playerAWinPercentage : playerBEquity > playerAEquity
+  const isTie =
+    playerAWinPercentage && playerBWinPercentage ? playerAWinPercentage === playerBWinPercentage : playerAEquity === playerBEquity
 
   return (
     <View style={styles.Main} testID={index === 0 ? 'bbc_hand_1' : undefined}>
@@ -169,18 +159,43 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = forwardRe
         </View>
       </View>
       <View style={[styles.CardsContainer, styles.Center]}>
-        <CustomText style={[styles.CardsViewTitle, styles.Center]} numberOfLines={1}>{translate(`badBeatCounter.communityCards`)}</CustomText>
+        <CustomText style={[styles.CardsViewTitle, styles.Center]} numberOfLines={1}>
+          {translate(`badBeatCounter.communityCards`)}
+        </CustomText>
         {renderDeckCards(BAD_BEAT_CARD_TYPES.COMMUNITY_CARDS, communityCards)}
+        {!!playerATiePercentage && (
+          <CustomText style={[styles.TieContainer, styles.Center]}>
+            Tie: <CustomText style={styles.CardsViewTitle}>{`${fixedToDecimal(playerATiePercentage, 2, true, false)}%`}</CustomText>
+          </CustomText>
+        )}
       </View>
       <View style={styles.CardsContainer}>
         <View style={styles.Cards}>
           <View style={styles.Row}>
-            <CustomText style={styles.CardsViewTitle} numberOfLines={1}>{isPlatformBadBeatAvailable ? (playerAUsername || translate(`badBeatCounter.playerA`)) : (playerAUsername || translate(`badBeatCounter.myCards`))}</CustomText>
-            <EquityTag equity={playerAEquity} playerTag={BAD_BEAT_CARD_TYPES.PLAYER_A_CARDS } winner={playerAEquity >= playerBEquity} />
+            <CustomText style={styles.CardsViewTitle} numberOfLines={1}>
+              {isUserBadBeats
+                ? playerAUsername || translate(`badBeatCounter.myCards`)
+                : playerAUsername || translate(`badBeatCounter.playerA`)}
+            </CustomText>
+            <EquityTag
+              equity={playerAWinPercentage ?? playerAEquity}
+              playerTag={BAD_BEAT_CARD_TYPES.PLAYER_A_CARDS}
+              winner={isPlayerAWinner}
+              isTie={isTie}
+            />
           </View>
           <View style={styles.Row}>
-            <EquityTag equity={playerBEquity} playerTag={BAD_BEAT_CARD_TYPES.PLAYER_B_CARDS} winner={playerBEquity >= playerAEquity} />
-            <CustomText style={styles.CardsViewTitle} numberOfLines={1}>{isPlatformBadBeatAvailable ? (playerBUsername || translate(`badBeatCounter.playerB`)) : (playerBUsername || translate(`badBeatCounter.opponent`))}</CustomText>
+            <EquityTag
+              equity={playerBWinPercentage ?? playerBEquity}
+              playerTag={BAD_BEAT_CARD_TYPES.PLAYER_B_CARDS}
+              winner={isPlayerBWinner}
+              isTie={isTie}
+            />
+            <CustomText style={styles.CardsViewTitle} numberOfLines={1}>
+              {isUserBadBeats
+                ? playerBUsername || translate(`badBeatCounter.opponent`)
+                : playerBUsername || translate(`badBeatCounter.playerB`)}
+            </CustomText>
           </View>
         </View>
         <View style={styles.Cards}>
@@ -189,8 +204,13 @@ export const BadBeatHandInfoCard: React.FC<BadBeatHandInfoCardProps> = forwardRe
         </View>
       </View>
       <CustomImageBackground source={images['image_bad_beat_hand_info_footer_bg']} style={styles.FooterContainer}>
-        <CustomImage resizeMode="contain" source={images[getAllInTypeIcon(roundType)]} style={styles.AllInTypeIcon} testID={index === 0 ? "all_in_stage" : undefined} />
+        <CustomImage
+          resizeMode="contain"
+          source={images[getAllInTypeIcon(roundType)]}
+          style={styles.AllInTypeIcon}
+          testID={index === 0 ? 'all_in_stage' : undefined}
+        />
       </CustomImageBackground>
     </View>
   )
-})
+}

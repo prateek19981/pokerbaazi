@@ -59,8 +59,8 @@ export const getHandRankIcon = (rank: string) => {
 }
 
 export const getDeckCardIcon = (card: { cardSuit: string; cardValue: any }) => {
-  const suit = card.cardSuit.charAt(0).toLocaleLowerCase()
-  let val = card.cardValue
+  const suit = card?.cardSuit?.charAt(0)?.toLocaleLowerCase()
+  let val = card?.cardValue
 
   if (val === 11) {
     val = 'j'
@@ -87,4 +87,16 @@ export const getRunMeterData = (runMeterScore: number, runMeterStates: any, defa
   })
 
   return runMeterData
+}
+
+export const handWinner = (isUserBadBeats, selectedBadBeatType, playerAUsername, badBeatGivenBy, profitLoss): boolean => {
+  if (isUserBadBeats) {
+    return selectedBadBeatType === 'given'
+  } else {
+    if (badBeatGivenBy && playerAUsername) {
+      return badBeatGivenBy === playerAUsername
+    } else {
+      return profitLoss > 0
+    }
+  }
 }

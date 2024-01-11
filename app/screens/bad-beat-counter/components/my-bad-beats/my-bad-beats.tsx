@@ -113,6 +113,7 @@ export const MyBadBeats: React.FC<MyBadBeatProps> = observer(() => {
         playInBackground={true}
         useTextureView={false}
         disableFocus={true}
+        sendVideoProgressEvent={false}
       />
       )}
       <View style={styles.GivenNumbersContainer}>

@@ -2,7 +2,7 @@ import { CustomFlashList, ScreenHeader } from '@components'
 import { translate } from '@translate'
 import React, { useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
-import { BadBeatHandInfoCard, BadBeatHandListHeader, BadBeatType, HandInfoCardHeight, HandInfoCardMargin } from './components'
+import { BadBeatHandInfoCard, BadBeatHandListHeader, BadBeatType, HandInfoCardHeight } from './components'
 import { styles } from './my-bad-beat-list.styles'
 import { BadBeatListEmptyComponent } from './components/bad-beat-list-empty-component/bad-beat-list-empty-component'
 import { useNavigation } from '@react-navigation/native'
@@ -13,29 +13,14 @@ interface MyBadBeatListProps {
       recentBadBeatsGiven: any[]
       recentBadBeatsReceived: any[]
       badBeatType?: BadBeatType
-      isPlatformBadBeatAvailable: boolean
     }
   }
 }
 
 export const MyBadBeatList: React.FC<MyBadBeatListProps> = ({ route }) => {
-  const { recentBadBeatsGiven, recentBadBeatsReceived, badBeatType, isPlatformBadBeatAvailable } = route?.params ?? {}
+  const { recentBadBeatsGiven, recentBadBeatsReceived, badBeatType } = route?.params ?? {}
   const [selectedBadBeatType, setSelectedBadBeatType] = useState<BadBeatType>()
   const navigation = useNavigation()
-
-  const [lastAnimatedHotCardIndex, setLastAnimatedHotCardIndex] = useState(-1)
-  const [lastAnimatedColdCardIndex, setLastAnimatedColdCardIndex] = useState(-1)
-
-  const listItemsRef = useRef([])
-
-  // animate first few cards after screen is loaded
-  const animateTopCards = (setIndex: any) => {
-    setTimeout(() => {
-      listItemsRef.current?.[0]?.animate()
-      listItemsRef.current?.[1]?.animate()
-      setIndex(1)
-    }, 500)
-  }
 
   useEffect(() => {
     if (badBeatType !== 'received') {
@@ -48,55 +33,23 @@ export const MyBadBeatList: React.FC<MyBadBeatListProps> = ({ route }) => {
   const handleGivenPress = () => {
     if (selectedBadBeatType !== 'given') {
       setSelectedBadBeatType('given')
-
-      // animate cold cards for the first time
-      if (lastAnimatedHotCardIndex === -1) {
-        animateTopCards(setLastAnimatedHotCardIndex)
-      }
     }
   }
 
   const handleReceivedPress = () => {
     if (selectedBadBeatType !== 'received') {
       setSelectedBadBeatType('received')
-
-      // animate cold cards for the first time
-      if (lastAnimatedColdCardIndex === -1) {
-        animateTopCards(setLastAnimatedColdCardIndex)
-      }
     }
   }
 
-  const renderBadBeatHandInfo = ({ item, index }) => {
-    const i = selectedBadBeatType === 'given' ? lastAnimatedHotCardIndex : lastAnimatedColdCardIndex
-    const deckCardsMode = index <= i ? 'highlight' : 'default'
+  const renderBadBeatHandInfo = ({ item }) => {
     return (
       <BadBeatHandInfoCard
-        ref={(ref: any) => {
-          listItemsRef.current[index] = ref
-        }}
         data={item}
-        deckCardsMode={deckCardsMode}
-        isPlatformBadBeatAvailable={isPlatformBadBeatAvailable}
+        isUserBadBeats={true}
         selectedBadBeatType={selectedBadBeatType}
       />
     )
-  }
-
-  // find next visible item on scroll and animate it for the first time
-  const onScroll = ({ nativeEvent }) => {
-    const listContainerHeight = nativeEvent.layoutMeasurement.height
-
-    const { y } = nativeEvent.contentOffset
-    const indexOnScreen = Math.floor((y + listContainerHeight * 0.4) / (HandInfoCardHeight + HandInfoCardMargin))
-
-    if (selectedBadBeatType === 'given' && indexOnScreen === lastAnimatedHotCardIndex + 1) {
-      setLastAnimatedHotCardIndex(indexOnScreen)
-      listItemsRef.current?.[indexOnScreen]?.animate()
-    } else if (selectedBadBeatType === 'received' && indexOnScreen === lastAnimatedColdCardIndex + 1) {
-      setLastAnimatedColdCardIndex(indexOnScreen)
-      listItemsRef.current?.[indexOnScreen]?.animate()
-    }
   }
 
   const keyExtractor = useRef((item: any, index: number) => `hand-info-item-${item.id ?? index}`).current
@@ -133,7 +86,6 @@ export const MyBadBeatList: React.FC<MyBadBeatListProps> = ({ route }) => {
           data={selectedBadBeatList}
           renderItem={renderBadBeatHandInfo}
           contentContainerStyle={styles.BadBeatList}
-          onScroll={onScroll}
           estimatedItemSize={HandInfoCardHeight}
           ListEmptyComponent={ListEmptyComponent}
         />

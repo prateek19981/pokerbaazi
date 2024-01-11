@@ -1146,6 +1146,7 @@
     "runMeter": "Run Meter",
     "myBadBeats": "My Bad Beats",
     "platformBadBeats": "Recent Bad Beats on PokerBaazi",
+    "platformBadBeatsSubtitle": "Check out the craziest bad beats from the past 24 hours",
     "won": "Won",
     "lost": "Lost",
     "when": "when",
@@ -1160,11 +1161,10 @@
     "noReceivedBadBeats": "You haven’t received any bad beats",
     "playNow": "PLAY NOW",
     "myBadBeatsHint": "Your bad beat counter will unlock once you have either given or received at least one bad beat",
-    "badBeatCounterToolTipHint": "Gives you a count of your own bad beats",
+    "badBeatCounterToolTipHint": "Gives you a count of the bad beats you give and receive",
     "myBadBeatToolTipHint": "Recent Bad Beats given and received by you",
     "playerA": "Player A",
     "playerB": "Player B",
-    "bbcHint": "Bad Beats occur when you lose to your opponent despite being 80% favourite or more",
-    "runMeterHint": "Run Meter reflects your performance in last 100 showdowns"
+    "bbcHint": "Bad beat occurs when a player is highly likely to win a hand at showdown, but ends up tying or loosing it.",
   }
 }

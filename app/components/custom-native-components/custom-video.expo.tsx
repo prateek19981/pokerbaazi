@@ -7,9 +7,20 @@ import { useStores } from '@models'
 
 const TRACK_EVENT_PROGRESS = [100, 75, 50, 25, 0]
 
-const CustomVideoAndroid = forwardRef((props:any, ref) => {
-
-  const { name, source, shouldPlay, isLooping, isMuted, useNativeControls, style, onPlaybackStatusUpdate, onLoad, ...rest } = props
+const CustomVideoAndroid = forwardRef((props: any, ref) => {
+  const {
+    name,
+    source,
+    shouldPlay,
+    isLooping,
+    isMuted,
+    useNativeControls,
+    style,
+    onPlaybackStatusUpdate,
+    onLoad,
+    sendVideoProgressEvent = true,
+    ...rest
+  } = props
   const videoRef = useRef(null)
   const lastVideoProgress = useRef(-1)
   const store = useStores()
@@ -39,25 +50,26 @@ const CustomVideoAndroid = forwardRef((props:any, ref) => {
     // seekTo: (seconds: number) => {
     //   videoRef.current?.seek(seconds)
     // }
-
   }))
 
   const onProgress = (event: any) => {
-    const currentTime = event.currentTime
-    const duration = event.seekableDuration
+    if (sendVideoProgressEvent) {
+      const currentTime = event.currentTime
+      const duration = event.seekableDuration
 
-    const videoProgress = (currentTime * 100) / (duration ?? 1) + 2 // margin of 2 is added for rounding off at 100% position
-    const trackProgress = TRACK_EVENT_PROGRESS.find(e => e <= videoProgress)
+      const videoProgress = (currentTime * 100) / (duration ?? 1) + 2 // margin of 2 is added for rounding off at 100% position
+      const trackProgress = TRACK_EVENT_PROGRESS.find((e) => e <= videoProgress)
 
-    if (trackProgress !== undefined && lastVideoProgress.current !== trackProgress) {
-      lastVideoProgress.current = trackProgress
-      trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
-        VIDEO_COMPLETED: `${trackProgress}%`,
-        VIDEO_NAME: name,
-        VIDEO_URL: source?.uri,
-      })
+      if (trackProgress !== undefined && lastVideoProgress.current !== trackProgress) {
+        lastVideoProgress.current = trackProgress
+        trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+          VIDEO_COMPLETED: `${trackProgress}%`,
+          VIDEO_NAME: name,
+          VIDEO_URL: source?.uri,
+        })
+      }
+      onPlaybackStatusUpdate?.(event)
     }
-    onPlaybackStatusUpdate?.(event)
   }
 
   return (
@@ -73,36 +85,36 @@ const CustomVideoAndroid = forwardRef((props:any, ref) => {
       onVideoPlaybackStateChanged={onVideoPlaybackStateChanged}
       onLoad={onLoad}
       {...rest}
-      />
+    />
   )
-
 })
 
 const CustomVideoIOS = forwardRef((props: any, ref) => {
-
-  const { name, onPlaybackStatusUpdate, source, ...restProps } = props
+  const { name, onPlaybackStatusUpdate, source, sendVideoProgressEvent = true, ...restProps } = props
   const lastVideoProgress = useRef(-1)
   const store = useStores()
 
   const onProgress = (event: any) => {
-    const currentTime = event.positionMillis
-    const duration = event.durationMillis
+    if (sendVideoProgressEvent) {
+      const currentTime = event.positionMillis
+      const duration = event.durationMillis
 
-    const videoProgress = (currentTime * 100) / (duration ?? 1) + 2 // margin of 2 is added for rounding off at 100% position
-    const trackProgress = TRACK_EVENT_PROGRESS.find(e => e <= videoProgress)
-    if (trackProgress !== undefined && lastVideoProgress.current !== trackProgress) {
-      lastVideoProgress.current = trackProgress
-      trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
-        VIDEO_COMPLETED: `${trackProgress}%`,
-        VIDEO_NAME: name,
-        VIDEO_URL: source?.uri,
-      })
+      const videoProgress = (currentTime * 100) / (duration ?? 1) + 2 // margin of 2 is added for rounding off at 100% position
+      const trackProgress = TRACK_EVENT_PROGRESS.find((e) => e <= videoProgress)
+      if (trackProgress !== undefined && lastVideoProgress.current !== trackProgress) {
+        lastVideoProgress.current = trackProgress
+        trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+          VIDEO_COMPLETED: `${trackProgress}%`,
+          VIDEO_NAME: name,
+          VIDEO_URL: source?.uri,
+        })
+      }
+
+      onPlaybackStatusUpdate?.(event)
     }
-    onPlaybackStatusUpdate?.(event)
   }
 
-  return <ExpoVideo ref={ref} source={source} onPlaybackStatusUpdate={onProgress} {...restProps}/>
-
+  return <ExpoVideo ref={ref} source={source} onPlaybackStatusUpdate={onProgress} {...restProps} />
 })
 
 // Using 'react-native-video' for Android because of the crash - https://github.com/expo/expo/issues/20852

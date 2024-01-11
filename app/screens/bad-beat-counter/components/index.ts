@@ -7,3 +7,4 @@ export { BadBeatHandListHeader, BadBeatType } from './bad-beat-hand-list-header/
 export * from './run-meter'
 export * from './my-bad-beats'
 export * from './animated-numbers-with-images'
+export * from './bad-beat-list-with-header'

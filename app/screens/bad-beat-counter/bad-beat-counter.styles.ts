@@ -32,10 +32,6 @@ export const styles = StyleSheet.create({
     paddingVertical: 18 * Device.tableScale,
   },
 
-  BadBeatsHeader: {
-    width: '100%',
-    padding: 20 * Device.tableScale,
-  },
   BadBeatsHeaderTitleContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -114,7 +110,12 @@ export const styles = StyleSheet.create({
   },
   BBCHint: {
     color: colors.palette.white,
-    fontSize: 12,
+    fontSize: 10.5 * Device.tableScale,
     marginTop: 10
+  },
+  KnowMore: {
+    color: colors.palette.blue,
+    fontSize: 10.5 * Device.tableScale,
+    marginTop: 8
   }
 })

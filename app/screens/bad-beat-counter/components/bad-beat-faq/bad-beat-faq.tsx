@@ -1,4 +1,4 @@
-import React, { memo, useCallback, useMemo, useState } from 'react'
+import React, { memo, useCallback, useEffect, useMemo, useState } from 'react'
 import { View } from 'react-native'
 
 import { useStores } from '@models'
@@ -11,12 +11,18 @@ import Accordion from 'react-native-collapsible/Accordion'
 import { translate } from '@translate'
 import { TRACK_EVENTS, trackEventCleverTapWithJustExtraParams } from '@utils'
 
-interface BadBeatFaqProps {}
+interface BadBeatFaqProps {
+  activeIndex: number
+}
 
-export const BadBeatFaq: React.FC<BadBeatFaqProps> = memo(() => {
+export const BadBeatFaq: React.FC<BadBeatFaqProps> = memo(({ activeIndex }) => {
   const store = useStores()
   const { badBeatCounterFaq } = store.AppStaticConfigStore.badBeatCounterConfig
   const [activeAccordionIndex, setActiveAccordionIndex] = useState(-1)
+
+  useEffect(() => {
+    setActiveAccordionIndex(activeIndex)
+  }, [activeIndex])
 
   const activeSections = useMemo(() => {
     const index = badBeatCounterFaq.findIndex((faq) => faq.id === activeAccordionIndex)

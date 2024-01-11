@@ -34,7 +34,11 @@ export const RunMeter: React.FC = () => {
         </View>
       </View>
       <CustomImageBackground source={images[`image_run_score_${currentState.imageName}`]} style={styles.Container} resizeMode={'contain'}>
-        <CustomText style={styles.RunMeterHint}>{ translate(`badBeatCounter.runMeterHint`)} </CustomText>
+        {
+          runMeterGuide?.runMeterSubtitle
+            ? <CustomText style={styles.RunMeterHint}>{`${runMeterGuide?.runMeterSubtitle}`} </CustomText>
+            : <></>
+        }
         <CustomImageBackground style={styles.RunMeterTextBackground} resizeMode={'contain'} source={images['image_run_meter_text_bg']}>
           <CustomText style={styles.RunMeterText}>{currentState.runMeterText}</CustomText>
         </CustomImageBackground>

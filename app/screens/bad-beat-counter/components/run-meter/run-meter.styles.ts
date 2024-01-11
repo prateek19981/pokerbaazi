@@ -50,7 +50,7 @@ export const styles = StyleSheet.create({
   },
   RunMeterHint: {
     color: colors.palette.white,
-    fontSize: 12,
+    fontSize: 10.5 * Device.tableScale,
   },
   TitleContainer: {
     height: 50,

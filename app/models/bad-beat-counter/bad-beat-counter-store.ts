@@ -37,16 +37,14 @@ const badBeatCounterActions = (self) => ({
     let badBeatList = []
     if (self.recentBadBeatsReceived?.length > 0 && self.recentBadBeatsGiven?.length === 0) {
       self.selectedBadBeatType = 'received'
-      self.isPlatformBadBeatAvailable = false
+      self.isUserBadBeatAvailable = true
       badBeatList = self.recentBadBeatsReceived
     } else if (self.recentBadBeatsGiven?.length > 0) {
       self.selectedBadBeatType = 'given'
-      self.isPlatformBadBeatAvailable = false
+      self.isUserBadBeatAvailable = true
       badBeatList = self.recentBadBeatsGiven
-    } else if (self.recentPlatformBadBeats.length > 0) {
-      self.isPlatformBadBeatAvailable = true
-      badBeatList = self.recentPlatformBadBeats
     }
+
     self.selectedBadBeatList = badBeatList.slice(0, 5)
   },
 
@@ -60,10 +58,10 @@ const badBeatCounterActions = (self) => ({
     self.recentBadBeatsGiven = []
     self.recentBadBeatsReceived = []
     self.recentPlatformBadBeats = []
+    self.selectedBadBeatList = []
     self.totalBadBeatsGiven = 0
     self.totalBadBeatsReceived = 0
-    self.isPlatformBadBeatAvailable = false
-    self.selectedBadBeatList = []
+    self.isUserBadBeatAvailable = false
 
     if (isLogout) {
       self.rootStore.AppStateStore.setBadBeatPageVisitCount(0)
@@ -85,7 +83,7 @@ export const BadBeatCounterModel = types
       visible: false,
       data: {},
     },
-    isPlatformBadBeatAvailable: false,
+    isUserBadBeatAvailable: false,
     selectedBadBeatType: 'given',
     selectedBadBeatList: []
   }))

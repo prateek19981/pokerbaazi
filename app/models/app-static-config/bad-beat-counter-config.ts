@@ -7,23 +7,24 @@ export const badBeatCounterConfig = {
     thumbnail: 'image_bad_beat_video_thumbnail',
     title: 'Bad Beats - Demystified',
     descriptions: [
-      'A Bad Beat happens when you are an overwhelming favourite to win but you end up losing.',
+      'A Bad beat happens when you are highly likely to win a hand but you end up losing.',
       "It's important to note that while you receive bad beats, you give some too!",
-      'Check out a small explainer as to how you can track the bad beats given & taken in the video above!'
+      'Checkout this one minute video to understand bad beats and how you can now track all your bad beats given and received. '
     ],
     videoUrl: 'https://web.pokerbaazicdn.com/app/bad-beat/bad-beat-english.mp4',
   },
   runMeterGuide: {
     thumbnail: 'image_run_meter_video_thumbnail',
     descriptions: [
-      "Run Meter analyzes your hands allowing you to assess your performance in the hands you went all-in against other players in your last 100 showdowns"
+      "Run Meter analyzes your hands allowing you to assess your performance in the hands you went all-in against other players in your last 25 showdowns"
     ],
+    runMeterSubtitle: "Run Meter reflects your performance in last 25 showdowns",
     videoUrl: 'https://web.pokerbaazicdn.com/app/bad-beat/bad-beat-run-meter.mp4',
   },
   badBeatCounterFaq: [{
     id: 0,
     title: 'What is a bad beat in poker?',
-    content: "A bad beat in poker happens when you lose an intense poker hand. For a bad beat to happen, the following conditions must be met:\n\n \u25CF Both you and your opponent should be all-in before the final card is revealed, AND \n\n \u25CF You should be atleast 80% favourite to win the hand"
+    content: "A bad beat occurs when, in an intense hand with not more than two players going all-in before the river:\n\n \u25CF The hand doesn't tie, and the player with a 20% or lower winning probability ends up winning, OR \n\n \u25CF The hand ties, with one player having a 90% or higher probability of winning"
   },
   {
     id: 1,
@@ -61,7 +62,7 @@ export const badBeatCounterConfig = {
     content: "Your Bad Beat Counter & Run Meter will show you stats of your showdown hands since 15 December'23."
   }],
   defaultRunMeterState: {
-    runMeterText: 'Reality and expectations have been fairly close for you!',
+    runMeterText: 'Your outcomes have been in line with your expectations. Keep going!',
     imageName: '1.049'
   },
   runMeterStates: {
@@ -94,15 +95,15 @@ export const badBeatCounterConfig = {
       imageName: '0.849',
     },
     '0.8725-0.9574': {
-      runMeterText: 'Reality and expectations have been fairly close for you!',
+      runMeterText: 'Your outcomes have been in line with your expectations. Keep going!',
       imageName: '0.949',
     },
     '0.9575-1.0424': {
-      runMeterText: 'Reality and expectations have been fairly close for you!',
+      runMeterText: 'Your outcomes have been in line with your expectations. Keep going!',
       imageName: '1.049',
     },
     '1.0425-1.1274': {
-      runMeterText: 'Reality and expectations have been fairly close for you!',
+      runMeterText: 'Your outcomes have been in line with your expectations. Keep going!',
       imageName: '1.149',
     },
     '1.1275-1.2124': {
