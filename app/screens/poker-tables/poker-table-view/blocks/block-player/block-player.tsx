@@ -30,7 +30,6 @@ export interface BlockPlayerRef {
   setUsername?: (value: string) => void
   getBalance?: () => string
   setBalance?: (value: string) => void
-  getAvatar?: () => number
   setAvatar?: (avatarId: number) => void
   getVisibility?: () => boolean
   setVisibility?: (value: boolean) => void
@@ -40,9 +39,6 @@ export interface BlockPlayerRef {
   getBountyChip(): BountyChipsRef
   updateBorder: (color?: string) => void
   handStrength: (types: string[]) => void
-  showAllInTriangle: (animate: boolean) => void
-  hideAllInTriangle: () => void
-  resetAllInTriangle: () => void
 }
 
 export interface BlockPlayersProps {
@@ -72,7 +68,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
   const playerSeatRef = useRef<SeatRef>(null)
   const winTypeRef = useRef<WinTypeRef>(null)
-  // const allInTriangleRef = useRef<AllInTriangleRef>(null)
 
   const params = point.params
   const seatShiftTimeline = point.seatShiftTimeline
@@ -111,10 +106,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       playerSeatRef.current?.setBalance(value)
     },
 
-    getAvatar: () => {
-      return playerSeatRef.current?.getAvatar()
-    },
-
     setAvatar: (avatarId: number) => {
       playerSeatRef.current?.setAvatar(avatarId)
     },
@@ -145,18 +136,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 
     getBountyChip: () => bountyChipRef.current,
 
-    showAllInTriangle: (animate = true) => {
-      // allInTriangleRef.current?.show(animate)
-    },
-
-    hideAllInTriangle: () => {
-      // allInTriangleRef.current?.hide()
-    },
-
-    resetAllInTriangle: () => {
-      // allInTriangleRef.current?.reset()
-    },
-
   }))
 
   const onPressHandler = useCallback(() => {
@@ -169,7 +148,6 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         <SeatButton ref={seatRef} />
         <WinType ref={winTypeRef} blocksNotInitialized={blocksNotInitialized} />
         <Seat ref={playerSeatRef} />
-        {/* <AllInTriangle ref={allInTriangleRef} blocksNotInitialized={blocksNotInitialized} point={point} /> */}
       </AnimatedPress>
       <StatusLabels ref={statusRef} style={[styles.Container, containerStyle]} duration={DURATION} blocksNotInitialized={blocksNotInitialized}>
         <BountyChips key={seatIndex} duration={DURATION} ref={bountyChipRef} blocksNotInitialized={blocksNotInitialized}/>

@@ -1,4 +1,4 @@
-import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import { CustomImage } from '@components'
@@ -6,21 +6,11 @@ import { animateTiming, getAvatarIcon, images } from '@utils'
 import { styles } from './seat-avatar.styles'
 import { useStores } from '@models'
 import { DURATION_BLOCKS } from '../../../../poker-table-view.config'
+import { SeatAvatarProps, SeatAvatarRef } from './seat-avatar.props'
 
 const avatarRing = images.image_frame_avatar
 
-export interface SeatAvatarRef {
-  flip: () => void
-  getAvatar?: () => number
-  setAvatar?: (avatarId: number) => void
-}
-
-export interface SeatAvatarProps {
-  ref: Ref<SeatAvatarRef>
-  avatar?: number
-}
-
-export const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) => {
+const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) => {
 
   const { avatar = 1 } = props
 
@@ -41,26 +31,16 @@ export const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvata
     }
   })
 
-  const setAvatar = useCallback((avatarId: number) => {
-    if (avatarId !== seatAvatarId) {
-      setSeatAvatarId(avatarId)
-    }
-  }, [seatAvatarId])
+  const setAvatar = useRef((avatarId: number) => {
+    setSeatAvatarId(avatarId)
+  }).current
 
-  useImperativeHandle(ref, () => ({
+  const flip = useRef(() => {
+    flipProgress.value = 0
+    animateTiming(flipProgress, 1, { duration: DURATION_BLOCKS.PLAYER_AVATAR_FLIP, easing: Easing.linear })
+  }).current
 
-    flip: () => {
-      flipProgress.value = 0
-      animateTiming(flipProgress, 1, { duration: DURATION_BLOCKS.PLAYER_AVATAR_FLIP, easing: Easing.linear })
-    },
-
-    getAvatar: () => {
-      return seatAvatarId
-    },
-
-    setAvatar,
-
-  }))
+  useImperativeHandle(ref, () => ({ flip, setAvatar }))
 
   return (
     <Animated.View style={[styles.AvatarContainer, avatarStyle]}>
@@ -69,3 +49,5 @@ export const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvata
     </Animated.View>
   )
 })
+
+export const SeatAvatarIOS = memo(SeatAvatar)

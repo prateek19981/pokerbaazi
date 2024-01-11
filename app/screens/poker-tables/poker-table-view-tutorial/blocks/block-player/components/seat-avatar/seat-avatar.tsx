@@ -11,7 +11,6 @@ const avatarRing = images.image_frame_avatar
 const defaultAvatarImage = images[getAvatarIcon()]
 
 export interface SeatAvatarRef {
-  getAvatar?: () => number
   setAvatar?: (avatarId: number) => void
 }
 
@@ -30,10 +29,6 @@ export const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvata
   const avatarValueRef = useRef<number>(avatar)
 
   useImperativeHandle(ref, () => ({
-
-    getAvatar: () => {
-      return avatarValueRef.current
-    },
 
     setAvatar: (avatarId: number) => {
       Logger.log(`block-player setAvatar fn avatarId ${avatarId} current avatar id - ${avatarValueRef.current}`)

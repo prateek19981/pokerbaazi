@@ -966,57 +966,6 @@ export const NewTableAnimationStory = (props) => {
     )
   }
 
-  const StatusUseCase = () => {
-    const hide = () => {
-      blocks.players.current.getAll().forEach((player) => {
-        player.hideAllInTriangle()
-      })
-    }
-
-    const show = (animation) => {
-      blocks.players.current.getAll().forEach((player) => {
-        player.showAllInTriangle(animation)
-      })
-    }
-
-    const reset = () => {
-      blocks.players.current.getAll().forEach((player) => {
-        player.resetAllInTriangle()
-      })
-    }
-
-    return (
-      <UseCase text={'Should play player animation'}>
-        <View style={styles.Column}>
-        <CustomButton
-            type={'solid'}
-            title="Show"
-            onPress={() => show(true)}
-            titleStyle={styles.TableButtonTitle}
-            style={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-          <CustomButton
-            type={'solid'}
-            title="Hide"
-            onPress={hide}
-            titleStyle={styles.TableButtonTitle}
-            style={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-          <CustomButton
-            type={'solid'}
-            title="Reset"
-            onPress={reset}
-            titleStyle={styles.TableButtonTitle}
-            style={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-        </View>
-      </UseCase>
-    )
-  }
-
   const PlayerUseCase = () => {
 
     // const bountyChipShow = (animation) => {
@@ -1524,13 +1473,12 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <DealCardsUseCase/>
             <WinnerUseCase/>
             <ChipsUseCase/>
-            <DealCardsUseCase/>
             <ChatsBubbleUseCase/>
             <CardsHandStrengthUseCase/>
             <PlayerUseCase/>
-            <StatusUseCase/>
             <StatusesUseCase/>
             <BankUseCase/>
             <OpenCardsUseCase/>

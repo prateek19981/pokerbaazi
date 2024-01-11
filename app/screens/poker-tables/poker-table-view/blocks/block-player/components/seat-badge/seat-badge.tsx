@@ -92,7 +92,6 @@ const SeatBadgeComponent = forwardRef((props: SeatBadgeProps, ref: Ref<SeatBadge
     setUsername,
     setBalance,
     updateBorder
-
   }))
 
   return (
@@ -106,4 +105,4 @@ const SeatBadgeComponent = forwardRef((props: SeatBadgeProps, ref: Ref<SeatBadge
   )
 })
 
-export const SeatBadge = memo(SeatBadgeComponent, () => true)
+export const SeatBadge = memo(SeatBadgeComponent)

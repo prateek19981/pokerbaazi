@@ -780,7 +780,7 @@ export const images = {
   'image_unmute_button': getSource(require('../../screens/poker-tables/poker-modals/poker-table-tutorial-animations/assets/unmute.png')),
   'image_your_seat': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/blocks/block-details/assets/your-seat.png')),
   'image_winner_background': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-winner/assets/background.webp')),
-  'image_status_all_in': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/components/all-in-triangle/assets/all-in-triangle.webp')),
+  'image_status_all_in': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/blocks/block-status/assets/all-in-triangle.webp')),
   'image-tutorial-seat-background': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/blocks/block-player/assets/tutorial-seat-background.webp')),
   'image_player_blackout': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/blackout.webp')),
   'image_player_background': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/player.webp')),

@@ -157,10 +157,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       if (playerTurnValue.current === status && status !== 'none') return
 
-      // if (status === 'allin') {
-      //   player.showAllInTriangle(animate)
-      // }
-
       if (['call', 'fold', 'raise', 'allin', 'check', 'straddle', 'sb', 'bb', 'muck', 'waitingForBlinds', 'waitingForRebuy'].includes(status)) {
         playerStatus.showPlayerTurn(status)
       } else if (['extraTime', 'disconnectedTime'].includes(status)) {
@@ -579,7 +575,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           status.resetPlayerTurn()
           status.resetBlackout()
           player.handStrength([])
-          // player.resetAllInTriangle(shouldAnimateOnReset)
           if (table?.isZoom) {
             status.resetNote()
           }
@@ -869,8 +864,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         })
 
-        const otherUserSeats = seats.filter(user => user.seatId !== params.userSeatId)
-
         await blocks.showHideBlocks(true, true)
         blocks.hidePlaceholder()
       } else if (event === 'table-zoom-players-hide') {
@@ -883,22 +876,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           })
         }
         await blocks.showHideBlocks(false, true)
-
         if (params.userWasSeated) {
-          // blocks.commonValues?.current?.setCurrentUserSeated(false)
           currentUserSeatedRef.current = false
         }
 
-        // setPlayerSeatEmpty(currentUserSeatedRef.current || gameState?.isTourney || gameState?.isZoomGame)
-
-        // params.seatIds.forEach((seatId) => {
-        //   const player = blocks.player?.current?.getByIndex(seatId)
-        //   if (!player) {
-        //     return
-        //   }
-        //   player.getStatus().hide()
-        //   player.setVisibility(false)
-        // })
       } else if (event === 'table-player-balance') {
 
         const userChips = params.betChipsInfo.map(user => {
@@ -906,20 +887,16 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           return { ...user, balance }
         })
 
-        // blocks.player?.current?.balance(userChips)
         userChips.forEach(({ seatId, balance }) => {
           blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
         })
       } else if (event === 'table-player-clean') {
-        // blocks.player?.current?.clean(true, false, false)
         statusClean(true, false)
       } else if (event === 'table-player-extra-timer-show') {
-        // blocks.timing?.current?.showExtraTimer(params.availableExtraTime)
         if (!table.isTutorial) {
           blocks.timeExtra?.current?.show(shouldAnimate, params.availableExtraTime)?.catch(onCatch)
         }
       } else if (event === 'table-player-extra-timer-hide') {
-        // blocks.timing?.current?.hideExtraTimer()
         blocks.timeExtra?.current?.hide(shouldAnimate)?.catch(onCatch)
       } else if (event === 'table-player-update-balance') {
         const userChips = params.betChipsInfo.map(betChipUser => {
@@ -928,7 +905,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           return { ...betChipUser, balance }
         })
 
-        // blocks.player?.current?.balance(userChips)
         userChips.forEach(({ seatId, balance }) => {
           blocks.player?.current?.getByIndex(seatId)?.setBalance(balance)
         })
@@ -1109,8 +1085,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         let userCards = params.userCards.map(({ seatId, cards }) => ({ seatId, cards: cards.map(normalizeCard) }))
 
-        // Fix for OGE card back showing on current user
-        // related to show card data in winner info
+        /**
+         * Fix for OGE card back showing on current user
+         * related to show card data in winner info
+         */
 
         if (!table.newGameEngine) {
           userCards = userCards.filter(({ seatId, cards }) => (!(seatId === gameState?.userSeatId && cards.includes('CB'))))

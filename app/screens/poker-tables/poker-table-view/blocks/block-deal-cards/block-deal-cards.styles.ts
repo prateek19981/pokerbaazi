@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
     shadowColor: colors.shadowColor,
     shadowOffset: {
       width: 0,
-      height: 7,
+      height: Device.isIOS ? 7 : 0,
     },
     shadowOpacity: 0.4,
     shadowRadius: Device.isIOS ? 8 : 16,

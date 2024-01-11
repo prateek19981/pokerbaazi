@@ -37,7 +37,6 @@ export interface BlockPlayerTutorialRef {
   setUsername?: (value: string) => void
   getBalance?: () => string
   setBalance?: (value: string) => void
-  getAvatar?: () => number
   setAvatar?: (avatarId: number) => void
   getVisibility?: () => boolean
   setVisibility?: (animate: boolean, value: boolean) => Promise<void>
@@ -197,10 +196,6 @@ export const BlockPlayerTutorial = forwardRef((props: BlockPlayerTutorialProps, 
         balanceValue.current = value
         balanceRef?.current?.setNativeProps({ text: `${value || 0}`, })
       }
-    },
-
-    getAvatar: () => {
-      return seatAvatarRef.current?.getAvatar()
     },
 
     setAvatar: (avatarId: number) => {

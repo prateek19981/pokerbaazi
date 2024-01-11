@@ -1,9 +1,10 @@
-import React, { forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef } from 'react'
 import { styles } from './seat.styles'
-import { SeatAvatar, SeatAvatarRef } from '../seat-avatar/seat-avatar'
+import { SeatAvatarAndroid, SeatAvatarIOS, SeatAvatarRef } from '../seat-avatar'
 import { SeatBadge, SeatBadgeRef } from '../seat-badge/seat-badge'
 import { View } from 'react-native'
 import { TOGGLE } from '@utils'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export interface SeatRef {
   getUsername?: () => string
@@ -12,7 +13,6 @@ export interface SeatRef {
   setBalance?: (value: string) => void
   updateBorder: (color?: string) => void
   flip: () => void
-  getAvatar?: () => number
   setAvatar?: (avatarId: number) => void
   getVisibility?: () => boolean
   setVisibility?: (value: boolean) => void
@@ -26,8 +26,9 @@ export interface SeatProps {
 
 const SHOW_NATIVE_PROPS = { display: 'flex', style: { position: 'absolute', opacity: 1 } }
 const HIDE_NATIVE_PROPS = { display: 'none', style: { position: 'relative', opacity: 0 } }
+const SeatAvatar = Device.isIOS ? SeatAvatarIOS : SeatAvatarAndroid
 
-export const Seat = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
+const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
 
   const { testID = '', containerStyle } = props
 
@@ -62,10 +63,6 @@ export const Seat = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
       seatAvatarRef.current?.flip()
     },
 
-    getAvatar: () => {
-      return seatAvatarRef.current?.getAvatar()
-    },
-
     setAvatar: (avatarId: number) => {
       seatAvatarRef.current?.setAvatar(avatarId)
     },
@@ -88,3 +85,5 @@ export const Seat = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
     </View>
   )
 })
+
+export const Seat = memo(SeatComponent)
