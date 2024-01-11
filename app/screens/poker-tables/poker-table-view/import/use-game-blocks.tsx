@@ -7,7 +7,9 @@ import {
   BlockBankChipsRef,
   BlockChatsBubble,
   BlockDealCards,
+  BlockDealCardsRef,
   BlockDealers,
+  BlockDealersRef,
   BlockDetails,
   BlockEmojis,
   BlockOpenCards,
@@ -41,8 +43,8 @@ const styles = StyleSheet.create({
     height: '100%',
     justifyContent: 'center',
     alignItems: 'center',
-    // backgroundColor: 'red',
-    // zIndex: 1000, // Fix zIndex on Android, iOS = fine
+    /** Fix zIndex on Android, iOS is fine **/
+    // zIndex: 1000,
   } as ViewStyle,
 
   Seat: {
@@ -68,7 +70,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
   const supportBezel = store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId)
 
   const blocks = {
-    dealCards: useRef(null),
+    dealCards: useRef<BlockDealCardsRef>(null),
     bankChips: useRef<BlockBankChipsRef>(null),
     userChips: useRef<BlockUserChipsRef>(null),
     rabbitCards: useRef(null),
@@ -77,7 +79,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
     timing: useRef<BlockTimingsRef>(null),
     timeExtra: useRef(null),
     winner: useRef(null),
-    dealer: useRef(null),
+    dealer: useRef<BlockDealersRef>(null),
     chatBubble: useRef(null),
     emoji: useRef(null),
     handStrength: useRef(null),
@@ -119,20 +121,19 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
       onPlayerImagePress(seatId)
       return false
     }
-
   }, [table])
 
   const onBlocksLayout = useCallback(() => {
     blocksRef.current.measure(() => table.setBlocksReady(true))
   }, [table])
 
-  const showBlocks = () => {
+  const showBlocks = useRef(() => {
     blocksNotInitialized.value = false
-  }
+  }).current
 
-  const hideBlocks = () => {
+  const hideBlocks = useRef(() => {
     blocksNotInitialized.value = true
-  }
+  }).current
 
   const showHideBlocks = useRef(async (value: boolean, animate = true) => {
     if (!value && !animate) {
@@ -166,25 +167,25 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
 
     return (
       <>
-      {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && table?.isZoom && <BlockPlayerPlaceholder points={points} ref={blockPlaceholderRef} />}
-      <Animated.View ref={blocksRef} style={[styles.Container, blocksContainerStyle]} onLayout={onBlocksLayout}>
-        {(Device.isRelease || gameTableComponentsConfig.blockTimeExtra) && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />}
-        {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} table={table} />}
-        {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
-        {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table} duration={DURATION_BLOCKS} />}
-        {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} supportBezel={supportBezel} />}
-        <View style={[styles.Container, styles.Seat]}>
-          {(Device.isRelease || gameTableComponentsConfig.blockDealers) && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
-          {(Device.isRelease || gameTableComponentsConfig.blockUserChips) && <BlockUserChips ref={blocks.userChips} points={points} blocksNotInitialized={blocksNotInitialized}/>}
-          {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && <BlockPlayers ref={blocks.player} points={points} duration={DURATION_BLOCKS} onPress={onPlayerImagePress} blocksNotInitialized={blocksNotInitialized}/>}
-          {(Device.isRelease || gameTableComponentsConfig.blockDealCards) && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} table={table} onCardPress={onCardPress} blocksNotInitialized={blocksNotInitialized} enableCardFan={Device.isRelease ? Device.isAndroid : gameTableComponentsConfig.blockDealCardsFan}/>}
-          {(Device.isRelease || gameTableComponentsConfig.blockTimings) && <BlockTimings ref={blocks.timing} points={points} blocksNotInitialized={blocksNotInitialized}/>}
-          {(Device.isRelease || gameTableComponentsConfig.blockWinners) && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
-          {(Device.isRelease || gameTableComponentsConfig.blockBankChips) && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} table={table} />}
-        </View>
-        {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
-        {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
-      </Animated.View>
+        {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && table?.isZoom && <BlockPlayerPlaceholder points={points} ref={blockPlaceholderRef} />}
+        <Animated.View ref={blocksRef} style={[styles.Container, blocksContainerStyle]} onLayout={onBlocksLayout}>
+          {(Device.isRelease || gameTableComponentsConfig.blockTimeExtra) && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} table={table} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockRabbitCards) && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled && !table?.isZoom && <BlockRabbitCards ref={blocks.rabbitCards} table={table} duration={DURATION_BLOCKS} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} supportBezel={supportBezel} />}
+          <View style={[styles.Container, styles.Seat]}>
+            {(Device.isRelease || gameTableComponentsConfig.blockWinners) && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+            {(Device.isRelease || gameTableComponentsConfig.blockDealers) && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+            {(Device.isRelease || gameTableComponentsConfig.blockUserChips) && <BlockUserChips ref={blocks.userChips} points={points} blocksNotInitialized={blocksNotInitialized}/>}
+            {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && <BlockPlayers ref={blocks.player} points={points} duration={DURATION_BLOCKS} onPress={onPlayerImagePress} blocksNotInitialized={blocksNotInitialized}/>}
+            {(Device.isRelease || gameTableComponentsConfig.blockTimings) && <BlockTimings ref={blocks.timing} points={points} blocksNotInitialized={blocksNotInitialized}/>}
+            {(Device.isRelease || gameTableComponentsConfig.blockBankChips) && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} table={table} />}
+            {(Device.isRelease || gameTableComponentsConfig.blockDealCards) && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} blocksNotInitialized={blocksNotInitialized} enableCardFan={Device.isRelease ? Device.isAndroid : gameTableComponentsConfig.blockDealCardsFan}/>}
+          </View>
+          {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+        </Animated.View>
       </>
     )
   }, [])

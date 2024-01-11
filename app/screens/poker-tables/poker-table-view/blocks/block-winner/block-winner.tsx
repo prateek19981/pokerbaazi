@@ -72,8 +72,6 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     } as ViewStyle
   }, [isButton])
 
-  // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-  // as a separate variable. Using a parent object won't work (e.g. points.seatShiftTimeline).
   const params = point.params
   const seatShiftTimeline = point.seatShiftTimeline
 
@@ -102,13 +100,11 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     lottieRef?.current?.reset()
   }).current
 
-  const show = useCallback(async (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => {
+  const show = useRef(async (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => {
 
-    if (isButton !== isWinTheButton) {
-      setIsButton(isWinTheButton)
-    }
+    setIsButton(isWinTheButton)
 
-    // Sync with chip distribution
+    /** Sync with chip distribution **/
     const delay = DURATION.BANK_CHIPS_WIN_MERGE + DURATION.BANK_CHIPS_WIN_DISTRIBUTE
 
     const isBB = amount.includes('BB')
@@ -129,24 +125,22 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     await animateTiming(visibility, 0, { duration: DURATION.WINNER_HIDE, delay: DURATION.WINNER_PARTICLES - DURATION.WINNER_SHOW - delay })
 
     resetSpinningState()
-  }, [isButton, lottieSource])
+  }).current
 
-  // Externally exposed methods
-  useImperativeHandle(ref, () => ({
+  const hideReset = useRef(async (animate: boolean, duration: number) => {
+    await animateTiming(visibility, 0, animate && { duration })
+    resetSpinningState()
+  }).current
 
-    show,
+  const hide = useRef(async (animate: boolean) => {
+    hideReset(animate, DURATION.WINNER_HIDE)
+  }).current
 
-    hide: async (animate: boolean) => {
-      await animateTiming(visibility, 0, animate && { duration: DURATION.WINNER_HIDE })
-      resetSpinningState()
-    },
+  const reset = useRef(async (animate: boolean) => {
+    hideReset(animate, DURATION.RESET)
+  }).current
 
-    reset: async (animate = true) => {
-      await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
-      resetSpinningState()
-    },
-
-  }))
+  useImperativeHandle(ref, () => ({ show, hide, reset }))
 
   return (
     <Reanimated.View style={[styles.Container, parentContainerStyle, containerStyle]} pointerEvents={'none'}>

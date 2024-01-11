@@ -1,13 +1,11 @@
-import React, { Ref, forwardRef, useRef, useImperativeHandle, ForwardedRef } from 'react'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate } from 'react-native-reanimated'
-import { Device, images, animateTiming } from '@utils'
+import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useRef } from 'react'
+import Animated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { animateTiming, Device, images } from '@utils'
 import { styles } from './block-dealer.styles'
-import { PlayerPoints, FloatingPoint } from '../../import/use-game-points'
+import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
 import { StyleProp, ViewStyle } from 'react-native'
 import { DURATION_TYPE } from '../../poker-table-view.config'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { ReanimatedCustomImage } from '@components'
 
 const VISIBILITY_SCALE = 0.75
@@ -17,7 +15,6 @@ export interface BlockDealerProps {
   visible?: boolean
   duration: DURATION_TYPE
   style?: StyleProp<ViewStyle>
-  table: PokerTableView | PokerTableViewNew
   blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
@@ -82,12 +79,11 @@ export interface BlockDealersProps {
   ref?: Ref<BlockDealersRef>
   points: PlayerPoints
   duration: DURATION_TYPE
-  table: PokerTableView | PokerTableViewNew
   blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 export const BlockDealers = forwardRef((props: BlockDealersProps, ref: Ref<BlockDealersRef>) => {
-  const { points, duration, table, blocksNotInitialized } = props
+  const { points, duration, blocksNotInitialized } = props
 
   const dealerRef = useRef<BlockDealerRef>()
 
@@ -98,7 +94,7 @@ export const BlockDealers = forwardRef((props: BlockDealersProps, ref: Ref<Block
   return (
     <>
       {points.dealers.map((point, index) => (
-        <BlockDealer ref={dealerRef} point={point} duration={duration} key={`dealer-${index}`} table={table} blocksNotInitialized={blocksNotInitialized} />
+        <BlockDealer ref={dealerRef} point={point} duration={duration} key={`dealer-${index}`} blocksNotInitialized={blocksNotInitialized} />
       ))}
     </>
   )

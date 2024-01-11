@@ -17,8 +17,6 @@ import { DURATION_BLOCKS, DURATION_TYPE } from '../../poker-table-view.config'
 import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
 import { ALL_CARDS, ALL_DECKS, cards, CardType, DeckType, SHOW_CARD_ICON } from './block-deal-cards.assets'
-import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
-import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
 
 import {
   CARD_HEIGHT,
@@ -336,7 +334,6 @@ export interface BlockDealCardsProps {
   duration: DURATION_TYPE
   points: PlayerPoints
   enableCardFan?: boolean
-  table: PokerTableView | PokerTableViewNew
   blocksNotInitialized: Animated.SharedValue<boolean>,
   onCardPress?: (seatId: number, showCardDetails: any) => Promise<boolean>,
 }

@@ -8,15 +8,15 @@ import { DURATION_BLOCKS } from '../../../app/screens/poker-tables/poker-table-v
 import { UseCase } from '../../views'
 import { styles } from './table-animations-new.styles'
 import { useGameTests } from '../../../app/screens/poker-tables/poker-table-view/import/use-game-tests'
+import { RANDOM } from '@utils'
 
 import {
-  ALL_CARDS, RANDOM,
+  ALL_CARDS,
   BlockRit, BlockRitRef,
   BlockEmojis, BlockEmojisRef,
   BlockDealers, BlockDealersRef,
   BlockWinners, BlockWinnersRef,
   BlockTimings, BlockTimingsRef,
-  BlockDetails, BlockDetailsRef,
   BlockDealCards, BlockDealCardsRef,
   BlockOpenCards, BlockOpenCardsRef,
   BlockBankChips, BlockBankChipsRef,
@@ -40,14 +40,13 @@ interface GameBlocks {
   timeExtra: React.MutableRefObject<BlockTimeExtraRef>,
   players: React.MutableRefObject<BlockPlayersRef>,
   rit: React.MutableRefObject<BlockRitRef>,
-  details: React.MutableRefObject<BlockDetailsRef>,
   chatBubble: React.MutableRefObject<BlockChatsBubbleRef>,
   emoji: React.MutableRefObject<BlockEmojisRef>,
 }
 
 export const NewTableAnimationStory = (props) => {
 
-  const blocksNotInitialized = useSharedValue(false, true)
+  const blocksNotInitialized = useSharedValue(true, true)
 
   const { numberOfCards, numberOfSeats } = props.route.params || { numberOfCards: 2, numberOfSeats: 8 }
 
@@ -96,11 +95,9 @@ export const NewTableAnimationStory = (props) => {
     timing: useRef(null),
     timeExtra: useRef(null),
     players: useRef(null),
-    details: useRef(null),
     rit: useRef(null),
     chatBubble: useRef(null),
     emoji: useRef(null),
-    status: useRef(null),
   }
 
   const tests = useGameTests(points, blocks, null)
@@ -116,8 +113,8 @@ export const NewTableAnimationStory = (props) => {
 
   const ChipsUseCase = () => {
 
-    const onBet = (animation = true, multiplier = 1) => {
-      blocks.userChips.current.betChips(animation, [
+    const onBet = () => {
+      blocks.userChips.current.betChips([
         {
           seatId: 0,
           amount: '25,000',
@@ -153,9 +150,9 @@ export const NewTableAnimationStory = (props) => {
       ])
     }
 
-    const onCollect = (animation = true) => async () => {
-      blocks.userChips.current.collectChips(animation)
-      blocks.bankChips.current.collectChips(true, SEAT_IDS.map((seatId) => ({ seatId })))
+    const onCollect = () => async () => {
+      blocks.userChips.current.collectChips()
+      blocks.bankChips.current.collectChips(SEAT_IDS.map((seatId) => ({ seatId })))
     }
 
     return (
@@ -166,7 +163,7 @@ export const NewTableAnimationStory = (props) => {
             title="Bet"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => onBet(true)}
+            onPress={onBet}
             containerStyle={styles.ButtonContainer}
           />
           <CustomButton
@@ -174,7 +171,7 @@ export const NewTableAnimationStory = (props) => {
             title="Update"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => onBet(true, random(1, 10))}
+            onPress={onBet}
             containerStyle={styles.ButtonContainer}
           />
           <CustomButton
@@ -182,7 +179,7 @@ export const NewTableAnimationStory = (props) => {
             title="NULL"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => onBet(false)}
+            onPress={onBet}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -192,7 +189,7 @@ export const NewTableAnimationStory = (props) => {
             title="Collect"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={onCollect(true)}
+            onPress={onCollect}
             containerStyle={styles.ButtonContainer}
           />
           <CustomButton
@@ -200,7 +197,7 @@ export const NewTableAnimationStory = (props) => {
             title="NULL"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={onCollect(false)}
+            onPress={onCollect}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -213,23 +210,19 @@ export const NewTableAnimationStory = (props) => {
 
     const onWin = async () => {
       const winnerInfo = SEAT_IDS.map((seatId) => ({ seatId, amount: 100 }))
-      await blocks.bankChips.current?.isWait()
-      blocks.bankChips.current?.winChips(true, winnerInfo, () => {})
+      blocks.bankChips.current?.winChips(true, winnerInfo, () => {}, 'chipDistribution')
       const winners = Array(3).fill(0).map((v, k) => k)
-      await blocks.bankChips?.current?.isWait()
-      await Promise.all(
-        winners.map(index => {
-          return blocks.winner.current.getByIndex(index).show(true, index, '1024L', false)
-        })
-      )
+      winners.forEach(index => {
+        blocks.winner.current.getByIndex(index).show(true, index, '1024L', false)
+      })
     }
 
     const onStacks = (animation = true, multiplier = 1) => {
       const length = 3
       blocks.bankChips.current?.updatePotsAmounts(animation, {
-        pots: new Array(length).fill(0).map((_, i) => (35000)),
+        pots: new Array(length).fill(0).map(() => (35000)),
         potsRit: new Array(0).fill(0).map((_, i) => Math.round((i + multiplier) * 1000.70)),
-      }, (value) => `888.88BB`)
+      }, () => `888.88BB`)
     }
 
     const onStacksInTurn = () => {
@@ -248,11 +241,11 @@ export const NewTableAnimationStory = (props) => {
 
     const onReset = () => {
       timerIds.current.forEach(id => clearTimeout(id))
-      blocks.bankChips.current.reset(true)
+      blocks.bankChips.current.reset()
     }
 
     const updateTotalPotAmount = () => {
-      blocks.bankChips.current.updateTotalPotAmount(true, Math.round(Math.random() * 1000), false)
+      blocks.bankChips.current.updateTotalPotAmount(String(Math.round(Math.random() * 1000)))
     }
 
     return (
@@ -492,7 +485,7 @@ export const NewTableAnimationStory = (props) => {
           cards
         }
       })
-      await blocks.dealCards.current.openCards(animation, users, 0, 'classic')
+      await blocks.dealCards.current.openCards(animation, users, 0, 'classic', false, false)
     }
 
     const dealAndOpen = async (animation = true) => {
@@ -538,7 +531,7 @@ export const NewTableAnimationStory = (props) => {
             type={'solid'}
             title={'Reset'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() => blocks.dealCards.current.reset(true)}
+            onPress={() => blocks.dealCards.current.reset()}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -546,7 +539,7 @@ export const NewTableAnimationStory = (props) => {
             type={'solid'}
             title={'NULL'}
             titleStyle={styles.TableButtonTitle}
-            onPress={() => blocks.dealCards.current.reset(false)}
+            onPress={() => blocks.dealCards.current.reset()}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
           />
@@ -721,33 +714,27 @@ export const NewTableAnimationStory = (props) => {
     }
 
     const onNoteShow = () => {
-      blocks.players.current.getByIndex(0).getStatus().setNoteVisibility(true, true)
+      blocks.players.current.getByIndex(0).getStatus().setNoteVisibility(true)
     }
     const onNoteHide = () => {
-      blocks.players.current.getByIndex(0).getStatus().setNoteVisibility(true, false)
+      blocks.players.current.getByIndex(0).getStatus().setNoteVisibility(false)
     }
 
     const onToggleTurn = (status?: BlockPlayerTurnsBadge) => {
-      blocks.players.current.getByIndex(0).getStatus().showPlayerTurn(animate, status)
+      blocks.players.current.getByIndex(0).getStatus().showPlayerTurn(status)
     }
 
     const onToggleExtra = (status?: BlockPlayerTurnsBadge) => {
-      blocks.players.current.getByIndex(0).getStatus().showPlayerTurn(animate, status)
+      blocks.players.current.getByIndex(0).getStatus().showPlayerTurn(status)
     }
 
     const onShowBlackout = () => {
-      blocks.players.current.getByIndex(0).getStatus().showBlackout(animate, true)
+      blocks.players.current.getByIndex(0).getStatus().showBlackout(true)
     }
     const onHideBlackout = () => {
-      blocks.players.current.getByIndex(0).getStatus().showBlackout(animate, false)
-    }
-    const onShowSitOut = () => {
-      blocks.players.current.getByIndex(0).getStatus().showSitout(animate, true)
+      blocks.players.current.getByIndex(0).getStatus().showBlackout(false)
     }
 
-    const onHideSitOut = () => {
-      blocks.players.current.getByIndex(0).getStatus().showSitout(animate, false)
-    }
     return (
       <UseCase text={'Should Statuses animation'}>
         <View style={styles.Column}>
@@ -909,24 +896,6 @@ export const NewTableAnimationStory = (props) => {
         <View style={styles.Column}>
           <CustomButton
             type={'solid'}
-            title="Show Sitout"
-            onPress={onShowSitOut}
-            titleStyle={styles.TableButtonTitle}
-            style={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-           <CustomButton
-            type={'solid'}
-            title="Hide Sitout"
-            onPress={onHideSitOut}
-            titleStyle={styles.TableButtonTitle}
-            style={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-        </View>
-        <View style={styles.Column}>
-          <CustomButton
-            type={'solid'}
             title="Note Show"
             onPress={onNoteShow}
             titleStyle={styles.TableButtonTitle}
@@ -998,9 +967,9 @@ export const NewTableAnimationStory = (props) => {
   }
 
   const StatusUseCase = () => {
-    const hide = (animation) => {
+    const hide = () => {
       blocks.players.current.getAll().forEach((player) => {
-        player.hideAllInTriangle(animation)
+        player.hideAllInTriangle()
       })
     }
 
@@ -1010,9 +979,9 @@ export const NewTableAnimationStory = (props) => {
       })
     }
 
-    const reset = (animation) => {
+    const reset = () => {
       blocks.players.current.getAll().forEach((player) => {
-        player.resetAllInTriangle(animation)
+        player.resetAllInTriangle()
       })
     }
 
@@ -1030,7 +999,7 @@ export const NewTableAnimationStory = (props) => {
           <CustomButton
             type={'solid'}
             title="Hide"
-            onPress={() => hide(true)}
+            onPress={hide}
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -1038,7 +1007,7 @@ export const NewTableAnimationStory = (props) => {
           <CustomButton
             type={'solid'}
             title="Reset"
-            onPress={() => reset(true)}
+            onPress={reset}
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -1088,16 +1057,10 @@ export const NewTableAnimationStory = (props) => {
       })
     }
 
-    const userReset = (animation) => {
+    const userReset = () => {
       blocks.players.current.getAll().forEach((player) => {
         player.setVisibility(false)
         player.handStrength([])
-      })
-    }
-
-    const bump = () => {
-      blocks.players.current.getAll().forEach((player) => {
-        player.bump(true)
       })
     }
 
@@ -1107,7 +1070,7 @@ export const NewTableAnimationStory = (props) => {
       })
     }
 
-    const winType = (animation) => {
+    const winType = () => {
       blocks.players.current.getAll().forEach((player) => {
         player.handStrength(['THREE OF A KIND', 'TWO PAIR'])
       })
@@ -1126,7 +1089,7 @@ export const NewTableAnimationStory = (props) => {
           <CustomButton
             type={'solid'}
             title="Show"
-            onPress={() => show(0)}
+            onPress={show}
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -1134,7 +1097,7 @@ export const NewTableAnimationStory = (props) => {
           <CustomButton
             type={'solid'}
             title="Hide"
-            onPress={() => hide(0)}
+            onPress={hide}
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -1151,16 +1114,8 @@ export const NewTableAnimationStory = (props) => {
         <View style={styles.Column}>
           <CustomButton
             type={'solid'}
-            title="bump"
-            onPress={() => bump(true)}
-            titleStyle={styles.TableButtonTitle}
-            style={styles.Button}
-            containerStyle={styles.ButtonContainer}
-          />
-          <CustomButton
-            type={'solid'}
             title="flip"
-            onPress={() => flip(true)}
+            onPress={flip}
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -1170,7 +1125,7 @@ export const NewTableAnimationStory = (props) => {
         <CustomButton
             type={'solid'}
             title="winType"
-            onPress={() => winType(true)}
+            onPress={winType}
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -1186,7 +1141,7 @@ export const NewTableAnimationStory = (props) => {
           <CustomButton
             type={'solid'}
             title="Reset"
-            onPress={() => userReset(0)}
+            onPress={userReset}
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
             containerStyle={styles.ButtonContainer}
@@ -1198,24 +1153,20 @@ export const NewTableAnimationStory = (props) => {
 
   const WinnerUseCase = () => {
     const winners = Array(3).fill(0).map((v, k) => k)
-    const show = async (isWinTheButton) => {
+    const show = (isWinTheButton) => {
       try {
-        await Promise.all(
-          winners.map(index => {
-            return blocks.winner.current.getByIndex(index).show(true, index, '+32,750', isWinTheButton)
-          })
-        )
+        winners.forEach(index => {
+          blocks.winner.current.getByIndex(index).show(true, index, '+32,750', isWinTheButton)
+        })
       } catch (err) {
         console.log('winners show', err)
       }
     }
-    const hide = async () => {
+    const hide = () => {
       try {
-        await Promise.all(
-          winners.map(index => {
-            return blocks.winner.current.getByIndex(index).hide(true)
-          })
-        )
+        winners.forEach(index => {
+          blocks.winner.current.getByIndex(index).hide(true)
+        })
       } catch (err) {
         console.log('winners hide', err)
       }
@@ -1245,7 +1196,7 @@ export const NewTableAnimationStory = (props) => {
             title="Hide"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => hide(0)}
+            onPress={hide}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -1255,13 +1206,9 @@ export const NewTableAnimationStory = (props) => {
 
   const TimingUseCase = () => {
 
-    const timing = (userPositionId = Math.round(Math.random() * 7)) => async () => {
+    const timing = (userPositionId = Math.round(Math.random() * 7)) => () => {
       const seconds = 10000
-
-      // setTimeout(() => {
-      //   blocks.timing.current?.getByIndex().hide(true)
-      // }, 1000)
-      await blocks.timing.current?.getByIndex().show(true, userPositionId, seconds, () => {})
+      blocks.timing.current?.getByIndex().show(userPositionId, seconds, () => {})
 
     }
 
@@ -1269,8 +1216,7 @@ export const NewTableAnimationStory = (props) => {
       const seconds = 1
       await blocks.timeExtra.current?.show(true, seconds)
 
-      await blocks.timing.current?.getByIndex().show(
-        true,
+      blocks.timing.current?.getByIndex().show(
         0,
         5000,
         function(currentTime) {
@@ -1280,12 +1226,12 @@ export const NewTableAnimationStory = (props) => {
     }
 
     const hide = async () => {
-      await blocks.timing.current?.getByIndex().hide(true)
+      blocks.timing.current?.getByIndex().hide()
       await blocks.timeExtra.current?.hide(true)
     }
 
     const reset = async () => {
-      await blocks.timing.current?.getByIndex().reset(true)
+      blocks.timing.current?.getByIndex().reset()
       await blocks.timeExtra.current?.hide(true)
     }
 
@@ -1492,21 +1438,14 @@ export const NewTableAnimationStory = (props) => {
   }
 
   const ResetUseCase = () => {
-    const onWin = async () => {
+    const onWin = () => {
       const winnerInfo = SEAT_IDS.map((seatId) => ({ seatId, amount: 100 }))
-      await blocks.bankChips.current?.isWait()
-      await Promise.all([
-        blocks.bankChips.current?.winChips(true, winnerInfo, () => {}),
-        blocks.dealCards.current.bump(true, winnerInfo),
-        Promise.all(winnerInfo.map(({ seatId }) => blocks.players.current?.getByIndex(seatId).bump()))
-      ])
-
+      blocks.bankChips.current?.winChips(true, winnerInfo, () => {}, 'chipDistribution')
     }
 
-    const onCollect = async (animation = true) => {
-      blocks.userChips.current.collectChips(animation)
-      blocks.bankChips.current.collectChips(true, SEAT_IDS.map((seatId) => ({ seatId })))
-
+    const onCollect = () => {
+      blocks.userChips.current.collectChips()
+      blocks.bankChips.current.collectChips(SEAT_IDS.map((seatId) => ({ seatId })))
       onWin()
     }
 
@@ -1518,21 +1457,13 @@ export const NewTableAnimationStory = (props) => {
     }
 
     const hide = () => {
-      Promise.all(
-        blocks.players.current.getAll().map((player) => Promise.all([
-          player.setVisibility(false, false),
-          player.getBountyChip().hide(false),
-          player.getSeat().setVisibility(false, false),
-          player.getSeat().setVisibility(true, true),
-          player.getStatus().hide(),
-        ]))
-      )
-
-      // .concat([
-      //   blocks.winner.current.getByIndex(0).hide()
-      // ])
-
+      blocks.players.current.getAll().forEach((player) => {
+        player.setVisibility(false)
+        player.getBountyChip().hide()
+        player.getStatus().hide()
+      })
     }
+
     return (
       <UseCase text="Reset animation">
         <View style={styles.Column}>
@@ -1541,7 +1472,7 @@ export const NewTableAnimationStory = (props) => {
             title="onCollect"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => onCollect()}
+            onPress={onCollect}
             containerStyle={styles.ButtonContainer}
           />
           <CustomButton
@@ -1571,12 +1502,12 @@ export const NewTableAnimationStory = (props) => {
       <CustomImageBackground source={backgroundSource} style={styles.Table} >
         <CustomImage style={styles.TableBackground} source={imageSource} fadeDuration={0} />
         <BlockDealCards points={points} ref={blocks.dealCards} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
-        <BlockOpenCards ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} />
         <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>
-        <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
-        <BlockUserChips ref={blocks.userChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockBankChips ref={blocks.bankChips} table={undefined} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockUserChips ref={blocks.userChips} points={points} blocksNotInitialized={blocksNotInitialized} />
         <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
-        <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockTimings ref={blocks.timing} points={points} blocksNotInitialized={blocksNotInitialized} />
         <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockPlayers ref={blocks.players} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
@@ -1594,15 +1525,13 @@ export const NewTableAnimationStory = (props) => {
         <View style={styles.Buttons}>
           <ScrollView>
             <WinnerUseCase/>
-            <OpenCardsUseCase/>
-            <DealCardsUseCase/>
             <ChipsUseCase/>
+            <DealCardsUseCase/>
             <ChatsBubbleUseCase/>
             <CardsHandStrengthUseCase/>
             <PlayerUseCase/>
             <StatusUseCase/>
             <StatusesUseCase/>
-            <WinnerUseCase/>
             <BankUseCase/>
             <OpenCardsUseCase/>
             <RitUseCase/>
