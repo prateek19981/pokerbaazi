@@ -2,7 +2,7 @@ import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from '
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomText, CustomTouchableOpacity, ModalAnimation, ModalType, SwipeModal } from '@components'
+import { CustomFastText, CustomTouchableOpacity, ModalAnimation, ModalType, SwipeModal } from '@components'
 
 import { styles } from './poker-modal-common.styles'
 import { PokerTableState } from '../../poker-table-main/poker-table-main-state.props'
@@ -133,16 +133,16 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       springConfig={{ mass: 0.45 }}
     >
       <View style={styles.Header} >
-        <CustomText style={styles.HeaderText}>{modalData.header}</CustomText>
+        <CustomFastText style={styles.HeaderText}>{modalData.header}</CustomFastText>
       </View>
-      <CustomText style={[styles.ContentText, { textAlign: modalData.descriptionAlignment }]}>{modalData.description}</CustomText>
-      {modalData.secondHeaderData.secondHeader ? <CustomText style={styles.SecondHeaderText}>{modalData.secondHeaderData.secondHeader}</CustomText> : null}
-      {modalData.secondHeaderData.secondDescription ? <CustomText style={styles.SecondHeaderContentText}>{modalData.secondHeaderData.secondDescription}</CustomText> : null}
-      {modalData.secondHeaderData.footerText ? <CustomText style={styles.SecondHeaderFooterText}>{modalData.secondHeaderData.footerText}</CustomText> : null}
+      <CustomFastText style={[styles.ContentText, { textAlign: modalData.descriptionAlignment }]}>{modalData.description}</CustomFastText>
+      {modalData.secondHeaderData.secondHeader ? <CustomFastText style={styles.SecondHeaderText}>{modalData.secondHeaderData.secondHeader}</CustomFastText> : null}
+      {modalData.secondHeaderData.secondDescription ? <CustomFastText style={styles.SecondHeaderContentText}>{modalData.secondHeaderData.secondDescription}</CustomFastText> : null}
+      {modalData.secondHeaderData.footerText ? <CustomFastText style={styles.SecondHeaderFooterText}>{modalData.secondHeaderData.footerText}</CustomFastText> : null}
       {modalData?.note
         ? <View style={styles.NoteContainer}>
-            <CustomText style={styles.NoteHeading}>Note: </CustomText>
-            <CustomText style={styles.Note}>{modalData.note}</CustomText>
+            <CustomFastText style={styles.NoteHeading}>Note: </CustomFastText>
+            <CustomFastText style={styles.Note}>{modalData.note}</CustomFastText>
           </View>
         : null
       }
@@ -155,7 +155,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
               onPress={item.handler}
               debounceDelay={item.debounceDelay}
             >
-              <CustomText style={[styles.ButtonText, item?.customTextStyle]}>{item.label}</CustomText>
+              <CustomFastText style={[styles.ButtonText, item?.customTextStyle]}>{item.label}</CustomFastText>
             </CustomTouchableOpacity>
           ))
           : null

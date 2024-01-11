@@ -1,6 +1,6 @@
 import React, { memo, useEffect } from 'react'
 import { UserInfoProps } from './user-info.props'
-import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
 import { styles } from './user-info.styles'
 import { View } from 'react-native'
 import { getAvatarIcon, images } from '@utils'
@@ -81,20 +81,20 @@ export const UserInfo = memo((props: UserInfoProps) => {
         </View>
         <View style={styles.UserInfoContainer}>
           <View style={styles.UsernameContainer}>
-            <CustomText style={styles.UserDetailText}>{username}</CustomText>
+            <CustomFastText style={styles.UserDetailText}>{username}</CustomFastText>
             <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
               <ReanimatedCustomImage source={getRunMeterImage(runMeterValue)} style={[styles.RunMeterImage, runMeterImageStyle]} />
             </CustomTouchableOpacity>
           </View>
           <View style={styles.StakesContainer}>
-            <CustomText style={[styles.UserDetailText, styles.StakeText]}>{`₹${stake}`}</CustomText>
-            <CustomText style={[styles.UserDetailText, styles.StakeInBBText]}>{`(${stakeInBB})`}</CustomText>
+            <CustomFastText style={[styles.UserDetailText, styles.StakeText]}>{`₹${stake}`}</CustomFastText>
+            <CustomFastText style={[styles.UserDetailText, styles.StakeInBBText]}>{`(${stakeInBB})`}</CustomFastText>
           </View>
         </View>
       </View>
       <View style={styles.LocationDeviceContainer}>
-        <CustomText style={styles.UserDetailText}>{location}</CustomText>
-        <CustomText style={styles.DeviceText}>{`Device: ${device}`}</CustomText>
+        <CustomFastText style={styles.UserDetailText}>{location}</CustomFastText>
+        <CustomFastText style={styles.DeviceText}>{`Device: ${device}`}</CustomFastText>
       </View>
     </View>
   )

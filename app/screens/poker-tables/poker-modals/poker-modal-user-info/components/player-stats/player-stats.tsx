@@ -2,7 +2,7 @@ import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useMemo, us
 import { PLAYER_STATS_TAB_ITEMS, PlayerStatsProps, PlayerStatsRef, PlayerStatsTabItems } from './player-stats.props'
 import { styles } from './player-stats.styles'
 import { View } from 'react-native'
-import { CustomText, CustomTouchableOpacity } from '@components'
+import { CustomFastText, CustomTouchableOpacity } from '@components'
 import { GameStats } from '../game-stats'
 import { CareerStats } from '../career-stats'
 import { AofStats } from '../aof-stats'
@@ -41,7 +41,7 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
                   key={`player-stats-tab-${item}`}
                   style={styles.TabLabelContainer}>
                   <View style={styles.TabLabelContainer}>
-                    <CustomText style={styles.TabLabelText}>{item}</CustomText>
+                    <CustomFastText style={styles.TabLabelText}>{item}</CustomFastText>
                   </View>
                   {item === selectedTab ? <View style={styles.ActiveTabIndicator} /> : null}
                 </CustomTouchableOpacity>

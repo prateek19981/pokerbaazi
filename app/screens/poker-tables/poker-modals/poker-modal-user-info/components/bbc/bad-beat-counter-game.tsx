@@ -4,10 +4,10 @@ import { View } from 'react-native'
 import { RunMeterColors, RunMeterInnerProgressWidth, RunMeterNeedleWidth, styles } from './bad-beat-counter-game.styles'
 import {
   AnimatedNumber,
+  CustomFastText,
   CustomImage,
   CustomImageBackground,
   CustomLinearGradient,
-  CustomText,
   CustomTouchableOpacity,
   ReanimatedCustomImage,
 } from '@components'
@@ -128,7 +128,7 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
           {RunMeterConfig.map(item => (
             <View key={item.key}>
               <CustomImage source={images[item.image]} style={styles.RunMeterNeedleImage} />
-              <CustomText style={[styles.RunMeterLabel, { color: item.color }]}>{item.label}</CustomText>
+              <CustomFastText style={[styles.RunMeterLabel, { color: item.color }]}>{item.label}</CustomFastText>
             </View>
           ))}
         </View>

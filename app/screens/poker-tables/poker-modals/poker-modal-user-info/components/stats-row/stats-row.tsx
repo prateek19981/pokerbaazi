@@ -1,6 +1,6 @@
 import React, { Fragment, memo } from 'react'
 import { StatsInfo, StatsRowProps } from './stats-row.props'
-import { CustomText, CustomTouchableOpacity } from '@components'
+import { CustomFastText, CustomTouchableOpacity } from '@components'
 import { styles } from './stats-row.styles'
 import { View } from 'react-native'
 import { InfoField } from '../info-field'
@@ -23,7 +23,7 @@ export const StatsRow = memo((props: StatsRowProps) => {
                   key={item.title}
                   onPress={() => { onInfoIconPress(item.title) }}
                 >
-                  <CustomText style={styles.PercentageText}>{`${value}%`}</CustomText>
+                  <CustomFastText style={styles.PercentageText}>{`${value}%`}</CustomFastText>
                   <InfoField fieldName={item.title} />
                 </CustomTouchableOpacity>
                 {item.hasSeparator ? <View style={styles.Separator} /> : null}

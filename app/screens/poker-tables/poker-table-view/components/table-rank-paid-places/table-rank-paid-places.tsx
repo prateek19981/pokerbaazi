@@ -1,7 +1,7 @@
 import { View } from 'react-native'
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } from 'react'
 import { styles } from './table-rank-paid-places.styles'
-import { CustomImage, CustomText } from '@components'
+import { CustomFastText, CustomImage } from '@components'
 import { images } from '@utils'
 import { TableRankAndPaidPlacesProps, TableRankAndPaidPlacesRef } from './table-rank-paid-places.props'
 
@@ -35,15 +35,15 @@ export const TableRankAndPaidPlaces: React.FunctionComponent<any> = forwardRef((
     <View style={styles.Center}>
       {leaderboardData.promotion
         ? <View style={styles.CashRoyaleBackground}>
-            <CustomText style={styles.promotionName}>{leaderboardData.promotion}</CustomText>
+            <CustomFastText style={styles.promotionName}>{leaderboardData.promotion}</CustomFastText>
           </View>
         : null
       }
       <View style={styles.RankAndTotalPaid}>
-        <CustomText style={styles.RankAndTotalPaidText}>{`Rank `}</CustomText>
+        <CustomFastText style={styles.RankAndTotalPaidText}>{`Rank `}</CustomFastText>
         <CustomImage style={styles.RankIcon} source={images['show_rank']} resizeMode={'contain'} />
-        <CustomText style={styles.Rank}>{leaderboardData.rank}</CustomText>
-        {leaderboardData.paid ? <CustomText style={styles.RankAndTotalPaidText}>{leaderboardData.paid}</CustomText> : null}
+        <CustomFastText style={styles.Rank}>{leaderboardData.rank}</CustomFastText>
+        {leaderboardData.paid ? <CustomFastText style={styles.RankAndTotalPaidText}>{leaderboardData.paid}</CustomFastText> : null}
       </View>
     </View>
   )

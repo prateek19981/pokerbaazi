@@ -1,4 +1,11 @@
-import { CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, PersonalisedTargetsProgressBar } from '@components'
+import {
+  CustomFastText,
+  CustomImage,
+  CustomLottieView,
+  CustomTouchableOpacity,
+  CustomView,
+  PersonalisedTargetsProgressBar,
+} from '@components'
 import React, { useEffect, useRef, useState } from 'react'
 import Animated, {
   interpolate,
@@ -189,9 +196,9 @@ export const TableCoinsPopupButton: React.FunctionComponent<TableCoinsPopupProps
                   {
                     milestoneAchieved
                       ? (<>
-                      <CustomText style={styles.MilestoneAchieved}>Milestone Achieved</CustomText>
-                      </>) : (<><CustomText style={styles.CoinsToEarn}>{translate(`personalisedTarget.coinsToGo`)}</CustomText>
-                    <CustomText numberOfLines={1} style={styles.EarnedCoins}>{`${fixedToDecimal(coinsToEarnMore > 0 ? coinsToEarnMore : 0, 2, false, false)} coins`}</CustomText></>)
+                      <CustomFastText style={styles.MilestoneAchieved}>Milestone Achieved</CustomFastText>
+                      </>) : (<><CustomFastText style={styles.CoinsToEarn}>{translate(`personalisedTarget.coinsToGo`)}</CustomFastText>
+                    <CustomFastText numberOfLines={1} style={styles.EarnedCoins}>{`${fixedToDecimal(coinsToEarnMore > 0 ? coinsToEarnMore : 0, 2, false, false)} coins`}</CustomFastText></>)
                   }
                   <CustomView style={styles.Progress}>
                     <PersonalisedTargetsProgressBar isAnimated={true} showProgressIndicator={false} progressBackgroundColor={colors.palette.brown6C} progressPercentage={milestoneProgress} />

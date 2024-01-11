@@ -1,7 +1,7 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 
-import { CustomText } from '@components'
+import { CustomFastText } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { GameVariants } from '@constants'
 import { ErrorHandler } from '@services'
@@ -88,10 +88,10 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
   return (
     <View style={styles.Container}>
       <>
-        {gameName ? <CustomText style={styles.TableName}>{gameName}</CustomText> : null}
-        {gameInfo ? <CustomText style={styles.TableName}>{gameInfo}</CustomText> : null}
+        {gameName ? <CustomFastText style={styles.TableName}>{gameName}</CustomFastText> : null}
+        {gameInfo ? <CustomFastText style={styles.TableName}>{gameInfo}</CustomFastText> : null}
         <TableRankAndPaidPlaces ref={rankAndPaidPlacesRef} table={table} />
-        {timerInfo ? <CustomText style={styles.TableName}>{timerInfo}</CustomText> : null}
+        {timerInfo ? <CustomFastText style={styles.TableName}>{timerInfo}</CustomFastText> : null}
       </>
     </View>
   )

@@ -2,7 +2,7 @@ import { FlatList } from '@utils'
 import React, { memo, useEffect, useRef, useState } from 'react'
 import { useStores } from '@models'
 import { UserInfoEmojiPreset } from '../../poker-modal-user-info.presets'
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity } from '@components'
 import { NO_OF_EMOJIS_PER_ROW, styles } from './emojis.styles'
 import { POPUP_WIDTH } from '../../../constants'
 import { View } from 'react-native'
@@ -15,7 +15,7 @@ interface EmojisProps {
 const EmojiListEmptyComponent = () => {
   return (
     <View style={styles.EmojiListEmptyTextContainer}>
-      <CustomText style={styles.ComingSoon}>New Emoji's Coming Soon</CustomText>
+      <CustomFastText style={styles.ComingSoon}>New Emoji's Coming Soon</CustomFastText>
     </View>
   )
 }

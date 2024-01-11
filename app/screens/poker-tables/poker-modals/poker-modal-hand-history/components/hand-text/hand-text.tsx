@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomText } from '@components'
+import { CustomFastText } from '@components'
 
 import { styles } from './hand-text.style'
 
@@ -13,17 +13,17 @@ export const HandText = memo((props: HandTextProps) => {
   const { item } = props
 
   if (item.isFold) {
-    return <CustomText style={[styles.EventText, styles.FoldText]}>FOLD</CustomText>
+    return <CustomFastText style={[styles.EventText, styles.FoldText]}>FOLD</CustomFastText>
   } else if (item.isMuck) {
-    return <CustomText style={[styles.EventText, styles.MuckText]}>MUCK</CustomText>
+    return <CustomFastText style={[styles.EventText, styles.MuckText]}>MUCK</CustomFastText>
   } else {
     return (
       <View style={styles.HandTextView}>
         {item.handRank?.map((hand, index) => (
-          <CustomText key={`${hand.rank}-${index}`} style={[styles.WinTypeText, !hand.isWin && styles.LoseTypeText]}>
+          <CustomFastText key={`${hand.rank}-${index}`} style={[styles.WinTypeText, !hand.isWin && styles.LoseTypeText]}>
             {hand.rank}
             {index !== item.handRank.length - 1 && ','}
-          </CustomText>
+          </CustomFastText>
         ))}
       </View>
     )

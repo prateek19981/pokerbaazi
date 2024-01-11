@@ -340,18 +340,21 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   EVStatsText: {
+    fontFamily: fonts.regular,
     color: colors.palette.grey909,
     fontSize: 11,
     marginTop: 2
   } as TextStyle,
 
   EVStatsDivider: {
+    fontFamily: fonts.regular,
     color: colors.palette.grey646,
     fontSize: 11,
     marginTop: 2
   } as TextStyle,
 
   EVStatsBoldText: {
+    fontFamily: fonts.regular,
     color: colors.palette.greyBDB,
     fontSize: 11,
     marginTop: 2

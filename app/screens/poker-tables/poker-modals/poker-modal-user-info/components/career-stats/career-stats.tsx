@@ -2,7 +2,7 @@ import React, { memo } from 'react'
 import { CareerStatsInfo, CareerStatsProps } from './career-stats.props'
 import { styles } from './career-stats.styles'
 import { View } from 'react-native'
-import { CustomImage, CustomText } from '@components'
+import { CustomFastText, CustomImage } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 
 export const CareerStats = memo((props: CareerStatsProps) => {
@@ -22,8 +22,8 @@ export const CareerStats = memo((props: CareerStatsProps) => {
                   return (
                     <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
                       <CustomImage source={images[item.image]} style={styles.StatsImage} />
-                      <CustomText style={styles.PercentageText}>{finalValue}</CustomText>
-                      <CustomText style={styles.CategoryText}>{item.title}</CustomText>
+                      <CustomFastText style={styles.PercentageText}>{finalValue}</CustomFastText>
+                      <CustomFastText style={styles.CategoryText}>{item.title}</CustomFastText>
                     </View>
                   )
                 })

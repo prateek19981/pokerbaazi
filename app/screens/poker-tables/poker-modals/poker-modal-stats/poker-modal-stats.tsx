@@ -1,7 +1,7 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie, Icon, SwipeModal } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, GenericErrorLottie, Icon, SwipeModal } from '@components'
 import { FlatList, images } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -16,7 +16,7 @@ const AntiBankingContainer = ({ time, onInfoIconPress }) => {
   const text = translate('pokerTable.antiBankingTime').replace('__TIME__', String(time))
   return (
     <CustomTouchableOpacity style={styles.AntiBankingTimeContainer} onPress={onInfoIconPress} hitSlop={styles.InfoIconContainerHitSlop}>
-      <CustomText style={styles.AntiBankingTimeText}>{text}</CustomText>
+      <CustomFastText style={styles.AntiBankingTimeText}>{text}</CustomFastText>
       <Icon name={'info-icon-big'} color={colors.palette.white} size={12} />
     </CustomTouchableOpacity>
   )
@@ -26,12 +26,12 @@ const HeaderContainer = ({ userTotalCount }) => {
   return (
     <View style={styles.HeaderContainer}>
       <Icon name={'table-stats'} size={26} color={colors.palette.whiteFF} />
-      <CustomText style={styles.HeaderText}>
+      <CustomFastText style={styles.HeaderText}>
         {translate('pokerTable.gameResults')}
-      </CustomText>
+      </CustomFastText>
       <View style={styles.PlayerCountContainer}>
         <CustomImage style={styles.Icon} source={images['image_open_table_white']} />
-        <CustomText style={styles.PlayerCountText}>{userTotalCount}</CustomText>
+        <CustomFastText style={styles.PlayerCountText}>{userTotalCount}</CustomFastText>
       </View>
     </View>
   )
@@ -40,15 +40,15 @@ const HeaderContainer = ({ userTotalCount }) => {
 const ListHeader = memo(() => {
   return (
     <View style={[styles.ListHeaderContainer, styles.PV8]}>
-      <CustomText numberOfLines={1} style={styles.ListHeaderTextLeft}>
+      <CustomFastText numberOfLines={1} style={styles.ListHeaderTextLeft}>
         {translate('pokerTable.player')}
-      </CustomText>
-      <CustomText numberOfLines={1} style={styles.ListHeaderTextRight}>
+      </CustomFastText>
+      <CustomFastText numberOfLines={1} style={styles.ListHeaderTextRight}>
         {translate('pokerTable.buyIn')}
-      </CustomText>
-      <CustomText numberOfLines={1} style={styles.ListHeaderTextRight}>
+      </CustomFastText>
+      <CustomFastText numberOfLines={1} style={styles.ListHeaderTextRight}>
         {translate('pokerTable.winnings')}
-      </CustomText>
+      </CustomFastText>
     </View>
   )
 })
@@ -159,13 +159,13 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
 
     return (
       <View style={styles.ContentListItem}>
-        <CustomText numberOfLines={1} style={[styles.ContentListItemText, isSelf && styles.ContentTextForMe]}>
+        <CustomFastText numberOfLines={1} style={[styles.ContentListItemText, isSelf && styles.ContentTextForMe]} ellipsizeMode={'tail'}>
           {item.username}{item?.playerCount > 1 ? `(${item.playerCount})` : ''}
-        </CustomText>
-        <CustomText numberOfLines={1} style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>
+        </CustomFastText>
+        <CustomFastText numberOfLines={1} style={[styles.ContentListCenterItemText, isSelf && styles.ContentTextForMe]}>
           {PokerGameUtils.getFormattedGameBalance(item.buyIn, data.gameBigBlind, table?.isStackBB)}
-        </CustomText>
-        <CustomText
+        </CustomFastText>
+        <CustomFastText
           numberOfLines={1}
           style={[
             styles.ContentListRightItemText,
@@ -174,16 +174,16 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
         >
           {isProfit ? '+' : ''}
           {PokerGameUtils.getFormattedGameBalance(item.profit, data.gameBigBlind, table?.isStackBB)}
-        </CustomText>
+        </CustomFastText>
       </View>
     )
   }
 
   const FooterComponent = () => {
     return !data.userProfitLossList?.length ? null : (
-      <CustomText style={styles.HelperText}>
+      <CustomFastText style={styles.HelperText}>
         {translate('pokerTable.statsOnlyForCurrentSeatedPlayers')}
-      </CustomText>
+      </CustomFastText>
     )
   }
 

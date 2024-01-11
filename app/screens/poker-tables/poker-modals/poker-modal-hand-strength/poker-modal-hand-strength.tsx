@@ -2,7 +2,7 @@ import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useStat
 import { View } from 'react-native'
 
 import { Device, images } from '@utils'
-import { CustomImage, CustomText, CustomTouchableOpacity } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 
 import { PokerModalHandStrengthProps, PokerModalHandStrengthRef } from './poker-modal-hand-strength.props'
@@ -83,7 +83,7 @@ export const PokerModalHandStrength: React.FunctionComponent<any> = memo(forward
         ? <CustomTouchableOpacity style={styles.Container} onPress={toggleRankModal}>
             {handStrength.handStrengthText
               ? <View style={styles.HandStrengthTextContainer}>
-                  <CustomText style={styles.HandStrengthText}>{handStrength.handStrengthText}</CustomText>
+                  <CustomFastText style={styles.HandStrengthText}>{handStrength.handStrengthText}</CustomFastText>
                 </View>
               : null
             }

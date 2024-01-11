@@ -210,6 +210,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontSize: 14,
     textAlign: 'right',
     lineHeight: 20,
+    fontFamily: fonts.regular,
   } as TextStyle,
 
   TopWinnerView: {

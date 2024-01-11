@@ -12,8 +12,19 @@ import Animated, {
 } from 'react-native-reanimated'
 
 import { useStores } from '@models'
-import { CircularProgress, CustomLinearGradient, CustomImage, CustomText, CustomTouchableOpacity } from '@components'
-import { AppHaptics, DATE_FORMAT, Device, getCountDownTime, getFormattedDate, getFormattedDateInUTC, getMillis, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { CircularProgress, CustomFastText, CustomImage, CustomLinearGradient, CustomTouchableOpacity } from '@components'
+import {
+  AppHaptics,
+  DATE_FORMAT,
+  Device,
+  getCountDownTime,
+  getFormattedDate,
+  getFormattedDateInUTC,
+  getMillis,
+  images,
+  TRACK_EVENTS,
+  trackEventCleverTap,
+} from '@utils'
 import { colors } from '@theme'
 import { TOURNEY_TYPE } from '@constants'
 import { ACTIVE_SERVICE, Logger, PubSubServiceAdapter, PUSHER_EVENT_CONSTANTS } from '@services'
@@ -255,9 +266,9 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
           {leaderboardData?.leaderboardId && remainingTimeLabel ? (
             <Animated.View style={[styles.timeContainer, animatedStyling]}>
               <CustomLinearGradient style={styles.timeInnerContainer} colors={['#1488CC', '#2B32B2']} useAngle={true} angle={90}>
-                <CustomText style={styles.TimeText} numberOfLines={1}>
+                <CustomFastText style={styles.TimeText} numberOfLines={1}>
                   ENDS IN: {remainingTimeLabel}
-                </CustomText>
+                </CustomFastText>
               </CustomLinearGradient>
             </Animated.View>
           ) : null}

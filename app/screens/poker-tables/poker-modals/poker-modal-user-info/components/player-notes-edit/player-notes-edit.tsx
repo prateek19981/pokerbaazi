@@ -2,7 +2,7 @@ import React, { memo, useCallback, useRef, useState } from 'react'
 import { PlayerNotesEditProps } from './player-notes-edit.props'
 import { styles } from './player-notes-edit.styles'
 import { Pressable, TextInput, View } from 'react-native'
-import { CustomText, CustomTextInput, CustomTouchableOpacity } from '@components'
+import { CustomFastText, CustomTextInput, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 import { EMPTY_NOTES_PLACEHOLDER } from '../../poker-modal-user-info.props'
 import Animated, { FadeInDown } from 'react-native-reanimated'
@@ -36,7 +36,7 @@ export const PlayerNotesEdit = memo((props: PlayerNotesEditProps) => {
     <CustomTouchableOpacity style={styles.OuterContainer} onPress={onCancelPress} activeOpacity={1}>
       <AnimatedPressable style={styles.NotesInputContainer} entering={FadeInDown} onPress={onElseWherePress}>
         <View style={styles.NotesHeader}>
-          <CustomText style={styles.UserDetailText}>{username}</CustomText>
+          <CustomFastText style={styles.UserDetailText}>{username}</CustomFastText>
         </View>
         <View style={styles.NotesTextInput} pointerEvents={'none'}>
           <CustomTextInput
@@ -53,14 +53,14 @@ export const PlayerNotesEdit = memo((props: PlayerNotesEditProps) => {
           />
         </View>
 
-        <CustomText style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</CustomText>
+        <CustomFastText style={styles.StaticNoteText}>Maximum characters allowed for notes is 250 characters</CustomFastText>
 
         <View style={styles.ButtonContainer}>
           <CustomTouchableOpacity onPress={onCancelPress} style={[styles.CancelButton, styles.CancelSaveButton]}>
-            <CustomText style={styles.ButtonText}>Cancel</CustomText>
+            <CustomFastText style={styles.ButtonText}>Cancel</CustomFastText>
           </CustomTouchableOpacity>
           <CustomTouchableOpacity onPress={onSave} style={[styles.SaveButton, styles.CancelSaveButton]}>
-            <CustomText style={styles.ButtonText}>Save</CustomText>
+            <CustomFastText style={styles.ButtonText}>Save</CustomFastText>
           </CustomTouchableOpacity>
         </View>
       </AnimatedPressable>

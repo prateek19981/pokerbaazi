@@ -2,7 +2,7 @@ import React, { memo, useMemo, useRef, useState } from 'react'
 import { ImageBackground, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomFlashList, CustomImage, CustomText, CustomTouchableOpacity, GenericErrorLottie } from '@components'
+import { CustomFastText, CustomFlashList, CustomImage, CustomTouchableOpacity, GenericErrorLottie } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -34,7 +34,7 @@ const Badge = ({ rank, isCurrentUser = false }) => {
     case 1 : return <GoldMedal height={30} width={30}/>
     case 2 : return <SilverMedal height={30} width={30}/>
     case 3 : return <BronzeMedal height={30} width={30}/>
-    default: return <CustomText style={[styles.TextParagraph, isCurrentUser && styles.TextSelf]}>{rank}</CustomText>
+    default: return <CustomFastText style={[styles.TextParagraph, isCurrentUser && styles.TextSelf]}>{rank}</CustomFastText>
   }
 
 }
@@ -46,8 +46,8 @@ const PrizeListHeader = () => {
 
   return (
     <View style={[styles.HeaderContentContainer, styles.PrizeListHeader]}>
-      <CustomText style={styles.PrizeListTitle}>Rank</CustomText>
-      <CustomText style={styles.PrizeListTitle}>Prize</CustomText>
+      <CustomFastText style={styles.PrizeListTitle}>Rank</CustomFastText>
+      <CustomFastText style={styles.PrizeListTitle}>Prize</CustomFastText>
     </View>
   )
 }
@@ -62,15 +62,15 @@ const UserListHeader = ({ howItWorks, promotionType, leaderboardTypeDetails }) =
   return (
     <View style={styles.HeaderContentContainer}>
       <View style={styles.RankColumn}>
-        <CustomText style={styles.TextCaption}>Rank</CustomText>
+        <CustomFastText style={styles.TextCaption}>Rank</CustomFastText>
       </View>
       <View style={styles.PlayerColumn}>
-        <CustomText style={styles.PlayerColumnHeader}>Player</CustomText>
+        <CustomFastText style={styles.PlayerColumnHeader}>Player</CustomFastText>
       </View>
       <View style={styles.CoinsColumn}>
         {promotionType === 'lic' ? (
           <View style={styles.ScoreBlock}>
-            <CustomText style={styles.LicTextCaption}>Score</CustomText>
+            <CustomFastText style={styles.LicTextCaption}>Score</CustomFastText>
             {howItWorks && (
               <CustomTouchableOpacity
                 onPress={() => {
@@ -87,11 +87,11 @@ const UserListHeader = ({ howItWorks, promotionType, leaderboardTypeDetails }) =
             )}
           </View>
         ) : (
-          <CustomText style={styles.TextCaption}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomText>
+          <CustomFastText style={styles.TextCaption}>{leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points' : 'Coins'}</CustomFastText>
         )}
       </View>
       <View style={styles.PrizeColumn}>
-        <CustomText style={styles.PrizeColumnHeader}>Prize</CustomText>
+        <CustomFastText style={styles.PrizeColumnHeader}>Prize</CustomFastText>
       </View>
     </View>
   )
@@ -105,68 +105,68 @@ const WinnersPodium = ({ onUserPress, topUsers, showEmptyComponentInList, leader
     <ImageBackground source={images.image_nps_bg} resizeMode={'cover'} style={styles.PodiumBackground}>
       <View style={styles.PodiumContainer}>
         <View style={styles.BadgeInnerView}>
-          <CustomText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+          <CustomFastText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
             {topUsers?.rank2?.username}
-          </CustomText>
+          </CustomFastText>
           <CustomTouchableOpacity style={styles.BadgeView} activeOpacity={0.9} onPress={() => onUserPress(topUsers?.rank2)}>
             <CustomImage style={styles.PodiumMedal} source={images.image_nps_silver_icon} />
             {topUsers?.rank2?.prize === '' ? (
-              <CustomText style={styles.PrizeText}>{'\u20B9'} 0</CustomText>
+              <CustomFastText style={styles.PrizeText}>{'\u20B9'} 0</CustomFastText>
             ) : (
-              <CustomText style={[styles.PodiumPrize, { color: colors.palette.grey58 }]}>
+              <CustomFastText style={[styles.PodiumPrize, { color: colors.palette.grey58 }]}>
                 {'\u20B9'}
                 {topUsers?.rank2?.prize}
-              </CustomText>
+              </CustomFastText>
             )}
             {!showEmptyComponentInList && (
-              <CustomText style={styles.PodiumPoint}>
+              <CustomFastText style={styles.PodiumPoint}>
                 {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points - ' : 'Coins - '}
                 {convertNumberToCommasKLC(topUsers?.rank2?.points, true, false)}
-              </CustomText>
+              </CustomFastText>
             )}
           </CustomTouchableOpacity>
         </View>
         <View style={styles.BadgeTopWinner}>
-          <CustomText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+          <CustomFastText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
             {topUsers?.rank1?.username}
-          </CustomText>
+          </CustomFastText>
           <CustomTouchableOpacity style={styles.BadgeView} activeOpacity={0.9} onPress={() => onUserPress(topUsers?.rank1)}>
             <CustomImage style={styles.PodiumMedal} source={images.image_nps_gold_icon} />
             {topUsers?.rank1?.prize === '' ? (
-              <CustomText style={styles.PrizeText}>{'\u20B9'} 0</CustomText>
+              <CustomFastText style={styles.PrizeText}>{'\u20B9'} 0</CustomFastText>
             ) : (
-              <CustomText style={[styles.PodiumPrize, { color: colors.palette.yellowA6 }]}>
+              <CustomFastText style={[styles.PodiumPrize, { color: colors.palette.yellowA6 }]}>
                 {'\u20B9'}
                 {topUsers?.rank1?.prize}
-              </CustomText>
+              </CustomFastText>
             )}
             {!showEmptyComponentInList && (
-              <CustomText style={styles.PodiumPoint}>
+              <CustomFastText style={styles.PodiumPoint}>
                 {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points - ' : 'Coins - '}
                 {convertNumberToCommasKLC(topUsers?.rank1?.points, true, false)}
-              </CustomText>
+              </CustomFastText>
             )}
           </CustomTouchableOpacity>
         </View>
         <View style={styles.BadgeInnerView}>
-          <CustomText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
+          <CustomFastText style={styles.WinnerName} numberOfLines={1} ellipsizeMode={'tail'}>
             {topUsers?.rank3?.username}
-          </CustomText>
+          </CustomFastText>
           <CustomTouchableOpacity style={styles.BadgeView} activeOpacity={0.9} onPress={() => onUserPress(topUsers?.rank3)}>
             <CustomImage style={styles.PodiumMedal} source={images.image_nps_bronze_icon} />
             {topUsers?.rank3?.prize === '' ? (
-              <CustomText style={styles.PrizeText}>{'\u20B9'} 0</CustomText>
+              <CustomFastText style={styles.PrizeText}>{'\u20B9'} 0</CustomFastText>
             ) : (
-              <CustomText style={[styles.PodiumPrize, { color: colors.palette.brown99 }]}>
+              <CustomFastText style={[styles.PodiumPrize, { color: colors.palette.brown99 }]}>
                 {'\u20B9'}
                 {topUsers?.rank3?.prize}
-              </CustomText>
+              </CustomFastText>
             )}
             {!showEmptyComponentInList && (
-              <CustomText style={styles.PodiumPoint}>
+              <CustomFastText style={styles.PodiumPoint}>
                 {leaderboardTypeDetails.pointCriteria !== 'coins' ? 'Points - ' : 'Coins - '}
                 {convertNumberToCommasKLC(topUsers?.rank3?.points, true, false)}
-              </CustomText>
+              </CustomFastText>
             )}
           </CustomTouchableOpacity>
         </View>
@@ -210,16 +210,16 @@ const ListItem = memo((props: ListItemProps) => {
           <Badge rank={rank} isCurrentUser={isCurrentUser} />
         </View>
         <View style={styles.PlayerColumn}>
-          <CustomText style={[styles.TextPrimary, isCurrentUser && styles.TextSelf]} numberOfLines={1} ellipsizeMode={'tail'}>{username || '-'}</CustomText>
+          <CustomFastText style={[styles.TextPrimary, isCurrentUser && styles.TextSelf]} numberOfLines={1} ellipsizeMode={'tail'}>{username || '-'}</CustomFastText>
         </View>
         <View style={styles.CoinsColumn}>
-          <CustomText style={[styles.TextPrimaryBlack, isCurrentUser && styles.TextSelf]}>{convertNumberToCommasKLC(points, true, false)}</CustomText>
+          <CustomFastText style={[styles.TextPrimaryBlack, isCurrentUser && styles.TextSelf]}>{convertNumberToCommasKLC(points, true, false)}</CustomFastText>
         </View>
         <View style={styles.PrizeColumn}>
           <CustomImage source={images.image_games_tournament_entry} style={styles.PrizeIcon} />
-          <CustomText style={[styles.TextPrimaryLevel, isCurrentUser && styles.TextSelf]}>
+          <CustomFastText style={[styles.TextPrimaryLevel, isCurrentUser && styles.TextSelf]}>
             {translate('common.rupee')}{isPodium ? (prize || 0) : convertNumberToCommasKLC(prize?.split(' ')[0], true, false)}
-          </CustomText>
+          </CustomFastText>
         </View>
       </View>
     </>
@@ -234,7 +234,7 @@ const PrizeStructure = () => {
 
   return (
     <View style={styles.PrizeStructureView}>
-      <CustomText style={styles.PrizeStructureText}>PRIZE STRUCTURE</CustomText>
+      <CustomFastText style={styles.PrizeStructureText}>PRIZE STRUCTURE</CustomFastText>
     </View>
   )
 }

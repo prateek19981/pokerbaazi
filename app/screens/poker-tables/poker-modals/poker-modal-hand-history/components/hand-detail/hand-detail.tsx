@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { View } from 'react-native'
 
-import { CustomImageBackground, CustomText, IconCard } from '@components'
+import { CustomFastText, CustomImageBackground, IconCard } from '@components'
 import { convertNumberToCommasKLC, images, ScrollView } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
@@ -87,7 +87,7 @@ export const HandDetail = memo((props: HandDetailProps) => {
         return (
           <View key={roundName}>
             <View style={styles.ItemHeader}>
-              <CustomText style={styles.ItemHeaderText} >{RoundNameText[roundName]}</CustomText>
+              <CustomFastText style={styles.ItemHeaderText} >{RoundNameText[roundName]}</CustomFastText>
 
               <View style={styles.ItemHeaderCardContainer}>
                 {communityCards.map((card, index) => {
@@ -96,23 +96,23 @@ export const HandDetail = memo((props: HandDetailProps) => {
                   )
                 })}
               </View>
-              {showEvChop && totalEVChop !== 0 && roundName === lastRound[0] && <CustomImageBackground source={images['image_ev_used_bg']} style={styles.RoundsEVBorder} resizeMode={'contain'}><CustomText style={styles.EVText}>EV Used</CustomText></CustomImageBackground>}
+              {showEvChop && totalEVChop !== 0 && roundName === lastRound[0] && <CustomImageBackground source={images['image_ev_used_bg']} style={styles.RoundsEVBorder} resizeMode={'contain'}><CustomFastText style={styles.EVText}>EV Used</CustomFastText></CustomImageBackground>}
             </View>
             {roundInfo.map((infoRow, indexRow) => {
               const { backgroundColor, color } = getActionColorTheme(infoRow.userAction)
               const isSelf = infoRow.username === store.AuthStore.userNickname
               return (
                 <View key={`itemRow${indexRow}`} style={styles.ItemInfoRow}>
-                  <CustomText style={styles.EventText}>{infoRow.userPosition}</CustomText>
+                  <CustomFastText style={styles.EventText}>{infoRow.userPosition}</CustomFastText>
 
                   <View style={styles.InfoRowRightBox}>
                     <View style={styles.PlayerEventInfo} >
-                      <CustomText numberOfLines={1} style={isSelf ? styles.ItemSelfRoundText : styles.ItemText} >{infoRow.username}</CustomText>
+                      <CustomFastText numberOfLines={1} style={isSelf ? styles.ItemSelfRoundText : styles.ItemText} >{infoRow.username}</CustomFastText>
 
-                      <CustomText style={[styles.EventText, { backgroundColor, color }]}>{playerActionText(infoRow.userAction)}</CustomText>
+                      <CustomFastText style={[styles.EventText, { backgroundColor, color }]}>{playerActionText(infoRow.userAction)}</CustomFastText>
 
                     </View>
-                    <CustomText style={styles.ItemText} >{`${Number(infoRow.amount) === 0 ? '' : convertNumberToCommasKLC(infoRow.amount, false, true, false)}`} {Number(infoRow.amount) === 0 ? '' : `(${PokerGameUtils.getFormattedGameBalance(infoRow.amount, bigBlind, true)})`}</CustomText>
+                    <CustomFastText style={styles.ItemText} >{`${Number(infoRow.amount) === 0 ? '' : convertNumberToCommasKLC(infoRow.amount, false, true, false)}`} {Number(infoRow.amount) === 0 ? '' : `(${PokerGameUtils.getFormattedGameBalance(infoRow.amount, bigBlind, true)})`}</CustomFastText>
                   </View>
                 </View>
               )
@@ -130,17 +130,17 @@ export const HandDetail = memo((props: HandDetailProps) => {
             return (
               <CustomImageBackground source={images['image_ev_line_bg']} key={item.username} style={styles.EVContainer} resizeMode={'contain'}>
                 <View style={styles.EVUserRow}>
-                  <CustomText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</CustomText>
-                  <CustomText style={styles.EVPointText}>
+                  <CustomFastText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</CustomFastText>
+                  <CustomFastText style={styles.EVPointText}>
                     {convertNumberToCommasKLC(item.evChopDetails.amountWon, true, false, item.evChopDetails.amountWon >= 100)} ({PokerGameUtils.getFormattedGameBalance(item.evChopDetails.amountWon, bigBlind, true)})
-                  </CustomText>
+                  </CustomFastText>
                 </View>
                 <View style={styles.EVStatsRow}>
-                  <CustomText style={styles.EVStatsText}>Pot: </CustomText>
-                  <CustomText style={styles.EVStatsBoldText}>{item.evChopDetails.potAmount}</CustomText>
-                  <CustomText style={styles.EVStatsDivider}>  |  </CustomText>
-                  <CustomText style={styles.EVStatsText}>Equity: </CustomText>
-                  <CustomText style={styles.EVStatsBoldText}>{item.evChopDetails.equity}%</CustomText>
+                  <CustomFastText style={styles.EVStatsText}>Pot: </CustomFastText>
+                  <CustomFastText style={styles.EVStatsBoldText}>{item.evChopDetails.potAmount}</CustomFastText>
+                  <CustomFastText style={styles.EVStatsDivider}>  |  </CustomFastText>
+                  <CustomFastText style={styles.EVStatsText}>Equity: </CustomFastText>
+                  <CustomFastText style={styles.EVStatsBoldText}>{item.evChopDetails.equity}%</CustomFastText>
                 </View>
               </CustomImageBackground>
             )
@@ -148,12 +148,12 @@ export const HandDetail = memo((props: HandDetailProps) => {
       </View>
       <View style={styles.ItemShowdownHeader}>
         <View style={styles.SummaryItemHeader}>
-          <CustomText style={styles.ItemHeaderText}>Summary</CustomText>
+          <CustomFastText style={styles.ItemHeaderText}>Summary</CustomFastText>
         </View>
         {playerDetails.length > 0 && (
           <View style={styles.HeaderContainer}>
             <View style={styles.LeftHeaderBox} >
-              <CustomText numberOfLines={1} style={styles.ItemTextCommunityCards}>Community Cards</CustomText>
+              <CustomFastText numberOfLines={1} style={styles.ItemTextCommunityCards}>Community Cards</CustomFastText>
 
               <View style={styles.CommunityCardContainer}>
                 {communityCards.map((card, index) =>
@@ -169,8 +169,8 @@ export const HandDetail = memo((props: HandDetailProps) => {
               </View>
             </View>
             <View style={styles.RightHeaderBox}>
-              <CustomText style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(totalPot, bigBlind, true)})</CustomText>
-              <CustomText style={styles.TotalPotText}>Total Pot</CustomText>
+              <CustomFastText style={styles.PotAmountText}>{convertNumberToCommasKLC(totalPot, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(totalPot, bigBlind, true)})</CustomFastText>
+              <CustomFastText style={styles.TotalPotText}>Total Pot</CustomFastText>
             </View>
           </View>
         )}
@@ -180,16 +180,16 @@ export const HandDetail = memo((props: HandDetailProps) => {
             <View key={item.username} style={styles.ItemContainer}>
               <View style={styles.ItemLeftBox} >
                 <View style={styles.PlayerNameContainer}>
-                  <CustomText style={styles.PositionText}>{item.userPosition}</CustomText>
-                  <CustomText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</CustomText>
+                  <CustomFastText style={styles.PositionText}>{item.userPosition}</CustomFastText>
+                  <CustomFastText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</CustomFastText>
                 </View>
                 <HoleCards holeCards={item.holeCards}/>
               </View>
               <View style={styles.ItemRightBox}>
-              {item?.evChopDetails?.isAvailed && <CustomImageBackground source={images['image_ev_used_bg']} style={styles.EVBorder} resizeMode={'contain'}><CustomText style={styles.EVText}>EV Used</CustomText></CustomImageBackground>}
-                <CustomText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText, item?.evChopDetails?.isAvailed ? {} : styles.MarginTop]}>
+              {item?.evChopDetails?.isAvailed && <CustomImageBackground source={images['image_ev_used_bg']} style={styles.EVBorder} resizeMode={'contain'}><CustomFastText style={styles.EVText}>EV Used</CustomFastText></CustomImageBackground>}
+                <CustomFastText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText, item?.evChopDetails?.isAvailed ? {} : styles.MarginTop]}>
                   {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})
-                </CustomText>
+                </CustomFastText>
                 <HandText item={item}/>
               </View>
             </View>
