@@ -588,12 +588,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         blocks.userChips?.current?.reset()
         blocks.bankChips?.current?.reset()
         blocks.dealCards?.current?.reset()
+        blocks.timing?.current?.hide()
 
         Promise.all([
           blocks.openCards?.current?.reset(shouldAnimateOnReset),
           blocks.rabbitCards?.current?.reset(),
           blocks.rit?.current?.reset(shouldAnimateOnReset),
-          blocks.timing?.current?.getByIndex()?.reset(shouldAnimateOnReset),
           sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, '0', true),
           // Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimateOnReset)) || []),
           Promise.all(blocks.winner?.current?.getAll()?.map(async (winner) => {
@@ -634,7 +634,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           modals.reJoin?.current?.hide()
           store.BuyinModalStore.setBuyInModalData(null)
           modals.findingOpponents?.current?.hide()
-          // blocks.timing?.current?.hideExtraTimer()
           blocks.timeExtra?.current?.hide(false)?.catch(onCatch)
           blocks.dealer?.current?.getByIndex()?.hide(false)?.catch(onCatch)
           modals.rabbit?.current?.hide()
@@ -650,41 +649,36 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           play('playerTurn').then(() => {})
         }
 
-        (async () => {
-          try {
-            // To not flip user in case of reconnection
-            if (!params.isExtraTimer && params.spinnerInfo?.flipUser) {
-              blocks.player?.current?.getByIndex(params.spinnerInfo.turnSeatId)?.flip()
-            }
-            await blocks.timing?.current?.getByIndex()?.show
-            (
-              shouldAnimate,
-              params.spinnerInfo.turnSeatId,
-              params.spinnerInfo.timerTime * 1000,
-              selfTimer && function(currentTime) {
-
-                if (currentTime === 5)
-                  play('timeEnding', true).then(() => {})
-
-                if (sharedComponents.tabs.current)
-                  sharedComponents.tabs?.current?.setTabTimer(table.tableIndex, currentTime)
-
-                if (params.isExtraTimer)
-                  blocks.timeExtra?.current?.tick(currentTime)
-
-              }
-            )
-          } catch (err) {
-            onCatch(err)
+        try {
+          // To not flip user in case of reconnection
+          if (!params.isExtraTimer && params.spinnerInfo?.flipUser) {
+            blocks.player?.current?.getByIndex(params.spinnerInfo.turnSeatId)?.flip()
           }
-        })()
+
+          const seatId = params.spinnerInfo.turnSeatId
+          const timerTime = params.spinnerInfo.timerTime * 1000
+
+          const callback = selfTimer ? (currentTime: number) => {
+            if (currentTime === 5) {
+              play('timeEnding', true).then(() => {})
+            }
+            sharedComponents?.tabs?.current?.setTabTimer(table.tableIndex, currentTime)
+            if (params.isExtraTimer) {
+              blocks.timeExtra?.current?.tick(currentTime)
+            }
+          } : undefined
+
+          blocks.timing?.current?.show(seatId, timerTime, callback)
+        } catch (err) {
+          onCatch(err)
+        }
 
       } else if (event === 'table-spinner-timing-hide') {
-        blocks.timing?.current?.getByIndex()?.hide()?.catch(onCatch)
+        blocks.timing?.current?.hide()
       } else if (event === 'table-spinner-timing-stop') {
         const timing = points.timings.find(point => point.seatId === params.seatId)
         if (timing) {
-          blocks.timing?.current?.getByIndex()?.hide()?.catch(onCatch)
+          blocks.timing?.current?.hide()
         }
       } else if (event === 'table-dealer-show') {
         blocks.dealer?.current?.getByIndex()?.show(shouldAnimate, params.dealSeatId)?.catch(onCatch)

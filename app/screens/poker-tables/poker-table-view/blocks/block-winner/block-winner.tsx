@@ -1,5 +1,5 @@
-import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { StyleProp, ViewStyle } from 'react-native'
 import { animateTiming, Device, images } from '@utils'
 import { CustomFastText, CustomImage, CustomLottieView } from '@components'
@@ -15,7 +15,7 @@ export interface BlockWinnerProps {
   point: FloatingPoint
   duration: DURATION_TYPE
   visible?: boolean
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: Reanimated.SharedValue<boolean>,
   style?: StyleProp<ViewStyle>
 }
 
@@ -25,7 +25,26 @@ export interface BlockWinnerRef {
   reset: (animate?: boolean) => Promise<void>
 }
 
+export interface WinnerAmountRef {
+  setAmountData: (amountData: { amount: string, isBB: boolean }) => void
+}
+
 const glowSource = images['image_winner_top_glow']
+
+const WinnerAmount = forwardRef((_, ref: Ref<WinnerAmountRef>) => {
+  const [amountData, setAmountData] = useState({
+    amount: '',
+    isBB: false
+  })
+
+  useImperativeHandle(ref, () => ({ setAmountData }))
+
+  return (
+    <CustomFastText style={styles.Amount}>
+      {amountData.amount}{amountData.amount && amountData.isBB ? <CustomFastText style={[styles.Amount, styles.AmountBB]}>BB</CustomFastText> : null}
+    </CustomFastText>
+  )
+})
 
 export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRef<BlockWinnerRef>) => {
 
@@ -33,12 +52,8 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 
   const visibility = useSharedValue(visible ? 1 : 0, true)
 
-  const [amountData, setAmountData] = useState({
-    amount: '',
-    isBB: false
-  })
-
   const lottieRef = useRef<CustomLottieView>(null)
+  const winnerAmountRef = useRef<any>(null)
   const [isButton, setIsButton] = useState(false)
 
   const lottieSource = useMemo(() => {
@@ -108,7 +123,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 
     visibility.value = 0
 
-    setAmountData({ isBB, amount })
+    winnerAmountRef.current?.setAmountData({ isBB, amount })
     lottieRef?.current?.play()
     await animateTiming(visibility, 1, animate && { delay, duration: DURATION.WINNER_SHOW })
     await animateTiming(visibility, 0, { duration: DURATION.WINNER_HIDE, delay: DURATION.WINNER_PARTICLES - DURATION.WINNER_SHOW - delay })
@@ -134,13 +149,11 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   }))
 
   return (
-    <Animated.View style={[styles.Container, parentContainerStyle, containerStyle]} pointerEvents={'none'}>
-      <CustomFastText style={styles.Amount}>
-        {amountData.amount}{amountData.amount && amountData.isBB ? <CustomFastText style={[styles.Amount, styles.AmountBB]}>BB</CustomFastText> : null}
-      </CustomFastText>
+    <Reanimated.View style={[styles.Container, parentContainerStyle, containerStyle]} pointerEvents={'none'}>
+      <WinnerAmount ref={winnerAmountRef} />
       {!isButton ? <CustomImage style={styles.Backer} resizeMode={'contain'} source={glowSource} /> : null}
       <CustomLottieView ref={lottieRef} style={[styles.LottieContainer, lottieStyle]} source={lottieSource} loop={true} />
-    </Animated.View>
+    </Reanimated.View>
   )
 
 })
@@ -149,7 +162,7 @@ export interface BlockWinnersProps {
   ref?: Ref<BlockWinnersRef>,
   duration: DURATION_TYPE
   points: PlayerPoints
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: Reanimated.SharedValue<boolean>,
 }
 
 export interface BlockWinnersRef {
