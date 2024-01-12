@@ -673,12 +673,6 @@ export const images = {
   'image_insurance': getSource(require('../../screens/drawer-leaderboard/assets/insurance.webp')),
   'image_calendar': getSource(require('../../screens/drawer-leaderboard/assets/calender.webp')),
   'image_is_active': getSource(require('../../screens/drawer-leaderboard/assets/active-dot.webp')),
-  'image_award_cup': getSource(require('../../components/leaderboard-winnings/assets/award-cup/award-cup.png')),
-  'image_green_cash': getSource(require('../../components/leaderboard-winnings/assets/green-cash/green-cash.png')),
-  'image_blue_arrow_right': getSource(require('../../components/leaderboard-winnings/assets/blue-right-arrow/blue-right-arrow.png')),
-  'image_gold_shield': getSource(require('../../components/leaderboard-winnings/assets/gold-shield/gold-shield.png')),
-  'image_ranking_badge': getSource(require('../../components/leaderboard-winnings/assets/ranking-badge/ranking-badge.png')),
-  'image_green_cash_notes': getSource(require('../../components/leaderboard-winnings/assets/green-cash-notes/green-cash-notes.png')),
   'image_profit_micro': getSource(require('../../screens/drawer-leaderboard/assets/profits-micro/profits_micro.webp')),
   'image_profit_low': getSource(require('../../screens/drawer-leaderboard/assets/profits-low/profits_low.webp')),
   'image_profit_mid': getSource(require('../../screens/drawer-leaderboard/assets/profits-mid/profits_mid.webp')),
@@ -1011,4 +1005,19 @@ export const images = {
   'image_kyc_files_icon': getSource(require('../../screens/drawer-kyc-hyperverge/assets/images/files.webp')),
   'image_kyc_documents_icon': getSource(require('../../screens/drawer-kyc-hyperverge/assets/images/documents.webp')),
 
+
+  'image_leaderboard_plo_tile': getSource(require('../../screens/drawer-leaderboard-v2/assets/plo-tile.webp')),
+  'image_leaderboard_my_leaderboard_tile': getSource(require('../../screens/drawer-leaderboard-v2/assets/my-leaderboard-tile.webp')),
+  'image_leaderboard_texas_tile': getSource(require('../../screens/drawer-leaderboard-v2/assets/texas-tile.webp')),
+  'image_trophy': getSource(require('../../screens/drawer-leaderboard-v2/assets/trophy.webp')),
+  'image_leaderboard_badge': getSource(require('../../screens/drawer-leaderboard-v2/assets/badge.webp')),
+  'image_leaderboard_coins': getSource(require('../../screens/drawer-leaderboard-v2/assets/coins.webp')),
+
+  // Leaderboard winnings
+  'image_award_cup': getSource(require('../../components/leaderboard-winnings/assets/award-cup/award-cup.png')),
+  'image_lb_money': getSource(require('../../components/leaderboard-winnings/assets/money.webp')),
+  'image_podium': getSource(require('../../components/leaderboard-winnings/assets/podium.webp')),
+  'image_rank_badge': getSource(require('../../components/leaderboard-winnings/assets/rank-badge.webp')),
+  'image_lb_trophy': getSource(require('../../components/leaderboard-winnings/assets/trophy.webp')),
+  'image_trophy_bg': getSource(require('../../components/leaderboard-winnings/assets/trophy-bg.webp')),
 }

@@ -49,7 +49,11 @@ const NormalScreens = [
   'PokerTvHome',
   'PokerTvVideoDetails',
   'PokerTvVideoListing',
-  POKER_TV_TABS.pokerTv.name, POKER_TV_TABS.learn.name // Poker TV
+  POKER_TV_TABS.pokerTv.name, POKER_TV_TABS.learn.name, // Poker TV
+  'Leaderboards',
+  'LeaderboardGameDashboard',
+  'LeaderboardList',
+  'MyLeaderboards'
 ]
 
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(({ handReplayer = false, style }) => {

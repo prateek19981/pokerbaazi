@@ -150,6 +150,8 @@ export * from './modal-bottom-slides'
 export * from './email-dialog'
 export * from './custom-file-picker'
 export * from './bad-beat-counter'
+// UI revamp components
+export * from './two-line-header'
 // Only add poker school components here
 // Add main poker app components above
 export * from './radial-gradient-background'

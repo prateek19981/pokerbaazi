@@ -1,12 +1,13 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { Api, ErrorHandler } from '@services'
-import { LeaderboardGameType, SNACKBAR_STATUS } from '@constants'
+import { LeaderboardGameType, SNACKBAR_STATUS, STAKE_TYPES } from '@constants'
 import { checkDateInBetween, checkIsAfter, DATE_FORMAT, formatDate, getDateInUTC, getMillis, subtractFromDate, TIME_HANDS } from '@utils'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
 import { LeaderboardListFilterModel } from './leaderboard-list-filter'
 import { FinishedLeaderboardListFilterModel } from './finished-leaderboard-list-filter'
+import { PromotionData } from 'app/screens/drawer-leaderboard-v2/types'
 
 // const LEADERBOARD_REFRESH_IN_MINUTES = 10
 //
@@ -43,8 +44,8 @@ const leaderboardActions = (self) => ({
   },
 
   getLeaderboardTypeDetails: (gameType, selectedPromotionIndex, groupId, isFinished) => {
-    const gameListData = gameType === 'cash' ? self.cashLeaderboardData[selectedPromotionIndex]?.leaderboardGroup
-      : self.tournamentLeaderboardData
+    const gameListData =
+      gameType === 'cash' ? self.cashLeaderboardData[selectedPromotionIndex]?.leaderboardGroup : self.tournamentLeaderboardData
     const game = gameListData?.find((game) => game.id === groupId)
     if (game) {
       return {
@@ -63,7 +64,7 @@ const leaderboardActions = (self) => ({
         endTime: game.endTime,
         prizePool: game.prizePool,
         paidPlaces: game.paidPlaces,
-        promotionIcon: self.cashLeaderboardData[selectedPromotionIndex]?.promotionIcon
+        promotionIcon: self.cashLeaderboardData[selectedPromotionIndex]?.promotionIcon,
       }
     }
     return null
@@ -88,7 +89,7 @@ const leaderboardActions = (self) => ({
     }
     return null
   },
-  fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType, hideError: boolean) {
+  fetchLeaderboardData: flow(function* (gameType: LeaderboardGameType, hideError = false) {
     const params = { leaderboard_type: gameType }
     try {
       self.isLoading = true
@@ -98,7 +99,9 @@ const leaderboardActions = (self) => ({
           self.cashLeaderboardData = msg.leaderboardList
           self.totalCashPromotionWinnings = msg.totalCashPromotionWinnings
           self.leaderboardLastUpdated.cash = 0
+          self.promotions = []
           msg.leaderboardList.forEach((promotion) => {
+            self.promotions.push(self.filterDetails.filterLeaderboardPromotions(promotion))
             promotion.leaderboardGroup.forEach((leaderboard) => {
               const lastUpdated = leaderboard.updatedLbDate ? getMillis(leaderboard.updatedLbDate) : 0
               if (lastUpdated > self.leaderboardLastUpdated.cash) {
@@ -154,18 +157,54 @@ const leaderboardActions = (self) => ({
     }
   }),
 
+  transformResponse: (result) => {
+    const { recently, mostly, currently } = result
+
+    const getItem = (item) => ({
+      name: item.name,
+      description: item?.desc,
+      startDate: item?.start_date.split(' ')[0],
+      endDate: item?.end_date.split(' ')[0],
+      paidPlaces: item.paid_places,
+      prizePool: item.prize_pool,
+      gameType: item.game_type || null,
+      isActive: item.is_active === 'true',
+      prize: item.prize,
+      startTime: item?.start_time,
+      endTime: item?.end_time,
+      points: item.points,
+      id: item.leaderboard_group_id,
+      leaderboardId: item.leaderboard_id,
+      intervals: [
+        {
+          startTime: item.start_time,
+          endTime: item.end_time,
+        },
+      ],
+      stakesGroup: item?.stakes_group || 'low',
+      userData: { winnings: item?.prize, coins: item?.coins, rank: item?.rank },
+      stake: item?.stake?.join(', ') || '',
+    })
+    const recentLeaderboard = recently.map(getItem)
+    const currentLeaderboard = currently.map(getItem)
+    const mostLeaderboard = mostly.map(getItem)
+
+    return { recentLeaderboard, currentLeaderboard, mostLeaderboard }
+  },
+
   fetchMyLeaderboards: flow(function* () {
     const params = { filter_type: 'recently,currently,mostly' }
     try {
       self.isLoading = true
       const { msg } = yield Api.getMyLeaderboards(params)
+
       self.myLeaderboardData = msg || {}
-      self.myLeaderboardData.mostLeaderboard?.forEach(item => {
+      self.myLeaderboardData.mostLeaderboard?.forEach((item) => {
         item.userData.rank = 0
         item.userData.coins = 'N/A'
         item.userData.winnings = 'N/A'
       })
-      self.myLeaderboardData.recentLeaderboard?.forEach(item => {
+      self.myLeaderboardData.recentLeaderboard?.forEach((item) => {
         item.isActive = false
       })
       self.isLoading = false
@@ -196,7 +235,7 @@ const leaderboardActions = (self) => ({
   getLeaderboardTimePicker: (stake, gameType) => {
     const slots = {}
     const timerItems = []
-    self.filteredLeaderboards.forEach(element => {
+    self.filteredLeaderboards.forEach((element) => {
       if (element.stakesGroup === stake && element.gameType === gameType) {
         const key = element.startTime + '-' + element.endTime
         if (!slots[key]) {
@@ -326,7 +365,13 @@ const leaderboardActions = (self) => ({
     })
     return { date, time }
   },
-  fetchLeaderboardUserLists: flow(function* (gameType: string, selectedPromotionIndex:number, groupId:string, filter?: any, overrideParams?: any) {
+  fetchLeaderboardUserLists: flow(function* (
+    gameType: string,
+    selectedPromotionIndex: number,
+    groupId: string,
+    filter?: any,
+    overrideParams?: any,
+  ) {
     try {
       let params: any
 
@@ -348,7 +393,19 @@ const leaderboardActions = (self) => ({
       self.isErrorUserList = false
       self.lastFilter = filter
       const { msg } = yield Api.getLeaderboardUsers(params)
-      const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList, howItWorks, pointCriteria } = msg
+      const {
+        userList,
+        currentUserData,
+        topUsers,
+        info,
+        updateNote,
+        updateDate,
+        startDate,
+        isPodium,
+        isDummyList,
+        howItWorks,
+        pointCriteria,
+      } = msg
       self.isLoadingUserList = false
       self.isDummyList = isDummyList
       self.updateNote = updateNote
@@ -409,14 +466,28 @@ const leaderboardActions = (self) => ({
       start_date: startDate,
       promotion_name: promotionName,
       user_id: userId,
-      points, timestamp,
+      points,
+      timestamp,
     } = event
-    return { groupId, leaderboardId, userRank, paidPlaces, createdAt, endDate, startDate, promotionName, success: true, points, timestamp, userId }
+    return {
+      groupId,
+      leaderboardId,
+      userRank,
+      paidPlaces,
+      createdAt,
+      endDate,
+      startDate,
+      promotionName,
+      success: true,
+      points,
+      timestamp,
+      userId,
+    }
   },
 
   fetchTableLeaderBoardData: async (gameId, gameBigBlind, tournamentTypeId, tableId) => {
     try {
-      const data = self.tableLeaderboardStatsEventCache.find(item => {
+      const data = self.tableLeaderboardStatsEventCache.find((item) => {
         const { big_blinds: bigBlinds = [], mini_game_type_ids: miniGameTypeIds = [], tournament_type_ids: tournamentTypeIds = [] } = item
         if (miniGameTypeIds?.includes(gameId) && bigBlinds?.includes(gameBigBlind) && tournamentTypeIds?.includes(tournamentTypeId)) {
           return item
@@ -441,18 +512,7 @@ const leaderboardActions = (self) => ({
       self.isErrorUserList = false
       self.lastFilter = filter
       const { msg } = yield Api.getLeaderboardUsers(params)
-      const {
-        userList,
-        currentUserData,
-        topUsers,
-        info,
-        updateNote,
-        updateDate,
-        startDate,
-        isPodium,
-        isDummyList,
-        howItWorks,
-      } = msg
+      const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList, howItWorks } = msg
       self.isLoadingUserList = false
       self.isDummyList = isDummyList
       self.updateNote = updateNote
@@ -475,7 +535,15 @@ const leaderboardActions = (self) => ({
 
   setLeaderboardRankData: (eventData) => {
     self.leaderboardRankData = eventData
-  }
+  },
+
+  setSelectedStake: (selectedStake: typeof STAKE_TYPES) => {
+    self.selectedStake = selectedStake
+  },
+
+  setSelectedGameFilter: (selectedGame) => {
+    self.selectedLeaderboardGameData = self.filterDetails.findSelectedGameLeaderboardData(self.cashLeaderboardData, selectedGame)
+  },
 })
 
 export const LeaderboardModel = types
@@ -507,18 +575,24 @@ export const LeaderboardModel = types
     isDummyList: false,
     howItWorks: '',
     pointCriteria: 'coins',
-    userEarningDetails: {},
+    userEarningDetails: {
+      totalEarnings: 0
+    },
     winningLedger: { totalRecords: 0, list: [] },
     ledgerItemsOffset: 0,
     tableLeaderboards: {},
     leaderboardLastUpdated: {
       cash: 0,
-      tournament: 0
+      tournament: 0,
     },
     leaderboardRankData: null,
-    myLeaderboardData: {} as { recentLeaderboard: Array<any>, currentLeaderboard: Array<any>, mostLeaderboard: Array<any> },
+    myLeaderboardData: {} as { recentLeaderboard: Array<any>; currentLeaderboard: Array<any>; mostLeaderboard: Array<any> },
     tableLeaderboardData: {},
-    tableLeaderboardStatsEventCache: null
+    tableLeaderboardStatsEventCache: null,
+
+    promotions: [] as Array<PromotionData>,
+    selectedStake: STAKE_TYPES.MICRO,
+    selectedLeaderboardGameData: [],
   }))
   .views((self) => ({
     get filteredCashLeaderBoard() {
@@ -545,7 +619,38 @@ export const LeaderboardModel = types
     get filteredPromotions() {
       return self.filterDetails.filterPromotions(self.cashLeaderboardData)
     },
-    get filteredLeaderboards() { // leaderboards without time filters
+    get filteredLeaderboards() {
+      // leaderboards without time filters
       return self.filterDetails.filterLeaderboards(self.cashLeaderboardData)
-    }
+    },
+
+    get promotionsData() {
+      return self.promotions.sort((a, b) => Number(b.isActive) - Number(a.isActive))
+    },
+
+    get myActiveLeaderboardStakeGroup() {
+      return (
+        self.selectedLeaderboardGameData.find(
+          (leaderboardGameData) => leaderboardGameData.isActive && leaderboardGameData?.userDetails?.rank > 0,
+        )?.stakesGroup ??
+        self.selectedLeaderboardGameData.find((leaderboardGameData) => leaderboardGameData.isActive)?.stakesGroup ??
+        'micro'
+      )
+    },
+
+    get selectedStakeLeaderboardData() {
+      return self.selectedLeaderboardGameData.filter((leaderboardGameData) => leaderboardGameData.stakesGroup === self.selectedStake)
+    },
+
+    get mySlicedRecentLeaderboards() {
+      return self.myLeaderboardData?.recentLeaderboard?.slice(0, 3) || []
+    },
+
+    get activePromotionIndex() {
+      return self.filterDetails.getActivePromotion(self.cashLeaderboardData)
+    },
+
+    get activePromotionType() {
+      return self.cashLeaderboardData[self.filterDetails.getActivePromotion(self.cashLeaderboardData)]?.promotionType
+    },
   }))

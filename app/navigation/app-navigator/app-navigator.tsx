@@ -186,119 +186,126 @@ const LobbyStackNavigator = !Device.isFull
     }, [store.lobbyConnector])
 
     return (
-    <>
-      <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid}/>
-      <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
-        {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
-          <>
-            <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
-            <LobbyStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }} />
-          </>
-        ) : null}
-          <LobbyStack.Screen name="LobbyNavigator" component={LobbyTabsNavigator} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomeCashGames" component={Screens.HomeCashGames} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomeCashGamesSuperHoldem" component={Screens.HomeCashGamesSuperHoldem} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomeCashGamesAof" component={Screens.HomeCashGamesAof} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomeCashGamesFlash" component={Screens.HomeCashGamesFlash} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomeCashGamesItemModal" component={Screens.HomeCashGamesItemModal} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomePrivateGames" component={Screens.HomePrivateGames} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" component={Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" component={Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="CashierTdsCertificatePreviewModal" component={Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="HomePrivateGamesShareTableModal" component={Screens.HomePrivateGamesShareTableModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="HomeTourneyBlindsModal" component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="HomeTourney" component={Screens.HomeTourney} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomeSitAndGo" component={Screens.HomeSitAndGo} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomeTourneyDetails" component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="TourneySatelliteListing" component={Screens.TourneySatelliteListing} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomePracticeGames" component={Screens.HomePracticeGames} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomeTourneyRegistered" component={Screens.HomeTourneyRegistered} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="Referral" component={Screens.Referral} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierAddCash" component={Screens.CashierAddCash} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierOffers" component={Screens.CashierOffers} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierTransactions" component={Screens.CashierTransactions} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierTransferFunds" component={Screens.CashierTransferFunds} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierVerifyAccount" component={Screens.CashierVerifyAccount} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerKyc" component={Screens.DrawerKyc} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerKycPb" component={Screens.DrawerKycPb} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerKycStepwise" component={Screens.DrawerKycStepwise} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierWithdrawLoading" component={Screens.CashierWithdrawLoading} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerKycWrapper" component={Screens.DrawerHyperKyc} options={styles.mainScreenConfig}/>
-          <LobbyStack.Screen name="PanVerifySuccessBonus" component={Screens.PanVerifySuccessBonus} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerKycDetailsModal" component={Screens.DrawerKycDetailsModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="CashierWithdrawFunds" component={Screens.CashierWithdrawFunds} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierWithdrawPaymentMode" component={Screens.CashierWithdrawPaymentMode} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierEditPaymentMode" component={Screens.CashierEditPaymentMode} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierAddCard" component={Screens.CashierAddCard} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierAddCashMethod" component={Screens.CashierAddCashMethod} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="BrowserView" component={Screens.BrowserView} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerMyCareer" component={Screens.LobbyGameProfile} options={styles.mainScreenConfig} />
-          {/* <LobbyStack.Screen name='Leaderboards' component={Screens.Leaderboards} options={styles.mainScreenConfig}/> */}
-          <LobbyStack.Screen name="Leaderboards" component={Screens.LeaderboardDashboard.leaderboard} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashLeaderboards" component={Screens.LeaderboardDashboard.cashLeaderboard} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="AllLeaderboards" component={Screens.AllLeaderboards} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="MyLeaderboards" component={Screens.LeaderboardDashboard.myLeaderBoard} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="TournamentLeaderboard" component={Screens.TournamentLeaderboardTab} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="LeaderboardInfo" component={Screens.LeaderboardInfo} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="LeaderboardUserStats" component={Screens.LeaderboardUserStats} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="LeaderboardUserModal" component={Screens.LeaderboardUserModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="CashLeaderboardListing" component={Screens.CashLeaderboardListing} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CompleteLeaderboardListing" component={Screens.CompleteLeaderboardListing} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="FTDBonusDetails" component={Screens.FTDBonusDetails} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerMyInfo" component={Screens.DrawerMyInfo} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerMyInfoModal" component={Screens.DrawerMyInfoModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="DrawerMyTickets" component={Screens.DrawerMyTickets} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerMyTicketsDetails" component={Screens.DrawerMyTicketsDetails} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerAccountSecurity" component={Screens.DrawerAccountSecurity} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerChangePassword" component={Screens.DrawerChangePassword} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="LockedAmountDetail" component={Screens.LockedAmountDetail} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="ResponsibleGaming" component={Screens.ResponsibleGaming} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DeclarationForm" component={Screens.DeclarationForm} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="SelfExclusion" component={Screens.SelfExclusion} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierTdsCertificate" component={Screens.CashierTdsCertificate} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="UserNotifications" component={Screens.HomeNotifications} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierBalanceDetails" component={Screens.CashierBalanceDetails} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierBankAccount" component={Screens.CashierBankAccount} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierWithdrawTransactionSummary" component={Screens.WithdrawTransactionSummary} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="AccountLedger" component={Screens.AccountLedger} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerHandHistory" component={Screens.DrawerHandHistory} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerHandHistorySession" component={Screens.DrawerHandHistorySession} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerHandHistoryItemModal" component={Screens.DrawerHandHistoryItemModal} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerWinners" component={Screens.LobbyWinners} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="DrawerAddEmail" component={Screens.DrawerAddEmail} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierPaymentStatus" component={Screens.CashierPaymentStatus} options={styles.fromBottomScreenConfig} />
-          <LobbyStack.Screen name="CashierNetBanking" component={Screens.CashierNetBanking} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierAddUpi" component={Screens.CashierAddUpi} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierWalletList" component={Screens.CashierWalletList} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierAddName" component={Screens.CashierAddName} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierUpiList" component={Screens.CashierUpiList} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="SpecialSeriesLeaderboardDetails" component={Screens.SpecialSeriesLeaderboardDetails} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierCoinsEnquiry" component={Screens.CashierCoinsEnquiry} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierCoinsEnquiryFilterModal" component={Screens.CashierCoinsEnquiryFilterModal} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="CashierCommission" component={Screens.CashierCommission} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierGiftCard" component={Screens.CashierGiftCard} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="CashierGiftCardStatus" component={Screens.CashierGiftCardStatus} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PostSignupBonus" component={Screens.PostSignupBonus} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="FantasyGameView" component={Screens.FantasyGameView} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PokerSchoolIntro" component={Screens.PokerSchoolIntro} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="HomeTourneySatelliteExplanation" component={Screens.HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="AppSettingsTheme" component={Screens.AppSettingsTheme} options={styles.baseModalConfig} />
-          {/* <LobbyStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/> */}
-          <LobbyStack.Screen name="AppSettingsUpdates" component={Screens.AppSettingsUpdates} options={styles.baseModalConfig} />
-          <LobbyStack.Screen name="PersonalisedTargetCoinsLedger" component={Screens.PersonalisedTargetsCoinsLedger} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PersonalisedTargetsRecentClaims" component={Screens.PersonalisedTargetsRecentClaims} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PersonalisedTargetsAllTickets" component={Screens.PersonalisedTargetsAllTickets} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PersonalisedTargetExpiredTargetsList" component={Screens.PersonalisedTargetExpiredTargetsList} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PersonalisedTargetSummary" component={Screens.PersonalisedTargetSummary} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PersonalisedTargetDetails" component={Screens.PersonalisedTargetDetails} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="VideoPlayer" component={Screens.VideoPlayer} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="NpsSchedule" component={Screens.NpsSchedule} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="NpsLeaderboard" component={Screens.NpsLeaderboard} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="NpsTermsAndConditions" component={Screens.NpsTermsAndConditions} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="Missions" component={Screens.Missions} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="BadBeatCounter" component={Screens.BadBeatCounter} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="MyBadBeatList" component={Screens.MyBadBeatList} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PokerShots" component={Screens.PokerShots} options={styles.mainScreenConfig} />
+        <>
+          <StatusBar barStyle={'light-content'} translucent={true} animated={true} hidden={Device.isAndroid} />
+          <LobbyStack.Navigator screenOptions={{ headerShown: false }} {...props}>
+            {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
+              <>
+                <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
+                <LobbyStack.Screen
+                  name="LoadingExperience"
+                  component={Screens.LoadingExperience}
+                  options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }}
+                />
+              </>
+            ) : null}
+            <LobbyStack.Screen name="LobbyNavigator" component={LobbyTabsNavigator} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomeCashGames" component={Screens.HomeCashGames} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomeCashGamesSuperHoldem" component={Screens.HomeCashGamesSuperHoldem} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomeCashGamesAof" component={Screens.HomeCashGamesAof} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomeCashGamesFlash" component={Screens.HomeCashGamesFlash} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomeCashGamesItemModal" component={Screens.HomeCashGamesItemModal} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomePrivateGames" component={Screens.HomePrivateGames} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomePrivateGamesJoinTableModal" component={Screens.HomePrivateGamesJoinTableModal} options={styles.baseModalConfig} />
+            <LobbyStack.Screen name="HomePrivateGamesCreateTableModal" component={Screens.HomePrivateGamesCreateTableModal} options={styles.baseModalConfig} />
+            <LobbyStack.Screen name="CashierTdsCertificatePreviewModal" component={Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig} />
+            <LobbyStack.Screen name="HomePrivateGamesShareTableModal" component={Screens.HomePrivateGamesShareTableModal} options={styles.baseModalConfig} />
+            <LobbyStack.Screen name="HomeTourneyBlindsModal" component={Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig} />
+            <LobbyStack.Screen name="HomeTourney" component={Screens.HomeTourney} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomeSitAndGo" component={Screens.HomeSitAndGo} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomeTourneyDetails" component={Screens.HomeTourneyDetails} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="TourneySatelliteListing" component={Screens.TourneySatelliteListing} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomePracticeGames" component={Screens.HomePracticeGames} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomeTourneyRegistered" component={Screens.HomeTourneyRegistered} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="Referral" component={Screens.Referral} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierAddCash" component={Screens.CashierAddCash} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierOffers" component={Screens.CashierOffers} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierTransactions" component={Screens.CashierTransactions} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierTransferFunds" component={Screens.CashierTransferFunds} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierVerifyAccount" component={Screens.CashierVerifyAccount} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerKyc" component={Screens.DrawerKyc} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerKycPb" component={Screens.DrawerKycPb} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerKycStepwise" component={Screens.DrawerKycStepwise} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierWithdrawLoading" component={Screens.CashierWithdrawLoading} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerKycWrapper" component={Screens.DrawerHyperKyc} options={styles.mainScreenConfig}/>
+            <LobbyStack.Screen name="PanVerifySuccessBonus" component={Screens.PanVerifySuccessBonus} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerKycDetailsModal" component={Screens.DrawerKycDetailsModal} options={styles.baseModalConfig} />
+            <LobbyStack.Screen name="CashierWithdrawFunds" component={Screens.CashierWithdrawFunds} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierWithdrawPaymentMode" component={Screens.CashierWithdrawPaymentMode} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierEditPaymentMode" component={Screens.CashierEditPaymentMode} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierAddCard" component={Screens.CashierAddCard} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierAddCashMethod" component={Screens.CashierAddCashMethod} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="BrowserView" component={Screens.BrowserView} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerMyCareer" component={Screens.LobbyGameProfile} options={styles.mainScreenConfig} />
+            {/* <LobbyStack.Screen name='Leaderboards' component={Screens.Leaderboards} options={styles.mainScreenConfig}/> */}
+            <LobbyStack.Screen name="Leaderboards" component={Screens.CashLeaderboardsHome} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="LeaderboardGameDashboard" component={Screens.LeaderboardGameDashboard} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="LeaderboardList" component={Screens.LeaderboardList} options={styles.mainScreenConfig} />
+            {/* IGNORE COMMENT WILL UPDATE BEFORE FINAL PR */}
+            {/* <LobbyStack.Screen name="CashLeaderboards" component={Screens.LeaderboardDashboard.cashLeaderboard} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="AllLeaderboards" component={Screens.AllLeaderboards} options={styles.mainScreenConfig} /> */}
+            <LobbyStack.Screen name="MyLeaderboards" component={Screens.MyLeaderboard} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="TournamentLeaderboard" component={Screens.TournamentLeaderboardTab} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="LeaderboardInfo" component={Screens.LeaderboardInfo} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="LeaderboardUserStats" component={Screens.LeaderboardUserStats} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="LeaderboardUserModal" component={Screens.LeaderboardUserModal} options={styles.baseModalConfig} />
+            <LobbyStack.Screen name="CashLeaderboardListing" component={Screens.CashLeaderboardListing} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CompleteLeaderboardListing" component={Screens.CompleteLeaderboardListing} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="FTDBonusDetails" component={Screens.FTDBonusDetails} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerMyInfo" component={Screens.DrawerMyInfo} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerMyInfoModal" component={Screens.DrawerMyInfoModal} options={styles.baseModalConfig} />
+            <LobbyStack.Screen name="DrawerMyTickets" component={Screens.DrawerMyTickets} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerMyTicketsDetails" component={Screens.DrawerMyTicketsDetails} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerAccountSecurity" component={Screens.DrawerAccountSecurity} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerChangePassword" component={Screens.DrawerChangePassword} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="LockedAmountDetail" component={Screens.LockedAmountDetail} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="ResponsibleGaming" component={Screens.ResponsibleGaming} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DeclarationForm" component={Screens.DeclarationForm} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="SelfExclusion" component={Screens.SelfExclusion} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierTdsCertificate" component={Screens.CashierTdsCertificate} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="UserNotifications" component={Screens.HomeNotifications} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierBalanceDetails" component={Screens.CashierBalanceDetails} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierBankAccount" component={Screens.CashierBankAccount} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierWithdrawTransactionSummary" component={Screens.WithdrawTransactionSummary} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="AccountLedger" component={Screens.AccountLedger} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerHandHistory" component={Screens.DrawerHandHistory} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerHandHistorySession" component={Screens.DrawerHandHistorySession} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerHandHistoryItemModal" component={Screens.DrawerHandHistoryItemModal} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerWinners" component={Screens.LobbyWinners} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerAddEmail" component={Screens.DrawerAddEmail} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierPaymentStatus" component={Screens.CashierPaymentStatus} options={styles.fromBottomScreenConfig} />
+            <LobbyStack.Screen name="CashierNetBanking" component={Screens.CashierNetBanking} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierAddUpi" component={Screens.CashierAddUpi} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierWalletList" component={Screens.CashierWalletList} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierAddName" component={Screens.CashierAddName} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierUpiList" component={Screens.CashierUpiList} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="SpecialSeriesLeaderboardDetails" component={Screens.SpecialSeriesLeaderboardDetails} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierCoinsEnquiry" component={Screens.CashierCoinsEnquiry} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierCoinsEnquiryFilterModal" component={Screens.CashierCoinsEnquiryFilterModal} options={styles.baseModalConfig} />
+            <LobbyStack.Screen name="CashierCommission" component={Screens.CashierCommission} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierGiftCard" component={Screens.CashierGiftCard} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="CashierGiftCardStatus" component={Screens.CashierGiftCardStatus} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="PostSignupBonus" component={Screens.PostSignupBonus} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="FantasyGameView" component={Screens.FantasyGameView} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="PokerSchoolIntro" component={Screens.PokerSchoolIntro} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="HomeTourneySatelliteExplanation" component={Screens.HomeTourneySatelliteExplanation} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="AppSettingsTheme" component={Screens.AppSettingsTheme} options={styles.baseModalConfig} />
+            {/* <LobbyStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/> */}
+            <LobbyStack.Screen name="AppSettingsUpdates" component={Screens.AppSettingsUpdates} options={styles.baseModalConfig} />
+            <LobbyStack.Screen name="PersonalisedTargetCoinsLedger" component={Screens.PersonalisedTargetsCoinsLedger} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="PersonalisedTargetsRecentClaims" component={Screens.PersonalisedTargetsRecentClaims} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="PersonalisedTargetsAllTickets" component={Screens.PersonalisedTargetsAllTickets} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="PersonalisedTargetExpiredTargetsList" component={Screens.PersonalisedTargetExpiredTargetsList} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="PersonalisedTargetSummary" component={Screens.PersonalisedTargetSummary} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="PersonalisedTargetDetails" component={Screens.PersonalisedTargetDetails} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="VideoPlayer" component={Screens.VideoPlayer} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="NpsSchedule" component={Screens.NpsSchedule} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="NpsLeaderboard" component={Screens.NpsLeaderboard} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="NpsTermsAndConditions" component={Screens.NpsTermsAndConditions} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="Missions" component={Screens.Missions} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="BadBeatCounter" component={Screens.BadBeatCounter} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="MyBadBeatList" component={Screens.MyBadBeatList} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="PokerShots" component={Screens.PokerShots} options={styles.mainScreenConfig} />
 
           {!Device.isRelease && (
             <LobbyStack.Group>
@@ -420,7 +427,7 @@ const LobbyFreeStackNavigator = !Device.isFree ? null : observer((props) => {
       <UsernameUpdateConfirmationModal />
       <ScreenBlockerNew defaultVisible={false} ref={blockerRef} />
       <ScreenBlockerLobby ref={blockerLobbyRef} />
-          <Screens.PokerSetTables />
+      <Screens.PokerSetTables />
       <Screens.AuthorizationGame />
       <VideoHome />
     </>
@@ -515,7 +522,7 @@ const LobbySchoolStackNavigator = !Device.isSchool ? null : observer((props) => 
       <UsernameUpdateConfirmationModal />
       <ScreenBlockerNew defaultVisible={false} ref={blockerRef} />
       <ScreenBlockerLobby ref={blockerLobbyRef} />
-          <Screens.PokerSetTables />
+      <Screens.PokerSetTables />
       <Screens.AuthorizationGame />
       <VideoHome />
     </>

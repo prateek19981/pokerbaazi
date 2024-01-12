@@ -1,26 +1,34 @@
 import React from 'react'
-import { Image, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
 
-import { convertNumberToCommasKLC, getCountDownTime, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { GAME_LIST_TYPE, LEADERBOARD_TABS } from '@constants'
 import { config } from '@config'
 
 import { CardView } from '../card-view'
-import { CustomImage, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import {
+  CustomImage,
+  CustomImageBackground,
+  CustomText,
+  CustomTouchableOpacity,
+  CustomView,
+} from '../custom-native-components'
 import { Icon } from '../icon'
 
 import { styles } from './leaderboard-winnings.styles'
 import { CustomLinearGradient } from '../custom-linear-gradient'
 import { GradientText } from '../gradient-text'
+import { getMillis } from '@baazi-games/js-common-utils/src/date'
+import { translate } from '@translate'
 
 const FooterConfig = {
   rightButton: {
     title: 'What are LBs?',
-    navigateTo: 'CashLeaderboards',
+    navigateTo: 'Leaderboards',
     navigationParams: {
       listType: LEADERBOARD_TABS.cashGames.name
     }
@@ -34,32 +42,32 @@ const FooterConfig = {
   },
 }
 
-const ArrowIcon = () => <Icon name={'more-arrow'} size={10} color={colors.palette.blue67} />
+const ArrowIcon = () => <CustomView style={styles.ArrowWrapper}><Icon name={'more-arrow'} size={9} color={colors.palette.greyF2} /></CustomView>
 
-const BannerFooter = () => {
+const BannerFooter = ({ type }) => {
   const navigation = useNavigation()
   const store = useStores()
 
   const onLeftActionPress = () => {
-    trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_HOME_CLICKED, store.AuthStore, { tab: 'coins' }, true)
+    trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_HOME_CLICKED, store.AuthStore, { tab: 'coins', paid_places: type }, true)
     navigation.navigate(FooterConfig.leftButton.navigateTo, FooterConfig.leftButton.navigationParams)
   }
 
   const onRightActionPress = () => {
-    trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_HOME_CLICKED, store.AuthStore, { tab: 'leaderboards' }, true)
+    trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_HOME_CLICKED, store.AuthStore, { tab: 'leaderboards', paid_places: type }, true)
     navigation.navigate(FooterConfig.rightButton.navigateTo, FooterConfig.rightButton.navigationParams)
   }
 
   return (
     <View style={styles.TileFooter}>
       <CustomTouchableOpacity onPress={onLeftActionPress} style={styles.WinningFooterButtonContainer}>
-        <CustomText style={styles.NoWinningPlayEarnText}>Coins</CustomText>
+        <CustomText style={styles.NoWinningPlayEarnText}>Coins ?</CustomText>
         <ArrowIcon />
       </CustomTouchableOpacity>
 
       <View style={styles.Divider} />
       <CustomTouchableOpacity onPress={onRightActionPress} style={styles.WinningFooterButtonContainer}>
-        <CustomText style={styles.NoWinningPlayEarnText}>Leaderboards</CustomText>
+        <CustomText style={styles.NoWinningPlayEarnText}>Leaderboards ?</CustomText>
         <ArrowIcon />
       </CustomTouchableOpacity>
     </View>
@@ -69,12 +77,11 @@ const BannerFooter = () => {
 export const LeaderboardWinnings = observer(() => {
   const navigation = useNavigation()
   const store = useStores()
-
   const { currentLBWinnings } = store.UserStore
+  const userInPaidPlaces = currentLBWinnings?.rank <= currentLBWinnings?.paidPlaces
+  const type = !currentLBWinnings?.rank ? 'no_rank' : userInPaidPlaces ? 'rank_in_paidplaces' : 'rank_outside_paidplaces'
 
   const onContainerPress = () => {
-    const userInPaidPlaces = currentLBWinnings?.rank <= currentLBWinnings?.paidPlaces
-    const type = !currentLBWinnings?.rank ? 'no_rank' : userInPaidPlaces ? 'rank_in_paidplaces' : 'rank_outside_paidplaces'
     trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_HOME_CLICKED, store.AuthStore, { paid_places: type }, true)
 
     if (!currentLBWinnings?.rank) {
@@ -90,105 +97,148 @@ export const LeaderboardWinnings = observer(() => {
 
   const getData = () => {
     const { lbEndTime } = currentLBWinnings || {}
-    const countDownTime = getCountDownTime(lbEndTime)
-    return { ...currentLBWinnings, countDownTime }
+    return { ...currentLBWinnings, countDownTime: getLeaderboardEndsIn(lbEndTime) }
   }
 
-  const NoWinningView = () => (
-    <CustomLinearGradient colors={[colors.palette.grey25A, colors.palette.greyC37]} style={styles.NoWinningContainer}>
-      <Image source={images.image_green_cash} style={styles.NoWinningHeaderIcon} />
-      <View style={styles.NoWinningTitleContainer}>
-        <CustomText style={styles.TitleText}>Play More, Rank Higher, Earn Bigger</CustomText>
-        <CustomText style={styles.NoWinningSubTitleText}>Play cash games to win</CustomText>
-      </View>
+  const NoWinningView = () => {
+    const prizePool = formatPrizePool(currentLBWinnings?.prizePool || 0)
+    return <CustomLinearGradient
+      colors={[colors.palette.purple38, colors.palette.purpleB1]}
+      useAngle={true}
+      angle={135}
+      style={styles.NoWinningContainer}>
+      <CustomView style={styles.NoWinningsRightContainer}>
+        <CustomImageBackground style={styles.NoWinningsTrophyBG} source={images['image_trophy_bg']}>
+          <CustomImage style={styles.NoWinningsTrophy} source={images['image_lb_trophy']} />
+        </CustomImageBackground>
+        <CustomImage source={images['image_podium']} style={styles.Podium} />
+      </CustomView>
+      <CustomView style={styles.NoWinningsLeftContainer}>
+        <CustomView>
+          <CustomText style={styles.NoWinningTitle}>Play More,</CustomText>
+          <CustomText style={styles.NoWinningTitle}>Rank Higher,</CustomText>
+          <CustomText style={styles.NoWinningTitle}>Earn Bigger</CustomText>
+          <CustomText style={styles.NoWinningSubTitle}>Leaderboard Prizes worth</CustomText>
+          <GradientText style={styles.NoWinningAmount}>{prizePool}</GradientText>
+        </CustomView>
+      </CustomView>
     </CustomLinearGradient>
-  )
+  }
 
   const NoWinningRank = () => {
-    const { rank, paidPlaces, topPrize, countDownTime } = getData()
+    const { rank, paidPlaces, bottomPrize, topPrize, countDownTime } = getData()
     return (
       <CustomLinearGradient
-        colors={[colors.palette.grey33, colors.palette.red818, colors.palette.red818]}
-        style={styles.Layer2Container}
-        angle={90}
+        colors={[colors.palette.red5C, colors.palette.red4A]}
         useAngle={true}
+        angle={135}
+        style={styles.Layer2Container}
       >
-        <View style={styles.TimeContainer}>
-          <CustomText style={styles.SubTitleText}>
-            ENDS IN: <CustomText>{countDownTime}</CustomText>
-          </CustomText>
-        </View>
-        <View style={styles.RowContainer}>
-          <View style={styles.MyCoinContainer}>
-            <GradientText style={styles.RankText}>#{rank}</GradientText>
-            <CustomText style={styles.SubTitleText}>My Rank</CustomText>
+        <View style={styles.NoWinningRankOuterContainer}>
+          <View style={styles.NoWinningRankTimeContainer}>
+            <CustomText style={styles.EndsInText}>
+              ENDS IN: <CustomText style={styles.CountDownText}>{countDownTime}</CustomText>
+            </CustomText>
           </View>
-          <CustomImage source={images['image_blue_arrow_right']} height={20} width={20}></CustomImage>
-        </View>
-        <View style={styles.RowContainer}>
-          <CustomImage source={images['image_ranking_badge']} height={30} width={30} style={styles.CenterIcon}></CustomImage>
-          <View style={styles.WinningContainer}>
-            <GradientText style={styles.RankText}>#{paidPlaces}</GradientText>
-            <CustomText style={styles.SubTitleText}>Paid Ranks</CustomText>
-          </View>
-        </View>
-        <View style={styles.Layer2Sections}>
-          <View style={styles.PrizeContainer}>
-            <View style={styles.CupContainer}>
-              <CustomImage source={images['image_award_cup']} height={14} width={14}></CustomImage>
+          <CustomImageBackground style={styles.NoWinningRankCenterContainer} source={images['image_trophy_bg']}>
+            <View style={styles.RankLabel}>
+              <CustomText style={styles.RankLabelText}>My Rank</CustomText>
             </View>
-            <View style={styles.WinningTitleContainer}>
-              <CustomText style={styles.TitleText}>{convertNumberToCommasKLC(topPrize, false, true)}</CustomText>
+            <CustomImageBackground source={images['image_rank_badge']} style={styles.NoRankWinningsBadge}>
+              <CustomText style={styles.NoWinningRankText}>{rank}</CustomText>
+            </CustomImageBackground>
+          </CustomImageBackground>
+          <View style={styles.NoWinningRankInnerContainer}>
+            <View style={styles.Layer2Sections}>
+              <View style={styles.PaidPlacesWrapper}>
+                <CustomText style={styles.NoWinningRank}>#{paidPlaces}</CustomText>
+                <View style={styles.PrizeContainer}>
+                  <View style={styles.WinningTitleContainer}>
+                    <CustomText style={styles.WinningText}>{translate('common.rupee')}{convertNumberToCommasKLC(bottomPrize, false, true)}</CustomText>
+                  </View>
+                  <View style={styles.WinningIconContainer}>
+                    <CustomImage source={images['image_lb_money']} height={16} width={16}></CustomImage>
+                  </View>
+                </View>
+              </View>
+              <CustomText style={styles.Label}>Paid Rank</CustomText>
+            </View>
+            <View style={styles.RowContainer} />
+            <View style={styles.Layer2Sections}>
+              <View style={styles.PrizeContainer}>
+                <View style={styles.NoWinningRankCupContainer}>
+                  <CustomImage source={images['image_award_cup']} height={14} width={14}></CustomImage>
+                </View>
+                <View style={styles.NoWinningRankTopPrizeTitleContainer}>
+                  <CustomText style={styles.TitleText}>{translate('common.rupee')}{convertNumberToCommasKLC(topPrize, false, true)}</CustomText>
+                </View>
+              </View>
+              <CustomText style={styles.Label}>Top Prize</CustomText>
             </View>
           </View>
-          <CustomText style={styles.SubTitleText}>TOP PRIZE</CustomText>
         </View>
+        <CustomImage source={images['image_podium']} style={styles.NoWinningRankPodium} />
       </CustomLinearGradient>
     )
   }
 
   const WinningView = () => {
-    const { rank, topPrize, winning, coins, countDownTime } = getData()
-    // const countDownTime = getCountDownTime(lb_end_time)
+    const { rank, coins, winning, topPrize, countDownTime } = getData()
     return (
-      <CustomLinearGradient colors={[colors.palette.green028, colors.palette.greenA57]} style={styles.Layer2Container} useAngle={true} angle={90}>
-        <View style={styles.RankContainer}>
-          <CustomText style={styles.SubTitleText}>RANK {rank}</CustomText>
-        </View>
-
-        <View style={styles.TimeContainer}>
-          <CustomText style={styles.SubTitleText}>
-            ENDS IN: <CustomText>{countDownTime}</CustomText>
+      <CustomLinearGradient
+        colors={[colors.palette.green05, colors.palette.green43]}
+        useAngle={true}
+        angle={135}
+        style={styles.Layer2Container}
+      >
+        <View style={styles.WinningRankTimeContainer}>
+          <CustomText style={styles.EndsInText}>
+            ENDS IN: <CustomText style={styles.CountDownText}>{countDownTime}</CustomText>
           </CustomText>
         </View>
-        <View style={styles.RowContainer}>
-          <View style={styles.MyCoinContainer}>
-            <CustomText style={styles.CoinText}>
-              <CustomImage source={images['image_coin_stack_icon']} height={12} width={12}></CustomImage>{' '}
-              {convertNumberToCommasKLC(coins, false, true)}
-            </CustomText>
-            <CustomText style={styles.SubTitleText}>My Coins</CustomText>
+        <View style={styles.WinningRankCenterContainer}>
+          <CustomImage style={styles.WinningRankCenterContainerBG} source={images['image_trophy_bg']} />
+          <View style={styles.RankLabel}>
+            <CustomText style={styles.RankLabelText}>My Rank</CustomText>
           </View>
-          <CustomImage source={images['image_blue_arrow_right']} height={20} width={20}></CustomImage>
+          <CustomImageBackground source={images['image_rank_badge']} style={styles.RankWinningsBadge}>
+            <GradientText style={styles.WinningRankText}>{rank}</GradientText>
+          </CustomImageBackground>
         </View>
-        <View style={styles.RowContainer}>
-          <CustomImage source={images['image_green_cash_notes']} height={30} width={30} style={styles.CenterIcon}></CustomImage>
-          <View style={styles.WinningContainer}>
-            <CustomText style={styles.TitleText}>{convertNumberToCommasKLC(winning, false, true)}</CustomText>
-            <CustomText style={styles.WinningSubTitleText}>Winnings</CustomText>
-          </View>
-        </View>
-        <View style={styles.Layer2Sections}>
-          <View style={styles.PrizeContainer}>
-            <View style={styles.CupContainer}>
-              <CustomImage source={images['image_award_cup']} height={14} width={14}></CustomImage>
+        <View style={styles.WinningRankOuterContainer}>
+          <View style={styles.WinningRankInnerContainer}>
+            <View style={styles.Layer2Sections}>
+              <View style={styles.PaidPlacesWrapper}>
+                <View style={styles.CoinContainer}>
+                  <CustomImage source={images['image_leaderboard_coins']} height={24} width={24}></CustomImage>
+                    <CustomText style={styles.CoinsTitleText}>{convertNumberToCommasKLC(coins, false, true)}</CustomText>
+                </View>
+                <CustomText style={styles.Label}>My Coins</CustomText>
+              </View>
             </View>
-            <View style={styles.WinningTitleContainer}>
-              <CustomText style={styles.TitleText}>{convertNumberToCommasKLC(topPrize, false, true)}</CustomText>
+            <View style={styles.RowContainer}>
+              <View style={styles.PaidPlacesWrapper}>
+                <View style={styles.CoinContainer}>
+                  <CustomImage source={images['image_lb_money']} height={24} width={24}></CustomImage>
+                  <CustomText style={styles.CoinsTitleText}>{translate('common.rupee')}{convertNumberToCommasKLC(winning, false, true)}</CustomText>
+                </View>
+                <CustomText style={styles.Label}>My Winnings</CustomText>
+              </View>
+            </View>
+            <View style={styles.Layer2Sections}>
+              <View style={styles.PrizeContainer}>
+                <View style={styles.WinningRankCupContainer}>
+                  <CustomImage source={images['image_award_cup']} height={14} width={14}></CustomImage>
+                </View>
+                <View style={styles.WinningTopPrizeTitleContainer}>
+                  <CustomText style={styles.TitleText}>{translate('common.rupee')}{convertNumberToCommasKLC(topPrize, false, true)}</CustomText>
+                </View>
+              </View>
+              <CustomText style={styles.Label}>Top Prize</CustomText>
             </View>
           </View>
-          <CustomText style={styles.SubTitleText}>TOP PRIZE</CustomText>
         </View>
+        <CustomImage source={images['image_podium']} style={styles.WinningRankPodium} />
       </CustomLinearGradient>
     )
   }
@@ -199,7 +249,41 @@ export const LeaderboardWinnings = observer(() => {
       {!currentLBWinnings?.rank ? <NoWinningView /> : null}
       {currentLBWinnings?.rank && currentLBWinnings?.rank <= currentLBWinnings?.paidPlaces ? <WinningView /> : null}
       {currentLBWinnings?.rank && currentLBWinnings?.rank > currentLBWinnings?.paidPlaces ? <NoWinningRank /> : null}
-      <BannerFooter />
+      <BannerFooter type={type} />
     </CardView>
   )
 })
+
+const getLeaderboardEndsIn = (date) => {
+  const timeInMillis = getMillis(date)
+  if (timeInMillis === "Invalid date") {
+    return ''
+  }
+  const millisRemaining = timeInMillis - Date.now()
+  const seconds = millisRemaining / 1000
+  if (millisRemaining > 0) {
+    const d = Math.floor(seconds / (3600 * 24))
+    const h = Math.floor(seconds % (3600 * 24) / 3600)
+    const m = Math.floor(seconds % 3600 / 60)
+    const s = Math.floor(seconds % 60)
+
+    if (d > 0) {
+      return `${d} day${d > 1 ? 's' : ''}`
+    }
+    if (h > 0) {
+      return `${h}H ${m}M`
+    }
+    if (m > 0) {
+      return `${m}M ${s}S`
+    }
+    return `${s}S`
+  }
+  return ''
+}
+
+const formatPrizePool = (amount) => {
+  return convertNumberToCommasKLC(amount, true, false, true, false)
+    .toString()
+    .replace("Cr", " Crore")
+    .replace("L", " Lac")
+}

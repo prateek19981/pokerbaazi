@@ -55,6 +55,7 @@ const userActions = (self) => ({
       postSignupBonusCode,
       personalisedTargets,
       currentLBWinnings,
+      showTournamentLeaderboard = false,
       kycStatus,
     } = data
     self.isKycDone = kycStatus
@@ -110,6 +111,7 @@ const userActions = (self) => ({
     } else {
       self.currentLBWinnings = null
     }
+    self.showTournamentLeaderboard = showTournamentLeaderboard
   },
 
   updateSelectedStateName: (state: string) => {

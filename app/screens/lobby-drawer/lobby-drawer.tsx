@@ -41,7 +41,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
   const drawerRef = useRef(null)
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { isUsernameChangeAllowed } = store.UserStore
+  const { isUsernameChangeAllowed, showTournamentLeaderboard } = store.UserStore
   const { isDrawerOpen } = store.AppStateStore
   const { isMissionAssignedInLifetime } = store.MissionsStore.activeMissions
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
@@ -181,12 +181,21 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity testID='lobby-drawer-leaderboards' style={styles.Button} onPress={() => {
-              trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_BUTTON_CLICKED, store.AuthStore, { via: 'hamburger' }, true)
+            <CustomTouchableOpacity testID='lobby-drawer-cash-leaderboards' style={styles.Button} onPress={() => {
+              trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_BUTTON_CLICKED, store.AuthStore, { via: 'hamburger', source: 'cash' }, true)
               onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })
             }}>
-              <Icon name={'lobby-drawer-leaderboard'} size={20} style={styles.MenuIconColor} />
-              <CustomText style={styles.MenuItemText}>Leaderboards</CustomText>
+              <Icon name={'cash-leaderboard'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>Cash Leaderboards</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          {(Device.isFull && showTournamentLeaderboard) && (
+            <CustomTouchableOpacity testID='lobby-drawer-tournament-leaderboards' style={styles.Button} onPress={() => {
+              trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_BUTTON_CLICKED, store.AuthStore, { via: 'hamburger', source: 'tournament' }, true)
+              onPressNavigateToScreen('TournamentLeaderboard', { listType: "TournamentLeaderboard" })
+            }}>
+              <Icon name={'tournament-leaderboard'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>Tournament Leaderboards</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && store.AppStaticConfigStore.specialSeriesConfig.specialSeriesEnabled && (

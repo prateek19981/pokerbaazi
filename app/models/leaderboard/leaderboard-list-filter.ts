@@ -1,4 +1,6 @@
 import { checkIsBefore, DATE_FORMAT, formatDate } from '@baazi-games/js-common-utils'
+import { checkDateInBetween, getDateInUTC } from '@services'
+import { PromotionData } from 'app/screens/drawer-leaderboard-v2/types'
 import { types } from 'mobx-state-tree'
 
 // const filterConfig = [
@@ -28,7 +30,7 @@ const STAKE_TYPE = {
   LOW: 'low',
   MID: 'mid',
   HIGH: 'high',
-  VIP: 'vip'
+  VIP: 'vip',
 }
 
 const STAKE_SORTING_VALUE = {
@@ -36,7 +38,7 @@ const STAKE_SORTING_VALUE = {
   low: 2,
   mid: 3,
   high: 4,
-  vip: 5
+  vip: 5,
 }
 
 const sortComparator = (item1, item2) => {
@@ -80,7 +82,7 @@ export const LeaderboardListFilterModel = types
       current: false,
       recent: false,
       most: false,
-      stakes: {}
+      stakes: {},
     },
   }))
   .views((self) => ({
@@ -88,7 +90,13 @@ export const LeaderboardListFilterModel = types
       return filterConfig.map((item) => ({ ...item, selected: self.filterData[item.key] }))
     },
     getBlindsFilteredResult(item) {
-      if (!self.filterData.blindsMicro && !self.filterData.blindsLow && !self.filterData.blindsMid && !self.filterData.blindsHigh && !self.filterData.blindsVip) {
+      if (
+        !self.filterData.blindsMicro &&
+        !self.filterData.blindsLow &&
+        !self.filterData.blindsMid &&
+        !self.filterData.blindsHigh &&
+        !self.filterData.blindsVip
+      ) {
         return true
       }
       return (
@@ -118,6 +126,18 @@ export const LeaderboardListFilterModel = types
         return startTime >= element.start && endTime <= element.end
       })
     },
+
+    getActivePromotion(promotionData) {
+      const getActiveIndex = promotionData?.findIndex((promotions) => {
+        const { promotionStartDate, promotionEndDate } = promotions
+        const currentDate = getDateInUTC(new Date(), true)
+        const startDate = getDateInUTC(new Date(promotionStartDate))
+        const endDate = getDateInUTC(new Date(promotionEndDate))
+        return checkDateInBetween(startDate, endDate, currentDate)
+      })
+
+      return getActiveIndex
+    },
   }))
   .views((self) => ({
     filter: (data: any = []) => {
@@ -145,7 +165,7 @@ export const LeaderboardListFilterModel = types
       let length = 0
       const promotion = data[self.filterData.activeIndex]
       if (promotion?.leaderboardGroup?.length) {
-        promotion.leaderboardGroup.forEach(item => {
+        promotion.leaderboardGroup.forEach((item) => {
           if (!stakes[item.stakesGroup]) {
             stakes[item.stakesGroup] = item?.stake
             length++
@@ -155,7 +175,7 @@ export const LeaderboardListFilterModel = types
       return stakes
     },
     filterMostLeaderboard: (data: any = []) => {
-      return data.filter(item => {
+      return data.filter((item) => {
         const dateSliced = formatDate(new Date(), `${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_mm_ss}`) || ''
         const isLeaderboardFinished = checkIsBefore(`${item.endDate} ${item.startTime}`, `${dateSliced}`)
         return !isLeaderboardFinished || item.isActive
@@ -179,20 +199,48 @@ export const LeaderboardListFilterModel = types
             let isAllowed = true
             if (isAllowed) isAllowed = self.getBlindsFilteredResult(item)
             if (isAllowed) isAllowed = self.getGameTypeFilteredResult(item)
-            if (isAllowed && self.filterData.all) return true
             return isAllowed
           })
           .sort(sortComparator)
       }
       return []
-    }
+    },
+
+    filterLeaderboardPromotions: (promotions): PromotionData => {
+      const { promotionPrizePool, promotionName, promotionStartDate, promotionEndDate, promotionDesc, promotionIcon, promotionUrls } =
+        promotions
+      const promotionData = {
+        amount: promotionPrizePool,
+        title: promotionName,
+        duration: `${formatDate(promotionStartDate, DATE_FORMAT.Do_MMM_YYYY)} - ${formatDate(promotionEndDate, DATE_FORMAT.Do_MMM_YYYY)}`,
+        description: promotionDesc,
+        icon: promotionIcon,
+        promotionUrl: promotionUrls,
+        isActive: false,
+      }
+
+      const currentDate = getDateInUTC(new Date(), true)
+      const startDate = getDateInUTC(new Date(promotionStartDate))
+      const endDate = getDateInUTC(new Date(promotionEndDate))
+      promotionData['isActive'] = checkDateInBetween(startDate, endDate, currentDate)
+      return promotionData
+    },
+
+    findSelectedGameLeaderboardData: (promotions, selectedGame) => {
+      const activePromotionIndex = self.getActivePromotion(promotions)
+      const promotionData = promotions[activePromotionIndex]
+      if (promotionData?.leaderboardGroup?.length) {
+        return promotionData.leaderboardGroup.filter((item) => item.gameType === selectedGame)
+      }
+      return []
+    },
   }))
   .actions((self) => ({
     applyFilter: (selectedFilter) => {
       self.filterData = { ...selectedFilter }
     },
     applyFilters: (selectedFilter) => {
-      const updatedFilterData:any = { ...self.filterData }
+      const updatedFilterData: any = { ...self.filterData }
 
       if (selectedFilter.key !== 'all') {
         updatedFilterData.all = false
@@ -221,7 +269,7 @@ export const LeaderboardListFilterModel = types
         blindsLow: false,
         blindsMid: false,
         blindsHigh: false,
-        blindsVip: false
+        blindsVip: false,
       }
     },
     clearTimeFilters: () => {
@@ -253,7 +301,7 @@ export const LeaderboardListFilterModel = types
         current: false,
         recent: false,
         most: false,
-        stakes: {}
+        stakes: {},
       }
     },
   }))

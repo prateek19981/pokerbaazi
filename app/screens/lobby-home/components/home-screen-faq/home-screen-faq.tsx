@@ -12,17 +12,19 @@ import { ErrorHandler } from '@services'
 
 import { makeStyles } from './home-screen-faq.styles'
 
-export const HomeScreenFaq = observer(() => {
+interface HomeScreenFaqProps {
+  faqConfig?: Record<string, any>
+  faqEventName?: string
+}
 
+export const HomeScreenFaq: React.FunctionComponent<HomeScreenFaqProps> = observer((props: HomeScreenFaqProps) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-
   const store = useStores()
   const navigation = useNavigation()
-
-  const { homeFaqConfig } = store.AppStaticConfigStore
-
   const [activeSections, setActiveSections] = useState([])
+
+  const { faqConfig = store.AppStaticConfigStore?.homeFaqConfig, faqEventName = TRACK_EVENTS.FAQ_CLICKED } = props
 
   const openChatBot = useRef(() => {
     trackEventCleverTap(TRACK_EVENTS.CHAT_WITH_US_SUPPORT_BUTTON_CLICKED, store.AuthStore)
@@ -30,7 +32,7 @@ export const HomeScreenFaq = observer(() => {
   }).current
 
   const renderHeader = useCallback((section:ObjectType, index: number, isActive: boolean) => {
-    const borderBottomWidth = isActive || index === homeFaqConfig?.faq?.length - 1 ? 0 : 1
+    const borderBottomWidth = isActive || index === faqConfig?.faq?.length - 1 ? 0 : 1
     const transformStyle = { transform: [{ rotate: `${isActive ? -90 : 90}deg` }] }
     return (
       <View style={[styles.QuestionContainer, { borderBottomWidth }]}>
@@ -41,7 +43,7 @@ export const HomeScreenFaq = observer(() => {
   }, [isDark])
 
   const renderContent = useCallback((section: ObjectType, index: number, isActive: boolean) => {
-    const borderBottomWidth = isActive && index !== homeFaqConfig?.faq?.length - 1 ? 1 : 0
+    const borderBottomWidth = isActive && index !== faqConfig?.faq?.length - 1 ? 1 : 0
     return (
       <View style={[styles.AnswerContainer, { borderBottomWidth }]}>
         <CustomFastText style={styles.AnswerText}>{section.content}</CustomFastText>
@@ -52,10 +54,10 @@ export const HomeScreenFaq = observer(() => {
   const updateSections = (indexes: number[]) => {
     try {
       if (indexes.length) {
-        const question = homeFaqConfig?.faq?.[indexes[0]]?.title
+        const question = faqConfig?.faq?.[indexes[0]]?.title
         if (question) {
           const params = { question, question_number: indexes[0] + 1 }
-          trackEventCleverTap(TRACK_EVENTS.FAQ_CLICKED, store.AuthStore, params)
+          trackEventCleverTap(faqEventName, store.AuthStore, params)
         }
       }
     } catch (error) {
@@ -64,7 +66,7 @@ export const HomeScreenFaq = observer(() => {
     setActiveSections(indexes)
   }
 
-  if (!homeFaqConfig?.faq?.length) {
+  if (!faqConfig?.faq?.length) {
     return null
   }
 
@@ -72,7 +74,7 @@ export const HomeScreenFaq = observer(() => {
     <>
       <View style={styles.FAQContainer}>
         <Accordion
-          sections={homeFaqConfig.faq}
+          sections={faqConfig.faq}
           activeSections={activeSections}
           renderHeader={renderHeader}
           renderContent={renderContent}
@@ -83,7 +85,7 @@ export const HomeScreenFaq = observer(() => {
         />
       </View>
       {
-        homeFaqConfig.showChatButton ? (
+        faqConfig.showChatButton ? (
           <View style={styles.FAQFooterContainer}>
             <CustomFastText style={styles.ChatHelperText}>Still Need Help?</CustomFastText>
             <CustomTouchableOpacity style={styles.ChatButton} onPress={openChatBot}>

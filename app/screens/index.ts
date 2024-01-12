@@ -157,3 +157,6 @@ export * from './poker-table-replayer'
 
 // Bad Beat Counter
 export * from './bad-beat-counter'
+
+// Leaderboard-v2
+export * from './drawer-leaderboard-v2'
