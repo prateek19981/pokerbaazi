@@ -55,17 +55,7 @@ function getOpenCardsInfo(this: RoomHandler, response: any) {
   const rabbitCards = getFormattedCards.call(this, rabbitCardsArr)
 
   if (rabbitCards) {
-    result.openCards.push(...rabbitCards)
-    const cardsString = result.openCards.join(',')
-    if (rabbitCards.length > 5) {
-      rabbitCards.forEach((ritCard) => {
-        if (cardsString.includes(ritCard)) {
-          result.openCards.push(null)
-        } else {
-          result.openCards.push(ritCard)
-        }
-      })
-    }
+    result.openCards = rabbitCards
   }
 
   result.timestamp = response.timestamp
@@ -75,7 +65,7 @@ function getOpenCardsInfo(this: RoomHandler, response: any) {
 
 async function processRabbitRunRequest(this: RoomHandler, response: any) {
   const openCardsInfo = getOpenCardsInfo.call(this, response)
-  if (!response.isClientRequest) {
+  if (!response.isNewClientResponse) {
     this.fireAnimationEvent('table-rabbit-run-cards', openCardsInfo)
   }
 }
