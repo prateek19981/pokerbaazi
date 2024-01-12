@@ -13,7 +13,6 @@ export const HandEquity: React.FunctionComponent<HandEquityProps> = forwardRef((
 
   const percentageStyle = {
     transform: [{ translateX: percentage.positionX }],
-    opacity: percentage.text ? 1 : 0,
     backgroundColor: percentage.backgroundColor,
   }
 

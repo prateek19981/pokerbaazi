@@ -17,6 +17,7 @@ export const styles = StyleSheet.create({
 
   Badge: {
     zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
+    elevation: 1000,
     position: 'absolute',
     bottom: PLAYER_WIDTH * 0.60,
     left: 0.75 * Device.tableScale,
