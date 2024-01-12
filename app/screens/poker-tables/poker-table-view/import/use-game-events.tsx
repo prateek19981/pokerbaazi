@@ -1118,7 +1118,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         })()
 
       } else if (event === 'table-deal-cards-show-cards') {
-        await blocks.dealCards?.current?.showCards(shouldAnimate, params, gameState?.userSeatId, theme.backCardType)
+        await blocks.dealCards?.current?.showCards(shouldAnimate, params, gameState?.userSeatId, theme.frontCardType)
       } else if (event === 'table-deal-cards-remove-cards') {
         blocks.dealCards?.current?.removeCards(false, params.seatId)?.catch(onCatch)
       } else if (event === 'table-deal-cards-dim-cards') {
