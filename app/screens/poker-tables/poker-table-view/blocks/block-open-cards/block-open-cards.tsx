@@ -120,7 +120,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
             cardRef.setVisibility(true, false)
             await delay(50)
             await cardRef.setFlip(false, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP })
-            await cardRef.setPosition(x, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD })
+            await cardRef.setPosition(x, { delay: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY, duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD })
             break
 
           case CardOpenAnimationType.Turn:

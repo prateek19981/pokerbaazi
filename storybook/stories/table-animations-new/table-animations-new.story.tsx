@@ -1157,7 +1157,7 @@ export const NewTableAnimationStory = (props) => {
 
     const timing = (userPositionId = Math.round(Math.random() * 7)) => () => {
       const seconds = 10000
-      blocks.timing.current?.getByIndex().show(userPositionId, seconds, () => {})
+      blocks.timing.current?.show(userPositionId, seconds, () => {})
 
     }
 
@@ -1165,7 +1165,7 @@ export const NewTableAnimationStory = (props) => {
       const seconds = 1
       await blocks.timeExtra.current?.show(true, seconds)
 
-      blocks.timing.current?.getByIndex().show(
+      blocks.timing.current?.show(
         0,
         5000,
         function(currentTime) {
@@ -1175,12 +1175,12 @@ export const NewTableAnimationStory = (props) => {
     }
 
     const hide = async () => {
-      blocks.timing.current?.getByIndex().hide()
+      blocks.timing.current?.hide()
       await blocks.timeExtra.current?.hide(true)
     }
 
     const reset = async () => {
-      blocks.timing.current?.getByIndex().reset()
+      blocks.timing.current?.hide()
       await blocks.timeExtra.current?.hide(true)
     }
 
@@ -1473,6 +1473,7 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <OpenCardsUseCase/>
             <DealCardsUseCase/>
             <WinnerUseCase/>
             <ChipsUseCase/>
@@ -1481,7 +1482,6 @@ export const NewTableAnimationStory = (props) => {
             <PlayerUseCase/>
             <StatusesUseCase/>
             <BankUseCase/>
-            <OpenCardsUseCase/>
             <RitUseCase/>
             <TimingUseCase/>
             <DealerUseCase/>
