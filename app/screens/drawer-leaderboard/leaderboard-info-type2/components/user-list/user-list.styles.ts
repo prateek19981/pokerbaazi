@@ -63,7 +63,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as TextStyle,
 
   TextSelf: {
-    color: colors.palette.yellow85
+    color: colors.palette.white
   } as TextStyle,
 
   TextPrimaryLevel: {
@@ -79,7 +79,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   CardContainerSelfHighlight: {
-    backgroundColor: colors.palette.greyC37,
+    backgroundColor: colors.palette.blueAFF,
   } as ViewStyle,
 
   CardGradientContainer: {
