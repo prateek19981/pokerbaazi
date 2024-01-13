@@ -1,13 +1,16 @@
-import { StyleSheet, TextStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../../poker-table-view.config'
+import { BADGE_HEIGHT } from '../block-player.styles'
 
 export const PLAYER_WIDTH = 62 * Device.tableScale
 export const PLAYER_HEIGHT = 90.7 * Device.tableScale
 
 export const ICON_SIZE = PLAYER_WIDTH * 0.88
 export const ICON_MARGINS = (PLAYER_WIDTH - ICON_SIZE) / 2
+
+export const NOTE_INDICATOR_SIZE = 12 * Device.tableScale
 
 export const styles = StyleSheet.create({
 
@@ -31,21 +34,24 @@ export const styles = StyleSheet.create({
   },
 
   NoteIndicator: {
-    fontSize: 8,
-    fontWeight: 'bold',
-    color: colors.palette.white,
-    backgroundColor: colors.palette.grey11,
-    borderWidth: 1.3 * Device.tableScale,
-    borderColor: colors.palette.grey70,
+    backgroundColor: colors.palette.grey546,
+    borderRadius: 3 * Device.tableScale,
     position: 'absolute',
-    textAlign: 'center',
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignContent: 'center',
     zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
-    top: (PLAYER_HEIGHT / 2),
-    paddingHorizontal: 2 * Device.tableScale,
-    transform: [
-      { translateX: (PLAYER_WIDTH * -0.49) },
-      { translateY: (PLAYER_WIDTH * 0.35), },
-    ],
+    bottom: (BADGE_HEIGHT / 2) - (NOTE_INDICATOR_SIZE / 2),
+    left: -(NOTE_INDICATOR_SIZE / 2),
+    height: NOTE_INDICATOR_SIZE,
+    width: NOTE_INDICATOR_SIZE,
+  } as ViewStyle,
+
+  NoteIndicatorText: {
+    fontSize: 7 * Device.tableScale,
+    fontFamily: fonts.semibold,
+    color: colors.palette.white,
+    textAlign: 'center',
   } as TextStyle,
 
   FontSmall: {

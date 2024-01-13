@@ -1,5 +1,5 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
-import { StyleProp, ViewStyle } from 'react-native'
+import { StyleProp, View, ViewStyle } from 'react-native'
 import Animated, { interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import { CustomFastText, ReanimatedCustomImage } from '@components'
@@ -185,7 +185,11 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       <ReanimatedCustomImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
       <ReanimatedCustomImage source={statusIcon} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
       {!!badgeData.title && <CustomFastText style={[styles.Badge, badgeData.style]} numberOfLines={1}>{badgeData.title}</CustomFastText>}
-      {isNoteVisible ? <CustomFastText style={styles.NoteIndicator}>N</CustomFastText> : null}
+      {isNoteVisible
+        ? <View style={styles.NoteIndicator}>
+            <CustomFastText style={styles.NoteIndicatorText}>N</CustomFastText>
+          </View>
+        : null}
       {props.children}
     </Animated.View>
   )
