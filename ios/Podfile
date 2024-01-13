@@ -127,7 +127,6 @@ target 'PokerBaazi' do
   pod 'FirebaseRemoteConfig', :modular_headers => true
   pod 'FirebaseABTesting', :modular_headers => true
   pod 'nanopb', :modular_headers => true
-  pod 'PayUIndia-CheckoutPro'
 
   dynamic_frameworks = ['TrueSDK','SSZipArchive'] # <- swift libraries names
 
