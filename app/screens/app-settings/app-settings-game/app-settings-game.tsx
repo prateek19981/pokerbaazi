@@ -1,14 +1,14 @@
-import React, { FunctionComponent, useEffect, useRef, useState } from 'react'
+import React, { FunctionComponent, useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CheckBox, CustomImage, CustomText, CustomTouchableOpacity, RangeSlider, ScreenHeader, SliderType, Switch, Tooltip } from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, RangeSlider, ScreenHeader, SliderType, Switch, Tooltip } from '@components'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 
 import { makeStyles } from './app-settings-game.styles'
-import { TRACK_EVENTS, images, trackEventCleverTap } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { BUY_IN_OPTIONS, initialBuyInPreferences } from '../../../models/poker-tables'
 
 interface AppSettingsGameProps {}

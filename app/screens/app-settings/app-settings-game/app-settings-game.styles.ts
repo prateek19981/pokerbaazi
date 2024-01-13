@@ -142,7 +142,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CheckTextStyle: {
     color: colors.palette.black212,
-    fontFamily: 'Fira Sans',
+    fontFamily: fonts.regular,
     fontWeight: '400',
     fontSize: 12,
   } as TextStyle,

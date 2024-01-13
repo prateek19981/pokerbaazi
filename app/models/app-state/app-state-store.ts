@@ -162,9 +162,7 @@ export const AppStateModel = types
         self.appSessionCount += 1
         yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
       }
-      Logger.info('updateAppSessionCount', JSON.stringify({
-        appSessionCount: self.appSessionCount
-      }, null, 2))
+      Logger.info('updateAppSessionCount', JSON.stringify({ appSessionCount: self.appSessionCount }, null, 2))
     }),
 
     setAppSessionCount: flow(function* (value: number) {

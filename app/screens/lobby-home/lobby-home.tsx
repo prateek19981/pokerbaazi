@@ -255,9 +255,9 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }, [isDark, isFocused])
 
   useEffect(() => {
-    ;(async () => {
+    (async () => {
       try {
-        await store.AppStateStore.updateAppSessionCount()
+        store.AppStateStore.updateAppSessionCount()
         await store.AppStaticConfigStore.fetchAppStaticConfig()
         setIsInitialConfigLoading(false)
         store.AppBannersStore.fetchAppBanners()
