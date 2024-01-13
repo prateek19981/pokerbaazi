@@ -281,4 +281,25 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center'
   } as ViewStyle,
+
+  BadBeatContainer: {
+    // backgroundColor: 'red',
+    paddingVertical: 20,
+    justifyContent: 'center',
+    alignItems: 'center'
+  } as ViewStyle,
+
+  LabelContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
+  } as ViewStyle,
+
+  RunMeterLabel: {
+    font: fonts.regular,
+    fontSize: 12,
+    color: colors.palette.grey9A,
+    marginHorizontal: 4,
+  } as TextStyle
 })

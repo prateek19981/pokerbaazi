@@ -1094,6 +1094,8 @@ export const images = {
   'image_bb_given': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/bbc-game-given.webp')),
   'image_bb_received': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/bbc-game-received.webp')),
   'image_run_meter_needle': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/run-meter-needle.webp')),
+  'image_run_meter_circular_bg': getSource(require('../../components/bad-beat-counter/run-meter/assets/run-meter-circular-bg.webp')),
+  'image_run_meter_circular_needle': getSource(require('../../components/bad-beat-counter/run-meter/assets/run-meter-circular-needle.webp')),
 
   'image_kyc_shield': getSource(require('../../screens/drawer-kyc-hyperverge/assets/images/shield.webp')),
   'image_kyc_flash': getSource(require('../../screens/drawer-kyc-hyperverge/assets/images/flash-icon.webp')),

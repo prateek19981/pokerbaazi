@@ -69,10 +69,12 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
 
   const [isVisible, setIsVisible] = useState(false)
   const [data, setData] = useState<StatsDataRef>(InitialStatsData)
+  // const [badBeatSummaryData, setBadBeatSummaryData] = useState<BadBeatSummaryData>(InitialBadBeatSummaryData)
 
   const gameStatsModalRef = useRef(null)
   const isModalOpen = useRef(false)
   const statsData = useRef<StatsDataRef>(null)
+  // const badBeatSummaryDataRef = useRef<BadBeatSummaryData>(null)
 
   const username = store.AuthStore.userNickname
 
@@ -95,8 +97,11 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
   const putData = useRef(() => {
     if (isModalOpen.current && statsData.current) {
       setData(statsData.current)
-    } else {
     }
+
+    // if (isModalOpen.current && badBeatSummaryDataRef.current) {
+    //   setBadBeatSummaryData(badBeatSummaryDataRef.current)
+    // }
   }).current
 
   const getData = useRef(async () => {
@@ -123,9 +128,16 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
     putData()
   }).current
 
+  // const getGameBBCData = useRef(async () => {
+  //   const badBeatSummary = await PokerModalUserInfoUtils.getBadBeatSummary([store.AuthStore.userId], store.BadBeatCounterStore)
+  //   badBeatSummaryDataRef.current = badBeatSummary
+  //   putData()
+  // }).current
+
   const show = useRef(() => {
     setIsVisible(true)
     getData()
+    // getGameBBCData()
   }).current
 
   const hide = useRef(() => {
@@ -135,8 +147,10 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
   const onModalHide = useRef(() => {
     setIsVisible(false)
     setData(InitialStatsData)
+    // setBadBeatSummaryData(InitialBadBeatSummaryData)
     isModalOpen.current = false
     statsData.current = null
+    // badBeatSummaryDataRef.current = null
   }).current
 
   const onModalShow = useRef(async () => {
@@ -187,7 +201,14 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
     )
   }
 
-  const onInfoIconPress = () => {
+  // const onRunMeterPress = useRef(() => {
+  //   commonModal?.current?.show({
+  //     header: translate('accountApi.bbcRunMeterHeader'),
+  //     message: translate('accountApi.bbcRunMeterMessage'),
+  //   })
+  // }).current
+
+  const onInfoIconPress = useRef(() => {
     commonModal?.current?.show({
       message: translate('pokerTable.antiBankingInfo'),
       header: translate('pokerTable.antiBankingHeader'),
@@ -196,7 +217,7 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
         { label: 'Okay', handler: () => commonModal?.current?.hide(), customStyle: { backgroundColor: colors.palette.green04 } },
       ],
     })
-  }
+  }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
@@ -249,6 +270,13 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
                 />
               </View>
             </View>
+            {/* <CustomTouchableOpacity style={styles.BadBeatContainer} onPress={onRunMeterPress}> */}
+            {/*  <RunMeter runMeterValue={badBeatSummaryData.runMeterValue} type={RunMeterType.Circular} width={MODAL_WIDTH - 40} /> */}
+            {/*  <View style={styles.LabelContainer}> */}
+            {/*    <CustomFastText style={styles.RunMeterLabel}>Your Run Meter</CustomFastText> */}
+            {/*    <Icon name={'info-icon-big'} color={colors.palette.grey9A} size={10} /> */}
+            {/*  </View> */}
+            {/* </CustomTouchableOpacity> */}
           </View>
       }
     </SwipeModal>

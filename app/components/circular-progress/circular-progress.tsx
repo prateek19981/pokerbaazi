@@ -110,7 +110,7 @@ class CircularProgressComponent extends React.PureComponent<CircularProgressComp
 
 export interface CircularProgressRef {
   setNativeProps?: MutableRefObject<(nativeProps: any) => any>
-  animate?: (value: number) => void
+  animate?: (value: number, duration?: number, easing?: EasingFunction) => void
 }
 
 interface CircularProgressProps {

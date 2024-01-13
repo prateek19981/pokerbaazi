@@ -213,7 +213,7 @@
     "bbcShowdownHandsHeader": "Showdown Counter",
     "bbcShowdownHandsMessage": "Hands in which both you and your opponents went **‘ALL-IN’** before the final (river) card",
     "bbcRunMeterHeader": "Run Meter",
-    "bbcRunMeterMessage": "Run Meter reflects your performance in the last 25 showdowns",
+    "bbcRunMeterMessage": "Run Meter reflects your performance in the last 10 showdowns",
     "noCareerStatisticsFoundHeader": "No Data Available",
     "noCareerStatisticsFoundMessage": "We have not recorded any of your statistics yet. Start playing cash games or tournaments and comeback later to view your statistics",
     "failedToSavePaymentDetails": "Unable to save payment details",
