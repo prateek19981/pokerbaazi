@@ -39,13 +39,21 @@ export const AppDebug = observer(() => {
   const [nativeData, setNativeData] = useState(null)
 
   const appSessionCountRef = useRef(null)
+  const flopFlipRef = useRef(null)
+  const flopDelayRef = useRef(null)
+  const flopSpreadRef = useRef(null)
+  const turnFlipRef = useRef(null)
 
   const { rewardsConfig, biometricsConfig, ngeSelectedEnvConfig, ngeEnvConfig } = store.AppStaticConfigStore
-  const { isM0M3User, appSessionCount, resetNotificationValues } = store.AppStateStore
+  const { isM0M3User, appSessionCount, resetNotificationValues, flopFlip, flopDelay, flopSpread, turnFlip } = store.AppStateStore
   const { displaySegments, userCurrentSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, showDebugInfo, networkLoggingEnabled, logsEnabled, storyBookEnabled, gameTableDebugEnabled, selectedTabsType } = store.DebuggerStore
   const { publicData, personalData } = store.PokerShuffledStore
   const appSessionCountValueRef = useRef(appSessionCount || 0)
+  const flopFlipValueRef = useRef(flopFlip || 0)
+  const flopDelayValueRef = useRef(flopDelay || 0)
+  const flopSpreadValueRef = useRef(flopSpread || 0)
+  const turnFlipValueRef = useRef(turnFlip || 0)
 
   const navigateTo = useRef((item: MenuItem) => {
     deeplinkNavigate(navigation, item, store)
@@ -189,6 +197,34 @@ export const AppDebug = observer(() => {
       title: 'Network Logs',
       onPress: store.DebuggerStore.toggleNetworkLogging,
       value: networkLoggingEnabled
+    },
+    {
+      key: 'flop-flip',
+      type: 'toggle',
+      title: 'Flop Flip',
+      onPress: undefined,
+      value: undefined
+    },
+    {
+      key: 'flop-delay',
+      type: 'toggle',
+      title: 'Flop Delay',
+      onPress: undefined,
+      value: undefined
+    },
+    {
+      key: 'flop-spread',
+      type: 'toggle',
+      title: 'Flop Spread',
+      onPress: undefined,
+      value: undefined
+    },
+    {
+      key: 'turn-flip',
+      type: 'toggle',
+      title: 'Turn Flip',
+      onPress: undefined,
+      value: undefined
     },
     {
       key: 'app-session-count',
@@ -535,9 +571,41 @@ export const AppDebug = observer(() => {
     appSessionCountValueRef.current = Number(text)
   }
 
+  const handleFlopFlipChange = (text: string) => {
+    flopFlipValueRef.current = Number(text)
+  }
+
+  const handleFlopDelayChange = (text: string) => {
+    flopDelayValueRef.current = Number(text)
+  }
+
+  const handleFlopSpreadChange = (text: string) => {
+    flopSpreadValueRef.current = Number(text)
+  }
+
+  const handleTurnFlipChange = (text: string) => {
+    turnFlipValueRef.current = Number(text)
+  }
+
   const onPressAppSessionCountSave = () => {
     store.AppStateStore.setAppSessionCount(Number(appSessionCountValueRef.current))
     store.AppStaticConfigStore.fetchAppStaticConfig()
+  }
+
+  const onPressFlopFlipSave = () => {
+    store.AppStateStore.setFlopFlip(Number(flopFlipValueRef.current))
+  }
+
+  const onPressFlopDelaySave = () => {
+    store.AppStateStore.setFlopDelay(Number(flopDelayValueRef.current))
+  }
+
+  const onPressFlopSpreadSave = () => {
+    store.AppStateStore.setFlopSpread(Number(flopSpreadValueRef.current))
+  }
+
+  const onPressTurnFlipSave = () => {
+    store.AppStateStore.setTurnFlip(Number(turnFlipValueRef.current))
   }
 
   const resetAofPopUpCount = () => {
@@ -561,13 +629,57 @@ export const AppDebug = observer(() => {
   }
 
   const ResetContent = ({ type }) => {
-    return ['aof-info-popup-count', 'rabbit-tap-count', 'super-holdem-info-popup-count'].includes(type) ? (
-      <View style={styles.AppSessionContainer}>
-        <CustomPressable onPress={type === 'aof-info-popup-count' ? resetAofPopUpCount : type === 'rabbit-tap-count' ? resetRabbitTapEmoji : resetSuperHoldemPopUpCount} style={styles.AppSessionSave}>
-          <CustomText style={styles.AppSessionSaveText}>Reset</CustomText>
-        </CustomPressable>
-      </View>
-    ) : (
+    if (['aof-info-popup-count', 'rabbit-tap-count', 'super-holdem-info-popup-count'].includes(type)) {
+      return (
+        <View style={styles.AppSessionContainer}>
+          <CustomPressable onPress={type === 'aof-info-popup-count' ? resetAofPopUpCount : type === 'rabbit-tap-count' ? resetRabbitTapEmoji : resetSuperHoldemPopUpCount} style={styles.AppSessionSave}>
+            <CustomText style={styles.AppSessionSaveText}>Reset</CustomText>
+          </CustomPressable>
+        </View>
+      )
+    } else if (['flop-flip', 'flop-delay', 'flop-spread', 'turn-flip'].includes(type)) {
+      let onChangeText = handleFlopFlipChange
+      let onPress = onPressFlopFlipSave
+      let ref = flopFlipRef
+      let placeholder = flopFlipValueRef.current
+
+      if (type === 'flop-delay') {
+        onChangeText = handleFlopDelayChange
+        onPress = onPressFlopDelaySave
+        ref = flopDelayRef
+        placeholder = flopDelayValueRef.current
+      }
+      else if (type === 'flop-spread') {
+        onChangeText = handleFlopSpreadChange
+        onPress = onPressFlopSpreadSave
+        ref = flopSpreadRef
+        placeholder = flopSpreadValueRef.current
+      }
+      else if (type === 'turn-flip') {
+        onChangeText = handleTurnFlipChange
+        onPress = onPressTurnFlipSave
+        ref = turnFlipRef
+        placeholder = turnFlipValueRef.current
+      }
+      return (
+        <View style={styles.AppSessionContainer}>
+          <CustomTextInput
+            placeholder={String(placeholder)}
+            onChangeText={onChangeText}
+            ref={ref}
+            style={styles.MenuItemInput}
+            keyboardType={'number-pad'}
+            maxLength={4}
+            placeholderTextColor={colors.inverseBlackWhiteColor}
+          />
+          <CustomPressable onPress={onPress} style={styles.AppSessionSave}>
+            <CustomText style={styles.AppSessionSaveText}>Save</CustomText>
+          </CustomPressable>
+        </View>
+      )
+    }
+
+    return (
       <View style={styles.AppSessionContainer}>
         <CustomTextInput
           placeholder={String(appSessionCountValueRef.current)}
@@ -624,7 +736,7 @@ export const AppDebug = observer(() => {
                   {menuItem.title ? <CustomText style={styles.MenuItemTitle}>{menuItem.title}</CustomText> : null}
                   {menuItem.subTitle ? <CustomText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomText> : null}
                 </View>
-                {['app-session-count', 'aof-info-popup-count', 'rabbit-tap-count', 'super-holdem-info-popup-count'].includes(
+                {['app-session-count', 'aof-info-popup-count', 'rabbit-tap-count', 'super-holdem-info-popup-count', 'flop-flip', 'flop-delay', 'flop-spread', 'turn-flip'].includes(
                   menuItem.key,
                 ) ? (
                   <ResetContent type={menuItem.key} />

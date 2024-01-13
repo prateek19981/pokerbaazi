@@ -4,6 +4,7 @@ import { AsyncQueue, delay } from '@utils'
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { styles } from './block-card.styles'
 import { DURATION_BLOCKS } from '../../poker-table-view.config'
+import { useStores } from '@models'
 
 export interface BlockOpenCardsRef {
   open: (animate: boolean, cards: CardType[], frontDeckType?: string, backDeckType?: string, onOpenCardsAnimationFinished?: () => void) => Promise<void>
@@ -37,6 +38,7 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
   ref: Ref<BlockOpenCardsRef>) => {
 
   const animQueue = new AsyncQueue()
+  const store = useStores()
 
   const {
     blocksNotInitialized,
@@ -119,8 +121,11 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
             cardRef.setPosition(firstX, false)
             cardRef.setVisibility(true, false)
             await delay(50)
-            await cardRef.setFlip(false, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP })
-            await cardRef.setPosition(x, { delay: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY, duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD })
+            // await cardRef.setFlip(false, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_FLIP })
+            // await cardRef.setPosition(x, { delay: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD_DELAY, duration: DURATION_BLOCKS.OPEN_CARDS_NEW_FLOP_SPREAD })
+            await cardRef.setFlip(false, { duration: Number(store.AppStateStore.flopFlip) })
+            await cardRef.setPosition(x, { delay: Number(store.AppStateStore.flopDelay), duration: Number(store.AppStateStore.flopSpread) })
+
             break
 
           case CardOpenAnimationType.Turn:
@@ -128,7 +133,8 @@ export const BlockOpenCards: React.FunctionComponent<BlockOpenCardsProps> = forw
             cardRef.setPosition(x, false)
             cardRef.setVisibility(true, false)
             await delay(50)
-            await cardRef.setFlip(false, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP })
+            // await cardRef.setFlip(false, { duration: DURATION_BLOCKS.OPEN_CARDS_NEW_TURN_FLIP })
+            await cardRef.setFlip(false, { duration: Number(store.AppStateStore.turnFlip) })
             break
 
         }

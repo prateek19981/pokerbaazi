@@ -331,6 +331,14 @@ export const NewTableAnimationStory = (props) => {
   const OpenCardsUseCase = () => {
     return (
       <UseCase text={'Should play card animation'}>
+        <CustomButton
+          type={'solid'}
+          title="Reset"
+          titleStyle={styles.TableButtonTitle}
+          style={styles.Button}
+          onPress={() => blocks.openCards.current.reset(true)}
+          containerStyle={styles.ButtonContainer}
+        />
         <View style={styles.Column}>
           <CustomButton
             type={'solid'}
@@ -441,14 +449,6 @@ export const NewTableAnimationStory = (props) => {
             containerStyle={styles.ButtonContainer}
           />
         </View>
-        <CustomButton
-            type={'solid'}
-          title="Reset"
-          titleStyle={styles.TableButtonTitle}
-          style={styles.Button}
-          onPress={() => blocks.openCards.current.reset(true)}
-          containerStyle={styles.ButtonContainer}
-        />
       </UseCase>
     )
   }

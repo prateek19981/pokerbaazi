@@ -36,6 +36,10 @@ export const AppStateModel = types
     notificationShowAttempts: types.optional(types.number, 0),
     isBadBeatsUnlocked: types.optional(types.boolean, false),
     badBeatPageVisitCount: types.optional(types.number, 0),
+    flopFlip: types.optional(types.number, 148),
+    flopDelay: types.optional(types.number, 100),
+    flopSpread: types.optional(types.number, 650),
+    turnFlip: types.optional(types.number, 148),
   })
   .volatile(() => ({
     isGameAuthNetworkError: false,
@@ -87,6 +91,22 @@ export const AppStateModel = types
     }
   }))
   .actions((self) => ({
+    setFlopFlip: (value: number) => {
+      self.flopFlip = value
+    },
+
+    setFlopDelay: (value: number) => {
+      self.flopDelay = value
+    },
+
+    setFlopSpread: (value: number) => {
+      self.flopSpread = value
+    },
+
+    setTurnFlip: (value: number) => {
+      self.turnFlip = value
+    },
+
     setGameAuthNetworkError: (value) => {
       self.isGameAuthNetworkError = value
     },
