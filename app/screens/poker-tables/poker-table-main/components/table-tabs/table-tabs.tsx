@@ -1,95 +1,155 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
-import { View } from 'react-native'
+import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
+import { ActivityIndicator, View } from 'react-native'
+
+import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, Icon, IconCard } from '@components'
+import { images } from '@utils'
+import { colors } from '@theme'
+import { GAME_ID, GameVariants } from '@constants'
+
+import { styles } from './table-tabs.styles'
+import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
-import { useStores } from '@models'
-import { MAX_OPEN_TABLES } from '@constants'
+export interface TabsRef {
+  setTabTimer: (index: number, time: string | number) => void
+  toggleTabTimer: (index: number, showTimer: boolean) => void
+  showTabCards: (index: number, cards: string[]) => void
+  hideTabCards: (index: number) => void
+  updateTotalPotAmount: (index: number, totalPotAmount: string, hidePot?: boolean) => void
+}
 
-import { Tabs } from '../tabs'
+export interface TabsProps {
+  ref: ForwardedRef<TabsRef>
+  handleOpenTable: (route: any) => void
+  onJoinSimilarPress : () => void
+}
 
-import { TableTabsProps } from './table-tabs.props'
-import { styles } from './table-tabs.styles'
+export const TableTabs: React.FunctionComponent<TabsProps> = observer(forwardRef((props, ref: Ref<TabsRef>) => {
 
-export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwardRef((props: TableTabsProps, ref) => {
-  const { position, animationType, handleOpenTable, handleJoinSimilarTable, onActiveScreenChange, maximumTabs = MAX_OPEN_TABLES, ...rest } = props
+  const { handleOpenTable, onJoinSimilarPress } = props
+
+  const onTabPress = useRef((index) => {
+    if (handleOpenTable && index < store.PokerTables.openTables.length) {
+      handleOpenTable(store.PokerTables.openTables[index])
+    }
+  }).current
+
   const store = useStores()
 
-  const openTables = store.PokerTables.openTables
+  const [cards, setCards] = useState([])
+  const [pots, setPots] = useState([])
+  const [turnTimers, setTurnTimers] = useState([])
 
-  const tabsRef = useRef<any>(null)
-  const onTabPress = useRef((index) => { handleOpenTable && index < store.PokerTables.openTables.length && handleOpenTable(store.PokerTables.openTables[index]) }).current
-
-  useEffect(() => {
-    const newScreensCount = openTables.length
-    const currentScreensCount = tabsRef.current?.getCurrentTabsCount()
-
-    openTables.forEach((table, index) => {
-      if (table) {
-        tabsRef.current.setGameId(index, table.gameId, table?.lobbyId && table?.lobbyId === 11)
+  const toggleTabTimer = useCallback((index: number, showTimer: boolean) => {
+    if (!showTimer) {
+      if (turnTimers[index] !== '') {
+        turnTimers[index] = ''
+        setTurnTimers([...turnTimers])
       }
-    })
-
-    if (newScreensCount > currentScreensCount) {
-      for (let index = currentScreensCount; index < newScreensCount; index++) {
-        if (newScreensCount - currentScreensCount > 1) {
-          tabsRef.current.insertTab(0)
-        } else {
-          tabsRef.current.insertTab()
-        }
-      }
-    } else if (newScreensCount < currentScreensCount) {
-      tabsRef.current.removeTab(newScreensCount)
     }
+  }, [turnTimers])
 
-  }, [openTables.length])
-
-  useEffect(() => {
-    if (store.PokerTables.isJoinSimilarInProgress) {
-      tabsRef.current.toggleJoinSimilarHighlight(1)
-    } else {
-      tabsRef.current.toggleJoinSimilarHighlight(0)
+  const setTabTimer = useCallback((index: number, time: number | string) => {
+    if (turnTimers[index] !== String(time)) {
+      turnTimers[index] = String(time)
+      setTurnTimers([...turnTimers])
     }
-  }, [store.PokerTables.isJoinSimilarInProgress])
+  }, [turnTimers])
 
-  const showTabCards = useRef((tableIndex: number, tableTabCards: string[], duration?: number) => {
-    tabsRef.current.showCards(tableIndex, tableTabCards, duration)
-  }).current
+  const hideTabCards = useCallback((index: number) => {
+    if (cards[index]) {
+      cards[index] = []
+      setCards([...cards])
+    }
+  }, [cards])
 
-  const hideTabCards = useRef((tableIndex: number, duration?: number) => {
-    tabsRef.current.hideCards(tableIndex, duration)
-  }).current
+  const showTabCards = useCallback((index: number, newCards: string[]) => {
+    cards[index] = newCards
+    setCards([...cards])
+  }, [cards])
 
-  const toggleTabTimer = useRef((tableIndex: number, showTimer: boolean, duration?: number) => {
-    tabsRef.current.toggleTurnTimer(tableIndex, showTimer ? 1 : 0, duration)
-  }).current
-
-  const updateTotalPotAmount = useRef((tableIndex: number, totalPotAmount: number, hidePot?: boolean) => {
-    tabsRef.current.updateTotalPotAmount(tableIndex, totalPotAmount, hidePot)
-  }).current
+  const updateTotalPotAmount = useCallback((index: number, amount: string, hidePot: boolean) => {
+    const isHide = hidePot || (amount === '0' || amount === '0BB')
+    const newAmount = isHide ? '' : amount
+    if (pots[index] !== newAmount) {
+      pots[index] = newAmount
+      setPots([...pots])
+    }
+  }, [pots])
 
   useImperativeHandle(ref, () => ({
+    toggleTabTimer,
+    setTabTimer,
     showTabCards,
     hideTabCards,
-    toggleTabTimer,
-    onTabPress,
-    setTabTimer: tabsRef.current.setTabTimer,
-    updateGameId: tabsRef.current.setGameId,
     updateTotalPotAmount,
   }))
 
   return (
     <View style={styles.TableTabs}>
-      <Tabs
-        ref={tabsRef}
-        maximumTabs={maximumTabs}
-        onTabPress={onTabPress}
-        onJoinSimilarPress={handleJoinSimilarTable}
-        openTables={openTables}
-        position={position}
-        onActiveScreenChange={onActiveScreenChange}
-        animationType={animationType}
-        {...rest}
-      />
+      {store.PokerTables.openTables?.map((table, index: number) => {
+        const isActive = String(table.id) === String(store.PokerTables.activeTable?.id)
+        return (
+          <CustomTouchableOpacity onPress={() => onTabPress?.(index)} key={table.id}>
+            <CustomImageBackground
+              style={styles.PokerTableTabsButtonImage}
+              source={isActive ? images.image_table_switch_active : images.image_table_switch_normal}
+              resizeMode={'contain'}
+            >
+              {!cards[index]?.length ? (
+                <CustomText style={styles.PokerTableTabsButtonTitle}>{GameVariants[table.gameId]?.toUpperCase()}</CustomText>
+              ) : (
+                <View style={styles.TabCardsContainer} pointerEvents={'none'}>
+                  {cards[index].map((item, cardIndex) => (
+                    <IconCard
+                      key={item + cardIndex}
+                      card={item}
+                      deck={'tab'}
+                      style={
+                        table.gameId === GAME_ID.HOLD_EM
+                          ? styles.TabCard
+                          : table.gameId === GAME_ID.PLO_6
+                            ? styles.TabCardPLO6
+                            : styles.TabCardPLO
+                      }
+                    />
+                  ))}
+                </View>
+              )}
+
+              {turnTimers[index] ? (
+                <View style={styles.UserTurnNotification}>
+                  <CustomText style={styles.Exclamation}>{turnTimers[index]}</CustomText>
+                </View>
+              ) : null}
+              {pots[index] ? (
+                <View style={styles.ChipContainer}>
+                  <CustomText style={styles.ChipAmount}>{pots[index]}</CustomText>
+                  <CustomImage source={images.image_chip_default} style={styles.Chip} />
+                </View>
+              ) : null}
+            </CustomImageBackground>
+          </CustomTouchableOpacity>
+        )
+      })}
+      {store.PokerTables.openTables?.length <= 2 ? (
+        <CustomTouchableOpacity onPress={onJoinSimilarPress}>
+          <CustomImageBackground
+            style={styles.PokerTableTabsButtonImage}
+            source={images.image_table_switch_normal}
+            resizeMode={'contain'}
+          >
+            {store.PokerTables.isJoinSimilarInProgress ? (
+              <ActivityIndicator size={'small'} />
+            ) : (
+              <>
+                <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
+                <CustomText style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</CustomText>
+              </>
+            )}
+          </CustomImageBackground>
+        </CustomTouchableOpacity>
+      ) : null}
     </View>
   )
 }))

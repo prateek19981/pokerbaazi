@@ -6,7 +6,6 @@ import Animated, {
   useAnimatedRef,
   useAnimatedScrollHandler,
   useAnimatedStyle,
-  useDerivedValue,
   useSharedValue,
 } from 'react-native-reanimated'
 
@@ -39,7 +38,7 @@ const TabScreen = React.memo((props:any) => {
 }, (prevProps, nextProps) => prevProps.isCircular === nextProps.isCircular && prevProps.index === nextProps.index)
 
 export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref) => {
-  const { tabsData, isCircular, renderScreen, renderTabs, onActiveIndexChange } = props
+  const { tabsData, isCircular, renderScreen, TabsComponent, onActiveIndexChange } = props
 
   const isCircularRequired = isCircular && tabsData.length > 1
 
@@ -51,14 +50,9 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   const currentTabsLength = useSharedValue(1, true)
   const activeIndex = useSharedValue(0, true)
 
-  const circularRequired = useSharedValue(false, true)
-
-  const position = useDerivedValue(() => scrollX.value / width)
-
   const tabPositionData = useRef({
     activeIndex: 0,
     initialScrollOffset: 0,
-    isCircularRequired: false,
   }).current
 
   const setActiveTabIndex = useRef((index: number, animated = true) => {
@@ -73,12 +67,18 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
     })
   }).current
 
+  const setTabPositionData = useRef((index: number) => {
+    activeIndex.value = index
+    tabPositionData.activeIndex = index
+    onActiveIndexChange?.(tabPositionData.activeIndex)
+  }).current
+
   const onScrollEvent = useAnimatedScrollHandler({
     onScroll: (event) => {
       scrollX.value = event.contentOffset.x - initialScrollOffset.value
 
       const newIndex = (Math.round(scrollX.value / width) + currentTabsLength.value) % currentTabsLength.value
-      if (circularRequired.value) {
+      if (isCircularRequired) {
 
         const distanceToEdge = Math.abs(scrollX.value % width)
         if (Math.abs(distanceToEdge) <= 2 || Math.abs(width - distanceToEdge) <= 2) {
@@ -108,18 +108,15 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
 
       if (newIndex !== activeIndex.value) {
         activeIndex.value = newIndex
-        runOnJS(onActiveIndexChange)(newIndex)
+        runOnJS(setTabPositionData)(newIndex)
       }
     }
 
-  }, [tabsData.length, isCircular])
+  }, [isCircularRequired])
 
   useEffect(() => {
 
-    tabPositionData.isCircularRequired = isCircular && tabsData.length > 1
-    tabPositionData.initialScrollOffset = tabPositionData.isCircularRequired ? width : 0
-
-    circularRequired.value = tabPositionData.isCircularRequired
+    tabPositionData.initialScrollOffset = isCircularRequired ? width : 0
     initialScrollOffset.value = tabPositionData.initialScrollOffset
 
     if (currentTabsLength.value > tabsData.length) {
@@ -170,7 +167,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
             {isCircularRequired ? <View style={styles.EmptyView} /> : null}
           </Animated.ScrollView>
         </View>
-        {renderTabs({ position, animationType: 'REANIMATED' })}
+        {TabsComponent}
       </>
     )
   }, [tabsData.length])

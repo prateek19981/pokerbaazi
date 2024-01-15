@@ -317,8 +317,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       blocks.dealCards?.current?.dimCards(false, params.userSeatId).catch(onCatch)
     }
 
-    sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot || !gameState?.userSeated)
-
     Promise.all([
       // blocks.dealCards?.current?.openCards(false, userSeats, params.userSeatId),
       blocks.openCards?.current?.open(false, openCards, theme.frontCardType, theme.backCardType),
@@ -408,7 +406,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
               const totalPotAmount = PokerGameUtils.getFormattedGameBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, false)
               const hideTotalPot = gameState?.gameTotalPotAmount === 0
-              sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot || !gameState?.userSeated)
 
               await Promise.all([
                 blocks.bankChips?.current?.updateTotalPotAmount(true, totalPotAmount, hideTotalPot),
@@ -433,29 +430,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       })(`${store.PokerTables.isBBTourneySelected} ${store.PokerTables.isBBCashGameSelected} ${table?.c?.gameState?.gameBigBlind}`)
     })
 
-    const disposer3 = autorun(() => {
-      (async (_) => {
-        const gameState = table?.c?.gameState
-        if (gameState) {
-          const currentUser = gameState?.userSeats.find(user => user.seatId === gameState?.userSeatId)
-          if (currentUser?.cards && currentUser?.cards?.length > 0) {
-            sharedComponents.tabs?.current?.showTabCards(table.tableIndex, currentUser.cards, 0)
-          } else {
-            sharedComponents.tabs?.current?.hideTabCards(table.tableIndex, 0)
-          }
-          if ((gameState?.turnSeatId || gameState?.turnSeatId === 0) && (gameState?.turnSeatId === gameState?.userSeatId)) {
-            sharedComponents.tabs?.current?.toggleTabTimer(table.tableIndex, true, 0)
-          } else {
-            sharedComponents.tabs?.current?.toggleTabTimer(table.tableIndex, false, 0)
-          }
-        }
-      })(`${table.tableIndex}`)
-    })
-
     return () => {
       disposer1()
       disposer2()
-      disposer3()
     }
 
   }, [])
@@ -538,7 +515,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           blocks.bankChips?.current?.reset(shouldAnimateOnReset),
           blocks.rit?.current?.reset(shouldAnimateOnReset),
           blocks.timing?.current?.getByIndex()?.reset(shouldAnimateOnReset),
-          sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, '0', true),
           // Promise.all(blocks.winner?.current?.getAll((winner) => winner.reset(shouldAnimateOnReset)) || []),
           Promise.all(blocks.winner?.current?.getAll()?.map(async (winner) => {
             await winner.reset(shouldAnimateOnReset)
@@ -585,8 +561,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
           table?.setTableClosed(true)
           modals.tourneyMessage?.current?.show({ hideMessage: false, message: translate(`tableTourneyMessages.tableClosed`) })
-          sharedComponents.tabs?.current?.hideTabCards(table.tableIndex, null)
-          sharedComponents.tabs?.current?.toggleTabTimer(table.tableIndex, false, 0)
           modals.handStrengthMeter.current?.hide()
           modals.reJoin?.current?.hide()
           modals.zoomBuyIn?.current?.hide()
@@ -616,9 +590,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
                 if (currentTime === 5)
                   play('timeEnding', true).then(() => {})
-
-                if (sharedComponents.tabs.current)
-                  sharedComponents.tabs?.current?.setTabTimer(table.tableIndex, currentTime)
 
                 if (params.isExtraTimer)
                   blocks.timeExtra?.current?.tick(currentTime)
@@ -1007,7 +978,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         const totalPotAmount = PokerGameUtils.getFormattedGameBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, false)
         const hideTotalPot = params.gameTotalPotAmount === 0
         blocks.bankChips?.current?.updateTotalPotAmount(shouldAnimate, totalPotAmount, hideTotalPot)?.catch(onCatch)
-        sharedComponents.tabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmount, hideTotalPot || !gameState?.userSeated)
       } else if (event === 'table-move-chips-reset') {
         blocks.bankChips?.current?.reset()
       } else if (event === 'table-chat-bubble-show' && !store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll) {
@@ -1077,9 +1047,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-deal-cards-deal-cards') {
         play('cardsDeal').then(() => {})
         const setTableTabCards = () => {
-          if (params.userCards.length) {
-            sharedComponents.tabs?.current?.showTabCards(table.tableIndex, params.userCards, 75)
-          }
+
         }
 
         const userSeats = params.userSeats
@@ -1418,17 +1386,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-deal-making-message-hide') {
         modals.dealMessage?.current?.hide()
       } else if (event === 'table-player-tab-timer-show') {
-        sharedComponents.tabs?.current?.toggleTabTimer(table.tableIndex, true)
         table.setTableTabTimer(true)
       } else if (event === 'table-player-tab-timer-hide') {
-        if (!gameState?.isBuyInOpen) {
-          sharedComponents.tabs?.current?.toggleTabTimer(table.tableIndex, false)
-        }
         table.setTableTabTimer(false)
       } else if (event === 'table-player-tab-cards-show') {
-        sharedComponents.tabs?.current?.showTabCards(table.tableIndex, params.userCards, 75)
       } else if (event === 'table-player-tab-cards-hide') {
-        sharedComponents.tabs?.current?.hideTabCards(table.tableIndex, 75)
       } else if (event === 'table-chat-message') { // Confirm this logic
         const { userId } = store.AuthStore
         if ((userId === params.chatMessage.userId) ||

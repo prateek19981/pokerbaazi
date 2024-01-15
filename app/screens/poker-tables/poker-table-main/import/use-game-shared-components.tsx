@@ -22,8 +22,8 @@ import {
   PokerModalUserInfoRef,
 } from '../../poker-modals'
 
-import { TableTabs } from '../components/table-tabs/table-tabs'
 import { TableTopUpButtonRef } from '../../poker-table-view/components/table-top-up-button/table-top-up-button'
+import { TableTabsRef } from '../components/table-tabs/table-tabs.props'
 
 interface Modal {
   show: (arg1?, arg2?, arg3?) => void
@@ -35,16 +35,6 @@ interface MenuModal{
   show: () => void
   hide: () => void
   exitZoomTable?: () => void
-}
-
-interface Tabs {
-  onTabPress: (index: number) => void
-  toggleTabTimer: (tableIndex: number, showTabTimer, duration?: number) => void
-  showTabCards: (tableIndex: number, showCards: boolean, duration?: number) => void
-  hideTabCards: (tableIndex: number, duration?: number) => void
-  setTabTimer: (tableIndex: number, time: number|string) => void
-  updateGameId: (tableIndex: number, gameId: number) => void
-  updateTotalPotAmount: (tableIndex: number, totalPotAmount: string, hidePot?: boolean) => void
 }
 
 export interface SharedComponentsRef {
@@ -60,7 +50,7 @@ export interface SharedComponentsRef {
   leaderboard: MutableRefObject<PokerModalLeaderboardRef>
   topUp: MutableRefObject<Modal>
   topUpButton: MutableRefObject<TableTopUpButtonRef[]>
-  tabs: MutableRefObject<Tabs>
+  tableTabs: MutableRefObject<TableTabsRef>
   desk: MutableRefObject<any>
   background: MutableRefObject<any>
   commonModal: MutableRefObject<any>
@@ -88,7 +78,7 @@ export const useGameSharedComponents = function() {
     leaderboard: useRef<Modal>(null),
     topUp: useRef<Modal>(null),
     topUpButton: useRef<TableTopUpButtonRef[]>(new Array(3).fill(null)),
-    tabs: useRef<Tabs>(null),
+    tableTabs: useRef<TableTabsRef>(null),
     commonModal: useRef<Modal>(null),
     commonModalTableInfo: useRef<Modal>(null),
     buyIn: useRef<Modal>(null),
@@ -119,8 +109,6 @@ export const useGameSharedComponents = function() {
     </>
   ), [])
 
-  const tableTabs = (props) => <TableTabs ref={componentsRef.tabs} {...props}/>
-
   const hideAllModals = useRef(() => {
     componentsRef.missions?.current?.hide()
     componentsRef.menu?.current?.hide()
@@ -139,7 +127,6 @@ export const useGameSharedComponents = function() {
   return {
     componentsRef,
     modals,
-    tableTabs,
     hideAllModals
   }
 }

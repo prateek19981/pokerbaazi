@@ -33,7 +33,13 @@ const TabScreen = React.memo((props:any) => {
 }, (prevProps, nextProps) => prevProps.isCircular === nextProps.isCircular && prevProps.index === nextProps.index)
 
 export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref) => {
-  const { tabsData, isCircular, renderScreen, renderTabs, onActiveIndexChange } = props
+  const {
+    tabsData,
+    isCircular,
+    renderScreen,
+    onActiveIndexChange,
+    TabsComponent
+  } = props
 
   const isCircularRequired = isCircular && tabsData.length > 1
 
@@ -71,7 +77,6 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
   useEffect(() => {
 
     tabPositionData.initialScrollOffset = isCircularRequired ? width : 0
-
     initialScrollOffset.value = tabPositionData.initialScrollOffset
 
     if (currentTabsLength.value > tabsData.length) {
@@ -91,12 +96,11 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
       offsetX.value = scrollX.value
     })
     .onChange(({ translationX }) => {
-      if (currentTabsLength.value > 1) {
-        const newValue = translationX + offsetX.value
-        if (newValue <= initialScrollOffset.value && newValue >= -(width * currentTabsLength.value)) {
-          scrollX.value = newValue
-        }
-      } })
+      const newValue = translationX + offsetX.value
+      if (newValue <= initialScrollOffset.value && newValue >= -(width * currentTabsLength.value)) {
+        scrollX.value = newValue
+      }
+    })
     .onFinalize(({ velocityX }) => {
       let finalValue = Math.round(scrollX.value / width) * width
       if (Math.abs(velocityX) > 300) {
@@ -107,6 +111,10 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
         }
       }
       scrollX.value = withSpring(finalValue, { velocity: (velocityX * swipeVelocityMultiplier), overshootClamping: true })
+      const newIndex = (Math.round(-(finalValue / width)) + currentTabsLength.value) % currentTabsLength.value
+      if (newIndex !== activeIndex.value) {
+        runOnJS(setTabPositionData)(newIndex)
+      }
     })
   , [isCircularRequired])
 
@@ -135,11 +143,6 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
             lastTab.value = 0
           }
         }
-      }
-
-      const newIndex = (Math.round(-(scrollX.value / width)) + currentTabsLength.value) % currentTabsLength.value
-      if (newIndex !== activeIndex.value) {
-        runOnJS(setTabPositionData)(newIndex)
       }
     }, [isCircularRequired])
 
@@ -184,7 +187,7 @@ export const CustomTabViewComponent = forwardRef((props: CustomTabViewProps, ref
             </Animated.View>
           </GestureDetector>
         </View>
-        {renderTabs({ position: activeIndex, animationType: 'REANIMATED' })}
+        {TabsComponent}
       </>
     )
   }, [tabsData.length])

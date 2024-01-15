@@ -267,8 +267,8 @@ export const images = {
   'image_cup': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/cup.png')),
   'image_first_prize': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/first-prize-icon.webp')),
   'image_next_prize': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/next-prize-icon.webp')),
-  'image_table_switch_active': getSource(require('../../screens/poker-tables/poker-table-main/components/tabs/assets/table-switch-active.png')),
-  'image_table_switch_normal': getSource(require('../../screens/poker-tables/poker-table-main/components/tabs/assets/table-switch-normal.png')),
+  'image_table_switch_active': getSource(require('../../screens/poker-tables/poker-table-main/components/table-tabs/assets/table-switch-active.png')),
+  'image_table_switch_normal': getSource(require('../../screens/poker-tables/poker-table-main/components/table-tabs/assets/table-switch-normal.png')),
 
   'image_leaderboard_daily_winnings_banner': getSource(require('../../components/leaderboard-daily-winnings/assets/banner-icon.png')),
   'image_leaderboard_daily_winnings_no_winning': getSource(require('../../components/leaderboard-daily-winnings/assets/no-winnings.png')),

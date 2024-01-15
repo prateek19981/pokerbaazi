@@ -2,9 +2,13 @@ import { StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
-export const styles = StyleSheet.create({
+const CHIP_SIZE = 10
+const CHIP_HEIGHT = 14
+const CHIP_WIDTH = 52
 
+export const styles = StyleSheet.create({
   TableTabs: {
+    height: 42,
     position: 'absolute',
     top: Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop || 6,
     left: 55,
@@ -15,111 +19,114 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.transparent,
     zIndex: 2,
   },
-  Button: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center'
-  },
-  PokerTableTabsButton: {
-    width: 104 * Device.tableScale,
-    height: 72 * Device.tableScale,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginHorizontal: -13 * Device.tableScale,
-  },
-
-  JoinSimilarTableTabButton: {
-    position: 'absolute',
-    width: 104 * Device.tableScale,
-    height: 72 * Device.tableScale,
-    alignItems: 'center',
-    justifyContent: 'center',
-    right: 0,
-  },
-  JoinSimilarSubContainer: {
-    position: 'absolute',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
 
   PokerTableTabsButtonImage: {
-    position: 'absolute',
-    width: '100%',
-    height: '100%',
-  },
+    width: 80,
+    height: 34,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginHorizontal: 2,
+  } as ViewStyle,
 
   PokerTableTabsButtonTitle: {
-    height: 26 * Device.tableScale,
-    lineHeight: 30 * Device.tableScale,
-    color: colors.palette.whiteFF,
-    fontSize: 12 * Device.tableScale,
-  },
-
-  TabsButtonTitleWithCards: {
     position: 'absolute',
-    height: 26 * Device.tableScale,
-    lineHeight: 30 * Device.tableScale,
     color: colors.palette.whiteFF,
-    fontSize: 12 * Device.tableScale,
-  },
+    fontSize: 12,
+    includeFontPadding: false,
+    width: '100%',
+    textAlign: 'center',
+    fontFamily: fonts.medium,
+  } as TextStyle,
 
-  PokerTableTabsButtonJoinTitle: {
-    lineHeight: 10 * Device.tableScale,
-    color: colors.palette.whiteFF,
-    fontSize: 10 * Device.tableScale,
-    paddingLeft: 6 * Device.tableScale,
-  },
+  TabCardsContainer: {
+    position: 'absolute',
+    flexDirection: 'row',
+    paddingEnd: 2,
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
 
-  PokerTableTabsButtonJoinIcon: {
-    color: colors.palette.whiteFF,
-    lineHeight: 14 * Device.tableScale,
-    fontSize: 14 * Device.tableScale,
-  },
+  TabCard: {
+    width: 17,
+    borderColor: colors.palette.greyDivider,
+  } as ViewStyle,
+
+  TabCardPLO: {
+    width: 14,
+    marginRight: -1.5,
+    borderColor: colors.palette.greyDivider,
+  } as ViewStyle,
+
+  TabCardPLO6: {
+    width: 14,
+    marginRight: -2.5,
+    borderColor: colors.palette.greyDivider,
+  } as ViewStyle,
 
   Exclamation: {
     color: colors.palette.whiteFF,
-    fontSize: 13 * Device.tableScale,
+    fontSize: 13,
     fontFamily: fonts.regular,
-    padding: 1,
+    textAlign: 'center',
+    includeFontPadding: false
   } as TextStyle,
 
   UserTurnNotification: {
     position: 'absolute',
-    left: 75 * Device.tableScale,
-    width: 16 * Device.tableScale,
-    height: 16 * Device.tableScale,
-    top: 20 * Device.tableScale,
+    width: 20,
+    height: 20,
+    top: -6,
+    right: -6,
     backgroundColor: colors.palette.redCC0,
     borderRadius: 500,
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
 
-  TabCardsContainer: {
+  ChipContainer: {
+    position: 'absolute',
+    bottom: (CHIP_HEIGHT / 2) * -1,
     flexDirection: 'row',
-    justifyContent: 'center',
+    overflow: 'hidden',
     alignItems: 'center',
-    paddingHorizontal: 4 * Device.tableScale,
-    paddingTop: 4 * Device.tableScale,
-    marginLeft: -6 * Device.tableScale,
-  } as ViewStyle,
+    borderRadius: CHIP_HEIGHT / 2,
+    height: CHIP_HEIGHT,
+    width: CHIP_WIDTH,
+    padding: (CHIP_HEIGHT - CHIP_SIZE) / 2,
+  },
 
-  TabCard: {
-    width: 16 * Device.tableScale,
-    borderRadius: 2 * Device.tableScale,
-    // marginHorizontal: 1.5 * Device.tableScale,
-    marginRight: -6 * Device.tableScale,
-    borderWidth: Device.tableScale,
-    borderColor: colors.palette.greyDivider,
-  } as ViewStyle,
+  ChipAmount: {
+    position: 'absolute',
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    lineHeight: 12,
+    fontFamily: fonts.regular,
+    paddingLeft: CHIP_SIZE,
+    height: CHIP_HEIGHT,
+    width: CHIP_WIDTH,
+    borderRadius: CHIP_HEIGHT / 2,
+    borderWidth: 0.5,
+    borderColor: colors.palette.blue31,
+    backgroundColor: colors.palette.blackT80,
+  },
 
-  LoaderBlockStyle: {
-    backgroundColor: colors.palette.white,
-  } as ViewStyle,
+  Chip: {
+    height: CHIP_SIZE,
+    width: CHIP_SIZE,
+    backgroundColor: colors.transparent,
+  },
 
-  LoaderBorderStyle: {
-    borderColor: colors.palette.white,
-    marginTop: 5
-  } as ViewStyle,
+  PokerTableTabsButtonJoinTitle: {
+    color: colors.palette.whiteFF,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+  },
 
+  PokerTableTabsButtonJoinIcon: {
+    marginTop: -4,
+    fontSize: 12,
+  },
 })

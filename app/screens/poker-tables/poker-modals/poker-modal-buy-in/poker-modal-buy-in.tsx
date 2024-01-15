@@ -835,8 +835,8 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
         }
       }
       gameState.setState({ isBuyInOpen: true })
-      sharedComponents.tabs.current?.toggleTabTimer(tableIndex, true, 75)
-      sharedComponents.tabs.current?.setTabTimer(tableIndex, '!')
+      sharedComponents.tableTabs?.current?.toggleTabTimer(tableIndex, true)
+      sharedComponents.tableTabs?.current?.setTabTimer(tableIndex, '!')
       StatusBar.setHidden(false)
       currGameState.current = gameState
 
@@ -886,7 +886,7 @@ export const PokerModalBuyIn = forwardRef((props: PokerModalBuyInProps, ref) => 
 
     const tableIndex = store.PokerTables.openTables.findIndex((currTable) => currTable === table)
     if (tableIndex >= 0) {
-      sharedComponents.tabs.current?.toggleTabTimer(tableIndex, false, 75)
+      sharedComponents.tableTabs.current?.toggleTabTimer(tableIndex, false)
     }
     StatusBar.setHidden(true)
     Keyboard.dismiss()

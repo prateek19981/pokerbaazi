@@ -4,7 +4,16 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CustomTouchableOpacity, Icon, ScreenBlockerNew, StatusBar, TABS_TYPE } from '@components'
-import { AppHaptics, Device, Logger, TRACK_EVENTS, trackCustomEventFirebase, checkIsAfter, trackEventCleverTapWithJustExtraParams, parseString } from '@utils'
+import {
+  AppHaptics,
+  checkIsAfter,
+  Device,
+  Logger,
+  parseString,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackEventCleverTapWithJustExtraParams,
+} from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
@@ -12,16 +21,16 @@ import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, LOBBY_ID, TOURNEY_TYPE } from '
 
 import { PokerTableView } from '../poker-table-view/poker-table-view'
 import { PokerTableViewTutorial } from '../poker-table-view-tutorial/poker-table-view-tutorial'
-import { TableStub } from './components/table-stub/table-stub'
 import { useGameSharedComponents } from './import/use-game-shared-components'
 
 import { PokerTableMainProps } from './poker-table-main.props'
 import { styles } from './poker-table-main.styles'
 import { CustomTabView } from '../../../components/custom-tab-view'
 import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
-import { PubSubServiceAdapter, ACTIVE_SERVICE, PUSHER_EVENT_CONSTANTS } from '@services'
+import { ACTIVE_SERVICE, PubSubServiceAdapter, PUSHER_EVENT_CONSTANTS } from '@services'
 import { PortalHost } from '@gorhom/portal'
 import { PokerGameUtils } from './utils'
+import { TableStub, TableTabs } from './components'
 
 export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = observer((props) => {
 
@@ -35,16 +44,6 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   const blockerRef = useRef<ScreenBlockerType>(null)
   const tableTabViewRef = useRef(null)
   const sharedComponents = useGameSharedComponents()
-  // This monitors game table tab switching, tracks in-between-tables state
-  // and supports 60-FPS accuracy. In case user is swiping in-between tables,
-  // two tables will play animations simultaneously, so there is an illusion
-  // of an infinitely playing animations. Once the last pixel of any table
-  // becomes invisible, that table immediately switches into a queued mode.
-  const onActiveScreenChange = useCallback((activeScreens: number[]) => {
-    store.PokerTables.openTables.forEach((table, index) => {
-      table.setForceActive(activeScreens.includes(index))
-    })
-  }, [])
 
   const handleOpenMenu = useCallback(() => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -341,6 +340,12 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     return <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} handleJoinSimilarTable={handleJoinSimilarTable} />
   }).current
 
+  const TabsComponent = useMemo(() => {
+    return !isTutorial ? (
+      <TableTabs ref={sharedComponents.componentsRef.tableTabs} onJoinSimilarPress={handleJoinSimilarTable} handleOpenTable={handleOpenTable} />
+    ) : null
+  }, [])
+
   const tables = useMemo(() => {
     // Commented by Bhupendra Joshi to fix the rendering on tab view without screens
     // Why this commented check is required?
@@ -355,11 +360,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         isCircular={true}
         tabsType={Device.isRelease ? TABS_TYPE.REANIMATED_GESTURE : store.DebuggerStore.selectedTabsType}
         onActiveIndexChange={onActiveIndexChange}
-        renderTabs={
-        isTutorial
-          ? () => null
-          : props => sharedComponents.tableTabs({ ...props, handleOpenTable, onActiveScreenChange, handleJoinSimilarTable })
-        }
+        TabsComponent={TabsComponent}
       />
     )
 

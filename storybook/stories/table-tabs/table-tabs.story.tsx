@@ -6,9 +6,9 @@ import { GameVariants, GameVariantsCards } from '@constants'
 
 import { Story, UseCase } from '../../views'
 
-import { Tabs } from '../../../app/screens/poker-tables/poker-table-main/components/tabs/tabs'
 import { styles } from './table-tabs.styles'
 import { useSharedValue } from 'react-native-reanimated'
+import { TableTabs } from '../../../app/screens/poker-tables/poker-table-main/components'
 
 export const TableTabsStory = () => {
   const tabs = useRef(null)
@@ -62,11 +62,10 @@ export const TableTabsStory = () => {
     <View style={styles.Container}>
       <View style={styles.TabsContainer}>
         <View style={ styles.TabsSubContainer}>
-        <Tabs
+        <TableTabs
           ref={tabs}
-          onTabPress={onTabPress}
+          handleOpenTable={onTabPress}
           onJoinSimilarPress={insertTab}
-          position={position}
         />
         </View>
       </View>
