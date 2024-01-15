@@ -1,11 +1,11 @@
-import React, { memo, useEffect } from 'react'
+import React, { memo } from 'react'
 import { UserInfoProps } from './user-info.props'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
 import { styles } from './user-info.styles'
 import { View } from 'react-native'
 import { getAvatarIcon, images } from '@utils'
 import { useStores } from '@models'
-import { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
+import { FlipInXUp } from 'react-native-reanimated'
 
 const runMeterValues = [0.333, 0.667, 1, 1.333, 1.667]
 
@@ -50,23 +50,6 @@ export const UserInfo = memo((props: UserInfoProps) => {
     runMeterValue = 1,
   } = props
 
-  const runMeterAnimatedValue = useSharedValue(0)
-
-  const runMeterImageStyle = useAnimatedStyle(() => {
-    return {
-      transform: [
-        { scaleX: runMeterAnimatedValue.value },
-        { scaleY: runMeterAnimatedValue.value }
-      ]
-    }
-  })
-
-  useEffect(() => {
-    if (runMeterValue > -1) {
-      runMeterAnimatedValue.value = withSpring(1, { duration: 300 })
-    }
-  }, [runMeterValue])
-
   return (
     <View style={styles.Container}>
       <View style={styles.UserAvatarInfoContainer}>
@@ -83,7 +66,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
           <View style={styles.UsernameContainer}>
             <CustomFastText style={styles.UserDetailText}>{username}</CustomFastText>
             <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
-              <ReanimatedCustomImage source={getRunMeterImage(runMeterValue)} style={[styles.RunMeterImage, runMeterImageStyle]} />
+              {runMeterValue > -1 ? <ReanimatedCustomImage source={getRunMeterImage(runMeterValue)} style={styles.RunMeterImage} entering={FlipInXUp.springify()} /> : null}
             </CustomTouchableOpacity>
           </View>
           <View style={styles.StakesContainer}>

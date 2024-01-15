@@ -15,6 +15,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderWidth: 1,
     borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
     borderRadius: 16,
+    borderCurve: 'continuous',
   } as ViewStyle,
 
   CardTopContainer: {
@@ -28,6 +29,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardTopContainerNoBottom: {
     borderRadius: 16,
+    borderCurve: 'continuous',
   } as ViewStyle,
 
   TournamentImage: {
@@ -138,6 +140,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   TournamentTimeStatusView: {
     height: 30,
     borderRadius: 6,
+    borderCurve: 'continuous',
     borderWidth: 1,
     justifyContent: 'center',
     alignContent: 'space-between',

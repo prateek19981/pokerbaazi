@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
     height: BADGE_HEIGHT,
     width: PLAYER_WIDTH,
     borderRadius: 6 * Device.tableScale,
+    borderCurve: 'continuous',
     borderWidth: 1.3 * Device.tableScale,
     borderColor: colors.palette.grey70,
     alignItems: 'center',

@@ -12,6 +12,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderWidth: 1,
       borderColor: isDark ? colors.palette.black0E : colors.palette.greyE9E,
       borderRadius: 16,
+      borderCurve: 'continuous',
     } as ViewStyle,
 
     GameTypeBadge: {
@@ -24,6 +25,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       width: 64,
       justifyContent: 'center',
       borderRadius: 2,
+      borderCurve: 'continuous',
     } as ViewStyle,
 
     GameTypeBadgeText: {
@@ -38,6 +40,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 14,
       paddingTop: 12,
       borderRadius: 8,
+      borderCurve: 'continuous',
     } as ViewStyle,
 
     CenterSpacedRow: {
@@ -71,6 +74,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     IconRowWrapperBuyIn: {
       backgroundColor: colors.palette.green04,
       borderRadius: 4,
+      borderCurve: 'continuous',
       width: 70,
       height: 24,
       justifyContent: 'center',

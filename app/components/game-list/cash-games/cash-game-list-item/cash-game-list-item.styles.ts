@@ -11,6 +11,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
     borderRadius: CARD_BORDER_RADIUS,
+    borderCurve: 'continuous',
     height: CARD_HEIGHT,
     marginHorizontal: CARD_MARGIN_HORIZONTAL,
     marginVertical: 12,
@@ -110,6 +111,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: -9,
     left: 16,
     borderRadius: 2,
+    borderCurve: 'continuous',
   } as ViewStyle,
 
   GameTypeBadgeBack: {
@@ -129,6 +131,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: -10,
     left: 14,
     borderRadius: 2,
+    borderCurve: 'continuous',
     overflow: 'hidden',
     elevation: 1000,
     alignItems: 'center',
@@ -146,6 +149,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: -10,
     left: 80,
     borderRadius: 4,
+    borderCurve: 'continuous',
     overflow: 'hidden',
     flexDirection: 'row',
     justifyContent: 'space-evenly',
@@ -232,6 +236,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 30,
     marginVertical: 8,
     borderRadius: 100,
+    borderCurve: 'continuous',
   } as ViewStyle,
 
   ContentValueTag: {
@@ -267,6 +272,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 1,
     borderRadius: 3,
+    borderCurve: 'continuous',
     backgroundColor: colors.palette.green2D,
     alignItems: 'center',
     justifyContent: 'center',
@@ -286,6 +292,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 1,
     borderRadius: 4,
+    borderCurve: 'continuous',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,
@@ -336,6 +343,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BigLabelContainer: {
     backgroundColor: colors.palette.green04,
     borderRadius: 4,
+    borderCurve: 'continuous',
     marginVertical: 6,
     paddingHorizontal: 16
   } as ViewStyle,
@@ -352,6 +360,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   PracticeGameBadge: {
     backgroundColor: colors.palette.red4E,
     borderRadius: 4,
+    borderCurve: 'continuous',
   } as ViewStyle,
 
   PracticeGameBadgeText: {
@@ -376,6 +385,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     bottom: 0,
     right: 0,
     borderRadius: CARD_BORDER_RADIUS,
+    borderCurve: 'continuous',
     position: 'absolute',
     height: '100%',
     width: '100%',
@@ -383,6 +393,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   CardViewGradient: {
     borderRadius: CARD_BORDER_RADIUS,
+    borderCurve: 'continuous',
     resizeMode: "center",
     position: 'absolute',
     flex: 1,
@@ -409,6 +420,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     paddingHorizontal: 4,
     borderRadius: 4,
+    borderCurve: 'continuous',
     alignItems: 'center',
     justifyContent: 'center',
     alignContent: 'center',

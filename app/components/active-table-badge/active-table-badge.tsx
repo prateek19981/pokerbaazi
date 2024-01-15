@@ -49,9 +49,6 @@ const NormalScreens = [
   'MyBadBeatList',
 ]
 
-const showProps = { display: 'flex', style: { position: 'absolute' } }
-const hideProps = { display: 'none', style: { position: 'relative' } }
-
 export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observer(({ onShuffleModal = false, handReplayer = false, style }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -59,7 +56,6 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   const store = useStores()
   const navigation = useNavigation()
 
-  const turnIndicatorRef = useRef(null)
   const translateY = useRef(new Animated.Value(0)).current
   const translateX = useRef(new Animated.Value(0)).current
   const isBadgeOpen = useRef(false) // used for hand player
@@ -141,7 +137,6 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
   }, [])
 
   useEffect(() => {
-    turnIndicatorRef.current?.setNativeProps(isUserTurn ? showProps : hideProps)
     if (handReplayer && isVisible) {
       openBadge()
     }
@@ -174,10 +169,10 @@ export const ActiveTableBadge: FunctionComponent<ActiveTableBadgeProps> = observ
           {activeTablesCount} Active Table{activeTablesCount > 1 && 's'}
         </CustomText>
         <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={14} style={styles.MR11} />
-        <View ref={turnIndicatorRef} style={styles.UserTurnNotification}>
+        {isUserTurn ? <View style={styles.UserTurnNotification}>
           <CustomText style={styles.Exclamation}>!</CustomText>
-        </View>
+        </View> : null}
       </CustomPressable>
     ) : null
-  }, [isVisible, activeTablesCount, showOnShuffleModal])
+  }, [isVisible, activeTablesCount, showOnShuffleModal, isUserTurn])
 })

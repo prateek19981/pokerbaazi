@@ -11,6 +11,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     height: 42,
     borderWidth: 1,
     borderRadius: 8,
+    borderCurve: 'continuous',
     paddingRight: 7,
     borderColor: isDark ? colors.palette.blue1C : colors.palette.greyEDE,
     backgroundColor: isDark ? colors.palette.black00 : colors.palette.greyF5,

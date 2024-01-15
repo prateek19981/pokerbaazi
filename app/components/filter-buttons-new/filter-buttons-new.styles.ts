@@ -29,6 +29,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   OverlayFilterButtonContainer: {
     borderWidth: 1,
     borderRadius: 6.35,
+    borderCurve: 'continuous',
     borderColor: colors.filterInactiveBorderColor,
     flexDirection: 'row',
     alignItems: 'center',
@@ -41,6 +42,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 16,
     height: 16,
     borderRadius: 32,
+    borderCurve: 'continuous',
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
@@ -48,6 +50,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   NumberOfFiltersContainer: {
     backgroundColor: colors.numberOfFiltersBackgroundColor,
     borderRadius: 32,
+    borderCurve: 'continuous',
   } as ViewStyle,
 
   FilterOverlayIconContainer: {
@@ -97,6 +100,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ButtonBorder: {
     borderRadius: 8,
+    borderCurve: 'continuous',
     overflow: 'hidden',
     backgroundColor: colors.filtersButtonBackgroundColor,
     borderWidth: 1,
@@ -156,6 +160,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 16,
     height: 16,
     borderRadius: 32,
+    borderCurve: 'continuous',
     marginLeft: 5,
     justifyContent: 'center',
     alignItems: 'center'

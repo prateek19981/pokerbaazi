@@ -1,6 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
+const RunMeterImageSize = 25
 export const styles = StyleSheet.create({
   Container: {
     marginHorizontal: 12,
@@ -52,7 +53,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    marginTop: 4,
+    marginTop: 2,
   } as ViewStyle,
 
   UsernameContainer: {
@@ -68,11 +69,12 @@ export const styles = StyleSheet.create({
 
   RunMeterImageContainer: {
     marginLeft: 10,
+    height: RunMeterImageSize,
   } as ViewStyle,
 
   RunMeterImage: {
-    width: 20,
-    height: 20,
+    width: RunMeterImageSize,
+    height: RunMeterImageSize,
   },
 
   StakeText: {

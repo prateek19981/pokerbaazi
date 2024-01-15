@@ -57,8 +57,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as TextStyle,
 
     UserTurnNotification: {
-      position: 'relative',
-      display: 'none',
+      position: 'absolute',
       width: 18,
       height: 18,
       top: -5.65,

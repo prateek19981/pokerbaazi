@@ -4,7 +4,7 @@ import { ActivityIndicator, View } from 'react-native'
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, Icon, IconCard } from '@components'
 import { images } from '@utils'
 import { colors } from '@theme'
-import { GAME_ID, GameVariants } from '@constants'
+import { GAME_ID, GameVariantsShort } from '@constants'
 
 import { styles } from './table-tabs.styles'
 import { useStores } from '@models'
@@ -97,7 +97,7 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(forwardRef
               resizeMode={'contain'}
             >
               {!cards[index]?.length ? (
-                <CustomText style={styles.PokerTableTabsButtonTitle}>{GameVariants[table.gameId]?.toUpperCase()}</CustomText>
+                <CustomText style={styles.PokerTableTabsButtonTitle}>{GameVariantsShort[table?.gameId || 1]?.toUpperCase() || ''}</CustomText>
               ) : (
                 <View style={styles.TabCardsContainer} pointerEvents={'none'}>
                   {cards[index].map((item, cardIndex) => (

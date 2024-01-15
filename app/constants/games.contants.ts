@@ -11,6 +11,15 @@ export const GameVariants = {
   '21': 'Super Hold\'em'
 }
 
+export const GameVariantsShort = {
+  '1': 'Hold\'em',
+  '2': '4 PLO',
+  '17': '5 PLO',
+  '18': '6 +',
+  '20': '6 PLO',
+  '21': 'Super'
+}
+
 export const GameVariantsCards = {
   '1': 2,
   '2': 4,

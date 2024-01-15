@@ -60,7 +60,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   TabCardPLO6: {
-    width: 14,
+    width: 13.5,
     marginRight: -2.5,
     borderColor: colors.palette.greyDivider,
   } as ViewStyle,

@@ -16,6 +16,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
   StyleSheet.create({
     Container: {
       borderRadius: CARD_BORDER_RADIUS,
+      borderCurve: 'continuous',
       width: AOF_SVG_WIDTH,
       height: AOF_SVG_HEIGHT,
       marginHorizontal: CARD_MARGIN_HORIZONTAL,
@@ -36,6 +37,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       top: -9,
       left: 16,
       borderRadius: 2,
+      borderCurve: 'continuous',
     } as ViewStyle,
 
     GameTypeBadgeBack: {
@@ -55,6 +57,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       top: -8,
       left: 10,
       borderRadius: 4,
+      borderCurve: 'continuous',
       overflow: 'hidden',
       elevation: 1000,
       alignItems: 'center',
@@ -74,6 +77,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       height: AOF_SVG_HEIGHT,
       overflow: 'visible',
       borderRadius: 8,
+      borderCurve: 'continuous',
     } as ViewStyle,
 
     TopContent: {
@@ -168,6 +172,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     RITBlock: {
       borderRadius: 4,
+      borderCurve: 'continuous',
       borderWidth: 1,
       borderColor: isDark ? colors.palette.black46 : colors.palette.greyCC,
       backgroundColor: isDark ? colors.palette.black27 : colors.palette.whiteEA,
@@ -228,6 +233,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     BigLabelContainer: {
       backgroundColor: colors.palette.green22,
       borderRadius: 4,
+      borderCurve: 'continuous',
       marginVertical: 6,
       paddingHorizontal: 16,
     } as ViewStyle,
@@ -244,6 +250,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     PracticeGameBadge: {
       backgroundColor: colors.palette.red4E,
       borderRadius: 4,
+      borderCurve: 'continuous',
     } as ViewStyle,
 
     PracticeGameBadgeText: {
@@ -267,6 +274,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       bottom: 0,
       right: 0,
       borderRadius: CARD_BORDER_RADIUS,
+      borderCurve: 'continuous',
       position: 'absolute',
       height: '100%',
       width: '100%',
@@ -274,6 +282,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
 
     CardViewGradient: {
       borderRadius: CARD_BORDER_RADIUS,
+      borderCurve: 'continuous',
       resizeMode: 'center',
       position: 'absolute',
       flex: 1,
@@ -297,6 +306,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       flexDirection: 'row',
       paddingHorizontal: 4,
       borderRadius: 4,
+      borderCurve: 'continuous',
       alignItems: 'center',
       justifyContent: 'center',
       alignContent: 'center',
