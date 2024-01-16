@@ -1586,7 +1586,7 @@ PODS:
     - React-RCTText
     - ReactCommon/turbomodule/core
     - Yoga
-  - RNScreens (3.27.0):
+  - RNScreens (3.29.0):
     - React-Core
     - React-RCTImage
   - RNSentry (5.12.0):
@@ -2267,7 +2267,7 @@ SPEC CHECKSUMS:
   RNPDF: 8526c7210ff375c29d2461c51945e2f5480f7b60
   RNPermissions: 495257a1ba3a745dae1e30dbfc7e18f080efa736
   RNReanimated: c5a0074efffd21f4af324e86b19468758fe39fa2
-  RNScreens: 2b19e2471db8a581c83f381f4ea5d43071c9a3bf
+  RNScreens: fa9b582d85ae5d62c91c66003b5278458fed7aaa
   RNSentry: 22ec5cbcdfffeea7fae88695467a3af5f8d94790
   RNShare: 32e97adc8d8c97d4a26bcdd3c45516882184f8b6
   RNSound: 6c156f925295bdc83e8e422e7d8b38d33bc71852
