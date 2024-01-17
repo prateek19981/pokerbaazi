@@ -178,35 +178,37 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
       animationInDuration={250}
       animationOutDuration={250}
       modalStyle={styles.Modal}
-      animatedContainerStyle={styles.ModalContainer}
-      contentContainerStyle={styles.ModalContainer}
+      containerStyle={styles.ModalContainer}
+      contentContainerStyle={styles.MainContainer}
       onModalHide={onModalHide}
       onModalShow={onModalShow}
       enableSwipe={Device.isIOS}
       modalType={ModalType.REANIMATED}
     >
-      {!miniTourneyData.loaded
-        ? <Loader />
-        : <>
-            <View style={styles.InsetTopView}/>
-            {!miniTourneyData.error
-              ? <View style={styles.Container}>
-                  <TourneyHeader tourneyDetails={tourneyDetails} isAddOnAvailable={isAddOnAvailable} gameLevel={gameLevel} prizeList={prizeList} />
-                  <View style={styles.BottomContainer}>
-                    {MiniTourneyTabs}
-                    {SelectedTabData}
+      <View style={styles.FlexOne}>
+        {!miniTourneyData.loaded
+          ? <Loader />
+          : <>
+              <View style={styles.InsetTopView}/>
+              {!miniTourneyData.error
+                ? <View style={styles.Container}>
+                    <TourneyHeader tourneyDetails={tourneyDetails} isAddOnAvailable={isAddOnAvailable} gameLevel={gameLevel} prizeList={prizeList} />
+                    <View style={styles.BottomContainer}>
+                      {MiniTourneyTabs}
+                      {SelectedTabData}
+                    </View>
                   </View>
-                </View>
-              : <GenericErrorLottie
-                  containerStyle={styles.LottieError}
-                  detail={translate(`pokerTable.miniTourneyFailed`)}
-                  lottieSource={images['image_no_results']}
-                  isLottie={false}
-                  isImage={true}
-                />
-            }
-          </>
-      }
+                : <GenericErrorLottie
+                    containerStyle={styles.LottieError}
+                    detail={translate(`pokerTable.miniTourneyFailed`)}
+                    lottieSource={images['image_no_results']}
+                    isLottie={false}
+                    isImage={true}
+                  />
+              }
+            </>
+        }
+      </View>
     </SwipeModal>
   )
 }))

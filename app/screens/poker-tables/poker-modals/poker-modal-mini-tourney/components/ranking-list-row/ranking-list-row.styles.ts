@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   HighlightText: {
-    color: colors.palette.yellow85
+    // color: colors.palette.yellow85
   } as TextStyle,
 
   BountyLabel: {
@@ -77,19 +77,20 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.regular,
     color: colors.palette.white,
-    textAlign: 'center',
+    textAlign: 'left',
   } as TextStyle,
 
   AmountBB: {
     fontSize: 9,
+    color: colors.palette.yellow6D6,
   } as TextStyle,
 
   BustedLabel: {
     flex: 0.25,
-    fontSize: 12,
+    fontSize: 10,
     fontFamily: fonts.regular,
     color: colors.palette.redE85,
-    textAlign: 'center',
+    textAlign: 'left',
   } as TextStyle,
 
   PrizeLabel: {
@@ -111,9 +112,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     height: ITEM_HEIGHT,
-    borderBottomWidth: 0.5,
-    borderBottomColor: colors.palette.grey34,
-    backgroundColor: colors.modalBackgroundColor,
+    borderTopWidth: 0.5,
+    borderTopColor: colors.palette.grey34,
+  } as ViewStyle,
+
+  SubContainerSelf: {
+    backgroundColor: colors.palette.blueAFF,
   } as ViewStyle,
 
   SubContainerDisabled: {

@@ -1,6 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { MODAL_WIDTH } from '../../../constants'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const styles = StyleSheet.create({
   ListHeader: {
@@ -147,5 +148,15 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     marginVertical: 30,
     width: MODAL_WIDTH,
+  } as ViewStyle,
+
+  StickyContainer: {
+    position: 'absolute',
+    flex: 1,
+    width: '100%',
+    left: 0,
+    bottom: 0,
+    backgroundColor: colors.palette.blueAFF,
+    paddingBottom: Device.insetBottom ? 10 : 0
   } as ViewStyle,
 })

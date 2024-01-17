@@ -82,6 +82,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   BreakText: {
     marginLeft: 6,
+    marginHorizontal: 6,
     fontSize: 11,
     textAlign: 'left',
     color: colors.palette.white,

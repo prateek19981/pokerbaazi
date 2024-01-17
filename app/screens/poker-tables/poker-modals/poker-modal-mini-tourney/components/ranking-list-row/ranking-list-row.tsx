@@ -81,7 +81,7 @@ export const RankingListRow: FunctionComponent<RankingListRowProps> = memo((prop
   const isFadeOut = !userPrize && isBusted
 
   return (
-    <View style={[styles.SubContainer, isFadeOut && styles.SubContainerDisabled]}>
+    <View style={[styles.SubContainer, isFadeOut && styles.SubContainerDisabled, isHighlight && styles.SubContainerSelf]}>
       <CustomFastText style={[styles.RankLabel, isHighlight && styles.HighlightText]}>{item.rank || '-'}</CustomFastText>
       <CustomFastText numberOfLines={1} style={[styles.UsernameLabel, isHighlight && styles.HighlightText, !showTableIcon && styles.UsernameLabelMoreFlex, userPrize && styles.UsernameLabelLessFlex]}>{item.userName || '-'}</CustomFastText>
       {

@@ -74,9 +74,19 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ModalContainer: {
-    flex: 1,
+    height: Device.screenHeight,
     width: MODAL_WIDTH,
     alignSelf: 'flex-end',
+  } as ViewStyle,
+
+  MainContainer: {
+    width: MODAL_WIDTH,
+    backgroundColor: colors.modalBackgroundColor,
+    height: Device.screenHeight,
+  } as ViewStyle,
+
+  FlexOne: {
+    flex: 1,
   } as ViewStyle,
 
   LottieError: {
