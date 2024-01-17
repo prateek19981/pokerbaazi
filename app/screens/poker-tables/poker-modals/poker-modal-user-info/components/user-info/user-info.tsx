@@ -6,6 +6,7 @@ import { View } from 'react-native'
 import { getAvatarIcon, images } from '@utils'
 import { useStores } from '@models'
 import { FlipInXUp } from 'react-native-reanimated'
+import { Device } from '@baazi-games/rn-utils-device'
 
 const runMeterValues = [0.333, 0.667, 1, 1.333, 1.667]
 
@@ -32,6 +33,8 @@ const getRunMeterImage = (value: number) => {
       return images.image_run_meter_neutral
   }
 }
+
+const CustomImageContainer = Device.isIOS ? ReanimatedCustomImage : CustomImage
 
 export const UserInfo = memo((props: UserInfoProps) => {
 
@@ -66,7 +69,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
           <View style={styles.UsernameContainer}>
             <CustomFastText style={styles.UserDetailText}>{username}</CustomFastText>
             <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
-              {runMeterValue > -1 ? <ReanimatedCustomImage source={getRunMeterImage(runMeterValue)} style={styles.RunMeterImage} entering={FlipInXUp.springify()} /> : null}
+              {runMeterValue > -1 ? <CustomImageContainer source={getRunMeterImage(runMeterValue)} style={styles.RunMeterImage} entering={Device.isIOS ? FlipInXUp.springify() : null} /> : null}
             </CustomTouchableOpacity>
           </View>
           <View style={styles.StakesContainer}>
