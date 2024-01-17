@@ -751,6 +751,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         // show card with animation
         const cardId = userInfo.seatId + e.index * points.numberOfSeats
         const cardRef = cardRefs.current[cardId]
+        cardRef?.setDeck(frontDeckType)
         cardRef?.showCard(e.card, animate, false)
       })
     }
