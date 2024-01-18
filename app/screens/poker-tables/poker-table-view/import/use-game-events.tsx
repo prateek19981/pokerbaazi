@@ -86,11 +86,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       await points.shiftSeats(seatId, animate ? SeatShiftAnimationType.Orbiting : null)
 
       blocks.dealCards?.current.hidePercentage()
-
-      await Promise.all([
-        ...blocks.emoji?.current?.getAll()?.map(emoji => emoji.hide(animate)) as any [],
-        ...blocks.chatBubble?.current?.getAll()?.map(bubble => bubble.hide(animate)) as any []
-      ])
+      blocks.chatBubble?.current?.getAll()?.forEach(bubble => bubble.hide())
+      blocks.emoji?.current?.getAll()?.forEach(emoji => emoji.hide())
 
       if (animate) table.setShiftSeats(2)
 
@@ -958,7 +955,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-chat-bubble-show' && !store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll) {
         // For Voice
         const message = params.chatMessage.path ? `Voice Message ${params.chatMessage.voiceDuration}s` : params.chatMessage.message
-        blocks.chatBubble?.current?.getByIndex(params.chatMessage.seatId)?.show(shouldAnimate, message)?.catch(onCatch)
+        blocks.chatBubble?.current?.getByIndex(params.chatMessage.seatId)?.show(shouldAnimate, message)
       } else if (event === 'table-emoji-show') {
 
         const isSelf = params.emojiSeatId === gameState?.userSeatId
