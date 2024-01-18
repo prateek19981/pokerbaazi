@@ -93,23 +93,12 @@ export const BlockPlayerTutorial = forwardRef((props: BlockPlayerTutorialProps, 
 
   const visibilityValueRef = useRef<boolean>(visibility)
 
-  // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-  // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
   const params = point.params
-  const seatShiftActual = point.seatShiftActual
-  const seatShiftTarget = point.seatShiftTarget
   const seatShiftTimeline = point.seatShiftTimeline
-  const spreadingTimeline = point.spreadingTimeline
 
   const containerStyle = useAnimatedStyle(() => {
 
-    const coords = getPointCoordinates(
-      params.value,
-      seatShiftActual,
-      seatShiftTarget,
-      seatShiftTimeline,
-      spreadingTimeline,
-    )
+    const coords = getPointCoordinates(params.value, seatShiftTimeline)
     const scaleValue = interpolate(scaleProgress.value, [0, 0.3, 1], [1, 1.15, 1])
 
     return Device.isIOS || blocksNotInitialized.value ? {

@@ -4,9 +4,9 @@ import { AppState, AppStateStatus, TextInput, TextInputProps, View } from 'react
 import { styles, TIMING_CUTOFF } from './block-timing.styles'
 import { PlayerPoints } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { ReanimatedLottieView } from '@components'
-import timerLottie from './assets/timer-lottie.json'
+import { CustomLottieView, CustomLottieViewRef } from '@components'
 import { Device } from '@utils'
+import { Lotties } from '@assets'
 
 export interface BlockTimingsProps {
   points: PlayerPoints
@@ -18,10 +18,9 @@ export interface BlockTimingsRef {
   hide: () => void
 }
 
-const TIMER_LOTTIE_FRAMERATE = 60
+const TIMER_LOTTIE_FRAMERATE = 3
 const TIMER_LOTTIE_FRAMES = 60
 const TIMER_LOTTIE_SPEED = (TIMER_LOTTIE_FRAMES / TIMER_LOTTIE_FRAMERATE) * 1000
-const InitialTimerSpeed = 0
 
 const cutoffStyle = { height: TIMING_CUTOFF }
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
@@ -32,8 +31,7 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
   const point = points.timings[0]
 
   const tickCallback = useRef(null)
-  const lottieTimerRef = useRef(null)
-  const timerSpeed = useSharedValue(InitialTimerSpeed, true)
+  const lottieTimerRef = useRef<CustomLottieViewRef>(null)
   const intervalRef = useRef(null)
   const appStateRef = useRef(AppState.currentState)
 
@@ -41,14 +39,9 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
   const visibilityRef = useRef(false)
   const timestampRef = useRef(null)
 
-  const setTimerSpeed = useRef((value) => {
-    timerSpeed.value = value
-  }).current
-
   const stopLottieTimer = useRef(() => {
     lottieTimerRef.current?.pause()
     lottieTimerRef.current?.reset()
-    setTimerSpeed(0)
   }).current
 
   const updateCallback = useRef((value) => {
@@ -86,8 +79,7 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
     const appState = appStateRef.current
     if (appState !== 'active' && nextAppState === 'active' && timestampRef.current !== null && visibilityRef.current) {
       if (timestampRef.current.end > Date.now()) {
-        setTimerSpeed(TIMER_LOTTIE_SPEED / (timestampRef.current.end - Date.now()))
-        lottieTimerRef.current?.play()
+        lottieTimerRef.current?.play(null, null, TIMER_LOTTIE_SPEED / (timestampRef.current.end - Date.now()))
       }
     } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
       stopLottieTimer()
@@ -128,8 +120,7 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
 
     stopLottieTimer()
     if (appStateRef.current === 'active') {
-      setTimerSpeed(TIMER_LOTTIE_SPEED / milliseconds)
-      setTimeout(() => { lottieTimerRef.current?.play() }, 50)
+      setTimeout(() => { lottieTimerRef.current?.play(null, null, TIMER_LOTTIE_SPEED / milliseconds) }, 50)
     }
 
     updateCallback(timingTextValue)
@@ -166,15 +157,13 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
     <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>
       <View style={[styles.Overflow, cutoffStyle]}>
         <AnimatedTextInput style={styles.AmountTextInput} animatedProps={textAnimatedProps} editable={false} underlineColorAndroid={null}/>
-        <ReanimatedLottieView
+        <CustomLottieView
           style={styles.SpinnerLottie}
-          containerStyle={styles.ContainerSpinnerLottie}
           ref={lottieTimerRef}
-          source={timerLottie}
+          source={Lotties.Timer}
           loop={false}
           autoPlay={false}
           resizeMode={'contain'}
-          speed={timerSpeed}
         />
       </View>
     </Animated.View>

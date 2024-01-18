@@ -74,7 +74,7 @@ export const Snackbar = (props: ToastProps) => {
       springConfig={{ mass: 0.5 }}
     >
       <CustomBlurView style={[styles.Container, { borderColor: SnackbarStatusColor[status] }, Device.isAndroid && styles.ContainerAndroid]} pointerEvents={'none'}>
-        <CustomLottieView source={getToasterLottie(status)} autoPlay={true} style={styles.Lottie} containerStyle={styles.LottieContainer} loop={true}/>
+        <CustomLottieView source={getToasterLottie(status)} autoPlay={true} style={styles.Lottie} loop={true}/>
         <View style={[styles.Border, { backgroundColor: SnackbarStatusColor[status] }]} />
         <CustomText style={styles.Message}>{message}</CustomText>
       </CustomBlurView>

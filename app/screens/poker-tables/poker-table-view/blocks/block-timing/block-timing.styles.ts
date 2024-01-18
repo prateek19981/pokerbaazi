@@ -27,14 +27,10 @@ export const styles = StyleSheet.create({
     justifyContent: 'flex-start',
   },
 
-  ContainerSpinnerLottie: {
+  SpinnerLottie: {
     position: 'absolute',
     top: SPINNER_TOP_LEFT,
     left: SPINNER_TOP_LEFT,
-  },
-
-  SpinnerLottie: {
-    position: 'absolute',
     width: SPINNER_WIDTH_HEIGHT,
     height: SPINNER_WIDTH_HEIGHT,
   },

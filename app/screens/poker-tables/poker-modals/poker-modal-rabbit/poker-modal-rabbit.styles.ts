@@ -43,11 +43,8 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
-  TapLottieContainer: {
-    transform: [{ rotate: '180deg' }],
-  } as ViewStyle,
-
   TapLottie: {
+    transform: [{ rotate: '180deg' }],
     width: BUTTON_HEIGHT,
     height: BUTTON_HEIGHT,
   },

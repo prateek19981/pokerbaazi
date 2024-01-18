@@ -5,18 +5,20 @@ import { useSharedValue } from 'react-native-reanimated'
 import {
   BlockBankChips,
   BlockChatsBubble,
+  BlockChatsBubbleRef,
+  BlockDealCardsTutorial,
+  BlockDealersTutorial,
   BlockDetails,
   BlockEmojis,
+  BlockEmojisRef,
   BlockOpenCardsTutorial,
+  BlockPlayersTutorial,
   BlockRit,
-  BlockStatuses,
   BlockTimeExtra,
   BlockTimings,
-  BlockWinners,
-  BlockDealCardsTutorial,
+  BlockTimingsRef,
   BlockUserChipsTutorial,
-  BlockDealersTutorial,
-  BlockPlayersTutorial
+  BlockWinners,
 } from '../blocks'
 import { useStores } from '@models'
 import { Device } from '@utils'
@@ -60,17 +62,16 @@ export const useGameBlocksTutorial = (table: PokerTableView, points: PlayerPoint
     rabbitCards: useRef(null),
     openCards: useRef(null),
     player: useRef(null),
-    timing: useRef(null),
+    timing: useRef<BlockTimingsRef>(null),
     timeExtra: useRef(null),
     winner: useRef(null),
     dealer: useRef(null),
-    chatBubble: useRef(null),
-    emoji: useRef(null),
+    chatBubble: useRef<BlockChatsBubbleRef>(null),
+    emoji: useRef<BlockEmojisRef>(null),
     handStrength: useRef(null),
     winningHand: useRef(null),
     details: useRef(null),
     rit: useRef(null),
-    status: useRef(null),
     handStrengthMeter: useRef(null),
   }
 
@@ -109,16 +110,15 @@ export const useGameBlocksTutorial = (table: PokerTableView, points: PlayerPoint
         {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCardsTutorial ref={blocks.openCards} points={points} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
         {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && <BlockPlayersTutorial ref={blocks.player} points={points} duration={DURATION_BLOCKS} onPress={onPlayerImagePress} blocksNotInitialized={blocksNotInitialized}/>}
         <View style={[styles.Container, styles.Seat]}>
-          {(Device.isRelease || gameTableComponentsConfig.blockTimings) && <BlockTimings ref={blocks.timing} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockTimings) && <BlockTimings ref={blocks.timing} points={points} blocksNotInitialized={blocksNotInitialized}/>}
         </View>
         {(Device.isRelease || gameTableComponentsConfig.blockWinners) && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {(Device.isRelease || gameTableComponentsConfig.blockDealers) && <BlockDealersTutorial ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized}/>}
         {(Device.isRelease || gameTableComponentsConfig.blockBankChips) && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
         {(Device.isRelease || gameTableComponentsConfig.blockDealCards) && <BlockDealCardsTutorial ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} table={table} blocksNotInitialized={blocksNotInitialized} enableCardFan={Device.isRelease ? Device.isAndroid : gameTableComponentsConfig.blockDealCardsFan}/>}
         {(Device.isRelease || gameTableComponentsConfig.blockUserChips) && <BlockUserChipsTutorial ref={blocks.userChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
-        {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
-        {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
-        {(Device.isRelease || gameTableComponentsConfig.blockStatuses) && <BlockStatuses ref={blocks.status} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+        {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized}/>}
+        {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>}
       </View>
     )
   }, [])

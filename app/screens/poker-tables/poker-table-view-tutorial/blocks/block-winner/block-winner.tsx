@@ -1,61 +1,82 @@
-import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useRef } from 'react'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { StyleProp, ViewStyle } from 'react-native'
-import { Device, images, animateTiming } from '@utils'
-import { CustomImage, CustomLottieView, CustomTextInput } from "@components"
+import { animateTiming, Device, images } from '@utils'
+import { CustomFastText, CustomImage, CustomLottieView, CustomLottieViewRef } from '@components'
 import { styles } from './block-winner.styles'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE, Z_INDEX_BLOCKS } from '../../poker-table-view-tutorial.config'
 
-import lottieWinNormal from './assets/winner-lottie.json'
-import lottieWinButton from './assets/win-the-button-lottie.json'
 import { getPointCoordinates } from '../../import/use-game-points-native'
+import { Lotties } from '@assets'
 
 export interface BlockWinnerProps {
   point: FloatingPoint
   duration: DURATION_TYPE
   visible?: boolean
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: Reanimated.SharedValue<boolean>,
   style?: StyleProp<ViewStyle>
 }
 
 export interface BlockWinnerRef {
   show: (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => Promise<void>
   hide: (animate: boolean) => Promise<void>
-  jump: (toSeatId: number, showImmediately?: boolean) => void
   reset: (animate?: boolean) => Promise<void>
 }
+
+export interface WinnerAmountRef {
+  setAmountData: (amountData: { amount: string, isBB: boolean }) => void
+}
+
+const glowSource = images['image_winner_top_glow']
+
+const WinnerAmount = forwardRef((_, ref: Ref<WinnerAmountRef>) => {
+  const [amountData, setAmountData] = useState({
+    amount: '',
+    isBB: false
+  })
+
+  useImperativeHandle(ref, () => ({ setAmountData }))
+
+  return (
+    <CustomFastText style={styles.Amount}>
+      {amountData.amount}{amountData.amount && amountData.isBB ? <CustomFastText style={[styles.Amount, styles.AmountBB]}>BB</CustomFastText> : null}
+    </CustomFastText>
+  )
+})
 
 export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRef<BlockWinnerRef>) => {
 
   const { point, visible = false, blocksNotInitialized, duration: DURATION } = props
 
-  const lottieRef = useRef(null)
-  const glowRef = useRef(null)
-  const containerRef = useRef(null)
-
   const visibility = useSharedValue(visible ? 1 : 0, true)
-  const amountRef = useRef(null)
 
-  const glowSource = images['image_winner_top_glow']
+  const lottieRef = useRef<CustomLottieViewRef>(null)
+  const winnerAmountRef = useRef<any>(null)
+  const [isButton, setIsButton] = useState(false)
 
-  // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-  // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
+  const lottieSource = useMemo(() => {
+    return isButton ? Lotties.WinnerButton : Lotties.Winner
+  }, [isButton])
+
+  const lottieStyle = useMemo(() => {
+    return {
+      transform: [{ scale: isButton ? 0.96 : 1.1 }]
+    } as ViewStyle
+  }, [isButton])
+
+  const parentContainerStyle = useMemo(() => {
+    return {
+      zIndex: isButton ? Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON : Z_INDEX_BLOCKS.WINNER_IMAGE
+    } as ViewStyle
+  }, [isButton])
+
   const params = point.params
-  const seatShiftActual = point.seatShiftActual
-  const seatShiftTarget = point.seatShiftTarget
   const seatShiftTimeline = point.seatShiftTimeline
-  const spreadingTimeline = point.spreadingTimeline
 
   const containerStyle = useAnimatedStyle(() => {
 
-    const coords = getPointCoordinates(
-      params.value,
-      seatShiftActual,
-      seatShiftTarget,
-      seatShiftTimeline,
-      spreadingTimeline,
-    )
+    const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
     return Device.isIOS || blocksNotInitialized.value ? {
       opacity: visibility.value,
@@ -78,71 +99,54 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     lottieRef?.current?.reset()
   }).current
 
-  // Externally exposed methods
-  useImperativeHandle(ref, () => ({
+  const show = useRef(async (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => {
 
-    show: async (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => {
+    setIsButton(isWinTheButton)
 
-      // Sync with player bump animate
-      const delay = DURATION.BANK_CHIPS_WIN_MERGE + DURATION.BANK_CHIPS_WIN_DISTRIBUTE
+    /** Sync with chip distribution **/
+    const delay = DURATION.BANK_CHIPS_WIN_MERGE + DURATION.BANK_CHIPS_WIN_DISTRIBUTE
 
-      amountRef?.current?.setNativeProps({
-        text: `${amount}`,
-        opacity: [0, '0', '0BB'].includes(amount) ? 0 : 1
-      })
+    const isBB = amount.includes('BB')
+    amount = amount.replace('BB', '')
+    if ([0, '0', '0BB'].includes(amount)) {
+      amount = ''
+    }
 
-      resetSpinningState()
+    resetSpinningState()
 
-      lottieRef?.current?.setNativeProps({
-        sourceJson: JSON.stringify(isWinTheButton ? lottieWinButton : lottieWinNormal),
-        transform: [{ scale: isWinTheButton ? 0.96 : 1.25 }],
-      })
+    point.seatId = seatId
 
-      glowRef.current?.setNativeProps({
-        display: isWinTheButton ? 'none' : 'flex',
-        style: { position: isWinTheButton ? 'relative' : 'absolute' }
-      })
+    visibility.value = 0
 
-      containerRef.current?.setNativeProps({
-        zIndex: isWinTheButton ? Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON : Z_INDEX_BLOCKS.WINNER_IMAGE
-      })
+    winnerAmountRef.current?.setAmountData({ isBB, amount })
+    lottieRef?.current?.play()
+    await animateTiming(visibility, 1, animate && { delay, duration: DURATION.WINNER_SHOW })
+    await animateTiming(visibility, 0, { duration: DURATION.WINNER_HIDE, delay: DURATION.WINNER_PARTICLES - DURATION.WINNER_SHOW - delay })
 
-      point.seatId = seatId
+    resetSpinningState()
+  }).current
 
-      visibility.value = 0
+  const hideReset = useRef(async (animate: boolean, duration: number) => {
+    await animateTiming(visibility, 0, animate && { duration })
+    resetSpinningState()
+  }).current
 
-      lottieRef?.current?.play()
-      await animateTiming(visibility, 1, animate && { delay, duration: DURATION.WINNER_SHOW })
-      await animateTiming(visibility, 0, { duration: DURATION.WINNER_HIDE, delay: DURATION.WINNER_PARTICLES - DURATION.WINNER_SHOW - delay })
+  const hide = useRef(async (animate: boolean) => {
+    hideReset(animate, DURATION.WINNER_HIDE)
+  }).current
 
-      resetSpinningState()
+  const reset = useRef(async (animate: boolean) => {
+    hideReset(animate, DURATION.RESET)
+  }).current
 
-    },
-
-    hide: async (animate: boolean) => {
-      await animateTiming(visibility, 0, animate && { duration: DURATION.WINNER_HIDE })
-      resetSpinningState()
-    },
-
-    reset: async (animate = true) => {
-      await animateTiming(visibility, 0, animate && { duration: DURATION.RESET })
-      resetSpinningState()
-    },
-
-    jump: (seatId: number, showImmediately = false) => {
-      point.seatId = seatId
-      if (showImmediately)
-        visibility.value = 1
-    },
-
-  }))
+  useImperativeHandle(ref, () => ({ show, hide, reset }))
 
   return (
-    <Animated.View ref={containerRef} style={[styles.Container, containerStyle]} pointerEvents={'none'}>
-      <CustomTextInput style={styles.Amount} ref={amountRef} editable={false} underlineColorAndroid={null}/>
-      <CustomImage ref={glowRef} style={styles.Backer} resizeMode={'contain'} source={glowSource} />
-      <CustomLottieView style={styles.LottieContainer} ref={lottieRef} source={undefined} loop={true} />
-    </Animated.View>
+    <Reanimated.View style={[styles.Container, parentContainerStyle, containerStyle]} pointerEvents={'none'}>
+      <WinnerAmount ref={winnerAmountRef} />
+      {!isButton ? <CustomImage style={styles.Backer} resizeMode={'contain'} source={glowSource} /> : null}
+      <CustomLottieView ref={lottieRef} style={[styles.LottieContainer, lottieStyle]} source={lottieSource} loop={true} />
+    </Reanimated.View>
   )
 
 })
@@ -151,7 +155,7 @@ export interface BlockWinnersProps {
   ref?: Ref<BlockWinnersRef>,
   duration: DURATION_TYPE
   points: PlayerPoints
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: Reanimated.SharedValue<boolean>,
 }
 
 export interface BlockWinnersRef {

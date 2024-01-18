@@ -7,7 +7,7 @@ import { PokerShuffledSingleSlidingImage } from '../poker-shuffled-sliding-singl
 import Animated, { BounceIn, SlideInLeft, SlideInRight, ZoomIn } from 'react-native-reanimated'
 import { styles } from './poker-shuffled-public-throwable.styles'
 import { useLottieReinit, useTypewriter } from '../../hooks'
-import { getLottieSource } from '../../../../../app/screens/poker-tables/poker-modals/poker-modal-user-info'
+import { getEmojiSource } from '@assets'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 // lottie used
@@ -24,7 +24,7 @@ export const PokerShuffledPublicThrowable = observer(() => {
     mostUsedThrowableIdPercentage,
     mostUsedThrowableId,
   } = store.PokerShuffledStore?.publicData || {}
-  const LottieSource = getLottieSource(mostUsedThrowableId, true)
+  const LottieSource = getEmojiSource(mostUsedThrowableId, true)
   return (
     <View style={styles.PokerShuffledAnimationContainer}>
       {/* background - combination of gradient and screen sliding */}

@@ -13,6 +13,7 @@ module.exports = api => {
     '@utils': './app/utils',
     '@translate': './app/i18n',
     '@constants': './app/constants',
+    '@assets': './app/assets',
   }
 
   const plugins = [

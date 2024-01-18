@@ -39,23 +39,12 @@ export const BlockDealerTutorial = forwardRef((props: BlockDealerTutorialProps, 
   const border = useSharedValue(0, true)
   const scaleBorder = useSharedValue(0, true)
 
-  // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-  // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
   const params = point.params
-  const seatShiftActual = point.seatShiftActual
-  const seatShiftTarget = point.seatShiftTarget
   const seatShiftTimeline = point.seatShiftTimeline
-  const spreadingTimeline = point.spreadingTimeline
 
   const containerStyle = useAnimatedStyle(() => {
 
-    const coords = getPointCoordinates(
-      params.value,
-      seatShiftActual,
-      seatShiftTarget,
-      seatShiftTimeline,
-      spreadingTimeline,
-    )
+    const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
     return Device.isIOS || blocksNotInitialized.value ? {
       opacity: visibility.value,
@@ -75,13 +64,7 @@ export const BlockDealerTutorial = forwardRef((props: BlockDealerTutorialProps, 
 
   const scaleButtonStyle = useAnimatedStyle(() => {
 
-    const coords = getPointCoordinates(
-      params.value,
-      seatShiftActual,
-      seatShiftTarget,
-      seatShiftTimeline,
-      spreadingTimeline,
-    )
+    const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
     return Device.isIOS || blocksNotInitialized.value ? {
       transform: [
@@ -98,13 +81,7 @@ export const BlockDealerTutorial = forwardRef((props: BlockDealerTutorialProps, 
   })
 
   const scaleUpBorder = useAnimatedStyle(() => {
-    const coords = getPointCoordinates(
-      params.value,
-      seatShiftActual,
-      seatShiftTarget,
-      seatShiftTimeline,
-      spreadingTimeline,
-    )
+    const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
     return Device.isIOS || blocksNotInitialized.value ? {
       transform: [

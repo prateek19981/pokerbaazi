@@ -30,7 +30,8 @@
       "@theme": ["./app/theme"],
       "@utils": ["./app/utils"],
       "@translate": ["./app/i18n"],
-      "@constants": ["./app/constants"]
+      "@constants": ["./app/constants"],
+      "@assets": ["./app/assets"]
     }
   },
   "exclude": [

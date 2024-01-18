@@ -42,6 +42,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   LottieContainer: {
+    width: WINNER_SIZE,
+    height: WINNER_SIZE,
     position: 'absolute',
     transform: [{ scale: 1 }],
   },

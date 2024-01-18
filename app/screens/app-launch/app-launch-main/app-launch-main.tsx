@@ -10,9 +10,8 @@ import { colors, initTheme } from '@theme'
 import { useStores } from '@models'
 import { checkAppMaintenance, ErrorHandler, MaintenanceDataInterface } from '@services'
 
-import Loading from '../../poker-tables/poker-modals/poker-modal-user-info/assets/emoji-lotties/emoji-lottie-13.json'
-
 import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
+import { Lotties } from '@assets'
 
 enum SplashTypeEnum {
   VIDEO = 0,
@@ -78,7 +77,7 @@ const CustomAnimationSplash = forwardRef(({ isLock, queueRef, styles, isDark }: 
         <AppLogo pbIcon={isDark ? 'normal' : 'black'} logoStyle={styles.LogoStyle} subTitleStyle={styles.SubLogoText} />
       </Animated.View>
       <Animated.View style={animatedLottieStyle}>
-        <CustomLottieView style={styles.LoadingLottie} source={Loading} autoPlay loop />
+        <CustomLottieView style={styles.LoadingLottie} source={Lotties.Emoji13} autoPlay loop />
       </Animated.View>
     </>
   )

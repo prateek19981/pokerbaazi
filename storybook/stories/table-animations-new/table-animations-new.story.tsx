@@ -1275,9 +1275,9 @@ export const NewTableAnimationStory = (props) => {
         bountyChip.show(animation, messages[seatIndex % 2])
       })
     }
-    const hide = (animation) => {
+    const hide = () => {
       points.seats.forEach((_, seatIndex) => {
-        blocks.chatBubble.current.getByIndex(seatIndex).hide(animation)
+        blocks.chatBubble.current.getByIndex(seatIndex).hide()
       })
     }
 
@@ -1297,7 +1297,7 @@ export const NewTableAnimationStory = (props) => {
             title="Hide"
             titleStyle={styles.TableButtonTitle}
             style={styles.Button}
-            onPress={() => hide(true)}
+            onPress={() => hide()}
             containerStyle={styles.ButtonContainer}
           />
         </View>
@@ -1308,12 +1308,12 @@ export const NewTableAnimationStory = (props) => {
   const EmojiUseCase = () => {
     const show = () => {
       points.seats.forEach((_, seatIndex) => {
-        blocks.emoji.current.getByIndex(seatIndex).show(seatIndex, false)
+        blocks.emoji.current.getByIndex(seatIndex).showEmoji(seatIndex, false)
       })
     }
     const hide = () => {
       points.seats.forEach((_, seatIndex) => {
-        blocks.emoji.current.getByIndex(seatIndex).hide()
+        blocks.emoji.current.getByIndex(seatIndex).reset()
       })
     }
 
@@ -1343,12 +1343,12 @@ export const NewTableAnimationStory = (props) => {
 
   const ThrowObjectUseCase = () => {
     const show = (row, col, objectId) => {
-      blocks.emoji.current.getByIndex(row).throw(col, objectId)
+      blocks.emoji.current.getByIndex(row).throwEmoji(col, objectId)
     }
 
     const hide = () => {
       points.seats.forEach((_, seatIndex) => {
-        blocks.emoji.current.getByIndex(seatIndex).hide()
+        blocks.emoji.current.getByIndex(seatIndex).reset()
       })
     }
 
@@ -1460,8 +1460,8 @@ export const NewTableAnimationStory = (props) => {
         <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockPlayers ref={blocks.players} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
-        <BlockChatsBubble ref={blocks.chatBubble} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
-        <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized} />
+        <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized} />
          {tests.renderButtons()}
       </CustomImageBackground>
     )
@@ -1473,9 +1473,9 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <WinnerUseCase/>
             <OpenCardsUseCase/>
             <DealCardsUseCase/>
-            <WinnerUseCase/>
             <ChipsUseCase/>
             <ChatsBubbleUseCase/>
             <CardsHandStrengthUseCase/>

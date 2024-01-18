@@ -9,7 +9,8 @@ import {
   CylindricalProgressBarStory,
   CylindricalProgressBarWrapperStory,
   FormattingFunctionsStory,
-  GetInstalledAppsStory,
+  FpsCounterStory,
+  GetInstalledAppsStory, LottieJsonStory,
   NewTableAnimationStory,
   Notifications,
   PieChartStory,
@@ -26,6 +27,8 @@ import {
 } from './stories'
 
 export const Stories = [
+  { name: 'JSON Lotties', component: LottieJsonStory },
+  { name: 'Fps Counter', component: FpsCounterStory },
   { name: 'App Review', component: AppReviewStory },
   { name: 'Social Login', component: SocialLoginStory },
   { name: 'Toaster', component: ToasterStory },

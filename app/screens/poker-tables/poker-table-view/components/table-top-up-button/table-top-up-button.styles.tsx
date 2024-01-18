@@ -26,12 +26,9 @@ export const styles = StyleSheet.create({
   TopUpLottie: {
     width: TOP_UP_SIZE,
     height: 100 * Device.tableScale,
-  },
-
-  TopUpLottieContainer: {
     position: 'absolute',
     left: 28 * Device.tableScale,
     transform: [{ rotate: '90deg' }]
-  }
+  },
 
 })

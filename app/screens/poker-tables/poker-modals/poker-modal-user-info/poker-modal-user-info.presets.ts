@@ -58,5 +58,3 @@ export const UserInfoEmojiPreset = {
   ],
 
 }
-
-export * from './assets/emoji-lotties'

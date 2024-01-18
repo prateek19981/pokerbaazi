@@ -1,7 +1,7 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, CustomLottieView, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomLottieView, CustomLottieViewRef, CustomTouchableOpacity } from '@components'
 import { AppHaptics, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 
@@ -27,7 +27,7 @@ export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProp
   const { table, sharedComponents } = props
 
   const [lottieSource, setLottieSource] = useState(undefined)
-  const lottieRef = useRef<CustomLottieView>(null)
+  const lottieRef = useRef<CustomLottieViewRef>(null)
 
   const handleOpenTopUp = useRef(() => {
     const { gameState } = table.c
@@ -75,7 +75,7 @@ export const TableTopUpButton = observer(forwardRef((props: TableTopUpButtonProp
   } else {
     return (
       <CustomTouchableOpacity style={styles.TableTopUpButton} onPress={handleOpenTopUp} testID='game-table-top-up-button'>
-        {lottieSource ? <CustomLottieView ref={lottieRef} source={lottieSource} style={styles.TopUpLottie} containerStyle={styles.TopUpLottieContainer} autoPlay={true} loop={false} speed={1.5} onAnimationFinish={onAnimationFinish}/> : null}
+        {lottieSource ? <CustomLottieView ref={lottieRef} source={lottieSource} style={styles.TopUpLottie} autoPlay={true} loop={false} speed={1.5} onAnimationFinish={onAnimationFinish}/> : null}
         <CustomImage source={images['image_top_up']} style={styles.TopUpIcon} resizeMode={'contain'} />
       </CustomTouchableOpacity>
     )

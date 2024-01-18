@@ -9,7 +9,7 @@ import { colors } from '@theme'
 import { DURATION_TYPE } from '../../../poker-table-view-tutorial/poker-table-view-tutorial.config'
 import { StaticPoint, AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { cards, SHOW_CARD_ICON, DeckType, CardType, cardFans } from '../block-deal-cards/block-deal-cards.assets'
+import { cards, SHOW_CARD_ICON, DeckType, CardType, cardFans } from './block-deal-cards.assets'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
 
@@ -62,13 +62,7 @@ export const BlockHandStrengthTutorial: React.FunctionComponent<BlockHandStrengt
     },
 
     show: async (text: string, isUserCurrent = false, maxWinPercent = false, animate = true) => {
-      const coords = getPointCoordinates(
-        point.params.value,
-        point.seatShiftActual,
-        point.seatShiftTarget,
-        point.seatShiftTimeline,
-        point.spreadingTimeline,
-      )
+      const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
 
       const scale = isUserCurrent ? DEAL_CARD_SCALE_OPEN_USER_CURRENT : DEAL_CARD_SCALE_OPEN
       positionX.value = coords.translateX <= 0
@@ -402,24 +396,13 @@ export const BlockDealCardsTutorial: React.FunctionComponent<BlockDealCardsTutor
     const fanCardOpen = useSharedValue(0, true)
     const fanCardOpenValue = false
 
-    // Starting from reanimated 3.0.2 we should explicitly pass SharedValue/DerivedValue,
-    // as a separate variable. Using a parent object won't work (e.g. points.seatShiftActual).
     const params = point.params
-    const seatShiftActual = point.seatShiftActual
-    const seatShiftTarget = point.seatShiftTarget
     const seatShiftTimeline = point.seatShiftTimeline
-    const spreadingTimeline = point.spreadingTimeline
 
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const style = useAnimatedStyle(() => {
 
-      const coords = getPointCoordinates(
-        params.value,
-        seatShiftActual,
-        seatShiftTarget,
-        seatShiftTimeline,
-        spreadingTimeline,
-      )
+      const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
       const openToggle = interpolate(openProgress.value, [0, 0.5, 1], [1, 0, 1], Extrapolate.CLAMP)
 
@@ -506,13 +489,7 @@ export const BlockDealCardsTutorial: React.FunctionComponent<BlockDealCardsTutor
         const cardRef = cardRefs.current[cardId]
         const point = points.seats[seatId]
 
-        const coords = getPointCoordinates(
-          point.params.value,
-          point.seatShiftActual,
-          point.seatShiftTarget,
-          point.seatShiftTimeline,
-          point.spreadingTimeline,
-        )
+        const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
 
         cardRef.setCard('CB')
         cardRef.setDeck(backDeckType)
@@ -577,13 +554,7 @@ export const BlockDealCardsTutorial: React.FunctionComponent<BlockDealCardsTutor
             const cardRef = cardRefs.current[cardId]
             const point = points.seats[info.seatId]
 
-            const coords = getPointCoordinates(
-              point.params.value,
-              point.seatShiftActual,
-              point.seatShiftTarget,
-              point.seatShiftTimeline,
-              point.spreadingTimeline,
-            )
+            const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
             cardRef?.setPosition({ y: coords.translateY, x: coords.translateX })
             cardRef?.setCard(card)
             if (card && card !== 'CB') {

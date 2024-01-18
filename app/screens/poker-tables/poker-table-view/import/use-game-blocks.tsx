@@ -13,10 +13,12 @@ import {
   BlockDealersRef,
   BlockDetails,
   BlockEmojis,
+  BlockEmojisRef,
   BlockOpenCards,
   BlockPlayerPlaceholder,
   BlockPlayerPlaceholderRef,
   BlockPlayers,
+  BlockPlayersRef,
   BlockRabbitCards,
   BlockRit,
   BlockTimeExtra,
@@ -76,13 +78,13 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
     userChips: useRef<BlockUserChipsRef>(null),
     rabbitCards: useRef(null),
     openCards: useRef(null),
-    player: useRef(null),
+    player: useRef<BlockPlayersRef>(null),
     timing: useRef<BlockTimingsRef>(null),
     timeExtra: useRef(null),
     winner: useRef(null),
     dealer: useRef<BlockDealersRef>(null),
     chatBubble: useRef<BlockChatsBubbleRef>(null),
-    emoji: useRef(null),
+    emoji: useRef<BlockEmojisRef>(null),
     handStrength: useRef(null),
     winningHand: useRef(null),
     details: useRef(null),
@@ -185,7 +187,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
             {(Device.isRelease || gameTableComponentsConfig.blockDealCards) && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} blocksNotInitialized={blocksNotInitialized} enableCardFan={Device.isRelease ? Device.isAndroid : gameTableComponentsConfig.blockDealCardsFan}/>}
           </View>
           {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized}/>}
-          {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>}
         </Animated.View>
       </>
     )

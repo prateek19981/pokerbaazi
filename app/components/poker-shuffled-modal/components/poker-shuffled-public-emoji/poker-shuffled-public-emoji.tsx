@@ -7,7 +7,7 @@ import { PokerShuffledSingleSlidingImage } from '../poker-shuffled-sliding-singl
 import Animated, { BounceIn, SlideInLeft, SlideInRight, ZoomIn } from 'react-native-reanimated'
 import { styles } from './poker-shuffled-public-emoji.styles'
 import { useLottieReinit, useTypewriter } from '../../hooks'
-import { getLottieSource } from '../../../../../app/screens/poker-tables/poker-modals/poker-modal-user-info'
+import { getEmojiSource } from '@assets'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
@@ -26,7 +26,7 @@ export const PokerShuffledPublicEmoji = observer(() => {
     mostUsedEmojiId,
     mostUsedEmojiIdPercentage,
   } = store.PokerShuffledStore?.publicData || {}
-  const LottieSource = getLottieSource(mostUsedEmojiId, true)
+  const LottieSource = getEmojiSource(mostUsedEmojiId, true)
 
   return (
     <View style={styles.PokerShuffledAnimationContainer}>

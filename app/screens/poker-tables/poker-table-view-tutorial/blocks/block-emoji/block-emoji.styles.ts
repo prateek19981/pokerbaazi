@@ -13,4 +13,9 @@ export const styles = {
     zIndex: Z_INDEX_BLOCKS.EMOJI,
   } as ViewStyle,
 
+  EmojiStyle: {
+    height: EMOJI_SIZE,
+    width: EMOJI_SIZE,
+  } as ViewStyle
+
 }

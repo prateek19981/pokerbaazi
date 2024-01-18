@@ -44,11 +44,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 150,
   },
 
-  UserAvatarLottieContainer: {
-    position: 'absolute',
-  },
-
   UserAvatarLottie: {
+    position: 'absolute',
     height: 220,
     width: 220,
   },

@@ -2,14 +2,13 @@ import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useMemo, use
 import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { StyleProp, ViewStyle } from 'react-native'
 import { animateTiming, Device, images } from '@utils'
-import { CustomFastText, CustomImage, CustomLottieView } from '@components'
+import { CustomFastText, CustomImage, CustomLottieView, CustomLottieViewRef } from '@components'
 import { styles } from './block-winner.styles'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
-import lottieWinNormal from './assets/winner-lottie.json'
-import lottieWinButton from './assets/win-the-button-lottie.json'
 import { getPointCoordinates } from '../../import/use-game-points-native'
+import { Lotties } from '@assets'
 
 export interface BlockWinnerProps {
   point: FloatingPoint
@@ -52,12 +51,12 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 
   const visibility = useSharedValue(visible ? 1 : 0, true)
 
-  const lottieRef = useRef<CustomLottieView>(null)
+  const lottieRef = useRef<CustomLottieViewRef>(null)
   const winnerAmountRef = useRef<any>(null)
   const [isButton, setIsButton] = useState(false)
 
   const lottieSource = useMemo(() => {
-    return isButton ? lottieWinButton : lottieWinNormal
+    return isButton ? Lotties.WinnerButton : Lotties.Winner
   }, [isButton])
 
   const lottieStyle = useMemo(() => {

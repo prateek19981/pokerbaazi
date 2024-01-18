@@ -2,8 +2,8 @@ import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } f
 import { ImageBackground, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { Device, images, animateSpring } from '@utils'
-import { CustomImage, CustomLottieView, CustomText, CustomTextInput, CustomTouchableOpacity } from '@components'
+import { animateSpring, Device, images } from '@utils'
+import { CustomImage, CustomLottieView, CustomLottieViewRef, CustomText, CustomTextInput, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 
 import { ModalHandStrengthMeterProps, ModalHandStrengthMeterRef } from './poker-modal-hand-strength-meter.props'
@@ -93,7 +93,8 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     const overlayRef = useRef<any>(null)
     const isRankModalOpen = useRef(false)
     const prvRankIndex = useRef(null)
-    const arrowRankingRef = useRef(null)
+    const arrowRankingRef = useRef<CustomLottieViewRef>(null)
+    const [showArrowRanking, setShowArrowRanking] = useState<boolean>(false)
 
     const translateY = useSharedValue(0)
     const border = useSharedValue(0)
@@ -189,24 +190,21 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       isRankModalOpen.current = !isRankModalOpen.current
     }).current
 
-    const showBorder = (show) => {
-      const toValue = show ? 3 : 0
-      border.value = toValue
-    }
+    const showBorder = useRef((show) => {
+      border.value = show ? 3 : 0
+    }).current
 
     const showOverlay = (show: boolean) => {
       overlayRef?.current?.setNativeProps(show ? selectionEnabledStyle : selectionDisabledStyle)
     }
 
-    const showRankingArrow = () => {
-      arrowRankingRef?.current?.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-      arrowRankingRef?.current.play()
-    }
+    const showRankingArrow = useRef(() => {
+      setShowArrowRanking(true)
+    }).current
 
-    const hideRankingArrow = () => {
-      arrowRankingRef?.current?.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      arrowRankingRef?.current.reset()
-    }
+    const hideRankingArrow = useRef(() => {
+      setShowArrowRanking(false)
+    }).current
 
     const toggleRankModal = (hideModal = false) => {
       if (table.isTutorial) {
@@ -286,14 +284,14 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
             <CustomImage source={images['image_highlighter']} style={styles.Highlighter} resizeMode={'contain'} />
           </ImageBackground>
         )}
-        {table.isTutorial && (
+        {showArrowRanking && (
           <CustomLottieView
             ref={arrowRankingRef}
             style={styles.ArrowRanking}
             source={ArrowRanking}
             resizeMode={'contain'}
             loop={false}
-            autoPlay={false}
+            autoPlay={true}
           />
         )}
       </>

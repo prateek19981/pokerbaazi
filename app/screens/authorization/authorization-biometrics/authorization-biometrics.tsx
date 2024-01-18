@@ -62,7 +62,7 @@ export const AuthorizationBiometrics = observer(() => {
         <CustomText style={styles.WelcomeBackText}>Welcome Back</CustomText>
         <CustomText style={styles.UsernameText}>{userNickname}</CustomText>
         <View style={styles.UserAvatarContainer}>
-          <CustomLottieView containerStyle={styles.UserAvatarLottieContainer} style={styles.UserAvatarLottie} source={require('./assets/avatar-background-lottie.json')} autoPlay loop speed={2} />
+          <CustomLottieView style={styles.UserAvatarLottie} source={require('./assets/avatar-background-lottie.json')} autoPlay loop speed={2} />
           <CustomImage source={avatarImageSource} style={styles.UserAvatar} />
         </View>
       </View>

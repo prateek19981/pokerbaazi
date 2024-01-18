@@ -344,7 +344,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     return !isTutorial ? (
       <TableTabs ref={sharedComponents.componentsRef.tableTabs} onJoinSimilarPress={handleJoinSimilarTable} handleOpenTable={handleOpenTable} />
     ) : null
-  }, [])
+  }, [isTutorial])
 
   const tables = useMemo(() => {
     // Commented by Bhupendra Joshi to fix the rendering on tab view without screens

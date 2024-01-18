@@ -14,7 +14,6 @@ import {
 } from '@components'
 import { Device } from '@baazi-games/rn-utils-device'
 import { useTheme } from '@theme'
-import { SourcePropType } from 'app/components/custom-lottie-view/custom-lottie-view.props'
 import { useNavigation } from '@react-navigation/native'
 import Collapsible from 'react-native-collapsible'
 
@@ -34,7 +33,7 @@ import { useStores } from '@models'
 interface TransactionSummaryProps {
   statusTitle: string
   statusSubTitle: string
-  lottieSource?: SourcePropType
+  lottieSource?: any
   ImageSource: any
   amount: number
   dateTime: string

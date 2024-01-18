@@ -6,6 +6,8 @@
 	<string>$(APP_TYPE)</string>
 	<key>BUILD_TYPE</key>
 	<string>$(BUILD_TYPE)</string>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>

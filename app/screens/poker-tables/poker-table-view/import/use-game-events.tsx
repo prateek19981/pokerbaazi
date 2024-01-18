@@ -87,7 +87,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       blocks.dealCards?.current.hidePercentage()
       blocks.chatBubble?.current?.getAll()?.forEach(bubble => bubble.hide())
-      blocks.emoji?.current?.getAll()?.forEach(emoji => emoji.hide())
+      blocks.emoji?.current?.getAll()?.forEach(emoji => emoji.reset())
 
       if (animate) table.setShiftSeats(2)
 
@@ -962,9 +962,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         const isAllowed = isSelf || (!store.PokerTables.isChatMuteAll && !(params.emojiSeatId === -1 && store.PokerTables.isSpectatorChatMuted))
 
         if (shouldAnimate && params.showOnAllPlayers && gameState?.isTourney) {
-          gameState?.userSeats?.forEach((user) => {
-            blocks.emoji?.current?.getByIndex(user.seatId)?.show(params.emojiId, isSelf)?.catch(onCatch)
-          })
+          gameState?.userSeats?.forEach(user => blocks.emoji?.current?.getByIndex(user.seatId)?.showEmoji(Number(params.emojiId), isSelf))
         } else {
           if (isAllowed) {
             const userSeat = gameState?.userSeats?.find((user) => user.seatId === params.emojiSeatId)
@@ -988,7 +986,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             }
 
             if (shouldAnimate) {
-              blocks.emoji?.current?.getByIndex(params.emojiSeatId)?.show(params.emojiId, isSelf)?.catch(onCatch)
+              blocks.emoji?.current?.getByIndex(params.emojiSeatId)?.showEmoji(Number(params.emojiId), isSelf)
             }
           }
         }
@@ -1485,9 +1483,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         sharedComponents.background.current[table.roomId]?.setNativeProps({ source: tableBackgrounds[`tourneyBackground${tableThemeId}`] })
       } else if (event === 'table-throw-objects-show') {
         if (!shouldAnimate) return null
-        blocks.emoji?.current?.getByIndex(params.fromSeatId)?.throw(params.toSeatId, params.objectId)?.catch(onCatch)
+        blocks.emoji?.current?.getByIndex(params.fromSeatId)?.throwEmoji(params.toSeatId, Number(params.objectId))
       } else if (event === 'table-throw-objects-hide') {
-        blocks.emoji?.current?.getByIndex(params.seatId)?.hide()?.catch(onCatch)
+        blocks.emoji?.current?.getByIndex(params.seatId)?.reset()
       } else if (event === 'table-throw-objects-message') {
         store.ToasterStore.showSnackbar({
           status: SNACKBAR_STATUS.ERROR,
