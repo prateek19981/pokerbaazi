@@ -11,12 +11,12 @@ import {
   appOpenScript,
   Device,
   getTabOptions,
-  hideSplash, mainTabBarListeners,
+  hideSplash,
+  mainTabBarListeners,
   parseBool,
   schoolTabBarListeners,
   TRACK_EVENTS,
   trackCustomEventFirebase,
-  trackEventCleverTap,
 } from '@utils'
 import { colors } from '@theme'
 import { ErrorHandler, Sentry } from '@services'
@@ -71,7 +71,11 @@ const LobbyTabsNavigator = !Device.isFull
   ? null
   : observer((props) => {
     const store = useStores()
-    const updateEnabled = parseBool(store?.AppUpdateStore?.updateInfo?.enabled)
+    const { isBiometricsEnabled, hasUserEnrolledForBiometrics } = store.BiometricsStore
+
+    const updateCount = parseBool(store?.AppUpdateStore?.updateInfo?.enabled)
+      ? (isBiometricsEnabled && !hasUserEnrolledForBiometrics ? 2 : 1)
+      : (isBiometricsEnabled && !hasUserEnrolledForBiometrics ? 1 : 0)
 
     return (
         <>
@@ -86,7 +90,7 @@ const LobbyTabsNavigator = !Device.isFull
             <LobbyTabs.Screen name="Referral" component={Screens.Referral} options={getTabOptions(FooterTabsMain.Referral, null)} listeners={mainTabBarListeners} />
             <LobbyTabs.Screen name="MyCareerTab" component={Device.isRelease ? Screens.LobbyGameProfile : Screens.PokerShots} options={getTabOptions(FooterTabsMain.Career, null)} listeners={mainTabBarListeners} />
             <LobbyTabs.Screen name="Cashier" component={Screens.CashierMain} options={getTabOptions(FooterTabsMain.Cashier, null)} listeners={mainTabBarListeners} />
-            <LobbyTabs.Screen name="More" component={Screens.AppSettingsMain} options={getTabOptions(FooterTabsMain.More, updateEnabled ? 1 : null)} listeners={mainTabBarListeners} />
+            <LobbyTabs.Screen name="More" component={Screens.AppSettingsMain} options={getTabOptions(FooterTabsMain.More, updateCount || null)} listeners={mainTabBarListeners} />
           </LobbyTabs.Navigator>
         </>
     )
