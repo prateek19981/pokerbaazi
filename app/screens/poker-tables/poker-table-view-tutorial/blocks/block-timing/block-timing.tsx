@@ -14,8 +14,8 @@ export interface BlockTimingsProps {
 }
 
 export interface BlockTimingsRef {
-  show: (seatId: number, milliseconds: number, callback: (value: number) => void) => void
-  hide: () => void
+  show: (seatId: number, milliseconds: number, callback: (value: number) => void) => Promise<void>
+  hide: () => Promise<void>
 }
 
 const TIMER_LOTTIE_FRAMERATE = 3
@@ -38,6 +38,10 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
   const timerText = useSharedValue('', true)
   const visibilityRef = useRef(false)
   const timestampRef = useRef(null)
+
+  const isLock = useRef<boolean>(false)
+  const queueRef = useRef<((value: unknown) => void)[]>([])
+  const isWait = () => isLock.current ? new Promise((resolve) => queueRef.current.push(resolve)) : Promise.resolve()
 
   const stopLottieTimer = useRef(() => {
     lottieTimerRef.current?.pause()
@@ -92,21 +96,33 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
     return () => subscription.remove()
   }, [])
 
-  const hide = useRef(() => {
+  const hide = useRef(async () => {
     if (!visibilityRef.current) return
+
+    await isWait()
+
     clearInterval(intervalRef.current)
     intervalRef.current = null
+
+    isLock.current = true
+
     timestampRef.current = null
     timerText.value = ''
     visibilityRef.current = false
     stopLottieTimer()
     tickCallback.current = null
+
+    queueRef.current.forEach(resolve => resolve(true))
+    queueRef.current = []
+    isLock.current = false
   }).current
 
-  const show = useRef((seatId: number, milliseconds: number, callback: (value: number) => void) => {
+  const show = useRef(async (seatId: number, milliseconds: number, callback: (value: number) => void) => {
     if (intervalRef.current !== null && point.seatId === seatId) {
       return
     }
+
+    await isWait()
 
     point.seatId = seatId
 
@@ -118,9 +134,11 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
     visibilityRef.current = false
     tickCallback.current = callback
 
+    isLock.current = true
+
     stopLottieTimer()
     if (appStateRef.current === 'active') {
-      setTimeout(() => { lottieTimerRef.current?.play(null, null, TIMER_LOTTIE_SPEED / milliseconds) }, 50)
+      lottieTimerRef.current?.play(null, null, TIMER_LOTTIE_SPEED / milliseconds)
     }
 
     updateCallback(timingTextValue)
@@ -149,6 +167,10 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
     }, 50)
 
     visibilityRef.current = true
+
+    queueRef.current.forEach(resolve => resolve(true))
+    queueRef.current = []
+    isLock.current = false
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
