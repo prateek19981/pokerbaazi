@@ -11,13 +11,13 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     flex: 1,
-    bottom: FOOTER_HEIGHT + INSET_BOTTOM,
-    paddingBottom: 0,
+    bottom: 0,
     width: Device.screenWidth,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'flex-start',
     paddingHorizontal: 16,
     backgroundColor: colors.palette.red56,
+    height: BAR_HEIGHT,
   } as ViewStyle,
 
   InnerContainer: {
