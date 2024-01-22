@@ -24,15 +24,11 @@ const TotalPotComponent = forwardRef((props: TotalPotProps, ref: Ref<TotalPotRef
   const store = useStores()
 
   const [bank, setBank] = useState(InitialBankData)
-  const bankRef = useRef(InitialBankData)
 
   const updateTotalPotAmount = useRef((amount: string) => {
     const isBB = String(amount).includes('BB')
     const bankAmount = String(amount).replace('BB', '')
-    if (bankRef.current.bankAmount !== bankAmount || bankRef.current.isBB !== isBB) {
-      setBank({ bankAmount, isBB })
-      bankRef.current = { bankAmount, isBB }
-    }
+    setBank({ bankAmount, isBB })
   }).current
 
   const reset = useRef(() => {
@@ -41,7 +37,7 @@ const TotalPotComponent = forwardRef((props: TotalPotProps, ref: Ref<TotalPotRef
 
   useImperativeHandle(ref, () => ({ updateTotalPotAmount, reset }))
 
-  if (!bank.bankAmount) {
+  if (!bank.bankAmount || bank.bankAmount === '0') {
     return null
   }
 
