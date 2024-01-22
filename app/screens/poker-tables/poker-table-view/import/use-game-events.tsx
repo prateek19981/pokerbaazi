@@ -577,6 +577,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           }
         })
 
+        modals.rabbit?.current?.hide()
+        modals.straddle?.current.hide()
+
         blocks.userChips?.current?.reset()
         blocks.bankChips?.current?.reset()
         blocks.dealCards?.current?.reset()
@@ -628,8 +631,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           modals.findingOpponents?.current?.hide()
           blocks.timeExtra?.current?.hide(false)?.catch(onCatch)
           blocks.dealer?.current?.getByIndex()?.hide(false)?.catch(onCatch)
-          modals.rabbit?.current?.hide()
-          modals.straddle?.current.hide()
         }
       } else if (event === 'table-spinner-timing-show') {
         if (params.spinnerInfo.timerTime === 0) return
