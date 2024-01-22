@@ -5,6 +5,7 @@ import { config } from '@config'
 
 import { ErrorHandler } from '@services'
 
+RNSound.setCategory('Ambient', true)
 export const sounds = {
   check: { file: 'player_action_check.mp3', title: 'Check', icon: '', count: 1 },
   fold: { file: 'player_action_fold.mp3', title: 'Fold', icon: '', count: 1 },

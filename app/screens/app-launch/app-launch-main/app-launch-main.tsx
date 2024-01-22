@@ -4,12 +4,11 @@ import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanima
 import RNBootSplash from 'react-native-bootsplash'
 import { useNavigation } from '@react-navigation/native'
 
-import { AppLogo, AppUpdater, CustomLottieView, CustomText, CustomVideo, CustomAudio, initIcons, ProgressBar, ResizeMode, CustomImage } from '@components'
+import { AppLogo, AppUpdater, CustomLottieView, CustomText, CustomVideo, initIcons, ProgressBar, ResizeMode, CustomImage } from '@components'
 import { AndroidUtils, animateTiming, appTrackingTransparency, delay, Device, getCommonParams, PACK_VERSION, initSounds, pushNotificationPermission, Storage, images } from '@utils'
 import { colors, initTheme } from '@theme'
 import { useStores } from '@models'
 import { checkAppMaintenance, ErrorHandler, MaintenanceDataInterface } from '@services'
-
 import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
 import { Lotties } from '@assets'
 
@@ -220,7 +219,6 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     initSounds()
     getCommonParams(true)
     initTheme()
-    CustomAudio.Manager.setAudioModeAsync({ playsInSilentModeIOS: true })
     await store.AuthStore.init()
     appTrackingTransparency()
     pushNotificationPermission()

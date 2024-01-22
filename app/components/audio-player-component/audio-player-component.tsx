@@ -1,7 +1,7 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 import { Easing, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { Audio } from 'expo-av'
+import { Audio, InterruptionModeIOS } from 'expo-av'
 
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -173,3 +173,8 @@ export const CustomAudio = {
   Progress: ProgressComponent,
   Manager: Audio
 }
+
+CustomAudio.Manager.setAudioModeAsync({
+  playsInSilentModeIOS: true,
+  interruptionModeIOS: InterruptionModeIOS.MixWithOthers,
+})
