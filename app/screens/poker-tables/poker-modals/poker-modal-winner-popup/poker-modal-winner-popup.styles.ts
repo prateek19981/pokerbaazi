@@ -68,9 +68,11 @@ export const styles = StyleSheet.create({
     zIndex: 0,
     bottom: Device.isIOS ? 50 : 70,
     width: Device.tableWidth,
+    height: '100%',
   } as ImageStyle,
 
   Trophy: {
+    width: '100%',
     height: 0.35 * Device.screenHeight,
     position: 'absolute',
     zIndex: 0,
@@ -78,6 +80,7 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   Chip: {
+    width: '100%',
     height: 0.35 * Device.screenHeight,
     position: 'absolute',
     zIndex: 0,
@@ -99,6 +102,8 @@ export const styles = StyleSheet.create({
   } as ImageStyle,
 
   SparklesCelebration: {
+    width: '100%',
+    height: '100%',
     bottom: 0.18 * Device.screenHeight,
     position: 'absolute',
   } as ImageStyle,

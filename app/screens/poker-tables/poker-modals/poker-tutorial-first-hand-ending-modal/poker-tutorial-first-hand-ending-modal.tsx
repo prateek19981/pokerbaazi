@@ -8,8 +8,8 @@ import { colors } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
 
-import confettiLottie from './assets/confetti.json'
 import { styles } from './poker-tutorial-first-hand-ending-modal.styles'
+import { Lotties } from '@assets'
 
 interface PokerTutorialFirstHandEndingModalProps {
   table?: any
@@ -102,7 +102,7 @@ export const PokerTutorialFirstHandEndingModal = observer(
           angle={90}
           style={styles.Container}
         >
-          <CustomLottieView style={styles.Confetti} source={confettiLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
+          <CustomLottieView style={styles.Confetti} source={Lotties.TutorialConfetti} resizeMode={'contain'} loop={true} autoPlay={true} />
           <CustomTouchableOpacity style={styles.CloseButtonContainer} onPress={onClosePress}>
             <CustomImage source={images['image_close']} style={styles.CloseButton} />
           </CustomTouchableOpacity>

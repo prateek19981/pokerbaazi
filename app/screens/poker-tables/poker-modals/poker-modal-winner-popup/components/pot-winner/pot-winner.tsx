@@ -4,9 +4,9 @@ import { PotWinnerProps } from './pot-winner.props'
 import { CustomImage, CustomLottieView, CustomText } from '@components'
 import { styles } from '../../poker-modal-winner-popup.styles'
 import { images } from '@utils'
-import Chip from '../../assets/chip.json'
 import { HeaderContainer } from '../header-container/header-container'
 import { WinnerInfoDetails } from '../winner-info-details/winner-info-details'
+import { Lotties } from '@assets'
 
 const PotWinnerComponent: FunctionComponent<PotWinnerProps> = (props) => {
   const { lottieRef, userNickname, avatarImage, winnerData } = props
@@ -25,7 +25,7 @@ const PotWinnerComponent: FunctionComponent<PotWinnerProps> = (props) => {
 
   return (
     <>
-      <CustomLottieView ref={lottieRef} style={styles.Chip} source={Chip} autoPlay={false} loop={false} />
+      <CustomLottieView ref={lottieRef} style={styles.Chip} source={Lotties.WinnerPopupChip} autoPlay={false} loop={false} />
       <View style={styles.CoinsContainer}>
         <CustomImage style={styles.Coins} source={images.image_winner_coins_left} />
         <CustomImage style={styles.Coins} source={images.image_winner_coins_right} />

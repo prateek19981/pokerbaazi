@@ -12,6 +12,7 @@ import { DIALOG_STATE } from '@constants'
 
 import { makeStyles } from './leaderboard-winning-details.styles'
 import { CurrentPromotion } from '../../../leaderboard-components/current-promotion/current-promotion'
+import { Lotties } from '@assets'
 
 interface LeaderboardUserStatsProps {}
 
@@ -115,7 +116,7 @@ export const LeaderboardDetails: FunctionComponent<LeaderboardUserStatsProps> = 
     <View style={styles.WinningDetailsContainer}>
       <View style={styles.TotalWinningContainer}>
         <View style={styles.LottieContainer} >
-          <CustomLottieView style={styles.FileImage} source={require('../../assets/wallet-lottie.json')} autoPlay loop />
+          <CustomLottieView style={styles.FileImage} source={Lotties.LeaderboardWallet} autoPlay loop />
         </View>
         <View style={styles.TotalWinningTextContainer}>
           <CustomText style={styles.TotalWinningText}>₹ {addCommasToNumber(totalEarnings)}</CustomText>

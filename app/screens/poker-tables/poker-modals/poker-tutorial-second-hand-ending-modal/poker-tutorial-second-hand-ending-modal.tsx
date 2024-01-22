@@ -8,8 +8,8 @@ import { images, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
 
-import confettiLottie from './assets/confetti.json'
 import { styles } from './poker-tutorial-second-hand-ending-modal.styles'
+import { Lotties } from '@assets'
 
 interface PokerTutorialSecondHandEndingModalProps {
   table?: any
@@ -98,7 +98,7 @@ export const PokerTutorialSecondHandEndingModal = observer(
           angle={90}
           style={styles.Container}
         >
-          <CustomLottieView style={styles.Confetti} source={confettiLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
+          <CustomLottieView style={styles.Confetti} source={Lotties.TutorialConfetti} resizeMode={'contain'} loop={true} autoPlay={true} />
 
           <CustomTouchableOpacity style={styles.CloseButtonContainer} onPress={onClosePress}>
             <CustomImage source={images['image_close']} style={styles.CloseButton} />

@@ -4,8 +4,6 @@ import { Image, View } from 'react-native'
 import { CustomLottieView, ModalAnimation, ModalType, SwipeModal } from '@components'
 import { colors } from '@theme'
 
-import Celebration from './assets/golden-celebration.json'
-import Rays from './assets/rays.json'
 import { styles } from './poker-modal-winner-popup.styles'
 import { useStores } from '@models'
 import { AudioPlayer, images, Logger, SoundType, TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -20,6 +18,7 @@ import {
 } from './poker-modal-winner-popup.types'
 import { PokerModalWinnerPopupUtils } from './poker-modal-winner-popup.utils'
 import { FooterButton, HandStrengthWinner, PotWinner } from './components'
+import { Lotties } from '@assets'
 
 export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupProps, ref: ForwardedRef<PokerModalWinnerPopupRef>) => {
   const { table } = props
@@ -31,16 +30,12 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   const viewShotRef = useRef(null)
   const trophyRef = useRef(null)
   const chipRef = useRef(null)
-  const sparklesRef = useRef(null)
 
   const [winnerData, setWinnerData] = useState<WinnerDataInterface>(InitialWinnerData)
 
   const { avatarImage, userNickname } = store.AuthStore
 
   const onModalHide = useRef(() => {
-    trophyRef?.current?.reset()
-    chipRef?.current?.reset()
-    sparklesRef?.current?.reset()
     setWinnerData(InitialWinnerData)
   }).current
 
@@ -75,7 +70,6 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
 
       if (handStrength && message) trophyRef?.current?.play()
       if (potAmount) chipRef?.current?.play()
-      sparklesRef?.current?.play()
     }
   }, [winnerData])
 
@@ -117,10 +111,10 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       onModalHide={onModalHide}
     >
       <View>
-        <CustomLottieView ref={sparklesRef} style={styles.SparklesCelebration} source={Celebration} autoPlay={false} loop={false} />
+        <CustomLottieView style={styles.SparklesCelebration} source={Lotties.WinnerPopupGCeleb} autoPlay={true} loop={false} />
         <ViewShot ref={viewShotRef} style={styles.ShareView}>
           <Image style={styles.CongratulationsPopup} source={images.image_winner_congratulations} />
-          <CustomLottieView style={styles.LightsCelebration} source={Rays} autoPlay={true} loop={true} />
+          <CustomLottieView style={styles.LightsCelebration} source={Lotties.WinnerPopupRays} autoPlay={true} loop={true} />
           <WinnerPopup />
         </ViewShot>
         <View style={styles.ActionButtons}>

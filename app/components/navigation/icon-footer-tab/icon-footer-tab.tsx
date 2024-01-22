@@ -7,6 +7,7 @@ import { useTheme } from '@theme'
 import { BottomTabScreens, FooterTabsMain, TabItem } from '@constants'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
+import { Lotties } from '@assets'
 
 interface IconFooterTabProps {
   tabItem: TabItem
@@ -35,21 +36,22 @@ export const IconFooterTab: React.FunctionComponent<IconFooterTabProps> = observ
   let lottieSpeed = 1
   switch (tabItem.key) {
     case FooterTabsMain.Home.key:
-      lottieIcon = isDark ? require('./assets/footer-home-dark.json') : require('./assets/footer-home-light.json')
+      lottieIcon = isDark ? Lotties.FooterHomeDark : Lotties.FooterHomeLight
       lottieSpeed = 1.7
+      lottieStyle = styles.LottieHome
       break
     case FooterTabsMain.More.key:
-      lottieIcon = isDark ? require('./assets/footer-menu-dark.json') : require('./assets/footer-menu-light.json')
+      lottieIcon = isDark ? Lotties.FooterMenuDark : Lotties.FooterMenuLight
       lottieStyle = styles.LottieMore
       lottieSpeed = 4
       break
     case FooterTabsMain.Cashier.key:
-      lottieIcon = isDark ? require('./assets/footer-cashier-dark.json') : require('./assets/footer-cashier-light.json')
+      lottieIcon = isDark ? Lotties.FooterCashierDark : Lotties.FooterCashierLight
       lottieStyle = styles.LottieCashier
       lottieSpeed = 2
       break
     case FooterTabsMain.Referral.key:
-      lottieIcon = require('./assets/footer-refer.json')
+      lottieIcon = Lotties.FooterRefer
       lottieStyle = styles.LottieReferral
       lottieSpeed = 1.5
   }

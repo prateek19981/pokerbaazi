@@ -41,6 +41,11 @@ export const styles = StyleSheet.create({
     zIndex: 1,
   }as ViewStyle,
 
+  Lottie: {
+    width: '100%',
+    height: '100%',
+  },
+
   RewardIcon: {
     width: 24,
     height: 24,

@@ -11,13 +11,13 @@ import { useStores } from '@models'
 
 import { ModalAnimation, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { styles } from './personalised-targets-milestone-achieved-modal.styles'
+import { Lotties } from '@assets'
 
 export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
 
   const navigation = useNavigation()
   const store = useStores()
 
-  const lottieViewRef = useRef(null)
   const timeoutRef = useRef(null)
 
   const { achievedMilestone = {} } = store.AppStateStore
@@ -43,9 +43,6 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
 
   useEffect(() => {
     if (isVisible) {
-      lottieViewRef.current?.pause()
-      lottieViewRef.current?.reset()
-      lottieViewRef.current?.play()
       trackEventCleverTap(TRACK_EVENTS.MILESTONE_ACHIEVED_POPUP_SHOWN, store.AuthStore, {
         milestoneId: achievedMilestone.milestoneId || '',
         targetId: achievedMilestone.targetId || '',
@@ -75,10 +72,11 @@ export const PersonalisedTargetsMilestoneAchievedModal = observer(() => {
     >
       <View style={styles.LottieContainer} pointerEvents={'none'}>
         <CustomLottieView
-          ref={lottieViewRef}
-          source={require('./assets/congrats.json')}
+          source={Lotties.PTargetCongrats}
+          style={styles.Lottie}
           resizeMode={'contain'}
           loop={false}
+          autoPlay={true}
         />
       </View>
       <CustomImageBackground

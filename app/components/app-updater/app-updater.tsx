@@ -15,9 +15,8 @@ import { ProgressBar } from '../progress-bar'
 import { ModalAnimation, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
 import { LoadProgress } from '../load-progress'
 
-import LottieUpdate from './assets/lottie-update.json'
-
 import { makeStyles } from './app-updater.style'
+import { Lotties } from '@assets'
 
 interface UpdateChangeLogProps {
   type: 'modal' | 'screen'
@@ -166,7 +165,7 @@ const ChangeLog = ({ styles, updateInfo, showDebugVersion, isDark, onVersionPres
     return (
       <>
         <CustomTouchableOpacity style={styles.Center} onPress={onVersionPress}>
-          <CustomLottieView style={styles.ImageAvailable} source={LottieUpdate} autoPlay={true} loop={true} />
+          <CustomLottieView style={styles.ImageAvailable} source={Lotties.AppUpdates} autoPlay={true} loop={true} />
         </CustomTouchableOpacity>
         <CustomText style={styles.VersionChangelogTitle}>What's New</CustomText>
         <CustomText style={styles.VersionChangelogSubTitle}>(Current Version - {PACK_VERSION})</CustomText>
