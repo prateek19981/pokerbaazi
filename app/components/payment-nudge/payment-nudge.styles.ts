@@ -17,7 +17,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Timer: {
-    color: colors.inverseBlackWhiteColor,
+    color: colors.palette.white,
     fontSize: 16,
     fontFamily: fonts.medium,
   } as TextStyle,

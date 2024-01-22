@@ -32,7 +32,7 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, is
   const { time, transactionTimedOut, totalSecondsRemaining } = useMemo(() => {
 
     const timestamp = Math.max(Date.now(), currentTimestamp - 1000)
-    const startedTime = getMillis(pendingDeposit?.createdDate)
+    const startedTime = Number(getMillis(pendingDeposit?.createdDate))
     const remainingTime = depositTimeout - (timestamp - startedTime)
     const totalSecondsRemaining = Math.max(Math.round(remainingTime / 1000), 0)
     const seconds = Math.max(totalSecondsRemaining % 60, 0)

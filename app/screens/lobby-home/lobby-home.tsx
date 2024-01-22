@@ -43,7 +43,6 @@ import { CleverTap, getFirebaseNotificationToken } from '@services'
 import { AppLanguage } from '../../models/app-state'
 import { LeaderboardCongratulations } from '../drawer-leaderboard/leaderboard-components'
 import { makeStyles } from './lobby-home.styles'
-import updateLottie from './assets/notification-lottie.json'
 
 const HINDI_LANGUAGE = ['hi_US', 'hi-US', 'hi_IN', 'hi-IN']
 
@@ -112,7 +111,7 @@ const HeaderCenterComponent = React.memo(
 
 const LeftIconComponent = ({ isFocused, styles }) => {
   if (isFocused) {
-    return <CustomLottieView style={styles.LottieView} source={updateLottie} loop={true} autoPlay={true} />
+    return <CustomLottieView style={styles.LottieView} source={require('../../components/toaster/assets/lotties/notification-message.lottie')} loop={true} autoPlay={true} />
   } else {
     return <View style={styles.LottieView} />
   }

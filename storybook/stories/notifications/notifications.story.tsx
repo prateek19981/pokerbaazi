@@ -1,16 +1,20 @@
-import React from 'react'
-import { Text, View } from 'react-native'
-import { CustomImage } from '@components'
-import { Story } from '../../views'
+import React, { useRef, useState } from 'react'
+import { Text, TextInput, View } from 'react-native'
+import { CustomFastText, CustomImage, CustomTextInput, CustomTouchableOpacity } from '@components'
+import { Story, UseCase } from '../../views'
 import { styles } from './notifications.styles'
+import { useStores } from '@models'
+import { colors } from '@theme'
 
 export const Notification = ({ image = false }) => {
   const title = image ? `SERVER MAINTENANCE TILL 9:00 AM` : `Server Maintenance Till 9:00 AM`
   const message = image ? `For a better experience, we will start updating our servers in 30 minutes. We request you to close any active table(s) before time.` : `We are updating our servers for a better gaming experience, because you deserve the best.`
 
+  console.log({ image })
+
   return (
     <View style={styles.Container}>
-      {image && <CustomImage source={{ uri: 'https://pngimg.com/uploads/pokemon/pokemon_PNG129.png' }} style={styles.DangerImage} />}
+      {image && <CustomImage source={{ uri: 'https://pngimg.com/uploads/pokemon/pokemon_PNG129.png' }} resizeMode={'contain'} style={styles.DangerImage} />}
       <View style={image && styles.WithImageView}>
         <Text style={styles.Title}>{title}</Text>
         <Text style={styles.Message}>{message}</Text>
@@ -20,14 +24,72 @@ export const Notification = ({ image = false }) => {
 }
 
 export const Notifications = () => {
+
+  const store = useStores()
+
+  const titleInputRef = useRef<TextInput>(null)
+  const [titleText, onChangeTitleText] = useState<string>('PokerBaazi')
+
+  const descInputRef = useRef<TextInput>(null)
+  const [descText, onChangeDescText] = useState<string>('New Notification')
+
+  const onNotificationPress = (image = false) => {
+    store.ToasterStore.showNotification({
+      title: titleText,
+      description: descText,
+      imageUrl: image ? 'https://web.pokerbaazicdn.com/asset/images/sppe-2.webp' : null,
+      data: '',
+      messageId: '',
+      sentTime: '',
+      duration: 5000000,
+      redirectionData: {},
+    })
+  }
+
   return (
     <Story>
-      <View style={styles.NotificationContainer}>
-        <Notification />
-      </View>
-      <View style={styles.NotificationContainer}>
-        <Notification image />
-      </View>
+      <UseCase text='Notification Without Image'>
+        <View style={styles.NotificationContainer}>
+          <Notification />
+        </View>
+      </UseCase>
+      <UseCase text='Notification With Image'>
+        <View style={styles.NotificationContainer}>
+          <Notification image={true} />
+        </View>
+      </UseCase>
+      <UseCase text='Show Notification'>
+        <View style={styles.NotificationButtons}>
+          <CustomTextInput
+            ref={titleInputRef}
+            multiline={true}
+            autoFocus={false}
+            maxLength={250}
+            style={styles.Input}
+            placeholderTextColor={colors.palette.grey83}
+            onChangeText={onChangeTitleText}
+            value={titleText}
+            underlineColorAndroid={null}
+          />
+          <CustomTextInput
+            ref={descInputRef}
+            multiline={true}
+            autoFocus={false}
+            maxLength={250}
+            style={styles.Input}
+            placeholderTextColor={colors.palette.grey83}
+            onChangeText={onChangeDescText}
+            value={descText}
+            underlineColorAndroid={null}
+          />
+          <CustomTouchableOpacity style={styles.NotificationButton} onPress={() => onNotificationPress(true)}>
+            <CustomFastText style={styles.NotificationText}>Show Notification (Image)</CustomFastText>
+          </CustomTouchableOpacity>
+          <CustomTouchableOpacity style={styles.NotificationButton} onPress={() => onNotificationPress(false)}>
+            <CustomFastText style={styles.NotificationText}>Show Notification</CustomFastText>
+          </CustomTouchableOpacity>
+        </View>
+      </UseCase>
     </Story>
   )
 }

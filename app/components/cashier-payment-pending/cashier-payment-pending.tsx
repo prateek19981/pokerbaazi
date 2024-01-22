@@ -2,10 +2,10 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated'
 
 import { AnimatedIcon, CustomLottieView, CustomReanimatedText, CustomText, Icon, PaymentNudge, ScreenHeader } from '@components'
-import { animateSpring, Device, getMillis, trackEventCleverTap, TRACK_EVENTS } from '@utils'
+import { Device, getMillis, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { DEPOSIT_TIMEOUT, PaymentStatus, STATUS_POLLING_INTERVAL } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -65,7 +65,7 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
       opacity: animationTimeline.value === 0 ? 0 : 1,
       top: 18 + animationTimeline.value * 200,
       right: -12 + animationTimeline.value * (((containerWidth / 2)) - (TIMER_WIDTH / 2) + 12),
-      fontSize: 16 + animationTimeline.value * 30,
+      fontSize: 12 + animationTimeline.value * 30,
     }
   })
 
@@ -156,7 +156,7 @@ export const CashierPaymentPending = observer(() => {
 
     const timestamp = Math.max(Date.now(), currentTimestamp - 1000)
     const startedTime = getMillis(currentPaymentDetail?.createdDate || Date.now())
-    const remainingTime = depositTimeout - (timestamp - startedTime)
+    const remainingTime = depositTimeout - (timestamp - Number(startedTime))
     const totalSecondsRemaining = Math.max(Math.round(remainingTime / 1000), 0)
     const seconds = Math.max(totalSecondsRemaining % 60, 0)
     const minutes = Math.max(Math.floor(totalSecondsRemaining / 60), 0)
@@ -170,7 +170,7 @@ export const CashierPaymentPending = observer(() => {
   const filteredTransactions = useMemo(() => {
     return Object.values(pendingDeposits as any[])
       .filter((pendingDeposit) => !closedTransactionIds.includes(pendingDeposit.txnId) && pendingDeposit.paymentStatus)
-      .sort((p1, p2) => getMillis(p2.createdDate) - getMillis(p1.createdDate))
+      .sort((p1, p2) => Number(getMillis(p2.createdDate)) - Number(getMillis(p1.createdDate)))
   }, [pendingDeposits, closedTransactionIds.length])
 
   const nudgeStyle = useAnimatedStyle(() => {
@@ -220,17 +220,16 @@ export const CashierPaymentPending = observer(() => {
   }, [showPendingTransactionModal, filteredTransactions, homeScreenFocused])
 
   useEffect(() => {
-    (async () => {
-      if (showPendingTransactionModal) {
-        setModalVisible(true)
-        lottieRef.current?.play()
-        animationTimeline.value = 1
-      } else {
-        lottieRef.current?.reset()
-        await animateSpring(animationTimeline, 0, ANIMATION_CONFIG)
-        setModalVisible(false)
-      }
-    })()
+    if (showPendingTransactionModal) {
+      setModalVisible(true)
+      lottieRef.current?.play()
+      animationTimeline.value = 1
+    } else {
+      lottieRef.current?.reset()
+      animationTimeline.value = withSpring(0, ANIMATION_CONFIG, () => {
+        runOnJS(setModalVisible)(false)
+      })
+    }
   }, [showPendingTransactionModal])
 
   // useEffect(() => {

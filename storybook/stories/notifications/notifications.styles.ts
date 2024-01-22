@@ -1,4 +1,4 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
@@ -32,5 +32,30 @@ export const styles = StyleSheet.create({
   },
   WithImageView: {
     width: '85%'
-  }
+  },
+
+  NotificationButtons: {
+    // flexDirection: 'row'
+  } as ViewStyle,
+
+  NotificationButton: {
+    backgroundColor: colors.palette.green04,
+    width: 220,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    borderRadius: 12,
+    marginVertical: 10,
+  } as ViewStyle,
+
+  NotificationText: {
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  Input: {
+    backgroundColor: colors.palette.greyDC,
+    marginVertical: 10,
+  } as TextStyle,
 })
