@@ -1,7 +1,7 @@
 import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
-import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, Icon, IconCard } from '@components'
+import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity, Icon, IconCard } from '@components'
 import { images } from '@utils'
 import { colors } from '@theme'
 import { GAME_ID, GameVariantsShort } from '@constants'
@@ -22,6 +22,13 @@ export interface TabsProps {
   ref: ForwardedRef<TabsRef>
   handleOpenTable: (route: any) => void
   onJoinSimilarPress : () => void
+}
+
+const convertAmountToNonBB = (amount: string) => {
+  return {
+    amount: String(amount).replace('BB', ''),
+    isBB: String(amount).includes('BB')
+  }
 }
 
 export const TableTabs: React.FunctionComponent<TabsProps> = observer(forwardRef((props, ref: Ref<TabsRef>) => {
@@ -69,7 +76,7 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(forwardRef
   }, [cards])
 
   const updateTotalPotAmount = useCallback((index: number, amount: string, hidePot: boolean) => {
-    const isHide = hidePot || (amount === '0' || amount === '0BB')
+    const isHide = hidePot || (amount === '0' || amount === '0BB' || amount === '')
     const newAmount = isHide ? '' : amount
     if (pots[index] !== newAmount) {
       pots[index] = newAmount
@@ -97,7 +104,7 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(forwardRef
               resizeMode={'contain'}
             >
               {!cards[index]?.length ? (
-                <CustomText style={styles.PokerTableTabsButtonTitle}>{GameVariantsShort[table?.gameId || 1]?.toUpperCase() || ''}</CustomText>
+                <CustomFastText style={styles.PokerTableTabsButtonTitle}>{GameVariantsShort[table?.gameId || 1]?.toUpperCase() || ''}</CustomFastText>
               ) : (
                 <View style={styles.TabCardsContainer} pointerEvents={'none'}>
                   {cards[index].map((item, cardIndex) => (
@@ -119,13 +126,16 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(forwardRef
 
               {turnTimers[index] ? (
                 <View style={styles.UserTurnNotification}>
-                  <CustomText style={styles.Exclamation}>{turnTimers[index]}</CustomText>
+                  <CustomFastText style={styles.Exclamation}>{turnTimers[index]}</CustomFastText>
                 </View>
               ) : null}
               {pots[index] ? (
                 <View style={styles.ChipContainer}>
-                  <CustomText style={styles.ChipAmount}>{pots[index]}</CustomText>
                   <CustomImage source={images.image_chip_default} style={styles.Chip} />
+                  <CustomFastText style={styles.ChipAmount}>
+                    {convertAmountToNonBB(pots[index]).amount}
+                    {convertAmountToNonBB(pots[index]).isBB ? <CustomFastText style={[styles.ChipAmount, styles.ChipAmountBB]}>BB</CustomFastText> : null}
+                  </CustomFastText>
                 </View>
               ) : null}
             </CustomImageBackground>
@@ -144,7 +154,7 @@ export const TableTabs: React.FunctionComponent<TabsProps> = observer(forwardRef
             ) : (
               <>
                 <Icon style={styles.PokerTableTabsButtonJoinIcon} name={'addition'} color={colors.palette.whiteFF} />
-                <CustomText style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</CustomText>
+                <CustomFastText style={styles.PokerTableTabsButtonJoinTitle}>Join Similar</CustomFastText>
               </>
             )}
           </CustomImageBackground>

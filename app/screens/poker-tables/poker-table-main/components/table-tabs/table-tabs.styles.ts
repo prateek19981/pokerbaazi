@@ -91,33 +91,35 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     overflow: 'hidden',
     alignItems: 'center',
-    borderRadius: CHIP_HEIGHT / 2,
     height: CHIP_HEIGHT,
     width: CHIP_WIDTH,
     padding: (CHIP_HEIGHT - CHIP_SIZE) / 2,
-  },
-
-  ChipAmount: {
-    position: 'absolute',
-    textAlign: 'center',
-    color: colors.palette.white,
-    fontSize: 10,
-    lineHeight: 12,
-    fontFamily: fonts.regular,
-    paddingLeft: CHIP_SIZE,
-    height: CHIP_HEIGHT,
-    width: CHIP_WIDTH,
     borderRadius: CHIP_HEIGHT / 2,
     borderWidth: 0.5,
     borderColor: colors.palette.blue31,
     backgroundColor: colors.palette.blackT80,
-  },
+  } as ViewStyle,
 
   Chip: {
     height: CHIP_SIZE,
     width: CHIP_SIZE,
     backgroundColor: colors.transparent,
   },
+
+  ChipAmount: {
+    flex: 1,
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.medium,
+    height: CHIP_HEIGHT,
+    width: CHIP_WIDTH,
+  } as TextStyle,
+
+  ChipAmountBB: {
+    fontSize: 8,
+    color: colors.palette.yellow6D6,
+  } as TextStyle,
 
   PokerTableTabsButtonJoinTitle: {
     color: colors.palette.whiteFF,
