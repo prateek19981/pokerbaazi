@@ -3,7 +3,6 @@ import { images } from '@utils'
 import React from 'react'
 import { Pressable, View } from 'react-native'
 import { styles } from './bad-beat-hand-list-header.styles'
-import HeaderAnimation from '../../assets/list_header_animation.mp4'
 
 export type BadBeatType = 'given' | 'received'
 
@@ -23,7 +22,7 @@ export const BadBeatHandListHeader: React.FC<BadBeatHandListHeaderProps> = ({ on
 
   return (
     <View style={styles.Main}>
-      <CustomVideo playInBackground={true} useTextureView={false} disableFocus={true} resizeMode={ResizeMode.COVER} source={HeaderAnimation} shouldPlay isLooping style={styles.VideoPlayer} sendVideoProgressEvent={false} />
+      <CustomVideo playInBackground={true} useTextureView={false} disableFocus={true} resizeMode={ResizeMode.COVER} source={{ uri: images.video_bad_beat_header_anim }} shouldPlay isLooping style={styles.VideoPlayer} sendVideoProgressEvent={false} />
       <Pressable style={styles.ImageContainer} onPress={onGivenPress}>
         <CustomImage resizeMode="contain" source={images[givenImage]} style={givenImageStyle} />
       </Pressable>

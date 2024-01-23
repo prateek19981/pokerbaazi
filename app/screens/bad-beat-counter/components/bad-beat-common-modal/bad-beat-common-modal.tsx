@@ -2,12 +2,20 @@ import React, { useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 import { Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
-import { ModalAnimation, ModalType, SwipeModal } from '@baazi-games/rn-components-swipe-modal'
-
-import { styles } from './bad-beat-common-modal.styles'
-import { CustomImage, CustomImageBackground, CustomPressable, CustomText, CustomVideo } from '@components'
+import {
+  CustomImage,
+  CustomImageBackground,
+  CustomPressable,
+  CustomText,
+  CustomVideo,
+  ModalAnimation,
+  ModalType,
+  SwipeModal,
+} from '@components'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
+
+import { styles } from './bad-beat-common-modal.styles'
 
 interface BadBeatCommonModalProps {}
 
@@ -20,31 +28,31 @@ export const BadBeatCommonModal: React.FC<BadBeatCommonModalProps> = observer(()
 
   const { thumbnail, title, descriptions, videoUrl } = badBeatCommonModalVisibility?.data || {}
 
-  const closeBannerModal = () => {
+  const closeBannerModal = useRef(() => {
     trackEventCleverTap(TRACK_EVENTS.BAD_BEAT_POPUP_CLICKED, store.AuthStore, {}, true, true)
     setBadBeatCommonModalVisibility(false, {})
     setShowVideo(false)
     videoRef?.current?.stopAsync()
-  }
+  }).current
 
-  const onPressVideoPlay = () => {
+  const onPressVideoPlay = useRef(() => {
     setShowVideo(!showVideo)
-  }
+  }).current
 
-  const handleVideoProgress = (e) => {
+  const handleVideoProgress = useRef((e) => {
     if (Device.isAndroid && e.currentTime > e.playableDuration) {
       setShowVideo(false)
     }
-  }
+  }).current
 
-  const handleLoadStart = (e) => {
+  const handleLoadStart = useRef(() => {
     setVideoLoading(true)
-  }
+  }).current
 
-  const handleLoadComplete = (e) => {
+  const handleLoadComplete = useRef(() => {
     setVideoLoading(false)
     videoRef?.current?.playAsync()
-  }
+  }).current
 
   return (
     <SwipeModal
@@ -72,7 +80,7 @@ export const BadBeatCommonModal: React.FC<BadBeatCommonModalProps> = observer(()
             <>
               {
                 videoLoading && (
-                  <View style={[styles.VideoImage, styles.VideoLoader]} resizeMode={'contain'} source={images[thumbnail]}>
+                  <View style={[styles.VideoImage, styles.VideoLoader]}>
                     <ActivityIndicator size="large" />
                   </View>
                 )

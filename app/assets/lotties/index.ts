@@ -86,6 +86,9 @@ export const Lotties = {
   /** Personalised Target */
   PTargetCongrats: require('./dot-lottie/ptarget/ptarget-congrats.lottie'),
 
+  /** Bad Beat */
+  BBCUnlock: require('./dot-lottie/bbc/bbc-unlock.lottie'),
+
   /** Cashier Transactions */
   CashierBonusChest: require('./dot-lottie/cashier/cashier-bonus-chest.lottie'),
   CashierGiftCardError: require('./dot-lottie/cashier/cashier-gift-card-error.lottie'),

@@ -1,4 +1,8 @@
 import { Platform } from 'react-native'
+import { Device } from '@baazi-games/rn-utils-device'
+import { config } from '@config'
+
+const REMOTE_ASSETS_BASE_URL = Device.isRelease ? config.REMOTE_ASSETS_URL : config.REMOTE_ASSETS_URL_STAGING
 
 const getImageSource = (image: any) => {
   if (['android', 'ios'].includes(Platform.OS)) {
@@ -73,9 +77,9 @@ const cardImages = {
 
 export const images = {
   ...cardImages,
-  image_desk_1: getImageSource(require('./assets/desk-1.webp')),
-  image_aof_1: getImageSource(require('./assets/desk-aof-1.webp')),
-  image_zoom_1: getImageSource(require('./assets/desk-zoom-1.webp')),
+  image_desk_1: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-1.webp`),
+  image_aof_1: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-aof-1.webp`),
+  image_zoom_1: getRemoteSource(`${REMOTE_ASSETS_BASE_URL}/table-theme/desks/desk-zoom-1.webp`),
   image_avatar_0: getImageSource(require('./assets/avatar/avatar-6.webp')),
   image_avatar_1: getImageSource(require('./assets/avatar/avatar-1.webp')),
   image_avatar_2: getImageSource(require('./assets/avatar/avatar-2.webp')),

@@ -99,6 +99,8 @@ export const remoteImages = {
   'image_run_score_1.555': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/bad-beat-counter/run-meter/run-score-1.555.webp`),
   'image_bad_beat_video_thumbnail': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/bad-beat-counter/common/bad-beat-video-thumbnail.webp`),
   'image_run_meter_video_thumbnail': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/bad-beat-counter/common/run-meter-video-thumbnail.webp`),
+  'video_bad_beat_counter_anim': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/bad-beat-counter/common/counter-animation.mp4`),
+  'video_bad_beat_header_anim': getRemoteSource(`${APP_STATIC_IMAGE_URL}/assets/bad-beat-counter/common/list-header-animation.mp4`),
 }
 
 export const images = {
@@ -852,14 +854,13 @@ export const images = {
   'heart_empty': getSource(require('../../components/total-amount-bottom-sheet-gst/assets/heart.webp')),
   'heart_empty_dark': getSource(require('../../components/total-amount-bottom-sheet-gst/assets/heart-empty-dark.webp')),
 
-  'image_winner_congratulations': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/congratulation/congratulations_popup.webp')),
-  'image_winner_share': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/share/share.webp')),
-  'image_winner_save_to_gallery': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/save-to-gallery/save_to_gallery.webp')),
-  'image_winner_share_button': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/share-button/share_cta.webp')),
-  'image_winner_supporter_left': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/supporter-left/supporter_left.webp')),
-  'image_winner_supporter_right': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/supporter-right/supporter_right.webp')),
-  'image_winner_coins_left': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/coins-left/coins_left.webp')),
-  'image_winner_coins_right': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/coins-right/coins_right.webp')),
+  'image_winner_congratulations': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/congratulations_popup.webp')),
+  'image_winner_save_to_gallery': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/save_to_gallery.webp')),
+  'image_winner_share': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/share.webp')),
+  'image_winner_supporter_left': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/supporter_left.webp')),
+  'image_winner_supporter_right': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/supporter_right.webp')),
+  'image_winner_coins_left': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/coins_left.webp')),
+  'image_winner_coins_right': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-winner-popup/assets/coins_right.webp')),
 
   // Bad Beat Counter Icons
   'image_bad_beat_hand_info_header_left': getSource(require('../../screens/bad-beat-counter/components/bad-beat-hand-info-card/assets/header_left.webp')),

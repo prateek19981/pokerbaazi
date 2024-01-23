@@ -36,7 +36,7 @@ import { config } from '@config'
 import { AccountStatus, DIALOG_STATE, KycDocStatus, KycPaymentMethods, WithdrawConfig, WithdrawType } from '@constants'
 
 import SummaryIcon from './assets/withdraw-summary.svg'
-import InstantWithdrawIcon from './assets/instant-withdraw-icon.svg'
+import InstantWithdrawIcon from './assets/thurnder-bolt-icon.svg'
 import TDSIcon from './assets/tds-icon.svg'
 import AccountLedgerIcon from './assets/account-ledger.svg'
 
@@ -775,7 +775,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           <CustomScrollView showsVerticalScrollIndicator={false}>
             {isEligibleForDailyFirstFreeWithdrawal && instantWithdrawalAvailableCount > 0 && (
               <CustomLinearGradient colors={introducingGradient} style={styles.IntroducingContainer} useAngle={true} angle={90}>
-                <InstantWithdrawIcon width={9} height={15} />
+                <InstantWithdrawIcon width={12} height={14.5} />
                 <CustomText style={styles.IntroducingText}>
                   {/* {'You get '}<CustomText style={styles.IntroducingSubText}>{'FIRST FREE'}</CustomText> {' instant withdrawal per day'} */}
                   {'Your first instant withdrawal of the day is '}

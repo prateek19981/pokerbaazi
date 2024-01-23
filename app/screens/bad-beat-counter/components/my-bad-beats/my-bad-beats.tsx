@@ -25,10 +25,9 @@ import { Sentry } from '@baazi-games/rn-services-sentry'
 import { useNavigation } from '@react-navigation/native'
 import { AnimatedNumberWithImagesComponent } from '../animated-numbers-with-images'
 import { GIVEN_NUMBER_IMAGES, RECIEVED_NUMBER_IMAGES } from '../../bad-beat-counter.constants'
-import BBCUnlockLottie from './assets/bbc-unlock-lottie.json'
 import Animated, { useAnimatedStyle, useSharedValue, Easing } from 'react-native-reanimated'
 import { BadBeatType } from '../bad-beat-hand-list-header/bad-beat-hand-list-header'
-import CounterVideo from '../../assets/counter_animation.mp4'
+import { Lotties } from '@assets'
 
 interface MyBadBeatProps {}
 
@@ -51,14 +50,14 @@ const UnlockAnimationLottieView = ({ onLottiePlayed, totalBadBeatsGiven, totalBa
 
   return (
     <CustomImageBackground
-      source={images['image_bad_beat_blur_bg']}
+      source={images.image_bad_beat_blur_bg}
       resizeMode={'contain'}
       style={[styles.Container, styles.LottieContainer]}
     >
       <CustomLottieView
         onAnimationFinish={onLottiePlayed}
         style={styles.Lottie}
-        source={BBCUnlockLottie}
+        source={Lotties.BBCUnlock}
         autoPlay={shouldAutoPlayLottie}
         loop={false}
       />
@@ -104,7 +103,7 @@ export const MyBadBeats: React.FC<MyBadBeatProps> = observer(() => {
         <CustomVideo
         ref={videoRef}
         style={styles.Video}
-        source={CounterVideo}
+        source={{ uri: images.video_bad_beat_counter_anim.uri }}
         isLooping={true}
         useNativeControls={false}
         onError={onError}

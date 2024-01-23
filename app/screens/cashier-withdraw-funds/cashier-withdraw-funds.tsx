@@ -12,7 +12,7 @@ import { translate } from '@translate'
 import { DIALOG_STATE, GAME_LIST_TYPE, SNACKBAR_STATUS } from '@constants'
 
 import SummaryIcon from './assets/summary-icon.svg'
-import InstantWithdrawIcon from './assets/instant-withdraw-icon.svg'
+import InstantWithdrawIcon from './assets/thurnder-bolt-icon.svg'
 import TDSIcon from './assets/tds-icon.svg'
 import BalanceMechanics from './assets/balance-mechanics-icon.svg'
 
@@ -515,7 +515,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           )}
           <ScrollView style={styles.Container} keyboardShouldPersistTaps={'handled'}>
               {instantWithdrawalAvailableCount > 0 ? <CardView style={styles.InstantWithdrawAvailable}>
-                <InstantWithdrawIcon/>
+                <InstantWithdrawIcon width={12} height={14.5} />
                 <CustomText style={styles.InstantWithdrawAvailableText}>{translate("accountApi.instantWithdrawAvailableMessage").replace("__COUNT__", instantWithdrawalAvailableCount).replace("__WITHDRAWAL__", instantWithdrawalAvailableCount > 1 ? 'withdrawals' : 'withdrawal')}</CustomText>
               </CardView>
                 : <View style={styles.EmptyView} />
