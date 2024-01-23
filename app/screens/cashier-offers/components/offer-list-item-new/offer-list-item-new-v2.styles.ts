@@ -343,12 +343,20 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingHorizontal: 14,
   },
 
-  ConfettiLottie: {
+  ConfettiLottieContainer: {
     position: 'absolute',
     bottom: 0,
     transform: [{ scale: 1.4 }, { translateY: -20 }],
-    zIndex: 1
+    zIndex: 1,
+    width: '100%',
+    height: '100%',
+  } as ViewStyle,
+
+  ConfettiLottie: {
+    width: '100%',
+    height: '100%',
   },
+
   Divider: {
     height: '100%',
     width: 1,

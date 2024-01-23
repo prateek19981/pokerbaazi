@@ -3,13 +3,12 @@ import { ImageBackground, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import { animateSpring, Device, images } from '@utils'
-import { CustomImage, CustomLottieView, CustomLottieViewRef, CustomText, CustomTextInput, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomLottieView, CustomText, CustomTextInput, CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 
 import { ModalHandStrengthMeterProps, ModalHandStrengthMeterRef } from './poker-modal-hand-strength-meter.props'
 import { styles } from './poker-modal-hand-strength-meter.styles'
-
-import ArrowRanking from './assets/ArrowRanking.json'
+import { Lotties } from '@assets'
 
 const selectionEnabledStyle = { display: 'flex', style: { position: 'absolute', borderWidth: Device.tableScale } }
 const selectionDisabledStyle = { display: 'none', style: { position: 'relative', borderWidth: 0 } }
@@ -93,7 +92,6 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
     const overlayRef = useRef<any>(null)
     const isRankModalOpen = useRef(false)
     const prvRankIndex = useRef(null)
-    const arrowRankingRef = useRef<CustomLottieViewRef>(null)
     const [showArrowRanking, setShowArrowRanking] = useState<boolean>(false)
 
     const translateY = useSharedValue(0)
@@ -285,14 +283,15 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
           </ImageBackground>
         )}
         {showArrowRanking && (
-          <CustomLottieView
-            ref={arrowRankingRef}
-            style={styles.ArrowRanking}
-            source={ArrowRanking}
-            resizeMode={'contain'}
-            loop={false}
-            autoPlay={true}
-          />
+          <View style={styles.ArrowRankingContainer}>
+            <CustomLottieView
+              style={styles.ArrowRanking}
+              source={Lotties.TutorialArrowRanking}
+              resizeMode={'contain'}
+              loop={false}
+              autoPlay={true}
+            />
+          </View>
         )}
       </>
     )

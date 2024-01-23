@@ -66,15 +66,34 @@ export const Lotties = {
 
   /**  Tutorial */
   TutorialConfetti: require('./dot-lottie/tutorial/tutorial-confetti.lottie'),
+  TutorialArrow2: require('./dot-lottie/tutorial/tutorial-arrow-2.lottie'),
+  TutorialArrow3: require('./dot-lottie/tutorial/tutorial-arrow-3.lottie'),
+  TutorialArrow4: require('./dot-lottie/tutorial/tutorial-arrow-4.lottie'),
+  TutorialArrow5: require('./dot-lottie/tutorial/tutorial-arrow-5.lottie'),
+  TutorialArrowRanking: require('./dot-lottie/tutorial/tutorial-arrow-ranking.lottie'),
+  TutorialCardsPreview: require('./dot-lottie/tutorial/tutorial-cards-preview.lottie'),
+  TutorialFingerGesture: require('./dot-lottie/tutorial/tutorial-finger-gesture.lottie'),
+  TutorialPulse: require('./dot-lottie/tutorial/tutorial-pulse.lottie'),
 
   /** Leaderboard */
   LeaderboardWallet: require('./dot-lottie/leaderboard/leaderboard-wallet.lottie'),
+  LeaderboardLiveGame: require('./dot-lottie/leaderboard/leaderboard-live-game.lottie'),
+  LeaderboardNotStarted: require('./dot-lottie/leaderboard/leaderboard-not-started.lottie'),
+  LeaderboardGoldMedal: require('./dot-lottie/leaderboard/leaderboard-gold-medal.lottie'),
+  LeaderboardSilverMedal: require('./dot-lottie/leaderboard/leaderboard-silver-medal.lottie'),
+  LeaderboardBronzeMedal: require('./dot-lottie/leaderboard/leaderboard-bronze-medal.lottie'),
 
   /** Personalised Target */
   PTargetCongrats: require('./dot-lottie/ptarget/ptarget-congrats.lottie'),
 
-  /** Personalised Target */
-  AppUpdates: require('./dot-lottie/update.lottie'),
+  /** Cashier Transactions */
+  CashierBonusChest: require('./dot-lottie/cashier/cashier-bonus-chest.lottie'),
+  CashierGiftCardError: require('./dot-lottie/cashier/cashier-gift-card-error.lottie'),
+  CashierGiftCardSuccess: require('./dot-lottie/cashier/cashier-gift-card-success.lottie'),
+  CashierConfetti: require('./dot-lottie/cashier/cashier-confetti.lottie'),
+  CashierPaymentFailed: require('./dot-lottie/cashier/cashier-payment-failed.lottie'),
+  CashierPaymentSuccess: require('./dot-lottie/cashier/cashier-payment-success.lottie'),
+  CashierPaymentPending: require('./dot-lottie/cashier/cashier-payment-pending.lottie'),
 
   /** FooterIcons */
   FooterHomeDark: require('./dot-lottie/footer-icons/footer-home-dark.lottie'),
@@ -84,5 +103,10 @@ export const Lotties = {
   FooterMenuDark: require('./dot-lottie/footer-icons/footer-menu-dark.lottie'),
   FooterMenuLight: require('./dot-lottie/footer-icons/footer-menu-light.lottie'),
   FooterRefer: require('./dot-lottie/footer-icons/footer-refer.lottie'),
+
+  /** Others */
+  AppUpdates: require('./dot-lottie/update.lottie'),
+  AppMaintenance: require('./dot-lottie/maintenance.lottie'),
+  AppNoInternet: require('./dot-lottie/no-internet.lottie'),
 
 }

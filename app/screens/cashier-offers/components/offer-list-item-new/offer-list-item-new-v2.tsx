@@ -11,9 +11,9 @@ import Cash from './assets/cash.svg'
 import Coin from './assets/coin.svg'
 import GreenCouponTag from './assets/green-coupon-tag.svg'
 import OrangeCouponTag from './assets/orange-coupon-tag.svg'
-import ConfettiLottie from '../../../cashier-payment-status/assets/confetti-lottie.json'
 
 import { makeStyles } from './offer-list-item-new-v2.styles'
+import { Lotties } from '@assets'
 
 interface OfferListItemNewProps {
   code: string
@@ -114,7 +114,14 @@ export const OfferListItemNew: React.FunctionComponent<OfferListItemNewProps> = 
       <CouponCutOff position="top" />
       <CouponCutOff position="bottom" />
 
-      {showLottie && appliedDepositCode === code && showConfettiLottie && <CustomLottieView source={ConfettiLottie} style={styles.ConfettiLottie} autoPlay={true} loop={false} onAnimationFinish={() => setShowConfettiLotiie(false)} /> }
+      {(showLottie && appliedDepositCode === code && showConfettiLottie)
+        ? (
+          <View style={styles.ConfettiLottieContainer}>
+            <CustomLottieView source={Lotties.CashierConfetti} style={styles.ConfettiLottie} autoPlay={true} loop={false} />
+          </View>
+          )
+        : null
+      }
 
       <CustomView style={styles.TicketInfoContainer}>
         <CustomView style={styles.RowContainer}>

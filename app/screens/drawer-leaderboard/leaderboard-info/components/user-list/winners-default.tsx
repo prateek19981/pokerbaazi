@@ -1,17 +1,14 @@
 import React, { ReactElement, useEffect, useRef } from 'react'
 import { checkIsAfter, convertNumberToCommasKLC, getCountDownTime, getDateInUTC, getFormattedDate } from '@baazi-games/js-common-utils'
-import { CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText, Icon, IconAvatar } from '@components'
+import { CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText } from '@components'
 import { AppState, AppStateStatus, ImageBackground, Text, View, ViewStyle } from 'react-native'
 import Podium from '../../../assets/leaderboard-podium.svg'
-
-import SilverRank from '../../../assets/lottie/silver-medal.json'
-import BronzeRank from '../../../assets/lottie/bronze-medal.json'
-import GoldRank from '../../../assets/lottie/gold-medal.json'
 
 import { DATE_FORMAT, getAvatarIcon, images } from '@utils'
 
 import { styles } from './winner-default.styles'
 import { STAKES_IMAGE_BACKGROUND } from '@constants'
+import { Lotties } from '@assets'
 
 const getCountDown = (startTime, endTime, endDate) => {
   const _endDate = endDate || Date.now() + (startTime > endTime ? 86400000 : 0)
@@ -89,7 +86,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
           winning={isPodium ? topUsers?.rank2?.prize : convertNumberToCommasKLC(topUsers?.rank2?.prize.split(' ')[0], true, false)}
           size={40}
           marginTop={60}
-          lottie={SilverRank}
+          lottie={Lotties.LeaderboardSilverMedal}
           onPress={onUserPress}
         />
 
@@ -100,7 +97,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
           size={60}
           lottieSize={100}
           marginTop={0}
-          lottie={GoldRank}
+          lottie={Lotties.LeaderboardGoldMedal}
           onPress={onUserPress}
         />
         <AvatarInfo
@@ -109,7 +106,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
           winning={isPodium ? topUsers?.rank3?.prize : convertNumberToCommasKLC(topUsers?.rank3?.prize.split(' ')[0], true, false)}
           size={40}
           marginTop={80}
-          lottie={BronzeRank}
+          lottie={Lotties.LeaderboardBronzeMedal}
           onPress={onUserPress}
         />
       </View>

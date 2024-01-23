@@ -19,9 +19,8 @@ import { DownloadIcon, DownloadIconDark } from '../../components/deposit-breakup
 import DepositCodeIcon from './assets/deposit-code-icon.svg'
 import LockedBonusIcon from './assets/locked-bonus-icon.svg'
 
-import successLottie from './assets/success-lottie.json'
-import failedLottie from './assets/failed-lottie.json'
 import Collapsible from 'react-native-collapsible'
+import { Lotties } from '@assets'
 
 const SUCCESS_BUTTONS = {
   HomeCashGames: 'PLAY CASH GAMES',
@@ -160,7 +159,7 @@ export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute
           {isAppMinimized ? (
             <View style={styles.SuccessLottie} />
           ) : (
-            <CustomLottieView source={successLottie} style={styles.SuccessLottie} autoPlay={true} loop={false} />
+            <CustomLottieView source={Lotties.CashierPaymentSuccess} style={styles.SuccessLottie} autoPlay={true} loop={false} />
           )}
         </CustomView>
         <CustomView style={styles.DownloadInvoiceContainer}>
@@ -304,7 +303,7 @@ const PaymentFailed = observer<any>(({ goBackRoute, goBackRouteParams, navigateT
     <View style={styles.PaymentContainerMain}>
       <CardView style={styles.PrimaryCard}>
         {/* {isAppMinimized ? <View style={styles.FailedLottie}/> : <CustomLottieView source={failedLottie} style={styles.FailedLottie} autoPlay={true} loop={true} />} */}
-        <CustomLottieView ref={lottieRef} source={failedLottie} style={styles.FailedLottie} autoPlay={true} loop={true} />
+        <CustomLottieView ref={lottieRef} source={Lotties.CashierPaymentFailed} style={styles.FailedLottie} autoPlay={true} loop={true} />
         <View style={styles.PaymentStatusContainer}>
           <View style={styles.PaymentStatusTextContainer}>
             <Icon name={'header-cross-filled'} size={16} color={colors.palette.redF4} />

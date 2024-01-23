@@ -4,8 +4,8 @@ import { useTheme } from '@theme'
 
 import { makeStyles } from './app-launch-maintenance.styles'
 import { ButtonType, CustomLottieView, CustomPressable, CustomText, ScreenHeader } from '@components'
-import LottieMaintenance from './assets/lottie-maintenance.json'
 import { CodePush, MaintenanceDataInterface } from '@services'
+import { Lotties } from '@assets'
 
 interface AppLaunchMaintenanceProps {
   route: any
@@ -29,7 +29,7 @@ export const AppLaunchMaintenance: FunctionComponent<AppLaunchMaintenanceProps> 
         <ScreenHeader leftComponent={<></>} containerStyle={styles.HeaderContainer}/>
         <CustomText style={styles.MaintenanceDialogTitle}>{maintenanceData?.messageTitle}</CustomText>
         <View style={styles.MaintenanceImageContainer}>
-          <CustomLottieView style={styles.MaintenanceImage} source={LottieMaintenance} autoPlay loop />
+          <CustomLottieView style={styles.MaintenanceImage} source={Lotties.AppMaintenance} autoPlay loop />
         </View>
         <CustomText style={styles.MaintenanceDialogDescription}>{maintenanceData?.messageDescription}</CustomText>
       </View>

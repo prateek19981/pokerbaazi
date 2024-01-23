@@ -92,6 +92,15 @@ export const styles = StyleSheet.create({
     width: Device.screenWidth,
   },
 
+  Arrow1Container: {
+    position: 'absolute',
+    top: 5 * Device.tableScale,
+    left: Device.isIOS ? -7 * Device.tableScale : -2 * Device.tableScale,
+    height: Device.screenWidth / 2,
+    width: Device.screenWidth,
+    transform: [{ rotate: '-63deg' }],
+  } as ViewStyle,
+
   Arrow1: {
     position: 'absolute',
     top: 5 * Device.tableScale,

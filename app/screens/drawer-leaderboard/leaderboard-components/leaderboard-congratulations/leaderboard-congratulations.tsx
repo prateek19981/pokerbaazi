@@ -7,9 +7,8 @@ import { CONGRATULATIONS_MODAL_CONFIG } from '@constants'
 import { useStores } from '@models'
 import { colors } from '@theme'
 
-import GoldRank from '../../assets/lottie/gold-medal.json'
-
 import { styles } from './leaderboard-congratulations.style'
+import { Lotties } from '@assets'
 
 export const LeaderboardCongratulations = ({ data }) => {
   const store = useStores()
@@ -57,7 +56,7 @@ export const LeaderboardCongratulations = ({ data }) => {
             resizeMode="stretch"
           >
             <CustomImage source={images['image_sun_rays']} height={160} width={160} />
-            <CustomLottieView source={GoldRank} autoPlay loop style={styles.AvatarLottie} />
+            <CustomLottieView source={Lotties.LeaderboardGoldMedal} autoPlay loop style={styles.AvatarLottie} />
             <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
             <Icon name="header-cross" color={colors.text} style={styles.HeaderCross} size={20} onPress={() => clearWinnings(index)} />
           </ImageBackground>

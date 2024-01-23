@@ -8,8 +8,6 @@ import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 import { config } from '@config'
 
-import isLive from '../../../assets/live-game.json'
-import notStarted from '../../../assets//lottie/leaderboard-not-started.json'
 import { UserRank } from '../user-rank/user-rank'
 
 import { ListItemProps, UserListProps } from './user-list.props'
@@ -22,6 +20,7 @@ import { translate } from '@translate'
 import GoldMedal from '../../../assets/gold-medal.svg'
 import SilverMedal from '../../../assets/silver-medal.svg'
 import BronzeMedal from '../../../assets/bronze-medal.svg'
+import { Lotties } from '@assets'
 
 enum LIST_SECTIONS {
   EMPTY_VIEW = 'EMPTY_VIEW',
@@ -125,7 +124,7 @@ const ListEmptyComponent = ({ stakesGroup, isActive, updateNote, gameType, start
     <View style={styles.Flex}>
       <GenericErrorLottie
         detail={isActive ? 'Leaderboard is live' : `Leaderboard ${leaderBoardFinished ? 'finished' : 'not started'}`}
-        lottieSource={isActive ? isLive : notStarted}
+        lottieSource={isActive ? Lotties.LeaderboardLiveGame : Lotties.LeaderboardNotStarted}
         style={styles.ErrorMessageImageSize}
         lottieStyle={isActive ? styles.LiveLottieStyle : null}
         isLottie={true}

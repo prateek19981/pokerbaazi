@@ -10,9 +10,8 @@ import { DEPOSIT_TIMEOUT, PaymentStatus, STATUS_POLLING_INTERVAL } from '@consta
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 
-import paymentPending from '../../screens/cashier-payment-status/assets/payment-pending.json'
-
 import { makeStyles, TIMER_WIDTH } from './cashier-payment-pending.styles'
+import { Lotties } from '@assets'
 
 const ANIMATION_CONFIG = { damping: 8, mass: 0.5, stiffness: 80 }
 
@@ -115,7 +114,7 @@ const PaymentPendingContent = ({ animationTimeline, time, totalSecondsRemaining,
           </Animated.View>
           <Animated.View style={[styles.ContentContainer, backgroundStyle]}>
             <Animated.View style={[styles.LottieContainer, lottieStyle]}>
-              <CustomLottieView ref={lottieRef} style={styles.CustomLottieView} source={paymentPending} loop={true} autoPlay={true} />
+              <CustomLottieView ref={lottieRef} style={styles.CustomLottieView} source={Lotties.CashierPaymentPending} loop={true} autoPlay={true} />
             </Animated.View>
             {totalSecondsRemaining > 0 ? <CustomReanimatedText style={[styles.Timer, timerStyle]}>{time.value}</CustomReanimatedText> : null}
             <Animated.View style={[styles.ProcessingContainer, processingContainerStyle]}>

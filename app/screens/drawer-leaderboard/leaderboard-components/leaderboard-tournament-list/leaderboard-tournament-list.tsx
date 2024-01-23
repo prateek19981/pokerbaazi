@@ -10,10 +10,9 @@ import { config } from '@config'
 import { LeaderboardGameType } from '@constants'
 
 import { CurrentPromotion } from '../current-promotion'
-import EmptyLottie from '../../assets/lottie/leaderboard-not-started.json'
-
 import { makeStyles } from './leaderboard-tournament-list-styles'
 import { useStores } from '@models'
+import { Lotties } from '@assets'
 
 enum BUTTON_TEXT {
   ACTIVE = 'Active Now',
@@ -173,7 +172,7 @@ export const LeaderboardTournamentList = ({ listData, listType }) => {
       <GenericErrorLottie
         title={translate(`emptyStateMessages.noLeaderboardAvailableHeading`)}
         detail={translate(`emptyStateMessages.noLeaderboardAvailable`)}
-        lottieSource={EmptyLottie}
+        lottieSource={Lotties.LeaderboardNotStarted}
         isLottie={true}
         actionText={translate(`emptyStateMessages.noTourneyLeaderboardAvailableActionText`)}
         onPress={() => {

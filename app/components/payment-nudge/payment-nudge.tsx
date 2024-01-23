@@ -9,9 +9,8 @@ import { useStores } from '@models'
 import { DIALOG_STATE, PaymentNudgeConfig, PaymentStatus } from '@constants'
 import { translate } from '@translate'
 
-import paymentPending from '../../screens/cashier-payment-status/assets/payment-pending.json'
-
 import { makeStyles } from './payment-nudge.styles'
+import { Lotties } from '@assets'
 
 interface PaymentNudgeProps {
   transactions: any[]
@@ -108,7 +107,7 @@ export const NudgeItem = ({ pendingDeposit, currentTimestamp, depositTimeout, is
     if (isAppMinimized) {
       return <View style={styles.LottieView}/>
     } else {
-      return <CustomLottieView style={styles.LottieView} source={paymentPending} loop={true} autoPlay={true} />
+      return <CustomLottieView style={styles.LottieView} source={Lotties.CashierPaymentPending} loop={true} autoPlay={true} />
     }
   }, [isAppMinimized])
 

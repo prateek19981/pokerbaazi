@@ -6,6 +6,7 @@ import { CustomSafeAreaView, CustomText, CustomTouchableOpacity, GenericErrorLot
 import { Device } from '@utils'
 
 import { styles } from './cashier-gift-card-status.styles'
+import { Lotties } from '@assets'
 
 enum Title {
   success = 'Success',
@@ -32,6 +33,7 @@ interface CashierGiftCardStatusInterface {
 }
 export const CashierGiftCardStatus: React.FunctionComponent<CashierGiftCardStatusInterface> = ({ route }) => {
   const { status, msg } = route.params || {}
+  const lottieSource = status === 'success' ? Lotties.CashierGiftCardSuccess : Lotties.CashierGiftCardError
   const navigation = useNavigation()
   const redirectTo = status === 'success' ? 'Cashier' : 'CashierGiftCard'
   return (
@@ -40,9 +42,7 @@ export const CashierGiftCardStatus: React.FunctionComponent<CashierGiftCardStatu
       <View style={styles.Container}>
         <GenericErrorLottie
           isLottie={true}
-          lottieSource={
-            status === 'success' ? require('./assets/success-lottie.json') : require('./assets/error-lottie.json')
-          }
+          lottieSource={lottieSource}
           containerStyle={styles.Lottie}
         />
         <View>

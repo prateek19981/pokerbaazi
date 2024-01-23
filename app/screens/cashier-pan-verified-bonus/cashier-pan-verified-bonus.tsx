@@ -6,8 +6,8 @@ import { useNavigation } from '@react-navigation/native'
 import { CustomText, CustomTouchableOpacity, LoadProgress, CustomLottieView, ScreenHeader } from '@components'
 import { useStores } from '@models'
 
-import bonusLottie from './assets/bonus-chest.json'
 import { styles } from './cashier-pan-verified-bonus.styles'
+import { Lotties } from '@assets'
 
 interface PanVerifySuccessBonusProps {
   route: any
@@ -42,7 +42,7 @@ export const PanVerifySuccessBonus: React.FunctionComponent<PanVerifySuccessBonu
       ) : (
         <View style={styles.FullFlex}>
           <View style={styles.CenterFlex}>
-            <CustomLottieView style={styles.LottieView} source={bonusLottie} loop={true} autoPlay={true}/>
+            <CustomLottieView style={styles.LottieView} source={Lotties.CashierBonusChest} loop={true} autoPlay={true}/>
           </View>
 
           <View style={[styles.SuccessInfoContainer, styles.DataFieldWrapper]}>

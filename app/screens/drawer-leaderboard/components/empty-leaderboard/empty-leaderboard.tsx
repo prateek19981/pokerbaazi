@@ -2,10 +2,10 @@ import * as React from 'react'
 import { styles } from './empty-leaderboard.styles'
 import { GenericErrorLottie } from '@components'
 import { translate } from '@translate'
-import EmptyLottie from '../../assets/lottie/leaderboard-not-started.json'
 import { useNavigation } from '@react-navigation/native'
 import { LeaderboardGameType } from '@constants'
 import { config } from '@config'
+import { Lotties } from '@assets'
 interface LeaderboardEmptyComponentProps {
   type: string
 }
@@ -14,7 +14,7 @@ const LeaderboardEmptyComponent = (props: LeaderboardEmptyComponentProps) => {
   return <GenericErrorLottie
     title={translate(`emptyStateMessages.noLeaderboardAvailableHeading`)}
     detail={translate(`emptyStateMessages.noLeaderboardAvailable`)}
-    lottieSource={EmptyLottie}
+    lottieSource={Lotties.LeaderboardNotStarted}
     isLottie={true}
     actionText={translate(`emptyStateMessages.noCashLeaderboardAvailableActionText`)}
     onPress={() => {

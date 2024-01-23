@@ -1,19 +1,12 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 
-import { CustomImage, CustomLottieView, CustomTouchableOpacity } from '@components'
+import { CustomImage, CustomLottieView, CustomLottieViewRef, CustomTouchableOpacity } from '@components'
 import { HAND_POINTER_STYLE, styles } from './poker-table-tutorial-animations.styles'
 import { images } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
-
-import Arrow2 from './assets/Arrow2.json'
-import Arrow3 from './assets/Arrow3.json'
-import Arrow4 from './assets/Arrow4.json'
-import Arrow5 from './assets/Arrow5.json'
-import CardPreview from './assets/cards-preview.json'
-import pointerLottie from './assets/finger-gesture.json'
-import pulseLottie from './assets/pulse.json'
+import { Lotties } from '@assets'
 
 interface PokerTableTutorialAnimationsProps {
   pointerLottieStyle?: any
@@ -32,12 +25,12 @@ export const PokerTableTutorialAnimations = observer(
     const store = useStores()
     const soundButtonRef = useRef(null)
     const cardPreviewContainerRef = useRef(null)
-    const cardPreviewLottieRef = useRef(null)
-    const arrowOneLottieRef = useRef(null)
-    const arrowTwoLottieRef = useRef(null)
-    const arrowThreeLottieRef = useRef(null)
-    const arrowFourLottieRef = useRef(null)
-    const arrowFiveLottieRef = useRef(null)
+    const cardPreviewLottieRef = useRef<CustomLottieViewRef>(null)
+    const arrowOneLottieRef = useRef<CustomLottieViewRef>(null)
+    const arrowTwoLottieRef = useRef<CustomLottieViewRef>(null)
+    const arrowThreeLottieRef = useRef<CustomLottieViewRef>(null)
+    const arrowFourLottieRef = useRef<CustomLottieViewRef>(null)
+    const arrowFiveLottieRef = useRef<CustomLottieViewRef>(null)
     const flopPlaceholderRef = useRef(null)
     const turnPlaceholderRef = useRef(null)
     const riverPlaceholderRef = useRef(null)
@@ -64,7 +57,6 @@ export const PokerTableTutorialAnimations = observer(
 
     const playArrowLottie = (arrowNum) => {
       const arrow = ARROWS[`arrow${arrowNum}LottieRef`]
-      arrow.current?.setNativeProps(DISPLAY_FLEX)
       arrow.current?.play()
     }
 
@@ -80,15 +72,10 @@ export const PokerTableTutorialAnimations = observer(
     }).current
 
     const hideArrowLottie = useRef(() => {
-      arrowOneLottieRef.current?.setNativeProps()
       arrowOneLottieRef.current?.reset()
-      arrowTwoLottieRef.current?.setNativeProps(DISPLAY_NONE)
       arrowTwoLottieRef.current?.reset()
-      arrowThreeLottieRef.current?.setNativeProps(DISPLAY_NONE)
       arrowThreeLottieRef.current?.reset()
-      arrowFourLottieRef.current?.setNativeProps(DISPLAY_NONE)
       arrowFourLottieRef.current?.reset()
-      arrowFiveLottieRef.current?.setNativeProps(DISPLAY_NONE)
       arrowFiveLottieRef.current?.reset()
       clearTimeout(timerOneRef?.current)
       clearTimeout(timerTwoRef?.current)
@@ -212,58 +199,68 @@ export const PokerTableTutorialAnimations = observer(
           <CustomLottieView
             ref={cardPreviewLottieRef}
             style={styles.CardPreview}
-            source={CardPreview}
+            source={Lotties.TutorialCardsPreview}
             resizeMode={'contain'}
             loop={false}
             autoPlay={false}
             />
         </View>
         <View style={styles.ArrowLottiesContainer}>
-          <CustomLottieView
-            ref={arrowOneLottieRef}
-            style={styles.Arrow1}
-            source={Arrow3}
-            resizeMode={'contain'}
-            loop={false}
-            autoPlay={false}
-          />
-          <CustomLottieView
-            ref={arrowTwoLottieRef}
-            style={styles.Arrow2}
-            source={Arrow2}
-            resizeMode={'contain'}
-            loop={false}
-            autoPlay={false}
-          />
-          <CustomLottieView
-            ref={arrowThreeLottieRef}
-            style={styles.Arrow3}
-            source={Arrow3}
-            resizeMode={'contain'}
-            loop={false}
-            autoPlay={false}
-          />
-          <CustomLottieView
-            ref={arrowFourLottieRef}
-            style={styles.Arrow4}
-            source={Arrow4}
-            resizeMode={'contain'}
-            loop={false}
-            autoPlay={false}
-          />
-          <CustomLottieView
-            ref={arrowFiveLottieRef}
-            style={styles.Arrow5}
-            source={Arrow5}
-            resizeMode={'contain'}
-            loop={false}
-            autoPlay={false}
-          />
+          <View style={styles.Arrow1}>
+            <CustomLottieView
+              ref={arrowOneLottieRef}
+              style={styles.Arrow1}
+              source={Lotties.TutorialArrow3}
+              resizeMode={'contain'}
+              loop={false}
+              autoPlay={false}
+            />
+          </View>
+          <View style={styles.Arrow2}>
+            <CustomLottieView
+              ref={arrowTwoLottieRef}
+              style={styles.Arrow2}
+              source={Lotties.TutorialArrow2}
+              resizeMode={'contain'}
+              loop={false}
+              autoPlay={false}
+            />
+          </View>
+          <View style={styles.Arrow3}>
+            <CustomLottieView
+              ref={arrowThreeLottieRef}
+              style={styles.Arrow3}
+              source={Lotties.TutorialArrow3}
+              resizeMode={'contain'}
+              loop={false}
+              autoPlay={false}
+            />
+          </View>
+          <View style={styles.Arrow4}>
+            <CustomLottieView
+              ref={arrowFourLottieRef}
+              style={styles.Arrow4}
+              source={Lotties.TutorialArrow4}
+              resizeMode={'contain'}
+              loop={false}
+              autoPlay={false}
+            />
+          </View>
+          <View style={styles.Arrow5}>
+            <CustomLottieView
+              ref={arrowFiveLottieRef}
+              style={styles.Arrow5}
+              source={Lotties.TutorialArrow5}
+              resizeMode={'contain'}
+              loop={false}
+              autoPlay={false}
+            />
+          </View>
         </View>
         <View style={[styles.LottieContainer, pointerLottieStyle]}>
           <CustomTouchableOpacity activeOpacity={1} style={styles.Wrapper} onPress={hideHandPointer} />
-          <CustomLottieView style={styles.PulseLottie} source={pulseLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
-          <CustomLottieView style={styles.PointerLottie} source={pointerLottie} resizeMode={'contain'} loop={true} autoPlay={true} />
+          <CustomLottieView style={styles.PulseLottie} source={Lotties.TutorialPulse} resizeMode={'contain'} loop={true} autoPlay={true} />
+          <CustomLottieView style={styles.PointerLottie} source={Lotties.TutorialFingerGesture} resizeMode={'contain'} loop={true} autoPlay={true} />
         </View>
         <View style={styles.PlaceholderContainer}>
             <CustomImage ref={flopPlaceholderRef} style={styles.FlopPlaceholderImg} source={images['image_flop_placeholder']} resizeMode={'contain'} />

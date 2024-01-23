@@ -6,6 +6,7 @@ import { useTheme } from '@theme'
 
 import { makeStyles } from './app-launch-network-error.styles'
 import { CodePush } from '@services'
+import { Lotties } from '@assets'
 
 interface AppLaunchMainProps {}
 
@@ -15,7 +16,7 @@ export const AppLaunchNetworkError: FunctionComponent<AppLaunchMainProps> = () =
 
   return (
     <View style={styles.Container}>
-      <CustomLottieView style={styles.NoInternetLottie} source={require('./assets/no-internet.json')} autoPlay loop />
+      <CustomLottieView style={styles.NoInternetLottie} source={Lotties.AppNoInternet} autoPlay loop />
       <CustomText style={styles.RetryText}>Network Error</CustomText>
       <CustomPressable style={styles.RetryContainer} onPress={() => CodePush.restartApp(false)}>
         <CustomText style={styles.RetryText}>Retry</CustomText>

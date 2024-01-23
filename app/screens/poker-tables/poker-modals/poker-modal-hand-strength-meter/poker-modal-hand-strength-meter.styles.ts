@@ -99,13 +99,16 @@ export const styles = StyleSheet.create({
     paddingVertical: 2
   } as TextStyle,
 
-  ArrowRanking: {
+  ArrowRankingContainer: {
     position: 'absolute',
     top: Device.isIOS ? Device.screenHeight / 11 : Device.screenHeight / 7,
     right: Device.isIOS ? -8 * Device.tableScale : -10 * Device.tableScale,
+    zIndex: 17
+  } as ViewStyle,
+
+  ArrowRanking: {
     height: Device.screenHeight / 1.9,
     width: 2 * Device.screenWidth,
-    zIndex: 17
   },
 
   Highlighter: {
