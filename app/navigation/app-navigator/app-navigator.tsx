@@ -273,9 +273,6 @@ const LobbyStackNavigator = !Device.isFull
             <LobbyStack.Screen name="CashierCoinsEnquiry" component={Screens.CashierCoinsEnquiry} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="CashierCoinsEnquiryFilterModal" component={Screens.CashierCoinsEnquiryFilterModal} options={styles.baseModalConfig} />
             <LobbyStack.Screen name="CashierCommission" component={Screens.CashierCommission} options={styles.mainScreenConfig} />
-            <LobbyStack.Screen name="StoreRewardAddressScreen" component={Screens.StoreRewardAddressScreen} options={styles.mainScreenConfig} />
-            <LobbyStack.Screen name="StoreRewardSelectAddressScreen" component={Screens.StoreRewardSelectAddressScreen} options={styles.mainScreenConfig} />
-            <LobbyStack.Screen name="StoreRewardAddressDetailScreen" component={Screens.StoreRewardAddressDetailScreen} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="CashierGiftCard" component={Screens.CashierGiftCard} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="CashierGiftCardStatus" component={Screens.CashierGiftCardStatus} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="PostSignupBonus" component={Screens.PostSignupBonus} options={styles.mainScreenConfig} />

@@ -60,7 +60,6 @@ export default {
   HOW_TO_PLAY_POKER: 'https://mobile.pokerbaazi.com/static-web/how-to-play.html',
   HELP_DESK: 'https://mobile.pokerbaazi.com/static-web/faq.html',
   FAQ: 'https://mobile.pokerbaazi.com/static-web/faq.html',
-  REWARDS_FAQ: 'https://mobile.pokerbaazi.com/static-web/faq.html',
   APT_SPECIAL_SERIES: 'https://mobile.pokerbaazi.com/static-web/apt-india.html',
   CHAT_WITH_US: 'https://mobile.pokerbaazi.com/static-web/faq.html',
   BAAZI_FAIR_PLAY: 'https://mobile.pokerbaazi.com/static-web/fairplay.html',
@@ -87,7 +86,6 @@ export default {
 
   POKERBAAZI_SCHOOL: 'https://www.pokerbaazi.com/pokerbaazi-school',
   TERMS_OF_USE_SCHOOL: 'https://pokerschool.co.in/terms-conditions/',
-  REWARDS_TERMS_CONDITIONS: 'https://www.pokerbaazi.com/terms-of-use?type=app',
 
   // Payment return url
   PAYMENT_RETURN_URL: 'https://www.pokerbaazi.com/deposits-and-withdrawals',

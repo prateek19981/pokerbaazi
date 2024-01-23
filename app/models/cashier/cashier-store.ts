@@ -19,7 +19,6 @@ export const CashierModel = types
     bonus: 0,
     totalBalance: 0,
     lockedAmount: 0,
-    rewardPoints: 0,
     practiceChips: 0,
     availableLimit: 0,
     minimumDeposit: 0,
@@ -55,7 +54,6 @@ export const CashierModel = types
       self.totalBalance = balances.real.derived_total_balance
       self.lockedAmount = balances.real.locked
       self.practiceChips = balances.practice.total
-      self.rewardPoints = balances.reward_points.total
       self.withdrawableAmount = balances.real.withdrawable || 0
       self.availableLimit = balances.real.available_limit
       self.minimumDeposit = +balances.real.minimum_deposit
@@ -139,7 +137,6 @@ export const CashierModel = types
       self.bonus = 0
       self.totalBalance = 0
       self.lockedAmount = 0
-      self.rewardPoints = 0
       self.practiceChips = 0
       self.availableLimit = 0
       self.minimumDeposit = 0

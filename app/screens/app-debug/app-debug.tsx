@@ -44,7 +44,7 @@ export const AppDebug = observer(() => {
   const flopSpreadRef = useRef(null)
   const turnFlipRef = useRef(null)
 
-  const { rewardsConfig, biometricsConfig, ngeSelectedEnvConfig, ngeEnvConfig } = store.AppStaticConfigStore
+  const { biometricsConfig, ngeSelectedEnvConfig, ngeEnvConfig } = store.AppStaticConfigStore
   const { isM0M3User, appSessionCount, resetNotificationValues, flopFlip, flopDelay, flopSpread, turnFlip } = store.AppStateStore
   const { displaySegments, userCurrentSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, showDebugInfo, networkLoggingEnabled, logsEnabled, storyBookEnabled, gameTableDebugEnabled, selectedTabsType } = store.DebuggerStore
@@ -252,13 +252,6 @@ export const AppDebug = observer(() => {
       title: 'Reset Super Holdem Popup',
       onPress: onPressMoM3,
       value: isM0M3User
-    },
-    {
-      key: 'rewards',
-      type: 'toggle',
-      title: 'Rewards',
-      onPress: store.AppStaticConfigStore.toggleRewards,
-      value: rewardsConfig.rewardsEnabled
     },
     {
       key: 'enable-biometrics-on-login',

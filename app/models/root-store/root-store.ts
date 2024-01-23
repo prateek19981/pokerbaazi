@@ -30,7 +30,6 @@ import { PlayerStatsModel } from './player-stats'
 import { CashierModel } from '../cashier'
 import { GamingHistoryModel } from '../gaming-history'
 import { LockedAmountModel } from '../locked-amount'
-import { MyRewardsModel } from '../my-rewards'
 import { PaymentModel } from '../payment'
 import { PromoCardModel } from '../promo-card'
 import { ResponsibleGamingModel } from '../responsible-gaming'
@@ -102,7 +101,6 @@ const rootStoreProps = {
   PokerTables: types.optional(PokerTableMainModel, {}),
   PlayerStats: types.optional(PlayerStatsModel, {}),
   HomeCashGamesGroups: types.optional(HomeCashGamesGroupsListModel, {}),
-  MyRewardStore: types.optional(MyRewardsModel, {}),
 
   UserNotificationsStore: types.optional(UserNotificationsModel, {}),
   UserTicketsStore: types.optional(UserTicketsModel, {}),

@@ -1,5 +1,3 @@
-export * from './stubs'
-
 export * from './app-debug'
 export * from './browser-view'
 export * from './network-logs'
@@ -37,7 +35,6 @@ export * from './drawer-kyc-hyperverge/drawer-kyc-hyperverge'
 
 export * from './lobby-drawer'
 export * from './lobby-home'
-export * from './lobby-rewards'
 export * from './lobby-winners'
 export * from './lobby-more-refer-a-friend'
 export * from './lobby-more'
@@ -96,10 +93,6 @@ export * from './home-private-games/components/create-table/create-table'
 export * from './home-private-games/components/share-table/share-table'
 export * from './poker-special-series/leaderboard/leaderboard-details/leaderboard-details'
 export * from './cashier-tds-certificate-preview-modal/cashier-tds-certificate-preview-modal'
-
-export * from './lobby-rewards/components/store-reward-address-screen/store-reward-address-screen'
-export * from './lobby-rewards/components/store-reward-select-address-screen/store-reward-select-address-screen'
-export * from './lobby-rewards/components/store-reward-address-detail-screen/store-reward-address-detail-screen'
 
 export * from './fantasy-game-view'
 export * from './poker-tables'

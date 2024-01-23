@@ -22,7 +22,6 @@ export const coreEnv = {
   TRANSACTION_API: 'https://nxtgenapi.pokerbaazi.com/txn',
   ACCOUNT_API: 'https://nxtgenapi.pokerbaazi.com/msc',
   ACCOUNT_MOCK_API: 'https://vs-pokerbazzi-api-json.s3.ap-south-1.amazonaws.com',
-  REWARDS_API: 'https://nxtgenapi.pokerbaazi.com/br2/reward',
   SUPPORT_PRE_LOGIN: 'https://mobile.pokerbaazi.com/static-web/faq-guest-pre-login.html',
 
   // Add cash api

@@ -28,7 +28,6 @@ import { ftdHomeTileConfig } from './ftd-home-tile'
 import { fastGameConfig } from './static-fast-game-config'
 import { tournamentConfig } from './static-tournament-config'
 import { allinOrFoldGameConfig } from './allin-fold-game-config'
-import { rewardsConfig } from './static-rewards-config'
 import { biometricsConfig } from './static-biometrics-config'
 import { practiceGamesConfig } from './static-practice-games-config'
 import { cashGameConfig } from './cash-game-config'
@@ -116,7 +115,6 @@ export const AppStaticConfigData = {
   rabbitCardsConfig,
   registerScreenConfig,
   responsibleGamingConfig,
-  rewardsConfig,
   satelliteDescriptionConfig,
   sessionConfig,
   sitAndGoConfig,
@@ -182,8 +180,6 @@ const staticConfigActions = (self) => ({
         if (data.tournamentConfig) self.tournamentConfig = data.tournamentConfig
 
         if (data.allinOrFoldGameConfig) self.allinOrFoldGameConfig = data.allinOrFoldGameConfig
-
-        if (data.rewardsConfig) self.rewardsConfig = data.rewardsConfig
 
         if (data.practiceGamesConfig) self.practiceGamesConfig = data.practiceGamesConfig
 
@@ -415,7 +411,6 @@ export const AppStaticConfigModel = types
     rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),
     registerScreenConfig: types.frozen<any>(AppStaticConfigData.registerScreenConfig),
     responsibleGamingConfig: types.frozen<any>(AppStaticConfigData.responsibleGamingConfig),
-    rewardsConfig: types.frozen(AppStaticConfigData.rewardsConfig),
     satelliteDescriptionConfig: types.frozen<any>(AppStaticConfigData.satelliteDescriptionConfig),
     sessionConfig: types.frozen<any>(AppStaticConfigData.sessionConfig),
     sitAndGoConfig: types.frozen<any>(AppStaticConfigData.sitAndGoConfig),
@@ -539,9 +534,6 @@ export const AppStaticConfigModel = types
       if (newKey) {
         self.gameTableComponentsConfig = AppStaticConfigData.gameTableComponentsConfig
       }
-    },
-    toggleRewards: () => {
-      self.rewardsConfig = { ...self.rewardsConfig, rewardsEnabled: !self.rewardsConfig.rewardsEnabled }
     },
     toggleRabbitCards: () => {
       self.rabbitCardsConfig = { ...self.rabbitCardsConfig, rabbitCardsEnabled: !self.rabbitCardsConfig.rabbitCardsEnabled }

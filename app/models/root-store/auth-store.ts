@@ -450,8 +450,6 @@ const authSessionActions = (self: any) => ({
   clearUserSessionData: () => {
     try {
       self.rootStore.PaymentStore.clearPaymentData()
-      self.rootStore.MyRewardStore.clearStatusBenefitData()
-      self.rootStore.MyRewardStore.clearVisitedScreenState()
       self.rootStore.CashierStore.clearCashierData()
       self.rootStore.UserStore.clearUserData()
       self.rootStore.FTDBonusStore.clearFtdData()

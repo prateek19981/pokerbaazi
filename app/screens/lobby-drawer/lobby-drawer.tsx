@@ -42,7 +42,6 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
 
   const { avatarImage, userNickname } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
-  const { rewardsConfig } = store.AppStaticConfigStore
   const { isDrawerOpen } = store.AppStateStore
   const { isMissionAssignedInLifetime } = store.MissionsStore.activeMissions
   const { missionsEnabled = false } = store.AppStaticConfigStore?.missionsConfig || {}
@@ -150,12 +149,6 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             <CustomTouchableOpacity testID='lobby-drawer-deposit-offers' style={styles.Button} onPress={() => onPressNavigateToScreen('CashierOffers')}>
               <Icon name={'lobby-drawer-promotion'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Deposit Offers</CustomText>
-            </CustomTouchableOpacity>
-          )}
-          {Device.isFull && rewardsConfig.rewardsEnabled && (
-            <CustomTouchableOpacity testID={'lobby-drawer-rewards'} style={styles.Button} onPress={() => onPressNavigateToScreen('Rewards')}>
-              <Icon name={'footer-rewards-inactive'} size={20} style={styles.MenuIconColor} />
-              <CustomText style={styles.MenuItemText}>Rewards 2.0</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
