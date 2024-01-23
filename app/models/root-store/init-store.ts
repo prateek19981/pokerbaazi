@@ -43,7 +43,6 @@ const storesToBackup = [
   'UserStore',
   'BiometricsStore',
   'AppStateStore',
-  'PokerShuffledStore',
   'PaymentStore',
   'BadBeatCounterStore',
   'WithDrawStore'

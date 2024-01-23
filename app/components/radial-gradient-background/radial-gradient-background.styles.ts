@@ -1,8 +1,6 @@
 import { ImageStyle, StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@baazi-games/rn-utils-device'
 
-import { colors } from '@theme'
-
 export const WIDTH = Device.screenWidth
 export const HEIGHT = Device.screenHeight
 
@@ -16,7 +14,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   } as ViewStyle,
-  PokerShuffledAnimationContainer: { flex: 1, backgroundColor: colors.white, justifyContent: "center" } as ViewStyle,
+
   BackgroundPattern: {
     ...StyleSheet.absoluteFillObject,
     width: WIDTH,

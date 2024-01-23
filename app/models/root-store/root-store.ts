@@ -64,7 +64,6 @@ import { DebuggerModel } from '../debugger'
 import { AppStateModel } from '../app-state'
 import { AppUpdateModel } from '../app-update'
 import { PersonalisedTargetModel } from '../personalised-targets'
-import { PokerShuffledModel } from '../poker-shuffle'
 import { CustomAudioPlayerModel } from '../custom-audio-player'
 import { VersionModel } from './version-store'
 import { translate } from '@translate'
@@ -130,7 +129,6 @@ const rootStoreProps = {
   ResponsibleGamingStore: types.optional(ResponsibleGamingModel, {}),
   PaymentStore: types.optional(PaymentModel, {}),
   PersonalisedTargetStore: types.optional(PersonalisedTargetModel, {}),
-  PokerShuffledStore: types.optional(PokerShuffledModel, {}),
   BadBeatCounterStore: types.optional(BadBeatCounterModel, {}),
   MissionsStore: types.optional(MissionsModel, {}),
   BuyinModalStore: types.optional(BuyinModalModel, {}),

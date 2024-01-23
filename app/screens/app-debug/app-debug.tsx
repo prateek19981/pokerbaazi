@@ -48,7 +48,6 @@ export const AppDebug = observer(() => {
   const { isM0M3User, appSessionCount, resetNotificationValues, flopFlip, flopDelay, flopSpread, turnFlip } = store.AppStateStore
   const { displaySegments, userCurrentSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, showDebugInfo, networkLoggingEnabled, logsEnabled, storyBookEnabled, gameTableDebugEnabled, selectedTabsType } = store.DebuggerStore
-  const { publicData, personalData } = store.PokerShuffledStore
   const appSessionCountValueRef = useRef(appSessionCount || 0)
   const flopFlipValueRef = useRef(flopFlip || 0)
   const flopDelayValueRef = useRef(flopDelay || 0)
@@ -387,40 +386,6 @@ export const AppDebug = observer(() => {
       onPress: onDeleteLogsPress,
     },
   ]
-  publicData && navigationItems.push({
-    key: 'poker-shuffled-public',
-    type: 'navigation',
-    title: 'Poker Shuffled Public',
-    onPress: () => {
-      deeplinkNavigate(navigation, {
-        redirectionType: REDIRECTION_TYPE.MODAL,
-        redirectionParams: {
-          redirectionUrl: 'PokerShuffledModal',
-          extraParams: {
-            showGeneric: true
-          }
-        }
-      }, store, '')
-      store.DebuggerStore.setShowDebugModal(false)
-    }
-  })
-  personalData && personalData?.noDaysPlayed && navigationItems.push({
-    key: 'poker-shuffled-private',
-    type: 'navigation',
-    title: 'Poker Shuffled Private',
-    onPress: () => {
-      deeplinkNavigate(navigation, {
-        redirectionType: REDIRECTION_TYPE.MODAL,
-        redirectionParams: {
-          redirectionUrl: 'PokerShuffledModal',
-          extraParams: {
-            showGeneric: false
-          }
-        }
-      }, store, '')
-      store.DebuggerStore.setShowDebugModal(false)
-    }
-  })
 
   const segmentItems = useMemo(() => {
     const segmentsItemsData = [{

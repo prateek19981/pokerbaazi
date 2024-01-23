@@ -179,7 +179,6 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
   useFocusEffect(useCallback(() => {
     if (table) {
       table.c?.gameState?.setState({ isTableActive: true })
-      store.PokerShuffledStore.setAudioPlaying(false)
 
       if (table.isReady) {
         table.eventQueueManager.executeEventQueue(false)

@@ -67,7 +67,6 @@ import { badBeatCounterConfig } from './bad-beat-counter-config'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { plotlineConfig } from './static-plotline-config'
-import { pokerShuffleConfig } from './static-poker-shuffle-config'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -112,7 +111,6 @@ export const AppStaticConfigData = {
   notificationConfig,
   personalisedTargetHomeConfig,
   plotlineConfig,
-  pokerShuffleConfig,
   practiceGamesConfig,
   privateTableConfig,
   rabbitCardsConfig,
@@ -250,8 +248,6 @@ const staticConfigActions = (self) => ({
         if (data.highlightCardsConfig) self.highlightCardsConfig = data.highlightCardsConfig
 
         if (data.plotlineConfig) self.plotlineConfig = data.plotlineConfig
-
-        if (data.pokerShuffleConfig) self.pokerShuffleConfig = data.pokerShuffleConfig
 
         if (data.badBeatCounterConfig) self.badBeatCounterConfig = data.badBeatCounterConfig
 
@@ -414,7 +410,6 @@ export const AppStaticConfigModel = types
     optionsOpen: types.optional(types.boolean, true),
     personalisedTargetHomeConfig: types.frozen<any>(AppStaticConfigData.personalisedTargetHomeConfig),
     plotlineConfig: types.frozen<any>(AppStaticConfigData.plotlineConfig),
-    pokerShuffleConfig: types.frozen<any>(AppStaticConfigData.pokerShuffleConfig),
     practiceGamesConfig: types.frozen<any>(AppStaticConfigData.practiceGamesConfig),
     privateTableConfig: types.frozen<any>(AppStaticConfigData.privateTableConfig),
     rabbitCardsConfig: types.frozen<any>(AppStaticConfigData.rabbitCardsConfig),

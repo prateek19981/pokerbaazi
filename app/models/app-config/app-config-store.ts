@@ -89,7 +89,6 @@ const appStaticActions = (self: any) => ({
         homeBanners.homeHowToPlay = getActiveBanners(data.homeHowToPlay || self.homeBanners.homeHowToPlay || [])
         homeBanners.homeSpecialHighlight2 = getActiveBanners(data.homeSpecialHighlight2 || self.homeBanners.homeSpecialHighlight2 || [])
         homeBanners.homeSpecialHighlight3 = getActiveBanners(data.homeSpecialHighlight3 || self.homeBanners.homeSpecialHighlight3 || [])
-        homeBanners.homePokerShuffled = getActiveBanners(data.homePokerShuffled || self.homeBanners.homePokerShuffled || [])
         homeBanners.homeFtd = getActiveBanners(data.homeFtd || self.homeBanners.homeFtd || [])
         homeBanners.homeKyc = getActiveBanners(data.homeKyc || self.homeBanners.homeKyc || [])
 
@@ -192,7 +191,6 @@ export const AppConfigData = {
     homeHowToPlay: [],
     homeSpecialHighlight2: [],
     homeSpecialHighlight3: [],
-    homePokerShuffled: [],
     homeFtd: [],
     homeKyc: []
   },

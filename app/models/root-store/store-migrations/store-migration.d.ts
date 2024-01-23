@@ -15,7 +15,6 @@ enum StoresType {
   UserStore = 'UserStore',
   BiometricsStore = 'BiometricsStore',
   AppStateStore = 'AppStateStore',
-  PokerShuffledStore = 'PokerShuffledStore'
 }
 
 type MigrationDataType = {

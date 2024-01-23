@@ -31,7 +31,6 @@ import {
   MissionsDailyTaskModal,
   PersonalisedTargetsBottomModal,
   PersonalisedTargetsMilestoneAchievedModal,
-  PokerShuffledModal,
   ScreenBlockerLobby,
   ScreenBlockerLobbyType,
   ScreenBlockerNew,
@@ -314,7 +313,6 @@ const LobbyStackNavigator = !Device.isFull
       <PersonalisedTargetsBottomModal />
       <UsernameUpdateModal />
       <UsernameUpdateConfirmationModal/>
-      <PokerShuffledModal/>
       <ScreenBlockerNew defaultVisible={false} ref={blockerRef} backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}/>
       <ScreenBlockerLobby ref={blockerLobbyRef} />
       <Screens.PokerSetTables />

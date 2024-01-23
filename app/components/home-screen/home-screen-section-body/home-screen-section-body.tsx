@@ -2,7 +2,7 @@ import React, { FunctionComponent, memo, useCallback } from 'react'
 import { View } from 'react-native'
 
 import { useTheme } from '@theme'
-import { Device, parseBool } from '@utils'
+import { Device } from '@utils'
 
 import { CustomHorizontalList } from '../../custom-horizontal-list'
 import { RecentlyPlayedGames } from '../../recently-played-games'
@@ -10,7 +10,6 @@ import { SngListCompact } from '../../sng/sng-list-compact/sng-list-compact'
 import { HomeScreenSectionItem } from '../home-screen-section-item/home-screen-section-item'
 
 import { makeStyles } from './home-screen-section-body.styles'
-import { useStores } from '@models'
 
 export interface HomeScreenSectionBodyProps {
   section: any
@@ -33,7 +32,6 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const store = useStores()
 
   const renderItem = useCallback(({ item }, section) => {
     return (
@@ -96,14 +94,6 @@ const HomeScreenSectionBodyComponent: FunctionComponent<HomeScreenSectionBodyPro
         return <RecentlyPlayedGames />
       case 'SIT_AND_GO':
         return <SngListCompact showCustomScrollbar={section?.showCustomScrollbar} />
-      case 'HOME_POKER_SHUFFLED':
-        section.items = homeBanners[section.itemsKey].filter(banner => parseBool(banner.redirectionParams.extraParams?.showGeneric) || store.PokerShuffledStore.isPersonalVisible)
-        if (section?.items?.length === 1) {
-          overrideConfig.showCustomScrollbar = false
-          overrideConfig.isHorizontal = false
-          overrideConfig.itemsPerRow = 1
-        }
-        break
       default:
         if (section.itemsKey) {
           section.items = homeBanners[section.itemsKey]

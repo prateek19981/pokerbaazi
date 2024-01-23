@@ -163,10 +163,7 @@ export const deeplinkNavigate = async (navigation: NavigationType, item: Deeplin
 
   } else if (item.redirectionType === REDIRECTION_TYPE.MODAL && item.redirectionParams.redirectionUrl) {
     // Can be used to open any modal in the app
-    if (item.redirectionParams.redirectionUrl === 'PokerShuffledModal') {
-      const showGeneric = parseBool(item.redirectionParams.extraParams?.showGeneric)
-      store.PokerShuffledStore.setShuffleModalVisible(true, showGeneric)
-    } else if (item.redirectionParams.redirectionUrl === 'FloatingVideo') {
+    if (item.redirectionParams.redirectionUrl === 'FloatingVideo') {
       const videoUrl = item.redirectionParams.extraParams?.videoUrl
       if (videoUrl) {
         const videoWidth = Number(item.redirectionParams.extraParams?.videoWidth || 200)

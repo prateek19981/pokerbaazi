@@ -102,12 +102,6 @@ const CASHIER_MAIN_EVENTS = {
   KYC_LIMIT_EXCEEDED: 'KYC_LIMIT_EXCEEDED',
 }
 
-const SHUFFLED_EVENTS = {
-  SHUFFLED_SCREEN_VIEWED: 'shuffle_screen_viewed',
-  SHUFFLED_SHARE_BUTTON_CLICKED: 'shuffle_share_button_clicked',
-  SHUFFLED_CLOSED: 'shuffle_closed',
-}
-
 const BAD_BEAT_COUNTER_EVENTS = {
   BAD_BEAT_HOME_BANNER_CLICKED: 'home_page_badbeat_banner_clicked',
   BAD_BEAT_POPUP_CLICKED: 'bad_beat_popup_clicked',
@@ -318,7 +312,6 @@ export const TRACK_EVENTS = {
   MILESTONE_ACHIEVED_POPUP_SHOWN: 'milestone_achieved_pop_up_shown',
   MILESTONE_POP_UP_CLAIM_CLICKED: 'milestone_pop_up_claim_clicked',
 
-  // Poker shuffled events
   SCREEN_VIEWED: 'SCREEN_VIEWED',
 
   // Poker school events
@@ -436,7 +429,6 @@ export const TRACK_EVENTS = {
   ...MISSIONS_EVENTS,
   ...DEV_EVENTS,
   ...CASHIER_MAIN_EVENTS,
-  ...SHUFFLED_EVENTS,
   ...BAD_BEAT_COUNTER_EVENTS,
 }
 
