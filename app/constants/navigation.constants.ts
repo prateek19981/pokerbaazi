@@ -65,3 +65,10 @@ export const PRACTICE_LOBBY_LISTING_SCREENS = ['HomePracticeGames', FREEROLL_PRA
 export const POKER_SCHOOL_SCREENS = ['PokerSchoolFreeLessons', 'PokerSchoolIndividualCourse', 'PokerSchoolVideoPlayer', 'PokerSchoolFreeQuizzes']
 
 export const GUEST_SCREENS = ['GuestLoginMobileNumber', 'GuestLoginCredentials', 'GuestRegisterInvite']
+
+export const MESSAGE_TYPE = {
+  NAVIGATION: 'NAVIGATION',
+  GA_EVENT: 'GA_EVENT',
+  CT_EVENT: 'CT_EVENT',
+  REFRESH_TOKEN: 'REFRESH_TOKEN'
+}

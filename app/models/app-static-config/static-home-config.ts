@@ -1,6 +1,7 @@
 export const homeConfig = {
   isNewHomeScreenEnabled: true,
   plotlineWidgetOnHomeScreenHeaderBottom: true,
+  bottomTabs: [{ name: 'Home' }, { name: 'Referral' }, { name: 'MyCareerTab' }, { name: 'Cashier' }, { name: 'More' }],
   supportHomeConfig: {
     showSupportButton: true,
     isCallEnabled: true,

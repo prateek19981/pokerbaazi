@@ -122,6 +122,7 @@ export * from './nps-leaderboard'
 export * from './nps-terms-and-conditions'
 export * from './missions'
 export * from './start-tutorial'
+export * from './poker-shots'
 
 //* ***************************************************************************************
 // APP LAUNCH SCREENS

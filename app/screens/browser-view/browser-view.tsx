@@ -7,29 +7,15 @@ import tinycolor from 'tinycolor2'
 import { CustomTouchableOpacity, Icon, LoadProgress, ScreenHeader, StatusBar } from '@components'
 import { deeplinkNavigate, Device, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
-import { ErrorHandler, getNewFirebaseToken } from '@services'
+import { ErrorHandler } from '@services'
 import { useStores } from '@models'
 import { config } from '@config'
 
 import { makeStyles } from './browser-view.styles'
+import { MESSAGE_TYPE } from '@constants'
 
 interface BrowserViewProps {
   route?: any
-}
-
-interface ParamsType {
-  type: string
-  eventName: string
-  redirectionType: string
-  eventParams: ObjectType
-  videoIsPlaying: boolean
-}
-
-const MESSAGE_TYPE = {
-  NAVIGATION: 'NAVIGATION',
-  GA_EVENT: 'GA_EVENT',
-  CT_EVENT: 'CT_EVENT',
-  REFRESH_TOKEN: 'REFRESH_TOKEN'
 }
 
 export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }) => {
@@ -65,7 +51,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
 
   const handleBrowserMessage = async ({ nativeEvent: { data: message } }) => {
     try {
-      const params: ParamsType = JSON.parse(message)
+      const params: DeeplinkNavigationDataType = JSON.parse(message)
 
       if (params.type === MESSAGE_TYPE.GA_EVENT) {
         if (params.eventName) {
@@ -75,9 +61,6 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         if (params.eventName) {
           trackEventCleverTap(params.eventName, store.AuthStore, params.eventParams || {})
         }
-      } else if (params.type === MESSAGE_TYPE.REFRESH_TOKEN) {
-        const authToken = await getNewFirebaseToken()
-        webViewRef.current?.postMessage(JSON.stringify({ authToken }))
       }
       store.AudioPlayerStore.setForcePause(params.videoIsPlaying)
 
@@ -104,9 +87,6 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
 
     if (uri === config.HOW_TO_PLAY_POKER) {
       trackEventCleverTap(TRACK_EVENTS.HOW_PLAY_POKER_CLICKED, store.AuthStore)
-    }
-    if (uri.includes(config.POKER_SHOTS_URL)) {
-      store.UserStore.updatePokerShotsLastLogin()
     }
     return () => {
       store.AudioPlayerStore.setForcePause(false)

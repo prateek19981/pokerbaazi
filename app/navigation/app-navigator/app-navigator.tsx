@@ -8,7 +8,7 @@ import { BlurView } from '@react-native-community/blur'
 import { useNavigation } from '@react-navigation/native'
 import RNBootSplash from 'react-native-bootsplash'
 
-import { useStores } from '@models'
+import { RootStore, useStores } from '@models'
 import { Device, getBranchInstallParams, images, parseBool, TRACK_EVENTS, trackCustomEventFirebase, trackPokerSchoolEvent, trackEventCleverTap, } from '@utils'
 import { colors, useTheme } from '@theme'
 import { ErrorHandler, Sentry } from '@services'
@@ -69,67 +69,99 @@ const GuestStack = createNativeStackNavigator()
 // const MainStack = createNativeStackNavigator()
 const AppLaunchStack = createNativeStackNavigator()
 
+const getRewardsIcon = () => {
+  return (
+      <>
+        <CustomImage source={images['image_reward_icon']} width={22} height={22} />
+      </>
+  )
+}
+
+const getTabOptions =
+  (icon: string, label: string, store: RootStore, isDark: boolean) => {
+    const getTextColor = (focused: boolean) => ({
+      color: focused ? isDark ? colors.palette.white : colors.palette.blue04 : colors.bottomTabNavigatorIconColorInactive,
+    })
+
+    const getTabIcon = (focused: boolean) => {
+      switch (icon) {
+        case 'footer-rewards':
+          return (
+              <View>
+                {focused ? <FooterRewardsActive width={20} height={20} /> : <IconFooter icon={icon} active={focused} />}
+                <RewardsBadge width={16} height={8} style={styles.rewardsTab} />
+              </View>
+          )
+        case 'footer-refer':
+          return <View>{getRewardsIcon()}</View>
+        case 'footer-nps':
+          return <NpsTabBarIcon />
+        default:
+          return <IconFooter icon={icon} active={focused} />
+      }
+    }
+
+    const tabBarBadgeValue = label === 'More' && parseBool(store?.AppUpdateStore?.updateInfo?.enabled) ? 1 : null
+
+    const tabBarStyle = label ? { position: 'absolute' } : { display: 'none' }
+
+    return {
+      tabBarTestID: icon,
+      tabBarStyle,
+      tabBarIcon: ({ focused }) => getTabIcon(focused),
+      tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,
+      tabBarLabelPosition: 'below-icon',
+      tabBarShowLabel: true,
+      tabBarBadge: tabBarBadgeValue,
+      tabBarBackground: () =>
+        Device.isIOS ? (
+            <BlurView style={styles.tabBarBlurView} blurAmount={80} blurType={isDark ? darkBlurType : lightBlurType} />
+        ) : (
+            <View style={[styles.tabBarNormalView, { backgroundColor: colors.bottomTabNavigatorBackgroundColor }]} />
+        ),
+    } as any
+  }
+
+const getBottomTabItem = (tabItem: TabItemType, store: RootStore, isDark: boolean) => {
+  switch (tabItem.name) {
+    case 'Home': {
+      return (<LobbyTabs.Screen key={tabItem.name} name="Home" component={Screens.LobbyHome} options={{ ...getTabOptions('footer-home', 'Home', store, isDark), ...(tabItem.options || {}) }} />)
+    }
+    case 'Referral': {
+      const screen = store.AppStaticConfigStore.rewardsConfig.rewardsEnabled ? (
+        <LobbyTabs.Screen key={tabItem.name} name="Rewards" component={Screens.LobbyRewards} options={{ ...getTabOptions('footer-rewards', 'Rewards', store, isDark), ...(tabItem.options || {}) }} />
+      ) : (
+        <LobbyTabs.Screen key={tabItem.name} name="Referral" component={Screens.Referral} options={{ ...getTabOptions('footer-refer', 'Invite & Earn', store, isDark), ...(tabItem.options || {}) }} />
+      )
+      return screen
+    }
+    case 'MyCareerTab': {
+      return (<LobbyTabs.Screen key={tabItem.name} name="MyCareerTab" component={Screens.LobbyGameProfile} options={{ ...getTabOptions('footer-career', 'My Career', store, isDark), ...(tabItem.options || {}) }} />)
+    }
+    case 'PokerShots':{
+      return (<LobbyTabs.Screen key={tabItem.name} name="MyCareerTab" component={Screens.PokerShots} options={{ ...getTabOptions('footer-career', 'My Career', store, isDark), ...(tabItem.options || {}) }} />)
+    }
+    case 'Cashier': {
+      return (<LobbyTabs.Screen key={tabItem.name} name="Cashier" component={Screens.CashierMain} options={{ ...getTabOptions('footer-cashier', 'Wallet', store, isDark), ...(tabItem.options || {}) }} />)
+    }
+    case 'More': {
+      return (<LobbyTabs.Screen key={tabItem.name} name="More" component={Screens.AppSettingsMain} options={{ ...getTabOptions('footer-more', 'More', store, isDark), ...(tabItem.options || {}) }} />)
+    }
+    default: {
+      return (<LobbyTabs.Screen key={tabItem.name} name={tabItem.name} component={Screens[tabItem.component || tabItem.name]} options={{ ...getTabOptions('footer-more', 'More', store, isDark), ...(tabItem.options || {}) }} />)
+    }
+  }
+}
 // const GuestSchoolStack = Device.isSchool ? createNativeStackNavigator() : null
 
 const LobbyTabsNavigator = !Device.isFull
   ? null
   : observer((props) => {
     const store = useStores()
-    const { colors, isDark } = useTheme()
-    const getRewardsIcon = () => {
-      return (
-          <>
-            <CustomImage source={images['image_reward_icon']} width={22} height={22} />
-          </>
-      )
-    }
+    const { isDark } = useTheme()
 
-    const getTabOptions = useCallback(
-      (icon: string, label: string) => {
-        const getTextColor = (focused: boolean) => ({
-          color: focused ? colors.bottomTabNavigatorIconColorActive : colors.bottomTabNavigatorIconColorInactive,
-        })
-
-        const getTabIcon = (focused: boolean) => {
-          switch (icon) {
-            case 'footer-rewards':
-              return (
-                  <View>
-                    {focused ? <FooterRewardsActive width={20} height={20} /> : <IconFooter icon={icon} active={focused} />}
-                    <RewardsBadge width={16} height={8} style={styles.rewardsTab} />
-                  </View>
-              )
-            case 'footer-refer':
-              return <View>{getRewardsIcon()}</View>
-            case 'footer-nps':
-              return <NpsTabBarIcon />
-            default:
-              return <IconFooter icon={icon} active={focused} />
-          }
-        }
-
-        const tabBarBadgeValue = label === 'More' && parseBool(store?.AppUpdateStore?.updateInfo?.enabled) ? 1 : null
-
-        const tabBarStyle = label ? { position: 'absolute' } : { display: 'none' }
-
-        return {
-          tabBarTestID: icon,
-          tabBarStyle,
-          tabBarIcon: ({ focused }) => getTabIcon(focused),
-          tabBarLabel: ({ focused }) => <CustomText style={[styles.tabBarLabelStyle, getTextColor(focused)]}>{label}</CustomText>,
-          tabBarLabelPosition: 'below-icon',
-          tabBarShowLabel: true,
-          tabBarBadge: tabBarBadgeValue,
-          tabBarBackground: () =>
-            Device.isIOS ? (
-                <BlurView style={styles.tabBarBlurView} blurAmount={80} blurType={isDark ? darkBlurType : lightBlurType} />
-            ) : (
-                <View style={[styles.tabBarNormalView, { backgroundColor: colors.bottomTabNavigatorBackgroundColor }]} />
-            ),
-        } as any
-      },
-      [colors, isDark],
-    )
+    const homeBottomTabs = store.AppStaticConfigStore.homeConfig.bottomTabs ||
+      [{ name: 'Home' }, { name: 'Referral' }, { name: 'MyCareerTab' }, { name: 'Cashier' }, { name: 'More' }]
 
     return (
         <>
@@ -140,24 +172,7 @@ const LobbyTabsNavigator = !Device.isFull
             backBehavior={'history'}
             detachInactiveScreens={true}
           >
-            <LobbyTabs.Screen name="Home" component={Screens.LobbyHome} options={getTabOptions('footer-home', 'Home')} />
-            {store.AppStaticConfigStore.rewardsConfig.rewardsEnabled ? (
-              <LobbyTabs.Screen name="Rewards" component={Screens.LobbyRewards} options={getTabOptions('footer-rewards', 'Rewards')} />
-            ) : (
-              <LobbyTabs.Screen name="Referral" component={Screens.Referral} options={getTabOptions('footer-refer', 'Invite & Earn')} />
-            )}
-            <LobbyTabs.Screen
-              name="MyCareerTab"
-              component={Screens.LobbyGameProfile}
-              options={getTabOptions('footer-career', 'My Career')}
-            />
-            <LobbyTabs.Screen
-              name="Cashier"
-              component={Screens.CashierMain}
-              options={getTabOptions('footer-cashier', 'Wallet')}
-              listeners={{ tabPress: () => trackEventCleverTap(TRACK_EVENTS.CASHIER_TAB_CLICK, store.AuthStore) }}
-            />
-            <LobbyTabs.Screen name="More" component={Screens.AppSettingsMain} options={getTabOptions('footer-more', 'More')} />
+            {homeBottomTabs.map((bottomTab: TabItemType) => getBottomTabItem(bottomTab, store, isDark))}
           </LobbyTabs.Navigator>
         </>
     )
@@ -497,6 +512,7 @@ const LobbyStackNavigator = !Device.isFull
             <LobbyStack.Screen name="Missions" component={Screens.Missions} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="BadBeatCounter" component={Screens.BadBeatCounter} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="MyBadBeatList" component={Screens.MyBadBeatList} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="PokerShots" component={Screens.PokerShots} options={styles.mainScreenConfig} />
 
             {store.AppStaticConfigStore.specialSeriesConfig?.specialSeriesEnabled && (
               <LobbyStack.Screen name="LobbyWinners" component={Screens.LobbyWinners} options={styles.mainScreenConfig} />
@@ -573,8 +589,8 @@ const LobbyFreeStackNavigator = !Device.isFree
           <LobbyFreeStack.Navigator screenOptions={{ headerShown: false }} {...props}>
             {store.AppStaticConfigStore.tutorialEnableConfig?.enableTutorial && store.AuthStore.tutorialShow ? (
               <>
-                <LobbyStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
-                <LobbyStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }} />
+                <LobbyFreeStack.Screen name="WelcomeUser" component={Screens.WelcomeUser} options={styles.mainScreenConfig} />
+                <LobbyFreeStack.Screen name="LoadingExperience" component={Screens.LoadingExperience} options={{ ...styles.fadeScreenConfig, ...styles.disableGestureConfig }} />
               </>
             ) : null}
             <LobbyFreeStack.Screen name="LobbyNavigator" component={LobbyFreeTabsNavigator} options={styles.mainScreenConfig} />
@@ -601,7 +617,7 @@ const LobbyFreeStackNavigator = !Device.isFree
             {/* <LobbyFreeStack.Screen name='AppSettingsGame' component={Screens.AppSettingsGame} options={styles.baseModalConfig}/> */}
             <LobbyFreeStack.Screen name="AppSettingsUpdates" component={Screens.AppSettingsUpdates} options={styles.mainScreenConfig} />
             <LobbyFreeStack.Screen name="TutorialStartScreen" component={Screens.TutorialStartScreen} options={styles.mainScreenConfig}/>
-        <LobbyFreeStack.Screen name='SelfExclusion' component={Screens.SelfExclusion} options={styles.mainScreenConfig}/>
+        <LobbyFreeStack.Screen name="SelfExclusion" component={Screens.SelfExclusion} options={styles.mainScreenConfig}/>
       </LobbyFreeStack.Navigator>
           <ActiveTableBadge />
           <AppBlockModal />

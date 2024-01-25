@@ -16,7 +16,7 @@ import { translate } from '@translate'
 import { AppTheme } from '../../models/app-static-config'
 import { makeStyles } from './app-debug.styles'
 
-interface MenuItem {
+interface MenuItem extends DeeplinkNavigationDataType {
   disabled?: boolean
   type?: string
   key?: string
@@ -48,11 +48,6 @@ export const AppDebug = observer(() => {
   const appSessionCountValueRef = useRef(appSessionCount || 0)
 
   const navigateTo = useRef((item: MenuItem) => {
-    if (item.redirectionParams?.redirectionUrl === config.POKER_SHOTS_URL) {
-      item.redirectionParams.redirectionUrl = item.redirectionParams.redirectionUrl +
-        config.POKER_SHOTS_PARAMS.replace('__USER_ID__', store.AuthStore.userId)
-          .replace('__AUTH_TOKEN__', ApiService.getInstance().getAuthToken())
-    }
     deeplinkNavigate(navigation, item, store)
     store.DebuggerStore.setShowDebugModal(false)
   }).current
@@ -113,7 +108,6 @@ export const AppDebug = observer(() => {
         }
       } catch (error) {
         store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: String(error) }, { translate: false })
-        console.log('error', error)
       }
     } else {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'No logs to share' }, { translate: false })
@@ -293,8 +287,8 @@ export const AppDebug = observer(() => {
       key: 'poker-shots',
       type: 'navigation',
       title: 'PokerShots',
-      redirectionType: REDIRECTION_TYPE.WEBLINK,
-      redirectionParams: { redirectionUrl: config.POKER_SHOTS_URL, browserRedirection: 'internal' }
+      redirectionType: REDIRECTION_TYPE.SCREEN,
+      redirectionParams: { redirectionUrl: 'PokerShots' }
     },
     {
       key: 'fantasy-cricket',

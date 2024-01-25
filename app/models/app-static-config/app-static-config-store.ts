@@ -251,6 +251,8 @@ const staticConfigActions = (self) => ({
 
         const homeConfig = data.homeConfig
 
+        if (data.homeConfig.bottomTabs) self.homeConfig = { ...homeConfig, bottomTabs: data.homeConfig.bottomTabs }
+
         if (homeConfig) {
           const sections = [...homeConfig.sections].map((section) => {
             return section
