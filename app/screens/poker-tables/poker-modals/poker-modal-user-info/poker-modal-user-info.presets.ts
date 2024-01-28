@@ -2,6 +2,7 @@ import { images } from '@utils'
 
 export const UserInfoEmojiPreset = {
   emojis: [
+    { image: images.emoji_image_38, id: 38 },
     { image: images.emoji_image_0, id: 0 },
     { image: images.emoji_image_1, id: 1 },
     { image: images.emoji_image_2, id: 2 },
@@ -42,6 +43,7 @@ export const UserInfoEmojiPreset = {
   ],
 
   throwingObjects: [
+    { image: images.emoji_image_113, id: 113 },
     { image: images.emoji_image_100, id: 100 },
     { image: images.emoji_image_101, id: 101 },
     { image: images.emoji_image_102, id: 102 },

@@ -1,6 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { POPUP_WIDTH } from '../../../constants'
+import { Device } from '@utils'
 
 export const NO_OF_EMOJIS_PER_ROW = 4
 const EMOJI_CONTAINER_PADDING_HORIZONTAL = 8
@@ -42,6 +43,14 @@ export const styles = StyleSheet.create({
     height: '100%',
     width: '100%',
     resizeMode: 'contain',
+  } as ImageStyle,
+
+  EmojiNewIcon: {
+    height: Device.horizontalScale(30),
+    width: Device.horizontalScale(30),
+    position: 'absolute',
+    right: 0,
+    top: 0,
   } as ImageStyle,
 
   LottieIcon: {

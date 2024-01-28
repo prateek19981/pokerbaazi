@@ -209,7 +209,11 @@ const staticConfigActions = (self) => ({
 
         if (data.emojiConfig) self.emojiConfig = data.emojiConfig
 
-        if (data.throwableConfig) self.throwableConfig = data.throwableConfig
+        if (data.throwableConfig) {
+          self.throwableConfig = data.throwableConfig
+        } else {
+          self.throwableConfig = AppStaticConfigData.throwableConfig
+        }
 
         if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
 

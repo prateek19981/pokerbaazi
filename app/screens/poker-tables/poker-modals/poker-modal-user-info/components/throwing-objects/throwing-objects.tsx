@@ -22,6 +22,11 @@ export const ThrowingObjects = memo((props: ThrowingObjectsProps) => {
   const throwables = UserInfoEmojiPreset.throwingObjects
     .filter((throwable) => throwableConfig?.throwables.includes(throwable.id))
     .sort((throwable1, throwable2) => {
+      if (newTagList?.includes(throwable1.id) && throwableUsed[`emojiId-${throwable1.id}`] < throwableConfig.newTagCount) {
+        return -1
+      } else if (newTagList?.includes(throwable2.id) && throwableUsed[`emojiId-${throwable2.id}`] < throwableConfig.newTagCount) {
+        return 1
+      }
       const diff = throwableUsed[`emojiId-${throwable2.id}`] - throwableUsed[`emojiId-${throwable1.id}`]
       if (diff === 0) {
         const newTagThrowable1 = newTagList?.includes(throwable1.id)
@@ -36,7 +41,7 @@ export const ThrowingObjects = memo((props: ThrowingObjectsProps) => {
     })
 
   const renderThrowingObjectItem = useRef(({ item }) => {
-    const showNewTag = store.PokerTables.showNewTag(item.id)
+    const showNewTag = store.PokerTables.showNewTagOnThrowable(item.id)
     return (
       <CustomTouchableOpacity activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
         <CustomImage style={styles.ThrowObjectIcon} source={item.image} />

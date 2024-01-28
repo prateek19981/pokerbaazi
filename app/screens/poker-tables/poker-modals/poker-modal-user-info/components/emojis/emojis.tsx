@@ -1,4 +1,4 @@
-import { FlatList } from '@utils'
+import { FlatList, images } from '@utils'
 import React, { memo, useEffect, useRef, useState } from 'react'
 import { useStores } from '@models'
 import { UserInfoEmojiPreset } from '../../poker-modal-user-info.presets'
@@ -28,6 +28,7 @@ export const Emojis = memo((props: EmojisProps) => {
 
   const emojisUsed = store.PokerTables.emojiUsed
   const emojiConfig = store.AppStaticConfigStore.emojiConfig
+  const newTagList = store.AppStaticConfigStore.emojiConfig?.newTag
 
   const isStoreEmojiSectionIdValid = Object.keys(emojiConfig?.sections)?.find(sectionKey => emojiConfig?.sections[sectionKey].enabled && sectionKey === store.PokerTables.selectedEmojiSectionId)
   const defaultEmojiSectionId = Object.keys(emojiConfig?.sections)?.filter(sectionKey => emojiConfig?.sections[sectionKey].enabled)[0] || store.PokerTables.selectedEmojiSectionId
@@ -36,8 +37,25 @@ export const Emojis = memo((props: EmojisProps) => {
   const emojis = UserInfoEmojiPreset.emojis
     .filter(emoji => emojiConfig.sections[selectedSectionId]?.emojis?.includes(emoji.id))
     .sort((emoji1, emoji2) => {
-      return emojisUsed[`emojiId-${emoji2.id}`] - emojisUsed[`emojiId-${emoji1.id}`]
+      if (newTagList?.includes(emoji1.id) && emojisUsed[`emojiId-${emoji1.id}`] < emojiConfig.newTagCount) {
+        return -1
+      } else if (newTagList?.includes(emoji2.id) && emojisUsed[`emojiId-${emoji2.id}`] < emojiConfig.newTagCount) {
+        return 1
+      }
+      const diff = emojisUsed[`emojiId-${emoji2.id}`] - emojisUsed[`emojiId-${emoji1.id}`]
+      if (diff === 0) {
+        const newTagThrowable1 = newTagList?.includes(emoji1.id)
+        const newTagThrowable2 = newTagList?.includes(emoji2.id)
+        if (newTagThrowable1 && !newTagThrowable2) {
+          return -1
+        } else if (newTagThrowable2 && !newTagThrowable1) {
+          return 1
+        }
+      }
+      return diff
     })
+
+  console.log({ sections: JSON.stringify(emojiConfig.sections) })
 
   const emptyEmojiList = !emojis?.length ? UserInfoEmojiPreset.emojis.map((emoji) => ({ ...emoji, disabled: true })) : []
 
@@ -48,9 +66,11 @@ export const Emojis = memo((props: EmojisProps) => {
   }, [selectedSectionId])
 
   const renderItem = useRef(({ item }) => {
+    const showNewTag = store.PokerTables.showNewTagOnEmoji(item.id)
     return (
       <CustomTouchableOpacity disabled={item.disabled} activeOpacity={1} style={styles.EmojiContainer} onPress={() => onEmojiPress(item.id)}>
         <CustomImage style={styles.LottieIcon} source={item.image} tintColor={item.disabled ? colors.palette.grey2B : null} />
+        {showNewTag ? <CustomImage style={styles.EmojiNewIcon} source={images.emoji_image_new_tag} /> : null}
       </CustomTouchableOpacity>
     )
   }).current

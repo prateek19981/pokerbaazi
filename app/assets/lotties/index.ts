@@ -49,6 +49,7 @@ export const Lotties = {
   Emoji35: require('./dot-lottie/emojis/emoji-lottie-35.lottie'),
   Emoji36: require('./dot-lottie/emojis/emoji-lottie-36.lottie'),
   Emoji37: require('./dot-lottie/emojis/emoji-lottie-37.lottie'),
+  Emoji38: require('./dot-lottie/emojis/emoji-lottie-38.lottie'),
 
   Emoji100: require('./dot-lottie/emojis/emoji-lottie-100.lottie'),
   Emoji101: require('./dot-lottie/emojis/emoji-lottie-101.lottie'),
@@ -63,6 +64,7 @@ export const Lotties = {
   Emoji110: require('./dot-lottie/emojis/emoji-lottie-110.lottie'),
   Emoji111: require('./dot-lottie/emojis/emoji-lottie-111.lottie'),
   Emoji112: require('./dot-lottie/emojis/emoji-lottie-112.lottie'),
+  Emoji113: require('./dot-lottie/emojis/emoji-lottie-113.lottie'),
 
   /**  Tutorial */
   TutorialConfetti: require('./dot-lottie/tutorial/tutorial-confetti.lottie'),

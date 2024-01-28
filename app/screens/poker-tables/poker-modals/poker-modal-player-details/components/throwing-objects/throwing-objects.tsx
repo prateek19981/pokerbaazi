@@ -43,7 +43,7 @@ export const ThrowingObjects = observer(forwardRef((props: ThrowingObjectsProps,
     })
 
   const renderThrowingObjectItem = useRef(({ item }) => {
-    const showNewTag = store.PokerTables.showNewTag(item.id)
+    const showNewTag = store.PokerTables.showNewTagOnThrowable(item.id)
     return (
       <CustomTouchableOpacity activeOpacity={1} onPress={() => onThrowingObjectPress(item.id)}>
         <CustomImage style={styles.ThrowObjectIcon} source={item.image} />

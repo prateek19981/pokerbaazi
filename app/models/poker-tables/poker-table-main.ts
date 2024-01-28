@@ -126,10 +126,12 @@ const EmojiUsedModel = types.model({
   'emojiId-35': 0,
   'emojiId-36': 0,
   'emojiId-37': 0,
+  'emojiId-38': 0,
   counter: 0
 })
 
 const ThrowableUsedModel = types.model({
+  'emojiId-113': 0,
   'emojiId-100': 0,
   'emojiId-101': 0,
   'emojiId-102': 0,
@@ -567,9 +569,14 @@ const pokerTableSettingsActions = self => ({
     self.rabbitTapEmoji = true
   },
 
-  showNewTag: (id) => {
+  showNewTagOnThrowable: (id) => {
     const throwableConfig = self.rootStore.AppStaticConfigStore.throwableConfig
     return throwableConfig?.newTag?.includes(id) && self.throwableUsed[`emojiId-${id}`] < throwableConfig.newTagCount
+  },
+
+  showNewTagOnEmoji: (id) => {
+    const emojiConfig = self.rootStore.AppStaticConfigStore.emojiConfig
+    return emojiConfig?.newTag?.includes(id) && self.emojiUsed[`emojiId-${id}`] < emojiConfig.newTagCount
   },
 
   setThrowableFrequency: (id) => {

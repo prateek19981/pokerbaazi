@@ -318,6 +318,7 @@ export const images = {
   'emoji_image_35': getSource(require('../../assets/images/emoji-images/emoji-image-35.webp')),
   'emoji_image_36': getSource(require('../../assets/images/emoji-images/emoji-image-36.webp')),
   'emoji_image_37': getSource(require('../../assets/images/emoji-images/emoji-image-37.webp')),
+  'emoji_image_38': getSource(require('../../assets/images/emoji-images/emoji-image-38.webp')),
 
   'emoji_image_100': getSource(require('../../assets/images/emoji-images/emoji-image-100.webp')),
   'emoji_image_101': getSource(require('../../assets/images/emoji-images/emoji-image-101.webp')),
@@ -332,6 +333,7 @@ export const images = {
   'emoji_image_110': getSource(require('../../assets/images/emoji-images/emoji-image-110.webp')),
   'emoji_image_111': getSource(require('../../assets/images/emoji-images/emoji-image-111.webp')),
   'emoji_image_112': getSource(require('../../assets/images/emoji-images/emoji-image-112.webp')),
+  'emoji_image_113': getSource(require('../../assets/images/emoji-images/emoji-image-113.webp')),
 
   'emoji_image_new_tag': getSource(require('../../assets/images/emoji-images/emoji-image-new-tag.webp')),
 
