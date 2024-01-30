@@ -87,9 +87,9 @@ export const PokerTvLearn = observer(() => {
         data={learnSectionData}
         renderItem={renderItem}
         keyExtractor={keyExtractor}
-        contentContainerStyle={styles.ListContainerStyle}
         style={styles.FlatList}
         showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.PaddingBottom}
         ListEmptyComponent={ListEmptyComponent}
       />
     </>

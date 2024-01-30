@@ -117,7 +117,6 @@ export * from './nps-terms-and-conditions'
 export * from './missions'
 export * from './start-tutorial'
 export * from './poker-shots'
-export * from './poker-tv-stub'
 
 export * from './poker-puzzle'
 

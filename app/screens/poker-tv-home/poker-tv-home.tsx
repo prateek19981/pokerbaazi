@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { ScreenHeader } from '@components'
+import { ScreenHeader, CustomView } from '@components'
 import { PokerTvTopNavigator } from '../../navigation/poker-tv-navigator'
 import { styles } from './poker-tv-home.styles'
 import { useStores } from '@models'

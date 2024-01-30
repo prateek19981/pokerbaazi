@@ -56,10 +56,10 @@ export const PokerTvMain = observer(() => {
         data={pokerTvSectionData}
         renderItem={renderItem}
         keyExtractor={keyExtractor}
-        contentContainerStyle={styles.ListContainerStyle}
         style={styles.FlatList}
         showsVerticalScrollIndicator={false}
         ListEmptyComponent={ListEmptyComponent}
+        contentContainerStyle={styles.PaddingBottom}
       />
     </>
   ) : (

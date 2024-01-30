@@ -8,7 +8,6 @@ export const styles = StyleSheet.create({
     width: 30,
   },
   HeaderStyle: { backgroundColor: colors.palette.black00, height: Device.statusBarHeight },
-  ListContainerStyle: { paddingBottom: 50 },
   Loader: { backgroundColor: colors.palette.blue01F, flex: 1, alignItems: 'center', justifyContent: 'center' },
   FlatList: { flex: 1, backgroundColor: colors.palette.blue01F },
   ErrorDetail: {
@@ -45,7 +44,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 16,
     backgroundColor: colors.palette.blue01F,
   },
-  TranslateIcon: {
-
+  PaddingBottom: {
+    paddingBottom: 100
   }
 })

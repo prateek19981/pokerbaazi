@@ -67,12 +67,6 @@ export const PRACTICE_LOBBY_LISTING_SCREENS = ['HomePracticeGames', FREEROLL_PRA
 export const POKER_SCHOOL_SCREENS = ['PokerSchoolFreeLessons', 'PokerSchoolIndividualCourse', 'PokerSchoolVideoPlayer', 'PokerSchoolFreeQuizzes']
 export const GUEST_SCREENS = ['GuestLoginMobileNumber', 'GuestLoginCredentials', 'GuestRegisterInvite']
 
-export const BottomTabScreens = [
-  'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerTV', // Lobby Screens
-  'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
-  'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary'
-]
-
 if (Device.isSchool) {
   BottomTabScreens.push(FREEROLL_PRACTICE_TABS.freeroll.name, FREEROLL_PRACTICE_TABS.practice.name)
 }
@@ -195,3 +189,9 @@ export const POKER_TV_TABS = {
     label: 'Poker TV'
   }
 }
+
+export const BottomTabScreens = [
+  'Home', 'Cashier', 'More', 'MyCareerTab', POKER_TV_TABS.learn.name, POKER_TV_TABS.pokerTv.name,
+  'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
+  'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary'
+]
