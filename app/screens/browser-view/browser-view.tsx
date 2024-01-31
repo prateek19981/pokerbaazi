@@ -13,7 +13,6 @@ import { config } from '@config'
 import { MESSAGE_TYPE } from '@constants'
 
 import { makeStyles } from './browser-view.styles'
-import { MESSAGE_TYPE } from '@constants'
 
 interface BrowserViewProps {
   route?: any
