@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useRef, useState } from 'react'
-import { CustomImage, CustomPlotlineWidget, CustomPressable, CustomText, CustomView, GenericErrorLottie, LoadProgress } from '@components'
+import { CustomImage, CustomPlotlineWidget, CustomPressable, CustomText, CustomView, GenericErrorLottie } from '@components'
 import { PokerTvHeaderCarousal } from '../poker-tv-header-carousal/poker-tv-header-carousal'
 import { styles } from '../../poker-tv-home.styles'
 import { useStores } from '@models'
@@ -13,6 +13,7 @@ import { useFocusEffect } from '@react-navigation/native'
 import { FlatList } from 'react-native-gesture-handler'
 import { RefreshControl } from 'react-native'
 import { colors } from '@theme'
+import { Loader } from '../loader/loader'
 
 const ListEmptyComponent = memo(() => {
   return (
@@ -120,9 +121,5 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
         ListEmptyComponent={ListEmptyComponent}
       />
     </>
-  ) : (
-    <CustomView style={styles.Loader}>
-      <LoadProgress visible={true} />
-    </CustomView>
-  )
+  ) : <Loader />
 })

@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useRef, useState } from 'react'
-import { CustomPlotlineWidget, CustomView, GenericErrorLottie, LoadProgress } from '@components'
+import { CustomPlotlineWidget, CustomView, GenericErrorLottie } from '@components'
 import { PokerTvHeaderCarousal } from '../poker-tv-header-carousal/poker-tv-header-carousal'
 import { styles } from '../../poker-tv-home.styles'
 import { useStores } from '@models'
@@ -11,6 +11,7 @@ import { useFocusEffect } from '@react-navigation/native'
 import { FlatList } from 'react-native-gesture-handler'
 import { RefreshControl } from 'react-native'
 import { colors } from '@theme'
+import { Loader } from '../loader/loader'
 
 const ListEmptyComponent = memo(() => {
   return (
@@ -100,9 +101,5 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
         contentContainerStyle={styles.PaddingBottom}
       />
     </>
-  ) : (
-    <CustomView style={styles.Loader}>
-      <LoadProgress visible={true} />
-    </CustomView>
-  )
+  ) : <Loader />
 })
