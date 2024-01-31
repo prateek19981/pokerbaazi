@@ -5,8 +5,15 @@ import { styles } from './user-info.styles'
 import { View } from 'react-native'
 import { getAvatarIcon, images } from '@utils'
 import { useStores } from '@models'
-import { FlipInXUp } from 'react-native-reanimated'
+import { FadeInLeft, FlipInXUp } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
+import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
+import { colors } from '@theme'
+
+const VerifiedImage = images.image_blue_tick_verified
+const ContextMenuActions: Array<ContextMenuAction> = [
+  { title: "KYC verified", systemIcon: 'checkmark.seal.fill' },
+]
 
 const runMeterValues = [0.333, 0.667, 1, 1.333, 1.667]
 
@@ -46,6 +53,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
     isOpponent = false,
     username = '',
     location = '',
+    isKycComplete = 0,
     stake = '',
     stakeInBB = '',
     device = '',
@@ -69,8 +77,18 @@ export const UserInfo = memo((props: UserInfoProps) => {
           <View style={styles.UsernameContainer}>
             <CustomFastText style={styles.UserDetailText}>{username}</CustomFastText>
             <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
-              {runMeterValue > -1 ? <CustomImageContainer source={getRunMeterImage(runMeterValue)} style={styles.RunMeterImage} entering={Device.isIOS ? FlipInXUp.springify() : null} /> : null}
+              {runMeterValue > -1
+                ? <CustomImageContainer source={getRunMeterImage(runMeterValue)} style={styles.RunMeterImage} entering={Device.isIOS ? FlipInXUp.springify() : null} />
+                : <View style={styles.RunMeterImage}/>
+              }
             </CustomTouchableOpacity>
+            <ContextMenu
+              actions={ContextMenuActions}
+              dropdownMenuMode={true}
+              previewBackgroundColor={colors.palette.transparent}
+            >
+                {isKycComplete === 1 ? <CustomImageContainer source={VerifiedImage} style={styles.VerifiedImage} entering={Device.isIOS ? FadeInLeft : null} /> : null}
+            </ContextMenu>
           </View>
           <View style={styles.StakesContainer}>
             <CustomFastText style={[styles.UserDetailText, styles.StakeText]}>{`₹${stake}`}</CustomFastText>

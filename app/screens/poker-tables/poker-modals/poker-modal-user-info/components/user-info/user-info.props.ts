@@ -4,6 +4,7 @@ export interface UserInfoProps {
   isOpponent: boolean
   username: string
   location: string
+  isKycComplete: number
   stake: number | string
   stakeInBB: number | string
   device: string

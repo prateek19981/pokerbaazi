@@ -15,6 +15,7 @@ export interface PlayerInfoData {
   stake: number | string
   stakeInBB: number | string
   device: string
+  isKycComplete: number
   isVisible: boolean
   avatarId: number
   newGameEngine: boolean
@@ -79,6 +80,7 @@ export const InitialPlayerInfoData: PlayerInfoData = {
   username: '',
   userId: 0,
   location: '',
+  isKycComplete: 0,
   stake: '',
   stakeInBB: '',
   device: '',

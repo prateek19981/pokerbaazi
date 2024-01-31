@@ -29,7 +29,7 @@ function getUserCards(this: RoomHandler, username) {
 
 function getUserData(this: RoomHandler, username) {
   const userInRoom = this?.sfs?.userManager?.getUserByName(username)
-  const result = { avatarId: null, level: null, device: null, location: null }
+  const result = { avatarId: null, level: null, device: null, location: null, isKycComplete: 0 }
   if (userInRoom) {
     const userThemeSettings = this.getSFSVariable(userInRoom, 'userThemeSettings')
     const sfsUserSpecificData = this.getSFSVariable(userInRoom, 'sfsUserSpecificData')
@@ -40,6 +40,7 @@ function getUserData(this: RoomHandler, username) {
       result.level = sfsUserSpecificData.level
       result.device = sfsUserSpecificData.device
       result.location = sfsUserSpecificData.location
+      result.isKycComplete = this.parseInt(sfsUserSpecificData.isKycComplete || 0)
     }
   } else {
     // Avatar ID handling for disconnected user
@@ -64,6 +65,7 @@ function getJoinSeatInfo(this: RoomHandler, user) {
     level: this.parseString(userData.level),
     device: this.parseString(userData.device || 'Mobile'),
     location: this.parseString(userData.location),
+    isKycComplete: this.parseInt(userData.isKycComplete || 0),
     state,
     cards: getUserCards.call(this, user.userName),
     userNotes: []
@@ -311,6 +313,7 @@ async function processZoomSeatsInfo(this:RoomHandler, params) {
       level: this.parseString(userData.level),
       device: this.parseString(userData.device || 'Mobile'),
       location: this.parseString(userData.location),
+      isKycComplete: this.parseInt(userData.isKycComplete || 0),
       state,
       cards: getUserCards.call(this, user.userName),
     })
@@ -446,6 +449,7 @@ async function processGameSeatInfo(this:RoomHandler, params) {
       level: this.parseString(userData.level),
       device: this.parseString(userData.device || 'Mobile'),
       location: this.parseString(userData.location),
+      isKycComplete: this.parseInt(userData.isKycComplete || 0),
       cards: getUserCards.call(this, user.userName),
       caption: user.caption,
       state,

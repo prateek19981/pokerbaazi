@@ -216,6 +216,7 @@ export const images = {
   'image_color_tick_game_table': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/color-tick-game-table.png')),
   'image_edit_avatar': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/edit-avatar.png')),
   'image_no_color': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/notes-no-color.png')),
+  "image_blue_tick_verified": getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/blue-tick.webp')),
   'image_thumb_slider_gameplay': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-topup/assets/thumb-slilder-gameplay.png')),
 
   'image_narrator': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-narrator-text/assets/narrator.webp')),

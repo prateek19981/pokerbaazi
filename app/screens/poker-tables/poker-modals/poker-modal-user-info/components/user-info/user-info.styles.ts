@@ -77,6 +77,12 @@ export const styles = StyleSheet.create({
     height: RunMeterImageSize,
   },
 
+  VerifiedImage: {
+    marginLeft: 10,
+    width: RunMeterImageSize,
+    height: RunMeterImageSize,
+  },
+
   StakeText: {
     color: colors.palette.yellow08,
     fontSize: 14,
