@@ -1,10 +1,9 @@
 import { StyleSheet } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Container: {
-    borderRadius: 8,
+    borderRadius: 22,
     borderWidth: 1.2,
     borderColor: colors.palette.greenD81,
     backgroundColor: colors.palette.white,
@@ -16,22 +15,25 @@ export const styles = StyleSheet.create({
     padding: 22,
   },
   Amount: {
-    fontSize: 26 * Device.tableScale,
+    fontSize: 26,
     fontFamily: fonts.bold,
     color: colors.palette.greenB1F,
   },
   Title: {
-    fontSize: 14 * Device.tableScale,
-    fontFamily: fonts.medium,
+    fontSize: 14,
+    fontFamily: fonts.semibold,
     color: colors.palette.grey646,
   },
   TimePeriod: {
-    fontSize: 10 * Device.tableScale,
-    color: colors.palette.grayBE,
+    marginTop: 4,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey999,
   },
   Description: {
-    fontSize: 10 * Device.tableScale,
-    color: colors.palette.grayBE,
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey999,
     marginTop: 12,
   },
   PromotionImage: {
@@ -54,7 +56,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center'
   },
   UpcomingText: {
-    fontSize: 10 * Device.tableScale,
+    fontSize: 10,
     color: colors.palette.greenB1F,
     fontFamily: fonts.bold
   },
@@ -69,7 +71,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greenB1F
   },
   KnowMoreText: {
-    fontSize: 10 * Device.tableScale,
+    fontSize: 10,
     color: colors.palette.white
   }
 })

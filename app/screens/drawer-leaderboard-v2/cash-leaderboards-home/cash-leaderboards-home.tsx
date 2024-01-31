@@ -56,7 +56,7 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
   }).current
 
   return (
-    <>
+    <View style={styles.MainContainer}>
       <ScreenHeader title="Leaderboards" />
       <ScrollView contentContainerStyle={styles.Container}>
         <TwoLineHeader title="Cash Game" subtitle="Leaderboards" containerStyle={styles.headerContainer} />
@@ -79,6 +79,6 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
           <HomeScreenFaq faqConfig={leaderboardConfig} faqEventName={TRACK_EVENTS.LEADERBOARD_FAQ_CLICKED} />
         </View>
       </ScrollView>
-    </>
+    </View>
   )
 })

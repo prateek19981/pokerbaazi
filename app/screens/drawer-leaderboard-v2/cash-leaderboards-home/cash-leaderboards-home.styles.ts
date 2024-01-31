@@ -1,10 +1,14 @@
-import { StyleSheet } from 'react-native'
+import { StyleSheet, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
+  MainContainer: {
+    flex: 1,
+    backgroundColor: colors.screenBackgroundColorHigh,
+  } as ViewStyle,
+
   Container: {
-    backgroundColor: colors.palette.greyF2,
     paddingHorizontal: 16,
   },
   headerContainer: {

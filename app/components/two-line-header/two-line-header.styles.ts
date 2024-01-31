@@ -4,13 +4,14 @@ import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
   Title: {
-    fontSize: 16 * Device.tableScale,
+    fontSize: 16,
     color: colors.palette.greyDAE,
+    fontFamily: fonts.medium
   },
   SubTitle: {
-    fontSize: 34 * Device.tableScale,
+    marginVertical: 2,
+    fontSize: 34,
     fontFamily: fonts.bold,
     color: colors.palette.grey577,
-    lineHeight: 38 * Device.tableScale
   },
 })
