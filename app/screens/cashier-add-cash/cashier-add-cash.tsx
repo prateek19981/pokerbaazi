@@ -356,7 +356,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
 
   const { allPromoCards } = store.PromoCardStore
   const { totalBalance, minimumDeposit } = store.CashierStore
-  const { kycRemainingSteps } = store.UserStore
+  const { isKycDone } = store.UserStore
 
   const { appliedDepositCode, minDepositForAppliedCode, depositLimits, gstRate, gstRefundRate, gatewayFee, kycStatus, upiList, bankList, walletsList, savedCardsList, selectedPaymentMode, gatewayFees } = store.PaymentStore
   const { discFeeRate, lastPaymentMode, lastPaymentModeDetails } = gatewayFee
@@ -591,7 +591,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   return (
     <>
     <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps='handled'>
-      {((!kycStatus || kycRemainingSteps.kycRemainingStep) && isDepositLimitAboutToReach) ? <CustomTouchableOpacity style={styles.CompleteKycContainer} onPress={() => navigation.navigate('DrawerKycWrapper')}>
+      {((!kycStatus || !isKycDone) && isDepositLimitAboutToReach) ? <CustomTouchableOpacity style={styles.CompleteKycContainer} onPress={() => navigation.navigate('DrawerKycWrapper')}>
         <KycShieldIcon />
         <CustomView style={styles.CompleteKycInfo}>
           <CustomText style={styles.NudgeHeading}>{'Complete one-time KYC'}</CustomText>
@@ -625,7 +625,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
             </CustomText>
           </View>
         </View>
-        <AddCashCardView setShowDepositBreakupModal={setShowDepositBreakupModal} isDepositLoading={isDepositLoading} setIsDepositLoading={setIsDepositLoading} paymentMode={paymentMode} appliedCodeError={appliedCodeError} isKycVerified={!(!kycStatus || kycRemainingSteps.kycRemainingStep)} isValidDepositAmount={isValidDepositAmount} isLimitExceeded={isLimitExceeded} isLimitExceededInitiallly={isLimitExceededInitiallly} value={value} onChangeText={onChangeText} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} amountPlaceholder={`${available - consumed > minimumDeposit ? `Amount (${'\u20B9'}${minimumDeposit} - ${'\u20B9'}${convertNumberToCommasKLC(Math.min(perTxnLimit, available - consumed), false, true)})` : 'Enter Amount'}`}/>
+        <AddCashCardView setShowDepositBreakupModal={setShowDepositBreakupModal} isDepositLoading={isDepositLoading} setIsDepositLoading={setIsDepositLoading} paymentMode={paymentMode} appliedCodeError={appliedCodeError} isKycVerified={!(!kycStatus || !isKycDone)} isValidDepositAmount={isValidDepositAmount} isLimitExceeded={isLimitExceeded} isLimitExceededInitiallly={isLimitExceededInitiallly} value={value} onChangeText={onChangeText} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} amountPlaceholder={`${available - consumed > minimumDeposit ? `Amount (${'\u20B9'}${minimumDeposit} - ${'\u20B9'}${convertNumberToCommasKLC(Math.min(perTxnLimit, available - consumed), false, true)})` : 'Enter Amount'}`}/>
         {banners ? <TinyCarouselReanimated items={banners} from={'CashierAddCash'} showHowToPlay={false} showLb={false} paginationStyle={styles.PaginationStyle} /> : null}
         {
           promoCards?.length ? (
@@ -708,7 +708,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   const [isDepositLoading, setIsDepositLoading] = useState(false)
 
   const { paymentStatusInfo, selectedPaymentMode, kycStatus, depositLimits } = store.PaymentStore
-  const { personalInformation, isUpdatingProfileDetails, kycRemainingSteps } = store.UserStore
+  const { personalInformation, isUpdatingProfileDetails, isKycDone } = store.UserStore
   const { originalStore } = store.ResponsibleGamingStore.DepositLimitStore
 
   const { available, availableCount, typeAmount, typeCount } = depositLimits
@@ -749,9 +749,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
       if (!personalInformation.firstName || personalInformation.firstName === 'none') {
         await store.UserStore.getProfileDetails(ScreenId, ['personal_info'])
       }
-      if (!kycRemainingSteps.activeMethod) {
-        await store.UserStore.getCashierRelatedData()
-      }
+      await store.UserStore.getCashierRelatedData()
       await store.CashierStore.getCashierData()
       await store.PaymentStore.getAddCashAmountSuggestions()
       await store.PromoCardStore.getPromoCodes(ScreenId, 'all', true)
@@ -760,10 +758,10 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
   }, [])
 
   useEffect(() => {
-    if (available && (!kycRemainingSteps.kycRemainingStep && !kycStatus)) {
+    if (available && (isKycDone && !kycStatus)) {
       fetchLatestDepositLimits()
     }
-  }, [kycRemainingSteps, kycStatus])
+  }, [isKycDone, kycStatus])
 
   useEffect(() => {
     if (available && !validateDepositLimitsWithOriginalStore()) {

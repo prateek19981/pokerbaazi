@@ -29,6 +29,21 @@ index 9530e09..f55fced 100644
      this.stopAnimation();
      super.__detach();
    }
+diff --git a/node_modules/react-native/Libraries/Components/Keyboard/KeyboardAvoidingView.js b/node_modules/react-native/Libraries/Components/Keyboard/KeyboardAvoidingView.js
+index 6a343d8..53694e4 100644
+--- a/node_modules/react-native/Libraries/Components/Keyboard/KeyboardAvoidingView.js
++++ b/node_modules/react-native/Libraries/Components/Keyboard/KeyboardAvoidingView.js
+@@ -127,6 +127,10 @@ class KeyboardAvoidingView extends React.Component<Props, State> {
+     }
+ 
+     const {duration, easing, endCoordinates} = this._keyboardEvent;
++
++    if(Platform.OS === 'ios' && duration === 0) {
++      return;
++    }
+     const height = await this._relativeKeyboardHeight(endCoordinates);
+ 
+     if (this.state.bottom === height) {
 diff --git a/node_modules/react-native/React/Views/RefreshControl/RCTRefreshControl.m b/node_modules/react-native/React/Views/RefreshControl/RCTRefreshControl.m
 index d6c6e48..e1d644f 100644
 --- a/node_modules/react-native/React/Views/RefreshControl/RCTRefreshControl.m

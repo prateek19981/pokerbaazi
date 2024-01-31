@@ -24,7 +24,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   },
 
   AnimatedParentView: {
-    backgroundColor: colors.cardViewBackgroundColor,
+    backgroundColor: isDark ? colors.cardViewBackgroundColor : colors.palette.white,
     height: 123,
     width: 114,
     borderRadius: 8,

@@ -2,14 +2,30 @@ import React, { FunctionComponent, memo, useEffect, useRef, useState } from 'rea
 import { ScrollView, TouchableWithoutFeedback, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { Button, CardView, CustomImage, CustomSafeAreaView, CustomTouchableOpacity, HeaderAddCashButton, IconAvatar, LoadProgress, OtpView, ScreenHeader, HowToPlayTile, CustomText, CustomTextInput, Icon, } from '@components'
-import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images, REDIRECTION_TYPE } from '@utils'
+import {
+  Button,
+  CardView,
+  CustomImage,
+  CustomSafeAreaView,
+  CustomTouchableOpacity,
+  HeaderAddCashButton,
+  IconAvatar,
+  LoadProgress,
+  OtpView,
+  ScreenHeader,
+  HowToPlayTile,
+  CustomText,
+  CustomTextInput,
+  Icon,
+  CustomView,
+} from '@components'
+import { DATE_FORMAT, deeplinkNavigate, Device, formatDate, images, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { colors, useTheme } from '@theme'
 import { config } from '@config'
 import { translate } from '@translate'
-import { DIALOG_STATE, BonusReleaseDocType } from '@constants'
+import { DIALOG_STATE } from '@constants'
 
 import CardLockIcon from './assets/lock.svg'
 import EditAvatarIcon from './assets/edit-avatar-icon.svg'
@@ -332,7 +348,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const goBackRouteParams = route.params?.goBackRouteParams
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { personalInformation, addressProof, panCard, account, kycRemainingSteps, kycInfo, isUsernameChangeAllowed } = store.UserStore
+  const { personalInformation, isKycDone, isUsernameChangeAllowed } = store.UserStore
   const { passwordStatus } = store.ChangePasswordStore
   const { isOTPDialogOpen, sendingOTP, otpError } = store.OtpStore
 
@@ -366,8 +382,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     (async () => {
       setIsLoadingProfileDetails(true)
       await store.ChangePasswordStore.getPasswordStatus()
-      await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])
-      await store.UserStore.getKycRemainingSteps()
+      await store.UserStore.getProfileDetails(screenId, ['personal_info'])
       setIsLoadingProfileDetails(false)
     })()
     return () => {
@@ -381,8 +396,11 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     setIsUpdatingProfileDetails(false)
   }
 
-  const navigationHandler = () => {
-    navigation.navigate('DrawerKycWrapper')
+  const navigationHandler = (isOpenedFromMyInfoAfterKYC = false) => {
+    navigation.navigate('DrawerKycWrapper', { isOpenedFromMyInfoAfterKYC })
+    trackEventCleverTap(TRACK_EVENTS.KYC_STARTED, store?.AuthStore,
+      { source: store?.NavigationState.currentRouteName }
+    )
   }
 
   const handleUpdateUsername = () => {
@@ -500,6 +518,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
     </View>
   )
 
+  const isEmailVerified = !!personalInformation.emailVerified
+
   return (
     <CustomSafeAreaView style={styles.Container} edges={Device.isIOS ? ['bottom'] : []}>
       {
@@ -517,7 +537,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
       {isUpdatingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
       {sendingOTP ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>) : null}
       {isLoadingProfileDetails ? (<LoadProgress visible={true} containerStyle={styles.Loader}/>)
-        : <ScrollView style={styles.ContentContainer} keyboardShouldPersistTaps={'handled'}>
+        : <ScrollView style={styles.FlexGrowContainer} keyboardShouldPersistTaps={'handled'}>
+          <>
           <TouchableWithoutFeedback onPress={handleUsernameReset} style={styles.ContentContainer} >
             <View style={styles.ContentContainer}>
               {passwordStatus ? <View style={styles.AccountSecurityView}>
@@ -611,9 +632,9 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                     }} />}
                 <Field label={'Email Address'}
                   value={personalInformation.email}
-                  actionCompleted={kycRemainingSteps.kycRemainingStep !== 4}
-                  actionText={kycRemainingSteps.kycRemainingStep !== 4 ? 'VERIFIED' : (personalInformation.email ? 'VERIFY' : 'ADD EMAIL')}
-                  onPress={() => { kycRemainingSteps.kycRemainingStep === 4 && navigation.navigate('CashierVerifyAccount') }} />
+                  actionCompleted={isEmailVerified}
+                  actionText={isEmailVerified ? 'VERIFIED' : 'COMPLETE KYC'}
+                  onPress={() => { !isEmailVerified && navigation.navigate('DrawerKycWrapper') }} />
                 {
                   Device.isFull &&
                   <Field
@@ -646,66 +667,58 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
                   })}
                 </View>
               </CardView>
-              {
-                Device.isFull
-                  ? <>
+            </View>
+          </TouchableWithoutFeedback>
+            <View style={styles.FlexGrowContainer}>
+              {Device.isFull ? (
+                <>
                   <CustomText style={[styles.HeadingText, styles.TopMargin]}>KYC Information</CustomText>
                   <CardView style={[styles.Form, styles.NoHorizontalPadding]}>
-                    {kycRemainingSteps.kycRemainingStep === 0 ? (
-                      <>
-                        <View style={styles.BankBlock}>
-                          <Field
-                            label={'Account'}
-                            value={account.accountNumber}
-                          />
-                          {account.bankName ? <Field label={'Bank'} value={account.bankName} /> : null}
-                          <Field label={'IFSC'} value={account.ifscCode} />
-                          {kycInfo.BANK.bankUpdateStatus !== 'success' && kycInfo.BANK.bankUpdateStatus !== 'not_started'
-                            ? <CustomText style={styles.BankDetailUpdateComment}>Note: {translate('accountApi.unableToFetchGovtDetails') != null
-                              ? translate('accountApi.unableToFetchGovtDetails') : kycInfo.BANK.bankUpdateComment}</CustomText>
-                            : null}
-                          {kycInfo.BANK.bankUpdateStatus !== 'pending' ? <Button
-                            title={translate('accountApi.changeBankDetails')}
-                            type='clear'
-                            raised={true}
-                            buttonStyle={styles.ChangeBankButton}
-                            titleStyle={styles.ButtonText}
-                            onPress={() => {
-                              navigation.navigate('DrawerKycWrapper', {
-                                releaseDocument: BonusReleaseDocType.BANK,
-                                aadharDigilockerUrl: '',
-                                isEditable: true,
-                              })
-                            }}
-                          /> : null}
-                        </View>
-                        <View style={styles.HorizontalLine} />
-                        <View style={styles.AddressBlock}>
-                          <Field label={'PAN'} value={panCard.panNumber} />
-                          <Field lowSpace={true} label={'State'} value={addressProof.address.state} />
-                        </View>
-                      </>
-                    ) : (<><View style={styles.VerifyKyc}>
-                      <View style={styles.Note}>
-                        <CustomText style={[styles.ContactText, styles.PokerNoteText]}>{translate('accountApi.futurePokerMove')}</CustomText>
-                        <CustomTouchableOpacity onPress={navigationHandler}>
-                          <CustomText style={[styles.ContactText, styles.KnockOffText]}>{translate('accountApi.knockOffKyc')}</CustomText>
-                        </CustomTouchableOpacity></View>
-                      <CustomTouchableOpacity style={styles.CompleteNowContainer} onPress={navigationHandler}>
-                        <CustomText style={styles.CompleteNow}>{translate('accountApi.completeKyc')}</CustomText>
+                    {isKycDone ? (
+                      <CustomTouchableOpacity style={styles.VerifiedKycStyle} activeOpacity={0.9} onPress={() => navigationHandler(true)}>
+                        <CustomView style={styles.Row}>
+                          <CustomImage source={images['image_kyc_circle_tick']} style={styles.TickStyle} />
+                          <CustomText style={[styles.ContactText, styles.PokerNoteText]}>
+                            Your PokerBaazi account is KYC-verified
+                          </CustomText>
+                        </CustomView>
+                        <CustomText style={styles.CompleteNow}>View KYC Details</CustomText>
                       </CustomTouchableOpacity>
-                    </View></>)
-                    }
+                    ) : (
+                      <>
+                        <CustomTouchableOpacity style={styles.VerifyKyc} activeOpacity={0.9} onPress={() => navigationHandler()}>
+                          <View style={styles.Note}>
+                            <CustomText style={[styles.ContactText, styles.PokerNoteText]}>
+                              {translate('accountApi.futurePokerMove')}
+                            </CustomText>
+                            <CustomText style={[styles.ContactText, styles.KnockOffText]}>
+                              {translate('accountApi.knockOffKyc')}
+                            </CustomText>
+                          </View>
+                          <CustomView style={styles.CompleteNowContainer}>
+                            <CustomText style={styles.CompleteNow}>{translate('accountApi.completeKyc')}</CustomText>
+                          </CustomView>
+                        </CustomTouchableOpacity>
+                      </>
+                    )}
                   </CardView>
-                  <CustomText style={styles.NoteText}>{translate('accountApi.updateProfileNote').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)}</CustomText>
-                  <CustomTouchableOpacity style={styles.Link} onPress={() => deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)} >
+                  <CustomText style={styles.NoteText}>
+                    {translate('accountApi.updateProfileNote').replace('__SUPPORT_MAIL__', config.SUPPORT_CONFIG.EMAIL_ID)}
+                  </CustomText>
+                  <CustomTouchableOpacity
+                    style={styles.Link}
+                    onPress={() => deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)}
+                  >
                     <CustomText style={styles.ContactText}>{translate('accountApi.customerCareLink')}</CustomText>
                   </CustomTouchableOpacity>
                 </>
-                  : <View style={styles.HowToPlayContainer}><HowToPlayTile source={'FREE_APP_DRAWER_MY_INFO'} /></View>
-              }
+              ) : (
+                <View style={styles.HowToPlayContainer}>
+                  <HowToPlayTile source={'FREE_APP_DRAWER_MY_INFO'} />
+                </View>
+              )}
             </View>
-          </TouchableWithoutFeedback>
+          </>
         </ScrollView>
       }
     </CustomSafeAreaView>

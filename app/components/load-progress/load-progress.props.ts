@@ -5,4 +5,5 @@ export interface LoadProgressProps {
   absoluteCenter?: boolean
   containerStyle?: ViewStyle
   message?: string
+  disableDark?: boolean
 }

@@ -9,9 +9,10 @@ import { LoadProgressProps } from './load-progress.props'
 import { makeStyles } from './load-progress.styles'
 
 export const LoadProgress: React.FunctionComponent<LoadProgressProps> = (props) => {
-  const { colors, isDark } = useTheme()
+  const { colors, isDark: isDarkTheme } = useTheme()
+  const { visible, absoluteCenter, containerStyle, message = 'Loading...', disableDark } = props
+  const isDark = disableDark ? false : isDarkTheme
   const styles = makeStyles(colors, isDark)
-  const { visible, absoluteCenter, containerStyle, message = 'Loading...' } = props
 
   return (
     <View style={[absoluteCenter ? styles.AbsoluteCenter : styles.Container, containerStyle]}>

@@ -628,6 +628,12 @@ PODS:
     - abseil/base/base_internal
     - abseil/base/config
     - abseil/meta/type_traits
+  - AppAuth (1.6.2):
+    - AppAuth/Core (= 1.6.2)
+    - AppAuth/ExternalUserAgent (= 1.6.2)
+  - AppAuth/Core (1.6.2)
+  - AppAuth/ExternalUserAgent (1.6.2):
+    - AppAuth/Core
   - Base64 (1.1.2)
   - boost (1.76.0)
   - BoringSSL-GRPC (0.0.24):
@@ -673,6 +679,10 @@ PODS:
   - ExpoAdapterFBSDKNext (11.1.0):
     - ExpoModulesCore
     - FBSDKCoreKit
+    - React-Core
+  - ExpoAdapterGoogleSignIn (10.1.1):
+    - ExpoModulesCore
+    - GoogleSignIn (~> 7.0)
     - React-Core
   - ExpoHaptics (12.0.1):
     - ExpoModulesCore
@@ -910,6 +920,10 @@ PODS:
     - GoogleUtilities/Environment (~> 7.7)
     - nanopb (< 2.30910.0, >= 2.30908.0)
     - PromisesObjC (< 3.0, >= 1.2)
+  - GoogleSignIn (7.0.0):
+    - AppAuth (~> 1.5)
+    - GTMAppAuth (< 3.0, >= 1.3)
+    - GTMSessionFetcher/Core (< 4.0, >= 1.1)
   - GoogleUtilities (7.12.0):
     - GoogleUtilities/AppDelegateSwizzler (= 7.12.0)
     - GoogleUtilities/Environment (= 7.12.0)
@@ -1004,15 +1018,27 @@ PODS:
     - BoringSSL-GRPC (= 0.0.24)
     - gRPC-Core/Interface (= 1.50.1)
   - gRPC-Core/Interface (1.50.1)
+  - GTMAppAuth (2.0.0):
+    - AppAuth/Core (~> 1.6)
+    - GTMSessionFetcher/Core (< 4.0, >= 1.5)
   - GTMSessionFetcher/Core (3.1.1)
   - hermes-engine (0.70.14)
   - HPWebKit (1.5.0)
   - hyper-sdk-react (3.0.16):
     - HyperSDK (= 2.1.30)
     - React-Core
+  - HyperKYC (0.20.0):
+    - HyperKYC/Core (= 0.20.0)
+  - HyperKYC/Core (0.20.0):
+    - HyperSnapSDK (= 4.19.0)
+    - "MaterialComponents/TextControls+OutlinedTextAreas"
+    - "MaterialComponents/TextControls+OutlinedTextFields"
   - HyperSDK (2.1.30):
     - JuspaySafeBrowser (= 0.1.78)
     - Salvator (= 1.0.3)
+  - HyperSnapSDK (4.19.0):
+    - HyperSnapSDK/Core (= 4.19.0)
+  - HyperSnapSDK/Core (4.19.0)
   - JuspaySafeBrowser (0.1.78)
   - JWT (3.0.0-beta.14):
     - Base64 (~> 1.1.2)
@@ -1034,6 +1060,44 @@ PODS:
   - lottie-react-native (5.1.5):
     - lottie-ios (~> 3.4.0)
     - React-Core
+  - MaterialComponents/AnimationTiming (124.2.0)
+  - MaterialComponents/Availability (124.2.0)
+  - MaterialComponents/private/Math (124.2.0)
+  - "MaterialComponents/private/TextControlsPrivate+BaseStyle (124.2.0)":
+    - MaterialComponents/AnimationTiming
+    - MaterialComponents/private/Math
+    - "MaterialComponents/private/TextControlsPrivate+Shared"
+  - "MaterialComponents/private/TextControlsPrivate+OutlinedStyle (124.2.0)":
+    - MaterialComponents/AnimationTiming
+    - MaterialComponents/Availability
+    - MaterialComponents/private/Math
+    - "MaterialComponents/private/TextControlsPrivate+Shared"
+  - "MaterialComponents/private/TextControlsPrivate+Shared (124.2.0)":
+    - MaterialComponents/AnimationTiming
+    - MaterialComponents/private/Math
+    - "MaterialComponents/TextControls+Enums"
+  - "MaterialComponents/private/TextControlsPrivate+TextFields (124.2.0)":
+    - MaterialComponents/private/Math
+    - "MaterialComponents/private/TextControlsPrivate+Shared"
+  - "MaterialComponents/TextControls+BaseTextAreas (124.2.0)":
+    - "MaterialComponents/private/TextControlsPrivate+BaseStyle"
+    - "MaterialComponents/private/TextControlsPrivate+Shared"
+    - MDFInternationalization
+  - "MaterialComponents/TextControls+BaseTextFields (124.2.0)":
+    - "MaterialComponents/private/TextControlsPrivate+BaseStyle"
+    - "MaterialComponents/private/TextControlsPrivate+Shared"
+    - "MaterialComponents/private/TextControlsPrivate+TextFields"
+    - MDFInternationalization
+  - "MaterialComponents/TextControls+Enums (124.2.0)"
+  - "MaterialComponents/TextControls+OutlinedTextAreas (124.2.0)":
+    - MaterialComponents/Availability
+    - "MaterialComponents/private/TextControlsPrivate+OutlinedStyle"
+    - "MaterialComponents/TextControls+BaseTextAreas"
+  - "MaterialComponents/TextControls+OutlinedTextFields (124.2.0)":
+    - MaterialComponents/Availability
+    - "MaterialComponents/private/TextControlsPrivate+OutlinedStyle"
+    - "MaterialComponents/TextControls+BaseTextFields"
+  - MDFInternationalization (3.0.0)
   - MMKV (1.3.1):
     - MMKVCore (~> 1.3.1)
   - MMKVCore (1.3.1)
@@ -1296,6 +1360,8 @@ PODS:
   - react-native-customui (2.2.3):
     - razorpay-customui-pod
     - React
+  - react-native-document-picker (9.1.0):
+    - React-Core
   - react-native-fbsdk-next (11.1.0):
     - React-Core
     - react-native-fbsdk-next/Core (= 11.1.0)
@@ -1312,6 +1378,9 @@ PODS:
     - FBSDKShareKit (~> 15.0.0)
     - React-Core
   - react-native-flipper (0.164.0):
+    - React-Core
+  - react-native-hyperkyc-sdk (0.20.0):
+    - HyperKYC (= 0.20.0)
     - React-Core
   - react-native-image-picker (7.0.2):
     - React-Core
@@ -1469,6 +1538,9 @@ PODS:
     - React-Core
   - RNGestureHandler (2.13.4):
     - React-Core
+  - RNGoogleSignin (10.1.1):
+    - GoogleSignIn (~> 7.0)
+    - React-Core
   - RNInAppBrowser (3.7.0):
     - React-Core
   - RNKeychain (8.1.2):
@@ -1564,6 +1636,7 @@ DEPENDENCIES:
   - EXFont (from `../node_modules/expo-font/ios`)
   - Expo (from `../node_modules/expo`)
   - ExpoAdapterFBSDKNext (from `../node_modules/react-native-fbsdk-next/ios`)
+  - "ExpoAdapterGoogleSignIn (from `../node_modules/@react-native-google-signin/google-signin/expo/ios`)"
   - ExpoHaptics (from `../node_modules/expo-haptics/ios`)
   - ExpoKeepAwake (from `../node_modules/expo-keep-awake/ios`)
   - ExpoModulesCore (from `../node_modules/expo-modules-core`)
@@ -1631,8 +1704,10 @@ DEPENDENCIES:
   - react-native-branch (from `../node_modules/react-native-branch`)
   - "react-native-cameraroll (from `../node_modules/@react-native-camera-roll/camera-roll`)"
   - react-native-customui (from `../node_modules/react-native-customui`)
+  - react-native-document-picker (from `../node_modules/react-native-document-picker`)
   - react-native-fbsdk-next (from `../node_modules/react-native-fbsdk-next`)
   - react-native-flipper (from `../node_modules/react-native-flipper`)
+  - react-native-hyperkyc-sdk (from `../node_modules/react-native-hyperkyc-sdk`)
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - react-native-mmkv (from `../node_modules/react-native-mmkv`)
   - react-native-otp-verify (from `../node_modules/react-native-otp-verify`)
@@ -1677,6 +1752,7 @@ DEPENDENCIES:
   - "RNFlashList (from `../node_modules/@shopify/flash-list`)"
   - RNFS (from `../node_modules/react-native-fs`)
   - RNGestureHandler (from `../node_modules/react-native-gesture-handler`)
+  - "RNGoogleSignin (from `../node_modules/@react-native-google-signin/google-signin`)"
   - RNInAppBrowser (from `../node_modules/react-native-inappbrowser-reborn`)
   - RNKeychain (from `../node_modules/react-native-keychain`)
   - RNPDF (from `../node_modules/react-native-view-pdf`)
@@ -1696,6 +1772,7 @@ DEPENDENCIES:
 SPEC REPOS:
   trunk:
     - abseil
+    - AppAuth
     - Base64
     - BoringSSL-GRPC
     - BranchSDK
@@ -1737,18 +1814,24 @@ SPEC REPOS:
     - fmt
     - GoogleAppMeasurement
     - GoogleDataTransport
+    - GoogleSignIn
     - GoogleUtilities
     - "gRPC-C++"
     - gRPC-Core
+    - GTMAppAuth
     - GTMSessionFetcher
     - HPWebKit
+    - HyperKYC
     - HyperSDK
+    - HyperSnapSDK
     - JuspaySafeBrowser
     - JWT
     - leveldb-library
     - libevent
     - libwebp
     - lottie-ios
+    - MaterialComponents
+    - MDFInternationalization
     - MMKV
     - MMKVCore
     - nanopb
@@ -1799,6 +1882,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo"
   ExpoAdapterFBSDKNext:
     :path: "../node_modules/react-native-fbsdk-next/ios"
+  ExpoAdapterGoogleSignIn:
+    :path: "../node_modules/@react-native-google-signin/google-signin/expo/ios"
   ExpoHaptics:
     :path: "../node_modules/expo-haptics/ios"
   ExpoKeepAwake:
@@ -1861,10 +1946,14 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-camera-roll/camera-roll"
   react-native-customui:
     :path: "../node_modules/react-native-customui"
+  react-native-document-picker:
+    :path: "../node_modules/react-native-document-picker"
   react-native-fbsdk-next:
     :path: "../node_modules/react-native-fbsdk-next"
   react-native-flipper:
     :path: "../node_modules/react-native-flipper"
+  react-native-hyperkyc-sdk:
+    :path: "../node_modules/react-native-hyperkyc-sdk"
   react-native-image-picker:
     :path: "../node_modules/react-native-image-picker"
   react-native-mmkv:
@@ -1953,6 +2042,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-fs"
   RNGestureHandler:
     :path: "../node_modules/react-native-gesture-handler"
+  RNGoogleSignin:
+    :path: "../node_modules/@react-native-google-signin/google-signin"
   RNInAppBrowser:
     :path: "../node_modules/react-native-inappbrowser-reborn"
   RNKeychain:
@@ -1984,6 +2075,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   abseil: 926fb7a82dc6d2b8e1f2ed7f3a718bce691d1e46
+  AppAuth: 3bb1d1cd9340bd09f5ed189fb00b1cc28e1e8570
   Base64: cecfb41a004124895a7bcee567a89bae5a89d49b
   boost: a7c83b31436843459a1961bfd74b96033dc77234
   BoringSSL-GRPC: 3175b25143e648463a56daeaaa499c6cb86dad33
@@ -2004,6 +2096,7 @@ SPEC CHECKSUMS:
   EXFont: 319606bfe48c33b5b5063fb0994afdc496befe80
   Expo: b9fa98bf260992312ee3c424400819fb9beadafe
   ExpoAdapterFBSDKNext: cb13ee1823c70383d17a82e7e2385053fa917d01
+  ExpoAdapterGoogleSignIn: 6c55782832b7fbdc2c27dac05ef00445c103b8f3
   ExpoHaptics: 5a56d30a87ea213dd00b09566dc4b441a4dff97f
   ExpoKeepAwake: 69b59d0a8d2b24de9f82759c39b3821fec030318
   ExpoModulesCore: b5d21c8880afda6fb6ee95469f9ac2ec9b98e995
@@ -2044,14 +2137,18 @@ SPEC CHECKSUMS:
   glog: 04b94705f318337d7ead9e6d17c019bd9b1f6b1b
   GoogleAppMeasurement: 722db6550d1e6d552b08398b69a975ac61039338
   GoogleDataTransport: 54dee9d48d14580407f8f5fbf2f496e92437a2f2
+  GoogleSignIn: b232380cf495a429b8095d3178a8d5855b42e842
   GoogleUtilities: 0759d1a57ebb953965c2dfe0ba4c82e95ccc2e34
   "gRPC-C++": 0968bace703459fd3e5dcb0b2bed4c573dbff046
   gRPC-Core: 17108291d84332196d3c8466b48f016fc17d816d
+  GTMAppAuth: 99fb010047ba3973b7026e45393f51f27ab965ae
   GTMSessionFetcher: e8647203b65cee28c5f73d0f473d096653945e72
   hermes-engine: af3982923f6d1af884ece80592bd40be2c62e064
   HPWebKit: 3be14bc43c6ef6aad1bcc8bdc586a50a224e91d8
   hyper-sdk-react: 1c39cb6297b452141bcf23814a83e36b11af60f1
+  HyperKYC: 788e3a774469d4da660e1d2927365793a9fd84bf
   HyperSDK: 5447b52093505ac97cbbc471c064cd8bc7333d5f
+  HyperSnapSDK: 0e3badc299532f909a7db564fe3a9c80e0956c02
   JuspaySafeBrowser: 33435cefcf2874f7386230005b29c063c4723890
   JWT: ef71dfb03e1f842081e64dc42eef0e164f35d251
   leveldb-library: f03246171cce0484482ec291f88b6d563699ee06
@@ -2059,6 +2156,8 @@ SPEC CHECKSUMS:
   libwebp: 1786c9f4ff8a279e4dac1e8f385004d5fc253009
   lottie-ios: 8f97d3271e155c2d688875c29cd3c74908aef5f8
   lottie-react-native: 3e722c63015fdb9c27638b0a77969fc412067c18
+  MaterialComponents: 1a9b2d9d45b1601ae544de85089adc4c464306d4
+  MDFInternationalization: d697c55307816222a55685c4ccb1044ffb030c12
   MMKV: 5a07930c70c70b86cd87761a42c8f3836fb681d7
   MMKVCore: e50135dbd33235b6ab390635991bab437ab873c0
   nanopb: d4d75c12cd1316f4a64e3c6963f879ecd4b5e0d5
@@ -2091,8 +2190,10 @@ SPEC CHECKSUMS:
   react-native-branch: 1f580cc94b3511ccec071a3adc9d2b9924946b85
   react-native-cameraroll: 2a5be165d8799664f658569496f1e08178dc3eab
   react-native-customui: 9dba346bc2889b1983ae56f5d5e6faf2164de99c
+  react-native-document-picker: b4f4a23b73f864ce17965b284c0757648993805b
   react-native-fbsdk-next: c78dede90e3c50ab6936a7d56c43e1a9eb37e25a
   react-native-flipper: c33a4995958ef12a2b2f8290d63bed7adeed7634
+  react-native-hyperkyc-sdk: 10f745593cf4fd60e2e64e06d5fb2fdba197b5f4
   react-native-image-picker: 2e2e82aba9b6a91a7c78f7d9afde341a2659c7b8
   react-native-mmkv: 69b9c003f10afdd01addf7c6ee784ce42ee2eff3
   react-native-otp-verify: 3dbd8a52ceb8d4dfc775bddd6fc98a453091ed5f
@@ -2138,10 +2239,11 @@ SPEC CHECKSUMS:
   RNFlashList: 4b4b6b093afc0df60ae08f9cbf6ccd4c836c667a
   RNFS: 4ac0f0ea233904cb798630b3c077808c06931688
   RNGestureHandler: 360f9c7e91ec49ac76f03e73fb394d92e2a88e55
+  RNGoogleSignin: aac5c1ec73422109dec1da770247a1e410dcc620
   RNInAppBrowser: e36d6935517101ccba0e875bac8ad7b0cb655364
   RNKeychain: a65256b6ca6ba6976132cc4124b238a5b13b3d9c
   RNPDF: 8526c7210ff375c29d2461c51945e2f5480f7b60
-  RNPermissions: e9d7ba259c4375b82de71bf4c15eb44768e62c47
+  RNPermissions: 495257a1ba3a745dae1e30dbfc7e18f080efa736
   RNReanimated: 3eb05867410b44acaa81dd423945af3093305bd4
   RNScreens: 2b19e2471db8a581c83f381f4ea5d43071c9a3bf
   RNSentry: 22ec5cbcdfffeea7fae88695467a3af5f8d94790
@@ -2164,6 +2266,6 @@ SPEC CHECKSUMS:
   Yoga: 56413d530d1808044600320ced5baa883acedc44
   YogaKit: f782866e155069a2cca2517aafea43200b01fd5a
 
-PODFILE CHECKSUM: b8fc42e5864063ba4003bf29402d743d690f6c19
+PODFILE CHECKSUM: f4cbba8ee867dfc19437bd5c8205eb418ccd2c2f
 
 COCOAPODS: 1.14.3

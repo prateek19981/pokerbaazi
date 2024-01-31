@@ -434,7 +434,7 @@ const LobbyStackNavigator = !Device.isFull
             <LobbyStack.Screen name="DrawerKycPb" component={Screens.DrawerKycPb} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="DrawerKycStepwise" component={Screens.DrawerKycStepwise} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="CashierWithdrawLoading" component={Screens.CashierWithdrawLoading} options={styles.mainScreenConfig} />
-            <LobbyStack.Screen name="DrawerKycWrapper" component={Screens.DrawerKycWrapper} options={styles.mainScreenConfig} />
+            <LobbyStack.Screen name="DrawerKycWrapper" component={Screens.DrawerHyperKyc} options={styles.mainScreenConfig}/>
             <LobbyStack.Screen name="PanVerifySuccessBonus" component={Screens.PanVerifySuccessBonus} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="DrawerKycDetailsModal" component={Screens.DrawerKycDetailsModal} options={styles.baseModalConfig} />
             <LobbyStack.Screen name="CashierWithdrawFunds" component={Screens.CashierWithdrawFunds} options={styles.mainScreenConfig} />

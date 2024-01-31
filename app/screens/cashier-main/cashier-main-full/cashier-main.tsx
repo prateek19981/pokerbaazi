@@ -189,7 +189,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const isFocused = useIsFocused()
 
-  const { kycRemainingSteps, postSignupBonusCode, ftdBonus } = store.UserStore
+  const { postSignupBonusCode, ftdBonus, isKycDone } = store.UserStore
   const { passwordStatus } = store.ChangePasswordStore
   const { isAmountTransferred } = store.WithDrawStore
   const { cashierBanners } = store.AppConfigStore
@@ -210,7 +210,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const { bonusExpiry = '', isBonusApplicable = false } = postSignupBonusCode
   const showFtdTile = !ftdBonus.ftdStatus && store.AppStaticConfigStore.ftdHomeTileConfig.showBannerOnCashier
-  const { kycRemainingStep = 4 } = kycRemainingSteps
 
   const [total, setTotal] = useState(totalBalance)
   const [rewards, setRewards] = useState(commission)
@@ -314,10 +313,9 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         clicked_item_section: section
       }
     )
-
     if (isCommission) {
       navigation.navigate('CashierCommission', { fetchData: false })
-    } else if (!kycRemainingStep) {
+    } else if (isKycDone) {
       navigation.navigate('CashierWithdrawFunds', { fetchData: false })
     } else {
       openDialog(
@@ -576,7 +574,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         </CardView>
       </Animated.View>
     )
-  }, [isDark, isFocused, total, depositAmount, bonus, withdrawable, commission, rewards, rewardsTransferSuccess, rewardsTransferInProgress])
+  }, [isDark, isFocused, total, depositAmount, bonus, withdrawable, commission, rewards, rewardsTransferSuccess, rewardsTransferInProgress, isKycDone])
 
   const OtherBalanceSection = useMemo(() => {
     return (

@@ -21,7 +21,7 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
 
   const store = useStores()
 
-  const { kycRemainingSteps } = store.UserStore
+  const { isKycDone } = store.UserStore
 
   const { selectedOption, isLoading, defaultOption } = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore
 
@@ -29,7 +29,7 @@ export const CashLimit: FunctionComponent<CashLimitProps> = observer(() => {
 
   const [show, setShow] = useState(false)
 
-  const cashLimitOptionList = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore.getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
+  const cashLimitOptionList = store.ResponsibleGamingStore.TableLimitStore.CashLimitStore.getFilteredOptionsList(isKycDone)
 
   const items = cashLimitOptionList.map(({ label, value }) => ({ label, value }))
   const onValueChange = useCallback((itemValue, index) => {

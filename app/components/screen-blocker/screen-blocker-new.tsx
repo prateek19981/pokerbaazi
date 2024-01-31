@@ -92,7 +92,7 @@ export const ScreenBlockerNew = memo(forwardRef((props: ScreenBlockerProps, ref:
 
   useImperativeHandle(ref, () => ({ show, hide, showButton, hideButton }))
 
-  if (!isBlockerVisible) {
+  if (!isBlockerVisible || store.UserStore.isHyperKycFlowVisible) {
     return null
   }
 

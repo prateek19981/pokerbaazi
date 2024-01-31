@@ -1,0 +1,172 @@
+import React, { FunctionComponent, useEffect, useState } from 'react'
+import { Keyboard, View } from 'react-native'
+
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { useStores } from '@models'
+import { useTheme } from '@theme'
+import { CustomButton, CustomText, CustomTouchableOpacity, CustomView, CustomImage } from '@components'
+import { OtpView } from './otp-view'
+
+import { makeStyles } from './email-step-2.styles'
+import { Device } from '@baazi-games/rn-utils-device'
+
+export interface ModalOtpProps {
+  /**
+   * Visibility of popup
+   */
+  enabled: boolean
+  /**
+   * Email address
+   */
+  email: string
+
+  /**
+   * Callback to fire on resend
+   */
+  onResend: () => any
+  /**
+   * to check if OTP is incorrect
+   */
+  isIncorrectOtp?: boolean
+
+  onEditClick: FunctionType
+
+  setVerificationState: FunctionType
+}
+
+const screenId = 'email-verify-step-2'
+
+export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
+
+  const { enabled, onResend, setVerificationState } = props
+  const store = useStores()
+  const { personalInformation } = store.UserStore
+
+  const [timerValue, setTimerValue] = useState(25)
+  const [visible, setVisible] = useState(enabled)
+  const [otp, setOTP] = useState<string>('')
+
+  const [otpError, setOtpError] = useState<string>('')
+  const [isLoading, setIsLoading] = useState<boolean>(false)
+
+  useEffect(() => {
+    return () => {
+      store.OtpStore.stopListeningForOTP()
+      store.OtpStore.setOTP('')
+      timerInterval && clearTimeout(timerInterval)
+
+      setOTP('')
+      setOtpError('')
+    }
+  }, [])
+
+  let timerInterval
+  useEffect(() => {
+    if (timerValue > 0 && visible) {
+      timerInterval = setTimeout(() => {
+        setTimerValue(timerValue - 1)
+      }, 1000)
+    }
+    return () => {
+      clearTimeout(timerInterval)
+    }
+  }, [timerValue, visible])
+
+  useEffect(() => {
+    if (enabled) {
+      setOTP('')
+    }
+    setVisible(enabled)
+  }, [enabled])
+
+  const onResendAction = () => {
+    onResend()
+    setTimerValue(25)
+  }
+
+  const onChange = (otp) => {
+    setOtpError('')
+    setOTP(otp)
+  }
+
+  const onSubmit = () => {
+    if (otp.length !== 6) {
+      setOtpError('Please enter the correct OTP sent to your device.')
+      return
+    }
+    onOtpSubmitHandler(otp)
+    setOtpError('')
+  }
+
+  const onOtpSubmitHandler = async (otp) => {
+    setOtpError('')
+    trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_OTP_SUBMITTED, store?.AuthStore, {})
+    setIsLoading(true)
+    const status = await store.UserStore.postKycVerifyEmailCommon(screenId, {
+      email: personalInformation.email,
+      otp,
+      type: 'otp',
+      token: '',
+    })
+    if (!status.error) {
+      Keyboard.dismiss()
+      setVerificationState(2)
+    } else if (status.errorMessage) {
+      setOtpError(status.errorMessage)
+    }
+    setIsLoading(false)
+  }
+
+  const isTimmerVissible = timerValue > 0
+
+  const userEmail = personalInformation?.email || ''
+  const emailAndroidStyles = Device.isAndroid && userEmail.length > Device.screenWidth * 0.09 ? styles.Flex1 : {}
+  return (
+    <View style={styles.AlertInfoContainer}>
+      <CustomText style={styles.OTPText}>Enter OTP</CustomText>
+      <CustomView style={styles.Row}>
+        <CustomText style={styles.EmailMobileText}>Sent to</CustomText>
+        <CustomText style={[styles.EmailMobileText, styles.EmailText, emailAndroidStyles]} numberOfLines={1}>
+          {userEmail}
+        </CustomText>
+        <CustomTouchableOpacity style={styles.Row} onPress={props.onEditClick}>
+          <CustomImage source={images['image_kyc_edit_filled']} style={styles.EditFilledIcon} />
+          <CustomText style={styles.EditText}>Edit</CustomText>
+        </CustomTouchableOpacity>
+      </CustomView>
+      <OtpView
+        onSubmit={() => {}}
+        onChange={onChange}
+        shouldAutoFocus={true}
+        containerStyle={styles.OtpContainerStyle}
+        otpViewStyle={styles.OtpViewStyle}
+        OutputTextStyle={styles.OutputTextStyle}
+        otp={otp}
+      />
+      {otpError ? <CustomText style={styles.ErrorText}>{otpError}</CustomText> : null}
+      <View style={styles.OTPTextContainer}>
+        {isTimmerVissible && (
+          <View style={styles.TimerContainer}>
+            <CustomText style={styles.NoOtpText}>{`00:${timerValue.toString().padStart(2, '0')}`}</CustomText>
+          </View>
+        )}
+        <CustomTouchableOpacity disabled={isTimmerVissible} onPress={onResendAction}>
+          <CustomText style={[styles.ResendOtpText, isTimmerVissible && styles.ResendGreyText]}>Resend OTP</CustomText>
+        </CustomTouchableOpacity>
+      </View>
+      <CustomButton
+        title="Confirm OTP"
+        type="solid"
+        isLoading={isLoading}
+        disabled={isLoading || otp.length < 6}
+        style={styles.ContainerButton}
+        titleStyle={styles.ButtonText}
+        loaderColor={colors.palette.white}
+        onPress={onSubmit}
+        disabledContainerStyle={styles.ButtonDisabledContainer}
+      />
+    </View>
+  )
+}

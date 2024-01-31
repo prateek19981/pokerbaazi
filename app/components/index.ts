@@ -145,6 +145,10 @@ export * from './poker-school-welcome-modal'
 export * from './poker-school-badge-earned-modal'
 export * from './poker-school-earned-badge-card'
 export * from './link-upi-tile'
+export * from './link-bank-tile'
+export * from './modal-bottom-slides'
+export * from './email-dialog'
+export * from './custom-file-picker'
 // Only add poker school components here
 // Add main poker app components above
 export * from './radial-gradient-background'

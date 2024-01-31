@@ -1,14 +1,42 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { GAME_ID, KycDocStatus, KycScreenComponentKey, SNACKBAR_STATUS, STAKE_TYPES, ToasterPriority, TOURNEY_TYPE } from '@constants'
-import { DATE_FORMAT, fixedToDecimal, formatDate, getQueryString, formatHMSToSec, getFormattedCurrentDateTime } from '@utils'
-import { Api, ERROR_CODES, ErrorHandler, Firestore } from '@services'
+import {
+  AADHAAR_FETCHING_STEPS,
+  AccountPendingErrorCodes,
+  DEFAULT_FETCHING_STEPS,
+  FETCHING_FOR_BACK,
+  GAME_ID,
+  KYC_WORKFLOWS,
+  KycDocStatus,
+  KycScreenComponentKey,
+  MANUAL_FETCHING_STEPS,
+  PAN_FETCHING_STEPS,
+  SELFIE_FETCHING_STEPS,
+  SNACKBAR_STATUS,
+  SnackbarStatus,
+  STAKE_TYPES,
+  ToasterPriority,
+  TOURNEY_TYPE,
+} from '@constants'
+import {
+  DATE_FORMAT,
+  fixedToDecimal,
+  formatDate,
+  getQueryString,
+  formatHMSToSec,
+  getFormattedCurrentDateTime,
+  trackEventCleverTap,
+  TRACK_EVENTS,
+  Device,
+} from '@utils'
+import { Api, ERROR_CODES, ErrorHandler, Firestore, launchHyperKyc, GoogleSignin } from '@services'
 
 import { defaultFilterValues, KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
 import { BUY_IN_OPTIONS, SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
@@ -27,7 +55,9 @@ const userActions = (self) => ({
       postSignupBonusCode,
       personalisedTargets,
       currentLBWinnings,
+      kycStatus,
     } = data
+    self.isKycDone = kycStatus
     if (personalInformation) {
       self.personalInformation = { ...(self.personalInformation || {}), ...personalInformation }
       if (personalInformation.username) {
@@ -263,14 +293,16 @@ const userActions = (self) => ({
 
   getCashierRelatedData: flow(function* () {
     try {
-      const params = ['personal_info']
+      const params = ['personal_info', 'account_detail']
       const result = yield Api.getCashierData({ info_params: `[${params.map(item => `'${item}'`).join(',')}]` })
-      const { personalInformation, password, kyc } = result?.msg || {}
-      const { activeMethod = '', kycRemainingStep = 4 } = kyc
+      const { personalInformation, password, account, kycStatus } = result?.msg || {}
+      if (account) {
+        self.account = account
+      }
+      self.isKycDone = kycStatus
       if (personalInformation) {
         self.personalInformation = { ...(self.personalInformation || {}), ...personalInformation }
       }
-      self.kycRemainingSteps = { ...self.kycRemainingSteps, kycRemainingStep, activeMethod }
       self.rootStore.ChangePasswordStore.updatePasswordStatus(password?.status || 0)
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'getCashierBalancesFailed', sentryLogText: 'getCashierData' })
@@ -294,38 +326,41 @@ const userActions = (self) => ({
   }),
 
   getKycRemainingSteps: flow(function* () {
-    try {
-      self.isLoadingKYCDetails = true
-      const data = yield Api.getKycStatus()
-      self.isLoadingKYCDetails = false
-      const { kycRemainingStep, activeMethod, addressDocuments, kycStepStatus, docDetails, invoidFail, message } = data.msg
-
-      self.kycRemainingSteps = {
-        ...self.kycRemainingSteps,
-        kycRemainingStep,
-        activeMethod,
-        addressDocuments,
-        kycStepStatus,
-        docDetails,
-        invoidFail,
-        message,
-      }
-      self.updateKycData(docDetails)
-      self.updateKycSteps(docDetails, kycRemainingStep)
-      return self.kycRemainingSteps
-    } catch (error) {
-      self.isLoadingKYCDetails = false
-      self.kycStatus = false
-      self.rootStore.onApiError({ error, defaultError: 'getKycRemainingStepsFailed', sentryLogText: 'getKycStatus' })
-    }
-    return null
+    // try {
+    //   self.isLoadingKYCDetails = true
+    //   const data = yield Api.getKycStatus()
+    //   self.isLoadingKYCDetails = false
+    //   const { kycRemainingStep, activeMethod, addressDocuments, kycStepStatus, docDetails, invoidFail, message } = data.msg
+    //
+    //   self.kycRemainingSteps = {
+    //     ...self.kycRemainingSteps,
+    //     kycRemainingStep,
+    //     activeMethod,
+    //     addressDocuments,
+    //     kycStepStatus,
+    //     docDetails,
+    //     invoidFail,
+    //     message,
+    //   }
+    //   self.updateKycData(docDetails)
+    //   self.updateKycSteps(docDetails, kycRemainingStep)
+    // } catch (error) {
+    //   self.isLoadingKYCDetails = false
+    //   self.kycStatus = false
+    //   self.rootStore.onApiError({ error, defaultError: 'getKycRemainingStepsFailed', sentryLogText: 'getKycStatus' })
+    // }
+    // return null
   }),
 
   getStatesList: flow(function* () {
     try {
       const result = yield Api.getStatesList()
       const { states } = result?.msg || {}
-      self.states = states
+      self.states = states.sort((a, b) => {
+        const nameA = a?.label?.toUpperCase()
+        const nameB = b?.label?.toUpperCase()
+        return (nameA < nameB) ? -1 : (nameA > nameB) ? 1 : 0
+      })
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'getStatesListFailed', sentryLogText: 'getStatesList' })
     }
@@ -538,46 +573,35 @@ const userActions = (self) => ({
       const data = result?.msg?.response?.data || []
       return data[0] || {}
     } catch (error) {
-      switch (error.code) {
-        case ERROR_CODES.BANNED_STATE: {
-          self.rootStore.ToasterStore.showSnackbar(
-            {
-              status: SNACKBAR_STATUS.ERROR,
-              error: error.message,
-            },
-            { translate: false, priority: ToasterPriority.HIGH },
-          )
-          return error
-        }
-      }
-      self.rootStore.ToasterStore.showSnackbar(
-        {
-          status: SNACKBAR_STATUS.ERROR,
-          error: error?.message,
-        },
-        {
-          translate: false,
-        },
-      )
-      // self.rootStore.onApiError({ error, defaultError: 'getInitiateKycFailed', sentryLogText: 'initiateKyc' })
-      return false
+      return ({ code: error.code, message: error.message })
     }
   }),
 
-  verifyUpi: flow(function* (screenId: string, payload: any) {
-    try {
-      const kycResponse = yield self.initKyc(screenId, payload)
-      if (kycResponse) {
-        if (kycResponse.message) {
-          yield self.getKycRemainingSteps()
-          self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
-          return true
+  verifyUpi: flow(function* (screenId: string, payload: any, isFTWFlow = false) {
+    const kycResponse = yield self.initKyc(screenId, payload)
+    if (kycResponse && !isFTWFlow) {
+      if (kycResponse.code) {
+        self.rootStore.ToasterStore.showSnackbar(
+          {
+            status: SNACKBAR_STATUS.ERROR,
+            error: kycResponse?.message,
+          },
+          {
+            translate: false,
+          }
+        )
+        const isStatusPending = AccountPendingErrorCodes.includes(kycResponse?.code)
+        if (isStatusPending) {
+          yield self.getCashierRelatedData()
         }
+        return false
+      } else if (kycResponse.message) {
+        yield self.getCashierRelatedData()
+        self.rootStore.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
+        return true
       }
-      return false
-    } catch (error) {
-      return { }
     }
+    return kycResponse
   }),
 
   getUpiId: flow(function* () {
@@ -804,6 +828,314 @@ const leaderboardWinningActions = (self) => ({
     }
   }),
 })
+const newKycActions = (self) => ({
+  updateIsHyperKycFlowVisible: (value: boolean) => {
+    self.isHyperKycFlowVisible = value
+  },
+  updateKycFetchingSteps: (steps: string[]) => {
+    self.kycFetchingSteps = steps
+  },
+  updateKycFetchingState: (state: ObjectType) => {
+    self.kycFetchingState = { ...self.kycFetchingState, ...state }
+  },
+  updateIsPermissionPopupVisible: (value: boolean) => {
+    self.isPermissionPopupVisible = value
+  },
+  resetNewKycSate: () => {
+    self.kycFetchingSteps = DEFAULT_FETCHING_STEPS
+    self.kycFetchingState = { active: 0, loop: false }
+    self.isKycApiLoading = false
+    self.kycShowManualKyc = false
+    self.kycIsUnableToFetch = false
+    self.isHyperKycFlowVisible = false
+    self.isPermissionPopupVisible = false
+  },
+  updateKycIsUnableToFetch: (status) => {
+    self.kycIsUnableToFetch = status
+  },
+  updateKycShowManualKyc: (status) => {
+    self.kycShowManualKyc = status
+  },
+  updateKycDetails: (data) => {
+    const { kycActiveWorkflow, kycLastAttemptTime, kycDocDetails = {}, kycStatus } = data
+    self.kycDocDetails = kycDocDetails
+    self.kycActiveWorkflow = kycActiveWorkflow
+    self.kycLastAttemptTime = kycLastAttemptTime
+    self.isKycDone = kycStatus
+  },
+  getKycStatus: flow(function* () {
+    try {
+      const data = yield Api.getHypervergeKycStatus()
+      self.updateKycDetails(data.msg)
+      const { kycActiveWorkflow, kycDocDetails } = data.msg
+      if (kycActiveWorkflow === KYC_WORKFLOWS.CONSENT_REQUIRED && !((self.states || []).length > 0)) {
+        yield self.getStatesList()
+      }
+      self.kycShowManualKyc = kycActiveWorkflow === KYC_WORKFLOWS.ADDRESS_OCR && kycDocDetails.address.type !== 'aadhar'
+      return data.msg
+    } catch (error) {
+      self.rootStore.onApiError({ error, defaultError: 'getKycStatusFailed', sentryLogText: 'getKycStatus' })
+    }
+  }),
+  processHardBannedStateDetails: flow(function* (screenId: string, payload: any) {
+    try {
+      const uploadUrls = yield Api.postUploadFileLink(payload.urlPayload)
+      const frontImagePayload = {
+        uri: payload.frontImagePayload.uri,
+        uploadUrl: uploadUrls.msg.frontUrl,
+      }
+      yield Api.putUploadDocs(frontImagePayload)
+      yield Api.postBannedState({ ...payload.verifyPayload, file_name: payload.urlPayload.front_file_name })
+      yield self.getKycStatus()
+      return true
+    } catch (error) {
+      self.rootStore.onApiError({
+        error,
+        defaultError: 'updateKycDetailsFailed',
+        sentryLogText: 'putUploadDocs|putUploadDocs|postDocDetails',
+      })
+      return false
+    }
+  }),
+  processSoftBannedStateDetails: flow(function* (screenId: string, payload: any) {
+    try {
+      yield Api.postBannedState(payload.verifyPayload)
+      yield self.getKycStatus()
+      return true
+    } catch (error) {
+      self.rootStore.onApiError({
+        error,
+        defaultError: 'updateKycDetailsFailed',
+        sentryLogText: 'putUploadDocs|putUploadDocs|postDocDetails',
+      })
+      return false
+    }
+  }),
+  postKycVerifyEmailCommon: flow(function* (screenId: string, payload: ObjectType) {
+    try {
+      yield Api.postKycVerifyEmailCommon(payload)
+      yield self.getKycStatus()
+      yield self.getProfileDetails(screenId, ['personal_info'])
+      return { error: false }
+    } catch (error) {
+      console.log("postKycVerifyEmailCommon error", error)
+      const errorMapping = {
+        [ERROR_CODES.OTP_INCORRECT_V1]: 'Please enter the correct OTP sent to your device.',
+        [ERROR_CODES.OTP_EXPIRED_V1]: 'This OTP has expired. Please request a new OTP.',
+        [ERROR_CODES.OTP_LIMIT_EXCEED_V1]: 'You have exceeded the maximum no. of retries to verify OTP. Please try again after sometime.',
+      }
+      if (error?.code && Object.keys(errorMapping).includes(error.code)) {
+        return { error: true, errorMessage: errorMapping[error.code] }
+      } else {
+        self.rootStore.onApiError({ error, defaultError: 'emailVerificationFailed', sentryLogText: 'postKycVerifyEmailOtp' })
+        console.log("apiErrorConfig msg", self.rootStore.AppStaticConfigStore.apiErrorConfig[error?.code])
+        return { error: true }
+      }
+    }
+  }),
+  handleGetEmailFromGoogle: flow(function* (screenId: string) {
+    try {
+      trackEventCleverTap(TRACK_EVENTS.KYC_EMAIL_CTA_CLICKED, self.rootStore?.AuthStore, {
+        button: 'google',
+      })
+      self.isHyperKycFlowVisible = true
+      const playServicesRes = yield GoogleSignin.hasPlayServices()
+      console.log('playServicesRes', playServicesRes)
+      yield GoogleSignin.signOut()
+      const userInfo = yield GoogleSignin.signIn()
+      console.log('userInfo', userInfo)
+      return yield self.postKycVerifyEmailCommon(screenId, {
+        email: userInfo?.user?.email,
+        otp: '',
+        type: 'token',
+        token: userInfo.idToken,
+      })
+    } catch (error) {
+      console.log("handleGetEmail error", error)
+      return { error: true }
+    } finally {
+      self.isHyperKycFlowVisible = false
+    }
+  }),
+  postSdkResponse: flow(function* (payload: any) {
+    try {
+      yield Api.postHyperKycResponse(payload)
+    } catch (error) {
+      self.rootStore.onApiError({
+        error,
+        defaultError: 'updateKycDetailsFailed',
+        sentryLogText: 'postDocDetails',
+      })
+    }
+  }),
+  postHyperSdkResponse: flow(function* (payload: any) {
+    try {
+      yield self.postSdkResponse(payload)
+      yield self.getKycStatus()
+    } catch (error) {
+      self.rootStore.onApiError({
+        error,
+        defaultError: 'updateKycDetailsFailed',
+        sentryLogText: 'postDocDetails',
+      })
+    }
+  }),
+  launchDigilocker: flow(function* () {
+    try {
+      self.updateIsHyperKycFlowVisible(true)
+      const transactionId = `${self.rootStore.AuthStore.userId}-workflow_digilocker`
+      const workflow = 'workflow_digilocker'
+      const workflowParams = {}
+      const result = yield launchHyperKyc(workflow, workflowParams, transactionId)
+      self.isKycApiLoading = true
+      if (['user_cancelled', 'auto_declined'].includes(result.status)) {
+        self.kycFetchingSteps = FETCHING_FOR_BACK
+      } else {
+        self.kycFetchingSteps = AADHAAR_FETCHING_STEPS
+      }
+      yield self.postHyperSdkResponse({
+        transaction_id: transactionId,
+        status: result.status,
+        workflow_id: workflow,
+        ...result.details,
+      })
+    } catch (error) {
+      console.log('error launch digilocker', error)
+    } finally {
+      self.isKycApiLoading = false
+      self.updateIsHyperKycFlowVisible(false)
+    }
+  }),
+  launchPanFlow: flow(function* () {
+    try {
+      self.kycIsUnableToFetch = false
+      trackEventCleverTap(TRACK_EVENTS.KYC_PAN_FETCH_INITIATED, self.rootStore?.AuthStore, {})
+      self.updateIsHyperKycFlowVisible(true)
+      const { address } = self.kycDocDetails
+      const transactionId = `${self.rootStore.AuthStore.userId}-workflow_ocr_pan`
+      const workflow = 'workflow_ocr'
+      const workflowParams = {
+        documentId: 'pan',
+        poaName: (address?.name || '').trim() || 'null',
+        poaDOB: address.dob && address.dob !== '000-00-00' ? formatDate(address.dob, DATE_FORMAT.DD_MM_YYYY_DASH, DATE_FORMAT.YYYY_MM_DD) : 'null',
+      }
+      const result = yield launchHyperKyc(workflow, workflowParams, transactionId)
+      self.isKycApiLoading = true
+      if (['user_cancelled', 'auto_declined'].includes(result.status)) {
+        self.kycFetchingSteps = FETCHING_FOR_BACK
+      } else {
+        self.kycFetchingSteps = PAN_FETCHING_STEPS
+      }
+      const { details = {} } = result
+      yield self.postHyperSdkResponse({
+        transaction_id: transactionId,
+        status: result.status,
+        workflow_id: "workflow_ocr_pan",
+        ...details,
+        documentId: details?.documentId || workflowParams.documentId
+      })
+      return result
+    } catch (error) {
+      console.log('error launchPanFlow', error)
+      return error
+    } finally {
+      self.isKycApiLoading = false
+      self.updateIsHyperKycFlowVisible(false)
+    }
+  }),
+  launchCaptureSelfie: flow(function* (payload) {
+    try {
+      const { base64, imageUrl } = payload
+      self.updateIsHyperKycFlowVisible(true)
+
+      const isFaceMatch = self.kycDocDetails['selfie'].faceMatch
+      const transactionId = `${self.rootStore.AuthStore.userId}-workflow_liveness_FM`
+      const workflow = 'workflow_liveness_FM'
+      const workflowParams = {
+        faceMatchFlag: base64 && isFaceMatch ? 'yes' : 'no',
+        base64img: base64 && isFaceMatch ? base64 : 'null',
+      }
+      const result = yield launchHyperKyc(workflow, workflowParams, transactionId)
+      self.isKycApiLoading = true
+      self.kycFetchingSteps = SELFIE_FETCHING_STEPS
+      delete result.details['input_image_url']
+      yield self.postHyperSdkResponse({
+        transaction_id: transactionId,
+        status: result.status,
+        workflow_id: workflow,
+        input_image_url: imageUrl,
+        ...result.details,
+      })
+    } catch (error) {
+      console.log('error launchCaptureSelfie', error)
+    } finally {
+      self.isKycApiLoading = false
+      self.updateIsHyperKycFlowVisible(false)
+    }
+  }),
+  launchManualFlow: flow(function* (flowType) {
+    try {
+      const flowMap = {
+        dl: 'dl',
+        voter: 'voterid',
+        passport: 'passport',
+      }
+      self.updateIsHyperKycFlowVisible(true)
+      const transactionId = `${self.rootStore.AuthStore.userId}-workflow_ocr_${flowType}`
+      const workflow = 'workflow_ocr'
+      const workflowParams = { documentId: flowMap[flowType], poaName: 'null', poaDOB: 'null' }
+      const result = yield launchHyperKyc(workflow, workflowParams, transactionId)
+      self.isKycApiLoading = true
+      if (['user_cancelled', 'auto_declined'].includes(result.status)) {
+        self.kycFetchingSteps = FETCHING_FOR_BACK
+      } else {
+        self.kycFetchingSteps = MANUAL_FETCHING_STEPS
+        self.updateKycShowManualKyc(false)
+      }
+      const { details = {} } = result
+      yield self.postHyperSdkResponse({
+        transaction_id: transactionId,
+        status: result.status,
+        workflow_id: `workflow_ocr_${flowType}`,
+        ...details,
+        documentId: details?.documentId || workflowParams.documentId
+      })
+    } catch (error) {
+      console.log('error launchManualFlow', error)
+    } finally {
+      self.isKycApiLoading = false
+      self.updateIsHyperKycFlowVisible(false)
+    }
+  }),
+  checkPermissionCamera: flow(function* () {
+    const requiredPermissions = Device.isIOS ? PERMISSIONS.IOS.CAMERA : PERMISSIONS.ANDROID.CAMERA
+    const result = yield check(requiredPermissions)
+    switch (result) {
+      case RESULTS.UNAVAILABLE:
+        self.rootStore.ToasterStore.showSnackbar(
+          { status: SnackbarStatus.FAILURE, error: 'Camera permission not available on this device' },
+          { translate: false, priority: ToasterPriority.HIGH },
+        )
+        return false
+      case RESULTS.DENIED:
+      case RESULTS.LIMITED: {
+        const res = yield request(requiredPermissions)
+        if (res === RESULTS.GRANTED) {
+          return true
+        } else {
+          self.isPermissionPopupVisible = true
+        }
+        return false
+      }
+      case RESULTS.GRANTED:
+        return true
+      case RESULTS.BLOCKED:
+      default:
+        self.isPermissionPopupVisible = true
+        return false
+    }
+  }),
+})
 
 const userViews = (self) => ({
   get isUsernameChangeAllowed() {
@@ -865,5 +1197,6 @@ export const UserModel = types
   .actions(personalisedTargetsActions)
   .actions(coinEnquiryActions)
   .actions(leaderboardWinningActions)
+  .actions(newKycActions)
   .volatile(() => ({ ...userInitialData }))
   .views(userViews)

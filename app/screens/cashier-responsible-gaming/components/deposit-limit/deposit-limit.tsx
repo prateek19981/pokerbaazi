@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CardView, CustomKeyboardAvoidingView, CustomText, CustomTouchableOpacity, Icon, LoadProgress } from '@components'
-import { convertNumberToCommasKLC, cooldownDaysCalculator, Device, openResponsibleGamingTermsAndConditions, ScrollView, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, cooldownDaysCalculator, Device, openResponsibleGamingTermsAndConditions, ScrollView, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import {
@@ -112,7 +112,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
     depositLevel,
     isEditable
   } = store.ResponsibleGamingStore.DepositLimitStore
-  const { kycRemainingSteps } = store.UserStore
+  const { isKycDone } = store.UserStore
   const { responsibleGamingConfig } = store.AppStaticConfigStore
 
   const fomData = editStore
@@ -224,12 +224,14 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
   ]
 
   useEffect(() => {
-    store.ResponsibleGamingStore.DepositLimitStore.getDepositLimitData(screenId)
-    store.UserStore.getKycRemainingSteps()
-    return () => {
-      store.ResponsibleGamingStore.DepositLimitStore.setEditable(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
-      store.ResponsibleGamingStore.DepositLimitStore.clearErrors()
-    }
+    (async () => {
+      store.ResponsibleGamingStore.DepositLimitStore.getDepositLimitData(screenId)
+      await store.UserStore.getCashierRelatedData()
+      return () => {
+        store.ResponsibleGamingStore.DepositLimitStore.setEditable(DEPOSIT_LIMIT_DEFAULT_EDIT_STATE)
+        store.ResponsibleGamingStore.DepositLimitStore.clearErrors()
+      }
+    })()
   }, [])
 
   const showIncreaseLimitConfirmPopup = () => {
@@ -393,7 +395,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
 
   const onDecreaseLimit = () => {
     store.ResponsibleGamingStore.DepositLimitStore.resetEditStore()
-    if (!kycRemainingSteps.kycRemainingStep) {
+    if (isKycDone) {
       store.ResponsibleGamingStore.DepositLimitStore.setEditable({ countLimits: true, transactionsLimits: true })
       store.ResponsibleGamingStore.DepositLimitStore.updateDecreaseLimitMode(true)
     } else {
@@ -403,7 +405,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
 
   const onIncreaseLimit = () => {
     store.ResponsibleGamingStore.DepositLimitStore.resetEditStore()
-    if (!kycRemainingSteps.kycRemainingStep) {
+    if (isKycDone) {
       openIncreasedModal()
     } else {
       showKycPendingModal(true)
@@ -425,7 +427,7 @@ export const DepositLimit: React.FunctionComponent<DepositLimitProps> = observer
             >
               <ScrollView style={styles.ScrollView}>
                 <View style={styles.UpperInnerContainer}>
-                  <CustomTouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !!kycRemainingSteps.kycRemainingStep && styles.GreyedOutBox]}>
+                  <CustomTouchableOpacity onPress={onIncreaseLimit} style={[styles.LimitButton, styles.IncreaseLimit, !isKycDone && styles.GreyedOutBox]}>
                     <Icon name={'arrow-up'} color={colors.palette.green22} />
                     <CustomText style={[styles.LimitText, styles.IncreaseLimitText]}> Increase My Limit</CustomText>
                   </CustomTouchableOpacity>

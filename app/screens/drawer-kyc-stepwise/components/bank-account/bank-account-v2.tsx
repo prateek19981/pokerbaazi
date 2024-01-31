@@ -24,7 +24,7 @@ import { KycFooter } from '../kyc-footer/kyc-footer'
 
 import { makeStyles } from './bank-account.styles'
 import Collapsible from 'react-native-collapsible'
-import { colors, useTheme } from '@theme'
+import { useTheme } from '@theme'
 
 import EditIcon from '../../assets/edit-icon.svg'
 
@@ -140,7 +140,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     })
     const kycResponse = await store.UserStore.initKyc(screenId, payload)
     if (kycResponse) {
-      if (kycResponse.message) {
+      if (!kycResponse.code && kycResponse.message) {
         store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
       }
       const { account: data = {} } = await store.UserStore.getProfileDetails(screenId, ['account_detail'])
@@ -178,7 +178,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     })
     const kycResponse = await store.UserStore.initKyc(screenId, payload)
     if (kycResponse) {
-      if (kycResponse.message) {
+      if (!kycResponse.code && kycResponse.message) {
         store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
       }
       await store.UserStore.getProfileDetails(screenId, ['personal_info', 'address_proof', 'pan_detail', 'account_detail'])

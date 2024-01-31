@@ -151,8 +151,6 @@ const staticConfigActions = (self) => ({
       if (data) {
         self.moreConfig = AppStaticConfigData.moreConfig
 
-        if (data.apiErrorConfig) self.apiErrorConfig = data.apiErrorConfig
-
         if (data.sessionConfig) self.sessionConfig = data.sessionConfig
 
         if (data.registerScreenConfig) self.registerScreenConfig = data.registerScreenConfig
@@ -293,11 +291,26 @@ const staticConfigActions = (self) => ({
     }
   }),
 
+  fetchErrorsConfig: flow(function* (segmentKey = DEFAULT_SEGMENT_KEY) {
+    try {
+      const response = yield Api.getErrorsConfig({ segmentKey, isRelease: Device.isRelease })
+      const data = response?.msg
+      if (data) {
+        self.apiErrorConfig = data
+      }
+    } catch (err) {
+      ErrorHandler.log(`Fetch static app error config: ${err}`)
+    }
+  }),
+
   fetchDefaultAppStaticConfig: flow(function* () {
     yield Promise.all([
       new Promise((resolve) => self.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
       new Promise((resolve) => self.rootStore.AppConfigStore.fetchConfig(DEFAULT_SEGMENT_KEY).then(resolve)),
     ])
+    if (Device.isFull) {
+      self.fetchErrorsConfig(DEFAULT_SEGMENT_KEY)
+    }
     self.baseHomeConfig = {
       homeConfig: self.homeConfig,
       homeBanners: self.rootStore.AppConfigStore.homeBanners,

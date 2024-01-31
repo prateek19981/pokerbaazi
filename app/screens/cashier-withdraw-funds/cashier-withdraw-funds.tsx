@@ -50,7 +50,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     minimumWithdrawLimit
   } = store.WithDrawStore
   const { isOTPDialogOpen, sendingOTP, otpError, isOtpRequesting } = store.OtpStore
-  const { kycRemainingSteps, personalInformation } = store.UserStore
+  const { personalInformation, isKycDone } = store.UserStore
   const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, fee = 0, amount = 0, feeApplicableAmount = 0 } = tdsDetails
 
   const [withdrawalAmount, setWithdrawalAmount] = useState('')
@@ -230,7 +230,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
           selected_amount: withdrawalAmount
         }
       )
-    if (withdrawalAmount && kycRemainingSteps.kycRemainingStep) {
+    if (withdrawalAmount && !isKycDone) {
       store.ToasterStore.showDialog({
         id: screenId,
         status: DIALOG_STATE.FAILURE,
@@ -597,7 +597,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                   <View style={styles.TotalCashTextContainer}>
                     <CustomText style={styles.TotalCashText}>KYC Status</CustomText>
                   </View>
-                  <CustomText style={[styles.TotalCashBalanceText, !kycRemainingSteps.kycRemainingStep ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}>{!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}</CustomText>
+                  <CustomText style={[styles.TotalCashBalanceText, isKycDone ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}>{isKycDone ? 'Approved' : 'Pending'}</CustomText>
                 </View>
               </CardView>
               {withdrawalCardView()}

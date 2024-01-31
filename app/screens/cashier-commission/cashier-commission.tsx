@@ -36,7 +36,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   const { fetchData = true } = props?.route?.params || {}
 
-  const { kycRemainingSteps, personalInformation } = store.UserStore
+  const { personalInformation, isKycDone } = store.UserStore
   const { commission } = store.CashierStore
   const { isCommissionWithdrawEnabled, messages } = store.AppStaticConfigStore.cashierConfig || {}
 
@@ -137,7 +137,7 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
 
   const onTransaction = async (isWithdraw = false) => {
     Keyboard.dismiss()
-    if (isWithdraw && withdrawalAmount && kycRemainingSteps.kycRemainingStep) {
+    if (isWithdraw && withdrawalAmount && isKycDone) {
       store.ToasterStore.showDialog({
         id: screenId,
         status: DIALOG_STATE.FAILURE,
@@ -344,9 +344,9 @@ export const CashierCommission: React.FunctionComponent<CashierCommissionProps> 
                 <View style={styles.BalanceDetails}>
                   <CustomText style={styles.KycStatusLabel}>KYC Status</CustomText>
                   <CustomText
-                    style={[styles.KycStatusText, !kycRemainingSteps.kycRemainingStep ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}
+                    style={[styles.KycStatusText, isKycDone ? styles.KYCTextGreenColor : styles.KYCTextRedColor]}
                   >
-                    {!kycRemainingSteps.kycRemainingStep ? 'Approved' : 'Pending'}
+                    {isKycDone ? 'Approved' : 'Pending'}
                   </CustomText>
                 </View>
               </CardView>

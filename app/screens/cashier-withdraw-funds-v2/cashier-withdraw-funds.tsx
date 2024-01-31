@@ -33,7 +33,7 @@ import {
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
-import { DIALOG_STATE, KycDocStatus, KycPaymentMethods, WithdrawConfig, WithdrawType } from '@constants'
+import { AccountStatus, DIALOG_STATE, KycDocStatus, KycPaymentMethods, WithdrawConfig, WithdrawType } from '@constants'
 
 import SummaryIcon from './assets/withdraw-summary.svg'
 import InstantWithdrawIcon from './assets/instant-withdraw-icon.svg'
@@ -88,9 +88,12 @@ import UnionBankofIndiaIcon from './assets/union-bank.svg'
 import Collapsible from 'react-native-collapsible'
 import { WithdrawLimitTable } from './components/withdraw-limits-table'
 import SettingFilledIcon from "./assets/setting-filled-icon.svg"
+import { PaymentModes } from './components/FTW/payment-modes/payment-modes'
+import { UnderVerificationBadge } from '../../components/under-verification-badge'
+
 const screenId = 'Withdraw.main'
 
-const getIcon = (value) => {
+export const getBankIcon = (value) => {
   switch (value) {
     case 'AIRP':
       return AirtelPaymentsIcon
@@ -197,13 +200,16 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     withdrawLimitsNoteDisplayedCount
   } = store.WithDrawStore
   const { sendingOTP, isOtpRequesting } = store.OtpStore
-  const { kycRemainingSteps, personalInformation } = store.UserStore
+  const { account: bankDetails, personalInformation } = store.UserStore
 
   const showWithdrawUpiBadge = store.AppStaticConfigStore?.cashierConfig?.showWithdrawUpiBadge || false
   const withdrawCountLimitThreshold = store.AppStaticConfigStore?.cashierConfig?.withdrawCountLimitsConfig?.withdrawCountLimitThreshold || 3
 
-  const bankDetails = kycRemainingSteps.docDetails.bankDetails
   const verifiedUpi = bankDetails?.upiStatus === KycDocStatus.SUCCESS ? bankDetails?.upi : ''
+  const isDefaultMethodPending =
+    bankDetails.defaultMethod === 'upi'
+      ? bankDetails?.upiStatus === AccountStatus.PENDING
+      : bankDetails?.bankStatus === AccountStatus.PENDING
 
   const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, instant = {}, normal = {} } = tdsDetails
 
@@ -215,8 +221,18 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const [isInputFocused, setIsInputFocused] = useState(false)
   const [isVisibleWithdrawalTypeModal, setIisVisibleWithdrawalTypeModal] = useState(false)
 
+  const [isPaymentModeVisible, setPaymentModeVisible] = useState(false)
+
   const animatedValue = useRef(new Animated.Value(0)).current
   const showAlert = Number(withdrawalAmount) > Number(winBalance) && Number(withdrawalAmount) <= Number(withdrawableAmount)
+
+  const isFTWUser = !(bankDetails?.upiStatus === AccountStatus.SUCCESS || bankDetails?.bankStatus === AccountStatus.SUCCESS)
+
+  useEffect(() => {
+    if (isFTWUser && isTDSDialogOpen) {
+      setPaymentModeVisible(true)
+    }
+  }, [isTDSDialogOpen, isFTWUser])
 
   const fullName =
     personalInformation.firstName &&
@@ -293,6 +309,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const closeWithdrawTypeModal = () => {
     store.WithDrawStore.toggleTDSDialog(false)
+    setPaymentModeVisible(false)
   }
 
   const isInstantWithdrawLimitExhausted = (intAmount) => {
@@ -374,6 +391,16 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const onWithdraw = async () => {
     Keyboard.dismiss()
     trackEventCleverTap(TRACK_EVENTS.WITHDRAWAL_ATTEMPT, store.AuthStore, { payment_mode: isUPIDefault() ? 'upi' : 'bank', amount: Number(withdrawalAmount) }, true, true)
+    if (AccountStatus.PENDING === bankDetails.bankStatus && AccountStatus.PENDING === bankDetails.upiStatus) {
+      store.ToasterStore.showDialog({
+        status: DIALOG_STATE.NONE,
+        header: 'cashier.bothBankAndUpiPending',
+        message: 'cashier.bothBankAndUpiPendingDescription',
+        buttons: [{ actionText: 'Okay', action: () => null }],
+        dynamicValues: { "message": { '__SUPPORT_MAIL__': config.SUPPORT_CONFIG.EMAIL_ID } },
+      })
+      return
+    }
     withdrawAmount()
   }
 
@@ -691,9 +718,40 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
   const introducingGradient = isDark ? [colors.palette.blueA48, colors.palette.blueA48] : [colors.palette.blue4A, colors.palette.blue3A0]
   const upiDisableOpacityStyle = { opacity: 0.2 }
 
-  const CustomBankIcon = getIcon(String(bankDetails?.ifscCode).substring(0, 4))
+  const CustomBankIcon = getBankIcon(String(bankDetails?.ifscCode).substring(0, 4))
 
   const bankName = bankDetails?.bankName ? bankDetails?.bankName + '\n' : ''
+
+  const withdrawTypeProps = {
+    isVisible: isTDSDialogOpen,
+    onClose: closeWithdrawTypeModal,
+    onConfirm: onTdsProceed,
+    openDeductionInfo,
+    instantMaxCount: instantWithdrawalMaxCount,
+    instantAvailableCount: instantWithdrawalAvailableCount,
+    isInstantWithdrawLimitExhausted: isInstantWithdrawLimitExhausted(Number(withdrawalAmount)),
+    isInstantWithdrawLimitUnavailable: userFlag === 3,
+    taxes: fixedToDecimal(tds, 2, true, true),
+    taxBreakup: [
+      {
+        info: 'TDS Exempted Limit',
+        value: nonTaxableAmount,
+      },
+      {
+        info: 'Taxable Amount',
+        value: taxableAmount,
+      },
+      {
+        info: `TDS on Winnings @${tdsPercentage || 30}%`,
+        value: tds,
+        isNegative: tds > 0,
+      },
+    ],
+    instantWithdraw: instant,
+    normalWithdraw: normal,
+    selectedMethod: 'normal',
+    withdrawalCountLimits,
+  }
 
   return (
     <CustomView style={styles.Flex}>
@@ -794,48 +852,56 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
             {/* <Divider /> */}
 
-            <CustomView style={styles.PaymentModeContainer} testID="cashier-withdrawal-funds-default-payment-mode">
-              <CustomView style={[styles.CommonPadding, styles.SectionUnderlined]}>
-                <CustomText style={styles.SectionHeading}>{'Linked Account'}</CustomText>
-              </CustomView>
-
-              <CustomView style={[styles.CommonPadding, styles.CenteredRow, styles.SectionContainer]}>
-                {isUPIDefault() ? <CustomView style={styles.UpiIconContainer}>{isDark ? <UpiWhiteIcon /> : <UpiBlackIcon />}</CustomView>
-                  : <CustomView style={styles.BankIconContainer}><CustomBankIcon fill={isDark ? 'white' : colors.palette.black212}/></CustomView> }
-                <CustomText style={[styles.ModeTitle, withdrawState.type === WithdrawType.UPI_LIMIT_EXCEED && upiDisableOpacityStyle]}>
-                  {(isUPIDefault() ? fullName + '\n' : bankName)}
-                  <CustomView style={styles.FlexDirectionRow}>
-                    <CustomText style={styles.AccountNo}>
-                      {isUPIDefault() ? bankDetails.upi : secureMobileNo(bankDetails.accountNumber, 0, 4)}
-                    </CustomText>
-                    <Verified height={18} width={18} />
+            {!isFTWUser ? (
+              <>
+                <CustomView style={styles.PaymentModeContainer} testID="cashier-withdrawal-funds-default-payment-mode">
+                  <CustomView style={[styles.CommonPadding, styles.SectionUnderlined]}>
+                    <CustomText style={styles.SectionHeading}>{'Linked Account'}</CustomText>
                   </CustomView>
-                </CustomText>
-                <CustomTouchableOpacity
-                  onPress={() => navigation.navigate('CashierWithdrawPaymentMode', { upiDisabled: isUpiLimitExceeded() })}
-                  hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                  style={styles.CenteredRow}
-                >
-                  {withdrawState.type === WithdrawType.UPI_LIMIT_EXCEED && (
-                    <CustomLottieView style={styles.LottieContainer} source={PulsingCircle} autoPlay={true} loop={false} />
-                  )}
-                  <CustomText style={styles.ChangeText}>Change</CustomText>
-                </CustomTouchableOpacity>
-              </CustomView>
-            </CustomView>
 
-            {showWithdrawUpiBadge && !verifiedUpi && (
-              <CustomView>
-                <Divider />
-                <LinkUpiTile
-                  containerStyle={styles.LinkUpiTileContianer}
-                  onActionPress={() =>
-                    navigation.navigate('CashierEditPaymentMode', { selectedMode: KycPaymentMethods.UPI, editing: false })
-                  }
-                  animated={true}
-                />
-              </CustomView>
-            )}
+                  <CustomView style={[styles.CommonPadding, styles.CenteredRow, styles.SectionContainer]}>
+                    {isUPIDefault() ? <CustomView style={styles.UpiIconContainer}>{isDark ? <UpiWhiteIcon /> : <UpiBlackIcon />}</CustomView>
+                      : <CustomView style={styles.BankIconContainer}><CustomBankIcon fill={isDark ? 'white' : colors.palette.black212}/></CustomView> }
+                    <CustomText style={[styles.ModeTitle, withdrawState.type === WithdrawType.UPI_LIMIT_EXCEED && upiDisableOpacityStyle]}>
+                      {(isUPIDefault() ? fullName + '\n' : bankName)}
+                      <CustomView style={styles.FlexDirectionRow}>
+                        <CustomText style={styles.AccountNo}>
+                          {isUPIDefault() ? bankDetails.upi : secureMobileNo(bankDetails.accountNumber, 0, 4)}
+                        </CustomText>
+                        <Verified height={18} width={18} />
+                      </CustomView>
+                    </CustomText>
+                    {isDefaultMethodPending ? (
+                      <UnderVerificationBadge />
+                    ) : (
+                      <CustomTouchableOpacity
+                        onPress={() => navigation.navigate('CashierWithdrawPaymentMode', { upiDisabled: isUpiLimitExceeded() })}
+                        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                        style={styles.CenteredRow}
+                      >
+                        {withdrawState.type === WithdrawType.UPI_LIMIT_EXCEED && (
+                          <CustomLottieView style={styles.LottieContainer} source={PulsingCircle} autoPlay={true} loop={false} />
+                        )}
+                        <CustomText style={styles.ChangeText}>Change</CustomText>
+                      </CustomTouchableOpacity>
+                    )}
+                  </CustomView>
+                </CustomView>
+
+                {showWithdrawUpiBadge && !(verifiedUpi || bankDetails?.upiStatus === AccountStatus.PENDING) && (
+                  <CustomView>
+                    <Divider />
+                    <LinkUpiTile
+                      containerStyle={styles.LinkUpiTileContianer}
+                      onActionPress={() =>
+                        navigation.navigate('CashierEditPaymentMode', { selectedMode: KycPaymentMethods.UPI, editing: false })
+                      }
+                      animated={true}
+                    />
+                  </CustomView>
+                )}
+              </>
+            ) : null}
             <CustomView style={styles.OthersSection}>
               {tab({
                 onPress: goToWithdrawalSummary,
@@ -866,38 +932,22 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
       )}
 
       {isVisibleWithdrawalTypeModal && <WithdrawTypeModal
-        isVisible={isTDSDialogOpen}
-        onClose={closeWithdrawTypeModal}
-        onConfirm={onTdsProceed}
-        openDeductionInfo={openDeductionInfo}
-        instantMaxCount={instantWithdrawalMaxCount}
-        instantAvailableCount={instantWithdrawalAvailableCount}
-        isInstantWithdrawLimitExhausted={isInstantWithdrawLimitExhausted(Number(withdrawalAmount))}
-        isInstantWithdrawLimitUnavailable={userFlag === 3}
-        taxes={fixedToDecimal(tds, 2, true, true)}
-        taxBreakup={[
-          {
-            info: 'TDS Exempted Limit',
-            value: nonTaxableAmount
-          },
-          {
-            info: 'Taxable Amount',
-            value: taxableAmount
-          },
-          {
-            info: `TDS on Winnings @${tdsPercentage || 30}%`,
-            value: tds,
-            isNegative: tds > 0
-          },
-        ]}
-        instantWithdraw={instant}
-        normalWithdraw={normal}
-        selectedMethod={'normal'}
-        withdrawalCountLimits={withdrawalCountLimits}
+        {...withdrawTypeProps}
+        isVisible={!isPaymentModeVisible && isTDSDialogOpen}
       />}
       {(isPostWithdrawAmountLoading || sendingOTP || isWithdrawAmountLoading) && (
-            <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
+        <LoadProgress visible={true} containerStyle={styles.AbsoluteCenter} />
       )}
+      <PaymentModes
+        isVisible={isPaymentModeVisible}
+        onModalHide={() => {
+          console.log('onModalHide')
+          isTDSDialogOpen && closeWithdrawTypeModal()
+        }}
+        withdrawTypeProps={withdrawTypeProps}
+        withdrawAmount={withdrawAmount}
+      />
+
     </CustomView>
   )
 })

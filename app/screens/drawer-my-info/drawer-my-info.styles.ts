@@ -35,8 +35,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
-  ContentContainer: {
+  FlexGrowContainer: {
     flexGrow: 1,
+  } as ViewStyle,
+
+  ContentContainer: {
+    flex: 1,
   } as ViewStyle,
 
   RowCenter: {
@@ -99,6 +103,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   HowToPlayContainer: {
     marginTop: 16
   } as ViewStyle,
+
+  VerifiedKycStyle: {
+    justifyContent: 'center',
+    height: 140,
+  } as ViewStyle,
+
+  Row: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  TickStyle: {
+    height: 20,
+    width: 20,
+    marginRight: 10,
+  } as ImageStyle,
 
   PokerNoteText: {
     color: colors.palette.grey9E,

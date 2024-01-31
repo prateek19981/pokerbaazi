@@ -19,8 +19,10 @@ import EditIcon from './assets/edit-icon.svg'
 import RedCross from './assets/red-cross.svg'
 import Verified from './assets/verified.svg'
 import { useStores } from '@models'
-import { DIALOG_STATE, KycDocStatus, KycPaymentMethods, KycScreenComponentKey } from '@constants'
+import { AccountStatus, DIALOG_STATE, KycPaymentMethods } from '@constants'
 import { Device, TRACK_EVENTS, getAppInstanceId, trackEventCleverTap } from '@utils'
+import { UnderVerificationBadge } from '../../components/under-verification-badge'
+import { config } from '@config'
 
 interface CashierWithdrawPaymentModeProps {
   navigation: any
@@ -37,20 +39,19 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
   const { navigation } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const [isUpiCollapsed, setisUpiCollapsed] = useState(true)
+  const [isUpiCollapsed,] = useState(true)
   const [isBankCollapsed, setisBankCollapsed] = useState(true)
-  const [upiError, setUpiError] = useState('')
+  const [, setUpiError] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [buttonDisabled, setButtonDisabled] = useState(true)
   const store = useStores()
-  const { kycInfo } = store.UserStore
+  const { account } = store.UserStore
 
   const bankAccountRef = useRef(null)
-  const { upiStatus, documentStatus, upi, defaultMethod, accountNumber, bankName, ifscCode } =
-    kycInfo[KycScreenComponentKey.BANK]
+  const { upiStatus, bankStatus: documentStatus, upi, defaultMethod, accountNumber, bankName, ifscCode, bankUpdate, upiUpdate } = account
 
-  const verifiedUpi = upiStatus === KycDocStatus.SUCCESS ? upi : ''
-  const verifiedBankAccount = documentStatus === KycDocStatus.SUCCESS ? accountNumber : ''
+  const verifiedUpi = [AccountStatus.SUCCESS, AccountStatus.PENDING].includes(upiStatus) ? upi : ''
+  const verifiedBankAccount = [AccountStatus.SUCCESS, AccountStatus.PENDING].includes(documentStatus) ? accountNumber : ''
   const [upiValue, setUpiValue] = useState(verifiedUpi)
 
   const [selectedMode, setSelectedMode] = useState(defaultMethod)
@@ -97,7 +98,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
     )
   }
 
-  const DefaultMode = ({ testId, selected, onPress, onEditPress, onCancelPress, title, subtitle, editable, defaultMode, disabled }) => {
+  const DefaultMode = ({ testId, selected, onPress, onEditPress, onCancelPress, title, subtitle, editable, defaultMode, disabled, isUnderVerification }) => {
     const checkedIcon = selected ? 'radio-checked' : 'radio-unchecked'
     const isDisabled = isLoading || disabled
     return (
@@ -124,6 +125,9 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
               </CustomView>
             )}
           </CustomView>
+          {isUnderVerification && (
+            <UnderVerificationBadge />
+          )}
           {!editable && selected && (
             <CustomTouchableOpacity
               activeOpacity={isDisabled ? 1 : 0.8}
@@ -211,6 +215,12 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
     resetUpi()
   }
 
+  const isUpiUnderVerification = AccountStatus.PENDING === upiStatus
+  const isBankUnderVerification = AccountStatus.PENDING === documentStatus
+
+  const isUpiUpdatePending = upiStatus === AccountStatus.SUCCESS && upiUpdate.upiStatus === AccountStatus.PENDING
+  const isBankUpdatePending = documentStatus === AccountStatus.SUCCESS && bankUpdate.bankStatus === AccountStatus.PENDING
+
   const UpiSubtitle = verifiedUpi || withdrawalsUptoMessage
   const bankModeTitle = verifiedBankAccount ? bankName ? (bankName + ' ') : '' : '+ Add Bank Account Details'
   return (
@@ -233,7 +243,15 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
               subtitle={!isUpiCollapsed ? '' : UpiSubtitle}
               borderColor={colors.palette.black212 + '1A'}
               onPress={() => {
-                if (verifiedUpi) {
+                if (isUpiUnderVerification) {
+                  store.ToasterStore.showDialog({
+                    status: DIALOG_STATE.REQUESTED,
+                    header: 'cashier.upiStatusPending',
+                    message: 'cashier.upiStatusPendingDescription',
+                    buttons: [{ actionText: 'Okay', action: () => null }],
+                    dynamicValues: { "message": { '__SUPPORT_MAIL__': config.SUPPORT_CONFIG.EMAIL_ID } },
+                  })
+                } else if (verifiedUpi) {
                   setSelectedMode(KycPaymentMethods.UPI)
                 } else {
                   navigation.navigate('CashierEditPaymentMode', { selectedMode: KycPaymentMethods.UPI, editing: false })
@@ -241,7 +259,17 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
                 setButtonDisabled(false)
               }}
               onEditPress={() => {
-                navigation.navigate('CashierEditPaymentMode', { selectedMode })
+                if (isUpiUpdatePending) {
+                  store.ToasterStore.showDialog({
+                    status: DIALOG_STATE.REQUESTED,
+                    header: 'cashier.upiUpdateStatusPending',
+                    message: 'cashier.upiUpdateStatusPendingDescription',
+                    buttons: [{ actionText: 'Okay', action: () => null }],
+                    dynamicValues: { "message": { '__SUPPORT_MAIL__': config.SUPPORT_CONFIG.EMAIL_ID } },
+                  })
+                } else {
+                  navigation.navigate('CashierEditPaymentMode', { selectedMode })
+                }
               }}
               onCancelPress={() => {
                 if (verifiedUpi !== upiValue) {
@@ -259,6 +287,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
                 }
               }}
               disabled={upiDisabled}
+              isUnderVerification={isUpiUnderVerification}
               selected={selectedMode === KycPaymentMethods.UPI}
               defaultMode={defaultMethod === KycPaymentMethods.UPI}
               showIntroducing={isUpiCollapsed && showWithdrawUpiBadge && !verifiedUpi}
@@ -266,6 +295,35 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
           )}
         </CustomView>
         <Divider style={styles.Divider} />
+
+        {isUpiUpdatePending && (
+          <>
+            <CustomView style={styles.ParentContainer}>
+              <Mode
+                mode={'default'}
+                title={upiUpdate.upiAccountHolderName || firstName + ' ' + lastName}
+                subtitle={upiUpdate.upi}
+                borderColor={colors.palette.black212 + '1A'}
+                onPress={() => {
+                  store.ToasterStore.showDialog({
+                    status: DIALOG_STATE.REQUESTED,
+                    header: 'cashier.upiStatusPending',
+                    message: 'cashier.upiStatusPendingDescription',
+                    buttons: [{ actionText: 'Okay', action: () => null }],
+                    dynamicValues: { "message": { '__SUPPORT_MAIL__': config.SUPPORT_CONFIG.EMAIL_ID } },
+                  })
+                }}
+                onEditPress={() => {}}
+                disabled={upiDisabled}
+                isUnderVerification={true}
+                selected={false}
+                defaultMode={false}
+                showIntroducing={false}
+              />
+            </CustomView>
+            <Divider style={styles.Divider} />
+          </>
+        )}
 
         {/* { Bank } */}
         <CustomView style={styles.ParentContainer}>
@@ -277,7 +335,15 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
             subtitle={verifiedBankAccount || noBankAddedMessage}
             borderColor={colors.palette.black212 + '1A'}
             onPress={() => {
-              if (verifiedBankAccount) {
+              if (isBankUnderVerification) {
+                store.ToasterStore.showDialog({
+                  status: DIALOG_STATE.REQUESTED,
+                  header: 'cashier.bankStatusPending',
+                  message: 'cashier.bankStatusPendingDescription',
+                  buttons: [{ actionText: 'Okay', action: () => null }],
+                  dynamicValues: { "message": { '__SUPPORT_MAIL__': config.SUPPORT_CONFIG.EMAIL_ID } },
+                })
+              } else if (verifiedBankAccount) {
                 setSelectedMode(KycPaymentMethods.BANK)
               } else {
                 navigation.navigate('CashierEditPaymentMode', { selectedMode: KycPaymentMethods.BANK, editing: false })
@@ -286,7 +352,17 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
               resetUpi()
             }}
             onEditPress={() => {
-              navigation.navigate('CashierEditPaymentMode', { selectedMode })
+              if (isBankUpdatePending) {
+                store.ToasterStore.showDialog({
+                  status: DIALOG_STATE.REQUESTED,
+                  header: 'cashier.bankUpdateStatusPending',
+                  message: 'cashier.bankUpdateStatusPendingDescription',
+                  buttons: [{ actionText: 'Okay', action: () => null }],
+                  dynamicValues: { "message": { '__SUPPORT_MAIL__': config.SUPPORT_CONFIG.EMAIL_ID } },
+                })
+              } else {
+                navigation.navigate('CashierEditPaymentMode', { selectedMode })
+              }
             }}
             onCancelPress={() => {
               if (unsavedChanges.current) {
@@ -306,8 +382,37 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
             editable={!isBankCollapsed}
             selected={selectedMode === KycPaymentMethods.BANK}
             defaultMode={defaultMethod === KycPaymentMethods.BANK}
+            isUnderVerification={isBankUnderVerification}
           />
         </CustomView>
+
+        {isBankUpdatePending && (
+          <>
+            <Divider style={styles.Divider} />
+            <CustomView style={styles.ParentContainer}>
+              <Mode
+                mode={'default'}
+                title={bankUpdate.bankName}
+                subtitle={bankUpdate.accountNumber}
+                borderColor={colors.palette.black212 + '1A'}
+                onPress={() => {
+                  store.ToasterStore.showDialog({
+                    status: DIALOG_STATE.REQUESTED,
+                    header: 'cashier.bankStatusPending',
+                    message: 'cashier.bankStatusPendingDescription',
+                    buttons: [{ actionText: 'Okay', action: () => null }],
+                    dynamicValues: { "message": { '__SUPPORT_MAIL__': config.SUPPORT_CONFIG.EMAIL_ID } },
+                  })
+                }}
+                onEditPress={() => {}}
+                editable={false}
+                selected={false}
+                defaultMode={false}
+                isUnderVerification={true}
+              />
+            </CustomView>
+          </>
+        )}
       </CustomView>
 
       {defaultMethod !== selectedMode && (

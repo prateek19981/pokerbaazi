@@ -6,11 +6,28 @@ import NewTagicon from './assets/new-tag-icon.svg'
 import { useTheme } from '@theme'
 import { makeStyles } from './link-upi-tile.styles'
 import { ViewStyle } from 'react-native'
-import Animated, { SlideInLeft, useAnimatedStyle, useSharedValue, withTiming, withRepeat } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, withTiming, withRepeat } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
+import { UnderVerificationBadge } from '../under-verification-badge'
 
 const ANIMATION_WIDTH = Device.screenWidth + 60
-export const LinkUpiTile = ({ containerStyle = {}, onActionPress, animated = false } : {containerStyle?: ViewStyle, onActionPress: () => void, animated?: boolean}) => {
+export const LinkUpiTile = ({
+  containerStyle = {},
+  onActionPress,
+  animated = false,
+  UpiIconContainerStyle = {},
+  iconWidth,
+  isUnderVerification = false,
+  RenderContent,
+}: {
+  containerStyle?: ViewStyle
+  onActionPress: () => void
+  animated?: boolean
+  UpiIconContainerStyle?: ViewStyle
+  iconWidth?: number
+  isUnderVerification?: boolean
+  RenderContent?: React.ReactNode
+}) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const width = useSharedValue(ANIMATION_WIDTH)
@@ -21,7 +38,7 @@ export const LinkUpiTile = ({ containerStyle = {}, onActionPress, animated = fal
       width: width.value,
       position: 'absolute',
       alignItems: 'flex-end',
-      overflow: 'hidden'
+      overflow: 'hidden',
     }
   })
 
@@ -38,36 +55,43 @@ export const LinkUpiTile = ({ containerStyle = {}, onActionPress, animated = fal
   const SlideAnimation = useCallback(() => {
     return (
       <Animated.View style={animateStyle}>
-
-      <CustomView style={styles.SlideAnimation}></CustomView>
-
-    </Animated.View>
+        <CustomView style={styles.SlideAnimation}></CustomView>
+      </Animated.View>
     )
   }, [])
 
+  const upiIconWith = iconWidth ? { width: iconWidth } : {}
   return (
     <CustomView style={[styles.Container, containerStyle]}>
-      {animated && <SlideAnimation/> }
+      {animated && <SlideAnimation />}
 
       <CustomView style={styles.FlexDirectionRow}>
-        <CustomView style={styles.UpiIconContainer}>{isDark ? <UpiWhiteIcon /> : <UpiBlackIcon />}</CustomView>
-        <CustomView style={styles.UpiHeadingContainer}>
-          <CustomView style={styles.FlexDirectionRow}>
-            <CustomText style={styles.UpiTitle}>{'UPI Withdrawals '}</CustomText>
-            <NewTagicon />
-          </CustomView>
-          <CustomView style={styles.FlexDirectionRow}>
-            <CustomText style={styles.UpiSubTitle}>{'Up to ₹1Lakh per transaction'}</CustomText>
-          </CustomView>
+        <CustomView style={[styles.UpiIconContainer, UpiIconContainerStyle]}>
+          {isDark ? <UpiWhiteIcon {...upiIconWith} /> : <UpiBlackIcon {...upiIconWith} />}
         </CustomView>
+        {isUnderVerification && RenderContent ? (
+          <CustomView style={styles.UpiHeadingContainer}>
+            {RenderContent}
+          </CustomView>
+        ) : (
+          <CustomView style={styles.UpiHeadingContainer}>
+            <CustomView style={styles.FlexDirectionRow}>
+              <CustomText style={styles.UpiTitle}>{'UPI Withdrawals '}</CustomText>
+              <NewTagicon />
+            </CustomView>
+            <CustomView style={styles.FlexDirectionRow}>
+              <CustomText style={styles.UpiSubTitle}>{'Up to ₹1Lakh per transaction'}</CustomText>
+            </CustomView>
+          </CustomView>
+        )}
       </CustomView>
-      <CustomTouchableOpacity
-        onPress={onActionPress}
-        hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-        style={styles.CenteredRow}
-      >
-        <CustomText style={styles.ChangeText}>Link UPI</CustomText>
-      </CustomTouchableOpacity>
+      {isUnderVerification ? (
+        <UnderVerificationBadge />
+      ) : (
+        <CustomTouchableOpacity onPress={onActionPress} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} style={styles.CenteredRow}>
+          <CustomText style={styles.ChangeText}>Link UPI</CustomText>
+        </CustomTouchableOpacity>
+      )}
     </CustomView>
   )
 }

@@ -60,7 +60,7 @@ export const cashierConfig = {
     "The fastest withdrawals on PokerBaazi take less than 1 second.",
     "Information regarding your withdrawals is stored in a secure operating environment and is kept strictly confidential.",
     "Every month more than 20,000 players make withdrawals on PokerBaazi.",
-    "You can check your withdrawal history in 3 quick steps: Cashier > My Transactions > Withdrawals"
+    "You can check your withdrawal history in 3 quick steps: Wallet > My Transactions > Withdrawals"
   ],
   withdrawPlacedHeadingTitle: "Yay! You're all set.",
   withdrawPlacedHeadingSubtitle: "Amount will be credited to your bank account by the end of next calendar day.",

@@ -32,6 +32,7 @@ interface DialogProps {
   buttons?: any
   backdropPressDisabled?: boolean
   remove: FunctionType,
+  disableDark?: boolean,
   style?: any
 }
 
@@ -51,9 +52,9 @@ const getInfoIcon = (status) => {
 export const Dialog: React.FunctionComponent<DialogProps> = (props) => {
 
   const { colors, isDark } = useTheme()
-  const styles = makeStyles(colors, isDark)
-
-  const { header, message, status, note, remove, style, backdropPressDisabled } = props
+  const { header, message, status, note, remove, style, backdropPressDisabled, disableDark = false } = props
+  const isDarkTheme = disableDark ? false : isDark
+  const styles = makeStyles(colors, isDarkTheme)
   const buttons = props.buttons?.length > 0 ? props.buttons : DEFAULT_BUTTON
   const store = useStores()
   const [isVisible, setVisible] = useState(true)

@@ -21,6 +21,14 @@ export enum BonusReleaseDocType {
   BANK = 'bank'
 }
 
+export enum AccountStatus {
+  SUCCESS = 'success',
+  PENDING = 'pending'
+}
+
+export const AccountPendingErrorCodes = [422338, 422314]
+export const AccountErrorStatesErrorCodes = [422353, 422354]
+
 export enum KycDocStatus {
   KYC_NOT_STARTED = 'not started',
   NOT_STARTED = 'not_started',
@@ -260,4 +268,83 @@ export const formErrors = {
 export enum KycPaymentMethods {
   UPI = 'upi',
   BANK = 'bank',
+}
+
+export enum HYPER_KYC_STATUS {
+  NOT_VERIFIED = 'not_verified',
+  VERIFIED = 'verified',
+  PENDING = 'pending',
+  REJECTED = 'rejected',
+  FAILED = 'failed',
+}
+
+export enum KYC_WORKFLOWS {
+  EMAIL = 'email',
+  DIGILOCKER_WORKFLOW = 'digilocker_workflow',
+  PAN_OCR = 'pan_ocr',
+  ADDRESS_OCR = 'address_ocr',
+  SELFIE_CAPTURE = 'selfie_capture',
+  ADDITIONAL_DOC_REQUIRED = 'additional_doc_required',
+  CONSENT_REQUIRED = 'consent_required',
+  STATUS_SCREEN = 'status_screen',
+}
+
+export enum KYC_FETCHING_TYPE {
+  AADHAAR = 'aadhaar',
+  PAN = 'pan',
+  SELFIE = 'selfie',
+  DOCUMENT_FETCHING = 'documentFetching',
+  DOCUMENT_FETCHED = 'documentFetched',
+  AADHAAR_FETCHED = 'aadhaarFetched',
+}
+
+export const AddressDocType = {
+  AADHAAR: 'Aadhaar',
+  DL: 'DL',
+  VOTER: 'Voter ID',
+  PASSPORT: 'Passport',
+  BANNED_USER: 'Address',
+}
+
+export const addressTypeMap = {
+  aadhar: AddressDocType.AADHAAR,
+  voter: AddressDocType.VOTER,
+  passport: AddressDocType.PASSPORT,
+  dl: AddressDocType.DL,
+  support: AddressDocType.BANNED_USER,
+  econsent: AddressDocType.BANNED_USER,
+}
+
+export const DEFAULT_FETCHING_STEPS = {
+  steps: [],
+  loadingStep: 0,
+}
+export const AADHAAR_FETCHING_STEPS = {
+  steps: [KYC_FETCHING_TYPE.AADHAAR, KYC_FETCHING_TYPE.PAN, KYC_FETCHING_TYPE.DOCUMENT_FETCHING, KYC_FETCHING_TYPE.DOCUMENT_FETCHED],
+  loadingStep: 2,
+}
+
+export const ONLY_AADHAAR_FETCHED_STEPS = {
+  steps: [KYC_FETCHING_TYPE.AADHAAR, KYC_FETCHING_TYPE.PAN, KYC_FETCHING_TYPE.DOCUMENT_FETCHING, KYC_FETCHING_TYPE.AADHAAR_FETCHED],
+  loadingStep: 2,
+}
+
+export const PAN_FETCHING_STEPS = {
+  steps: [KYC_FETCHING_TYPE.PAN, KYC_FETCHING_TYPE.DOCUMENT_FETCHING, KYC_FETCHING_TYPE.DOCUMENT_FETCHED],
+  loadingStep: 1,
+}
+
+export const MANUAL_FETCHING_STEPS = {
+  steps: [KYC_FETCHING_TYPE.DOCUMENT_FETCHING, KYC_FETCHING_TYPE.DOCUMENT_FETCHED],
+  loadingStep: 0,
+}
+
+export const FETCHING_FOR_BACK = {
+  steps: [KYC_FETCHING_TYPE.DOCUMENT_FETCHING],
+  loadingStep: 0,
+}
+
+export const SELFIE_FETCHING_STEPS = {
+  steps: [KYC_FETCHING_TYPE.SELFIE],
+  loadingStep: 0,
 }

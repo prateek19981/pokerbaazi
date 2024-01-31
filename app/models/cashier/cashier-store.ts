@@ -194,6 +194,7 @@ export const CashierModel = types
           { key: 'txn_status_type', value: txnStatusType },
         ]
         const { msg } = yield Api.getPendingBonus(payload)
+        msg.pendingBonuses = msg.pendingBonuses.map(e => ({ ...e, releaseDocument: 'KYC' }))
         if (msg) {
           self.signUpBonusAmount = msg.signUpBonusAmount || 0
           self.signUpBonusType = msg.signUpBonusType || ''

@@ -53,6 +53,7 @@ interface DialogData {
   style?: any,
   dynamicValues?: any
   backdropPressDisabled?: boolean
+  disableDark?: boolean
 }
 
 export interface DialogOptions {
@@ -127,11 +128,12 @@ const toasterActions = (self) => ({
     buttons,
     style,
     backdropPressDisabled,
+    disableDark,
   ) => {
     const alreadyExistIndex = self.dialogs.findIndex((d) => d.message === message && d.header === header)
     if (alreadyExistIndex === -1) {
       const id = generateID()
-      self.dialogs = [...self.dialogs, { id, message, status, header, note, buttons, style, backdropPressDisabled }]
+      self.dialogs = [...self.dialogs, { id, message, status, header, note, buttons, style, backdropPressDisabled, disableDark }]
       return id
     } else {
       return ''
@@ -250,7 +252,7 @@ const toasterActions = (self) => ({
   },
 
   showDialog: (data: DialogData, option: DialogOptions = {}) => {
-    let { header, message, status, note, buttons, style = {}, dynamicValues = {}, messageList, backdropPressDisabled } = data || {}
+    let { header, message, status, note, buttons, style = {}, dynamicValues = {}, messageList, backdropPressDisabled, disableDark } = data || {}
     const { translate = true, priority = '' } = option || {}
     const stack = self.rootStore.NavigationState?.state?.routeNames
     if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
@@ -265,9 +267,9 @@ const toasterActions = (self) => ({
       const headerText = updateDynamicValues(header, dynamicValues['header'])
       const messageText = updateDynamicValues(message, dynamicValues['message'])
       const noteText = updateDynamicValues(note, dynamicValues['note'])
-      self.addDialog(headerText, messageText, status, noteText, buttons, style, backdropPressDisabled)
+      self.addDialog(headerText, messageText, status, noteText, buttons, style, backdropPressDisabled, disableDark)
     } else if (messageList) {
-      self.addDialog(header, messageList, status, note, buttons, style, backdropPressDisabled)
+      self.addDialog(header, messageList, status, note, buttons, style, backdropPressDisabled, disableDark)
     }
   },
 

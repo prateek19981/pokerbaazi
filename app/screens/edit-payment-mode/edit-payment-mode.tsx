@@ -15,7 +15,7 @@ import {
 import { observer } from 'mobx-react-lite'
 
 import { useStores } from '@models'
-import { KycDocStatus, KycPaymentMethods, KycScreenComponentKey, SNACKBAR_STATUS } from '@constants'
+import { KycDocStatus, KycPaymentMethods } from '@constants'
 import { Device, TRACK_EVENTS, getAppInstanceId, trackEventCleverTap } from '@utils'
 
 import { CashierBankAccount } from './components/cashier-withdraw-bank-account'
@@ -60,11 +60,10 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
   const [associatedUpi, setAssociatedUpi] = useState('')
   const [buttonDisabled, setButtonDisabled] = useState(true)
   const store = useStores()
-  const { kycInfo } = store.UserStore
+  const { account } = store.UserStore
 
   const bankAccountRef = useRef(null)
-  const { upiStatus, upi, accountNumber, bankName, ifscCode } =
-    kycInfo[KycScreenComponentKey.BANK]
+  const { upiStatus, upi, accountNumber, ifscCode } = account
 
   const verifiedUpi = upiStatus === KycDocStatus.SUCCESS ? upi : ''
   const [upiValue, setUpiValue] = useState(verifiedUpi)
@@ -117,8 +116,6 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
     // })
     const kycResponse = await store.UserStore.verifyUpi(screenId, payload)
     if (kycResponse) {
-      await store.UserStore.getKycRemainingSteps()
-      store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.SUCCESS, error: kycResponse.message }, { translate: false })
       navigation.pop()
     }
     setIsLoading(false)
@@ -194,13 +191,11 @@ export const CashierEditPaymentMode: React.FunctionComponent<CashierEditPaymentM
                 accountNumber,
                 cAccountNumber: accountNumber,
                 ifscNumber: ifscCode,
-                bankName,
               },
               inputValidities: {
                 accountNumber: '',
                 cAccountNumber: '',
                 ifscNumber: '',
-                bankName: '',
               },
             }}
             onEditFields={onEditbank}

@@ -752,7 +752,17 @@
     "postSignupBonusCodeHeader": "Referral/Sign Up Bonus Code",
     "postSignupBonusCodeMsg": "Note: Code can be applied before",
     "cashierGiftCardTitle": "Redeem Gift Card",
-    "cashierGiftCardSubText": "Enter a Gift Card or Promocode"
+    "cashierGiftCardSubText": "Enter a Gift Card or Promocode",
+    "bankUpdateStatusPending": "Request under process",
+    "bankUpdateStatusPendingDescription": "Sit back & relax! Our team is verifying the update in your bank account details and will get back to you within 24 working hours. In case you don't hear from us within the given timeline, please reach us from your registered email ID at __SUPPORT_MAIL__",
+    "upiUpdateStatusPending": "Request under process",
+    "upiUpdateStatusPendingDescription": "Sit back & relax! Our team is verifying the update in your UPI details and will get back to you within 24 working hours. In case you don't hear from us within the given timeline, please reach us from your registered email ID at __SUPPORT_MAIL__",
+    "upiStatusPending": "UPI ID verification under process",
+    "upiStatusPendingDescription": "Sit back & relax! Our team is verifying your UPI details and will get back to you within 24 working hours. In case you don't hear from us within the given timeline, please reach us from your registered email ID at __SUPPORT_MAIL__",
+    "bankStatusPending": "Bank details verification\n under process",
+    "bankStatusPendingDescription": "Sit back & relax! Our team is verifying your bank account details and will get back to you within 24 working hours. In case you don't hear from us within the given timeline, please reach us from your registered email ID at __SUPPORT_MAIL__",
+    "bothBankAndUpiPending": "UPI and bank details \nverification under process",
+    "bothBankAndUpiPendingDescription": "Sit back & relax! Our team is verifying your UPI and bank account details and will get back to you within 24 working hours. In case you don't hear from us within the given timeline, please reach us from your registered email ID at __SUPPORT_MAIL__"
   },
 
   "pokerSchoolApi": {

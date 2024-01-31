@@ -20,7 +20,8 @@ export const BonusModal: FunctionComponent = observer(() => {
   const store = useStores()
 
   const { showBonusModal, neverShowBonusModal, bonusModalData } = store.CashierStore
-  const { releaseDocument, bonusAmount, bonusType } = bonusModalData || {}
+  const { bonusAmount, bonusType } = bonusModalData || {}
+  const releaseDocument = 'KYC'
   const bonusReleaseDocType = (releaseDocument || 'KYC').toUpperCase()
 
   const closeBannerModal = useRef(() => {
@@ -40,7 +41,8 @@ export const BonusModal: FunctionComponent = observer(() => {
   }).current
 
   const onButtonPress = useRef(() => {
-    const { releaseDocument, aadharDigilockerUrl, releaseMessage, bonusType, digiLockerUrlError } = store.CashierStore.bonusModalData
+    const { aadharDigilockerUrl, releaseMessage, bonusType, digiLockerUrlError } = store.CashierStore.bonusModalData
+    const releaseDocument = 'KYC'
     closeBannerModal()
     if (digiLockerUrlError) {
       store.ToasterStore.showSnackbar({ status: SnackbarStatus.ERROR, error: 'accountApi.digiLockerUrlError' })

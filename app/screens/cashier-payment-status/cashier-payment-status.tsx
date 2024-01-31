@@ -357,7 +357,8 @@ export const CashierPaymentStatus = observer(({ route }: any) => {
 
   const { amount, paymentStatusInfo } = store.PaymentStore
   const { pendingDeposits } = store.CashierStore
-  const { rcb, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
+  let { rcb, bonusStatus, releaseDocument, aadharDigilockerUrl, releaseMessage, digiLockerUrlError } = paymentStatusInfo || {}
+  releaseDocument = 'KYC'
   const { goBackRoute, goBackRouteParams } = route?.params || {}
 
   const currentPaymentInfo = pendingDeposits[paymentStatusInfo.txnId] || paymentStatusInfo

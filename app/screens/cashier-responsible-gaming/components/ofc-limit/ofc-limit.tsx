@@ -21,7 +21,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
 
   const store = useStores()
 
-  const { kycRemainingSteps } = store.UserStore
+  const { isKycDone } = store.UserStore
 
   const {
     selectedOption,
@@ -31,7 +31,7 @@ export const OFCLimit: FunctionComponent<OFCLimitProps> = observer(() => {
 
   const { depositLevel } = store.ResponsibleGamingStore.DepositLimitStore
 
-  const ofcLimitOptionList = store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.getFilteredOptionsList(!kycRemainingSteps.kycRemainingStep)
+  const ofcLimitOptionList = store.ResponsibleGamingStore.TableLimitStore.OfcLimitStore.getFilteredOptionsList(isKycDone)
   const items = ofcLimitOptionList.map(({ label, value }) => ({ label, value }))
   const isButtonDisabled = defaultOption?.value === selectedOption?.value
 

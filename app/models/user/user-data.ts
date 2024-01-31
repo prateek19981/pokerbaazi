@@ -1,4 +1,4 @@
-import { KycDocStatus, KycScreenComponentKey } from '@constants'
+import { DEFAULT_FETCHING_STEPS, KycDocStatus, KycScreenComponentKey } from '@constants'
 import { subtractFromDate, TIME_HANDS } from '@utils'
 
 import { KYC_BUTTON } from '../../screens/drawer-kyc/kyc-status'
@@ -59,12 +59,31 @@ export const userInitialData = {
     accountHolderName: '',
     accountType: '',
     accountNumber: '',
-    verificationStatus: '',
     bankName: '',
     branchName: '',
     ifscCode: '',
     docUpdatedDate: '',
+    upiAccountHolderName: '',
+    upi: '',
+    upiStatus: '',
+    bankStatus: '',
+    defaultMethod: '',
+    bankUpdate: {
+      accountHolderName: '',
+      accountNumber: '',
+      ifscCode: '',
+      bankName: '',
+      bankStatus: '',
+      createAt: ''
+    },
+    upiUpdate: {
+      upi: '',
+      upiAccountHolderName: '',
+      upiStatus: '',
+      createAt: '',
+    }
   },
+
   kycUrl: {
     url: '',
     expiredOn: '',
@@ -178,7 +197,47 @@ export const userInitialData = {
   tutorialScreenNo: 0,
   skipTutorial: false,
   currentLBWinnings: null,
-  leaderboardWinningsModals: []
+  leaderboardWinningsModals: [],
+  kycFetchingSteps: DEFAULT_FETCHING_STEPS,
+  kycFetchingState: { active: 0, loop: false },
+  isKycApiLoading: false,
+  kycIsUnableToFetch: false,
+  kycShowManualKyc: false,
+  kycDocDetails: {
+    email: {
+      status: 'not_verified',
+      emailId: '',
+    },
+    address: {
+      documentNumber: '',
+      type: '',
+      status: 'not_verified',
+      name: '',
+      dob: '',
+      documentAddress: '',
+      imageUrl: '',
+      docUrl: '',
+      supportDocType: '',
+      docComment: '',
+    },
+    pan: {
+      documentNumber: '',
+      status: 'not_verified',
+      dob: '',
+      name: '',
+      docComment: '',
+    },
+    selfie: {
+      status: 'not_verified',
+      faceMatch: false,
+      docComment: '',
+    },
+  },
+  kycActiveWorkflow: 'email',
+  kycLastAttemptTime: '',
+  isHyperKycFlowVisible: false,
+  isKycDone: false,
+  isPermissionPopupVisible: false,
 }
 
 export const KycStep = {

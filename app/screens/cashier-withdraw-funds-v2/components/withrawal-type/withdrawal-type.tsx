@@ -26,7 +26,7 @@ import { useStores } from '@models'
 import { CaretDown, CaretDownWhite } from '../../../../components/deposit-breakup-gst/assets'
 import { WithdrawLimitTable } from '../withdraw-limits-table'
 
-type WithdrawTypeModalProps = {
+export type WithdrawTypeModalProps = {
   isVisible: boolean
   taxBreakup: Array<{ [info: string]: string | number | boolean }>
   onConfirm: FunctionType
@@ -41,6 +41,7 @@ type WithdrawTypeModalProps = {
   openDeductionInfo: FunctionType
   isInstantWithdrawLimitUnavailable: boolean
   withdrawalCountLimits: any
+  isOpenedFromFTW?: boolean
 }
 
 const Mode = {
@@ -55,6 +56,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
     onConfirm,
     instantWithdraw = {},
     normalWithdraw = {},
+    isOpenedFromFTW,
   } = props
   // const isInstantWithdrawLimitExhausted = false
   const {
@@ -262,19 +264,7 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
   const normalWithdrawDetails = getNormalWithdrawDetails()
   const withdrawDetails = mode === Mode.instant ? instantWithdrawDetails : normalWithdrawDetails
 
-  return (
-    <SwipeModal
-      tag={'CashierWithdrawFundsBreakupModal'}
-      onBackdropPress={onModalClose}
-      onModalOpening={onModalOpen}
-      onModalHide={onModalClose}
-      showHeader={false}
-      animationOffset={-350}
-      isVisible={isVisible}
-      containerStyle={styles.ModalContainer}
-      enableSwipe={true}
-      modalType={ModalType.ANIMATED}
-    >
+  const renderContent = (
       <CustomView style={styles.ContentContainer}>
         <CustomScrollView>
           <CustomText style={styles.Heading}>Select withdrawal type</CustomText>
@@ -392,6 +382,26 @@ export const WithdrawTypeModal = observer((props: WithdrawTypeModalProps) => {
           disabledContainerStyle={styles.DisabledProceedButton}
         />
       </CustomView>
-    </SwipeModal>
   )
+  if (isOpenedFromFTW) {
+    return renderContent
+  } else {
+    return (
+      <SwipeModal
+        tag={'CashierWithdrawFundsBreakupModal'}
+        onBackdropPress={onModalClose}
+        onModalOpening={onModalOpen}
+        onModalHide={onModalClose}
+        showHeader={false}
+        animationOffset={-350}
+        isVisible={isVisible}
+        containerStyle={styles.ModalContainer}
+        enableSwipe={true}
+        modalType={ModalType.ANIMATED}
+      >
+        {renderContent}
+      </SwipeModal>
+    )
+  }
+
 })

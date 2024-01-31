@@ -165,7 +165,7 @@ export const apiErrorConfig = {
     "invalidNetbankingCode": "You have entered wrong NetBanking credentials to proceed further",
     "onlyAlphabetsAndNumbersAreAllowedInNetBankingCode": "You have entered wrong NetBanking credentials to proceed further",
     "bankAccountDetailsNotFound": "Please verify your Bank details to place a withdrawal",
-    "updateAppToMakeDepositOnPokerbaazi": "Update App to make deposit on Pokerbaazi"
+    "updateAppToMakeDepositOnPokerbaazi": "Please update the app to the latest version to make deposits on PokerBaazi"
   },
   "422046": {
     "fallbackMessage": "Please enter a valid amount",
@@ -198,9 +198,9 @@ export const apiErrorConfig = {
     "insufficiantBalance": "Looks like you have insufficient withdrawable balance in your wallet"
   },
   "422052": {
-    "fallbackMessage": "A minimum one time deposit of INR 25 needs to be made before a withdrawal request can be placed",
-    "youHaveNotDoneAnyDepositTransactionYet": "A minimum one time deposit of INR 25 needs to be made before a withdrawal request can be placed",
-    "oneTimeDepositIsRequired": "A minimum one time deposit of INR 25 needs to be made before a withdrawal request can be placed"
+    "fallbackMessage": "A minimum one time deposit of ₹50 needs to be made before a withdrawal request can be placed",
+    "youHaveNotDoneAnyDepositTransactionYet": "A minimum one time deposit of ₹50 needs to be made before a withdrawal request can be placed",
+    "oneTimeDepositIsRequired": "A minimum one time deposit of ₹50 needs to be made before a withdrawal request can be placed"
   },
   "422051": {
     "fallbackMessage": "Due to a technical issue, your withdrawal request cannot be placed right now. Please try again after sometime",
@@ -248,7 +248,10 @@ export const apiErrorConfig = {
     "userIsMinor": "oh-oh. Looks like you are under age. Try again or reach out to us at __SUPPORT_MAIL__",
     "belongingToBannedState": "oh-oh. Looks like your document belongs to a restricted state. Unfortunately, you won't be able to try again at this point"
   },
-  "422071": { "fallbackMessage": "Oh-oh. Please select valid document type" },
+  "422071": {
+    "fallbackMessage": "Oh-oh. Please select valid document type",
+    "updateAppToMakeWithdrawOnPokerbaazi": "To make a withdrawal, please update your PokerBaazi app to the latest version."
+  },
   "422072": { "fallbackMessage": "Unable to upload front image of document. Please try again" },
   "422073": { "fallbackMessage": "Your document will be verified manually within 1 working day" },
   "422074": {
@@ -389,6 +392,123 @@ export const apiErrorConfig = {
   "500001": { "fallbackMessage": "There is an issue at our end, please try again in 5 minutes" },
   "500002": { "fallbackMessage": "Something went wrong. Please try again" },
   "600001": { "fallbackMessage": "Mobile No already verified" },
+  "PAUP422001": {
+    "fallbackMessage": "Please enter your email ID to proceed."
+  },
+  "PAUP422002": {
+    "fallbackMessage": "Please enter a valid email ID."
+  },
+  "PAUP422003": {
+    "fallbackMessage": "Please enter a valid email ID."
+  },
+  "PAUP422004": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422005": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422006": {
+    "fallbackMessage": "Please enter the OTP sent on your device."
+  },
+  "PAUP422007": {
+    "fallbackMessage": "Please enter the correct OTP sent on your device."
+  },
+  "PAUP422008": {
+    "fallbackMessage": "Please enter the 6-digit OTP sent on your device."
+  },
+  "PAUP422009": {
+    "fallbackMessage": "Please enter the 6-digit OTP sent on your device."
+  },
+  "PAUP422010": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422011": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422012": {
+    "fallbackMessage": "This email ID is associated with an existing account. Please use a different email ID."
+  },
+  "PAUP422013": {
+    "fallbackMessage": "This email ID has already been verified."
+  },
+  "PAUP422014": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422015": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422016": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422017": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422018": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422019": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422020": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422021": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "GBFA422001": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "GBFA422002": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "GBFA422003": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "GBFA422004": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PACO422118": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PACO422119": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PACO422120": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PACO422121": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PACO500102": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422022": {
+    "fallbackMessage": "There was an unexpected technical issue. Please contact us from your registered email ID at playerrelations@pokerbaazi.com."
+  },
+  "PAUP422023": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422024": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422025": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422026": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422027": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422028": {
+    "fallbackMessage": "There was an unexpected technical issue. Please try again."
+  },
+  "PAUP422029": {
+    "fallbackMessage": "There was an unexpected technical issue. Please contact us from your registered email ID at playerrelations@pokerbaazi.com."
+  },
+  "PAUP422030": {
+    "fallbackMessage": "There was an unexpected technical issue. Please contact us from your registered email ID at playerrelations@pokerbaazi.com."
+  },
   "defaultErrorMessages": {
     "fallbackMessage": "Something went wrong. Please try again",
     "validateDepositAmountFailed": "Unable to validate payment amount or deposit code",

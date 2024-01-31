@@ -2,18 +2,15 @@ import React, { useCallback, useEffect, useReducer, useRef, useState } from 'rea
 import { Keyboard, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
-import { BetterInput, CardView, CheckBox, CustomButton, CustomText, CustomView, Icon, ScreenHeader } from '@components'
+import { BetterInput, CheckBox, CustomButton, CustomText, CustomView, Icon, ScreenHeader } from '@components'
 import { TRACK_EVENTS, validate, getAppInstanceId, Device, trackEventCleverTap } from '@utils'
 import {
-  DIALOG_STATE,
   SNACKBAR_STATUS,
   bankAccountConstraints,
   bankAccountDefaultForm,
   BankButtonAndErrorText,
-  BonusReleaseDocType,
   formReducer,
-  KycDocStatus,
-  KycScreenComponentKey,
+  KycDocStatus, AccountPendingErrorCodes,
 } from '@constants'
 import { useStores } from '@models'
 import { makeStyles } from './cashier-bank-account.styles'
@@ -33,9 +30,9 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { releaseDocument = '', isEditable = false } = props || {}
-  const { kycInfo, account } = store.UserStore
-  const { documentStatus, documentComment } = kycInfo[KycScreenComponentKey.BANK]
+  const { isEditable = false } = props || {}
+  const { account } = store.UserStore
+  const { bankStatus: documentStatus, documentComment } = account
   const cAccountNumberRef = useRef(null)
   const ifscNumberRef = useRef(null)
   const bankNameRef = useRef(null)
@@ -73,11 +70,6 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
     }
     return isValid
   }
-  const resetForm = () => {
-    for (const key in bankAccountDefaultForm.inputValues) {
-      dispatch({ value: bankAccountDefaultForm.inputValues[key], errorMsg: '', input: key })
-    }
-  }
   const { errorText } = BankButtonAndErrorText(isEditable ? KycDocStatus.UPDATE : documentStatus)
   const onSuccess = () => {
     console.log("onSuccess")
@@ -101,7 +93,11 @@ export const CashierBankAccount: React.FunctionComponent<BankAccountProps> = obs
     })
     const kycResponse = await store.UserStore.initKyc(screenId, payload)
     if (kycResponse) {
-      if (kycResponse.message) {
+      const isStatusPending = AccountPendingErrorCodes.includes(kycResponse?.code)
+      if (isStatusPending) {
+        await store.UserStore.getCashierRelatedData()
+      }
+      if (kycResponse.code && kycResponse.message) {
         store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: kycResponse.message }, { translate: false })
       }
       console.log('calling')

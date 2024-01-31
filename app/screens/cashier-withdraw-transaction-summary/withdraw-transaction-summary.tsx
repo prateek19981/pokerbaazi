@@ -123,9 +123,7 @@ export const WithdrawTransactionSummary = observer(() => {
   // const isInstantWithdraw = true
   const { lastWithdrawTxnId, isInstantWithdraw, intAmount, tdsPercentage, tdsDetails, withdrawLimits } = store.WithDrawStore
 
-  const { kycRemainingSteps, personalInformation } = store.UserStore
-
-  const bankDetails = kycRemainingSteps.docDetails.bankDetails
+  const { account: bankDetails, personalInformation } = store.UserStore
 
   const withdrawStatusPollingInterval =
     store.AppStaticConfigStore?.cashierConfig?.withdrawStatusPollingInterval || WITHDRAW_STATUS_POLLING_INTERVAL

@@ -45,12 +45,12 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const { fullHomeConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage, appSessionCount } = store.AppStateStore
-  const { isUsernameChangeAllowed, personalisedTargets, kycRemainingSteps } = store.UserStore
+  const { isUsernameChangeAllowed, personalisedTargets, isKycDone } = store.UserStore
   const { userNickname = '' } = store.AuthStore
   const { ftdBonus } = store.UserStore
 
   const showFtdTile = !ftdBonus.ftdStatus
-  const showKycTile = !!kycRemainingSteps?.kycRemainingStep
+  const showKycTile = !isKycDone
 
   const homeScrollRef = useRef(null)
   const isScrollToTopVisible = useRef(false)

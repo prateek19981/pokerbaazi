@@ -131,7 +131,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     })
     const kycResponse = await store.UserStore.initKyc(screenId, payload)
     if (kycResponse) {
-      if (kycResponse.message) {
+      if (kycResponse.code && kycResponse.message) {
         store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: kycResponse.message }, { translate: false })
       }
       const { account: data = {} } = await store.UserStore.getProfileDetails(screenId, ['account_detail'])
@@ -167,7 +167,7 @@ export const BankAccount: React.FunctionComponent<BankAccountProps> = observer((
     })
     const kycResponse = await store.UserStore.initKyc(screenId, payload)
     if (kycResponse) {
-      if (kycResponse.message) {
+      if (kycResponse.code && kycResponse.message) {
         store.ToasterStore.showSnackbar({ status: SNACKBAR_STATUS.ERROR, error: kycResponse.message }, { translate: false })
         setCollapse(true)
       }
