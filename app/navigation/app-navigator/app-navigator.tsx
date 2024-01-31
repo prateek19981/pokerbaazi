@@ -117,7 +117,7 @@ const getTabOptions =
         Device.isIOS ? (
             <BlurView style={styles.tabBarBlurView} blurAmount={80} blurType={isDark ? darkBlurType : lightBlurType} />
         ) : (
-            <View style={[styles.tabBarNormalView, { backgroundColor: colors.bottomTabNavigatorBackgroundColor }]} />
+            <View style={[styles.tabBarNormalView, { backgroundColor: isDark ? colors.palette.blue1CF2 : colors.bottomTabNavigatorBackgroundColor }]} />
         ),
     } as any
   }
