@@ -1,7 +1,14 @@
 import React, { memo, useMemo } from 'react'
 import { View } from 'react-native'
 
-import { MissionsHomeProgressCard, PersonalisedTargetsHomeScreenTile, RecentlyPlayedGames, SngListCompact, UpdateUsernameBanner } from '@components'
+import {
+  LeaderboardWinnings,
+  MissionsHomeProgressCard,
+  PersonalisedTargetsHomeScreenTile,
+  RecentlyPlayedGames,
+  SngListCompact,
+  UpdateUsernameBanner,
+} from '@components'
 import { HOME_SECTIONS } from '@constants'
 
 import { HomeScreenSectionBody } from '../home-screen-section-body'
@@ -20,10 +27,11 @@ export interface HomeScreenSectionProps {
   navigateTo: FunctionType
   homeBanners: any
   appLanguage: any
+  appSessionCount?: number
 }
 
 const HomeScreenSectionComponent = (props:HomeScreenSectionProps) => {
-  const { section, sectionIndex, homeConfig, navigateTo, homeBanners, appLanguage } = props
+  const { section, sectionIndex, homeConfig, navigateTo, homeBanners, appLanguage, appSessionCount = 100 } = props
 
   const homeConfigTheme = homeConfig?.theme?.lightTheme
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
@@ -69,6 +77,16 @@ const HomeScreenSectionComponent = (props:HomeScreenSectionProps) => {
         )
       case HOME_SECTIONS.LEADERBOARDS:
         return <HomeScreenLeaderboard key={itemKey} HeaderComponent={HeaderComponent} containerStyle={[styles.SectionContainer, styles.SectionContainerLeaderboard]} />
+
+      case HOME_SECTIONS.LEADERBOARD_WINNINGS :
+        if (appSessionCount > 2) {
+          return (
+            <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
+              <LeaderboardWinnings type={'home'} />
+            </View>
+          )
+        }
+        return null
 
       case HOME_SECTIONS.MISSIONS:
         return <MissionsHomeProgressCard key={itemKey} HeaderComponent={HeaderComponent} containerStyle={styles.SectionContainer} />

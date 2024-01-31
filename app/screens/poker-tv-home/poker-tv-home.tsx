@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { ScreenHeader, CustomView } from '@components'
 import { PokerTvTopNavigator } from '../../navigation/poker-tv-navigator'
 import { styles } from './poker-tv-home.styles'
@@ -13,22 +13,17 @@ interface PokerTvHomeProps {
   }
 }
 
-export const PokerTvHome = observer((props: PokerTvHomeProps) => {
+export const PokerTvHome = (props: PokerTvHomeProps) => {
   const store = useStores()
-  const { appLanguage } = store.AppStateStore
 
-  const getHomeScreenData = async () => {
-    await store.PokerTvStore.fetchPokerHomeData('', appLanguage)
-  }
-
-  useEffect(() => {
-    getHomeScreenData()
-  }, [appLanguage])
+  const getHomeScreenData = useRef(async (section = '') => {
+    await store.PokerTvStore.fetchPokerHomeData('', store.AppStateStore.appLanguage)
+  }).current
 
   return (
     <>
       <ScreenHeader showBackButton={false} containerStyle={styles.HeaderStyle} />
-      <PokerTvTopNavigator {...props} />
+      <PokerTvTopNavigator getHomeScreenData={ getHomeScreenData} {...props} />
     </>
   )
-})
+}

@@ -7,7 +7,16 @@ import { formatRank } from '../../drawer-leaderboard.utils'
 import { makeStyles } from './leaderboard-active-list-card.styles'
 import { addCommasToNumber, fixedToDecimal } from '@baazi-games/js-common-utils'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, CustomView, Icon, Tooltip } from '@components'
+import {
+  CustomImage,
+  CustomImageBackground,
+  CustomShadowedView,
+  CustomText,
+  CustomTouchableOpacity,
+  CustomView,
+  Icon,
+  Tooltip,
+} from '@components'
 import { LeaderboardActiveListCardProps } from './leaderboard-active-list-card.props'
 import { PaidPlaces } from '../paid-places/paid-places'
 
@@ -31,7 +40,8 @@ export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps>
   }, [])
 
   return (
-    <CustomTouchableOpacity activeOpacity={0.6} style={styles.CardContainer} onPress={onPress}>
+    <CustomShadowedView>
+      <CustomTouchableOpacity activeOpacity={0.6} style={styles.CardContainer} onPress={onPress}>
       <View style={styles.innerContainer1}>
         <View style={[styles.TopLeftContainer, !rank && styles.PaddedTopLeftContainer]}>
           <CustomText style={styles.Title} ellipsizeMode={'tail'} numberOfLines={1}>
@@ -105,5 +115,6 @@ export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps>
         </View>
       </Animated.View>
     </CustomTouchableOpacity>
+    </CustomShadowedView>
   )
 }

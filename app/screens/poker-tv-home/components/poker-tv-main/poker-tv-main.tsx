@@ -1,5 +1,5 @@
-import React, { memo } from 'react'
-import { CustomFlatList, LoadProgress, CustomView, GenericErrorLottie, CustomPlotlineWidget } from '@components'
+import React, { memo, useCallback, useRef, useState } from 'react'
+import { CustomPlotlineWidget, CustomView, GenericErrorLottie, LoadProgress } from '@components'
 import { PokerTvHeaderCarousal } from '../poker-tv-header-carousal/poker-tv-header-carousal'
 import { styles } from '../../poker-tv-home.styles'
 import { useStores } from '@models'
@@ -7,6 +7,11 @@ import { observer } from 'mobx-react-lite'
 import { PokerTvSeries } from '../poker-tv-series/poker-tv-series'
 import { images } from '@utils'
 import { translate } from '@translate'
+import { useFocusEffect } from '@react-navigation/native'
+import { FlatList } from 'react-native-gesture-handler'
+import { RefreshControl } from 'react-native'
+import { colors } from '@theme'
+
 const ListEmptyComponent = memo(() => {
   return (
     <CustomView style={styles.ErrorContainer}>
@@ -21,10 +26,24 @@ const ListEmptyComponent = memo(() => {
   )
 })
 
-export const PokerTvMain = observer(() => {
+export interface PokerTvMainInterface {
+  route: {
+    params: {
+      getHomeScreenData: FunctionType
+    }
+  }
+}
+
+export const PokerTvMain = observer((props: PokerTvMainInterface) => {
+
+  const { getHomeScreenData } = props.route.params
+  const isInitialDataFetched = useRef(false)
+  const [isLoading, setLoading] = useState(true)
+  const [isRefreshing, setRefreshing] = useState(false)
+
   const keyExtractor = (_, index) => `poker-tv-item-${index}`
   const store = useStores()
-  const { pokerTvSectionData, isLoading } = store.PokerTvStore
+  const { pokerTvSectionData } = store.PokerTvStore
 
   const renderItem = ({ item, index }) => {
     switch (item?.sectionType) {
@@ -48,11 +67,30 @@ export const PokerTvMain = observer(() => {
         return <></>
     }
   }
+
+  const onRefresh = useRef(async () => {
+    setRefreshing(true)
+    await getHomeScreenData('poker_tv')
+    setRefreshing(false)
+  }).current
+
+  useFocusEffect(
+    useCallback(() => {
+      (async () => {
+        !isInitialDataFetched.current && setLoading(true)
+        await getHomeScreenData('poker_tv')
+        isInitialDataFetched.current = true
+        setLoading(false)
+      })()
+    }, [])
+  )
+
   return !isLoading ? (
     <>
       <CustomPlotlineWidget testID={`poker_tv_header_bottom_1`} />
       <CustomPlotlineWidget testID={`poker_tv_header_bottom_2`} />
-      <CustomFlatList
+      <FlatList
+        refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={colors.palette.white} />}
         data={pokerTvSectionData}
         renderItem={renderItem}
         keyExtractor={keyExtractor}

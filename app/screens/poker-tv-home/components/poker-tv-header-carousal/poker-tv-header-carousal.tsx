@@ -1,5 +1,5 @@
 import React from 'react'
-import { CustomPressable, CustomCarousel, VideoComponent } from '@components'
+import { CustomPressable, CustomCarousel, VideoComponent, TinyCarouselReanimated } from '@components'
 import { styles } from './poker-tv-header-carousal.styles'
 import { colors } from '@theme'
 import { ArrayType } from 'i18n-js'
@@ -21,12 +21,12 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
   }
   return (
     <>
-      <CustomCarousel
-        paginationContainerStyle={styles.PaginationStyle}
-        data={items}
+      <TinyCarouselReanimated
+        // paginationContainerStyle={styles.PaginationStyle}
+        items={items}
         renderItem={renderItem}
-        activeDotColor={colors.palette.white}
-        inactiveDotColor={colors.palette.grey050}
+        // activeDotColor={colors.palette.white}
+        // inactiveDotColor={colors.palette.grey050}
       />
     </>
   )

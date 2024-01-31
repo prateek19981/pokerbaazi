@@ -41,7 +41,6 @@ export const HomePracticeGamesTopNavigator: FunctionComponent<HomePracticeGamesT
       sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorLow }}
       initialRouteName={tab}
     >
-
       {tabs.map(({ initialParams, name, label, component: Screen, props: initialProps }) => (
         <Tab.Screen key={name} name={name} initialParams={initialParams} options={{ tabBarLabel: label, tabBarLabelStyle: { fontFamily: fonts.regular, fontSize: 10.5, } }}>
           {props => <Screen {...props} {...initialProps} />}

@@ -1,9 +1,9 @@
 import * as React from 'react'
 import { CustomImage } from '@components'
-import { useTheme, colors } from '@theme'
+import { colors, useTheme } from '@theme'
 import { createMaterialTopTabNavigator } from '@react-navigation/material-top-tabs'
 import { makeTopTabBarScreenOptions } from '../navigator-styles/navigator-styles'
-import { Device, TRACK_EVENTS, images, trackEventCleverTap } from '@utils'
+import { Device, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { PokerTvLearn } from '../../screens/poker-tv-home/components/poker-tv-learn/poker-tv-learn'
 import { PokerTvMain } from '../../screens/poker-tv-home/components/poker-tv-main/poker-tv-main'
 import { styles } from './poker-tv-navigator.styles'
@@ -38,12 +38,12 @@ const customStyleOptions = {
   tabBarStyle: {
     backgroundColor: colors.palette.black00,
   },
-  swipeEnabled: false
+  swipeEnabled: true
 }
 
 const tabs: any[] = [
-  { name: POKER_TV_TABS.learn.name, label: POKER_TV_TABS.learn.label, component: PokerTvLearn },
   { name: POKER_TV_TABS.pokerTv.name, label: POKER_TV_TABS.pokerTv.label, component: PokerTvMain },
+  { name: POKER_TV_TABS.learn.name, label: POKER_TV_TABS.learn.label, component: PokerTvLearn },
 ]
 
 export interface PokerTvNavigatorProps {
@@ -52,13 +52,15 @@ export interface PokerTvNavigatorProps {
       tab?: string,
     }
   }
+  getHomeScreenData: FunctionType
 }
 
 export const PokerTvTopNavigator: React.FunctionComponent<PokerTvNavigatorProps> = (props) => {
   const { colors, isDark } = useTheme()
-  const { route } = props
-  const { tab = POKER_TV_TABS.learn.name } = route.params || {}
   const store = useStores()
+  const defaultTab = store.AppStateStore.isM0M3User ? POKER_TV_TABS.learn.name : POKER_TV_TABS.pokerTv.name
+  const { route, getHomeScreenData } = props
+  const { tab = defaultTab } = route.params || {}
 
   const { setSelectedTab } = store.PokerTvStore
   const topTabBarScreenOptions = makeTopTabBarScreenOptions(colors, isDark, true, 2, 46, customStyleOptions)
@@ -81,10 +83,10 @@ export const PokerTvTopNavigator: React.FunctionComponent<PokerTvNavigatorProps>
     <Tab.Navigator
       screenOptions={topTabBarScreenOptions}
       initialLayout={{ width: Device.screenWidth, height: 100 }}
-      sceneContainerStyle={{ backgroundColor: colors.screenBackgroundColorLow }}
+      sceneContainerStyle={{ backgroundColor: colors.palette.blue01F }}
       initialRouteName={tab}
     >
-      {tabs.map((tab) => (<Tab.Screen listeners={{ tabPress: onTabPress }} options={getTabOptions(tab.name, tab.label)} key={tab.name} {...tab} />))}
+      {tabs.map((tab) => (<Tab.Screen getHomeScreenData={getHomeScreenData} listeners={{ tabPress: onTabPress }} options={getTabOptions(tab.name, tab.label)} key={tab.name} {...tab} initialParams={{ getHomeScreenData }} />))}
     </Tab.Navigator>
   )
 }

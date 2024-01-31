@@ -14,15 +14,6 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
       backgroundColor: colors.palette.white,
       height: cardHeight,
       width: '100%',
-      elevation: 5,
-      marginBottom: 14,
-      shadowColor: colors.palette.shadowColor,
-      shadowOpacity: 0.2,
-      shadowOffset: {
-        height: 2,
-        width: 1,
-      },
-      shadowRadius: 4,
     },
     innerContainer1: {
       width: cardHeight === 137 ? '57%' : '58%',
