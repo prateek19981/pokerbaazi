@@ -31,9 +31,9 @@ export const PokerTvSectionHeader = (props: PokerTvSectionHeaderProps) => {
   } = props
   return (
     <CustomView testID={`${tab}-${sectionTitle}`} style={[styles.HeaderStyle, headerContainerStyle]}>
-      <CustomText style={[titleType === TITLE_TYPE.mainTitle ? styles.MainTitle : styles.SubTitle, headerTitleStyle]}>{headerTitle}</CustomText>
+      <CustomText numberOfLines={1} ellipsizeMode='tail' style={[titleType === TITLE_TYPE.mainTitle ? styles.MainTitle : styles.SubTitle, headerTitleStyle]}>{headerTitle}</CustomText>
       {showButton ? (
-        <CustomPressable onPress={navigateTo}>
+        <CustomPressable onPress={navigateTo} style={styles.ButtonTitleContainer}>
           <CustomText style={[styles.ButtonTitle, buttonTitleStyle]}>{buttonTitle}</CustomText>
         </CustomPressable>
       ) : (

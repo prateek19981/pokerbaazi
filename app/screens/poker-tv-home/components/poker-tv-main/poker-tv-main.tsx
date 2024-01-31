@@ -12,6 +12,7 @@ import { FlatList } from 'react-native-gesture-handler'
 import { RefreshControl } from 'react-native'
 import { colors } from '@theme'
 import { Loader } from '../loader/loader'
+import { POKER_TV_SECTIONS } from '@constants'
 
 const ListEmptyComponent = memo(() => {
   return (
@@ -71,7 +72,7 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
-    await getHomeScreenData('poker_tv')
+    getHomeScreenData(POKER_TV_SECTIONS.pokerTv)
     setRefreshing(false)
   }).current
 
@@ -79,13 +80,12 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
     useCallback(() => {
       (async () => {
         !isInitialDataFetched.current && setLoading(true)
-        await getHomeScreenData('poker_tv')
+        await getHomeScreenData(POKER_TV_SECTIONS.pokerTv)
         isInitialDataFetched.current = true
         setLoading(false)
       })()
     }, [])
   )
-
   return !isLoading ? (
     <>
       <CustomPlotlineWidget testID={`poker_tv_header_bottom_1`} />

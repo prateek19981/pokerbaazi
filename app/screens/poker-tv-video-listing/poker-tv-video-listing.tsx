@@ -115,7 +115,7 @@ export const PokerTvVideoListing = observer((props: PokerTvVideoListingProps) =>
         />
       </CustomView>
     )
-  }, [])
+  }, [subSeriesId])
 
   const onTranslatePress = () => {
     trackEventCleverTap(TRACK_EVENTS.LANG_CHANGED_POKER_TV, store.AuthStore, {
@@ -127,7 +127,7 @@ export const PokerTvVideoListing = observer((props: PokerTvVideoListingProps) =>
 
   const getVideoListingData = async () => {
     setIsLoading(true)
-    await fetchSubSeriesData(subSeriesId, 'sub_series', store.AppStateStore.appLanguage)
+    await fetchSubSeriesData(subSeriesId, 'sub_series', store.AppStateStore.appLanguage, selectedTab)
     setIsLoading(false)
   }
 
@@ -201,9 +201,13 @@ export const PokerTvVideoListing = observer((props: PokerTvVideoListingProps) =>
           </CustomView>
         ) : (
           <CustomView style={styles.Container}>
-            <CustomView>
-              <FilterRow filterData={filters} onFilterPress={handleFilterPress} subSeriesId={subSeriesId} />
-            </CustomView>
+            { filters.length > 1 ? (
+              <CustomView>
+                <FilterRow filterData={filters} onFilterPress={handleFilterPress} subSeriesId={subSeriesId} />
+              </CustomView>
+            ) : (
+              <></>
+            )}
 
             {description ? (
               <CustomView style={styles.DescriptionContainer}>

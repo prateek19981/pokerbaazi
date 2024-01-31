@@ -1,18 +1,18 @@
 diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data.ts
 new file mode 100644
-index 0000000..3849856
+index 0000000..834093a
 --- /dev/null
 +++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data.ts
-@@ -0,0 +1,122 @@
+@@ -0,0 +1,123 @@
 +import ApiService from '../network/api-service'
 +  import { config } from '../config'
 +  import { API_PATH, API_OK } from '../network/api-constants'
 +  import { getQueryString } from '../utils'
-+ 
++
 +   /**
 +    * Functions to transform Poker Tv Composite Types
 +    */
-+ 
++
 +   function transformShorts (shorts: PokerTvShorts) {
 +       return shorts.map((item: PokerTvShortsItem) =>({
 +           id: item?.id,
@@ -25,10 +25,11 @@ index 0000000..3849856
 +           youtubeId: item?.youtube_id || '',
 +         }))
 +     }
-+ 
++
 +   function transformVideos (videos: PokerTvVideos) {
 +       return videos.map((item: PokerTvVideoItem) =>({
 +           id: item?.id,
++           availableLang: item.available_lang || '',
 +           title: item?.title || '',
 +           description: item?.description || '',
 +           hosting: item?.hosting || '',
@@ -44,7 +45,7 @@ index 0000000..3849856
 +           subSeriesId: item?.sub_series_id
 +       }))
 +     }
-+ 
++
 +   function transformSeries (subSeries: PokerTvSubSeries) {
 +       return subSeries.map((item: PokerTvSeriesItem) =>({
 +           id: item?.id,
@@ -56,7 +57,7 @@ index 0000000..3849856
 +           videos: item?.videos ? transformVideos(item?.videos) : null,
 +         }))
 +     }
-+ 
++
 +   function transformBanners (banners: PokerTvBanners){
 +       return banners?.map((item: PokerTvBannerItem) => ({
 +           id: item?.id,
@@ -71,7 +72,22 @@ index 0000000..3849856
 +           series: item?.series
 +       }))
 +     }
-+ 
++
++   function transformSections (sections: Array<PokerTvSectionItem>) {
++     return sections?.map((item: PokerTvSectionItem)=>({
++       id: item?.id,
++       title: item?.title || '',
++       subTitle: item?.sub_title,
++       description: item?.description,
++       sectionType: item?.section_type,
++       isFlattened: item?.is_flattened || true,
++       subSeries: item?.sub_series ? transformSeries(item?.sub_series) : [],
++       subSeriesType: item?.sub_series_type,
++       banners: item?.banners ? transformBanners(item?.banners) : [],
++       thumbnailUrl: item?.thumbnail_url
++     }))
++   }
++
 +   export class GetPokerTvHomeData implements BaseApiHandler {
 +   /**
 +   * Function to invoke GET API to fetch Poker Tv Home Screen Data
@@ -92,47 +108,32 @@ index 0000000..3849856
 +             throw new Error(result)
 +           }
 +       }
-+ 
++
 +   transformResponse = ({ response }) : PokerTvHomeScreenResponse | {} => {
-+     const { poker_tv, learn } = response?.data
-+     const pokerTvSectionResponse = poker_tv?.sections?.map((item: PokerTvSectionItem)=>({
-+           id: item?.id,
-+           title: item?.title || '',
-+           subTitle: item?.sub_title,
-+           description: item?.description,
-+           sectionType: item?.section_type,
-+           isFlattened: item?.is_flattened || true,
-+           subSeries: item?.sub_series ? transformSeries(item?.sub_series) : [],
-+           subSeriesType: item?.sub_series_type,
-+           banners: item?.banners ? transformBanners(item?.banners) : [],
-+           thumbnailUrl: item?.thumbnail_url
-+       }))
-+ 
-+       const learnSectionResponse = learn?.sections?.map((item: PokerTvSectionItem)=>({
-+           id: item?.id,
-+           title: item?.title || '',
-+           subTitle: item?.sub_title,
-+           description: item?.description,
-+           sectionType: item?.section_type,
-+           isFlattened: item?.is_flattened || true,
-+           subSeries: item?.sub_series ? transformSeries(item?.sub_series) : [],
-+           subSeriesType: item?.sub_series_type,
-+           banners: item?.banners ? transformBanners(item?.banners) : [],
-+           thumbnailUrl: item?.thumbnail_url
-+       }))
-+       return  {
-+         pokerTv: pokerTvSectionResponse,
-+         learn: learnSectionResponse
++     const { poker_tv, learn, sections } = response?.data
++     let pokerTvSectionResponse = []
++     let learnSectionResponse = []
++     let individualSectionResponse = []
++     if (poker_tv && learn) {
++        pokerTvSectionResponse = transformSections(poker_tv?.sections)
++        learnSectionResponse = transformSections(learn?.sections)
++     } else if (sections) {
++        individualSectionResponse = transformSections(sections)
++     }
++     return  {
++       pokerTv: pokerTvSectionResponse,
++       learn: learnSectionResponse,
++       sections: individualSectionResponse
 +     }
 +   }
 + }
 \ No newline at end of file
 diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-series-data.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-series-data.ts
 new file mode 100644
-index 0000000..88533f6
+index 0000000..295cf30
 --- /dev/null
 +++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-series-data.ts
-@@ -0,0 +1,83 @@
+@@ -0,0 +1,84 @@
 +import ApiService from '@baazi-games/js-api-services/src/network/api-service'
 +import { config } from '@baazi-games/js-api-services/src/config'
 +import { API_PATH, API_OK } from '@baazi-games/js-api-services/src/network/api-constants'
@@ -159,6 +160,7 @@ index 0000000..88533f6
 +  
 +        return videos.map((item: PokerTvVideoItem) =>({
 +            id: item?.id,
++            availableLang: item.available_lang || '',
 +            title: item?.title || '' ,
 +            description: item?.description || '' ,
 +            hosting: item?.hosting || '' ,
@@ -334,10 +336,10 @@ index ccd177a..73c328a 100644
 +  }
  }
 diff --git a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
-index e765c06..f86017b 100644
+index e765c06..3c17afa 100644
 --- a/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
 +++ b/node_modules/@baazi-games/js-api-services/src/types/types.d.ts
-@@ -1803,6 +1803,116 @@ interface BadBeatSummaryResponse {
+@@ -1803,6 +1803,117 @@ interface BadBeatSummaryResponse {
    [key: string]: BadBeatSummaryItem
  }
  
@@ -367,6 +369,7 @@ index e765c06..f86017b 100644
 +   */
 +interface PokerTvVideoItem {
 +  id: number
++  available_lang: 'both' | 'en' | 'hi'
 +  tags?: Array<string>
 +  youtube_id:  string
 +  url:  string

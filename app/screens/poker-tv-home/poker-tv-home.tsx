@@ -1,9 +1,8 @@
-import React, { useEffect, useRef } from 'react'
-import { ScreenHeader, CustomView } from '@components'
+import React, { useRef } from 'react'
+import { ScreenHeader } from '@components'
 import { PokerTvTopNavigator } from '../../navigation/poker-tv-navigator'
 import { styles } from './poker-tv-home.styles'
 import { useStores } from '@models'
-import { observer } from 'mobx-react-lite'
 
 interface PokerTvHomeProps {
   route: {
@@ -17,7 +16,7 @@ export const PokerTvHome = (props: PokerTvHomeProps) => {
   const store = useStores()
 
   const getHomeScreenData = useRef(async (section = '') => {
-    await store.PokerTvStore.fetchPokerHomeData('', store.AppStateStore.appLanguage)
+    await store.PokerTvStore.fetchPokerHomeData(section, store.AppStateStore.appLanguage)
   }).current
 
   return (

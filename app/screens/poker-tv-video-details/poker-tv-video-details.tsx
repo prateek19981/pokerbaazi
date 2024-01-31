@@ -19,6 +19,7 @@ import { TITLE_TYPE } from '@constants'
 import { useStores } from '@models'
 import { AppLanguage } from '../../models/app-state'
 import { observer } from 'mobx-react-lite'
+import { useNavigation } from '@react-navigation/core'
 
 const TagsRow = (props: TagsRowProps) => {
   const { tagsData = [], onTagPress } = props
@@ -49,9 +50,12 @@ const TagsRow = (props: TagsRowProps) => {
 
 export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) => {
   const playerRef = useRef(null)
+  const navigation = useNavigation()
+
   const { sectionId = 0, subSeriesId = 0, video, sectionTitle = '' } = props?.route?.params || {}
   const {
     id = 0,
+    availableLang = '',
     tags = [],
     title = '',
     url = '',
@@ -61,12 +65,12 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     videoDuration = '',
     thumbnailUrl = '',
   } = video
-
-  const start = percentageCompleted * getTimeInSecondsForDuration(videoDuration) // in seconds
+  const start = Math.floor(percentageCompleted * getTimeInSecondsForDuration(videoDuration) / 100)
   const store = useStores()
 
   const [play, setPlay] = useState(true)
   const [showOverlay, setShowOverlay] = useState(true)
+  const [upcomingData, setUpcomingData] = useState(null)
   const { appLanguage } = store.AppStateStore
   const { fetchSubSeriesData, videoListingData, selectedTab, postUserActivity } = store.PokerTvStore
 
@@ -77,8 +81,6 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     })
     store.AppStateStore.toggleAppLanguage()
   }
-
-  const [upcomingData, setUpcomingData] = useState(null)
 
   const onSharePress = () => { }
 
@@ -141,17 +143,17 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   }
 
   const getVideoListingData = async () => {
-    // setIsLoading(true)
-    await fetchSubSeriesData(subSeriesId, 'sub_series', store.AppStateStore.appLanguage)
-    // setIsLoading(false)
+    const videoListingData = await fetchSubSeriesData(subSeriesId, 'sub_series', store.AppStateStore.appLanguage, selectedTab)
+    const videoInVideoData = videoListingData.videos.find(video => video.id === id)
+    if (videoInVideoData) {
+      navigation.navigate('PokerTvVideoDetails', { video: videoInVideoData, sectionId, sectionTitle, subSeriesId })
+    }
+
   }
 
   useEffect(() => {
     getVideoListingData()
-    // return () => { creating circular dependencies
-    //   clearVideoListingData()
-    // }
-  }, [subSeriesId])
+  }, [subSeriesId, appLanguage])
 
   useEffect(() => {
     updateUpcomingData()
@@ -222,8 +224,8 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
            <CustomText style={styles.TitleStyle}>{title}</CustomText>
           <CollapsibleText
             numberOfLines={3}
-            expandButtonText={'Read More'}
-            collapseButtonText={'Read Less'}
+            expandButtonText={translate('pokerTv.readMore')}
+            collapseButtonText={translate('pokerTv.readLess')}
             textStyle={styles.DescriptionStyle}
             text={description}
             collapseButtonTextStyle={{ ...styles.DescriptionStyle, ...styles.ReadMoreStyle }}
@@ -240,13 +242,17 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
             {/* share image */}
             <CustomImage source={images['share_icon']} style={styles.ShareIcon} />
           </CustomTouchableOpacity>
-          <CustomTouchableOpacity style={styles.TranslateContainer} onPress={onTranslatePress}>
-            {/* share translate Image */}
-            <CustomText style={styles.TranslateText}>{translate(appLanguage === AppLanguage.ENGLISH ? 'pokerTv.translateToHindi' : 'pokerTv.translateToEnglish')}</CustomText>
-            <CustomImage source={images[appLanguage === AppLanguage.ENGLISH ? 'image_translate_english' : 'image_translate_hindi']} height={20} width={20} />
-          </CustomTouchableOpacity>
+          {
+          (availableLang === 'both')
+            ? <CustomTouchableOpacity style={styles.TranslateContainer} onPress={onTranslatePress}>
+                {/* share translate Image */}
+                <CustomText style={styles.TranslateText}>{translate(appLanguage === AppLanguage.ENGLISH ? 'pokerTv.translateToHindi' : 'pokerTv.translateToEnglish')}</CustomText>
+                <CustomImage source={images[appLanguage === AppLanguage.ENGLISH ? 'image_translate_english' : 'image_translate_hindi']} height={20} width={20} />
+              </CustomTouchableOpacity>
+            : <></>
+          }
         </CustomView>
-        {/* upcoming section - title might cause error. */}
+        {/* upcoming section */}
         <CustomView style={styles.Line} />
         <GenericList
           titleType={TITLE_TYPE.mainTitle}
@@ -263,7 +269,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
           sectionTitle={sectionTitle}
           tab={''}
         />
-</CustomView>
+      </CustomView>
     </CustomView>
   )
 })

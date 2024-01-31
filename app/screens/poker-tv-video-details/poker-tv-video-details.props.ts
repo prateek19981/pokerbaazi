@@ -16,6 +16,7 @@ export interface TagsRowProps {
 
 export interface Video {
         description: string
+        availableLang: 'both' | 'en' | 'hi' | ''
         hosting: string
         id: number
         percentageCompleted: number

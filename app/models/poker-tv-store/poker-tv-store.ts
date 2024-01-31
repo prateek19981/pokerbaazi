@@ -1,6 +1,6 @@
 import { Api } from '@services'
 import { flow, types } from 'mobx-state-tree'
-import { POKER_TV_TABS } from '@constants'
+import { POKER_TV_SECTIONS, POKER_TV_TABS } from '@constants'
 
 const pokerTvActions = (self) => ({
   setSelectedTab: function (tab) {
@@ -53,25 +53,31 @@ const pokerTvActions = (self) => ({
       const response = yield Api.getPokerTvHomeData({ section, lang })
       const data = response?.msg || {}
       if (data) {
-        const { pokerTv = [], learn = [] } = data
-        self.pokerTvSectionData = pokerTv
-        self.learnSectionData = learn
+        const { pokerTv, learn, sections } = data
+        if (section) {
+          if (section === POKER_TV_SECTIONS.pokerTv)
+            self.pokerTvSectionData = sections
+          else if (section === POKER_TV_SECTIONS.learn)
+            self.learnSectionData = sections
+        } else {
+          self.pokerTvSectionData = pokerTv
+          self.learnSectionData = learn
+        }
         self.updateSectionCategories()
       }
-      self.isLoading = false
     } catch (error) {
       console.log(error)
-      self.isLoading = false
     }
   }),
 
-  fetchSubSeriesData: flow(function * (sectionId: number, sectionType: 'series'|'sub_series', lang: 'en'|'hi') {
+  fetchSubSeriesData: flow(function * (sectionId: number, sectionType: 'series'|'sub_series', lang: 'en'|'hi', section: 'poker_tv' |'learn') {
     try {
-      const response = yield Api.getPokerTvSeriesData({ id: sectionId, type: sectionType, lang, limit: 1000, offset: 0 })
+      const response = yield Api.getPokerTvSeriesData({ id: sectionId, type: sectionType, lang, limit: 1000, offset: 0, section })
       const data = response?.msg || {}
       if (data) {
         const { seriesData = {} } = data
         self.videoListingData = seriesData
+        return seriesData
       }
     } catch (error) {
       console.log(error)

@@ -170,7 +170,7 @@ export const GenericList = (props: GenericListProps) => {
   return (
     listType === 'videos'
       ? <>
-        {item?.videos?.length ? <PokerTvSectionHeader tab={tab} sectionTitle={sectionTitle} titleType={titleType} headerTitle={title} navigateTo={navigateToVideoListing} /> : <></>}
+        {item?.videos?.length ? <PokerTvSectionHeader showButton = {item?.videos?.length > 1 } tab={tab} sectionTitle={sectionTitle} titleType={titleType} headerTitle={title} navigateTo={navigateToVideoListing} /> : <></>}
         <VideosList tab={tab} videos={item?.videos} sectionId={sectionId} subSeriesId={item.id} sectionTitle={sectionTitle} />
       </>
       : <>

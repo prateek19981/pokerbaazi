@@ -8,7 +8,7 @@ import { PokerTvSeries } from '../poker-tv-series/poker-tv-series'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { translate } from '@translate'
 import { AppLanguage } from '../../../../models/app-state'
-import { POKER_TV_TABS } from '@constants'
+import { POKER_TV_SECTIONS, POKER_TV_TABS } from '@constants'
 import { useFocusEffect } from '@react-navigation/native'
 import { FlatList } from 'react-native-gesture-handler'
 import { RefreshControl } from 'react-native'
@@ -60,7 +60,7 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
   const onPressTranslate = () => {
     trackEventCleverTap(TRACK_EVENTS.LANG_CHANGED_POKER_TV, store.AuthStore, {
       lang: appLanguage,
-      screen_name: 'learn'
+      screen_name: POKER_TV_SECTIONS.learn
     })
     store.AppStateStore.toggleAppLanguage()
   }
@@ -90,7 +90,7 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
-    await getHomeScreenData('learn')
+    getHomeScreenData(POKER_TV_SECTIONS.learn)
     setRefreshing(false)
   }).current
 
@@ -98,11 +98,11 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
     useCallback(() => {
       (async () => {
         !isInitialDataFetched.current && setLoading(true)
-        await getHomeScreenData('learn')
+        await getHomeScreenData(POKER_TV_SECTIONS.learn)
         isInitialDataFetched.current = true
         setLoading(false)
       })()
-    }, [])
+    }, [store.AppStateStore.appLanguage])
   )
 
   return !isLoading ? (

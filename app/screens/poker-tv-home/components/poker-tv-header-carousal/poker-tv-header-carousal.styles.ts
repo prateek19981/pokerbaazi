@@ -3,7 +3,8 @@ import { SECTION_VERTICAL_MARGIN } from '@constants'
 import { colors } from '@theme'
 
 export const styles = StyleSheet.create({
-  CarousalContainer: { marginVertical: SECTION_VERTICAL_MARGIN },
+  CarousalContainer: { marginBottom: SECTION_VERTICAL_MARGIN },
   PaginationStyle: { marginVertical: SECTION_VERTICAL_MARGIN },
-  DividerStyle: { backgroundColor: colors.palette.greyA33, height: 2 }
+  DividerStyle: { backgroundColor: colors.palette.greyA33, height: 2 },
+  PaginationDotStyle: { marginHorizontal: 5 }
 })

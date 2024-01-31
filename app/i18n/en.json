@@ -1193,6 +1193,9 @@
     "translateToHindi": "हिंदी में देखें",
     "translateToEnglish": "View in English",
     "emptyListMessage": "No Data Available",
-    "selectSection": "Select Section"
+    "selectSection": "Select Section",
+    "readMore": "Read More",
+    "readLess": "Read Less"
+
   }
 }

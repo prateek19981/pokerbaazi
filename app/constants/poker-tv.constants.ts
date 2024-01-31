@@ -7,3 +7,8 @@ export enum TITLE_TYPE {
   mainTitle = 'mainTitle',
   subTitle = 'subTitle',
 }
+
+export enum POKER_TV_SECTIONS {
+  pokerTv = 'poker_tv',
+  learn = 'learn'
+}
