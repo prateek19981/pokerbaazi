@@ -14,6 +14,17 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 1,
   } as ViewStyle,
 
+  BottomSheetListContentContainerStyle: {
+    justifyContent: 'flex-start',
+    paddingBottom: 100
+  } as ViewStyle,
+
+  HandleIndicatorStyle: {
+    position: 'absolute',
+    top: 10,
+    backgroundColor: colors.inverseBlackWhiteColor
+  } as ViewStyle,
+
   HeaderContainer: {
     backgroundColor: colors.headerColor,
   } as ViewStyle,
@@ -318,12 +329,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center'
   } as ViewStyle,
-
-  BottomCard: {
-    borderTopLeftRadius: 8,
-    borderTopRightRadius: 8,
-    backgroundColor: colors.screenBackgroundColorHigh,
-  },
 
   Flex: {
     flexDirection: 'row',

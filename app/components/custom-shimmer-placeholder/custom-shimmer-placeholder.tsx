@@ -1,9 +1,10 @@
 import React, { FunctionComponent, useEffect, useRef } from 'react'
-import { Animated, Easing, View } from 'react-native'
+import { View } from 'react-native'
 import { useTheme } from '@theme'
 import { makeStyles } from './custom-shimmer-placeholder.styles'
 import ShimmerPlaceHolder from 'react-native-shimmer-placeholder'
 import { CustomLinearGradient } from '../custom-linear-gradient'
+import Reanimated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated'
 
 export enum ShimmerType {
   SHIMMER = 'shimmer',
@@ -34,27 +35,22 @@ const AnimatedShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholderProp
     containerStyle,
   } = props
 
-  const animatedValue = useRef(new Animated.Value(1)).current
+  const animatedValue = useSharedValue(1, true)
+  const shimmerStyle = useAnimatedStyle(() => {
+    return {
+      opacity: animatedValue.value
+    }
+  })
+
   const fadeAnimation = useRef(() => {
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(animatedValue, {
-          toValue: 0.15,
-          duration: 1000,
-          useNativeDriver: true,
-          easing: Easing.ease,
-        }),
-        Animated.timing(animatedValue, {
-          toValue: 1,
-          duration: 1000,
-          useNativeDriver: true,
-          easing: Easing.ease,
-        })
-      ]),
-      {
-        iterations: 100,
-      }
-    ).start()
+    animatedValue.value = withRepeat(
+      withSequence(
+        withTiming(0.5, { duration: 1000 }),
+        withTiming(1, { duration: 1000 })
+      ),
+      -1,
+      false
+    )
   }).current
 
   useEffect(() => {
@@ -62,13 +58,13 @@ const AnimatedShimmerPlaceholder: FunctionComponent<CustomShimmerPlaceholderProp
   }, [])
 
   if (count === 1) {
-    return <Animated.View style={[styles.ShimmerContainer, style, styles.ShimmerContainerView, { opacity: animatedValue }, { backgroundColor: shimmerColors[0] }]} />
+    return <Reanimated.View style={[styles.ShimmerContainer, style, styles.ShimmerContainerView, shimmerStyle, { backgroundColor: shimmerColors[0] }]} />
   } else {
     return (
       <View style={containerStyle}>
         {
           new Array(count).fill(0).map((_, index) => {
-            return <Animated.View key={index} style={[styles.ShimmerContainer, style, styles.ShimmerContainerView, { opacity: animatedValue }, { backgroundColor: shimmerColors[0] }]} />
+            return <Reanimated.View key={index} style={[styles.ShimmerContainer, style, styles.ShimmerContainerView, shimmerStyle, { backgroundColor: shimmerColors[0] }]} />
           })
         }
       </View>

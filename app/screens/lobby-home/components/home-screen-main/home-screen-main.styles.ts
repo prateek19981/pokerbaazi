@@ -1,8 +1,7 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { fonts } from '@theme'
-
-export const HEADER_HEIGHT = (Device.isIOS ? 44 : 50) + Device.statusBarHeight
+import { HEADER_HEIGHT } from '@components'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 

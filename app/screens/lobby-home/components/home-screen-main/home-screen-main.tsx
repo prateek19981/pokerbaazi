@@ -8,7 +8,7 @@ import {
   ContactSupportMenu,
   CustomAudio,
   CustomPlotlineWidget,
-  CustomTouchableOpacity,
+  CustomTouchableOpacity, HEADER_HEIGHT,
   HeaderAddCashButton,
   IconHeader,
   ReanimatedFlatList,
@@ -36,7 +36,7 @@ import { HomeScreenSection } from '../home-screen-section'
 import { HomeScreenLoader } from '../home-screen-loader'
 import { HomeScreenNudges } from '../home-screen-nudges'
 
-import { HEADER_HEIGHT, makeStyles } from './home-screen-main.styles'
+import { makeStyles } from './home-screen-main.styles'
 
 export interface HomeScreenProps {
   isRefreshing: boolean

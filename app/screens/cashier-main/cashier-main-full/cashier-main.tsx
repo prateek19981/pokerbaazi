@@ -1,10 +1,24 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { RefreshControl, ScrollView, View, ViewStyle } from 'react-native'
+import { RefreshControl, View, ViewStyle } from 'react-native'
 import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import Animated, { Easing, Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { AnimatedNumber, CardView, CustomImage, CustomLottieView, CustomPressable, CustomShadowedView, CustomText, CustomTouchableOpacity, FTDBonusTileView, Icon, ReanimatedCustomImage, TinyCarouselReanimated } from '@components'
+import {
+  AnimatedNumber,
+  CardView,
+  CustomImage,
+  CustomLottieView,
+  CustomPressable,
+  CustomShadowedView,
+  CustomText,
+  CustomTouchableOpacity,
+  FTDBonusTileView,
+  HEADER_HEIGHT,
+  Icon,
+  ReanimatedCustomImage,
+  TinyCarouselReanimated,
+} from '@components'
 import { animateTiming, convertNumberToCommasKLC, DATE_FORMAT, delay, Device, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -30,6 +44,9 @@ import CoinAnimation from '../assets/coin-animation.json'
 import LoaderDots from '../assets/loader-dots.json'
 
 import { makeStyles } from './cashier-main.styles'
+import BottomSheet, { BottomSheetFlatList } from '@gorhom/bottom-sheet'
+import { ScrollView } from 'react-native-gesture-handler'
+import { LoaderOthers } from '../components/loader/loader-others'
 
 const TRANSFER_BUTTON_ANIMATION_DURATION = 1000
 const NUMBER_ANIMATION_DURATION = 1000
@@ -116,6 +133,9 @@ const otherSectionItems = [
   },
 ]
 
+const CASHIER_SECTIONS = ['BANNERS', 'FTD', 'PENDING_BONUS', 'OTHER_BALANCE', 'OTHER_SECTION', 'FOOTER_IMAGE']
+const CASHIER_LOADING_SECTIONS = ['LOADING']
+
 const getTitle = (bonusType: string) => {
   switch (bonusType) {
     case 'ftd':
@@ -146,7 +166,7 @@ const TransferSuccessButton = ({ onShow, onHide }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const animationTimeline = useSharedValue(0)
+  const animationTimeline = useSharedValue(0, true)
 
   const backgroundStyle = useAnimatedStyle(() => {
     const visibility = interpolate(animationTimeline.value, [0, 1, 3, 4], [0, 1, 1, 0], Extrapolation.CLAMP)
@@ -219,16 +239,16 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
-  const [isAboutToRefresh, setIsAboutToRefresh] = useState(false)
 
   const isInitialDataFetched = useRef(false)
   const coinsLottieRef = useRef(null)
 
   const timer = bonusExpiry && isBonusApplicable ? getDateDifferenceWithInputFormat(bonusExpiry, null, TIME_HANDS.SECONDS, DATE_FORMAT.YYYY_MM_DD_HH_mm_ss) : 0
   const isPracticeChipsVisible = commission < 10 && totalBalance < 10
-  const ftdAnimatedValue = useSharedValue(0)
-  const cashBalanceSectionHeight = useSharedValue(0)
-  const scrollY = useSharedValue(0)
+  const ftdAnimatedValue = useSharedValue(0, true)
+  const scrollY = useSharedValue(0, true)
+  const [cashBalanceSectionHeight, setCashBalanceSectionHeight] = useState(0)
+  const bottomSheetRef = useRef<BottomSheet>(null)
 
   const initCashierInfo = useCallback(async () => {
     await store.UserStore.getCashierRelatedData()
@@ -388,10 +408,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     setRewardsTransferSuccess(false)
   }
 
-  const onScroll = ({ nativeEvent: { contentOffset } }) => {
-    scrollY.value = contentOffset.y
-  }
-
   const ftdAnimatedStyle = useAnimatedStyle(() => {
     return {
       height: ftdAnimatedValue.value * 104,
@@ -401,22 +417,19 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     }
   })
 
-  const bottomViewStyle = useAnimatedStyle(() => ({
-    marginTop: cashBalanceSectionHeight.value
-  }))
+  const totalBalanceStyle = useAnimatedStyle(() => {
+    return {
+      opacity: interpolate(scrollY.value, [0, 1], [0, 1], Extrapolation.CLAMP),
+    }
+  })
 
-  const cashBalanceSectionContainerStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(scrollY.value, [0, cashBalanceSectionHeight.value], [1, 0], Extrapolation.CLAMP),
-    zIndex: (isAboutToRefresh || isRefreshing) ? 0 : (scrollY.value ? 0 : 1)
-  }))
-
-  const totalBalanceStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(scrollY.value, [0, cashBalanceSectionHeight.value], [0, 1], Extrapolation.CLAMP),
-  }))
-
-  const titleStyle = useAnimatedStyle(() => ({
-    marginLeft: interpolate(scrollY.value, [0, cashBalanceSectionHeight.value], [Device.screenWidth / 2 - 65, 0], Extrapolation.CLAMP)
-  }))
+  const titleStyle = useAnimatedStyle(() => {
+    return {
+      transform: [
+        { translateX: interpolate(scrollY.value, [0, 1], [(Device.screenWidth / 2 - 65), 0], Extrapolation.CLAMP) }
+      ]
+    }
+  })
 
   useFocusEffect(
     useCallback(() => {
@@ -442,139 +455,147 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
 
   const CashBalanceSection = useMemo(() => {
     return (
-      <Animated.View
-        style={[styles.CashBalanceContainer, cashBalanceSectionContainerStyle]}
-        onLayout={(e) => (cashBalanceSectionHeight.value = e.nativeEvent.layout.height)}
+      <ScrollView
+        refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={Device.isIOS ? colors.palette.white : colors.palette.transparent}/>}
+        showsVerticalScrollIndicator={false}
+        scrollEventThrottle={16}
       >
-        <View style={styles.BalanceContainer} testID='total-amount'>
-          <AnimatedNumber
-            value={`${translate('common.rupee')} ${convertNumberToCommasKLC(total, false, true)}`}
-            numberStyle={styles.TotalBalance}
-            height={40}
-            duration={rewardsTransferSuccess ? NUMBER_ANIMATION_DURATION : 0}
-            animateOnLoad={false}
-          />
-          <CustomTouchableOpacity
-            hitSlop={{ top: 10, bottom: 20, left: 10, right: 10 }}
-            onPress={onTransactionNavigation}
-            style={styles.TransactionContainer}
-          >
-            <CustomText style={styles.Transactions}>{translate('cashier.myTransactions')}</CustomText>
-            <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={16} />
-          </CustomTouchableOpacity>
-        </View>
-        <CardView style={styles.BalanceCard}>
-          <View style={styles.BalanceSubContainer}>
-            <View style={styles.DepositContainer} testID='unused-balance'>
-              <View testID='unused-balance-1'>
-                <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(depositAmount + bonus, false, true)}`}</CustomText>
-                <CustomTouchableOpacity style={styles.InfoContainer} onPress={openDepositModal}>
-                  <CustomText style={styles.Desc}>Unused</CustomText>
-                  <Icon name={'info-icon-cashier'} size={11} color={colors.palette.greyA6A} />
-                </CustomTouchableOpacity>
-              </View>
-
-              <CustomPressable
-                testID="cashier-main-deposit-button"
-                animated={true}
-                onPress={() => onAddCashPress(translate('cashier.addCash'), 'Cash Balance Section')}
-                style={styles.DepositButton}
-              >
-                <CustomImage source={images.image_deposit_arrow} height={20} width={20} resizeMode={'contain'} />
-                <CustomText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomText>
-              </CustomPressable>
-            </View>
-
-            <CustomImage source={images.divider} style={styles.Divider}/>
-
-            <View style={styles.WithdrawContainer} testID='withdrawable-balance'>
-              <View testID='withdrawable-balance-1'>
-                <View style={styles.Flex}>
-                  <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')} `}</CustomText>
-                  <AnimatedNumber
-                    value={convertNumberToCommasKLC(withdrawable, false, true)}
-                    numberStyle={styles.UnusedAmount}
-                    decimalStyle={styles.DecimalCommaText}
-                    height={20}
-                    duration={rewardsTransferSuccess ? NUMBER_ANIMATION_DURATION : 0}
-                    animateOnLoad={false}
-                  />
-                </View>
-                <CustomTouchableOpacity style={styles.InfoContainer} onPress={openWithdrawableModal}>
-                  <CustomText style={styles.Desc}>Withdrawable</CustomText>
-                  <Icon name={'info-icon-cashier'} size={11} color={colors.palette.greyA6A} />
-                </CustomTouchableOpacity>
-              </View>
-
-              <CustomPressable
-                testID="cashier-main-withdraw-button"
-                animated={true}
-                onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), 'Cash Balance Section')}
-                style={styles.WithdrawButton}
-              >
-                <CustomImage source={images.image_withdraw_arrow} height={20} width={20} />
-                <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
-              </CustomPressable>
-            </View>
+        <View
+          style={styles.CashBalanceContainer}
+          onLayout={(e) => {
+            setCashBalanceSectionHeight(e.nativeEvent.layout.height)
+          }}
+        >
+          <View style={styles.BalanceContainer} testID='total-amount'>
+            <AnimatedNumber
+              value={`${translate('common.rupee')} ${convertNumberToCommasKLC(total, false, true)}`}
+              numberStyle={styles.TotalBalance}
+              height={40}
+              duration={rewardsTransferSuccess ? NUMBER_ANIMATION_DURATION : 0}
+              animateOnLoad={false}
+            />
+            <CustomTouchableOpacity
+              hitSlop={{ top: 10, bottom: 20, left: 10, right: 10 }}
+              onPress={onTransactionNavigation}
+              style={styles.TransactionContainer}
+            >
+              <CustomText style={styles.Transactions}>{translate('cashier.myTransactions')}</CustomText>
+              <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={16} />
+            </CustomTouchableOpacity>
           </View>
-
-          {commission >= 1 ? (
-            <View style={styles.RewardsContainer} testID='reward-balance'>
-              <View style={styles.Rewards}>
-                <View style={styles.LeftRewards}>
-                  <View style={styles.GiftImageContainer}>
-                    <CustomImage source={images.image_rewards_gift} style={styles.GiftImage} height={45} width={45} />
-                    {isFocused ? (
-                      <>
-                        <CustomLottieView style={styles.StarBlink} source={StarBlink} autoPlay={true} loop={true} speed={2} />
-                        <CustomLottieView style={styles.StarBlinkLeft} source={StarBlink} autoPlay={true} loop={true} speed={1} />
-                        <CustomLottieView style={styles.StarBlinkRight} source={StarBlink} autoPlay={true} loop={true} speed={1.5} />
-                        {rewardsTransferSuccess ? (<CustomLottieView ref={coinsLottieRef} style={styles.CoinAnimation} source={CoinAnimation} autoPlay={false} speed={2} loop={false} />) : null}
-                      </>
-                    ) : null}
-                  </View>
-                  <View testID='rewards-balance-1'>
-                    <View style={styles.Flex}>
-                      <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')}`} </CustomText>
-                      <AnimatedNumber
-                        value={convertNumberToCommasKLC(rewards, false, true)}
-                        numberStyle={styles.UnusedAmount}
-                        height={20}
-                        duration={rewardsTransferSuccess ? NUMBER_ANIMATION_DURATION : 0}
-                        animateOnLoad={false}
-                      />
-                    </View>
-                    <CustomTouchableOpacity style={styles.InfoContainer} onPress={openCommissionAmountModal}>
-                      <CustomText style={styles.Desc}>Rewards</CustomText>
-                      <Icon name={'info-icon-cashier'} size={11} color={colors.palette.greyA6A} />
-                    </CustomTouchableOpacity>
-                  </View>
+          <CardView style={styles.BalanceCard}>
+            <View style={styles.BalanceSubContainer}>
+              <View style={styles.DepositContainer} testID='unused-balance'>
+                <View testID='unused-balance-1'>
+                  <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(depositAmount + bonus, false, true)}`}</CustomText>
+                  <CustomTouchableOpacity style={styles.InfoContainer} onPress={openDepositModal}>
+                    <CustomText style={styles.Desc}>Unused</CustomText>
+                    <Icon name={'info-icon-cashier'} size={11} color={colors.palette.greyA6A} />
+                  </CustomTouchableOpacity>
                 </View>
 
                 <CustomPressable
-                  testID='transfer-now-button'
-                  style={[styles.TransferButton, (rewards < 1 && !rewardsTransferSuccess) ? styles.DisabledButton : null]}
-                  onPress={onTransferPress}
-                  disabled={rewards < 1}
+                  testID="cashier-main-deposit-button"
+                  animated={true}
+                  onPress={() => onAddCashPress(translate('cashier.addCash'), 'Cash Balance Section')}
+                  style={styles.DepositButton}
                 >
-                  {
-                    rewardsTransferInProgress
-                      ? <CustomLottieView source={LoaderDots} autoPlay={true} loop={true} style={styles.RewardsLoader} />
-                      : <CustomText style={styles.TransferNow}>{translate(rewards ? 'cashier.transfer' : 'cashier.transferred')}</CustomText>
-                  }
-                  {rewardsTransferSuccess ? <TransferSuccessButton onShow={onTransferSuccessShow} onHide={onTransferSuccessHide}/> : null}
+                  <CustomImage source={images.image_deposit_arrow} height={20} width={20} resizeMode={'contain'} />
+                  <CustomText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomText>
                 </CustomPressable>
-
               </View>
-              <View style={styles.BottomBG}>
-                <CustomText style={styles.BottomText}>{translate('cashier.rewardsInfo')}</CustomText>
+
+              <CustomImage source={images.divider} style={styles.Divider}/>
+
+              <View style={styles.WithdrawContainer} testID='withdrawable-balance'>
+                <View testID='withdrawable-balance-1'>
+                  <View style={styles.Flex}>
+                    <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')} `}</CustomText>
+                    <AnimatedNumber
+                      value={convertNumberToCommasKLC(withdrawable, false, true)}
+                      numberStyle={styles.UnusedAmount}
+                      decimalStyle={styles.DecimalCommaText}
+                      height={20}
+                      duration={rewardsTransferSuccess ? NUMBER_ANIMATION_DURATION : 0}
+                      animateOnLoad={false}
+                    />
+                  </View>
+                  <CustomTouchableOpacity style={styles.InfoContainer} onPress={openWithdrawableModal}>
+                    <CustomText style={styles.Desc}>Withdrawable</CustomText>
+                    <Icon name={'info-icon-cashier'} size={11} color={colors.palette.greyA6A} />
+                  </CustomTouchableOpacity>
+                </View>
+
+                <CustomPressable
+                  testID="cashier-main-withdraw-button"
+                  animated={true}
+                  onPress={() => onWithdrawPress(false, translate('cashier.withdraw'), 'Cash Balance Section')}
+                  style={styles.WithdrawButton}
+                >
+                  <CustomImage source={images.image_withdraw_arrow} height={20} width={20} />
+                  <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
+                </CustomPressable>
               </View>
             </View>
-          ) : null}
-        </CardView>
-      </Animated.View>
+
+            {commission >= 1 ? (
+              <View style={styles.RewardsContainer} testID='reward-balance'>
+                <View style={styles.Rewards}>
+                  <View style={styles.LeftRewards}>
+                    <View style={styles.GiftImageContainer}>
+                      <CustomImage source={images.image_rewards_gift} style={styles.GiftImage} height={45} width={45} />
+                      {isFocused ? (
+                        <>
+                          <CustomLottieView style={styles.StarBlink} source={StarBlink} autoPlay={true} loop={true} speed={2} />
+                          <CustomLottieView style={styles.StarBlinkLeft} source={StarBlink} autoPlay={true} loop={true} speed={1} />
+                          <CustomLottieView style={styles.StarBlinkRight} source={StarBlink} autoPlay={true} loop={true} speed={1.5} />
+                          {rewardsTransferSuccess ? (<CustomLottieView ref={coinsLottieRef} style={styles.CoinAnimation} source={CoinAnimation} autoPlay={false} speed={2} loop={false} />) : null}
+                        </>
+                      ) : null}
+                    </View>
+                    <View testID='rewards-balance-1'>
+                      <View style={styles.Flex}>
+                        <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')}`} </CustomText>
+                        <AnimatedNumber
+                          value={convertNumberToCommasKLC(rewards, false, true)}
+                          numberStyle={styles.UnusedAmount}
+                          height={20}
+                          duration={rewardsTransferSuccess ? NUMBER_ANIMATION_DURATION : 0}
+                          animateOnLoad={false}
+                        />
+                      </View>
+                      <CustomTouchableOpacity style={styles.InfoContainer} onPress={openCommissionAmountModal}>
+                        <CustomText style={styles.Desc}>Rewards</CustomText>
+                        <Icon name={'info-icon-cashier'} size={11} color={colors.palette.greyA6A} />
+                      </CustomTouchableOpacity>
+                    </View>
+                  </View>
+
+                  <CustomPressable
+                    testID='transfer-now-button'
+                    style={[styles.TransferButton, (rewards < 1 && !rewardsTransferSuccess) ? styles.DisabledButton : null]}
+                    onPress={onTransferPress}
+                    disabled={rewards < 1}
+                  >
+                    {
+                      rewardsTransferInProgress
+                        ? <CustomLottieView source={LoaderDots} autoPlay={true} loop={true} style={styles.RewardsLoader} />
+                        : <CustomText style={styles.TransferNow}>{translate(rewards ? 'cashier.transfer' : 'cashier.transferred')}</CustomText>
+                    }
+                    {rewardsTransferSuccess ? <TransferSuccessButton onShow={onTransferSuccessShow} onHide={onTransferSuccessHide}/> : null}
+                  </CustomPressable>
+
+                </View>
+                <View style={styles.BottomBG}>
+                  <CustomText style={styles.BottomText}>{translate('cashier.rewardsInfo')}</CustomText>
+                </View>
+              </View>
+            ) : null}
+          </CardView>
+        </View>
+      </ScrollView>
     )
-  }, [isDark, isFocused, total, depositAmount, bonus, withdrawable, commission, rewards, rewardsTransferSuccess, rewardsTransferInProgress, isKycDone])
+  }, [isDark, isFocused, total, depositAmount, bonus, withdrawable, commission, rewards, rewardsTransferSuccess, rewardsTransferInProgress, isRefreshing, isKycDone])
 
   const OtherBalanceSection = useMemo(() => {
     return (
@@ -697,44 +718,71 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     </View>
   ), [isDark, total])
 
+  const snapPoints = useMemo(() => {
+    if (isLoading && !isRefreshing) {
+      return [
+        120,
+        Device.screenHeight - HEADER_HEIGHT,
+      ]
+    }
+    return [
+      Device.screenHeight - (cashBalanceSectionHeight + HEADER_HEIGHT),
+      Device.screenHeight - HEADER_HEIGHT,
+    ]
+  }, [cashBalanceSectionHeight, isLoading, isRefreshing])
+
+  const renderItem = useCallback(({ item }) => {
+    switch (item) {
+      case 'BANNERS':
+        return cashierBanners?.length ? (
+          <TinyCarouselReanimated
+            items={cashierBanners}
+            from={'CashierMain'}
+            showHowToPlay={false}
+            showLb={false}
+            paginationStyle={styles.PaginationStyle}
+          />
+        ) : null
+      case 'FTD':
+        return (
+          <Animated.View style={ftdAnimatedStyle}>
+            <FTDBonusTileView />
+          </Animated.View>
+        )
+      case 'PENDING_BONUS':
+        return PendingBonusSection
+      case 'OTHER_BALANCE':
+        return OtherBalanceSection
+      case 'OTHER_SECTION':
+        return OthersSection
+      case 'FOOTER_IMAGE':
+        return <CustomImage source={images.image_cashier_footer} style={styles.FooterImage} />
+      case 'LOADING':
+        return <LoaderOthers />
+      default:
+        return null
+    }
+  }, [cashierBanners])
+
   return (
     <View style={styles.Container}>
       {CashierHeader}
-      {isLoading && !isRefreshing ? (
-        <Loader />
-      ) : (
-        <View style={styles.ContentContainer}>
-          {CashBalanceSection}
-          <ScrollView
-            refreshControl={<RefreshControl onTouchStart={() => { setIsAboutToRefresh(true) }} onTouchEnd={() => setIsAboutToRefresh(false)} refreshing={isRefreshing} onRefresh={onRefresh} tintColor={Device.isIOS ? colors.palette.white : colors.palette.transparent}/>}
+      <View style={styles.ContentContainer}>
+        {(isLoading && !isRefreshing) ? <Loader /> : CashBalanceSection}
+        <BottomSheet
+          snapPoints={snapPoints}
+          animatedIndex={scrollY}
+          handleIndicatorStyle={styles.HandleIndicatorStyle}
+          ref={bottomSheetRef}
+        >
+          <BottomSheetFlatList
             showsVerticalScrollIndicator={false}
-            scrollEventThrottle={16}
-            onScroll={onScroll}
-          >
-            <Animated.View style={[styles.BottomCard, bottomViewStyle]}>
-              {
-                cashierBanners?.length ? (
-                  <TinyCarouselReanimated
-                    items={cashierBanners}
-                    from={'CashierMain'}
-                    showHowToPlay={false}
-                    showLb={false}
-                    paginationStyle={styles.PaginationStyle}
-                  />
-                ) : null
-              }
-              <Animated.View style={ftdAnimatedStyle}>
-                <FTDBonusTileView />
-              </Animated.View>
-              {PendingBonusSection}
-              {OtherBalanceSection}
-              {OthersSection}
-              <CustomImage source={images.image_cashier_footer} style={styles.FooterImage} />
-              <View style={styles.PaddingBottom} />
-            </Animated.View>
-          </ScrollView>
-        </View>
-      )}
+            contentContainerStyle={styles.BottomSheetListContentContainerStyle}
+            renderItem={renderItem}
+            data={(isLoading && !isRefreshing) ? CASHIER_LOADING_SECTIONS : CASHIER_SECTIONS}
+          />
+        </BottomSheet>
+      </View>
     </View>
   )
 })

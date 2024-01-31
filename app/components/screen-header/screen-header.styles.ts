@@ -2,6 +2,8 @@ import { ImageStyle, Insets, StyleSheet, TextStyle, ViewStyle } from 'react-nati
 import { Device } from '@utils'
 import { fonts } from '@theme'
 
+export const HEADER_HEIGHT = (Device.isIOS ? 44 : 50) + Device.statusBarHeight
+
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
     borderBottomWidth: 0,
@@ -9,7 +11,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     borderBottomColor: Device.isSchool ? colors.palette.grey4E4 : colors.palette.white,
     backgroundColor: colors.headerColor,
     paddingTop: Device.statusBarHeight,
-    height: (Device.isIOS ? 44 : 50) + Device.statusBarHeight,
+    height: HEADER_HEIGHT,
   } as ViewStyle,
 
   IosModalContainer: {

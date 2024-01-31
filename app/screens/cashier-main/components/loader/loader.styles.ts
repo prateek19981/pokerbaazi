@@ -14,4 +14,12 @@ export const styles = StyleSheet.create({
     marginVertical: 8,
   } as ViewStyle,
 
+  ShimmerPlaceholderOthers: {
+    marginTop: 20,
+    height: 72,
+    width: Device.screenWidth - 40,
+    marginHorizontal: 20,
+    borderRadius: 12,
+  } as ViewStyle,
+
 })
