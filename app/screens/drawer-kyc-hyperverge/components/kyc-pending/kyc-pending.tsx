@@ -75,16 +75,14 @@ export const KycPending: React.FunctionComponent<KycPendingProps> = observer((pr
         <CustomText style={styles.ProceedButtonText}>{'Meanwhile, Go To Cash Games'}</CustomText>
         <CustomImage source={images['image_kyc_arrow_down']} style={styles.ArrowIcon} />
       </CustomTouchableOpacity>
-      {isTakingLonger && (
-        <CustomTouchableOpacity
-          onPress={() => {
-            deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
-          }}
-          style={styles.ContactButton}
-        >
-          <CustomText style={styles.ContactButtonText}>{'Contact Us'}</CustomText>
-        </CustomTouchableOpacity>
-      )}
+      <CustomTouchableOpacity
+        onPress={() => {
+          deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
+        }}
+        style={styles.ContactButton}
+      >
+        <CustomText style={styles.ContactButtonText}>{'Contact Us'}</CustomText>
+      </CustomTouchableOpacity>
     </CustomScrollView>
   )
 })
