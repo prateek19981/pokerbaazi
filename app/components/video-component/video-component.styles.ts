@@ -2,6 +2,15 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
+export const GRADIENT_COLORS = [
+  colors.palette.blackTransparent,
+  colors.palette.blackTransparent,
+  colors.palette.grey0A,
+  colors.palette.grey0A,
+  colors.palette.black1619,
+  colors.palette.black1619,
+  colors.palette.black1619
+]
 export const styles = StyleSheet.create({
   ShareContainer: {
     position: 'absolute',
@@ -41,11 +50,11 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   OverlayDescriptionContainer: {
     position: 'absolute',
-    bottom: 10,
+    bottom: 8,
     width: '100%',
     flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 10
+    alignItems: 'flex-end',
+    paddingHorizontal: 10,
   } as ViewStyle,
   PlayIconTouchableContainer: {
     ...StyleSheet.absoluteFillObject,
@@ -54,7 +63,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   GradientBackground: {
     position: 'absolute',
-    height: 46,
+    height: '50%',
     bottom: 0,
     right: 0,
     left: 0,
@@ -84,6 +93,7 @@ export const styles = StyleSheet.create({
   DurationStyle: {
     backgroundColor: colors.palette.black00,
     color: colors.palette.whiteFF,
+    overflow: 'hidden',
     paddingHorizontal: 4,
     borderRadius: 4,
     textAlignVertical: 'center'
@@ -98,20 +108,26 @@ export const styles = StyleSheet.create({
     width: 224,
     borderRadius: 8,
     marginRight: 10,
-    overflow: 'hidden'
+    overflow: 'hidden',
+    borderColor: colors.palette.grey353,
+    borderWidth: 0.5,
   } as ViewStyle,
   VideoVerticalContainer: {
     height: (Device.windowWidth - 32) * 9 / 16,
     width: Device.windowWidth - 32,
     borderRadius: 8,
     marginTop: 16,
-    overflow: 'hidden'
+    overflow: 'hidden',
+    borderColor: colors.palette.grey353,
+    borderWidth: 0.5,
   } as ViewStyle,
   ShortsContainer: {
     height: 213,
     width: 120,
     borderRadius: 8,
     marginRight: 10,
+    borderColor: colors.palette.grey353,
+    borderWidth: 0.5,
     overflow: 'hidden'
   } as ViewStyle,
   ShortsPlayingContainer: {
@@ -119,18 +135,24 @@ export const styles = StyleSheet.create({
     width: Device.windowWidth,
     borderRadius: 8,
     marginRight: 10,
+    borderColor: colors.palette.grey353,
+    borderWidth: 0.5,
     overflow: 'hidden'
   } as ViewStyle,
   CarouselContainer: {
     aspectRatio: 1.7,
     width: Device.windowWidth,
     overflow: 'hidden',
+    borderColor: colors.palette.grey353,
+    borderWidth: 0.5,
   } as ViewStyle,
   SubSeriesContainer: {
     height: 140,
     width: 140,
     borderRadius: 8,
     marginRight: 10,
+    borderColor: colors.palette.grey353,
+    borderWidth: 0.5,
     overflow: 'hidden'
   } as ViewStyle,
 

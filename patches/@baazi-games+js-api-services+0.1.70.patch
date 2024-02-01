@@ -1,6 +1,6 @@
 diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data.ts
 new file mode 100644
-index 0000000..834093a
+index 0000000..08d7a8d
 --- /dev/null
 +++ b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data.ts
 @@ -0,0 +1,123 @@
@@ -80,7 +80,7 @@ index 0000000..834093a
 +       subTitle: item?.sub_title,
 +       description: item?.description,
 +       sectionType: item?.section_type,
-+       isFlattened: item?.is_flattened || true,
++       isFlattened: item?.is_flattened,
 +       subSeries: item?.sub_series ? transformSeries(item?.sub_series) : [],
 +       subSeriesType: item?.sub_series_type,
 +       banners: item?.banners ? transformBanners(item?.banners) : [],

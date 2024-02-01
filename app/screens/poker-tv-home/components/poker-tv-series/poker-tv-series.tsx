@@ -66,6 +66,7 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
             thumbnail: { uri: item?.thumbnailUrl || PLACEHOLDER_THUMBNAIL },
             duration: item?.videoDuration,
             showProgress: true,
+            showPlayIcon: true,
             progress: item?.percentageCompleted || 0,
             onOverlayPress: () => {
               navigation.navigate('PokerTvVideoDetails', { video: item, sectionId, sectionTitle, subSeriesId })
@@ -79,7 +80,7 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
   )
 }
 
-const SeriesList = ({ series = [], collapsedSeriesTitle, sectionTitle = '', sectionId = 0, tab }) => {
+const SeriesList = ({ series = [], collapsedSeriesTitle, sectionTitle = '', isCategory = false, sectionId = 0, tab }) => {
   const navigation = useNavigation()
   const store = useStores()
   const navigateToVideoListing = (index:number, viewAllPressed = false) => {
@@ -103,7 +104,7 @@ const SeriesList = ({ series = [], collapsedSeriesTitle, sectionTitle = '', sect
 
   return (
     <>
-      <PokerTvSectionHeader titleType={TITLE_TYPE.subTitle} tab={tab} sectionTitle={sectionTitle} headerTitle={collapsedSeriesTitle} navigateTo={navigateToVideoListing(0)}/>
+      <PokerTvSectionHeader titleType={TITLE_TYPE.subTitle} tab={tab} sectionTitle={sectionTitle} headerTitle={isCategory ? sectionTitle : collapsedSeriesTitle} navigateTo={navigateToVideoListing(0)}/>
       <ScrollView style={styles.ListContainer} contentContainerStyle={styles.ListContentContainer} showsHorizontalScrollIndicator={false} horizontal={true}>
         {series?.map((item, index) => {
           return (
@@ -112,10 +113,10 @@ const SeriesList = ({ series = [], collapsedSeriesTitle, sectionTitle = '', sect
             overlay={{
               title: item?.title,
               thumbnail: { uri: item?.thumbnailUrl || PLACEHOLDER_THUMBNAIL },
-              numberOfVideos: item?.type === 'videos' ? item?.videos?.length : item?.shorts?.length,
+              numberOfVideos: isCategory ? 0 : item?.type === 'videos' ? item?.videos?.length : item?.shorts?.length,
               onOverlayPress: navigateToVideoListing(index)
             }}
-            type={'sub-series'}
+            type = {'sub-series'} // 'shorts-list' if using category like figma. but that is not 1:1
             plotlineTestId={index === 0 ? `${tab}-${sectionTitle}-${index}` : ''}
           />
           )
@@ -184,7 +185,7 @@ export const SeriesHeader = ({ title, imageUrl, activeList, onButtonPress, showB
   return (
     <CustomView style={styles.SeriesHeader}>
       <CustomView style={styles.TitleContainer}>
-        <CustomText testID={`${tab}-${title}`} style={styles.Title}>{title}</CustomText>
+        <CustomText testID={`${tab}-${title}`} numberOfLines={1} ellipsizeMode='tail' style={styles.Title}>{title}</CustomText>
         {showButtons && (
           <CustomView style={styles.ButtonsContainer}>
             {SeriesButtons?.map((button) => (
@@ -236,13 +237,13 @@ export const PokerTvSeries = ({ item, tab }) => {
       return <></>
     }
   }
-
   const isFlattened = item?.subSeries.length === 1 || item?.isFlattened
   const seriesData = isFlattened ? item?.subSeries?.slice(1) : item?.subSeries
+  const isCategory = !isFlattened
 
   return (
     <>
-      {seriesData?.length ? (
+      {seriesData?.length && !isCategory ? (
         <>
           <SeriesHeader
             title={item?.title}
@@ -258,7 +259,7 @@ export const PokerTvSeries = ({ item, tab }) => {
       )}
        {item?.isFlattened ? renderList(item?.subSeries, seriesData?.length) : <></>}
        {item?.isFlattened && seriesData?.length ? <CustomView style={styles.Gap} /> : <></>}
-      {seriesData?.length ? <SeriesList tab={tab} collapsedSeriesTitle={item?.subTitle || item?.title} sectionTitle={item?.title} series={seriesData} sectionId={item.id} /> : <></>}
+      {seriesData?.length ? <SeriesList tab={tab} isCategory={isCategory} collapsedSeriesTitle={ item?.subTitle || item?.title} sectionTitle={item?.title} series={seriesData} sectionId={item.id} /> : <></>}
     </>
   )
 }

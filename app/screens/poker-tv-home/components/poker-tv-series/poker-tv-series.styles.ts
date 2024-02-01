@@ -36,6 +36,9 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center'
   },
+  // SectionContainer: { marginBottom: 20 },
+  // TitleContainer: { flex: 1, marginTop: 10 },
+  // Title: { flex: 1, color: colors.palette.white, fontSize: 16, fontFamily: fonts.medium },
   ButtonsContainer: { flexDirection: 'row' },
   LeftButton: { marginTop: 16, marginRight: 16 },
   RightButton: { marginTop: 16 },

@@ -1,7 +1,7 @@
 import React, { useRef, memo } from 'react'
 import { ActivityIndicator, Image, View, ViewProps } from 'react-native'
 import { CustomImage, CustomText, CustomTouchableOpacity, CustomView } from '@components'
-import { styles } from './video-component.styles'
+import { styles, GRADIENT_COLORS } from './video-component.styles'
 import LinearGradient from 'react-native-linear-gradient'
 import { images } from '@utils'
 import { colors } from '@theme'
@@ -97,8 +97,8 @@ const Overlay = (props: OverlayProps) => {
   return (
     <CustomTouchableOpacity activeOpacity={overlayPressOpacity} style={styles.AbsoluteFillObject} onPress={onOverlayPress && onOverlayPress}>
       <Image source={thumbnail} resizeMode="stretch" style={styles.ThumbnailImage} />
-      <LinearGradient colors={[colors.palette.blackTransparent, colors.palette.grey0A, colors.palette.black1619]} style={styles.GradientBackground} />
       <PlayIconCenter show={showPlayIcon}/>
+      <LinearGradient colors={GRADIENT_COLORS} style={styles.GradientBackground}/>
       <LoadingIcon show={showLoadingIndicator}/>
       <View style={styles.OverlayDescriptionContainer}>
         <CustomText numberOfLines={2} ellipsizeMode="tail" style={[styles.TitleStyle, titleStyle]}>
