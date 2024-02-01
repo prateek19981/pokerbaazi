@@ -3,37 +3,25 @@ import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { styles } from './my-bad-beats.styles'
-import {
-  CustomImageBackground,
-  CustomLottieView,
-  CustomText,
-  CustomTouchableOpacity,
-  CustomVideo,
-  Icon,
-} from '@components'
+import { CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity, CustomVideo, Icon } from '@components'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import {
-  PLOTLINE_EVENTS,
-  animateTiming,
-  images,
-  trackPlotlineEvent,
-  TRACK_EVENTS,
-  trackEventCleverTapWithJustExtraParams,
-} from '@utils'
+import { images, PLOTLINE_EVENTS, TRACK_EVENTS, trackEventCleverTapWithJustExtraParams, trackPlotlineEvent } from '@utils'
 import { Sentry } from '@baazi-games/rn-services-sentry'
 import { useNavigation } from '@react-navigation/native'
 import { AnimatedNumberWithImagesComponent } from '../animated-numbers-with-images'
 import { GIVEN_NUMBER_IMAGES, RECIEVED_NUMBER_IMAGES } from '../../bad-beat-counter.constants'
-import Animated, { useAnimatedStyle, useSharedValue, Easing } from 'react-native-reanimated'
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { BadBeatType } from '../bad-beat-hand-list-header/bad-beat-hand-list-header'
 import { Lotties } from '@assets'
+import { parseBool } from '@baazi-games/js-common-utils'
 
 interface MyBadBeatProps {}
 
 const UnlockAnimationLottieView = ({ onLottiePlayed, totalBadBeatsGiven, totalBadBeatsReceived }) => {
-  const shouldAutoPlayLottie = totalBadBeatsGiven || totalBadBeatsReceived
-  const textFadeOutValue = useSharedValue(1)
+  const shouldAutoPlayLottie = parseBool(totalBadBeatsGiven || totalBadBeatsReceived)
+
+  const textFadeOutValue = useSharedValue(1, true)
   const textFadeOutStyle = useAnimatedStyle(() => {
     return {
       opacity: textFadeOutValue.value,
@@ -41,11 +29,9 @@ const UnlockAnimationLottieView = ({ onLottiePlayed, totalBadBeatsGiven, totalBa
   }, [])
 
   useEffect(() => {
-    (async () => {
-      if (shouldAutoPlayLottie) {
-        await animateTiming(textFadeOutValue, 0, { duration: 5000, easing: Easing.linear })
-      }
-    })()
+    if (shouldAutoPlayLottie) {
+      textFadeOutValue.value = withTiming(0, { duration: 2000, easing: Easing.linear })
+    }
   }, [shouldAutoPlayLottie])
 
   return (

@@ -1,11 +1,11 @@
-import { FunctionComponent, useEffect } from 'react'
+import { FunctionComponent, useEffect, useMemo } from 'react'
 import { View } from 'react-native'
 import React, { observer } from 'mobx-react-lite'
 import { styles } from './showdown-hands.styles'
 import { CustomImageBackground, CustomText, ReanimatedCustomImage } from '@components'
-import { animateTiming, images, convertNumberToCommasKLC } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { translate } from '@translate'
-import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated from 'react-native-reanimated'
 import { useStores } from '@models'
 import { TEXT_SIZE_THRESHOLD } from '@constants'
 
@@ -15,49 +15,38 @@ interface BadBeatShowdownHandsProps {
 
 export const BadBeatShowdownHands: FunctionComponent<BadBeatShowdownHandsProps> = observer((props) => {
   const store = useStores()
-  const rotateCircle = useSharedValue(0)
-  const textOpacity = useSharedValue(0)
-  const numberOfShowdownsOpacity = useSharedValue(0)
   const { totalShowdownHands, badBeatCommonModalVisibility } = store.BadBeatCounterStore
 
   const { handleContinueAnimation } = props
 
-  const rotateStyle = useAnimatedStyle(() => {
-    const rotate = interpolate(rotateCircle.value, [0, 1], [-150, 0])
-    const opacity = interpolate(rotateCircle.value, [0, 1], [0, 1])
+  const rotateStyle = useMemo(() => {
     return {
-      transform: [{ rotate: `${rotate}deg` }],
-      opacity,
+      opacity: !badBeatCommonModalVisibility.visible ? 1 : 0,
+    }
+  }, [badBeatCommonModalVisibility.visible])
+
+  const zoomInStyle = useMemo(() => {
+    return {
+      transform: [{ scale: !badBeatCommonModalVisibility.visible ? 1 : 0 }],
     }
   }, [])
 
-  const zoomInStyle = useAnimatedStyle(() => {
+  const textStyle = useMemo(() => {
     return {
-      transform: [{ scale: rotateCircle.value }],
+      opacity: !badBeatCommonModalVisibility.visible ? 1 : 0,
     }
-  })
+  }, [badBeatCommonModalVisibility.visible])
 
-  const textStyle = useAnimatedStyle(() => {
+  const numberOfShowdownTextStyle = useMemo(() => {
     return {
-      opacity: textOpacity.value,
+      opacity: !badBeatCommonModalVisibility.visible ? 1 : 0,
     }
-  })
-
-  const numberOfShowdownTextStyle = useAnimatedStyle(() => {
-    return {
-      opacity: numberOfShowdownsOpacity.value,
-    }
-  })
+  }, [badBeatCommonModalVisibility.visible])
 
   useEffect(() => {
-    (async () => {
-      if (!badBeatCommonModalVisibility.visible) {
-        await animateTiming(textOpacity, 1, { duration: 700, easing: Easing.linear })
-        animateTiming(numberOfShowdownsOpacity, 1, { duration: 900, easing: Easing.linear })
-        animateTiming(rotateCircle, 1, { duration: 700, easing: Easing.linear })
-        handleContinueAnimation?.()
-      }
-    })()
+    if (!badBeatCommonModalVisibility.visible) {
+      handleContinueAnimation?.()
+    }
   }, [badBeatCommonModalVisibility])
 
   return (

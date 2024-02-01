@@ -12,6 +12,8 @@ interface BadBeatHandListHeaderProps {
   selected: BadBeatType
 }
 
+const uri = images.video_bad_beat_header_anim.uri
+
 export const BadBeatHandListHeader: React.FC<BadBeatHandListHeaderProps> = ({ onGivenPress, onReceivedPress, selected = 'given' }) => {
   const isGivenSelected = selected === 'given'
   const receivedImage = !isGivenSelected ? 'image_bad_beat_received_sel' : 'image_bad_beat_received_unsel'
@@ -22,7 +24,7 @@ export const BadBeatHandListHeader: React.FC<BadBeatHandListHeaderProps> = ({ on
 
   return (
     <View style={styles.Main}>
-      <CustomVideo playInBackground={true} useTextureView={false} disableFocus={true} resizeMode={ResizeMode.COVER} source={{ uri: images.video_bad_beat_header_anim }} shouldPlay isLooping style={styles.VideoPlayer} sendVideoProgressEvent={false} />
+      <CustomVideo playInBackground={true} useTextureView={false} disableFocus={true} resizeMode={ResizeMode.COVER} source={{ uri }} shouldPlay isLooping style={styles.VideoPlayer} sendVideoProgressEvent={false} />
       <Pressable style={styles.ImageContainer} onPress={onGivenPress}>
         <CustomImage resizeMode="contain" source={images[givenImage]} style={givenImageStyle} />
       </Pressable>
