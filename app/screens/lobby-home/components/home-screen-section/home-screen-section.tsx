@@ -2,7 +2,6 @@ import React, { memo, useMemo } from 'react'
 import { View } from 'react-native'
 
 import {
-  LeaderboardWinnings,
   MissionsHomeProgressCard,
   PersonalisedTargetsHomeScreenTile,
   RecentlyPlayedGames,
@@ -30,7 +29,7 @@ export interface HomeScreenSectionProps {
   appSessionCount?: number
 }
 
-const HomeScreenSectionComponent = (props:HomeScreenSectionProps) => {
+const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
   const { section, sectionIndex, homeConfig, navigateTo, homeBanners, appLanguage, appSessionCount = 100 } = props
 
   const homeConfigTheme = homeConfig?.theme?.lightTheme
@@ -54,7 +53,6 @@ const HomeScreenSectionComponent = (props:HomeScreenSectionProps) => {
 
   if (section.key) {
     switch (section.key) {
-
       case HOME_SECTIONS.COPYRIGHT:
         return (
           <View key={itemKey} style={styles.SectionContainer}>
@@ -76,14 +74,13 @@ const HomeScreenSectionComponent = (props:HomeScreenSectionProps) => {
           />
         )
       case HOME_SECTIONS.LEADERBOARDS:
-        return <HomeScreenLeaderboard key={itemKey} HeaderComponent={HeaderComponent} containerStyle={[styles.SectionContainer, styles.SectionContainerLeaderboard]} />
-
-      case HOME_SECTIONS.LEADERBOARD_WINNINGS :
         if (appSessionCount > 2) {
           return (
-            <View key={`section-${section.key}-${sectionIndex}`} style={styles.SectionContainer}>
-              <LeaderboardWinnings type={'home'} />
-            </View>
+            <HomeScreenLeaderboard
+              key={itemKey}
+              HeaderComponent={HeaderComponent}
+              containerStyle={[styles.SectionContainer, styles.SectionContainerLeaderboard]}
+            />
           )
         }
         return null
@@ -92,10 +89,18 @@ const HomeScreenSectionComponent = (props:HomeScreenSectionProps) => {
         return <MissionsHomeProgressCard key={itemKey} HeaderComponent={HeaderComponent} containerStyle={styles.SectionContainer} />
 
       case HOME_SECTIONS.PERSONALISED_TARGET:
-        return <PersonalisedTargetsHomeScreenTile key={itemKey} HeaderComponent={HeaderComponent} containerStyle={styles.SectionContainer} />
+        return (
+          <PersonalisedTargetsHomeScreenTile key={itemKey} HeaderComponent={HeaderComponent} containerStyle={styles.SectionContainer} />
+        )
 
       case HOME_SECTIONS.RECENTLY_PLAYED:
-        return <RecentlyPlayedGames key={itemKey} HeaderComponent={HeaderComponent} containerStyle={[styles.SectionContainer, styles.SectionContainerRecentlyPlayed]} />
+        return (
+          <RecentlyPlayedGames
+            key={itemKey}
+            HeaderComponent={HeaderComponent}
+            containerStyle={[styles.SectionContainer, styles.SectionContainerRecentlyPlayed]}
+          />
+        )
 
       case HOME_SECTIONS.KYC:
         return (
@@ -125,7 +130,7 @@ const HomeScreenSectionComponent = (props:HomeScreenSectionProps) => {
         return <UpdateUsernameBanner key={itemKey} containerStyle={[styles.SectionContainer, section.sectionStyle]} />
 
       default:
-        if ((homeBanners[section.itemsKey]?.length) || section.force) {
+        if (homeBanners[section.itemsKey]?.length || section.force) {
           return (
             <View key={itemKey} style={[styles.SectionContainer, section.sectionStyle]}>
               {HeaderComponent}

@@ -15,7 +15,7 @@ export const LeaderboardCarouselItem: React.FC<LeaderboardCarouselItemProps> = (
   onPress,
 }) => (
   <CustomShadowedView>
-    <CustomTouchableOpacity style={styles.Container} disabled={!isActive} onPress={onPress}>
+    <CustomTouchableOpacity style={styles.Container} disabled={isActive} onPress={onPress}>
       {!isActive && (
         <View style={styles.UpcomingTag}>
           <CustomText style={styles.UpcomingText}>UPCOMING</CustomText>

@@ -33,7 +33,7 @@ const dropDownData = [
   {
     title: 'Leaderboards',
     IconName: 'lobby-drawer-leaderboard',
-    navigateTo: 'CashLeaderboards',
+    navigateTo: 'Leaderboards',
     navigationParams: {
       screen: 'Cash',
       goBackRoute: 'HomeCashGames',

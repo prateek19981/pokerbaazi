@@ -3,7 +3,7 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
   Container: {
-    borderRadius: 22,
+    borderRadius: 8,
     borderWidth: 1.2,
     borderColor: colors.palette.greenD81,
     backgroundColor: colors.palette.white,
@@ -46,7 +46,7 @@ export const styles = StyleSheet.create({
   },
   UpcomingTag: {
     backgroundColor: colors.palette.greenD81,
-    borderTopLeftRadius: 8,
+    borderTopLeftRadius: 6,
     borderBottomRightRadius: 8,
     position: 'absolute',
     top: 0,

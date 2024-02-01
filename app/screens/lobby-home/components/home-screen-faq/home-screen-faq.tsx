@@ -40,7 +40,7 @@ export const HomeScreenFaq: React.FunctionComponent<HomeScreenFaqProps> = observ
         <Icon name={'more-arrow'} style={[styles.ExpandIcon, transformStyle]} size={16} color={isDark ? palette.white : palette.blue04}/>
       </View>
     )
-  }, [isDark])
+  }, [isDark, faqConfig])
 
   const renderContent = useCallback((section: ObjectType, index: number, isActive: boolean) => {
     const borderBottomWidth = isActive && index !== faqConfig?.faq?.length - 1 ? 1 : 0
@@ -49,7 +49,7 @@ export const HomeScreenFaq: React.FunctionComponent<HomeScreenFaqProps> = observ
         <CustomFastText style={styles.AnswerText}>{section.content}</CustomFastText>
       </View>
     )
-  }, [isDark])
+  }, [isDark, faqConfig])
 
   const updateSections = (indexes: number[]) => {
     try {

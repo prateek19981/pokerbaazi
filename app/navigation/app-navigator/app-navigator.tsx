@@ -237,13 +237,9 @@ const LobbyStackNavigator = !Device.isFull
             <LobbyStack.Screen name="CashierAddCashMethod" component={Screens.CashierAddCashMethod} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="BrowserView" component={Screens.BrowserView} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="DrawerMyCareer" component={Screens.LobbyGameProfile} options={styles.mainScreenConfig} />
-            {/* <LobbyStack.Screen name='Leaderboards' component={Screens.Leaderboards} options={styles.mainScreenConfig}/> */}
             <LobbyStack.Screen name="Leaderboards" component={Screens.CashLeaderboardsHome} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="LeaderboardGameDashboard" component={Screens.LeaderboardGameDashboard} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="LeaderboardList" component={Screens.LeaderboardList} options={styles.mainScreenConfig} />
-            {/* IGNORE COMMENT WILL UPDATE BEFORE FINAL PR */}
-            {/* <LobbyStack.Screen name="CashLeaderboards" component={Screens.LeaderboardDashboard.cashLeaderboard} options={styles.mainScreenConfig} />
-            <LobbyStack.Screen name="AllLeaderboards" component={Screens.AllLeaderboards} options={styles.mainScreenConfig} /> */}
             <LobbyStack.Screen name="MyLeaderboards" component={Screens.MyLeaderboard} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="TournamentLeaderboard" component={Screens.TournamentLeaderboardTab} options={styles.mainScreenConfig} />
             <LobbyStack.Screen name="LeaderboardInfo" component={Screens.LeaderboardInfo} options={styles.mainScreenConfig} />

@@ -29,7 +29,7 @@ const leaderboardInfo = {
   LEADERBOARD_VIEW_ALL: {
     key: 'LEADERBOARD_VIEW_ALL',
     subTitle: 'View All Leaderboards',
-    navigateTo: 'CashLeaderboards',
+    navigateTo: 'LeaderboardGameDashboard',
     navigationParams: { listType: LEADERBOARD_TABS.cashGames.name },
     imageSource: images.image_leaderboard_background_green,
   },
