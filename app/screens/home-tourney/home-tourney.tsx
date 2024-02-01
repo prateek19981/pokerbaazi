@@ -52,7 +52,7 @@ const dropDownData = [
   },
   {
     title: 'Leaderboards',
-    IconName: 'lobby-drawer-leaderboard',
+    IconName: 'tournament-leaderboard',
     navigateTo: 'TournamentLeaderboard',
     navigationParams: { listType: LEADERBOARD_TABS.tournaments.name, uri: '', screen: 'Tournament', goBackRoute: null, goBackRouteParams: null },
   },

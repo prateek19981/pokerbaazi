@@ -6,11 +6,13 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.greyF2,
   },
   FilterContainer: {
-    paddingVertical: 16,
+    paddingVertical: 18,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     backgroundColor: colors.palette.greyF2,
+    marginHorizontal: -16,
+    paddingHorizontal: 16,
   },
   ListContainer: {
     paddingHorizontal: 16,

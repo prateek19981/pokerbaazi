@@ -576,7 +576,8 @@ export const LeaderboardModel = types
     howItWorks: '',
     pointCriteria: 'coins',
     userEarningDetails: {
-      totalEarnings: 0
+      // Note: keep it as a string value because a loading check is based on data type of this variable
+      totalEarnings: '',
     },
     winningLedger: { totalRecords: 0, list: [] },
     ledgerItemsOffset: 0,

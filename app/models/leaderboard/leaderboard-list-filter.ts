@@ -191,8 +191,8 @@ export const LeaderboardListFilterModel = types
       })
     },
     filterLeaderboards: (data: any = []) => {
-      const promotion = data[self.filterData.activeIndex]
-
+      const promotionIndex = self.getActivePromotion(data) ?? 0
+      const promotion = data?.[promotionIndex]
       if (promotion?.leaderboardGroup?.length) {
         return promotion.leaderboardGroup
           .filter((item) => {

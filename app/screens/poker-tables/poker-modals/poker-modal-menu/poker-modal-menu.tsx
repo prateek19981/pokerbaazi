@@ -460,7 +460,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         {PokerGameUtils.showMenuLeaderboard(gameState) ? (
           <CustomTouchableOpacity onPress={onLeaderboardPress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
-            <Icon name={'lobby-drawer-leaderboard'} color={colors.palette.white} size={20} />
+            <Icon name={'cash-leaderboard'} color={colors.palette.white} size={20} />
             <CustomText style={styles.MenuItemText}>Leaderboards</CustomText>
           </CustomTouchableOpacity>
         ) : null}

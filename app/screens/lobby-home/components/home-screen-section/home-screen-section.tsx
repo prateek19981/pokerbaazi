@@ -26,11 +26,10 @@ export interface HomeScreenSectionProps {
   navigateTo: FunctionType
   homeBanners: any
   appLanguage: any
-  appSessionCount?: number
 }
 
 const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
-  const { section, sectionIndex, homeConfig, navigateTo, homeBanners, appLanguage, appSessionCount = 100 } = props
+  const { section, sectionIndex, homeConfig, navigateTo, homeBanners, appLanguage } = props
 
   const homeConfigTheme = homeConfig?.theme?.lightTheme
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
@@ -74,16 +73,13 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
           />
         )
       case HOME_SECTIONS.LEADERBOARDS:
-        if (appSessionCount > 2) {
-          return (
-            <HomeScreenLeaderboard
-              key={itemKey}
-              HeaderComponent={HeaderComponent}
-              containerStyle={[styles.SectionContainer, styles.SectionContainerLeaderboard]}
-            />
-          )
-        }
-        return null
+        return (
+          <HomeScreenLeaderboard
+            key={itemKey}
+            HeaderComponent={HeaderComponent}
+            containerStyle={[styles.SectionContainer, styles.SectionContainerLeaderboard]}
+          />
+        )
 
       case HOME_SECTIONS.MISSIONS:
         return <MissionsHomeProgressCard key={itemKey} HeaderComponent={HeaderComponent} containerStyle={styles.SectionContainer} />

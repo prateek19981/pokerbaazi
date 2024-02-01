@@ -36,7 +36,7 @@ const customProps = {
 const dropDownData = [
   {
     title: 'Leaderboards',
-    IconName: 'lobby-drawer-leaderboard',
+    IconName: 'cash-leaderboard',
     navigateTo: 'Leaderboards',
     navigationParams: { screen: 'Cash', goBackRoute: 'HomePrivateGames', goBackRouteParams: null },
   },

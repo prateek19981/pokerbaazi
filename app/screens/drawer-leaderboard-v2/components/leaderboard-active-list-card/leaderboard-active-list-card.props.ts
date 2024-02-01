@@ -10,4 +10,5 @@ export interface LeaderboardActiveListCardProps {
   interval: string
   paidPlaces?: number
   onPress: () => void
+  tooltipVisible?: boolean
 }

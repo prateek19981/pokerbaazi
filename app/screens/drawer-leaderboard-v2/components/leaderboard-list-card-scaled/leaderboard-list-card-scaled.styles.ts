@@ -114,7 +114,7 @@ export const makeStyles = (colors: any, stake: string) =>
 
     BadgeRank: {
       height: 17 * Device.tableScale,
-      width: 55,
+      width: 60,
       paddingVertical: 2.5,
       backgroundColor: colors.palette.greyD9,
       alignItems: 'center',

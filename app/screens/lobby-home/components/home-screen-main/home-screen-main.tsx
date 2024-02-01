@@ -253,7 +253,6 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
           navigateTo={navigateTo}
           homeBanners={fullHomeConfig.homeBanners}
           appLanguage={appLanguage}
-          appSessionCount={appSessionCount}
         />
         {item.plotlineWidgetOnBottom && <CustomPlotlineWidget testID={`${item?.itemsKey}_bottom`} />}
       </>

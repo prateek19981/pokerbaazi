@@ -166,9 +166,10 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
     } as TextStyle,
     Button: {
       height: 35,
-      width: '100%',
+      width: '92%',
       position: 'absolute',
       bottom: 0,
+      right: 0,
       borderBottomRightRadius: 16,
       alignItems: 'center',
       justifyContent: 'center',

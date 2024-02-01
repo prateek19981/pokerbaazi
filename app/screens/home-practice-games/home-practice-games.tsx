@@ -25,7 +25,7 @@ export interface HomePracticeGamesProps {
 const customProps = {
   title: Device.isFull ? 'Freerolls & Practice' : 'Free Games',
   dropDownHeight: Device.isFull ? 180 : 90,
-  dropDownWidth: Device.isFull ? 230 : 180,
+  dropDownWidth: Device.isFull ? 205 : 180,
 }
 
 const dropDownData = [
@@ -43,7 +43,7 @@ const dropDownData = [
   },
   {
     title: 'Leaderboards',
-    IconName: 'lobby-drawer-leaderboard',
+    IconName: 'cash-leaderboard',
     navigateTo: 'Leaderboards',
     navigationParams: { goBackRoute: null, goBackRouteParams: null }
   },

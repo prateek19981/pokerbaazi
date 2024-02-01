@@ -47,24 +47,29 @@ export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> =
   }, [selectedStakeLeaderboardData])
 
   const onFilterChange = (filter: string) => {
-    const eventName = gameType === "texas" ? TRACK_EVENTS.CASH_LEADERBOARDS_HOLDEM_CLICKED : TRACK_EVENTS.CASH_LEADERBOARDS_PLO_CLICKED
+    const eventName = gameType === 'texas' ? TRACK_EVENTS.CASH_LEADERBOARDS_HOLDEM_CLICKED : TRACK_EVENTS.CASH_LEADERBOARDS_PLO_CLICKED
     trackEventCleverTap(eventName, store.AuthStore, { stakes: filter }, true)
     setSelectedStake(filter)
   }
 
   const handlePress = (item, type: 'active' | 'recent' | 'upcoming') => {
-    const eventName = type === "active" ? TRACK_EVENTS.ACTIVE_LEADERBOARD_CLICKED : (type === "recent" ? TRACK_EVENTS.RECENTLY_PLAYED_LEADERBOARD_CLICKED : TRACK_EVENTS.UPCOMING_LEADERBOARD_CLICKED)
+    const eventName =
+      type === 'active'
+        ? TRACK_EVENTS.ACTIVE_LEADERBOARD_CLICKED
+        : type === 'recent'
+          ? TRACK_EVENTS.RECENTLY_PLAYED_LEADERBOARD_CLICKED
+          : TRACK_EVENTS.UPCOMING_LEADERBOARD_CLICKED
     const { text, isIntervalActive, leaderboardDate, finished = false, isAfterStartTime } = getLeaderboardDetails(item)
     const { stakesGroup = 'micro' } = item
 
-    const gameType = item.gameType === "texas" ? "holdem" : "plo"
+    const gameType = item.gameType === 'texas' ? 'holdem' : 'plo'
     trackEventCleverTap(eventName, store.AuthStore, { stakes: stakesGroup, mini_game_type: gameType }, true)
 
     navigation.navigate('LeaderboardInfo', {
       ...item,
       gameFormat: item.gameType,
       gameType: 'cash',
-      promotionType: type === "recent" ? 'myLeaderboard' : activePromotionType,
+      promotionType: type === 'recent' ? 'myLeaderboard' : activePromotionType,
       selectedPromotionIndex: activePromotionIndex,
       groupId: item.id,
       startingIn: text,
@@ -113,7 +118,7 @@ export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> =
               coins={activeLeaderboard?.userData?.coins}
               rank={activeLeaderboard?.userData?.rank}
               paidPlaces={activeLeaderboard?.paidPlaces}
-              onPress={() => handlePress(activeLeaderboard, "active")}
+              onPress={() => handlePress(activeLeaderboard, 'active')}
             />
           </View>
         )}
@@ -148,7 +153,7 @@ export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> =
                     stakesGroup={stakesGroup}
                     interval={interval}
                     startsIn={text}
-                    onPress={() => handlePress(leaderboardData, "upcoming")}
+                    onPress={() => handlePress(leaderboardData, 'upcoming')}
                   />
                 )
               })}
@@ -183,7 +188,7 @@ export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> =
                     winnings={userData?.winnings}
                     coins={userData?.coins}
                     eventStartDate={eventStartDate}
-                    onPress={() => handlePress(leaderboardData, "recent")}
+                    onPress={() => handlePress(leaderboardData, 'recent')}
                   />
                 )
               })}

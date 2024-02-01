@@ -27,6 +27,7 @@ export const LeaderboardListCardScaled: React.FC<LeaderboardListCardProps> = ({
   rank,
   coins,
   onPress,
+  tooltipVisible = false,
 }) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors, stakesGroup)
@@ -59,18 +60,20 @@ export const LeaderboardListCardScaled: React.FC<LeaderboardListCardProps> = ({
             <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
               {getTitle({ gameType, stakesGroup })}
             </CustomText>
-            <Tooltip
-              skipAndroidStatusBar={true}
-              backgroundColor={colors.palette.blue04}
-              overlayColor={colors.palette.transparent}
-              popover={<CustomText style={styles.TooltipText}>{stake || filteredStakes[stakesGroup]}</CustomText>}
-              closeOnlyOnBackdropPress={true}
-              containerStyle={styles.ToolTipContainerStyle}
-            >
-              <View hitSlop={{ top: 8, left: 8, right: 8, bottom: 8 }} style={styles.TooltipIcon}>
-                <Icon name="info-icon-big" color={colors.palette.gre7A7} size={13} />
-              </View>
-            </Tooltip>
+            {tooltipVisible && (
+              <Tooltip
+                skipAndroidStatusBar={true}
+                backgroundColor={colors.palette.blue04}
+                overlayColor={colors.palette.transparent}
+                popover={<CustomText style={styles.TooltipText}>{stake || filteredStakes[stakesGroup]}</CustomText>}
+                closeOnlyOnBackdropPress={true}
+                containerStyle={styles.ToolTipContainerStyle}
+              >
+                <View hitSlop={{ top: 8, left: 8, right: 8, bottom: 8 }} style={styles.TooltipIcon}>
+                  <Icon name="info-icon-big" color={colors.palette.gre7A7} size={13} />
+                </View>
+              </Tooltip>
+            )}
           </View>
 
           <View style={isUpcoming ? styles.BottomLeftPrizePoolContainer : styles.BottomLeftContainer}>
@@ -115,7 +118,7 @@ export const LeaderboardListCardScaled: React.FC<LeaderboardListCardProps> = ({
                       <CustomText style={styles.MyCoinsTitle}>My Coins</CustomText>
                       <View style={styles.BottomLeftPrizePoolContainer}>
                         <CustomImage source={images['image_leaderboard_coins']} style={styles.CoinIcon} />
-                        <CustomText style={styles.MyCoins}>{coins}</CustomText>
+                        <CustomText style={styles.MyCoins}>{convertNumberToCommasKLC(coins, true, false)}</CustomText>
                       </View>
                     </View>
                   </>

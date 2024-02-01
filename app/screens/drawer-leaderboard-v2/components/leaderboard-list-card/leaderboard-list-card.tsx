@@ -28,6 +28,7 @@ export const LeaderboardListCard: React.FC<LeaderboardListCardProps> = ({
   coins,
   onPress,
   animate = true,
+  tooltipVisible = false
 }) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors, stakesGroup)
@@ -35,7 +36,7 @@ export const LeaderboardListCard: React.FC<LeaderboardListCardProps> = ({
   const store = useStores()
   const { filteredStakes } = store.LeaderboardStore
 
-  const offset = useSharedValue(-250)
+  const offset = useSharedValue(animate ? -250 : -10)
 
   const animatedRight = useAnimatedStyle(() => {
     const opacity = interpolate(offset.value, [150, 0], [0, 1])
@@ -61,18 +62,20 @@ export const LeaderboardListCard: React.FC<LeaderboardListCardProps> = ({
             <CustomText style={styles.CardNameText} ellipsizeMode={'tail'} numberOfLines={1}>
               {getTitle({ gameType, stakesGroup })}
             </CustomText>
-            <Tooltip
-              skipAndroidStatusBar={true}
-              backgroundColor={colors.palette.blue04}
-              overlayColor={colors.palette.transparent}
-              popover={<CustomText style={styles.TooltipText}>{stake || filteredStakes[stakesGroup]}</CustomText>}
-              closeOnlyOnBackdropPress={true}
-              containerStyle={styles.ToolTipContainerStyle}
-            >
-              <View hitSlop={{ top: 8, left: 8, right: 8, bottom: 8 }} style={styles.TooltipIcon}>
-                <Icon name="info-icon-big" color={colors.palette.gre7A7} size={14} />
-              </View>
-            </Tooltip>
+            {tooltipVisible && (
+              <Tooltip
+                skipAndroidStatusBar={true}
+                backgroundColor={colors.palette.blue04}
+                overlayColor={colors.palette.transparent}
+                popover={<CustomText style={styles.TooltipText}>{stake || filteredStakes[stakesGroup]}</CustomText>}
+                closeOnlyOnBackdropPress={true}
+                containerStyle={styles.ToolTipContainerStyle}
+              >
+                <View hitSlop={{ top: 8, left: 8, right: 8, bottom: 8 }} style={styles.TooltipIcon}>
+                  <Icon name="info-icon-big" color={colors.palette.gre7A7} size={14} />
+                </View>
+              </Tooltip>
+            )}
           </View>
 
           <View style={isUpcoming ? styles.BottomLeftPrizePoolContainer : styles.BottomLeftContainer}>
@@ -117,7 +120,7 @@ export const LeaderboardListCard: React.FC<LeaderboardListCardProps> = ({
                       <CustomText style={styles.MyCoinsTitle}>My Coins</CustomText>
                       <View style={styles.BottomLeftPrizePoolContainer}>
                         <CustomImage source={images['image_leaderboard_coins']} style={styles.CoinIcon} />
-                        <CustomText style={styles.MyCoins}>{coins}</CustomText>
+                        <CustomText style={styles.MyCoins}>{convertNumberToCommasKLC(coins, true, false)}</CustomText>
                       </View>
                     </View>
                   </>

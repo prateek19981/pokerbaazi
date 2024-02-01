@@ -44,17 +44,11 @@ const customProps = {
   dropDownText3: 'Leaderboards',
   dropDownText4: 'Tutorial',
   dropDownText5: 'How to play tournaments',
-  dropDownHeight: 180,
+  dropDownHeight: 135,
   dropDownWidth: 180,
 }
 
 const dropDownData = [
-  {
-    title: 'Leaderboards',
-    IconName: 'lobby-drawer-leaderboard',
-    navigateTo: 'Leaderboards',
-    navigationParams: { uri: '', screen: 'Tournament', goBackRoute: null, goBackRouteParams: null },
-  },
   {
     title: `My Sit & Go's`,
     IconName: 'registered-tourneys',
@@ -72,7 +66,7 @@ const dropDownData = [
     IconName: 'more-about',
     navigateTo: 'BrowserView',
     navigationParams: { uri: config.HOW_TO_PLAY_POKER },
-  }
+  },
 ]
 
 const SNGTabIcon = ({ imageUri }) => {
@@ -127,11 +121,12 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     if (onlyCompleted) {
       navigation.goBack()
     } else {
-      navigation.dispatch((state) => (
+      navigation.dispatch((state) =>
         CommonActions.reset({
           ...state,
-          history: []
-        })))
+          history: [],
+        }),
+      )
       navigation.navigate('LobbyNavigator')
     }
   }).current
@@ -140,28 +135,35 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     fetchTourneyList(true)
   }).current
 
-  const tabs = [{
-    name: 'TAB1',
-    list: filteredList,
-    label: 'All',
-    image: <SNGTabIcon imageUri={images.image_game_cards} />,
-  }, {
-    name: 'TAB2',
-    list: headsUpList,
-    label: '1 v 1',
-    image: <SNGTabIcon imageUri={images.image_sng_heads_up_icon} />,
-  }, {
-    name: 'TAB3',
-    list: multiwayList,
-    label: "Multi-Way",
-    image: <SNGTabIcon imageUri={images.image_sng_multi_way_icon} />,
-  }]
+  const tabs = [
+    {
+      name: 'TAB1',
+      list: filteredList,
+      label: 'All',
+      image: <SNGTabIcon imageUri={images.image_game_cards} />,
+    },
+    {
+      name: 'TAB2',
+      list: headsUpList,
+      label: '1 v 1',
+      image: <SNGTabIcon imageUri={images.image_sng_heads_up_icon} />,
+    },
+    {
+      name: 'TAB3',
+      list: multiwayList,
+      label: 'Multi-Way',
+      image: <SNGTabIcon imageUri={images.image_sng_multi_way_icon} />,
+    },
+  ]
 
-  useFocusEffect(useCallback(() => { // Why to use useFocusEffect here
-    if (store.isLobbyConnected) {
-      fetchTourneyList(false)
-    }
-  }, [store.isLobbyConnected, onlyCompleted]))
+  useFocusEffect(
+    useCallback(() => {
+      // Why to use useFocusEffect here
+      if (store.isLobbyConnected) {
+        fetchTourneyList(false)
+      }
+    }, [store.isLobbyConnected, onlyCompleted]),
+  )
 
   useEffect(() => {
     if (store.isLobbyConnected) {
@@ -192,7 +194,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
 
   const getRightComponent = () => (
     <View style={styles.HeaderRightComponentContainer}>
-      <HeaderAddCashButton/>
+      <HeaderAddCashButton />
       <Tooltip
         skipAndroidStatusBar={true}
         ref={tooltipRef}
@@ -203,10 +205,7 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
         height={customProps.dropDownHeight}
         width={customProps.dropDownWidth}
       >
-        <IconHeader icon="header-more"
-          color={colors.palette.white}
-          size={24}
-          style={[styles.TableRoundButton, styles.IconMore]}/>
+        <IconHeader icon="header-more" color={colors.palette.white} size={24} style={[styles.TableRoundButton, styles.IconMore]} />
       </Tooltip>
     </View>
   )
@@ -216,48 +215,47 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
     Keyboard.dismiss()
 
     if (newScrollYPosition > FILTERS_CONTAINER_HEIGHT && newScrollYPosition !== scrollYPosition.current) {
-
       const direction = newScrollYPosition > scrollYPosition.current ? 'up' : 'down'
 
-      if (direction === "up") {
-
+      if (direction === 'up') {
         if (isFiltersVisible.current) {
           isFiltersVisible.current = false
           Animated.timing(translateY, {
             toValue: -FILTERS_CONTAINER_HEIGHT,
             useNativeDriver: true,
-            duration: 500
+            duration: 500,
           }).start()
         }
-
-      } else if (direction === "down") {
+      } else if (direction === 'down') {
         if (!isFiltersVisible.current) {
           isFiltersVisible.current = true
           Animated.timing(translateY, {
             toValue: 0,
             useNativeDriver: true,
-            duration: 500
+            duration: 500,
           }).start()
         }
       }
       scrollYPosition.current = newScrollYPosition
     }
-
   }).current
 
-  const AnimatedFilters = useMemo(() => (
-    <View style={styles.FiltersContainer} pointerEvents={"box-none"}>
-      <Animated.View style={[styles.FiltersAnimatedContainer, { transform: [{ translateY }] }]}>
-        <FilterButtonsNew
-          filterDetails={store.HomeSitAndGoListStore.filterDetails}
-          showViewAll={false}
-          filters={SNG_FILTERS}
-          eventName={TRACK_EVENTS.SNG_FILTER_APPLIED}
-          isSng={true}
-        />
-      </Animated.View>
-    </View>
-  ), [isDark])
+  const AnimatedFilters = useMemo(
+    () => (
+      <View style={styles.FiltersContainer} pointerEvents={'box-none'}>
+        <Animated.View style={[styles.FiltersAnimatedContainer, { transform: [{ translateY }] }]}>
+          <FilterButtonsNew
+            filterDetails={store.HomeSitAndGoListStore.filterDetails}
+            showViewAll={false}
+            filters={SNG_FILTERS}
+            eventName={TRACK_EVENTS.SNG_FILTER_APPLIED}
+            isSng={true}
+          />
+        </Animated.View>
+      </View>
+    ),
+    [isDark],
+  )
 
   const showFilters = useRef(() => {
     if (!isFiltersVisible.current) {
@@ -282,32 +280,29 @@ export const HomeSitAndGo: React.FunctionComponent<HomeSitAndGoProps> = observer
           {...props}
           renderScreen={(props, tab) => (
             <>
-              {
-                isFailed
-                  ? (
-                    <GenericErrorLottie
-                      detail={translate(`emptyStateMessages.noInternetAvailable`)}
-                      actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
-                      lottieSource={images['image_no_internet']}
-                      isLottie={false}
-                      isImage={true}
-                      onPress={fetchTourneyList}
-                    />
-                    ) : (
-                    <SngList
-                      list={tab.list}
-                      registeredTourneyList={registeredTourneyList}
-                      onRefresh={onTourneyRefresh}
-                      isRefreshing={isRefreshing}
-                      isPlaceholderVisible={isLoading}
-                      onScrollListener={onScrollListener}
-                      tabFocused={props.navigation.isFocused()}
-                      banners={sngBanners}
-                      onlyCompleted={onlyCompleted}
-                      listType={GAME_LIST_TYPE.SIT_AND_GO}
-                    />
-                    )
-              }
+              {isFailed ? (
+                <GenericErrorLottie
+                  detail={translate(`emptyStateMessages.noInternetAvailable`)}
+                  actionText={translate(`emptyStateMessages.actionTextTryAgain`)}
+                  lottieSource={images['image_no_internet']}
+                  isLottie={false}
+                  isImage={true}
+                  onPress={fetchTourneyList}
+                />
+              ) : (
+                <SngList
+                  list={tab.list}
+                  registeredTourneyList={registeredTourneyList}
+                  onRefresh={onTourneyRefresh}
+                  isRefreshing={isRefreshing}
+                  isPlaceholderVisible={isLoading}
+                  onScrollListener={onScrollListener}
+                  tabFocused={props.navigation.isFocused()}
+                  banners={sngBanners}
+                  onlyCompleted={onlyCompleted}
+                  listType={GAME_LIST_TYPE.SIT_AND_GO}
+                />
+              )}
             </>
           )}
         />

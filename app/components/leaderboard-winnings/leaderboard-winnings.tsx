@@ -20,6 +20,7 @@ import { translate } from '@translate'
 
 interface LeaderboardWinningsProps {
   currentLBWinnings: any
+  appSessionCount: number
 }
 
 const FooterConfig = {
@@ -75,7 +76,7 @@ const BannerFooter = ({ type }) => {
   )
 }
 
-export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ currentLBWinnings }) => {
+export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ currentLBWinnings, appSessionCount }) => {
   const navigation = useNavigation()
   const store = useStores()
   const userInPaidPlaces = currentLBWinnings?.rank <= currentLBWinnings?.paidPlaces
@@ -87,9 +88,9 @@ export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ curren
     if (!currentLBWinnings?.rank) {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
     } else if (currentLBWinnings?.rank && currentLBWinnings?.rank <= currentLBWinnings?.paidPlaces) {
-      navigation.navigate('MyLeaderboards', { screen: 'current' })
+      navigation.navigate('MyLeaderboards')
     } else if (currentLBWinnings?.rank && currentLBWinnings?.rank > currentLBWinnings?.paidPlaces) {
-      navigation.navigate('MyLeaderboards', { screen: 'current' })
+      navigation.navigate('MyLeaderboards')
     } else {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
     }
@@ -260,7 +261,7 @@ export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ curren
 
   return (
     <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
-      {!currentLBWinnings?.rank ? <NoWinningView /> : null}
+      {!currentLBWinnings?.rank && appSessionCount > 10 ? <NoWinningView /> : null}
       {currentLBWinnings?.rank && currentLBWinnings?.rank <= currentLBWinnings?.paidPlaces ? <WinningView /> : null}
       {currentLBWinnings?.rank && currentLBWinnings?.rank > currentLBWinnings?.paidPlaces ? <NoWinningRank /> : null}
       <BannerFooter type={type} />

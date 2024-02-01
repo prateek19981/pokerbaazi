@@ -14,15 +14,18 @@ export const HomeScreenLeaderboard = observer((props: HomeScreenLeaderboardProps
   const { HeaderComponent, containerStyle } = props
   const store = useStores()
   const { currentLBWinnings } = store.UserStore
+  const { appSessionCount } = store.AppStateStore
 
-  if (!currentLBWinnings) return null
-
-  return (
-    <View style={containerStyle}>
-      {HeaderComponent}
-      <View style={styles.BannerContainer}>
-        <LeaderboardWinnings currentLBWinnings={currentLBWinnings} />
+  if (currentLBWinnings?.rank || (!currentLBWinnings?.rank && appSessionCount > 10)) {
+    return (
+      <View style={containerStyle}>
+        {HeaderComponent}
+        <View style={styles.BannerContainer}>
+          <LeaderboardWinnings currentLBWinnings={currentLBWinnings} appSessionCount={appSessionCount} />
+        </View>
       </View>
-    </View>
-  )
+    )
+  } else {
+    return null
+  }
 })

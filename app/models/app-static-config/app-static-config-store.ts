@@ -163,8 +163,9 @@ const staticConfigActions = (self) => ({
         if (data.kycConfig) self.kycConfig = data.kycConfig
 
         if (data.satelliteDescriptionConfig) self.satelliteDescriptionConfig = data.satelliteDescriptionConfig
-
-        if (data.leaderboardConfig) self.leaderboardConfig = data.leaderboardConfig
+        // Todo:
+        // if (data.leaderboardConfig) self.leaderboardConfig = data.leaderboardConfig
+        self.leaderboardConfig = AppStaticConfigData.leaderboardConfig
 
         if (data.freeAppConfig) self.freeAppConfig = data.freeAppConfig
 

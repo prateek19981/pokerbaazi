@@ -13,12 +13,12 @@ import { ListEmptyComponent } from '../components/list-empty-component/list-empt
 import { getLeaderboardDetails, getTitle } from '../drawer-leaderboard.utils'
 import { LeaderboardActiveListCard } from '../components/leaderboard-active-list-card'
 import { useNavigation } from '@react-navigation/core'
-import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 
 const FILTER_HEIGHT = 32
 const FILTER_WIDTH = 100
 
-const HEADER_MAX_HEIGHT = 312
+const HEADER_MAX_HEIGHT = Device.isAndroid ? 320 : 300
 const HEADER_MIN_HEIGHT = 0
 const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT
 
@@ -60,8 +60,8 @@ export const MyLeaderboard: React.FC<MyLeaderboardProps> = observer(() => {
         {
           translateY: interpolate(
             translateY.value,
-            [0, HEADER_SCROLL_DISTANCE * 1.5],
-            [0, -HEADER_MAX_HEIGHT + FILTER_HEIGHT + 16],
+            [0, HEADER_SCROLL_DISTANCE],
+            [0, -HEADER_MAX_HEIGHT + FILTER_HEIGHT],
             Extrapolation.CLAMP,
           ),
         },
@@ -90,7 +90,12 @@ export const MyLeaderboard: React.FC<MyLeaderboardProps> = observer(() => {
   const handlePress = (item) => {
     const { text, isIntervalActive, leaderboardDate, finished = false, isAfterStartTime } = getLeaderboardDetails(item)
     const { stakesGroup = 'micro' } = item
-    trackEventCleverTap(TRACK_EVENTS.MY_LEADERBOARDS_ITEMS_CLICKED, store.AuthStore, { stakes: stakesGroup, filter: currentList?.toLowerCase(), lb_name: item?.name }, true)
+    trackEventCleverTap(
+      TRACK_EVENTS.MY_LEADERBOARDS_ITEMS_CLICKED,
+      store.AuthStore,
+      { stakes: stakesGroup, filter: currentList?.toLowerCase(), lb_name: item?.name },
+      true,
+    )
     navigation.navigate('LeaderboardInfo', {
       ...item,
       gameFormat: item.gameType,
@@ -109,47 +114,52 @@ export const MyLeaderboard: React.FC<MyLeaderboardProps> = observer(() => {
 
   const keyExtractor = (item, index) => `leaderboard-item-${item.id}-${index}`
 
-  const renderItem = useCallback(({ item, index }) => {
-    const { prizePool = '', gameType = '', stakesGroup = 'micro', paidPlaces = '', stake, userData } = item
-    const { text, interval, eventStartDate, countDownTime } = getLeaderboardDetails(item)
+  const renderItem = useCallback(
+    ({ item, index }) => {
+      const { prizePool = '', gameType = '', stakesGroup = 'micro', paidPlaces = '', stake, userData } = item
+      const { text, interval, eventStartDate, countDownTime } = getLeaderboardDetails(item)
 
-    return (
-      <View style={styles.ListCardContainer}>
-        {currentList === MyLeaderboardListFilters.ACTIVE ? (
-          <LeaderboardActiveListCard
-            title={getTitle(item)}
-            tooltipText={stake}
-            prizePool={prizePool}
-            endsIn={countDownTime ? `Ends in ${countDownTime}` : text}
-            stakeGroup={stakesGroup}
-            interval={interval}
-            winnings={userData?.winnings}
-            coins={userData?.coins}
-            rank={userData?.rank}
-            paidPlaces={paidPlaces}
-            onPress={() => handlePress(item)}
-          />
-        ) : (
-          <LeaderboardListCard
-            isUpcoming={currentList === MyLeaderboardListFilters.PREFERRED}
-            prizePool={prizePool}
-            gameType={gameType}
-            stakesGroup={stakesGroup}
-            paidPlaces={paidPlaces}
-            stake={stake}
-            interval={interval}
-            eventStartDate={eventStartDate}
-            startsIn={text}
-            winnings={userData?.winnings}
-            rank={userData?.rank}
-            coins={userData?.coins}
-            onPress={() => handlePress(item)}
-            animate={index < 5}
-          />
-        )}
-      </View>
-    )
-  }, [currentList])
+      return (
+        <View style={styles.ListCardContainer}>
+          {currentList === MyLeaderboardListFilters.ACTIVE ? (
+            <LeaderboardActiveListCard
+              title={getTitle(item)}
+              tooltipText={stake}
+              prizePool={prizePool}
+              endsIn={countDownTime ? `Ends in ${countDownTime}` : text}
+              stakeGroup={stakesGroup}
+              interval={interval}
+              winnings={userData?.winnings}
+              coins={userData?.coins}
+              rank={userData?.rank}
+              paidPlaces={paidPlaces}
+              onPress={() => handlePress(item)}
+              tooltipVisible={true}
+            />
+          ) : (
+            <LeaderboardListCard
+              isUpcoming={currentList === MyLeaderboardListFilters.PREFERRED}
+              prizePool={prizePool}
+              gameType={gameType}
+              stakesGroup={stakesGroup}
+              paidPlaces={paidPlaces}
+              stake={stake}
+              interval={interval}
+              eventStartDate={eventStartDate}
+              startsIn={text}
+              winnings={userData?.winnings}
+              rank={userData?.rank}
+              coins={userData?.coins}
+              onPress={() => handlePress(item)}
+              animate={index < 5}
+              tooltipVisible={true}
+            />
+          )}
+        </View>
+      )
+    },
+    [currentList],
+  )
 
   const renderHeader = () => {
     return (
@@ -206,6 +216,7 @@ export const MyLeaderboard: React.FC<MyLeaderboardProps> = observer(() => {
           ListEmptyComponent={ListEmptyComponent}
           stickyHeaderIndices={[0]}
           initialNumToRender={5}
+          scrollEnabled={getCurrentList?.length > 0}
         />
       )}
     </>

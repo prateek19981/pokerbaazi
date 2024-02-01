@@ -84,6 +84,7 @@ export interface LeaderboardListCardProps {
   coins?: number
   onPress?: () => void
   animate?: boolean
+  tooltipVisible?: boolean
 }
 
 export interface PaidPlacesProps {
