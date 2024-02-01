@@ -928,17 +928,17 @@ export class SfsConnector extends SfSBaseConnector {
               uniqueLobbyNames.add(roomName)
             } else {
               if (!roomManager.getRoomUsingRoomId(roomName)) {
-              if (!roomProperties) {
-                roomProperties = JSON.parse(this.sfs.getRoomByName(roomName).getVariable("GameRoomProperties")?.value ?? null)
-              }
-              userJoinedTables.push({
-                serverAddress: address,
-                tableName: roomName,
-                lobbyId: roomProperties?.lobbyId,
-                gameId: roomProperties?.miniGameTypeId,
-                numberOfSeats: roomProperties?.tableSize || roomProperties?.maxSize,
-                coinTypeId: roomProperties?.coinTypeId || roomProperties?.coinType
-              })
+                if (!roomProperties) {
+                  roomProperties = JSON.parse(this.sfs.getRoomByName(roomName).getVariable("GameRoomProperties")?.value ?? null)
+                }
+                userJoinedTables.push({
+                  serverAddress: address,
+                  tableName: roomName,
+                  lobbyId: roomProperties?.lobbyId,
+                  gameId: roomProperties?.miniGameTypeId,
+                  numberOfSeats: roomProperties?.tableSize || roomProperties?.maxSize,
+                  coinTypeId: roomProperties?.coinTypeId || roomProperties?.coinType
+                })
               }
             }
           })

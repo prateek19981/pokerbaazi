@@ -24,7 +24,7 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { TableRemoveChipsButton } from './components/table-remove-chips/table-remove-chips'
 import { CustomImage, CustomPressable, ScreenBlockerNew } from '@components'
 import { TableCoinsPopupButton } from './components/table-coins-popup-button/table-coins-popup-button'
-import { GAME_ID, GameVariants, TOURNEY_TYPE } from '@constants'
+import { GameVariants, TOURNEY_TYPE } from '@constants'
 import { getGameListType } from '../../../utils/game'
 import { TableMissionsProgressButton } from './components/table-missions/table-missions-progress-button/table-missions-progress-button'
 import { TableInfoButton } from './components/table-info-button/table-info-button'
@@ -36,15 +36,17 @@ import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blo
 const PERIMETER_POINTS_COUNT = 100
 
 const TableDebugButtons = ({ points, blocks, modals, table }) => {
-  return null
-
+  const store = useStores()
   const tests = useGameTests(points, blocks, modals, table)
-  return tests.renderButtons()
+  if (store.DebuggerStore.gameTableDebugEnabled) {
+    return tests.renderButtons()
+  }
+  return null
 }
 
 export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo(props => {
 
-  const { roomId, sharedComponents, handleJoinSimilarTable } = props
+  const { roomId, sharedComponents, handleJoinSimilarTable, hideAllModals } = props
   const store = useStores()
   const table = store.PokerTables.openTables.find((table) => table.roomId === roomId)
   const blockerRef = useRef<ScreenBlockerType>(null)
@@ -449,15 +451,8 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
   }).current
 
   const onBlockerButtonPress = useRef(() => {
-    const activeTable = store.PokerTables?.activeTable
-    if (activeTable?.isTutorial) {
-      store.AppStateStore.setTutorialCompleted(false)
-      activeTable.setTableExiting(true)
-      store.PokerTables.exitTable(activeTable, false)
-      activeTable.toggleTutorialPlay(false)
-    }
     store.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
-    store.PokerTables.setLoadUserTables(true)
+    store.AuthStore.getUserJoinedRooms()
     store.PokerTables.clearNotReadyTables()
     blockerRef.current?.hideButton()
     navigation.navigate('HomeNavigator', { screen: 'LobbyNavigator' })
@@ -506,7 +501,7 @@ export const PokerTableView: React.FunctionComponent<PokerTableViewProps> = memo
 
       <ScreenBlockerNew
         ref={blockerRef}
-        onOpen={sharedComponents.hideAllModals}
+        onOpen={hideAllModals}
         timeout={15000}
         onTimeout={onBlockerTimeout}
         buttonText={translate('pokerTable.retry')}

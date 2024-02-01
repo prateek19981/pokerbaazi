@@ -337,7 +337,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (item.lobbyId === LOBBY_ID.TUTORIAL) {
       return <PokerTableViewTutorial key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
     }
-    return <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} handleJoinSimilarTable={handleJoinSimilarTable} />
+    return <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} handleJoinSimilarTable={handleJoinSimilarTable} hideAllModals={sharedComponents.hideAllModals} />
   }).current
 
   const TabsComponent = useMemo(() => {

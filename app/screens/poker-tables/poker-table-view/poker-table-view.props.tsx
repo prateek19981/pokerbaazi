@@ -4,4 +4,5 @@ export interface PokerTableViewProps {
   roomId: number|string
   sharedComponents: SharedComponentsRef,
   handleJoinSimilarTable: FunctionType
+  hideAllModals: FunctionType
 }

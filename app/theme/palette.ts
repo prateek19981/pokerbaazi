@@ -63,7 +63,6 @@ export const palette = {
   purple43E: '#24243E',
   purple50: '#504A96',
   purple80: 'rgba(80, 74, 150, 0.32)',
-  purple1F: '#1F1C41',
 
   grey249: 'rgba(249, 228, 183, 0.40)',
   grey95: '#FFFBF2',
