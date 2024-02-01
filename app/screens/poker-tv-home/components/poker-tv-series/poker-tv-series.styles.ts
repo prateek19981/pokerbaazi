@@ -15,9 +15,10 @@ export const styles = StyleSheet.create({
   },
   Line: {
     backgroundColor: colors.palette.blue1D2,
-    height: 1,
+    height: 2,
     width: Device.windowWidth - 32,
-    alignSelf: 'center'
+    alignSelf: 'center',
+    marginVertical: 16
   },
   SeriesHeader: {
     width: Device.screenWidth,
@@ -26,9 +27,15 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     marginVertical: SECTION_VERTICAL_MARGIN
   },
-  SectionContainer: { marginBottom: 20 },
-  TitleContainer: { marginTop: 10 },
-  Title: { color: colors.palette.white, fontSize: 16, fontFamily: fonts.medium },
+  Title: {
+    color: colors.palette.greyF9E,
+    fontSize: 16,
+    fontFamily: fonts.medium,
+  },
+  TitleContainer: {
+    flex: 1,
+    justifyContent: 'center'
+  },
   ButtonsContainer: { flexDirection: 'row' },
   LeftButton: { marginTop: 16, marginRight: 16 },
   RightButton: { marginTop: 16 },
@@ -37,5 +44,8 @@ export const styles = StyleSheet.create({
   ActiveLabel: { color: colors.palette.white },
   ActiveButton: { borderColor: colors.palette.white },
   ListContainer: { marginVertical: 5, },
-  ListContentContainer: { paddingLeft: 16, paddingRight: 6 }
+  ListContentContainer: { paddingLeft: 16, paddingRight: 6 },
+  Gap: {
+    height: 16
+  }
 })

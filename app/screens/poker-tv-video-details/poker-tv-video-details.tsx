@@ -84,8 +84,6 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
 
   const onSharePress = () => { }
 
-  const onTagPress = (tag) => {}
-
   const resetPlay = () => {
     setTimeout(() => {
       playerRef.current?.seekTo(1, true)
@@ -176,7 +174,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
 
   return (
     <CustomView style={styles.Container}>
-      <ScreenHeader title={title} isModal={false} containerStyle={styles.HeaderContainerStyle} />
+      <ScreenHeader isModal={false} containerStyle={styles.HeaderContainerStyle} />
       {/* video player */}
       <CustomView style={styles.VideoPlayerContainer}>
         <VideoComponent
@@ -234,7 +232,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
         </CustomView>
         {/* tags */}
         <CustomView>
-          <TagsRow tagsData={tags} onTagPress={onTagPress} />
+          <TagsRow tagsData={tags} />
         </CustomView>
         {/* share and translate */}
         <CustomView style={styles.ShareAndTranslateContainer}>

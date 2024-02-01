@@ -9,22 +9,21 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     flexDirection: 'row',
-    marginVertical: SECTION_VERTICAL_MARGIN,
+    marginBottom: SECTION_VERTICAL_MARGIN,
   } as ViewStyle,
 
-  SubTitle: {
+  MainSeriesHeaderTitle: {
     flex: 1,
-    color: colors.palette.white,
-    fontSize: 14,
-  } as TextStyle,
-
-  MainTitle: {
+    fontSize: 16,
+    color: colors.palette.greyF9E,
+    fontFamily: fonts.medium
+  },
+  SubSeriesHeader: {
     flex: 1,
-    color: colors.palette.white,
     fontSize: 14,
-    fontFamily: fonts.medium,
-  } as TextStyle,
-
+    color: colors.palette.greyE9E,
+    fontFamily: fonts.regular
+  },
   ButtonTitle: {
     color: colors.palette.white,
     fontSize: 14,

@@ -12,7 +12,7 @@ import { FlatList } from 'react-native-gesture-handler'
 import { RefreshControl } from 'react-native'
 import { colors } from '@theme'
 import { Loader } from '../loader/loader'
-import { POKER_TV_SECTIONS } from '@constants'
+import { POKER_TV_SECTION_TYPES, POKER_TV_SECTIONS, POKER_TV_TABS } from '@constants'
 
 const ListEmptyComponent = memo(() => {
   return (
@@ -48,26 +48,26 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
   const { pokerTvSectionData } = store.PokerTvStore
 
   const renderItem = ({ item, index }) => {
-    switch (item?.sectionType) {
-      case 'carousal':
-        return <>
-          <CustomPlotlineWidget testID={`poker_tv_section_top_1_${item?.sectionId}`}/>
-          <CustomPlotlineWidget testID={`poker_tv_section_top_2_${item?.sectionId}`}/>
-          <PokerTvHeaderCarousal tab={'poker-tv'} key={index} items={item?.banners} />
-          <CustomPlotlineWidget testID={`poker_tv_section_bottom_1_${item?.sectionId}`} />
-          <CustomPlotlineWidget testID={`poker_tv_section_bottom_2_${item?.sectionId}`} />
-        </>
-      case 'series':
-        return <>
-          <CustomPlotlineWidget testID={`poker_tv_section_top_1_${item?.sectionId}`}/>
-          <CustomPlotlineWidget testID={`poker_tv_section_top_2_${item?.sectionId}`} />
-          <PokerTvSeries tab={'poker-tv'} item={item} />
-          <CustomPlotlineWidget testID={`poker_tv_section_bottom_1_${item?.sectionId}`} />
-          <CustomPlotlineWidget testID={`poker_tv_section_bottom_2_${item?.sectionId}`} />
-        </>
-      default:
-        return <></>
-    }
+    const backgroundColor = index % 2 !== 0 ? colors.palette.black1619 : colors.transparent
+    const paddingStyle = { paddingVertical: index === 0 && item?.sectionType === POKER_TV_SECTION_TYPES.carousel ? 0 : 16 }
+    return (
+      <>
+        <CustomPlotlineWidget testID={`poker_tv_section_top_1_${item?.sectionId}`}/>
+        <CustomPlotlineWidget testID={`poker_tv_section_top_2_${item?.sectionId}`}/>
+        <CustomView style={[styles.SectionContainerStyle, { backgroundColor, ...paddingStyle }]}>
+          {
+            item?.sectionType === POKER_TV_SECTION_TYPES.carousel
+              ? <PokerTvHeaderCarousal tab={POKER_TV_TABS.pokerTv.name} key={index} items={item?.banners} /> : <></>
+          }
+          {
+            item?.sectionType === POKER_TV_SECTION_TYPES.series
+              ? <PokerTvSeries tab={POKER_TV_TABS.pokerTv.name} item={item} /> : <></>
+          }
+        </CustomView>
+        <CustomPlotlineWidget testID={`poker_tv_section_bottom_1_${item?.sectionId}`}/>
+        <CustomPlotlineWidget testID={`poker_tv_section_bottom_2_${item?.sectionId}`}/>
+      </>
+    )
   }
 
   const onRefresh = useRef(async () => {

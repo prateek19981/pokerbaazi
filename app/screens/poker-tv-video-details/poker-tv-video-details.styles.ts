@@ -100,6 +100,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.blue1D2,
     height: 1,
     width: '100%',
+    marginBottom: 16
   } as ViewStyle,
 
   TranslateText: {

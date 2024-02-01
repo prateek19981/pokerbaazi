@@ -1,6 +1,7 @@
 import { StyleSheet } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
+import { SECTION_MARGIN } from '@constants'
 
 export const styles = StyleSheet.create({
   Container: {
@@ -41,5 +42,8 @@ export const styles = StyleSheet.create({
   },
   PaddingBottom: {
     paddingBottom: 100
+  },
+  SectionContainerStyle: {
+    marginBottom: SECTION_MARGIN,
   }
 })

@@ -8,7 +8,7 @@ import { PokerTvSeries } from '../poker-tv-series/poker-tv-series'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { translate } from '@translate'
 import { AppLanguage } from '../../../../models/app-state'
-import { POKER_TV_SECTIONS, POKER_TV_TABS } from '@constants'
+import { POKER_TV_SECTION_TYPES, POKER_TV_SECTIONS, POKER_TV_TABS, SECTION_MARGIN } from '@constants'
 import { useFocusEffect } from '@react-navigation/native'
 import { FlatList } from 'react-native-gesture-handler'
 import { RefreshControl } from 'react-native'
@@ -66,26 +66,27 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
   }
 
   const renderItem = ({ item, index }) => {
-    switch (item?.sectionType) {
-      case 'carousal':
-        return <>
-          <CustomPlotlineWidget testID={`learn_section_top_1_${item?.sectionId}`}/>
-          <CustomPlotlineWidget testID={`learn_section_top_2_${item?.sectionId}`}/>
-          <PokerTvHeaderCarousal tab={POKER_TV_TABS.learn.name} key={index} items={item?.banners} />
-          <CustomPlotlineWidget testID={`learn_section_bottom_1_${item?.sectionId}`}/>
-          <CustomPlotlineWidget testID={`learn_section_bottom_2_${item?.sectionId}`}/>
-        </>
-      case 'series':
-        return <>
-          <CustomPlotlineWidget testID={`learn_section_top_1_${item?.sectionId}`}/>
-          <CustomPlotlineWidget testID={`learn_section_top_2_${item?.sectionId}`}/>
-          <PokerTvSeries tab={POKER_TV_TABS.learn.name} item={item} />
-          <CustomPlotlineWidget testID={`learn_section_bottom_1_${item?.sectionId}`}/>
-          <CustomPlotlineWidget testID={`learn_section_bottom_2_${item?.sectionId}`}/>
-        </>
-      default:
-        return <></>
-    }
+    const backgroundColor = index % 2 !== 0 ? colors.palette.black1619 : colors.transparent
+    const paddingStyle = { paddingVertical: index === 0 && item?.sectionType === POKER_TV_SECTION_TYPES.carousel ? 0 : 16 }
+    return (
+      <>
+        <CustomPlotlineWidget testID={`learn_section_top_1_${item?.sectionId}`}/>
+        <CustomPlotlineWidget testID={`learn_section_top_2_${item?.sectionId}`}/>
+        <CustomView style={[styles.SectionContainerStyle, { backgroundColor, ...paddingStyle }]}>
+           {
+            item?.sectionType === POKER_TV_SECTION_TYPES.carousel
+              ? <PokerTvHeaderCarousal tab={POKER_TV_TABS.learn.name} key={index} items={item?.banners} /> : <></>
+           }
+          {
+            item?.sectionType === POKER_TV_SECTION_TYPES.series
+              ? <PokerTvSeries tab={POKER_TV_TABS.learn.name} item={item} /> : <></>
+          }
+        </CustomView>
+        <CustomPlotlineWidget testID={`learn_section_bottom_1_${item?.sectionId}`}/>
+        <CustomPlotlineWidget testID={`learn_section_bottom_2_${item?.sectionId}`}/>
+      </>
+
+    )
   }
 
   const onRefresh = useRef(async () => {

@@ -11,7 +11,7 @@ export interface PokerTvVideoDetailsProps {
 
 export interface TagsRowProps {
     tagsData: string[]
-    onTagPress : (tagItem: string) => void
+    onTagPress? : (tagItem: string) => void
 }
 
 export interface Video {

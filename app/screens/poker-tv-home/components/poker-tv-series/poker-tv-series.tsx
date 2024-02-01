@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import { ScrollView } from 'react-native'
-import { CustomView, CustomText, CustomPressable, CustomImage, VideoComponent } from '@components'
+import { CustomImage, CustomPressable, CustomText, CustomView, VideoComponent } from '@components'
 import { styles } from './poker-tv-series.styles'
 import { PokerTvSectionHeader } from '../poker-tv-section-header/poker-tv-section-header'
-import { TRACK_EVENTS, images, trackEventCleverTap } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { PLACEHOLDER_THUMBNAIL, TITLE_TYPE } from '@constants'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
@@ -39,24 +39,23 @@ const SeriesButtons = [
   },
 ]
 
-const ShortsList = ({ shorts = [], tab }) => {
-  return (
-    <ScrollView style={styles.ListContainer} showsHorizontalScrollIndicator={false} horizontal={true}>
-      {shorts?.map((item, index) => (
-        <VideoComponent
-          key={index}
-          overlay={{ title: item?.title, thumbnail: { uri: item?.thumbnailUrl || PLACEHOLDER_THUMBNAIL } }}
-          type={'shorts-list'}
-          plotlineTestId={''}
-        />
-      ))}
-    </ScrollView>
-  )
-}
+// const ShortsList = ({ shorts = [], tab }) => {
+//   return (
+//     <ScrollView style={styles.ListContainer} showsHorizontalScrollIndicator={false} horizontal={true}>
+//       {shorts?.map((item, index) => (
+//         <VideoComponent
+//           key={index}
+//           overlay={{ title: item?.title, thumbnail: { uri: item?.thumbnailUrl || PLACEHOLDER_THUMBNAIL } }}
+//           type={'shorts-list'}
+//           plotlineTestId={''}
+//         />
+//       ))}
+//     </ScrollView>
+//   )
+// }
 
 const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId = 0, tab }) => {
   const navigation = useNavigation()
-  // console.log(sectionId, videos, "___")
   return (
     <ScrollView style={styles.ListContainer} contentContainerStyle={styles.ListContentContainer} showsHorizontalScrollIndicator={false} horizontal={true}>
       {videos?.map((item, index) => (
@@ -104,7 +103,7 @@ const SeriesList = ({ series = [], collapsedSeriesTitle, sectionTitle = '', sect
 
   return (
     <>
-      <PokerTvSectionHeader tab={tab} sectionTitle={sectionTitle} headerTitle={collapsedSeriesTitle} navigateTo={navigateToVideoListing(0)}/>
+      <PokerTvSectionHeader titleType={TITLE_TYPE.subTitle} tab={tab} sectionTitle={sectionTitle} headerTitle={collapsedSeriesTitle} navigateTo={navigateToVideoListing(0)}/>
       <ScrollView style={styles.ListContainer} contentContainerStyle={styles.ListContentContainer} showsHorizontalScrollIndicator={false} horizontal={true}>
         {series?.map((item, index) => {
           return (
@@ -201,9 +200,11 @@ export const SeriesHeader = ({ title, imageUrl, activeList, onButtonPress, showB
           </CustomView>
         )}
       </CustomView>
-      <CustomView style={styles.SeriesLogo}>
-        <CustomImage resizeMode={'contain'} source={seriesHeaderImageSource} style={styles.SeriesLogo} />
-      </CustomView>
+      {showButtons
+        ? <CustomView style={styles.SeriesLogo}>
+          <CustomImage resizeMode={'contain'} source={seriesHeaderImageSource} style={styles.SeriesLogo} />
+        </CustomView> : <></>
+      }
     </CustomView>
   )
 }
@@ -240,7 +241,7 @@ export const PokerTvSeries = ({ item, tab }) => {
   const seriesData = isFlattened ? item?.subSeries?.slice(1) : item?.subSeries
 
   return (
-    <CustomView style={styles.SectionContainer}>
+    <>
       {seriesData?.length ? (
         <>
           <SeriesHeader
@@ -255,8 +256,9 @@ export const PokerTvSeries = ({ item, tab }) => {
       ) : (
         <></>
       )}
-      {item?.isFlattened ? renderList(item?.subSeries, seriesData?.length) : <></>}
+       {item?.isFlattened ? renderList(item?.subSeries, seriesData?.length) : <></>}
+       {item?.isFlattened && seriesData?.length ? <CustomView style={styles.Gap} /> : <></>}
       {seriesData?.length ? <SeriesList tab={tab} collapsedSeriesTitle={item?.subTitle || item?.title} sectionTitle={item?.title} series={seriesData} sectionId={item.id} /> : <></>}
-    </CustomView>
+    </>
   )
 }

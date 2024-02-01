@@ -117,6 +117,7 @@ export const palette = {
   greyShadow: '#0000000f',
   grey838383: '#838383',
   greyE9E: '#E9E9E9',
+  greyF9E: '#FFF9E9',
   grey373: '#373A3D',
   grey050: 'rgba(255, 255, 255, 0.5)',
   grey6B7: '#6B7981',
