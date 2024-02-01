@@ -247,7 +247,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const isPracticeChipsVisible = commission < 10 && totalBalance < 10
   const ftdAnimatedValue = useSharedValue(0, true)
   const scrollY = useSharedValue(0, true)
-  const [cashBalanceSectionHeight, setCashBalanceSectionHeight] = useState(0)
+  const [cashBalanceSectionHeight, setCashBalanceSectionHeight] = useState(360)
   const bottomSheetRef = useRef<BottomSheet>(null)
 
   const initCashierInfo = useCallback(async () => {
@@ -453,6 +453,10 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     }
   }, [isAmountTransferred])
 
+  const onLayout = useRef(({ nativeEvent }) => {
+    setCashBalanceSectionHeight(nativeEvent.layout.height)
+  }).current
+
   const CashBalanceSection = useMemo(() => {
     return (
       <ScrollView
@@ -460,12 +464,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={16}
       >
-        <View
-          style={styles.CashBalanceContainer}
-          onLayout={(e) => {
-            setCashBalanceSectionHeight(e.nativeEvent.layout.height)
-          }}
-        >
+        <View onLayout={onLayout}>
           <View style={styles.BalanceContainer} testID='total-amount'>
             <AnimatedNumber
               value={`${translate('common.rupee')} ${convertNumberToCommasKLC(total, false, true)}`}
@@ -719,17 +718,12 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   ), [isDark, total])
 
   const snapPoints = useMemo(() => {
-    if (isLoading && !isRefreshing) {
-      return [
-        120,
-        Device.screenHeight - HEADER_HEIGHT,
-      ]
-    }
+    const height = cashBalanceSectionHeight || 360
     return [
-      Device.screenHeight - (cashBalanceSectionHeight + HEADER_HEIGHT),
+      Device.screenHeight - (height + HEADER_HEIGHT),
       Device.screenHeight - HEADER_HEIGHT,
     ]
-  }, [cashBalanceSectionHeight, isLoading, isRefreshing])
+  }, [cashBalanceSectionHeight])
 
   const renderItem = useCallback(({ item }) => {
     switch (item) {

@@ -356,13 +356,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flex: 0
   } as TextStyle,
 
-  CashBalanceContainer: {
-    backgroundColor: colors.palette.blue04,
-    position: 'absolute',
-    left: 0,
-    right: 0
-  } as ViewStyle,
-
   TransferButton: {
     alignItems: 'center',
     justifyContent: 'center',
