@@ -3,12 +3,6 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const styles = StyleSheet.create({
-  Container: {
-    width: Device.screenWidth,
-    height: Device.screenWidth - 47 * Device.tableScale,
-    paddingHorizontal: 16 * Device.tableScale,
-    paddingVertical: 15 * Device.tableScale
-  },
   Title: {
     fontFamily: fonts.bold,
     color: colors.palette.greyF2,
@@ -27,14 +21,13 @@ export const styles = StyleSheet.create({
     marginLeft: 5 * Device.tableScale,
   },
   RunMeterTextBackground: {
-    position: 'absolute',
-    bottom: 20 * Device.tableScale,
     alignSelf: 'center',
     width: Device.screenWidth / 1.1,
     height: 85 * Device.tableScale,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 80 * Device.tableScale
+    paddingHorizontal: 80 * Device.tableScale,
+    marginTop: 32
   },
   RunMeterText: {
     fontFamily: fonts.medium,
@@ -44,19 +37,18 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginVertical: 2 * Device.tableScale
   },
-  ColoredText: {
-    fontFamily: fonts.bold,
-    fontSize: 13 * Device.tableScale,
-  },
   RunMeterHint: {
     color: colors.palette.white,
     fontSize: 10.5 * Device.tableScale,
   },
   TitleContainer: {
-    height: 50,
     width: Device.screenWidth,
     backgroundColor: colors.palette.black60D,
     paddingHorizontal: 16 * Device.tableScale,
     paddingTop: 15
-  }
+  },
+  Container: {
+    backgroundColor: colors.palette.black60D,
+    paddingVertical: 24 * Device.tableScale,
+  },
 })

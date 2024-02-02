@@ -7,9 +7,10 @@ import { Logger } from '@utils'
 const CACHE_MAX_AGE = 0
 
 const badBeatCounterActions = (self) => ({
-  fetchBadBeatData: flow(function* () {
+  fetchBadBeatData: flow(function* ({ handsForRunScore }: { handsForRunScore: string }) {
     try {
-      const response = yield Api.getBadBeatInfo()
+      const payload = [{ key: 'hands_count_for_run_score', value: handsForRunScore }]
+      const response = yield Api.getBadBeatInfo(payload)
       const data: any = response?.msg || {}
       if (data) {
         self.totalShowdownHands = data.totalShowdownHands
@@ -107,7 +108,7 @@ const badBeatCounterActions = (self) => ({
       self.rootStore.AppStateStore.setBadBeatPageVisitCount(0)
       self.rootStore.AppStateStore.setIsBadBeatsUnlocked(false)
     }
-  }
+  },
 })
 export const BadBeatCounterModel = types
   .model('BadBeatCounterStore')

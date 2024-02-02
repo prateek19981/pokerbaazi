@@ -2,8 +2,15 @@ import React, { useEffect, useState } from 'react'
 import { View } from 'react-native'
 
 import { styles } from './run-meter.styles'
-import { CustomText, CustomImage, CustomTouchableOpacity, CustomImageBackground } from '@components'
-import { images } from '@utils'
+import {
+  CustomText,
+  CustomImage,
+  CustomTouchableOpacity,
+  CustomImageBackground,
+  RunMeter as CircularRunMeter,
+  RunMeterType,
+} from '@components'
+import { Device, images } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { getRunMeterData } from '../../bad-beat-counter.utils'
@@ -32,17 +39,20 @@ export const RunMeter: React.FC = () => {
             <CustomImage style={styles.Icon} source={images['image_run_meter_icon']} resizeMode={'contain'} />
           </CustomTouchableOpacity>
         </View>
+        {!!runMeterGuide?.runMeterSubtitle && <CustomText style={styles.RunMeterHint}>{`${runMeterGuide?.runMeterSubtitle}`} </CustomText>}
       </View>
-      <CustomImageBackground source={images[`image_run_score_${currentState.imageName}`]} style={styles.Container} resizeMode={'contain'}>
-        {
-          runMeterGuide?.runMeterSubtitle
-            ? <CustomText style={styles.RunMeterHint}>{`${runMeterGuide?.runMeterSubtitle}`} </CustomText>
-            : <></>
-        }
+      <View style={styles.Container}>
+        <CircularRunMeter
+          type={RunMeterType.Circular}
+          runMeterValue={runMeterScore}
+          width={Device.screenWidth - 70}
+          animationDuration={600}
+          delay={1000}
+        />
         <CustomImageBackground style={styles.RunMeterTextBackground} resizeMode={'contain'} source={images['image_run_meter_text_bg']}>
           <CustomText style={styles.RunMeterText}>{currentState.runMeterText}</CustomText>
         </CustomImageBackground>
-      </CustomImageBackground>
+      </View>
     </View>
   )
 }

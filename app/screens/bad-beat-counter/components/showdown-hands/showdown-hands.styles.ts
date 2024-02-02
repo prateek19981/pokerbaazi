@@ -2,9 +2,6 @@ import { StyleSheet } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
-const IMAGE_WIDTH = Device.screenWidth
-const IMAGE_HEIGHT = Device.screenWidth + 16 * Device.tableScale
-
 export const styles = StyleSheet.create({
   Container: {
     backgroundColor: colors.palette.blueF31,

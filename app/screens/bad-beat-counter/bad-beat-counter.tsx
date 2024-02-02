@@ -53,7 +53,7 @@ export const BadBeatCounter: React.FC<BadBeatCounterProps> = observer(() => {
     isUserBadBeatAvailable,
   } = store.BadBeatCounterStore
 
-  const { badBeatGuide, badBeatGuideModalMaxCount } = store.AppStaticConfigStore.badBeatCounterConfig
+  const { badBeatGuide, badBeatGuideModalMaxCount, minimumNumOfShowdown = 10 } = store.AppStaticConfigStore.badBeatCounterConfig
 
   const [continueAnimation, setContinueAnimation] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -85,12 +85,12 @@ export const BadBeatCounter: React.FC<BadBeatCounterProps> = observer(() => {
 
   useEffect(() => {
     (async () => {
-      await store.BadBeatCounterStore.fetchBadBeatData()
+      await store.BadBeatCounterStore.fetchBadBeatData({ handsForRunScore: minimumNumOfShowdown })
       setLoading(false)
       store.BadBeatCounterStore.setInitialSelectedBadBeatTypeAndList()
     })()
     return () => store.BadBeatCounterStore.resetBadBeatCounterData()
-  }, [])
+  }, [minimumNumOfShowdown])
 
   useEffect(() => {
     const { badBeatPageVisitCount } = store.AppStateStore

@@ -13,12 +13,12 @@ export const styles = StyleSheet.create({
 
   LottieContainer: {
     alignItems: 'center',
-    justifyContent: 'center'
+    justifyContent: 'center',
   },
 
   Lottie: {
-    height: 80,
-    width: 80
+    height: 230,
+    width: 250,
   },
 
   Title: {
@@ -95,8 +95,8 @@ export const styles = StyleSheet.create({
     width: IMAGE_WIDTH / 2.5,
   },
   BadBeatHintContainer: {
-    paddingTop: 30,
     marginHorizontal: 45,
+    marginTop: -36
   },
   BadBeatHintText: {
     color: colors.palette.white,

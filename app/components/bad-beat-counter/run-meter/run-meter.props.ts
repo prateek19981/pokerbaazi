@@ -6,4 +6,5 @@ export interface RunMeterProps {
   type: RunMeterType
   width?: number
   animationDuration?: number
+  delay?: number
 }

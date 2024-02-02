@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useMemo, useRef } from 'react'
+import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
 import { RunMeterProps } from './run-meter.props'
 import { View } from 'react-native'
 import { CustomImageBackground, ReanimatedCustomImage } from '../../custom-native-components'
@@ -14,7 +14,7 @@ const AnimDuration = 350
 const runMeterValues = [0.333, 0.667, 1, 1.333, 1.667]
 
 const mapBetween = (currentNum, minAllowed, maxAllowed, min, max) => {
-  return (maxAllowed - minAllowed) * (currentNum - min) / (max - min) + minAllowed
+  return ((maxAllowed - minAllowed) * (currentNum - min)) / (max - min) + minAllowed
 }
 
 const getPercentageValue = (runMeterValue: number) => {
@@ -28,8 +28,7 @@ const getPercentageValue = (runMeterValue: number) => {
 }
 
 const RunMeterCircularComponent = (props: RunMeterProps) => {
-
-  const { runMeterValue = 1, width = 300, animationDuration = AnimDuration } = props
+  const { runMeterValue = 1, width = 300, animationDuration = AnimDuration, delay } = props
 
   const progressRef = useRef<CircularProgressRef>(null)
   const needleRotate = useSharedValue<number>(0, true)
@@ -40,7 +39,7 @@ const RunMeterCircularComponent = (props: RunMeterProps) => {
 
   const runMeterNeedleImageStyle = useMemo(() => {
     const height = runMeterBgImageStyle.height / 1.5
-    return { height, width: height * RUN_METER_CIRCULAR_NEEDLE_RATIO, left: -(height / 40), top: (height / 9) }
+    return { height, width: height * RUN_METER_CIRCULAR_NEEDLE_RATIO, left: -(height / 40), top: height / 9 }
   }, [runMeterBgImageStyle])
 
   const needleStyle = useAnimatedStyle(() => {
@@ -48,16 +47,33 @@ const RunMeterCircularComponent = (props: RunMeterProps) => {
     const transform = {
       transform: [{ perspective: 400 }, { rotateZ: `${rotate}deg` }],
     }
-    const finalTransform = withAnchorPointWorklet(transform, { x: 0.5, y: 1 }, { width: runMeterNeedleImageStyle.width, height: runMeterNeedleImageStyle.height })
+    const finalTransform = withAnchorPointWorklet(
+      transform,
+      { x: 0.5, y: 1 },
+      { width: runMeterNeedleImageStyle.width, height: runMeterNeedleImageStyle.height },
+    )
     return {
-      transform: finalTransform.transform
+      transform: finalTransform.transform,
     }
   }, [runMeterNeedleImageStyle])
 
-  useEffect(() => {
+  const animateNeedle = useCallback(() => {
     progressRef.current?.animate(getPercentageValue(runMeterValue), animationDuration)
     needleRotate.value = withTiming(runMeterValue, { duration: animationDuration })
   }, [runMeterValue])
+
+  useEffect(() => {
+    let timer = null
+    if (delay) {
+      timer = setTimeout(animateNeedle, delay)
+    } else {
+      animateNeedle()
+    }
+
+    return () => {
+      clearTimeout(timer)
+    }
+  }, [delay, animateNeedle])
 
   return (
     <View style={styles.Container}>
@@ -73,7 +89,10 @@ const RunMeterCircularComponent = (props: RunMeterProps) => {
         />
       </View>
       <CustomImageBackground source={images.image_run_meter_circular_bg} style={[styles.RunMeterBgImage, runMeterBgImageStyle]}>
-        <ReanimatedCustomImage source={images.image_run_meter_circular_needle} style={[styles.RunMeterNeedleImage, runMeterNeedleImageStyle, needleStyle]}/>
+        <ReanimatedCustomImage
+          source={images.image_run_meter_circular_needle}
+          style={[styles.RunMeterNeedleImage, runMeterNeedleImageStyle, needleStyle]}
+        />
       </CustomImageBackground>
     </View>
   )

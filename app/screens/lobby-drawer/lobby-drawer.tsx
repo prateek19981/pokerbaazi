@@ -64,6 +64,9 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
 
   const onPressNavigateToScreen = useRef((screen = null, params = {}) => {
     closeDrawer()
+    trackEventCleverTap(TRACK_EVENTS.DRAWER_OPTION_CLICKED, store.AuthStore, {
+      screen
+    }, true)
     screen && navigation.navigate(screen, params)
   }).current
 
@@ -139,7 +142,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (
-            <CustomTouchableOpacity testID={'lobby-drawer-cashier'} style={styles.Button} onPress={() => onPressNavigateToScreen('BadBeatCounter')}>
+            <CustomTouchableOpacity testID={'lobby-drawer-bad-beat-counter'} style={styles.Button} onPress={() => onPressNavigateToScreen('BadBeatCounter')}>
               <Icon name={'bad-beat-counter-outline'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Bad Beat Counter</CustomText>
             </CustomTouchableOpacity>
