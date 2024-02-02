@@ -16,6 +16,8 @@ export const HomeScreenLeaderboard = observer((props: HomeScreenLeaderboardProps
   const { currentLBWinnings } = store.UserStore
   const { appSessionCount } = store.AppStateStore
 
+  if (!currentLBWinnings) return null
+
   if (currentLBWinnings?.rank || (!currentLBWinnings?.rank && appSessionCount > 10)) {
     return (
       <View style={containerStyle}>
