@@ -1197,6 +1197,8 @@
     "selectSection": "Select Section",
     "readMore": "Read More",
     "readLess": "Read Less",
-    "errorSharing": "Oops! An error occurred while sharing. Please retry after some time."
+    "errorSharing": "Oops! An error occurred while sharing. Please retry after some time.",
+    "errorUnderMaintenance": "We're in maintenance mode. Try again in a bit. Thanks for your patience.",
+    "errorLanguageSwitch": "Sorry, we're currently streaming in one language only."
   }
 }

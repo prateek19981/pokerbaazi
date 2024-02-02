@@ -16,7 +16,7 @@ export const PokerTvHome = (props: PokerTvHomeProps) => {
   const store = useStores()
 
   const getHomeScreenData = useRef(async (section = '') => {
-    await store.PokerTvStore.fetchPokerHomeData(section, store.AppStateStore.appLanguage)
+    await store.PokerTvStore.fetchPokerTvHomeData(section, store.AppStateStore.appLanguage)
   }).current
 
   return (

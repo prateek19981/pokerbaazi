@@ -214,8 +214,12 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     const videoInVideoData = videoListingData.videos.find(video => video.id === id)
     if (videoInVideoData) {
       navigation.navigate('PokerTvVideoDetails', { video: videoInVideoData, sectionId, sectionTitle, subSeriesId })
+    } else {
+      store.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.ERROR,
+        error: `pokerTv.errorLanguageSwitch`
+      })
     }
-
   }
 
   useEffect(() => {
@@ -322,7 +326,6 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
         </CustomView>
         {/* upcoming section */}
         <CustomView style={styles.Line} />
-
         {
           isRedirectedFromSeries
             ? <GenericList
@@ -342,7 +345,6 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
               />
             : <></>
         }
-
       </CustomView>
     </CustomView>
   )

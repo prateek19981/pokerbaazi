@@ -1,4 +1,4 @@
-import { Api } from '@services'
+import { Api, ErrorHandler } from '@services'
 import { flow, types } from 'mobx-state-tree'
 import { POKER_TV_SECTIONS, POKER_TV_TABS } from '@constants'
 
@@ -44,10 +44,9 @@ const pokerTvActions = (self) => ({
 
     self.sectionCategoriesPokerTv = pokerTvMap
     self.sectionCategoriesLearn = learnMap
-
   },
 
-  fetchPokerHomeData: flow(function *(section?: 'poker_tv'|'learn'|'', lang?: 'hi' | 'en') {
+  fetchPokerTvHomeData: flow(function *(section?: 'poker_tv'|'learn'|'', lang?: 'hi' | 'en') {
     try {
       self.isLoading = true
       const response = yield Api.getPokerTvHomeData({ section, lang })
@@ -66,7 +65,7 @@ const pokerTvActions = (self) => ({
         self.updateSectionCategories()
       }
     } catch (error) {
-      console.log(error)
+      self.rootStore.onApiError({ error, defaultError: 'getPokerTvDataFailed', sentryLogText: 'getPokerTvHomeData' })
     }
   }),
 
@@ -80,7 +79,7 @@ const pokerTvActions = (self) => ({
         return seriesData
       }
     } catch (error) {
-      console.log(error)
+      self.rootStore.onApiError({ error, defaultError: 'getPokerTvDataFailed', sentryLogText: 'getPokerTvSeriesData' })
     }
   }),
 
@@ -106,7 +105,7 @@ const pokerTvActions = (self) => ({
         self.videosWatched = {}
       }
     } catch (error) {
-      console.log(error)
+      ErrorHandler.log(JSON.stringify({ error, defaultError: 'somethingWentWrong', sentryLogText: 'postVideoWatchedActivityPokerTv' }))
     }
   }),
 
