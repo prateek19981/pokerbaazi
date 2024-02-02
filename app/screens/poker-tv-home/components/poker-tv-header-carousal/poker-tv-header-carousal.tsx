@@ -1,9 +1,11 @@
-import React from 'react'
-import { CustomPressable, VideoComponent, TinyCarouselReanimated } from '@components'
+import React, { useRef } from 'react'
+import { VideoComponent, TinyCarouselReanimated, CustomView } from '@components'
 import { styles } from './poker-tv-header-carousal.styles'
 import { colors } from '@theme'
 import { ArrayType } from 'i18n-js'
-import { PLACEHOLDER_THUMBNAIL } from '@constants'
+import { PLACEHOLDER_THUMBNAIL, POKER_TV_BANNER_CONTENT_TYPE } from '@constants'
+import { useNavigation } from '@react-navigation/native'
+import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 
 interface PokerTvHeaderCarousalProps {
   items: ArrayType
@@ -11,16 +13,39 @@ interface PokerTvHeaderCarousalProps {
 }
 export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
   const { items = [], tab } = props
+  const navigation = useNavigation()
+  const paginateAndSwipe = items?.length > 1
+
+  const handleVideoRedirection = useRef((item) => {
+    navigation.navigate('PokerTvVideoDetails', { video: item?.video })
+  }).current
+
+  const handleSeriesRedirection = useRef((item) => {
+    navigation.navigate('PokerTvVideoListing', { ...item })
+  }).current
+
+  const onPressCarouselItem = (item) => {
+    switch (item?.type) {
+      case POKER_TV_BANNER_CONTENT_TYPE.video:
+        handleVideoRedirection(item)
+        break
+      case POKER_TV_BANNER_CONTENT_TYPE.series:
+        handleSeriesRedirection(item)
+        break
+      default:
+        break
+    }
+  }
 
   const renderItem = ({ item, index }) => {
     return (
-      <CustomPressable testID={`${tab}-carousel-item-${index}`} key={index} animated={false} style={styles.CarousalContainer}>
+      <TouchableWithoutFeedback onPress={() => onPressCarouselItem(item)} testID={`${tab}-carousel-item-${index}`} key={index} style={styles.CarousalContainer}>
         <VideoComponent overlay={{ title: item?.title, thumbnail: { uri: item?.thumbnailUrl || PLACEHOLDER_THUMBNAIL } }} type={'carousel'} />
-      </CustomPressable>
+      </TouchableWithoutFeedback>
     )
   }
   return (
-    <>
+    <CustomView style={styles.CarouselContainer}>
       <TinyCarouselReanimated
         height={240}
         paginationStyle={styles.PaginationStyle}
@@ -31,9 +56,11 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
         paginationDotInactiveScale={1.5}
         paginationActiveColor={colors.palette.white}
         paginationInactiveColor={colors.palette.white}
-        autoplay={items?.length > 1}
+        autoplay={paginateAndSwipe}
+        showPaginationDots={paginateAndSwipe}
         autoPlayInterval={3000}
+        loop={paginateAndSwipe}
       />
-    </>
+    </CustomView>
   )
 }

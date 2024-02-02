@@ -18,3 +18,8 @@ export enum POKER_TV_SECTION_TYPES {
   carousel = 'carousal',
   series = 'series'
 }
+
+export enum POKER_TV_BANNER_CONTENT_TYPE {
+  video = 'video',
+  series = 'series'
+}

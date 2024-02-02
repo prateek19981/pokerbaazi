@@ -3,12 +3,8 @@ import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 
 export const GRADIENT_COLORS = [
-  colors.palette.blackTransparent,
-  colors.palette.blackTransparent,
-  colors.palette.grey0A,
-  colors.palette.grey0A,
-  colors.palette.black1619,
-  colors.palette.black1619,
+  colors.palette.blackR00,
+  colors.palette.blackR50,
   colors.palette.black1619
 ]
 export const styles = StyleSheet.create({
@@ -63,7 +59,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
   GradientBackground: {
     position: 'absolute',
-    height: '50%',
+    height: '40%',
     bottom: 0,
     right: 0,
     left: 0,

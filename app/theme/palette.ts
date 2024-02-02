@@ -276,6 +276,8 @@ export const palette = {
   outerSpace838: '#353838',
   black1D1: '#1D1B20',
   black07: '#070707',
+  blackR00: 'rgba(0, 0, 0, 0.00)',
+  blackR50: 'rgba(10, 12, 23, 0.50)',
 
   black494: '#49454F',
   black141: '#141414',
