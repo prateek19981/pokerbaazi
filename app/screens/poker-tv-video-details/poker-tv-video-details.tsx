@@ -93,16 +93,29 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   }
 
   const branchLinkRef = useRef(null)
-  const shareMessage: string = `Watch "__VIDEO_TITLE__". \n __LINK__`
+
+  const shareMessage: string = `Watched "__VIDEO_TITLE__" on PokerTV? \nWatch Now: __LINK__`
   const shareTitle = translate(`pokerTv.pokerTvMain`)
   const referShareCustomMetadata = {
     'redirection_type': REDIRECTION_TYPE.SCREEN,
     'redirection_url': 'PokerTvVideoDetails',
     'extra_params': JSON.stringify({
-      'section_id': sectionId,
-      'sub_series_id': subSeriesId,
-      'section_title': sectionTitle,
-      video
+      sectionId,
+      subSeriesId,
+      sectionTitle,
+      from,
+      video: {
+        id,
+        availableLang,
+        tags,
+        title,
+        url,
+        description,
+        youtubeId,
+        percentageCompleted,
+        videoDuration,
+        thumbnailUrl,
+      }
     })
   }
 
