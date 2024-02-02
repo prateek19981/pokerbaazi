@@ -37,13 +37,12 @@ export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps>
   } = props
   const { colors } = useTheme()
   const styles = makeStyles(colors, stakeGroup, rank ? 137 : 96)
-  const position = useSharedValue(250)
+
+  const position = useSharedValue(250, true)
   const animatedRight = useAnimatedStyle(() => {
     const opacity = interpolate(position.value, [150, 0], [0, 1])
     return {
-      right: position.value,
-      position: 'absolute',
-      borderRadius: 16,
+      transform: [{ translateX: -position.value }],
       opacity,
     }
   })

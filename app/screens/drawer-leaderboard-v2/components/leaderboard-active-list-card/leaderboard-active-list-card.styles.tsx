@@ -10,7 +10,7 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
   StyleSheet.create({
     CardContainer: {
       flexDirection: 'row',
-      borderRadius: 16,
+      borderRadius: 12,
       backgroundColor: colors.palette.white,
       height: cardHeight,
       width: '100%',
@@ -46,11 +46,15 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
       lineHeight: 17 * Device.tableScale,
       textAlignVertical: 'center',
     } as TextStyle,
+
     RightContainer: {
       width: '45%',
       height: cardHeight,
       backgroundColor: STAKES_COLOR_CONFIG[stake].primaryColor,
       borderTopLeftRadius: 0,
+      position: 'absolute',
+      borderRadius: 16,
+      right: 0,
     },
     TopRightContainer: {
       height: cardHeight / 2,
