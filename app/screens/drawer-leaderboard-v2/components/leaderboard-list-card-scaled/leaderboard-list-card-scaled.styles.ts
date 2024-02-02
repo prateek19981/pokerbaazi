@@ -13,7 +13,7 @@ export const makeStyles = (colors: any, stake: string) =>
     CardContainer: {
       flexDirection: 'row',
       marginRight: 16,
-      borderRadius: 10,
+      borderRadius: 12,
       backgroundColor: colors.palette.white,
       height: CARD_HEIGHT,
       width: Device.screenWidth - 150,
@@ -81,7 +81,7 @@ export const makeStyles = (colors: any, stake: string) =>
     RightContainer: {
       width: '45%',
       height: CARD_HEIGHT,
-      borderRadius: 10,
+      borderRadius: 12,
       backgroundColor: STAKES_COLOR_CONFIG[stake].primaryColor,
       borderTopLeftRadius: 0,
     },

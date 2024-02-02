@@ -38,17 +38,17 @@ export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps>
   const { colors } = useTheme()
   const styles = makeStyles(colors, stakeGroup, rank ? 137 : 96)
 
-  const position = useSharedValue(250, true)
+  const offset = useSharedValue(250, true)
   const animatedRight = useAnimatedStyle(() => {
-    const opacity = interpolate(position.value, [150, 0], [0, 1])
+    const opacity = interpolate(offset.value, [150, 0], [0, 1])
     return {
-      transform: [{ translateX: -position.value }],
+      transform: [{ translateX: -offset.value }],
       opacity,
     }
   })
 
   useEffect(() => {
-    position.value = withTiming(0, { duration: 400 })
+    offset.value = withTiming(0, { duration: 300 })
   }, [])
 
   return (

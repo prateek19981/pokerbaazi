@@ -53,7 +53,7 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
       backgroundColor: STAKES_COLOR_CONFIG[stake].primaryColor,
       borderTopLeftRadius: 0,
       position: 'absolute',
-      borderRadius: 16,
+      borderRadius: 12,
       right: 0,
     },
     TopRightContainer: {
@@ -174,7 +174,7 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
       position: 'absolute',
       bottom: 0,
       right: 0,
-      borderBottomRightRadius: 16,
+      borderBottomRightRadius: 12,
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: colors.palette.green0F,

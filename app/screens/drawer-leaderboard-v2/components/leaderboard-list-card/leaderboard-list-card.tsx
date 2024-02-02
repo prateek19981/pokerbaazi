@@ -28,7 +28,7 @@ export const LeaderboardListCard: React.FC<LeaderboardListCardProps> = ({
   coins,
   onPress,
   animate = true,
-  tooltipVisible = false
+  tooltipVisible = false,
 }) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors, stakesGroup)
@@ -36,20 +36,19 @@ export const LeaderboardListCard: React.FC<LeaderboardListCardProps> = ({
   const store = useStores()
   const { filteredStakes } = store.LeaderboardStore
 
-  const offset = useSharedValue(animate ? -250 : -10)
+  const offset = useSharedValue(animate ? 250 : 0, true)
 
   const animatedRight = useAnimatedStyle(() => {
     const opacity = interpolate(offset.value, [150, 0], [0, 1])
     return {
-      transform: [{ translateX: offset.value }],
-      borderRadius: 10,
+      transform: [{ translateX: -offset.value }],
       opacity,
     }
   })
 
   useEffect(() => {
     if (animate) {
-      offset.value = withTiming(-10, { duration: 300 })
+      offset.value = withTiming(0, { duration: 300 })
     }
   }, [])
 

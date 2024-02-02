@@ -35,20 +35,18 @@ export const LeaderboardListCardScaled: React.FC<LeaderboardListCardProps> = ({
   const store = useStores()
   const { filteredStakes } = store.LeaderboardStore
 
-  const position = useSharedValue(150)
+  const offset = useSharedValue(150, true)
 
   const animatedRight = useAnimatedStyle(() => {
-    const opacity = interpolate(position.value, [150, 0], [0, 1])
+    const opacity = interpolate(offset.value, [150, 0], [0, 1])
     return {
-      right: position.value,
-      position: 'absolute',
-      borderRadius: 10,
+      transform: [{ translateX: -offset.value }],
       opacity,
     }
   })
 
   useEffect(() => {
-    position.value = withTiming(0, { duration: 200 })
+    offset.value = withTiming(10, { duration: 300 })
   }, [])
 
   return (
