@@ -27,7 +27,7 @@ type ExtraParamsType = {
   showAlert?: string
   alertText?: string
   fullBrowser?: string
-  imageResizeMode: 'contain' | 'cover' | 'stretch' | 'center'
+  imageResizeMode?: 'contain' | 'cover' | 'stretch' | 'center'
   marginTop?: string
   marginBottom?: string
   marginLeft?: string
