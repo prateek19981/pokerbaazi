@@ -90,7 +90,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   }
 
   const branchLinkRef = useRef(null)
-  const shareMessage = translate(`pokerTv.videoShareMessage`)
+  const shareMessage: string = `Watch "__VIDEO_TITLE__". \n __LINK__`
   const shareTitle = translate(`pokerTv.pokerTvMain`)
   const referShareCustomMetadata = {
     'redirection_type': REDIRECTION_TYPE.SCREEN,
@@ -124,7 +124,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     await getBranchData()
     const shareOptions = {
       title: shareTitle,
-      message: shareMessage.replace('__LINK__', branchLinkRef.current),
+      message: shareMessage.replace('__VIDEO_TITLE__', title).replace('__LINK__', branchLinkRef.current),
       failOnCancel: false
     }
     try {
