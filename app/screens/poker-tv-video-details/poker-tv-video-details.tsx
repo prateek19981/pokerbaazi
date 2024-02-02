@@ -12,10 +12,18 @@ import {
 } from '@components'
 import { PokerTvVideoDetailsProps, TagsRowProps } from './poker-tv-video-details.props'
 import { translate } from '@translate'
-import { TRACK_EVENTS, getTimeInSecondsForDuration, images, trackEventCleverTap } from '@utils'
+import {
+  TRACK_EVENTS,
+  getTimeInSecondsForDuration,
+  images,
+  trackEventCleverTap,
+  REDIRECTION_TYPE,
+  generateBranchObjectLink,
+  RNShare
+} from '@utils'
 import { GenericList } from '../poker-tv-home/components/poker-tv-series/poker-tv-series'
 import { PokerTvYoutubeIframe } from './components/poker-tv-youtube-iframe'
-import { TITLE_TYPE } from '@constants'
+import { SNACKBAR_STATUS, TITLE_TYPE } from '@constants'
 import { useStores } from '@models'
 import { AppLanguage } from '../../models/app-state'
 import { observer } from 'mobx-react-lite'
@@ -73,7 +81,6 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   const [upcomingData, setUpcomingData] = useState(null)
   const { appLanguage } = store.AppStateStore
   const { fetchSubSeriesData, videoListingData, selectedTab, postUserActivity } = store.PokerTvStore
-
   const onTranslatePress = () => {
     trackEventCleverTap(TRACK_EVENTS.LANG_CHANGED_POKER_TV, store.AuthStore, {
       lang: appLanguage,
@@ -82,7 +89,53 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     store.AppStateStore.toggleAppLanguage()
   }
 
-  const onSharePress = () => { }
+  const branchLinkRef = useRef(null)
+  const shareMessage = translate(`pokerTv.videoShareMessage`)
+  const shareTitle = translate(`pokerTv.pokerTvMain`)
+  const referShareCustomMetadata = {
+    'redirection_type': REDIRECTION_TYPE.SCREEN,
+    'redirection_url': 'PokerTvVideoDetails',
+    'extra_params': JSON.stringify({
+      'section_id': sectionId,
+      'sub_series_id': subSeriesId,
+      'section_title': sectionTitle,
+      video
+    })
+  }
+
+  const getBranchData = async () => {
+    if (!branchLinkRef.current) {
+      const branchLinkData = await generateBranchObjectLink(
+        shareTitle,
+        shareTitle,
+        referShareCustomMetadata,
+        translate(`inviteAndEarn.branchShareReferFeature`),
+        translate(`inviteAndEarn.branchShareReferGenericChannel`),
+        translate(`inviteAndEarn.branchShareReferCampaign`),
+        translate(`inviteAndEarn.branchShareReferDesktopUrl`),
+      )
+      if (branchLinkData.url) {
+        branchLinkRef.current = branchLinkData.url
+      }
+    }
+  }
+
+  const onSharePress = async () => {
+    await getBranchData()
+    const shareOptions = {
+      title: shareTitle,
+      message: shareMessage.replace('__LINK__', branchLinkRef.current),
+      failOnCancel: false
+    }
+    try {
+      await RNShare.open(shareOptions)
+    } catch (error) {
+      store.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.ERROR,
+        error: `pokerTv.errorSharing`
+      })
+    }
+  }
 
   const resetPlay = () => {
     setTimeout(() => {

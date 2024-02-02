@@ -1186,16 +1186,18 @@
     "myBadBeatToolTipHint": "Recent Bad Beats given and received by you",
     "playerA": "Player A",
     "playerB": "Player B",
-    "bbcHint": "Bad beat occurs when a player is highly likely to win a hand at showdown, but ends up tying or loosing it.",
+    "bbcHint": "Bad beat occurs when a player is highly likely to win a hand at showdown, but ends up tying or loosing it."
   },
   "pokerTv": {
+    "pokerTvMain": "Poker TV",
     "live": "Live",
     "translateToHindi": "हिंदी में देखें",
     "translateToEnglish": "View in English",
     "emptyListMessage": "No Data Available",
     "selectSection": "Select Section",
     "readMore": "Read More",
-    "readLess": "Read Less"
-
+    "readLess": "Read Less",
+    "videoShareMessage": "Hey, Poker TV is live now. \\u{1F609} Checkout the new Feature.\\n__LINK__",
+    "errorSharing": "Oops! An error occurred while sharing. Please retry after some time."
   }
 }
