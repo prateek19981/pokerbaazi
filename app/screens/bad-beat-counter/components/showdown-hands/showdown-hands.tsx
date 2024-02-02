@@ -29,7 +29,7 @@ export const BadBeatShowdownHands: FunctionComponent<BadBeatShowdownHandsProps> 
     return {
       transform: [{ scale: !badBeatCommonModalVisibility.visible ? 1 : 0 }],
     }
-  }, [])
+  }, [badBeatCommonModalVisibility])
 
   const textStyle = useMemo(() => {
     return {

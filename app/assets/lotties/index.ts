@@ -99,6 +99,8 @@ export const Lotties = {
   CashierPaymentFailed: require('./dot-lottie/cashier/cashier-payment-failed.lottie'),
   CashierPaymentSuccess: require('./dot-lottie/cashier/cashier-payment-success.lottie'),
   CashierPaymentPending: require('./dot-lottie/cashier/cashier-payment-pending.lottie'),
+  CashierWithdrawTxSuccess: require('./dot-lottie/cashier/cashier-withdraw-tx-success.lottie'),
+  CashierWithdrawTxInProgress: require('./dot-lottie/cashier/cashier-withdraw-tx-in-progress.lottie'),
 
   /** FooterIcons */
   FooterHomeDark: require('./dot-lottie/footer-icons/footer-home-dark.lottie'),

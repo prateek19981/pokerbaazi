@@ -124,12 +124,12 @@ export const coreEnv = {
   },
 
   STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.pokerbaazi.com/config',
+
   // Hyper kyc
   HYPER_KYC_APP_ID: '79f9rc',
   HYPER_KYC_APP_KEY: '5m4afxcjzgd8lp43zx5t',
   GOOGLE_WEB_CLIENT_ID: '845609414838-kro0e7rn8qrc5k56j880bh0dk0cc5jqt.apps.googleusercontent.com',
   STATIC_ASSETS_BASE_URL: 'https://mobile.pokerbaazi.com/config',
-  STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.pokerbaazi.com/config',
 
   POKER_PUZZLE_BASE_URL: "https://gamerush.managemytestbox.com"
 }

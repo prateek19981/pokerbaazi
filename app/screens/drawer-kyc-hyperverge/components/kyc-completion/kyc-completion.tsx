@@ -8,12 +8,12 @@ import { useTheme } from '@theme'
 
 import { makeStyles } from './kyc-completion.styles'
 import Collapsible from 'react-native-collapsible'
-import ConfettiLottie from '../../../cashier-payment-status/assets/confetti-lottie.json'
 import { useStores } from '@models'
 import { StackActions, useNavigation } from '@react-navigation/native'
 import { formatDate } from '@baazi-games/js-common-utils/src/date'
 import { HYPER_KYC_STATUS, addressTypeMap, AddressDocType, KycDocStatus } from '@constants'
 import { AppState, AppStateStatus, Linking } from 'react-native'
+import { Lotties } from '@assets'
 
 interface KycCompletionProps {
   onClickSkip?: FunctionType
@@ -147,7 +147,7 @@ export const KycCompletion: React.FunctionComponent<KycCompletionProps> = observ
 
           {showConfettiLottie && (
             <CustomLottieView
-              source={ConfettiLottie}
+              source={Lotties.CashierConfetti}
               style={styles.ConfettiLottie}
               autoPlay={true}
               loop={false}

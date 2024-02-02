@@ -145,13 +145,13 @@ export const coreEnv = {
   // M-SITE PAGES
   BALANCE_MECHANICS: 'https://staticwebtest.alphabetabox.com/depositwithdrawfaq',
 
+  STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.alphabetabox.com/config',
+
   // Hyper kyc
   HYPER_KYC_APP_ID: 'pvme0o',
   HYPER_KYC_APP_KEY: 'wp86r73e91d2rqp4zi8g',
   GOOGLE_WEB_CLIENT_ID: '88513268070-pkfr38v8afr232tr3o1e6m6qhfk3vfbe.apps.googleusercontent.com',
   STATIC_ASSETS_BASE_URL: 'https://mobile.alphabetabox.com/config',
-
-  STATIC_IMAGE_CONFIG_BASE_URL: 'https://mobile.alphabetabox.com/config',
 
   POKER_PUZZLE_BASE_URL: "https://gamerush.managemytestbox.com"
 }

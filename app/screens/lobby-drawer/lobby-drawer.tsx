@@ -140,7 +140,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
           )}
           {Device.isFull && (
             <CustomTouchableOpacity testID={'lobby-drawer-cashier'} style={styles.Button} onPress={() => onPressNavigateToScreen('BadBeatCounter')}>
-              <CustomImage source={images.image_bbc_icon} style={styles.BBCIcon} />
+              <Icon name={'bad-beat-counter-outline'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Bad Beat Counter</CustomText>
             </CustomTouchableOpacity>
           )}
@@ -158,8 +158,8 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
           )}
           {Device.isFull && (
             <CustomTouchableOpacity testID={'lobby-drawer-winners'} style={styles.Button} onPress={() => onPressNavigateToScreen('Referral')}>
-              <CustomImage source={images.image_footer_referral_icon} style={styles.ReferralIcon} />
-              <CustomText style={styles.MenuItemText}>Invite Friends</CustomText>
+              <Icon name={'refer-friends-outline'} size={20} style={styles.MenuIconColor} />
+              <CustomText style={styles.MenuItemText}>Invite & Earn</CustomText>
             </CustomTouchableOpacity>
           )}
           {
@@ -185,7 +185,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
               trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_BUTTON_CLICKED, store.AuthStore, { via: 'hamburger', source: 'cash' }, true)
               onPressNavigateToScreen('Leaderboards', { goBackRoute: null, goBackRouteParams: null })
             }}>
-              <Icon name={'cash-leaderboard'} size={20} style={styles.MenuIconColor} />
+              <Icon name={'cash-leaderboard-outline'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Cash Leaderboards</CustomText>
             </CustomTouchableOpacity>
           )}

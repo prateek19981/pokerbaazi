@@ -11,8 +11,6 @@ import {
   WithdrawPaymentStatus,
 } from '@constants'
 
-import SuccessLottie from './assets/success-lottie.json'
-import ProcessingLottie from './assets/in-progress.json'
 import FailedIcon from './assets/failed-icon.svg'
 
 import { REDIRECTION_TYPE, TRACK_EVENTS, addCommasToNumber, convertNumberToCommasKLC, deeplinkNavigate, secureMobileNo, trackEventCleverTap } from '@utils'
@@ -20,6 +18,7 @@ import { StackActions, useNavigation } from '@react-navigation/native'
 import { useTheme } from '@theme'
 import { makeStyles } from './withdraw-transaction-summary.styles'
 import { CustomScrollView, CustomText, CustomView } from '@components'
+import { Lotties } from '@assets'
 
 const screenId = 'WithdrawTransactionSummary'
 
@@ -78,14 +77,14 @@ export const WithdrawStatusConfig: WithdrawStatusConfigType = {
     type: WithdrawPaymentStatus.PENDING,
     title: 'Taking longer than usual',
     desc: 'Please allow us some time as your bank server is not responding.\n\nIf the amount does not get credited to your bank account in 30 minutes, we will return the withdrawal fee to your PokerBaazi wallet.',
-    lottieSource: ProcessingLottie,
+    lottieSource: Lotties.CashierWithdrawTxInProgress,
     ImageSource: '',
   },
   [WithdrawPaymentStatus.SUCCESS]: {
     type: WithdrawPaymentStatus.SUCCESS,
     title: 'Withdrawal Successful',
     desc: '',
-    lottieSource: SuccessLottie,
+    lottieSource: Lotties.CashierWithdrawTxSuccess,
     ImageSource: '',
   },
   [WithdrawPaymentStatus.FAILED]: {
@@ -99,14 +98,14 @@ export const WithdrawStatusConfig: WithdrawStatusConfigType = {
     type: WithdrawPaymentStatus.PROCESSING,
     title: 'Processing your withdrawal',
     desc: 'This usually takes less than 10 seconds',
-    lottieSource: ProcessingLottie,
+    lottieSource: Lotties.CashierWithdrawTxInProgress,
     ImageSource: '',
   },
   [WithdrawPaymentStatus.WITHDRAW_PLACED]: {
     type: WithdrawPaymentStatus.WITHDRAW_PLACED,
     title: 'Withdrawal Request Placed Successfully',
     desc: "",
-    lottieSource: SuccessLottie,
+    lottieSource: Lotties.CashierWithdrawTxSuccess,
     ImageSource: '',
   },
 }
@@ -307,7 +306,7 @@ export const WithdrawTransactionSummary = observer(() => {
           <CustomText style={styles.BoldText}>{'Withdrawal fee: '}</CustomText>
           {`${withdrawDeductionDialogContent.withdrawalFee}\n\n`}
           <CustomText style={styles.BoldText}>{'Fee structure:\n'}</CustomText>
-          <CustomText style={styles.DeductionSubtitle}>{'1. Instant: '}</CustomText>{`${withdrawDeductionDialogContent.instant?.replace('__INSTANT_WITHDRAW_FEE__', instant?.rateOfFee || 2.25)}`}
+          <CustomText style={styles.DeductionSubtitle}>{'1. Instant: '}</CustomText>{`${withdrawDeductionDialogContent.instant?.replace('__INSTANT_WITHDRAW_FEE__', instant?.rateOfFee ? String(instant?.rateOfFee) : "2.25")}`}
           </CustomText>
         </CustomView>
         <CustomView style={styles.DetailsView}>
@@ -335,7 +334,7 @@ export const WithdrawTransactionSummary = observer(() => {
         <CustomText style={styles.LeftTextStatus}>
           <CustomText style={styles.DeductionSubtitle}>{'2. Standard: '}</CustomText>
             {`${normal?.rateOfFee ? `${normal?.rateOfFee}% of withdrawal amount` : withdrawDeductionDialogContent.standard}\n\n`}{}
-          <CustomText style={styles.BoldText}>{'TDS:'}</CustomText>{` ${withdrawDeductionDialogContent.tds?.replace('__TDS_PERCENTAGE__', tdsPercentage || 30)}\n`}
+          <CustomText style={styles.BoldText}>{'TDS:'}</CustomText>{` ${withdrawDeductionDialogContent.tds?.replace('__TDS_PERCENTAGE__', tdsPercentage ? String(tdsPercentage) : "30")}\n`}
         </CustomText>
       </CustomScrollView>
       </CustomView>

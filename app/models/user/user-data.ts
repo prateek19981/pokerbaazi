@@ -198,8 +198,7 @@ export const userInitialData = {
   skipTutorial: false,
   currentLBWinnings: null,
   leaderboardWinningsModals: [],
-  showTournamentLeaderboard: false
-  leaderboardWinningsModals: [],
+  showTournamentLeaderboard: false,
   kycFetchingSteps: DEFAULT_FETCHING_STEPS,
   kycFetchingState: { active: 0, loop: false },
   isKycApiLoading: false,

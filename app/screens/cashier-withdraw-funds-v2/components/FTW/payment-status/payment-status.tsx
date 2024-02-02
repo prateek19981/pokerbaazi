@@ -8,8 +8,8 @@ import { makeStyles } from './payment-status.styles'
 import PendingIcon from '../../../assets/pending-icon.svg'
 import FailedIcon from '../../../assets/failed-icon.svg'
 
-import SuccessLottie from '../../../../cashier-payment-status/assets/success-lottie.json'
 import { AppState, AppStateStatus } from 'react-native'
+import { Lotties } from '@assets'
 
 export const PaymentStatusType = {
   PENDING: 'pending',
@@ -103,7 +103,7 @@ export const PaymentStatus: React.FunctionComponent<PaymentStatusProps> = observ
         return (
           <>
             <CustomView style={styles.LottieContainer}>
-              <CustomLottieView style={styles.LottieView} ref={lottieRef} source={SuccessLottie} autoPlay={true} loop={false} />
+              <CustomLottieView style={styles.LottieView} ref={lottieRef} source={Lotties.CashierPaymentSuccess} autoPlay={true} loop={false} />
             </CustomView>
             <CustomText style={[styles.TitleStyle, styles.TitleMarginStyle]}>{` ${
               lastUpdateMode === 'bank' ? 'Bank' : 'UPI'

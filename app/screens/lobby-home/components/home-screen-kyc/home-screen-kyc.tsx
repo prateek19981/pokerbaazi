@@ -25,7 +25,7 @@ export const HomeScreenKyc = observer((props: HomeScreenKycProps) => {
   const store = useStores()
   const navigation = useNavigation()
 
-  const { kycRemainingSteps } = store.UserStore
+  const { isKycDone } = store.UserStore
 
   const onNavigationPress = useRef(() => {
     trackEventCleverTap(TRACK_EVENTS.UPDATE_YOUR_KYC_BANNER_CLICKED, store.AuthStore, {
@@ -41,7 +41,7 @@ export const HomeScreenKyc = observer((props: HomeScreenKycProps) => {
     navigation.navigate('DrawerKycWrapper')
   }).current
 
-  if (kycRemainingSteps?.kycRemainingStep && homeBanners[section.itemsKey]?.length) {
+  if (!isKycDone && homeBanners[section.itemsKey]?.length) {
     return (
       <View style={containerStyle}>
         {HeaderComponent}
