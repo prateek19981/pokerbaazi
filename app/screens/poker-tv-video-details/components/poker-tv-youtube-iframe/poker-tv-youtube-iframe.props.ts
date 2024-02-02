@@ -61,4 +61,10 @@ export interface PokerTvYoutubeIframeProps extends YoutubeIframeProps {
     sectionTitle: string,
     subseriesName: string,
   }
+
+    /**
+   * should track the user activity for continue watching and clever tap events.
+   */
+  trackEventsAndUserActivity : boolean
+
 }

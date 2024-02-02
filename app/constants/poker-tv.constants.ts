@@ -23,3 +23,8 @@ export enum POKER_TV_BANNER_CONTENT_TYPE {
   video = 'video',
   series = 'series'
 }
+
+export enum POKER_VIDEO_DETAILS_FROM_TYPE {
+  series = 'series',
+  other = 'other'
+}

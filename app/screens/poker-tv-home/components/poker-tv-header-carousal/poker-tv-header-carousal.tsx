@@ -17,11 +17,21 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
   const paginateAndSwipe = items?.length > 1
 
   const handleVideoRedirection = useRef((item) => {
-    navigation.navigate('PokerTvVideoDetails', { video: item?.video })
+    const params = {
+      video: item?.video
+    }
+    navigation.navigate('PokerTvVideoDetails', params)
   }).current
 
   const handleSeriesRedirection = useRef((item) => {
-    navigation.navigate('PokerTvVideoListing', { ...item })
+    const bannerSeries = item?.series || {}
+    const params = {
+      sectionId: bannerSeries?.id,
+      subSeriesId: bannerSeries?.subSeries[0]?.id,
+      title: bannerSeries?.title,
+      description: bannerSeries?.subSeries[0]?.description
+    }
+    navigation.navigate('PokerTvVideoListing', params)
   }).current
 
   const onPressCarouselItem = (item) => {

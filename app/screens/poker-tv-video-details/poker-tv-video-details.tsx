@@ -23,7 +23,7 @@ import {
 } from '@utils'
 import { GenericList } from '../poker-tv-home/components/poker-tv-series/poker-tv-series'
 import { PokerTvYoutubeIframe } from './components/poker-tv-youtube-iframe'
-import { SNACKBAR_STATUS, TITLE_TYPE } from '@constants'
+import { POKER_VIDEO_DETAILS_FROM_TYPE, SNACKBAR_STATUS, TITLE_TYPE } from '@constants'
 import { useStores } from '@models'
 import { AppLanguage } from '../../models/app-state'
 import { observer } from 'mobx-react-lite'
@@ -60,7 +60,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   const playerRef = useRef(null)
   const navigation = useNavigation()
 
-  const { sectionId = 0, subSeriesId = 0, video, sectionTitle = '' } = props?.route?.params || {}
+  const { sectionId = 0, subSeriesId = 0, video, sectionTitle = '', from = POKER_VIDEO_DETAILS_FROM_TYPE.series } = props?.route?.params || {}
   const {
     id = 0,
     availableLang = '',
@@ -73,6 +73,9 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     videoDuration = '',
     thumbnailUrl = '',
   } = video
+
+  const isRedirectedFromSeries = from === POKER_VIDEO_DETAILS_FROM_TYPE.series // limit this screen functionality to just play video in case of isRedirectedFromOther.
+
   const start = Math.floor(percentageCompleted * getTimeInSecondsForDuration(videoDuration) / 100)
   const store = useStores()
 
@@ -207,12 +210,12 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   }, [subSeriesId, appLanguage])
 
   useEffect(() => {
-    updateUpcomingData()
+    isRedirectedFromSeries && updateUpcomingData()
   }, [id, videoListingData])
 
   useEffect(() => {
     return () => {
-      postUserActivity(id)
+      isRedirectedFromSeries && postUserActivity(id)
     }
   }, [])
 
@@ -236,6 +239,13 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
             <PokerTvYoutubeIframe
               title={title}
               ref={playerRef}
+              play={play}
+              videoId={youtubeId}
+              height={'100%'}
+              width={'100%'}
+              onChangeStateCustom={onChangeStateCustom}
+              initialPlayerParams={{ start, loop: false }}
+              trackEventsAndUserActivity={isRedirectedFromSeries}
               eventData={{
                 sectionTitle,
                 videoUrl: url,
@@ -249,12 +259,6 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
                 videoDurationWatched: 0,
                 videoId: id
               }}
-              play={play}
-              videoId={youtubeId}
-              height={'100%'}
-              width={'100%'}
-              onChangeStateCustom={onChangeStateCustom}
-              initialPlayerParams={{ start, loop: false }}
             />
           }
           type="videos-playing"
@@ -272,7 +276,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
       <CustomView style={styles.VideoDetails}>
         {/* title and description */}
         <CustomView style={styles.VideoDescription}>
-           <CustomText style={styles.TitleStyle}>{title}</CustomText>
+          <CustomText style={styles.TitleStyle}>{title}</CustomText>
           <CollapsibleText
             numberOfLines={3}
             expandButtonText={translate('pokerTv.readMore')}
@@ -294,7 +298,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
             <CustomImage source={images['share_icon']} style={styles.ShareIcon} />
           </CustomTouchableOpacity>
           {
-          (availableLang === 'both')
+          (availableLang === 'both' && isRedirectedFromSeries)
             ? <CustomTouchableOpacity style={styles.TranslateContainer} onPress={onTranslatePress}>
                 {/* share translate Image */}
                 <CustomText style={styles.TranslateText}>{translate(appLanguage === AppLanguage.ENGLISH ? 'pokerTv.translateToHindi' : 'pokerTv.translateToEnglish')}</CustomText>
@@ -305,21 +309,27 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
         </CustomView>
         {/* upcoming section */}
         <CustomView style={styles.Line} />
-        <GenericList
-          titleType={TITLE_TYPE.mainTitle}
-          title={'Upcoming'}
-          item={{
-            shorts: [],
-            videos: upcomingData?.videos || [],
-            id: upcomingData?.id || 0,
-            title: upcomingData?.title || '',
-            description: upcomingData?.description || '',
-          }}
-          listType={'videos'}
-          sectionId={sectionId}
-          sectionTitle={sectionTitle}
-          tab={''}
-        />
+
+        {
+          isRedirectedFromSeries
+            ? <GenericList
+                titleType={TITLE_TYPE.mainTitle}
+                title={'Upcoming'}
+                item={{
+                  shorts: [],
+                  videos: upcomingData?.videos || [],
+                  id: upcomingData?.id || 0,
+                  title: upcomingData?.title || '',
+                  description: upcomingData?.description || '',
+                }}
+                listType={'videos'}
+                sectionId={sectionId}
+                sectionTitle={sectionTitle}
+                tab={''}
+              />
+            : <></>
+        }
+
       </CustomView>
     </CustomView>
   )

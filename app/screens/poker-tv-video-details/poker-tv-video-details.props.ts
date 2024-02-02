@@ -1,6 +1,9 @@
+import { POKER_VIDEO_DETAILS_FROM_TYPE } from "../../constants/poker-tv.constants"
+
 export interface PokerTvVideoDetailsProps {
     route: {
-        params:{
+        params: {
+            from?: POKER_VIDEO_DETAILS_FROM_TYPE
             sectionId: number
             subSeriesId: number
             video: Video

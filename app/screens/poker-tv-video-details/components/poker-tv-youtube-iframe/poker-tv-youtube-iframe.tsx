@@ -14,7 +14,7 @@ import { useStores } from '@models'
 
 const PokerTvPlayer = React.forwardRef((props: PokerTvYoutubeIframeProps, ref) => {
 
-  const { onChangeStateCustom, onVideoProgress, onErrorCustom, videoProgress, videoId, videoStaticData, eventData, title, ...rest } = props
+  const { onChangeStateCustom, onVideoProgress, onErrorCustom, videoProgress, videoId, videoStaticData, eventData, title, trackEventsAndUserActivity, ...rest } = props
   const qualityRef = useRef(null)
   const playerRef = useRef(null)
   const intervalRef = useRef({ interval: null }).current
@@ -49,20 +49,21 @@ const PokerTvPlayer = React.forwardRef((props: PokerTvYoutubeIframeProps, ref) =
       const trackProgress = TRACK_EVENT_PROGRESS.find(e => e <= videoProgress)
       if (trackProgress !== undefined && lastVideoProgress.current !== trackProgress) {
         lastVideoProgress.current = trackProgress
-        trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
-          video_completed: `${trackProgress}%`,
-          video_name: title,
-          youtube_video_id: videoId,
-          video_url: eventData.videoUrl,
-          quality: qualityRef.current || '',
-          series_name: eventData.sectionTitle, // - series name harder to get.
-          subseries_name: eventData.subseriesName,
-          duration: eventElapsedSec
-        })
-
-        videoStaticData.finishedVideo = false
-        videoStaticData.videoDurationWatched = videoProgress
-        updateWatchedVideos(videoStaticData)
+        if (trackEventsAndUserActivity) {
+          trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+            video_completed: `${trackProgress}%`,
+            video_name: title,
+            youtube_video_id: videoId,
+            video_url: eventData?.videoUrl,
+            quality: qualityRef.current || '',
+            series_name: eventData?.sectionTitle,
+            subseries_name: eventData?.subseriesName,
+            duration: eventElapsedSec
+          })
+          videoStaticData.finishedVideo = false
+          videoStaticData.videoDurationWatched = videoProgress
+          updateWatchedVideos(videoStaticData)
+        }
       }
 
       onVideoProgress?.({ currentVideoProgress, eventElapsedSec, videoDurationPercentage })
