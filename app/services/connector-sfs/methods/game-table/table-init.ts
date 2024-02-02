@@ -788,8 +788,10 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     // Cause - game.game.game_alldata event have previous hand data even though
     // game.reset event is executed before
     // this check ensures to get current snapshot of the table after table reset is executed
+    // gameInitResponseData check ensures that next hand is started
+    // and prevents infinite call to game.game_alldata if next hand is not started for any reason
     Logger.log(`Table Init lastGameResetHandId - ${params.lastGameResetHandId} gameHandId - ${params.gameHandId}`)
-    if (this.gameState.lastGameResetHandId && params.gameHandId === this.gameState.lastGameResetHandId) {
+    if (params.gameInitResponseData && this.gameState.lastGameResetHandId && params.gameHandId === this.gameState.lastGameResetHandId) {
       tableInitRequest.call(this)
       return
     }
