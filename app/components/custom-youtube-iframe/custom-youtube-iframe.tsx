@@ -38,25 +38,28 @@ export const CustomYoutubePlayer = (props: CustomYoutubeIframeProps) => {
     !!videoProgress && seekToRef.current && playerRef.current.seekTo(videoProgress, true)
     seekToRef.current = false
     intervalRef.interval = setInterval(async () => {
-      const elapsedSec = await playerRef.current.getCurrentTime()
-      const videoDuration = await playerRef.current.getDuration() || 0
-      const videoDurationPercentage = Math.round(videoDuration) / 100
-      const eventElapsedSec = Math.round(elapsedSec)
-      const currentVideoProgress = formatSecToHMS(Math.floor(elapsedSec))
+      if (playerRef?.current) {
 
-      // calculate video progress percentage
-      const videoProgress = (eventElapsedSec * 100) / (videoDuration ?? 1) + 2 // margin of 2 is added for rounding off at 100% position
-      const trackProgress = TRACK_EVENT_PROGRESS.find(e => e <= videoProgress)
-      if (trackProgress !== undefined && lastVideoProgress.current !== trackProgress) {
-        lastVideoProgress.current = trackProgress
-        trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
-          VIDEO_COMPLETED: `${trackProgress}%`,
-          VIDEO_NAME: title,
-          YOUTUBE_VIDEO_ID: videoId,
-        })
+        const elapsedSec = await playerRef.current.getCurrentTime()
+        const videoDuration = await playerRef.current.getDuration() || 0
+        const videoDurationPercentage = Math.round(videoDuration) / 100
+        const eventElapsedSec = Math.round(elapsedSec)
+        const currentVideoProgress = formatSecToHMS(Math.floor(elapsedSec))
+
+        // calculate video progress percentage
+        const videoProgress = (eventElapsedSec * 100) / (videoDuration ?? 1) + 2 // margin of 2 is added for rounding off at 100% position
+        const trackProgress = TRACK_EVENT_PROGRESS.find(e => e <= videoProgress)
+        if (trackProgress !== undefined && lastVideoProgress.current !== trackProgress) {
+          lastVideoProgress.current = trackProgress
+          trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+            VIDEO_COMPLETED: `${trackProgress}%`,
+            VIDEO_NAME: title,
+            YOUTUBE_VIDEO_ID: videoId,
+          })
+        }
+
+        onVideoProgress?.({ currentVideoProgress, eventElapsedSec, videoDurationPercentage })
       }
-
-      onVideoProgress?.({ currentVideoProgress, eventElapsedSec, videoDurationPercentage })
     }, 1000)
   }
 
