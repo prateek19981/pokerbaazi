@@ -103,7 +103,7 @@ export const HomeCashGamesFlash: FunctionComponent<HomeCashGamesFlashProps> = ob
     <View style={styles.Container}>
       <ScreenHeader
         rightComponent={getRightComponent()}
-        title={'🚀 Switch'}
+        title={'Switch'}
         showTitleDropDown
         onBackButtonPress={onBackButtonPress}
       />
