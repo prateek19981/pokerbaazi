@@ -3,6 +3,12 @@ import { flow, types } from 'mobx-state-tree'
 import { POKER_TV_SECTIONS, POKER_TV_TABS } from '@constants'
 
 const pokerTvActions = (self) => ({
+
+  getSelectedSectionData: (selectedTab: 'poker_tv'|'learn', sectionId: number) => {
+    const sectionData = selectedTab === POKER_TV_TABS.pokerTv.name ? self.sectionCategoriesPokerTv.get(sectionId) : self.sectionCategoriesLearn.get(sectionId)
+    return sectionData
+  },
+
   setSelectedTab: function (tab) {
     self.selectedTab = tab
   },
@@ -87,21 +93,27 @@ const pokerTvActions = (self) => ({
     try {
       const lastVideoPlayed = self.videosWatched[videoId]
       if (lastVideoPlayed) {
-        const payload = {
-          section: lastVideoPlayed.section,
-          video_id: lastVideoPlayed.videoId,
-          series_id: lastVideoPlayed.seriesId,
-          sub_series_id: lastVideoPlayed.subSeriesId,
-          video_duration_watched: lastVideoPlayed.videoDurationWatched,
-          finished_video: lastVideoPlayed.finishedVideo,
-        }
-        const response = yield Api.postVideoWatchedActivityPokerTv(payload)
-        const { kind } = response
-        if (kind === 'ok') {
-          // api success
+        if (lastVideoPlayed.seriesId === -99) {
+          // last video id is -99. ideally should not happen.
         } else {
-          // api failure
+          const payload = {
+            section: lastVideoPlayed.section,
+            video_id: lastVideoPlayed.videoId,
+            series_id: lastVideoPlayed.seriesId,
+            sub_series_id: lastVideoPlayed.subSeriesId,
+            video_duration_watched: lastVideoPlayed.videoDurationWatched,
+            finished_video: lastVideoPlayed.finishedVideo,
+          }
+
+          const response = yield Api.postVideoWatchedActivityPokerTv(payload)
+          const { kind } = response
+          if (kind === 'ok') {
+            // api success
+          } else {
+            // api failure
+          }
         }
+
         self.videosWatched = {}
       }
     } catch (error) {

@@ -95,6 +95,13 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
     setRefreshing(false)
   }).current
 
+  const tabFocusedToLearn = () => {
+    trackEventCleverTap(TRACK_EVENTS.TAB_CHANGED, store.AuthStore, {
+      tab_name: POKER_TV_TABS.learn.name
+    })
+    store.PokerTvStore.setSelectedTab(POKER_TV_TABS.learn.name)
+  }
+
   useFocusEffect(
     useCallback(() => {
       (async () => {
@@ -103,6 +110,7 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
         isInitialDataFetched.current = true
         setLoading(false)
       })()
+      tabFocusedToLearn()
     }, [store.AppStateStore.appLanguage])
   )
 

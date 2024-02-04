@@ -13,7 +13,7 @@ import {
   ScreenHeader,
   VideoComponent,
 } from '@components'
-import { useNavigation } from '@react-navigation/native'
+import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { TRACK_EVENTS, images, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
@@ -59,19 +59,30 @@ const RightHeaderComponent = memo(({ appLanguage, onPress }: { onPress: Function
   </CustomTouchableOpacity>
 ))
 
+const CenterHeaderComponent = ({ headerTitle = '', onHeaderTitlePress = null }: {headerTitle: string, onHeaderTitlePress:FunctionType}) => {
+  return (
+    <CustomTouchableOpacity style={styles.HeaderContainer} onPress={onHeaderTitlePress && onHeaderTitlePress}>
+      <CustomText numberOfLines={1} style={styles.HeaderTitle}>{headerTitle}</CustomText>
+      <CustomView style={styles.Triangle} />
+    </CustomTouchableOpacity>
+  )
+}
+
 export const PokerTvVideoListing = observer((props: PokerTvVideoListingProps) => {
   const { title = '', subSeriesId = 0, sectionId = 0 } = props.route?.params || {}
 
   const navigation = useNavigation()
   const store = useStores()
-  const { appLanguage } = store.AppStateStore
-  const { fetchSubSeriesData, videoListingData, sectionCategoriesPokerTv, sectionCategoriesLearn, clearVideoListingData, selectedTab } =
-    store.PokerTvStore
+  const { appLanguage } = store?.AppStateStore || {}
+  const { fetchSubSeriesData, videoListingData, sectionCategoriesPokerTv, sectionCategoriesLearn, clearVideoListingData, selectedTab, getSelectedSectionData } =
+    store?.PokerTvStore || {}
+
   const { description = '', videos: videoData = [] } = videoListingData || {}
   const [filters, setFilters] = useState([])
   const [isLoading, setIsLoading] = useState(false)
   const [isBottomSheetVisible, setIsBottomSheetVisible] = useState(false)
   const [categoryData, setCategoryData] = useState([])
+  const [sectionTitle, setSectionTitle] = useState(title)
 
   const handleFilterPress = (filterItem: CategoryItem) => {
     const currentSeriesItem = {
@@ -106,7 +117,7 @@ export const PokerTvVideoListing = observer((props: PokerTvVideoListingProps) =>
           overlay={{
             thumbnail: { uri: item?.thumbnailUrl },
             title: item.title,
-            duration: '10:10',
+            duration: item.videoDuration,
             showPlayIcon: true,
             showProgress: true,
             progress: item.percentageCompleted,
@@ -117,30 +128,33 @@ export const PokerTvVideoListing = observer((props: PokerTvVideoListingProps) =>
     )
   }, [subSeriesId])
 
-  const onTranslatePress = () => {
+  const onTranslatePress = async () => {
     trackEventCleverTap(TRACK_EVENTS.LANG_CHANGED_POKER_TV, store.AuthStore, {
       lang: appLanguage,
       series_name: title,
     })
+    await store.PokerTvStore.fetchPokerTvHomeData('', appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH)
     store.AppStateStore.toggleAppLanguage()
   }
 
   const getVideoListingData = async () => {
     setIsLoading(true)
+    const titleInSectionCategory = getSelectedSectionData(selectedTab, sectionId)?.title
+    titleInSectionCategory && setSectionTitle(titleInSectionCategory)
     await fetchSubSeriesData(subSeriesId, 'sub_series', store.AppStateStore.appLanguage, selectedTab)
     setIsLoading(false)
   }
 
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     getVideoListingData()
     return () => {
       clearVideoListingData()
     }
-  }, [subSeriesId, appLanguage])
+  }, [subSeriesId, appLanguage]))
 
   useEffect(() => {
-    const sectionData = selectedTab === POKER_TV_TABS.pokerTv.name ? sectionCategoriesPokerTv.get(sectionId) : sectionCategoriesLearn.get(sectionId)
 
+    const sectionData = getSelectedSectionData(selectedTab, sectionId)
     const subSeriesCategories = sectionData?.subSeriesCategories
 
     if (subSeriesCategories && subSeriesCategories.length) {
@@ -157,7 +171,7 @@ export const PokerTvVideoListing = observer((props: PokerTvVideoListingProps) =>
     }
   }, [subSeriesId, selectedTab])
 
-  const onScreenHeaderPress = () => {
+  const onScreenHeaderPress = useCallback(() => {
     const categoryData = []
     const sectionCategories = selectedTab === POKER_TV_TABS.pokerTv.name ? sectionCategoriesPokerTv : sectionCategoriesLearn
     sectionCategories.forEach((value, key) => {
@@ -172,24 +186,14 @@ export const PokerTvVideoListing = observer((props: PokerTvVideoListingProps) =>
       setCategoryData(categoryData)
       setIsBottomSheetVisible(true)
     }
-  }
-
-  const CenterHeaderComponent = () => {
-    return (
-      <CustomTouchableOpacity style={styles.HeaderContainer} onPress={onScreenHeaderPress}>
-        <CustomText style={styles.HeaderTitle}>{title}</CustomText>
-        <CustomView style={styles.Triangle} />
-      </CustomTouchableOpacity>
-    )
-  }
+  }, [selectedTab, appLanguage])
 
   return (
     <CustomView style={styles.Container}>
       <ScreenHeader
         showTitleDropDown
-        centerComponent={<CenterHeaderComponent />}
+        centerComponent={<CenterHeaderComponent headerTitle={sectionTitle} onHeaderTitlePress={onScreenHeaderPress} />}
         containerStyle={styles.HeaderContainerStyle}
-        title={title}
         isModal={false}
         rightComponent={<RightHeaderComponent appLanguage={appLanguage} onPress={onTranslatePress} />}
       />

@@ -5,7 +5,7 @@ import { styles } from '../../poker-tv-home.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 import { PokerTvSeries } from '../poker-tv-series/poker-tv-series'
-import { images } from '@utils'
+import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { translate } from '@translate'
 import { useFocusEffect } from '@react-navigation/native'
 import { FlatList } from 'react-native-gesture-handler'
@@ -76,6 +76,13 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
     setRefreshing(false)
   }).current
 
+  const tabFocusedToPokerTv = () => {
+    trackEventCleverTap(TRACK_EVENTS.TAB_CHANGED, store.AuthStore, {
+      tab_name: POKER_TV_TABS.pokerTv.name
+    })
+    store.PokerTvStore.setSelectedTab(POKER_TV_TABS.pokerTv.name)
+  }
+
   useFocusEffect(
     useCallback(() => {
       (async () => {
@@ -84,6 +91,7 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
         isInitialDataFetched.current = true
         setLoading(false)
       })()
+      tabFocusedToPokerTv()
     }, [])
   )
   return !isLoading ? (

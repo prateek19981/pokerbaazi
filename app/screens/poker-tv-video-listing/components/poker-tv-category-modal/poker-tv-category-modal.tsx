@@ -20,7 +20,7 @@ interface PokerTvCategoryModalProps {
 
 export const PokerTvCategoryModal = (props: PokerTvCategoryModalProps) => {
   const { isVisible, closeModal, categoryData, onItemPress } = props
-  const keyExtractor = (_: any, index: number) => `poker-tv-category-item-${index}`
+  const keyExtractor = (item: any) => `poker-tv-category-item-${item?.title}`
 
   const renderItem = ({ item }) => {
     return (

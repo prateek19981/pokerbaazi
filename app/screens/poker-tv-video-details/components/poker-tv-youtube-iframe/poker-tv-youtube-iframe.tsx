@@ -38,35 +38,37 @@ const PokerTvPlayer = React.forwardRef((props: PokerTvYoutubeIframeProps, ref) =
     !!videoProgress && seekToRef.current && playerRef.current.seekTo(videoProgress, true)
     seekToRef.current = false
     intervalRef.interval = setInterval(async () => {
-      const elapsedSec = await playerRef.current.getCurrentTime()
-      const videoDuration = await playerRef.current.getDuration() || 0
-      const videoDurationPercentage = Math.round(videoDuration) / 100
-      const eventElapsedSec = Math.round(elapsedSec)
-      const currentVideoProgress = formatSecToHMS(Math.floor(elapsedSec))
+      if (playerRef.current) {
+        const elapsedSec = await playerRef.current.getCurrentTime()
+        const videoDuration = await playerRef.current.getDuration() || 0
+        const videoDurationPercentage = Math.round(videoDuration) / 100
+        const eventElapsedSec = Math.round(elapsedSec)
+        const currentVideoProgress = formatSecToHMS(Math.floor(elapsedSec))
 
-      // calculate video progress percentage
-      const videoProgress = (eventElapsedSec * 100) / (videoDuration ?? 1) + 2 // margin of 2 is added for rounding off at 100% position
-      const trackProgress = TRACK_EVENT_PROGRESS.find(e => e <= videoProgress)
-      if (trackProgress !== undefined && lastVideoProgress.current !== trackProgress) {
-        lastVideoProgress.current = trackProgress
-        if (trackEventsAndUserActivity) {
-          trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
-            video_completed: `${trackProgress}%`,
-            video_name: title,
-            youtube_video_id: videoId,
-            video_url: eventData?.videoUrl,
-            quality: qualityRef.current || '',
-            series_name: eventData?.sectionTitle,
-            subseries_name: eventData?.subseriesName,
-            duration: eventElapsedSec
-          })
-          videoStaticData.finishedVideo = false
-          videoStaticData.videoDurationWatched = videoProgress
-          updateWatchedVideos(videoStaticData)
+        // calculate video progress percentage
+        const videoProgress = (eventElapsedSec * 100) / (videoDuration ?? 1) + 2 // margin of 2 is added for rounding off at 100% position
+        const trackProgress = TRACK_EVENT_PROGRESS.find(e => e <= videoProgress)
+        if (trackProgress !== undefined && lastVideoProgress.current !== trackProgress) {
+          lastVideoProgress.current = trackProgress
+          if (trackEventsAndUserActivity) {
+            trackEventCleverTap(TRACK_EVENTS.VIDEO_VIEWED, store.AuthStore, {
+              video_completed: `${trackProgress}%`,
+              video_name: title,
+              youtube_video_id: videoId,
+              video_url: eventData?.videoUrl,
+              quality: qualityRef.current || '',
+              series_name: eventData?.sectionTitle,
+              subseries_name: eventData?.subseriesName,
+              duration: eventElapsedSec
+            })
+            videoStaticData.finishedVideo = false
+            videoStaticData.videoDurationWatched = videoProgress
+            updateWatchedVideos(videoStaticData)
+          }
         }
-      }
 
-      onVideoProgress?.({ currentVideoProgress, eventElapsedSec, videoDurationPercentage })
+        onVideoProgress?.({ currentVideoProgress, eventElapsedSec, videoDurationPercentage })
+      }
     }, 1000)
   }
 
