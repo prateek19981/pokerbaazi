@@ -48,13 +48,13 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
   const { pokerTvSectionData } = store.PokerTvStore
 
   const renderItem = ({ item, index }) => {
-    const backgroundColor = index % 2 !== 0 ? colors.palette.black1619 : colors.transparent
-    const paddingStyle = { paddingVertical: index === 0 && item?.sectionType === POKER_TV_SECTION_TYPES.carousel ? 0 : 16 }
+    const backgroundColor = index !== 0 && index % 2 === 0 ? colors.palette.black1619 : colors.transparent
+    const carouselPaddingStyle = { paddingVertical: index === 0 && item?.sectionType === POKER_TV_SECTION_TYPES.carousel ? 0 : 12 }
     return (
       <>
         <CustomPlotlineWidget testID={`poker_tv_section_top_1_${item?.sectionId}`}/>
         <CustomPlotlineWidget testID={`poker_tv_section_top_2_${item?.sectionId}`}/>
-        <CustomView style={[styles.SectionContainerStyle, { backgroundColor, ...paddingStyle }]}>
+        <CustomView style={[styles.SectionContainerStyle, { backgroundColor, ...carouselPaddingStyle }]}>
           {
             item?.sectionType === POKER_TV_SECTION_TYPES.carousel
               ? <PokerTvHeaderCarousal tab={POKER_TV_TABS.pokerTv.name} key={index} items={item?.banners} /> : <></>

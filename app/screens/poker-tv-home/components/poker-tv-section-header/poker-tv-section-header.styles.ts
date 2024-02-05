@@ -1,6 +1,5 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { SECTION_VERTICAL_MARGIN } from '@constants'
 
 export const styles = StyleSheet.create({
   HeaderStyle: {
@@ -9,18 +8,18 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     width: '100%',
     flexDirection: 'row',
-    marginBottom: SECTION_VERTICAL_MARGIN,
+    marginBottom: 8,
   } as ViewStyle,
 
   MainSeriesHeaderTitle: {
     flex: 1,
-    fontSize: 16,
+    fontSize: 18,
     color: colors.palette.greyF9E,
     fontFamily: fonts.medium
   },
   SubSeriesHeader: {
     flex: 1,
-    fontSize: 14,
+    fontSize: 16,
     color: colors.palette.greyE9E,
     fontFamily: fonts.regular
   },

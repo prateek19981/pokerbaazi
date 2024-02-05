@@ -1,7 +1,6 @@
 import { StyleSheet } from 'react-native'
 import { fonts, colors } from '@theme'
 import { Device } from '@utils'
-import { SECTION_VERTICAL_MARGIN } from '@constants'
 
 export const styles = StyleSheet.create({
   Button: {
@@ -18,18 +17,18 @@ export const styles = StyleSheet.create({
     height: 2,
     width: Device.windowWidth - 32,
     alignSelf: 'center',
-    marginVertical: 16
+    marginVertical: 12,
+    opacity: 0.5
   },
   SeriesHeader: {
     width: Device.screenWidth,
     paddingHorizontal: 16,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginVertical: SECTION_VERTICAL_MARGIN
   },
   Title: {
     color: colors.palette.greyF9E,
-    fontSize: 16,
+    fontSize: 18,
     fontFamily: fonts.medium,
   },
   TitleContainer: {
@@ -49,6 +48,6 @@ export const styles = StyleSheet.create({
   ListContainer: { marginVertical: 5, },
   ListContentContainer: { paddingLeft: 16, paddingRight: 6 },
   Gap: {
-    height: 16
+    height: 12
   }
 })

@@ -4,7 +4,7 @@ import { CustomImage, CustomPressable, CustomText, CustomView, VideoComponent } 
 import { styles } from './poker-tv-series.styles'
 import { PokerTvSectionHeader } from '../poker-tv-section-header/poker-tv-section-header'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { PLACEHOLDER_THUMBNAIL, TITLE_TYPE } from '@constants'
+import { TITLE_TYPE } from '@constants'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 
@@ -63,7 +63,7 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
           key={index}
           overlay={{
             title: item?.title,
-            thumbnail: { uri: item?.thumbnailUrl || PLACEHOLDER_THUMBNAIL },
+            thumbnail: { uri: item?.thumbnailUrl },
             duration: item?.videoDuration,
             showProgress: true,
             showPlayIcon: true,
@@ -104,7 +104,7 @@ const SeriesList = ({ series = [], collapsedSeriesTitle, sectionTitle = '', isCa
 
   return (
     <>
-      <PokerTvSectionHeader titleType={TITLE_TYPE.subTitle} tab={tab} sectionTitle={sectionTitle} headerTitle={isCategory ? sectionTitle : collapsedSeriesTitle} navigateTo={navigateToVideoListing(0)}/>
+      <PokerTvSectionHeader titleType={isCategory ? TITLE_TYPE.mainTitle : TITLE_TYPE.subTitle} tab={tab} sectionTitle={sectionTitle} headerTitle={isCategory ? sectionTitle : collapsedSeriesTitle} navigateTo={navigateToVideoListing(0)}/>
       <ScrollView style={styles.ListContainer} contentContainerStyle={styles.ListContentContainer} showsHorizontalScrollIndicator={false} horizontal={true}>
         {series?.map((item, index) => {
           return (
@@ -112,7 +112,7 @@ const SeriesList = ({ series = [], collapsedSeriesTitle, sectionTitle = '', isCa
             key={index}
             overlay={{
               title: item?.title,
-              thumbnail: { uri: item?.thumbnailUrl || PLACEHOLDER_THUMBNAIL },
+              thumbnail: { uri: item?.thumbnailUrl },
               numberOfVideos: isCategory ? 0 : item?.type === 'videos' ? item?.videos?.length : item?.shorts?.length,
               onOverlayPress: navigateToVideoListing(index)
             }}
@@ -247,19 +247,19 @@ export const PokerTvSeries = ({ item, tab }) => {
         <>
           <SeriesHeader
             title={item?.title}
-            imageUrl={item?.thumbnailUrl || PLACEHOLDER_THUMBNAIL}
+            imageUrl={item?.thumbnailUrl}
             activeList={activeList}
             onButtonPress={handlePress}
             tab={tab}
           />
-          <CustomView style={styles.Line} />
+           <CustomView style={styles.Line} />
         </>
       ) : (
         <></>
       )}
-       {item?.isFlattened ? renderList(item?.subSeries, seriesData?.length) : <></>}
-       {item?.isFlattened && seriesData?.length ? <CustomView style={styles.Gap} /> : <></>}
-      {seriesData?.length ? <SeriesList tab={tab} isCategory={isCategory} collapsedSeriesTitle={ item?.subTitle || item?.title} sectionTitle={item?.title} series={seriesData} sectionId={item.id} /> : <></>}
+        {isFlattened ? renderList(item?.subSeries, seriesData?.length) : <></>}
+        {isFlattened && seriesData?.length ? <CustomView style={styles.Gap} /> : <></>}
+        {seriesData?.length ? <SeriesList tab={tab} isCategory={isCategory} collapsedSeriesTitle={ item?.subTitle || item?.title} sectionTitle={item?.title} series={seriesData} sectionId={item.id} /> : <></>}
     </>
   )
 }

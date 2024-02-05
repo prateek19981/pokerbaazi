@@ -82,6 +82,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   const [play, setPlay] = useState(true)
   const [showOverlay, setShowOverlay] = useState(true)
   const [upcomingData, setUpcomingData] = useState(null)
+  const [isShareModalOpen, setIsShareModalOpen] = useState(false)
   const { appLanguage } = store.AppStateStore
   const { fetchSubSeriesData, videoListingData, selectedTab, postUserActivity } = store.PokerTvStore
   const onTranslatePress = () => {
@@ -144,12 +145,15 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
       failOnCancel: false
     }
     try {
+      setIsShareModalOpen(true)
       await RNShare.open(shareOptions)
+      setIsShareModalOpen(false)
     } catch (error) {
       store.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.ERROR,
         error: `pokerTv.errorSharing`
       })
+      setIsShareModalOpen(false)
     }
   }
 
@@ -238,12 +242,12 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
 
   useEffect (() => {
 
-    if (!store.isLobbyConnected || store.isAppMinimized) {
+    if (!store.isLobbyConnected || store.isAppMinimized || isShareModalOpen) {
       setPlay(false)
     } else {
       setPlay(true)
     }
-  }, [store.isLobbyConnected, store.isAppMinimized])
+  }, [store.isLobbyConnected, store.isAppMinimized, isShareModalOpen])
 
   return (
     <CustomView style={styles.Container}>

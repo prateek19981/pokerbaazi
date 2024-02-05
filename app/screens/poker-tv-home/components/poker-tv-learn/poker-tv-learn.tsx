@@ -8,7 +8,7 @@ import { PokerTvSeries } from '../poker-tv-series/poker-tv-series'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { translate } from '@translate'
 import { AppLanguage } from '../../../../models/app-state'
-import { POKER_TV_SECTION_TYPES, POKER_TV_SECTIONS, POKER_TV_TABS, SECTION_MARGIN } from '@constants'
+import { POKER_TV_SECTION_TYPES, POKER_TV_SECTIONS, POKER_TV_TABS } from '@constants'
 import { useFocusEffect } from '@react-navigation/native'
 import { FlatList } from 'react-native-gesture-handler'
 import { RefreshControl } from 'react-native'
@@ -66,8 +66,8 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
   }
 
   const renderItem = ({ item, index }) => {
-    const backgroundColor = index % 2 !== 0 ? colors.palette.black1619 : colors.transparent
-    const paddingStyle = { paddingVertical: index === 0 && item?.sectionType === POKER_TV_SECTION_TYPES.carousel ? 0 : 16 }
+    const backgroundColor = index !== 0 && index % 2 === 0 ? colors.palette.black1619 : colors.transparent
+    const paddingStyle = { paddingVertical: index === 0 && item?.sectionType === POKER_TV_SECTION_TYPES.carousel ? 0 : 12 }
     return (
       <>
         <CustomPlotlineWidget testID={`learn_section_top_1_${item?.sectionId}`}/>

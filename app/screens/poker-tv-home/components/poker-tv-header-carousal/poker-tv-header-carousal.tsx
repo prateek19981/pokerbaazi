@@ -1,9 +1,9 @@
 import React, { useRef } from 'react'
-import { VideoComponent, TinyCarouselReanimated, CustomView } from '@components'
+import { VideoComponent, TinyCarouselReanimated } from '@components'
 import { styles } from './poker-tv-header-carousal.styles'
 import { colors } from '@theme'
 import { ArrayType } from 'i18n-js'
-import { PLACEHOLDER_THUMBNAIL, POKER_TV_BANNER_CONTENT_TYPE } from '@constants'
+import { POKER_TV_BANNER_CONTENT_TYPE } from '@constants'
 import { useNavigation } from '@react-navigation/native'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 
@@ -52,12 +52,11 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
   const renderItem = ({ item, index }) => {
     return (
       <TouchableWithoutFeedback onPress={() => onPressCarouselItem(item)} testID={`${tab}-carousel-item-${index}`} key={index} style={styles.CarousalContainer}>
-        <VideoComponent overlay={{ title: item?.title, thumbnail: { uri: item?.thumbnailUrl || PLACEHOLDER_THUMBNAIL } }} type={'carousel'} />
+        <VideoComponent overlay={{ title: item?.title, thumbnail: { uri: item?.thumbnailUrl } }} type={'carousel'} />
       </TouchableWithoutFeedback>
     )
   }
   return (
-    <CustomView style={styles.CarouselContainer}>
       <TinyCarouselReanimated
         panGestureHandlerProps={panGestureHandlerProps}
         height={240}
@@ -65,8 +64,8 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
         paginationDotStyle={styles.PaginationDotStyle}
         items={items}
         renderItem={renderItem}
-        paginationDotActiveScale={2}
-        paginationDotInactiveScale={1.5}
+        paginationDotActiveScale={1.5}
+        paginationDotInactiveScale={1}
         paginationActiveColor={colors.palette.white}
         paginationInactiveColor={colors.palette.white}
         autoplay={paginateAndSwipe}
@@ -74,6 +73,5 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
         autoPlayInterval={3000}
         loop={paginateAndSwipe}
       />
-    </CustomView>
   )
 }
