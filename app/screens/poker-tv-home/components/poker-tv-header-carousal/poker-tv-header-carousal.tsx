@@ -7,6 +7,8 @@ import { PLACEHOLDER_THUMBNAIL, POKER_TV_BANNER_CONTENT_TYPE } from '@constants'
 import { useNavigation } from '@react-navigation/native'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 
+const panGestureHandlerProps = { activeOffsetX: [-10, 10], activeOffsetY: [-1000000, 1000000] }
+
 interface PokerTvHeaderCarousalProps {
   items: ArrayType
   tab: string
@@ -57,6 +59,7 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
   return (
     <CustomView style={styles.CarouselContainer}>
       <TinyCarouselReanimated
+        panGestureHandlerProps={panGestureHandlerProps}
         height={240}
         paginationStyle={styles.PaginationStyle}
         paginationDotStyle={styles.PaginationDotStyle}

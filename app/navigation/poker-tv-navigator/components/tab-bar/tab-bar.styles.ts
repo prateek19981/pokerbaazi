@@ -1,0 +1,54 @@
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { colors, fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
+
+export const POKER_TV_TAB_HEIGHT = 44
+
+export const styles = StyleSheet.create({
+
+  Container: {
+    position: 'absolute',
+    flexDirection: 'row',
+    height: POKER_TV_TAB_HEIGHT,
+    backgroundColor: colors.palette.black00,
+    flex: 1,
+    width: Device.screenWidth,
+    alignItems: 'center'
+  } as ViewStyle,
+
+  TabBarButton: {
+    flex: 1,
+    flexDirection: 'row',
+    backgroundColor: colors.palette.transparent,
+    height: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  TabBarButtonFocused: {
+    borderBottomWidth: 2,
+    borderColor: colors.palette.white,
+  } as ViewStyle,
+
+  TabIcon: {
+    width: 22,
+    height: 22,
+  },
+
+  TabUnfocusedStyle: {
+    opacity: 0.5
+  },
+
+  TabLabel: {
+    marginLeft: 12,
+    fontFamily: fonts.medium,
+    fontSize: 16,
+    textTransform: 'none',
+    color: colors.tabBarInactiveTextColor
+  } as TextStyle,
+
+  TabLabelFocused: {
+    color: colors.palette.white,
+  } as TextStyle,
+
+})

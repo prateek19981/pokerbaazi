@@ -14,6 +14,7 @@ import { makeStyles } from './tiny-carousel-reanimated.styles'
 import { ReanimatedCarousel } from '../carousel-reanimated'
 import { useSharedValue } from 'react-native-reanimated'
 import Pagination from './pagination/pagination/pagination'
+import { PanGestureHandlerProps } from 'react-native-gesture-handler'
 
 export interface TinyCarouselReanimatedComponentProps {
   items?: any
@@ -38,6 +39,7 @@ export interface TinyCarouselReanimatedComponentProps {
   paginationDotStyle?: ViewStyle
   paginationDotActiveScale?: number
   paginationDotInactiveScale?: number
+  panGestureHandlerProps?: Partial<Omit<PanGestureHandlerProps, "onHandlerStateChange" | "enabled">>
 }
 
 const LEADERBOARD_TYPE = [
@@ -93,7 +95,8 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
     paginationInactiveOpacity = 0.2,
     paginationDotStyle = {},
     paginationDotActiveScale = 1.5,
-    paginationDotInactiveScale = 0.9
+    paginationDotInactiveScale = 0.9,
+    panGestureHandlerProps
   } = props
 
   const itemHeight = height || (width / 5)
@@ -145,6 +148,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
       return (
         <>
           <ReanimatedCarousel
+            panGestureHandlerProps={panGestureHandlerProps}
             loop={loop}
             width={Device.screenWidth}
             height={itemHeight + 20}

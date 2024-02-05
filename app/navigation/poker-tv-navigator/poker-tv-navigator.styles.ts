@@ -1,12 +1,19 @@
-import { StyleSheet } from 'react-native'
-import { fonts } from '@theme'
+import { StyleSheet, ViewStyle } from 'react-native'
+import { colors } from '@theme'
+import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs'
+import { POKER_TV_TAB_HEIGHT } from './components'
 
 export const styles = StyleSheet.create({
-  TabBarItemStyle: { flexDirection: 'row' },
-  TabUnfocusedStyle: { opacity: 0.5 },
-  TabBarLabelStyle: {
-    fontSize: 16,
-    fontFamily: fonts.medium,
-    textTransform: 'none'
-  }
+  SceneContainerStyle: {
+    backgroundColor: colors.palette.blue01F,
+    paddingTop: POKER_TV_TAB_HEIGHT,
+  } as ViewStyle,
 })
+
+export const TabBarOptions: BottomTabNavigationOptions = {
+  tabBarAllowFontScaling: false,
+  tabBarShowLabel: false,
+  lazy: true,
+  headerShown: false,
+  unmountOnBlur: true,
+}
