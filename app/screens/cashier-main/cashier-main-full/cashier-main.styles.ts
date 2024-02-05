@@ -1,6 +1,6 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
-import { CustomImageStyle } from '@components'
+import { CustomImageStyle, HEADER_HEIGHT } from '@components'
 import { Device } from '@utils'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
@@ -16,7 +16,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   BottomSheetListContentContainerStyle: {
     justifyContent: 'flex-start',
-    paddingBottom: 100
+    paddingBottom: 100,
+    marginTop: -20,
   } as ViewStyle,
 
   HandleIndicatorStyle: {
@@ -35,7 +36,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.cardViewBackgroundColor,
     marginHorizontal: 15,
     borderRadius: 12,
-    marginTop: 16,
+    marginVertical: 16,
     borderTopLeftRadius: 8,
     borderTopRightRadius: 8
   } as ViewStyle,
@@ -336,9 +337,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   Header: {
-    height: 100,
+    height: HEADER_HEIGHT,
     flexDirection: 'row',
-    paddingTop: 50,
+    paddingTop: Device.statusBarHeight,
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 20

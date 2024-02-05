@@ -44,7 +44,7 @@ import CoinAnimation from '../assets/coin-animation.json'
 import LoaderDots from '../assets/loader-dots.json'
 
 import { makeStyles } from './cashier-main.styles'
-import BottomSheet, { BottomSheetFlatList } from '@gorhom/bottom-sheet'
+import BottomSheet, { BottomSheetFlatList, BottomSheetFlatListMethods } from '@gorhom/bottom-sheet'
 import { ScrollView } from 'react-native-gesture-handler'
 import { LoaderOthers } from '../components/loader/loader-others'
 
@@ -247,8 +247,8 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   const isPracticeChipsVisible = commission < 10 && totalBalance < 10
   const ftdAnimatedValue = useSharedValue(0, true)
   const scrollY = useSharedValue(0, true)
-  const [cashBalanceSectionHeight, setCashBalanceSectionHeight] = useState(360)
   const bottomSheetRef = useRef<BottomSheet>(null)
+  const bottomSheetFlatListRef = useRef<BottomSheetFlatListMethods>(null)
 
   const initCashierInfo = useCallback(async () => {
     await store.UserStore.getCashierRelatedData()
@@ -453,10 +453,6 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     }
   }, [isAmountTransferred])
 
-  const onLayout = useRef(({ nativeEvent }) => {
-    setCashBalanceSectionHeight(nativeEvent.layout.height)
-  }).current
-
   const CashBalanceSection = useMemo(() => {
     return (
       <ScrollView
@@ -464,7 +460,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={16}
       >
-        <View onLayout={onLayout}>
+        <View>
           <View style={styles.BalanceContainer} testID='total-amount'>
             <AnimatedNumber
               value={`${translate('common.rupee')} ${convertNumberToCommasKLC(total, false, true)}`}
@@ -718,12 +714,12 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
   ), [isDark, total])
 
   const snapPoints = useMemo(() => {
-    const height = cashBalanceSectionHeight || 360
+    const height = commission >= 1 ? 380 : 240
     return [
       Device.screenHeight - (height + HEADER_HEIGHT),
       Device.screenHeight - HEADER_HEIGHT,
     ]
-  }, [cashBalanceSectionHeight])
+  }, [commission])
 
   const renderItem = useCallback(({ item }) => {
     switch (item) {
@@ -758,6 +754,12 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     }
   }, [cashierBanners])
 
+  const onAnimate = useRef((fromIndex, toIndex) => {
+    if (toIndex === 0) {
+      bottomSheetFlatListRef.current?.scrollToOffset({ offset: 0, animated: true })
+    }
+  }).current
+
   return (
     <View style={styles.Container}>
       {CashierHeader}
@@ -768,8 +770,10 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
           animatedIndex={scrollY}
           handleIndicatorStyle={styles.HandleIndicatorStyle}
           ref={bottomSheetRef}
+          onAnimate={onAnimate}
         >
           <BottomSheetFlatList
+            ref={bottomSheetFlatListRef}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.BottomSheetListContentContainerStyle}
             renderItem={renderItem}

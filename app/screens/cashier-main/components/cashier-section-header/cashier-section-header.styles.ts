@@ -6,7 +6,6 @@ export const makeStyles = (colors: any, isDark:boolean) => StyleSheet.create({
   SectionHeader: {
     flexDirection: 'row',
     height: 22,
-    marginTop: 24,
     marginBottom: 8,
     marginHorizontal: 15,
   } as ViewStyle,
