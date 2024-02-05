@@ -165,9 +165,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         const { big_blinds: bigBlinds = [], mini_game_type_ids: miniGameTypeIds = [], tournament_type_ids: tournamentTypeIds = [] } = eventData
         const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
         if (miniGameTypeIds?.includes(table.gameId) && bigBlinds?.includes(gameBigBlind) && tournamentTypeIds?.includes(tournamentTypeId)) {
-          const { rank: userRank, paid_places: paidPlaces, promotion_name: promotionName, end_date: endDate } = eventData
+          const { rank: userRank, paid_places: paidPlaces, promotion_name: promotionName, end_date: endDate, top_five: topFive = [] } = eventData
           if (checkIsAfter(endDate * 1000, Date.now() + 5000)) {
-            table.c?.fireAnimationEvent('table-details-show-leaderboard-data', { userRank, paidPlaces, promotionName })
+            table.c?.fireAnimationEvent('table-details-show-leaderboard-data', { userRank, paidPlaces, promotionName, topFive })
           }
         }
       })
@@ -198,28 +198,26 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }).current
 
   useEffect(() => {
-    if (!Device.isDebug) {
-      const service = PubSubServiceAdapter.getInstance(ACTIVE_SERVICE)
-      if (store.PokerTables?.openTables.length && store.PokerTables.isReady) {
-        (async () => {
-          const isSubscribed = await service.subscribeChannel(userId)
-          if (isSubscribed && !store.PokerTables.activeTable?.isPracticeTable) {
-            service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_LB_RANK_EVENT, processPusherEventAndDisplayRankOnTable)
-            service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_LB_STATS, processLeaderboardData)
-            service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MY_MISSION_EARNED_COINS, processMyMissionCoinsEvent)
-            service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_RANK_EVENT, {})
-            service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_ALL_ACTIVE_LB, {})
-          }
-          if (missionsEnabled && isSubscribed && store.AppStateStore.isUserEligibleForMissions) {
-            service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MISSIONS_PROGRESS, processMissionsProgressEvent)
-            service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_NEW_MISSION_ASSIGNED, processNewMissionsAssigned)
-            service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, processPusherMissionInfoEvent)
-            service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, {})
-          }
-        })()
-      } else if (store.PokerTables?.openTables.length === 0 || store.PokerTables.isReconnecting) {
-        service?.unsubscribeChannel(userId)
-      }
+    const service = PubSubServiceAdapter.getInstance(ACTIVE_SERVICE)
+    if (store.PokerTables?.openTables.length && store.PokerTables.isReady) {
+      (async () => {
+        const isSubscribed = await service.subscribeChannel(userId)
+        if (isSubscribed && !store.PokerTables.activeTable?.isPracticeTable) {
+          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_LB_RANK_EVENT, processPusherEventAndDisplayRankOnTable)
+          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_LB_STATS, processLeaderboardData)
+          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MY_MISSION_EARNED_COINS, processMyMissionCoinsEvent)
+          service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_RANK_EVENT, {})
+          service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_LB_GET_ALL_ACTIVE_LB, {})
+        }
+        if (missionsEnabled && isSubscribed && store.AppStateStore.isUserEligibleForMissions) {
+          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_MISSIONS_PROGRESS, processMissionsProgressEvent)
+          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_NEW_MISSION_ASSIGNED, processNewMissionsAssigned)
+          service.subscribeEvent(PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, processPusherMissionInfoEvent)
+          service.sendEvent(userId, PUSHER_EVENT_CONSTANTS.PUSHER_GET_MISSION_INFO, {})
+        }
+      })()
+    } else if (store.PokerTables?.openTables.length === 0 || store.PokerTables.isReconnecting) {
+      service?.unsubscribeChannel(userId)
     }
   }, [store.PokerTables?.openTables.length, store.PokerTables.isReady])
 

@@ -636,6 +636,9 @@ export const images = {
   'image_deal_icon_lobby': getSource(require('../../screens/home-tourney-details/components/deal-making/assets/deal-icon-tourney.webp')),
 
   'image_frame_avatar': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/avatar-ring.webp')),
+  'image_frame_avatar_lb_1': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/avatar-ring-lb-1.webp')),
+  'image_frame_avatar_lb_2': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/avatar-ring-lb-2.webp')),
+  'image_frame_avatar_lb_3': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/avatar-ring-lb-3.webp')),
   'image_divider': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/divider.png')),
   'image_rit_background': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-rit/assets/block-rit-background.png')),
   'image_winner_top_glow': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-winner/assets/winner-top-glow.png')),

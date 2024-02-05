@@ -6,9 +6,7 @@ import { animateTiming, getAvatarIcon, images } from '@utils'
 import { styles } from './seat-avatar.styles'
 import { useStores } from '@models'
 import { DURATION_BLOCKS } from '../../../../poker-table-view.config'
-import { SeatAvatarProps, SeatAvatarRef } from './seat-avatar.props'
-
-const avatarRing = images.image_frame_avatar
+import { getAvatarRing, SeatAvatarProps, SeatAvatarRef } from './seat-avatar.props'
 
 const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) => {
 
@@ -19,6 +17,7 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
   const flipProgress = useSharedValue(0, true)
 
   const [seatAvatarId, setSeatAvatarId] = useState(avatar)
+  const [seatLbRank, setSeatLbRank] = useState(0)
   const avatarImage = images[getAvatarIcon(seatAvatarId, store)]
 
   const avatarStyle = useAnimatedStyle(() => {
@@ -35,17 +34,21 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
     setSeatAvatarId(avatarId)
   }).current
 
+  const setLbRank = useRef((lbRank: number) => {
+    setSeatLbRank(lbRank)
+  }).current
+
   const flip = useRef(() => {
     flipProgress.value = 0
     animateTiming(flipProgress, 1, { duration: DURATION_BLOCKS.PLAYER_AVATAR_FLIP, easing: Easing.linear })
   }).current
 
-  useImperativeHandle(ref, () => ({ flip, setAvatar }))
+  useImperativeHandle(ref, () => ({ flip, setAvatar, setLbRank }))
 
   return (
     <Animated.View style={[styles.AvatarContainer, avatarStyle]}>
       <CustomImage style={styles.Avatar} resizeMode={'contain'} source={avatarImage} />
-      <CustomImage style={styles.AvatarRing} resizeMode={'contain'} source={avatarRing} />
+      <CustomImage style={styles.AvatarRing} resizeMode={'contain'} source={getAvatarRing(seatLbRank)} />
     </Animated.View>
   )
 })

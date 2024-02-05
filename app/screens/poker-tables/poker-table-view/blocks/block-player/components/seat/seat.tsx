@@ -14,6 +14,7 @@ export interface SeatRef {
   updateBorder: (color?: string) => void
   flip: () => void
   setAvatar?: (avatarId: number) => void
+  setLbRank?: (lbRank: number) => void
   getVisibility?: () => boolean
   setVisibility?: (value: boolean) => void
 }
@@ -65,6 +66,10 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
 
     setAvatar: (avatarId: number) => {
       seatAvatarRef.current?.setAvatar(avatarId)
+    },
+
+    setLbRank: (lbRank: number) => {
+      seatAvatarRef.current?.setLbRank(lbRank)
     },
 
     getVisibility: () => {
