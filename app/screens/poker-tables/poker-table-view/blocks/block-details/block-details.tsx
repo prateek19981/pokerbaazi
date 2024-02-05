@@ -4,17 +4,16 @@ import { View } from 'react-native'
 import { CustomFastText } from '@components'
 import { convertNumberToCommasKLC } from '@utils'
 import { GameVariants } from '@constants'
-import { ErrorHandler } from '@services'
 
-import { TableRankAndPaidPlaces } from '../../components/table-rank-paid-places/table-rank-paid-places'
+import { TableRankAndPaidPlaces, TableRankAndPaidPlacesRef } from '../../components/table-rank-paid-places/table-rank-paid-places'
 import { PokerTableViewNew } from 'app/models/poker-tables/poker-table-view-new'
 import { PokerTableView } from 'app/models/poker-tables/poker-table-view'
 
 import { styles } from './block-details.style'
 
 export interface BlockDetailsRef {
-  setData: (data: ObjectType, animate?: boolean) => Promise<void>
-  showLeaderboardData: (params: ObjectType) => Promise<void>
+  setData: (data: ObjectType, animate?: boolean) => void
+  showLeaderboardData: (params: ObjectType) => void
 }
 
 export interface BlockDetailsProps {
@@ -29,7 +28,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
   const [gameInfo, setGameInfo] = useState('')
   const [timerInfo, setTimerInfo] = useState('')
 
-  const rankAndPaidPlacesRef = useRef(null)
+  const rankAndPaidPlacesRef = useRef<TableRankAndPaidPlacesRef>(null)
   const details = useRef({
     gameName: '',
     gameSmallBlind: 0,
@@ -44,7 +43,7 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
   })
 
   useImperativeHandle(ref, () => ({
-    setData: async (data) => {
+    setData: (data) => {
       details.current = { ...details.current, ...data }
       const {
         gameName,
@@ -73,16 +72,8 @@ export const BlockDetails: React.FunctionComponent<BlockDetailsProps> = forwardR
       }
     },
 
-    showLeaderboardData: async (eventData) => {
-      try {
-        if (!table?.isTourney && Object.keys(eventData).length > 0 && !table?.isPracticeTable) {
-          const { userRank, paidPlaces, promotionName } = eventData
-          rankAndPaidPlacesRef.current?.showLeaderboardData({ userRank, paidPlaces, promotionName })
-        }
-      } catch (err) {
-        ErrorHandler.log(`Fetch table leaderboard data ${err})}`)
-      }
-    },
+    showLeaderboardData: rankAndPaidPlacesRef.current?.showLeaderboardData,
+
   }))
 
   return (

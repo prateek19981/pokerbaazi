@@ -3,7 +3,14 @@ import React, { forwardRef, Ref, useCallback, useImperativeHandle, useState } fr
 import { styles } from './table-rank-paid-places.styles'
 import { CustomFastText, CustomImage } from '@components'
 import { images } from '@utils'
-import { TableRankAndPaidPlacesProps, TableRankAndPaidPlacesRef } from './table-rank-paid-places.props'
+import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
+
+interface TableRankAndPaidPlacesProps {
+  table:PokerTableViewNew
+}
+export interface TableRankAndPaidPlacesRef {
+  showLeaderboardData: (data: ObjectType) => void
+}
 
 const DEFAULT_LEADERBOARD_DATA = {
   rank: '',

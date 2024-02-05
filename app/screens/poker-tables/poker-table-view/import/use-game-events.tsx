@@ -1513,17 +1513,19 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === "table-common-message-modal-hide") {
         modals.commonMessage?.current?.hide()
       } else if (event === 'table-details-show-leaderboard-data') {
-        blocks.details.current?.showLeaderboardData(params)
-        const { topFive = [] } = params
-        if (gameState?.userSeats?.length) {
-          gameState.userSeats.forEach(seat => {
-            const player = blocks.player?.current?.getByIndex(seat.seatId)
-            if (player) {
-              const topFiveUserOnTable = topFive?.find(topFiveUser => Number(topFiveUser.user_id) === Number(seat.userId))
-              Logger.log(`GOING TO SET AVATAR FRAME WITH RANK ${topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0} - topFiveUserOnTable - ${topFiveUserOnTable} - seat - ${seat} `)
-              player.setLbRank(topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0)
-            }
-          })
+        if (!table?.isTourney && !table?.isPracticeTable) {
+          blocks.details?.current?.showLeaderboardData(params)
+          const { topFive = [] } = params
+          if (gameState?.userSeats?.length) {
+            gameState.userSeats.forEach(seat => {
+              const player = blocks.player?.current?.getByIndex(seat.seatId)
+              if (player) {
+                const topFiveUserOnTable = topFive?.find(topFiveUser => Number(topFiveUser.user_id) === Number(seat.userId))
+                Logger.log(`GOING TO SET AVATAR FRAME WITH RANK ${topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0} - topFiveUserOnTable - ${topFiveUserOnTable} - seat - ${seat} `)
+                player.setLbRank(topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0)
+              }
+            })
+          }
         }
       } else if (event === 'table-show-straddle-button') {
         modals.straddle?.current.show()

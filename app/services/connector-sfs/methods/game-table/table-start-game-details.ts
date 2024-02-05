@@ -199,7 +199,6 @@ async function processGameStartDetails(this: RoomHandler, params) {
     userSeatedState.userSeated = userSeated
 
     this.gameState.setState(gameState)
-    this.fireAnimationEvent('table-details-show-leaderboard-data', {})
     this.fireAnimationEvent('table-dealer-show', dealerState)
     this.fireAnimationEvent('table-player-init', seatInfo)
 

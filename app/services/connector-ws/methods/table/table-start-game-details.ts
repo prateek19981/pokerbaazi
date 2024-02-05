@@ -434,10 +434,6 @@ function processStartGame(this: TableConnector, response: any) {
   if (this.isTourney) {
     this.gameState.setState(details) // In tournaments blinds keep updating after some regular interval
   }
-  else {
-    // showing leaderboard data only for cash game
-    this.fireAnimationEvent('table-details-show-leaderboard-data', {})
-  }
 
   // Animation events
   this.fireAnimationEvent('table-user-seated', userSeatedState)
