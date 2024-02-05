@@ -27,7 +27,7 @@ import { POKER_TV_TABS, POKER_VIDEO_DETAILS_FROM_TYPE, SNACKBAR_STATUS, TITLE_TY
 import { useStores } from '@models'
 import { AppLanguage } from '../../models/app-state'
 import { observer } from 'mobx-react-lite'
-import { useNavigation } from '@react-navigation/core'
+import { useFocusEffect, useNavigation } from '@react-navigation/core'
 
 const TagsRow = (props: TagsRowProps) => {
   const { tagsData = [], onTagPress } = props
@@ -227,7 +227,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   }
 
   const getVideoListingData = async () => {
-    const videoListingData = await fetchSubSeriesData(subSeriesId, 'sub_series', store.AppStateStore.appLanguage, selectedTab)
+    const videoListingData = await fetchSubSeriesData(subSeriesIdToUse, 'sub_series', store.AppStateStore.appLanguage, selectedTab)
     const videoInVideoData = videoListingData.videos.find(video => video.id === id)
     if (videoInVideoData) {
       const params = {
@@ -245,9 +245,9 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     }
   }
 
-  useEffect(() => {
+  useFocusEffect(useCallback(() => {
     getVideoListingData()
-  }, [subSeriesIdToUse, appLanguage])
+  }, [subSeriesIdToUse, appLanguage]))
 
   useEffect(() => {
     isRedirectedFromSeries && updateUpcomingData()
