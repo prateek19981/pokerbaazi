@@ -104,7 +104,7 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
       flexDirection: 'row',
       alignItems: 'flex-start',
       justifyContent: 'flex-end',
-      borderTopRightRadius: 16,
+      borderTopRightRadius: 12,
     } as ViewStyle,
     Badge: {
       height: BADGE_HEIGHT,
@@ -121,7 +121,7 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
       backgroundColor: colors.palette.greyD9,
       alignItems: 'center',
       justifyContent: 'center',
-      borderTopRightRadius: 16,
+      borderTopRightRadius: 12,
     } as ViewStyle,
     Rank: {
       color: colors.palette.white,
@@ -138,7 +138,6 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
       flex: 1,
       paddingTop: 3,
       paddingBottom: 35,
-      paddingLeft: Device.horizontalScale(25),
     } as ViewStyle,
     VerticalCenter: {
       justifyContent: 'center',
@@ -150,6 +149,7 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
     StopwatchContainer: {
       flexDirection: 'row',
       alignItems: 'center',
+      paddingLeft: 8
     } as ViewStyle,
     EndsIn: {
       marginLeft: 2,
@@ -170,7 +170,7 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
     } as TextStyle,
     Button: {
       height: 35,
-      width: '92%',
+      width: '94%',
       position: 'absolute',
       bottom: 0,
       right: 0,
@@ -179,7 +179,7 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
       justifyContent: 'center',
       backgroundColor: colors.palette.green0F,
       flexDirection: 'row',
-      paddingLeft: Device.horizontalScale(25),
+      paddingLeft: Device.horizontalScale(16),
     } as ViewStyle,
     ButtonText: {
       color: colors.palette.white,

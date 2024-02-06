@@ -19,6 +19,7 @@ import {
 } from '@components'
 import { LeaderboardActiveListCardProps } from './leaderboard-active-list-card.props'
 import { PaidPlaces } from '../paid-places/paid-places'
+import { TimeContainer } from '../time-container/time-container'
 
 export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps> = (props: LeaderboardActiveListCardProps) => {
   const {
@@ -36,7 +37,7 @@ export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps>
     tooltipVisible = false,
   } = props
   const { colors } = useTheme()
-  const styles = makeStyles(colors, stakeGroup, rank ? 137 : 96)
+  const styles = makeStyles(colors, stakeGroup, rank ? 137 : 110)
 
   const offset = useSharedValue(250, true)
   const animatedRight = useAnimatedStyle(() => {
@@ -119,9 +120,7 @@ export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps>
               <Icon name={'stopwatch'} style={styles.Stopwatch} />
               <CustomText style={styles.EndsIn}>{endsIn}</CustomText>
             </CustomView>
-            <CustomView style={styles.Interval}>
-              <CustomText style={styles.IntervalText}>({interval})</CustomText>
-            </CustomView>
+            <TimeContainer isScaled={!!rank} isBackgroundDark={true} showDate={false} interval={interval} />
           </View>
           <View style={styles.Button}>
             <CustomText style={styles.ButtonText}>{'Active now'}</CustomText>

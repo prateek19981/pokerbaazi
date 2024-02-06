@@ -85,7 +85,7 @@ export const LeaderboardListCardScaled: React.FC<LeaderboardListCardProps> = ({
                 <PaidPlaces paidPlaces={paidPlaces} />
               </View>
             ) : (
-              <TimeContainer showDate={true} date={eventStartDate} interval={interval} />
+              <TimeContainer showDate={true} date={eventStartDate} interval={interval} isScaled={true} />
             )}
           </View>
         </View>

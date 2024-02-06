@@ -19,13 +19,14 @@ export const styles = StyleSheet.create({
     paddingVertical: 2,
     paddingHorizontal: 6,
     marginLeft: 16,
+    marginTop: 2,
   },
   TimeText: {
-    fontSize: 8 * Device.tableScale,
+    fontSize: 10 * Device.tableScale,
     color: colors.palette.blue04,
   },
   TimeTextScaled: {
-    fontSize: 7 * Device.tableScale,
+    fontSize: 8 * Device.tableScale,
     color: colors.palette.blue04,
   }
 })

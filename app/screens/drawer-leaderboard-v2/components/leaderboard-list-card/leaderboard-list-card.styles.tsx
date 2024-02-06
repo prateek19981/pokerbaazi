@@ -3,7 +3,7 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 import { STAKES_COLOR_CONFIG } from '@constants'
 
-const CARD_HEIGHT = 97
+const CARD_HEIGHT = 100
 const CONTAINER_HEIGHT = CARD_HEIGHT / 2
 const BADGE_HEIGHT = 49 * Device.tableScale
 const BADGE_WIDTH = BADGE_HEIGHT * (43 / 55)

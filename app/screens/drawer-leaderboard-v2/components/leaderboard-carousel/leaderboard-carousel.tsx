@@ -41,7 +41,7 @@ export const LeaderboardCarousel: React.FC<LeaderboardCarouselProps> = observer(
   }
 
   if (promotionsData.length === 1) {
-    return <View style={[styles.Container, containerStyles]}>{renderItem({ item: promotionsData?.[0] })}</View>
+    return <View style={[styles.SingleItemContainer, containerStyles]}>{renderItem({ item: promotionsData?.[0] })}</View>
   }
 
   return (

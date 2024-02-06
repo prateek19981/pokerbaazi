@@ -3,7 +3,7 @@ import { fonts } from '@theme'
 import { Device } from '@utils'
 import { STAKES_COLOR_CONFIG } from '@constants'
 
-const CARD_HEIGHT = 96
+const CARD_HEIGHT = 100
 const CONTAINER_HEIGHT = CARD_HEIGHT / 2
 const BADGE_HEIGHT = 42 * Device.tableScale
 const BADGE_WIDTH = BADGE_HEIGHT * (43 / 55)
@@ -16,7 +16,7 @@ export const makeStyles = (colors: any, stake: string) =>
       borderRadius: 12,
       backgroundColor: colors.palette.white,
       height: CARD_HEIGHT,
-      width: Device.screenWidth - 130,
+      width: Device.screenWidth - 120,
     },
     innerContainer1: {
       width: '58%',
@@ -138,9 +138,9 @@ export const makeStyles = (colors: any, stake: string) =>
     },
 
     MyCoins: {
-      fontSize: 12 * Device.tableScale,
+      fontSize: 10 * Device.tableScale,
       color: colors.palette.white,
-      lineHeight: 13,
+      lineHeight: 12,
     },
 
     CoinIcon: {
