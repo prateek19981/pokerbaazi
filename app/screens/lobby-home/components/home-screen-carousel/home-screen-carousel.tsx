@@ -8,43 +8,45 @@ import { Device } from '@utils'
 import { styles } from './home-screen-carousel.styles'
 
 interface PaginationProps {
-  data: ObjectType[]
+  section: ObjectType
 }
 
 const Pagination = forwardRef((props:PaginationProps, ref) => {
-  const { data } = props
+  const { section } = props
+
+  const data = section?.items || []
 
   const [activeIndex, setActiveIndex] = useState(0)
 
   useImperativeHandle(ref, () => ({ setActiveIndex }))
 
   return (
-    <View style={styles.PaginationContainer}>
+    <View style={[styles.PaginationContainer, section.paginationContainerStyle]}>
       {data.map((_: ObjectType, index: number) => (
-        <View key={index} style={ activeIndex === index ? styles.PaginationActiveDot : styles.PaginationInActiveDot} />
+        <View key={index} style={ activeIndex === index ? [styles.PaginationActiveDot, section.paginationActiveDotStyle] : [styles.PaginationInActiveDot, section.paginationInActiveDotStyle]} />
       ))}
     </View>
   )
 })
 
 interface HomeCarouselProps {
-  data: ObjectType
+  section: ObjectType
   renderItem: CarouselRenderItem<ObjectType>
 }
 
 export const HomeScreenCarousel = (props: HomeCarouselProps) => {
-  const { data, renderItem } = props
+  const { section, renderItem } = props
 
   const paginationRef = useRef(null)
 
   const isFocused = useIsFocused()
 
-  const heightWidthRatio = (data.itemHeight && data.itemWidth) ? (data.itemHeight / data.itemWidth) : (834 / 1080)
+  const heightWidthRatio = (section.itemHeight && section.itemWidth) ? (section.itemHeight / section.itemWidth) : (834 / 1080)
 
   const width = Device.screenWidth
   const height = width * heightWidthRatio
-  const autoPlayInterval = data.autoPlayInterval ?? 2000
-  const autoPlay = data.autoPlay ?? true
+  const autoPlayInterval = section.autoPlayInterval ?? 2000
+  const autoPlay = section.autoPlay ?? true
 
   const onSnapToItem = useRef((index: number) => paginationRef.current?.setActiveIndex(index)).current
 
@@ -54,13 +56,13 @@ export const HomeScreenCarousel = (props: HomeCarouselProps) => {
         loop={autoPlay}
         width={width}
         autoPlay={autoPlay && isFocused}
-        data={data?.items || []}
+        data={section?.items || []}
         renderItem={renderItem}
         onSnapToItem={onSnapToItem}
         autoPlayInterval={autoPlayInterval}
         panGestureHandlerProps={{ activeOffsetX: [-10, 10] }}
       />
-      <Pagination ref={paginationRef} data={data.items || []} />
+      <Pagination ref={paginationRef} section={section} />
     </View>
   )
 }

@@ -56,7 +56,7 @@ const RenderSectionBody = (props: RenderSectionBodyProps) => {
   } else if (section.isCarousel) {
     if (section.items.length) {
       if (section.items.length > 1) {
-        return <HomeScreenCarousel data={section} renderItem={(item:any) => renderItem(item, section)} />
+        return <HomeScreenCarousel section={section} renderItem={(item:any) => renderItem(item, section)} />
       } else {
         return renderItem({ item: section.items[0] }, section)
       }
