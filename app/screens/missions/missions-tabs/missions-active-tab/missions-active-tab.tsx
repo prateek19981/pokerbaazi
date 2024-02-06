@@ -1,10 +1,12 @@
 import React from 'react'
+
 import { MissionsActiveTaskCard, CustomFlatList, GenericErrorLottie, CustomView } from '@components'
-import { makeStyles } from './missions-active-tab.styles'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { images } from '@utils'
 import { useTheme } from '@theme'
+
+import { makeStyles } from './missions-active-tab.styles'
 
 export const MissionsActiveTab = () => {
   const store = useStores()

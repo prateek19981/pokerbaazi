@@ -3,7 +3,7 @@ import { View } from 'react-native'
 import BottomSheet from '@gorhom/bottom-sheet'
 import { observer } from 'mobx-react-lite'
 
-import { CustomFlatList, CustomLinearGradient, CustomText, CustomTouchableOpacity, GradientText, MissionDailyTaskCard } from '@components'
+import { CustomLinearGradient, CustomText, CustomTouchableOpacity, GestureFlatList, GradientText, MissionDailyTaskCard } from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
@@ -66,12 +66,13 @@ export const MissionsDailyTaskModal = observer(() => {
         <View style={styles.Container}>
           <CustomTouchableOpacity activeOpacity={1} style={styles.Backdrop} onPress={closeModal} >
             <CustomTouchableOpacity style={styles.ContentContainer} activeOpacity={1}>
-              <CustomFlatList
+              <GestureFlatList
                 data={missions}
                 renderItem={renderItem}
                 keyExtractor={keyExtractor}
                 ListHeaderComponent={ListHeader}
                 ListFooterComponent={ListFooter}
+                showsVerticalScrollIndicator={false}
               />
             </CustomTouchableOpacity>
           </CustomTouchableOpacity>

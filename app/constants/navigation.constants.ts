@@ -1,4 +1,7 @@
+import { ViewStyle } from 'react-native'
+import { AnimationObject } from 'lottie-react-native/src/types'
 import { Device } from '@baazi-games/rn-utils-device'
+import { Lotties } from '@assets'
 
 export const FREEROLL_PRACTICE_TABS = {
   freeroll: {
@@ -69,8 +72,15 @@ export const GUEST_SCREENS = ['GuestLoginMobileNumber', 'GuestLoginCredentials',
 
 export interface TabItem {
   icon: string
+  iconSize?: number
   label: string
   key: string
+  isDark?: boolean,
+  isLottie?: boolean,
+  lottieLight?: AnimationObject,
+  lottieDark?: AnimationObject,
+  lottieSpeed?: number,
+  lottieStyle?: ViewStyle,
 }
 
 export interface TabItemsData {
@@ -82,6 +92,15 @@ export const FooterTabsMain: TabItemsData = {
     icon: 'footer-home',
     label: 'Home',
     key: 'home',
+    isLottie: true,
+    lottieLight: Lotties.FooterHomeLight,
+    lottieDark: Lotties.FooterHomeDark,
+    lottieSpeed: 1.7,
+    lottieStyle: {
+      width: 24,
+      height: 24,
+      top: -2,
+    },
   },
   Rewards: {
     icon: 'footer-refer',
@@ -92,6 +111,15 @@ export const FooterTabsMain: TabItemsData = {
     icon: 'footer-refer',
     label: 'Invite & Earn',
     key: 'referral',
+    isLottie: true,
+    lottieLight: Lotties.FooterRefer,
+    lottieDark: Lotties.FooterRefer,
+    lottieSpeed: 1.5,
+    lottieStyle: {
+      width: 27,
+      height: 27,
+      top: -0.5,
+    }
   },
   NpsHomeScreen: {
     icon: 'footer-nps',
@@ -109,25 +137,78 @@ export const FooterTabsMain: TabItemsData = {
     key: 'my-career',
   },
   PokerShots: {
-    icon: 'footer-career',
+    icon: 'footer-poker-shots',
     label: 'PokerShots',
     key: 'poker-shots',
+    isDark: true,
+    isLottie: true,
+    lottieLight: Lotties.FooterPokerShots,
+    lottieDark: Lotties.FooterPokerShots,
+    lottieSpeed: 1,
+    lottieStyle: {
+      height: 20,
+      width: 20
+    }
+  },
+  PokerTV: {
+    icon: 'footer-poker-tv',
+    iconSize: 24,
+    label: 'Poker TV',
+    key: 'poker-tv',
+    isDark: true,
+    isLottie: true,
+    lottieLight: Lotties.FooterPokerTv,
+    lottieDark: Lotties.FooterPokerTv,
+    lottieSpeed: 2.2,
+    lottieStyle: {
+      width: 26,
+      height: 26,
+      top: 0,
+    }
+  },
+  LearnPoker: {
+    icon: 'footer-learn-poker',
+    iconSize: 24,
+    label: 'Learn Poker',
+    key: 'learn-poker',
+    isDark: true,
+    isLottie: true,
+    lottieLight: Lotties.FooterLearnPoker,
+    lottieDark: Lotties.FooterLearnPoker,
+    lottieSpeed: 1,
+    lottieStyle: {
+      height: 30,
+      width: 30,
+      top: 0,
+    }
   },
   Cashier: {
     icon: 'footer-cashier',
     label: 'Wallet',
     key: 'cashier',
+    isLottie: true,
+    lottieLight: Lotties.FooterCashierLight,
+    lottieDark: Lotties.FooterCashierDark,
+    lottieSpeed: 2,
+    lottieStyle: {
+      width: 36,
+      height: 36,
+      top: -6,
+    }
   },
   More: {
     icon: 'footer-more',
     label: 'More',
     key: 'more',
+    isLottie: true,
+    lottieLight: Lotties.FooterMenuLight,
+    lottieDark: Lotties.FooterMenuDark,
+    lottieSpeed: 4,
+    lottieStyle: {
+      width: 26,
+      height: 26,
+    },
   },
-  PokerTV: {
-    icon: 'footer-poker-tv',
-    label: 'Poker TV',
-    key: 'poker-tv',
-  }
 }
 export const FooterTabsFree: TabItemsData = {
   Home: FooterTabsMain.Home,

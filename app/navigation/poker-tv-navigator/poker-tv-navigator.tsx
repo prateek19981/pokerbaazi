@@ -1,11 +1,12 @@
-import * as React from 'react'
+import React from 'react'
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
+
+import { POKER_TV_TABS } from '@constants'
+
+import { TabBar } from './components'
 import { PokerTvLearn } from '../../screens/poker-tv-home/components/poker-tv-learn/poker-tv-learn'
 import { PokerTvMain } from '../../screens/poker-tv-home/components/poker-tv-main/poker-tv-main'
 import { styles, TabBarOptions } from './poker-tv-navigator.styles'
-import { POKER_TV_TABS } from '@constants'
-import { useStores } from '@models'
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
-import { TabBar } from './components'
 
 const BottomTab = createBottomTabNavigator()
 
@@ -17,23 +18,24 @@ const tabs: any[] = [
 export interface PokerTvNavigatorProps {
   route: {
     params: {
-      tab?: string,
+      tab?: string
     }
+  }
+  params: {
+    tab?: string
   }
   getHomeScreenData: FunctionType
 }
 
-export const PokerTvTopNavigator: React.FunctionComponent<PokerTvNavigatorProps> = (props) => {
-  const store = useStores()
-  const defaultTab = store.AppStateStore.isM0M3User ? POKER_TV_TABS.learn.name : POKER_TV_TABS.pokerTv.name
-  const { route, getHomeScreenData } = props
-  const { tab = defaultTab } = route.params || {}
+export const PokerTvTopNavigator = (props: PokerTvNavigatorProps) => {
+  const { route, params, getHomeScreenData } = props
+  const initialTab = route.params?.tab || params?.tab
 
   return (
     <BottomTab.Navigator
       screenOptions={TabBarOptions}
       sceneContainerStyle={styles.SceneContainerStyle}
-      initialRouteName={tab}
+      initialRouteName={initialTab}
       tabBar={props => <TabBar {...props} />}
     >
       {tabs.map((tab) => (

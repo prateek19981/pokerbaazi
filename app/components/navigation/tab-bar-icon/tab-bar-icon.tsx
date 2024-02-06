@@ -18,11 +18,6 @@ const TabBarIconComponent: React.FunctionComponent<TabBarIconProps> = (props) =>
       return <TabBarIconNps />
     case FooterTabsSchool.PracticeGames.key:
       return <TabBarIconFreeGames focused={focused}/>
-    case FooterTabsMain.Home.key:
-    case FooterTabsMain.Cashier.key:
-    case FooterTabsMain.More.key:
-    case FooterTabsMain.PokerTV.key:
-      return <IconFooterTab tabItem={tabItem} focused={focused} isLottie={true} />
     default:
       return <IconFooterTab tabItem={tabItem} focused={focused} />
   }

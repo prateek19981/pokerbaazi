@@ -1,4 +1,3 @@
-import React from 'react'
 import { Text } from 'react-native-fast-text'
 
 Text.defaultProps = Text.defaultProps || {}

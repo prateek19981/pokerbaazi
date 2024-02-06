@@ -35,7 +35,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   const { fullHomeConfig, missionsConfig = {} } = store.AppStaticConfigStore
   const { missionsEnabled = false } = missionsConfig
-  const homeConfigTheme = isDark ? fullHomeConfig?.homeConfig?.theme?.darkTheme : fullHomeConfig?.homeConfig?.theme?.lightTheme
+  const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
 
   const branchUnsubscribe = useRef(null)
 

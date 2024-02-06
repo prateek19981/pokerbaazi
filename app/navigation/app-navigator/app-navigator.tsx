@@ -29,12 +29,12 @@ import {
   UsernameUpdateModal,
   VideoHome
 } from '@components'
+import { FooterTabsFree, FooterTabsMain, FooterTabsSchool, POKER_TV_TABS } from '@constants'
 
 import { Storybook } from '../../../storybook'
 import { ScreenBlockerType } from '../../components/screen-blocker/screen-blocker.props'
 import { AOFModalBuyIn, LobbyBuyInModal } from '../../screens/home-cash-games/components'
 import * as styles from './app-navigator.styles'
-import { FooterTabsFree, FooterTabsMain, FooterTabsSchool } from '@constants'
 
 const MainTabsScreenOptions = {
   lazy: false,
@@ -50,7 +50,7 @@ const SceneContainerStyle = {
   backgroundColor: colors.palette.transparent,
 }
 
-const DEFAULT_TABS = [{ name: 'Home' }, { name: 'PokerTV' }, { name: 'MyCareerTab' }, { name: 'Cashier' }, { name: 'More' }]
+const DEFAULT_TABS = [{ name: 'Home' }, { name: 'LearnPoker' }, { name: 'PokerShots' }, { name: 'Cashier' }, { name: 'More' }]
 
 const MainTabs = createMaterialTopTabNavigator()
 const LobbyStack = createNativeStackNavigator()
@@ -80,7 +80,12 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore) => {
       return (<LobbyTabs.Screen key={tabItem.name} name="Cashier" component={Screens.CashierMain} options={{ ...getTabOptions(FooterTabsMain.Cashier, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} />)
     }
     case 'PokerTV': {
-      return (<LobbyTabs.Screen key={tabItem.name} name="PokerTV" component={Screens.PokerTvHome} options={{ ...getTabOptions(FooterTabsMain.PokerTV, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} />)
+      return (<LobbyTabs.Screen key={tabItem.name} name="PokerTV" component={Screens.PokerTvHome} options={{ ...getTabOptions(FooterTabsMain.PokerTV, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} initialParams={{ tab: POKER_TV_TABS.pokerTv.name }} />)
+    }
+    case 'LearnPoker': {
+      return (
+        <LobbyTabs.Screen key={tabItem.name} name="PokerTV" component={Screens.PokerTvHome} options={{ ...getTabOptions(FooterTabsMain.LearnPoker, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} initialParams={{ tab: POKER_TV_TABS.learn.name }} />
+      )
     }
     case 'More': {
 
@@ -155,39 +160,79 @@ const LobbySchoolTabsNavigator = !Device.isSchool
       )
     }
 
+const AppModals = observer(() => {
+
+  const store = useStores()
+
+  const { shouldCheckBiometrics, isUserBiometricAuthenticated } = store.BiometricsStore
+
+  const isBiometricVerified = !shouldCheckBiometrics || isUserBiometricAuthenticated
+
+  const blockerRef = useRef<ScreenBlockerType>(null)
+  const blockerLobbyRef = useRef<ScreenBlockerLobbyType>(null)
+
+  const show = useRef(() => blockerLobbyRef.current?.setIsBlockerVisible(true)).current
+
+  const hide = useRef(() => blockerLobbyRef.current?.setIsBlockerVisible(false)).current
+
+  useEffect(() => {
+    if ((store.isTableOpening || store.CashierStore.practiceGameAutoJoinLoader) && store.lobbyConnector?.isConnected) {
+      blockerRef.current?.show('Initializing...')
+    } else if (!store.isTableOpening && !store.CashierStore.practiceGameAutoJoinLoader && store.lobbyConnector?.isConnected) {
+      setTimeout(blockerRef.current?.hide, 200)
+    }
+  }, [store.isTableOpening, store.CashierStore.practiceGameAutoJoinLoader, store.lobbyConnector?.isConnected])
+
+  useEffect(() => {
+    if (store.lobbyConnector) {
+      store.lobbyConnector.on('connected', hide)
+      store.lobbyConnector.on('disconnect', show)
+      store.lobbyConnector.isConnected && hide()
+    }
+
+    return () => {
+      if (store.lobbyConnector) {
+        store.lobbyConnector.off('connected', hide)
+        store.lobbyConnector.off('disconnect', show)
+      }
+    }
+  }, [store.lobbyConnector])
+
+  return (
+    <>
+      {
+        isBiometricVerified ? (
+          <>
+            <ActiveTableBadge/>
+            <BannerModal />
+            <BonusModal/>
+            <PersonalisedTargetsBottomModal />
+            <UsernameUpdateModal />
+            <UsernameUpdateConfirmationModal/>
+            <ScreenBlockerNew defaultVisible={false} ref={blockerRef} backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}/>
+            <ScreenBlockerLobby ref={blockerLobbyRef} />
+            <Screens.PokerSetTables />
+            <VideoHome />
+            <PersonalisedTargetsMilestoneAchievedModal />
+            <CashierPaymentPending />
+            <Screens.LobbyDrawer />
+            <MissionsDailyTaskModal />
+            <EnableNotification/>
+            <Screens.HomeNavigationModal />
+          </>
+        ) : null
+      }
+      <AppBlockModal />
+      <Screens.AuthorizationGame />
+      <Screens.AuthorizationBiometrics />
+    </>
+  )
+})
+
 const LobbyStackNavigator = !Device.isFull
   ? null
   : observer((props) => {
     const store = useStores()
-    const blockerRef = useRef<ScreenBlockerType>(null)
-    const blockerLobbyRef = useRef<ScreenBlockerLobbyType>(null)
-
-    const show = useRef(() => blockerLobbyRef.current?.setIsBlockerVisible(true)).current
-
-    const hide = useRef(() => blockerLobbyRef.current?.setIsBlockerVisible(false)).current
-
-    useEffect(() => {
-      if ((store.isTableOpening || store.CashierStore.practiceGameAutoJoinLoader) && store.lobbyConnector?.isConnected) {
-        blockerRef.current?.show('Initializing...')
-      } else if (!store.isTableOpening && !store.CashierStore.practiceGameAutoJoinLoader && store.lobbyConnector?.isConnected) {
-        setTimeout(blockerRef.current?.hide, 200)
-      }
-    }, [store.isTableOpening, store.CashierStore.practiceGameAutoJoinLoader, store.lobbyConnector?.isConnected])
-
-    useEffect(() => {
-      if (store.lobbyConnector) {
-        store.lobbyConnector.on('connected', hide)
-        store.lobbyConnector.on('disconnect', show)
-        store.lobbyConnector.isConnected && hide()
-      }
-
-      return () => {
-        if (store.lobbyConnector) {
-          store.lobbyConnector.off('connected', hide)
-          store.lobbyConnector.off('disconnect', show)
-        }
-      }
-    }, [store.lobbyConnector])
 
     return (
       <>
@@ -326,25 +371,7 @@ const LobbyStackNavigator = !Device.isFull
             <LobbyStack.Screen name={'Storybook'} component={Storybook} />
           ) : null}
         </LobbyStack.Navigator>
-        <ActiveTableBadge/>
-        <AppBlockModal />
-        <BannerModal />
-        <BonusModal/>
-        <PersonalisedTargetsBottomModal />
-        <UsernameUpdateModal />
-        <UsernameUpdateConfirmationModal/>
-        <ScreenBlockerNew defaultVisible={false} ref={blockerRef} backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}/>
-        <ScreenBlockerLobby ref={blockerLobbyRef} />
-        <Screens.PokerSetTables />
-        <Screens.AuthorizationGame />
-        <VideoHome />
-        <PersonalisedTargetsMilestoneAchievedModal />
-        <CashierPaymentPending />
-        <Screens.LobbyDrawer />
-        <MissionsDailyTaskModal />
-        <EnableNotification/>
-        <Screens.AuthorizationBiometrics />
-        <Screens.HomeNavigationModal />
+        <AppModals/>
       </>
     )
   })

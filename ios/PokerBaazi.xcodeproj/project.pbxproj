@@ -54,7 +54,7 @@
 		5DECB9BB9D93CBC70C9D984D /* Pods_PokerBaazi_CleverTapNotification.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 400D63FF20E663A75DCD92B6 /* Pods_PokerBaazi_CleverTapNotification.framework */; };
 		7643AC0F0CCD951929ACEBFD /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0203A908B1957DAD91C621E0 /* ExpoModulesProvider.swift */; };
 		8118EEB8CEC94C89A00696E3 /* Inter-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 72C7CE1FAB6A464AA50ACDD2 /* Inter-Regular.ttf */; };
-		8474A30225C01FE600F49131 /* PokerBaaziShahid.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8474A30125C01FE600F49131 /* PokerBaaziShahid.storyboard */; };
+		8474A30225C01FE600F49131 /* PokerBazziSplash.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 8474A30125C01FE600F49131 /* PokerBazziSplash.storyboard */; };
 		84DE3FB125C3FC5E00CA6546 /* BuildConfig.m in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */; };
 		84DE3FB425C3FC6E00CA6546 /* BuildConfig.h in Sources */ = {isa = PBXBuildFile; fileRef = 84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */; };
 		B70298F2ECBED0831FD72615 /* Pods_PokerBaazi.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA2FC29161DE71CC5ACDD36C /* Pods_PokerBaazi.framework */; };
@@ -238,7 +238,7 @@
 		7E693B4164D0640B4315AD10 /* Pods-PokerBaazi-CleverTapNotification.debugtest.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.debugtest.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.debugtest.xcconfig"; sourceTree = "<group>"; };
 		8418B15C26146ABA00D35369 /* PokerBaaziDebugProd.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziDebugProd.entitlements; path = PokerBaazi/PokerBaaziDebugProd.entitlements; sourceTree = "<group>"; };
 		8418B15D26146AD800D35369 /* PokerBaaziStagingProd.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = PokerBaaziStagingProd.entitlements; path = PokerBaazi/PokerBaaziStagingProd.entitlements; sourceTree = "<group>"; };
-		8474A30125C01FE600F49131 /* PokerBaaziShahid.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = PokerBaaziShahid.storyboard; path = PokerBaazi/PokerBaaziShahid.storyboard; sourceTree = "<group>"; };
+		8474A30125C01FE600F49131 /* PokerBazziSplash.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = PokerBazziSplash.storyboard; path = PokerBaazi/PokerBazziSplash.storyboard; sourceTree = "<group>"; };
 		84DE3FB025C3FC5E00CA6546 /* BuildConfig.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = BuildConfig.m; sourceTree = "<group>"; };
 		84DE3FB325C3FC6E00CA6546 /* BuildConfig.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = BuildConfig.h; sourceTree = "<group>"; };
 		87B849FD660CB458C4556A9A /* Pods-PokerBaazi.stagingprodschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.stagingprodschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.stagingprodschool.xcconfig"; sourceTree = "<group>"; };
@@ -376,7 +376,7 @@
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
 				13B07FB61A68108700A75B9A /* Info.plist */,
 				542E207D26DF2F7D00DDF014 /* NewPokerSchoolSplash.storyboard */,
-				8474A30125C01FE600F49131 /* PokerBaaziShahid.storyboard */,
+				8474A30125C01FE600F49131 /* PokerBazziSplash.storyboard */,
 				13B07FB11A68108700A75B9A /* LaunchScreen.xib */,
 				13B07FB71A68108700A75B9A /* main.m */,
 				37E334862586364A00268BED /* generate-bridging-header.swift */,
@@ -733,7 +733,7 @@
 				B75093E22A3247BE0020800E /* h1d21_en.mp3 in Resources */,
 				2459E9AE29A24F81009CFC5E /* card_deal_turn.mp3 in Resources */,
 				2459E9A329A24F81009CFC5E /* winner_aof.mp3 in Resources */,
-				8474A30225C01FE600F49131 /* PokerBaaziShahid.storyboard in Resources */,
+				8474A30225C01FE600F49131 /* PokerBazziSplash.storyboard in Resources */,
 				B75093F32A3247BE0020800E /* h2d5_hi.mp3 in Resources */,
 				B75093DA2A3247BE0020800E /* h1d3_hi.mp3 in Resources */,
 				B70CDA952A69415F00F931B3 /* h1d15_en.mp3 in Resources */,

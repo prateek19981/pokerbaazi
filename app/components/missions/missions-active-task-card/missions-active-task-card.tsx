@@ -149,9 +149,7 @@ export const MissionsActiveTaskCard = (props: MissionsActiveTaskCardProps) => {
           )}
         </CustomView>
         <CustomView style={styles.CardMiddle}>
-          <CustomText numberOfLines={2} style={styles.TaskTitle}>
-            {title}
-          </CustomText>
+          <CustomText numberOfLines={2} style={styles.TaskTitle}>{title}</CustomText>
           {taskType !== 'ftd' ? (
             <CustomView style={styles.ProgressContainer}>
               <CustomView style={styles.ProgressBar}>
@@ -165,9 +163,7 @@ export const MissionsActiveTaskCard = (props: MissionsActiveTaskCardProps) => {
         </CustomView>
         <CustomLinearGradient angle={90} useAngle={true} style={styles.CardBottom} colors={DefaultGradientColors}>
           <CustomView style={styles.InnerContainer}>
-            <CustomView style={styles.CoinLottie}>
-              <CustomLottieView source={Lotties.CoinRupee} autoPlay={true} loop={true} />
-            </CustomView>
+            <CustomLottieView source={Lotties.CoinRupee} style={styles.CoinRupeeLottie} autoPlay={true} loop={true} />
             <CustomView>
               <CustomText style={styles.EarnText}>{translate(taskType === 'ftd' ? 'missions.winTextFTD' : 'missions.winText')}</CustomText>
               <CustomView style={styles.InnerContainer}>

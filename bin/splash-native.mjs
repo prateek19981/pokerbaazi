@@ -9,6 +9,7 @@ const sourceSplashScreen = path.resolve(__dirname, '../assets/splash-screen.png'
 const sourceSchoolSplashScreen = path.resolve(__dirname, '../assets/splash-screen-school.png')
 const sourceFreeSplashScreen = path.resolve(__dirname, '../assets/splash-screen-free.png')
 
+const appLaunchMainAssetsPath = path.resolve(__dirname, '../app/screens/app-launch/app-launch-main/assets')
 const androidResDirectory = path.resolve(__dirname, '../android/app/src/main/res')
 
 const iosImageDirectory = path.resolve(__dirname, '../ios/PokerBaazi/Images.xcassets')
@@ -53,6 +54,14 @@ function getNewSplashSource() {
   return sourceSplashScreen
 }
 
+function getNewBundleSplashName() {
+  if (selectedApp.type === 'school') return 'splash-image-school'
+
+  if (selectedApp.type === 'free') return 'splash-image-free'
+
+  return 'splash-image'
+}
+
 function getNewAndroidSplashName() {
   if (selectedApp.type === 'school') return 'bootsplash_logo_school'
 
@@ -61,13 +70,23 @@ function getNewAndroidSplashName() {
   return 'bootsplash_logo'
 }
 
+async function updateBundleSplash() {
+  const newSplashSource = getNewSplashSource()
+  const newSplashName = getNewBundleSplashName()
+
+  // await execCommand(`npx sharp -i ${newSplashSource} -o ${appLaunchMainAssetsPath}/${newSplashName}.jpg resize 510`)
+  // await execCommand(`npx sharp -i ${newSplashSource} -o ${appLaunchMainAssetsPath}/${newSplashName}@2x.jpg resize 1020`)
+  await execCommand(`npx sharp -i ${newSplashSource} -o ${appLaunchMainAssetsPath}/${newSplashName}.webp resize 1530`)
+}
+
+
 async function updateAndroidSplash() {
   const newSplashSource = getNewSplashSource()
   const newSplashName = getNewAndroidSplashName()
 
-  await execCommand(`npx sharp -i ${newSplashSource} -o ${androidResDirectory}/mipmap-mdpi/${newSplashName}.jpg resize 510`)
-  await execCommand(`npx sharp -i ${newSplashSource} -o ${androidResDirectory}/mipmap-hdpi/${newSplashName}.jpg resize 1020`)
-  await execCommand(`npx sharp -i ${newSplashSource} -o ${androidResDirectory}/mipmap-xhdpi/${newSplashName}.jpg resize 1530`)
+  await execCommand(`npx sharp -i ${newSplashSource} -o ${androidResDirectory}/mipmap-mdpi/${newSplashName}.webp resize 510`)
+  await execCommand(`npx sharp -i ${newSplashSource} -o ${androidResDirectory}/mipmap-hdpi/${newSplashName}.webp resize 1020`)
+  await execCommand(`npx sharp -i ${newSplashSource} -o ${androidResDirectory}/mipmap-xhdpi/${newSplashName}.webp resize 1530`)
 }
 
 async function pascalCaseToHyphenSeperated(str) {
@@ -216,6 +235,9 @@ async function saveChanges() {
   console.log('SAVING CHANGES')
   if (config.confirm) {
     const progressFeedback = setInterval(() => process.stdout.write(' . '), 1000)
+
+    process.stdout.write(chalk.bold(' Updating bundle splash '))
+    await updateBundleSplash()
 
     process.stdout.write(chalk.bold('\n Updating android splash '))
     await updateAndroidSplash()

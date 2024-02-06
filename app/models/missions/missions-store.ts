@@ -183,6 +183,14 @@ const missionsActions = (self) => ({
     self.activeMissions.missions = self.activeMissions.missions.filter(item => item.id !== missionId)
   },
 
+  clearMissionsData: () => {
+    self.activeMissions = {}
+    self.rewardsWon = {}
+    self.showDailyTaskModal = false
+    self.showDailyTaskNudge = false
+    self.modalLastSeenTimestamp = ''
+  }
+
 })
 
 const missionsViews = (self: InstanceType<any>) => ({

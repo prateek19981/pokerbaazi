@@ -1,28 +1,16 @@
 import React, { FunctionComponent, useState } from 'react'
 import { Alert, Linking, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
+import Reanimated, { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 
-import {
-  CardView,
-  ContactSupportMenu,
-  CustomImage,
-  CustomText,
-  CustomTouchableOpacity,
-  HeaderAddCashButton,
-  Icon,
-  IconAvatar,
-  PulsatingDot,
-  ScreenHeader,
-  Switch,
-} from '@components'
+import { CardView, ContactSupportMenu, CustomImage, CustomText, CustomTouchableOpacity, HeaderAddCashButton, Icon, IconAvatar, PulsatingDot, ScreenHeader, Switch } from '@components'
 import { Device, images, parseBool } from '@utils'
 import { palette, useTheme } from '@theme'
 import { config } from '@config'
 import { useStores } from '@models'
 
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
-import Reanimated, { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
 
 interface AppSettingsMainProps {}
 
@@ -39,8 +27,8 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
   const scrollPosition = useSharedValue(0)
 
   const { avatarImage, userNickname } = store.AuthStore
-  const { moreConfig } = store.AppStaticConfigStore
-  const { showSupportButton = false, isCallEnabled = false } = moreConfig?.supportMoreConfig || {}
+  const { supportConfig, moreConfig } = store.AppStaticConfigStore
+  const { showSupportButtonMore = false, supportCallEnabled = false } = supportConfig || {}
 
   const { personalInformation } = store.UserStore
   let helperText1 = personalInformation?.mobile
@@ -246,7 +234,7 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         })}
         <View style={styles.PaddingBottom} />
       </Reanimated.ScrollView>
-      {showSupportButton ? <ContactSupportMenu isCallEnabled={isCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible}/> : null}
+      {showSupportButtonMore ? (<ContactSupportMenu isCallEnabled={supportCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible} />) : null}
     </View>
   )
 })

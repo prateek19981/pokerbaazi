@@ -35,4 +35,10 @@ export const styles = StyleSheet.create({
     top: 0,
   } as ViewStyle,
 
+  LottieLearnPoker: {
+    width: 26,
+    height: 26,
+    top: 0,
+  } as ViewStyle,
+
 })

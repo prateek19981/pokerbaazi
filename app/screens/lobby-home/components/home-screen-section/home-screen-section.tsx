@@ -1,13 +1,7 @@
 import React, { memo, useMemo } from 'react'
 import { View } from 'react-native'
 
-import {
-  MissionsHomeProgressCard,
-  PersonalisedTargetsHomeScreenTile,
-  RecentlyPlayedGames,
-  SngListCompact,
-  UpdateUsernameBanner,
-} from '@components'
+import { MissionsHomeProgressCard, PersonalisedTargetsHomeScreenTile, RecentlyPlayedGames, SngListCompact, UpdateUsernameBanner } from '@components'
 import { HOME_SECTIONS } from '@constants'
 
 import { HomeScreenSectionBody } from '../home-screen-section-body'
@@ -31,7 +25,7 @@ export interface HomeScreenSectionProps {
 const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
   const { section, sectionIndex, homeConfig, navigateTo, homeBanners, appLanguage } = props
 
-  const homeConfigTheme = homeConfig?.theme?.lightTheme
+  const homeConfigTheme = homeConfig?.theme?.lightTheme || {}
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
 
   const itemKey = useMemo(() => `section-${section.key}-${sectionIndex}`, [])

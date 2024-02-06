@@ -26,12 +26,15 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     width: Device.screenWidth,
     flex: 1,
     justifyContent: 'flex-end',
+    backgroundColor: colors.palette.black25
   } as ViewStyle,
 
   ContentContainer: {
     backgroundColor: colors.palette.white,
     borderTopStartRadius: 20,
-    borderTopEndRadius: 20
+    borderTopEndRadius: 20,
+    maxHeight: '80%',
+    overflow: 'hidden'
   } as ViewStyle,
 
   TopHandle: {

@@ -59,6 +59,11 @@ const MissionAvailableNudge = observer((props : MissionAvailableNudgeProps) => {
   const store = useStores()
   const { isMissionNudgeActive } = store.MissionsStore
 
+  const onContainerPress = () => {
+    onClose()
+    onPress?.()
+  }
+
   const onClose = () => store.MissionsStore.setShowDailyTaskNudge(false)
 
   if (isMissionNudgeActive) {
@@ -67,8 +72,8 @@ const MissionAvailableNudge = observer((props : MissionAvailableNudgeProps) => {
         title={'You have been assigned a task for today'}
         description={''}
         actionText={'View'}
-        onContainerPress={onPress}
-        onActionItemPress={onPress}
+        onContainerPress={onContainerPress}
+        onActionItemPress={onContainerPress}
         onClose={onClose}
         containerStyle={styles.MissionNudgeContainer}
         showDismissIcon={true}

@@ -111,6 +111,8 @@ export const Lotties = {
   FooterMenuLight: require('./dot-lottie/footer-icons/footer-menu-light.lottie'),
   FooterRefer: require('./dot-lottie/footer-icons/footer-refer.lottie'),
   FooterPokerTv: require('./dot-lottie/footer-icons/footer-poker-tv.lottie'),
+  FooterLearnPoker: require('./dot-lottie/footer-icons/footer-learn-poker.lottie'),
+  FooterPokerShots: require('./dot-lottie/footer-icons/footer-poker-shots.lottie'),
 
   /** Others */
   AppUpdates: require('./dot-lottie/update.lottie'),

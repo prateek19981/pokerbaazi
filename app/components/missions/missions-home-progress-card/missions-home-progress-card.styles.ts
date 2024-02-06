@@ -117,8 +117,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   CoinRupeeLottie: {
-    height: 32,
-    width: 32,
+    height: 40,
+    width: 40,
     marginRight: 10,
   } as ViewStyle,
 

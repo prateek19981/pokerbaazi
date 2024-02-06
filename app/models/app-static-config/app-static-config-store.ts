@@ -151,6 +151,8 @@ const staticConfigActions = (self) => ({
         self.moreConfig = data.moreConfig || AppStaticConfigData.moreConfig
         self.throwableConfig = data.throwableConfig || AppStaticConfigData.throwableConfig
         self.bottomTabsConfig = data.bottomTabsConfig || AppStaticConfigData.bottomTabsConfig
+        self.homeFaqConfig = data.homeFaqConfig || AppStaticConfigData.homeFaqConfig
+        self.supportConfig = data.supportConfig || AppStaticConfigData.supportConfig
 
         if (data.sessionConfig) self.sessionConfig = data.sessionConfig
 
@@ -187,8 +189,6 @@ const staticConfigActions = (self) => ({
 
         if (data.biometricsConfig) self.biometricsConfig = data.biometricsConfig
 
-        if (data.supportConfig) self.supportConfig = data.supportConfig
-
         if (data.homeVideoConfig) self.homeVideoConfig = data.homeVideoConfig
 
         if (data.learnVideoConfig) self.learnVideoConfig = data.learnVideoConfig
@@ -208,8 +208,6 @@ const staticConfigActions = (self) => ({
         if (data.emojiConfig) self.emojiConfig = data.emojiConfig
 
         if (data.userAvatarConfig) self.userAvatarConfig = data.userAvatarConfig
-
-        if (data.homeFaqConfig) self.homeFaqConfig = data.homeFaqConfig
 
         if (data.achievementsConfig) self.achievementsConfig = data.achievementsConfig
 
@@ -300,8 +298,7 @@ const staticConfigActions = (self) => ({
       if (Device.isFull) {
         const localUserSegment = self.rootStore?.AppStateStore?.userSessionType
         const cleverTapUserSegment = yield CleverTap.getCTUserSegment()
-        const finalUserSegment =
-          forceFetchSegmentKey || cleverTapUserSegment || localUserSegment || self.rootStore.AppConfigStore.userSegmentKey
+        const finalUserSegment = forceFetchSegmentKey || cleverTapUserSegment || localUserSegment || self.rootStore.AppConfigStore.userSegmentKey
         Logger.info(JSON.stringify({ localUserSegment, cleverTapUserSegment, finalUserSegment }, null, 2))
         self.rootStore.AppConfigStore.updateUserSegment(finalUserSegment)
         if (finalUserSegment && finalUserSegment !== DEFAULT_SEGMENT_KEY && (self.lastFetchedConfig !== finalUserSegment || force)) {

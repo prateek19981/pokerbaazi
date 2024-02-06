@@ -110,12 +110,12 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const { isRefreshing, onRefresh, isLoading } = props
 
-  const { fullHomeConfig, specialThemeAnthemConfig } = store.AppStaticConfigStore
+  const { fullHomeConfig, specialThemeAnthemConfig, supportConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage, appSessionCount } = store.AppStateStore
   const { avatarImage } = store.AuthStore
 
-  const { showSupportButton = false, isCallEnabled = false } = fullHomeConfig?.homeConfig?.supportHomeConfig || {}
+  const { showSupportButtonHome = false, supportCallEnabled = false } = supportConfig || {}
   const { plotlineWidgetOnHomeScreenHeaderBottom } = fullHomeConfig.homeConfig || {}
 
   const homeScrollRef = useRef(null)
@@ -126,7 +126,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
 
   const headerAnimatedStyle = useAnimatedStyle(() => {
     return {
-      opacity: (isLoading || isRefreshing) ? 1 : (scrollY.value >= 0 ? scrollY.value / 200 : -scrollY.value / 100)
+      opacity: (isLoading || (Device.isIOS && isRefreshing)) ? 1 : (scrollY.value >= 0 ? scrollY.value / 200 : -scrollY.value / 100)
     }
   })
 
@@ -205,7 +205,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
       scrollButtonRef.current?.hide()
     }
     // handle contact us button size if available
-    if (showSupportButton) {
+    if (showSupportButtonHome) {
       runOnJS(setLargeSupportButtonVisible)(!show)
     }
   }
@@ -262,7 +262,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const HeaderComponent = useMemo(() => {
     return (
       <View style={styles.HeaderBackgroundContainer}>
-        <Reanimated.View style={[styles.HeaderBackground, headerAnimatedStyle]}/>
+        <Reanimated.View style={[styles.HeaderBackground, headerAnimatedStyle]} />
         <ScreenHeader
           rightComponent={<HeaderRightComponent />}
           centerComponent={<HeaderCenterComponent specialThemeAnthemConfig={specialThemeAnthemConfig} />}
@@ -301,7 +301,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
               onScrollToIndexFailed={onScrollToIndexFailed}
             />
             <ScrollToTopButton ref={scrollButtonRef} onPress={onScrollPress} />
-            {showSupportButton ? <ContactSupportMenu isCallEnabled={isCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible} /> : null}
+            {showSupportButtonHome ? <ContactSupportMenu isCallEnabled={supportCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible} /> : null}
             <HomeScreenNudges onMissionNudgePress={onMissionNudgePress}/>
           </>
         )

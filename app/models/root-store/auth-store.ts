@@ -462,6 +462,7 @@ const authSessionActions = (self: any) => ({
       self.rootStore.HomeTourneysListStore.clearSelectedTourneyFilter()
       self.rootStore.HomeSitAndGoListStore.clearSelectedSngFilters()
       self.rootStore.BadBeatCounterStore.resetBadBeatCounterData(true)
+      self.rootStore.MissionsStore.clearMissionsData()
     } catch (error) {
       Logger.log(error)
     }
