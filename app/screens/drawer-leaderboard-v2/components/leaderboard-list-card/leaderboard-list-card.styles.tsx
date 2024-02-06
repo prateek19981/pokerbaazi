@@ -137,7 +137,6 @@ export const makeStyles = (colors: any, stake: string) =>
       position: 'absolute',
       top: 0,
       borderBottomRightRadius: 10,
-      // zIndex: 999
     },
 
     Rank: {

@@ -16,12 +16,12 @@ export const makeStyles = (colors: any, stake: string) =>
       borderRadius: 12,
       backgroundColor: colors.palette.white,
       height: CARD_HEIGHT,
-      width: Device.screenWidth - 150,
+      width: Device.screenWidth - 130,
     },
     innerContainer1: {
-      width: '60%',
+      width: '58%',
       borderRadius: 10,
-      zIndex: 999,
+      zIndex: 99,
     },
     TopLeftContainer: {
       height: CONTAINER_HEIGHT,
@@ -29,7 +29,7 @@ export const makeStyles = (colors: any, stake: string) =>
       alignItems: 'center',
       justifyContent: 'center',
       borderBottomColor: colors.palette.greyF9C,
-      borderBottomWidth: 0.5,
+      borderBottomWidth: 0.5
     },
 
     BottomLeftContainer: {
@@ -84,6 +84,9 @@ export const makeStyles = (colors: any, stake: string) =>
       borderRadius: 12,
       backgroundColor: STAKES_COLOR_CONFIG[stake].primaryColor,
       borderTopLeftRadius: 0,
+      zIndex: 80,
+      position: 'absolute',
+      right: 0
     },
 
     TopRightContainer: {
@@ -231,7 +234,7 @@ export const makeStyles = (colors: any, stake: string) =>
       borderRightColor: colors.palette.transparent,
       borderBottomColor: colors.palette.white,
       position: 'absolute',
-      zIndex: 10,
+      zIndex: 100
     },
 
     TournamentCardContainer: {

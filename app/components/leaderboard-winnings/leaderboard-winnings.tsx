@@ -1,5 +1,5 @@
 import React from 'react'
-import { View } from 'react-native'
+import { TouchableOpacity, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -7,8 +7,6 @@ import { useStores } from '@models'
 import { colors } from '@theme'
 import { GAME_LIST_TYPE, LEADERBOARD_TABS } from '@constants'
 import { config } from '@config'
-
-import { CardView } from '../card-view'
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, CustomView } from '../custom-native-components'
 import { Icon } from '../icon'
 
@@ -40,6 +38,8 @@ const FooterConfig = {
   },
 }
 
+const hitSlop = { top: 5, bottom: 5, left: 10, right: 10 }
+
 const ArrowIcon = () => (
   <CustomView style={styles.ArrowWrapper}>
     <Icon name={'more-arrow'} size={9} color={colors.palette.greyF2} />
@@ -62,13 +62,13 @@ const BannerFooter = ({ type }) => {
 
   return (
     <View style={styles.TileFooter}>
-      <CustomTouchableOpacity onPress={onLeftActionPress} style={styles.WinningFooterButtonContainer}>
+      <CustomTouchableOpacity hitSlop={hitSlop} onPress={onLeftActionPress} style={styles.WinningFooterButtonContainer}>
         <CustomText style={styles.NoWinningPlayEarnText}>Coins ?</CustomText>
         <ArrowIcon />
       </CustomTouchableOpacity>
 
       <View style={styles.Divider} />
-      <CustomTouchableOpacity onPress={onRightActionPress} style={styles.WinningFooterButtonContainer}>
+      <CustomTouchableOpacity hitSlop={hitSlop} onPress={onRightActionPress} style={styles.WinningFooterButtonContainer}>
         <CustomText style={styles.NoWinningPlayEarnText}>Leaderboards ?</CustomText>
         <ArrowIcon />
       </CustomTouchableOpacity>
@@ -131,6 +131,7 @@ export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ curren
 
   const NoWinningRank = () => {
     const { rank, paidPlaces, bottomPrize, topPrize, countDownTime } = getData()
+    const isRankThreeDigit = rank > 99
     return (
       <CustomLinearGradient
         colors={[colors.palette.red5C, colors.palette.red4A]}
@@ -149,7 +150,7 @@ export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ curren
               <CustomText style={styles.RankLabelText}>My Rank</CustomText>
             </View>
             <CustomImageBackground source={images['image_rank_badge']} style={styles.NoRankWinningsBadge}>
-              <CustomText style={styles.NoWinningRankText}>{rank}</CustomText>
+              <CustomText style={isRankThreeDigit ? styles.NoWinningRanktextThreeDigit : styles.NoWinningRankText}>{rank}</CustomText>
             </CustomImageBackground>
           </CustomImageBackground>
           <View style={styles.NoWinningRankInnerContainer}>
@@ -194,6 +195,7 @@ export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ curren
 
   const WinningView = () => {
     const { rank, coins, winning, topPrize, countDownTime } = getData()
+    const isRankThreeDigit = rank > 99
     return (
       <CustomLinearGradient
         colors={[colors.palette.green05, colors.palette.green43]}
@@ -212,7 +214,7 @@ export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ curren
             <CustomText style={styles.RankLabelText}>My Rank</CustomText>
           </View>
           <CustomImageBackground source={images['image_rank_badge']} style={styles.RankWinningsBadge}>
-            <GradientText style={styles.WinningRankText}>{rank}</GradientText>
+            <GradientText style={isRankThreeDigit ? styles.WinningRanktextThreeDigit : styles.WinningRankText}>{rank}</GradientText>
           </CustomImageBackground>
         </View>
         <View style={styles.WinningRankOuterContainer}>
@@ -260,12 +262,12 @@ export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ curren
   }
 
   return (
-    <CardView style={styles.Container} onPress={onContainerPress} isTouchable={true}>
+    <TouchableOpacity activeOpacity={0.7} style={styles.Container} onPress={onContainerPress}>
       {!currentLBWinnings?.rank && appSessionCount > 10 ? <NoWinningView /> : null}
       {currentLBWinnings?.rank && currentLBWinnings?.rank <= currentLBWinnings?.paidPlaces ? <WinningView /> : null}
       {currentLBWinnings?.rank && currentLBWinnings?.rank > currentLBWinnings?.paidPlaces ? <NoWinningRank /> : null}
       <BannerFooter type={type} />
-    </CardView>
+    </TouchableOpacity>
   )
 }
 

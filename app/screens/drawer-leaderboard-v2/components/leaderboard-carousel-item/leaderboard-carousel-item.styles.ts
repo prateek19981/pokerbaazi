@@ -37,12 +37,13 @@ export const styles = StyleSheet.create({
     marginTop: 12,
   },
   PromotionImage: {
-    width: 130,
-    height: 130,
+    width: '100%',
+    height: '90%',
   },
   PromotionImageUpcoming: {
-    width: 90,
-    height: 90,
+    width: '100%',
+    height: '68%',
+    marginBottom: 4,
   },
   UpcomingTag: {
     backgroundColor: colors.palette.greenD81,
@@ -62,7 +63,9 @@ export const styles = StyleSheet.create({
   },
   RightContainer: {
     alignItems: 'center',
-    paddingRight: 22
+    paddingRight: 22,
+    width: '40%',
+    height: '100%',
   },
   KnowMore: {
     borderRadius: 7,

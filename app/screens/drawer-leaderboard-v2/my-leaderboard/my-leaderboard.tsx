@@ -216,7 +216,7 @@ export const MyLeaderboard: React.FC<MyLeaderboardProps> = observer(() => {
           ListEmptyComponent={ListEmptyComponent}
           stickyHeaderIndices={[0]}
           initialNumToRender={5}
-          scrollEnabled={getCurrentList?.length > 0}
+          scrollEnabled={Device.isAndroid ? true : getCurrentList?.length > 0}
         />
       )}
     </>

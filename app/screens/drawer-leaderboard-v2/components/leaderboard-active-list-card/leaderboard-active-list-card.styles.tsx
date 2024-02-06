@@ -116,7 +116,7 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
     } as ImageStyle,
     BadgeRank: {
       height: 17 * Device.tableScale,
-      width: 46,
+      width: 70,
       paddingVertical: 2.5,
       backgroundColor: colors.palette.greyD9,
       alignItems: 'center',

@@ -156,6 +156,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    height: '100%'
   } as ViewStyle,
 
   CountDownText: {
@@ -309,8 +310,15 @@ export const styles = StyleSheet.create({
 
   NoWinningRankText: {
     color: colors.palette.yellowF6,
-    fontSize: 26 * Device.tableScale,
-    lineHeight: 28 * Device.tableScale,
+    fontSize: 22 * Device.tableScale,
+    lineHeight: 25 * Device.tableScale,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  NoWinningRanktextThreeDigit: {
+    color: colors.palette.yellowF6,
+    fontSize: 18 * Device.tableScale,
+    lineHeight: 21 * Device.tableScale,
     fontFamily: fonts.semibold
   } as TextStyle,
 
@@ -439,7 +447,14 @@ export const styles = StyleSheet.create({
   WinningRankText: {
     color: colors.palette.white,
     fontSize: 20 * Device.tableScale,
-    lineHeight: 20 * Device.tableScale,
+    lineHeight: 23 * Device.tableScale,
+    fontFamily: fonts.semibold
+  } as TextStyle,
+
+  WinningRanktextThreeDigit: {
+    color: colors.palette.yellowF6,
+    fontSize: 15 * Device.tableScale,
+    lineHeight: 19 * Device.tableScale,
     fontFamily: fonts.semibold
   } as TextStyle,
 

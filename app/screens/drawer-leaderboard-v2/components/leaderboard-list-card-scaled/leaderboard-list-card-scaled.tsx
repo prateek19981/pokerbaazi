@@ -46,7 +46,7 @@ export const LeaderboardListCardScaled: React.FC<LeaderboardListCardProps> = ({
   })
 
   useEffect(() => {
-    offset.value = withTiming(10, { duration: 300 })
+    offset.value = withTiming(0, { duration: 300 })
   }, [])
 
   return (
