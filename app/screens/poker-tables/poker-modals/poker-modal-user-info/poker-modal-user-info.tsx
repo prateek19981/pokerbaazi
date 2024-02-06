@@ -97,7 +97,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     userInfoModalRef.current?.hide()
   }).current
 
-  const show = useRef((seatId: number, table) => {
+  const show = useRef((seatId: number, table, lbRank = 0) => {
     currentTable.current = table
     const gameState = table?.c?.gameState
     const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous } = gameState
@@ -128,6 +128,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
       gameId,
       isZoom: table?.isZoom,
       runMeterValue: -1,
+      lbRank,
     }
     setPlayerInfoModalData(data)
     playerInfoModalDataRef.current = data
@@ -277,6 +278,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
         avatarId={playerInfoModalData.avatarId}
         runMeterValue={playerInfoModalData.runMeterValue}
         onRunMeterPress={onRunMeterPress}
+        lbRank={playerInfoModalData.lbRank}
       />
     )
   }, [playerInfoModalData])

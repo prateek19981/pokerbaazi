@@ -75,6 +75,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: PLAYER_WIDTH,
     height: PLAYER_HEIGHT,
+    opacity: 0.5,
     zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
   },
 

@@ -188,6 +188,9 @@ export const images = {
   'image_edit_avatar': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/edit-avatar.png')),
   'image_no_color': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/notes-no-color.png')),
   "image_blue_tick_verified": getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/blue-tick.webp')),
+  "image_info_lb_rank_1": getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/info-lb-rank-1.webp')),
+  "image_info_lb_rank_2": getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/info-lb-rank-2.webp')),
+  "image_info_lb_rank_3": getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/assets/info-lb-rank-3.webp')),
   'image_thumb_slider_gameplay': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-topup/assets/thumb-slilder-gameplay.png')),
 
   'image_narrator': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-narrator-text/assets/narrator.webp')),

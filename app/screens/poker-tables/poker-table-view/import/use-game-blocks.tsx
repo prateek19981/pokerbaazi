@@ -92,7 +92,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
     handStrengthMeter: useRef(null),
   }
 
-  const onPlayerImagePress = useCallback(seatId => {
+  const onPlayerImagePress = useCallback((seatId, lbRank = 0) => {
     if (!table.isTableClosed) {
       const gameState = table?.c?.gameState
 
@@ -108,7 +108,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
         }
       } else {
         Logger.info('PLAYER_DETAILS SHOW', modals?.buyIn?.current)
-        sharedComponents?.userInfo?.current.show(seatId, table)
+        sharedComponents?.userInfo?.current.show(seatId, table, lbRank)
         // sharedComponents?.playerDetails?.current.show(seatId, gameState)
 
       }
@@ -181,7 +181,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
             {(Device.isRelease || gameTableComponentsConfig.blockWinners) && <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockDealers) && <BlockDealers ref={blocks.dealer} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockUserChips) && <BlockUserChips ref={blocks.userChips} points={points} blocksNotInitialized={blocksNotInitialized}/>}
-            {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && <BlockPlayers ref={blocks.player} points={points} duration={DURATION_BLOCKS} onPress={onPlayerImagePress} blocksNotInitialized={blocksNotInitialized}/>}
+            {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && <BlockPlayers ref={blocks.player} points={points} onPress={onPlayerImagePress} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockTimings) && <BlockTimings ref={blocks.timing} points={points} blocksNotInitialized={blocksNotInitialized}/>}
             {(Device.isRelease || gameTableComponentsConfig.blockBankChips) && <BlockBankChips ref={blocks.bankChips} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} table={table} />}
             {(Device.isRelease || gameTableComponentsConfig.blockDealCards) && <BlockDealCards ref={blocks.dealCards} points={points} duration={DURATION_BLOCKS} onCardPress={onCardPress} blocksNotInitialized={blocksNotInitialized} enableCardFan={Device.isRelease ? Device.isAndroid : gameTableComponentsConfig.blockDealCardsFan}/>}

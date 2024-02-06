@@ -1,8 +1,6 @@
 import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, Text, View } from 'react-native'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
-
-import { CustomButton } from '@components'
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { ErrorHandler } from '@services'
@@ -29,6 +27,7 @@ const styles = StyleSheet.create({
     zIndex: 1001
   },
 
+  // eslint-disable-next-line react-native/no-unused-styles
   TestButton: {
     alignItems: 'center',
     height: 17 * Device.tableScale,
@@ -39,6 +38,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.palette.blue77
   },
 
+  // eslint-disable-next-line react-native/no-unused-styles
   TestButtonTitle: {
     fontSize: 12,
     textAlign: 'center'
@@ -103,9 +103,12 @@ const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly F
     const point = props.points[i]
     const label = i
 
+    const params = point.params
+    const seatShiftTimeline = point.seatShiftTimeline
+
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const style = useAnimatedStyle(() => {
-      const coords = getPointCoordinates(point.params.value, point.points.seatShiftTimeline)
+      const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
       return {
         backgroundColor: props.color,
@@ -605,8 +608,8 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(bigRank)} title="Winner Big Rank" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(bigPot)} title="Winner Big Pot" />
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(bigRank)} title="Winner Big Rank" /> */}
+          {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(bigPot)} title="Winner Big Pot" /> */}
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} /> */}
         {/* <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

@@ -28,8 +28,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PlayerIconStyle: {
-    width: 52,
-    height: 52,
+    width: 60,
+    height: 60,
     zIndex: 3,
   } as ImageStyle,
 
@@ -53,7 +53,13 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    marginTop: 2,
+    marginVertical: 4,
+  } as ViewStyle,
+
+  BadgesContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
   } as ViewStyle,
 
   UsernameContainer: {
@@ -68,7 +74,6 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   RunMeterImageContainer: {
-    marginLeft: 10,
     height: RunMeterImageSize,
   } as ViewStyle,
 
@@ -78,6 +83,12 @@ export const styles = StyleSheet.create({
   },
 
   VerifiedImage: {
+    marginLeft: 10,
+    width: RunMeterImageSize,
+    height: RunMeterImageSize,
+  },
+
+  LbRankImage: {
     marginLeft: 10,
     width: RunMeterImageSize,
     height: RunMeterImageSize,

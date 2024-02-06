@@ -23,7 +23,7 @@ import {
 } from '../../poker-modals'
 
 import { TableTopUpButtonRef } from '../../poker-table-view/components/table-top-up-button/table-top-up-button'
-import { TableTabsRef } from '../components/table-tabs/table-tabs.props'
+import { TableTabsRef } from '../components/table-tabs/table-tabs'
 
 interface Modal {
   show: (arg1?, arg2?, arg3?) => void

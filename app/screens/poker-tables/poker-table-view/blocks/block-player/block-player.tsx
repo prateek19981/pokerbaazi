@@ -6,7 +6,6 @@ import { Device } from '@utils'
 
 import { styles } from './block-player.styles'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
-import { DURATION_TYPE } from '../../poker-table-view.config'
 import { SeatButton, SeatButtonRef } from './seat-buttons/seat-buttons'
 import { BlockPlayerTurnsBadge, StatusLabels, StatusLabelsRef } from './status-labels/status-labels'
 import { getPointCoordinates } from '../../import/use-game-points-native'
@@ -20,9 +19,8 @@ export interface BlockPlayerProps {
   avatar?: number
   point: AnimatedPoint
   seatIndex?: number
-  duration: DURATION_TYPE
   blocksNotInitialized: Animated.SharedValue<boolean>,
-  onPress?: (seatIndex: number) => void
+  onPress?: (seatIndex: number, lbRank: number) => void
 }
 
 export interface BlockPlayerRef {
@@ -44,7 +42,6 @@ export interface BlockPlayerRef {
 
 export interface BlockPlayersProps {
   points: PlayerPoints
-  duration: DURATION_TYPE
   blocksNotInitialized: Animated.SharedValue<boolean>,
   onPress?: (seatIndex: number) => void
 }
@@ -60,7 +57,7 @@ export { BlockPlayerTurnsBadge }
 
 export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRef<BlockPlayerRef>) => {
 
-  const { point, onPress, seatIndex = -1, duration: DURATION, blocksNotInitialized } = props
+  const { point, onPress, seatIndex = -1, blocksNotInitialized } = props
   const store = useStores()
 
   const seatRef = useRef<SeatButtonRef>(null)
@@ -148,7 +145,8 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   }))
 
   const onPressHandler = useCallback(() => {
-    onPress && onPress(seatIndex)
+    const lbRank = playerSeatRef.current?.getLbRank() || 0
+    onPress && onPress(seatIndex, lbRank)
   }, [onPress, seatIndex])
 
   return (
@@ -158,8 +156,8 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         <WinType ref={winTypeRef} blocksNotInitialized={blocksNotInitialized} />
         <Seat ref={playerSeatRef} />
       </AnimatedPress>
-      <StatusLabels ref={statusRef} style={[styles.Container, containerStyle]} duration={DURATION} blocksNotInitialized={blocksNotInitialized}>
-        <BountyChips key={seatIndex} duration={DURATION} ref={bountyChipRef} blocksNotInitialized={blocksNotInitialized}/>
+      <StatusLabels ref={statusRef} style={[styles.Container, containerStyle]}>
+        <BountyChips key={seatIndex} ref={bountyChipRef} />
       </StatusLabels>
     </>
   )
@@ -225,7 +223,7 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
 })
 
 export const BlockPlayers = forwardRef((props: BlockPlayersProps, ref: Ref<BlockPlayersRef>) => {
-  const { points, duration, blocksNotInitialized, onPress } = props
+  const { points, blocksNotInitialized, onPress } = props
 
   const playerRefs = useRef<BlockPlayerRef[]>([])
 
@@ -235,6 +233,6 @@ export const BlockPlayers = forwardRef((props: BlockPlayersProps, ref: Ref<Block
   }))
 
   return (<>
-    {points.seats?.map((point, seatIndex) => <BlockPlayer key={seatIndex} point={point} seatIndex={seatIndex} duration={duration} onPress={onPress} blocksNotInitialized={blocksNotInitialized} ref={(ref) => { playerRefs.current[seatIndex] = ref }} />)}
+    {points.seats?.map((point, seatIndex) => <BlockPlayer key={seatIndex} point={point} seatIndex={seatIndex} onPress={onPress} blocksNotInitialized={blocksNotInitialized} ref={(ref) => { playerRefs.current[seatIndex] = ref }} />)}
   </>)
 })

@@ -1520,7 +1520,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             gameState.userSeats.forEach(seat => {
               const player = blocks.player?.current?.getByIndex(seat.seatId)
               if (player) {
-                const topFiveUserOnTable = topFive?.find(topFiveUser => Number(topFiveUser.user_id) === Number(seat.userId))
+                const topFiveUserOnTable = topFive?.find(topFiveUser => [1, 2, 3].includes(Number(topFiveUser.rank)) && Number(topFiveUser.user_id) === Number(seat.userId))
                 Logger.log(`GOING TO SET AVATAR FRAME WITH RANK ${topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0} - topFiveUserOnTable - ${topFiveUserOnTable} - seat - ${seat} `)
                 player.setLbRank(topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0)
               }

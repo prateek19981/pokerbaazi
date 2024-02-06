@@ -23,6 +23,7 @@ export interface PlayerInfoData {
   gameId: number
   isZoom: boolean
   runMeterValue: number
+  lbRank: number
 }
 
 export interface NoteData {
@@ -66,7 +67,7 @@ export interface PokerModalUserInfoProps {
 }
 
 export interface PokerModalUserInfoRef {
-  show: (seatId: number, table: PokerTableView | PokerTableViewNew) => void
+  show: (seatId: number, table: PokerTableView | PokerTableViewNew, lbRank: number) => void
   hide: () => void
 }
 
@@ -90,6 +91,7 @@ export const InitialPlayerInfoData: PlayerInfoData = {
   gameId: 0,
   isZoom: false,
   runMeterValue: 1,
+  lbRank: 0,
 }
 
 export const InitialNoteData: NoteData = {

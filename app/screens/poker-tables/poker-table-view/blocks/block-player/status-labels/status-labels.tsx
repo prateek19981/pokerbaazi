@@ -1,17 +1,14 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { StyleProp, View, ViewStyle } from 'react-native'
-import Animated, { interpolate, SharedValue, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated from 'react-native-reanimated'
 
-import { CustomFastText, ReanimatedCustomImage } from '@components'
-import { Device, images } from '@utils'
+import { CustomFastText, CustomImage } from '@components'
+import { images } from '@utils'
 
-import { DURATION_TYPE } from '../../../poker-table-view.config'
 import { styles } from './status-labels.styles'
 
 export interface StatusLabelsVars {
-  playerTurnValue: React.MutableRefObject<string>,
-  blackoutProgress: SharedValue<number>,
-  badgeProgress: SharedValue<number>,
+  playerTurnValue: React.MutableRefObject<string>
 }
 
 export enum StatusLabelsType {
@@ -30,12 +27,13 @@ export enum StatusLabelsType {
   WaitingForRebuy = 'waitingForRebuy',
   ExtraTime = 'extraTime',
   DisconnectedTime = 'disconnectedTime',
+  Disconnect = 'disconnect',
 }
 
 const ICON_SIT_OUT = 'image_sitting_out'
 const ICON_DISCONNECT = 'image_disconnected'
 
-type BadgeType = 'sitOut' | 'disconnect'
+type BadgeType = StatusLabelsType.SitOut | StatusLabelsType.Disconnect
 
 export type BlockPlayerTurnsBadge = `${StatusLabelsType}`
 
@@ -56,10 +54,8 @@ export interface StatusLabelsRef {
 export interface StatusLabelsProps {
   visibility?: boolean
   style?: StyleProp<ViewStyle>
-  duration: DURATION_TYPE
   ref: Ref<StatusLabelsRef>
   children?: React.ReactNode
-  blocksNotInitialized: Animated.SharedValue<boolean>,
 }
 
 const badges = {
@@ -80,110 +76,73 @@ const badges = {
 }
 
 export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<StatusLabelsRef>) => {
-  const { style, blocksNotInitialized } = props
-
-  const blackoutProgress = useSharedValue(0, true)
-  const badgeProgress = useSharedValue(0, true)
+  const { style } = props
 
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
 
   const [badgeData, setBadgeData] = useState(badges[StatusLabelsType.None])
   const [isNoteVisible, setIsNoteVisible] = useState<boolean>(false)
-
+  const [isBlackOut, setIsBlackOut] = useState<boolean>(false)
   const [statusIcon, setStatusIcon] = useState(images[ICON_SIT_OUT])
 
-  const iconContainerStyle = useAnimatedStyle(() => {
-    return {
-      opacity: badgeProgress.value
-    }
-  })
+  const reset = useRef(() => {
+    setStatusIcon(null)
+    setIsBlackOut(false)
+    setIsNoteVisible(false)
+    playerTurnValue.current = null
+    setBadgeData(badges[StatusLabelsType.None])
+  }).current
 
-  const blackoutStyle = useAnimatedStyle(() => {
-    const scale = interpolate(blackoutProgress.value, [0, 1], [0.75, 1])
-
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity: blackoutProgress.value * 0.5,
-      transform: [{ scale }]
-    } : {
-      opacity: blackoutProgress.value * 0.5,
-      scaleX: scale,
-      scaleY: scale,
+  const showPlayerTurn = useRef((status: BlockPlayerTurnsBadge) => {
+    if (!status || status === 'waitingForBlinds') {
+      playerTurnValue.current = null
+      setBadgeData(badges[StatusLabelsType.None])
+      return
     }
-  })
+    playerTurnValue.current = status
+    setBadgeData(badges[status] || badges[StatusLabelsType.None])
+  }).current
+
+  const resetPlayerTurn = useRef(() => {
+    playerTurnValue.current = null
+    setBadgeData(badges[StatusLabelsType.None])
+  }).current
+
+  const showBadge = useRef((visibility = true, type = StatusLabelsType.SitOut) => {
+    setStatusIcon(visibility ? images[type === StatusLabelsType.Disconnect ? ICON_DISCONNECT : ICON_SIT_OUT] : null)
+  }).current
 
   useImperativeHandle(ref, () => ({
 
-    getVariables: () => {
-      return {
-        playerTurnValue,
-        blackoutProgress,
-        badgeProgress,
-      }
-    },
+    getVariables: () => { return { playerTurnValue } },
 
-    showPlayerTurn: (status: BlockPlayerTurnsBadge) => {
+    showPlayerTurn,
+    resetPlayerTurn,
+    showBadge,
+    reset,
+    hide: reset,
 
-      if (!status || status === 'waitingForBlinds') {
-        playerTurnValue.current = null
-        setBadgeData(badges[StatusLabelsType.None])
-        return
-      }
-      playerTurnValue.current = status
-      setBadgeData(badges[status] || badges[StatusLabelsType.None])
-    },
-
-    showBlackout: (visibility = true) => {
-      blackoutProgress.value = visibility ? 1 : 0
-    },
-
-    showBadge: (visibility = true, type = 'sitOut') => {
-      setStatusIcon(images[type === 'disconnect' ? ICON_DISCONNECT : ICON_SIT_OUT])
-      badgeProgress.value = visibility ? 1 : 0
-    },
-
-    setNoteVisibility: (value = false) => {
-      setIsNoteVisible(value)
-    },
+    setNoteVisibility: setIsNoteVisible,
+    showBlackout: setIsBlackOut,
 
     resetNote: () => {
       setIsNoteVisible(false)
     },
 
     resetBadge: () => {
-      badgeProgress.value = 0
+      setStatusIcon(null)
     },
 
     resetBlackout: () => {
-      blackoutProgress.value = 0
-    },
-
-    resetPlayerTurn: () => {
-      playerTurnValue.current = null
-      setBadgeData(badges[StatusLabelsType.None])
-    },
-
-    reset: () => {
-      blackoutProgress.value = 0
-      badgeProgress.value = 0
-      setIsNoteVisible(false)
-      playerTurnValue.current = null
-      setBadgeData(badges[StatusLabelsType.None])
-    },
-
-    hide: () => {
-      blackoutProgress.value = 0
-      badgeProgress.value = 0
-      setIsNoteVisible(false)
-      playerTurnValue.current = null
-      setBadgeData(badges[StatusLabelsType.None])
+      setIsBlackOut(false)
     },
 
   }))
 
   return (
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
-      <ReanimatedCustomImage style={[styles.Blackout, blackoutStyle]} source={images['image_player_blackout']} resizeMode={'contain'} />
-      <ReanimatedCustomImage source={statusIcon} style={[styles.Icon, iconContainerStyle]} pointerEvents={'none'}/>
+      {isBlackOut ? <CustomImage style={styles.Blackout} source={images['image_player_blackout']} resizeMode={'contain'} /> : null}
+      {statusIcon ? <CustomImage source={statusIcon} style={styles.Icon} pointerEvents={'none'} /> : null}
       {!!badgeData.title && <CustomFastText style={[styles.Badge, badgeData.style]} numberOfLines={1}>{badgeData.title}</CustomFastText>}
       {isNoteVisible
         ? <View style={styles.NoteIndicator}>

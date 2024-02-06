@@ -10,7 +10,7 @@ import { styles } from './table-tabs.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
 
-export interface TabsRef {
+export interface TableTabsRef {
   setTabTimer: (index: number, time: string | number) => void
   toggleTabTimer: (index: number, showTimer: boolean) => void
   showTabCards: (index: number, cards: string[]) => void
@@ -18,8 +18,8 @@ export interface TabsRef {
   updateTotalPotAmount: (index: number, totalPotAmount: string, hidePot?: boolean) => void
 }
 
-export interface TabsProps {
-  ref: ForwardedRef<TabsRef>
+export interface TableTabsProps {
+  ref: ForwardedRef<TableTabsRef>
   handleOpenTable: (route: any) => void
   onJoinSimilarPress : () => void
 }
@@ -31,7 +31,7 @@ const convertAmountToNonBB = (amount: string) => {
   }
 }
 
-export const TableTabs: React.FunctionComponent<TabsProps> = observer(forwardRef((props, ref: Ref<TabsRef>) => {
+export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwardRef((props, ref: Ref<TableTabsRef>) => {
 
   const { handleOpenTable, onJoinSimilarPress } = props
 

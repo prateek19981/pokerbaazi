@@ -10,31 +10,39 @@ import { View } from 'react-native'
 const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) => {
 
   const { avatar = 1 } = props
-
   const store = useStores()
 
-  const [seatAvatarId, setSeatAvatarId] = useState(avatar)
-  const [seatLbRank, setSeatLbRank] = useState(0)
-  const avatarImage = images[getAvatarIcon(seatAvatarId, store)]
+  const [seatFrame, setSeatFrame] = useState(images.image_frame_avatar)
+  const [seatAvatarImage, setSeatAvatarImage] = useState(images[getAvatarIcon(avatar, store)])
+  const lbRankRef = useRef(0)
+  const avatarIdRef = useRef(0)
 
   const setAvatar = useRef((avatarId: number) => {
-    setSeatAvatarId(avatarId)
+    const avatarImage = images[getAvatarIcon(avatarId, store)]
+    avatarIdRef.current = avatarId
+    setSeatAvatarImage(avatarImage)
   }).current
 
   const setLbRank = useRef((lbRank: number) => {
-    setSeatLbRank(lbRank)
+    const lbRankImage = images[getAvatarRing(lbRank)]
+    lbRankRef.current = lbRank
+    setSeatFrame(lbRankImage)
+  }).current
+
+  const getLbRank = useRef(() => {
+    return lbRankRef.current
   }).current
 
   const flip = useRef(() => {
 
   }).current
 
-  useImperativeHandle(ref, () => ({ flip, setAvatar, setLbRank }))
+  useImperativeHandle(ref, () => ({ flip, setAvatar, setLbRank, getLbRank }))
 
   return (
     <View style={styles.AvatarContainer}>
-      <CustomImage style={styles.Avatar} resizeMode={'contain'} source={avatarImage} />
-      <CustomImage style={styles.AvatarRing} resizeMode={'contain'} source={getAvatarRing(seatLbRank)} />
+      <CustomImage style={styles.Avatar} resizeMode={'contain'} source={seatAvatarImage} />
+      <CustomImage style={styles.AvatarRing} resizeMode={'contain'} source={seatFrame} />
     </View>
   )
 })

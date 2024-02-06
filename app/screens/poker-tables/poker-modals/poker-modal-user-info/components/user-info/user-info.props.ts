@@ -10,4 +10,5 @@ export interface UserInfoProps {
   device: string
   avatarId: number
   runMeterValue?: number
+  lbRank?: number
 }

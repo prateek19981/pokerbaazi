@@ -11,14 +11,13 @@ import { getAvatarRing, SeatAvatarProps, SeatAvatarRef } from './seat-avatar.pro
 const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) => {
 
   const { avatar = 1 } = props
-
   const store = useStores()
-
   const flipProgress = useSharedValue(0, true)
 
-  const [seatAvatarId, setSeatAvatarId] = useState(avatar)
-  const [seatLbRank, setSeatLbRank] = useState(0)
-  const avatarImage = images[getAvatarIcon(seatAvatarId, store)]
+  const [seatFrame, setSeatFrame] = useState(images.image_frame_avatar)
+  const [seatAvatarImage, setSeatAvatarImage] = useState(images[getAvatarIcon(avatar, store)])
+  const lbRankRef = useRef(0)
+  const avatarIdRef = useRef(0)
 
   const avatarStyle = useAnimatedStyle(() => {
     const rotate = interpolate(flipProgress.value, [0, 0.5, 0.5, 1], [0, -90, 90, 0])
@@ -31,11 +30,19 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
   })
 
   const setAvatar = useRef((avatarId: number) => {
-    setSeatAvatarId(avatarId)
+    const avatarImage = images[getAvatarIcon(avatarId, store)]
+    avatarIdRef.current = avatarId
+    setSeatAvatarImage(avatarImage)
   }).current
 
   const setLbRank = useRef((lbRank: number) => {
-    setSeatLbRank(lbRank)
+    const lbRankImage = images[getAvatarRing(lbRank)]
+    lbRankRef.current = lbRank
+    setSeatFrame(lbRankImage)
+  }).current
+
+  const getLbRank = useRef(() => {
+    return lbRankRef.current
   }).current
 
   const flip = useRef(() => {
@@ -43,12 +50,12 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
     animateTiming(flipProgress, 1, { duration: DURATION_BLOCKS.PLAYER_AVATAR_FLIP, easing: Easing.linear })
   }).current
 
-  useImperativeHandle(ref, () => ({ flip, setAvatar, setLbRank }))
+  useImperativeHandle(ref, () => ({ flip, setAvatar, setLbRank, getLbRank }))
 
   return (
     <Animated.View style={[styles.AvatarContainer, avatarStyle]}>
-      <CustomImage style={styles.Avatar} resizeMode={'contain'} source={avatarImage} />
-      <CustomImage style={styles.AvatarRing} resizeMode={'contain'} source={getAvatarRing(seatLbRank)} />
+      <CustomImage style={styles.Avatar} resizeMode={'contain'} source={seatAvatarImage} />
+      <CustomImage style={styles.AvatarRing} resizeMode={'contain'} source={seatFrame} />
     </Animated.View>
   )
 })
