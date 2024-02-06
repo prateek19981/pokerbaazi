@@ -1,7 +1,12 @@
 import { ReactNode } from 'react'
 import { ImageSourcePropType, TextStyle } from 'react-native'
 
-export interface OverlayProps {
+export interface OverlayHiddenProps{
+  showDescriptionOnBelowOverlay?: boolean
+  isDescriptionBelowBigOverlay?: boolean
+  isPlayIconSmall?: boolean
+}
+export interface OverlayProps extends OverlayHiddenProps{
   title: string
   thumbnail: ImageSourcePropType
   progress?: number
@@ -17,6 +22,7 @@ export interface OverlayProps {
   overlayPressOpacity?: number
   titleStyle?: TextStyle
 }
+
 export interface VideoComponentProps {
   overlay: OverlayProps
   type: VideoComponentType
@@ -30,6 +36,8 @@ export type VideoComponentType = 'carousel' | 'videos-horizontal-list' | 'videos
 
 export interface PlayIconCenterProps {
     show: boolean
+    isPlayIconSmall?: boolean
+    isAbsolute?: boolean
 }
 
 export interface LoadingIconProps {
@@ -37,9 +45,10 @@ export interface LoadingIconProps {
 }
 
 export interface DescriptionRightComponentProps {
-    duration: string
-    numberOfVideos: string
-    showLive: boolean
+  duration: string
+  durationBackgroundColor: string
+  numberOfVideos: string
+  showLive: boolean
 }
 
 /** progressValue from 0-100 */

@@ -871,7 +871,7 @@ export const images = {
   'image_drawer_ev_line_bg_dark': getSource(require('../../screens/drawer-hand-history-item-modal/assets/ev-chop-line-bg-dark.webp')),
   // poker-tv
   'play_icon': getSource(require('../../components/video-component/assets/play-icon.webp')),
-  'series_icon': getSource(require('../../components/video-component/assets/series-icon.png')),
+  'series_icon': getSource(require('../../components/video-component/assets/series-icon.webp')),
   'share_icon': getSource(require('../../components/video-component/assets/share-icon.png')),
   'thumbnail_sample': getSource(require('../../components/video-component//assets/thumbnail.png')),
   'image_learn_tab_icon': getSource(require('../../navigation/poker-tv-navigator/assets/learn-tab-icon.webp')),

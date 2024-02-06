@@ -1,4 +1,4 @@
-import React, { useRef, memo } from 'react'
+import React, { memo } from 'react'
 import { ActivityIndicator, Image, View, ViewProps } from 'react-native'
 import { CustomImage, CustomLinearGradient, CustomText, CustomTouchableOpacity, CustomView } from '@components'
 import { styles, GRADIENT_COLORS } from './video-component.styles'
@@ -14,6 +14,7 @@ import {
   ShareVideoProps,
   VideoComponentType,
   LoadingIconProps,
+  OverlayHiddenProps,
 } from './video-component.props'
 
 const ShareVideo = memo((props: ShareVideoProps) => {
@@ -31,8 +32,7 @@ const Progress = memo((props: ProgressProps) => {
   const progressWidth = {
     width: `${progressValue}%`,
   } as ViewProps
-
-  if (!showProgress && !progressValue) { return <></> }
+  if (!showProgress || !progressValue) { return <></> }
   return (
     <View style={styles.TotalProgress}>
       <View style={[styles.CurrentProgress, progressWidth]} />
@@ -41,14 +41,19 @@ const Progress = memo((props: ProgressProps) => {
 })
 
 const DescriptionRightComponent = memo((props: DescriptionRightComponentProps) => {
+  const durationBackgroundStyle = props.durationBackgroundColor ? { backgroundColor: props.durationBackgroundColor } : {}
   return props?.duration ? (
-    <CustomText style={styles.DurationStyle}>{props.duration}</CustomText>
+    <CustomView style={[styles.DurationContainer, durationBackgroundStyle]}>
+      <CustomText style={styles.DurationStyle}>{props.duration}</CustomText>
+    </CustomView>
   ) : props?.showLive ? (
-    <CustomText style={styles.LiveStyle}>{translate('pokerTv.live')}</CustomText>
+    <CustomView style={styles.LiveContainer}>
+      <CustomText style={styles.LiveStyle}>{translate('pokerTv.live')}</CustomText>
+    </CustomView>
   ) : props?.numberOfVideos ? (
     <View style={styles.SeriesNumberContainer}>
       <CustomImage source={images.series_icon} style={styles.SeriesIcon} />
-      <CustomText style={styles.DurationStyle}>{props.numberOfVideos}</CustomText>
+      <CustomText style={styles.SeriesNumberStyle}>{props.numberOfVideos}</CustomText>
     </View>
   ) : (
     <></>
@@ -56,9 +61,11 @@ const DescriptionRightComponent = memo((props: DescriptionRightComponentProps) =
 })
 
 const PlayIconCenter = memo((props: PlayIconCenterProps) => {
+
+  const playIconAbsoluteStyle = props.isPlayIconSmall ? styles.PlayImageAbsoluteSmall : styles.PlayImageAbsoluteMedium
   return props?.show ? (
-    <CustomView style={styles.PlayIconTouchableContainer} >
-      <Image source={images.play_icon} resizeMode="cover" style={styles.PlayImage} />
+    <CustomView style={ styles.PlayIconTouchableContainer } >
+      <Image source={images.play_icon} resizeMode="cover" style={ props.isAbsolute ? playIconAbsoluteStyle : styles.PlayImage} />
     </CustomView>
   ) : (
     <></>
@@ -75,7 +82,7 @@ const LoadingIcon = memo((props : LoadingIconProps) => {
   )
 })
 
-const Overlay = (props: OverlayProps) => {
+const Overlay = (props: OverlayProps & OverlayHiddenProps) => {
   const {
     title = '',
     thumbnail,
@@ -90,48 +97,87 @@ const Overlay = (props: OverlayProps) => {
     overlayPressOpacity,
     onShare = () => {},
     onOverlayPress = null,
-    titleStyle = {}
+    titleStyle = {},
+    showDescriptionOnBelowOverlay = false,
+    isDescriptionBelowBigOverlay = false
+
   } = props
 
   return (
     <CustomTouchableOpacity activeOpacity={overlayPressOpacity} style={styles.AbsoluteFillObject} onPress={onOverlayPress && onOverlayPress}>
-      <Image source={thumbnail} resizeMode="stretch" style={styles.ThumbnailImage} />
-      <PlayIconCenter show={showPlayIcon}/>
-      <CustomLinearGradient angle={180} useAngle={true} colors={GRADIENT_COLORS} style={styles.GradientBackground}/>
-      <LoadingIcon show={showLoadingIndicator}/>
-      <View style={styles.OverlayDescriptionContainer}>
-        <CustomText numberOfLines={2} ellipsizeMode="tail" style={[styles.TitleStyle, titleStyle]}>
-          {title}
-        </CustomText>
-        <DescriptionRightComponent duration={duration} numberOfVideos={numberOfVideos} showLive={showLiveIcon} />
+      <View style={styles.OverlayWrapper}>
+        <Image source={thumbnail} resizeMode="stretch" style={styles.ThumbnailImage} />
+      {
+        !showDescriptionOnBelowOverlay
+          ? <>
+            <PlayIconCenter show={showPlayIcon} isAbsolute={false}/>
+            <CustomLinearGradient angle={180} useAngle={true} colors={GRADIENT_COLORS} style={styles.GradientBackground}/>
+            <View style={styles.OverlayDescriptionContainer}>
+              <CustomText numberOfLines={2} ellipsizeMode="tail" style={[styles.TitleStyle, titleStyle]}>
+                {title}
+              </CustomText>
+              <DescriptionRightComponent duration={duration} numberOfVideos={numberOfVideos} showLive={showLiveIcon} durationBackgroundColor={colors.palette.black00} />
+            </View>
+          </>
+          : <>
+          <PlayIconCenter show={showPlayIcon} isAbsolute={true} isPlayIconSmall={ props.isPlayIconSmall} />
+          </>
+      }
+        <LoadingIcon show={showLoadingIndicator}/>
+        <Progress showProgress={showProgress} progressValue={progress} />
       </View>
-      <Progress showProgress={showProgress} progressValue={progress} />
-      <ShareVideo showShare={showShare} onShare={onShare} />
+      {
+      showDescriptionOnBelowOverlay
+        ? <View style={isDescriptionBelowBigOverlay ? styles.DescriptionBelowBigContainer : styles.DescriptionBelowContainer}>
+            <CustomText numberOfLines={2} ellipsizeMode="tail" style={[styles.TitleStyle, titleStyle]}>
+              {title}
+            </CustomText>
+            <DescriptionRightComponent duration={duration} numberOfVideos={numberOfVideos} showLive={showLiveIcon} durationBackgroundColor={colors.palette.gray26} />
+          </View>
+        : <></>
+      }
+      {/* <ShareVideo showShare={showShare} onShare={onShare} /> */}
     </CustomTouchableOpacity>
   )
 }
 
 export const VideoComponent = (props: VideoComponentProps) => {
   const { PlayerComponent = <></>, type, showOverlay = true, plotlineTestId = '' } = props
-  const ContainerStyle = useRef((type: VideoComponentType) => {
+  const ContainerStyle = (type: VideoComponentType) => {
     switch (type) {
       case 'carousel':
+        props.overlay.showDescriptionOnBelowOverlay = false
+        props.overlay.isDescriptionBelowBigOverlay = false
+        props.overlay.titleStyle = styles.BoldTitleStyle
         return styles.CarouselContainer
       case 'sub-series':
+        props.overlay.showDescriptionOnBelowOverlay = true
+        props.overlay.isDescriptionBelowBigOverlay = false
+        props.overlay.isPlayIconSmall = true
         return styles.SubSeriesContainer
       case 'shorts-list':
         return styles.ShortsContainer
       case 'shorts-playing':
         return styles.ShortsPlayingContainer
       case 'videos-horizontal-list':
+        props.overlay.showDescriptionOnBelowOverlay = true
+        props.overlay.isDescriptionBelowBigOverlay = false
+        props.overlay.isPlayIconSmall = true
         return styles.VideoContainer
       case 'videos-vertical-list' :
+        props.overlay.showDescriptionOnBelowOverlay = true
+        props.overlay.isDescriptionBelowBigOverlay = true
+        props.overlay.isPlayIconSmall = false
         props.overlay.titleStyle = styles.BoldTitleStyle
         return styles.VideoVerticalContainer
+      case 'videos-playing':
+        props.overlay.showDescriptionOnBelowOverlay = false
+        props.overlay.isDescriptionBelowBigOverlay = false
+        return styles.VideoPlayingContainer
       default:
         return styles.CarouselContainer
     }
-  }).current
+  }
 
   return (
     <View testID={plotlineTestId} style={ContainerStyle(type)}>
