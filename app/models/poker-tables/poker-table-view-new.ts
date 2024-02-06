@@ -1,5 +1,5 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
-import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector, joinRoomQueue } from '@services'
+import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector, joinRoomQueue, shouldRefreshToken, ApiService } from '@services'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
@@ -18,6 +18,7 @@ import {
 } from '@constants'
 import { sfsLoginDetails } from '../../services/connector-sfs/sfs-login-details'
 import { BUY_IN_OPTIONS } from './poker-table-main'
+import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 
 const pokerTableProps = {
   roomId: types.string,
@@ -234,19 +235,24 @@ const pokerTableModelHooks = (self) => ({
     }
   },
 
-  disconnectedListener: () => {
+  disconnectedListener: flow(function*(reason) {
     if (isAlive(self)) {
-      Logger.log(`Disconnected listener ${self.serverAddress}`)
+      Logger.log(`Disconnected listener ${self.serverAddress} - ${reason}`)
       self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
-      // self.setInitialized(false)
-      self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(true)
-      if (!self.connector.isConnectionInProgress && !self.connector.isLoginInProgress) {
-        self.connector.removeAllSfsListeners()
+      if (reason !== "reconnect") {
+        self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(true)
+        self.connector.connected = false
+        !self.isZoom && self.connector.onReconnect()
+      } else {
+        const refreshToken = yield shouldRefreshToken()
+        const firebaseIdToken = yield getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
+        if (refreshToken)ApiService.getInstance().setAuthToken(firebaseIdToken)
+        if (firebaseIdToken) {
+          self.connector.initSFS(self.AuthStore.userNickname, firebaseIdToken)
+        }
       }
-      self.connector.connected = false
-      !self.isZoom && self.connector.onReconnect()
     }
-  },
+  }),
 
   roomJoinFailureListener: (data) => {
     if (isAlive(self) && data.roomName === self.roomId) {

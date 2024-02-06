@@ -12,7 +12,7 @@ import {
   trackPlotlineScreenViewedEvent,
 } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS } from '@constants'
-import { ApiService, ErrorHandler, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION } from '@services'
+import { ApiService, ErrorHandler, SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION, shouldRefreshToken } from '@services'
 
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 
@@ -196,8 +196,9 @@ const rootAppStateActions = (self) => {
             Logger.log(`Main Lobby Disconnected - ${reason}`)
             const isNewGameTableOpened = self.PokerTables.openTables.find(table => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
             if (reason === 'reconnect') {
-              const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(true)
-              ApiService.getInstance().setAuthToken(firebaseIdToken)
+              const refreshToken = await shouldRefreshToken()
+              const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
+              if (refreshToken)ApiService.getInstance().setAuthToken(firebaseIdToken)
               if (firebaseIdToken) {
                 self.ngeMainLobbyConnector?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
@@ -295,8 +296,9 @@ const rootAppStateActions = (self) => {
             const isNewGameTableOpened = self.PokerTables.openTables.find(table => table.newGameEngine && !table?.roomId?.includes('Zoom-buy-in'))
             Logger.log(`Disconnected root-store ${address} - ${reason}`)
             if (reason === 'reconnect') {
-              const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(true)
-              ApiService.getInstance().setAuthToken(firebaseIdToken)
+              const refreshToken = await shouldRefreshToken()
+              const firebaseIdToken = await getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
+              if (refreshToken)ApiService.getInstance().setAuthToken(firebaseIdToken)
               if (firebaseIdToken) {
                 self.ngeLobbyConnector[address]?.initSFS(self.AuthStore.userNickname, firebaseIdToken)
               }
@@ -309,17 +311,6 @@ const rootAppStateActions = (self) => {
               self.setNgeLobbyConnector(null, address)
               delete self.ngeLobbyConnector[address]
               delete self.isNgeLobbyConnected[address]
-            }
-            // if (!([SFS_IDLE_DISCONNECTION, SFS_UNKNOWN_DISCONNECTION].includes(reason) && isNewGameTableOpened)) {
-            //   self.setNgeLobbyConnector(null, address)
-            //   delete self.ngeLobbyConnector[address]
-            //   delete self.isNgeLobbyConnected[address]
-            // }
-            // !self.isAppMinimized && self.ngeLobbyConnector.onReconnect()
-          })
-          self.ngeLobbyConnector[address].on('login_failure', (data) => {
-            if ([3, 21].includes(data.errorCode)) {
-              self.ngeMainLobbyConnector.disconnect(true)
             }
           })
         }

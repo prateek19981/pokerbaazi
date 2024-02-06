@@ -637,6 +637,10 @@ export class SfsConnector extends SfSBaseConnector {
         useSSL: config.SFS_SERVER.useSSL,
         // debug: true,
       }
+
+      // Removing all sfs listener in case of reconnection
+      this.removeAllSfsListeners()
+
       // Create SmartFox client instance
       this.sfs = new SFS2X.SmartFox(configuration)
 
@@ -795,15 +799,17 @@ export class SfsConnector extends SfSBaseConnector {
   }
 
   removeAllSfsListeners() {
-    Logger.log(`Removing smartfox listener - ${this.address}`)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN_ERROR, this.onLoginError)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout)
-    this.sfs.removeEventListener(SFS2X.SFSEvent.SOCKET_ERROR, this.onSocketError)
+    if (this.sfs) {
+      Logger.log(`Removing smartfox listener - ${this.address}`)
+      this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION, this.getConnection)
+      this.sfs.removeEventListener(SFS2X.SFSEvent.CONNECTION_LOST, this.onConnectionLost)
+      this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN, this.onLogin)
+      this.sfs.removeEventListener(SFS2X.SFSEvent.LOGIN_ERROR, this.onLoginError)
+      this.sfs.removeEventListener(SFS2X.SFSEvent.PING_PONG, this.onPingPong)
+      this.sfs.removeEventListener(SFS2X.SFSEvent.EXTENSION_RESPONSE, this.handleExtensionResponse)
+      this.sfs.removeEventListener(SFS2X.SFSEvent.LOGOUT, this.onLogout)
+      this.sfs.removeEventListener(SFS2X.SFSEvent.SOCKET_ERROR, this.onSocketError)
+    }
   }
 
   removeSfsEventListener(eventName, listenerName) {
@@ -841,8 +847,8 @@ export class SfsConnector extends SfSBaseConnector {
       Logger.log(`Disconnected from ${this.address}`)
       if (!this.willReconnect) {
         this?.removeAllListeners()
+        this.removeAllSfsListeners()
       }
-      this.removeAllSfsListeners()
     }
   }
 
@@ -1088,7 +1094,6 @@ export class SfsConnector extends SfSBaseConnector {
     Logger.log(`Reconnecting - ${this.address}`)
     Logger.log(`Server Connected - ${this.sfs?.isConnected} isConnectionInProgress - ${this.isConnectionInProgress} isLoginInProgress - ${this.isLoginInProgress}`)
     if (!this.isConnectionInProgress && !this.isLoginInProgress && !this.sfs?.isConnected) {
-      this.removeAllSfsListeners()
       this.connected = false
       this.initSFS()
     }

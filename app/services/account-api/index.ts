@@ -27,3 +27,11 @@ export const getNewFirebaseToken = async () => {
 export const updateFirebaseConfig = () => {
   ApiService.getInstance().firebaseConfig(getDecodedTokenResult, getNewFirebaseToken)
 }
+
+export const shouldRefreshToken = async () => {
+  const { issuedAtTime, expirationTime } = await getDecodedToken()
+  const expiryTime =
+    new Date(expirationTime || '').getTime() -
+    new Date(issuedAtTime || '').getTime()
+  return expiryTime < 60 * 1000
+}
