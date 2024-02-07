@@ -1515,11 +1515,11 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-details-show-leaderboard-data') {
         if (!table?.isTourney && !table?.isPracticeTable) {
           blocks.details?.current?.showLeaderboardData(params)
-          const { topFive = [] } = params
-          if (gameState?.userSeats?.length) {
+          if (!gameState?.gameAnonymous && gameState?.userSeats?.length) {
             gameState.userSeats.forEach(seat => {
               const player = blocks.player?.current?.getByIndex(seat.seatId)
               if (player) {
+                const { topFive = [] } = params
                 const topFiveUserOnTable = topFive?.find(topFiveUser => [1, 2, 3].includes(Number(topFiveUser.rank)) && Number(topFiveUser.user_id) === Number(seat.userId))
                 Logger.log(`GOING TO SET AVATAR FRAME WITH RANK ${topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0} - topFiveUserOnTable - ${topFiveUserOnTable} - seat - ${seat} `)
                 player.setLbRank(topFiveUserOnTable?.rank ? Number(topFiveUserOnTable.rank) : 0)
