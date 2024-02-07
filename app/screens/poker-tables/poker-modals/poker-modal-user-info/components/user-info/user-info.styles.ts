@@ -1,7 +1,9 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
-const RunMeterImageSize = 25
+export const BadgeSize = 24
+export const BadgeMarginLeft = 6
+
 export const styles = StyleSheet.create({
   Container: {
     marginHorizontal: 12,
@@ -53,13 +55,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    marginVertical: 4,
-  } as ViewStyle,
-
-  BadgesContainer: {
-    flexDirection: 'row',
-    justifyContent: 'flex-start',
-    alignItems: 'center',
+    marginTop: 4,
   } as ViewStyle,
 
   UsernameContainer: {
@@ -71,27 +67,17 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 13,
     fontFamily: fonts.medium,
+    textAlign: 'right',
   } as TextStyle,
 
   RunMeterImageContainer: {
-    height: RunMeterImageSize,
+    height: BadgeSize,
   } as ViewStyle,
 
-  RunMeterImage: {
-    width: RunMeterImageSize,
-    height: RunMeterImageSize,
-  },
-
-  VerifiedImage: {
-    marginLeft: 10,
-    width: RunMeterImageSize,
-    height: RunMeterImageSize,
-  },
-
-  LbRankImage: {
-    marginLeft: 10,
-    width: RunMeterImageSize,
-    height: RunMeterImageSize,
+  BadgeImage: {
+    width: BadgeSize,
+    height: BadgeSize,
+    marginLeft: BadgeMarginLeft
   },
 
   StakeText: {

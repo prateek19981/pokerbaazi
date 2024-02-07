@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { UserInfoProps } from './user-info.props'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
-import { styles } from './user-info.styles'
+import { BadgeMarginLeft, BadgeSize, styles } from './user-info.styles'
 import { View } from 'react-native'
 import { getAvatarIcon, getSuperScript, images } from '@utils'
 import { useStores } from '@models'
@@ -9,6 +9,7 @@ import { FadeInLeft, FlipInXUp } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
 import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
 import { colors } from '@theme'
+import { POPUP_WIDTH } from '../../../constants'
 
 const VerifiedImage = images.image_blue_tick_verified
 const ContextMenuActionsKYC: Array<ContextMenuAction> = [
@@ -83,6 +84,9 @@ export const UserInfo = memo((props: UserInfoProps) => {
     { title: `Running ${lbRank}${rankText} in Leaderboard`, systemIcon: 'trophy.circle.fill' },
   ] : undefined
 
+  const badgeLength = 1 + (isKycComplete === 1 ? 1 : 0) + (showLbRank ? 1 : 0)
+  const locationWidth = POPUP_WIDTH - 220 - (badgeLength * (BadgeSize + BadgeMarginLeft))
+
   return (
     <View style={styles.Container}>
       <View style={styles.UserAvatarInfoContainer}>
@@ -98,35 +102,33 @@ export const UserInfo = memo((props: UserInfoProps) => {
         <View style={styles.UserInfoContainer}>
           <View style={styles.UsernameContainer}>
             <CustomFastText style={styles.UserDetailText}>{username}</CustomFastText>
-          </View>
-          <View style={styles.StakesContainer}>
-            <CustomFastText style={[styles.UserDetailText, styles.StakeText]}>{`₹${stake}`}</CustomFastText>
-            <CustomFastText style={[styles.UserDetailText, styles.StakeInBBText]}>{`(${stakeInBB})`}</CustomFastText>
-          </View>
-          <View style={styles.BadgesContainer}>
             <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
               {runMeterValue > -1
-                ? <CustomImageContainer source={getRunMeterImage(runMeterValue)} style={styles.RunMeterImage} entering={Device.isIOS ? FlipInXUp.springify() : null} />
-                : <View style={styles.RunMeterImage}/>
+                ? <CustomImageContainer source={getRunMeterImage(runMeterValue)} style={styles.BadgeImage} entering={Device.isIOS ? FlipInXUp.springify() : null} />
+                : <View style={styles.BadgeImage} />
               }
             </CustomTouchableOpacity>
             {isKycComplete === 1
               ? <ContextMenu actions={ContextMenuActionsKYC} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
-                <CustomImageContainer source={VerifiedImage} style={styles.VerifiedImage} entering={Device.isIOS ? FadeInLeft : null} />
+                <CustomImageContainer source={VerifiedImage} style={styles.BadgeImage} entering={Device.isIOS ? FadeInLeft : null} />
               </ContextMenu>
               : null
             }
             {showLbRank
               ? <ContextMenu actions={ContextMenuActionsLB} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
-                <CustomImageContainer source={images[lbRankImage]} style={styles.LbRankImage} entering={Device.isIOS ? FadeInLeft : null} />
+                <CustomImageContainer source={images[lbRankImage]} style={styles.BadgeImage} entering={Device.isIOS ? FadeInLeft : null} />
               </ContextMenu>
               : null
             }
           </View>
+          <View style={styles.StakesContainer}>
+            <CustomFastText style={[styles.UserDetailText, styles.StakeText]}>{`₹${stake}`}</CustomFastText>
+            <CustomFastText style={[styles.UserDetailText, styles.StakeInBBText]}>{`(${stakeInBB})`}</CustomFastText>
+          </View>
         </View>
       </View>
       <View style={styles.LocationDeviceContainer}>
-        <CustomFastText style={styles.UserDetailText}>{location}</CustomFastText>
+        <CustomFastText style={[styles.UserDetailText, { width: locationWidth }]} numberOfLines={1}>{location}</CustomFastText>
         <CustomFastText style={styles.DeviceText}>{`Device: ${device}`}</CustomFastText>
       </View>
     </View>
