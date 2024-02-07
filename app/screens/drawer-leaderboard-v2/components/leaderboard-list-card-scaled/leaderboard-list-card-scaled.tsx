@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react'
-import { TouchableOpacity, View } from 'react-native'
+import { View } from 'react-native'
 import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 import { useTheme } from '@theme'
-import { CustomImage, CustomImageBackground, CustomShadowedView, CustomText, Icon, Tooltip } from '@components'
+import { CustomImage, CustomImageBackground, CustomPressable, CustomShadowedView, CustomText, Icon, Tooltip } from '@components'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { useStores } from '@models'
 
@@ -51,7 +51,7 @@ export const LeaderboardListCardScaled: React.FC<LeaderboardListCardProps> = ({
 
   return (
     <CustomShadowedView>
-      <TouchableOpacity activeOpacity={0.7} style={styles.CardContainer} onPress={onPress}>
+      <CustomPressable activeOpacity={0.7} style={styles.CardContainer} onPress={onPress}>
         {/* {Left View} */}
         <View style={styles.innerContainer1}>
           <View style={styles.TopLeftContainer}>
@@ -142,7 +142,7 @@ export const LeaderboardListCardScaled: React.FC<LeaderboardListCardProps> = ({
           </View>
         </Animated.View>
         {/* {Right View} */}
-      </TouchableOpacity>
+      </CustomPressable>
     </CustomShadowedView>
   )
 }

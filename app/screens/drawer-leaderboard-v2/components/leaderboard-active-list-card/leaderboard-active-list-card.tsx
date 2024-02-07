@@ -10,9 +10,9 @@ import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } f
 import {
   CustomImage,
   CustomImageBackground,
+  CustomPressable,
   CustomShadowedView,
   CustomText,
-  CustomTouchableOpacity,
   CustomView,
   Icon,
   Tooltip,
@@ -54,7 +54,7 @@ export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps>
 
   return (
     <CustomShadowedView>
-      <CustomTouchableOpacity activeOpacity={0.6} style={styles.CardContainer} onPress={onPress}>
+      <CustomPressable activeOpacity={0.6} style={styles.CardContainer} onPress={onPress}>
         <View style={styles.innerContainer1}>
           <View style={[styles.TopLeftContainer, !rank && styles.PaddedTopLeftContainer]}>
             <CustomText style={styles.Title} ellipsizeMode={'tail'} numberOfLines={1}>
@@ -127,7 +127,7 @@ export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps>
             <Icon name={'ios-arrow-forward'} style={styles.ForwardArrow} />
           </View>
         </Animated.View>
-      </CustomTouchableOpacity>
+      </CustomPressable>
     </CustomShadowedView>
   )
 }

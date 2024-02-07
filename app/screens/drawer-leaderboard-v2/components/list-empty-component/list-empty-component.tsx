@@ -10,7 +10,7 @@ export const ListEmptyComponent = ({ containerStyle }) => {
   const navigation = useNavigation()
   return (
     <View style={[styles.ErrorWithoutBannerContainer, containerStyle]}>
-      <CustomImage source={images.image_empty_box} height={160} width={160} />
+      <CustomImage source={images.image_empty_box} height={130} width={130} />
       <CustomText style={styles.ErrorDetailText}>No Data Available Right Now</CustomText>
       <CustomText style={styles.ErrorInfoText}>
         <CustomImage source={images.image_left_quote} height={20} width={20} resizeMode="contain" /> Poker is a game of skill. Luck is what

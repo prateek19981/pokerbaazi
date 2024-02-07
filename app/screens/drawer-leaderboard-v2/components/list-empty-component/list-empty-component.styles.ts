@@ -8,14 +8,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 26,
-    paddingTop: 40
+    paddingTop: Device.verticalScale(16)
   },
   ErrorDetailText: {
     fontFamily: fonts.medium,
     fontSize: 18,
     color: colors.palette.greyF9C,
     marginTop: 10,
-    marginBottom: 20,
+    marginBottom: 16,
   } as TextStyle,
   ErrorButton: {
     marginTop: 20,

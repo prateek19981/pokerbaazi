@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { CustomText, CustomTouchableOpacity, CustomView, Icon, ScreenHeader } from '@components'
 import { observer } from 'mobx-react-lite'
 import { LeaderboardGameDashboardProps } from './leaderboard-game-dashboard.props'
@@ -12,13 +12,15 @@ import { getLeaderboardDetails, getTitle, leaderboardStakeFilters } from '../dra
 import { LeaderboardListCardScaled } from '../components/leaderboard-list-card-scaled/leaderboard-list-card-scaled'
 import { useNavigation } from '@react-navigation/native'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { GAME_TILES } from '@constants'
 
 export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> = observer((props: LeaderboardGameDashboardProps) => {
+  const scrollRef = useRef(null)
   const store = useStores()
   const navigation = useNavigation()
 
   const { gameType } = props.route.params
-  const title = `${gameType === 'texas' ? 'HOLD’EM' : 'PLO'} Leaderboards`
+  const title = `${gameType === GAME_TILES.TEXAS ? 'HOLD’EM' : 'PLO'} Leaderboards`
   const {
     activePromotionIndex,
     activePromotionType,
@@ -47,7 +49,7 @@ export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> =
   }, [selectedStakeLeaderboardData])
 
   const onFilterChange = (filter: string) => {
-    const eventName = gameType === 'texas' ? TRACK_EVENTS.CASH_LEADERBOARDS_HOLDEM_CLICKED : TRACK_EVENTS.CASH_LEADERBOARDS_PLO_CLICKED
+    const eventName = gameType === GAME_TILES.TEXAS ? TRACK_EVENTS.CASH_LEADERBOARDS_HOLDEM_CLICKED : TRACK_EVENTS.CASH_LEADERBOARDS_PLO_CLICKED
     trackEventCleverTap(eventName, store.AuthStore, { stakes: filter }, true)
     setSelectedStake(filter)
   }
@@ -62,7 +64,7 @@ export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> =
     const { text, isIntervalActive, leaderboardDate, finished = false, isAfterStartTime } = getLeaderboardDetails(item)
     const { stakesGroup = 'micro' } = item
 
-    const gameType = item.gameType === 'texas' ? 'holdem' : 'plo'
+    const gameType = item.gameType === GAME_TILES.TEXAS ? 'holdem' : 'plo'
     trackEventCleverTap(eventName, store.AuthStore, { stakes: stakesGroup, mini_game_type: gameType }, true)
 
     navigation.navigate('LeaderboardInfo', {
@@ -94,12 +96,13 @@ export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> =
       <ScreenHeader title={title} />
       <ScrollView style={styles.Container}>
         <LeaderboardCarousel isLoading={false} containerStyles={styles.CarouselContainer} />
-        <ScrollView style={styles.FilterWrapper} horizontal={true} showsHorizontalScrollIndicator={false}>
+        <ScrollView ref={scrollRef} style={styles.FilterWrapper} horizontal={true} showsHorizontalScrollIndicator={false}>
           <Filter
             defaultFilter={selectedStake}
             filterItemStyle={styles.FilterItem}
             filters={leaderboardStakeFilters}
             onFilterChange={onFilterChange}
+            ref={scrollRef}
           />
         </ScrollView>
         {/* Active Leaderboards */}

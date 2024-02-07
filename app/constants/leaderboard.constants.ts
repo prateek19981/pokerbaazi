@@ -202,9 +202,15 @@ export const filterConfig = [
   { key: 'timeSlot4', title: '6PM-12AM', start: 18, end: 24 },
 ]
 
+export enum GAME_TILES {
+  LEADERBOARDS = 'leaderboards',
+  TEXAS = 'texas',
+  PLO = 'plo'
+}
+
 export const leaderboardGameTypes = [
   {
-    id: 'texas',
+    id: GAME_TILES.TEXAS,
     title: "Hold'em",
     subtitle: '',
     img: images['image_leaderboard_texas_tile'],
@@ -212,7 +218,7 @@ export const leaderboardGameTypes = [
     secondaryColor: colors.palette.pinkBCD,
   },
   {
-    id: 'plo',
+    id: GAME_TILES.PLO,
     title: 'PLO - 4,5,6',
     subtitle: '',
     img: images['image_leaderboard_plo_tile'],
@@ -220,7 +226,7 @@ export const leaderboardGameTypes = [
     secondaryColor: colors.palette.green9B0,
   },
   {
-    id: 'leaderboards',
+    id: GAME_TILES.LEADERBOARDS,
     title: 'My Leaderboards',
     subtitle: 'Lifetime Winnings',
     img: images['image_leaderboard_my_leaderboard_tile'],
@@ -228,3 +234,5 @@ export const leaderboardGameTypes = [
     secondaryColor: colors.palette.purpleAFF,
   },
 ]
+
+export const HOME_LEADERBOARD_BANNER = "HOME_LEADERBOARD_BANNER"

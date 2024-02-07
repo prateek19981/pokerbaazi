@@ -14,6 +14,7 @@ import { getLeaderboardDetails, getTitle } from '../drawer-leaderboard.utils'
 import { LeaderboardActiveListCard } from '../components/leaderboard-active-list-card'
 import { useNavigation } from '@react-navigation/core'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { HOME_LEADERBOARD_BANNER } from '@constants'
 
 const FILTER_HEIGHT = 32
 const FILTER_WIDTH = 100
@@ -22,7 +23,8 @@ const HEADER_MAX_HEIGHT = Device.isAndroid ? 320 : 300
 const HEADER_MIN_HEIGHT = 0
 const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_MIN_HEIGHT
 
-export const MyLeaderboard: React.FC<MyLeaderboardProps> = observer(() => {
+export const MyLeaderboard: React.FC<MyLeaderboardProps> = observer(({ route }) => {
+  const { params } = route
   const [loading, setLoading] = useState<boolean>(true)
   const [currentList, setCurrentList] = useState<MyLeaderboardListFilters>(MyLeaderboardListFilters.ACTIVE)
   const store = useStores()
@@ -43,7 +45,7 @@ export const MyLeaderboard: React.FC<MyLeaderboardProps> = observer(() => {
   }
 
   useEffect(() => {
-    if (myCurrentLeaderboards?.length < 1 && typeof totalEarnings !== 'number') {
+    if (params?.navigationFrom === HOME_LEADERBOARD_BANNER || (myCurrentLeaderboards?.length < 1 && typeof totalEarnings !== 'number')) {
       getLeaderboardWinningDetails()
     } else {
       setLoading(false)

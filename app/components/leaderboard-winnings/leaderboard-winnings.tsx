@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/core'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { colors } from '@theme'
-import { GAME_LIST_TYPE, LEADERBOARD_TABS } from '@constants'
+import { GAME_LIST_TYPE, HOME_LEADERBOARD_BANNER, LEADERBOARD_TABS } from '@constants'
 import { config } from '@config'
 import { CustomImage, CustomImageBackground, CustomText, CustomTouchableOpacity, CustomView } from '../custom-native-components'
 import { Icon } from '../icon'
@@ -88,9 +88,9 @@ export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ curren
     if (!currentLBWinnings?.rank) {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
     } else if (currentLBWinnings?.rank && currentLBWinnings?.rank <= currentLBWinnings?.paidPlaces) {
-      navigation.navigate('MyLeaderboards')
+      navigation.navigate('MyLeaderboards', { navigationFrom: HOME_LEADERBOARD_BANNER })
     } else if (currentLBWinnings?.rank && currentLBWinnings?.rank > currentLBWinnings?.paidPlaces) {
-      navigation.navigate('MyLeaderboards')
+      navigation.navigate('MyLeaderboards', { navigationFrom: HOME_LEADERBOARD_BANNER })
     } else {
       navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME })
     }

@@ -5,7 +5,7 @@ import { CustomText, ScreenHeader, TwoLineHeader } from '@components'
 import { CashLeaderboardHomeProps } from '../types'
 import { LeaderboardCarousel } from '../components/leaderboard-carousel/leaderboard-carousel'
 import { useStores } from '@models'
-import { LeaderboardGameType, leaderboardGameTypes } from '@constants'
+import { GAME_TILES, LeaderboardGameType, leaderboardGameTypes } from '@constants'
 import { GameTile } from '../components/game-tile/game-tile'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
@@ -38,16 +38,16 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
 
   const onPress = useRef((id) => {
     switch (id) {
-      case 'leaderboards':
+      case GAME_TILES.LEADERBOARDS:
         navigation.navigate('MyLeaderboards')
         trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_CASH_DASHBOARD_CLICKED, store.AuthStore, { tab: 'my_leaderboards' }, true)
         break
-      case 'texas':
+      case GAME_TILES.TEXAS:
         setSelectedGameFilter('texas')
         navigation.navigate('LeaderboardGameDashboard', { gameType: 'texas' })
         trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_CASH_DASHBOARD_CLICKED, store.AuthStore, { tab: 'holdem' }, true)
         break
-      case 'plo':
+      case GAME_TILES.PLO:
         setSelectedGameFilter('plo')
         navigation.navigate('LeaderboardGameDashboard', { gameType: 'plo' })
         trackEventCleverTap(TRACK_EVENTS.LEADERBOARD_CASH_DASHBOARD_CLICKED, store.AuthStore, { tab: 'plo' }, true)

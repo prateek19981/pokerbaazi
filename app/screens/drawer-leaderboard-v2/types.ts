@@ -44,7 +44,13 @@ export interface MyEarningsProps {
   currentWeekEarnings: number
 }
 
-export interface MyLeaderboardProps {}
+export interface MyLeaderboardProps {
+  route: {
+    params: {
+      navigationFrom: string
+    }
+  }
+}
 
 export interface LeaderboardFiltersProps {
   title: string

@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react'
+import React, { forwardRef, useEffect, useState } from 'react'
 import { FilterProps } from './filter.props'
 import { CustomText, CustomTouchableOpacity, CustomView } from '@components'
 import { styles } from './filter.styles'
 
-export const Filter: React.FC<FilterProps> = (props: FilterProps) => {
+export const Filter = forwardRef((props: FilterProps, ref) => {
   const { filters = [], defaultFilter = filters[0].id, filterItemStyle } = props
   const [selectedFilter, setSelectedFilter] = useState<string>()
 
@@ -11,20 +11,23 @@ export const Filter: React.FC<FilterProps> = (props: FilterProps) => {
     setSelectedFilter(defaultFilter)
   }, [defaultFilter])
 
-  const onFilterChange = (selectedId) => {
+  const onFilterChange = (selectedId, index) => {
+    if (index === filters.length - 1) {
+      ref?.current?.scrollToEnd()
+    }
     setSelectedFilter(selectedId)
     props.onFilterChange(selectedId)
   }
 
   return (
     <CustomView style={styles.ContainerStyle}>
-      {filters.map((filter) => {
+      {filters.map((filter, index) => {
         const selected = selectedFilter === filter.id
         return (
           <CustomTouchableOpacity
             key={filter.id}
             style={[styles.FilterItem, selected && styles.SelectedFilterItem, filterItemStyle]}
-            onPress={() => onFilterChange(filter.id)}
+            onPress={() => onFilterChange(filter.id, index)}
           >
             <CustomText style={[styles.FilterTitleText, selected && styles.SelectedFilterTitleText]}>{filter.title}</CustomText>
             {!!filter.subTitle && (
@@ -35,4 +38,4 @@ export const Filter: React.FC<FilterProps> = (props: FilterProps) => {
       })}
     </CustomView>
   )
-}
+})

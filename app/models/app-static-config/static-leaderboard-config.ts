@@ -1,110 +1,56 @@
-import { LEADERBOARD_TABS } from '@constants'
-
 export const leaderboardConfig = {
-  homeBannerOrder: 2.5,
-  showBannerOnHome: false,
-  showBannerOnCashListing: true,
-  key: 'DAILY_WINNING',
   leaderboardCommissionDiscontinueTimestamp: 1685557800000,
-  leaderboardDashboardList: [
-    {
-      name: LEADERBOARD_TABS.cashGames.name,
-      label: 'Cash Games',
-      description: 'Play & Earn Now!',
-      image: 'https://mobile.alphabetabox.com/config/assets/leaderboard-dashboard/cash-games.png',
-      redirectionType: 'SCREEN',
-      redirectionParams: {
-        redirectionUrl: 'CashLeaderboards',
-        extraParams: {
-          listType: LEADERBOARD_TABS.cashGames.name,
-        },
-      },
-      event: LEADERBOARD_TABS.cashGames.eventName,
-    },
-    {
-      name: LEADERBOARD_TABS.tournaments.name,
-      label: 'Tournaments',
-      description: 'Play & Earn Now!',
-      image: 'https://mobile.alphabetabox.com/config/assets/leaderboard-dashboard/tournament.png',
-      redirectionType: 'SCREEN',
-      redirectionParams: {
-        redirectionUrl: 'TournamentLeaderboard',
-        extraParams: {
-          listType: LEADERBOARD_TABS.tournaments.name,
-        },
-      },
-      event: LEADERBOARD_TABS.tournaments.eventName,
-    },
-    {
-      name: LEADERBOARD_TABS.myLeaderboards.name,
-      label: 'My Leaderboards',
-      description: 'Play & Earn Now!',
-      image: 'https://mobile.alphabetabox.com/config/assets/leaderboard-dashboard/my-leaderboard.png',
-      redirectionType: 'SCREEN',
-      redirectionParams: {
-        redirectionUrl: 'MyLeaderboards',
-        extraParams: {
-          listType: LEADERBOARD_TABS.myLeaderboards.name,
-        },
-      },
-      event: LEADERBOARD_TABS.myLeaderboards.eventName,
-    },
-    {
-      name: LEADERBOARD_TABS.myWinnings.name,
-      label: 'Lifetime Winnings',
-      description: 'View and Withdraw all LB prizes',
-      image: 'https://mobile.alphabetabox.com/config/assets/leaderboard-dashboard/life-time-winnings.png',
-      redirectionType: 'SCREEN',
-      redirectionParams: {
-        redirectionUrl: 'LeaderboardUserStats',
-        extraParams: {
-          listType: LEADERBOARD_TABS.myWinnings.name,
-        },
-      },
-      event: LEADERBOARD_TABS.myWinnings.eventName,
-    },
-  ],
   faq: [
     {
       id: 1,
-      title: 'How can I begin my Poker journey with PokerBaazi?',
+      title: 'What is Cash Game Leaderboard?',
       content:
-        'Start your journey on Pokerbaazi by learning Poker with free games like Practice games and Freerolls. Once you are comfortable with the game, you can start small with real Cash Games & 2SitNGo starting at just Rs5 - low investments (time and buy-in) and big winnings + learning.',
+      'Cash Game Leaderboard is a rewards program in which you play Cash Games and earn cashback from PokerBaazi. The cashback amount will depend on the number of -\n\n\u2022 Hands you play, the more the better \n\u2022 Coins you generate, every Cash Game event will have a minimum qualifying criteria\n\nThe amount will show as Rewards in the Wallet section of your app. You can transfer this Rewards balance to your withdrawable balance and withdraw into your bank account.'
     },
     {
       id: 2,
-      title: 'What are the different game formats that I can play?',
-      content:
-        'PokerBaazi offers 5 major poker formats:\n\n1) Practice Games - Play Practice Games with unlimited daily chips at zero investment and improve your poker skills.\n\n2) Cash Games - Cash Games are played with a minimum entry amount which is equivalent to real money value which means the chips you receive are equal to the money you buy-in for. Join cash games starting at just Rs5 buy-in on Pokerbaazi.\n\n3) Tournaments - A tournament requires each player to buy an entry ticket and then compete in a game of poker to win a portion of the total accumulated prize pool. Poker tournament officially ends once all the chips in play rest with one player, who is declared the winner. Starting stack which is equal for all players\n\n4) Freerolls - Freerolls are Free entry Tournaments designed to give you learnings plus winnings. Zero buy-ins and monthly prize pool of Rs25Lac.\n\n5) SitNGo - SitNGo is a quick tournament played with one player. Quick, snappy, one on one game of Poker for your breaks.',
+      title: 'How to participate in Cash Game Leaderboards and meet the minimum qualifying criteria?',
+      content: 'Participate in Cash Game Leaderboards by simply joining a Cash Game table. Keep playing hands and generate coins to get a minimum qualifying rank.\n\nTo check your rank while playing a Cash Game, click on the Leaderboard icon present at the top right corner of the table. Here you will find the prize amount, paid positions and other details too.\n\n Leaderboards are active across Hold’Em and PLO-4,5,6 Cash Games, including Super Hold’Em and All-in-Fold, for all stakes including and above 2/5.'
     },
     {
       id: 3,
-      title: 'Why choose PokerBaazi over others?',
-      content:
-        'Pokerbaazi is India’s biggest Poker Platform, by Poker Players for Poker Players. With 8 years of pioneering poker, various poker games ranging from free to real money games across all stakes, You can also play at private tables with your friends on PokerBaazi. Make the game entertaining with throwables & emojis and cash your winnings in an instant.',
+      title: 'How to win in Cash Game Leaderboards?',
+      content: 'Once you start playing on a Cash Game table that has an active running Leaderboard, you start generating coins. Earn maximum coins, get a rank in the top qualifying position and win Rewards. '
     },
     {
       id: 4,
-      title: 'What is the process of withdrawing my winnings?',
-      content:
-        'At PokerBaazi, the withdrawal procedure is so simple that you can ask for a withdrawal even when you are on the go. Here’s how you can go about the process:\n\n1) Click on ‘Cashier’ \n2) Select ‘Withdrawal’\n3) Follow the on-screen instructions\n4) Keep a note of the estimated time it would take for your funds to reach you\n5) This time may be more as quoted, because of reasons that are beyond our control\n6) You would receive an automated confirmation on your registered email ID about your preferred mode of payment, amount and the date of reimbursement',
+      title: 'How are prizes distributed for a specific leaderboard?',
+      content: 'Leaderboard winnings are distributed based on this formula:\n\nLeaderboard winning amount =\nTotal Prize of the specific leaderboard * (No. of coins you generate / No. of coins Paid Position players generate)\n\nFor example,\nLet’s say you played Hold’Em Cash Game at 10/25 stake from 6PM-7.30PM. At the same time, there was a leaderboard running for mid stake Cash Games (which includes 10/25) from 6PM-7.30PM. The prize pool of this leaderboard is ₹30k with 50 paid places.\n\nYou generate 1500 coins and the total coins generated by the top 50 players is 60k. Then your leaderboard winnings will be = \n30k * (1500/60k) = ₹750'
     },
     {
       id: 5,
-      title: 'How does Pokerbaazi ensure a fair gameplay?',
-      content:
-        'Pokerbaazi uses a Random Number Generator (RNG) software which is certified by Itech Labs, Australia. This software ensures that all players receive cards drawn at random from a well-shuffled deck and are dealt equitably and without bias by the system.',
+      title: 'Are there any eligibility criteria to participate in Cash Game Leaderboards? Do I need to opt-in or apply any code? ',
+      content: 'There are no eligibility criteria to participate in Cash Games Leaderboard. There is no opt-in or code required.'
     },
     {
       id: 6,
-      title: 'How safe is it to deposit money on PokerBaazi?',
-      content:
-        'We are linked through a network of several high-speed online payment networks (UPI, Debit & Credit cards) for quick and easy money transfers. They are powered by bank-grade security and have the smartest security features around to keep your funds secure at all times.',
+      title: 'Where can I check my Leaderboard rank and winnings?',
+      content: 'There are multiple ways to check your Leaderboard rank and winnings.\n\nHow to track when a leaderboard is running -\n1) While playing, click on the Leaderboard icon at the top right of the table while playing.\n\n2) You can scroll down on the home screen of your app and check out the Leaderboards section. \n\nHow to track after a leaderboard has finished - \n\u2022 You can check your Cash Game Leaderboard winnings under ‘Rewards’ in the Wallet section of your PokerBaazi app. \n\u2022 For more details- Click on your profile icon on the top-left corner of the home screen of your app > Click on Leaderboards > Cash Games > My Leaderboards > Check your winnings under ‘Recent’, ‘Current’ and ‘Preferred’ '
     },
     {
       id: 7,
-      title: 'What details are required for completing my KYC?',
-      content: 'We require only these documents for KYC:\n\n1) Aadhar card\n2) PAN card \n3) Bank account details',
+      title: 'How to withdraw Cash Game Leaderboard winnings?',
+      content: 'Click on Wallet, available at the bottom of the home screen of your PokerBaazi app > Go to Rewards > Click on Transfer > Your Cash Game Leaderboard winnings will get transferred to your withdrawable balance, which you can withdraw to your bank account. \n\nPlease Note: Leaderboard winnings have no expiry date. They can be transferred from Rewards to Withdrawable balance any time, any number of times.',
+    },
+    {
+      id: 8,
+      title: 'Which game formats and game types are included in Cash Game Leaderboards?',
+      content: 'Cash Game Leaderboards are active for all Hold’em and PLO Cash Games, including All-in-Fold and Super Hold’em, for all stakes above 2/5.\n\n Events are subject to specific and respective TnC’s.'
+    },
+    {
+      id: 9,
+      title: 'I just want to check which Cash Game tables have running Leaderboards. How do I do that?',
+      content: 'If you want to simply browse the tables that have an on-going Leaderboard -\n1) Click on your profile icon at the top-left corner of the home screen of your PokerBaazi app \n2) Click on Cash Leaderboards \n3) Select Hold’em / PLO-4,5,6 \n4) Select preferred stakes \n5) Browse through the list and to get the idea of rewards distributed via different leaderboards. \n\n Now you can simply goto cash games and play your preferred cash games.'
+    },
+    {
+      id: 10,
+      title: 'What to do if there are any discrepancies with my Cash Game Leaderboards winnings? ',
+      content: 'In case of any discrepancies, please contact us through our in-app chat feature or send an email from your registered email address at playerrelations@pokerbaazi.com'
     },
   ],
 }
