@@ -87,8 +87,8 @@ export const styles = StyleSheet.create({
 
   DescriptionStyle: {
     color: colors.palette.grayBD,
-    marginTop: 8,
-    fontSize: 12,
+    marginTop: 4,
+    fontSize: 14,
   } as TextStyle,
 
   Tag: {

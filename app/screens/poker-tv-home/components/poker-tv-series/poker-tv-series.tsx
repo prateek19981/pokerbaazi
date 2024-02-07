@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { ScrollView } from 'react-native'
-import { CustomImage, CustomPressable, CustomText, CustomView, VideoComponent } from '@components'
+import { CustomImage, CustomPressable, CustomText, CustomView, VideoComponent, ViewAllCard } from '@components'
 import { styles } from './poker-tv-series.styles'
 import { PokerTvSectionHeader } from '../poker-tv-section-header/poker-tv-section-header'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -54,7 +54,7 @@ const SeriesButtons = [
 //   )
 // }
 
-const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId = 0, tab }) => {
+const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId = 0, tab, onViewAllPress }) => {
   const navigation = useNavigation()
   return (
     <ScrollView style={styles.ListContainer} contentContainerStyle={styles.ListContentContainer} showsHorizontalScrollIndicator={false} horizontal={true}>
@@ -73,9 +73,12 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
             },
           }}
           type={'videos-horizontal-list'}
-          plotlineTestId={index === 0 ? `${tab}-${sectionTitle}-${index}` : ''}
+          plotlineTestId = {`${tab}_${sectionTitle}_${index}`}
         />
       ))}
+      {
+      videos?.length >= 10 ? <ViewAllCard onViewAllPress={onViewAllPress && onViewAllPress} type='videos-horizontal-list'/> : <></>
+      }
     </ScrollView>
   )
 }
@@ -95,6 +98,7 @@ const SeriesList = ({ series = [], collapsedSeriesTitle, sectionTitle = '', isCa
 
       trackEventCleverTap(viewAllPressed ? TRACK_EVENTS.VIEW_ALL : TRACK_EVENTS.VIDEO_CATEGORY_CLICKED, store.AuthStore, {
         series_name: sectionTitle,
+        screen_name: sectionTitle,
         subseries_name: item.title,
       })
 
@@ -121,6 +125,9 @@ const SeriesList = ({ series = [], collapsedSeriesTitle, sectionTitle = '', isCa
           />
           )
         })}
+        {
+          series.length >= 10 ? <ViewAllCard type='sub-series' onViewAllPress={navigateToVideoListing(0)} /> : <></>
+        }
       </ScrollView>
     </>
   )
@@ -171,7 +178,7 @@ export const GenericList = (props: GenericListProps) => {
     listType === 'videos'
       ? <>
         {item?.videos?.length ? <PokerTvSectionHeader showButton = {item?.videos?.length > 1 } tab={tab} sectionTitle={sectionTitle} titleType={titleType} headerTitle={title} navigateTo={navigateToVideoListing} /> : <></>}
-        <VideosList tab={tab} videos={item?.videos} sectionId={sectionId} subSeriesId={item.id} sectionTitle={sectionTitle} />
+        <VideosList tab={tab} videos={item?.videos} sectionId={sectionId} subSeriesId={item.id} sectionTitle={sectionTitle} onViewAllPress={navigateToVideoListing}/>
       </>
       : <>
         {/* {item?.shorts?.length ? <PokerTvSectionHeader tab={tab} sectionTitle={sectionTitle} titleType={titleType} headerTitle={title} /> : <></>} */}

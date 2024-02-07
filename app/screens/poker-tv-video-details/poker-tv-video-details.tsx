@@ -101,6 +101,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     trackEventCleverTap(TRACK_EVENTS.LANG_CHANGED_POKER_TV, store.AuthStore, {
       lang: appLanguage,
       series_name: sectionTitleToUse,
+      screen_name: title,
     })
     store.AppStateStore.toggleAppLanguage()
     await store.PokerTvStore.fetchPokerTvHomeData('', appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH)
@@ -246,7 +247,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   }
 
   useFocusEffect(useCallback(() => {
-    getVideoListingData()
+    isRedirectedFromSeries && getVideoListingData()
   }, [subSeriesIdToUse, appLanguage]))
 
   useEffect(() => {

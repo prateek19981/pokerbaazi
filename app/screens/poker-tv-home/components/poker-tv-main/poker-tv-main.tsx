@@ -51,8 +51,8 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
     const carouselPaddingStyle = { paddingVertical: index === 0 && item?.sectionType === POKER_TV_SECTION_TYPES.carousel ? 0 : 12 }
     return (
       <>
-        <CustomPlotlineWidget testID={`poker_tv_section_top_1_${item?.sectionId}`}/>
-        <CustomPlotlineWidget testID={`poker_tv_section_top_2_${item?.sectionId}`}/>
+        <CustomPlotlineWidget testID={`poker_tv_section_top_1_${item?.id}`}/>
+        <CustomPlotlineWidget testID={`poker_tv_section_top_2_${item?.id}`}/>
         <CustomView style={[styles.SectionContainerStyle, { backgroundColor, ...carouselPaddingStyle }]}>
           {
             item?.sectionType === POKER_TV_SECTION_TYPES.carousel
@@ -63,8 +63,8 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
               ? <PokerTvSeries tab={POKER_TV_TABS.pokerTv.name} item={item} /> : <></>
           }
         </CustomView>
-        <CustomPlotlineWidget testID={`poker_tv_section_bottom_1_${item?.sectionId}`}/>
-        <CustomPlotlineWidget testID={`poker_tv_section_bottom_2_${item?.sectionId}`}/>
+        <CustomPlotlineWidget testID={`poker_tv_section_bottom_1_${item?.id}`}/>
+        <CustomPlotlineWidget testID={`poker_tv_section_bottom_2_${item?.id}`}/>
       </>
     )
   }

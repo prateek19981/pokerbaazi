@@ -97,8 +97,11 @@ export const PokerTvVideoListing = observer((props: PokerTvVideoListingProps) =>
   const closeModal = () => setIsBottomSheetVisible(false)
 
   const handleCategoryPress = (categoryItem: CategoryItem) => {
+
     trackEventCleverTap(TRACK_EVENTS.CATEGORY_SECTION_CLICKED, store.AuthStore, {
-      series_name: categoryItem.title
+      series_name: categoryItem.title,
+      screen_name: categoryItem.title,
+      subSeriesId: categoryItem.subSeriesId,
     })
     navigation.navigate('PokerTvVideoListing', { ...categoryItem })
     closeModal()
@@ -129,10 +132,17 @@ export const PokerTvVideoListing = observer((props: PokerTvVideoListingProps) =>
   }, [subSeriesId])
 
   const onTranslatePress = async () => {
-    trackEventCleverTap(TRACK_EVENTS.LANG_CHANGED_POKER_TV, store.AuthStore, {
+    const eventParams = {
       lang: appLanguage,
       series_name: title,
-    })
+      screen_name: title,
+      subseries_title: ''
+    }
+    const selectedSubSeries = filters.find((item) => item?.subSeriesId === subSeriesId)
+    if (selectedSubSeries && selectedSubSeries?.filterTitle) {
+      eventParams.subseries_title = selectedSubSeries.filterTitle
+    }
+    trackEventCleverTap(TRACK_EVENTS.LANG_CHANGED_POKER_TV, store.AuthStore, eventParams)
     await store.PokerTvStore.fetchPokerTvHomeData('', appLanguage === AppLanguage.ENGLISH ? AppLanguage.HINDI : AppLanguage.ENGLISH)
     store.AppStateStore.toggleAppLanguage()
   }

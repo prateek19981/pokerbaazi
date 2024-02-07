@@ -3,7 +3,7 @@ import { VideoComponent, TinyCarouselReanimated } from '@components'
 import { styles } from './poker-tv-header-carousal.styles'
 import { colors } from '@theme'
 import { ArrayType } from 'i18n-js'
-import { POKER_TV_BANNER_CONTENT_TYPE } from '@constants'
+import { POKER_TV_BANNER_CONTENT_TYPE, POKER_VIDEO_DETAILS_FROM_TYPE } from '@constants'
 import { useNavigation } from '@react-navigation/native'
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 
@@ -20,7 +20,8 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
 
   const handleVideoRedirection = useRef((item) => {
     const params = {
-      video: item?.video
+      video: item?.video,
+      from: POKER_VIDEO_DETAILS_FROM_TYPE.other
     }
     navigation.navigate('PokerTvVideoDetails', params)
   }).current

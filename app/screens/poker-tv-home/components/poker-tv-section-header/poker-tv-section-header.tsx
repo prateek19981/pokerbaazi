@@ -2,6 +2,7 @@ import React from 'react'
 import { styles } from './poker-tv-section-header.styles'
 import { CustomPressable, CustomText, CustomView } from '@components'
 import { TITLE_TYPE } from '@constants'
+import { translate } from '@translate'
 
 interface PokerTvSectionHeaderProps {
   headerTitle: string
@@ -23,7 +24,7 @@ export const PokerTvSectionHeader = (props: PokerTvSectionHeaderProps) => {
     headerContainerStyle,
     headerTitleStyle,
     showButton = true,
-    buttonTitle = 'View All',
+    buttonTitle = translate(`pokerTv.viewAll`),
     buttonTitleStyle,
     titleType = TITLE_TYPE.mainTitle,
     sectionTitle = '',
@@ -33,7 +34,7 @@ export const PokerTvSectionHeader = (props: PokerTvSectionHeaderProps) => {
     <CustomView testID={`${tab}-${sectionTitle}`} style={[styles.HeaderStyle, headerContainerStyle]}>
       <CustomText numberOfLines={1} ellipsizeMode='tail' style={[titleType === TITLE_TYPE.mainTitle ? styles.MainSeriesHeaderTitle : styles.SubSeriesHeader, headerTitleStyle]}>{headerTitle}</CustomText>
       {showButton ? (
-        <CustomPressable onPress={navigateTo} style={styles.ButtonTitleContainer}>
+        <CustomPressable testID={`${tab}_${sectionTitle}_${headerTitle}_${buttonTitle}`} onPress={navigateTo} style={styles.ButtonTitleContainer}>
           <CustomText style={[styles.ButtonTitle, buttonTitleStyle]}>{buttonTitle}</CustomText>
         </CustomPressable>
       ) : (

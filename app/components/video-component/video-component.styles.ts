@@ -10,6 +10,19 @@ export const GRADIENT_COLORS = [
 ]
 
 export const styles = StyleSheet.create({
+
+  ViewAll: {
+    marginTop: 8,
+    fontSize: 14,
+    fontFamily: fonts.regular,
+    color: colors.palette.greyBDB
+  } as TextStyle,
+
+  ContentCenter: {
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
   OverlayWrapper: {
     flex: 1,
     width: '100%'
@@ -120,7 +133,7 @@ export const styles = StyleSheet.create({
     height: 32,
     width: 32,
     left: 12,
-    bottom: 18
+    bottom: 12
   } as ImageStyle,
 
   PlayImageAbsoluteSmall: {
@@ -128,7 +141,7 @@ export const styles = StyleSheet.create({
     height: 32,
     width: 32,
     left: 8,
-    bottom: 12,
+    bottom: 8,
   } as ImageStyle,
 
   ThumbnailImage: {
@@ -153,7 +166,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   DurationStyle: {
-    fontSize: 12,
+    fontSize: 10,
+    lineHeight: 15,
     color: colors.palette.white,
   } as TextStyle,
 
@@ -162,7 +176,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 4,
-    paddingVertical: 1,
     backgroundColor: colors.palette.gray26,
     overflow: 'hidden',
     borderRadius: 4,
@@ -176,7 +189,6 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 4,
     paddingVertical: 1,
     backgroundColor: colors.palette.red,
-    // backgroundColor: colors.palette.gray26,
     overflow: 'hidden',
     borderRadius: 4,
     marginLeft: 8
@@ -188,6 +200,17 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
     lineHeight: 12
   } as TextStyle,
+
+  ViewAllVideoContainer: {
+    height: 166,
+    width: 224,
+    borderRadius: 8,
+    marginRight: 10,
+    overflow: 'hidden',
+    borderColor: colors.palette.grey353,
+    backgroundColor: colors.palette.grey1F2,
+    borderWidth: 0.5,
+  } as ViewStyle,
 
   VideoContainer: {
     height: 166,
@@ -243,6 +266,17 @@ export const styles = StyleSheet.create({
     overflow: 'hidden',
     borderColor: colors.palette.grey353,
     borderWidth: 0.5,
+  } as ViewStyle,
+
+  ViewAllSubSeriesContainer: {
+    height: 180,
+    width: 140,
+    borderRadius: 8,
+    marginRight: 10,
+    borderColor: colors.palette.grey353,
+    backgroundColor: colors.palette.grey1F2,
+    borderWidth: 0.5,
+    overflow: 'hidden'
   } as ViewStyle,
 
   SubSeriesContainer: {

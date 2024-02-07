@@ -1,4 +1,4 @@
-import { Api, ErrorHandler } from '@services'
+import { Api, ErrorHandler, Logger } from '@services'
 import { flow, types } from 'mobx-state-tree'
 import { POKER_TV_SECTIONS, POKER_TV_TABS } from '@constants'
 
@@ -71,6 +71,7 @@ const pokerTvActions = (self) => ({
         self.updateSectionCategories()
       }
     } catch (error) {
+      Logger.log(`Poker Tv fetchPokerTvHomeData error, sectionId ${section}, sectionType ${lang}`, error)
       self.rootStore.onApiError({ error, defaultError: 'getPokerTvDataFailed', sentryLogText: 'getPokerTvHomeData' })
     }
   }),
@@ -85,6 +86,7 @@ const pokerTvActions = (self) => ({
         return seriesData
       }
     } catch (error) {
+      Logger.log(`Poker Tv fetchSubSeriesData error, sectionId ${sectionId}, sectionType ${sectionType}, lang ${lang}, section ${section}`, error)
       self.rootStore.onApiError({ error, defaultError: 'getPokerTvDataFailed', sentryLogText: 'getPokerTvSeriesData' })
     }
   }),
@@ -117,6 +119,7 @@ const pokerTvActions = (self) => ({
         self.videosWatched = {}
       }
     } catch (error) {
+      Logger.log("Poker Tv post video watched error", error)
       ErrorHandler.log(JSON.stringify({ error, defaultError: 'somethingWentWrong', sentryLogText: 'postVideoWatchedActivityPokerTv' }))
     }
   }),

@@ -186,3 +186,25 @@ export const VideoComponent = (props: VideoComponentProps) => {
     </View>
   )
 }
+
+export const ViewAllCard = ({ type = 'videos-horizontal-list', onViewAllPress } : { type: 'sub-series' | 'videos-horizontal-list', onViewAllPress: FunctionType }) => {
+  const ContainerStyle = (type: 'sub-series' | 'videos-horizontal-list') => {
+    switch (type) {
+      case 'sub-series':
+        return styles.ViewAllSubSeriesContainer
+      case 'videos-horizontal-list':
+        return styles.ViewAllVideoContainer
+      default:
+        return styles.ViewAllVideoContainer
+    }
+  }
+
+  return (
+    <CustomView style={ContainerStyle(type)}>
+      <CustomTouchableOpacity style={[styles.AbsoluteFillObject, styles.ContentCenter]} onPress={onViewAllPress}>
+          <CustomImage source={images["view_all_icon"]} height={48} width={48}/>
+          <CustomText style={styles.ViewAll}>{translate(`pokerTv.viewAll`)}</CustomText>
+      </CustomTouchableOpacity>
+    </CustomView>
+  )
+}
