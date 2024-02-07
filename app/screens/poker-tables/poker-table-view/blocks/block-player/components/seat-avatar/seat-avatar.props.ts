@@ -1,5 +1,4 @@
 import { Ref } from 'react'
-import { images } from '@utils'
 
 export interface SeatAvatarRef {
   flip: () => void

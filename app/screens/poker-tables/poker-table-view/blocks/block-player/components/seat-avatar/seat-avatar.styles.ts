@@ -14,8 +14,7 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_BLOCKS.PLAYER,
     width: AVATAR_CONTAINER_SIZE,
     height: AVATAR_CONTAINER_SIZE,
-    backgroundColor: colors.palette.black00,
-    borderRadius: AVATAR_CONTAINER_SIZE / 2,
+    backgroundColor: colors.palette.transparent,
     alignItems: 'center',
     justifyContent: 'center'
   } as ViewStyle,
@@ -24,7 +23,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     width: AVATAR_RING_SIZE,
     height: AVATAR_RING_SIZE,
-    borderRadius: AVATAR_RING_SIZE / 2,
   },
 
   Avatar: {

@@ -41,6 +41,7 @@ export interface StatusLabelsRef {
 
   getVariables?: () => StatusLabelsVars,
   showPlayerTurn: (status: BlockPlayerTurnsBadge) => void,
+  setLbRank: (lbRank: number) => void
   showBlackout: (visibility?: boolean) => void
   showBadge: (visibility: boolean, type?: BadgeType) => void
   setNoteVisibility: (visibility: boolean) => void
@@ -83,7 +84,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const [badgeData, setBadgeData] = useState(badges[StatusLabelsType.None])
   const [isNoteVisible, setIsNoteVisible] = useState<boolean>(false)
   const [isBlackOut, setIsBlackOut] = useState<boolean>(false)
-  const [statusIcon, setStatusIcon] = useState(images[ICON_SIT_OUT])
+  const [statusIcon, setStatusIcon] = useState(null)
+  const [blackOutImage, setBlackOutImage] = useState(images.image_player_blackout)
 
   const reset = useRef(() => {
     setStatusIcon(null)
@@ -112,6 +114,10 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     setStatusIcon(visibility ? images[type === StatusLabelsType.Disconnect ? ICON_DISCONNECT : ICON_SIT_OUT] : null)
   }).current
 
+  const setLbRank = useRef((lbRank: number) => {
+    setBlackOutImage([1, 2, 3].includes(lbRank) ? images.image_player_blackout_badge : images.image_player_blackout)
+  }).current
+
   useImperativeHandle(ref, () => ({
 
     getVariables: () => { return { playerTurnValue } },
@@ -119,6 +125,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     showPlayerTurn,
     resetPlayerTurn,
     showBadge,
+    setLbRank,
     reset,
     hide: reset,
 
@@ -141,7 +148,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
   return (
     <Animated.View style={[style, styles.Container]} pointerEvents={'none'}>
-      {isBlackOut ? <CustomImage style={styles.Blackout} source={images['image_player_blackout']} resizeMode={'contain'} /> : null}
+      {isBlackOut ? <CustomImage style={styles.Blackout} source={blackOutImage} resizeMode={'contain'} /> : null}
       {statusIcon ? <CustomImage source={statusIcon} style={styles.Icon} pointerEvents={'none'} /> : null}
       {!!badgeData.title && <CustomFastText style={[styles.Badge, badgeData.style]} numberOfLines={1}>{badgeData.title}</CustomFastText>}
       {isNoteVisible

@@ -679,6 +679,7 @@ export const images = {
   'image_winner_background': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-winner/assets/background.webp')),
   'image-tutorial-seat-background': getSource(require('../../screens/poker-tables/poker-table-view-tutorial/blocks/block-player/assets/tutorial-seat-background.webp')),
   'image_player_blackout': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/blackout.webp')),
+  'image_player_blackout_badge': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/blackout-badge.webp')),
   'image_player_background': getSource(require('../../screens/poker-tables/poker-table-view/blocks/block-player/assets/player.webp')),
 
   'image_nps_bottom_icon': getSource(require('../../components/navigation/tab-bar-icon-nps/assets/nps-bottom-icon.png')),

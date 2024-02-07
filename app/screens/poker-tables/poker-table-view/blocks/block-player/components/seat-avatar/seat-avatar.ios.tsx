@@ -1,8 +1,8 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
-import Animated, { Easing, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { interpolate, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 
 import { CustomImage } from '@components'
-import { animateTiming, getAvatarIcon, images } from '@utils'
+import { getAvatarIcon, images } from '@utils'
 import { styles } from './seat-avatar.styles'
 import { useStores } from '@models'
 import { DURATION_BLOCKS } from '../../../../poker-table-view.config'
@@ -46,8 +46,9 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
   }).current
 
   const flip = useRef(() => {
-    flipProgress.value = 0
-    animateTiming(flipProgress, 1, { duration: DURATION_BLOCKS.PLAYER_AVATAR_FLIP, easing: Easing.linear })
+    flipProgress.value = withTiming(1, { duration: DURATION_BLOCKS.PLAYER_AVATAR_FLIP }, () => {
+      flipProgress.value = 0
+    })
   }).current
 
   useImperativeHandle(ref, () => ({ flip, setAvatar, setLbRank, getLbRank }))
