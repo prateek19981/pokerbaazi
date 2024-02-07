@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { View, ScrollView, ActivityIndicator } from 'react-native'
 import { useStores } from '@models'
@@ -53,7 +53,15 @@ export const BadBeatCounter: React.FC<BadBeatCounterProps> = observer(() => {
     isUserBadBeatAvailable,
   } = store.BadBeatCounterStore
 
-  const { badBeatGuide, badBeatGuideModalMaxCount, minimumNumOfShowdown = 10 } = store.AppStaticConfigStore.badBeatCounterConfig
+  const { badBeatGuide, badBeatGuideModalMaxCount } = store.AppStaticConfigStore.badBeatCounterConfig
+
+  const runMeterFilters = useMemo(() => {
+    return store.AppStaticConfigStore.badBeatCounterConfig?.runMeterFilters || []
+  }, [])
+
+  const defaultHandsForRunScore = useMemo(() => {
+    return runMeterFilters[0]?.value || 10
+  }, [runMeterFilters])
 
   const [continueAnimation, setContinueAnimation] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -83,14 +91,18 @@ export const BadBeatCounter: React.FC<BadBeatCounterProps> = observer(() => {
     }
   })
 
+  const fetchBadBeatData = useRef(async (handsForRunScore) => {
+    await store.BadBeatCounterStore.fetchBadBeatData({ handsForRunScore })
+  }).current
+
   useEffect(() => {
     (async () => {
-      await store.BadBeatCounterStore.fetchBadBeatData({ handsForRunScore: minimumNumOfShowdown })
+      await fetchBadBeatData(defaultHandsForRunScore)
       setLoading(false)
       store.BadBeatCounterStore.setInitialSelectedBadBeatTypeAndList()
     })()
     return () => store.BadBeatCounterStore.resetBadBeatCounterData()
-  }, [minimumNumOfShowdown])
+  }, [defaultHandsForRunScore])
 
   useEffect(() => {
     const { badBeatPageVisitCount } = store.AppStateStore
@@ -191,7 +203,7 @@ export const BadBeatCounter: React.FC<BadBeatCounterProps> = observer(() => {
               <MyBadBeats />
             </Animated.View>
             <Animated.View style={runMeterStyle}>
-              <RunMeter />
+              <RunMeter runMeterFilters={runMeterFilters} fetchBadBeatData={fetchBadBeatData} />
             </Animated.View>
             <Animated.View style={filterStyle}>
               <BadBeatListWithHeader

@@ -23,6 +23,8 @@ import Animated, {
 } from 'react-native-reanimated'
 import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { InfoField } from '../info-field'
+import { useStores } from '@models'
+import { translate } from '@translate'
 
 const TIMING_DURATION = 600
 
@@ -41,6 +43,11 @@ const RunMeterOutputRange = [0, InitialRunMeterPosition]
 export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
 
   const { badBeatSummaryData, setIsAnimShown, isAnimShown, onInfoIconPress } = props
+
+  const store = useStores()
+  const { runMeterGuide, gameHandsForRunScore = 10 } = store.AppStaticConfigStore.badBeatCounterConfig
+  const message = runMeterGuide?.runMeterSubtitle ? String(runMeterGuide.runMeterSubtitle).replace("__HANDS_FOR_RUN_SCORE__", gameHandsForRunScore) : ""
+  const header = translate('pokerTable.bbcRunMeterHeader')
 
   const runMeterValue = useSharedValue(!isAnimShown ? 1 : badBeatSummaryData.runMeterValue)
   const runMeterScale = useSharedValue(0)
@@ -117,7 +124,7 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
           </CustomImageBackground>
         </CustomTouchableOpacity>
       </View>
-      <CustomTouchableOpacity style={styles.RunMeterProgressContainer} hitSlop={styles.RunMeterProgressHitSLop} onPress={() => { onInfoIconPress('BBCRunMeter') }}>
+      <CustomTouchableOpacity style={styles.RunMeterProgressContainer} hitSlop={styles.RunMeterProgressHitSLop} onPress={() => { onInfoIconPress('BBCRunMeter', true, { message, header }) }}>
         <InfoField fieldName={'Run Meter'} containerStyle={badBeatSummaryData.runMeterValue < 1 ? styles.RunMeterInfoLabelContainerRight : styles.RunMeterInfoLabelContainer} />
         <CustomLinearGradient colors={RunMeterColors} style={styles.RunMeterProgress} useAngle={true} angle={90} />
         <View style={styles.RunMeterNeedleContainer}>

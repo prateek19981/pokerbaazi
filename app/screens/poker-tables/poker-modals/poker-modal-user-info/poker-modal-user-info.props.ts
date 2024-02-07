@@ -62,6 +62,11 @@ export interface StatsData {
   fta: number
 }
 
+export interface InfoIconCustomData {
+  header?: string
+  message?: string
+}
+
 export interface PokerModalUserInfoProps {
   componentsRef: SharedComponentsRef
 }
@@ -198,10 +203,6 @@ export const InfoModalContentKeys = {
   'BBCSHOWDOWNHANDS': {
     header: 'accountApi.bbcShowdownHandsHeader',
     description: 'accountApi.bbcShowdownHandsMessage'
-  },
-  'BBCRUNMETER': {
-    header: 'accountApi.bbcRunMeterHeader',
-    description: 'accountApi.bbcRunMeterMessage'
   }
 }
 

@@ -1,34 +1,69 @@
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { styles } from './run-meter.styles'
 import {
-  CustomText,
   CustomImage,
-  CustomTouchableOpacity,
   CustomImageBackground,
+  CustomText,
+  CustomTouchableOpacity,
+  FilterButton,
   RunMeter as CircularRunMeter,
   RunMeterType,
 } from '@components'
-import { Device, images } from '@utils'
+import { AppHaptics, Device, images } from '@utils'
 import { translate } from '@translate'
 import { useStores } from '@models'
 import { getRunMeterData } from '../../bad-beat-counter.utils'
+import { observer } from 'mobx-react-lite'
 
-export const RunMeter: React.FC = () => {
+interface RunMeterProps {
+  runMeterFilters: any[]
+  fetchBadBeatData: FunctionType
+}
+
+export const RunMeter = observer((props: RunMeterProps) => {
   const store = useStores()
   const { runMeterStates, defaultRunMeterState, runMeterGuide } = store.AppStaticConfigStore.badBeatCounterConfig
   const { runMeterScore, setBadBeatCommonModalVisibility } = store.BadBeatCounterStore
 
-  const [currentState, setCurrentState] = useState(defaultRunMeterState)
+  const { runMeterFilters, fetchBadBeatData } = props
 
-  const onPress = () => {
-    setBadBeatCommonModalVisibility(true, runMeterGuide)
-  }
+  const [currentState, setCurrentState] = useState(defaultRunMeterState)
+  const filterButtonsRef = useRef(runMeterFilters.map(() => null)).current
+  const currentFilterSelectedIndex = useRef(0)
+  const [handsForRunScore, setHandsForRunScore] = useState(runMeterFilters[0]?.value || 10)
+  const subTitle = String(runMeterGuide?.runMeterSubtitle).replace("__HANDS_FOR_RUN_SCORE__", handsForRunScore)
+
+  const onPress = useCallback(() => {
+    const currentSelectedRunMeterGuide = { ...runMeterGuide }
+    if (currentSelectedRunMeterGuide?.descriptions) {
+      const newDescriptions = []
+      currentSelectedRunMeterGuide.descriptions.forEach(description => {
+        newDescriptions.push(String(description).replace("__HANDS_FOR_RUN_SCORE__", handsForRunScore))
+      })
+      currentSelectedRunMeterGuide.descriptions = newDescriptions
+    }
+    setBadBeatCommonModalVisibility(true, currentSelectedRunMeterGuide)
+  }, [handsForRunScore, runMeterGuide])
 
   useEffect(() => {
     setCurrentState(getRunMeterData(runMeterScore, runMeterStates, defaultRunMeterState))
   }, [])
+
+  const onFilterButtonPress = useRef(async (key: string, index: number) => {
+    if (index !== currentFilterSelectedIndex.current) {
+      store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
+      const currentIndex = currentFilterSelectedIndex.current
+      await Promise.all([
+        filterButtonsRef[currentIndex]?.toggleFilter(0),
+        filterButtonsRef[index]?.toggleFilter(1)
+      ])
+      fetchBadBeatData(runMeterFilters[index].value || 10)
+      currentFilterSelectedIndex.current = index
+      setHandsForRunScore(runMeterFilters[index]?.value || 10)
+    }
+  }).current
 
   return (
     <View testID="run_meter_whole">
@@ -39,7 +74,25 @@ export const RunMeter: React.FC = () => {
             <CustomImage style={styles.Icon} source={images['image_run_meter_icon']} resizeMode={'contain'} />
           </CustomTouchableOpacity>
         </View>
-        {!!runMeterGuide?.runMeterSubtitle && <CustomText style={styles.RunMeterHint}>{`${runMeterGuide?.runMeterSubtitle}`} </CustomText>}
+        {subTitle ? <CustomText style={styles.RunMeterHint}>{`${subTitle}`} </CustomText> : null}
+        {runMeterFilters?.length
+          ? <View style={styles.FiltersContainer}>
+              {runMeterFilters.map(({ title, key }, index) => (
+                <FilterButton
+                  ref={(ref) => (filterButtonsRef[index] = ref)}
+                  key={'button-' + index}
+                  title={title}
+                  filterKey={key}
+                  onPress={() => onFilterButtonPress(key, index)}
+                  totalFilterCount={0}
+                  iconPosition={'right'}
+                  isForceDark={true}
+                  isInitialSelected={index === currentFilterSelectedIndex.current}
+                  rightIconName={'tick'}
+                />
+              ))}
+            </View>
+          : null}
       </View>
       <View style={styles.Container}>
         <CircularRunMeter
@@ -55,4 +108,4 @@ export const RunMeter: React.FC = () => {
       </View>
     </View>
   )
-}
+})

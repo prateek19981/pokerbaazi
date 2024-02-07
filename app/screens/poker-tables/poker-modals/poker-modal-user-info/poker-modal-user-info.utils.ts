@@ -58,12 +58,12 @@ export const PokerModalUserInfoUtils = {
     } as CareerData
   },
 
-  getBadBeatSummary: async (userIds: Array<any>, bbcStore: any): Promise<BadBeatSummaryData> => {
+  getBadBeatSummary: async (userIds: Array<any>, bbcStore: any, gameHandsForRunScore = 10): Promise<BadBeatSummaryData> => {
     if (!userIds.length) {
       return InitialBadBeatSummaryData
     }
 
-    const badBeatSummaryData = await bbcStore.getBadBeatSummaryData(userIds)
+    const badBeatSummaryData = await bbcStore.getBadBeatSummaryData(userIds, gameHandsForRunScore)
 
     const data = badBeatSummaryData?.[userIds[0]] || {}
 

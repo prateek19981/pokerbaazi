@@ -51,4 +51,9 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.black60D,
     paddingVertical: 24 * Device.tableScale,
   },
+
+  FiltersContainer: {
+    flexDirection: 'row',
+    marginTop: 10,
+  }
 })

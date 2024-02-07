@@ -26,7 +26,7 @@ const badBeatCounterActions = (self) => ({
     }
   }),
 
-  getBadBeatSummaryData: flow(function* (userIds: number[]) {
+  getBadBeatSummaryData: flow(function* (userIds: number[], handsForRunScore = 10) {
     try {
       const userIdsParam = userIds.filter((userId) => {
         let dataRequired = false
@@ -35,7 +35,7 @@ const badBeatCounterActions = (self) => ({
         return dataRequired
       })
 
-      const params = { userIds: userIdsParam }
+      const params = { user_ids: userIdsParam, hands_count_for_run_score: handsForRunScore }
 
       if (userIdsParam.length) {
         const response = yield Api.getBadBeatSummary(params)

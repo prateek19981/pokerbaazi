@@ -8,6 +8,7 @@ import { ModalType, SwipeModal } from '@components'
 import {
   BadBeatSummaryData,
   CareerData,
+  InfoIconCustomData,
   InfoModalContentKeys,
   InitialBadBeatSummaryData,
   InitialCareerData,
@@ -44,6 +45,8 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const store = useStores()
   const navigation = useNavigation()
 
+  const { gameHandsForRunScore = 10 } = store.AppStaticConfigStore.badBeatCounterConfig
+
   const userInfoModalRef = useRef(null)
   const playerStatsRef = useRef<PlayerStatsRef>(null)
 
@@ -75,7 +78,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   }).current
 
   const getGameBBCData = useRef(async (userIds: Array<any>) => {
-    const badBeatSummary = await PokerModalUserInfoUtils.getBadBeatSummary(userIds, store.BadBeatCounterStore)
+    const badBeatSummary = await PokerModalUserInfoUtils.getBadBeatSummary(userIds, store.BadBeatCounterStore, gameHandsForRunScore)
     setBadBeatSummaryData(badBeatSummary)
     setPlayerInfoModalData({ ...playerInfoModalDataRef.current, runMeterValue: badBeatSummary.runMeterValue })
   }).current
@@ -172,14 +175,21 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     })
   }).current
 
-  const onInfoIconPress = useRef((field) => {
-    field = field.toUpperCase()
-    const { header = '', description = '' } = InfoModalContentKeys[field] || {}
-    if (header && description) {
+  const onInfoIconPress = useRef((field, isCustomText = false, customData: InfoIconCustomData = null) => {
+    if (customData && customData.message) {
       componentsRef.commonModal?.current?.show({
-        message: translate(description).replaceAll('**', ''),
-        header: translate(header)
+        message: customData.message,
+        header: customData.header || ""
       })
+    } else {
+      field = field.toUpperCase()
+      const { header = '', description = '' } = InfoModalContentKeys[field] || {}
+      if (header && description) {
+        componentsRef.commonModal?.current?.show({
+          message: translate(description).replaceAll('**', ''),
+          header: translate(header)
+        })
+      }
     }
   }).current
 

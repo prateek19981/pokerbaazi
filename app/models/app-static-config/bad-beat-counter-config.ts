@@ -1,6 +1,10 @@
 export const badBeatCounterConfig = {
-  // NOTE: Please change runMeterGuide description and runMeterSubtitle when updating the below key
-  minimumNumOfShowdown: 10,
+  gameHandsForRunScore: 10,
+  runMeterFilters: [
+    { title: '10 Hands', key: '10-hands', value: 10 },
+    { title: '25 Hands', key: '25-hands', value: 25 },
+    { title: '100 Hands', key: '100-hands', value: 100 }
+  ],
   badBeatGuideModalMaxCount: 2,
   myBadBeatBackgroundVideoUri: 'https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/bad-beat-bg-2.mp4',
   badBeatFiltersVideoUri: 'https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/bad-beat-bg-1.mp4',
@@ -17,9 +21,9 @@ export const badBeatCounterConfig = {
   runMeterGuide: {
     thumbnail: 'image_run_meter_video_thumbnail',
     descriptions: [
-      'Run Meter analyzes your hands allowing you to assess your performance in the hands you went all-in against other players in your last 10 showdowns',
+      'Run Meter analyzes your hands allowing you to assess your performance in the hands you went all-in against other players in your last __HANDS_FOR_RUN_SCORE__ showdowns',
     ],
-    runMeterSubtitle: 'Run Meter reflects your performance in last 10 showdowns',
+    runMeterSubtitle: 'Run Meter reflects your performance in last __HANDS_FOR_RUN_SCORE__ showdowns',
     videoUrl: 'https://web.pokerbaazicdn.com/app/bad-beat/bad-beat-run-meter.mp4',
   },
   badBeatCounterFaq: [

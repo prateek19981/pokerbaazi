@@ -1,7 +1,7 @@
 import React, { forwardRef, useEffect, useImperativeHandle, useRef } from 'react'
 
 import { AnimationType, CustomAnimatedText, CustomImage, CustomPressable, CustomText, Icon } from '@components'
-import { useTheme } from '@theme'
+import { darkColors, useTheme } from '@theme'
 
 import { makeStyles } from './filter-buttons-new.styles'
 import LobbyFilterIcon from './assets/lobby-filter-icon.svg'
@@ -15,16 +15,32 @@ export interface ButtonChildProps {
   icon?: any
   iconStyle?: ViewStyle
   filterKey?: string
+  isForceDark?: boolean
+  isInitialSelected?: boolean
+  rightIconName?: string
 }
 
 const ANIMATION_DURATION = 200
 
 const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
-  const { onPress, title, iconPosition, totalFilterCount, icon, iconStyle, filterKey } = props
-  const { colors, isDark } = useTheme()
+  const {
+    onPress,
+    title,
+    iconPosition,
+    totalFilterCount,
+    icon,
+    iconStyle,
+    filterKey,
+    isForceDark = false,
+    isInitialSelected = false,
+    rightIconName = 'header-cross'
+  } = props
+  const { colors: themeColors, isDark: themeDark } = useTheme()
+  const colors = isForceDark ? darkColors : themeColors
+  const isDark = isForceDark || themeDark
   const styles = makeStyles(colors, isDark)
 
-  const animatedValue = useRef(new Animated.Value(0)).current
+  const animatedValue = useRef(new Animated.Value(isInitialSelected ? 1 : 0)).current
   const animatedValueRef = useRef(0)
 
   const titleColorStyle = {
@@ -122,7 +138,7 @@ const FilterButtonComponent = forwardRef((props: ButtonChildProps, ref) => {
       <CustomAnimatedText style={[styles.TableButtonTitle, titleColorStyle]}>{title}</CustomAnimatedText>
       <Animated.View style={[styles.IconContainer, iconContainerStyle]}>
         <Icon
-          name={'header-cross'}
+          name={rightIconName}
           style={styles.TableRoundButton}
           color={colors.filterCrossColor}
           size={16}

@@ -210,8 +210,6 @@
     "bbcReceivedMessage": "Hands in which you **‘LOST’** despite your opponent being less than **‘22%’** favourite",
     "bbcShowdownHandsHeader": "Showdown Counter",
     "bbcShowdownHandsMessage": "Hands in which both you and your opponents went **‘ALL-IN’** before the final (river) card",
-    "bbcRunMeterHeader": "Run Meter",
-    "bbcRunMeterMessage": "Run Meter reflects your performance in the last 10 showdowns",
     "noCareerStatisticsFoundHeader": "No Data Available",
     "noCareerStatisticsFoundMessage": "We have not recorded any of your statistics yet. Start playing cash games or tournaments and comeback later to view your statistics",
     "failedToSavePaymentDetails": "Unable to save payment details",
@@ -560,7 +558,8 @@
     "aofRule2": "If its less, we will automatically top it up from your cash balance",
     "aofRule3": "If its more, extra chips will be automatically credited to your cash balance",
     "aofRule4": "If you want to manually offload some chips then go to 'Offload Chips' option in the menu",
-    "stacksConverted": "Chips have been converted to Big Blinds. Change this by long pressing your avatar"
+    "stacksConverted": "Chips have been converted to Big Blinds. Change this by long pressing your avatar",
+    "bbcRunMeterHeader": "Run Meter"
   },
 
   "privateTable": {
@@ -1200,6 +1199,6 @@
     "errorSharing": "Oops! An error occurred while sharing. Please retry after some time.",
     "errorUnderMaintenance": "We're in maintenance mode. Try again in a bit. Thanks for your patience.",
     "errorLanguageSwitch": "Sorry, we're currently streaming in one language only.",
-    "errorPlayingVideo": "Video loading failed. Please retry." 
+    "errorPlayingVideo": "Video loading failed. Please retry."
   }
 }

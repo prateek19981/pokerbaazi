@@ -60,7 +60,7 @@ const RunMeterCircularComponent = (props: RunMeterProps) => {
   const animateNeedle = useCallback(() => {
     progressRef.current?.animate(getPercentageValue(runMeterValue), animationDuration)
     needleRotate.value = withTiming(runMeterValue, { duration: animationDuration })
-  }, [runMeterValue])
+  }, [runMeterValue, animationDuration])
 
   useEffect(() => {
     let timer = null
@@ -73,7 +73,7 @@ const RunMeterCircularComponent = (props: RunMeterProps) => {
     return () => {
       clearTimeout(timer)
     }
-  }, [delay, animateNeedle])
+  }, [delay, runMeterValue])
 
   return (
     <View style={styles.Container}>

@@ -201,13 +201,6 @@ export const PokerModalStats = memo(forwardRef((props: PokerModalStatsProps, ref
     )
   }
 
-  // const onRunMeterPress = useRef(() => {
-  //   commonModal?.current?.show({
-  //     header: translate('accountApi.bbcRunMeterHeader'),
-  //     message: translate('accountApi.bbcRunMeterMessage'),
-  //   })
-  // }).current
-
   const onInfoIconPress = useRef(() => {
     commonModal?.current?.show({
       message: translate('pokerTable.antiBankingInfo'),
