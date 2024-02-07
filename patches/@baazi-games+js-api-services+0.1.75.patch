@@ -1,3 +1,7 @@
+diff --git a/node_modules/@baazi-games/js-api-services/.DS_Store b/node_modules/@baazi-games/js-api-services/.DS_Store
+new file mode 100644
+index 0000000..42ba00a
+Binary files /dev/null and b/node_modules/@baazi-games/js-api-services/.DS_Store differ
 diff --git a/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data.ts b/node_modules/@baazi-games/js-api-services/src/api-invokes/get-poker-tv-home-data.ts
 new file mode 100644
 index 0000000..ad4ce66
@@ -278,7 +282,7 @@ index 7a59b89..1088f44 100644
    // Add cash api
    WEB_ACCOUNT_URI: 'https://qaaccount.alphabetabox.com',
 diff --git a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
-index c12630f..ba6531b 100644
+index b31da15..34a5b60 100644
 --- a/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
 +++ b/node_modules/@baazi-games/js-api-services/src/network/api-constants.ts
 @@ -208,6 +208,11 @@ export const API_PATH = {
