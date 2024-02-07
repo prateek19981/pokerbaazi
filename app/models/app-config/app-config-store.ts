@@ -42,6 +42,11 @@ const appStaticActions = (self: any) => ({
 
       if (data) {
 
+        const validBanners = Object.values(data).find((item: any) => item.length)
+        if (!validBanners) {
+          return
+        }
+
         const bannersToPreload: CustomImageSource[] = []
 
         if (data.tournamentList) self.tournamentList = getActiveBanners(data.tournamentList)
