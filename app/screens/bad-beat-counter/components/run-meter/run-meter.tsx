@@ -16,6 +16,7 @@ import { translate } from '@translate'
 import { useStores } from '@models'
 import { getRunMeterData } from '../../bad-beat-counter.utils'
 import { observer } from 'mobx-react-lite'
+import { ScrollView } from 'react-native-gesture-handler'
 
 interface RunMeterProps {
   runMeterFilters: any[]
@@ -76,7 +77,7 @@ export const RunMeter = observer((props: RunMeterProps) => {
         </View>
         {subTitle ? <CustomText style={styles.RunMeterHint}>{`${subTitle}`} </CustomText> : null}
         {runMeterFilters?.length
-          ? <View style={styles.FiltersContainer}>
+          ? <ScrollView style={styles.FiltersContainer} horizontal={true}>
               {runMeterFilters.map(({ title, key }, index) => (
                 <FilterButton
                   ref={(ref) => (filterButtonsRef[index] = ref)}
@@ -91,7 +92,7 @@ export const RunMeter = observer((props: RunMeterProps) => {
                   rightIconName={'tick'}
                 />
               ))}
-            </View>
+            </ScrollView>
           : null}
       </View>
       <View style={styles.Container}>

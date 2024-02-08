@@ -1,9 +1,9 @@
 export const badBeatCounterConfig = {
   gameHandsForRunScore: 10,
   runMeterFilters: [
-    { title: '10 Hands', key: '10-hands', value: 10 },
-    { title: '25 Hands', key: '25-hands', value: 25 },
-    { title: '100 Hands', key: '100-hands', value: 100 }
+    { title: '10 Showdowns', key: '10-showdowns', value: 10 },
+    { title: '25 Showdowns', key: '25-showdowns', value: 25 },
+    { title: '100 Showdowns', key: '100-showdowns', value: 100 }
   ],
   badBeatGuideModalMaxCount: 2,
   myBadBeatBackgroundVideoUri: 'https://pb-app-download.sgp1.digitaloceanspaces.com/assets/video/bad-beat-bg-2.mp4',
