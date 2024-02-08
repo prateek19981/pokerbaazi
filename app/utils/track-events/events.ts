@@ -407,6 +407,10 @@ export const TRACK_EVENTS = {
   // Winner-Popups events
   WINNER_HAND_STRENGTH_POPUP: 'winner_hand_strength_popup',
   WINNER_BIG_POT_POPUP: 'winner_big_pot_popup',
+  WINNER_POP_UP_TOURNAMENT: 'winner_pop_up_tournament',
+  WINNER_POP_UP_TOURNAMENT_BOUNTY: 'winner_pop_up_tournament_bounty',
+  WINNER_POP_UP_FREEROLL: 'winner_pop_up_freeroll',
+  WINNER_POP_UP_SNG: 'winner_pop_up_sng',
 
   // Hyperverge kyc event
   KYC_STARTED: 'kyc_started',

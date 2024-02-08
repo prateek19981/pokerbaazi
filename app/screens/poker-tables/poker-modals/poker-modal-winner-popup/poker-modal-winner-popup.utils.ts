@@ -37,9 +37,9 @@ export const PokerModalWinnerPopupUtils = {
     return uri
   },
 
-  download: async (store, viewShotRef, winnerData) => {
+  download: async (store, viewShotRef, event) => {
     try {
-      trackEventCleverTap(winnerData.handStrength ? TRACK_EVENTS.WINNER_HAND_STRENGTH_POPUP : TRACK_EVENTS.WINNER_BIG_POT_POPUP,
+      trackEventCleverTap(event,
         store.AuthStore, {
           action: 'saved'
         }

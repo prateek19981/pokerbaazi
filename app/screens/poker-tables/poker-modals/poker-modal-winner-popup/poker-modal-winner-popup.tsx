@@ -46,26 +46,37 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
     setWinnerData(InitialWinnerData)
   }).current
 
-  const getTrackEventName = useRef((winnerPopupType: string) => {
+  const getTrackEventName = useRef((winnerPopupType: string, isFree: boolean = false) => {
+    if (isFree) {
+      return TRACK_EVENTS.WINNER_POP_UP_FREEROLL
+    }
+
     switch (winnerPopupType) {
       case WinnerPopupType.BIG_HAND_STRENGTH:
         return TRACK_EVENTS.WINNER_HAND_STRENGTH_POPUP
       case WinnerPopupType.BIG_POT:
         return TRACK_EVENTS.WINNER_BIG_POT_POPUP
       case WinnerPopupType.TOURNAMENT_WINNER:
-        return 'TOURNAMENT'
+      case WinnerPopupType.TOURNAMENT_BUST_OUT:
+        return TRACK_EVENTS.WINNER_POP_UP_TOURNAMENT
+      case WinnerPopupType.BOUNTY_WIN:
+        return TRACK_EVENTS.WINNER_POP_UP_TOURNAMENT_BOUNTY
+      case WinnerPopupType.SIT_N_GO:
+        return TRACK_EVENTS.WINNER_POP_UP_SNG
       default:
         return ''
     }
   }).current
 
   const hide = useCallback(() => {
-    if (winnerData.winnerPopupType !== WinnerPopupType.NONE)
-      trackEventCleverTap(getTrackEventName(winnerData.winnerPopupType),
+    if (winnerData.winnerPopupType !== WinnerPopupType.NONE) {
+      const gameState = table?.c?.gameState
+      trackEventCleverTap(getTrackEventName(winnerData.winnerPopupType, gameState?.isFreeRollTourney),
         store.AuthStore, {
           action: 'closed'
         }
       )
+    }
 
     winnerModalRef.current?.hide()
   }, [winnerData])
@@ -131,11 +142,11 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   }).current
 
   const onShare = useCallback(async () => {
-    const { winAmount, ticket, isChildTournament } = winnerData
+    const { winAmount, ticket, isChildTournament, winnerPopupType } = winnerData
 
-    const eventName = winnerData.handStrength ? TRACK_EVENTS.WINNER_HAND_STRENGTH_POPUP : TRACK_EVENTS.WINNER_BIG_POT_POPUP
-    let message = ''
     const gameState = table?.c?.gameState
+    const eventName = getTrackEventName(winnerPopupType, gameState?.isFreeRollTourney)
+    let message = ''
 
     setIsSharing(true)
     const referralCode = await store.ReferralStore.fetchReferralCode()
@@ -157,7 +168,9 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   }, [winnerData, table])
 
   const onDownload = useCallback(async () => {
-    await PokerModalWinnerPopupUtils.download(store, viewShotRef, winnerData)
+    const gameState = table?.c?.gameState
+    const eventName = getTrackEventName(winnerData.winnerPopupType, gameState?.isFreeRollTourney)
+    await PokerModalWinnerPopupUtils.download(store, viewShotRef, eventName)
   }, [winnerData])
 
   const WinnerPopup = useCallback(() => {
