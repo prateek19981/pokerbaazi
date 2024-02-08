@@ -403,6 +403,7 @@ export const TRACK_EVENTS = {
   TAB_CHANGED: 'tab_changed',
   LANG_CHANGED_POKER_TV: 'lang_changed_poker_tv',
   VIEW_ALL: 'view_all',
+  VIDEO_SHARED: 'video_shared',
 
   // Winner-Popups events
   WINNER_HAND_STRENGTH_POPUP: 'winner_hand_strength_popup',

@@ -41,10 +41,16 @@ const Progress = memo((props: ProgressProps) => {
 })
 
 const DescriptionRightComponent = memo((props: DescriptionRightComponentProps) => {
-  const durationBackgroundStyle = props.durationBackgroundColor ? { backgroundColor: props.durationBackgroundColor } : {}
+  const isDescriptionBelowBigOverlay = props.isDescriptionBelowBigOverlay || false
+  const durationTextStyle = isDescriptionBelowBigOverlay ? styles.DurationBigStyle : styles.DurationStyle
+  const durationBackgroundStyle = props.durationBackgroundColor
+    ? {
+        backgroundColor: props.durationBackgroundColor
+      }
+    : {}
   return props?.duration ? (
     <CustomView style={[styles.DurationContainer, durationBackgroundStyle]}>
-      <CustomText style={styles.DurationStyle}>{props.duration}</CustomText>
+      <CustomText style={durationTextStyle}>{props.duration}</CustomText>
     </CustomView>
   ) : props?.showLive ? (
     <CustomView style={styles.LiveContainer}>
@@ -132,7 +138,7 @@ const Overlay = (props: OverlayProps & OverlayHiddenProps) => {
             <CustomText numberOfLines={2} ellipsizeMode="tail" style={[styles.TitleStyle, titleStyle]}>
               {title}
             </CustomText>
-            <DescriptionRightComponent duration={duration} numberOfVideos={numberOfVideos} showLive={showLiveIcon} durationBackgroundColor={colors.palette.gray26} />
+            <DescriptionRightComponent duration={duration} numberOfVideos={numberOfVideos} showLive={showLiveIcon} durationBackgroundColor={colors.palette.gray26} isDescriptionBelowBigOverlay={isDescriptionBelowBigOverlay} />
           </View>
         : <></>
       }

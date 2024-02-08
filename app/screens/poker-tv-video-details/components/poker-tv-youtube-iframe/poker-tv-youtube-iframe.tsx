@@ -62,7 +62,7 @@ const PokerTvPlayer = React.forwardRef((props: PokerTvYoutubeIframeProps, ref) =
               duration: eventElapsedSec
             })
             videoStaticData.finishedVideo = false
-            videoStaticData.videoDurationWatched = videoProgress
+            videoStaticData.videoDurationWatched = eventElapsedSec
             updateWatchedVideos(videoStaticData)
           }
         }

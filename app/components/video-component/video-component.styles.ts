@@ -171,6 +171,12 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
   } as TextStyle,
 
+  DurationBigStyle: {
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.palette.white,
+  } as TextStyle,
+
   DurationContainer: {
     height: 16,
     justifyContent: 'center',

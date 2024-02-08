@@ -60,7 +60,15 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   const playerRef = useRef(null)
   const navigation = useNavigation()
 
-  const { sectionId = 0, subSeriesId = 0, video, sectionTitle = '', from = POKER_VIDEO_DETAILS_FROM_TYPE.series } = props?.route?.params || {}
+  const {
+    sectionId = 0,
+    subSeriesId = 0,
+    video,
+    sectionTitle = '',
+    from = POKER_VIDEO_DETAILS_FROM_TYPE.series,
+    selectedTabSection = ''
+  } = props?.route?.params || {}
+
   const {
     id = 0,
     availableLang = '',
@@ -86,15 +94,17 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   const { appLanguage } = store.AppStateStore
   const {
     fetchSubSeriesData, videoListingData, selectedTab, postUserActivity,
-    sectionCategoriesPokerTv, sectionCategoriesLearn, clearVideoListingData
+    sectionCategoriesPokerTv, sectionCategoriesLearn, clearVideoListingData,
+    setSelectedTab
   } = store.PokerTvStore
 
   // CONTINUE WATCHING CHANGES: in case we get section id in the video, we will use that for fetching upcoming data, this is the case for continue watching.
   const subSeriesIdToUse = video.subSeriesId || subSeriesId
   const sectionIdToUse = video.seriesId || sectionId
 
+  // we dont get section title, on home -> banner video item , so fetching it from our locally saved section map.
+  // This means when this screen is opened from a deeplink  section title will most probably be empty.
   const sectionCategories = selectedTab === POKER_TV_TABS.pokerTv.name ? sectionCategoriesPokerTv : sectionCategoriesLearn
-
   const sectionData = sectionCategories instanceof Map ? sectionCategories?.get(sectionIdToUse) : {}
   const sectionTitleToUse = sectionData?.title || sectionTitle
 
@@ -119,6 +129,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
       sectionId: sectionIdToUse,
       subSeriesId: subSeriesIdToUse,
       sectionTitle: sectionTitleToUse,
+      selectedTabSection: selectedTab,
       from: from,
       video: {
         id,
@@ -163,6 +174,11 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
       setIsShareModalOpen(true)
       await RNShare.open(shareOptions)
       setIsShareModalOpen(false)
+      trackEventCleverTap(TRACK_EVENTS.VIDEO_SHARED, store.AuthStore, {
+        series_name: sectionTitleToUse,
+        subseries_id: subSeriesIdToUse,
+        video_name: title,
+      })
     } catch (error) {
       store.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.ERROR,
@@ -261,7 +277,13 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     }
   }, [])
 
-  useEffect (() => {
+  // this effect is needed to setselected tabs for deeplink case. or mixed data will get populated in continue watching section.
+  useEffect(() => {
+    (selectedTabSection === POKER_TV_TABS.pokerTv.name && selectedTab !== POKER_TV_TABS.pokerTv.name) && setSelectedTab(POKER_TV_TABS.pokerTv.name)
+    (selectedTabSection === POKER_TV_TABS.learn.name && selectedTab !== POKER_TV_TABS.learn.name) && setSelectedTab(POKER_TV_TABS.learn.name)
+  }, [selectedTabSection])
+
+  useEffect(() => {
 
     if (!store.isLobbyConnected || store.isAppMinimized || isShareModalOpen) {
       setPlay(false)

@@ -21,6 +21,14 @@ export enum POKER_TV_BANNER_CONTENT_TYPE {
   series = 'series'
 }
 
+/**
+this enum is used for poker video player detail screen.
+this dictates wether user is coming in normal flow,
+like from home with video tap, or from listing on video tap. (POKER_VIDEO_DETAILS_FROM_TYPE.series)
+and other flow like from banners, (POKER_VIDEO_DETAILS_FROM_TYPE.other)
+deeplink will have the same flow as of shared screen.
+based on which we are suppressing some functionality.
+*/
 export enum POKER_VIDEO_DETAILS_FROM_TYPE {
   series = 'series',
   other = 'other'

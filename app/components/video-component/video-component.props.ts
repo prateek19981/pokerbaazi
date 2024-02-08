@@ -49,6 +49,7 @@ export interface DescriptionRightComponentProps {
   durationBackgroundColor: string
   numberOfVideos: string
   showLive: boolean
+  isDescriptionBelowBigOverlay?: boolean
 }
 
 /** progressValue from 0-100 */
