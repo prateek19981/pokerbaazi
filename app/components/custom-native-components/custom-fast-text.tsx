@@ -1,7 +1,18 @@
-import { Text } from 'react-native-fast-text'
+import { Text, FastTextProps } from 'react-native-fast-text'
+import React from 'react'
+import { StyleSheet } from 'react-native'
+import { fonts } from '@theme'
 
 Text.defaultProps = Text.defaultProps || {}
-Text.defaultProps.maxFontSizeMultiplier = 1
 Text.defaultProps.allowFontScaling = false
 
-export const CustomFastText = Text
+const styles = StyleSheet.create({
+  Default: {
+    fontFamily: fonts.regular,
+  },
+})
+
+export const CustomFastText = (props: FastTextProps) => {
+  const { style, ...rest } = props
+  return <Text style={[styles.Default, style]} {...rest} />
+}

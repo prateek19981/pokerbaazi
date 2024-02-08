@@ -5,7 +5,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SectionMainTitle: {
     fontSize: 18,
     marginHorizontal: 16,
-    // fontFamily: fonts.semibold,
+    fontFamily: fonts.medium,
     fontWeight: '600',
     color: colors.palette.blue67
   } as TextStyle,
