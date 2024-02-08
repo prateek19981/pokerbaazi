@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { memo, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
@@ -9,7 +9,7 @@ import { translate } from '@translate'
 import { images, PLOTLINE_EVENTS, TRACK_EVENTS, trackEventCleverTapWithJustExtraParams, trackPlotlineEvent } from '@utils'
 import { Sentry } from '@baazi-games/rn-services-sentry'
 import { useNavigation } from '@react-navigation/native'
-import { AnimatedNumberWithImagesComponent } from '../animated-numbers-with-images'
+import { AnimatedNumberWithImages } from '../animated-numbers-with-images'
 import { GIVEN_NUMBER_IMAGES, RECIEVED_NUMBER_IMAGES } from '../../bad-beat-counter.constants'
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { BadBeatType } from '../bad-beat-hand-list-header/bad-beat-hand-list-header'
@@ -18,7 +18,7 @@ import { parseBool } from '@baazi-games/js-common-utils'
 
 interface MyBadBeatProps {}
 
-const UnlockAnimationLottieView = ({ onLottiePlayed, totalBadBeatsGiven, totalBadBeatsReceived }) => {
+const UnlockAnimationLottieViewComponent = ({ onLottiePlayed, totalBadBeatsGiven, totalBadBeatsReceived }) => {
   const shouldAutoPlayLottie = parseBool(totalBadBeatsGiven || totalBadBeatsReceived)
 
   const textFadeOutValue = useSharedValue(1, true)
@@ -54,7 +54,9 @@ const UnlockAnimationLottieView = ({ onLottiePlayed, totalBadBeatsGiven, totalBa
   )
 }
 
-export const MyBadBeats: React.FC<MyBadBeatProps> = observer(() => {
+const UnlockAnimationLottieView = memo(UnlockAnimationLottieViewComponent)
+
+const MyBadBeatsComponent: React.FC<MyBadBeatProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
   const videoRef = useRef(null)
@@ -78,10 +80,10 @@ export const MyBadBeats: React.FC<MyBadBeatProps> = observer(() => {
       badBeatType,
     })
   }
-  const onLottiePlayed = () => {
+  const onLottiePlayed = useRef(() => {
     store.AppStateStore.setIsBadBeatsUnlocked(true)
     trackPlotlineEvent(PLOTLINE_EVENTS.MY_BAD_BEATS_UNLOCKED)
-  }
+  }).current
 
   return store.AppStateStore.isBadBeatsUnlocked ? (
     <CustomImageBackground source={images['image_my_bad_beats_bg']} style={styles.Container} resizeMode={'contain'}>
@@ -102,10 +104,10 @@ export const MyBadBeats: React.FC<MyBadBeatProps> = observer(() => {
       />
       )}
       <View style={styles.GivenNumbersContainer}>
-        <AnimatedNumberWithImagesComponent prevValue={0} value={totalBadBeatsGiven} height={47} numberImages={GIVEN_NUMBER_IMAGES} />
+        <AnimatedNumberWithImages prevValue={0} value={totalBadBeatsGiven} height={47} numberImages={GIVEN_NUMBER_IMAGES} />
       </View>
       <View style={styles.ReceivedNumbersContainer}>
-        <AnimatedNumberWithImagesComponent prevValue={0} value={totalBadBeatsReceived} height={47} numberImages={RECIEVED_NUMBER_IMAGES} />
+        <AnimatedNumberWithImages prevValue={0} value={totalBadBeatsReceived} height={47} numberImages={RECIEVED_NUMBER_IMAGES} />
       </View>
       <CustomTouchableOpacity activeOpacity={0.7} style={styles.ViewAllGivenContainer} onPress={() => handleViewAllBadBeatsPress('given')}>
         <CustomText style={styles.ViewAllText}>{translate('badBeatCounter.viewAll')}</CustomText>
@@ -128,3 +130,5 @@ export const MyBadBeats: React.FC<MyBadBeatProps> = observer(() => {
     />
   )
 })
+
+export const MyBadBeats = memo(MyBadBeatsComponent)

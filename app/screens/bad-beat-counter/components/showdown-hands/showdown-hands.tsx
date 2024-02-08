@@ -1,4 +1,4 @@
-import { FunctionComponent, useEffect, useMemo } from 'react'
+import { FunctionComponent, memo, useMemo } from 'react'
 import { View } from 'react-native'
 import React, { observer } from 'mobx-react-lite'
 import { styles } from './showdown-hands.styles'
@@ -10,14 +10,11 @@ import { useStores } from '@models'
 import { TEXT_SIZE_THRESHOLD } from '@constants'
 
 interface BadBeatShowdownHandsProps {
-  handleContinueAnimation?: () => void
 }
 
-export const BadBeatShowdownHands: FunctionComponent<BadBeatShowdownHandsProps> = observer((props) => {
+const BadBeatShowdownHandsComponent: FunctionComponent<BadBeatShowdownHandsProps> = observer((props) => {
   const store = useStores()
   const { totalShowdownHands, badBeatCommonModalVisibility } = store.BadBeatCounterStore
-
-  const { handleContinueAnimation } = props
 
   const rotateStyle = useMemo(() => {
     return {
@@ -43,12 +40,6 @@ export const BadBeatShowdownHands: FunctionComponent<BadBeatShowdownHandsProps> 
     }
   }, [badBeatCommonModalVisibility.visible])
 
-  useEffect(() => {
-    if (!badBeatCommonModalVisibility.visible) {
-      handleContinueAnimation?.()
-    }
-  }, [badBeatCommonModalVisibility])
-
   return (
       <View style={styles.Container} testID="showdown_hands">
         <CustomImageBackground style={styles.ImgBackgroundPattern} resizeMode={'cover'} source={images['image_background_pattern']} />
@@ -67,3 +58,5 @@ export const BadBeatShowdownHands: FunctionComponent<BadBeatShowdownHandsProps> 
       </View>
   )
 })
+
+export const BadBeatShowdownHands = memo(BadBeatShowdownHandsComponent)

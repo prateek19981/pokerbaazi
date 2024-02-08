@@ -28,7 +28,7 @@ const getPercentageValue = (runMeterValue: number) => {
 }
 
 const RunMeterCircularComponent = (props: RunMeterProps) => {
-  const { runMeterValue = 1, width = 300, animationDuration = AnimDuration, delay } = props
+  const { runMeterValue = 1, width = 300, animationDuration = AnimDuration } = props
 
   const progressRef = useRef<CircularProgressRef>(null)
   const needleRotate = useSharedValue<number>(0, true)
@@ -63,17 +63,8 @@ const RunMeterCircularComponent = (props: RunMeterProps) => {
   }, [runMeterValue, animationDuration])
 
   useEffect(() => {
-    let timer = null
-    if (delay) {
-      timer = setTimeout(animateNeedle, delay)
-    } else {
-      animateNeedle()
-    }
-
-    return () => {
-      clearTimeout(timer)
-    }
-  }, [delay, runMeterValue])
+    animateNeedle()
+  }, [runMeterValue])
 
   return (
     <View style={styles.Container}>

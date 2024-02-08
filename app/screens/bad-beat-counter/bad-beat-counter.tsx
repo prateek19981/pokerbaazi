@@ -1,17 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
-import { View, ScrollView, ActivityIndicator } from 'react-native'
+import { ActivityIndicator, View } from 'react-native'
 import { useStores } from '@models'
-import Animated, { Easing, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming } from '@baazi-games/rn-utils-reanimated'
 import { styles } from './bad-beat-counter.styles'
-import { CustomText, CustomView, Icon, ScreenHeader, Tooltip } from '@components'
-import { BadBeatCommonModal, BadBeatFaq, BadBeatShowdownHands, MyBadBeats, RunMeter, BadBeatListWithHeader } from './components'
+import { CustomText, CustomView, Icon, ReanimatedScrollView, ScreenHeader, Tooltip } from '@components'
+import { BadBeatCommonModal, BadBeatFaq, BadBeatListWithHeader, BadBeatShowdownHands, MyBadBeats, RunMeter } from './components'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { useNavigation } from '@react-navigation/native'
 import { badBeatCounterToolTipProps } from '@constants'
 import { TRACK_EVENTS, trackEventCleverTap, trackEventCleverTapWithJustExtraParams } from '@utils'
+import { FadeInDown } from 'react-native-reanimated'
 
 const renderToolTip = (store: any) => {
   trackEventCleverTapWithJustExtraParams(
@@ -34,10 +33,6 @@ interface BadBeatCounterProps {}
 export const BadBeatCounter: React.FC<BadBeatCounterProps> = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
-  const myBadBeatsOpacity = useSharedValue(0)
-  const runMeterOpacity = useSharedValue(0)
-  const faqOpacity = useSharedValue(0)
-  const filtersOpacity = useSharedValue(0)
   const scrollViewRef = useRef(null)
   const faqRef = useRef({
     value: null,
@@ -63,33 +58,8 @@ export const BadBeatCounter: React.FC<BadBeatCounterProps> = observer(() => {
     return runMeterFilters[0]?.value || 10
   }, [runMeterFilters])
 
-  const [continueAnimation, setContinueAnimation] = useState(false)
   const [loading, setLoading] = useState(true)
   const [activeIndex, setActiveIndex] = useState(-1)
-
-  const myBadBeatStyle = useAnimatedStyle(() => {
-    return {
-      opacity: myBadBeatsOpacity.value,
-    }
-  })
-
-  const runMeterStyle = useAnimatedStyle(() => {
-    return {
-      opacity: runMeterOpacity.value,
-    }
-  })
-
-  const faqStyle = useAnimatedStyle(() => {
-    return {
-      opacity: faqOpacity.value,
-    }
-  })
-
-  const filterStyle = useAnimatedStyle(() => {
-    return {
-      opacity: filtersOpacity.value,
-    }
-  })
 
   const fetchBadBeatData = useRef(async (handsForRunScore) => {
     await store.BadBeatCounterStore.fetchBadBeatData({ handsForRunScore })
@@ -112,25 +82,10 @@ export const BadBeatCounter: React.FC<BadBeatCounterProps> = observer(() => {
     }
   }, [])
 
-  useEffect(() => {
-    (async () => {
-      if (continueAnimation) {
-        await animateTiming(myBadBeatsOpacity, 1, { duration: 500, easing: Easing.linear })
-        await animateTiming(runMeterOpacity, 1, { duration: 500, easing: Easing.linear })
-        await animateTiming(filtersOpacity, 1, { duration: 500, easing: Easing.linear })
-        await animateTiming(faqOpacity, 1, { duration: 500, easing: Easing.linear })
-      }
-    })()
-  }, [continueAnimation])
-
   const handlePressBadBeatInfoIcon = useRef(() => {
     trackEventCleverTap(TRACK_EVENTS.BAD_BEAT_QUESTION_ICON_CLICKED, store.AuthStore, {}, true)
     setBadBeatCommonModalVisibility(true, badBeatGuide)
   }).current
-
-  const handleContinueAnimation = () => {
-    setContinueAnimation(true)
-  }
 
   const handleViewAllBadBeatsPress = () => {
     navigation.navigate('MyBadBeatList', {
@@ -164,14 +119,15 @@ export const BadBeatCounter: React.FC<BadBeatCounterProps> = observer(() => {
         {loading ? (
           <ActivityIndicator size={'large'} color={colors.palette.white} />
         ) : (
-          <ScrollView
+          <ReanimatedScrollView
             ref={scrollViewRef}
+            entering={FadeInDown}
             showsVerticalScrollIndicator={false}
             scrollEventThrottle={1}
             contentContainerStyle={styles.Padding}
           >
-            <BadBeatShowdownHands handleContinueAnimation={handleContinueAnimation} />
-            <Animated.View style={myBadBeatStyle} testID={store.AppStateStore.isBadBeatsUnlocked ? 'my_bbc' : undefined}>
+            <BadBeatShowdownHands />
+            <View testID={store.AppStateStore.isBadBeatsUnlocked ? 'my_bbc' : undefined}>
               <View style={styles.BadBeatTitleContainer}>
                 <View style={styles.ToolTipContainers}>
                   <CustomText style={styles.Title} testID="bad_beat_counter_text">
@@ -201,11 +157,9 @@ export const BadBeatCounter: React.FC<BadBeatCounterProps> = observer(() => {
                 </CustomText>
               </View>
               <MyBadBeats />
-            </Animated.View>
-            <Animated.View style={runMeterStyle}>
-              <RunMeter runMeterFilters={runMeterFilters} fetchBadBeatData={fetchBadBeatData} />
-            </Animated.View>
-            <Animated.View style={filterStyle}>
+            </View>
+            <RunMeter runMeterFilters={runMeterFilters} fetchBadBeatData={fetchBadBeatData} />
+            <View>
               <BadBeatListWithHeader
                 listData={isUserBadBeatAvailable ? selectedBadBeatList : recentPlatformBadBeats}
                 headerTitle={isUserBadBeatAvailable ? translate('badBeatCounter.myBadBeats') : translate('badBeatCounter.platformBadBeats')}
@@ -223,11 +177,11 @@ export const BadBeatCounter: React.FC<BadBeatCounterProps> = observer(() => {
                   headerTitle={translate('badBeatCounter.platformBadBeats')}
                 />
               )}
-            </Animated.View>
-            <Animated.View style={faqStyle} onLayout={handleLayout}>
+            </View>
+            <View onLayout={handleLayout}>
               <BadBeatFaq activeIndex={activeIndex} />
-            </Animated.View>
-          </ScrollView>
+            </View>
+          </ReanimatedScrollView>
         )}
       </View>
     </>

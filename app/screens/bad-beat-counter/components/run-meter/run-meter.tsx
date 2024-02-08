@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 
 import { styles } from './run-meter.styles'
@@ -23,7 +23,7 @@ interface RunMeterProps {
   fetchBadBeatData: FunctionType
 }
 
-export const RunMeter = observer((props: RunMeterProps) => {
+const RunMeterComponent = observer((props: RunMeterProps) => {
   const store = useStores()
   const { runMeterStates, defaultRunMeterState, runMeterGuide } = store.AppStaticConfigStore.badBeatCounterConfig
   const { runMeterScore, setBadBeatCommonModalVisibility } = store.BadBeatCounterStore
@@ -100,8 +100,7 @@ export const RunMeter = observer((props: RunMeterProps) => {
           type={RunMeterType.Circular}
           runMeterValue={runMeterScore}
           width={Device.screenWidth - 70}
-          animationDuration={600}
-          delay={1000}
+          animationDuration={1000}
         />
         <CustomImageBackground style={styles.RunMeterTextBackground} resizeMode={'contain'} source={images['image_run_meter_text_bg']}>
           <CustomText style={styles.RunMeterText}>{currentState.runMeterText}</CustomText>
@@ -110,3 +109,5 @@ export const RunMeter = observer((props: RunMeterProps) => {
     </View>
   )
 })
+
+export const RunMeter = memo(RunMeterComponent)

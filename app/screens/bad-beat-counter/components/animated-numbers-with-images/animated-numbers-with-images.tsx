@@ -1,7 +1,5 @@
-import React, { useEffect, useState } from 'react'
-import { View, Animated, TextStyle, ViewStyle } from 'react-native'
-
-import { useTheme } from '@theme'
+import React, { memo, useCallback, useEffect, useState } from 'react'
+import { Animated, TextStyle, View, ViewStyle } from 'react-native'
 
 import { styles } from './animated-numbers-with-images.styles'
 import { images } from '@utils'
@@ -19,17 +17,20 @@ interface AnimatedNumberProps {
   onAnimationFinished?: () => void
 }
 
-const NumberElement = ({
-  value,
-  height,
-  numberStyle,
-  duration,
-  onAnimationFinished,
-  numberImages = [],
-  newValueUpdated,
-  setNewValueUpdated,
-  prevValue,
-}) => {
+const NumberElement = memo((props: any) => {
+
+  const {
+    value,
+    height,
+    numberStyle,
+    duration,
+    onAnimationFinished,
+    numberImages = [],
+    newValueUpdated,
+    setNewValueUpdated,
+    prevValue,
+  } = props
+
   const animatedValue = new Animated.Value(newValueUpdated ? +prevValue : 0)
   const animatedStyle = {
     height,
@@ -59,39 +60,39 @@ const NumberElement = ({
       ))}
     </Animated.View>
   )
+})
+
+/**
+ * Initial duration is 0 - For animating number to its previous value
+ * Duration is set to 1200 - if difference of previous and next number is greater than 10
+ * Duration is set to 900 - if difference is previous and next number greater than 10
+ */
+const getAnimationDuration = (value, prevValue) => {
+  let duration: number
+  if (value - prevValue > 10) {
+    duration = 1200
+  } else {
+    duration = 900
+  }
+  return duration
 }
 
-export const AnimatedNumberWithImagesComponent = (props: AnimatedNumberProps) => {
+const AnimatedNumberWithImagesComponent = (props: AnimatedNumberProps) => {
   const { value, prevValue, height, containerStyle, numberStyle, numberImages } = props
+
+  const [newValueUpdated, setNewValueUpdated] = useState(false)
 
   const newValueArray = String(value).split('')
   const prevValueArray = String(prevValue).split('')
+
   const [valuesArray, setValuesArray] = useState(prevValueArray)
-  const [newValueUpdated, setNewValueUpdated] = useState(false)
 
   const finalHeight = height || containerStyle?.height || 50
 
   // After previous number is shown to the user, we are updating it to new number to show the change in number animation
-  const onNumberUpdated = () => {
-    setTimeout(() => {
-      setValuesArray(newValueArray)
-    }, 1500)
-  }
-
-  /**
-   * Initial duration is 0 - For animating number to its previous value
-   * Duration is set to 1200 - if difference of previous and next number is greater than 10
-   * Duration is set to 900 - if difference is previous and next number greater than 10
-   */
-  const getAnimationDuration = () => {
-    let duration = 0
-    if (value - prevValue > 10) {
-      duration = 1200
-    } else {
-      duration = 900
-    }
-    return duration
-  }
+  const onNumberUpdated = useCallback(() => {
+    setTimeout(() => { setValuesArray(newValueArray) }, 1500)
+  }, [newValueArray])
 
   return (
     <View style={[styles.Container, containerStyle, { height: finalHeight }]}>
@@ -102,7 +103,7 @@ export const AnimatedNumberWithImagesComponent = (props: AnimatedNumberProps) =>
             value={item}
             height={finalHeight}
             numberStyle={numberStyle}
-            duration={getAnimationDuration()}
+            duration={getAnimationDuration(value, prevValue)}
             numberImages={numberImages}
             newValueUpdated={newValueUpdated}
             setNewValueUpdated={setNewValueUpdated}
@@ -114,3 +115,5 @@ export const AnimatedNumberWithImagesComponent = (props: AnimatedNumberProps) =>
     </View>
   )
 }
+
+export const AnimatedNumberWithImages = memo(AnimatedNumberWithImagesComponent)
