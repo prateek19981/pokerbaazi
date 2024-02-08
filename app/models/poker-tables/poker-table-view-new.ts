@@ -237,19 +237,27 @@ const pokerTableModelHooks = (self) => ({
 
   disconnectedListener: flow(function*(reason) {
     if (isAlive(self)) {
-      Logger.log(`Disconnected listener ${self.serverAddress} - ${reason}`)
-      self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
-      if (reason !== "reconnect") {
-        self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(true)
-        self.connector.connected = false
-        !self.isZoom && self.connector.onReconnect()
-      } else {
-        const refreshToken = yield shouldRefreshToken()
-        const firebaseIdToken = yield getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
-        if (refreshToken)ApiService.getInstance().setAuthToken(firebaseIdToken)
-        if (firebaseIdToken) {
-          self.connector.initSFS(self.AuthStore.userNickname, firebaseIdToken)
+      try {
+        Logger.log(`Disconnected listener ${self.serverAddress} - ${reason}`)
+        self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
+        if (reason !== "reconnect") {
+          self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(true)
+          self.connector.connected = false
+          !self.isZoom && self.connector.onReconnect()
+        } else {
+          Logger.log(`Going to refresh token`)
+          const refreshToken = yield shouldRefreshToken()
+          Logger.log(`Is token refreshing`, refreshToken)
+          const firebaseIdToken = yield getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
+          Logger.log(`Firebase token value - `, firebaseIdToken)
+          if (refreshToken) ApiService.getInstance().setAuthToken(firebaseIdToken)
+          if (firebaseIdToken) {
+            Logger.log(`Going to connect again with new firebaseIdToken, does connector exist? -`, !!self.connector)
+            self.connector.initSFS(self.rootStore.AuthStore.userNickname, firebaseIdToken, true)
+          }
         }
+      } catch (e) {
+        Logger.error(JSON.stringify(e), 'Disconnected Listener error')
       }
     }
   }),

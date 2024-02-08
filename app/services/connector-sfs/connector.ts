@@ -603,9 +603,11 @@ export class SfsConnector extends SfSBaseConnector {
     return this.connected
   }
 
-  async initSFS(username?, firebaseToken?) {
+  async initSFS(username?, firebaseToken?, forceConnect = false) {
     if (firebaseToken && username) {
-      if (firebaseToken === sfsLoginDetails.firebaseToken && this.willReconnect) {
+      // TODO [Bhavya] - Check if this case is still valid
+      // limit no of attempt for this particular case
+      if (firebaseToken === sfsLoginDetails.firebaseToken && this.willReconnect && !forceConnect) {
         this.willReconnect = false
         this.disconnect()
         return
