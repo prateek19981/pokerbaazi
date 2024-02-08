@@ -5,7 +5,7 @@ import { EarningTileProps } from '../../types'
 import { styles } from './earning-tile.styles'
 import { CustomText } from '@components'
 
-export const EarningTile: React.FC<EarningTileProps> = ({ title, amount }) => (
+export const EarningTile: React.FC<EarningTileProps> = ({ title, amount = 0 }) => (
   <View style={styles.Container}>
     <CustomText style={styles.Amount}>₹{addCommasToNumber(amount)}</CustomText>
     <View style={styles.FlexRow}>

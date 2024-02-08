@@ -88,6 +88,7 @@ export const Lotties = {
   LeaderboardGoldMedal: require('./dot-lottie/leaderboard/leaderboard-gold-medal.lottie'),
   LeaderboardSilverMedal: require('./dot-lottie/leaderboard/leaderboard-silver-medal.lottie'),
   LeaderboardBronzeMedal: require('./dot-lottie/leaderboard/leaderboard-bronze-medal.lottie'),
+  LeaderboardRupee: require('./dot-lottie/leaderboard/leaderboard-rupee.lottie'),
 
   /** Personalised Target */
   PTargetCongrats: require('./dot-lottie/ptarget/ptarget-congrats.lottie'),

@@ -20,6 +20,7 @@ import {
 import { LeaderboardActiveListCardProps } from './leaderboard-active-list-card.props'
 import { PaidPlaces } from '../paid-places/paid-places'
 import { TimeContainer } from '../time-container/time-container'
+import { PrizePool } from '../prize-pool/prize-pool'
 
 export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps> = (props: LeaderboardActiveListCardProps) => {
   const {
@@ -95,10 +96,7 @@ export const LeaderboardActiveListCard: React.FC<LeaderboardActiveListCardProps>
               </View>
             )}
             <View style={styles.Row}>
-              <CustomView style={styles.Wrapper}>
-                <CustomImage source={images['image_trophy']} style={styles.Icon} />
-                <CustomText style={styles.Prize}>₹{addCommasToNumber(prizePool)}</CustomText>
-              </CustomView>
+              <PrizePool amount={addCommasToNumber(prizePool ?? 0)} />
               <PaidPlaces paidPlaces={paidPlaces} />
             </View>
           </View>

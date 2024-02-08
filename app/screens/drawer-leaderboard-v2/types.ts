@@ -97,3 +97,8 @@ export interface PaidPlacesProps {
   paidPlaces: number
   containerStyle?: ViewStyle
 }
+
+export interface PrizePoolProps {
+  amount: string | number
+  isScaled?: boolean
+}

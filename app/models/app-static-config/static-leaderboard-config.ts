@@ -35,7 +35,7 @@ export const leaderboardConfig = {
     {
       id: 7,
       title: 'How to withdraw Cash Game Leaderboard winnings?',
-      content: 'Click on Wallet, available at the bottom of the home screen of your PokerBaazi app > Go to Rewards > Click on Transfer > Your Cash Game Leaderboard winnings will get transferred to your withdrawable balance, which you can withdraw to your bank account. \n\nPlease Note: Leaderboard winnings have no expiry date. They can be transferred from Rewards to Withdrawable balance any time, any number of times.',
+      content: '1) Click on Wallet, available at the bottom of the home screen of your PokerBaazi app\n2) Go to Rewards\n3) Click on Transfer\n4) Your Cash Game Leaderboard winnings will get transferred to your withdrawable balance, which you can withdraw to your bank account. \n\nPlease Note: Leaderboard winnings have no expiry date. They can be transferred from Rewards to Withdrawable balance any time, any number of times.',
     },
     {
       id: 8,

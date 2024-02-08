@@ -12,6 +12,7 @@ import { TimeContainer } from '../time-container/time-container'
 import { LeaderboardListCardProps } from '../../types'
 import { formatRank, getTitle } from '../../drawer-leaderboard.utils'
 import { PaidPlaces } from '../paid-places/paid-places'
+import { PrizePool } from '../prize-pool/prize-pool'
 
 export const LeaderboardListCardScaled: React.FC<LeaderboardListCardProps> = ({
   isUpcoming,
@@ -77,11 +78,7 @@ export const LeaderboardListCardScaled: React.FC<LeaderboardListCardProps> = ({
           <View style={isUpcoming ? styles.BottomLeftPrizePoolContainer : styles.BottomLeftContainer}>
             {isUpcoming ? (
               <View style={styles.UpcomingInfoContainer}>
-                <View style={styles.PrizePoolContainer}>
-                  <CustomImage style={styles.PrizePoolImage} source={images.image_trophy} />
-                  <CustomText style={styles.PrizePoolText}>₹{convertNumberToCommasKLC(prizePool)}</CustomText>
-                </View>
-
+                <PrizePool amount={convertNumberToCommasKLC(prizePool ?? 0)} isScaled={true} />
                 <PaidPlaces paidPlaces={paidPlaces} />
               </View>
             ) : (

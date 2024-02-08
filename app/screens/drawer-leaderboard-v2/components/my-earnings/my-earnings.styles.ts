@@ -34,9 +34,6 @@ export const styles = StyleSheet.create({
     color: colors.palette.white,
     fontSize: 12 * Device.tableScale,
     fontFamily: fonts.semibold,
-    alignSelf: 'center',
-    marginTop: 16,
-    textDecorationLine: 'underline',
   },
   CoinAnimation: {
     height: 100,
@@ -51,5 +48,20 @@ export const styles = StyleSheet.create({
   ShimmerContainer: {
     width: '100%',
     height: 300
-  }
+  },
+  EarningsInfo: {
+    fontSize: 10 * Device.tableScale,
+    lineHeight: 13 * Device.tableScale,
+    color: colors.palette.greyD3D
+  },
+  ForwardArrow: {
+    color: colors.palette.white,
+    fontSize: 13 * Device.tableScale,
+  },
+  FlexRowInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 16,
+    alignSelf: 'center'
+  },
 })

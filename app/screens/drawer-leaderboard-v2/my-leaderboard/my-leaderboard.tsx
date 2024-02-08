@@ -87,7 +87,7 @@ export const MyLeaderboard: React.FC<MyLeaderboardProps> = observer(({ route }) 
       default:
         return []
     }
-  }, [currentList])
+  }, [currentList, myCurrentLeaderboards, myRecentLeaderboards, myMostLeaderboards])
 
   const handlePress = (item) => {
     const { text, isIntervalActive, leaderboardDate, finished = false, isAfterStartTime } = getLeaderboardDetails(item)

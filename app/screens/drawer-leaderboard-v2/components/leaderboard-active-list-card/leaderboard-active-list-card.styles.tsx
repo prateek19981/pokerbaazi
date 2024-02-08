@@ -55,6 +55,7 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
       position: 'absolute',
       borderRadius: 12,
       right: 0,
+      zIndex: 9
     },
     TopRightContainer: {
       height: cardHeight / 2,
@@ -82,13 +83,13 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
       borderStyle: 'solid',
       borderLeftWidth: 0,
       borderRightWidth: 20,
-      borderBottomWidth: cardHeight,
+      borderBottomWidth: cardHeight + 0.3,
       left: 0,
       borderLeftColor: colors.palette.transparent,
       borderRightColor: colors.palette.transparent,
       borderBottomColor: colors.palette.white,
       position: 'absolute',
-      zIndex: 10,
+      zIndex: 99,
     },
     TooltipIcon: {
       marginLeft: 3,
@@ -227,8 +228,4 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
     MarginB10: {
       marginBottom: 10,
     } as ViewStyle,
-    Prize: {
-      fontSize: 16 * Device.tableScale,
-      color: colors.palette.yellowE8,
-    } as TextStyle,
   })

@@ -3,13 +3,13 @@ import { AppState, AppStateStatus, TouchableOpacity, View } from 'react-native'
 import { styles } from './my-earnings.styles'
 import { MyEarningsProps } from '../../types'
 import { convertNumberToCommasKLC, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { CustomLottieView, CustomText } from '@components'
+import { CustomLottieView, CustomText, Icon } from '@components'
 import { EarningTile } from '../earning-tile/earning-tile'
-import LottieUpdate from '../../assets/rupee.json'
 import { translate } from '@translate'
 import { useNavigation } from '@react-navigation/core'
 import { TransactionType, TransactionsConfig } from '@constants'
 import { useStores } from '@models'
+import { Lotties } from '@assets'
 
 export const MyEarnings: React.FC<MyEarningsProps> = ({ totalEarnings, currentDayEarnings, currentWeekEarnings, currentMonthEarnings }) => {
   const navigation = useNavigation()
@@ -49,16 +49,19 @@ export const MyEarnings: React.FC<MyEarningsProps> = ({ totalEarnings, currentDa
           <CustomText style={styles.Earning}>
             {translate('common.rupee')} {convertNumberToCommasKLC(totalEarnings, true, false)}
           </CustomText>
+          <CustomText style={styles.EarningsInfo}>Earnings since March 2022</CustomText>
         </View>
-        <CustomLottieView ref={lottieRef} style={styles.CoinAnimation} source={LottieUpdate} autoPlay={true} loop={true} />
+
+        <CustomLottieView ref={lottieRef} style={styles.CoinAnimation} source={Lotties.LeaderboardRupee} autoPlay={true} loop={true} />
       </View>
       <View style={styles.LowerContainer}>
         <EarningTile amount={currentDayEarnings} title="Today" />
         <EarningTile amount={currentWeekEarnings} title="This week" />
         <EarningTile amount={currentMonthEarnings} title="This month" />
       </View>
-      <TouchableOpacity activeOpacity={0.7} onPress={handlePress}>
-        <CustomText style={styles.WinningLedger}>{'Winning Ledger >>'}</CustomText>
+      <TouchableOpacity style={styles.FlexRowInfo} activeOpacity={0.7} onPress={handlePress}>
+        <CustomText style={styles.WinningLedger}>{'Winning Ledger'}</CustomText>
+        <Icon name={'ios-arrow-forward'} style={styles.ForwardArrow} />
       </TouchableOpacity>
     </View>
   )

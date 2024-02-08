@@ -50,24 +50,8 @@ export const makeStyles = (colors: any, stake: string) =>
       alignItems: 'center',
       justifyContent: 'space-between',
       width: '100%',
-    },
-
-    PrizePoolContainer: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
-      paddingLeft: 16,
-    },
-
-    PrizePoolImage: {
-      height: 16,
-      width: 16,
-    },
-
-    PrizePoolText: {
-      fontSize: 16 * Device.tableScale,
-      color: colors.palette.yellowE8,
-      marginLeft: 4,
+      paddingLeft: 14,
+      paddingRight: 6
     },
 
     CardNameText: {

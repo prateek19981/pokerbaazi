@@ -49,25 +49,9 @@ export const makeStyles = (colors: any, stake: string) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      width: '95%',
-    },
-
-    PrizePoolContainer: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'center',
+      width: '100%',
       paddingLeft: 12,
-    },
-
-    PrizePoolImage: {
-      height: 12,
-      width: 12,
-    },
-
-    PrizePoolText: {
-      fontSize: 14 * Device.tableScale,
-      color: colors.palette.yellowE8,
-      marginLeft: 4,
+      paddingRight: 6
     },
 
     CardNameText: {
