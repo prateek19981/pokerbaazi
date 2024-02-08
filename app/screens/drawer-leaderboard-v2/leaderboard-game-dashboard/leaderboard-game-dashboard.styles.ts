@@ -3,7 +3,7 @@ import { colors, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
 export const styles = StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.palette.white,
     flex: 1,
   },
   CarouselContainer: {

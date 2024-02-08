@@ -106,23 +106,23 @@ const Overlay = (props: OverlayProps & OverlayHiddenProps) => {
   return (
     <CustomTouchableOpacity activeOpacity={overlayPressOpacity} style={styles.AbsoluteFillObject} onPress={onOverlayPress && onOverlayPress}>
       <View style={styles.OverlayWrapper}>
-        <Image source={thumbnail} resizeMode="stretch" style={styles.ThumbnailImage} />
-      {
-        !showDescriptionOnBelowOverlay
-          ? <>
-            <PlayIconCenter show={showPlayIcon} isAbsolute={false}/>
-            <CustomLinearGradient angle={180} useAngle={true} colors={GRADIENT_COLORS} style={styles.GradientBackground}/>
-            <View style={styles.OverlayDescriptionContainer}>
-              <CustomText numberOfLines={2} ellipsizeMode="tail" style={[styles.TitleStyle, titleStyle]}>
-                {title}
-              </CustomText>
-              <DescriptionRightComponent duration={duration} numberOfVideos={numberOfVideos} showLive={showLiveIcon} durationBackgroundColor={colors.palette.black00} />
-            </View>
-          </>
-          : <>
-          <PlayIconCenter show={showPlayIcon} isAbsolute={true} isPlayIconSmall={ props.isPlayIconSmall} />
-          </>
-      }
+        <CustomImage source={thumbnail} resizeMode="stretch" style={styles.ThumbnailImage} />
+        {
+          !showDescriptionOnBelowOverlay
+            ? <>
+                <PlayIconCenter show={showPlayIcon} isAbsolute={false}/>
+                <CustomLinearGradient angle={180} useAngle={true} colors={GRADIENT_COLORS} style={styles.GradientBackground}/>
+                <View style={styles.OverlayDescriptionContainer}>
+                  <CustomText numberOfLines={2} ellipsizeMode="tail" style={[styles.TitleStyle, titleStyle]}>
+                    {title}
+                  </CustomText>
+                  <DescriptionRightComponent duration={duration} numberOfVideos={numberOfVideos} showLive={showLiveIcon} durationBackgroundColor={colors.palette.black00} />
+                </View>
+              </>
+            : <>
+                <PlayIconCenter show={showPlayIcon} isAbsolute={true} isPlayIconSmall={ props.isPlayIconSmall} />
+              </>
+        }
         <LoadingIcon show={showLoadingIndicator}/>
         <Progress showProgress={showProgress} progressValue={progress} />
       </View>

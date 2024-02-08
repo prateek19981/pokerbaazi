@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import { ImageSourcePropType, TextStyle } from 'react-native'
+import { TextStyle } from 'react-native'
 
 export interface OverlayHiddenProps{
   showDescriptionOnBelowOverlay?: boolean
@@ -8,7 +8,7 @@ export interface OverlayHiddenProps{
 }
 export interface OverlayProps extends OverlayHiddenProps{
   title: string
-  thumbnail: ImageSourcePropType
+  thumbnail: CustomImageSourceType
   progress?: number
   duration?: string
   numberOfVideos?: string
