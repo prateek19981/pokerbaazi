@@ -12,7 +12,7 @@ export enum TABLE_EVENT {
   WAITING_LIST = 'game.waiting_list',
   SHOW_CARDS_REQUEST = 'game.show_cards',
   AUTO_POST_BB = 'game.auto_post_bb',
-  RABBIT = 'game.rabbit_run',
+  RABBIT = 'game.rabbit_run_new',
   USER_ACTION = 'game.user_action',
   RIT ='game.rit',
   PLAYER_NOTES = 'game.player_notes',

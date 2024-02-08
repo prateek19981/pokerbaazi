@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated'
+import Animated, { runOnJS, SharedValue, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated'
 import { cards } from '../block-open-cards/block-card.assets'
 import { normalizeCard } from '../../import/use-game-events'
 import { styles } from './block-rabbit-cards.styles'
@@ -22,8 +22,8 @@ interface RabbitCardProps {
   translateX: number
   updateFinished: () => void
   duration: DURATION_TYPE
-  scale: Animated.SharedValue<number>
-  cardTranslateX: Animated.SharedValue<number>
+  scale: SharedValue<number>
+  cardTranslateX: SharedValue<number>
   onPress: FunctionType
 }
 
@@ -82,7 +82,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
   const cardTranslateX = useSharedValue(Number(styles.CardSizeStyle.width) * 0.9, true)
 
   const [rabbitData, setRabbitData] = useState<RabbitData>(InitialRabbitData)
-  const betRoundNameRef = useRef('')
+  const eventName = useRef('')
   const finished = useRef<boolean>(false)
   const finishedCount = useRef<number>(0)
   const isCardHidden = useRef<boolean>(true)
@@ -106,8 +106,11 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
     })
   }).current
 
-  const runCards = useRef((eventName = TRACK_EVENTS.RABBIT_CARD_CLICKED) => {
+  const runCards = useRef((params: any, betRoundName: string) => {
     if (!isCardHidden.current) return
+
+    const translateX = Number(styles.CardSizeStyle.width) * (table?.c?.gameState?.openCards?.length || 0)
+    setRabbitData({ cards: params?.openCards.map(normalizeCard), translateX })
 
     clearTimeout(hideRabbitTimeout.current)
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
@@ -115,10 +118,9 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
     isCardHidden.current = false
     store.PokerTables.hideRabbitTapEmoji()
     spreadRabbitCards()
-    table?.c?.rabbitRunCardsRequest()
 
     const gameState = table?.c?.gameState
-    trackCustomEventFirebase(eventName, store.AuthStore, {
+    trackCustomEventFirebase(eventName.current, store.AuthStore, {
       big_blind: gameState.gameBigBlind,
       list_type: getGameListType(gameState),
       game_type: gameState.gameType,
@@ -126,26 +128,26 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
       hand_id: gameState.gameHandId,
       tournament_name: gameState.tourneyId,
       tournament_table_id: gameState.isTourney ? table.roomId : null,
-      bet_round: betRoundNameRef.current,
+      bet_round: betRoundName,
     })
   }).current
 
   const reset = useRef(() => {
     clearTimeout(hideRabbitTimeout.current)
     setRabbitData(InitialRabbitData)
-    betRoundNameRef.current = ''
   }).current
 
-  const initCards = useRef((theme: any, params: any, betRoundName: string) => {
+  const initCards = useRef((theme: any) => {
     cardTranslateX.value = Number(styles.CardSizeStyle.width) * 0.9
     scale.value = 1
     finished.current = false
     finishedCount.current = 0
     isCardHidden.current = true
     deck.current = theme.frontCardType
+    eventName.current = TRACK_EVENTS.RABBIT_BUTTON_CLICKED
+
     const translateX = Number(styles.CardSizeStyle.width) * (table?.c?.gameState?.openCards?.length || 0)
-    setRabbitData({ cards: params?.openCards.map(normalizeCard), translateX })
-    betRoundNameRef.current = betRoundName
+    setRabbitData({ cards: [''], translateX })
     animateRabbit()
     clearTimeout(hideRabbitTimeout.current)
     hideRabbitTimeout.current = setTimeout(() => {
@@ -164,7 +166,8 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
   }, [rabbitData])
 
   const onRabbitCardPress = useRef(() => {
-    runCards()
+    eventName.current = TRACK_EVENTS.RABBIT_CARD_CLICKED
+    table?.c?.rabbitRunCardsRequest()
   }).current
 
   if (!rabbitData.cards?.length) {

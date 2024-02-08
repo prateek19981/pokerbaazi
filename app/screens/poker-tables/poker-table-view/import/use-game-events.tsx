@@ -34,7 +34,7 @@ const garbageCollection = () => {
 
 const getBetRoundNameForRabbitCards = (cardLength) => {
   switch (cardLength) {
-    case 3:
+    case 5:
       return 'pre_flop'
     case 2:
       return 'flop'
@@ -1120,11 +1120,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-deal-cards-dim-cards') {
         blocks.dealCards?.current?.dimCards(shouldAnimate, params.seatId)?.catch(onCatch)
       } else if (event === 'table-rabbit-show' && store.AppStaticConfigStore.rabbitCardsConfig?.rabbitCardsEnabled) {
-        const betRoundName = getBetRoundNameForRabbitCards(params?.openCards?.length || 0)
-        blocks.rabbitCards?.current?.initCards(theme, params, betRoundName)
+        blocks.rabbitCards?.current?.initCards(theme)
         modals.rabbit?.current?.show()
       } else if (event === 'table-rabbit-run') {
-        blocks.rabbitCards?.current?.runCards()
+        const betRoundName = getBetRoundNameForRabbitCards(params?.openCards?.length || 0)
+        blocks.rabbitCards?.current?.runCards(params, betRoundName)
+        modals.rabbit?.current?.hide()
       } else if (event === 'table-open-cards-open') {
 
         const numberOfCards = params.openCards.length

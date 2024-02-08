@@ -38,8 +38,7 @@ export const PokerModalRabbit: React.FunctionComponent<PokerModalRabbitProps> = 
 
   const onRabbitPress = useRef(() => {
     store.PokerTables.hideRabbitTapEmoji()
-    table.c.fireAnimationEvent('table-rabbit-run', { eventName: TRACK_EVENTS.RABBIT_BUTTON_CLICKED })
-    hide()
+    table?.c?.rabbitRunCardsRequest()
   }).current
 
   if (!rabbitButtonData.visible) {

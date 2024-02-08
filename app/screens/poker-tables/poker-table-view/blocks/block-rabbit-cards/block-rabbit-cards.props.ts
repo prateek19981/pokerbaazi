@@ -13,8 +13,8 @@ export const InitialRabbitData: RabbitData = {
 }
 
 export interface BlockRabbitCardsRef {
-  runCards: () => void
-  initCards: (theme: any, params: any, betRoundName: string) => void
+  runCards: (params: any, betRoundName: string) => void
+  initCards: (theme: any) => void
   reset: () => void
 }
 

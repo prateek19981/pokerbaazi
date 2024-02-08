@@ -64,16 +64,14 @@ function getOpenCardsInfo(this: RoomHandler, response: any) {
 }
 
 async function processRabbitRunRequest(this: RoomHandler, response: any) {
-  const openCardsInfo = getOpenCardsInfo.call(this, response)
-
-  const hideState: any = {}
-  hideState.gameHandId = this.parseInt(response.gameHandId)
-  hideState.timestamp = response.timestamp || null
-
-  if (!response.isNewClientResponse) {
-    this.fireAnimationEvent('table-rabbit-show', openCardsInfo)
+  if (response.rabbitRunCards) {
+    const openCardsInfo = getOpenCardsInfo.call(this, response)
+    this.fireAnimationEvent('table-rabbit-run', openCardsInfo)
+  } else {
+    this.fireAnimationEvent('table-rabbit-show', {})
   }
-  this.fireAnimationEvent('table-player-advance-action-hide', hideState)
+
+  this.fireAnimationEvent('table-player-advance-action-hide', {})
 }
 
 async function rabbitRunRequest(this: RoomHandler) {
