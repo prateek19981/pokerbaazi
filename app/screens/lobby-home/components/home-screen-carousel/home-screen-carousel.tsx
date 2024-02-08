@@ -38,6 +38,7 @@ export const HomeScreenCarousel = (props: HomeCarouselProps) => {
   const { section, renderItem } = props
 
   const paginationRef = useRef(null)
+  const currentActiveIndex = useRef(0)
 
   const isFocused = useIsFocused()
 
@@ -48,7 +49,13 @@ export const HomeScreenCarousel = (props: HomeCarouselProps) => {
   const autoPlayInterval = section.autoPlayInterval ?? 2000
   const autoPlay = section.autoPlay ?? true
 
-  const onSnapToItem = useRef((index: number) => paginationRef.current?.setActiveIndex(index)).current
+  const onProgressChange = useRef((_: number, absoluteProgress:number) => {
+    const newActiveIndex = Math.round(absoluteProgress) % section.items.length
+    if (newActiveIndex !== currentActiveIndex.current) {
+      currentActiveIndex.current = newActiveIndex
+      paginationRef.current?.setActiveIndex(newActiveIndex)
+    }
+  }).current
 
   return (
     <View style={{ height }}>
@@ -58,9 +65,9 @@ export const HomeScreenCarousel = (props: HomeCarouselProps) => {
         autoPlay={autoPlay && isFocused}
         data={section?.items || []}
         renderItem={renderItem}
-        onSnapToItem={onSnapToItem}
         autoPlayInterval={autoPlayInterval}
         panGestureHandlerProps={{ activeOffsetX: [-10, 10] }}
+        onProgressChange={onProgressChange}
       />
       <Pagination ref={paginationRef} section={section} />
     </View>

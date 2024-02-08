@@ -16,6 +16,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: (Device.screenWidth - POPUP_WIDTH) / 2,
     backgroundColor: colors.palette.whiteT90,
     overflow: 'hidden',
+    maxHeight: Device.screenHeight * 80 / 100
   } as ViewStyle,
 
   ContainerBlur: {

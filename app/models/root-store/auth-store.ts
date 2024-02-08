@@ -61,7 +61,7 @@ const authViews = (self: any) => ({
     return self.totalPlayersOGE + self.totalPlayersNGE
   },
   get checkGameSession() {
-    return !self.isGameLoggedIn && !self.rootStore.BiometricsStore.shouldCheckBiometrics
+    return !self.isGameLoggedIn && self.rootStore.BiometricsStore.isBiometricVerified
   },
 })
 

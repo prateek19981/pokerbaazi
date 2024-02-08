@@ -2,20 +2,11 @@ import React, { useEffect, useState } from 'react'
 import { ActivityIndicator, Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import {
-  BetterInput,
-  CustomImageBackground,
-  CustomKeyboardAvoidingView,
-  CustomPressable,
-  CustomText,
-  CustomTouchableOpacity,
-  ScreenHeader,
-} from '@components'
-import { images, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
+import { BetterInput, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
+import { addLoginEvent, Biometrics, FlowType, getSignInParams, isEmail, MfaType, SignInMethods, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-
-import { useLoginCredentials } from './guest-login-credentials-hook'
+import { ERROR_CODES } from '@services'
 
 import { makeStyles } from './guest-login-credentials.styles'
 
@@ -51,20 +42,81 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
 
   const store = useStores()
   const authDetails = store.AuthStore
-  const [emailUsername, setEmailUsername] = useState('')
-  const [password, setPassword] = useState('')
-  const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState('')
-  const [errorMsgForPassword, setErrorMsgForPassword] = useState('')
-  const { isLoading, submitLoginDetails } = useLoginCredentials()
 
-  useEffect(() => {
-    (async () => {
-      const username = await authDetails.getLastUsername()
-      const password = await authDetails.getLastPassword(username)
-      setEmailUsername(username || '')
-      setPassword(password || '')
-    })()
-  }, [authDetails])
+  const [isLoading, setLoading] = useState<boolean>(false)
+  const [emailUsername, setEmailUsername] = useState<string>('')
+  const [password, setPassword] = useState<string>('')
+  const [errorMsgForEmailUsername, setErrorMsgForEmailUsername] = useState<string>('')
+  const [errorMsgForPassword, setErrorMsgForPassword] = useState<string>('')
+
+  const disabled = !emailUsername || !password || isLoading
+
+  const submitLoginDetails = async (emailUsername: string, password: string) => {
+    setLoading(true)
+    let keyType: 'email' | 'username'
+    if (isEmail(emailUsername)) {
+      keyType = 'email'
+    } else {
+      keyType = 'username'
+    }
+
+    const signInParams = await getSignInParams()
+    const creds = {
+      userKey: emailUsername,
+      pass: password,
+      key_type: keyType,
+      extras: { ...signInParams }
+    }
+    try {
+      const apiStatus = await store.AuthStore.signInCreds(creds)
+      if (typeof apiStatus === 'boolean' && apiStatus) {
+        // Sign in success. MFA not required. Redirecting user to dashboard
+        const isLoginSuccess = await store.AuthStore.login()
+        if (isLoginSuccess) {
+          await store.AuthStore.saveCredentials(creds.userKey, creds.pass)
+          addLoginEvent(SignInMethods.SignInCredentials)
+          store.AppStaticConfigStore.biometricsConfig?.enabled && Biometrics.enableBiometricsOnLogin(store.BiometricsStore.onEnableBiometrics)
+        } else {
+          setLoading(false)
+        }
+      } else {
+        if (apiStatus && typeof apiStatus === 'object') {
+          if (apiStatus.mfa_flow === 'CUSTOM_MFA') {
+            navigation.navigate('GuestOneTimePassword', {
+              creds,
+              apiStatus,
+              phoneNo: apiStatus.userInfo?.phno?.number,
+              flowType: FlowType.SignInCredential,
+              mfaType: MfaType.CustomMfa,
+              emailSent: !!apiStatus?.emailSent
+            })
+          } else if (apiStatus.mfa_flow === 'FIREBASE_MFA') {
+            navigation.navigate('GuestOneTimePassword', {
+              creds,
+              apiStatus,
+              phoneNo: apiStatus.userInfo?.phno?.number,
+              flowType: FlowType.SignInCredential,
+              mfaType: MfaType.CustomMfa,
+            })
+          } else if ('errCode' in apiStatus) {
+            if (apiStatus.errCode === ERROR_CODES.PHONE_NUMBER_NOT_VERIFIED) {
+              const activateCreds = {
+                keyType: creds.key_type,
+                userKey: creds.userKey,
+                pass: creds.pass,
+              }
+              navigation.navigate('GuestActivateLegacyUser', { activateCreds })
+            } else if (apiStatus.errCode === ERROR_CODES.PASSWORD_EXPIRED) {
+              navigation.navigate('GuestPasswordExpired', { userKey: creds.userKey, keyType: creds['key_type'] })
+            }
+          }
+        }
+        setLoading(false)
+      }
+    } catch (apiError) {
+      setLoading(false)
+    }
+  }
 
   const onForgotPassword = () => {
     trackCustomEventFirebase(TRACK_EVENTS.FORGOT_PASSWORD_CLICKED, store.AuthStore)
@@ -93,17 +145,24 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
     }
   }
 
-  const handleEmailUsernameChange = (text) => {
+  const handleEmailUsernameChange = (text: string) => {
     setEmailUsername(text)
     setErrorMsgForEmailUsername('')
   }
 
-  const handlePasswordChange = (text) => {
+  const handlePasswordChange = (text: string) => {
     setPassword(text)
-    errorMsgForPassword.length && setErrorMsgForPassword('')
+    setErrorMsgForPassword('')
   }
 
-  const disabled = !emailUsername || !password || isLoading
+  useEffect(() => {
+    (async () => {
+      const username = await authDetails.getLastUsername()
+      const password = await authDetails.getLastPassword(username)
+      setEmailUsername(username || '')
+      setPassword(password || '')
+    })()
+  }, [authDetails])
 
   return (
     <View style={styles.Container}>

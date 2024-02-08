@@ -1,4 +1,5 @@
-import React, { useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
+import { BackHandler } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 
@@ -21,6 +22,19 @@ export const HomeNavigationModal: React.FunctionComponent<ModalProps> = observer
   const onModalHide = useRef(() => {
     store.AppStateStore.setShowAllGamesModal(false)
   }).current
+
+  const onBackPress = useRef(() => {
+    hide()
+    return true
+  }).current
+
+  useEffect(() => {
+    if (showAllGamesModal) {
+      BackHandler.addEventListener('hardwareBackPress', onBackPress)
+    } else {
+      BackHandler.removeEventListener('hardwareBackPress', onBackPress)
+    }
+  }, [showAllGamesModal])
 
   if (!showAllGamesModal) {
     return null

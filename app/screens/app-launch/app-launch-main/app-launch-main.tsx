@@ -1,11 +1,10 @@
 import React, { forwardRef, FunctionComponent, useEffect, useImperativeHandle, useRef, useState } from 'react'
 import { StatusBar, View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import RNBootSplash from 'react-native-bootsplash'
 import { useNavigation } from '@react-navigation/native'
 
 import { AppLogo, AppUpdater, CustomLottieView, CustomText, CustomVideo, initIcons, ProgressBar, ResizeMode, CustomImage } from '@components'
-import { AndroidUtils, animateTiming, appTrackingTransparency, delay, Device, getCommonParams, PACK_VERSION, initSounds, pushNotificationPermission, Storage, images } from '@utils'
+import { AndroidUtils, animateTiming, appTrackingTransparency, delay, Device, getCommonParams, PACK_VERSION, initSounds, pushNotificationPermission, Storage, images, hideSplash } from '@utils'
 import { colors, initTheme } from '@theme'
 import { useStores } from '@models'
 import { checkAppMaintenance, ErrorHandler, MaintenanceDataInterface } from '@services'
@@ -204,7 +203,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     setLoadingText(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.START)
     StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', true)
-    RNBootSplash.hide({ fade: true })
+    hideSplash()
     imageSplashRef.current?.animateLogo()
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.END)
   }

@@ -1,28 +1,28 @@
 import { View } from 'react-native'
 import React, { useRef, useState } from 'react'
 import { observer } from 'mobx-react-lite'
+import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
 import { CustomImage, CustomLottieView, CustomText, icons, SlideToUnlock, SlideToUnlockRef } from '@components'
+import { animateTiming, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { makeStyles } from './authorization-biometrics.styles'
-import { animateTiming, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, images } from '@utils'
 import { Sentry } from '@services'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+
+import { makeStyles } from './authorization-biometrics.styles'
 
 export const AuthorizationBiometrics = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
-  const { shouldCheckBiometrics } = store.BiometricsStore
   const { avatarImage, userNickname } = store.AuthStore
 
   const slideToUnlockRef = useRef<SlideToUnlockRef>(null)
 
   const avatarImageSource = icons[avatarImage.toLowerCase()]
 
-  const [isVisible, setIsVisible] = useState(shouldCheckBiometrics)
+  const [isVisible, setIsVisible] = useState(store.BiometricsStore.shouldCheckBiometrics)
 
   const isAuthenticated = useSharedValue(0, true)
 
@@ -42,7 +42,7 @@ export const AuthorizationBiometrics = observer(() => {
       const isSuccess = biometricsResponse.status === BIOMETRICS_STATUS.SUCCESS
 
       if (isSuccess) {
-        store.BiometricsStore.toggleAuthentication(true)
+        store.BiometricsStore.setUserBiometricAuthenticated(true)
         await animateTiming(isAuthenticated, 1, { duration: 500 })
         setIsVisible(false)
       }

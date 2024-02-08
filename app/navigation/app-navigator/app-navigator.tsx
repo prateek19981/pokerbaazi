@@ -88,11 +88,11 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore) => {
       )
     }
     case 'More': {
-
       const { isBiometricsEnabled, hasUserEnrolledForBiometrics } = store.BiometricsStore
-      const updateCount = parseBool(store?.AppUpdateStore?.updateInfo?.enabled)
-        ? (isBiometricsEnabled && !hasUserEnrolledForBiometrics ? 2 : 1)
-        : (isBiometricsEnabled && !hasUserEnrolledForBiometrics ? 1 : 0)
+
+      let updateCount = 0
+      if (isBiometricsEnabled && !hasUserEnrolledForBiometrics) updateCount++
+      if (store.AppUpdateStore.updateInfo?.enabled) updateCount++
       return (<LobbyTabs.Screen key={tabItem.name} name="More" component={Screens.AppSettingsMain} options={getTabOptions(FooterTabsMain.More, updateCount || null)} listeners={mainTabBarListeners} />)
 
     }
@@ -164,9 +164,7 @@ const AppModals = observer(() => {
 
   const store = useStores()
 
-  const { shouldCheckBiometrics, isUserBiometricAuthenticated } = store.BiometricsStore
-
-  const isBiometricVerified = !shouldCheckBiometrics || isUserBiometricAuthenticated
+  const { isBiometricVerified } = store.BiometricsStore
 
   const blockerRef = useRef<ScreenBlockerType>(null)
   const blockerLobbyRef = useRef<ScreenBlockerLobbyType>(null)

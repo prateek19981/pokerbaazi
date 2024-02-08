@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { TRACK_EVENTS, trackEventCleverTap, DATE_FORMAT, formatDate } from '@utils'
+import { DATE_FORMAT, formatDate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { ErrorHandler, Firestore, Logger } from '@services'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
@@ -87,8 +87,7 @@ export const AppStateModel = types
 
     get isLastNotificationShownToday() {
       const today = formatDate(new Date(), DATE_FORMAT.DD_MMMM_YYYY)
-      const isNotificationShownToday = self.lastNotificationShownTimestamp === today
-      return isNotificationShownToday
+      return self.lastNotificationShownTimestamp === today
     }
   }))
   .actions((self) => ({

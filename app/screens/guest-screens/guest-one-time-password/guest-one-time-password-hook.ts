@@ -55,13 +55,9 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
   const [isLoading, setLoading] = useState<boolean>(false)
   const navigation = useNavigation()
   const isMounted = useIsMounted()
-  const rootStore = useStores()
+  const store = useStores()
 
   const { sendOTP, signInWithOTP, update, handleSubmit } = useOauthHook(flowType)
-
-  const onEnableBiometrics = async () => {
-    rootStore.BiometricsStore.onEnableBiometrics()
-  }
 
   const addAuthEventTracker = () => {
     switch (flowType) {
@@ -72,7 +68,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
         addLoginEvent(SignInMethods.SignInCredentials)
         break
       case FlowType.SignUpOTP: {
-        rootStore.AuthStore.setTutorialShow(true)
+        store.AuthStore.setTutorialShow(true)
         addRegisterEvent(SignInMethods.SignUpNormal, creds?.extras?.sign_up_code)
         break
       }
@@ -132,23 +128,22 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
     const apiStatus = await method()
     if (typeof apiStatus === 'boolean' && apiStatus) {
       // Sign in / sign up operation success, Redirect user to dashboard
-      trackCustomEventFirebase(TRACK_EVENTS.OTP_VERIFICATION_SUCCESSFUL, rootStore.AuthStore)
-      const isLoginSuccess = await rootStore.AuthStore.login()
+      trackCustomEventFirebase(TRACK_EVENTS.OTP_VERIFICATION_SUCCESSFUL, store.AuthStore)
+      const isLoginSuccess = await store.AuthStore.login()
       if (isLoginSuccess) {
         if (flowType === FlowType.SignInCredential) {
-          await rootStore.AuthStore.saveCredentials(creds.userKey, creds.pass)
+          await store.AuthStore.saveCredentials(creds.userKey, creds.pass)
         } else if ([FlowType.SignInOtp, FlowType.SignUpOTP].includes(flowType)) {
-          await rootStore.AuthStore.saveMobile(phoneNo)
+          await store.AuthStore.saveMobile(phoneNo)
         }
         addAuthEventTracker()
-        const { biometricsConfig } = rootStore.AppStaticConfigStore
-        biometricsConfig?.enabled && Biometrics.enableBiometricsOnLogin(onEnableBiometrics)
+        store.AppStaticConfigStore.biometricsConfig?.enabled && Biometrics.enableBiometricsOnLogin(store.BiometricsStore.onEnableBiometrics)
       } else {
         navigation.goBack()
       }
     } else if (apiStatus) {
       setLoading(false)
-      trackEventCleverTap(TRACK_EVENTS.OTP_VERIFICATION_UNSUCCESSFUL, rootStore.AuthStore)
+      trackEventCleverTap(TRACK_EVENTS.OTP_VERIFICATION_UNSUCCESSFUL, store.AuthStore)
       const handledErrors = [101 /* Invalid OTP entered */, ERROR_CODES.OTP_EXPIRED, ERROR_CODES.OTP_LIMIT_EXCEED]
       if (apiStatus?.errCode && !handledErrors.includes(apiStatus.errCode)) {
         // Show error message and redirect back user to parent screen
