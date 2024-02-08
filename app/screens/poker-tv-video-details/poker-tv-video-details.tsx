@@ -94,7 +94,8 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   const sectionIdToUse = video.seriesId || sectionId
 
   const sectionCategories = selectedTab === POKER_TV_TABS.pokerTv.name ? sectionCategoriesPokerTv : sectionCategoriesLearn
-  const sectionData = sectionCategories.get(sectionIdToUse)
+
+  const sectionData = sectionCategories instanceof Map ? sectionCategories?.get(sectionIdToUse) : {}
   const sectionTitleToUse = sectionData?.title || sectionTitle
 
   const onTranslatePress = async () => {
@@ -115,10 +116,10 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     'redirection_type': REDIRECTION_TYPE.SCREEN,
     'redirection_url': 'PokerTvVideoDetails',
     'extra_params': JSON.stringify({
-      sectionIdToUse,
-      subSeriesIdToUse,
-      sectionTitleToUse,
-      from,
+      sectionId: sectionIdToUse,
+      subSeriesId: subSeriesIdToUse,
+      sectionTitle: sectionTitleToUse,
+      from: from,
       video: {
         id,
         availableLang,
