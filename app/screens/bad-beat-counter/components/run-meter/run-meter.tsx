@@ -36,6 +36,8 @@ const RunMeterComponent = observer((props: RunMeterProps) => {
   const [handsForRunScore, setHandsForRunScore] = useState(runMeterFilters[0]?.value || 10)
   const subTitle = String(runMeterGuide?.runMeterSubtitle).replace("__HANDS_FOR_RUN_SCORE__", handsForRunScore)
 
+  const filtersScrollRef = useRef<ScrollView>(null)
+
   const onPress = useCallback(() => {
     const currentSelectedRunMeterGuide = { ...runMeterGuide }
     if (currentSelectedRunMeterGuide?.descriptions) {
@@ -56,6 +58,7 @@ const RunMeterComponent = observer((props: RunMeterProps) => {
     if (index !== currentFilterSelectedIndex.current) {
       store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
       const currentIndex = currentFilterSelectedIndex.current
+      filtersScrollRef.current?.scrollTo({ x: (index * 150), y: 0, animated: true })
       await Promise.all([
         filterButtonsRef[currentIndex]?.toggleFilter(0),
         filterButtonsRef[index]?.toggleFilter(1)
@@ -77,7 +80,7 @@ const RunMeterComponent = observer((props: RunMeterProps) => {
         </View>
         {subTitle ? <CustomText style={styles.RunMeterHint}>{`${subTitle}`} </CustomText> : null}
         {runMeterFilters?.length
-          ? <ScrollView style={styles.FiltersContainer} horizontal={true}>
+          ? <ScrollView ref={filtersScrollRef} style={styles.FiltersContainer} horizontal={true}>
               {runMeterFilters.map(({ title, key }, index) => (
                 <FilterButton
                   ref={(ref) => (filterButtonsRef[index] = ref)}
