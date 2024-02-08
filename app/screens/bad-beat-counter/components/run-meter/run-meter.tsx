@@ -52,7 +52,7 @@ const RunMeterComponent = observer((props: RunMeterProps) => {
 
   useEffect(() => {
     setCurrentState(getRunMeterData(runMeterScore, runMeterStates, defaultRunMeterState))
-  }, [])
+  }, [runMeterScore])
 
   const onFilterButtonPress = useRef(async (key: string, index: number) => {
     if (index !== currentFilterSelectedIndex.current) {
