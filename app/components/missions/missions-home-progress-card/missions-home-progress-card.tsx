@@ -22,7 +22,7 @@ const TASK_TYPE = {
 
 interface MissionsHomeProgressCardProps {
   HeaderComponent: ReactElement
-  containerStyle: ViewStyle
+  containerStyle: ViewStyle | ViewStyle[]
 }
 
 interface MissionCardProps {

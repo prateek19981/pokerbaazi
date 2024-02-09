@@ -18,7 +18,7 @@ import { styles } from './personalised-targets-home-screen-tile.styles'
 
 interface PersonalisedTargetsHomeScreenTileProps {
   HeaderComponent: ReactElement
-  containerStyle: ViewStyle
+  containerStyle: ViewStyle | ViewStyle[]
 }
 
 type HomeScreenTileProps = {

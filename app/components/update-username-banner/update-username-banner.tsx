@@ -62,8 +62,8 @@ export const UpdateUsernameBanner = observer(({ containerStyle }: UpdateUsername
 
   if (isUsernameChangeAllowed && userNickname) {
     return (
-      <CustomShadowedView>
-        <CustomTouchableOpacity style={[styles.Container, containerStyle]} onPress={onContainerPress} activeOpacity={0.8}>
+      <CustomTouchableOpacity style={[styles.Container, containerStyle]} onPress={onContainerPress} activeOpacity={0.8}>
+        <CustomShadowedView style={styles.MainContainer}>
           <CustomImageBackground source={images.update_username_background} style={styles.BackgroundImage} resizeMode={'cover'}>
             <View style={styles.SubContainer}>
               <CustomImageBackground source={images.update_username_avatar_background} style={styles.AvatarBackgroundImage}>
@@ -73,8 +73,8 @@ export const UpdateUsernameBanner = observer(({ containerStyle }: UpdateUsername
             </View>
             <BannerFooter/>
           </CustomImageBackground>
-        </CustomTouchableOpacity>
-      </CustomShadowedView>
+        </CustomShadowedView>
+      </CustomTouchableOpacity>
     )
   }
 

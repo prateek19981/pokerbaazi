@@ -32,7 +32,7 @@ const getDimensions = (extraParams: ExtraParamsType, section: HomeSectionType, s
   const heightWidthRatio = height / width
 
   const marginTop = Number(extraParams.marginTop ?? section.marginTop ?? 0)
-  const marginBottom = Number(extraParams.marginBottom || section.marginBottom || 16)
+  const marginBottom = Number(extraParams.marginBottom || section.marginBottom || 0)
   const marginLeft = Number(extraParams.marginLeft ?? section.marginLeft ?? screenMargin)
   const marginRight = Number(extraParams.marginRight ?? section.marginRight ?? screenMargin)
 

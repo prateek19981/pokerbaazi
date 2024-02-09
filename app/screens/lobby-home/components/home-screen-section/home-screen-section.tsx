@@ -79,16 +79,16 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
           <HomeScreenLeaderboard
             key={itemKey}
             HeaderComponent={HeaderComponent}
-            containerStyle={[styles.SectionContainer, styles.SectionContainerLeaderboard]}
+            containerStyle={[styles.SectionContainer, styles.SectionContainerLeaderboard, section.sectionStyle]}
           />
         )
 
       case HOME_SECTIONS.MISSIONS:
-        return <MissionsHomeProgressCard key={itemKey} HeaderComponent={HeaderComponent} containerStyle={styles.SectionContainer} />
+        return <MissionsHomeProgressCard key={itemKey} HeaderComponent={HeaderComponent} containerStyle={[styles.SectionContainer, section.sectionStyle]} />
 
       case HOME_SECTIONS.PERSONALISED_TARGET:
         return (
-          <PersonalisedTargetsHomeScreenTile key={itemKey} HeaderComponent={HeaderComponent} containerStyle={styles.SectionContainer} />
+          <PersonalisedTargetsHomeScreenTile key={itemKey} HeaderComponent={HeaderComponent} containerStyle={[styles.SectionContainer, section.sectionStyle]} />
         )
 
       case HOME_SECTIONS.RECENTLY_PLAYED:
@@ -96,7 +96,7 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
           <RecentlyPlayedGames
             key={itemKey}
             HeaderComponent={HeaderComponent}
-            containerStyle={[styles.SectionContainer, styles.SectionContainerRecentlyPlayed]}
+            containerStyle={[styles.SectionContainer, styles.SectionContainerRecentlyPlayed, section.sectionStyle]}
           />
         )
 
@@ -105,7 +105,7 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
           <HomeScreenKyc
             key={itemKey}
             HeaderComponent={HeaderComponent}
-            containerStyle={styles.SectionContainer}
+            containerStyle={[styles.SectionContainer, section.sectionStyle]}
             section={section}
             screenMargin={screenMargin}
             customButtonTextStyle={homeConfigTheme.buttonTextStyle}

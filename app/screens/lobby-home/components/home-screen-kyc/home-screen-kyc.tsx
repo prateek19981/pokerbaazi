@@ -10,7 +10,7 @@ import { HomeScreenSectionBody } from '../home-screen-section-body'
 
 interface HomeScreenKycProps {
   HeaderComponent: ReactElement
-  containerStyle: ViewStyle
+  containerStyle: ViewStyle | ViewStyle[]
   section: HomeSectionType
   screenMargin: number
   customButtonTextStyle: TextStyle

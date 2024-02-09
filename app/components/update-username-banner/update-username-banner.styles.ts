@@ -8,15 +8,20 @@ const HEIGHT = WIDTH * 133 / 348
 export const styles = StyleSheet.create({
 
   Container: {
-    marginHorizontal: 16,
+    backgroundColor: colors.palette.white,
+    alignItems: 'center',
+  } as ViewStyle,
+
+  MainContainer: {
+    borderRadius: 26,
     height: HEIGHT,
     width: WIDTH,
-    borderRadius: 22,
-    backgroundColor: colors.palette.white
+    padding: 0,
+    overflow: 'hidden',
   } as ViewStyle,
 
   BackgroundImage: {
-    borderRadius: 22,
+    borderRadius: 26,
     height: '100%',
     width: '100%',
     overflow: 'hidden',

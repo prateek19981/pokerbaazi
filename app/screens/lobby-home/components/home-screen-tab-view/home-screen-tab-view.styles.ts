@@ -45,7 +45,7 @@ export const styles = StyleSheet.create({
   TabScreenContainer: {
     flexWrap: 'wrap',
     // justifyContent: 'center',
-    paddingTop: 16,
+    paddingVertical: 16,
     alignItems: 'center',
     backgroundColor: colors.palette.greyF7,
   } as ViewStyle,

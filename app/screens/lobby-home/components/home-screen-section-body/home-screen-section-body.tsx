@@ -21,7 +21,7 @@ export interface HomeScreenSectionBodyProps {
   navigateTo?: FunctionType
   appLanguage: string
   homeBanners: any
-  scrollY: SharedValue<number>
+  scrollY?: SharedValue<number>
 }
 
 interface RenderSectionBodyProps {
@@ -31,7 +31,7 @@ interface RenderSectionBodyProps {
   navigateTo?: FunctionType
   appLanguage?: string
   homeBanners?: any
-  scrollY: SharedValue<number>
+  scrollY?: SharedValue<number>
 }
 
 const RenderSectionBody = (props: RenderSectionBodyProps) => {
@@ -58,11 +58,7 @@ const RenderSectionBody = (props: RenderSectionBodyProps) => {
     return <HomeScreenTabView data={section} renderItem={(item, subSection) => renderItem({ item }, subSection)} />
   } else if (section.isCarousel) {
     if (section.items.length) {
-      if (section.items.length > 1) {
-        return <HomeScreenCarousel section={section} renderItem={(item:any) => renderItem(item, section)} scrollY={scrollY} />
-      } else {
-        return renderItem({ item: section.items[0] }, section)
-      }
+      return <HomeScreenCarousel section={section} renderItem={(item:any) => renderItem(item, section)} scrollY={scrollY} />
     }
   } else if (section.isHorizontal) {
     if (section.items?.length) {

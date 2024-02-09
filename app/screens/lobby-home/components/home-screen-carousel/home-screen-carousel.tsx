@@ -34,7 +34,7 @@ const Pagination = forwardRef((props:PaginationProps, ref) => {
 interface HomeCarouselProps {
   section: ObjectType
   renderItem: CarouselRenderItem<ObjectType>
-  scrollY: SharedValue<number>
+  scrollY?: SharedValue<number>
 }
 
 export const HomeScreenCarousel = (props: HomeCarouselProps) => {
@@ -56,7 +56,7 @@ export const HomeScreenCarousel = (props: HomeCarouselProps) => {
   const autoPlay = section.autoPlay ?? true
 
   // eslint-disable-next-line react-hooks/rules-of-hooks
-  const carouselContainerStyle = isAnimated ? useAnimatedStyle(() => {
+  const carouselContainerStyle = isAnimated && scrollY ? useAnimatedStyle(() => {
     const translateY = interpolate(scrollY.value, [-height, 0, height], [-height / 2, 0, height * 0.75], Extrapolation.CLAMP)
     const scale = interpolate(scrollY.value, [-height, 0, height], [2, 1, 1], Extrapolation.CLAMP)
     return { transform: [{ translateY }, { scale }], height }
@@ -82,7 +82,7 @@ export const HomeScreenCarousel = (props: HomeCarouselProps) => {
         panGestureHandlerProps={{ activeOffsetX: [-10, 10] }}
         onProgressChange={onProgressChange}
       />
-      <Pagination ref={paginationRef} section={section} />
+      {section?.items?.length > 1 ? <Pagination ref={paginationRef} section={section} /> : null}
     </CarouselContainer>
   )
 }
