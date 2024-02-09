@@ -56,8 +56,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginTop: 13,
   } as TextStyle,
 
+  FlatListContainerStyle: {
+    paddingBottom: Device.insetBottom || 10
+  } as ViewStyle,
+
   SectionContainer: {
-    marginBottom: 30,
+    marginBottom: 20,
   } as ViewStyle,
 
   SectionListContainerStyle: {

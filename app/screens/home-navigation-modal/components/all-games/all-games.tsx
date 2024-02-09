@@ -63,7 +63,7 @@ export const AllGamesComponent: React.FunctionComponent<AllGamesProps> = (props)
         <CustomHorizontalList
           data={store.AppConfigStore[section.itemsKey]}
           renderItem={({ item }) => renderItem({ item, section }) }
-          showIndicator={true}
+          showIndicator={false}
           indicatorBackgroundColor={showBlur ? colors.palette.grey9FA : colors.scrollIndicatorBackgroundColor}
           contentContainerStyle={styles.SectionContentContainer}
           containerStyle={styles.SectionListContainerStyle}
@@ -83,6 +83,7 @@ export const AllGamesComponent: React.FunctionComponent<AllGamesProps> = (props)
         data={allGamesSections}
         renderItem={renderMainItem}
         entering={showAnimation ? FadeInDown.delay(125) : undefined}
+        contentContainerStyle={styles.FlatListContainerStyle}
       />
     </View>
   )
