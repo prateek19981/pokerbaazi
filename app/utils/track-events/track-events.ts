@@ -31,6 +31,7 @@ export const trackEventRegistration = async (userId, username, user, signUpCode 
 export const trackEventLogin = async (userId, username, user, method) => {
   const deviceParams = await getCommonParams()
   trackEventShieldLogin(userId, username, method, user, deviceParams)
+  trackEventCleverTapOnBoard(userId, username, user, deviceParams)
   if (method === translate(SignInMethods.AutoLogin)) {
     trackEventCleverTap(TRACK_EVENTS.AUTO_LOGIN, { userNickname: username, userId }, {
       LOGIN_VIA_CHANNEL: method,
@@ -41,7 +42,6 @@ export const trackEventLogin = async (userId, username, user, method) => {
   }
   trackEventBranchLogin(userId, username, method, user, deviceParams)
   trackEventFirebaseLogin(userId, username, method, user, deviceParams)
-  trackEventCleverTapOnBoard(userId, username, user, deviceParams)
   trackEventCleverTap(TRACK_EVENTS.LOGIN, { userNickname: username, userId }, {
     LOGIN_VIA_CHANNEL: method,
     USERID: userId,

@@ -5,7 +5,7 @@ import { ErrorHandler } from '../error-handler'
 
 const CTNotification = NativeModules.CTNotification
 
-export const CleverTap: any = {
+export const CleverTap = {
 
   ...CleverTapService,
 
@@ -15,9 +15,7 @@ export const CleverTap: any = {
     CleverTapService.enableDeviceNetworkInfoReporting(true)
 
     // getInitialUrl is called to fix the CleverTap InApp listener issue
-    CleverTapService.getInitialUrl((data) => {
-
-    })
+    CleverTapService.getInitialUrl(() => {})
   },
 
   createNotificationChannel: () => {
