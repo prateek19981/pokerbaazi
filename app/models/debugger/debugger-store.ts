@@ -1,7 +1,7 @@
 import { types } from 'mobx-state-tree'
 import { startNetworkLogging } from '@services'
 import { TABS_TYPE } from '@components'
-import { Logger } from '@utils'
+import { Device, Logger } from '@utils'
 
 export const DebuggerModel = types
   .model('DebuggerModel')
@@ -12,7 +12,7 @@ export const DebuggerModel = types
     logsEnabled: false,
     storyBookEnabled: false,
     gameTableDebugEnabled: false,
-    selectedTabsType: TABS_TYPE.REANIMATED_GESTURE
+    selectedTabsType: Device.isAndroid ? TABS_TYPE.REANIMATED : TABS_TYPE.REANIMATED_GESTURE
   })
   .volatile(() => ({
     showNetworkLogs: false,

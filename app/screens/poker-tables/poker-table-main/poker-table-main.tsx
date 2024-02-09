@@ -345,10 +345,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [isTutorial])
 
   const tables = useMemo(() => {
-    // Commented by Bhupendra Joshi to fix the rendering on tab view without screens
-    // Why this commented check is required?
-    // We can remove this after testing
-    return !store.PokerTables.openTables.length /* && !store.PokerTables.openTablesInProgress */ ? (
+    return !store.PokerTables.openTables.length ? (
       <TableStub />
     ) : (
       <CustomTabView
@@ -356,7 +353,7 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         tabsData={store.PokerTables.openTables}
         renderScreen={renderTable}
         isCircular={true}
-        tabsType={Device.isRelease ? TABS_TYPE.REANIMATED_GESTURE : store.DebuggerStore.selectedTabsType}
+        tabsType={Device.isRelease ? (Device.isIOS ? TABS_TYPE.REANIMATED_GESTURE : TABS_TYPE.REANIMATED) : store.DebuggerStore.selectedTabsType}
         onActiveIndexChange={onActiveIndexChange}
         TabsComponent={TabsComponent}
       />

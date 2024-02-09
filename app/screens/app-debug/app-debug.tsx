@@ -42,7 +42,7 @@ export const AppDebug = observer(() => {
   const flopSpreadRef = useRef(null)
   const turnFlipRef = useRef(null)
 
-  const { biometricsConfig, ngeSelectedEnvConfig, ngeEnvConfig } = store.AppStaticConfigStore
+  const { biometricsConfig, ngeSelectedEnvConfig, ngeEnvConfig, gameTableComponentsConfig } = store.AppStaticConfigStore
   const { isM0M3User, appSessionCount, resetNotificationValues, flopFlip, flopDelay, flopSpread, turnFlip } = store.AppStateStore
   const { displaySegments, userCurrentSegment } = store.AppConfigStore
   const { showResourceUsageModal, showDebugButton, showDebugInfo, networkLoggingEnabled, logsEnabled, storyBookEnabled, gameTableDebugEnabled, selectedTabsType } = store.DebuggerStore
@@ -513,7 +513,7 @@ export const AppDebug = observer(() => {
     })
 
     return items
-  }, [gameTableDebugEnabled])
+  }, [gameTableComponentsConfig, gameTableDebugEnabled, selectedTabsType])
 
   const tabs = [
     { key: 'toggle', title: 'Toggle', selected: activeTab === 'toggle' },
