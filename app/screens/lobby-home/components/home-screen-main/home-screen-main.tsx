@@ -8,7 +8,8 @@ import {
   ContactSupportMenu,
   CustomAudio,
   CustomPlotlineWidget,
-  CustomTouchableOpacity, HEADER_HEIGHT,
+  CustomTouchableOpacity,
+  HEADER_HEIGHT,
   HeaderAddCashButton,
   IconHeader,
   ReanimatedFlatList,
@@ -125,8 +126,9 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const [isLargeSupportButtonVisible, setLargeSupportButtonVisible] = useState(true)
 
   const headerAnimatedStyle = useAnimatedStyle(() => {
+    const divider = 162 + HEADER_HEIGHT
     return {
-      opacity: (isLoading || (Device.isIOS && isRefreshing)) ? 1 : (scrollY.value >= 0 ? scrollY.value / 200 : -scrollY.value / 100)
+      opacity: (isLoading && !isRefreshing) ? 1 : (scrollY.value >= 0 ? scrollY.value / divider : 0)
     }
   })
 
@@ -253,6 +255,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
           navigateTo={navigateTo}
           homeBanners={fullHomeConfig.homeBanners}
           appLanguage={appLanguage}
+          scrollY={scrollY}
         />
         {item.plotlineWidgetOnBottom && <CustomPlotlineWidget testID={`${item?.itemsKey}_bottom`} />}
       </>

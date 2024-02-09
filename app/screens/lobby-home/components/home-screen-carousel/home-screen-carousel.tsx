@@ -6,6 +6,8 @@ import { CarouselRenderItem, ReanimatedCarousel } from '@components'
 import { Device } from '@utils'
 
 import { styles } from './home-screen-carousel.styles'
+import Reanimated, { Extrapolation, interpolate, SharedValue, useAnimatedStyle } from 'react-native-reanimated'
+import { HOME_SECTIONS } from '@constants'
 
 interface PaginationProps {
   section: ObjectType
@@ -32,15 +34,19 @@ const Pagination = forwardRef((props:PaginationProps, ref) => {
 interface HomeCarouselProps {
   section: ObjectType
   renderItem: CarouselRenderItem<ObjectType>
+  scrollY: SharedValue<number>
 }
 
 export const HomeScreenCarousel = (props: HomeCarouselProps) => {
-  const { section, renderItem } = props
+  const { section, renderItem, scrollY } = props
 
   const paginationRef = useRef(null)
   const currentActiveIndex = useRef(0)
 
   const isFocused = useIsFocused()
+
+  const isAnimated = section.key === HOME_SECTIONS.HOME_BANNERS
+  const CarouselContainer = isAnimated ? Reanimated.View : View
 
   const heightWidthRatio = (section.itemHeight && section.itemWidth) ? (section.itemHeight / section.itemWidth) : (834 / 1080)
 
@@ -48,6 +54,13 @@ export const HomeScreenCarousel = (props: HomeCarouselProps) => {
   const height = width * heightWidthRatio
   const autoPlayInterval = section.autoPlayInterval ?? 2000
   const autoPlay = section.autoPlay ?? true
+
+  // eslint-disable-next-line react-hooks/rules-of-hooks
+  const carouselContainerStyle = isAnimated ? useAnimatedStyle(() => {
+    const translateY = interpolate(scrollY.value, [-height, 0, height], [-height / 2, 0, height * 0.75], Extrapolation.CLAMP)
+    const scale = interpolate(scrollY.value, [-height, 0, height], [2, 1, 1], Extrapolation.CLAMP)
+    return { transform: [{ translateY }, { scale }], height }
+  }, [height]) : { height }
 
   const onProgressChange = useRef((_: number, absoluteProgress:number) => {
     const newActiveIndex = Math.round(absoluteProgress) % section.items.length
@@ -58,7 +71,7 @@ export const HomeScreenCarousel = (props: HomeCarouselProps) => {
   }).current
 
   return (
-    <View style={{ height }}>
+    <CarouselContainer style={carouselContainerStyle}>
       <ReanimatedCarousel
         loop={autoPlay}
         width={width}
@@ -70,6 +83,6 @@ export const HomeScreenCarousel = (props: HomeCarouselProps) => {
         onProgressChange={onProgressChange}
       />
       <Pagination ref={paginationRef} section={section} />
-    </View>
+    </CarouselContainer>
   )
 }

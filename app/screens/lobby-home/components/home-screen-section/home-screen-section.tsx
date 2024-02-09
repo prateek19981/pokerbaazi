@@ -1,7 +1,13 @@
 import React, { memo, useMemo } from 'react'
 import { View } from 'react-native'
 
-import { MissionsHomeProgressCard, PersonalisedTargetsHomeScreenTile, RecentlyPlayedGames, SngListCompact, UpdateUsernameBanner } from '@components'
+import {
+  MissionsHomeProgressCard,
+  PersonalisedTargetsHomeScreenTile,
+  RecentlyPlayedGames,
+  SngListCompact,
+  UpdateUsernameBanner,
+} from '@components'
 import { HOME_SECTIONS } from '@constants'
 
 import { HomeScreenSectionBody } from '../home-screen-section-body'
@@ -11,6 +17,7 @@ import { HOME_BANNERS_MARGIN_H, styles } from './home-screen-section.styles'
 import { HomeScreenLeaderboard } from '../home-screen-leaderboard'
 import { HomeScreenKyc } from '../home-screen-kyc'
 import { HomeScreenFtd } from '../home-screen-ftd'
+import { SharedValue } from 'react-native-reanimated'
 
 export interface HomeScreenSectionProps {
   section: any
@@ -20,10 +27,11 @@ export interface HomeScreenSectionProps {
   navigateTo: FunctionType
   homeBanners: any
   appLanguage: any
+  scrollY: SharedValue<number>
 }
 
 const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
-  const { section, sectionIndex, homeConfig, navigateTo, homeBanners, appLanguage } = props
+  const { section, sectionIndex, homeConfig, navigateTo, homeBanners, appLanguage, scrollY } = props
 
   const homeConfigTheme = homeConfig?.theme?.lightTheme || {}
   const screenMargin = homeConfig?.theme?.screenMargin || HOME_BANNERS_MARGIN_H
@@ -131,6 +139,7 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
                 navigateTo={navigateTo}
                 appLanguage={appLanguage}
                 homeBanners={homeBanners}
+                scrollY={scrollY}
               />
             </View>
           )

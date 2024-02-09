@@ -12,6 +12,7 @@ import { HomeScreenTabView } from '../home-screen-tab-view'
 import { HomeScreenFaq } from '../home-screen-faq'
 
 import { makeStyles } from './home-screen-section-body.styles'
+import { SharedValue } from 'react-native-reanimated'
 
 export interface HomeScreenSectionBodyProps {
   section: HomeSectionType
@@ -20,6 +21,7 @@ export interface HomeScreenSectionBodyProps {
   navigateTo?: FunctionType
   appLanguage: string
   homeBanners: any
+  scrollY: SharedValue<number>
 }
 
 interface RenderSectionBodyProps {
@@ -29,11 +31,12 @@ interface RenderSectionBodyProps {
   navigateTo?: FunctionType
   appLanguage?: string
   homeBanners?: any
+  scrollY: SharedValue<number>
 }
 
 const RenderSectionBody = (props: RenderSectionBodyProps) => {
 
-  const { section, screenMargin, customButtonTextStyle, navigateTo, appLanguage } = props
+  const { section, screenMargin, customButtonTextStyle, navigateTo, appLanguage, scrollY } = props
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
@@ -56,7 +59,7 @@ const RenderSectionBody = (props: RenderSectionBodyProps) => {
   } else if (section.isCarousel) {
     if (section.items.length) {
       if (section.items.length > 1) {
-        return <HomeScreenCarousel section={section} renderItem={(item:any) => renderItem(item, section)} />
+        return <HomeScreenCarousel section={section} renderItem={(item:any) => renderItem(item, section)} scrollY={scrollY} />
       } else {
         return renderItem({ item: section.items[0] }, section)
       }
