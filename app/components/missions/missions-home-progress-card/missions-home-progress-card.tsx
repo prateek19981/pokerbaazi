@@ -96,7 +96,9 @@ export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardP
         isFTD ? null : (
           <View style={styles.ProgressContainer}>
             <View style={styles.ProgressBarContainer}>
-              <View style={styles.ProgressBar} />
+              <View style={styles.ProgressBar}>
+              <View style={[styles.ProgressBarFill, { width: `${progressPercentage - progressPercentage * 0.1}%` }]}/>
+              </View>
               <View style={[styles.ProgressTextContainer, { start: `${progressPercentage - progressPercentage * 0.1}%` }]}>
                 <CustomText style={styles.ProgressText}>{progressPercentage}%</CustomText>
               </View>
@@ -111,13 +113,11 @@ export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardP
           <CustomLottieView source={Lotties.CoinRupee} style={styles.CoinRupeeLottie} autoPlay={true} loop={true} />
           <View>
             <CustomText style={styles.PrizeLabelText}>
-              {`${translate(isFTD ? `missions.winTextFTD` : `missions.winText`)}`}
+              {`${translate(isFTD ? `missions.getTextFTD` : `missions.getText`)}`}
+              {` ${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}
             </CustomText>
             <CustomText style={styles.PrizeValueText}>
               {translate('common.rupee')}{rewardsAmount}
-              <CustomText style={styles.PrizeTypeText}>
-                {` ${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}
-              </CustomText>
             </CustomText>
           </View>
         </View>

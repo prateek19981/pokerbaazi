@@ -26,7 +26,6 @@ export const makeStyles = (colors: any) => StyleSheet.create({
     width: Device.screenWidth,
     flex: 1,
     justifyContent: 'flex-end',
-    backgroundColor: colors.palette.black25
   } as ViewStyle,
 
   ContentContainer: {

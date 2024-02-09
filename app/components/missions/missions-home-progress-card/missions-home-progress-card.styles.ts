@@ -78,6 +78,13 @@ export const styles = StyleSheet.create({
     marginTop: 6,
   } as ViewStyle,
 
+  ProgressBarFill: {
+    height: '100%',
+    backgroundColor: colors.palette.red8F26,
+    borderTopStartRadius: 6,
+    borderBottomStartRadius: 6
+  } as ViewStyle,
+
   ProgressTextContainer: {
     position: 'absolute',
     fontSize: 10,
@@ -126,17 +133,12 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.medium,
     color: colors.palette.grey646,
+    textTransform: 'capitalize'
   } as TextStyle,
 
   PrizeValueText: {
     fontSize: 18,
     fontFamily: fonts.bold,
-    color: colors.palette.orange,
-  } as TextStyle,
-
-  PrizeTypeText: {
-    fontSize: 18,
-    fontFamily: fonts.medium,
     color: colors.palette.orange,
   } as TextStyle,
 
@@ -163,5 +165,4 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center'
   } as TextStyle,
-
 })
