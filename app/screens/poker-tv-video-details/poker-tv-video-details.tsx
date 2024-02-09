@@ -14,7 +14,6 @@ import { PokerTvVideoDetailsProps, TagsRowProps } from './poker-tv-video-details
 import { translate } from '@translate'
 import {
   TRACK_EVENTS,
-  getTimeInSecondsForDuration,
   images,
   trackEventCleverTap,
   REDIRECTION_TYPE,
@@ -28,6 +27,7 @@ import { useStores } from '@models'
 import { AppLanguage } from '../../models/app-state'
 import { observer } from 'mobx-react-lite'
 import { useFocusEffect, useNavigation } from '@react-navigation/core'
+import { ErrorHandler } from '@services'
 
 const TagsRow = (props: TagsRowProps) => {
   const { tagsData = [], onTagPress } = props
@@ -79,12 +79,13 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     youtubeId = '',
     percentageCompleted = 0,
     videoDuration = '',
+    videoDurationWatched = 0,
     thumbnailUrl = '',
   } = video
 
   const isRedirectedFromSeries = from === POKER_VIDEO_DETAILS_FROM_TYPE.series // limit this screen functionality to just play video in case of isRedirectedFromOther.
 
-  const start = Math.floor(percentageCompleted * getTimeInSecondsForDuration(videoDuration) / 100)
+  const start = videoDurationWatched
   const store = useStores()
 
   const [play, setPlay] = useState(true)
@@ -247,6 +248,11 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   const getVideoListingData = async () => {
     const videoListingData = await fetchSubSeriesData(subSeriesIdToUse, 'sub_series', store.AppStateStore.appLanguage, selectedTab)
     const videoInVideoData = videoListingData.videos.find(video => video.id === id)
+    if (percentageCompleted && videoDuration) {
+      videoInVideoData.percentageCompleted = percentageCompleted
+      videoInVideoData.videoDurationWatched = videoDurationWatched
+    }
+
     if (videoInVideoData) {
       const params = {
         video: videoInVideoData,
@@ -301,6 +307,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   }, [])
 
   const onErrorCustom = () => {
+    store.isLobbyConnected && ErrorHandler.log(`Error in playing video with id ${youtubeId}`, 'pokerTvYoutubePlayer')
     store.ToasterStore.showSnackbar({
       status: SNACKBAR_STATUS.ERROR,
       error: `pokerTv.errorPlayingVideo`

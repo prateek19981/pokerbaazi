@@ -30,8 +30,8 @@ const ListEmptyComponent = memo(() => {
 })
 
 const TranslateButton = memo(({ appLanguage, onPress }: { onPress: FunctionType, appLanguage: AppLanguage }) => (
-  <CustomView testID={'learn-translate-button'} style={styles.TranslateContainer}>
-    <CustomPressable style={styles.TranslateButtonContainer} onPress={onPress}>
+  <CustomView style={styles.TranslateContainer}>
+    <CustomPressable testID={'learn-translate-button'} style={styles.TranslateButtonContainer} onPress={onPress} >
       <CustomText style={styles.TranslateText}>{translate(appLanguage === AppLanguage.ENGLISH ? 'pokerTv.translateToHindi' : 'pokerTv.translateToEnglish')}</CustomText>
       <CustomImage source={images[appLanguage === AppLanguage.ENGLISH ? 'image_translate_english' : 'image_translate_hindi']} height={20} width={20} />
     </CustomPressable>

@@ -184,9 +184,10 @@ export const VideoComponent = (props: VideoComponentProps) => {
         return styles.CarouselContainer
     }
   }
+  const testIDProp = plotlineTestId ? { testID: plotlineTestId } : {}
 
   return (
-    <View testID={plotlineTestId} style={ContainerStyle(type)}>
+    <View style={ContainerStyle(type)} {...testIDProp} >
       {PlayerComponent}
       {showOverlay ? <Overlay {...props.overlay} /> : <></>}
     </View>

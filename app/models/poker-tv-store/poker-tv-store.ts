@@ -1,6 +1,7 @@
 import { Api, ErrorHandler, Logger } from '@services'
 import { flow, types } from 'mobx-state-tree'
 import { POKER_TV_SECTIONS, POKER_TV_TABS } from '@constants'
+import { withRootStore } from '../../models/extensions/with-root-store'
 
 const pokerTvActions = (self) => ({
 
@@ -141,6 +142,7 @@ const pokerTvActions = (self) => ({
 
 export const PokerTvModel = types
   .model('PokerTvStore')
+  .extend(withRootStore)
   .volatile(() => ({
     pokerTvSectionData: [],
     learnSectionData: [],

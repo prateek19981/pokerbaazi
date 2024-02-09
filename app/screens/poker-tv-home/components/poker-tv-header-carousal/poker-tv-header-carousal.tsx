@@ -1,11 +1,10 @@
 import React, { useRef } from 'react'
-import { VideoComponent, TinyCarouselReanimated } from '@components'
+import { VideoComponent, TinyCarouselReanimated, CustomView } from '@components'
 import { styles } from './poker-tv-header-carousal.styles'
 import { colors } from '@theme'
 import { ArrayType } from 'i18n-js'
 import { POKER_TV_BANNER_CONTENT_TYPE, POKER_VIDEO_DETAILS_FROM_TYPE } from '@constants'
 import { useNavigation } from '@react-navigation/native'
-import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 
 const panGestureHandlerProps = { activeOffsetX: [-10, 10], activeOffsetY: [-1000000, 1000000] }
 
@@ -51,10 +50,11 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
   }
 
   const renderItem = ({ item, index }) => {
+    const onPress = () => onPressCarouselItem(item)
     return (
-      <TouchableWithoutFeedback onPress={() => onPressCarouselItem(item)} testID={`${tab}-carousel-item-${index}`} key={index} style={styles.CarousalContainer}>
-        <VideoComponent overlay={{ title: item?.title, thumbnail: { uri: item?.thumbnailUrl } }} type={'carousel'} />
-      </TouchableWithoutFeedback>
+      <CustomView testID={`${tab}-carousel-item-${index}`} key={index} style={styles.CarousalContainer}>
+        <VideoComponent overlay={{ title: item?.title, thumbnail: { uri: item?.thumbnailUrl }, overlayPressOpacity: 1, onOverlayPress: onPress }} type={'carousel'} />
+      </CustomView>
     )
   }
   return (
