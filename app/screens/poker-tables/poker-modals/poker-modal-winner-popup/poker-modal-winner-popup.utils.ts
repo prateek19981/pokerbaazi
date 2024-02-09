@@ -52,7 +52,7 @@ export const PokerModalWinnerPopupUtils = {
 
       const uri = await PokerModalWinnerPopupUtils.captureViewShot(viewShotRef)
       if (uri) {
-        const image = Camera.save(uri, { type: 'photo' })
+        const image = await Camera.save(uri, { type: 'photo' })
         if (image) {
           PokerModalWinnerPopupUtils.showDownloadSuccess(store.ToasterStore)
         } else {
