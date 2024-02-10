@@ -262,12 +262,12 @@ export const LeaderboardWinnings: React.FC<LeaderboardWinningsProps> = ({ curren
   }
 
   return (
-    <TouchableOpacity activeOpacity={0.7} style={styles.Container} onPress={onContainerPress}>
+    <CustomTouchableOpacity style={styles.Container} onPress={onContainerPress}>
       {!currentLBWinnings?.rank && appSessionCount > 10 ? <NoWinningView /> : null}
       {currentLBWinnings?.rank && currentLBWinnings?.rank <= currentLBWinnings?.paidPlaces ? <WinningView /> : null}
       {currentLBWinnings?.rank && currentLBWinnings?.rank > currentLBWinnings?.paidPlaces ? <NoWinningRank /> : null}
       <BannerFooter type={type} />
-    </TouchableOpacity>
+    </CustomTouchableOpacity>
   )
 }
 

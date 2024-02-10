@@ -36,6 +36,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
     title,
     showHeader = true,
     headerColor = colors.headerColor,
+    backgroundColor = colors.screenBackgroundColorHigh,
     onNavigationStateChange,
     injectedJavaScript = '',
     avoidKeyboard = false,
@@ -102,7 +103,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
   }
 
   return uri ? (
-    <ContainerView behavior={'padding'} style={styles.Container}>
+    <ContainerView behavior={'padding'} style={[styles.Container, { backgroundColor }]}>
       {!!parseBool(showHeader) && (
         <ScreenHeader
           title={title}
@@ -115,7 +116,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         />
       )}
       <StatusBar barStyle={isDarkBg ? 'light-content' : 'dark-content'} translucent={true}/>
-      <View style={styles.WebViewContainer}>
+      <View style={[styles.WebViewContainer, { backgroundColor }]}>
         <ProgressWebView
           ref={webViewRef}
           source={{ uri, method, headers, body }}
@@ -126,7 +127,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
           injectedJavaScript={injectedJavaScript}
           originWhitelist={['*']}
           onMessage={handleBrowserMessage}
-          style={styles.WebView}
+          style={[styles.WebView, { backgroundColor }]}
           androidLayerType={'hardware'}
           onLoadEnd={() => setLoading(false) }
           onLoadError={() => setLoading(false) }
@@ -137,7 +138,7 @@ export const BrowserView: React.FunctionComponent<BrowserViewProps> = ({ route }
         />
        {
         isLoading ? (
-          <LoadProgress visible={true} containerStyle={styles.BrowserView}/>
+          <LoadProgress visible={true} containerStyle={[styles.BrowserView, { backgroundColor }]}/>
         ) : null
        }
       </View>

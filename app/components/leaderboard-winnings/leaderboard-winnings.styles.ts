@@ -5,7 +5,8 @@ import { Device } from '@baazi-games/rn-utils-device'
 export const styles = StyleSheet.create({
   Container: {
     marginHorizontal: 16,
-    borderRadius: 10,
+    borderRadius: 22,
+    overflow: 'hidden'
   } as ViewStyle,
 
   RowContainer: {

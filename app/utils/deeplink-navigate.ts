@@ -143,6 +143,7 @@ export const deeplinkNavigate = async (navigation: NavigationType, item: Deeplin
           title: item.redirectionParams.browserHeaderName ? item.redirectionParams.browserHeaderName : 'PokerBaazi',
           showHeader: !((item.redirectionParams.showHeader && item.redirectionParams.showHeader === '0')),
           headerColor: (item.redirectionParams.headerColor ? item.redirectionParams.headerColor : colors.palette.blue04),
+          backgroundColor: (item.redirectionParams.backgroundColor ? item.redirectionParams.backgroundColor : colors.palette.white),
           ...item.redirectionParams.extraParams
         })
       }
