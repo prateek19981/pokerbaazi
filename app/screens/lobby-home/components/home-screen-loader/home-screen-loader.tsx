@@ -7,17 +7,19 @@ import { config } from '@config'
 export const HomeScreenLoader = () => {
 
   return config.ENABLE_SHIMMER_PLACEHOLDER ? (
-    <View style={styles.ShimmerPlaceholderContainer}>
-      <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
-      <View style={styles.ShimmerPlaceholderView}>
-        <CustomShimmerPlaceholder count={2} style={styles.ShimmerPlaceholderGrid} />
-        <CustomShimmerPlaceholder count={2} style={styles.ShimmerPlaceholderGrid} />
+    <>
+      <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholderBanner} />
+      <View style={styles.ShimmerPlaceholderContainer}>
+        <View style={styles.ShimmerPlaceholderView}>
+          <CustomShimmerPlaceholder count={2} style={styles.ShimmerPlaceholderGrid} />
+          <CustomShimmerPlaceholder count={2} style={styles.ShimmerPlaceholderGrid} />
+        </View>
+        <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
+        <View style={styles.ShimmerPlaceholderView}>
+          <CustomShimmerPlaceholder count={2} style={styles.ShimmerPlaceholderGrid} />
+          <CustomShimmerPlaceholder count={2} style={styles.ShimmerPlaceholderGrid} />
+        </View>
       </View>
-      <CustomShimmerPlaceholder count={1} style={styles.ShimmerPlaceholder} />
-      <View style={styles.ShimmerPlaceholderView}>
-        <CustomShimmerPlaceholder count={2} style={styles.ShimmerPlaceholderGrid} />
-        <CustomShimmerPlaceholder count={2} style={styles.ShimmerPlaceholderGrid} />
-      </View>
-    </View>
+    </>
   ) : <LoadProgress visible={true} absoluteCenter={true}/>
 }

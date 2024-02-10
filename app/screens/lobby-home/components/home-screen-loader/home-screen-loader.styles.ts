@@ -1,18 +1,25 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { HEADER_HEIGHT } from '../home-screen-main/home-screen-main.styles'
+
+const SCREEN_MARGIN = 16
 
 export const styles = StyleSheet.create({
 
+  ShimmerPlaceholderBanner: {
+    width: Device.screenWidth,
+    borderBottomRightRadius: 28,
+    borderBottomLeftRadius: 28,
+    marginBottom: 16,
+    height: 340,
+  } as ViewStyle,
+
   ShimmerPlaceholderContainer: {
-    paddingHorizontal: 20,
-    paddingVertical: 10,
     flex: 1,
-    marginTop: HEADER_HEIGHT
+    marginHorizontal: SCREEN_MARGIN,
   } as ViewStyle,
 
   ShimmerPlaceholder: {
-    width: Device.screenWidth - 40,
+    width: Device.screenWidth - (SCREEN_MARGIN * 2),
     borderRadius: 16,
     marginVertical: 16,
     height: 100,
@@ -24,10 +31,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ShimmerPlaceholderGrid: {
-    width: (Device.screenWidth - 60) / 2,
+    width: (Device.screenWidth - (SCREEN_MARGIN * 3)) / 2,
     borderRadius: 16,
     marginVertical: 16,
-    height: 100,
+    height: 250,
   } as ViewStyle,
 
 })

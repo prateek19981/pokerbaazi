@@ -9,6 +9,7 @@ import {
   CustomAudio,
   CustomPlotlineWidget,
   CustomTouchableOpacity,
+  darkBlurType,
   HEADER_HEIGHT,
   HeaderAddCashButton,
   IconHeader,
@@ -38,6 +39,7 @@ import { HomeScreenLoader } from '../home-screen-loader'
 import { HomeScreenNudges } from '../home-screen-nudges'
 
 import { makeStyles } from './home-screen-main.styles'
+import { BlurView } from '@react-native-community/blur'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -48,6 +50,7 @@ export interface HomeScreenProps {
 }
 
 const SCROLL_THRESHOLD = 300
+const showBlurHeader = Device.isIOS
 
 const keyExtractor = (item: { key: any }, index: any) => `section-${item.key}-${index}`
 
@@ -265,7 +268,9 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const HeaderComponent = useMemo(() => {
     return (
       <View style={styles.HeaderBackgroundContainer}>
-        <Reanimated.View style={[styles.HeaderBackground, headerAnimatedStyle]} />
+        <Reanimated.View style={[styles.HeaderBackground, showBlurHeader && styles.HeaderBackgroundBlur, headerAnimatedStyle]}>
+          {showBlurHeader ? <BlurView style={styles.HeaderBlurView} blurAmount={20} blurType={darkBlurType} /> : null}
+        </Reanimated.View>
         <ScreenHeader
           rightComponent={<HeaderRightComponent />}
           centerComponent={<HeaderCenterComponent specialThemeAnthemConfig={specialThemeAnthemConfig} />}

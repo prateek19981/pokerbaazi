@@ -26,7 +26,7 @@ const TabBarBackgroundComponent: React.FunctionComponent<TabBarBackgroundProps> 
   return Device.isIOS
     ? <BlurView
         style={styles.tabBarBlurView}
-        blurAmount={isRealDark ? 80 : 10}
+        blurAmount={isRealDark ? 20 : 10}
         blurType={isRealDark ? darkBlurType : lightBlurType}
       />
     : <View style={[styles.tabBarNormalView, { backgroundColor }]} />

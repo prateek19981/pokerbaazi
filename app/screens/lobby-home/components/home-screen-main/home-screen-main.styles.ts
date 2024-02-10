@@ -33,13 +33,22 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderBackground: {
-    backgroundColor: colors.palette.black00,
+    backgroundColor: colors.palette.blackT90,
     height: HEADER_HEIGHT,
     position: 'absolute',
     top: 0,
     left: 0,
     right: 0,
     bottom: 0
+  } as ViewStyle,
+
+  HeaderBackgroundBlur: {
+    backgroundColor: colors.palette.transparent,
+  } as ViewStyle,
+
+  HeaderBlurView: {
+    height: '100%',
+    width: '100%',
   } as ViewStyle,
 
   HeaderContainer: {
