@@ -8,7 +8,7 @@ import {
   ContactSupportMenu,
   CustomAudio,
   CustomPlotlineWidget,
-  CustomTouchableOpacity,
+  CustomTouchable,
   HEADER_HEIGHT,
   HeaderAddCashButton,
   IconHeader,
@@ -77,10 +77,10 @@ const HeaderRightComponent = observer(() => {
         }}
       />
       {Device.isFull && (
-        <CustomTouchableOpacity testID={'header-notification'} onPress={navigateToNotifications}>
+        <CustomTouchable animated={false} testID={'header-notification'} onPress={navigateToNotifications}>
           <IconHeader icon="header-notification" color={colors.palette.white} size={24} style={styles.TableRoundButton} />
           {isNewNotificationsAvailable && (<View style={styles.NotificationDot}/>)}
-        </CustomTouchableOpacity>
+        </CustomTouchable>
       )}
     </View>
   )

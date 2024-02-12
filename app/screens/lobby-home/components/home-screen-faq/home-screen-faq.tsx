@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import Accordion from 'react-native-collapsible/Accordion'
 
-import { CustomFastText, CustomTouchableOpacity, Icon } from '@components'
+import { CustomFastText, CustomTouchable, Icon } from '@components'
 import { deeplinkNavigate, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { palette, useTheme } from '@theme'
 import { useStores } from '@models'
@@ -88,10 +88,10 @@ export const HomeScreenFaq: React.FunctionComponent<HomeScreenFaqProps> = observ
         faqConfig.showChatButton ? (
           <View style={styles.FAQFooterContainer}>
             <CustomFastText style={styles.ChatHelperText}>Still Need Help?</CustomFastText>
-            <CustomTouchableOpacity style={styles.ChatButton} onPress={openChatBot}>
+            <CustomTouchable animated={false} style={styles.ChatButton} onPress={openChatBot}>
               <Icon name={'more-help'} size={18} color={colors.palette.white} />
               <CustomFastText style={styles.ChatText}>CHAT WITH US</CustomFastText>
-            </CustomTouchableOpacity>
+            </CustomTouchable>
           </View>
         ) : null
       }

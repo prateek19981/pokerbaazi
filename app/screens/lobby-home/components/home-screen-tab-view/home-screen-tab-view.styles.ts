@@ -19,6 +19,10 @@ export const styles = StyleSheet.create({
     paddingVertical: 8,
   } as ViewStyle,
 
+  TabBarItemContainer: {
+    flex: 1,
+  } as ViewStyle,
+
   TabBarIndicator: {
     backgroundColor: colors.palette.blue67,
     height: 4,

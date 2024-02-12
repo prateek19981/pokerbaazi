@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react'
 import { View } from 'react-native'
 import Reanimated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CustomFastText, CustomTouchableOpacity, ReanimatedCarousel, ReanimatedCarouselRef } from '@components'
+import { CustomFastText, CustomTouchable, ReanimatedCarousel, ReanimatedCarouselRef } from '@components'
 import { Device } from '@utils'
 
 import { styles, TAB_BAR_MARGIN } from './home-screen-tab-view.styles'
@@ -56,9 +56,9 @@ const CustomHomeTabView = ({ tabsData, renderScreen }) => {
     <>
       <View style={styles.TabBar}>
         {tabsData.map((item: DeeplinkNavigationDataType, index: number) => (
-          <CustomTouchableOpacity key={item.key} style={styles.TabBarItem} onPress={() => onTabPress(index)}>
+          <CustomTouchable style={styles.TabBarItem} containerStyle={styles.TabBarItemContainer} animated={false} key={item.key} onPress={() => { onTabPress(index) }}>
             <TabTitle focused={index === selectedTabIndex} item={item} />
-          </CustomTouchableOpacity>
+          </CustomTouchable>
         ))}
       </View>
       <Reanimated.View style={[styles.TabBarIndicator, { width: tabBarWidth / tabsData.length }, indicatorStyle]}/>

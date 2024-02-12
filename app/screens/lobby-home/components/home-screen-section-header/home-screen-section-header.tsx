@@ -1,7 +1,7 @@
 import React, { FunctionComponent, memo, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 
-import { AnimationType, CustomFastText, CustomTouchable, CustomTouchableOpacity, Icon, IconHeader, LangToggle } from '@components'
+import { AnimationType, CustomFastText, CustomTouchable, Icon, IconHeader, LangToggle } from '@components'
 import { Device, getTestId, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { DIALOG_STATE } from '@constants'
@@ -18,8 +18,6 @@ export interface HomeScreenSectionHeaderProps {
   customRedirectionIconStyle: any
   navigateTo: FunctionType
 }
-
-const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
 
 const MainTitle = ({ section, customMainTitleStyle }) => {
 
@@ -45,9 +43,10 @@ const MainTitle = ({ section, customMainTitleStyle }) => {
 
   if (section.mainTitle) {
     return (
-      <Container
+      <CustomTouchable
         testID={section.mainTitle}
-        useRn={true}
+        useRn={Device.isIOS}
+        animated={Device.isIOS}
         onPress={onTitlePress}
         animationType={AnimationType.OPACITY}
         style={styles.SectionMainTitleContainer}
@@ -62,7 +61,7 @@ const MainTitle = ({ section, customMainTitleStyle }) => {
           />
           : null
         }
-      </Container>
+      </CustomTouchable>
     )
   }
   return null
@@ -99,9 +98,10 @@ const Redirection = ({ section, customRedirectionContainerStyle, customRedirecti
 
   return (
     section.sectionRedirection?.redirectionAvailable ? (
-      <Container
+      <CustomTouchable
         testID={testID}
-        useRn={true}
+        useRn={Device.isIOS}
+        animated={Device.isIOS}
         animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}
         onPress={onItemPress}
       >
@@ -113,7 +113,7 @@ const Redirection = ({ section, customRedirectionContainerStyle, customRedirecti
           )}
           <IconHeader icon={'header-back'} color={customRedirectionIconStyle?.fill || colors.palette.blue04} size={11} style={styles.RedirectionIcon} />
         </View>
-      </Container>
+      </CustomTouchable>
     ) : section.key === 'LEARN_VIDEOS' ? <LangToggle /> : null
   )
 }

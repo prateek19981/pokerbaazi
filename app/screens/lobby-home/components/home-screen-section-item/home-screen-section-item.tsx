@@ -1,7 +1,7 @@
 import React, { memo, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 
-import { AnimationType, CustomFastText, CustomImage, CustomTouchable, CustomTouchableOpacity } from '@components'
+import { AnimationType, CustomFastText, CustomImage, CustomTouchable } from '@components'
 import { DATE_FORMAT, Device, getDateDifferenceWithInputFormat, getTestId, secondsToDhms, TIME_HANDS } from '@utils'
 import { useTheme } from '@theme'
 
@@ -86,8 +86,6 @@ const Timer = ({ styles, timestamp }) => {
   )
 }
 
-const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
-
 const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionItemProps> = (props) => {
   const { item, section, appLanguage, screenMargin, customButtonTextStyle, navigateTo } = props
 
@@ -135,8 +133,9 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
   const { width, height, margins } = getDimensions(extraParams, section, screenMargin)
 
   return (
-    <Container
-      useRn={true}
+    <CustomTouchable
+      useRn={Device.isIOS}
+      animated={Device.isIOS}
       animationType={animationType}
       onPress={onItemPress}
       activeOpacity={activeOpacity}
@@ -149,7 +148,7 @@ const HomeScreenSectionItemComponent: React.FunctionComponent<HomeScreenSectionI
         </CustomFastText>
       ) : null}
       {extraParams?.startTime ? <Timer timestamp={extraParams?.startTime} styles={styles}/> : null}
-    </Container>
+    </CustomTouchable>
   )
 }
 
