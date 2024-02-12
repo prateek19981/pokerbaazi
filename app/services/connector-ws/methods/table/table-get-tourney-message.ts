@@ -14,7 +14,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
   const hideMessageState: any = { }
   const message = this.parseString(source.message)
   const messageId = this.parseInt(source.messageId)
-  console.log('source', JSON.stringify(source, null, 4))
+
   gameState.gameTableMessagesDetails = {
     id: messageId,
     headerLabel: 'Info',
@@ -247,7 +247,6 @@ function processTourneyMessage(this: TableConnector, response: any) {
   // Show tourney winner
   if (gameState.showTourneyWinner) {
     this.fireAnimationEvent('table-tournament-winner-popup-show', { ...gameState.gameTourneyWinnerDetails })
-    // this.fireAnimationEvent('table-tourney-winner-show', gameState)
     this.fireAnimationEvent('table-deal-making-action-hide', {})
     this.fireAnimationEvent('table-deal-making-list-hide', {})
   }

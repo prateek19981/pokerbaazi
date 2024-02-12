@@ -1034,10 +1034,31 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               response.message = handDetails[formattedHandStrength]?.message
               response.winnerPopupType = WinnerPopupType.BIG_HAND_STRENGTH
               modals.winnerPopup?.current?.show(response)
-
             }
           }
         }
+      } else if (event === 'table-tournament-winner-popup-show') {
+        const { winnerPopupType, rank, prize, bounty, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl } = params
+
+        const response = {
+          gameId: gameState.gameId,
+          tournamentName: gameState.gameName,
+          winAmount: prize + bounty,
+          rank,
+          bounty,
+          winnerPopupType: gameState.isSng ? WinnerPopupType.SIT_N_GO : winnerPopupType,
+          participants,
+          isChildTournament,
+          ticket: ticketTournamentName ? {
+            name: ticketTournamentName,
+            date: ticketTournamentStartTime,
+            tournamentId,
+            serverId,
+            serverUrl,
+          } : null,
+        }
+
+        modals.winnerPopup?.current?.show(response)
       } else if (event === 'table-winner-show') {
         params?.winnerInfo?.forEach((winner, winnerIndex) => {
 
@@ -1387,7 +1408,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-common-message-show') {
         const topUpAction = () => {
           modals.commonMessage.current?.hide()
-          sharedComponents.topUp.current?.show(gameState)
+          sharedComponents.buyInAndTopUp.current?.show(gameState)
         }
 
         const zoomBuyIn = () => {

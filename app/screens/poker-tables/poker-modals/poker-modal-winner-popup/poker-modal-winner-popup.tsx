@@ -152,7 +152,9 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
     const referralCode = await store.ReferralStore.fetchReferralCode()
     const downloadUrl = referralCode ? await getDownloadUrl(referralCode.referralCode) : 'NA'
 
-    if (isChildTournament) { // Sattelite or Qualifier tournament
+    if ([WinnerPopupType.BIG_HAND_STRENGTH, WinnerPopupType.BIG_POT].includes(winnerPopupType)) {
+      message = ''
+    } else if (isChildTournament) { // Sattelite or Qualifier tournament
       if (ticket) message = translate('tourneyWinnerMessages.satelliteWinner').replace('__DOWNLOAD_LINK__', downloadUrl)
       else message = translate('tourneyWinnerMessages.satellitePlayer').replace('__DOWNLOAD_LINK__', downloadUrl)
     } else if (gameState?.isFreeRollTourney) {

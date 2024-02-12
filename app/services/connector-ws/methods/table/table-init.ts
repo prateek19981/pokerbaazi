@@ -1039,7 +1039,6 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   // Show/Hide tourney winner
   if (tourneyMessage.showTourneyWinner) {
     this.fireAnimationEvent('table-tournament-winner-popup-show', { ...tourneyMessage, winnerPopupType: WinnerPopupType.TOURNAMENT_WINNER })
-    // this.fireAnimationEvent('table-tourney-winner-show', tourneyMessage)
   }
 
   // Show/Hide addOn button

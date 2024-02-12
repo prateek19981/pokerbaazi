@@ -17,7 +17,6 @@ function processBountyDetails(this: TableConnector, response: any) {
   // Animation event
   // Bounty modal is hide manually
   this.fireAnimationEvent('table-tournament-winner-popup-show', bountyDetails)
-  // this.fireAnimationEvent('table-tourney-bounty-show', bountyDetails)
   this.fireAnimationEvent('table-deal-making-list-hide', {})
 
 }
