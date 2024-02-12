@@ -22,13 +22,16 @@ export const styles = StyleSheet.create({
 
   Container: {
     position: 'absolute',
+    zIndex: Z_INDEX_BLOCKS.MOVE_CHIPS,
+  } as ViewStyle,
+
+  ContentContainer: {
     flexDirection: 'row',
     overflow: 'hidden',
     alignItems: 'center',
     borderRadius: BET_CHIP_HEIGHT / 2,
     height: BET_CHIP_HEIGHT,
     width: BET_CHIP_WIDTH,
-    zIndex: Z_INDEX_BLOCKS.MOVE_CHIPS,
     backgroundColor: colors.palette.blackT30,
   } as ViewStyle,
 

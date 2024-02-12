@@ -1,12 +1,15 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
-import Animated, { interpolate, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withSpring } from 'react-native-reanimated'
-import { DURATION_BLOCKS } from '../../poker-table-view.config'
+import { View } from 'react-native'
+import Reanimated, { interpolate, runOnJS, SharedValue, useAnimatedStyle, useSharedValue, withDelay, withSpring } from 'react-native-reanimated'
+
+import { CustomText } from '@components'
 import { Device } from '@utils'
-import { styles } from './block-chat-bubble.styles'
+
+import { DURATION_BLOCKS } from '../../poker-table-view.config'
 import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { CustomText } from '@components'
-import { View } from 'react-native'
+
+import { styles } from './block-chat-bubble.styles'
 
 export interface BlockChatBubbleRef {
   show: (animate: boolean, message: string) => void
@@ -16,7 +19,7 @@ export interface BlockChatBubbleRef {
 export interface BlockChatBubbleProps {
   ref?: Ref<BlockChatBubbleRef>
   point: AnimatedPoint
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>,
 }
 
 export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = forwardRef((props: BlockChatBubbleProps, ref: Ref<BlockChatBubbleRef>) => {
@@ -102,14 +105,14 @@ export const BlockChatBubble: React.FunctionComponent<BlockChatBubbleProps> = fo
   }
 
   return (
-    <Animated.View style={[containerStyle, styles.MessageView]}>
+    <Reanimated.View style={[styles.MessageView, containerStyle]}>
       <View style={styles.MessageInnerView}>
         <View style={styles.MessageContentView}>
            <CustomText style={styles.Message} allowFontScaling={false} numberOfLines={2} ellipsizeMode={'tail'}>{chatMessage}</CustomText>
         </View>
-        <Animated.View style={[styles.Arrow, arrowStyle]} />
+        <Reanimated.View style={[styles.Arrow, arrowStyle]} />
       </View>
-    </Animated.View>
+    </Reanimated.View>
   )
 })
 
@@ -120,7 +123,7 @@ export interface BlockChatsBubbleRef {
 export interface BlockChatsBubbleProps {
   ref?: Ref<BlockChatsBubbleRef>
   points: PlayerPoints
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>,
 }
 
 export const BlockChatsBubble: React.FunctionComponent<BlockChatsBubbleProps> = forwardRef((props, ref: Ref<BlockChatsBubbleRef>) => {

@@ -1,11 +1,14 @@
 import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
-import { StyleProp, ViewStyle } from 'react-native'
-import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
-import { styles } from './block-user-chips.style'
-import Animated, { AnimateStyle, useAnimatedStyle } from 'react-native-reanimated'
+import { View } from 'react-native'
+
 import { Device, images } from '@utils'
-import { getPointCoordinates } from '../../import/use-game-points-native'
 import { CustomFastText, CustomImage } from '@components'
+
+import { AnimatedPoint, PlayerPoints } from '../../import/use-game-points'
+import Reanimated, { SharedValue, useAnimatedStyle } from 'react-native-reanimated'
+import { getPointCoordinates } from '../../import/use-game-points-native'
+
+import { styles } from './block-user-chips.style'
 
 export interface BlockUserChipRef {
   setAmount: (amount: string) => void
@@ -14,8 +17,7 @@ export interface BlockUserChipRef {
 export interface BlockUserChipProps {
   ref?: Ref<BlockUserChipRef>,
   point: AnimatedPoint,
-  style?: StyleProp<AnimateStyle<StyleProp<ViewStyle>>>
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>,
 }
 
 const chipImageSource = images['image_chip_default']
@@ -61,18 +63,21 @@ export const BlockUserChip: React.FunctionComponent<BlockUserChipProps> = forwar
 
   useImperativeHandle(ref, () => ({ setAmount }))
 
-  if (!bank.bankAmount) {
-    return null
-  }
-
   return (
-    <Animated.View style={[styles.Container, containerStyle]}>
-      <CustomImage pointerEvents={'none'} style={styles.Chip} source={chipImageSource} />
-      <CustomFastText style={styles.Amount}>
-        {bank.bankAmount}
-        {bank.isBB ? <CustomFastText style={[styles.Amount, styles.AmountBB]}>BB</CustomFastText> : null}
-      </CustomFastText>
-    </Animated.View>
+    <Reanimated.View style={[styles.Container, containerStyle]}>
+      {
+        bank.bankAmount ? (
+          <View style={styles.ContentContainer}>
+            <CustomImage pointerEvents={'none'} style={styles.Chip} source={chipImageSource} />
+            <CustomFastText style={styles.Amount}>
+              {bank.bankAmount}
+              {bank.isBB ? <CustomFastText style={[styles.Amount, styles.AmountBB]}>BB</CustomFastText> : null}
+            </CustomFastText>
+          </View>
+        ) : null
+      }
+
+    </Reanimated.View>
   )
 })
 
@@ -90,7 +95,7 @@ export interface BlockUserChipsRef {
 export interface BlockUserChipsProps {
   ref?: Ref<BlockUserChipsRef>
   points: PlayerPoints,
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>,
 }
 
 export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forwardRef((props, ref: Ref<BlockUserChipsRef>) => {
@@ -99,27 +104,20 @@ export const BlockUserChips: React.FunctionComponent<BlockUserChipsProps> = forw
   const chipsRefs = useRef<BlockUserChipRef[]>([])
 
   const reset = useRef(() => {
-    chipsRefs.current?.forEach(chipRef => {
-      chipRef?.setAmount('')
-    })
+    chipsRefs.current?.forEach(chipRef => chipRef?.setAmount(''))
   }).current
 
   const betChips = useRef((chips = []) => {
     if (!chips?.length) return
-    chips.forEach(({ seatId, amount }) => {
-      const chipRef = chipsRefs.current[seatId]
-      chipRef?.setAmount(amount)
-    })
+    chips.forEach(({ seatId, amount }) => chipsRefs.current[seatId]?.setAmount(amount))
   }).current
 
   useImperativeHandle(ref, () => ({ betChips, collectChips: reset, reset }))
 
   const components = points.chips.map((point, index) => {
-    const key = `block-bet-chip-${index}`
-
     return (
       <BlockUserChip
-        key={key}
+        key={`block-bet-chip-${index}`}
         point={point}
         ref={(ref) => { chipsRefs.current[index] = ref }}
         blocksNotInitialized={blocksNotInitialized}

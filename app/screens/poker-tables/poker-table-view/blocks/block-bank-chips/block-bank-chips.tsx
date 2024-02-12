@@ -1,6 +1,6 @@
 import React, { forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { Pressable, TextInput, TextInputProps } from 'react-native'
-import Animated, { interpolate, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Reanimated, { interpolate, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { animateTiming, AnimationConfig, Device, images, isNumber, RANDOM, TOGGLE } from '@utils'
 import { StaticPoint } from '../../import/use-game-points'
 import { BET_CHIP_AMOUNT_WIDTH, BET_CHIP_HEIGHT, BET_CHIP_WIDTH, styles } from './block-bank-chips.style'
@@ -20,7 +20,7 @@ import {
   getChipType,
 } from './block-bank-chips.props'
 
-const AnimatedPress = Animated.createAnimatedComponent(Pressable)
+const ReanimatedPress = Reanimated.createAnimatedComponent(Pressable)
 
 export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardRef((props, ref) => {
   const { bank, blocksNotInitialized } = props
@@ -29,7 +29,7 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
   const timeline = useSharedValue<number>(0, true)
   const position = useSharedValue({ x: 0, y: 0, reverse: false, active: false }, true)
 
-  const ContainerStyle = useAnimatedStyle(() => {
+  const containerStyle = useAnimatedStyle(() => {
     if (!position.value.active) return { opacity: 0 }
 
     const opacity = interpolate(timeline.value, [0, 0.01, 0.95, 1], position.value.reverse ? [0, 1, 1, 0] : [0, 1, 1, 0])
@@ -52,11 +52,11 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
   useImperativeHandle(ref, () => ({ timeline, position }))
 
   return (
-    <ReanimatedCustomImage style={[styles.Container, styles.Chip, ContainerStyle]} source={chipImageSource} resizeMode={'contain'} />
+    <ReanimatedCustomImage style={[styles.Container, styles.Chip, containerStyle]} source={chipImageSource} resizeMode={'contain'} />
   )
 })
 
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
+const AnimatedTextInput = Reanimated.createAnimatedComponent(TextInput)
 
 const ALL_CHIPS = Object.values(ChipType)
 
@@ -224,12 +224,12 @@ export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwar
   }))
 
   return (
-    <AnimatedPress style={[styles.Container, containerStyle, style]} onPress={onPressHandler}>
+    <ReanimatedPress style={[styles.Container, containerStyle, style]} onPress={onPressHandler}>
       <AnimatedTextInput pointerEvents={'none'} animatedProps={textAnimatedProps} style={[styles.Amount, amountStyle]} editable={false} underlineColorAndroid={null}>
         {isBB ? <CustomText style={styles.AmountBB}>BB</CustomText> : null}
       </AnimatedTextInput>
       <CustomImage pointerEvents={'none'} ref={chipImageRef} style={styles.Chip} source={images[type]} resizeMode={'contain'} />
-    </AnimatedPress>
+    </ReanimatedPress>
   )
 })
 
@@ -279,13 +279,13 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     return { section, sectionIndex, row, column }
   }
 
-  const getAmountFromBB = (amount) => {
+  const getAmountFromBB = (amount: number) => {
     const table = store.PokerTables.activeTable
     const gameState = table?.c?.gameState || {}
     return amount * gameState.gameBigBlind
   }
 
-  const sum = (amounts) => amounts.reduce((total, amount, index) => {
+  const sum = (amounts: number[] | string[]) => amounts.reduce((total, amount, index) => {
 
     if (!amount) return total
 
@@ -296,7 +296,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     if (total[section][column] === undefined) total[section][column] = 0
 
     if (!isNumber(amount))
-      total[section][column] += Number(getAmountFromBB(amount?.split('BB')[0]))
+      total[section][column] += Number(getAmountFromBB(+String(amount)?.split('BB')[0]))
     else
       total[section][column] += Number(amount)
 
@@ -479,7 +479,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     },
   }))
 
-  const components = points.chips.map((point, index) => {
+  const components = points.chips.map((_, index) => {
     const key = `block-win-chip-${index}`
     return (
       <BlockBankWin
