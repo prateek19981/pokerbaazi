@@ -71,7 +71,9 @@ export const POKER_SCHOOL_SCREENS = ['PokerSchoolFreeLessons', 'PokerSchoolIndiv
 export const GUEST_SCREENS = ['GuestLoginMobileNumber', 'GuestLoginCredentials', 'GuestRegisterInvite']
 
 export interface TabItem {
-  icon: string
+  icon?: string
+  iconActive?: string
+  iconInactive?: string
   iconSize?: number
   label: string
   key: string
@@ -89,7 +91,8 @@ export interface TabItemsData {
 
 export const FooterTabsMain: TabItemsData = {
   Home: {
-    icon: 'footer-home',
+    iconActive: 'footer-home-active',
+    iconInactive: 'footer-home-inactive',
     label: 'Home',
     key: 'home',
     isLottie: true,
@@ -103,12 +106,14 @@ export const FooterTabsMain: TabItemsData = {
     },
   },
   Rewards: {
-    icon: 'footer-refer',
+    iconActive: 'footer-refer-active',
+    iconInactive: 'footer-refer-inactive',
     label: 'Rewards',
     key: 'rewards',
   },
   Referral: {
-    icon: 'footer-refer',
+    iconActive: 'footer-refer-active',
+    iconInactive: 'footer-refer-inactive',
     label: 'Invite & Earn',
     key: 'referral',
     isLottie: true,
@@ -122,22 +127,26 @@ export const FooterTabsMain: TabItemsData = {
     }
   },
   NpsHomeScreen: {
-    icon: 'footer-nps',
+    iconActive: 'footer-nps-active',
+    iconInactive: 'footer-nps-inactive',
     label: '',
     key: 'nps-home',
   },
   Winners: {
-    icon: 'footer-winners',
+    iconActive: 'footer-winners-active',
+    iconInactive: 'footer-winners-inactive',
     label: 'Winners',
     key: 'winners',
   },
   Career: {
-    icon: 'footer-career',
+    iconActive: 'footer-career-active',
+    iconInactive: 'footer-career-inactive',
     label: 'My Career',
     key: 'my-career',
   },
   PokerShots: {
-    icon: 'footer-poker-shots',
+    iconActive: 'footer-poker-shots-active',
+    iconInactive: 'footer-poker-shots-inactive',
     label: 'PokerShots',
     key: 'poker-shots',
     isDark: true,
@@ -151,7 +160,8 @@ export const FooterTabsMain: TabItemsData = {
     }
   },
   PokerTV: {
-    icon: 'footer-poker-tv',
+    iconActive: 'footer-poker-tv-active',
+    iconInactive: 'footer-poker-tv-inactive',
     iconSize: 24,
     label: 'Poker TV',
     key: 'poker-tv',
@@ -167,7 +177,8 @@ export const FooterTabsMain: TabItemsData = {
     }
   },
   LearnPoker: {
-    icon: 'footer-learn-poker',
+    iconActive: 'footer-learn-poker-inactive',
+    iconInactive: 'footer-learn-poker-inactive',
     iconSize: 24,
     label: 'Learn Poker',
     key: 'learn-poker',
@@ -183,7 +194,8 @@ export const FooterTabsMain: TabItemsData = {
     }
   },
   Cashier: {
-    icon: 'footer-cashier',
+    iconActive: 'footer-cashier-active',
+    iconInactive: 'footer-cashier-inactive',
     label: 'Wallet',
     key: 'cashier',
     isLottie: true,
@@ -197,7 +209,8 @@ export const FooterTabsMain: TabItemsData = {
     }
   },
   More: {
-    icon: 'footer-more',
+    iconActive: 'footer-more-active',
+    iconInactive: 'footer-more-inactive',
     label: 'More',
     key: 'more',
     isLottie: true,

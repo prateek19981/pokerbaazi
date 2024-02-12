@@ -6,7 +6,6 @@ import { Device } from '@utils'
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   Container: {
-    flex: 1,
     position: 'absolute',
     top: 0,
     bottom: 0,
@@ -44,7 +43,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HeaderImage: {
-    height: Device.screenWidth * 157 / 362,
+    height: Device.screenWidth * 158 / 362,
     width: Device.screenWidth,
   } as ImageStyle,
 
@@ -114,43 +113,16 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   PrizeViewText: {
     fontFamily: fonts.medium,
-    textTransform: 'capitalize',
     fontSize: 14,
   } as TextStyle,
 
-  // ------------------------------------------------------
-
-  TargetImage: {
-    flex: 1,
-  },
-  TargetImageContainer: {
-    height: 113,
-    width: 153,
-    position: 'absolute',
-    top: -60
-  } as ViewStyle,
-
-  StarImage: {
-    alignItems: 'center',
-    paddingBottom: 20,
-    maxHeight: 278
-  },
-
-  TargetCash: {
-    borderColor: colors.palette.yellowFFD5,
-    backgroundColor: colors.palette.blue0B3,
-  },
-  TargetTicket: {
-    borderColor: colors.palette.pinkFFA,
-    backgroundColor: colors.palette.purple512,
-  },
   PrizeText: {
     marginTop: 20,
     fontSize: 16,
     fontFamily: fonts.semibold,
     color: colors.palette.blue67,
     marginBottom: 12
-  },
+  } as TextStyle,
 
   ExpiryContainer: {
     backgroundColor: colors.palette.greyE9E,
@@ -159,15 +131,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: Device.screenWidth,
     alignItems: 'center',
     justifyContent: 'center',
-  },
+  } as ViewStyle,
 
   ScrollContainer: {
     width: Device.screenWidth - 48,
     paddingHorizontal: 24,
-  },
-  ContainerStyle: {
-    justifyContent: 'flex-end'
-  },
+  } as ViewStyle,
 
   PrizeViewImage: {
     height: 24,

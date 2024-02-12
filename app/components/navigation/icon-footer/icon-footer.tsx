@@ -5,6 +5,8 @@ import { Icon } from '../../icon'
 
 interface IconFooterProps {
   icon: string
+  iconActive?: string
+  iconInactive?: string
   active?: boolean
   style?: StyleProp<ViewStyle>
   isDarkTheme?: boolean
@@ -12,8 +14,8 @@ interface IconFooterProps {
 }
 
 export const IconFooter: React.FunctionComponent<IconFooterProps> = (props) => {
-  const { icon, active, style, size = 20, isDarkTheme = false } = props
-  const iconName = icon.toLowerCase() + (active ? '-active' : '-inactive')
+  const { icon, iconActive, iconInactive, active, style, size = 20, isDarkTheme = false } = props
+  const iconName = ((active ? iconActive : iconInactive) || icon).toLowerCase()
   const realColors = isDarkTheme ? darkColors : colors
 
   return (

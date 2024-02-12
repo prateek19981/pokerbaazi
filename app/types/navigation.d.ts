@@ -151,5 +151,6 @@ interface HomeSectionType {
   itemBorderRadius?: number
   itemsKey?: string
   itemsContainerStyle?: any
+  sectionStyle?: any
   items?: HomeSectionType[]
 }

@@ -20,7 +20,7 @@ import { HomeScreenFtd } from '../home-screen-ftd'
 import { SharedValue } from 'react-native-reanimated'
 
 export interface HomeScreenSectionProps {
-  section: any
+  section: HomeSectionType
   sectionIndex: number
   homeConfig: any
   recentlyPlayedCashGames: any

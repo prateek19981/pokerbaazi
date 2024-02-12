@@ -31,7 +31,7 @@ export const IconFooterTab: React.FunctionComponent<IconFooterTabProps> = observ
   const showLottie = (focused && tabItem.isLottie && !isAppMinimized && playLottie)
 
   if (!showLottie) {
-    return <IconFooter icon={tabItem.icon} active={focused} style={style} size={tabItem.iconSize} isDarkTheme={isRealDark} />
+    return <IconFooter icon={tabItem.icon} iconActive={tabItem.iconActive} iconInactive={tabItem.iconInactive} active={focused} style={style} size={tabItem.iconSize} isDarkTheme={isRealDark} />
   }
 
   const lottieIcon = isRealDark ? tabItem.lottieDark : tabItem.lottieLight
