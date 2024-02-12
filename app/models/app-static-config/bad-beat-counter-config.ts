@@ -17,6 +17,9 @@ export const badBeatCounterConfig = {
       'Checkout this one minute video to understand bad beats and how you can now track all your bad beats given and received. ',
     ],
     videoUrl: 'https://web.pokerbaazicdn.com/app/bad-beat/bad-beat-english.mp4',
+    bbGivenDescription: 'Hands in which you WON despite being less than 20% favourite',
+    bbReceivedDescription: 'Hands in which you LOST despite your opponent being less than 20% favourite',
+    bbShowdownsDescription: 'Hands in which both you and your opponents went ALL-IN before the final (river) card'
   },
   runMeterGuide: {
     thumbnail: 'image_run_meter_video_thumbnail',

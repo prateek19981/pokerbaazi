@@ -204,12 +204,6 @@
     "foldStatsMessage": "Number of times a player **‘FOLDED’** when they had an option to do so",
     "ftaStatsHeader": "FTA",
     "ftaStatsMessage": "Short for **‘Fold To ALL-IN’**, refers to how often a player chooses to FOLD when any 1 or more players have gone **‘ALL-IN’**",
-    "bbcGivenHeader": "Bad Beats Given",
-    "bbcGivenMessage": "Hands in which you **‘WON’** despite being less than **‘22%’** favourite",
-    "bbcReceivedHeader": "Bad Beats Received",
-    "bbcReceivedMessage": "Hands in which you **‘LOST’** despite your opponent being less than **‘22%’** favourite",
-    "bbcShowdownHandsHeader": "Showdown Counter",
-    "bbcShowdownHandsMessage": "Hands in which both you and your opponents went **‘ALL-IN’** before the final (river) card",
     "noCareerStatisticsFoundHeader": "No Data Available",
     "noCareerStatisticsFoundMessage": "We have not recorded any of your statistics yet. Start playing cash games or tournaments and comeback later to view your statistics",
     "failedToSavePaymentDetails": "Unable to save payment details",
@@ -568,7 +562,10 @@
     "aofRule3": "If its more, extra chips will be automatically credited to your cash balance",
     "aofRule4": "If you want to manually offload some chips then go to 'Offload Chips' option in the menu",
     "stacksConverted": "Chips have been converted to Big Blinds. Change this by long pressing your avatar",
-    "bbcRunMeterHeader": "Run Meter"
+    "bbcRunMeterHeader": "Run Meter",
+    "bbcGivenHeader": "Bad Beats Given",
+    "bbcReceivedHeader": "Bad Beats Received",
+    "bbcShowdownHandsHeader": "Showdown Counter",
   },
 
   "privateTable": {
