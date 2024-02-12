@@ -175,8 +175,13 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     })
   }).current
 
+  const onPressShotsLogo = useRef(() => {
+    hide()
+    navigation.navigate('LobbyNavigator', { screen: 'MyCareerTab' })
+  }).current
+
   const onInfoIconPress = useRef((field, isCustomText = false, customData: InfoIconCustomData = null) => {
-    if (customData && customData.message) {
+    if (isCustomText && customData && customData.message) {
       componentsRef.commonModal?.current?.show({
         message: customData.message,
         header: customData.header || ""
@@ -304,6 +309,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
         isTourney={playerInfoModalData.isTourney}
         onInfoIconPress={onInfoIconPress}
         onPressWhatAreStats={onPressWhatAreStats}
+        onPressShotsLogo={onPressShotsLogo}
         careerData={careerData}
         statsData={statsData}
         badBeatSummaryData={badBeatSummaryData}

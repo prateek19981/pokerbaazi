@@ -44,7 +44,7 @@ export const PlayerNotes = memo((props: PlayerNotesProps) => {
     <View style={styles.NotesContainer}>
       <ScrollView style={styles.NotesInput} showsVerticalScrollIndicator={false}>
         <CustomTouchableOpacity onPress={editPlayerNotes}>
-          <CustomFastText style={[styles.NotesPlaceholder, !noteData?.note && styles.NotesPlaceholderEmpty]} numberOfLines={4} ellipsizeMode={'tail'}>{noteData?.note || EMPTY_NOTES_PLACEHOLDER}</CustomFastText>
+          <CustomFastText style={[styles.NotesPlaceholder, !noteData?.note && styles.NotesPlaceholderEmpty]} numberOfLines={6} ellipsizeMode={'tail'}>{noteData?.note || EMPTY_NOTES_PLACEHOLDER}</CustomFastText>
         </CustomTouchableOpacity>
       </ScrollView>
       {ColorTags}

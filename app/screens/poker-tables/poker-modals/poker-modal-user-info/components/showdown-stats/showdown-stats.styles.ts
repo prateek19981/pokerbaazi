@@ -2,7 +2,7 @@ import { StyleSheet, ViewStyle } from 'react-native'
 import { colors } from '@theme'
 import { POPUP_WIDTH } from '../../../constants'
 
-export const PROGRESS_WIDTH = POPUP_WIDTH - 165
+export const PROGRESS_WIDTH = POPUP_WIDTH - 32
 
 export const styles = StyleSheet.create({
   ShowDownProgressBackground: {

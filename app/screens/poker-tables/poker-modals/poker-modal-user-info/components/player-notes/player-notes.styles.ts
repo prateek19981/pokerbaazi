@@ -2,25 +2,28 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
+const NOTES_HEIGHT = 80
+
 export const styles = StyleSheet.create({
   NotesContainer: {
-    height: Device.verticalScale(120),
   } as ViewStyle,
 
   NotesInput: {
+    minHeight: NOTES_HEIGHT,
+    maxHeight: NOTES_HEIGHT,
+    height: NOTES_HEIGHT,
     backgroundColor: colors.palette.blue842,
     borderRadius: 4,
-    margin: Device.horizontalScale(5),
+    margin: 5,
   } as ViewStyle,
 
   NotesPlaceholder: {
     color: colors.palette.white,
-    lineHeight: 17,
     fontSize: 14,
+    minHeight: NOTES_HEIGHT,
     fontFamily: fonts.regular,
     marginHorizontal: Device.horizontalScale(10),
     marginVertical: Device.verticalScale(5),
-    minHeight: Device.verticalScale(100)
   } as TextStyle,
 
   NotesPlaceholderEmpty: {

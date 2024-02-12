@@ -4,7 +4,7 @@ import { Device } from '@utils'
 import { colors } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 
-export const STATS_CONTAINER_HEIGHT = 186
+export const STATS_CONTAINER_HEIGHT = 226
 
 export const styles = StyleSheet.create({
   ModalStyle: {

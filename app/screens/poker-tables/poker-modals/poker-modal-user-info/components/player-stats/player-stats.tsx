@@ -13,6 +13,7 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
   const {
     onInfoIconPress,
     onPressWhatAreStats,
+    onPressShotsLogo,
     isAllInFold = false,
     isTourney = false,
     careerData,
@@ -61,7 +62,7 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
       case PLAYER_STATS_TAB_ITEMS.GAME_STATS:
         return isAllInFold
           ? <AofStats onInfoIconPress={onInfoIconPress} statsData={statsData} />
-          : <GameStats onInfoIconPress={onInfoIconPress} onPressWhatAreStats={onPressWhatAreStats} statsData={statsData} />
+          : <GameStats onInfoIconPress={onInfoIconPress} onPressWhatAreStats={onPressWhatAreStats} onPressShotsLogo={onPressShotsLogo} statsData={statsData} />
       default:
         return null
     }

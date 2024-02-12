@@ -16,6 +16,7 @@ export interface PlayerStatsProps {
   isTourney: boolean
   onInfoIconPress: FunctionType
   onPressWhatAreStats: FunctionType
+  onPressShotsLogo: FunctionType
   careerData: CareerData
   statsData: StatsData
   badBeatSummaryData: BadBeatSummaryData
