@@ -2,6 +2,7 @@ import React, { memo, useMemo } from 'react'
 import { View } from 'react-native'
 
 import {
+  CustomPlotlineWidget,
   MissionsHomeProgressCard,
   PersonalisedTargetsHomeScreenTile,
   RecentlyPlayedGames,
@@ -52,13 +53,41 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
     )
   }, [section])
 
+  const PlotlineWidgetTop = useMemo(() => {
+    if (section.showPlotlineWidgetOnTop) {
+      return (
+        <>
+          <CustomPlotlineWidget testID={`${section.key}_top_1`} />
+          <CustomPlotlineWidget testID={`${section.key}_top_2`} />
+        </>
+      )
+    }
+    return null
+  }, [section])
+
+  const PlotlineWidgetBottom = useMemo(() => {
+    if (section.showPlotlineWidgetOnBottom) {
+      return (
+        <>
+          <CustomPlotlineWidget testID={`${section.key}_bottom_1`} />
+          <CustomPlotlineWidget testID={`${section.key}_bottom_2`} />
+        </>
+      )
+    }
+    return null
+  }, [section])
+
   if (section.key) {
     switch (section.key) {
       case HOME_SECTIONS.COPYRIGHT:
         return (
-          <View key={itemKey} style={styles.SectionContainer}>
-            {HeaderComponent}
-          </View>
+          <>
+            {PlotlineWidgetTop}
+            <View key={itemKey} style={styles.SectionContainer}>
+              {HeaderComponent}
+            </View>
+            {PlotlineWidgetBottom}
+          </>
         )
 
       case HOME_SECTIONS.FTD:
@@ -72,6 +101,8 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
             customButtonTextStyle={homeConfigTheme.buttonTextStyle}
             appLanguage={appLanguage}
             homeBanners={homeBanners}
+            PlotlineWidgetTop={PlotlineWidgetTop}
+            PlotlineWidgetBottom={PlotlineWidgetBottom}
           />
         )
       case HOME_SECTIONS.LEADERBOARDS:
@@ -80,15 +111,31 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
             key={itemKey}
             HeaderComponent={HeaderComponent}
             containerStyle={[styles.SectionContainer, styles.SectionContainerLeaderboard, section.sectionStyle]}
+            PlotlineWidgetTop={PlotlineWidgetTop}
+            PlotlineWidgetBottom={PlotlineWidgetBottom}
           />
         )
 
       case HOME_SECTIONS.MISSIONS:
-        return <MissionsHomeProgressCard key={itemKey} HeaderComponent={HeaderComponent} containerStyle={[styles.SectionContainer, section.sectionStyle]} />
+        return (
+          <MissionsHomeProgressCard
+            key={itemKey}
+            HeaderComponent={HeaderComponent}
+            containerStyle={[styles.SectionContainer, section.sectionStyle]}
+            PlotlineWidgetTop={PlotlineWidgetTop}
+            PlotlineWidgetBottom={PlotlineWidgetBottom}
+          />
+        )
 
       case HOME_SECTIONS.PERSONALISED_TARGET:
         return (
-          <PersonalisedTargetsHomeScreenTile key={itemKey} HeaderComponent={HeaderComponent} containerStyle={[styles.SectionContainer, section.sectionStyle]} />
+          <PersonalisedTargetsHomeScreenTile
+            key={itemKey}
+            HeaderComponent={HeaderComponent}
+            containerStyle={[styles.SectionContainer, section.sectionStyle]}
+            PlotlineWidgetTop={PlotlineWidgetTop}
+            PlotlineWidgetBottom={PlotlineWidgetBottom}
+          />
         )
 
       case HOME_SECTIONS.RECENTLY_PLAYED:
@@ -97,6 +144,8 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
             key={itemKey}
             HeaderComponent={HeaderComponent}
             containerStyle={[styles.SectionContainer, styles.SectionContainerRecentlyPlayed, section.sectionStyle]}
+            PlotlineWidgetTop={PlotlineWidgetTop}
+            PlotlineWidgetBottom={PlotlineWidgetBottom}
           />
         )
 
@@ -111,6 +160,8 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
             customButtonTextStyle={homeConfigTheme.buttonTextStyle}
             appLanguage={appLanguage}
             homeBanners={homeBanners}
+            PlotlineWidgetTop={PlotlineWidgetTop}
+            PlotlineWidgetBottom={PlotlineWidgetBottom}
           />
         )
 
@@ -121,27 +172,39 @@ const HomeScreenSectionComponent = (props: HomeScreenSectionProps) => {
             key={itemKey}
             HeaderComponent={HeaderComponent}
             containerStyle={styles.SectionContainer}
+            PlotlineWidgetTop={PlotlineWidgetTop}
+            PlotlineWidgetBottom={PlotlineWidgetBottom}
           />
         )
 
       case HOME_SECTIONS.UPDATE_USERNAME:
-        return <UpdateUsernameBanner key={itemKey} containerStyle={[styles.SectionContainer, section.sectionStyle]} />
+        return (
+          <UpdateUsernameBanner
+            key={itemKey}
+            containerStyle={[styles.SectionContainer, section.sectionStyle]}
+            PlotlineWidgetTop={PlotlineWidgetTop}
+            PlotlineWidgetBottom={PlotlineWidgetBottom}
+          />
+        )
 
       default:
         if (homeBanners[section.itemsKey]?.length || section.force) {
           return (
-            <View key={itemKey} style={[styles.SectionContainer, section.sectionStyle]}>
-              {HeaderComponent}
-              <HomeScreenSectionBody
-                section={section}
-                screenMargin={screenMargin}
-                customButtonTextStyle={homeConfigTheme.buttonTextStyle}
-                navigateTo={navigateTo}
-                appLanguage={appLanguage}
-                homeBanners={homeBanners}
-                scrollY={scrollY}
-              />
-            </View>
+            <>
+              {PlotlineWidgetTop}
+              <View key={itemKey} style={[styles.SectionContainer, section.sectionStyle]}>
+                {HeaderComponent}
+                <HomeScreenSectionBody
+                  section={section}
+                  screenMargin={screenMargin}
+                  customButtonTextStyle={homeConfigTheme.buttonTextStyle}
+                  navigateTo={navigateTo}
+                  appLanguage={appLanguage}
+                  homeBanners={homeBanners}
+                scrollY={scrollY}/>
+              </View>
+              {PlotlineWidgetBottom}
+            </>
           )
         }
     }

@@ -1,5 +1,4 @@
 export const homeConfig = {
-  plotlineWidgetOnHomeScreenHeaderBottom: true,
   theme: {
     isDarkThemeEnabled: true,
     darkTheme: {},

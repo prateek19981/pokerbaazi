@@ -23,6 +23,8 @@ const TASK_TYPE = {
 interface MissionsHomeProgressCardProps {
   HeaderComponent: ReactElement
   containerStyle: ViewStyle | ViewStyle[]
+  PlotlineWidgetTop: ReactElement
+  PlotlineWidgetBottom: ReactElement
 }
 
 interface MissionCardProps {
@@ -138,7 +140,7 @@ export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardP
 
 export const MissionsHomeProgressCard = observer((props: MissionsHomeProgressCardProps) => {
 
-  const { HeaderComponent, containerStyle } = props
+  const { HeaderComponent, containerStyle, PlotlineWidgetTop, PlotlineWidgetBottom } = props
 
   const store = useStores()
   const { activeMissions, isMissionEnabledForUser } = store.MissionsStore
@@ -151,9 +153,13 @@ export const MissionsHomeProgressCard = observer((props: MissionsHomeProgressCar
   }
 
   return (
-    <View style={containerStyle}>
-      {HeaderComponent}
-      <MissionDailyTaskCard mission={missions[0]}/>
-    </View>
+    <>
+      {PlotlineWidgetTop}
+      <View style={containerStyle}>
+        {HeaderComponent}
+        <MissionDailyTaskCard mission={missions[0]}/>
+      </View>
+      {PlotlineWidgetBottom}
+    </>
   )
 })

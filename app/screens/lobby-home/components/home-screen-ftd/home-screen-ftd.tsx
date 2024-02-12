@@ -16,11 +16,13 @@ interface HomeScreenFtdProps {
   customButtonTextStyle: TextStyle
   appLanguage: string
   homeBanners: ObjectType
+  PlotlineWidgetTop: ReactElement
+  PlotlineWidgetBottom: ReactElement
 }
 
 export const HomeScreenFtd = observer((props: HomeScreenFtdProps) => {
 
-  const { homeBanners, section, screenMargin, appLanguage, customButtonTextStyle, HeaderComponent, containerStyle } = props
+  const { homeBanners, section, screenMargin, appLanguage, customButtonTextStyle, HeaderComponent, containerStyle, PlotlineWidgetTop, PlotlineWidgetBottom } = props
 
   const store = useStores()
   const navigation = useNavigation()
@@ -43,17 +45,21 @@ export const HomeScreenFtd = observer((props: HomeScreenFtdProps) => {
 
   if (!ftdBonus.ftdStatus && homeBanners[section.itemsKey]?.length) {
     return (
-      <View style={containerStyle}>
-        {HeaderComponent}
-        <HomeScreenSectionBody
-          section={section}
-          screenMargin={screenMargin}
-          customButtonTextStyle={customButtonTextStyle}
-          navigateTo={onNavigationPress}
-          appLanguage={appLanguage}
-          homeBanners={homeBanners}
-        />
-      </View>
+      <>
+        {PlotlineWidgetTop}
+        <View style={containerStyle}>
+          {HeaderComponent}
+          <HomeScreenSectionBody
+            section={section}
+            screenMargin={screenMargin}
+            customButtonTextStyle={customButtonTextStyle}
+            navigateTo={onNavigationPress}
+            appLanguage={appLanguage}
+            homeBanners={homeBanners}
+          />
+        </View>
+        {PlotlineWidgetBottom}
+      </>
     )
   }
   return null

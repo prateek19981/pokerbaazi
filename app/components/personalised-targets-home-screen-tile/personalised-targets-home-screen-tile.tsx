@@ -19,6 +19,8 @@ import { styles } from './personalised-targets-home-screen-tile.styles'
 interface PersonalisedTargetsHomeScreenTileProps {
   HeaderComponent: ReactElement
   containerStyle: ViewStyle | ViewStyle[]
+  PlotlineWidgetTop: ReactElement
+  PlotlineWidgetBottom: ReactElement
 }
 
 type HomeScreenTileProps = {
@@ -113,7 +115,7 @@ const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (props) => 
 
 export const PersonalisedTargetsHomeScreenTile = observer((props: PersonalisedTargetsHomeScreenTileProps) => {
 
-  const { HeaderComponent, containerStyle } = props
+  const { HeaderComponent, containerStyle, PlotlineWidgetTop, PlotlineWidgetBottom } = props
 
   const store = useStores()
   const { personalisedTargets = {} } = store.UserStore
@@ -123,17 +125,21 @@ export const PersonalisedTargetsHomeScreenTile = observer((props: PersonalisedTa
   const renderItem = useRef(({ item }) => (<HomeScreenTile targetData={item} />)).current
   if (activeTargets.length) {
     return (
-      <View style={containerStyle}>
-        {HeaderComponent}
-        <CustomHorizontalList
-          keyExtractor={listKeyExtractor}
-          containerStyle={styles.FlatListContainer}
-          data={activeTargets}
-          scrollEnabled={activeTargets?.length > 1}
-          renderItem={renderItem}
-          showIndicator={activeTargets?.length > 1}
-        />
-      </View>
+      <>
+        {PlotlineWidgetTop}
+        <View style={containerStyle}>
+          {HeaderComponent}
+          <CustomHorizontalList
+            keyExtractor={listKeyExtractor}
+            containerStyle={styles.FlatListContainer}
+            data={activeTargets}
+            scrollEnabled={activeTargets?.length > 1}
+            renderItem={renderItem}
+            showIndicator={activeTargets?.length > 1}
+          />
+        </View>
+        {PlotlineWidgetBottom}
+      </>
     )
   }
 

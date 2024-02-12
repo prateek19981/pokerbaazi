@@ -8,10 +8,12 @@ import { styles } from './home-screen-leaderboard.styles'
 interface HomeScreenLeaderboardProps {
   containerStyle: ViewStyle | ViewStyle[]
   HeaderComponent: ReactElement
+  PlotlineWidgetTop: ReactElement
+  PlotlineWidgetBottom: ReactElement
 }
 
 export const HomeScreenLeaderboard = observer((props: HomeScreenLeaderboardProps) => {
-  const { HeaderComponent, containerStyle } = props
+  const { HeaderComponent, containerStyle, PlotlineWidgetTop, PlotlineWidgetBottom } = props
   const store = useStores()
   const { currentLBWinnings } = store.UserStore
   const { appSessionCount } = store.AppStateStore
@@ -20,12 +22,16 @@ export const HomeScreenLeaderboard = observer((props: HomeScreenLeaderboardProps
 
   if (currentLBWinnings?.rank || (!currentLBWinnings?.rank && appSessionCount > 10)) {
     return (
-      <View style={containerStyle}>
-        {HeaderComponent}
-        <View style={styles.BannerContainer}>
-          <LeaderboardWinnings currentLBWinnings={currentLBWinnings} appSessionCount={appSessionCount} />
+      <>
+        {PlotlineWidgetTop}
+        <View style={containerStyle}>
+          {HeaderComponent}
+          <View style={styles.BannerContainer}>
+            <LeaderboardWinnings currentLBWinnings={currentLBWinnings} appSessionCount={appSessionCount} />
+          </View>
         </View>
-      </View>
+        {PlotlineWidgetBottom}
+      </>
     )
   } else {
     return null

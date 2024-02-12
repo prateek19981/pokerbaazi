@@ -117,7 +117,6 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const { avatarImage } = store.AuthStore
 
   const { showSupportButtonHome = false, supportCallEnabled = false } = supportConfig || {}
-  const { plotlineWidgetOnHomeScreenHeaderBottom } = fullHomeConfig.homeConfig || {}
 
   const homeScrollRef = useRef(null)
   const isScrollToTopVisible = useSharedValue(false)
@@ -245,8 +244,6 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     }
 
     return (
-      <>
-        {item.plotlineWidgetOnTop && <CustomPlotlineWidget testID={`${item?.itemsKey}_top`} />}
         <HomeScreenSection
           section={item}
           sectionIndex={index}
@@ -257,8 +254,6 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
           appLanguage={appLanguage}
           scrollY={scrollY}
         />
-        {item.plotlineWidgetOnBottom && <CustomPlotlineWidget testID={`${item?.itemsKey}_bottom`} />}
-      </>
     )
   }, [fullHomeConfig, appLanguage, appSessionCount, isM0M3User.ftdFeaturedCode])
 
@@ -275,7 +270,6 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
           leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
           barStyle={isDark ? 'light-content' : 'dark-content'}
         />
-        {plotlineWidgetOnHomeScreenHeaderBottom && <CustomPlotlineWidget testID={`homeScreenHeader_bottom`} />}
       </View>
     )
   }, [avatarImage, specialThemeAnthemConfig?.enabled, isDark])

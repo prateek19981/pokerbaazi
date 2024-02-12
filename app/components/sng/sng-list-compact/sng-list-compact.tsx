@@ -21,6 +21,8 @@ interface SngListCompactProps {
   sngList?: any
   HeaderComponent: ReactElement
   containerStyle: ViewStyle
+  PlotlineWidgetTop: ReactElement
+  PlotlineWidgetBottom: ReactElement
 }
 
 const FooterComponent = (props: any) => {
@@ -47,7 +49,9 @@ export const SngListCompact = observer((props:SngListCompactProps) => {
     showCustomScrollbar = true,
     sngList = store.HomeSitAndGoListStore.homeList,
     HeaderComponent,
-    containerStyle
+    containerStyle,
+    PlotlineWidgetTop,
+    PlotlineWidgetBottom
   } = props
 
   useEffect(() => {
@@ -109,20 +113,24 @@ export const SngListCompact = observer((props:SngListCompactProps) => {
   }
 
   return (
-    <View style={containerStyle}>
-      {HeaderComponent}
-      <CustomHorizontalList
-        testID='games-lobby-tournaments-sng-horizontal-list'
-        keyExtractor={(_, index:number) => (`SIT_AND_GO-${String(index)}`)}
-        containerStyle={styles.SectionBannerContainer}
-        contentContainerStyle={styles.SngScrollableView}
-        scrollEnabled={sngList?.length > 1}
-        data={sngList}
-        renderItem={renderSitAndGoItem}
-        ListEmptyComponent={EmptyListComponent}
-        ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAllSng} />}
-        showIndicator={showCustomScrollbar}
-      />
-    </View>
+    <>
+      {PlotlineWidgetTop}
+      <View style={containerStyle}>
+        {HeaderComponent}
+        <CustomHorizontalList
+          testID='games-lobby-tournaments-sng-horizontal-list'
+          keyExtractor={(_, index:number) => (`SIT_AND_GO-${String(index)}`)}
+          containerStyle={styles.SectionBannerContainer}
+          contentContainerStyle={styles.SngScrollableView}
+          scrollEnabled={sngList?.length > 1}
+          data={sngList}
+          renderItem={renderSitAndGoItem}
+          ListEmptyComponent={EmptyListComponent}
+          ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAllSng} />}
+          showIndicator={showCustomScrollbar}
+        />
+      </View>
+      {PlotlineWidgetBottom}
+    </>
   )
 })

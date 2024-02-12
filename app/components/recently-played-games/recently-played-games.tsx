@@ -21,6 +21,8 @@ interface RecentlyPlayedGamesProps {
   from?: string
   HeaderComponent?: ReactElement
   containerStyle?: ViewStyle | ViewStyle[]
+  PlotlineWidgetTop: ReactElement
+  PlotlineWidgetBottom: ReactElement
 }
 
 const FooterComponent = (props: any) => {
@@ -39,7 +41,7 @@ const FooterComponent = (props: any) => {
 const recentlyPlayedCache = {}
 
 export const RecentlyPlayedGames: FunctionComponent<RecentlyPlayedGamesProps> = observer((props) => {
-  const { showCustomScrollbar = true, from = 'HOME_SCREEN', HeaderComponent, containerStyle } = props
+  const { showCustomScrollbar = true, from = 'HOME_SCREEN', HeaderComponent, containerStyle, PlotlineWidgetTop, PlotlineWidgetBottom } = props
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -146,18 +148,22 @@ export const RecentlyPlayedGames: FunctionComponent<RecentlyPlayedGamesProps> = 
   }
 
   return (
-    <View style={containerStyle}>
-      {HeaderComponent}
-      <CustomHorizontalList
-        keyExtractor={(item, index) => (`${String('RECENTLY_PLAYED')}-${String(index)}`)}
-        containerStyle={styles.SectionBannerContainer}
-        contentContainerStyle={styles.RecentlyPlayedScrollableView}
-        scrollEnabled={slicedRecentlyPlayedCashGames.length >= 1}
-        data={isShimmer ? ['shimmer'] : slicedRecentlyPlayedCashGames}
-        renderItem={isShimmer ? renderShimmer : renderRecentlyPlayedItem}
-        ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAll}/>}
-        showIndicator={showCustomScrollbar}
-      />
-    </View>
+    <>
+      {PlotlineWidgetTop}
+      <View style={containerStyle}>
+        {HeaderComponent}
+        <CustomHorizontalList
+          keyExtractor={(item, index) => (`${String('RECENTLY_PLAYED')}-${String(index)}`)}
+          containerStyle={styles.SectionBannerContainer}
+          contentContainerStyle={styles.RecentlyPlayedScrollableView}
+          scrollEnabled={slicedRecentlyPlayedCashGames.length >= 1}
+          data={isShimmer ? ['shimmer'] : slicedRecentlyPlayedCashGames}
+          renderItem={isShimmer ? renderShimmer : renderRecentlyPlayedItem}
+          ListFooterComponent={<FooterComponent styles={styles} onPress={onViewAll}/>}
+          showIndicator={showCustomScrollbar}
+        />
+      </View>
+      {PlotlineWidgetBottom}
+    </>
   )
 })

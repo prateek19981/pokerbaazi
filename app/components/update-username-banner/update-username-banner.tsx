@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { ReactElement } from 'react'
 import { View, ViewStyle } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
 import { observer } from 'mobx-react-lite'
@@ -12,6 +12,8 @@ import { styles } from './update-username-banner.styles'
 
 interface UpdateUsernameTileViewProps {
   containerStyle: ViewStyle | ViewStyle[]
+  PlotlineWidgetTop: ReactElement
+  PlotlineWidgetBottom: ReactElement
 }
 
 const BannerFooter = () => {
@@ -51,7 +53,8 @@ const UsernameView = ({ userNickname }) => (
   </View>
 )
 
-export const UpdateUsernameBanner = observer(({ containerStyle }: UpdateUsernameTileViewProps) => {
+export const UpdateUsernameBanner = observer((props: UpdateUsernameTileViewProps) => {
+  const { containerStyle, PlotlineWidgetTop, PlotlineWidgetBottom } = props
   const navigation = useNavigation()
   const store = useStores()
 
@@ -62,19 +65,23 @@ export const UpdateUsernameBanner = observer(({ containerStyle }: UpdateUsername
 
   if (isUsernameChangeAllowed && userNickname) {
     return (
-      <CustomTouchableOpacity style={[styles.Container, containerStyle]} onPress={onContainerPress} activeOpacity={0.8}>
-        <CustomShadowedView style={styles.MainContainer}>
-          <CustomImageBackground source={images.update_username_background} style={styles.BackgroundImage} resizeMode={'cover'}>
-            <View style={styles.SubContainer}>
-              <CustomImageBackground source={images.update_username_avatar_background} style={styles.AvatarBackgroundImage}>
-                <CustomImage source={images[getAvatarIcon(store.AuthStore.avatarId)]} style={styles.AvatarImage}/>
-              </CustomImageBackground>
-              <UsernameView userNickname={userNickname}/>
-            </View>
-            <BannerFooter/>
-          </CustomImageBackground>
-        </CustomShadowedView>
-      </CustomTouchableOpacity>
+      <>
+        {PlotlineWidgetTop}
+        <CustomTouchableOpacity style={[styles.Container, containerStyle]} onPress={onContainerPress} activeOpacity={0.8}>
+          <CustomShadowedView style={styles.MainContainer}>
+            <CustomImageBackground source={images.update_username_background} style={styles.BackgroundImage} resizeMode={'cover'}>
+              <View style={styles.SubContainer}>
+                <CustomImageBackground source={images.update_username_avatar_background} style={styles.AvatarBackgroundImage}>
+                  <CustomImage source={images[getAvatarIcon(store.AuthStore.avatarId)]} style={styles.AvatarImage}/>
+                </CustomImageBackground>
+                <UsernameView userNickname={userNickname}/>
+              </View>
+              <BannerFooter/>
+            </CustomImageBackground>
+          </CustomShadowedView>
+        </CustomTouchableOpacity>
+        {PlotlineWidgetBottom}
+      </>
     )
   }
 
