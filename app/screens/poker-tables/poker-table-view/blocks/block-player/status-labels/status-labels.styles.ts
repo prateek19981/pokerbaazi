@@ -16,11 +16,10 @@ export const styles = StyleSheet.create({
 
   Container: {
     zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
-  },
+    elevation: 1000,
+  } as ViewStyle,
 
   Badge: {
-    zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
-    elevation: 1000,
     position: 'absolute',
     bottom: PLAYER_WIDTH * 0.60,
     left: 0.75 * Device.tableScale,
@@ -40,7 +39,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     alignContent: 'center',
-    zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
     bottom: (BADGE_HEIGHT / 2) - (NOTE_INDICATOR_SIZE / 2),
     left: -(NOTE_INDICATOR_SIZE / 2),
     height: NOTE_INDICATOR_SIZE,
@@ -67,7 +65,6 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     height: ICON_SIZE,
     width: ICON_SIZE,
-    zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
     top: ICON_MARGINS
   },
 
@@ -76,7 +73,6 @@ export const styles = StyleSheet.create({
     width: PLAYER_WIDTH,
     height: PLAYER_HEIGHT,
     opacity: 0.5,
-    zIndex: Z_INDEX_BLOCKS.PLAYER_BADGE,
   },
 
   BadgeAllIn: { backgroundColor: colors.palette.redA8, color: colors.palette.white, borderColor: colors.palette.white, minWidth: Device.tableScale * 33 },

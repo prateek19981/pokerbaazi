@@ -79,23 +79,6 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
     return { text: timerText.value } as TextInputProps
   })
 
-  const handleAppStateChange = useRef((nextAppState: AppStateStatus) => {
-    const appState = appStateRef.current
-    if (appState !== 'active' && nextAppState === 'active' && timestampRef.current !== null && visibilityRef.current) {
-      if (timestampRef.current.end > Date.now()) {
-        lottieTimerRef.current?.play(null, null, TIMER_LOTTIE_SPEED / (timestampRef.current.end - Date.now()))
-      }
-    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
-      stopLottieTimer()
-    }
-    appStateRef.current = nextAppState
-  }).current
-
-  useEffect(() => {
-    const subscription = AppState.addEventListener('change', handleAppStateChange)
-    return () => subscription.remove()
-  }, [])
-
   const hide = useRef(async () => {
     if (!visibilityRef.current) return
 
@@ -174,6 +157,25 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
+
+  const handleAppStateChange = useRef((nextAppState: AppStateStatus) => {
+    const appState = appStateRef.current
+    if (appState !== 'active' && nextAppState === 'active' && timestampRef.current !== null && visibilityRef.current) {
+      if (timestampRef.current.end > Date.now()) {
+        lottieTimerRef.current?.play(null, null, TIMER_LOTTIE_SPEED / (timestampRef.current.end - Date.now()))
+      } else {
+        hide()
+      }
+    } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
+      stopLottieTimer()
+    }
+    appStateRef.current = nextAppState
+  }).current
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', handleAppStateChange)
+    return () => subscription.remove()
+  }, [])
 
   return (
     <Animated.View pointerEvents={'none'} style={[styles.Container, tickerContainerStyle]}>

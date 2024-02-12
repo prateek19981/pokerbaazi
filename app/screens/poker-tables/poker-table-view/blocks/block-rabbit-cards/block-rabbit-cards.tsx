@@ -1,15 +1,25 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import Animated, { runOnJS, SharedValue, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming } from 'react-native-reanimated'
+import Animated, {
+  runOnJS,
+  SharedValue,
+  useAnimatedStyle,
+  useSharedValue,
+  withDelay,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated'
 import { cards } from '../block-open-cards/block-card.assets'
 import { normalizeCard } from '../../import/use-game-events'
 import { styles } from './block-rabbit-cards.styles'
 import { AppHaptics, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { CustomImage, CustomTouchableOpacity, ReanimatedCustomImage } from '@components'
 import { useStores } from '@models'
-import { DURATION_TYPE } from '../../poker-table-view.config'
+import { DURATION_BLOCKS } from '../../poker-table-view.config'
 import { getGameListType } from '../../../../../utils/game'
 import { View } from 'react-native'
+import { TouchableWithoutFeedback } from 'react-native-gesture-handler'
 import { BlockRabbitCardsProps, BlockRabbitCardsRef, InitialRabbitData, RabbitData } from './block-rabbit-cards.props'
+import { Device } from '@baazi-games/rn-utils-device'
 
 interface RabbitCardRef {
   spreadRabbit: () => void
@@ -21,7 +31,6 @@ interface RabbitCardProps {
   deck: string
   translateX: number
   updateFinished: () => void
-  duration: DURATION_TYPE
   scale: SharedValue<number>
   cardTranslateX: SharedValue<number>
   onPress: FunctionType
@@ -29,7 +38,7 @@ interface RabbitCardProps {
 
 const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((props: RabbitCardProps, ref: Ref<RabbitCardRef>) => {
 
-  const { card = 'RB', deck = 'classic', translateX, updateFinished, duration, scale, cardTranslateX, onPress } = props
+  const { card = 'RB', deck = 'classic', translateX, updateFinished, scale, cardTranslateX, onPress } = props
   const rCardTranslateX = useSharedValue(0, true)
 
   const rabbitAnimatedStyle = useAnimatedStyle(() => {
@@ -58,7 +67,7 @@ const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((pr
 
   useImperativeHandle(ref, () => ({
     spreadRabbit: () => {
-      rCardTranslateX.value = withTiming(translateX, { duration: duration.RABBIT_SPREAD }, (isFinished) => isFinished && runOnJS(updateFinished)())
+      rCardTranslateX.value = withTiming(translateX, { duration: DURATION_BLOCKS.RABBIT_SPREAD }, (isFinished) => isFinished && runOnJS(updateFinished)())
     }
   }))
 
@@ -73,8 +82,10 @@ const RabbitCard: React.FunctionComponent<RabbitCardProps> = memo(forwardRef((pr
   )
 }))
 
+const RabbitCardsContainer = Device.isIOS ? CustomTouchableOpacity : TouchableWithoutFeedback
+
 export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = memo(forwardRef((props: BlockRabbitCardsProps, ref: Ref<BlockRabbitCardsRef>) => {
-  const { table, duration } = props
+  const { table } = props
 
   const store = useStores()
 
@@ -93,10 +104,10 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
   const animateRabbit = useRef(() => {
     const showCardBack = isCardHidden.current || !finished.current
 
-    if (showCardBack) scale.value = withRepeat(withTiming(0.85, { duration: duration.RABBIT_BLINK }), -1, true)
+    if (showCardBack) scale.value = withRepeat(withTiming(0.85, { duration: DURATION_BLOCKS.RABBIT_BLINK }), -1, true)
     else {
-      scale.value = withDelay(duration.RABBIT_CLICK_DELAY, withTiming(0, { duration: duration.RABBIT_ICON_HIDE }))
-      cardTranslateX.value = withDelay(duration.RABBIT_CLICK_DELAY, withTiming(Number(styles.CardSizeStyle.width) * 2, { duration: duration.RABBIT_REVEAL }))
+      scale.value = withDelay(DURATION_BLOCKS.RABBIT_CLICK_DELAY, withTiming(0, { duration: DURATION_BLOCKS.RABBIT_ICON_HIDE }))
+      cardTranslateX.value = withDelay(DURATION_BLOCKS.RABBIT_CLICK_DELAY, withTiming(Number(styles.CardSizeStyle.width) * 2, { duration: DURATION_BLOCKS.RABBIT_REVEAL }))
     }
   }).current
 
@@ -114,7 +125,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
 
     clearTimeout(hideRabbitTimeout.current)
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)
-    scale.value = withTiming(0.5, { duration: duration.RABBIT_CLICK })
+    scale.value = withTiming(0.5, { duration: DURATION_BLOCKS.RABBIT_CLICK })
     isCardHidden.current = false
     store.PokerTables.hideRabbitTapEmoji()
     spreadRabbitCards()
@@ -152,7 +163,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
     clearTimeout(hideRabbitTimeout.current)
     hideRabbitTimeout.current = setTimeout(() => {
       reset()
-    }, duration.RABBIT_IDLE_TIMEOUT)
+    }, DURATION_BLOCKS.RABBIT_IDLE_TIMEOUT)
   }).current
 
   useImperativeHandle(ref, () => ({ runCards, initCards, reset, }))
@@ -177,19 +188,18 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
   return (
     <View style={[styles.Container, { transform: [{ translateX: rabbitData.translateX }] }]}>
       {rabbitData.cards.map((card: string, index: number) => (
-        <CustomTouchableOpacity activeOpacity={1} onPress={onRabbitCardPress} key={index}>
+        <RabbitCardsContainer activeOpacity={1} onPress={onRabbitCardPress} key={index}>
           <RabbitCard
             ref={ref => { rabbitCardRefs.current[index] = ref }}
             card={card}
             deck={deck.current}
             translateX={Number(styles.CardSizeStyle.width) * index * 1.02}
             updateFinished={updateFinished}
-            duration={duration}
             cardTranslateX={cardTranslateX}
             scale={scale}
             onPress={onRabbitCardPress}
           />
-        </CustomTouchableOpacity>
+        </RabbitCardsContainer>
       ))}
     </View>
   )
