@@ -2,7 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Z_INDEX_BLOCKS } from '../../../../poker-table-view.config'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
-import { BADGE_DIVIDER_HEIGHT, BADGE_HEIGHT, BADGE_TEXT_HEIGHT, PLAYER_WIDTH } from '../../block-player.styles'
+import { BADGE_DIVIDER_HEIGHT, BADGE_DIVIDER_WIDTH, BADGE_HEIGHT, BADGE_TEXT_HEIGHT, PLAYER_WIDTH } from '../../block-player.styles'
 
 export const styles = StyleSheet.create({
   Badge: {
@@ -45,8 +45,8 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Divider: {
-    height: BADGE_DIVIDER_HEIGHT,
     position: 'absolute',
-    width: '80%',
+    height: BADGE_DIVIDER_HEIGHT,
+    width: BADGE_DIVIDER_WIDTH,
   },
 })
