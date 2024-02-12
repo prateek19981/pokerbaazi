@@ -103,6 +103,12 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
       if (kycStatusData?.kycStatus) {
         await store.UserStore.getCashierRelatedData()
       }
+
+      if (kycStatusData?.kycDocDetails?.email?.status !== 'verified') {
+        trackEventCleverTap(TRACK_EVENTS.KYC_INTRO_SCREEN_VIEWED, store?.AuthStore,
+          { source: store?.NavigationState.previousRouteName }
+        )
+      }
       setLoading(false)
     })()
     return () => resetNewKycSate()
@@ -177,7 +183,10 @@ export const DrawerHyperKyc: React.FunctionComponent<DrawerHyperKycProps> = obse
     </CustomTouchableOpacity>
   )
 
-  const onClickLetsBegin = () => setIsLetsBegin(true)
+  const onClickLetsBegin = () => {
+    trackEventCleverTap(TRACK_EVENTS.KYC_STARTED, store?.AuthStore)
+    setIsLetsBegin(true)
+  }
 
   const ALL_SCREEN = {
     MAIN_LOADING: 'main_loading',

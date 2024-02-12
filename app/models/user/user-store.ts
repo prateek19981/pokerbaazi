@@ -877,6 +877,7 @@ const newKycActions = (self) => ({
       return data.msg
     } catch (error) {
       self.rootStore.onApiError({ error, defaultError: 'getKycStatusFailed', sentryLogText: 'getKycStatus' })
+      return {}
     }
   }),
   processHardBannedStateDetails: flow(function* (screenId: string, payload: any) {

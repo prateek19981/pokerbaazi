@@ -414,6 +414,7 @@ export const TRACK_EVENTS = {
   WINNER_POP_UP_SNG: 'winner_pop_up_sng',
 
   // Hyperverge kyc event
+  KYC_INTRO_SCREEN_VIEWED: 'KYC_INTRO_SCREEN_VIEWED',
   KYC_STARTED: 'kyc_started',
   KYC_SHIELD_CLICKED: 'kyc_shield_clicked',
   KYC_EMAIL_CTA_CLICKED: 'kyc_email_cta_clicked',

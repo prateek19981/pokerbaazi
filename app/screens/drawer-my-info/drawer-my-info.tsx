@@ -399,9 +399,6 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
 
   const navigationHandler = (isOpenedFromMyInfoAfterKYC = false) => {
     navigation.navigate('DrawerKycWrapper', { isOpenedFromMyInfoAfterKYC })
-    trackEventCleverTap(TRACK_EVENTS.KYC_STARTED, store?.AuthStore,
-      { source: store?.NavigationState.currentRouteName }
-    )
   }
 
   const handleUpdateUsername = () => {
