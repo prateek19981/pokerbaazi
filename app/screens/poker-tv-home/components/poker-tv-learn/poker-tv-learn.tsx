@@ -65,7 +65,7 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
     store.AppStateStore.toggleAppLanguage()
   }
 
-  const renderItem = ({ item, index }) => {
+  const renderItem = useRef(({ item, index }) => {
     const backgroundColor = index % 2 === 1 ? colors.palette.black1619 : colors.transparent
     const paddingStyle = { paddingVertical: index === 0 && item?.sectionType === POKER_TV_SECTION_TYPES.carousel ? 0 : 12 }
     return (
@@ -73,10 +73,10 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
         <CustomPlotlineWidget testID={`learn_section_top_1_${item?.id}`}/>
         <CustomPlotlineWidget testID={`learn_section_top_2_${item?.id}`}/>
         <CustomView style={[styles.SectionContainerStyle, { backgroundColor, ...paddingStyle }]}>
-           {
-            item?.sectionType === POKER_TV_SECTION_TYPES.carousel
-              ? <PokerTvHeaderCarousal tab={POKER_TV_TABS.learn.name} key={index} items={item?.banners} /> : <></>
-           }
+          {
+          item?.sectionType === POKER_TV_SECTION_TYPES.carousel
+            ? <PokerTvHeaderCarousal tab={POKER_TV_TABS.learn.name} key={index} items={item?.banners} /> : <></>
+          }
           {
             item?.sectionType === POKER_TV_SECTION_TYPES.series
               ? <PokerTvSeries tab={POKER_TV_TABS.learn.name} item={item} /> : <></>
@@ -87,7 +87,7 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
       </>
 
     )
-  }
+  }).current
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)
