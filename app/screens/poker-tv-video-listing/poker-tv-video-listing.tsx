@@ -205,7 +205,7 @@ export const PokerTvVideoListing = observer((props: PokerTvVideoListingProps) =>
         centerComponent={<CenterHeaderComponent headerTitle={sectionTitle} onHeaderTitlePress={onScreenHeaderPress} />}
         containerStyle={styles.HeaderContainerStyle}
         isModal={false}
-        rightComponent={ selectedTab === POKER_TV_TABS.learn ? <RightHeaderComponent appLanguage={appLanguage} onPress={onTranslatePress} /> : <></>}
+        rightComponent={ selectedTab === POKER_TV_TABS.learn.name ? <RightHeaderComponent appLanguage={appLanguage} onPress={onTranslatePress} /> : <></>}
       />
       <CustomView style={styles.Container}>
         <CustomView style={styles.Line} />
