@@ -8,7 +8,7 @@ export interface PokerTvVideoDetailsProps {
             subSeriesId: number
             video: Video
             sectionTitle: string
-            selectedTabSection?: 'poker_tv' | 'section' // only use this prop in case of deep link
+            selectedTabSection?: 'poker_tv' | 'section' // Note: only use this prop in case of deep link,
         }
     }
 }

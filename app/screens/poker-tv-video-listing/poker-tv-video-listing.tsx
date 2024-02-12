@@ -18,7 +18,7 @@ import { useStores } from '@models'
 import { TRACK_EVENTS, images, trackEventCleverTap } from '@utils'
 import { observer } from 'mobx-react-lite'
 import { PokerTvCategoryModal } from './components'
-import { POKER_TV_TABS } from '@constants'
+import { POKER_TV_TABS, SNACKBAR_STATUS } from '@constants'
 import { AppLanguage } from '../../models/app-state'
 
 const FilterRow = (props: FilterRowProps) => {
@@ -109,7 +109,21 @@ export const PokerTvVideoListing = observer((props: PokerTvVideoListingProps) =>
 
   const renderVideoList = useCallback(({ item }: { item: Video }) => {
     const handleOverlayPress = () => {
-      navigation.navigate('PokerTvVideoDetails', { video: item, sectionTitle: title, sectionId, subSeriesId })
+      if (store?.isLobbyConnected) {
+        const params = {
+          video: item,
+          sectionTitle: title,
+          sectionId,
+          subSeriesId
+        }
+        navigation.navigate('PokerTvVideoDetails', params)
+      } else {
+        store.ToasterStore.showSnackbar({
+          status: SNACKBAR_STATUS.ERROR,
+          error: `pokerTv.errorNetworkPlayingVideoRedirect`
+        })
+      }
+
     }
 
     return (

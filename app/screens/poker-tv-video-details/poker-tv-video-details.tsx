@@ -92,6 +92,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   const [showOverlay, setShowOverlay] = useState(true)
   const [upcomingData, setUpcomingData] = useState(null)
   const [isShareModalOpen, setIsShareModalOpen] = useState(false)
+  const [unmountPlayer, setUnmountPlayer] = useState(false)
   const { appLanguage } = store.AppStateStore
   const {
     fetchSubSeriesData, videoListingData, selectedTab, postUserActivity,
@@ -254,13 +255,20 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     }
 
     if (videoInVideoData) {
-      const params = {
-        video: videoInVideoData,
-        sectionId: sectionIdToUse,
-        sectionTitle: sectionTitleToUse,
-        subSeriesId: subSeriesIdToUse
+      if (store?.isLobbyConnected) {
+        const params = {
+          video: videoInVideoData,
+          sectionId: sectionIdToUse,
+          sectionTitle: sectionTitleToUse,
+          subSeriesId: subSeriesIdToUse
+        }
+        navigation.navigate('PokerTvVideoDetails', params)
+      } else {
+        store.ToasterStore.showSnackbar({
+          status: SNACKBAR_STATUS.ERROR,
+          error: `pokerTv.errorNetworkPlayingVideoRedirect`
+        })
       }
-      navigation.navigate('PokerTvVideoDetails', params)
     } else {
       store.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.ERROR,
@@ -283,20 +291,33 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     }
   }, [])
 
-  // this effect is needed to setselected tabs for deeplink case. or mixed data will get populated in continue watching section.
+  // this effect is needed to setSelected tabs for deeplink case. or mixed data will get populated in continue watching section.
   useEffect(() => {
-    (selectedTabSection === POKER_TV_TABS.pokerTv.name && selectedTab !== POKER_TV_TABS.pokerTv.name) && setSelectedTab(POKER_TV_TABS.pokerTv.name)
-    (selectedTabSection === POKER_TV_TABS.learn.name && selectedTab !== POKER_TV_TABS.learn.name) && setSelectedTab(POKER_TV_TABS.learn.name)
+
+    if (selectedTabSection === POKER_TV_TABS.pokerTv.name && selectedTab !== POKER_TV_TABS.pokerTv.name) {
+      setSelectedTab(POKER_TV_TABS.pokerTv.name)
+    }
+
+    if (selectedTabSection === POKER_TV_TABS.learn.name && selectedTab !== POKER_TV_TABS.learn.name) {
+      setSelectedTab(POKER_TV_TABS.learn.name)
+    }
+
   }, [selectedTabSection])
 
+  // this effect will run twice in case video had error on initial playback
   useEffect(() => {
-
-    if (!store.isLobbyConnected || store.isAppMinimized || isShareModalOpen) {
-      setPlay(false)
-    } else {
-      setPlay(true)
+    if (store.isLobbyConnected) {
+      setUnmountPlayer(false)
     }
-  }, [store.isLobbyConnected, store.isAppMinimized, isShareModalOpen])
+
+    if (unmountPlayer === false) {
+      if (!store.isLobbyConnected || store.isAppMinimized || isShareModalOpen) {
+        setPlay(false)
+      } else {
+        setPlay(true)
+      }
+    }
+  }, [unmountPlayer, store.isLobbyConnected, store.isAppMinimized, isShareModalOpen])
 
   const onVideoProgress = useCallback(async ({
     currentVideoProgress,
@@ -307,6 +328,8 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   }, [])
 
   const onErrorCustom = () => {
+    setUnmountPlayer(true)
+    setPlay(false)
     store.isLobbyConnected && ErrorHandler.log(`Error in playing video with id ${youtubeId}`, 'pokerTvYoutubePlayer')
     store.ToasterStore.showSnackbar({
       status: SNACKBAR_STATUS.ERROR,
@@ -326,27 +349,29 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
         <VideoComponent
           showOverlay={showOverlay}
           PlayerComponent={
-            <PokerTvYoutubeIframe
-              title={title}
-              ref={playerRef}
-              play={play}
-              videoId={youtubeId}
-              height={'100%'}
-              width={'100%'}
-              onErrorCustom={onErrorCustom}
-              onVideoProgress={onVideoProgress}
-              videoProgress={start}
-              onChangeStateCustom={onChangeStateCustom}
-              initialPlayerParams={{ start, loop: false }}
-              trackEventsAndUserActivity={isRedirectedFromSeries}
-              eventData={{
-                sectionTitle: sectionTitleToUse,
-                videoUrl: url,
-                subseriesName: videoListingData.title,
-              }}
+            unmountPlayer
+              ? <></>
+              : <PokerTvYoutubeIframe
+                title={title}
+                ref={playerRef}
+                play={play}
+                videoId={youtubeId}
+                height={'100%'}
+                width={'100%'}
+                onErrorCustom={onErrorCustom}
+                onVideoProgress={onVideoProgress}
+                videoProgress={start}
+                onChangeStateCustom={onChangeStateCustom}
+                initialPlayerParams={{ start, loop: false }}
+                trackEventsAndUserActivity={isRedirectedFromSeries}
+                eventData={{
+                  sectionTitle: sectionTitleToUse,
+                  videoUrl: url,
+                  subseriesName: videoListingData.title,
+                }}
               videoStaticData = {{
                 finishedVideo: false,
-                section: selectedTab,
+                section: selectedTabSection || selectedTab,
                 seriesId: sectionIdToUse,
                 subSeriesId: subSeriesIdToUse,
                 videoDurationWatched: 0,

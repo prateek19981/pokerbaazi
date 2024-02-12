@@ -4,7 +4,7 @@ import { CustomImage, CustomPressable, CustomText, CustomView, VideoComponent, V
 import { styles } from './poker-tv-series.styles'
 import { PokerTvSectionHeader } from '../poker-tv-section-header/poker-tv-section-header'
 import { images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { TITLE_TYPE } from '@constants'
+import { SNACKBAR_STATUS, TITLE_TYPE } from '@constants'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 
@@ -56,9 +56,29 @@ const SeriesButtons = [
 
 const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId = 0, tab, onViewAllPress }) => {
   const navigation = useNavigation()
+  const store = useStores()
   return (
     <ScrollView style={styles.ListContainer} contentContainerStyle={styles.ListContentContainer} showsHorizontalScrollIndicator={false} horizontal={true}>
-      {videos?.map((item, index) => (
+      {videos?.map((item, index) => {
+
+        const onOverlayPress = () => {
+          if (store?.isLobbyConnected) {
+            const params = {
+              video: item,
+              sectionId,
+              sectionTitle,
+              subSeriesId
+            }
+            navigation.navigate('PokerTvVideoDetails', params)
+          } else {
+            store.ToasterStore.showSnackbar({
+              status: SNACKBAR_STATUS.ERROR,
+              error: `pokerTv.errorNetworkPlayingVideoRedirect`
+            })
+          }
+        }
+
+        return (
         <VideoComponent
           key={index}
           overlay={{
@@ -68,14 +88,13 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
             showProgress: true,
             showPlayIcon: true,
             progress: item?.percentageCompleted || 0,
-            onOverlayPress: () => {
-              navigation.navigate('PokerTvVideoDetails', { video: item, sectionId, sectionTitle, subSeriesId })
-            },
+            onOverlayPress,
           }}
           type={'videos-horizontal-list'}
           plotlineTestId = {`${tab}_${sectionTitle}_${index}`}
         />
-      ))}
+        )
+      })}
       {
       videos?.length >= 10 ? <ViewAllCard onViewAllPress={onViewAllPress && onViewAllPress} type='videos-horizontal-list'/> : <></>
       }

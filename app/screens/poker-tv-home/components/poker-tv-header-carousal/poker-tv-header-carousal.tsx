@@ -3,8 +3,9 @@ import { VideoComponent, TinyCarouselReanimated, CustomView } from '@components'
 import { styles } from './poker-tv-header-carousal.styles'
 import { colors } from '@theme'
 import { ArrayType } from 'i18n-js'
-import { POKER_TV_BANNER_CONTENT_TYPE, POKER_VIDEO_DETAILS_FROM_TYPE } from '@constants'
+import { POKER_TV_BANNER_CONTENT_TYPE, POKER_VIDEO_DETAILS_FROM_TYPE, SNACKBAR_STATUS } from '@constants'
 import { useNavigation } from '@react-navigation/native'
+import { useStores } from '@models'
 
 const panGestureHandlerProps = { activeOffsetX: [-10, 10], activeOffsetY: [-1000000, 1000000] }
 
@@ -15,14 +16,23 @@ interface PokerTvHeaderCarousalProps {
 export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
   const { items = [], tab } = props
   const navigation = useNavigation()
+  const store = useStores()
   const paginateAndSwipe = items?.length > 1
 
   const handleVideoRedirection = useRef((item) => {
-    const params = {
-      video: item?.video,
-      from: POKER_VIDEO_DETAILS_FROM_TYPE.other
+
+    if (store?.isLobbyConnected) {
+      const params = {
+        video: item?.video,
+        from: POKER_VIDEO_DETAILS_FROM_TYPE.other
+      }
+      navigation.navigate('PokerTvVideoDetails', params)
+    } else {
+      store.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.ERROR,
+        error: `pokerTv.errorNetworkPlayingVideoRedirect`
+      })
     }
-    navigation.navigate('PokerTvVideoDetails', params)
   }).current
 
   const handleSeriesRedirection = useRef((item) => {
