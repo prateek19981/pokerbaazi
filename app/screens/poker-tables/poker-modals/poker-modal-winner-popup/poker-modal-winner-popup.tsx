@@ -244,6 +244,8 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
         textColor: colors.palette.greyB8,
       }
     }
+
+    return {}
   }, [winnerData])
 
   const primaryButton = useMemo(() => {
