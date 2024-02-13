@@ -65,6 +65,6 @@ export const HandEquity: React.FunctionComponent<HandEquityProps> = forwardRef((
   }
 
   return (
-    <CustomReanimatedFastText style={[styles.Percentage, { backgroundColor: percentage.backgroundColor }, percentageAnimatedStyle]}>{percentage.text}</CustomReanimatedFastText>
+    <CustomReanimatedFastText allowFontScaling={false} maxFontSizeMultiplier={1} style={[styles.Percentage, { backgroundColor: percentage.backgroundColor }, percentageAnimatedStyle]}>{percentage.text}</CustomReanimatedFastText>
   )
 })

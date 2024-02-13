@@ -936,7 +936,7 @@ export const NewTableAnimationStory = (props) => {
   const CardsHandStrengthUseCase = () => {
     const show = () => {
       points.seats.forEach(async (point, seatIndex) => {
-        await blocks.dealCards.current.showPercentage(seatIndex, `24.36%`, !!Math.round(Math.random()))
+        await blocks.dealCards.current.showPercentage(seatIndex, `88.88%`, !!Math.round(Math.random()))
       })
     }
     const hide = () => {
@@ -1458,7 +1458,7 @@ export const NewTableAnimationStory = (props) => {
         <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockTimings ref={blocks.timing} points={points} blocksNotInitialized={blocksNotInitialized} />
         <BlockWinners ref={blocks.winner} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
-        <BlockPlayers ref={blocks.players} points={points} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
+        <BlockPlayers ref={blocks.players} points={points} blocksNotInitialized={blocksNotInitialized} />
         <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />
         <BlockChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized} />
         <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized} />
@@ -1473,12 +1473,12 @@ export const NewTableAnimationStory = (props) => {
         <TableBlocks />
         <View style={styles.Buttons}>
           <ScrollView>
+            <CardsHandStrengthUseCase/>
+            <DealCardsUseCase/>
             <WinnerUseCase/>
             <OpenCardsUseCase/>
-            <DealCardsUseCase/>
             <ChipsUseCase/>
             <ChatsBubbleUseCase/>
-            <CardsHandStrengthUseCase/>
             <PlayerUseCase/>
             <StatusesUseCase/>
             <BankUseCase/>
