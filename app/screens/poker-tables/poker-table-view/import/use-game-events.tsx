@@ -1408,7 +1408,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-common-message-show') {
         const topUpAction = () => {
           modals.commonMessage.current?.hide()
-          sharedComponents.buyInAndTopUp.current?.show(gameState)
+          sharedComponents.topUp.current?.show(gameState)
         }
 
         const zoomBuyIn = () => {
