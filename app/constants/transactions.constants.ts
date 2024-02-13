@@ -291,8 +291,8 @@ const LeaderboardConfig = {
         transType: 'rcb'
       },
       {
-        label: 'Commission Balance',
-        subLabel: 'Your Leaderboard Prize has been added to your Commission Balance',
+        label: 'Reward',
+        subLabel: 'Your Leaderboard Prize has been added to your Reward',
         active: true,
         transType: 'commission'
       },
