@@ -478,9 +478,9 @@ export const images = {
   'beg_user_bg': getSource(require('../../screens/loading-experience/assets/beg-user-bg.webp')),
   'pro_user_bg': getSource(require('../../screens/loading-experience/assets/pro-user-bg.webp')),
   'achievements_badge_bg': getSource(require('../../screens/loading-experience/assets/achievements-badge-bg.webp')),
-  'image_8years': getSource(require('../../screens/loading-experience/assets/eight.webp')),
-  'image_30lac': getSource(require('../../screens/loading-experience/assets/thirty.webp')),
-  'image_one': getSource(require('../../screens/loading-experience/assets/three-hundred.webp')),
+  'image_poker_excellence': getSource(require('../../screens/loading-experience/assets/poker-excellence.webp')),
+  'image_poker_usercount': getSource(require('../../screens/loading-experience/assets/poker-usercount.webp')),
+  'image_poker_prizemoney': getSource(require('../../screens/loading-experience/assets/poker-prizemoney.webp')),
 
   'close_icon': getSource(require('../../components/video-home/assets/close-icon.webp')),
   'full_screen_icon': getSource(require('../../components/video-home/assets/full-screen-icon.webp')),
