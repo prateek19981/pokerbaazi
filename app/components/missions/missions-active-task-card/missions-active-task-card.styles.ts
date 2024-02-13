@@ -69,6 +69,7 @@ export const makeStyles = (colors: any) => StyleSheet.create({
   EarnText: {
     fontSize: 14,
     color: colors.palette.white,
+    textTransform: 'capitalize'
   } as TextStyle,
 
   ToolTipIcon: {

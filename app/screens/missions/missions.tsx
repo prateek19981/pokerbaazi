@@ -11,7 +11,6 @@ import { Shield } from '@services'
 import { MissionsRewardsWonTab } from './missions-tabs/missions-rewards-won-tab/missions-rewards-won-tab'
 import { MissionsActiveTab } from './missions-tabs/missions-active-tab/missions-active-tab'
 import { MissionsFaqTab } from './missions-tabs/missions-faq-tab/missions-faq-tab'
-import { MissionsTotalEarnedRewardCard } from '../../components/missions/missions-total-earned-reward-card/missions-total-earned-reward-card'
 
 import { makeStyles } from './missions.styles'
 
@@ -67,7 +66,7 @@ export const Missions = observer(() => {
     return (
       <CustomView style={styles.NotEligibleContainer}>
         <ScreenHeader
-          title={'Missions'}
+          title={'Daily Tasks'}
           backButtonColor={isDark ? colors.palette.white : colors.palette.black}
           titleColor={isDark ? colors.palette.white : colors.palette.black}
           containerStyle={styles.Header}
@@ -124,7 +123,7 @@ export const Missions = observer(() => {
       ) : (
         <>
           <CustomImageBackground resizeMode={'cover'} source={images['image_missions_screen_bg']} style={styles.ImageContainer}>
-            <ScreenHeader title={'Missions'} containerStyle={styles.Header} />
+            <ScreenHeader title={'Daily Tasks'} containerStyle={styles.Header} />
             <CustomView style={styles.TotalReward}>
               <CustomView style={styles.RewardContainer}>
                 <CustomImage source={images['image_missions_coins_icon']} style={styles.CashIcon} />
@@ -133,7 +132,6 @@ export const Missions = observer(() => {
               <CustomText style={styles.EarnText}>{translate('missions.totalCashEarned')}</CustomText>
             </CustomView>
           </CustomImageBackground>
-          <MissionsTotalEarnedRewardCard cardVariant={'missions'} />
           <CustomView style={styles.Tabs}>{MissionsTabs.map(renderTabTitle)}</CustomView>
           <CustomView style={styles.Items}>{renderActiveTab()}</CustomView>
         </>

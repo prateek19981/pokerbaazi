@@ -96,7 +96,7 @@ export const MissionsActiveTaskCard = (props: MissionsActiveTaskCardProps) => {
       {
         milestone_name: title,
         task_level: taskType,
-        screen_name: onActionComplete ? 'Daily Task UI' : 'Missions',
+        screen_name: onActionComplete ? 'Daily Task UI' : 'Daily Tasks',
       },
       true,
     )
@@ -165,12 +165,10 @@ export const MissionsActiveTaskCard = (props: MissionsActiveTaskCardProps) => {
           <CustomView style={styles.InnerContainer}>
             <CustomLottieView source={Lotties.CoinRupee} style={styles.CoinRupeeLottie} autoPlay={true} loop={true} />
             <CustomView>
-              <CustomText style={styles.EarnText}>{translate(taskType === 'ftd' ? 'missions.winTextFTD' : 'missions.winText')}</CustomText>
+              <CustomText style={styles.EarnText}>{`${translate(taskType === 'ftd' ? `missions.getTextFTD` : `missions.getText`)}`}
+                {` ${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}</CustomText>
               <CustomView style={styles.InnerContainer}>
-                <CustomText style={styles.Money}>{`\u20B9${convertNumberToCommasKLC(rewardsAmount)} `}</CustomText>
-                <CustomText numberOfLines={1} style={[styles.Money, styles.MoneySmall]}>{`${translate(
-                  rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`,
-                )}`}</CustomText>
+                <CustomText style={styles.Money}>{`\u20B9${convertNumberToCommasKLC(rewardsAmount)}`}</CustomText>
                 <CustomView style={styles.ToolTipIcon}>
                   <Tooltip
                     skipAndroidStatusBar={true}

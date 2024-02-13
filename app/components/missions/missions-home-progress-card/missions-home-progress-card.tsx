@@ -11,7 +11,6 @@ import { useStores } from '@models'
 import { Lotties } from '@assets'
 
 import { useGameTableOpen } from '../../../screens/poker-tables/poker-table-main/utils/use-game-table-open'
-import { MissionsTotalEarnedRewardCard } from '../missions-total-earned-reward-card'
 
 import { styles } from './missions-home-progress-card.styles'
 
@@ -148,8 +147,6 @@ export const MissionsHomeProgressCard = observer((props: MissionsHomeProgressCar
 
   if (!isMissionEnabledForUser) {
     return <></>
-  } else if (!missions.length) {
-    return <MissionsTotalEarnedRewardCard cardVariant={'home'} />
   }
 
   return (
