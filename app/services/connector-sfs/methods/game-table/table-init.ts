@@ -349,12 +349,14 @@ function getSpinnerInfo(this: RoomHandler, params: any) {
 
   if (params.userTurnResponseData || params.userTurnResponseDataToOthers) {
     const turnData = params.userTurnResponseData || params.userTurnResponseDataToOthers
+    const timerName = getTimerName.call(this, turnData)
     result.spinnerInfo = {
-      timerName: getTimerName.call(this, turnData),
+      timerName,
       timerTime: this.parseInt(turnData.turnTime),
       turnSeatId: this.parseInt(params.gameInitResponseData.whoseTurnSeatId) - 1,
-      flipUser: false
+      flipUser: false,
     }
+    result.isExtraTimer = params.userTurnResponseData && timerName === 'extraTime'
   }
 
   result.timestamp = params.timestamp
@@ -581,12 +583,15 @@ function getExtraTimer(this: RoomHandler, params: any) {
     status: null,
     timestamp: null,
   }
-
-  if (params.userTurnResponseData && (params.userTurnResponseData.timerName === 'extraTimer' || params.userTurnResponseData.timerName === 'disconnectionTimer')) {
-    const status = params.userTurnResponseData.timerName
-    result.seatId = this.parseInt(params.gameInitResponseData.whoseTurnSeatId) - 1
-    result.status = status
-    result.timestamp = params.timestamp
+  if (params.userTurnResponseData || params.userTurnResponseDataToOthers) {
+    const turnData = params.userTurnResponseData || params.userTurnResponseDataToOthers
+    if (
+      turnData.timerName === 'extraTimer' || turnData.timerName === 'disconnectionTimer'
+    ) {
+      result.seatId = this.parseInt(params.gameInitResponseData.whoseTurnSeatId) - 1
+      result.status = getTimerName.call(this, turnData)
+      result.timestamp = params.timestamp
+    }
   }
 
   return result
