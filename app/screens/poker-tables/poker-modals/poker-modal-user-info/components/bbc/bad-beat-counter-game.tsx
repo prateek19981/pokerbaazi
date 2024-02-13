@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef } from 'react'
+import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { BadBeatCounterGameProps } from './bad-beat-counter-game.props'
 import { View } from 'react-native'
 import { RunMeterColors, RunMeterInnerProgressWidth, RunMeterNeedleWidth, styles } from './bad-beat-counter-game.styles'
@@ -9,6 +9,7 @@ import {
   CustomImageBackground,
   CustomLinearGradient,
   CustomTouchableOpacity,
+  Icon,
   ReanimatedCustomImage,
 } from '@components'
 import { images } from '@utils'
@@ -25,6 +26,8 @@ import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { InfoField } from '../info-field'
 import { useStores } from '@models'
 import { translate } from '@translate'
+import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
+import { colors } from '@theme'
 
 const TIMING_DURATION = 600
 
@@ -39,14 +42,29 @@ const RunMeterConfig = [
 const InitialRunMeterPosition = RunMeterInnerProgressWidth - RunMeterNeedleWidth
 const RunMeterInputRange = [0.333, 1.667]
 const RunMeterOutputRange = [0, InitialRunMeterPosition]
+const DefaultFilterState = { title: '10 Showdowns', key: '10-showdowns', value: 10 }
 
 export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
 
-  const { badBeatSummaryData, setIsAnimShown, isAnimShown, onInfoIconPress } = props
+  const { badBeatSummaryData, onInfoIconPress, isAnimShown, setIsAnimShown, getGameBBCData, runMeterFilters = [] } = props
 
   const store = useStores()
-  const { badBeatGuide, runMeterGuide, gameHandsForRunScore = 10 } = store.AppStaticConfigStore.badBeatCounterConfig
-  const runMeterMessage = runMeterGuide?.runMeterSubtitle ? String(runMeterGuide.runMeterSubtitle).replace("__HANDS_FOR_RUN_SCORE__", gameHandsForRunScore) : ''
+  const [selectedFilter, setSelectedFilter] = useState(runMeterFilters.length ? runMeterFilters[0] : DefaultFilterState)
+  const ContextMenuActionsFilters: Array<ContextMenuAction> = useMemo(() => {
+    const data: Array<ContextMenuAction> = []
+    runMeterFilters?.forEach(filter => {
+      if (filter.title) {
+        data.push({ title: filter.title, selected: selectedFilter.key === filter.key })
+      }
+    })
+    return data
+  }, [runMeterFilters, selectedFilter])
+
+  const { badBeatGuide, runMeterGuide } = store.AppStaticConfigStore.badBeatCounterConfig
+  const runMeterMessage = useMemo(() => {
+    return runMeterGuide?.runMeterSubtitle ? String(runMeterGuide.runMeterSubtitle).replace("__HANDS_FOR_RUN_SCORE__", String(selectedFilter.value)) : ''
+  }, [selectedFilter])
+
   const runMeterHeader = translate('pokerTable.bbcRunMeterHeader')
 
   const bbGivenMessage = badBeatGuide?.bbGivenDescription || ''
@@ -58,8 +76,19 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
   const bbShowdownMessage = badBeatGuide?.bbShowdownsDescription || ''
   const bbShowdownHeader = translate('pokerTable.bbcShowdownHandsHeader')
 
-  const runMeterValue = useSharedValue(!isAnimShown ? 1 : badBeatSummaryData.runMeterValue)
+  const runMeterValue = useSharedValue(1)
   const runMeterScale = useSharedValue(0)
+  const runMeterValueRef = useRef(1)
+
+  const onContextMenuPress = useRef(({ nativeEvent }) => {
+    if (nativeEvent?.index === 0 || nativeEvent?.index) {
+      const userSelection = runMeterFilters[nativeEvent.index]
+      if (userSelection?.value) {
+        setSelectedFilter(userSelection)
+        getGameBBCData(userSelection.value)
+      }
+    }
+  }).current
 
   const needleStyle = useAnimatedStyle(() => {
     const translateX = interpolate(runMeterValue.value, RunMeterInputRange, RunMeterOutputRange, Extrapolation.CLAMP)
@@ -82,19 +111,24 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
     runMeterScale.value = withRepeat(withTiming(-4, { duration: TIMING_DURATION }), -1, true)
   }).current
 
-  const animateNeedlePosition = useRef((isAnimShown) => {
-    if (!isAnimShown) {
-      runMeterValue.value = withTiming(badBeatSummaryData.runMeterValue, { duration: TIMING_DURATION }, () => {
+  const animateNeedlePosition = useRef((runMeterToValue, animate) => {
+    if (animate) {
+      runMeterValue.value = withTiming(runMeterToValue, { duration: TIMING_DURATION }, () => {
         runOnJS(setIsAnimShown)(true)
       })
     } else {
-      runMeterValue.value = badBeatSummaryData.runMeterValue
+      runMeterValue.value = runMeterToValue
     }
   }).current
 
+  const onRunMeterPress = useCallback(() => {
+    onInfoIconPress('BBCRunMeter', true, { message: runMeterMessage, header: runMeterHeader })
+  }, [runMeterMessage])
+
   useEffect(() => {
-    animateNeedlePosition(isAnimShown)
-  }, [isAnimShown])
+    animateNeedlePosition(badBeatSummaryData.runMeterValue, runMeterValueRef.current !== badBeatSummaryData.runMeterValue)
+    runMeterValueRef.current = badBeatSummaryData.runMeterValue
+  }, [badBeatSummaryData.runMeterValue])
 
   useEffect(() => {
     animateNeedle()
@@ -133,14 +167,23 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
           </CustomImageBackground>
         </CustomTouchableOpacity>
       </View>
-      <CustomTouchableOpacity style={styles.RunMeterProgressContainer} hitSlop={styles.RunMeterProgressHitSLop} onPress={() => { onInfoIconPress('BBCRunMeter', true, { message: runMeterMessage, header: runMeterHeader }) }}>
-        <InfoField fieldName={'Run Meter'} containerStyle={badBeatSummaryData.runMeterValue < 1 ? styles.RunMeterInfoLabelContainerRight : styles.RunMeterInfoLabelContainer} />
-        <CustomLinearGradient colors={RunMeterColors} style={styles.RunMeterProgress} useAngle={true} angle={90} />
-        <View style={styles.RunMeterNeedleContainer}>
-          <ReanimatedCustomImage source={images.image_run_meter_needle} style={[styles.RunMeterNeedle, needleStyle]} />
-          <Animated.View style={[styles.RunMeterBar, needlePositionStyle]}/>
-         </View>
-        <View style={styles.RunMeterImagesContainer}>
+      <View style={styles.RunMeterProgressContainer}>
+        <View style={styles.RunMeterInfoContainer}>
+          <CustomTouchableOpacity style={styles.RunMeterInfoLabelContainer} onPress={onRunMeterPress}><InfoField fieldName={'Run Meter'} /></CustomTouchableOpacity>
+          <ContextMenu actions={ContextMenuActionsFilters} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent} onPress={onContextMenuPress}>
+            <View style={styles.RunMeterFilterContainer}>
+              <CustomFastText style={styles.RunMeterFilterText}>{selectedFilter.title}</CustomFastText>
+              <Icon name={'header-back'} size={16} color={colors.palette.white} style={styles.ArrowStyle} />
+            </View>
+          </ContextMenu>
+        </View>
+        <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterProgressInnerContainer}>
+          <CustomLinearGradient colors={RunMeterColors} style={styles.RunMeterProgress} useAngle={true} angle={90} />
+          <View style={styles.RunMeterNeedleContainer}>
+            <ReanimatedCustomImage source={images.image_run_meter_needle} style={[styles.RunMeterNeedle, needleStyle]} />
+            <Animated.View style={[styles.RunMeterBar, needlePositionStyle]}/>
+           </View>
+          <View style={styles.RunMeterImagesContainer}>
           {RunMeterConfig.map(item => (
             <View key={item.key}>
               <CustomImage source={images[item.image]} style={styles.RunMeterNeedleImage} />
@@ -148,7 +191,8 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
             </View>
           ))}
         </View>
-      </CustomTouchableOpacity>
+        </CustomTouchableOpacity>
+      </View>
     </View>
   )
 })

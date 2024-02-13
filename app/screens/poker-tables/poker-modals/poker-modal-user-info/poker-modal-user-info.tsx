@@ -20,6 +20,7 @@ import {
   PlayerInfoData,
   PokerModalUserInfoProps,
   PokerModalUserInfoRef,
+  RunMeterFiltersDataInterface,
   StatsData,
 } from './poker-modal-user-info.props'
 import { styles } from './poker-modal-user-info.styles'
@@ -45,7 +46,12 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const store = useStores()
   const navigation = useNavigation()
 
-  const { gameHandsForRunScore = 10 } = store.AppStaticConfigStore.badBeatCounterConfig
+  const runMeterFilterData: RunMeterFiltersDataInterface = useMemo(() => {
+    return {
+      filters: store.AppStaticConfigStore.badBeatCounterConfig?.runMeterFilters || [],
+      gameHandsForRunScore: store.AppStaticConfigStore.badBeatCounterConfig?.runMeterFilters?.value || 10
+    }
+  }, [])
 
   const userInfoModalRef = useRef(null)
   const playerStatsRef = useRef<PlayerStatsRef>(null)
@@ -77,8 +83,8 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     setCareerData(careerStatsData)
   }).current
 
-  const getGameBBCData = useRef(async (userIds: Array<any>) => {
-    const badBeatSummary = await PokerModalUserInfoUtils.getBadBeatSummary(userIds, store.BadBeatCounterStore, gameHandsForRunScore)
+  const getGameBBCData = useRef(async (gameHandsForRunScore = 10) => {
+    const badBeatSummary = await PokerModalUserInfoUtils.getBadBeatSummary([playerInfoModalDataRef.current.userId], store.BadBeatCounterStore, gameHandsForRunScore)
     setBadBeatSummaryData(badBeatSummary)
     setPlayerInfoModalData({ ...playerInfoModalDataRef.current, runMeterValue: badBeatSummary.runMeterValue })
   }).current
@@ -143,7 +149,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     if (!isOpponent || !gameAnonymous) {
       getGameStats([userId], [gameId], isTourney, table?.isZoom, table?.isTableAllInFold)
       getCareerStats([userId], isTourney)
-      getGameBBCData([userId])
+      getGameBBCData(runMeterFilterData.gameHandsForRunScore)
     }
 
   }).current
@@ -310,6 +316,8 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
         onInfoIconPress={onInfoIconPress}
         onPressWhatAreStats={onPressWhatAreStats}
         onPressShotsLogo={onPressShotsLogo}
+        getGameBBCData={getGameBBCData}
+        runMeterFilters={runMeterFilterData.filters}
         careerData={careerData}
         statsData={statsData}
         badBeatSummaryData={badBeatSummaryData}

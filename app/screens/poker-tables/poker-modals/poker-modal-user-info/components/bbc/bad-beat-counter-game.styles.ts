@@ -27,7 +27,7 @@ export const styles = StyleSheet.create({
   StatisticContainer: {
     height: STATS_CONTAINER_HEIGHT,
     alignItems: 'center',
-    justifyContent: 'space-around',
+    justifyContent: 'flex-start',
   } as ViewStyle,
 
   ShowdownContainer: {
@@ -45,8 +45,10 @@ export const styles = StyleSheet.create({
   BBImageContainer: {
     flexDirection: 'row',
     width: POPUP_WIDTH,
+    flex: 1,
     justifyContent: 'space-around',
     alignItems: 'center',
+    marginBottom: 90,
   } as ViewStyle,
 
   BBImage: {
@@ -94,27 +96,53 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     alignSelf: 'center',
-    marginVertical: 8,
     height: RunMeterImageSize,
+    position: 'absolute',
+    bottom: 12,
+    marginBottom: 6,
   } as ViewStyle,
 
-  RunMeterProgressHitSLop: {
-    top: 20,
-    bottom: 20,
-    left: 20,
-    right: 20
-  },
+  RunMeterProgressInnerContainer: {
+    width: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    alignSelf: 'center',
+    height: '100%',
+  } as ViewStyle,
+
+  RunMeterInfoContainer: {
+    position: 'absolute',
+    top: -50,
+    width: '100%',
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+  } as ViewStyle,
 
   RunMeterInfoLabelContainer: {
-    position: 'absolute',
-    top: -18,
-    left: 4
+    alignItems: 'center',
+    justifyContent: 'center'
   } as ViewStyle,
 
-  RunMeterInfoLabelContainerRight: {
-    position: 'absolute',
-    top: -18,
-    right: 4
+  RunMeterFilterContainer: {
+    width: 140,
+    height: 32,
+    backgroundColor: colors.modalHeaderBackgroundColor,
+    borderRadius: 6,
+    marginHorizontal: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexDirection: 'row'
+  } as ViewStyle,
+
+  RunMeterFilterText: {
+    fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.palette.white
+  } as TextStyle,
+
+  ArrowStyle: {
+    transform: [{ rotate: '-90deg' }],
+    marginLeft: 4,
   } as ViewStyle,
 
   RunMeterProgress: {

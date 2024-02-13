@@ -1,4 +1,4 @@
-import { BadBeatSummaryData, CareerData, StatsData } from '../../poker-modal-user-info.props'
+import { BadBeatSummaryData, CareerData, RunMeterFilterInterface, StatsData } from '../../poker-modal-user-info.props'
 
 export enum PLAYER_STATS_TAB_ITEMS {
   GAME_STATS = 'Game Stats',
@@ -17,6 +17,8 @@ export interface PlayerStatsProps {
   onInfoIconPress: FunctionType
   onPressWhatAreStats: FunctionType
   onPressShotsLogo: FunctionType
+  getGameBBCData: FunctionType
+  runMeterFilters: RunMeterFilterInterface[]
   careerData: CareerData
   statsData: StatsData
   badBeatSummaryData: BadBeatSummaryData

@@ -14,6 +14,8 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
     onInfoIconPress,
     onPressWhatAreStats,
     onPressShotsLogo,
+    getGameBBCData,
+    runMeterFilters,
     isAllInFold = false,
     isTourney = false,
     careerData,
@@ -58,7 +60,7 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
       case PLAYER_STATS_TAB_ITEMS.CAREER_STATS:
         return <CareerStats careerData={careerData} />
       case PLAYER_STATS_TAB_ITEMS.BBC:
-        return <BadBeatCounterGame badBeatSummaryData={badBeatSummaryData} setIsAnimShown={setIsAnimShown} isAnimShown={isAnimShown} onInfoIconPress={onInfoIconPress} />
+        return <BadBeatCounterGame badBeatSummaryData={badBeatSummaryData} setIsAnimShown={setIsAnimShown} isAnimShown={isAnimShown} onInfoIconPress={onInfoIconPress} getGameBBCData={getGameBBCData} runMeterFilters={runMeterFilters} />
       case PLAYER_STATS_TAB_ITEMS.GAME_STATS:
         return isAllInFold
           ? <AofStats onInfoIconPress={onInfoIconPress} statsData={statsData} />

@@ -71,6 +71,17 @@ export interface PokerModalUserInfoProps {
   componentsRef: SharedComponentsRef
 }
 
+export interface RunMeterFilterInterface {
+  title: string
+  value: number
+  key: string
+}
+
+export interface RunMeterFiltersDataInterface {
+  filters: RunMeterFilterInterface[]
+  gameHandsForRunScore: number
+}
+
 export interface PokerModalUserInfoRef {
   show: (seatId: number, table: PokerTableView | PokerTableViewNew, lbRank: number) => void
   hide: () => void

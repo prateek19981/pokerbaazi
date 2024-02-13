@@ -55,8 +55,6 @@ export const Emojis = memo((props: EmojisProps) => {
       return diff
     })
 
-  console.log({ sections: JSON.stringify(emojiConfig.sections) })
-
   const emptyEmojiList = !emojis?.length ? UserInfoEmojiPreset.emojis.map((emoji) => ({ ...emoji, disabled: true })) : []
 
   const width = POPUP_WIDTH / Object.keys(emojiConfig?.sections).length
