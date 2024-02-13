@@ -4,7 +4,7 @@ import { colors } from '@theme'
 import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs'
 
 export const mainScreenConfig: NativeStackNavigationOptions = {
-  animation: Device.isIOS ? 'simple_push' : 'ios',
+  animation: Device.isIOS ? 'simple_push' : 'none',
   animationDuration: 200,
 }
 
