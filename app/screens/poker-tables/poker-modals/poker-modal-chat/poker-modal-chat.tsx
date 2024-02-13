@@ -98,8 +98,6 @@ export const PokerModalChat = memo(forwardRef((props: PokerModalChatProps, ref) 
   const [data, setData] = useState(InitialChatData)
 
   const store = useStores()
-  const authDetails = store.AuthStore
-  const { userNickname: username } = authDetails
 
   const gameModalRef = useRef(null)
   const replyOuterContainerRef = useRef<ReplyOuterContainerRef>(null)
@@ -203,7 +201,7 @@ export const PokerModalChat = memo(forwardRef((props: PokerModalChatProps, ref) 
       ? item.messageType
       : path ? MESSAGE_TYPE.AUDIO : MESSAGE_TYPE.TEXT
 
-    const isSelf = name === username || name === 'You'
+    const isSelf = name === store.AuthStore?.userNickname || name === 'You'
 
     return (
       <ChatItem
