@@ -5,7 +5,7 @@ import { makeStyles } from './home-tourney-details-navigator.styles'
 import { useTheme } from '@theme'
 import { CustomImage } from '@components'
 import { images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { TOURNEY_LIST_STATUS, TourneyType } from '@constants'
+import { TOURNEY_LIST_STATUS } from '@constants'
 import { useStores } from '@models'
 
 const Tab = createMaterialTopTabNavigator()

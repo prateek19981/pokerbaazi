@@ -8,7 +8,6 @@ import { useStores } from '@models'
 
 import { makeStyles } from './sattelites.styles'
 import { useTheme } from '@theme'
-import { TourneyType } from '@constants'
 import { SatelliteNudge } from '../sattelite-nudge/sattelite-nudge'
 
 export interface SattelitesProps {

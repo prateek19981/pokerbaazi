@@ -5,21 +5,19 @@ import { useNavigation } from '@react-navigation/native'
 
 import { ScreenHeader, TourneyListItem } from '@components'
 import { useStores } from '@models'
-
-import { makeStyles } from './home-tourneys.styles'
 import { useTheme } from '@theme'
 
-export interface TourneySatellitesListingProps {
-  navigation: any
-}
-
-const customProps = {
-  title: 'Satellites',
-}
+import { makeStyles } from './home-tourneys.styles'
 
 const ITEM_HEIGHT = 102
 
-export const TourneySatelliteListing: React.FunctionComponent<TourneySatellitesListingProps> = observer(() => {
+const getItemLayout = (_: TourneyType[], index: number) => {
+  return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
+}
+
+const keyExtractor = (tourney: TourneyType) => String(tourney.tourneyId)
+
+export const TourneySatelliteListing = observer(() => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -28,7 +26,7 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatellitesL
 
   const { satelliteTourneyList } = store.HomeTourneysDetails
 
-  const onTourneyPress = useRef(tourney => {
+  const onTourneyPress = useRef((tourney: TourneyType) => {
     store.HomeTourneysDetails.clearData()
     navigation.navigate('HomeTourneyDetails', {
       tourney: {
@@ -47,15 +45,9 @@ export const TourneySatelliteListing: React.FunctionComponent<TourneySatellitesL
     return (<TourneyListItem tourney={item} onPress={onTourneyPress} />)
   }
 
-  const getItemLayout = (data, index) => {
-    return { length: ITEM_HEIGHT, offset: ITEM_HEIGHT * index, index }
-  }
-
-  const keyExtractor = tourney => tourney.tourneyId
-
   return (
     <View style={styles.Container}>
-      <ScreenHeader title={customProps.title} />
+      <ScreenHeader title={'Satellites'} />
       <FlatList
         data={satelliteTourneyList}
         renderItem={renderListItem}

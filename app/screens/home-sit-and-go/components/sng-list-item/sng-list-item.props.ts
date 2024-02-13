@@ -1,5 +1,4 @@
 import { GestureResponderEvent } from 'react-native'
-import { TourneyType } from '@constants'
 
 export interface SngListItemProps {
   tourney: TourneyType

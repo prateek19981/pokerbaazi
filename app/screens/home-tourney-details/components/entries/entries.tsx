@@ -4,7 +4,7 @@ import { useNavigation } from '@react-navigation/core'
 
 import { CustomFlashList, FilterSearchInput, GenericErrorLottie } from '@components'
 import { useStores } from '@models'
-import { LOBBY_TYPE, TOURNEY_LIST_STATUS, TourneyType } from '@constants'
+import { LOBBY_TYPE, TOURNEY_LIST_STATUS } from '@constants'
 import { useTheme } from '@theme'
 import { makeStyles } from './entries.styles'
 import { EntriesRow } from '../entries-row/entries-row'

@@ -13,7 +13,7 @@ import {
 } from '@components'
 import { convertNumberToCommasKLC, DATE_FORMAT, Device, getDateDiffInMilliseconds, getMillis, getSplitDateTime, images } from '@utils'
 import { colors, useTheme } from '@theme'
-import { TOURNEY_LIST_STATUS, TourneyType } from '@constants'
+import { TOURNEY_LIST_STATUS } from '@constants'
 
 import { makeStyles } from './details.styles'
 import BreakLottie from '../../assets/alarm-clock.json'

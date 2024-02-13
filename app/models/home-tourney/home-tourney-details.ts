@@ -9,10 +9,10 @@ export const HomeTourneyDetailsModel = types
     showSatelliteNudge: true,
   }))
   .props({
-    tourneys: types.array(TourneyDetailsModel)
+    tourneys: types.array(TourneyDetailsModel),
   })
-  .actions(self => ({
-    createTourney: (screenId, newTourney) => {
+  .actions((self) => ({
+    createTourney: (screenId: string, newTourney: TourneyType) => {
       const { tourneyId, serverId, serverUrl } = newTourney
       const existingTourney = self.tourneys.find((tourney) => {
         return tourney.tourneyId === tourneyId
@@ -28,10 +28,8 @@ export const HomeTourneyDetailsModel = types
         return tourney
       }
     },
-    removeTourney: (tourneyId, screenId) => {
-      const tourney = self.tourneys.find((tourney) => {
-        return tourney.tourneyId === tourneyId
-      })
+    removeTourney: (tourneyId: number, screenId: string) => {
+      const tourney = self.tourneys.find((tourney) => tourney.tourneyId === tourneyId)
       tourney.screenIds.remove(screenId)
       if (!tourney.screenIds.length) {
         detach(tourney)
@@ -39,5 +37,6 @@ export const HomeTourneyDetailsModel = types
     },
     setShowStatusSatelliteNudge: (value: boolean) => {
       self.showSatelliteNudge = value
-    },
+    }
+
   }))

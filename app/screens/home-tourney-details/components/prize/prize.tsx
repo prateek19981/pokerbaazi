@@ -4,7 +4,6 @@ import { View } from 'react-native'
 import { convertNumberToCommasKLC, images } from '@utils'
 import { CustomFlashList, CustomImage, CustomShadowedView, CustomText, CustomTouchableOpacity, Icon } from '@components'
 import { useTheme } from '@theme'
-import { TourneyType } from '@constants'
 
 import { ITEM_HEIGHT, makeStyles } from './prize.styles'
 import { ListLoader } from '../loader/loader'

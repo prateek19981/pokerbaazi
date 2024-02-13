@@ -7,7 +7,7 @@ import { colors, useTheme } from "@theme"
 import { AudioPlayer, Device, insertPlotlineWidgets, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { translate } from "@translate"
 import { useStores } from "@models"
-import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE, TourneyType } from '@constants'
+import { GAME_LIST_TYPE, GameVariants, LOBBY_TYPE, PLOTLINE_WIDGET_TYPE } from '@constants'
 import { config } from "@config"
 import { SVGS } from '@assets'
 

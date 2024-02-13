@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { AudioPlayer, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { LOBBY_TYPE, TourneyType } from '@constants'
+import { LOBBY_TYPE } from '@constants'
 import { config } from '@config'
 
 import { SngListCompactItem } from '../sng-list-compact-item'

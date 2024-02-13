@@ -6,7 +6,7 @@ import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackCustomBranchEvent,
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { translate } from '@translate'
-import { GameVariants, LOBBY_TYPE, TourneyType } from '@constants'
+import { GameVariants, LOBBY_TYPE } from '@constants'
 
 import { makeStyles } from './modal-screen.styles'
 

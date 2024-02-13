@@ -91,16 +91,16 @@ project.ext.react = [
     bundleInStagingTestSchool: true,
     bundleInReleaseSchool: true,
 
-    devDisabledInStagingProd: false,
-    devDisabledInStagingTest: true,
+    devDisabledInStagingProd: true,
+    devDisabledInStagingTest: false,
     devDisabledInRelease: true,
 
-    devDisabledInStagingProdFree: false,
-    devDisabledInStagingTestFree: true,
+    devDisabledInStagingProdFree: true,
+    devDisabledInStagingTestFree: false,
     devDisabledInReleaseFree: true,
 
-    devDisabledInStagingProdSchool: false,
-    devDisabledInStagingTestSchool: true,
+    devDisabledInStagingProdSchool: true,
+    devDisabledInStagingTestSchool: false,
     devDisabledInReleaseSchool: true,
 
     hermesFlagsForVariant: {
