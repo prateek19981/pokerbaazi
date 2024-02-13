@@ -4,7 +4,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/core'
 
 import { CardView, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView } from '@components'
-import { TRACK_EVENTS, trackEventCleverTap, COUNTDOWN_FORMAT, getCountDownInDHMSFormat, getDateDiffInMilliseconds } from '@utils'
+import { convertNumberToCommasKLC, COUNTDOWN_FORMAT, getCountDownInDHMSFormat, getDateDiffInMilliseconds, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -73,13 +73,19 @@ export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardP
       await navigateToGameTable(cashGameTypeId, bigBlind, miniGamesTypeId)
       setIsLoading(false)
     }
+    onActionComplete?.()
   }, [isFTD, cashGameTypeId, bigBlind, miniGamesTypeId])
 
-  const progressPercentage = useMemo(() => {
-    if (targetValue) {
-      return Math.floor(+(currentProgress / targetValue) * 100)
+  const { progressPercentage, progressPercentageFill } = useMemo(() => {
+    const result = {
+      progressPercentage: 0,
+      progressPercentageFill: '0%'
     }
-    return 0
+    if (targetValue) {
+      result.progressPercentage = Math.floor(+(currentProgress / targetValue) * 100)
+      result.progressPercentageFill = `${result.progressPercentage - result.progressPercentage * 0.1}%`
+    }
+    return result
   }, [currentProgress, targetValue])
 
   return (
@@ -98,9 +104,9 @@ export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardP
           <View style={styles.ProgressContainer}>
             <View style={styles.ProgressBarContainer}>
               <View style={styles.ProgressBar}>
-              <View style={[styles.ProgressBarFill, { width: `${progressPercentage - progressPercentage * 0.1}%` }]}/>
+              <View style={[styles.ProgressBarFill, { width: progressPercentageFill }]}/>
               </View>
-              <View style={[styles.ProgressTextContainer, { start: `${progressPercentage - progressPercentage * 0.1}%` }]}>
+              <View style={[styles.ProgressTextContainer, { start: progressPercentageFill }]}>
                 <CustomText style={styles.ProgressText}>{progressPercentage}%</CustomText>
               </View>
             </View>
@@ -118,11 +124,11 @@ export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardP
               {` ${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}
             </CustomText>
             <CustomText style={styles.PrizeValueText}>
-              {translate('common.rupee')}{rewardsAmount}
+              {translate('common.rupee')}{convertNumberToCommasKLC(rewardsAmount)}
             </CustomText>
           </View>
         </View>
-        <CustomTouchableOpacity style={styles.ActionButton} onPress={onActionComplete || onActionPress}>
+        <CustomTouchableOpacity style={styles.ActionButton} onPress={onActionPress}>
           <CustomText style={styles.ActionButtonText}>
             {translate(isFTD ? 'missions.depositNow' : 'missions.playNow')}
           </CustomText>
@@ -145,8 +151,8 @@ export const MissionsHomeProgressCard = observer((props: MissionsHomeProgressCar
   const { activeMissions, isMissionEnabledForUser } = store.MissionsStore
   const missions = activeMissions?.missions || []
 
-  if (!isMissionEnabledForUser) {
-    return <></>
+  if (!isMissionEnabledForUser || !missions.length) {
+    return null
   }
 
   return (

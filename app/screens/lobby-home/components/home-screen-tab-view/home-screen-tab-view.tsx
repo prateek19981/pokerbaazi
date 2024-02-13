@@ -5,7 +5,7 @@ import Reanimated, { interpolate, useAnimatedStyle, useSharedValue } from 'react
 import { CustomFastText, CustomTouchable, ReanimatedCarousel, ReanimatedCarouselRef } from '@components'
 import { Device } from '@utils'
 
-import { styles, TAB_BAR_MARGIN } from './home-screen-tab-view.styles'
+import { styles, TAB_BAR_HEIGHT, TAB_BAR_MARGIN } from './home-screen-tab-view.styles'
 
 interface HomeTabViewProps {
   data: ObjectType
@@ -28,7 +28,7 @@ const HomeTabScreen = ({ data, height, renderItem }) => {
   )
 }
 
-const CustomHomeTabView = ({ tabsData, renderScreen }) => {
+const CustomHomeTabView = ({ height, tabsData, renderScreen }) => {
 
   const progressValue = useSharedValue<number>(0, true)
   const carouselRef = useRef<ReanimatedCarouselRef>(null)
@@ -44,11 +44,11 @@ const CustomHomeTabView = ({ tabsData, renderScreen }) => {
     carouselRef.current?.scrollTo({ index, animated: true, onFinished: () => setSelectedTabIndex(index) })
   }).current
 
-  const onProgressChange = useRef((_, absoluteProgress) => {
+  const onProgressChange = useRef((_: number, absoluteProgress: number) => {
     progressValue.value = absoluteProgress
   }).current
 
-  const onSnapToItem = useRef((index) => {
+  const onSnapToItem = useRef((index: number) => {
     setSelectedTabIndex(index)
   }).current
 
@@ -56,12 +56,18 @@ const CustomHomeTabView = ({ tabsData, renderScreen }) => {
     <>
       <View style={styles.TabBar}>
         {tabsData.map((item: DeeplinkNavigationDataType, index: number) => (
-          <CustomTouchable style={styles.TabBarItem} containerStyle={styles.TabBarItemContainer} animated={false} key={item.key} onPress={() => { onTabPress(index) }}>
+          <CustomTouchable
+            style={styles.TabBarItem}
+            containerStyle={styles.TabBarItemContainer}
+            animated={false}
+            key={item.key}
+            onPress={() => onTabPress(index)}
+          >
             <TabTitle focused={index === selectedTabIndex} item={item} />
           </CustomTouchable>
         ))}
       </View>
-      <Reanimated.View style={[styles.TabBarIndicator, { width: tabBarWidth / tabsData.length }, indicatorStyle]}/>
+      <Reanimated.View style={[styles.TabBarIndicator, { width: tabBarWidth / tabsData.length }, indicatorStyle]} />
       <ReanimatedCarousel
         ref={carouselRef}
         data={tabsData}
@@ -72,7 +78,7 @@ const CustomHomeTabView = ({ tabsData, renderScreen }) => {
         autoPlay={false}
         onSnapToItem={onSnapToItem}
         loop={false}
-        style={styles.CarouselStyle}
+        style={[styles.CarouselStyle, { height: height - TAB_BAR_HEIGHT }]}
       />
     </>
   )
@@ -86,6 +92,7 @@ export const HomeScreenTabView = (props: HomeTabViewProps) => {
     <View style={{ height }}>
       <CustomHomeTabView
         tabsData={data.items}
+        height={height}
         renderScreen={({ item }) => <HomeTabScreen key={item.key} renderItem={renderItem} data={item} height={height} />}
       />
     </View>

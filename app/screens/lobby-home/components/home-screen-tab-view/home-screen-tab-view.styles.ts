@@ -2,6 +2,7 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
 export const TAB_BAR_MARGIN = 20
+export const TAB_BAR_HEIGHT = 40
 
 export const styles = StyleSheet.create({
 
@@ -9,7 +10,7 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.white,
     paddingHorizontal: TAB_BAR_MARGIN,
     flexDirection: 'row',
-    height: 40,
+    height: TAB_BAR_HEIGHT,
     alignItems: 'center'
   } as ViewStyle,
 
@@ -48,7 +49,6 @@ export const styles = StyleSheet.create({
 
   TabScreenContainer: {
     flexWrap: 'wrap',
-    // justifyContent: 'center',
     paddingVertical: 16,
     alignItems: 'center',
     backgroundColor: colors.palette.greyF7,

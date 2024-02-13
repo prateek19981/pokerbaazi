@@ -36,6 +36,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   const { fullHomeConfig, missionsConfig = {} } = store.AppStaticConfigStore
   const { missionsEnabled = false } = missionsConfig
   const homeConfigTheme = fullHomeConfig?.homeConfig?.theme?.lightTheme || {}
+  const { isBiometricVerified } = store.BiometricsStore
 
   const branchUnsubscribe = useRef(null)
 
@@ -118,13 +119,7 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
 
   useEffect(() => {
     (async () => {
-      try {
-        store.AppStateStore.updateAppSessionCount()
-        await store.AppStaticConfigStore.fetchAppStaticConfig()
-        setIsInitialConfigLoading(false)
-        store.AppBannersStore.fetchAppBanners()
-        store.AuthStore.setAutoOpenTrueCallerModal(false)
-
+      if (isBiometricVerified) {
         trackScreenView('Home')
         branchUnsubscribe.current = await initBranch(navigation, store)
 
@@ -148,18 +143,32 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
           Storage.remove('IOS_NOTIFICATION', false)
         }
 
-        const deviceTokenData = await getFirebaseNotificationToken()
-        store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
-        handleDeviceLanguage()
-
         // Init plotline
         initPlotline(navigation, store)
+      }
+    })()
+  }, [isBiometricVerified])
+
+  useEffect(() => {
+    (async () => {
+      try {
+        store.AppStateStore.updateAppSessionCount()
+        await store.AppStaticConfigStore.fetchAppStaticConfig()
+        setIsInitialConfigLoading(false)
+        store.AppBannersStore.fetchAppBanners()
+        store.AuthStore.setAutoOpenTrueCallerModal(false)
+
+        const deviceTokenData = await getFirebaseNotificationToken()
+        store.AuthStore.updateFirebaseDeviceToken(deviceTokenData)
+
+        handleDeviceLanguage()
+
       } catch (err) {
         ErrorHandler.log('ERROR', err)
       }
     })()
     return () => {
-      branchUnsubscribe.current && branchUnsubscribe.current()
+      branchUnsubscribe.current?.()
       logoutPlotline()
     }
   }, [])
