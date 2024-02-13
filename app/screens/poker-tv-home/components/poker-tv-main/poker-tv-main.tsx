@@ -1,5 +1,5 @@
 import React, { memo, useCallback, useRef, useState } from 'react'
-import { CustomPlotlineWidget, CustomView, GenericErrorLottie } from '@components'
+import { CustomPlotlineWidget, CustomView, GenericErrorLottie, HEADER_HEIGHT, ScreenHeaderBlurView } from '@components'
 import { PokerTvHeaderCarousal } from '../poker-tv-header-carousal/poker-tv-header-carousal'
 import { styles } from '../../poker-tv-home.styles'
 import { useStores } from '@models'
@@ -93,20 +93,29 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
       tabFocusedToPokerTv()
     }, [])
   )
-  return !isLoading ? (
+
+  return (
     <>
-      <CustomPlotlineWidget testID={`poker_tv_header_bottom_1`} />
-      <CustomPlotlineWidget testID={`poker_tv_header_bottom_2`} />
-      <FlatList
-        refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={colors.palette.white} />}
-        data={pokerTvSectionData}
-        renderItem={renderItem}
-        keyExtractor={keyExtractor}
-        style={styles.FlatList}
-        showsVerticalScrollIndicator={false}
-        ListEmptyComponent={ListEmptyComponent}
-        contentContainerStyle={styles.PaddingBottom}
-      />
+      {!isLoading
+        ? (
+          <>
+            <CustomPlotlineWidget testID={`poker_tv_header_bottom_1`} />
+            <CustomPlotlineWidget testID={`poker_tv_header_bottom_2`} />
+            <FlatList
+              refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} progressViewOffset={HEADER_HEIGHT} tintColor={colors.palette.white} />}
+              data={pokerTvSectionData}
+              renderItem={renderItem}
+              keyExtractor={keyExtractor}
+              style={styles.FlatList}
+              showsVerticalScrollIndicator={false}
+              ListEmptyComponent={ListEmptyComponent}
+              contentContainerStyle={styles.PaddingBottom}
+            />
+          </>
+          )
+        : <Loader />
+      }
+      <ScreenHeaderBlurView />
     </>
-  ) : <Loader />
+  )
 })

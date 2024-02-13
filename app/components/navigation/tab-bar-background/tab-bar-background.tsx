@@ -3,14 +3,11 @@ import { memo } from 'react'
 import { View } from 'react-native'
 import { BlurView } from '@react-native-community/blur'
 
-import { colors, darkColors, useTheme } from '@theme'
+import { colors, darkBlurType, darkColors, lightBlurType, useTheme } from '@theme'
 import { Device } from '@utils'
 import { TabItem } from '@constants'
 
 import { styles } from './tab-bar-background.styles'
-
-export const lightBlurType = Device.isIOS ? 'xlight' : 'light'
-export const darkBlurType = Device.isIOS ? "extraDark" : "dark"
 
 interface TabBarBackgroundProps {
   tabItem: TabItem

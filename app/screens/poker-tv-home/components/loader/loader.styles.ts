@@ -1,10 +1,11 @@
 import { StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
+import { HEADER_HEIGHT } from '@components'
 
 export const styles = StyleSheet.create({
   ShimmerPlaceholderContainer: {
     paddingHorizontal: 20,
-    paddingVertical: 10,
+    paddingTop: HEADER_HEIGHT + 10,
   } as ViewStyle,
 
   ShimmerPlaceholder: {

@@ -150,6 +150,7 @@ export * from './modal-bottom-slides'
 export * from './email-dialog'
 export * from './custom-file-picker'
 export * from './bad-beat-counter'
+export * from './screen-header-blur-view'
 // UI revamp components
 export * from './two-line-header'
 // Only add poker school components here

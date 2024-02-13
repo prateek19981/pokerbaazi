@@ -1,6 +1,7 @@
 import { createContext, useContext } from 'react'
 import { colors } from './colors/colors'
 import { Text, TextInput } from 'react-native'
+import { Device } from '@utils'
 
 export const initTheme = () => {
   Text['defaultProps'] = Text['defaultProps'] || {}
@@ -20,3 +21,6 @@ export const ThemeContext = createContext<Theme>({
 })
 
 export const useTheme = () => useContext(ThemeContext)
+
+export const lightBlurType = Device.isIOS ? 'xlight' : 'light'
+export const darkBlurType = Device.isIOS ? "extraDark" : "dark"

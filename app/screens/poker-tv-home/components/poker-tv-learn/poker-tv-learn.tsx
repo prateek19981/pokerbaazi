@@ -1,5 +1,14 @@
 import React, { memo, useCallback, useRef, useState } from 'react'
-import { CustomImage, CustomPlotlineWidget, CustomPressable, CustomText, CustomView, GenericErrorLottie } from '@components'
+import {
+  CustomFastText,
+  CustomImage,
+  CustomPlotlineWidget,
+  CustomTouchableOpacity,
+  CustomView,
+  GenericErrorLottie,
+  HEADER_HEIGHT,
+  ScreenHeaderBlurView,
+} from '@components'
 import { PokerTvHeaderCarousal } from '../poker-tv-header-carousal/poker-tv-header-carousal'
 import { styles } from '../../poker-tv-home.styles'
 import { useStores } from '@models'
@@ -30,12 +39,10 @@ const ListEmptyComponent = memo(() => {
 })
 
 const TranslateButton = memo(({ appLanguage, onPress }: { onPress: FunctionType, appLanguage: AppLanguage }) => (
-  <CustomView style={styles.TranslateContainer}>
-    <CustomPressable testID={'learn-translate-button'} style={styles.TranslateButtonContainer} onPress={onPress} >
-      <CustomText style={styles.TranslateText}>{translate(appLanguage === AppLanguage.ENGLISH ? 'pokerTv.translateToHindi' : 'pokerTv.translateToEnglish')}</CustomText>
-      <CustomImage source={images[appLanguage === AppLanguage.ENGLISH ? 'image_translate_english' : 'image_translate_hindi']} height={20} width={20} />
-    </CustomPressable>
-  </CustomView>
+  <CustomTouchableOpacity testID={'learn-translate-button'} style={styles.TranslateButtonContainer} onPress={onPress} >
+    <CustomFastText style={styles.TranslateText}>{translate(appLanguage === AppLanguage.ENGLISH ? 'pokerTv.translateToHindi' : 'pokerTv.translateToEnglish')}</CustomFastText>
+    <CustomImage source={images[appLanguage === AppLanguage.ENGLISH ? 'image_translate_english' : 'image_translate_hindi']} height={20} width={20} />
+  </CustomTouchableOpacity>
 ))
 
 export interface PokerTvLearnInterface {
@@ -114,21 +121,29 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
     }, [store.AppStateStore.appLanguage])
   )
 
-  return !isLoading ? (
+  return (
     <>
-      <CustomPlotlineWidget testID={`learn_header_bottom_1`} />
-      <CustomPlotlineWidget testID={`learn_header_bottom_2`} />
+      {!isLoading
+        ? (
+          <>
+            <CustomPlotlineWidget testID={`learn_header_bottom_1`} />
+            <CustomPlotlineWidget testID={`learn_header_bottom_2`} />
+            <FlatList
+              refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} progressViewOffset={HEADER_HEIGHT} tintColor={colors.palette.white} />}
+              data={learnSectionData}
+              renderItem={renderItem}
+              keyExtractor={keyExtractor}
+              style={styles.FlatList}
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.PaddingBottom}
+              ListEmptyComponent={ListEmptyComponent}
+            />
+          </>
+          )
+        : <Loader />
+      }
       {learnSectionData?.length ? <TranslateButton appLanguage={appLanguage} onPress={onPressTranslate} /> : <></>}
-      <FlatList
-        refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} tintColor={colors.palette.white} />}
-        data={learnSectionData}
-        renderItem={renderItem}
-        keyExtractor={keyExtractor}
-        style={styles.FlatList}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={styles.PaddingBottom}
-        ListEmptyComponent={ListEmptyComponent}
-      />
+      <ScreenHeaderBlurView />
     </>
-  ) : <Loader />
+  )
 })
