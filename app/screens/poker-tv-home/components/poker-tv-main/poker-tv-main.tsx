@@ -42,11 +42,11 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
   const [isLoading, setLoading] = useState(true)
   const [isRefreshing, setRefreshing] = useState(false)
 
-  const keyExtractor = (_, index) => `poker-tv-item-${index}`
+  const keyExtractor = (item) => `poker-tv-item-${item.id}`
   const store = useStores()
   const { pokerTvSectionData } = store.PokerTvStore
 
-  const renderItem = useRef(({ item, index }) => {
+  const renderItem = useCallback(({ item, index }) => {
     const backgroundColor = index !== 0 && index % 2 === 0 ? colors.palette.black1619 : colors.transparent
     const carouselPaddingStyle = { paddingVertical: index === 0 && item?.sectionType === POKER_TV_SECTION_TYPES.carousel ? 0 : 12 }
     return (
@@ -67,7 +67,7 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
         <CustomPlotlineWidget testID={`poker_tv_section_bottom_2_${item?.id}`}/>
       </>
     )
-  }).current
+  }, [pokerTvSectionData])
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)

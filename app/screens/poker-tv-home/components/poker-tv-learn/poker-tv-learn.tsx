@@ -54,7 +54,7 @@ export interface PokerTvLearnInterface {
 }
 
 export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
-  const keyExtractor = (_: any, index: number) => `poker-tv-learn-item-${index}`
+  const keyExtractor = (item: any) => `poker-tv-learn-item-${item.id}`
   const store = useStores()
   const { learnSectionData } = store.PokerTvStore
   const { appLanguage } = store.AppStateStore
@@ -72,7 +72,7 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
     store.AppStateStore.toggleAppLanguage()
   }
 
-  const renderItem = useRef(({ item, index }) => {
+  const renderItem = useCallback(({ item, index }) => {
     const backgroundColor = index % 2 === 1 ? colors.palette.black1619 : colors.transparent
     const paddingStyle = { paddingVertical: index === 0 && item?.sectionType === POKER_TV_SECTION_TYPES.carousel ? 0 : 12 }
     return (
@@ -94,7 +94,7 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
       </>
 
     )
-  }).current
+  }, [learnSectionData])
 
   const onRefresh = useRef(async () => {
     setRefreshing(true)

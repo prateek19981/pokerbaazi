@@ -80,7 +80,7 @@ const VideosList = ({ videos = [], sectionId = 0, sectionTitle = '', subSeriesId
 
         return (
         <VideoComponent
-          key={index}
+          key={item?.title}
           overlay={{
             title: item?.title,
             thumbnail: { uri: item?.thumbnailUrl },
