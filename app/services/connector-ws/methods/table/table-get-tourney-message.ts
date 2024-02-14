@@ -63,7 +63,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
       winnerDetails.ticketTournamentStartTime = source.tournamentTimestamp
       winnerDetails.serverUrl = source.serverUrl
       winnerDetails.serverId = source.serverId
-      winnerDetails.tournamentId = source.tournamentId
+      winnerDetails.tournamentId = source.parentTournamentId
     }
     gameState.showTourneyWinner = true
     gameState.gameTourneyWinnerDetails = winnerDetails

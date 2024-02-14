@@ -1,6 +1,6 @@
 import { screenId } from './poker-modal-winner-popup.types'
 import { SNACKBAR_STATUS, SnackbarStatus, ToasterPriority } from '@constants'
-import { AndroidUtils, Camera, Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { AndroidUtils, Camera, Device, trackEventCleverTap } from '@utils'
 import { captureRef } from 'react-native-view-shot'
 import RNShare from 'react-native-share'
 
@@ -33,6 +33,7 @@ export const PokerModalWinnerPopupUtils = {
     const uri = await captureRef(viewShotRef, {
       format: 'png',
       quality: 0.8,
+      fileName: 'PokerBaazi-Winner'
     })
     return uri
   },
@@ -78,7 +79,7 @@ export const PokerModalWinnerPopupUtils = {
       if (uri) {
         const shareData = {
           url: uri,
-          message,
+          message: Device.isIOS ? null : message,
           title: 'PokerBaazi.com',
           subject: 'PokerBaazi Winner',
           type: 'image/jpeg',

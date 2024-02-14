@@ -481,7 +481,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
           gameTourneyWinnerDetails.ticketTournamentStartTime = source.tournamentTimestamp
           gameTourneyWinnerDetails.serverUrl = source.serverUrl
           gameTourneyWinnerDetails.serverId = source.serverId
-          gameTourneyWinnerDetails.tournamentId = source.tournamentId
+          gameTourneyWinnerDetails.tournamentId = source.parentTournamentId
         }
       } else {
         gameTableMessagesDetails.headerLabel = ''
