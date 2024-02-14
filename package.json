@@ -43,7 +43,7 @@
     "@baazi-games/rn-utils-device": "0.3.3",
     "@baazi-games/rn-utils-haptics": "0.2.0",
     "@baazi-games/rn-utils-images": "0.2.0",
-    "@baazi-games/rn-utils-reanimated": "0.2.0",
+    "@baazi-games/rn-utils-reanimated": "0.2.5",
     "@baazi-games/rn-utils-storage": "0.2.5",
     "@gorhom/bottom-sheet": "4.5.1",
     "@gorhom/portal": "1.0.14",

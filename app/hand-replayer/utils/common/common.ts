@@ -16,7 +16,7 @@ export type AnimationConfig = boolean | { delay?: number; duration?: number; eas
 
 const animationDelays = new Map()
 
-export const animate = async (
+const animate = async (
   executor: (value: any, config?: WithTimingConfig, callback?: any) => AnimatableValue,
   variable: SharedValue<any>,
   value: any,

@@ -1,6 +1,15 @@
 import { useCallback, useEffect, useRef } from 'react'
 
-import { AppHaptics, AudioPlayer, convertNumberToCommasKLC, getGameListType, PLOTLINE_EVENTS, SoundType, trackPlotlineEvent } from '@utils'
+import {
+  AppHaptics,
+  AudioPlayer,
+  convertNumberToCommasKLC,
+  getGameListType,
+  PLOTLINE_EVENTS,
+  ReanimatedUtils,
+  SoundType,
+  trackPlotlineEvent,
+} from '@utils'
 import { CURRENT_SEAT_STATE, GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
@@ -19,18 +28,6 @@ import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-m
 import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
 
 export const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
-
-let gcLastRunTime = Date.now()
-let gcISRun = false
-
-const garbageCollection = () => {
-  const timePassed = Date.now() - gcLastRunTime
-  if (timePassed <= 1000 || gcISRun) return
-  gcISRun = true
-  global.gc()
-  gcLastRunTime = Date.now()
-  gcISRun = false
-}
 
 const getBetRoundNameForRabbitCards = (cardLength) => {
   switch (cardLength) {
@@ -499,6 +496,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
   const handleMain = useCallback(async (event: string, params: any) => {
     const roomId = table.roomId
 
+    ReanimatedUtils.garbageCollection(false)
+
     if (!table.isAlive) return
 
     const onCatch = (err) => {
@@ -596,7 +595,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           }) || []),
         ])?.catch(onCatch)
 
-        garbageCollection()
+        ReanimatedUtils.garbageCollection(true)
 
         !gameState?.isZoomGame && blocks.timeExtra?.current?.hide(false)?.catch(onCatch)
 
