@@ -451,14 +451,13 @@ const userActions = (self) => ({
       if (payload.avatar_img) {
         self.rootStore.AuthStore.setAvatarIcon(profileDetails.personalInformation?.avatarImg)
         self.rootStore.PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
-        self.rootStore.AppStaticConfigStore.newGameServerEnabled &&
-          self.env.ngeMainLobbyConnector?.setTableSettings(
-            settings[SETTINGS_OPTIONS.muckHand].isSelected,
-            settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
-            requiredBuyInPreferences,
-            self.rootStore.AuthStore.userId,
-            avatarId,
-          ) // Need to send table setting request to set avatar at zoom server
+        self.env.ngeMainLobbyConnector?.setTableSettings(
+          settings[SETTINGS_OPTIONS.muckHand].isSelected,
+          settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+          requiredBuyInPreferences,
+          self.rootStore.AuthStore.userId,
+          avatarId,
+        ) // Need to send table setting request to set avatar at zoom server
       }
       return profileDetails
     } catch (error) {
