@@ -1,6 +1,7 @@
 import React, { memo, useCallback, useRef, useState } from 'react'
 import { CustomPlotlineWidget, CustomView, GenericErrorLottie, HEADER_HEIGHT, ScreenHeaderBlurView } from '@components'
 import { PokerTvHeaderCarousal } from '../poker-tv-header-carousal/poker-tv-header-carousal'
+import { PokerTvListHeader } from '../poker-tv-list-header/poker-tv-list-header'
 import { styles } from '../../poker-tv-home.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -98,9 +99,7 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
     <>
       {!isLoading
         ? (
-          <CustomView style={styles.ScreenContainer}>
-            <CustomPlotlineWidget testID={`poker_tv_header_bottom_1`} />
-            <CustomPlotlineWidget testID={`poker_tv_header_bottom_2`} />
+          <>
             <FlatList
               refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} progressViewOffset={HEADER_HEIGHT} tintColor={colors.palette.white} />}
               data={pokerTvSectionData}
@@ -110,8 +109,9 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
               showsVerticalScrollIndicator={false}
               ListEmptyComponent={ListEmptyComponent}
               contentContainerStyle={styles.PaddingBottom}
+              ListHeaderComponent={<PokerTvListHeader testID1={`poker_tv_header_bottom_1`} testID2={`poker_tv_header_bottom_2`} />}
             />
-          </CustomView>
+          </>
           )
         : <Loader />
       }

@@ -10,6 +10,7 @@ import {
   ScreenHeaderBlurView,
 } from '@components'
 import { PokerTvHeaderCarousal } from '../poker-tv-header-carousal/poker-tv-header-carousal'
+import { PokerTvListHeader } from '../poker-tv-list-header/poker-tv-list-header'
 import { styles } from '../../poker-tv-home.styles'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -125,9 +126,7 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
     <>
       {!isLoading
         ? (
-          <CustomView style={styles.ScreenContainer}>
-            <CustomPlotlineWidget testID={`learn_header_bottom_1`} />
-            <CustomPlotlineWidget testID={`learn_header_bottom_2`} />
+          <>
             <FlatList
               refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} progressViewOffset={HEADER_HEIGHT} tintColor={colors.palette.white} />}
               data={learnSectionData}
@@ -137,8 +136,9 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
               showsVerticalScrollIndicator={false}
               contentContainerStyle={styles.PaddingBottom}
               ListEmptyComponent={ListEmptyComponent}
+              ListHeaderComponent={<PokerTvListHeader testID1={`learn_header_bottom_1`} testID2={`learn_header_bottom_2`} />}
             />
-          </CustomView>
+          </>
           )
         : <Loader />
       }

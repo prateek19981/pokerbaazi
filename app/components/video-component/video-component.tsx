@@ -112,7 +112,7 @@ const Overlay = (props: OverlayProps & OverlayHiddenProps) => {
   return (
     <CustomTouchableOpacity activeOpacity={overlayPressOpacity} style={styles.AbsoluteFillObject} onPress={onOverlayPress && onOverlayPress}>
       <View style={styles.OverlayWrapper}>
-        <CustomImage source={thumbnail} resizeMode="stretch" style={styles.ThumbnailImage} />
+        <CustomImage source={thumbnail} resizeMode="cover" style={styles.ThumbnailImage} />
         {
           !showDescriptionOnBelowOverlay
             ? <>

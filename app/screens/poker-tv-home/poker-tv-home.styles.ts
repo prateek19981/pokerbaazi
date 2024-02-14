@@ -13,6 +13,7 @@ export const styles = StyleSheet.create({
   FlatList: {
     flex: 1,
     backgroundColor: colors.palette.blue01F,
+    paddingTop: HEADER_HEIGHT,
   } as ViewStyle,
   ErrorDetail: {
     fontSize: 24,
@@ -53,9 +54,4 @@ export const styles = StyleSheet.create({
   SectionContainerStyle: {
     marginBottom: 12,
   },
-
-  ScreenContainer: {
-    flex: 1,
-    paddingTop: HEADER_HEIGHT,
-  } as ViewStyle,
 })
