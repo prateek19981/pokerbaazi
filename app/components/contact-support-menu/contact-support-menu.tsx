@@ -4,21 +4,14 @@ import { useNavigation } from '@react-navigation/core'
 import { useFocusEffect } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import Reanimated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import Modal from 'react-native-modal'
 
 import { animateTiming, deeplinkNavigate, Device, REDIRECTION_TYPE, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { config } from '@config'
+import { SVGS } from '@assets'
 
-import {
-  AnimationType,
-  CustomPressable,
-  CustomReanimatedText,
-  CustomShadowedView,
-  CustomText,
-  CustomTouchableOpacity,
-} from '../custom-native-components'
+import { AnimationType, CustomPressable, CustomReanimatedText, CustomShadowedView, CustomText, CustomTouchableOpacity } from '../custom-native-components'
 import { Icon } from '../icon'
 
 import { makeStyles } from './contact-support-menu.styles'
@@ -126,17 +119,7 @@ const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
   if (!isVisible) return null
 
   return (
-    <Modal
-      isVisible={true}
-      style={styles.SupportMenuContainer}
-      animationIn={'fadeIn'}
-      animationOut={'fadeOut'}
-      animationInTiming={DURATION}
-      animationOutTiming={DURATION}
-      onBackButtonPress={onClosePress}
-      onBackdropPress={onClosePress}
-      backdropColor={colors.palette.transparent}
-    >
+    <CustomTouchableOpacity onPress={onClosePress} style={styles.SupportMenuContainer} activeOpacity={1}>
       {
         menuItems.map(menuItem => {
           return (
@@ -151,7 +134,7 @@ const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
           )
         })
       }
-    </Modal>
+    </CustomTouchableOpacity>
   )
 })
 
@@ -210,14 +193,12 @@ export const ContactSupportMenu = observer(({ isCallEnabled = false, isFullButto
               style={[styles.SupportButtonContainer, containerStyle]}
             >
               <View style={styles.IconContainer}>
-                <Icon name={'icon-support'} size={25} color={colors.inverseWhiteBlackColor}/>
+                <SVGS.PBSupport />
               </View>
               <CustomReanimatedText style={[styles.SupportLabel, textStyle]} numberOfLines={1}>Contact us</CustomReanimatedText>
             </CustomPressable>
           </CustomShadowedView>
-
           <SupportMenu ref={supportMenuRef} isSupportCallAllowed={isCallAllowed}/>
-
         </>
       ) : null}
     </>

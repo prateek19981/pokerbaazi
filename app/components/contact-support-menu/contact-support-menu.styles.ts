@@ -50,8 +50,12 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ImageStyle,
 
   SupportMenuContainer: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    right: 0,
     backgroundColor: colors.palette.transparent,
-    margin: 0,
     alignItems: 'flex-start',
     justifyContent: 'flex-end',
     paddingBottom: 100,
@@ -87,6 +91,10 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginRight: 20,
     color: colors.inverseWhiteBlackColor,
     fontFamily: fonts.medium
-  } as TextStyle
+  } as TextStyle,
+
+  HandleIndicatorStyle: {
+    display: 'none'
+  } as ViewStyle,
 
 })

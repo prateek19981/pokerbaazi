@@ -7,6 +7,7 @@ import Prize from './prize.svg'
 import Rupee from './rupee.svg'
 import DialogBalloon from './dialog-balloon.svg'
 import Stars from './stars.svg'
+import PBSupport from './pb-support.svg'
 
 export const SVGS = {
   ArrowLongRight,
@@ -14,6 +15,7 @@ export const SVGS = {
   DialogBalloon,
   Money,
   PBLogoBlack,
+  PBSupport,
   Player,
   Prize,
   Rupee,
