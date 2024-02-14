@@ -98,7 +98,7 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
     <>
       {!isLoading
         ? (
-          <>
+          <CustomView style={styles.ScreenContainer}>
             <CustomPlotlineWidget testID={`poker_tv_header_bottom_1`} />
             <CustomPlotlineWidget testID={`poker_tv_header_bottom_2`} />
             <FlatList
@@ -111,7 +111,7 @@ export const PokerTvMain = observer((props: PokerTvMainInterface) => {
               ListEmptyComponent={ListEmptyComponent}
               contentContainerStyle={styles.PaddingBottom}
             />
-          </>
+          </CustomView>
           )
         : <Loader />
       }

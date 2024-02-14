@@ -13,7 +13,6 @@ export const styles = StyleSheet.create({
   FlatList: {
     flex: 1,
     backgroundColor: colors.palette.blue01F,
-    paddingTop: HEADER_HEIGHT,
   } as ViewStyle,
   ErrorDetail: {
     fontSize: 24,
@@ -44,14 +43,19 @@ export const styles = StyleSheet.create({
   TranslateText: {
     color: colors.palette.white,
     fontSize: 14,
-    marginRight: 8
+    marginRight: 8,
   } as TextStyle,
 
   PaddingBottom: {
-    paddingBottom: Device.isAndroid ? 150 : 170
+    paddingBottom: Device.isAndroid ? 70 : 80,
   },
 
   SectionContainerStyle: {
     marginBottom: 12,
-  }
+  },
+
+  ScreenContainer: {
+    flex: 1,
+    paddingTop: HEADER_HEIGHT,
+  } as ViewStyle,
 })

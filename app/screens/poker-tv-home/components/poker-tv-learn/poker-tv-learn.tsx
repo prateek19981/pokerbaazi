@@ -125,7 +125,7 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
     <>
       {!isLoading
         ? (
-          <>
+          <CustomView style={styles.ScreenContainer}>
             <CustomPlotlineWidget testID={`learn_header_bottom_1`} />
             <CustomPlotlineWidget testID={`learn_header_bottom_2`} />
             <FlatList
@@ -138,7 +138,7 @@ export const PokerTvLearn = observer((props: PokerTvLearnInterface) => {
               contentContainerStyle={styles.PaddingBottom}
               ListEmptyComponent={ListEmptyComponent}
             />
-          </>
+          </CustomView>
           )
         : <Loader />
       }
