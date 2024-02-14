@@ -45,8 +45,9 @@ const MainTitle = ({ section, customMainTitleStyle }) => {
     return (
       <CustomTouchable
         testID={section.mainTitle}
-        useRn={Device.isIOS}
-        animated={Device.isIOS}
+        useRn={false}
+        animated={false}
+        activeOpacity={showHelper ? 0.6 : 1}
         onPress={onTitlePress}
         animationType={AnimationType.OPACITY}
         style={styles.SectionMainTitleContainer}
