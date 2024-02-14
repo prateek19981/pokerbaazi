@@ -12,8 +12,8 @@ import { AOF_FILTERS, GAME_LIST_TYPE } from '@constants'
 import { HomeCashGamesSortModal } from '../../../home-cash-games-sort-modal/home-cash-games-sort-modal'
 
 import { makeStyles } from './home-cash-games-aof.styles'
-import { AOF_SVG_HEIGHT } from '../../../../components/game-list/all-in-or-fold/aof-game-list-item/aof-game-list-item.styles'
 import { config } from '@config'
+import { CARD_HEIGHT } from '../../../../components/game-list/cash-games/cash-game-list-item/cash-game-list-item.styles'
 
 export interface HomeCashGamesAofProps {
   route: any
@@ -152,7 +152,7 @@ export const HomeCashGamesAof: FunctionComponent<HomeCashGamesAofProps> = observ
               gameListType={GAME_LIST_TYPE.All_IN_OR_FOLD}
               openTablesConfigIds={store.PokerTables.openTablesConfigIds}
               banners={(listBanners && showBanners) ? listBanners : null}
-              estimatedItemSize={AOF_SVG_HEIGHT}
+              estimatedItemSize={CARD_HEIGHT}
             />
           )
         }

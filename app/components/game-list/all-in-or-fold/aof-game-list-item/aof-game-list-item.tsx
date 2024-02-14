@@ -3,15 +3,18 @@ import { View } from 'react-native'
 
 import { CustomFastText, CustomImage, CustomShadowedView, CustomTouchable, CustomTouchableOpacity } from '../../../custom-native-components'
 import { COIN_TYPE, GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
-import { useTheme } from '@theme'
+import { colors, useTheme } from '@theme'
 import { convertNumberToCommasKLC, Device, images } from '@utils'
 
 import { AofListItemProps, HomeAllInOrFoldGamesItemInterface } from './aof-game-list-item.props'
 import { makeStyles } from './aof-game-list-item.styles'
 import { FadeInLeft } from 'react-native-reanimated'
 import { useStores } from '@models'
-import { CARD_BORDER_RADIUS, CARD_HEIGHT } from '../../cash-games/cash-game-list-item/cash-game-list-item.styles'
 import { CustomLinearGradient } from '../../../custom-linear-gradient'
+import { CustomShimmerPlaceholder } from '../../../custom-shimmer-placeholder'
+
+const darkShimmerColors = [colors.palette.black1C, colors.palette.grey1D, colors.palette.black1C]
+const lightShimmerColors = [colors.palette.greyEC, colors.palette.greyFA, colors.palette.greyEC]
 
 const getBlindsText = (item: HomeAllInOrFoldGamesItemInterface) => {
   if (item) {
@@ -24,11 +27,26 @@ const getBlindsText = (item: HomeAllInOrFoldGamesItemInterface) => {
 }
 
 const DataItem = (props: any) => {
-  const { type, imageSource, label, value, containerStyle, styles, activeTableCount = 0, roomName } = props
-  const showActiveTableBadge: boolean = label === 'Playing' && activeTableCount
+  const {
+    type,
+    ImageSource,
+    label,
+    value,
+    containerStyle,
+    styles,
+    activeTableCount = 0,
+    isLoading = false,
+    isDark = false,
+    iconType = 'image',
+    testID,
+  } = props
+  const showActiveTableBadge: boolean = label === 'Blinds' && activeTableCount
+  const isDataLoading = isLoading && ['Min Buy-in', 'Playing'].includes(label)
+  const shimmerColors = isDark ? darkShimmerColors : lightShimmerColors
+
   if (type === 'big-label') {
     return (
-      <View testID={`games-lobby-aof-item-${roomName}-${label}-big-label`} style={containerStyle}>
+      <View testID={`${testID}-${label}-big-label`} style={containerStyle}>
         <View style={styles.BigLabelContainer}>
           <CustomFastText style={styles.BigLabelContentValue}>{value}</CustomFastText>
         </View>
@@ -38,19 +56,31 @@ const DataItem = (props: any) => {
   } else {
     return (
       <View style={containerStyle}>
-        <View style={styles.ContentIconContainer}>
-          <CustomImage testID={`games-lobby-aof-item-${roomName}-${label}-image`} style={styles.ContentIcon} source={imageSource} />
+        <View testID={`${testID}-${label}-image`} style={styles.ContentIconContainer}>
+          {iconType === 'image' ? (
+            <CustomImage style={styles.ContentIcon} source={ImageSource} />
+          ) : (
+            <ImageSource width={14} height={14} style={styles.ContentIconSvg} />
+          )}
         </View>
-        <View style={styles.Row}>
-          <CustomFastText testID={`games-lobby-aof-item-${roomName}-${label}-${value}`} style={styles.ContentValue}>{value}</CustomFastText>
+        <View style={styles.PlayingCountContainer}>
+          {!isDataLoading ? (
+            <CustomFastText testID={`${testID}-${label}-${value}`} style={styles.ContentValue}>
+              {value}
+            </CustomFastText>
+          ) : (
+            <CustomShimmerPlaceholder style={styles.ShimmerValuePlaceholder} shimmerColors={shimmerColors} />
+          )}
           {showActiveTableBadge ? (
-            <View testID={`games-lobby-aof-item-${roomName}-${label}-active-badge`} style={styles.PlayingIconWrapper}>
+            <View testID={`${testID}-${label}-active-badge`} style={styles.PlayingIconWrapper}>
               <CustomImage style={styles.PlayingIcon} source={images['image_open_table_white']} />
               <CustomFastText style={styles.PlayingIconValue}>{activeTableCount}</CustomFastText>
             </View>
           ) : null}
         </View>
-        <CustomFastText testID={`games-lobby-aof-item-${roomName}-${label}`} style={styles.ContentText}>{label}</CustomFastText>
+        <CustomFastText testID={`${testID}-${label}`} style={styles.ContentText}>
+          {label}
+        </CustomFastText>
       </View>
     )
   }
@@ -76,6 +106,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     onPress,
     onLongPress,
     activeTableCount = 0,
+    isLoading = false,
     containerStyle,
   } = props
 
@@ -86,7 +117,6 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     coinType = COIN_TYPE.CASH,
     configId,
     roomName,
-    imageUrl,
   } = item
 
   const store = useStores()
@@ -104,7 +134,8 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     {
       key: 'blinds',
       type: 'default',
-      imageSource: images.image_games_chip,
+      iconType: 'image',
+      ImageSource: images.image_games_chip,
       value: getBlindsText(item),
       label: 'Blinds',
       containerStyle: styles.TopContent,
@@ -113,7 +144,8 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     {
       key: 'playing',
       type: 'default',
-      imageSource: images.image_games_tournament_players,
+      iconType: 'image',
+      ImageSource: images.image_games_tournament_players,
       value: playersCount || 0,
       label: 'Playing',
       containerStyle: styles.MiddleContent,
@@ -122,7 +154,8 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     {
       key: 'min-buy-in',
       type: 'default',
-      imageSource: images.image_games_tournament_entry,
+      iconType: 'image',
+      ImageSource: images.image_games_tournament_entry,
       value: convertNumberToCommasKLC(minBuyIn, true, false, false),
       label: 'Buy-in',
       containerStyle: styles.BottomContent,
@@ -130,10 +163,12 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
     },
   ]
 
+  const testID = `games-lobby-aof-item-${gameId}-${getBlindsText(item)}`
+
   return (
     <CustomShadowedView>
       <Container
-        testID={`games-lobby-aof-item-${roomName}`}
+        testID={testID}
         useRn={false}
         entering={FadeInLeft.springify()}
         onPress={onItemPress}
@@ -154,7 +189,7 @@ const GameListItemComponent: React.FunctionComponent<AofListItemProps> = (props)
         ) : null}
         <View style={styles.ContentContainer}>
           {dataItems.map((dataItem) => (
-            <DataItem key={dataItem.key} {...dataItem} styles={styles} roomName={roomName}/>
+            <DataItem key={dataItem.key} {...dataItem} styles={styles} isLoading={isLoading} isDark={isDark} testID={testID} />
           ))}
         </View>
         <CustomImage source={images.image_aof_tag} style={styles.AofTag} />

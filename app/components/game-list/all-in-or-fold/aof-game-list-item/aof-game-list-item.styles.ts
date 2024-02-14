@@ -111,13 +111,18 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     ContentIconContainer: {
       position: 'absolute',
       opacity: 0.9,
-      top: 8,
+      top: 9,
       left: 0,
     } as ViewStyle,
 
     ContentIcon: {
-      width: 16,
-      height: 16,
+      width: 14,
+      height: 14,
+    } as ImageStyle,
+
+    ContentIconSvg: {
+      width: 14,
+      height: 14,
     } as ImageStyle,
 
     ContentValue: {
@@ -128,6 +133,15 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       opacity: 0.9,
       color: isDark ? colors.palette.white : colors.palette.black27,
     } as TextStyle,
+
+    ShimmerValuePlaceholder: {
+      marginLeft: 20,
+      height: 16,
+      width: 30,
+      marginVertical: 8,
+      borderRadius: 100,
+      borderCurve: 'continuous',
+    } as ViewStyle,
 
     ContentValueTag: {
       paddingLeft: 20,
@@ -159,7 +173,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       lineHeight: 24,
       fontFamily: fonts.medium,
       opacity: 0.9,
-      color: colors.palette.white,
+      color: colors.palette.white
     } as TextStyle,
 
     BigLabelContentText: {
@@ -170,11 +184,11 @@ export const makeStyles = (colors: any, isDark: boolean) =>
     } as TextStyle,
 
     BigLabelContainer: {
-      backgroundColor: colors.palette.green22,
+      backgroundColor: colors.palette.green04,
       borderRadius: 4,
       borderCurve: 'continuous',
       marginVertical: 6,
-      paddingHorizontal: 16,
+      paddingHorizontal: 16
     } as ViewStyle,
 
     PracticeGameContainer: {
@@ -239,6 +253,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       borderTopRightRadius: CARD_BORDER_RADIUS,
     } as ImageStyle,
 
+    PlayingCountContainer: {
+      flexDirection: 'row'
+    } as ViewStyle,
+
     PlayingIconWrapper: {
       backgroundColor: colors.palette.green35,
       height: 18,
@@ -286,9 +304,10 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       backgroundColor: colors.palette.transparent,
       borderRadius: CARD_BORDER_RADIUS,
       borderCurve: 'continuous',
-      borderLeftWidth: 6,
-      borderRightWidth: 6,
+      borderWidth: 0.5,
       borderLeftColor: colors.palette.redA80,
       borderRightColor: colors.palette.blue04,
+      borderTopColor: colors.palette.redA80,
+      borderBottomColor: colors.palette.blue04,
     } as ViewStyle,
   })
