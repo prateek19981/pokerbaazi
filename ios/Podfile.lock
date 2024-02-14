@@ -1388,7 +1388,7 @@ PODS:
     - React-Core
   - react-native-image-picker (7.0.2):
     - React-Core
-  - react-native-mmkv (2.11.0):
+  - react-native-mmkv (2.5.1):
     - MMKV (>= 1.2.13)
     - React-Core
   - react-native-netinfo (11.2.1):
@@ -2226,7 +2226,7 @@ SPEC CHECKSUMS:
   react-native-flipper: c33a4995958ef12a2b2f8290d63bed7adeed7634
   react-native-hyperkyc-sdk: 10f745593cf4fd60e2e64e06d5fb2fdba197b5f4
   react-native-image-picker: 2e2e82aba9b6a91a7c78f7d9afde341a2659c7b8
-  react-native-mmkv: e97c0c79403fb94577e5d902ab1ebd42b0715b43
+  react-native-mmkv: 69b9c003f10afdd01addf7c6ee784ce42ee2eff3
   react-native-netinfo: 8a7fd3f7130ef4ad2fb4276d5c9f8d3f28d2df3d
   react-native-otp-verify: 3dbd8a52ceb8d4dfc775bddd6fc98a453091ed5f
   react-native-pager-view: 02a5c4962530f7efc10dd51ee9cdabeff5e6c631
