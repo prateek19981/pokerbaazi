@@ -460,7 +460,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
       const rank = this.parseInt(source.rank)
       let winnerPopupType = WinnerPopupType.NONE
 
-      if (topRanks.includes(rank)) {
+      if ((source.price || source.totalUserBounty) && topRanks.includes(rank)) {
         winnerPopupType = WinnerPopupType.TOURNAMENT_WINNER
       } else {
         winnerPopupType = WinnerPopupType.TOURNAMENT_BUST_OUT

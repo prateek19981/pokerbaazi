@@ -60,6 +60,15 @@ export const gameTableConfig = {
       rank: 1,
       message: "You just made a Royal entry to the Poker Hall of Fame!"
     },
+  },
+  winnerPopupSharingMessages: {
+    'big_hand_strength': 'Hi! I just hit a __HAND_STRENGTH__ on PokerBaazi in a pot of __POT_SIZE__. You too can have great fun using your skills by playing poker on PokerBaazi!\nGive it a try using my link __DOWNLOAD_LINK__',
+    'big_pot': 'Hi! I just won a huge pot of __POT_SIZE__ on PokerBaazi at __STAKE__GAME_TYPE__. You too can have great fun using your skills by playing poker on PokerBaazi!\nGive it a try using my link __DOWNLOAD_LINK__',
+  },
+  // Tournament Winner Popups config
+  showTournamentWinnerPopups: true,
+  tournamentPrizePools: {
+    'regular_tournament': 50,
+    'freeroll': 15,
   }
-
 }

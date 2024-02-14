@@ -8,17 +8,12 @@ import { HeaderContainer } from '../header-container/header-container'
 import { FooterContainer } from '../footer-container/footer-container'
 import { TourneyWinnerInfoDetails } from '../tourney-winner-info-details/tourney-winner-info-details'
 import { convertNumberToCommasKLC, images } from '@utils'
-import { RankContainer } from '../rank-container/rank-container'
 import { colors } from '@theme'
 import { Lotties } from '@assets'
 
 const TourneyRankWinnerComponent: FunctionComponent<TourneyRankWinnerProps> = (props) => {
-  const { lottieRef, userNickname, avatarImage, winnerData, isSitNGo = false } = props
+  const { lottieRef, userNickname, avatarImage, winnerData } = props
   const { tournamentName, participants, winAmount, rank, ticket, bounty = 0 } = winnerData
-
-  const isSitNGoOutOfMoney = useMemo(() => {
-    return isSitNGo && !winAmount
-  }, [isSitNGo, rank])
 
   const getLottieSource = useCallback(() => {
     switch (rank) {
@@ -36,7 +31,7 @@ const TourneyRankWinnerComponent: FunctionComponent<TourneyRankWinnerProps> = (p
   }, [rank])
 
   const footerTextStyle = useMemo(() => {
-    return { color: rank === 1 || isSitNGo ? colors.palette.orange2a : rank === 2 ? colors.palette.whiteDFD : colors.palette.redFCA }
+    return { color: rank === 1 ? colors.palette.orange2a : rank === 2 ? colors.palette.whiteDFD : colors.palette.redFCA }
   }, [rank, participants])
 
   const subHeaderTextStyle = useMemo(() => {
@@ -62,9 +57,8 @@ const TourneyRankWinnerComponent: FunctionComponent<TourneyRankWinnerProps> = (p
 
   return (
     <>
-      {isSitNGoOutOfMoney && <RankContainer winAmount={winAmount} rank={rank} ticket={ticket} />}
-      {!isSitNGoOutOfMoney && <CustomLottieView ref={lottieRef} onAnimationLoaded={() => lottieRef?.current?.play()} style={tourneyRankStyles.TourneyRank} source={getLottieSource()} autoPlay={false} loop={false} />}
-      <View style={[styles.PopupContainer, isSitNGoOutOfMoney && styles.BustOutContainer]}>
+      <CustomLottieView ref={lottieRef} onAnimationLoaded={() => lottieRef?.current?.play()} style={tourneyRankStyles.TourneyRank} source={getLottieSource()} autoPlay={false} loop={false} />
+      <View style={styles.PopupContainer}>
         {!!winAmount && <HeaderContainer headerText={'You won'} isTourney={true} />}
         <TourneyWinnerInfoDetails
           avatarImage={avatarImage}
@@ -76,7 +70,7 @@ const TourneyRankWinnerComponent: FunctionComponent<TourneyRankWinnerProps> = (p
           infoImage={infoImage}
         />
         <FooterContainer
-          subFooterText={participants ? `${participants} Participants` : ``}
+          subFooterText={participants ? `${participants} Entries` : ``}
           footerText={tournamentName}
           footerTextStyle={footerTextStyle}
           footerStyle={footerStyle}

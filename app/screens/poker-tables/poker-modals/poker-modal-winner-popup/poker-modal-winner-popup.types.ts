@@ -11,7 +11,6 @@ export enum WinnerPopupType {
   NONE = 'none',
   TOURNAMENT_WINNER = 'tournament_winner',
   TOURNAMENT_BUST_OUT = 'tournament_bust_out',
-  SIT_N_GO = 'sit_n_go',
   BOUNTY_WIN = 'bounty_win'
 }
 
@@ -23,8 +22,8 @@ export interface WinnerDataInterface {
   potAmount?: number
   handId?: string | number
   gameId?: string | number
-  smallBlind?: string | number
-  bigBlind?: string | number
+  smallBlind?: number
+  bigBlind?: number
   winAmount?: number
   participants?: number
   tournamentName?: string

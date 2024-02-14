@@ -649,7 +649,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     rank: 12545,
     ticket: {
       name: '(RE Satty) 500X Daily 1 lac',
-      date: '26th June, 20:30',
+      date: '2024-05-06 20:30:00',
       serverUrl: 'null',
       serverId: 0,
       tournamentId: 1
@@ -666,7 +666,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     bounty: 0,
     ticket: {
       name: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-      date: '26th June, 20:30',
+      date: '2024-06-26 20:30:00',
       serverUrl: 'null',
       serverId: 0,
       tournamentId: 1
@@ -700,17 +700,7 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     bounty: 0,
     rank: 1,
     gameId: 1,
-    winnerPopupType: WinnerPopupType.SIT_N_GO
-  }
-
-  const sngWinner: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-    winAmount: 20000,
-    participants: 0,
-    bounty: 0,
-    rank: 3,
-    gameId: 1,
-    winnerPopupType: WinnerPopupType.SIT_N_GO
+    winnerPopupType: WinnerPopupType.TOURNAMENT_WINNER
   }
 
   const sngOutOfMoney: any = {
@@ -718,9 +708,26 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     winAmount: 0,
     participants: 0,
     bounty: 0,
+    rank: 3,
+    gameId: 1,
+    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
+  }
+
+  const sngWinner: any = {
+    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+    winAmount: 0,
+    participants: 0,
+    bounty: 0,
     rank: 2,
     gameId: 1,
-    winnerPopupType: WinnerPopupType.SIT_N_GO
+    ticket: {
+      name: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
+      date: '2024-02-13 18:30:00',
+      serverUrl: 'null',
+      serverId: 0,
+      tournamentId: 1
+    },
+    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
   }
 
   const winnerPopupShow = (data) => {

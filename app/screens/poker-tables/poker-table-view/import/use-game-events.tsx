@@ -1038,6 +1038,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
       } else if (event === 'table-tournament-winner-popup-show') {
         const { winnerPopupType, rank, prize, bounty, participants, isChildTournament, ticketTournamentName, ticketTournamentStartTime, tournamentId, serverId, serverUrl } = params
+        const { showTournamentWinnerPopups } = store.AppStaticConfigStore.gameTableConfig
 
         const response = {
           gameId: gameState.gameId,
@@ -1045,8 +1046,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           winAmount: prize + bounty,
           rank,
           bounty,
-          winnerPopupType: gameState.isSng ? WinnerPopupType.SIT_N_GO : winnerPopupType,
-          participants,
+          winnerPopupType,
+          participants: gameState.isSng ? 0 : participants,
           isChildTournament,
           ticket: ticketTournamentName ? {
             name: ticketTournamentName,
@@ -1057,7 +1058,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           } : null,
         }
 
-        modals.winnerPopup?.current?.show(response)
+        if (showTournamentWinnerPopups) {
+          modals.winnerPopup?.current?.show(response)
+        }
       } else if (event === 'table-winner-show') {
         params?.winnerInfo?.forEach((winner, winnerIndex) => {
 

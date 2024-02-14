@@ -133,11 +133,16 @@ export const styles = StyleSheet.create({
     zIndex: Z_INDEX_MODALS.COMMON_MODAL,
   } as ImageStyle,
 
-  TourneyCelebration: {
+  TourneyCelebrationContainer: {
     width: '100%',
     height: '100%',
     zIndex: Z_INDEX_MODALS.WINNER_CONGRATS_POPUP,
     position: 'absolute',
+  } as ViewStyle,
+
+  TourneyCelebration: {
+    width: '100%',
+    height: '100%',
   } as ImageStyle,
 
   WinnerInfoText: {
@@ -166,7 +171,7 @@ export const styles = StyleSheet.create({
 
   CommonButtons: {
     justifyContent: 'space-around',
-    marginTop: -10,
+    marginTop: -0.01 * Device.screenHeight,
   } as ViewStyle,
 
   SubHeader: {

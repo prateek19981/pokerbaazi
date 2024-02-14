@@ -5,5 +5,4 @@ export interface TourneyRankWinnerProps {
   avatarImage: any
   winnerData: WinnerDataInterface
   lottieRef: any
-  isSitNGo?: boolean
 }

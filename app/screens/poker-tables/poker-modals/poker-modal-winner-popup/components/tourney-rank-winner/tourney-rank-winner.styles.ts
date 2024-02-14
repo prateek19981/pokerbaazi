@@ -9,7 +9,7 @@ export const tourneyRankStyles = StyleSheet.create({
     width: '100%',
     position: 'absolute',
     zIndex: Z_INDEX_MODALS.COMMON_MODAL,
-    top: 20,
+    top: 0.04 * Device.screenHeight,
   } as ImageStyle,
 
 })
