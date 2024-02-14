@@ -46,6 +46,7 @@ const TabLabel = ({ focused, label, name }) => {
 }
 
 const ScreenOptions = {
+  swipeEnabled: false,
   lazy: true,
   tabBarStyle: styles.TabBarStyle,
   tabBarIndicatorStyle: styles.TabBarIndicatorStyle,
