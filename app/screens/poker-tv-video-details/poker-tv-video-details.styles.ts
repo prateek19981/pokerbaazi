@@ -123,5 +123,13 @@ export const styles = StyleSheet.create({
 
   ReadMoreStyle: {
     color: colors.palette.white
-  }
+  } as ViewStyle,
+
+  ScrollContainer: {
+    flex: 1,
+  } as ViewStyle,
+
+  ScrollContentContainer: {
+    paddingBottom: 20
+  } as ViewStyle,
 })

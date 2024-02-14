@@ -341,112 +341,121 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     clearVideoListingData()
     navigation.goBack()
   }
+
   return (
     <CustomView style={styles.Container}>
       <ScreenHeader onBackButtonPress={onBackButtonPressed} isModal={false} containerStyle={styles.HeaderContainerStyle} />
-      {/* video player */}
-      <CustomView style={styles.VideoPlayerContainer}>
-        <VideoComponent
-          showOverlay={showOverlay}
-          PlayerComponent={
-            unmountPlayer
-              ? <></>
-              : <PokerTvYoutubeIframe
-                title={title}
-                ref={playerRef}
-                play={play}
-                videoId={youtubeId}
-                height={'100%'}
-                width={'100%'}
-                onErrorCustom={onErrorCustom}
-                onVideoProgress={onVideoProgress}
-                videoProgress={start}
-                onChangeStateCustom={onChangeStateCustom}
-                initialPlayerParams={{ start, loop: false }}
-                trackEventsAndUserActivity={isRedirectedFromSeries}
-                eventData={{
-                  sectionTitle: sectionTitleToUse,
-                  videoUrl: url,
-                  subseriesName: videoListingData.title,
+      <CustomScrollView
+        style={styles.ScrollContainer}
+        contentContainerStyle={styles.ScrollContentContainer}
+        showsHorizontalScrollIndicator={false}
+        bounces={false}
+        >
+
+        {/* video player */}
+        <CustomView style={styles.VideoPlayerContainer}>
+          <VideoComponent
+            showOverlay={showOverlay}
+            PlayerComponent={
+              unmountPlayer
+                ? <></>
+                : <PokerTvYoutubeIframe
+                  title={title}
+                  ref={playerRef}
+                  play={play}
+                  videoId={youtubeId}
+                  height={'100%'}
+                  width={'100%'}
+                  onErrorCustom={onErrorCustom}
+                  onVideoProgress={onVideoProgress}
+                  videoProgress={start}
+                  onChangeStateCustom={onChangeStateCustom}
+                  initialPlayerParams={{ start, loop: false }}
+                  trackEventsAndUserActivity={isRedirectedFromSeries}
+                  eventData={{
+                    sectionTitle: sectionTitleToUse,
+                    videoUrl: url,
+                    subseriesName: videoListingData.title,
+                  }}
+                videoStaticData = {{
+                  finishedVideo: false,
+                  section: selectedTabSection || selectedTab,
+                  seriesId: sectionIdToUse,
+                  subSeriesId: subSeriesIdToUse,
+                  videoDurationWatched: 0,
+                  videoId: id
                 }}
-              videoStaticData = {{
-                finishedVideo: false,
-                section: selectedTabSection || selectedTab,
-                seriesId: sectionIdToUse,
-                subSeriesId: subSeriesIdToUse,
-                videoDurationWatched: 0,
-                videoId: id
-              }}
-            />
-          }
-          type="videos-playing"
-          overlay={{
-            title: '',
-            showPlayIcon: false,
-            showLoadingIndicator: true,
-            thumbnail: { uri: thumbnailUrl },
-            duration: '',
-            overlayPressOpacity: 1,
-          }}
-        />
-        <CustomTouchableOpacity style={styles.TapBlocker} />
-      </CustomView>
-      <CustomView style={styles.VideoDetails}>
-        {/* title and description */}
-        <CustomView style={styles.VideoDescription}>
-          <CustomText style={styles.TitleStyle}>{title}</CustomText>
-          <CollapsibleText
-            numberOfLines={3}
-            expandButtonText={translate('pokerTv.readMore')}
-            collapseButtonText={translate('pokerTv.readLess')}
-            textStyle={styles.DescriptionStyle}
-            text={description}
-            collapseButtonTextStyle={{ ...styles.DescriptionStyle, ...styles.ReadMoreStyle }}
-            expandButtonTextStyle={{ ...styles.DescriptionStyle, ...styles.ReadMoreStyle }}
-          />
-        </CustomView>
-        {/* tags */}
-        <CustomView>
-          <TagsRow tagsData={tags} />
-        </CustomView>
-        {/* share and translate */}
-        <CustomView style={styles.ShareAndTranslateContainer}>
-          <CustomTouchableOpacity style={styles.ShareContainer} onPress={onSharePress}>
-            {/* share image */}
-            <CustomImage source={images['share_icon']} style={styles.ShareIcon} />
-          </CustomTouchableOpacity>
-          {
-          (availableLang === 'both' && isRedirectedFromSeries)
-            ? <CustomTouchableOpacity style={styles.TranslateContainer} onPress={onTranslatePress}>
-                {/* share translate Image */}
-                <CustomText style={styles.TranslateText}>{translate(appLanguage === AppLanguage.ENGLISH ? 'pokerTv.translateToHindi' : 'pokerTv.translateToEnglish')}</CustomText>
-                <CustomImage source={images[appLanguage === AppLanguage.ENGLISH ? 'image_translate_english' : 'image_translate_hindi']} height={20} width={20} />
-              </CustomTouchableOpacity>
-            : <></>
-          }
-        </CustomView>
-        {/* upcoming section */}
-        <CustomView style={styles.Line} />
-        {
-          isRedirectedFromSeries
-            ? <GenericList
-                titleType={TITLE_TYPE.mainTitle}
-                title={'Upcoming'}
-                item={{
-                  shorts: [],
-                  videos: upcomingData?.videos || [],
-                  id: upcomingData?.id || 0,
-                  title: upcomingData?.title || '',
-                  description: upcomingData?.description || '',
-                }}
-                listType={'videos'}
-                sectionId={sectionIdToUse}
-                sectionTitle={sectionTitleToUse}
-                tab={''}
               />
-            : <></>
-        }
-      </CustomView>
+            }
+            type="videos-playing"
+            overlay={{
+              title: '',
+              showPlayIcon: false,
+              showLoadingIndicator: true,
+              thumbnail: { uri: thumbnailUrl },
+              duration: '',
+              overlayPressOpacity: 1,
+            }}
+          />
+          <CustomTouchableOpacity style={styles.TapBlocker} />
+        </CustomView>
+        <CustomView style={styles.VideoDetails}>
+          {/* title and description */}
+          <CustomView style={styles.VideoDescription}>
+            <CustomText style={styles.TitleStyle}>{title}</CustomText>
+            <CollapsibleText
+              numberOfLines={3}
+              expandButtonText={translate('pokerTv.readMore')}
+              collapseButtonText={translate('pokerTv.readLess')}
+              textStyle={styles.DescriptionStyle}
+              text={description}
+              collapseButtonTextStyle={{ ...styles.DescriptionStyle, ...styles.ReadMoreStyle }}
+              expandButtonTextStyle={{ ...styles.DescriptionStyle, ...styles.ReadMoreStyle }}
+            />
+          </CustomView>
+          {/* tags */}
+          <CustomView>
+            <TagsRow tagsData={tags} />
+          </CustomView>
+          {/* share and translate */}
+          <CustomView style={styles.ShareAndTranslateContainer}>
+            <CustomTouchableOpacity style={styles.ShareContainer} onPress={onSharePress}>
+              {/* share image */}
+              <CustomImage source={images['share_icon']} style={styles.ShareIcon} />
+            </CustomTouchableOpacity>
+            {
+            (availableLang === 'both' && isRedirectedFromSeries)
+              ? <CustomTouchableOpacity style={styles.TranslateContainer} onPress={onTranslatePress}>
+                  {/* share translate Image */}
+                  <CustomText style={styles.TranslateText}>{translate(appLanguage === AppLanguage.ENGLISH ? 'pokerTv.translateToHindi' : 'pokerTv.translateToEnglish')}</CustomText>
+                  <CustomImage source={images[appLanguage === AppLanguage.ENGLISH ? 'image_translate_english' : 'image_translate_hindi']} height={20} width={20} />
+                </CustomTouchableOpacity>
+              : <></>
+            }
+          </CustomView>
+          {/* upcoming section */}
+          <CustomView style={styles.Line} />
+          {
+            isRedirectedFromSeries
+              ? <GenericList
+                  titleType={TITLE_TYPE.mainTitle}
+                  title={'Upcoming'}
+                  item={{
+                    shorts: [],
+                    videos: upcomingData?.videos || [],
+                    id: upcomingData?.id || 0,
+                    title: upcomingData?.title || '',
+                    description: upcomingData?.description || '',
+                  }}
+                  listType={'videos'}
+                  sectionId={sectionIdToUse}
+                  sectionTitle={sectionTitleToUse}
+                  tab={''}
+                />
+              : <></>
+          }
+        </CustomView>
+      </CustomScrollView>
     </CustomView>
   )
 })
