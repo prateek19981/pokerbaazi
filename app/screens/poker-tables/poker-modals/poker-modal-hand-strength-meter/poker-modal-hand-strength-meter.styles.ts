@@ -101,7 +101,7 @@ export const styles = StyleSheet.create({
 
   ArrowRankingContainer: {
     position: 'absolute',
-    top: Device.isIOS ? Device.screenHeight / 11 : Device.screenHeight / 7,
+    top: Device.tableHeight + Device.tableShift - MODAL_HEIGHT - (4 * Device.tableScale) - (PLAYER_WIDTH / 2),
     right: Device.isIOS ? -8 * Device.tableScale : -10 * Device.tableScale,
     zIndex: 17
   } as ViewStyle,

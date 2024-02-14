@@ -65,7 +65,7 @@ const POSITION = {
   },
   1: {
     top: Device.tableHeight - 18 * Device.tableScale,
-    left: 0 * Device.tableScale,
+    left: 0,
   },
   2: {
     top: Device.tableShift + (Device.isAndroid ? 18 : 25) * Device.tableScale,
@@ -77,13 +77,13 @@ const POSITION = {
   },
   4: {
     top: Device.tableHeight - (Device.isAndroid ? 10 : 18) * Device.tableScale,
-    right: 0 * Device.tableScale,
+    right: 0,
   },
 }
 
 export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
   forwardRef((props: ModalHandStrengthMeterProps, ref: Ref<ModalHandStrengthMeterRef>) => {
-    const barColorRefs = useRef(handStrengthDetails.map((_) => ({ current: null }))).current
+    const barColorRefs = useRef(handStrengthDetails.map(() => ({ current: null }))).current
 
     const modalContainerRef = useRef<View>(null)
     const selectionRef = useRef<View>(null)
@@ -113,7 +113,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
 
     const { table, modals } = props
 
-    const updateHandStrengthSelection = async (index) => {
+    const updateHandStrengthSelection = async (index: number) => {
       const value = (9 - index) * 43.7 * Device.tableScale + 8 * Device.tableScale
       handStrengthTextRef?.current?.setNativeProps({ text: `${handStrengthDetails[index]?.rank}` })
       await animateSpring(translateY, value)
@@ -172,7 +172,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       update(rank, false)
     }).current
 
-    const handleShowHandRankModal = useRef((params) => {
+    const handleShowHandRankModal = useRef((params: { show: boolean }) => {
       if ((params.show && isRankModalOpen.current) || (!params.show && !isRankModalOpen.current)) {
         return
       }
@@ -188,7 +188,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       isRankModalOpen.current = !isRankModalOpen.current
     }).current
 
-    const showBorder = useRef((show) => {
+    const showBorder = useRef((show: boolean) => {
       border.value = show ? 3 : 0
     }).current
 
@@ -218,11 +218,11 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       }
     }
 
-    const disableStrengthMeter = useRef((params) => {
+    const disableStrengthMeter = useRef((params: { disabled: boolean }) => {
       barContainerRef?.current?.setNativeProps({ style: { opacity: params.disabled ? 0.2 : 1 } })
     }).current
 
-    const showHandRanking = (params) => {
+    const showHandRanking = (params: { show: boolean; seatId: number; sequence: string; ranking: string }) => {
       const { show, seatId, sequence, ranking } = params
       if (show) {
         setHandRanking({
@@ -239,7 +239,7 @@ export const PokerModalHandStrengthMeter: React.FunctionComponent<any> = memo(
       }
     }
 
-    const highlightStrengthMeter = useRef((params) => {
+    const highlightStrengthMeter = useRef((params: { highlight: boolean }) => {
       handStrengthTextRef?.current?.setNativeProps({ display: params.highlight ? 'none' : 'flex' })
     }).current
 

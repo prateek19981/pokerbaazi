@@ -44,20 +44,18 @@ export const initRemoteImages = () => {
 }
 
 export const getAvatarIcon = (avatarId = 1, store: any = null) => {
-  avatarId = Number(avatarId % 29)
 
   const userAvatarConfig = store?.AppStaticConfigStore?.userAvatarConfig
   if (userAvatarConfig?.disabledAvatars) {
-    const id = userAvatarConfig.disabledAvatars.find((id) => avatarId === Number(id))
-    if (id) {
-      return 'image_avatar_1'
-    }
+    const id = userAvatarConfig.disabledAvatars.find((id: number) => avatarId === Number(id))
+    if (id) return 'image_avatar_1'
   }
 
-  if (images[`image_avatar_${avatarId}`]) {
-    return `image_avatar_${avatarId}`
-  } else if (images[`tutorial_image_avatar_${avatarId}`]) {
-    return `tutorial_image_avatar_${avatarId}`
-  }
+  if (images[`tutorial_image_avatar_${avatarId}`]) return `tutorial_image_avatar_${avatarId}`
+
+  avatarId = Number(avatarId % 29)
+
+  if (images[`image_avatar_${avatarId}`]) return `image_avatar_${avatarId}`
+
   return 'image_avatar_1'
 }
