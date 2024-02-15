@@ -421,7 +421,7 @@ const pokerTableModelHooks = (self) => ({
               seatId,
             }]
             self.room.fireAnimationEvent('table-player-balance', userBalanceDetails)
-            self.room.fireAnimationEvent('table-top-up-show-status', { topUpMessage: 'Topup Successful' })
+            // self.room.fireAnimationEvent('table-top-up-show-status', { topUpMessage: 'Topup Successful' })
             self.room.setUserList([{ ...currentUserFromList, stake: currentUser.playerChips }])
           }
 
