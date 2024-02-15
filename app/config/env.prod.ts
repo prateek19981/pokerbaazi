@@ -112,7 +112,7 @@ export const coreEnv = {
   },
 
   CASHIER_FAQ_MSITE: 'https://mobile.alphabetabox.com/static-web/faq-deposit.html',
-  POKER_SHOTS_URL: "https://psf.pokerbaazi.com?authToken=__AUTH_TOKEN__&userId=__USER_ID__",
+  POKER_SHOTS_URL: "https://psf.pokerbaazi.com/__SCREEN__?authToken=__AUTH_TOKEN__&userId=__USER_ID__",
 
   SUPER_HOLDEM_FAQ: 'https://msite.pokerbaazi.com/superholdem',
   AOF_FAQ: 'https://mobile.pokerbaazi.com/static-web/all-in-fold.html',

@@ -15,9 +15,15 @@ import { MESSAGE_TYPE } from '@constants'
 
 import { makeStyles } from './poker-shots.styles'
 
-export const PokerShots = observer(() => {
+interface PokerShotsProps {
+  route?: ObjectType
+}
+
+export const PokerShots = observer((props:PokerShotsProps) => {
   const store = useStores()
   const navigation = useNavigation()
+
+  const { screenName = '' } = props.route.params || {}
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -26,6 +32,7 @@ export const PokerShots = observer(() => {
   const isLoaded = useSharedValue(0)
 
   const uri = config.POKER_SHOTS_URL
+    .replace('__SCREEN__', screenName)
     .replace('__USER_ID__', store.AuthStore.userId)
     .replace('__AUTH_TOKEN__', ApiService.getInstance().getAuthToken())
 
