@@ -1,17 +1,23 @@
-import React from 'react'
+import React, { memo } from 'react'
 import { View } from 'react-native'
 import { CustomFastText, CustomImage, CustomTouchableOpacity } from '@components'
 import { styles } from './tab-bar.styles'
 import { POKER_TV_TABS } from '@constants'
 import { images } from '@utils'
 
-const TabIcon = ({ focused = false, name = '' }) => {
+interface TabIconProps {
+  focused: boolean
+  name: string
+}
+
+const TabIcon = memo((props: TabIconProps) => {
+  const { focused = false, name = '' } = props
   const imageName = name === POKER_TV_TABS.learn.name
     ? (focused ? 'image_learn_tab_icon_focused' : 'image_learn_tab_icon')
     : (focused ? 'image_poker_tv_tab_icon_focused' : 'image_poker_tv_tab_icon')
 
   return <CustomImage source={images[imageName]} style={[styles.TabIcon, !focused && styles.TabUnfocusedStyle]} />
-}
+})
 
 export const TabBar = ({ state, descriptors, navigation }) => {
   return (

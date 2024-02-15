@@ -1,16 +1,16 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@baazi-games/rn-utils-device'
-
-export const POKER_TV_TAB_HEIGHT = 44
+import { HEADER_HEIGHT } from '@components'
 
 export const styles = StyleSheet.create({
 
   Container: {
     position: 'absolute',
     flexDirection: 'row',
-    height: POKER_TV_TAB_HEIGHT,
-    backgroundColor: colors.palette.black00,
+    height: HEADER_HEIGHT,
+    paddingTop: Device.statusBarHeight,
+    backgroundColor: colors.palette.transparent,
     flex: 1,
     width: Device.screenWidth,
     alignItems: 'center'

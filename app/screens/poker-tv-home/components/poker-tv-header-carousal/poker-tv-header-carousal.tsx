@@ -1,43 +1,13 @@
-import React, { ForwardedRef, forwardRef, memo, useCallback, useImperativeHandle, useRef, useState } from 'react'
-import { CustomView, VideoComponent } from '@components'
+import React, { useCallback, useRef } from 'react'
+import { CustomView, TinyCarouselReanimated, VideoComponent } from '@components'
 import { styles } from './poker-tv-header-carousal.styles'
 import { ArrayType } from 'i18n-js'
 import { POKER_TV_BANNER_CONTENT_TYPE, POKER_VIDEO_DETAILS_FROM_TYPE, SNACKBAR_STATUS } from '@constants'
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
-import Carousel, { Pagination } from 'react-native-snap-carousel'
-import { Device } from '@baazi-games/rn-utils-device'
-import { View } from 'react-native'
+import { colors } from '@theme'
 
-interface PaginationComponentRef {
-  setActiveSlide: (index: number) => void
-}
-
-interface PaginationComponentProps {
-  dotsLength: number
-}
-
-const PaginationComponent = memo(forwardRef((props: PaginationComponentProps, ref: ForwardedRef<PaginationComponentRef>) => {
-
-  const { dotsLength } = props
-  const [activeSlide, setActiveSlide] = useState<number>(0)
-
-  useImperativeHandle(ref, () => ({ setActiveSlide }))
-
-  return (
-    <View>
-      <Pagination
-        dotsLength={dotsLength}
-        activeDotIndex={activeSlide}
-        containerStyle={styles.PaginationContainer}
-        dotStyle={styles.PaginationDot}
-        inactiveDotStyle={styles.PaginationDot}
-        inactiveDotOpacity={0.5}
-        inactiveDotScale={0.7}
-      />
-    </View>
-  )
-}))
+const panGestureHandlerProps = { activeOffsetX: [-10, 10], activeOffsetY: [-1000000, 1000000] }
 
 interface PokerTvHeaderCarousalProps {
   items: ArrayType
@@ -49,8 +19,6 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
   const navigation = useNavigation()
   const store = useStores()
   const paginateAndSwipe = items?.length > 1
-
-  const paginationRef = useRef<PaginationComponentRef>(null)
 
   const handleVideoRedirection = useRef((item) => {
 
@@ -101,24 +69,22 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
     )
   }, [tab])
 
-  const onSnapToItem = useRef((index) => {
-    paginationRef.current?.setActiveSlide(index)
-  }).current
-
   return (
-    <>
-      <Carousel
-        sliderWidth={Device.screenWidth}
-        itemWidth={Device.screenWidth}
-        vertical={false}
-        data={items}
-        renderItem={renderItem}
-        autoplay={paginateAndSwipe}
-        autoplayInterval={5000}
-        loop={paginateAndSwipe}
-        onSnapToItem={onSnapToItem}
-      />
-      {paginateAndSwipe ? <PaginationComponent ref={paginationRef} dotsLength={items.length} /> : null}
-    </>
+    <TinyCarouselReanimated
+      panGestureHandlerProps={panGestureHandlerProps}
+      height={240}
+      paginationStyle={styles.PaginationStyle}
+      paginationDotStyle={styles.PaginationDotStyle}
+      items={items}
+      renderItem={renderItem}
+      paginationDotActiveScale={1.5}
+      paginationDotInactiveScale={1}
+      paginationActiveColor={colors.palette.white}
+      paginationInactiveColor={colors.palette.white}
+      autoplay={paginateAndSwipe}
+      showPaginationDots={paginateAndSwipe}
+      autoPlayInterval={3000}
+      loop={paginateAndSwipe}
+    />
   )
 }
