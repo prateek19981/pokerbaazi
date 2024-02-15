@@ -240,21 +240,25 @@ const pokerTableModelHooks = (self) => ({
     if (isAlive(self)) {
       try {
         Logger.log(`Disconnected listener ${self.serverAddress} - ${reason}`)
-        self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
-        if (reason !== "reconnect") {
-          self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(true)
-          self.connector.connected = false
-          !self.isZoom && self.connector.onReconnect()
+        if (self.roomId.includes('Zoom-buy-in-')) {
+          self.closeTable()
         } else {
-          Logger.log(`Going to refresh token`)
-          const refreshToken = yield shouldRefreshToken()
-          Logger.log(`Is token refreshing`, refreshToken)
-          const firebaseIdToken = yield getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
-          Logger.log(`Firebase token value - `, firebaseIdToken)
-          if (refreshToken) ApiService.getInstance().setAuthToken(firebaseIdToken)
-          if (firebaseIdToken) {
-            Logger.log(`Going to connect again with new firebaseIdToken, does connector exist? -`, !!self.connector)
-            self.connector.initSFS(self.rootStore.AuthStore.userNickname, firebaseIdToken, true)
+          self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
+          if (reason !== 'reconnect') {
+            self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(true)
+            self.connector.connected = false
+            !self.isZoom && self.connector.onReconnect()
+          } else {
+            Logger.log(`Going to refresh token`)
+            const refreshToken = yield shouldRefreshToken()
+            Logger.log(`Is token refreshing`, refreshToken)
+            const firebaseIdToken = yield getFirebaseInstance().auth().currentUser?.getIdToken(refreshToken)
+            Logger.log(`Firebase token value - `, firebaseIdToken)
+            if (refreshToken) ApiService.getInstance().setAuthToken(firebaseIdToken)
+            if (firebaseIdToken) {
+              Logger.log(`Going to connect again with new firebaseIdToken, does connector exist? -`, !!self.connector)
+              self.connector.initSFS(self.rootStore.AuthStore.userNickname, firebaseIdToken, true)
+            }
           }
         }
       } catch (e) {
@@ -285,21 +289,26 @@ const pokerTableModelHooks = (self) => ({
         }
       } else {
         self.setInitialized(true)
-        const playerHide = { timestamp: null, seatId: 0 }
-        const hideState = { timestamp: null }
-        const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
-        if (seatId) {
-          playerHide.seatId = seatId
-        }
-        const tableGameState = self.room.gameState
-        tableGameState.setState({ userInGame: false, userSeated: false, gameNumberOfSeats: 6, gameNumberOfCards: 2 })
-        self.room.fireAnimationEvent('table-common-message-modal-hide', hideState)
-        self.room.fireAnimationEvent('table-player-hide', playerHide)
-        self.room.fireAnimationEvent('table-rejoin-hide', hideState)
-        self.room.fireAnimationEvent('table-post-blinds-hide', hideState)
-        self.room.fireAnimationEvent('table-closed', {})
+        self.closeTable()
       }
     }
+  },
+
+  closeTable: () => {
+    const playerHide = { timestamp: null, seatId: 0 }
+    const hideState = { timestamp: null }
+    const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
+    if (seatId) {
+      playerHide.seatId = seatId
+    }
+    const tableGameState = self.room.gameState
+    tableGameState.setState({ userInGame: false, userSeated: false, gameNumberOfSeats: 6, gameNumberOfCards: 2 })
+    self.room.fireAnimationEvent('table-common-message-modal-hide', hideState)
+    self.room.fireAnimationEvent('table-player-hide', playerHide)
+    self.room.fireAnimationEvent('table-rejoin-hide', hideState)
+    self.room.fireAnimationEvent('table-post-blinds-hide', hideState)
+    self.room.fireAnimationEvent('table-closed', {})
+    self.room.setUserList([])
   },
 
   serverPingListener: ({ pingDropped } : {pingDropped: boolean}) => {
@@ -344,18 +353,7 @@ const pokerTableModelHooks = (self) => ({
           } else if (data.code === TABLE_QUIT_REASON.DUE_TO_PLAYER_REQUEST) {
             self.room.setUserList([])
           } else if ([TABLE_QUIT_REASON.DUE_TO_TABLE_EXPIRATION, TABLE_QUIT_REASON.DUE_TO_DISABLED_CONFIG_ID].includes(data.code)) {
-            const playerHide = { timestamp: null, seatId: 0 }
-            const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
-            if (seatId) {
-              playerHide.seatId = seatId
-            }
-            const tableGameState = self.room.gameState
-            tableGameState.setState({ userInGame: false, userSeated: false })
-            self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
-            self.room.fireAnimationEvent('table-player-hide', playerHide)
-            self.room.fireAnimationEvent('table-rejoin-hide', { isAutoSitout: false })
-            self.room.fireAnimationEvent('table-closed', {})
-            self.room.setUserList([])
+            self.closeTable()
           }
 
           self.rootStore.ngeMainLobbyConnector?.setReconnectedAfterJoiningTable(false)
@@ -512,17 +510,7 @@ const pokerTableModelHooks = (self) => ({
       self.room.fireAnimationEvent('table-zoom-exit', { timestamp: null })
       self.autoExitTable()
     } else if (reasonCode === LOBBY_QUIT_REASON.CONFIG_DISABLED) {
-      const playerHide = { timestamp: null, seatId: 0 }
-      const seatId = self.room.userList.find(user => user.username === sfsLoginDetails.username)?.seatId
-      if (seatId) {
-        playerHide.seatId = seatId
-      }
-      const tableGameState = self.room.gameState
-      tableGameState.setState({ userInGame: false, userSeated: false })
-      self.room.fireAnimationEvent('table-hide-finding-opponents', { timestamp: null })
-      self.room.fireAnimationEvent('table-player-hide', playerHide)
-      self.room.fireAnimationEvent('table-rejoin-hide', { isAutoSitout: false })
-      self.room.fireAnimationEvent('table-closed', {})
+      self.closeTable()
     }
 
   },
