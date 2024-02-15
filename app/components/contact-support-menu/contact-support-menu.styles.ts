@@ -15,7 +15,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: isDark ? colors.palette.whiteT85 : colors.palette.blackT85,
     position: 'absolute',
     bottom: 100,
-    left: 10,
+    right: 10,
   } as ViewStyle,
 
   IconContainer: {
@@ -25,12 +25,14 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     justifyContent: 'center',
     position: 'absolute',
     top: 0,
+    right: 0,
+    bottom: 0,
     left: 0
   } as ViewStyle,
 
   SupportLabel: {
     position: 'absolute',
-    left: 45,
+    right: 10,
     top: 16,
     width: 75,
     fontSize: 14,
@@ -54,9 +56,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     top: 0,
     bottom: 0,
     left: 0,
-    right: 0,
+    right: 18,
     backgroundColor: colors.palette.transparent,
-    alignItems: 'flex-start',
+    alignItems: 'flex-end',
     justifyContent: 'flex-end',
     paddingBottom: 100,
   } as ViewStyle,
@@ -88,7 +90,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   MenuTitle: {
-    marginRight: 20,
+    marginLeft: 20,
     color: colors.inverseWhiteBlackColor,
     fontFamily: fonts.medium
   } as TextStyle,

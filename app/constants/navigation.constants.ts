@@ -145,7 +145,7 @@ export const FooterTabsMain: TabItemsData = {
     key: 'my-career',
   },
   PokerShots: {
-    iconActive: 'footer-poker-shots-active',
+    iconActive: 'footer-poker-shots-inactive',
     iconInactive: 'footer-poker-shots-inactive',
     label: 'PokerShots',
     key: 'poker-shots',

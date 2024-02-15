@@ -125,10 +125,10 @@ const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
           return (
             <CustomTouchableOpacity key={menuItem.key} style={styles.MenuItemContainer} onPress={menuItem.onPress}>
               <Reanimated.View style={[styles.MenuItemContainer, styles.MenuItemContainerView, itemStyle]}>
+                {menuItem.title ? <CustomText style={styles.MenuTitle}>{menuItem.title}</CustomText> : null}
                 <View style={menuItem.style}>
                   <Icon name={menuItem.icon} size={menuItem.iconSize} color={menuItem.iconColor} />
                 </View>
-                {menuItem.title ? <CustomText style={styles.MenuTitle}>{menuItem.title}</CustomText> : null}
               </Reanimated.View>
             </CustomTouchableOpacity>
           )
@@ -138,7 +138,7 @@ const SupportMenu = forwardRef((props:SupportMenuProps, ref) => {
   )
 })
 
-export const ContactSupportMenu = observer(({ isCallEnabled = false, isFullButtonVisible = true }: any) => {
+export const ContactSupportMenu = observer(({ isCallEnabled = false, isFullButtonVisible = true, scrollY }: any) => {
 
   const { isDark, colors } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -192,10 +192,10 @@ export const ContactSupportMenu = observer(({ isCallEnabled = false, isFullButto
               activeOpacity={0.85}
               style={[styles.SupportButtonContainer, containerStyle]}
             >
+              <CustomReanimatedText style={[styles.SupportLabel, textStyle]} numberOfLines={1}>Contact us</CustomReanimatedText>
               <View style={styles.IconContainer}>
                 <SVGS.PBSupport />
               </View>
-              <CustomReanimatedText style={[styles.SupportLabel, textStyle]} numberOfLines={1}>Contact us</CustomReanimatedText>
             </CustomPressable>
           </CustomShadowedView>
           <SupportMenu ref={supportMenuRef} isSupportCallAllowed={isCallAllowed}/>

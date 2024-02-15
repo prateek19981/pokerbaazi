@@ -7,15 +7,12 @@ import { observer } from 'mobx-react-lite'
 import {
   ContactSupportMenu,
   CustomAudio,
-  CustomPlotlineWidget,
   CustomTouchable,
   HEADER_HEIGHT,
   HeaderAddCashButton,
   IconHeader,
   ReanimatedFlatList,
   ScreenHeader,
-  ScrollToTopButton,
-  ScrollToTopButtonRef,
 } from '@components'
 import {
   AppHaptics,
@@ -46,8 +43,6 @@ export interface HomeScreenProps {
   appLanguage?: any
   isLoading: boolean
 }
-
-const SCROLL_THRESHOLD = 300
 
 const keyExtractor = (item: { key: any }, index: any) => `section-${item.key}-${index}`
 
@@ -119,9 +114,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const { showSupportButtonHome = false, supportCallEnabled = false } = supportConfig || {}
 
   const homeScrollRef = useRef(null)
-  const isScrollToTopVisible = useSharedValue(false)
   const scrollY = useSharedValue(0)
-  const scrollButtonRef = useRef<ScrollToTopButtonRef>()
   const [isLargeSupportButtonVisible, setLargeSupportButtonVisible] = useState(true)
 
   const headerAnimatedStyle = useAnimatedStyle(() => {
@@ -190,34 +183,25 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     setTimeout(() => homeScrollRef.current?.scrollToIndex({ index: 0 }), 100)
   }).current
 
-  const onScrollPress = useRef(() => {
-    homeScrollRef.current?.scrollToIndex({ index: 0 })
-  }).current
-
   const onMissionNudgePress = () => {
     const missionIndex = fullHomeConfig?.homeConfig?.sections?.findIndex((section: HomeSectionType) => section.key === HOME_SECTIONS.MISSIONS)
     homeScrollRef.current?.scrollToIndex({ index: missionIndex, viewPosition: 0.5 })
   }
 
-  const showHideScrollToTop = (show: boolean) => {
-    if (show) {
-      scrollButtonRef.current?.show()
-    } else {
-      scrollButtonRef.current?.hide()
-    }
-    // handle contact us button size if available
-    if (showSupportButtonHome) {
-      runOnJS(setLargeSupportButtonVisible)(!show)
-    }
-  }
+  const onScrollListener = useAnimatedScrollHandler((nativeEvent) => {
+    const height = nativeEvent.contentSize.height
+    const layoutHeight = nativeEvent.layoutMeasurement.height
+    const positionY = nativeEvent.contentOffset.y
+    const offset = height - layoutHeight
 
-  const onScrollListener = useAnimatedScrollHandler(event => {
-    scrollY.value = event.contentOffset.y
+    if (positionY >= 0 && positionY <= offset && Math.abs(positionY - scrollY.value) > 50) {
+      if (positionY > scrollY.value) {
+        runOnJS(setLargeSupportButtonVisible)(false)
+      } else {
+        runOnJS(setLargeSupportButtonVisible)(true)
+      }
 
-    const showScrollToTop = event.contentOffset.y > SCROLL_THRESHOLD
-    if (showScrollToTop !== isScrollToTopVisible.value) {
-      isScrollToTopVisible.value = showScrollToTop
-      runOnJS(showHideScrollToTop)(isScrollToTopVisible.value)
+      scrollY.value = positionY
     }
   })
 
@@ -244,16 +228,16 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
     }
 
     return (
-        <HomeScreenSection
-          section={item}
-          sectionIndex={index}
-          homeConfig={fullHomeConfig.homeConfig}
-          recentlyPlayedCashGames={recentlyPlayedCashGames}
-          navigateTo={navigateTo}
-          homeBanners={fullHomeConfig.homeBanners}
-          appLanguage={appLanguage}
-          scrollY={scrollY}
-        />
+      <HomeScreenSection
+        section={item}
+        sectionIndex={index}
+        homeConfig={fullHomeConfig.homeConfig}
+        recentlyPlayedCashGames={recentlyPlayedCashGames}
+        navigateTo={navigateTo}
+        homeBanners={fullHomeConfig.homeBanners}
+        appLanguage={appLanguage}
+        scrollY={scrollY}
+      />
     )
   }, [fullHomeConfig, appLanguage, appSessionCount, isM0M3User.ftdFeaturedCode])
 
@@ -297,8 +281,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
               keyExtractor={keyExtractor}
               onScrollToIndexFailed={onScrollToIndexFailed}
             />
-            <ScrollToTopButton ref={scrollButtonRef} onPress={onScrollPress} />
-            {showSupportButtonHome ? <ContactSupportMenu isCallEnabled={supportCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible} /> : null}
+            {!showSupportButtonHome ? <ContactSupportMenu isCallEnabled={supportCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible}/> : null}
             <HomeScreenNudges onMissionNudgePress={onMissionNudgePress}/>
           </>
         )
