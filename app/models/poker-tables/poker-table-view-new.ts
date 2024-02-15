@@ -414,7 +414,7 @@ const pokerTableModelHooks = (self) => ({
           self.room.fireAnimationEvent('table-player-status', result)
 
           // In Case of topUp
-          if (currentUserFromList && currentUser.playerChips !== currentUserFromList.stake) {
+          if (currentUserFromList && currentUser.playerChips > currentUserFromList.stake) {
             const userBalanceDetails = { betChipsInfo: [], timestamp: null }
             userBalanceDetails.betChipsInfo = [{
               balance: currentUser.playerChips,
