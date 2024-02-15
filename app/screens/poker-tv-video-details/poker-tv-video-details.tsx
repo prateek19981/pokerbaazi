@@ -61,6 +61,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
   const navigation = useNavigation()
 
   const {
+    fromDeepLink = false,
     sectionId = 0,
     subSeriesId = 0,
     video,
@@ -128,6 +129,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     'redirection_type': REDIRECTION_TYPE.SCREEN,
     'redirection_url': 'PokerTvVideoDetails',
     'extra_params': JSON.stringify({
+      fromDeepLink: true,
       sectionId: sectionIdToUse,
       subSeriesId: subSeriesIdToUse,
       sectionTitle: sectionTitleToUse,
@@ -255,7 +257,7 @@ export const PokerTvVideoDetails = observer((props: PokerTvVideoDetailsProps) =>
     }
 
     if (videoInVideoData) {
-      if (store?.isLobbyConnected) {
+      if (fromDeepLink || store?.isLobbyConnected) {
         const params = {
           video: videoInVideoData,
           sectionId: sectionIdToUse,

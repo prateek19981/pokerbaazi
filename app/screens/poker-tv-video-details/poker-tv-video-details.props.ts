@@ -3,6 +3,7 @@ import { POKER_VIDEO_DETAILS_FROM_TYPE } from "../../constants/poker-tv.constant
 export interface PokerTvVideoDetailsProps {
     route: {
         params: {
+            fromDeepLink?: boolean, // Note: keep true for deep linking only.
             from?: POKER_VIDEO_DETAILS_FROM_TYPE
             sectionId: number
             subSeriesId: number
