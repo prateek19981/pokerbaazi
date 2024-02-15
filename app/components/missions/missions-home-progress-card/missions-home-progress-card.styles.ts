@@ -3,16 +3,28 @@ import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
 
+  ShadowContainer: {
+    shadowOffset: {
+      width: 0,
+      height: 0
+    },
+    shadowOpacity: 0,
+  } as ViewStyle,
+
   Container: {
     marginTop: 16,
     marginHorizontal: 16,
     backgroundColor: colors.palette.white,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: colors.palette.white0E9,
   } as ViewStyle,
 
   EndsInContainer: {
     borderTopEndRadius: 8,
     alignSelf: 'flex-end',
     right: -6,
+    top: -1
   } as ViewStyle,
 
   EndsInTextContainer: {
@@ -116,11 +128,14 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 8,
-    marginTop: 16
+    marginTop: 16,
+    borderBottomStartRadius: 22,
+    borderBottomEndRadius: 22
   } as ViewStyle,
 
   FooterSubContainer: {
     flexDirection: 'row',
+    flex: 1
   } as ViewStyle,
 
   CoinRupeeLottie: {
@@ -133,7 +148,7 @@ export const styles = StyleSheet.create({
     fontSize: 12,
     fontFamily: fonts.medium,
     color: colors.palette.grey646,
-    textTransform: 'capitalize'
+    textTransform: 'capitalize',
   } as TextStyle,
 
   PrizeValueText: {

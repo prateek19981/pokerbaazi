@@ -3,8 +3,8 @@ import { ActivityIndicator, View, ViewStyle } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/core'
 
-import { CardView, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView } from '@components'
-import { convertNumberToCommasKLC, COUNTDOWN_FORMAT, getCountDownInDHMSFormat, getDateDiffInMilliseconds, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { CustomLottieView, CustomShadowedView, CustomText, CustomTouchable, CustomTouchableOpacity, CustomView } from '@components'
+import { convertNumberToCommasKLC, COUNTDOWN_FORMAT, Device, getCountDownInDHMSFormat, getDateDiffInMilliseconds, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { colors } from '@theme'
 import { translate } from '@translate'
 import { useStores } from '@models'
@@ -89,57 +89,59 @@ export const MissionDailyTaskCard = ({ mission, onActionComplete }: MissionCardP
   }, [currentProgress, targetValue])
 
   return (
-    <CardView style={styles.Container} onPress={onCardPress} isTouchable={true}>
-      <View style={styles.EndsInContainer}>
-        <View style={styles.EndsInTextContainer}>
-          <CustomText style={styles.EndsInText}>{getCountDownInDHMSFormat(getDateDiffInMilliseconds(Date.now(), endTime), COUNTDOWN_FORMAT.hm)}</CustomText>
+    <CustomShadowedView style={Device.isAndroid && styles.ShadowContainer}>
+      <CustomTouchable style={styles.Container} onPress={onCardPress} animated={false}>
+        <View style={styles.EndsInContainer}>
+          <View style={styles.EndsInTextContainer}>
+            <CustomText style={styles.EndsInText}>{getCountDownInDHMSFormat(getDateDiffInMilliseconds(Date.now(), endTime), COUNTDOWN_FORMAT.hm)}</CustomText>
+          </View>
+          <View style={styles.RibbonBackground}>
+            <View style={styles.RibbonView} />
+          </View>
         </View>
-        <View style={styles.RibbonBackground}>
-          <View style={styles.RibbonView} />
-        </View>
-      </View>
-      <CustomText style={styles.TitleText} numberOfLines={2}>{title}</CustomText>
-      {
-        isFTD ? null : (
-          <View style={styles.ProgressContainer}>
-            <View style={styles.ProgressBarContainer}>
-              <View style={styles.ProgressBar}>
-              <View style={[styles.ProgressBarFill, { width: progressPercentageFill }]}/>
+        <CustomText style={styles.TitleText} numberOfLines={2}>{title}</CustomText>
+        {
+          isFTD ? null : (
+            <View style={styles.ProgressContainer}>
+              <View style={styles.ProgressBarContainer}>
+                <View style={styles.ProgressBar}>
+                <View style={[styles.ProgressBarFill, { width: progressPercentageFill }]}/>
+                </View>
+                <View style={[styles.ProgressTextContainer, { start: progressPercentageFill }]}>
+                  <CustomText style={styles.ProgressText}>{progressPercentage}%</CustomText>
+                </View>
               </View>
-              <View style={[styles.ProgressTextContainer, { start: progressPercentageFill }]}>
-                <CustomText style={styles.ProgressText}>{progressPercentage}%</CustomText>
-              </View>
+              <CustomText style={styles.MissionProgressText}>{currentProgress}/{targetValue}</CustomText>
             </View>
-            <CustomText style={styles.MissionProgressText}>{currentProgress}/{targetValue}</CustomText>
-          </View>
-        )
-      }
+          )
+        }
 
-      <View style={styles.FooterContainer}>
-        <View style={styles.FooterSubContainer}>
-          <CustomLottieView source={Lotties.CoinRupee} style={styles.CoinRupeeLottie} autoPlay={true} loop={true} />
-          <View>
-            <CustomText style={styles.PrizeLabelText}>
-              {`${translate(isFTD ? `missions.getTextFTD` : `missions.getText`)}`}
-              {` ${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}
-            </CustomText>
-            <CustomText style={styles.PrizeValueText}>
-              {translate('common.rupee')}{convertNumberToCommasKLC(rewardsAmount)}
-            </CustomText>
+        <View style={styles.FooterContainer}>
+          <View style={styles.FooterSubContainer}>
+            <CustomLottieView source={Lotties.CoinRupee} style={styles.CoinRupeeLottie} autoPlay={true} loop={true} />
+            <View>
+              <CustomText style={styles.PrizeLabelText}>
+                {`${translate(isFTD ? `missions.getTextFTD` : `missions.getText`)}`}
+                {` ${translate(rewardType === 'rcb' ? `missions.realCash` : `missions.${rewardType}`)}`}
+              </CustomText>
+              <CustomText style={styles.PrizeValueText}>
+                {translate('common.rupee')}{convertNumberToCommasKLC(rewardsAmount)}
+              </CustomText>
+            </View>
           </View>
+          <CustomTouchableOpacity style={styles.ActionButton} onPress={onActionPress}>
+            <CustomText style={styles.ActionButtonText}>
+              {translate(isFTD ? 'missions.depositNow' : 'missions.playNow')}
+            </CustomText>
+            {isLoading ? (
+              <CustomView style={styles.ActionButtonLoader}>
+                <ActivityIndicator size={'small'} color={colors.palette.white} />
+              </CustomView>
+            ) : null}
+          </CustomTouchableOpacity>
         </View>
-        <CustomTouchableOpacity style={styles.ActionButton} onPress={onActionPress}>
-          <CustomText style={styles.ActionButtonText}>
-            {translate(isFTD ? 'missions.depositNow' : 'missions.playNow')}
-          </CustomText>
-          {isLoading ? (
-            <CustomView style={styles.ActionButtonLoader}>
-              <ActivityIndicator size={'small'} color={colors.palette.white} />
-            </CustomView>
-          ) : null}
-        </CustomTouchableOpacity>
-      </View>
-    </CardView>
+      </CustomTouchable>
+    </CustomShadowedView>
   )
 }
 
