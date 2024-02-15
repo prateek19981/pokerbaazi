@@ -4,6 +4,7 @@ import { SHOTS_LOGO_HEIGHT, styles } from './what-are-stats.styles'
 import { View } from 'react-native'
 import { colors } from '@theme'
 import { useStores } from '@models'
+import { PokerGameUtils } from '../../../../poker-table-main/utils'
 
 export interface WhatAreStatsProps {
   onPressWhatAreStats: FunctionType
@@ -17,6 +18,10 @@ export const WhatAreStats = memo((props: WhatAreStatsProps) => {
   const { myCareerConfig } = store.AppStaticConfigStore
 
   const { shotsLogoUri = '', shotsLogoAspectRatio = 0, showWhatAreStats = false, whatAreStatsLink = '', whatAreStatsText = '' } = myCareerConfig
+
+  if (!PokerGameUtils.showStatsHelper) {
+    return null
+  }
 
   return (
     <View style={styles.Container}>

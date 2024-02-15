@@ -118,6 +118,8 @@ export const PokerGameUtils = {
     return Device.isFull && !gameState?.isTourney
   },
 
+  showStatsHelper: Device.isFull,
+
   handleJoinSimilarError: async (store, navigation, errorMessage?: string) => {
     Alert.alert(
       'Information',

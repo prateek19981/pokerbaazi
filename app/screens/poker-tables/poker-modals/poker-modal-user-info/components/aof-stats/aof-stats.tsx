@@ -7,6 +7,7 @@ import { styles } from './aof-stats.styles'
 import { InfoField } from '../info-field'
 import { AOFStats, AofStatsProps } from './aof-stats.props'
 import { GaugeConfig, LiquidGauge } from 'react-native-liquid-gauge'
+import { WhatAreStats } from '../what-are-stats'
 
 const GaugeDefaultConfig: Partial<GaugeConfig> = {
   minValue: 0,
@@ -16,32 +17,35 @@ const GaugeDefaultConfig: Partial<GaugeConfig> = {
   textVertPosition: 0.5,
   waveAnimateTime: 1000,
   waveAnimate: true,
-  waveRiseTime: 0,
-  valueCountUp: false,
-  waveRise: false,
+  waveRiseTime: 500,
+  valueCountUp: true,
+  waveRise: true,
 }
 
 export const AofStats = memo((props: AofStatsProps) => {
 
-  const { onInfoIconPress, statsData } = props
+  const { onInfoIconPress, onPressWhatAreStats, onPressShotsLogo, statsData } = props
 
   return (
-    <View style={styles.Container}>
-      {AOFStats.map((stats) => {
-        const value = statsData ? statsData[stats.key] || 0 : 0
-        return (
-          <CustomTouchableOpacity
-            key={`aof-stat-${stats.key}`}
-            style={styles.StatContainer}
-            onPress={() => { onInfoIconPress(stats.title) }}
-          >
-            <View style={styles.StatsValueContainer}>
-              <LiquidGauge config={{ ...GaugeDefaultConfig, circleColor: stats.color, waveColor: stats.color, textColor: colors.palette.white, waveTextColor: colors.palette.white }} value={value} width={54} height={54} />
-            </View>
-            <InfoField fieldName={stats.title} />
-          </CustomTouchableOpacity>
-        )
-      })}
+    <View style={styles.StatisticContainer}>
+      <View style={styles.AOFStats}>
+        {AOFStats.map((stats) => {
+          const value = statsData ? statsData[stats.key] || 0 : 0
+          return (
+            <CustomTouchableOpacity
+              key={`aof-stat-${stats.key}`}
+              style={styles.StatContainer}
+              onPress={() => { onInfoIconPress(stats.title) }}
+            >
+              <View style={styles.StatsValueContainer}>
+                <LiquidGauge config={{ ...GaugeDefaultConfig, circleColor: stats.color, waveColor: stats.color, textColor: colors.palette.white, waveTextColor: colors.palette.white }} value={value} width={54} height={54} />
+              </View>
+              <InfoField fieldName={stats.title} />
+            </CustomTouchableOpacity>
+          )
+        })}
+      </View>
+      <WhatAreStats onPressWhatAreStats={onPressWhatAreStats} onPressShotsLogo={onPressShotsLogo} />
     </View>
   )
 })

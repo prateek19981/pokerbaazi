@@ -3,12 +3,16 @@ import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { STATS_CONTAINER_HEIGHT } from '../../poker-modal-user-info.styles'
 
 export const styles = StyleSheet.create({
-  Container: {
-    flexDirection: 'row',
-    marginHorizontal: 24,
+  StatisticContainer: {
     height: STATS_CONTAINER_HEIGHT,
+    paddingVertical: 10,
+  } as ViewStyle,
+
+  AOFStats: {
+    flex: 1,
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'space-around',
   } as ViewStyle,
 
   StatContainer: {

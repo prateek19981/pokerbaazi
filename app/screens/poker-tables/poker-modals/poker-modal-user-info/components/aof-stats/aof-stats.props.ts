@@ -4,6 +4,8 @@ import { StatsData } from '../../poker-modal-user-info.props'
 export interface AofStatsProps {
   onInfoIconPress: FunctionType
   statsData: StatsData
+  onPressWhatAreStats: FunctionType
+  onPressShotsLogo: FunctionType
 }
 
 export const AOFStats = [
