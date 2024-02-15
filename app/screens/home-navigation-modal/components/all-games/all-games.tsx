@@ -61,7 +61,7 @@ export const AllGamesComponent: React.FunctionComponent<AllGamesProps> = (props)
       <View key={section.itemsKey} style={styles.SectionContainer}>
         <CustomFastText style={styles.Text}>{section.mainTitle}</CustomFastText>
         <CustomHorizontalList
-          data={store.AppConfigStore[section.itemsKey]}
+          data={store.AppConfigStore[section.itemsKey] || []}
           renderItem={({ item }) => renderItem({ item, section }) }
           showIndicator={false}
           indicatorBackgroundColor={showBlur ? colors.palette.grey9FA : colors.scrollIndicatorBackgroundColor}

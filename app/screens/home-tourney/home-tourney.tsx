@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Animated, Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
+import { Keyboard, NativeScrollEvent, NativeSyntheticEvent, View } from 'react-native'
 import { CommonActions, useFocusEffect, useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
@@ -30,6 +30,9 @@ import { FILTERS_CONTAINER_HEIGHT, makeStyles } from './home-tourney.styles'
 import { HomeTourneyFilterModal } from '../home-tourney-filter-modal/home-tourney-filter-modal'
 import { FilterSearchInput } from '../../components/filter-buttons-new/filter-search-input/filter-search-input'
 import { TOURNAMENT_SCHEDULE } from './constants'
+import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+
+const FILTER_SHOW_HIDE_DURATION = 250
 
 const customProps = {
   title: 'Tournaments',
@@ -103,7 +106,12 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
 
   const showBanners = store.AppStaticConfigStore.tournamentConfig?.showBanners
 
-  const translateY = useRef(new Animated.Value(0)).current
+  const positionY = useSharedValue<number>(0)
+  const filtersContainerStyle = useAnimatedStyle(() => {
+    return {
+      transform: [{ translateY: positionY.value }]
+    }
+  })
 
   const [isRefreshing, setRefreshing] = useState(false)
   const [isLoading, setIsLoading] = useState(true)
@@ -234,24 +242,14 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
       const direction = newScrollYPosition > scrollYPosition.current ? 'up' : 'down'
 
       if (direction === "up") {
-
         if (isFiltersVisible.current) {
           isFiltersVisible.current = false
-          Animated.timing(translateY, {
-            toValue: -FILTERS_CONTAINER_HEIGHT,
-            useNativeDriver: true,
-            duration: 500
-          }).start()
+          positionY.value = withTiming(-FILTERS_CONTAINER_HEIGHT, { duration: FILTER_SHOW_HIDE_DURATION })
         }
-
       } else if (direction === "down") {
         if (!isFiltersVisible.current) {
           isFiltersVisible.current = true
-          Animated.timing(translateY, {
-            toValue: 0,
-            useNativeDriver: true,
-            duration: 500
-          }).start()
+          positionY.value = withTiming(0, { duration: FILTER_SHOW_HIDE_DURATION })
         }
       }
       scrollYPosition.current = newScrollYPosition
@@ -265,7 +263,7 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
 
   const AnimatedFilters = useMemo(() => (
     <View style={styles.FiltersContainer} pointerEvents={"box-none"}>
-      <Animated.View style={[styles.FiltersAnimatedContainer, { transform: [{ translateY }] }]}>
+      <Reanimated.View style={[styles.FiltersAnimatedContainer, filtersContainerStyle]}>
         <FilterButtonsNew
           filterDetails={store.HomeTourneysListStore.filterDetails}
           onViewAllFiltersPress={onViewAllFiltersPress}
@@ -273,14 +271,14 @@ export const HomeTourney: React.FunctionComponent<HomeTourneyProps> = observer(p
           eventName={TRACK_EVENTS.TOURNAMENT_FILTER_APPLIED}
         />
         <FilterSearchInput onSearchFilter={onSearchFilter} placeholder={ translate(`tourney.searchInputPlaceholder`)} />
-      </Animated.View>
+      </Reanimated.View>
     </View>
   ), [isDark])
 
   const showFilters = useRef(() => {
     if (!isFiltersVisible.current) {
       isFiltersVisible.current = true
-      translateY.setValue(0)
+      positionY.value = 0
     }
   }).current
 
