@@ -6,6 +6,7 @@ import { POKER_TV_BANNER_CONTENT_TYPE, POKER_VIDEO_DETAILS_FROM_TYPE, SNACKBAR_S
 import { useNavigation } from '@react-navigation/native'
 import { useStores } from '@models'
 import { colors } from '@theme'
+import { Device } from '@utils'
 
 const panGestureHandlerProps = { activeOffsetX: [-10, 10], activeOffsetY: [-1000000, 1000000] }
 
@@ -72,8 +73,7 @@ export const PokerTvHeaderCarousal = (props: PokerTvHeaderCarousalProps) => {
   return (
     <TinyCarouselReanimated
       panGestureHandlerProps={panGestureHandlerProps}
-      height={240}
-      paginationStyle={styles.PaginationStyle}
+      height={240 * (Device.screenWidth / 430)}
       paginationDotStyle={styles.PaginationDotStyle}
       items={items}
       renderItem={renderItem}
