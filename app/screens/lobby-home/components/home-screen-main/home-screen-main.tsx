@@ -281,7 +281,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
               keyExtractor={keyExtractor}
               onScrollToIndexFailed={onScrollToIndexFailed}
             />
-            {!showSupportButtonHome ? <ContactSupportMenu isCallEnabled={supportCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible}/> : null}
+            {showSupportButtonHome ? <ContactSupportMenu isCallEnabled={supportCallEnabled} isFullButtonVisible={isLargeSupportButtonVisible}/> : null}
             <HomeScreenNudges onMissionNudgePress={onMissionNudgePress}/>
           </>
         )
