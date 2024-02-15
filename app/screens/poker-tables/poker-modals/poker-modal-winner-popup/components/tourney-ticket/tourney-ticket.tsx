@@ -12,16 +12,13 @@ const TourneyTicketComponent: FunctionComponent<TourneyTicketProps> = (props) =>
   const navigation = useNavigation()
 
   const handleTourneyClick = useCallback(() => {
-    const { name, serverId, serverUrl, tournamentId } = ticket
-
-    const tourney = {
-      tourneyId: tournamentId,
-      serverId,
-      gameType,
-      serverUrl,
-      tourneyName: name,
+    if (ticket) {
+      const { name: tourneyName, serverId, serverUrl, tournamentId: tourneyId } = ticket
+      if (tourneyName && serverId && serverUrl && tourneyId) {
+        const tourney = { tourneyId, serverId, gameType, serverUrl, tourneyName, }
+        navigation.navigate('HomeTourneyDetails', { tourney })
+      }
     }
-    navigation.navigate('HomeTourneyDetails', { tourney })
   }, [ticket, gameType])
 
   return (
