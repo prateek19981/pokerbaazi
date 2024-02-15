@@ -98,11 +98,11 @@ export const deeplinkNavigate = async (navigation: NavigationType, item: Deeplin
 
   if ([item.redirectionType, item.redirectionParams?.redirectionUrl].includes(REDIRECTION_TYPE.CHAT_BOT)) {
     const { personalInformation } = store.UserStore
-    const { uuid, username, mobile, email } = personalInformation
+    const { uuid, username, mobile, email, firstName, lastName } = personalInformation
     const { supportConfig } = store.AppStaticConfigStore
 
     if (supportConfig?.haptikEnabled) {
-      ChatBot.startChat(uuid, username, mobile, email)
+      ChatBot.startChat(uuid, username, mobile, email, firstName, lastName)
     } else {
       const queryString = store.UserStore.getProfileQueryString()
       navigation.navigate('BrowserView', {

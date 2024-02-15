@@ -34,7 +34,10 @@ class HaptikChatBotModule : NSObject {
       builder.mobile = options["mobile"] as? String
       builder.signupType = (options["signupType"] as? String)!
     }
-
+    
+    var customData = [String : String]()
+    customData["firstName"] = options["firstName"] as? String
+    customData["lastName"] = options["lastName"] as? String
     let customSetting = HPCustomBuilder.build { (builder) in
       builder.noHeader = false
       builder.privacyPolicyUrl = (options["privacyPolicyUrl"] as? String)!
@@ -46,7 +49,7 @@ class HaptikChatBotModule : NSObject {
       do{
         let appDelegate = UIApplication.shared.delegate as? AppDelegate
         let launchController = appDelegate?.reactNativeViewController
-        try HPKit.sharedSDK.loadConversation(launchController: launchController!, attributes: authAttributes, customData: nil)
+        try HPKit.sharedSDK.loadConversation(launchController: launchController!, attributes: authAttributes, customData: customData)
       } catch {
         print("Haptik Error : \(error)")
       }

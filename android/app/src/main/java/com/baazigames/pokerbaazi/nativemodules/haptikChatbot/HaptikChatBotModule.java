@@ -10,6 +10,8 @@ import com.facebook.react.bridge.ReadableMap;
 import ai.haptik.android.wrapper.sdk.HaptikSDK;
 import ai.haptik.android.wrapper.sdk.model.InitData;
 import ai.haptik.android.wrapper.sdk.model.SignupData;
+import org.json.JSONException;
+import org.json.JSONObject;
 
 public class HaptikChatBotModule extends ReactContextBaseJavaModule {
   private final ReactApplicationContext reactContext;
@@ -39,12 +41,17 @@ public class HaptikChatBotModule extends ReactContextBaseJavaModule {
   }
 
   @ReactMethod
-  public void startChat(ReadableMap options) {
+  public void startChat(ReadableMap options) throws JSONException {
 
     String uuid = options.getString("uuid");
     String userName = options.getString("userName");
     String mobile = options.getString("mobile");
     String signupType = options.getString("signupType");
+    String firstName = options.getString("firstName");
+    String lastName = options.getString("lastName");
+    JSONObject customDataObject = new JSONObject();
+    customDataObject.put("firstName", firstName);
+    customDataObject.put("lastName", lastName);
     initialiseHaptikChatBot(options);
 
     SignupData signupData = new SignupData();
@@ -54,6 +61,7 @@ public class HaptikChatBotModule extends ReactContextBaseJavaModule {
     signupData.setUserName(userName!= null ? userName : "");
     signupData.setMobileNo(mobile!= null ? mobile : "");
     signupData.setSignupType(signupType!= null ? signupType : "");
+    signupData.setCustomData(customDataObject);
     HaptikSDK.INSTANCE.loadConversation(signupData, response -> null);
   }
 
