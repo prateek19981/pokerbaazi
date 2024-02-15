@@ -90,7 +90,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
   return (
     <View style={styles.Container}>
       <View style={styles.UserAvatarInfoContainer}>
-        <CustomTouchableOpacity style={styles.AvatarContainer} onPress={onEditAvatar}>
+        <CustomTouchableOpacity style={styles.AvatarContainer} activeOpacity={isOpponent ? 1 : 0.6} onPress={!isOpponent ? onEditAvatar : undefined}>
           <IconAvatar showRing={true} icon={getAvatarIcon(avatarId, store)} style={styles.PlayerIconStyle} />
           {!isOpponent
             ? <View style={styles.EditAvatarContainer}>
