@@ -1,9 +1,9 @@
 import React, { forwardRef, useImperativeHandle, useRef } from 'react'
 import { FlatListProps, View, ViewStyle } from 'react-native'
 import Reanimated, { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
+import { FlatList } from 'react-native-gesture-handler'
 
 import { CustomScrollBar } from '@components'
-import { FlatList } from 'react-native-gesture-handler'
 
 export interface CustomHorizontalListProps extends FlatListProps<any> {
   data: any[]
@@ -34,6 +34,10 @@ const CustomHorizontalListComponent = forwardRef((props: CustomHorizontalListPro
     onScroll && runOnJS(onScroll)(event)
   })
 
+  const onContentSizeChange = (width: number) => (wholeWidth.value = width)
+
+  const onLayout = ({ nativeEvent: { layout: { width } } }) => (visibleWidth.value = width)
+
   useImperativeHandle(ref, () => ({ scrollToOffset }))
 
   return (
@@ -43,8 +47,8 @@ const CustomHorizontalListComponent = forwardRef((props: CustomHorizontalListPro
         horizontal={true}
         showsHorizontalScrollIndicator={false}
         showsVerticalScrollIndicator={false}
-        onContentSizeChange={showIndicator && ((width) => { wholeWidth.value = width })}
-        onLayout={showIndicator && (({ nativeEvent: { layout: { width } } }) => { visibleWidth.value = width })}
+        onContentSizeChange={showIndicator && onContentSizeChange}
+        onLayout={onLayout}
         scrollEventThrottle={showIndicator ? 16 : null}
         onScroll={showIndicator && onScrollListener}
         {...rest}

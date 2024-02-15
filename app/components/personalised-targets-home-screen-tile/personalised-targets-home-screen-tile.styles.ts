@@ -9,12 +9,23 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  ShadowContainer: {
+    shadowOffset: {
+      width: 0,
+      height: 0
+    },
+    shadowOpacity: 0,
+  } as ViewStyle,
+
   Container: {
     marginTop: 16,
     marginHorizontal: 16,
     backgroundColor: colors.palette.white,
+    borderWidth: 1,
+    borderColor: colors.palette.white0E9,
     width: Device.screenWidth - 32,
-    marginBottom: 16
+    marginBottom: 16,
+    borderRadius: 22,
   } as ViewStyle,
 
   HeaderContainer: {
@@ -24,10 +35,12 @@ export const styles = StyleSheet.create({
 
   EligibleCoinsContainer: {
     flexDirection: 'row',
-    borderTopStartRadius: 8,
+    borderTopLeftRadius: 22,
+    borderBottomRightRadius: 6,
     backgroundColor: colors.palette.blueF4,
     paddingHorizontal: 8,
     paddingVertical: 2,
+    alignItems: 'center'
   } as ViewStyle,
 
   CoinsImage: {

@@ -3,14 +3,13 @@ import { View, ViewStyle } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { addCommasToNumber, fixedToDecimal, getCountDownTime, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import { addCommasToNumber, Device, fixedToDecimal, getCountDownTime, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { SVGS } from '@assets'
 
 import { CustomHorizontalList } from '../custom-horizontal-list'
 
-import { CardView } from '../card-view'
-import { CustomImage, CustomText } from '../custom-native-components'
+import { CustomImage, CustomShadowedView, CustomText, CustomTouchable } from '../custom-native-components'
 import { PersonalisedTargetsPrizeItem } from '../personalised-targets-prize-item'
 import { CustomProgressBar } from '../custom-progress-bar'
 
@@ -61,55 +60,57 @@ const HomeScreenTile: React.FunctionComponent<HomeScreenTileProps> = (props) => 
   }, [targetData])
 
   return (
-    <CardView style={styles.Container} onPress={onPress} isTouchable={true}>
-      <View style={styles.HeaderContainer}>
-        <View style={styles.EligibleCoinsContainer}>
-          <CustomImage source={images.image_coins_stack} style={styles.CoinsImage} />
-          <CustomText style={styles.EligibleCoinsText}>
-            {`Eligible Coins: ${addCommasToNumber(fixedToDecimal(Math.max(totalEligibleCoins, 0), 2, true))}`}
-          </CustomText>
-        </View>
-
-        <View style={styles.ExpiredInContainer}>
-          <View style={styles.ExpiredInTextContainer}>
-            <CustomText style={styles.ExpiredInText}>Expiring in
-              <CustomText style={styles.ExpiredInValueText}> {expiresOn}</CustomText>
+    <CustomShadowedView style={Device.isAndroid && styles.ShadowContainer}>
+      <CustomTouchable style={styles.Container} onPress={onPress} animated={false}>
+        <View style={styles.HeaderContainer}>
+          <View style={styles.EligibleCoinsContainer}>
+            <CustomImage source={images.image_coins_stack} style={styles.CoinsImage} />
+            <CustomText style={styles.EligibleCoinsText}>
+              {`Eligible Coins: ${addCommasToNumber(fixedToDecimal(Math.max(totalEligibleCoins, 0), 2, true))}`}
             </CustomText>
           </View>
-          <View style={styles.RibbonBackground}>
-            <View style={styles.RibbonView} />
+
+          <View style={styles.ExpiredInContainer}>
+            <View style={styles.ExpiredInTextContainer}>
+              <CustomText style={styles.ExpiredInText}>Expiring in
+                <CustomText style={styles.ExpiredInValueText}> {expiresOn}</CustomText>
+              </CustomText>
+            </View>
+            <View style={styles.RibbonBackground}>
+              <View style={styles.RibbonView} />
+            </View>
           </View>
         </View>
-      </View>
 
-      <View style={styles.TargetsContainer}>
-        <CustomImage source={images.image_target} resizeMode={'cover'} style={styles.TargetImage} />
-        <View style={styles.TargetsListContainer}>
-          <CustomText style={styles.TargetHeaderText}>Earn Coins and Win</CustomText>
-          {activeMilestone?.prizes?.map((prize: ObjectType, index: number) => (
-            <PersonalisedTargetsPrizeItem
-              key={`item-${index}`}
-              prize={prize}
-              showFullTitle={true}
-              containerStyle={styles.TargetViewContainer}
-              imageStyle={styles.TargetItemImage}
-              textStyle={styles.TargetText}
-            />
-          ))}
+        <View style={styles.TargetsContainer}>
+          <CustomImage source={images.image_target} resizeMode={'cover'} style={styles.TargetImage} />
+          <View style={styles.TargetsListContainer}>
+            <CustomText style={styles.TargetHeaderText}>Earn Coins and Win</CustomText>
+            {activeMilestone?.prizes?.map((prize: ObjectType, index: number) => (
+              <PersonalisedTargetsPrizeItem
+                key={`item-${index}`}
+                prize={prize}
+                showFullTitle={true}
+                containerStyle={styles.TargetViewContainer}
+                imageStyle={styles.TargetItemImage}
+                textStyle={styles.TargetText}
+              />
+            ))}
+          </View>
         </View>
-      </View>
 
-      <CustomProgressBar progress={percentageCompleted} containerStyle={styles.ProgressContainer} />
+        <CustomProgressBar progress={percentageCompleted} containerStyle={styles.ProgressContainer} />
 
-      <View style={styles.FooterStyle}>
-        <SVGS.Stars style={styles.Stars} />
-        <CustomText style={styles.EarnText}>Earn </CustomText>
-        <CustomImage resizeMode={'contain'} source={images.money_coin} style={styles.MoreCoinsImage} />
-        <CustomText style={styles.MoreCoinsText}>{` ${addCommasToNumber(fixedToDecimal(coinsToEarn, 2, true))} more`}</CustomText>
-        <CustomText style={styles.EarnText}> coins to win prize</CustomText>
-        <SVGS.Stars style={styles.StarsReverse} />
-      </View>
-    </CardView>
+        <View style={styles.FooterStyle}>
+          <SVGS.Stars style={styles.Stars} />
+          <CustomText style={styles.EarnText}>Earn </CustomText>
+          <CustomImage resizeMode={'contain'} source={images.money_coin} style={styles.MoreCoinsImage} />
+          <CustomText style={styles.MoreCoinsText}>{` ${addCommasToNumber(fixedToDecimal(coinsToEarn, 2, true))} more`}</CustomText>
+          <CustomText style={styles.EarnText}> coins to win prize</CustomText>
+          <SVGS.Stars style={styles.StarsReverse} />
+        </View>
+      </CustomTouchable>
+    </CustomShadowedView>
   )
 }
 

@@ -1,6 +1,6 @@
 import React, { useMemo, useRef } from 'react'
 import { StatusBar, View } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 import WebView from 'react-native-webview'
 import { useNavigation } from '@react-navigation/core'
@@ -8,7 +8,7 @@ import { useFocusEffect } from '@react-navigation/native'
 
 import { config } from '@config'
 import { ApiService, ErrorHandler, getNewFirebaseToken } from '@services'
-import { animateTiming, deeplinkNavigate, Device, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { deeplinkNavigate, Device, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { MESSAGE_TYPE } from '@constants'
@@ -65,7 +65,7 @@ export const PokerShots = observer((props:PokerShotsProps) => {
   }
 
   const onLoadingFinished = useRef(() => {
-    animateTiming(isLoaded, 1, { duration: 0 })
+    isLoaded.value = withTiming(1, { duration: 500 })
   }).current
 
   useFocusEffect(() => {

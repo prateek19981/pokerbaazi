@@ -147,6 +147,8 @@ interface HomeSectionType {
   isHorizontal?: boolean
   showCustomScrollbar?: boolean
   forceDimensionsOverride?: boolean
+  showPlotlineWidgetOnTop?: boolean
+  showPlotlineWidgetOnBottom?: boolean
   imageResizeMode?: 'contain' | 'cover' | 'stretch' | 'center'
   itemBorderRadius?: number
   itemsKey?: string

@@ -201,8 +201,8 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         runOnJS(setLargeSupportButtonVisible)(true)
       }
 
-      scrollY.value = positionY
     }
+    scrollY.value = positionY
   })
 
   // update home screen focus state

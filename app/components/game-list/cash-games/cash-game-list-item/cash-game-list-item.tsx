@@ -188,7 +188,8 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
     activeTableCount = 0,
     isLoading = false,
     containerStyle,
-    showFlashFooter = false
+    showFlashFooter = false,
+    isRecentlyPlayed
   } = props
 
   const {
@@ -279,7 +280,7 @@ const GameListItemComponent: React.FunctionComponent<ListItemProps> = (props) =>
   const testID = `games-lobby-cash-item-${gameId}-${getBlindsText(item)}`
 
   return (
-    <CustomShadowedView>
+    <CustomShadowedView style={isRecentlyPlayed && Device.isAndroid && styles.ShadowContainer }>
       <Container
         testID={testID}
         animationType={Device.isIOS ? AnimationType.PRESS : AnimationType.OPACITY}

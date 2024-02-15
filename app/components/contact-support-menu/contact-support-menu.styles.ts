@@ -33,7 +33,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   SupportLabel: {
     position: 'absolute',
     right: 10,
-    top: 16,
     width: 75,
     fontSize: 14,
     fontFamily: fonts.regular,

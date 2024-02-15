@@ -17,7 +17,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   BottomSheetListContentContainerStyle: {
     justifyContent: 'flex-start',
     paddingBottom: 100,
-    marginTop: -20,
   } as ViewStyle,
 
   HandleIndicatorStyle: {

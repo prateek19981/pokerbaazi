@@ -9,6 +9,14 @@ export const CARD_BORDER_RADIUS = 16
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
+  ShadowContainer: {
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.025,
+  } as ViewStyle,
+
   Container: {
     borderRadius: CARD_BORDER_RADIUS,
     borderCurve: 'continuous',
