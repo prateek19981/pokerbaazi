@@ -64,7 +64,6 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
   const [refreshing, setRefreshing] = useState(false)
   const [modalStatus, setModalStatus] = useState(null)
   const branchUnsubscribe = useRef(null)
-  StatusBar.setBarStyle('dark-content', false)
 
   const {
     homeScreenLiveStream,

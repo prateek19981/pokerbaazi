@@ -1,7 +1,17 @@
 import React, { useCallback, useMemo, useState } from 'react'
 import { observer } from 'mobx-react-lite'
 import { FlatList, Keyboard, Text, View } from 'react-native'
-import { CustomText, CustomTextInput, CustomTouchableOpacity, TotalAmountBottomSheet, LoadProgress, ScreenHeader, ProcessingFeeStrip, TotalAmountBottomSheetGst } from '@components'
+import {
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  TotalAmountBottomSheet,
+  LoadProgress,
+  ScreenHeader,
+  ProcessingFeeStrip,
+  TotalAmountBottomSheetGst,
+  CustomFastText,
+} from '@components'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
@@ -150,7 +160,7 @@ export const CashierNetBanking: React.FunctionComponent<CashierNetBankingProps> 
                 showProcessingFees={false}
               />
             </View>
-            <Text style={styles.ListTitleStyle}>All Banks </Text>
+            <CustomFastText style={styles.ListTitleStyle}>All Banks </CustomFastText>
           </>
         }
         ListFooterComponent={<View style={evaluateBottomSpace} />}

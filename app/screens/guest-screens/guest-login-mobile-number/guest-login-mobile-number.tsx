@@ -193,8 +193,6 @@ export const GuestLoginMobileNumber: React.FunctionComponent<Props> = observer((
       if (isFocused) {
         Keyboard.dismiss()
 
-        StatusBar.setBarStyle('light-content', true)
-
         if (Device.isIOS) {
           listeners.keyboardShowListener = Keyboard.addListener('keyboardWillShow', (event) => animateViews(true, event))
           listeners.keyboardHideListener = Keyboard.addListener('keyboardWillHide', (event) => animateViews(false, event))

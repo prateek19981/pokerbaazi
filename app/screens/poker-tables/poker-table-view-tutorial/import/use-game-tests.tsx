@@ -1,8 +1,8 @@
 import React, { useCallback, useMemo, useRef } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 
-import { CustomButton } from '@components'
+import { CustomButton, CustomFastText } from '@components'
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { ErrorHandler } from '@services'
@@ -82,7 +82,7 @@ export const TestStaticPoints = (props: { points: readonly StaticPoint[], color:
 
     return (
       <View style={[styles.Point, style]} key={`point-${label}`}>
-        <Text style={styles.PointLabel}>{label}</Text>
+        <CustomFastText style={styles.PointLabel}>{label}</CustomFastText>
       </View>
     )
 
@@ -122,7 +122,7 @@ export const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | rea
 
     result.push(
       <Animated.View style={[styles.Point, style]} key={`point-${props.color}-${label}`}>
-        <Text style={styles.PointLabel}>{label}</Text>
+        <CustomFastText style={styles.PointLabel}>{label}</CustomFastText>
       </Animated.View>
     )
   }

@@ -202,7 +202,7 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const hideNativeSplash = () => {
     setLoadingText(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.TEXT)
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.START)
-    StatusBar.setBarStyle(isDark ? 'light-content' : 'dark-content', true)
+    StatusBar.setBarStyle('light-content', true)
     hideSplash()
     imageSplashRef.current?.animateLogo()
     setProgress(APP_LAUNCH_PROGRESS.NATIVE_SPLASH.END)

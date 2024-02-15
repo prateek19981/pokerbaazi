@@ -1,7 +1,7 @@
 import React from 'react'
-import { Icon } from '@components'
+import { CustomFastText, Icon } from '@components'
 import { translate } from '@translate'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { styles } from './paid-places.styles'
 import { PaidPlacesProps } from '../../types'
 
@@ -9,11 +9,11 @@ export const PaidPlaces: React.FC<PaidPlacesProps> = ({ paidPlaces, containerSty
   return (
     <View style={[styles.PaidPlacesContainer, containerStyle]}>
       <View style={styles.RuppeeContainer}>
-        <Text style={styles.Ruppee}>{translate('common.rupee')}</Text>
+        <CustomFastText style={styles.Ruppee}>{translate('common.rupee')}</CustomFastText>
       </View>
       <View style={styles.PaidPlacesInnerContainer}>
         <Icon name={'player-icon'} style={styles.PaidPlacesIcon} />
-        <Text style={styles.PaidPlaceText}>{paidPlaces}</Text>
+        <CustomFastText style={styles.PaidPlaceText}>{paidPlaces}</CustomFastText>
       </View>
     </View>
   )

@@ -1,12 +1,12 @@
 import React from 'react'
 import { convertNumberToCommasKLC, DATE_FORMAT, getCountDownTime, getFormattedDate } from '@baazi-games/js-common-utils'
-import { CustomLinearGradient, CustomImage, CustomText, CustomTouchableOpacity, CustomView, GradientText } from '@components'
-import { Text, View } from 'react-native'
+import { CustomLinearGradient, CustomImage, CustomText, CustomTouchableOpacity, CustomView, GradientText, CustomFastText } from '@components'
+import { GestureResponderEvent, View } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 
 import { images } from '@utils'
 
 import { styles } from './winner-default.styles'
-import { useNavigation } from '@react-navigation/native'
 
 interface WinnersDefaultProps {
   promotion: any
@@ -21,13 +21,15 @@ interface WinnersDefaultProps {
   onLeaderboardButtonPress?: any
 }
 
-const LeaderboardButton = (props) => {
-  return <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={props.onLeaderboardButtonPress}>
-    <CustomImage source={images['leaderboard_button']} height={50} width={50} />
-  </CustomTouchableOpacity>
+const LeaderboardButton = (props: { onLeaderboardButtonPress: (event: GestureResponderEvent) => void }) => {
+  return (
+    <CustomTouchableOpacity style={styles.TableLeaderboardButton} onPress={props.onLeaderboardButtonPress}>
+      <CustomImage source={images['leaderboard_button']} height={50} width={50} />
+    </CustomTouchableOpacity>
+  )
 }
 
-const getCountDown = (startTime, endTime) => {
+const getCountDown = (startTime: number, endTime: number) => {
   const endDate = Date.now() + (startTime > endTime ? 86400000 : 0)
   return getCountDownTime(`${getFormattedDate(endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
 }
@@ -85,8 +87,8 @@ const WinnersDefault = (props: WinnersDefaultProps) => {
         </View>
       </View>
       {countDownTime ? <View style={styles.TimeContainer}>
-        <Text style={styles.TimeText}>ENDS IN </Text>
-        <Text style={styles.CountDownTimeText}>{countDownTime}</Text>
+        <CustomFastText style={styles.TimeText}>ENDS IN </CustomFastText>
+        <CustomFastText style={styles.CountDownTimeText}>{countDownTime}</CustomFastText>
       </View> : null}
       <CustomLinearGradient colors={['#21D9BD', '#44A527']} useAngle={true} angle={45} style={[styles.rowDirection, styles.activeBadge]}>
         <CustomImage source={images['image_is_active']} height={10} width={20} resizeMode="contain" />

@@ -3,7 +3,7 @@ import { Text, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomImage, CustomText, CustomTouchableOpacity, GradientBorder, Icon } from '@components'
+import { CustomFastText, CustomImage, CustomText, CustomTouchableOpacity, GradientBorder, Icon } from '@components'
 import { TRACK_EVENTS, convertNumberToCommasKLC, deeplinkNavigate, images, trackEventCleverTap } from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
@@ -43,10 +43,10 @@ export const LeaderboardDashboardListingItem = observer((props: LeaderboardDashb
         <CustomImage source={{ uri: image }} height={90} width={90}/>
         <View style={styles.TitleContainer}>
           <View>
-            <Text style={styles.Title}>
+            <CustomFastText style={styles.Title}>
               {label.toUpperCase()}
-              <Text style={styles.SubTitle}>{`\n${description}`}</Text>
-            </Text>
+              <CustomFastText style={styles.SubTitle}>{`\n${description}`}</CustomFastText>
+            </CustomFastText>
             {shouldShowWinning ? (
               <View style={styles.StatDataWrapper}>
                 <CustomImage style={styles.StatIcon} source={images.image_cash} />

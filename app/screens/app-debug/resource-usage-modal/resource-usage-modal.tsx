@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import PerformanceStats from 'react-native-performance-stats'
 
@@ -7,6 +7,7 @@ import { useStores } from '@models'
 import { useTheme } from '@theme'
 
 import { makeStyles } from './resource-usage-modal.styles'
+import { CustomFastText } from '@components'
 
 const STATS_LABEL = {
   viewCount: 'Views(T)',
@@ -56,8 +57,8 @@ export const ResourceUsageModal = observer(() => {
         {Object.keys(stats).map((key) => {
           return (
             <View key={key} style={styles.StatContainer}>
-              <Text style={styles.Text}>{STATS_LABEL[key] || key}</Text>
-              <Text style={styles.Text}>{parseInt(stats[key])}</Text>
+              <CustomFastText style={styles.Text}>{STATS_LABEL[key] || key}</CustomFastText>
+              <CustomFastText style={styles.Text}>{parseInt(stats[key])}</CustomFastText>
             </View>
           )
         })}

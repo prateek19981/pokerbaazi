@@ -98,26 +98,6 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
   }).current
 
   useEffect(() => {
-    let hardwareBackListener: NativeEventSubscription
-    if (isFocused) {
-      store.UserStore.fetchLeaderboardWinnings()
-      getRequiredDetails(isInitialDataFetched.current)
-      isInitialDataFetched.current = true
-      hardwareBackListener = BackHandler.addEventListener('hardwareBackPress', onBackPress)
-    } else {
-      hardwareBackListener?.remove()
-    }
-    return () => {
-      hardwareBackListener?.remove()
-    }
-  }, [isFocused])
-
-  useEffect(() => {
-    StatusBar.setHidden(false, 'none')
-    StatusBar.setBarStyle('light-content', false)
-  }, [isFocused])
-
-  useEffect(() => {
     (async () => {
       if (isBiometricVerified) {
         trackScreenView('Home')
@@ -148,6 +128,21 @@ export const LobbyHome: FunctionComponent<LobbyHomeProps> = observer(() => {
       }
     })()
   }, [isBiometricVerified])
+
+  useEffect(() => {
+    let hardwareBackListener: NativeEventSubscription
+    if (isFocused) {
+      store.UserStore.fetchLeaderboardWinnings()
+      getRequiredDetails(isInitialDataFetched.current)
+      isInitialDataFetched.current = true
+      hardwareBackListener = BackHandler.addEventListener('hardwareBackPress', onBackPress)
+    } else {
+      hardwareBackListener?.remove()
+    }
+    return () => {
+      hardwareBackListener?.remove()
+    }
+  }, [isFocused])
 
   useEffect(() => {
     (async () => {

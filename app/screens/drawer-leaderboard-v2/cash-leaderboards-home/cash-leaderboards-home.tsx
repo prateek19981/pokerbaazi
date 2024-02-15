@@ -12,10 +12,11 @@ import { useNavigation } from '@react-navigation/native'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { HomeScreenFaq } from '../../lobby-home/components'
 
-export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer(() => {
+export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer((props: ObjectType) => {
   const store = useStores()
   const [loading, setLoading] = useState(false)
   const navigation = useNavigation()
+  const { goBackRoute, goBackRouteParams } = props?.route?.params || {}
 
   const { userEarningDetails, setSelectedGameFilter } = store.LeaderboardStore
   const { leaderboardConfig } = store.AppStaticConfigStore
@@ -55,9 +56,17 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
     }
   }).current
 
+  const onBackButtonPress = () => {
+    if (goBackRoute) {
+      navigation.navigate(goBackRoute, goBackRouteParams)
+    } else {
+      navigation.goBack()
+    }
+  }
+
   return (
     <View style={styles.MainContainer}>
-      <ScreenHeader title="Leaderboards" />
+      <ScreenHeader title="Leaderboards" onBackButtonPress={onBackButtonPress}/>
       <ScrollView contentContainerStyle={styles.Container}>
         <TwoLineHeader title="Cash Game" subtitle="Leaderboards" containerStyle={styles.headerContainer} />
         <LeaderboardCarousel isLoading={loading} />

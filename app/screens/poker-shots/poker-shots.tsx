@@ -65,12 +65,10 @@ export const PokerShots = observer((props:PokerShotsProps) => {
   }
 
   const onLoadingFinished = useRef(() => {
-    isLoaded.value = withTiming(1, { duration: 500 })
+    isLoaded.value = withTiming(1, { duration: 1000 })
   }).current
 
   useFocusEffect(() => {
-    StatusBar.setHidden(false, 'fade')
-    StatusBar.setBarStyle('light-content', false)
     store.UserStore.updatePokerShotsLastLogin()
   })
 

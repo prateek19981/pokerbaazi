@@ -48,7 +48,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   PaddingBottom: {
-    paddingBottom: Device.isAndroid ? 70 : 80,
+    paddingBottom: 200,
   },
 
   SectionContainerStyle: {

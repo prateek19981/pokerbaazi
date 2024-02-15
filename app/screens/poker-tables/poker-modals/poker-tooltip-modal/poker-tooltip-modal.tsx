@@ -1,14 +1,14 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
-import { Text } from 'react-native'
-
-import { CustomImageBackground, SwipeModal } from '@components'
-import { colors } from '@theme'
-
-import { styles } from './poker-tooltip-modal.styles'
 import { observer } from 'mobx-react-lite'
+
+import { CustomFastText, CustomImageBackground, SwipeModal } from '@components'
+import { colors } from '@theme'
 import { images } from '@utils'
 import { useStores } from '@models'
+
 import { TOOLTIP_CONFIG } from './poker-modal-tooltip.config'
+
+import { styles } from './poker-tooltip-modal.styles'
 
 const INITIAL_STATE = {
   customImageName: '',
@@ -72,7 +72,7 @@ export const PokerToolTipModal = observer(
         containerStyle={styles.Container}
       >
         <CustomImageBackground source={images[customImageName]} resizeMode={'contain'} style={[styles.TextContainer, imageContainerStyle]}>
-          <Text style={styles.ToolTipText}>{title}</Text>
+          <CustomFastText style={styles.ToolTipText}>{title}</CustomFastText>
         </CustomImageBackground>
       </SwipeModal>
     )

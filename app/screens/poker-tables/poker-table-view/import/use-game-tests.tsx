@@ -1,9 +1,10 @@
 import React, { useCallback, useMemo, useRef } from 'react'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
 import { colors } from '@theme'
 import { Device } from '@utils'
 import { ErrorHandler } from '@services'
+import { CustomButton, CustomFastText } from '@components'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
@@ -12,7 +13,6 @@ import { AnimatedPoint, FloatingPoint, PlayerPoints, SeatShiftAnimationType, Sta
 import { getPointCoordinates } from './use-game-points-native'
 import { LayoutType } from './use-game-points-layout'
 import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
-import { CustomButton } from '@components'
 
 let userSeatId = 0
 
@@ -85,7 +85,7 @@ const TestStaticPoints = (props: { points: readonly StaticPoint[], color: string
 
     return (
       <View style={[styles.Point, style]} key={`point-${label}`}>
-        <Text style={styles.PointLabel}>{label}</Text>
+        <CustomFastText style={styles.PointLabel}>{label}</CustomFastText>
       </View>
     )
 
@@ -122,7 +122,7 @@ const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly F
 
     result.push(
       <Animated.View style={[styles.Point, style]} key={`point-${props.color}-${label}`}>
-        <Text style={styles.PointLabel}>{label}</Text>
+        <CustomFastText style={styles.PointLabel}>{label}</CustomFastText>
       </Animated.View>
     )
   }

@@ -1,15 +1,15 @@
 import React, { forwardRef, useImperativeHandle, useRef, useState } from 'react'
-import { Text } from 'react-native'
 
-import { CustomImageBackground, SwipeModal } from '@components'
+import { CustomFastText, CustomImageBackground, SwipeModal } from '@components'
 import { colors } from '@theme'
-
-import { styles } from './poker-modal-review-hand-ranking.styles'
 import { observer } from 'mobx-react-lite'
 import { translate } from '@translate'
 import { images } from '@utils'
 import { useStores } from '@models'
+
 import { AppLanguage } from '../../../../models/app-state'
+
+import { styles } from './poker-modal-review-hand-ranking.styles'
 
 interface ReviewHandRankingProps {
 }
@@ -60,9 +60,9 @@ export const PokerModalReviewHandRanking = observer(
         slideDirection={'bottom'}
       >
         <CustomImageBackground source={images['image_review_hand_ranking']} resizeMode={'contain'} style={styles.TextContainer}>
-          <Text style={styles.HandRankingText}>
+          <CustomFastText style={styles.HandRankingText}>
             {translate(appLanguage === AppLanguage.HINDI ? TOOLTIP_TEXT[text]?.hi : TOOLTIP_TEXT[text]?.en)}
-          </Text>
+          </CustomFastText>
         </CustomImageBackground>
       </SwipeModal>
     )

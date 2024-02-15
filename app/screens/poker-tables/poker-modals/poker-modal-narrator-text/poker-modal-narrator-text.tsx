@@ -2,7 +2,7 @@ import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } f
 import Animated, { useSharedValue, useAnimatedStyle, interpolate } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 
-import { CustomImage, SwipeModal, Text, CustomAudioPlayerComponent, CustomLinearGradient } from '@components'
+import { CustomImage, SwipeModal, CustomAudioPlayerComponent, CustomLinearGradient, CustomFastText } from '@components'
 import { colors } from '@theme'
 import { Device, images, animateTiming } from '@utils'
 import { useStores } from '@models'
@@ -101,9 +101,9 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
     for (const text of textArr) {
       if (text.includes('<yellow>')) {
         updatedText.push(
-            <Text key={text} style={styles.ColoredText}>
+            <CustomFastText key={text} style={styles.ColoredText}>
               {text.replace('<yellow>', '')}
-            </Text>,
+            </CustomFastText>,
         )
       } else if (text === 'dealer-icon') {
         updatedText.push(<CustomImage key={text} source={images['image_dealer_button_icon']} style={styles.ChipsIcon} resizeMode={'contain'}/>)
@@ -156,7 +156,7 @@ export const PokerModalNarratorText = observer(forwardRef((props: NarratorTextPr
             <CustomImage style={styles.NarratorImage} source={images['image_narrator']} />
           </CustomAudioPlayerComponent>
           <Animated.View style={[styles.Flex, TextContainerStyle]}>
-            <Text style={styles.NarrationText}>{handleNarratorText()}</Text>
+            <CustomFastText style={styles.NarrationText}>{handleNarratorText()}</CustomFastText>
           </Animated.View>
         </CustomLinearGradient>
       </SwipeModal>

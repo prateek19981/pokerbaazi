@@ -1,8 +1,8 @@
 import * as React from 'react'
-import { Text } from 'react-native'
 import { styles } from './leaderboard-cash-dashboard-list-item.styles'
+import { ColorValue } from 'react-native'
 
-import { CustomImage, CustomTouchableOpacity, GradientBorder } from '@components'
+import { CustomFastText, CustomImage, CustomTouchableOpacity, GradientBorder } from '@components'
 import { images } from '@utils'
 
 type PropsItemsType = {
@@ -13,10 +13,10 @@ type PropsItemsType = {
 }
 interface ItemPropsType {
   tab: PropsItemsType
-  onPress: (name) => void
+  onPress: (name: string) => void
 }
 
-const getBorderGradient = (color) => {
+const getBorderGradient = (color: ColorValue) => {
   return [color, '#00000000', color]
 }
 
@@ -29,7 +29,7 @@ export const CashLeaderboardDashboardListingItem = (props: ItemPropsType) => {
     <GradientBorder style={styles.Container} gradient={getBorderGradient(borderColor)}>
       <CustomTouchableOpacity onPress={onPress} style={styles.InnerContainer}>
         <CustomImage source={images[image]} height={120} width={120} />
-        <Text style={styles.Title}>{label}</Text>
+        <CustomFastText style={styles.Title}>{label}</CustomFastText>
       </CustomTouchableOpacity>
     </GradientBorder>
   )

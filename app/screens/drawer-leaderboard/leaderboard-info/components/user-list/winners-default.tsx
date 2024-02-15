@@ -1,16 +1,16 @@
 import React, { ReactElement, useEffect, useRef } from 'react'
-import { checkIsAfter, convertNumberToCommasKLC, getCountDownTime, getDateInUTC, getFormattedDate } from '@baazi-games/js-common-utils'
-import { CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText } from '@components'
-import { AppState, AppStateStatus, ImageBackground, Text, View, ViewStyle } from 'react-native'
-import Podium from '../../../assets/leaderboard-podium.svg'
+import { AppState, AppStateStatus, ImageBackground, View, ViewStyle } from 'react-native'
 
-import { DATE_FORMAT, getAvatarIcon, images } from '@utils'
-
-import { styles } from './winner-default.styles'
+import { checkIsAfter, convertNumberToCommasKLC, getCountDownTime, getDateInUTC, getFormattedDate, DATE_FORMAT, getAvatarIcon, images } from '@utils'
+import { CustomFastText, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText } from '@components'
 import { STAKES_IMAGE_BACKGROUND } from '@constants'
 import { Lotties } from '@assets'
 
-const getCountDown = (startTime, endTime, endDate) => {
+import Podium from '../../../assets/leaderboard-podium.svg'
+
+import { styles } from './winner-default.styles'
+
+const getCountDown = (startTime: number, endTime: number, endDate: number) => {
   const _endDate = endDate || Date.now() + (startTime > endTime ? 86400000 : 0)
   return getCountDownTime(`${getFormattedDate(_endDate, DATE_FORMAT.YYYY_MM_DD)} ${endTime}`)
 }
@@ -116,8 +116,8 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
       </View>
 
       {countDownTime && isActive && !isAfterEndDate && gameType !== 'tournament' ? <View style={styles.TimeContainer}>
-        <Text style={styles.TimeText}>ENDS IN </Text>
-        <Text style={styles.CountDownTimeText}>{countDownTime}</Text>
+        <CustomFastText style={styles.TimeText}>ENDS IN </CustomFastText>
+        <CustomFastText style={styles.CountDownTimeText}>{countDownTime}</CustomFastText>
       </View> : null
       }
     </ImageBackground>
