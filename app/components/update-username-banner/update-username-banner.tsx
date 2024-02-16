@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { useStores } from '@models'
 import { getAvatarIcon, images } from '@utils'
 
-import { CustomImage, CustomImageBackground, CustomShadowedView, CustomText, CustomTouchableOpacity } from '../custom-native-components'
+import { CustomFastText, CustomImage, CustomImageBackground, CustomShadowedView, CustomTouchableOpacity } from '../custom-native-components'
 
 import { styles } from './update-username-banner.styles'
 
@@ -31,11 +31,11 @@ const BannerFooter = () => {
   return (
     <View style={styles.FooterContainer}>
       <CustomTouchableOpacity onPress={onLeftActionPress} style={styles.Button}>
-        <CustomText style={styles.ButtonTitle}>Keep current</CustomText>
+        <CustomFastText style={styles.ButtonTitle}>Keep current</CustomFastText>
       </CustomTouchableOpacity>
       <View style={styles.Divider} />
       <CustomTouchableOpacity onPress={onRightActionPress} style={styles.Button}>
-        <CustomText style={styles.ButtonTitle}>Change username</CustomText>
+        <CustomFastText style={styles.ButtonTitle}>Change username</CustomFastText>
       </CustomTouchableOpacity>
     </View>
   )
@@ -43,12 +43,12 @@ const BannerFooter = () => {
 
 const UsernameView = ({ userNickname }) => (
   <View style={styles.ContentContainer}>
-    <CustomText style={styles.ChangeUsernameTitleText}>Hey, change your username?</CustomText>
+    <CustomFastText style={styles.ChangeUsernameTitleText}>Hey, change your username?</CustomFastText>
     <View style={styles.UsernameContainer}>
       <View style={styles.UsernameBackground}>
-        <CustomText style={styles.UsernameText}>{userNickname}</CustomText>
+        <CustomFastText style={styles.UsernameText} numberOfLines={1} ellipsizeMode={'tail'}>{userNickname}</CustomFastText>
       </View>
-      <CustomText style={styles.CurrentUsernameText}>Current username</CustomText>
+      <CustomFastText style={styles.CurrentUsernameText}>Current username</CustomFastText>
     </View>
   </View>
 )

@@ -10,7 +10,7 @@ export class Firestore {
    * @static
    * @memberof FirestoreService
    */
-  static rootStore: { AuthStore: { userId: { toString: () => string } } }
+  static rootStore: { AuthStore: { userId: number } }
   static userId: any
 
   static cache = {
@@ -85,7 +85,7 @@ export class Firestore {
   static async updateUserData(userData: { [x: string]: any }, merge = true) {
     try {
       if (this.rootStore.AuthStore.userId) {
-        const userDoc = firestore().collection('user').doc(this.rootStore.AuthStore.userId.toString())
+        const userDoc = firestore().collection('user').doc(String(this.rootStore.AuthStore.userId))
         if (userDoc) {
           await userDoc.set(userData, { merge })
         } else {

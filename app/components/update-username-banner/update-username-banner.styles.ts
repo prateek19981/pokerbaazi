@@ -13,7 +13,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   MainContainer: {
-    borderRadius: 26,
+    borderRadius: 22,
     height: HEIGHT,
     width: WIDTH,
     padding: 0,
@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   BackgroundImage: {
-    borderRadius: 26,
+    borderRadius: 22,
     height: '100%',
     width: '100%',
     overflow: 'hidden',
@@ -64,9 +64,10 @@ export const styles = StyleSheet.create({
 
   UsernameBackground: {
     backgroundColor: colors.palette.blue0718,
-    paddingHorizontal: 15,
+    paddingHorizontal: 5,
     paddingVertical: 3,
     borderRadius: 40,
+    flex: 1,
   } as ViewStyle,
 
   UsernameText: {
@@ -76,7 +77,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   CurrentUsernameText: {
-    fontSize: 16,
+    fontSize: 14,
     fontFamily: fonts.medium,
     color: colors.palette.white,
   } as TextStyle,
