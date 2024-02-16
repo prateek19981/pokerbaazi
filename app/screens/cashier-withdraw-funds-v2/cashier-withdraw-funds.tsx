@@ -90,6 +90,7 @@ import { WithdrawLimitTable } from './components/withdraw-limits-table'
 import SettingFilledIcon from "./assets/setting-filled-icon.svg"
 import { PaymentModes } from './components/FTW/payment-modes/payment-modes'
 import { UnderVerificationBadge } from '../../components/under-verification-badge'
+import ErrorInfoIcon from './assets/error-info-icon.svg'
 
 const screenId = 'Withdraw.main'
 
@@ -210,6 +211,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
     bankDetails.defaultMethod === 'upi'
       ? bankDetails?.upiStatus === AccountStatus.PENDING
       : bankDetails?.bankStatus === AccountStatus.PENDING
+  const isInvalidBank = bankDetails?.defaultMethod === 'bank' && bankDetails?.invalidBank
 
   const { taxableAmount = 0, nonTaxableAmount = 0, tds = 0, instant = {}, normal = {} } = tdsDetails
 
@@ -805,7 +807,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                     }}
                     placeholderStyle={styles.placeHolderStyle}
                     value={withdrawalAmount.replace(/\s/g, '')}
-                    containerStyle={[styles.WithdrawInput, isExhaustedWithdrawCounts() ? styles.WithdrawLimitExhaustedBorder : isLowWithdrawCounts() && styles.WithdrawLimitLowCountBorder]}
+                    containerStyle={[styles.WithdrawInput, !isInvalidBank && (isExhaustedWithdrawCounts() ? styles.WithdrawLimitExhaustedBorder : isLowWithdrawCounts() && styles.WithdrawLimitLowCountBorder)]}
                     style={styles.InputStyle}
                     isUnderline={false}
                     placeholder={`Min. Amount ₹${minimumWithdrawAllowed}`}
@@ -815,21 +817,28 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                     onFocus={() => setIsInputFocused(true)}
                     onBlur={() => setIsInputFocused(false)}
                   />
-                  {renderWithdrawLimitValidations()}
-                  {!(isExhaustedWithdrawCounts() || (isLowWithdrawCounts() && !withdrawalAmount && !isInputFocused)) &&
-                  <CustomView style={styles.MarginTop}>
-                    {withdrawState.error ? (
-                      <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawErrorText}>
-                        {withdrawState.error}
-                      </CustomText>
-                    ) : (
-                      withdrawState.note &&
-                    !(withdrawState.type === WithdrawType.INSTANT_WITHDRAW_LIMIT_EXHAUST && (isInstantWithdrawLimitExhaustedInitially() || isExhaustedStandardWithdrawCounts())) && (
-                      <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawNoteText}>
-                        {withdrawState.note}
-                      </CustomText>
-                      )
-                    )}
+                  {!isInvalidBank && <>
+                    {renderWithdrawLimitValidations()}
+                    {!(isExhaustedWithdrawCounts() || (isLowWithdrawCounts() && !withdrawalAmount && !isInputFocused)) &&
+                    <CustomView style={styles.MarginTop}>
+                      {withdrawState.error ? (
+                        <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawErrorText}>
+                          {withdrawState.error}
+                        </CustomText>
+                      ) : (
+                        withdrawState.note &&
+                      !(withdrawState.type === WithdrawType.INSTANT_WITHDRAW_LIMIT_EXHAUST && (isInstantWithdrawLimitExhaustedInitially() || isExhaustedStandardWithdrawCounts())) && (
+                        <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawNoteText}>
+                          {withdrawState.note}
+                        </CustomText>
+                        )
+                      )}
+                    </CustomView>}
+                  </>}
+                  {isInvalidBank && <CustomView style={styles.MarginTop}>
+                    <CustomText testID="cashier-withdraw-funds-input-messages" style={styles.WithdrawErrorText}>
+                      {'Invalid bank account! Change bank account to proceed'}
+                    </CustomText>
                   </CustomView>}
                 </CustomView>
                 <Divider />
@@ -841,7 +850,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                   type="solid"
                   style={styles.ProceedButton}
                   titleStyle={styles.ProceedButtonText}
-                  disabled={(!(withdrawState.instantWithdraw || withdrawState.normalWithdraw) || isExhaustedWithdrawCounts())}
+                  disabled={isInvalidBank || (!(withdrawState.instantWithdraw || withdrawState.normalWithdraw) || isExhaustedWithdrawCounts())}
                   disabledContainerStyle={styles.DisabledProceedButton}
                   disabledTitleStyle={styles.DisabledProceedButtonText}
                 />
@@ -855,14 +864,14 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
             {!isFTWUser ? (
               <>
                 <CustomView style={styles.PaymentModeContainer} testID="cashier-withdrawal-funds-default-payment-mode">
-                  <CustomView style={[styles.CommonPadding, styles.SectionUnderlined]}>
+                  <CustomView style={[styles.CommonPadding, styles.SectionUnderlined, isInvalidBank && styles.DisableState]}>
                     <CustomText style={styles.SectionHeading}>{'Linked Account'}</CustomText>
                   </CustomView>
 
                   <CustomView style={[styles.CommonPadding, styles.CenteredRow, styles.SectionContainer]}>
                     {isUPIDefault() ? <CustomView style={styles.UpiIconContainer}>{isDark ? <UpiWhiteIcon /> : <UpiBlackIcon />}</CustomView>
-                      : <CustomView style={styles.BankIconContainer}><CustomBankIcon fill={isDark ? 'white' : colors.palette.black212}/></CustomView> }
-                    <CustomText style={[styles.ModeTitle, withdrawState.type === WithdrawType.UPI_LIMIT_EXCEED && upiDisableOpacityStyle]}>
+                      : <CustomView style={[styles.BankIconContainer, isInvalidBank && styles.DisableState]}><CustomBankIcon fill={isDark ? 'white' : colors.palette.black212}/></CustomView> }
+                    <CustomText style={[styles.ModeTitle, withdrawState.type === WithdrawType.UPI_LIMIT_EXCEED && upiDisableOpacityStyle, isInvalidBank && styles.DisableState]}>
                       {(isUPIDefault() ? fullName + '\n' : bankName)}
                       <CustomView style={styles.FlexDirectionRow}>
                         <CustomText style={styles.AccountNo}>
@@ -886,6 +895,10 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
                       </CustomTouchableOpacity>
                     )}
                   </CustomView>
+                  {isInvalidBank && <CustomView style={styles.InvalidBankAccountContainer}>
+                    <ErrorInfoIcon />
+                    <CustomText style={styles.InvalidBankAccountText}>{'Invalid Bank Account'}</CustomText>
+                  </CustomView>}
                 </CustomView>
 
                 {showWithdrawUpiBadge && !(verifiedUpi || bankDetails?.upiStatus === AccountStatus.PENDING) && (

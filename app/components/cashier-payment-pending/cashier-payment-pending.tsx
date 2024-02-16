@@ -154,7 +154,7 @@ export const CashierPaymentPending = observer(() => {
   const { time, transactionTimedOut, totalSecondsRemaining } = useMemo(() => {
 
     const timestamp = Math.max(Date.now(), currentTimestamp - 1000)
-    const startedTime = Number(getMillis(currentPaymentDetail?.createdDate || Date.now()))
+    const startedTime = Number(getMillis(currentPaymentDetail?.createdDate) || Date.now())
     const remainingTime = depositTimeout - (timestamp - Number(startedTime))
     const totalSecondsRemaining = Math.max(Math.round(remainingTime / 1000), 0)
     const seconds = Math.max(totalSecondsRemaining % 60, 0)

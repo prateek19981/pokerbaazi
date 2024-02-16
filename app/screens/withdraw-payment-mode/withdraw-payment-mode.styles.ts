@@ -219,5 +219,19 @@ export const makeStyles = (colors, isDark) =>
     LinkUpiContainer: {
       backgroundColor: colors.backgroundColor,
       paddingVertical: 0
-    }
+    },
+
+    InvalidBankAccountContainer: {
+      paddingVertical: 4,
+      backgroundColor: colors.palette.red213,
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 16
+    },
+    InvalidBankAccountText: {
+      color: colors.palette.redD5,
+      marginLeft: 8,
+      fontSize: 12,
+      flex: 1
+    },
   })

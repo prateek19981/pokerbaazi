@@ -136,7 +136,7 @@ const JuspayApps = {
       action: 'upiTxn',
       orderId: '121105718572130043',
       getAvailableApps: true,
-      showLoader: true
+      showLoader: false
     }
     return JuspayCore.process(payload)
   },

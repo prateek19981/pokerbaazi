@@ -301,6 +301,18 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       color: colors.palette.blue100,
       fontFamily: fonts.medium
     } as TextStyle,
+    InvalidBankAccountContainer: {
+      paddingVertical: 4,
+      backgroundColor: colors.palette.red213,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center'
+    },
+    InvalidBankAccountText: {
+      color: colors.palette.redD5,
+      marginLeft: 8,
+      fontSize: 12
+    },
     InfoIcon: {
       width: 16,
       height: 16,
@@ -357,6 +369,9 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       backgroundColor: isDark ? colors.palette.black00 : colors.palette.grey8F9,
       paddingVertical: 8
     } as ViewStyle,
+    DisableState: {
+      opacity: 0.4
+    },
     ModeTitle: {
       flex: 1,
       color: isDark ? colors.palette.white : colors.palette.black,

@@ -23,6 +23,7 @@ import { AccountStatus, DIALOG_STATE, KycPaymentMethods } from '@constants'
 import { Device, TRACK_EVENTS, getAppInstanceId, trackEventCleverTap } from '@utils'
 import { UnderVerificationBadge } from '../../components/under-verification-badge'
 import { config } from '@config'
+import ErrorInfoIcon from '../cashier-withdraw-funds-v2/assets/error-info-icon.svg'
 
 interface CashierWithdrawPaymentModeProps {
   navigation: any
@@ -48,7 +49,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
   const { account } = store.UserStore
 
   const bankAccountRef = useRef(null)
-  const { upiStatus, bankStatus: documentStatus, upi, defaultMethod, accountNumber, bankName, ifscCode, bankUpdate, upiUpdate } = account
+  const { upiStatus, bankStatus: documentStatus, upi, defaultMethod, accountNumber, bankName, ifscCode, bankUpdate, upiUpdate, invalidBank } = account
 
   const verifiedUpi = [AccountStatus.SUCCESS, AccountStatus.PENDING].includes(upiStatus) ? upi : ''
   const verifiedBankAccount = [AccountStatus.SUCCESS, AccountStatus.PENDING].includes(documentStatus) ? accountNumber : ''
@@ -384,6 +385,10 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
             isUnderVerification={isBankUnderVerification}
           />
         </CustomView>
+        {invalidBank && selectedMode === KycPaymentMethods.BANK && <CustomView style={styles.InvalidBankAccountContainer}>
+          <ErrorInfoIcon />
+          <CustomText style={styles.InvalidBankAccountText}>{'Invalid bank account! Change bank account to proceed'}</CustomText>
+        </CustomView>}
 
         {isBankUpdatePending && (
           <>
@@ -414,7 +419,7 @@ export const CashierWithdrawPaymentMode: React.FunctionComponent<CashierWithdraw
         )}
       </CustomView>
 
-      {defaultMethod !== selectedMode && (
+      {(defaultMethod !== selectedMode) && !(selectedMode === KycPaymentMethods.BANK && invalidBank) && (
         <CustomButton
           testID={'withdraw-payment-mode-change-default-button'}
           onPress={onProceed}
