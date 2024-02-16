@@ -1,4 +1,4 @@
-import React, { FunctionComponent, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import { Alert, Linking, View } from 'react-native'
 import { useIsFocused, useNavigation } from '@react-navigation/native'
 import Reanimated, { runOnJS, useAnimatedScrollHandler, useSharedValue } from 'react-native-reanimated'
@@ -12,31 +12,187 @@ import { useStores } from '@models'
 
 import { BORDER_RADIUS, makeStyles } from './app-settings-main.styles'
 
-interface AppSettingsMainProps {}
+interface MenuItemType {
+  key: string
+  showSwitch: boolean
+  disabled: boolean
+  title: string
+  iconColor: string
+  iconName: string
+  navigateTo: string
+  navigationParams: ObjectType
+}
 
-export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer(() => {
+interface MenuSectionType {
+  key: string
+  items: MenuItemType[]
+}
+
+interface MenuComponentType {
+  item?: MenuItemType
+  index?: number
+  menuSection?: MenuSectionType
+  handleNavigate?: FunctionType
+}
+
+const RightComponent = observer(({ item }: MenuComponentType) => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const isFocused = useIsFocused()
+  const store = useStores()
+
+  const { isBiometricsEnabled, hasUserEnrolledForBiometrics } = store.BiometricsStore
+
+  const onToggleSwitchHandler = async (value: boolean, item: { key: string }) => {
+    if (item.key === 'play-app-music') {
+      store.AudioPlayerStore.setPlayOnLaunch(value)
+    }
+  }
+
+  switch (item.key) {
+    case 'play-app-music':
+      return <Switch value={store.AudioPlayerStore.playOnLaunch} onValueChange={(value) => onToggleSwitchHandler(value, item)} />
+    case 'debug-button':
+      return <Switch value={store.DebuggerStore.showDebugButton} onValueChange={store.DebuggerStore.toggleDebugButton} />
+    case 'app-updates':
+      return (
+        <View style={styles.TabBarNudgeContainer}>
+          {parseBool(store?.AppUpdateStore?.updateInfo?.enabled) && isFocused ? (
+            <PulsatingDot dotColor={colors.palette.red4E} pulseColor={colors.palette.red4E} containerStyle={styles.TabBarNudge} />
+          ) : null}
+          <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2} />
+        </View>
+      )
+    case 'biometrics':
+      return (
+        <View style={styles.TabBarNudgeContainer}>
+          {isBiometricsEnabled && !hasUserEnrolledForBiometrics && isFocused ? (
+            <PulsatingDot dotColor={colors.palette.red4E} pulseColor={colors.palette.red4E} containerStyle={styles.TabBarNudge} />
+          ) : null}
+          <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2} />
+        </View>
+      )
+    default:
+      return <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2} />
+  }
+})
+
+const SettingsRow = observer(({ item, index, menuSection, handleNavigate }: MenuComponentType) => {
+
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const store = useStores()
+  const { isBiometricsEnabled } = store.BiometricsStore
+
+  const disabled = item.disabled
+  const optionsLength = menuSection.items.length
+
+  let title = item.title
+  if (item.key === 'biometrics' && !isBiometricsEnabled) {
+    return null
+  } else if (item.key === 'app-updates' && parseBool(store?.AppUpdateStore?.updateInfo?.enabled)) {
+    title = 'New Update Available'
+  } else if (item.key === 'debug-button' && Device.isRelease) {
+    return null
+  }
+  return (
+    <CustomTouchableOpacity
+      testID={item.key}
+      style={[
+        styles.SettingsContentContainer,
+        disabled && styles.SettingsContentContainerDisabled,
+        disabled && index === 0 && { borderTopLeftRadius: BORDER_RADIUS, borderTopRightRadius: BORDER_RADIUS },
+        disabled && index === (optionsLength - 1) && { borderBottomLeftRadius: BORDER_RADIUS, borderBottomRightRadius: BORDER_RADIUS }
+      ]}
+      onPress={() => handleNavigate(item)}
+      activeOpacity={disabled ? 1 : config.BUTTON_ACTIVE_OPACITY}
+      key={item.key}>
+      <View style={styles.SettingsItemContainer}>
+        <View style={styles.SettingsIconTitleContainer}>
+          <View style={[styles.IconContainer, { backgroundColor: item.iconColor }]}>
+            <CustomImage source={images[item.iconName]} style={styles.IconImage}/>
+          </View>
+          <CustomText style={[styles.SettingsTitleText, item.disabled && styles.SettingsTitleTextDisabled]}>{title}</CustomText>
+        </View>
+        <RightComponent item={item}/>
+      </View>
+      {index !== (optionsLength - 1) && <View style={styles.SettingsBottomBorder}/>}
+    </CustomTouchableOpacity>
+  )
+})
+
+const SettingsSection = ({ menuSection, handleNavigate }: MenuComponentType) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  return (
+    <View style={styles.SectionContainer} key={menuSection.key}>
+      {menuSection.items.map((item: MenuItemType, index: number) => (
+        <SettingsRow key={item.key} menuSection={menuSection} item={item} index={index} handleNavigate={handleNavigate}/>
+      ))}
+    </View>
+  )
+}
+
+const ProfileSection = observer(({ menuSection, handleNavigate }: MenuComponentType) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const store = useStores()
+
+  const { avatarImage, userNickname } = store.AuthStore
+
+  const { personalInformation } = store.UserStore
+
+  const personalInfo = useMemo(() => {
+    const info = []
+    if (personalInformation) {
+      if (personalInformation.mobile) info.push(personalInformation.mobile)
+      if (personalInformation.email) info.push(personalInformation.email)
+    }
+    return info.join(' - ')
+  }, [personalInformation])
+
+  const item = menuSection.items[0]
+
+  return (
+    <CustomTouchableOpacity onPress={() => handleNavigate(item)} key={item.key}>
+      <CardView testID={item.key} style={styles.ProfileContainer}>
+        <View style={styles.ProfileAvatarInformationContainer}>
+          <View style={styles.ProfileAvatarContainer}>
+            <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
+          </View>
+          <View style={styles.ProfileInformationContainer}>
+            <CustomText style={styles.UserNickName}>{userNickname}</CustomText>
+            <CustomText ellipsizeMode='tail' numberOfLines={1} style={styles.UserNickNameHelper}>
+              {personalInfo}
+            </CustomText>
+            <CustomText style={styles.UserNickNameHelper}>Profile Information, Account Security</CustomText>
+          </View>
+        </View>
+        <View style={styles.ProfileArrowContainer}>
+          <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
+        </View>
+      </CardView>
+    </CustomTouchableOpacity>
+  )
+})
+
+export const AppSettingsMain = observer(() => {
+
   const navigation = useNavigation()
   const store = useStores()
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const isFocused = useIsFocused()
 
   const [isLargeSupportButtonVisible, setLargeSupportButtonVisible] = useState(true)
 
-  const { isBiometricsEnabled, hasUserEnrolledForBiometrics } = store.BiometricsStore
   const scrollPosition = useSharedValue(0)
 
-  const { avatarImage, userNickname } = store.AuthStore
   const { supportConfig, moreConfig } = store.AppStaticConfigStore
   const { showSupportButtonMore = false, supportCallEnabled = false } = supportConfig || {}
 
-  const { personalInformation } = store.UserStore
-  let helperText1 = personalInformation?.mobile
-  if (personalInformation?.email) {
-    helperText1 += ` - ${personalInformation.email}`
-  }
-
-  const handleNavigate = async (item) => {
+  const handleNavigate = useRef(async (item: MenuItemType) => {
     if (item.key === 'helpdesk') {
       const queryString = store.UserStore.getProfileQueryString()
       const newNavigationParams = { ...item.navigationParams, uri: `${item.navigationParams.uri}?${queryString}` }
@@ -59,13 +215,8 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
     } else if (item.navigateTo) {
       navigation.navigate(item.navigateTo, item.navigationParams)
     }
-  }
+  }).current
 
-  const onToggleSwitchHandler = async (value, item) => {
-    if (item.key === 'play-app-music') {
-      store.AudioPlayerStore.setPlayOnLaunch(value)
-    }
-  }
   const onScroll = useAnimatedScrollHandler((nativeEvent) => {
     const height = nativeEvent.contentSize.height
     const layoutHeight = nativeEvent.layoutMeasurement.height
@@ -82,127 +233,6 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
       scrollPosition.value = positionY
     }
   })
-
-  const RenderProfileComponent = ({ item }) => {
-    return (
-      <CustomTouchableOpacity onPress={() => handleNavigate(item)} key={item.key}>
-        <CardView testID={item.key} style={styles.ProfileContainer}>
-          <View style={styles.ProfileAvatarInformationContainer}>
-            <View style={styles.ProfileAvatarContainer}>
-              <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
-            </View>
-            <View style={styles.ProfileInformationContainer}>
-              <CustomText style={styles.UserNickName}>{userNickname}</CustomText>
-              <CustomText ellipsizeMode='tail' numberOfLines={1} style={styles.UserNickNameHelper}>
-                {helperText1}
-              </CustomText>
-              <CustomText style={styles.UserNickNameHelper}>Profile Information, Account Security</CustomText>
-            </View>
-          </View>
-          <View style={styles.ProfileArrowContainer}>
-            <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
-          </View>
-        </CardView>
-      </CustomTouchableOpacity>
-    )
-  }
-
-  const renderRightComponent = (item) => {
-    switch (item.key) {
-      case 'play-app-music':
-        return (
-          <Switch
-            value={store.AudioPlayerStore.playOnLaunch}
-            onValueChange={(value) => onToggleSwitchHandler(value, item)}
-          />
-        )
-      case 'debug-button':
-        return (
-          <Switch
-            value={store.DebuggerStore.showDebugButton}
-            onValueChange={store.DebuggerStore.toggleDebugButton}
-          />
-        )
-      case 'app-updates':
-        return (
-          <View style={styles.TabBarNudgeContainer}>
-            { parseBool(store?.AppUpdateStore?.updateInfo?.enabled) && isFocused
-              ? <PulsatingDot
-                dotColor={colors.palette.red4E}
-                pulseColor={colors.palette.red4E}
-                containerStyle={styles.TabBarNudge}
-              />
-              : null
-            }
-            <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
-          </View>
-        )
-      case 'biometrics':
-        return (
-          <View style={styles.TabBarNudgeContainer}>
-            { isBiometricsEnabled && !hasUserEnrolledForBiometrics && isFocused
-              ? <PulsatingDot
-                dotColor={colors.palette.red4E}
-                pulseColor={colors.palette.red4E}
-                containerStyle={styles.TabBarNudge}
-              />
-              : null
-            }
-            <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
-          </View>
-        )
-      default:
-        return (
-          <Icon name={'more-arrow'} size={10} color={isDark ? palette.white : palette.greyA2}/>
-        )
-    }
-  }
-
-  const RenderSettingsRow = ({ item, index, optionsLength }) => {
-    const disabled = item.disabled
-    let title = item.title
-    if (item.key === 'biometrics' && !isBiometricsEnabled) {
-      return null
-    } else if (item.key === 'app-updates' && parseBool(store?.AppUpdateStore?.updateInfo?.enabled)) {
-      title = 'New Update Available'
-    } else if (item.key === 'debug-button' && Device.isRelease) {
-      return null
-    }
-    return (
-      <CustomTouchableOpacity
-        testID={item.key}
-        style={[
-          styles.SettingsContentContainer,
-          disabled && styles.SettingsContentContainerDisabled,
-          disabled && index === 0 && { borderTopLeftRadius: BORDER_RADIUS, borderTopRightRadius: BORDER_RADIUS },
-          disabled && index === (optionsLength - 1) && { borderBottomLeftRadius: BORDER_RADIUS, borderBottomRightRadius: BORDER_RADIUS }
-        ]}
-        onPress={() => handleNavigate(item)}
-        activeOpacity={disabled ? 1 : config.BUTTON_ACTIVE_OPACITY}
-        key={item.key}>
-        <View style={styles.SettingsItemContainer}>
-          <View style={styles.SettingsIconTitleContainer}>
-            <View style={[styles.IconContainer, { backgroundColor: item.iconColor }]}>
-              <CustomImage source={images[item.iconName]} style={styles.IconImage}/>
-            </View>
-            <CustomText style={[styles.SettingsTitleText, item.disabled && styles.SettingsTitleTextDisabled]}>{title}</CustomText>
-          </View>
-          {renderRightComponent(item)}
-        </View>
-        {index !== (optionsLength - 1) && <View style={styles.SettingsBottomBorder}/>}
-      </CustomTouchableOpacity>
-    )
-  }
-
-  const RenderSettings = ({ optionsCategories }) => {
-    return (
-      <View style={styles.SectionContainer} key={optionsCategories.key}>
-        {optionsCategories.items.map((item, index) => (
-          <RenderSettingsRow key={item.key} item={item} index={index} optionsLength={optionsCategories.items.length} />
-        ))}
-    </View>
-    )
-  }
 
   return (
     <View style={styles.Container}>
@@ -223,13 +253,12 @@ export const AppSettingsMain: FunctionComponent<AppSettingsMainProps> = observer
         showsVerticalScrollIndicator={false}
         onScroll={onScroll}
         scrollEventThrottle={100}
-        // bounces={false}
       >
-        {moreConfig.sections.map((optionsCategories) => {
-          if (optionsCategories.key === 'profile-options') {
-            return <RenderProfileComponent item={optionsCategories.items[0]} key={optionsCategories.key} />
+        {moreConfig.sections.map((menuSection: MenuSectionType) => {
+          if (menuSection.key === 'profile-options') {
+            return <ProfileSection menuSection={menuSection} key={menuSection.key} handleNavigate={handleNavigate}/>
           } else {
-            return <RenderSettings optionsCategories={optionsCategories} key={optionsCategories.key} />
+            return <SettingsSection menuSection={menuSection} key={menuSection.key} handleNavigate={handleNavigate}/>
           }
         })}
         <View style={styles.PaddingBottom} />
