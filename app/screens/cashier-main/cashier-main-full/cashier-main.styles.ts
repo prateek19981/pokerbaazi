@@ -20,8 +20,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   } as ViewStyle,
 
   HandleIndicatorStyle: {
-    position: 'absolute',
-    top: 10,
     backgroundColor: colors.inverseBlackWhiteColor
   } as ViewStyle,
 
@@ -159,8 +157,6 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     padding: 16,
-    borderTopWidth: 0.5,
-    borderColor: colors.palette.purple80,
   } as ViewStyle,
 
   BalanceCard: {
@@ -168,7 +164,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginHorizontal: 16,
     borderColor: colors.palette.purple50,
     borderWidth: 0.2,
-    borderRadius: 8,
+    borderRadius: 22,
     marginBottom: 16,
   } as ViewStyle,
 
@@ -250,8 +246,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     backgroundColor: colors.palette.blue031,
     paddingHorizontal: 15,
     paddingVertical: 15,
-    borderBottomLeftRadius: 8,
-    borderBottomRightRadius: 8,
+    borderBottomLeftRadius: 22,
+    borderBottomRightRadius: 22,
+    marginBottom: 1,
   } as ViewStyle,
 
   LeftRewards: {

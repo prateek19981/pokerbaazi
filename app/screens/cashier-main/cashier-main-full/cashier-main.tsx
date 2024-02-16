@@ -4,8 +4,36 @@ import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/n
 import { observer } from 'mobx-react-lite'
 import Animated, { Easing, Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { AnimatedNumber, CardView, CustomFastText, CustomImage, CustomLottieView, CustomPressable, CustomShadowedView, CustomTouchableOpacity, FTDBonusTileView, HEADER_HEIGHT, Icon, ReanimatedCustomImage, TinyCarouselReanimated } from '@components'
-import { animateTiming, convertNumberToCommasKLC, DATE_FORMAT, delay, Device, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import {
+  AnimatedNumber,
+  BottomSheetDialogProps,
+  CardView,
+  CustomFastText,
+  CustomImage,
+  CustomImageSource,
+  CustomLottieView,
+  CustomPressable,
+  CustomShadowedView,
+  CustomTouchableOpacity,
+  FTDBonusTileView,
+  HEADER_HEIGHT,
+  Icon,
+  ReanimatedCustomImage,
+  TinyCarouselReanimated
+} from '@components'
+import {
+  animateTiming,
+  convertNumberToCommasKLC,
+  DATE_FORMAT,
+  delay,
+  Device,
+  getDateDifferenceWithInputFormat,
+  images,
+  TIME_HANDS,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+} from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
 import { DIALOG_STATE, SnackbarStatus } from '@constants'
@@ -259,36 +287,37 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     store.ToasterStore.showDialog({ status, header, message, note, buttons, dynamicValues })
   }).current
 
-  const openBottomSheet = useRef((header: string, message: string, image = '', status = DIALOG_STATE.NONE) => {
+  const openBottomSheet = useRef((header: string, message: string, imageSource: CustomImageSource = null) => {
     const dynamicValues = {
       header: { '__DAILY_CLAIM_PRACTICE_CHIPS__': store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips },
       message: { '__DAILY_CLAIM_PRACTICE_CHIPS__': store.AppStaticConfigStore.practiceGamesConfig.dailyClaimChips }
     }
-    store.ToasterStore.showBottomSheetDialog({ status, header, message, image, dynamicValues })
+    const data: BottomSheetDialogProps = { header, message, imageSource, dynamicValues, children: null, enableDynamicSizing: true }
+    store.ToasterStore.showBottomSheetDialog(data)
   }).current
 
   const openWithdrawableModal = useCallback(() => {
-    openBottomSheet('cashier.winnings', 'cashier.withdrawableBalanceInfoMessage', isDark ? 'image_withdrawable_balance_dark' : 'image_withdrawable_balance')
+    openBottomSheet('cashier.winnings', 'cashier.withdrawableBalanceInfoMessage', isDark ? images.image_withdrawable_balance_dark : images.image_withdrawable_balance)
   }, [isDark])
 
   const openDepositModal = useCallback(() => {
-    openBottomSheet('cashier.depositCash', 'cashier.depositBalanceInfoMessage', isDark ? 'image_unused_balance_dark' : 'image_unused_balance')
+    openBottomSheet('cashier.depositCash', 'cashier.depositBalanceInfoMessage', isDark ? images.image_unused_balance_dark : images.image_unused_balance)
   }, [isDark])
 
   const openPracticeChipsModal = useCallback(() => {
-    openBottomSheet('cashier.practiceChipInfoHeader', 'cashier.practiceChipInfoMessage', isDark ? 'image_practice_chips_dark' : 'image_practice_chips')
+    openBottomSheet('cashier.practiceChipInfoHeader', 'cashier.practiceChipInfoMessage', isDark ? images.image_practice_chips_dark : images.image_practice_chips)
   }, [isDark])
 
   const openLockedAmountModal = useCallback(() => {
-    openBottomSheet('cashier.lockedAmountInfoHeader', 'cashier.lockedAmountInfoMessage', isDark ? 'image_locked_balance_dark' : 'image_locked_balance')
+    openBottomSheet('cashier.lockedAmountInfoHeader', 'cashier.lockedAmountInfoMessage', isDark ? images.image_locked_balance_dark : images.image_locked_balance)
   }, [isDark])
 
   const openLockedBonusModal = useCallback(() => {
-    openBottomSheet('cashier.lockedFtdBonusInfoHeader', 'cashier.lockedFtdBonusInfoMessage', isDark ? 'image_releasable_balance_dark' : 'image_releasable_balance')
+    openBottomSheet('cashier.lockedFtdBonusInfoHeader', 'cashier.lockedFtdBonusInfoMessage', isDark ? images.image_releasable_balance_dark : images.image_releasable_balance)
   }, [isDark])
 
   const openCommissionAmountModal = useCallback(() => {
-    openBottomSheet('cashier.commissionInfoHeader', 'cashier.commissionInfoMessage', isDark ? 'image_rewards_balance_dark' : 'image_rewards_balance')
+    openBottomSheet('cashier.commissionInfoHeader', 'cashier.commissionInfoMessage', isDark ? images.image_rewards_balance_dark : images.image_rewards_balance)
   }, [isDark])
 
   const onRefresh = useRef(async () => {
@@ -464,7 +493,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={16} />
             </CustomTouchableOpacity>
           </View>
-          <CardView style={styles.BalanceCard}>
+          <View style={styles.BalanceCard}>
             <View style={styles.BalanceSubContainer}>
               <View style={styles.DepositContainer} testID='unused-balance'>
                 <View testID='unused-balance-1'>
@@ -572,7 +601,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                 </View>
               </View>
             ) : null}
-          </CardView>
+          </View>
         </View>
       </ScrollView>
     )

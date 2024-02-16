@@ -4,14 +4,14 @@ import { SnackbarDuration, ToasterPriority } from '@constants'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 import { Device } from '@utils'
-import { ImageStyle, TextStyle, ViewStyle } from 'react-native'
+import { BottomSheetDialogProps } from '../../components/toaster/component/bottom-sheet/bottom-sheet'
 
-function generateID() {
+const generateID = (customKey = 'toaster-key') => {
   let first: any = (Math.random() * 46656) | 0
   let second: any = (Math.random() * 46656) | 0
   first = ('000' + first.toString()).slice(-3)
   second = ('000' + second.toString()).slice(-3)
-  return first + second
+  return `${customKey}-${first + second}`
 }
 
 function updateDynamicValues(text, dynamicValues) {
@@ -86,19 +86,6 @@ interface NotificationData {
   navigation?: any
 }
 
-interface BottomSheetDialog {
-  header: string
-  message: string
-  image: string
-  containerStyle: ViewStyle
-  indicatorStyle: ViewStyle
-  contentContainerStyle: ViewStyle
-  headerStyle: TextStyle
-  descriptionStyle: TextStyle
-  imageStyle: ImageStyle
-  dynamicValues?: any,
-}
-
 interface BottomSheetOptions {
   translate?: boolean
   priority?: ToasterPriority
@@ -170,36 +157,8 @@ const toasterActions = (self) => ({
     self.dialogsWithView = self.dialogsWithView.filter((d) => d.id !== id)
   },
 
-  addBottomSheetDialog: (data: BottomSheetDialog) => {
-    const { header, message, image, containerStyle, indicatorStyle, contentContainerStyle, headerStyle, descriptionStyle, imageStyle } =
-      data || {}
-
-    const alreadyExistIndex = self.bottomSheetDialogs.findIndex((d) => d.header === header)
-    if (alreadyExistIndex === -1) {
-      const id = generateID()
-      self.bottomSheetDialogs = [
-        ...self.bottomSheetDialogs,
-        {
-          id,
-          header,
-          message,
-          image,
-          containerStyle,
-          indicatorStyle,
-          contentContainerStyle,
-          headerStyle,
-          descriptionStyle,
-          imageStyle,
-        },
-      ]
-      return id
-    } else {
-      return ''
-    }
-  },
-
-  removeBottomSheetDialog: (id) => {
-    self.bottomSheetDialogs = self.bottomSheetDialogs.filter((d) => d.id !== id)
+  removeBottomSheetDialog: (id: string) => {
+    self.bottomSheetDialogs = self.bottomSheetDialogs.filter((bottomSheetDialog: { id: string }) => bottomSheetDialog.id !== id)
   },
 
   addNotification: (props: NotificationData) => {
@@ -273,19 +232,30 @@ const toasterActions = (self) => ({
     }
   },
 
-  showBottomSheetDialog: (data: BottomSheetDialog, options: BottomSheetOptions = {}) => {
+  showBottomSheetDialog: (data: BottomSheetDialogProps, options: BottomSheetOptions = {}) => {
     const { header, message, dynamicValues = {} } = data || {}
     const { translate = true, priority = ToasterPriority.MEDIUM } = options || {}
+
     const stack = self.rootStore.NavigationState?.state?.routeNames
     if (!Device.isDebug && stack?.[0] === 'GuestStack' && priority !== ToasterPriority.HIGH) {
       return null
     }
+
     if (translate) {
       data.header = updateDynamicValues(getTranslation(header), dynamicValues['header'])
       data.message = updateDynamicValues(getTranslation(message), dynamicValues['message'])
     }
 
-    self.addBottomSheetDialog(data)
+    const indexOfBottomSheet = self.bottomSheetDialogs.findIndex(bottomSheetDialog => bottomSheetDialog.header === data?.header)
+    if (indexOfBottomSheet === -1) {
+      if (!data.id || data.id === '') {
+        data.id = generateID('bottom-sheet-dialog-key')
+      }
+      self.bottomSheetDialogs = [...self.bottomSheetDialogs, data || {} as BottomSheetDialogProps]
+      return data.id
+    } else {
+      return ''
+    }
   },
 })
 

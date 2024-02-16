@@ -1,8 +1,20 @@
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigation } from '@react-navigation/native'
 
 import { useStores } from '@models'
-import { addLoginEvent, addRegisterEvent, countryCode, FlowType, getSignInParams, getSignUpParams, MfaType, trackCustomEventFirebase, TRACK_EVENTS, Biometrics, trackEventCleverTap, SignInMethods } from '@utils'
+import {
+  addLoginEvent,
+  addRegisterEvent,
+  countryCode,
+  FlowType,
+  getSignInParams,
+  getSignUpParams,
+  MfaType,
+  SignInMethods,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+} from '@utils'
 import { ERROR_CODES } from '@services'
 
 import { MfaHelper } from '../../../services/firebase-oauth/types/others/mfa-helper'
@@ -137,7 +149,7 @@ export const useGuestOTPHook = (flowType, mfaType, creds, phoneNo, inviteCode, u
           await store.AuthStore.saveMobile(phoneNo)
         }
         addAuthEventTracker()
-        store.AppStaticConfigStore.biometricsConfig?.enabled && Biometrics.enableBiometricsOnLogin(store.BiometricsStore.onEnableBiometrics)
+        store.AppStaticConfigStore.biometricsConfig?.enabled && store.BiometricsStore.enableBiometricsOnLogin()
       } else {
         navigation.goBack()
       }

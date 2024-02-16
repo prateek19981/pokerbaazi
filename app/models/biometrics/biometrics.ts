@@ -1,7 +1,10 @@
 import { flow, types } from 'mobx-state-tree'
 import { withRootStore } from '../../models/extensions/with-root-store'
-import { Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS } from '@utils'
+import { Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, images } from '@utils'
 import { SnackbarStatus } from '@constants'
+import { BottomSheetDialogFooterButtonsInterface, BottomSheetDialogProps } from '@components'
+import { translate } from '@translate'
+import { styles } from './biometrics.styles'
 
 const biometricsVolatileInstances = () => ({
   isUserBiometricAuthenticated: false,
@@ -51,6 +54,32 @@ const biometricsActions = (self) => ({
       self.isUserBiometricAuthenticated = value
     }
   },
+
+  enableBiometricsOnLogin: flow(function* () {
+    const { available } = yield Biometrics.isBiometricsAvailable()
+    if (available) {
+      const bottomSheetId = 'bottom-sheet-dialog-enable-biometrics'
+      const onSecurePress = () => {
+        self.rootStore.ToasterStore.removeBottomSheetDialog(bottomSheetId)
+        self.onEnableBiometrics()
+      }
+
+      const footerButtons: BottomSheetDialogFooterButtonsInterface[] = [
+        { text: 'Later', buttonStyle: styles.LaterBiometricStyle, textStyle: styles.LaterBiometricTextStyle },
+        { text: 'Secure Now', onPress: onSecurePress }
+      ]
+      const data: BottomSheetDialogProps = {
+        header: translate('commonMessages.biometricDialogHeader'),
+        message: translate('commonMessages.biometricDialogMessage'),
+        imageSource: images.image_biometric,
+        children: null,
+        enableDynamicSizing: true,
+        footerButtons,
+        id: bottomSheetId
+      }
+      self.rootStore.ToasterStore.showBottomSheetDialog(data, { translate: false })
+    }
+  }),
 })
 
 export const BiometricsModel = types

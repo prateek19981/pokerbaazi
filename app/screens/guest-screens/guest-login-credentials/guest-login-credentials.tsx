@@ -3,7 +3,17 @@ import { ActivityIndicator, Keyboard, ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
 import { BetterInput, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTouchableOpacity, ScreenHeader } from '@components'
-import { addLoginEvent, Biometrics, FlowType, getSignInParams, isEmail, MfaType, SignInMethods, TRACK_EVENTS, trackCustomEventFirebase, validate } from '@utils'
+import {
+  addLoginEvent,
+  FlowType,
+  getSignInParams,
+  isEmail,
+  MfaType,
+  SignInMethods,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  validate,
+} from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
 import { ERROR_CODES } from '@services'
@@ -75,7 +85,7 @@ export const GuestLoginCredentials: React.FunctionComponent<LoginCredentialsProp
         if (isLoginSuccess) {
           await store.AuthStore.saveCredentials(creds.userKey, creds.pass)
           addLoginEvent(SignInMethods.SignInCredentials)
-          store.AppStaticConfigStore.biometricsConfig?.enabled && Biometrics.enableBiometricsOnLogin(store.BiometricsStore.onEnableBiometrics)
+          store.AppStaticConfigStore.biometricsConfig?.enabled && store.BiometricsStore.enableBiometricsOnLogin()
         } else {
           setLoading(false)
         }

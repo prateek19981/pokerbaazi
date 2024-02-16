@@ -1,11 +1,36 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, Keyboard, StatusBar, View } from 'react-native'
+import { ActivityIndicator, Alert, Keyboard, View } from 'react-native'
 import { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 import { useIsFocused } from '@react-navigation/native'
 
-import { AppLogo, CustomImage, CustomKeyboardAvoidingView, CustomPressable, CustomText, CustomTextInput, CustomTouchableOpacity, ReanimatedCustomImage, ScreenHeader, TruecallerAuth } from '@components'
-import { addLoginEvent, addRegisterEvent, countryCode, Device, FlowType, images, MfaType, SignInMethods, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap, validate, animateTiming } from '@utils'
+import {
+  AppLogo,
+  CustomImage,
+  CustomKeyboardAvoidingView,
+  CustomPressable,
+  CustomText,
+  CustomTextInput,
+  CustomTouchableOpacity,
+  ReanimatedCustomImage,
+  ScreenHeader,
+  TruecallerAuth,
+} from '@components'
+import {
+  addLoginEvent,
+  addRegisterEvent,
+  animateTiming,
+  countryCode,
+  Device,
+  FlowType,
+  images,
+  MfaType,
+  SignInMethods,
+  TRACK_EVENTS,
+  trackCustomEventFirebase,
+  trackEventCleverTap,
+  validate,
+} from '@utils'
 import { colors } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'

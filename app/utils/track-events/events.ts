@@ -443,6 +443,9 @@ export const TRACK_EVENTS = {
   KYC_ALT_DOC_CONFIRMED_CLICKED: 'kyc_alt_doc_confirmed_clicked',
   WITHDRAW_FTW_LINK_CLICKED: 'withdrawal_link_bank_clicked',
 
+  // Dialog Events
+  BOTTOM_SHEET_DIALOG_FOOTER_BUTTON_PRESS: 'bottom_sheet_dialog_footer_button_press',
+
   ...PERSONALISED_TARGET_EVENTS,
   ...TRUECALLER_EVENTS,
   ...INTERACTIVE_TUTORIAL_EVENTS,

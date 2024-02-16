@@ -16,7 +16,7 @@ export type Priority = 'low' | 'normal' | 'high'
 export type Cache = 'immutable' | 'web' | 'cacheOnly'
 
 export type Source = {
-  uri?: string
+  uri: string
   headers?: { [key: string]: string }
   priority?: Priority
   cache?: Cache

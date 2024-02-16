@@ -14,13 +14,14 @@ import { GAME_LIST_TYPE } from '../constants/games.contants'
 import { config } from '@config'
 import { colors } from '@theme'
 import { ChatBot, RNBranch } from '@services'
-import { RootStore } from '@models'
+import { RootStore, StoreRef } from '@models'
 import { translate } from '@translate'
 
 import { openFullInternalBrowser } from './in-app-browser'
 import { dialPhoneNumber } from './phone-number'
 import { TRACK_EVENTS, trackEventCleverTap } from './track-events'
 import { GameLobbyUtils } from '@utils'
+import { BottomSheetDialogProps } from '@components'
 
 const LOBBY_LISTING_SCREENS = [
   ...CASH_LOBBY_LISTING_SCREENS,
@@ -42,11 +43,30 @@ export const REDIRECTION_TYPE = {
   EXIT: 'EXIT',
 }
 
+const isCustomAlert = (extraParams: ExtraParamsType) => {
+  return !!parseBool(extraParams?.showCustomAlert || false) && extraParams?.header && extraParams?.message
+}
+
+const isDefaultAlert = (extraParams: ExtraParamsType) => {
+  return !!parseBool(extraParams?.showAlert || false) && extraParams?.alertText
+}
+
 const isAlert = (item: DeeplinkNavigationDataType) => {
-  if (
-    !!parseBool(item?.redirectionParams?.extraParams?.showAlert || false) &&
-    item?.redirectionParams?.extraParams?.alertText
-  ) {
+  if (isCustomAlert(item?.redirectionParams?.extraParams)) {
+    const { header, message, imageUri = '', footerText = '', alertImageStyle } = item.redirectionParams.extraParams
+    const imageSource = imageUri ? { uri: imageUri } : null
+    let footerButtons
+    if (footerText) {
+      footerButtons = [{ text: footerText }]
+    }
+    let customImageStyle
+    if (alertImageStyle && JSON.parse(alertImageStyle)) {
+      customImageStyle = JSON.parse(alertImageStyle)
+    }
+    const data: BottomSheetDialogProps = { header, message, imageSource, footerButtons, imageStyle: customImageStyle, children: null, enableDynamicSizing: true }
+    StoreRef.store.ToasterStore.showBottomSheetDialog(data, { translate: false })
+    return true
+  } else if (isDefaultAlert(item?.redirectionParams?.extraParams)) {
     Alert.alert('', item?.redirectionParams?.extraParams?.alertText)
     return true
   }

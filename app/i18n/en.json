@@ -653,6 +653,8 @@
     "exitFantasyCricket": "Are you sure you want to exit Fantasy cricket?",
     "enableBiometrics": "Enable Biometrics",
     "enableBiometricsLogin": "Do you want to enable biometrics to login?",
+    "biometricDialogHeader": "Enable Biometrics?",
+    "biometricDialogMessage": "Introducing biometrics authentication. Do you want to secure your account by enabling biometric verification on login?",
     "noNewUpdate": "No new updates",
     "doesntWorkInDebugMode": "Does not work in Debug mode",
     "permissionDenied": "Required permission denied. Please try again",

@@ -30,7 +30,7 @@ export const Toaster = observer(({ navigationRef } : any) => {
         <BottomSheetDialog
           key={dialog.id}
           navigationRef={navigationRef}
-          remove={() => store.ToasterStore.removeBottomSheetDialog(dialog.id)}
+          onClose={() => store.ToasterStore.removeBottomSheetDialog(dialog.id)}
           {...dialog}
         />
       ))}

@@ -25,7 +25,13 @@ type ExtraParamsType = {
   tournamentServerUrl?: string
   tournamentName?: string
   showAlert?: string
+  showCustomAlert?: string
   alertText?: string
+  header?: string
+  message?: string
+  imageUri?: string
+  alertImageStyle?: any
+  footerText?: string
   fullBrowser?: string
   imageResizeMode?: 'contain' | 'cover' | 'stretch' | 'center'
   marginTop?: string
