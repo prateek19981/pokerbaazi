@@ -4,21 +4,7 @@ import { useFocusEffect, useIsFocused, useNavigation } from '@react-navigation/n
 import { observer } from 'mobx-react-lite'
 import Animated, { Easing, Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import {
-  AnimatedNumber,
-  CardView,
-  CustomImage,
-  CustomLottieView,
-  CustomPressable,
-  CustomShadowedView,
-  CustomText,
-  CustomTouchableOpacity,
-  FTDBonusTileView,
-  HEADER_HEIGHT,
-  Icon,
-  ReanimatedCustomImage,
-  TinyCarouselReanimated,
-} from '@components'
+import { AnimatedNumber, CardView, CustomFastText, CustomImage, CustomLottieView, CustomPressable, CustomShadowedView, CustomTouchableOpacity, FTDBonusTileView, HEADER_HEIGHT, Icon, ReanimatedCustomImage, TinyCarouselReanimated } from '@components'
 import { animateTiming, convertNumberToCommasKLC, DATE_FORMAT, delay, Device, getDateDifferenceWithInputFormat, images, TIME_HANDS, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { translate } from '@translate'
@@ -474,7 +460,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               onPress={onTransactionNavigation}
               style={styles.TransactionContainer}
             >
-              <CustomText style={styles.Transactions}>{translate('cashier.myTransactions')}</CustomText>
+              <CustomFastText style={styles.Transactions}>{translate('cashier.myTransactions')}</CustomFastText>
               <Icon name={'ios-arrow-forward'} color={colors.palette.whiteFF} size={16} />
             </CustomTouchableOpacity>
           </View>
@@ -482,9 +468,9 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
             <View style={styles.BalanceSubContainer}>
               <View style={styles.DepositContainer} testID='unused-balance'>
                 <View testID='unused-balance-1'>
-                  <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(depositAmount + bonus, false, true)}`}</CustomText>
+                  <CustomFastText style={styles.UnusedAmount}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(depositAmount + bonus, false, true)}`}</CustomFastText>
                   <CustomTouchableOpacity style={styles.InfoContainer} onPress={openDepositModal}>
-                    <CustomText style={styles.Desc}>Unused</CustomText>
+                    <CustomFastText style={styles.Desc}>Unused</CustomFastText>
                     <Icon name={'info-icon-cashier'} size={11} color={colors.palette.greyA6A} />
                   </CustomTouchableOpacity>
                 </View>
@@ -496,7 +482,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                   style={styles.DepositButton}
                 >
                   <CustomImage source={images.image_deposit_arrow} height={20} width={20} resizeMode={'contain'} />
-                  <CustomText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomText>
+                  <CustomFastText style={styles.ButtonText}>{translate('cashier.addCash')}</CustomFastText>
                 </CustomPressable>
               </View>
 
@@ -505,7 +491,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
               <View style={styles.WithdrawContainer} testID='withdrawable-balance'>
                 <View testID='withdrawable-balance-1'>
                   <View style={styles.Flex}>
-                    <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')} `}</CustomText>
+                    <CustomFastText style={styles.UnusedAmount}>{`${translate('common.rupee')} `}</CustomFastText>
                     <AnimatedNumber
                       value={convertNumberToCommasKLC(withdrawable, false, true)}
                       numberStyle={styles.UnusedAmount}
@@ -516,7 +502,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                     />
                   </View>
                   <CustomTouchableOpacity style={styles.InfoContainer} onPress={openWithdrawableModal}>
-                    <CustomText style={styles.Desc}>Withdrawable</CustomText>
+                    <CustomFastText style={styles.Desc}>Withdrawable</CustomFastText>
                     <Icon name={'info-icon-cashier'} size={11} color={colors.palette.greyA6A} />
                   </CustomTouchableOpacity>
                 </View>
@@ -528,7 +514,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                   style={styles.WithdrawButton}
                 >
                   <CustomImage source={images.image_withdraw_arrow} height={20} width={20} />
-                  <CustomText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomText>
+                  <CustomFastText style={styles.ButtonText}>{translate('cashier.withdraw')}</CustomFastText>
                 </CustomPressable>
               </View>
             </View>
@@ -550,7 +536,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                     </View>
                     <View testID='rewards-balance-1'>
                       <View style={styles.Flex}>
-                        <CustomText style={styles.UnusedAmount}>{`${translate('common.rupee')}`} </CustomText>
+                        <CustomFastText style={styles.UnusedAmount}>{`${translate('common.rupee')}`} </CustomFastText>
                         <AnimatedNumber
                           value={convertNumberToCommasKLC(rewards, false, true)}
                           numberStyle={styles.UnusedAmount}
@@ -560,7 +546,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                         />
                       </View>
                       <CustomTouchableOpacity style={styles.InfoContainer} onPress={openCommissionAmountModal}>
-                        <CustomText style={styles.Desc}>Rewards</CustomText>
+                        <CustomFastText style={styles.Desc}>Rewards</CustomFastText>
                         <Icon name={'info-icon-cashier'} size={11} color={colors.palette.greyA6A} />
                       </CustomTouchableOpacity>
                     </View>
@@ -575,14 +561,14 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
                     {
                       rewardsTransferInProgress
                         ? <CustomLottieView source={LoaderDots} autoPlay={true} loop={true} style={styles.RewardsLoader} />
-                        : <CustomText style={styles.TransferNow}>{translate(rewards ? 'cashier.transfer' : 'cashier.transferred')}</CustomText>
+                        : <CustomFastText style={styles.TransferNow}>{translate(rewards ? 'cashier.transfer' : 'cashier.transferred')}</CustomFastText>
                     }
                     {rewardsTransferSuccess ? <TransferSuccessButton onShow={onTransferSuccessShow} onHide={onTransferSuccessHide}/> : null}
                   </CustomPressable>
 
                 </View>
                 <View style={styles.BottomBG}>
-                  <CustomText style={styles.BottomText}>{translate('cashier.rewardsInfo')}</CustomText>
+                  <CustomFastText style={styles.BottomText}>{translate('cashier.rewardsInfo')}</CustomFastText>
                 </View>
               </View>
             ) : null}
@@ -707,7 +693,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
     <View style={styles.Header}>
       <Animated.View style={[styles.Flex, titleStyle]}>
         <CustomImage style={styles.HeaderIcon} source={images.image_cashier_wallet} height={35} width={35} />
-        <CustomText style={styles.HeaderTitle}>{translate('cashier.title')}</CustomText>
+        <CustomFastText style={styles.HeaderTitle}>{translate('cashier.title')}</CustomFastText>
       </Animated.View>
       <Animated.Text style={[styles.TotalBalance, totalBalanceStyle]}>{`${translate('common.rupee')} ${convertNumberToCommasKLC(total, false, true)}`}</Animated.Text>
     </View>
@@ -752,9 +738,9 @@ export const CashierMain: React.FunctionComponent<CashierMainFullProps> = observ
       default:
         return null
     }
-  }, [cashierBanners])
+  }, [cashierBanners, PendingBonusSection, OtherBalanceSection, OthersSection])
 
-  const onAnimate = useRef((fromIndex, toIndex) => {
+  const onAnimate = useRef((_: number, toIndex: number) => {
     if (toIndex === 0) {
       bottomSheetFlatListRef.current?.scrollToOffset({ offset: 0, animated: true })
     }

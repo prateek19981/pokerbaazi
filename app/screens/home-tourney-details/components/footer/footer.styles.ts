@@ -15,7 +15,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     paddingBottom: FOOTER_PADDING_BOTTOM,
     paddingTop: FOOTER_PADDING_TOP,
     backgroundColor: colors.cardViewBackgroundColor,
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     alignItems: 'center',
     alignContent: 'center',
     flexDirection: 'row',
@@ -27,7 +27,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   ButtonTriggerTableContainer: {
     backgroundColor: colors.palette.redD5,
     height: 46,
-    width: '100%',
+    flex: 1,
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
@@ -59,6 +59,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     fontFamily: fonts.regular,
     fontSize: 10,
     marginTop: 2,
+    paddingStart: 10,
     color: colors.palette.red06
   } as TextStyle,
 
