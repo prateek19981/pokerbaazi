@@ -144,6 +144,7 @@
 		B8E78FE928A37585007FF107 /* AppUtil.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E78FE828A37585007FF107 /* AppUtil.swift */; };
 		BB7BE2852664A29800DDE3EF /* AdServices.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB7BE2842664A29800DDE3EF /* AdServices.framework */; };
 		BB7C26BF2B176FC0003FD89B /* big_winner.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BB7C26BE2B176FC0003FD89B /* big_winner.mp3 */; };
+		BB7FB9512B8347F800EF218A /* chip_distribution_opponent.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = BB7FB9502B8347F800EF218A /* chip_distribution_opponent.mp3 */; };
 		BBFE5CF62615FCC9007F2A41 /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */; };
 /* End PBXBuildFile section */
 
@@ -333,6 +334,7 @@
 		B8E78FE828A37585007FF107 /* AppUtil.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUtil.swift; sourceTree = "<group>"; };
 		BB7BE2842664A29800DDE3EF /* AdServices.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AdServices.framework; path = System/Library/Frameworks/AdServices.framework; sourceTree = SDKROOT; };
 		BB7C26BE2B176FC0003FD89B /* big_winner.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = big_winner.mp3; sourceTree = "<group>"; };
+		BB7FB9502B8347F800EF218A /* chip_distribution_opponent.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = chip_distribution_opponent.mp3; sourceTree = "<group>"; };
 		BBFE5CF52615FCC9007F2A41 /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 		EB6C05C7FEFB851D8ADD2120 /* Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi-CleverTapNotification/Pods-PokerBaazi-CleverTapNotification.releaseschool.xcconfig"; sourceTree = "<group>"; };
 		ED050E20077B27C005901820 /* Pods-PokerBaazi.debugtestschool.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PokerBaazi.debugtestschool.xcconfig"; path = "Pods/Target Support Files/Pods-PokerBaazi/Pods-PokerBaazi.debugtestschool.xcconfig"; sourceTree = "<group>"; };
@@ -474,6 +476,7 @@
 				B75093642A3247B80020800E /* h2d12_hi.mp3 */,
 				245CC01F29A322B200A3409E /* special_theme_anthem.mp3 */,
 				2459E90E29A24F80009CFC5E /* chip_distribution.mp3 */,
+				BB7FB9502B8347F800EF218A /* chip_distribution_opponent.mp3 */,
 				2459E91729A24F80009CFC5E /* tourney_theme.mp3 */,
 				2459E91829A24F80009CFC5E /* card_deal_river.mp3 */,
 				2459E91D29A24F80009CFC5E /* player_action_check.mp3 */,
@@ -779,6 +782,7 @@
 				B75093B02A3247BE0020800E /* h1d11_hi.mp3 in Resources */,
 				B75093AA2A3247BE0020800E /* h1d2_hi.mp3 in Resources */,
 				B75093AB2A3247BE0020800E /* h1d23_hi.mp3 in Resources */,
+				BB7FB9512B8347F800EF218A /* chip_distribution_opponent.mp3 in Resources */,
 				2459E99829A24F81009CFC5E /* slider_scroll.mp3 in Resources */,
 				2459E9AF29A24F81009CFC5E /* aof_button_press.mp3 in Resources */,
 				B75093D52A3247BE0020800E /* h1d29_en.mp3 in Resources */,

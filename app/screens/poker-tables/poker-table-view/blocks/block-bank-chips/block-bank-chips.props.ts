@@ -4,7 +4,7 @@ import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
 import Animated, { AnimateStyle, SharedValue } from 'react-native-reanimated'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
-import { AnimationConfig, RANDOM } from '@utils'
+import { AnimationConfig, RANDOM, SoundType } from '@utils'
 import { StyleProp, ViewStyle } from 'react-native'
 
 export interface BlockBankWinRef {
@@ -70,7 +70,7 @@ export interface Seat {
 }
 
 export interface BlockBankChipsRef {
-  winChips: (animate: boolean, seats: Seat[], play: FunctionType, soundName: string) => Promise<void>
+  winChips: (animate: boolean, seats: Seat[], play: FunctionType, soundName: SoundType) => Promise<void>
   collectChips: (seats: { seatId: number}[]) => void
   updatePotsAmounts: (
     animate: boolean,

@@ -940,7 +940,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             // ])
             // await play('chipDistribution', false)
             const isSelfWinner = params.winnerInfo?.find(winner => winner.seatId === gameState?.userSeatId)
-            await blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo, play, (isSelfWinner && gameState?.isAllInFold) ? 'winnerAof' : 'chipDistribution')
+            const soundName: SoundType = isSelfWinner
+              ? gameState?.isAllInFold ? 'winnerAof' : 'chipDistribution'
+              : 'chipDistributionOpponent'
+            await blocks.bankChips?.current?.winChips(shouldAnimate, params.winnerInfo, play, soundName)
           } catch (err) {
             onCatch(err)
           }

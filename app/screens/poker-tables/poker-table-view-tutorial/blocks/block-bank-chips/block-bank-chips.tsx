@@ -1,7 +1,7 @@
 import React, { Ref, forwardRef, useImperativeHandle, useRef } from 'react'
 import { ViewStyle, StyleProp, TextInput, Pressable } from 'react-native'
 import Animated, { SharedValue, AnimateStyle, Extrapolate, interpolate, useSharedValue, useAnimatedStyle } from 'react-native-reanimated'
-import { Device, images, isNumber, TOGGLE, RANDOM, animateTiming, AnimationConfig } from '@utils'
+import { Device, images, isNumber, TOGGLE, RANDOM, animateTiming, AnimationConfig, SoundType } from '@utils'
 import { StaticPoint, PlayerPoints } from '../../import/use-game-points'
 import { DURATION_TYPE } from '../../../poker-table-view-tutorial/poker-table-view-tutorial.config'
 import { styles, BET_CHIP_HEIGHT, BET_CHIP_WIDTH, BET_CHIP_AMOUNT_WIDTH } from './block-bank-chips.style'
@@ -325,7 +325,7 @@ interface Seat {
 }
 
 export interface BlockBankChipsRef {
-  winChips: (animate: boolean, seats: Seat[], play: FunctionType, soundName: string) => Promise<void>
+  winChips: (animate: boolean, seats: Seat[], play: FunctionType, soundName: SoundType) => Promise<void>
   collectChips: (animate: boolean, seats: { seatId: number}[]) => Promise<void>
   updatePotsAmounts: (
     animate: boolean,
@@ -460,7 +460,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   }
 
   useImperativeHandle(ref, () => ({
-    winChips: async (animate = true, chips = [], play, soundName = 'chipDistribution') => {
+    winChips: async (animate = true, chips = [], play, soundName = 'chipDistributionOpponent') => {
       await isWait()
       const mergeDuration = DURATION.BANK_CHIPS_WIN_MERGE
       const distributeDuration = DURATION.BANK_CHIPS_WIN_DISTRIBUTE

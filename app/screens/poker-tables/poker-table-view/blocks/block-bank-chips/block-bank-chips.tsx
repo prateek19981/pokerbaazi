@@ -305,7 +305,7 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   }, [])
 
   useImperativeHandle(ref, () => ({
-    winChips: async (animate = true, chips = [], play, soundName = 'chipDistribution') => {
+    winChips: async (animate = true, chips = [], play, soundName = 'chipDistributionOpponent') => {
       await isWait()
       const mergeDuration = DURATION.BANK_CHIPS_WIN_MERGE
       const distributeDuration = DURATION.BANK_CHIPS_WIN_DISTRIBUTE
