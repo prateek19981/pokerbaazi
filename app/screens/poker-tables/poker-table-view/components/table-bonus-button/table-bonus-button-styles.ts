@@ -1,16 +1,13 @@
 import { ImageStyle, StatusBar, StyleSheet, ViewStyle } from 'react-native'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
+import { LEADERBOARD_ICON_POSITION, LEADERBOARD_ICON_SIZE } from '../table-leaderboard-button/table-leaderboard-button.styles.ts'
 
 export const styles = StyleSheet.create({
   TableBonusButton: {
-    height: 44,
-    width: 44,
-    justifyContent: 'center',
-    alignItems: 'center',
     position: 'absolute',
-    top: (Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop) + 110,
-    right: 10,
+    top: LEADERBOARD_ICON_POSITION,
+    right: 10 + (LEADERBOARD_ICON_SIZE) + 6,
     zIndex: Z_INDEX_BLOCKS.TOP_UP,
   } as ViewStyle,
 

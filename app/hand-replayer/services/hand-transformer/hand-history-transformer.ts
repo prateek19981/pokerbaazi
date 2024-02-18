@@ -1,10 +1,10 @@
-/* eslint-disable eqeqeq */
 import { cloneDeep } from 'lodash'
+
+import { ACTIVE_AVATAR } from '@constants'
 import { GameEvent, HandHistory, RoomProperty, RoundStartIndex, TableCards, UserSeat } from '../../typings'
 import { Logger, modifyCardsValue } from '../../utils'
 import { formatAction, formatCard, getGameId, getRITCards } from '../../views/replayer/utils'
 import { HandHistotyEvents } from './hand-history-events'
-import { ACTIVE_AVATAR } from '@constants'
 
 const PLAYER_TURN_DELAY = 2000
 const INITIAL_ACTIONS_DELAY = 400
@@ -18,7 +18,7 @@ function constructSeatInfoEvent(playersInfo: any, winner = false) {
   const seatResponseDataList: any = []
 
   Object.values(playersInfo).forEach((p: any) => {
-    const userChips = winner ? p.startingChips + p.winningAmount ?? 0 : p.chips
+    const userChips = winner ? ((p.startingChips || 0) + (p.winningAmount || 0)) : p.chips
     const caption = winner && p.isMuck ? 'Muck' : 'Inuse'
 
     seatResponseDataList.push({
@@ -39,7 +39,7 @@ function constructDealerChatEvent(dealerMessage: string) {
   return constructEvent(HandHistotyEvents.DEALER_CHAT, { dealerMessage }, 0)
 }
 
-function constructPlayerTurn(seatId) {
+function constructPlayerTurn(seatId: number) {
   return constructEvent(HandHistotyEvents.PLAYER_TURN, { seatId }, PLAYER_TURN_DELAY)
 }
 
@@ -60,12 +60,13 @@ function constructSeatEvent({ seatId, caption, userChips, betAmout, userName, la
   )
 }
 
-function constructPotInfoEvent({ totalPotAmount, potAmountList = [], isRoundEnd = false, delay }: any) {
+function constructPotInfoEvent({ totalPotAmount, potAmountList = [], isRoundEnd = false, splashDetails, delay }: any) {
   return constructEvent(HandHistotyEvents.POT_INFO, {
     totalPotAmount,
     potAmountList,
     potAmountListRit: null,
     isRoundEnd,
+    splashDetails
   }, delay)
 }
 
@@ -78,7 +79,7 @@ function constructDealerCardsEvent(dealerCards: any, dealerCardsRit = {}, delay 
 function constructGameStartEvents(handHistory: any, currentUser: string) {
   const sbUsername = handHistory?.roundDetails?.preFlop?.[0]?.username
   const bbUsername = handHistory?.roundDetails?.preFlop?.[1]?.username
-
+  const splashDetails = handHistory?.splashDetails
   let dealerSeatId = -1
   let smallBlindSeatId = -1
   let bigBlindSeatId = -1
@@ -116,6 +117,7 @@ function constructGameStartEvents(handHistory: any, currentUser: string) {
     smallBlindSeatId,
     bigBlindSeatId,
     straddleSeatId: -1,
+    splashDetails
   })
   return { event, appUser }
 }
@@ -175,7 +177,7 @@ function constructWinnerInfoEvent(handHistory: any) {
   const winnerList: any[] = []
 
   handHistory.playerDetails.forEach((p: any, index: number) => {
-    const winner = p.handRank?.find((p) => p?.isWin)
+    const winner = p.handRank?.find((p: any) => p?.isWin)
     if (winner || p.winningAmount > 0) {
       const handInfo = p.handRank?.[0]?.rank
       const ritInfo = p.handRank?.[1]?.rank
@@ -292,7 +294,7 @@ function checkForReturnChipsEvent(actions: any[], playersInfo: any) {
   return {}
 }
 
-function constructFlopEvents(actions: any, playersInfo: any, potAmount: any, flop: string, potAmountList: number[]) {
+function constructFlopEvents(actions: any, playersInfo: any, potAmount: any, flop: string) {
   const events: any[] = []
 
   let pot = potAmount
@@ -338,9 +340,9 @@ const getUserSeats = (players: any[], currentUser: string) => {
   return { userSeats, userSeatId }
 }
 
-const filterPreFlop = (preflop: any[], bigBlind: number): {initialActions: any[], preFlopActions: any[]} => {
-  const initialActions = []
-  const preFlopActions = []
+const filterPreFlop = (preflop: any[]): {initialActions: any[], preFlopActions: any[]} => {
+  const initialActions: string[] = []
+  const preFlopActions: string[] = []
 
   preflop.forEach((action) => {
     const userAction = action?.userAction
@@ -391,7 +393,7 @@ const getNumberOfSeats = (playersInfo: any) => {
 
 export const transformHandHistory = (history: any, username = '', userAvatarId = 1, activeAvatar = ACTIVE_AVATAR.INTERNAL, avatarExternalImage = ''): HandHistory => {
   const handHistory = cloneDeep(history)
-  const { handId, numberOfHoleCards, smallBlind, bigBlind, ante } = handHistory
+  const { handId, numberOfHoleCards, smallBlind, bigBlind, ante, splashDetails } = handHistory
   let { communityCards } = handHistory
   const events: GameEvent[] = []
   const roundStartIndex: RoundStartIndex = {
@@ -406,15 +408,14 @@ export const transformHandHistory = (history: any, username = '', userAvatarId =
   const tableCards: TableCards = {}
   const playersInfo = getPlayersInfo(handHistory.playerDetails, username, userAvatarId, activeAvatar, avatarExternalImage)
   let potAmount = 0
-  let potAmountList = []
+  let potAmountList: number[] = []
 
   Logger.info('Transform hand history events for hand id', handId)
   Logger.log('Transform hand history events for hand history', JSON.stringify({ handHistory }))
 
   events.push(constructDealerChatEvent(`\nNew Hand: #${handId}`))
-
   potAmount = getInitialPotAmount(playersInfo, ante)
-  events.push(constructPotInfoEvent({ totalPotAmount: potAmount, potAmountList, isRoundEnd: false }))
+  events.push(constructPotInfoEvent({ totalPotAmount: potAmount, potAmountList, isRoundEnd: false, splashDetails }))
   events.push(constructSeatInfoEvent(playersInfo))
 
   function pushFlopEvents(flopActions: any, flopTitle: string, tableCards?: any) {
@@ -424,7 +425,7 @@ export const transformHandHistory = (history: any, username = '', userAvatarId =
     }
 
     events.push(constructSeatInfoEvent(playersInfo))
-    events.push(constructPotInfoEvent({ totalPotAmount: potAmount, potAmountList, isRoundEnd: !isPreflop, delay: 0 }))
+    events.push(constructPotInfoEvent({ totalPotAmount: potAmount, potAmountList, isRoundEnd: !isPreflop, delay: 0, splashDetails }))
 
     if (tableCards) {
       const cloneTableCards = cloneDeep(tableCards)
@@ -432,7 +433,7 @@ export const transformHandHistory = (history: any, username = '', userAvatarId =
     }
 
     if (flopActions?.length) {
-      const actionEvent = constructFlopEvents(flopActions, playersInfo, potAmount, flopTitle, potAmountList)
+      const actionEvent = constructFlopEvents(flopActions, playersInfo, potAmount, flopTitle)
       potAmount = actionEvent.potAmount
       potAmountList = actionEvent.potAmountList
       events.push(...actionEvent.events)
@@ -445,7 +446,7 @@ export const transformHandHistory = (history: any, username = '', userAvatarId =
   const { appUser, event: gameStartEvent } = constructGameStartEvents(handHistory, username)
   events.push(gameStartEvent)
 
-  const { initialActions, preFlopActions } = filterPreFlop(cloneDeep(handHistory.roundDetails?.preFlop), bigBlind)
+  const { initialActions, preFlopActions } = filterPreFlop(cloneDeep(handHistory.roundDetails?.preFlop))
 
   initialActions.forEach(action => {
     const actionEvent = constructUserActionEvents(playersInfo, playersInfo[action.username], action, potAmount, 'PREFLOP', true, INITIAL_ACTIONS_DELAY)
@@ -490,7 +491,7 @@ export const transformHandHistory = (history: any, username = '', userAvatarId =
 
   // seat info event
   events.push(constructSeatInfoEvent(playersInfo))
-  events.push(constructPotInfoEvent({ totalPotAmount: potAmount, potAmountList: [potAmount], isRoundEnd: false }))
+  events.push(constructPotInfoEvent({ totalPotAmount: potAmount, potAmountList: [potAmount], isRoundEnd: false, splashDetails }))
   events.push(constructDealerCardsEvent(tableCards, handHistory.hasRit && getRITCards(handHistory.communityCardsRIT, communityCards), 0))
 
   // hole card events
@@ -513,6 +514,7 @@ export const transformHandHistory = (history: any, username = '', userAvatarId =
   }
 
   const { userSeats, userSeatId } = getUserSeats(handHistory.playerDetails, username)
+  console.log(JSON.stringify(events))
   return {
     events,
     handId,
@@ -582,7 +584,19 @@ export const parseAPIHandHistory = (handData: any, detailList: any, summaryList:
     })
   })
 
-  const handHistory = {
+  const splashDetails = {
+    isSplashDrop: false,
+    splashDropAmount: 0,
+    isMegaSplash: false,
+  }
+
+  if(handData.splashDropped) {
+   splashDetails.isSplashDrop = handData.splashDropped
+   splashDetails.splashDropAmount = handData.splashAmount
+   splashDetails.isMegaSplash = handData.megaSplashDropped
+  }
+
+  return {
     handId: handData.handId,
     numberOfPlayers: summaryList.length ?? 0,
     hasRit: handData.tableRit,
@@ -595,140 +609,142 @@ export const parseAPIHandHistory = (handData: any, detailList: any, summaryList:
     communityCardsRIT: handData.tableRitCards,
     playerDetails,
     roundDetails,
+    splashDetails
   }
-
-  return handHistory
 }
 
-export const parseNGEHandHistory = (hand: any) => {
-  function getCardRank(rank: string) {
-    if (rank === '11') return 'J'
-    else if (rank === '12') return 'Q'
-    else if (rank === '13') return 'K'
-    else if (rank === '14') return 'A'
-    else {
-      return ''
-    }
-  }
+// TODO : Remove if not used
 
-  function getFormattedCards(cards: any, numberOfCards = 5) {
-    if (!cards.length) {
-      return Array(numberOfCards).fill('CB')
-    }
-    const result: any[] = []
-
-    cards.forEach((card) => {
-      const cardNo = isNaN(card.slice(0, 2)) ? card.slice(0, 1) : card.slice(0, 2)
-      const cardName = card.slice(cardNo.length, cardNo.length + 1)
-      result.push(`${cardNo > 10 ? getCardRank(cardNo) : cardNo}${cardName}`)
-    })
-    return result
-  }
-
-  function getUserAction(roundDetail: any, playerPositionMap: any) {
-    const result: any[] = []
-    if (roundDetail) {
-      roundDetail.forEach((playerAction) => {
-        result.push({
-          username: playerAction.playerName,
-          userAction: playerAction.playerAction,
-          amount: playerAction.betAmount,
-          userPosition: playerPositionMap[playerAction.playerName],
-          time: playerAction.timeStamp,
-        })
-      })
-    }
-    return result
-  }
-
-  function getRoundDetails(roundDetails: any, playerDetailsData: any) {
-    const result: any = { preFlop: [], flop: [], turn: [], river: [] }
-
-    const playerPositionMap = playerDetailsData.reduce(
-      (previousValue, currentValue) => ({
-        ...previousValue,
-        [currentValue.playerName]: currentValue.playerPosition,
-      }),
-      {},
-    )
-
-    if (roundDetails) {
-      result.preFlop = getUserAction(roundDetails['PREFLOP'], playerPositionMap)
-      result.flop = getUserAction(roundDetails['FLOP'], playerPositionMap)
-      result.turn = getUserAction(roundDetails['TURN'], playerPositionMap)
-      result.river = getUserAction(roundDetails['RIVER'], playerPositionMap)
-    }
-
-    return result
-  }
-
-  function getHoleCards(cards: any, numberOfHoleCards: number) {
-    if (!cards) {
-      return []
-    }
-    return getFormattedCards(cards, numberOfHoleCards)
-  }
-
-  function getPlayerDetails(playerDetails: any, numberOfHoleCards: number) {
-    const result: any[] = []
-
-    if (playerDetails) {
-      playerDetails.forEach((player) => {
-        result.push({
-          username: String(player.playerName),
-          winningAmount: parseFloat(player.winAmount),
-          winType: String(player.winType),
-          cardFlip: Boolean(player.isCardFlip),
-          userPosition: String(player.playerPosition),
-          holeCards: getHoleCards(player.holeCards, numberOfHoleCards),
-          isFold: Boolean(player.isFold),
-          isMuck: Boolean(player.isMuck),
-          handRank: player.handRankList.map((item) => ({ rank: item.handRank, isWin: item.isWin })),
-          seatId: parseInt(player.seatId),
-          startingChips: parseFloat(player.startingChips),
-        })
-      })
-    }
-
-    return result
-  }
-
-  const communityCards = getFormattedCards(hand.communityCards)
-  const communityCardsRIT = Boolean(hand.hasRit) && hand.communityRITCards && getFormattedCards(hand.communityRITCards)
-
-  if (communityCardsRIT && communityCardsRIT.length < 5) {
-    communityCardsRIT.unshift(...communityCards.slice(0, 5 - communityCardsRIT.length))
-  }
-
-  const roundDetails = getRoundDetails(hand.playerActionDetailMap, hand.playerDetailsData)
-
-  let smallBlind = ''
-  let bigBlind = ''
-  roundDetails?.preFlop.forEach((user: any) => {
-    if (user.userAction === 'SB') smallBlind = user.amount
-    if (user.userAction === 'BB') bigBlind = user.amount
-  })
-
-  const handHistory = {
-    handId: parseInt(hand.handId),
-    numberOfPlayers: parseInt(hand.numberOfPlayers),
-    hasRit: Boolean(hand.hasRit),
-    numberOfHoleCards: parseInt(hand.numberOfHoleCards),
-    playerDetails: getPlayerDetails(hand.playerDetailsData, hand.numberOfHoleCards),
-    roundDetails,
-    totalPot: parseFloat(hand.totalPot),
-    communityCards,
-    communityCardsRIT,
-    bigBlind,
-    smallBlind,
-  }
-  return handHistory
-}
+// export const parseNGEHandHistory = (hand: any) => {
+//   function getCardRank(rank: string) {
+//     if (rank === '11') return 'J'
+//     else if (rank === '12') return 'Q'
+//     else if (rank === '13') return 'K'
+//     else if (rank === '14') return 'A'
+//     else {
+//       return ''
+//     }
+//   }
+//
+//   function getFormattedCards(cards: any, numberOfCards = 5) {
+//     if (!cards.length) {
+//       return Array(numberOfCards).fill('CB')
+//     }
+//     const result: any[] = []
+//
+//     cards.forEach((card) => {
+//       const cardNo = isNaN(card.slice(0, 2)) ? card.slice(0, 1) : card.slice(0, 2)
+//       const cardName = card.slice(cardNo.length, cardNo.length + 1)
+//       result.push(`${cardNo > 10 ? getCardRank(cardNo) : cardNo}${cardName}`)
+//     })
+//     return result
+//   }
+//
+//   function getUserAction(roundDetail: any, playerPositionMap: any) {
+//     const result: any[] = []
+//     if (roundDetail) {
+//       roundDetail.forEach((playerAction) => {
+//         result.push({
+//           username: playerAction.playerName,
+//           userAction: playerAction.playerAction,
+//           amount: playerAction.betAmount,
+//           userPosition: playerPositionMap[playerAction.playerName],
+//           time: playerAction.timeStamp,
+//         })
+//       })
+//     }
+//     return result
+//   }
+//
+//   function getRoundDetails(roundDetails: any, playerDetailsData: any) {
+//     const result: any = { preFlop: [], flop: [], turn: [], river: [] }
+//
+//     const playerPositionMap = playerDetailsData.reduce(
+//       (previousValue, currentValue) => ({
+//         ...previousValue,
+//         [currentValue.playerName]: currentValue.playerPosition,
+//       }),
+//       {},
+//     )
+//
+//     if (roundDetails) {
+//       result.preFlop = getUserAction(roundDetails['PREFLOP'], playerPositionMap)
+//       result.flop = getUserAction(roundDetails['FLOP'], playerPositionMap)
+//       result.turn = getUserAction(roundDetails['TURN'], playerPositionMap)
+//       result.river = getUserAction(roundDetails['RIVER'], playerPositionMap)
+//     }
+//
+//     return result
+//   }
+//
+//   function getHoleCards(cards: any, numberOfHoleCards: number) {
+//     if (!cards) {
+//       return []
+//     }
+//     return getFormattedCards(cards, numberOfHoleCards)
+//   }
+//
+//   function getPlayerDetails(playerDetails: any, numberOfHoleCards: number) {
+//     const result: any[] = []
+//
+//     if (playerDetails) {
+//       playerDetails.forEach((player) => {
+//         result.push({
+//           username: String(player.playerName),
+//           winningAmount: parseFloat(player.winAmount),
+//           winType: String(player.winType),
+//           cardFlip: Boolean(player.isCardFlip),
+//           userPosition: String(player.playerPosition),
+//           holeCards: getHoleCards(player.holeCards, numberOfHoleCards),
+//           isFold: Boolean(player.isFold),
+//           isMuck: Boolean(player.isMuck),
+//           handRank: player.handRankList.map((item) => ({ rank: item.handRank, isWin: item.isWin })),
+//           seatId: parseInt(player.seatId),
+//           startingChips: parseFloat(player.startingChips),
+//         })
+//       })
+//     }
+//
+//     return result
+//   }
+//
+//   const communityCards = getFormattedCards(hand.communityCards)
+//   const communityCardsRIT = Boolean(hand.hasRit) && hand.communityRITCards && getFormattedCards(hand.communityRITCards)
+//
+//   if (communityCardsRIT && communityCardsRIT.length < 5) {
+//     communityCardsRIT.unshift(...communityCards.slice(0, 5 - communityCardsRIT.length))
+//   }
+//
+//   const roundDetails = getRoundDetails(hand.playerActionDetailMap, hand.playerDetailsData)
+//
+//   let smallBlind = ''
+//   let bigBlind = ''
+//   roundDetails?.preFlop.forEach((user: any) => {
+//     if (user.userAction === 'SB') smallBlind = user.amount
+//     if (user.userAction === 'BB') bigBlind = user.amount
+//   })
+//
+//   const handHistory = {
+//     handId: parseInt(hand.handId),
+//     numberOfPlayers: parseInt(hand.numberOfPlayers),
+//     hasRit: Boolean(hand.hasRit),
+//     numberOfHoleCards: parseInt(hand.numberOfHoleCards),
+//     playerDetails: getPlayerDetails(hand.playerDetailsData, hand.numberOfHoleCards),
+//     roundDetails,
+//     totalPot: parseFloat(hand.totalPot),
+//     communityCards,
+//     communityCardsRIT,
+//     bigBlind,
+//     smallBlind,
+//     splashDetails: hand.splashDetails
+//   }
+//   return handHistory
+// }
 
 export const parseAPIResponseHandHistory = (handDetails: any) => {
   const { details, summary } = handDetails.hand_detail || {}
 
-  const summaryList = summary?.map((item) => {
+  const summaryList = summary?.map((item: any) => {
     return {
       userId: item.user_id,
       username: item.username,
@@ -754,7 +770,7 @@ export const parseAPIResponseHandHistory = (handDetails: any) => {
   const detailList = {}
   Object.entries({ preFlop, flop, turn, river }).forEach((item) => {
     const [key, value] = item
-    const usersAction = value?.users_action?.map((item) => {
+    const usersAction = value?.users_action?.map((item: any) => {
       return {
         action: item.action,
         bet: item.bet,

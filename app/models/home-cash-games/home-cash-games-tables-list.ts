@@ -65,6 +65,7 @@ export const HomeCashGamesTablesListModel = types
       const response = yield self.env.lobbyConnector.getCashGameTableList(gameId, gameType, coinType, bigBlind)
 
       if (response?.success) {
+        // console.log('cashGameTableList', response.list)
         self.setList(response.list)
         return response.list
       }
@@ -77,6 +78,7 @@ export const HomeCashGamesTablesListModel = types
       try {
         const response = yield Api.getTableList({ lobbyId, configId })
         const list = response?.msg?.list
+        // console.log('table list', list)
         self.setList(list)
         return list
       } catch (e) {
@@ -95,6 +97,7 @@ export const HomeCashGamesTablesListModel = types
           coinTypeId,
         })
         const list = response?.msg?.list
+        // console.log('list', JSON.stringify(list, null, 2))
         self.setList(list)
         return list
       } catch (e) {

@@ -1,6 +1,6 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
   ScrollView: {
@@ -28,12 +28,17 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ItemContainer: {
-    marginTop: 6,
-    height: 65,
-    paddingLeft: 20,
     borderBottomWidth: 1,
     borderColor: colors.palette.grey34,
-    flexDirection: 'row'
+  } as ViewStyle,
+
+  Item: {
+    flexDirection: 'row',
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    justifyContent: 'space-between',
+    minHeight: 70,
+    // backgroundColor: 'rgba(225, 255, 255, 0.3)',
   } as ViewStyle,
 
   HeaderContainer: {
@@ -57,19 +62,10 @@ export const styles = StyleSheet.create({
     alignItems: 'flex-end',
   } as ViewStyle,
 
-  ItemLeftBox: {
-    width: 122
-  } as ViewStyle,
-
   ItemRightBox: {
-    flex: 1,
-    marginRight: 12,
+    justifyContent: 'center',
     alignItems: 'flex-end',
-  } as ViewStyle,
-
-  ItemRightBoxTitleContainer: {
-    // flexDirection: 'row',
-    // justifyContent: 'space-between',
+    // backgroundColor: 'yellow'
   } as ViewStyle,
 
   CommunityCardContainer: {
@@ -103,13 +99,12 @@ export const styles = StyleSheet.create({
   ItemText: {
     fontFamily: fonts.regular,
     fontSize: 11,
-    lineHeight: 16,
     color: colors.palette.white
   } as TextStyle,
+
   ItemSelfText: {
     fontFamily: fonts.regular,
     fontSize: 11,
-    lineHeight: 16,
     color: colors.palette.yellow85
   } as TextStyle,
 
@@ -130,14 +125,12 @@ export const styles = StyleSheet.create({
   PositionText: {
     fontFamily: fonts.regular,
     fontSize: 10,
-    lineHeight: 15,
     color: colors.palette.white,
-    marginRight: 13,
-    width: 33,
-    height: 15,
-    borderRadius: 2,
+    borderRadius: 3,
     backgroundColor: colors.palette.black46,
-    textAlign: 'center'
+    textAlign: 'center',
+    paddingHorizontal: 6,
+    marginRight: 12,
   } as TextStyle,
 
   RedText: {
@@ -162,15 +155,21 @@ export const styles = StyleSheet.create({
     marginBottom: 4
   } as ViewStyle,
 
+  SplashTypeText: {
+    borderColor: colors.palette.orangeE9C,
+    borderWidth: 0.5,
+    borderRadius: 4,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    fontSize: 8,
+    color: colors.palette.yellowD9,
+    backgroundColor: colors.palette.black1C1,
+  } as TextStyle,
+
   PointText: {
     fontFamily: fonts.regular,
     fontSize: 14,
-    lineHeight: 20,
-    color: colors.palette.green78
-  } as TextStyle,
-
-  MarginTop: {
-    marginTop: 18,
+    color: colors.palette.green78,
   } as TextStyle,
 
   WinTypeText: {
@@ -265,4 +264,64 @@ export const styles = StyleSheet.create({
   EVBackground: {
     flexDirection: 'column',
   },
+
+  SplashInfoContainer: {
+    // backgroundColor: 'orange',
+    flexDirection: 'row',
+    paddingVertical: 5,
+    paddingBottom: 10,
+    paddingHorizontal: 16,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  SplashItem: {
+    // alignItems: 'center',
+  } as ViewStyle,
+
+  SplashAmount: {
+    fontSize: 14,
+    fontFamily: fonts.bold,
+    color: colors.palette.red467
+  } as TextStyle,
+
+  SplashText: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.yellowD9,
+  } as TextStyle,
+
+  OperatorText: {
+    fontSize: 14,
+    fontFamily: fonts.bold,
+    marginHorizontal: 4,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  PotAmount: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  PotText: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey050,
+  } as TextStyle,
+
+  WinAmount: {
+    fontSize: 14,
+    lineHeight: 21,
+    fontFamily: fonts.regular,
+    color: colors.palette.green8B
+  } as TextStyle,
+
+  WinHandStrength: {
+    fontSize: 10,
+    lineHeight: 18,
+    fontFamily: fonts.regular,
+    color: colors.palette.yellow85,
+  } as TextStyle,
+
 })

@@ -125,11 +125,11 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
 
       if (isAPIHandHistory) {
         // if Hand history is from api
-        const { handId } = hand
+        const { handId, gameId, tournamentTypeId } = hand
         const type = API_GAME_NAME_TYPES[gameName] || 'tournament'
-        await store.GamingHistoryStore.getHandHistoryDetail(type, handId)
-        const { detailList, summaryList } = store.GamingHistoryStore.handsData[handId]
-        hand = parseAPIHandHistory(hand, detailList, summaryList)
+        const handDetailResponse = await store.GamingHistoryStore.getHandHistoryDetail(type, handId, gameId, tournamentTypeId)
+        const { detailList, summaryList  } = handDetailResponse
+        hand = parseAPIHandHistory({ ...hand, ...handDetailResponse }, detailList, summaryList)
       } else if (isPokerShotsHandHistory) {
         hand = parseAPIResponseHandHistory(handData)
       }

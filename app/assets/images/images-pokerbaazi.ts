@@ -78,11 +78,20 @@ export const AllImages = [
   'cancel_blue_solid',
   'verified_green',
 
+  // Splash the pot
+  'splash_icon',
+  'splash_pot_icon',
+  'splash_pot',
+  'mega_splash_pot',
+  'splash_winner_popup',
+
   // Poker Table
   'table_switch_active',
   'table_switch_active_ofc',
   'table_switch_normal',
   'table_switch_normal_ofc',
+  'table_switch_normal_splash',
+  'table_switch_active_splash',
 
   // OFC Images
   'background_ofc_1',
@@ -138,7 +147,6 @@ export const AllImages = [
   'upgraded',
   'blinds_icon',
   'image_cards_hand_history_ofp',
-  'blinds_icon',
 
   // Legacy User Mobile Mandate
   'login_infographic_bg',
@@ -152,7 +160,10 @@ export const AllImages = [
   'deposit_code_background',
   'deposit_timer_background',
   'instant_withdraw_background',
-  'reverted_image'
+  'reverted_image',
+  'rupee_coin_icon',
+  'image_games_chip',
+  'image_games_tournament_entry',
 ] as const
 export type ImageType = typeof AllImages[number]
 
@@ -218,6 +229,17 @@ const getImageResource = (key: ImageType) => {
       return getSource(require('./poker-table/table-switch-normal.webp'))
     case 'table_switch_normal_ofc':
       return getSource(require('./poker-table/table-switch-normal-ofc.webp'))
+    case 'table_switch_normal_splash':
+      return getSource(require('./poker-table/table-switch-splash.webp'))
+    case 'table_switch_active_splash':
+      return getSource(require('./poker-table/table-switch-active-splash.webp'))
+
+
+    case 'splash_icon': return getSource(require('./splash-the-pot/splash-icon.webp'))
+    case 'splash_pot_icon': return getSource(require('./splash-the-pot/splash-pot-icon.webp'))
+    case 'splash_pot': return getSource(require('./splash-the-pot/splash-pot.webp'))
+    case 'mega_splash_pot': return getSource(require('./splash-the-pot/mega-splash-pot.webp'))
+    case 'splash_winner_popup': return getSource(require('./splash-the-pot/splash-winner-popup.webp'))
 
     case 'background_ofc_1':
       return getSource(require('./ofc/background-ofc-1.webp'))
@@ -383,6 +405,10 @@ const getImageResource = (key: ImageType) => {
     case 'deposit_code_background': return getSource(require('./others/deposit-code-background.webp'))
     case 'deposit_timer_background': return getSource(require('./others/deposit-timer-background.webp'))
     case 'reverted_image': return getSource(require('./others/reverted-image.png'))
+    case 'rupee_coin_icon': return getSource(require('./others/rupee-coin-icon.webp'))
+    case 'image_games_chip': return getSource(require('../../screens/home-tourney-details/assets/games-chip.webp'))
+    case 'image_games_tournament_entry': return getSource(require('../../assets/images/others/tournament-entry-icon.webp'))
+
     default:
       return null
   }

@@ -124,11 +124,13 @@ export const useGameEvents = (points: PlayerPoints, blocks: any, controller: Con
 
     try {
       Logger.log(`Handplayer Frontend - Event - ${event} shouldAnimate - ${shouldAnimate} params - ${JSON.stringify(params)} `)
-
       if (event === 'table-init') {
         tableInit(params, onCatch)
       } else if (event === 'table-reset') {
+
         chipsRef.current = []
+        blocks.bankChips?.current?.resetSplashPotAmount()
+        blocks.splashThePot?.current?.hide()
 
         Promise.all([
           blocks.dealer?.current?.getByIndex()?.hide(shouldAnimate),
@@ -301,6 +303,12 @@ export const useGameEvents = (points: PlayerPoints, blocks: any, controller: Con
               ?.show(shouldAnimate, winner.seatId, formattedProfit, winner.isWinTheButton)
           }),
         )?.catch(onCatch)
+      } else if (event === 'table-splash-the-pot-show') {
+          if(params.splashDropAmount) {
+            const splashPotAmount = getFormattedBalance(params.splashDropAmount)
+            blocks.bankChips?.current?.updateSplashPotAmount(splashPotAmount)
+          }
+        blocks.splashThePot.current?.show(params)
       } else if (event === 'table-win-type-show') {
         Promise.all(
           params.winTypeInfo.map(async (user) => {

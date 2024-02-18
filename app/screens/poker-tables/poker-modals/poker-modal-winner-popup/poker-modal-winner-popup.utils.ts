@@ -3,6 +3,7 @@ import { SNACKBAR_STATUS, SnackbarStatus, ToasterPriority } from '@constants'
 import { AndroidUtils, Camera, Device, trackEventCleverTap } from '@utils'
 import { captureRef } from 'react-native-view-shot'
 import RNShare from 'react-native-share'
+import { StoreRef } from '@models'
 
 export const PokerModalWinnerPopupUtils = {
   showDownloadSuccess: (toasterStore) => {
@@ -38,11 +39,12 @@ export const PokerModalWinnerPopupUtils = {
     return uri
   },
 
-  download: async (store, viewShotRef, event) => {
+  download: async (store, viewShotRef, event, eventData = {}) => {
     try {
       trackEventCleverTap(event,
         store.AuthStore, {
-          action: 'saved'
+          action: 'saved',
+          ...eventData,
         }
       )
 
@@ -68,21 +70,20 @@ export const PokerModalWinnerPopupUtils = {
     }
   },
 
-  share: async (store, viewShotRef, event, message) => {
+  share: async (message, viewShotRef, event, eventData = {}) => {
     try {
-      trackEventCleverTap(event,
-        store.AuthStore, {
-          action: 'shared'
-        }
-      )
-      const uri = await PokerModalWinnerPopupUtils.captureViewShot(viewShotRef)
-      if (uri) {
+      if(event) {
+        trackEventCleverTap(event, StoreRef.store.AuthStore, { action: 'shared', ...eventData })
+      }
+
+      const uri = viewShotRef ? await PokerModalWinnerPopupUtils.captureViewShot(viewShotRef) : undefined
+      if (uri || message) {
         const shareData = {
           url: uri,
-          message: Device.isIOS ? null : message,
+          message: (Device.isIOS && uri) ? null : message,
           title: 'PokerBaazi.com',
           subject: 'PokerBaazi Winner',
-          type: 'image/jpeg',
+          type: uri ? 'image/jpeg' : undefined,
         }
         await RNShare.open(shareData)
       }

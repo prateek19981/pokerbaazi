@@ -8,10 +8,10 @@ export const styles = StyleSheet.create({
   },
 
   CashRoyaleBackground: {
-    marginTop: 4,
-    height: 16,
-    paddingHorizontal: 12,
-    borderRadius: 100,
+    marginTop: 4 * Device.tableScale,
+    height: 16 * Device.tableScale,
+    paddingHorizontal: 12 * Device.tableScale,
+    borderRadius: 100 * Device.tableScale,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.palette.black10,
@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
 
   promotionName: {
     color: colors.palette.yellow3D,
-    fontSize: 10,
+    fontSize: 10 * Device.tableScale,
     fontFamily: fonts.regular,
     opacity: 0.5,
   },
@@ -36,13 +36,13 @@ export const styles = StyleSheet.create({
 
   RankAndTotalPaidText: {
     color: colors.palette.whiteA1,
-    fontSize: 10,
+    fontSize: 10 * Device.tableScale,
     fontFamily: fonts.regular,
   },
 
   Rank: {
     color: colors.palette.yellow89,
-    fontSize: 11.5928,
+    fontSize: 10 * Device.tableScale,
     fontFamily: fonts.regular,
   },
 })

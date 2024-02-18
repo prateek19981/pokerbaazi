@@ -1,8 +1,8 @@
-import React, { memo } from 'react'
+import React, { memo, ReactElement } from 'react'
 import { View } from 'react-native'
 
 import { CustomFastText, CustomImageBackground, IconCard } from '@components'
-import { convertNumberToCommasKLC, images, ScrollView } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, images, ScrollView } from '@utils'
 import { useStores } from '@models'
 
 import { styles } from './hand-summary.style'
@@ -18,7 +18,7 @@ export interface HandSummaryProps {
 
 const HoleCards = (props) => {
   const { holeCards } = props
-  const cards = []
+  const cards: ReactElement[] = []
   for (let i = 0; i < holeCards.length; i++) {
     cards.push(<IconCard key={`key${i}`} cardType={holeCards[i]} style={[styles.cardIcon, styles.AbsolutePosition, { left: i * 15, }]} />)
   }
@@ -32,7 +32,7 @@ const HoleCards = (props) => {
 export const HandSummary = memo((props: HandSummaryProps) => {
   const { data, handIndex } = props
   const store = useStores()
-  const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [], bigBlind = data.gameBigBlind || 1 } = data.handHistory[handIndex] || { }
+  const { communityCards = [], communityCardsRIT = [], totalPot = 0, playerDetails = [], splashDetails = [], bigBlind = data?.gameBigBlind || 1 } = data?.handHistory[handIndex || 0] || { }
 
   return (
     <ScrollView style={styles.ScrollView}>
@@ -65,21 +65,44 @@ export const HandSummary = memo((props: HandSummaryProps) => {
         const isSelf = item.username === store.AuthStore.userNickname
         return (
           <View key={item.username} style={styles.ItemContainer}>
-            <View style={styles.ItemLeftBox} >
-              <View style={styles.PlayerNameContainer}>
-                <CustomFastText style={styles.PositionText}>{item.userPosition}</CustomFastText>
-
-                <CustomFastText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</CustomFastText>
+            <View style={styles.Item}>
+              <View>
+                <View style={styles.PlayerNameContainer}>
+                  <CustomFastText style={styles.PositionText}>{item.userPosition}</CustomFastText>
+                  <CustomFastText numberOfLines={1} style={isSelf ? styles.ItemSelfText : styles.ItemText}>{item.username}</CustomFastText>
+                </View>
+                <HoleCards holeCards={item.holeCards} />
               </View>
-              <HoleCards holeCards={item.holeCards} />
+              <View style={styles.ItemRightBox}>
+                {item?.evChopDetails?.isAvailed && <CustomImageBackground source={images['image_ev_used_bg']} style={styles.EVBorder} resizeMode={'contain'}><CustomFastText style={styles.EVText}>EV Used</CustomFastText></CustomImageBackground>}
+                {item?.splashDetails?.splashDropAmount ? <CustomFastText style={styles.SplashTypeText}>{`${splashDetails?.isMegaSplash ? `Mega ` : ``}Splash`}</CustomFastText> : <>
+                  <CustomFastText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText]}>
+                    {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})
+                  </CustomFastText>
+                  <HandText item={item} />
+                </>}
+              </View>
             </View>
-            <View style={styles.ItemRightBox}>
-              {item?.evChopDetails?.isAvailed && <CustomImageBackground source={images['image_ev_used_bg']} style={styles.EVBorder} contentFit={'contain'}><CustomFastText style={styles.EVText}>EV Used</CustomFastText></CustomImageBackground>}
-              <CustomFastText style={[styles.PointText, item.winningAmount < 0 ? styles.RedText : styles.GreenText, item?.evChopDetails?.isAvailed ? {} : styles.MarginTop]}>
-                {`${item.winningAmount > 0 ? '+' : ''}`}{convertNumberToCommasKLC(item.winningAmount, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})
-              </CustomFastText>
-              <HandText item={item} />
-            </View>
+            {item?.splashDetails?.splashDropAmount ? <View style={styles.SplashInfoContainer}>
+              <View style={styles.SplashItem}>
+                <CustomFastText style={styles.SplashAmount}>{addCommasToNumber(item?.splashDetails?.splashDropAmount)}</CustomFastText>
+                <CustomFastText style={styles.SplashText}>{`${splashDetails?.isMegaSplash ? `Mega ` : ``}Splash`}</CustomFastText>
+              </View>
+              <CustomFastText style={styles.OperatorText}>+</CustomFastText>
+              <View style={styles.SplashItem}>
+                <CustomFastText style={styles.PotAmount}>{addCommasToNumber(item?.splashDetails?.nonSplashAmount)}</CustomFastText>
+                <CustomFastText style={styles.PotText}>Pot</CustomFastText>
+              </View>
+              <CustomFastText style={styles.OperatorText}>=</CustomFastText>
+              <View style={styles.SplashItem}>
+                <CustomFastText style={[styles.WinAmount, item.winningAmount < 0 && styles.RedText]}>
+                  {`${item.winningAmount > 0 ? '+' : ''}${convertNumberToCommasKLC(item.winningAmount, true, false, false)}\n(${PokerGameUtils.getFormattedGameBalance(item.winningAmount, bigBlind, true)})`}
+                </CustomFastText>
+                {item?.handRank?.map((hand: any, index) => (
+                  <CustomFastText key={`${hand.rank}-${index}`} style={[styles.WinHandStrength, !hand.isWin && styles.LoseTypeText]}>{hand.rank}</CustomFastText>
+                ))}
+              </View>
+            </View> : null}
           </View>
         )
       })}

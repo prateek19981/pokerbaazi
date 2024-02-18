@@ -4,8 +4,8 @@ import { observer } from 'mobx-react-lite'
 
 import { useTheme } from '@theme'
 import { useStores } from '@models'
-import { convertNumberToCommasKLC, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
-import { CustomShadowedView, CustomText, CustomTouchableOpacity, Icon, OverlapCardHolder } from '@components'
+import { addCommasToNumber, convertNumberToCommasKLC, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { CustomFastText, CustomShadowedView, CustomText, CustomTouchableOpacity, CustomView, Icon, OverlapCardHolder } from '@components'
 
 import { makeStyles } from './summary.styles'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
@@ -17,7 +17,7 @@ const HandRecord = props => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false, bigBlind, evUsed } = props
+  const { playerCards, position, username, userId, winLoss, winType, isMuckEnabled, rit = false, lastItem = false, bigBlind, evUsed, splashDropped, megaSplashDropped, splashAmount, splashPotAmount } = props
   const isWinning = winLoss > 0
   const store = useStores()
 
@@ -50,20 +50,22 @@ const HandRecord = props => {
       <View style={[styles.CardContainer, rit && { ...styles.RITCard, ...(lastItem && styles.RITLastCard) }]}>
         <View style={styles.HeaderContainer}>
           <View style={styles.HeaderLeft}>
-        <View style={styles.ActionTextContainer}>
-            <CustomText style={styles.ActionText}>{position}</CustomText>
+          <View style={styles.ActionTextContainer}>
+              <CustomText style={styles.ActionText}>{position}</CustomText>
+            </View>
+            <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePlayerInfo}>
+              <CustomText style={styles.HeaderText}>{username}</CustomText>
+            </CustomTouchableOpacity>
           </View>
-          <CustomTouchableOpacity disabled={!(userId && username)} onPress={handlePlayerInfo}>
-            <CustomText style={styles.HeaderText}>{username}</CustomText>
-          </CustomTouchableOpacity>
-        </View>
-        {evUsed && <View style={styles.EVBadge}>
-            <CustomText style={styles.EVUsed}>EV Used</CustomText>
-        </View>}
+          {evUsed && <View style={styles.EVBadge}>
+              <CustomText style={styles.EVUsed}>EV Used</CustomText>
+          </View>}
         </View>
         <View style={styles.BodyContainer}>
           <OverlapCardHolder cards={[playerCards]} />
-          <View style={styles.AmountWinContainer}>
+          {splashAmount ? <CustomView style={styles.SplashTextHeaderContainer}>
+            <CustomFastText style={styles.SplashTextHeader}>{`${megaSplashDropped ? `Mega ` : ``}Splash`}</CustomFastText>
+          </CustomView> : <View style={styles.AmountWinContainer}>
             <View style={styles.AmountTextContainer}>
               <CustomText style={[styles.AmountText, !isWinning && styles.AmountTextLoss]}>
                 {convertNumberToCommasKLC(winLoss, true)}
@@ -74,8 +76,30 @@ const HandRecord = props => {
               <Icon name={isWinning ? 'profit' : 'loss'} color={isWinning ? colors.palette.green04A : colors.palette.redA00} style={styles.Icon}/>
             </View>
             <CustomText style={styles.PositionText}>{getWinType()}</CustomText>
-          </View>
+          </View>}
         </View>
+        {splashAmount ? <View style={styles.SplashInfoContainer}>
+          <View style={styles.SplashItem}>
+            <CustomFastText style={styles.SplashAmount}>{addCommasToNumber(splashAmount)}</CustomFastText>
+            <CustomFastText style={styles.SplashText}>{`${megaSplashDropped ? `Mega ` : ``}Splash`}</CustomFastText>
+          </View>
+          <View style={styles.Operator}>
+            <CustomFastText style={styles.OperatorText}>+</CustomFastText>
+          </View>
+          <View style={styles.SplashItem}>
+            <CustomFastText style={styles.PotAmount}>{addCommasToNumber(splashPotAmount)}</CustomFastText>
+            <CustomFastText style={styles.PotText}>Pot</CustomFastText>
+          </View>
+          <View style={styles.Operator}>
+            <CustomFastText style={styles.OperatorText}>=</CustomFastText>
+          </View>
+          <View style={styles.SplashItem}>
+            <CustomFastText style={[styles.WinAmount, winLoss < 0 && styles.RedText]}>{`${winLoss > 0 ? '+' : ''}`}{convertNumberToCommasKLC(winLoss, true, false, false)} ({PokerGameUtils.getFormattedGameBalance(winLoss, bigBlind, true)})</CustomFastText>
+            {winType ?
+              <CustomFastText style={[styles.WinHandStrength, winLoss < 0 && styles.LoseTypeText]}>{getWinType()}</CustomFastText>
+            : null}
+          </View>
+        </View> : null}
       </View>
     </CustomShadowedView>
   )

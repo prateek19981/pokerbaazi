@@ -51,6 +51,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     flexDirection: 'row',
   } as ViewStyle,
 
+  ActionButtonContainer: {
+    padding: 8,
+    backgroundColor: colors.palette.brown32,
+    borderRadius: 4,
+  } as ViewStyle,
+
+  ActionButtonText: {
+    fontSize: 10 * Device.tableScale,
+    color: colors.palette.white,
+    fontFamily: fonts.regular,
+  } as TextStyle,
+
   Title: {
     fontFamily: fonts.semibold,
     fontSize: 15,

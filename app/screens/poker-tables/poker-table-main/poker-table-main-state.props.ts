@@ -17,6 +17,21 @@ export interface EvChopDetailsData {
   amountWon?: number
 }
 
+export interface PlayerSplashDetails {
+  splashDropAmount: number
+  splashCollectionAmount: number
+  nonSplashAmount: number
+}
+
+export interface HandSplashDetails {
+  splashDropAmount: number
+  splashCollectionAmount: number
+  isSplashDrop: boolean
+  isSplashIllusion: boolean
+  isMegaSplash: boolean
+  isSuperMegaSplash: boolean
+}
+
 export interface PokerTableHandHistoryPlayerDetails {
   username: string,
   winType: string,
@@ -26,6 +41,8 @@ export interface PokerTableHandHistoryPlayerDetails {
   cardFlip: boolean,
   winningAmount: number,
   evChopDetails?: EvChopDetailsData
+  splashDetails?: PlayerSplashDetails
+  handRank?: string[]
 }
 
 export interface PokerTableHandHistoryUserAction {
@@ -57,6 +74,7 @@ export interface PokerTableHandHistoryItemModel {
   smallBlind?: number
   totalEVChop?: number
   showEvChop?: boolean
+  splashDetails?: HandSplashDetails
 }
 
 export interface PokerTableUserNoteModel {
@@ -400,4 +418,6 @@ export interface PokerTableState {
   removeChips: boolean
 
   isTutorial: boolean
+
+  isSplashThePotEnabled: boolean
 }

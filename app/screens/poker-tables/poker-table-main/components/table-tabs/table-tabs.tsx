@@ -2,20 +2,29 @@ import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle,
 import { ActivityIndicator, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 
-import { CustomFastText, CustomImage, CustomImageBackground, CustomTouchableOpacity, Icon, IconCard } from '@components'
+import { CustomFastText, CustomImage, CustomImageBackground, CustomLottieView, CustomTouchableOpacity, Icon, IconCard } from '@components'
 import { images } from '@utils'
 import { colors } from '@theme'
 import { GAME_ID, GameVariantsShort, LOBBY_ID } from '@constants'
 import { useStores } from '@models'
-import { CardType, getImage } from '@assets'
+import { CardType, getImage, Lotties } from '@assets'
 
 import { styles } from './table-tabs.styles'
+
+export enum SPLASH_TAB_TYPE {
+  NONE = 0,
+  DROPPING = 1,
+  DROPPED = 2,
+}
+
+const IS_SPLASH: SPLASH_TAB_TYPE[] = [SPLASH_TAB_TYPE.DROPPING, SPLASH_TAB_TYPE.DROPPED]
 
 export interface TableTabsRef {
   setTabTimer: (index: number, time: string | number) => void
   hideTabTimer: (index: number) => void
   showTabCards: (index: number, cards: string[]) => void
   hideTabCards: (index: number) => void
+  updateSplashTab: (index: number, splashType: SPLASH_TAB_TYPE) => void
   updateTotalPotAmount: (index: number, totalPotAmount: string, hidePot?: boolean) => void
 }
 
@@ -32,15 +41,13 @@ const convertAmountToNonBB = (amount: string) => {
   }
 }
 
-const getTableTabImage = (isActive: boolean, isOFC: boolean) => {
-  if (isActive && isOFC) {
-    return getImage('table_switch_active_ofc')
-  } else if (isActive && !isOFC) {
-    return getImage('table_switch_active')
-  } else if (!isActive && isOFC) {
-    return getImage('table_switch_normal_ofc')
-  } else if (!isActive && !isOFC) {
-    return getImage('table_switch_normal')
+const getTableTabImage = (isActive: boolean, isOFC: boolean, isSplash: boolean) => {
+  if (isOFC) {
+    return isActive ? getImage('table_switch_active_ofc') : getImage('table_switch_normal_ofc')
+  } else if (isSplash) {
+    return isActive ? getImage('table_switch_active_splash') : getImage('table_switch_normal_splash')
+  } else {
+    return isActive ? getImage('table_switch_active') : getImage('table_switch_normal')
   }
 }
 
@@ -59,6 +66,7 @@ export const TableTabs = observer(
     const [cards, setCards] = useState<string[][]>([])
     const [pots, setPots] = useState<string[]>([])
     const [turnTimers, setTurnTimers] = useState<string[]>([])
+    const [splashTabs, setSplashTabs] = useState<number[]>([])
 
     const hideTabTimer = useCallback((index: number) => {
       if (turnTimers[index] !== '') {
@@ -99,32 +107,49 @@ export const TableTabs = observer(
       }
     }, [pots])
 
+    const updateSplashTab = useCallback((index: number, splashType: SPLASH_TAB_TYPE) => {
+      if (splashTabs[index] !== splashType) {
+        splashTabs[index] = splashType
+        setSplashTabs([...splashTabs])
+      }
+    }, [splashTabs])
+
     useImperativeHandle(ref, () => ({
       hideTabTimer,
       setTabTimer,
       showTabCards,
       hideTabCards,
       updateTotalPotAmount,
+      updateSplashTab,
     }))
+
+    console.log("TableTabs ==> Render", { splashTabs })
 
     return (
       <View style={styles.TableTabs}>
         {store.PokerTables.openTables?.map((table: any, index: number) => {
           const isActive = String(table.id) === String(store.PokerTables.activeTable?.id)
+          const isSplash = IS_SPLASH.includes(splashTabs[index])
+          const tabImageSource = getTableTabImage(isActive, table?.isOFC, isSplash)
+          console.log({tabImageSource})
           return (
             <CustomTouchableOpacity onPress={() => onTabPress?.(index)} key={table.id}>
               <CustomImageBackground
                 style={styles.PokerTableTabsButtonImage}
-                source={getTableTabImage(isActive, table?.isOFC)}
+                source={tabImageSource}
                 contentFit={'contain'}
               >
                 {table.lobbyId === LOBBY_ID.OPEN_FACE ? null : (
                   <>
-                    {!cards[index]?.length ? (
-                      <CustomFastText style={styles.PokerTableTabsButtonTitle}>
-                        {GameVariantsShort[table?.gameId || 1]?.toUpperCase() || ''}
-                      </CustomFastText>
-                    ) : (
+                    {!cards[index]?.length ?
+                      isSplash
+                        ? <CustomLottieView style={styles.TeaseLottie} source={Lotties.SplashPotTease} autoPlay={true} loop={false} resizeMode={'contain'} />
+                        : (
+                          <CustomFastText style={styles.PokerTableTabsButtonTitle}>
+                            {GameVariantsShort[table?.gameId || 1]?.toUpperCase() || ''}
+                          </CustomFastText>
+                        )
+                      : (
                       <View style={styles.TabCardsContainer} pointerEvents={'none'}>
                         {cards[index].map((item, cardIndex) => (
                           <IconCard
@@ -169,7 +194,7 @@ export const TableTabs = observer(
           <CustomTouchableOpacity onPress={onJoinSimilarPress}>
             <CustomImageBackground
               style={styles.PokerTableTabsButtonImage}
-              source={getTableTabImage(false, false)}
+              source={getTableTabImage(false, false, false)}
               contentFit={'contain'}
             >
               {store.PokerTables.isJoinSimilarInProgress ? (

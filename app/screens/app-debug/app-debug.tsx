@@ -31,6 +31,7 @@ enum ResetCountType {
   OFP_TIP_CT = 'ofp-tip-card-tracker',
   OFP_REWARD_VIEW = 'ofp-reward-count',
   WITHDRAW_NOTE_VIEW = 'withdraw-note-view-count',
+  STP_INFO_SHEET = 'splash-popup-count',
 }
 
 const ResetCountItems: ResetCountType[] = [
@@ -234,6 +235,13 @@ export const AppDebug = observer(() => {
       key: ResetCountType.SESSION,
       type: 'toggle',
       title: 'App Session Count',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: ResetCountType.STP_INFO_SHEET,
+      type: 'toggle',
+      title: 'Splash The Pot Sheet',
       onPress: onPressMoM3,
       value: isM0M3User
     },
@@ -654,6 +662,10 @@ export const AppDebug = observer(() => {
     store?.PokerTables?.resetPreflopExtraTimerSheetCount()
   }
 
+  const resetSplashThePotInfoSheet = () => {
+    store?.PokerTables?.resetSplashThePotInfoSheetCount()
+  }
+
   const ResetContent = ({ type }) => {
     let onPress: FunctionType | null = null
     switch (type) {
@@ -668,6 +680,9 @@ export const AppDebug = observer(() => {
         break
       case ResetCountType.RABBIT_TAP:
         onPress = resetRabbitTapEmoji
+        break
+      case ResetCountType.STP_INFO_SHEET:
+        onPress = resetSplashThePotInfoSheet
         break
       case ResetCountType.OFP_TIP_RF:
         onPress = resetOFCTipReFantasyCount

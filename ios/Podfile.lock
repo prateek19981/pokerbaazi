@@ -1066,7 +1066,7 @@ PODS:
   - nanopb/decode (2.30909.1)
   - nanopb/encode (2.30909.1)
   - NWWebSocket (0.5.4)
-  - Plotline (3.7.0)
+  - Plotline (3.7.1)
   - plotline-engage (4.4.5):
     - Plotline
     - React-Core
@@ -2869,7 +2869,7 @@ SPEC CHECKSUMS:
   MMKVCore: 158e61c8516401a9fac730288acb29e6fc19bbf9
   nanopb: d4d75c12cd1316f4a64e3c6963f879ecd4b5e0d5
   NWWebSocket: 040d22f23438cc09aaeabf537beff67699c3c76d
-  Plotline: 9c005f233af1ea60d24c4a05f22e3d1127bff84e
+  Plotline: 852b8be312a50c40ba644e7966f38a5009818b89
   plotline-engage: 1eab093f568150b5c16290f6c22639e5e523e7c9
   PromisesObjC: f5707f49cb48b9636751c5b2e7d227e43fba9f47
   PromisesSwift: 9d77319bbe72ebf6d872900551f7eeba9bce2851

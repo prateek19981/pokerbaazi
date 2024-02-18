@@ -5,11 +5,12 @@ import { ModalAnimation, ModalType, SwipeModal } from '@baazi-games/rn-component
 
 import { CustomFastText, CustomImage, CustomLottieView, CustomTouchableOpacity } from '@components'
 import { useStores } from '@models'
-import { AppHaptics, deeplinkNavigate, Device } from '@utils'
+import { AppHaptics, deeplinkNavigate, Device, GameLobbyUtils, getGameListType, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useTheme } from '@theme'
 import { Lotties } from '@assets'
 
 import { makeStyles } from './notification.style'
+import { GameVariants, LOBBY_LIST_TYPE } from '@constants'
 
 export type NotificationDataType = {
   messageId: string,
@@ -30,7 +31,7 @@ const CustomBlurView = Device.isIOS ? BlurView : View
 export const Notification = (props: NotificationProps) => {
 
   const { notificationData } = props
-  const { messageId, title, description, imageUrl, duration = 3000, redirectionData, numberOfLinesDescription = 4 } = notificationData
+  const { messageId, title, description, imageUrl, duration = 3000, redirectionData, containerStyle = {}, actionButton = '', actionButtonStyle = {}, titleStyle = {}, numberOfLinesDescription = 4 } = notificationData
 
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
@@ -59,10 +60,25 @@ export const Notification = (props: NotificationProps) => {
     timeoutRef.current = setTimeout(hide, duration)
   }, [])
 
-  const handlePress = useRef(() => {
+  const handlePress = () => {
     hide()
-    deeplinkNavigate(redirectionData)
-  }).current
+
+    if (redirectionData.isMegaSplash) {
+      const table = store.PokerTables.activeTable
+      const gameState = table?.c?.gameState
+      GameLobbyUtils.onCashGameItemPress(redirectionData, redirectionData.roomName)
+      trackEventCleverTap(TRACK_EVENTS.STP_OTHER_TABLE_NUDGE_CLICK, store.AuthStore, {
+        target_big_blind: redirectionData.bigBlind,
+        target_game_type: GameVariants[redirectionData.gameId],
+        target_list_type: LOBBY_LIST_TYPE[redirectionData.lobbyId],
+        source_big_blind: gameState.gameBigBlind,
+        source_game_type: GameVariants[gameState.gameId],
+        source_list_type: getGameListType(gameState)
+      })
+    } else {
+      deeplinkNavigate(redirectionData)
+    }
+  }
 
   if (!isVisible) {
     return null
@@ -87,15 +103,18 @@ export const Notification = (props: NotificationProps) => {
       springConfig={{ mass: 0.5 }}
     >
       <CustomBlurView style={styles.InnerContainer}>
-        <CustomTouchableOpacity activeOpacity={1} onPress={handlePress} style={styles.ContainerPress} disabled={!redirectionData}>
+        <CustomTouchableOpacity activeOpacity={1} onPress={redirectionData.isMegaSplash ? () => {} : handlePress} style={[styles.ContainerPress, containerStyle]} disabled={!redirectionData}>
           {imageUrl
             ? <CustomImage source={{ uri: imageUrl }} style={styles.IconImage} />
             : <CustomLottieView source={Lotties.Bell} autoPlay={true} style={[styles.IconImage, styles.IconLottie]} loop={true}/>
           }
           <View style={styles.BodyContainer}>
-            <CustomFastText style={styles.Title} numberOfLines={1} ellipsizeMode={'tail'}>{title}</CustomFastText>
+            <CustomFastText style={[styles.Title, titleStyle]} numberOfLines={1} ellipsizeMode={'tail'}>{title}</CustomFastText>
             <CustomFastText style={styles.Body} numberOfLines={Number(numberOfLinesDescription || 4) || 4} ellipsizeMode={'tail'}>{description}</CustomFastText>
           </View>
+          {actionButton !== '' && <CustomTouchableOpacity activeOpacity={1} onPress={handlePress} style={[styles.ActionButtonContainer, actionButtonStyle]}>
+            <CustomFastText style={styles.ActionButtonText}>{actionButton}</CustomFastText>
+          </CustomTouchableOpacity>}
         </CustomTouchableOpacity>
       </CustomBlurView>
     </SwipeModal>

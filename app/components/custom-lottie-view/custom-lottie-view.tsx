@@ -24,7 +24,7 @@ export const CustomLottieViewComponent = forwardRef((props: CustomLottieViewProp
   const lottieViewRef = useRef<LottieView>(null)
 
   const setSource = useRef((customSource: SourceType) => {
-    if (typeof customSource === 'number') {
+    if (typeof customSource === 'number' || customSource.uri) {
       lottieViewRef.current?.setSourceDotLottie(customSource)
     } else if (typeof customSource === 'object') {
       lottieViewRef.current?.setSourceJson(JSON.stringify(customSource))

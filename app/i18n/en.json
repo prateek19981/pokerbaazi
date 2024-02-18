@@ -537,6 +537,8 @@
     "handsPlayed": "Hands Played",
     "statsOnlyForCurrentSeatedPlayers": "Stats only for current seated players",
     "noStatsAvailable": "No Stats Available",
+    "splashAmount": "Splash Amount",
+    "splashDropCount": "Drop Count",
     "typePlayerNotes": "Type here for player notes",
     "freeTrial": "*1 Month Free Trial",
     "colorTagPlayer": "You can color tag this player",
@@ -579,7 +581,11 @@
     "bbcShowdownHandsHeader": "Showdown Counter",
     "currentStack": "Current stack",
     "offloadStack": "Stack after offload",
-    "offloadNote": "₹__OFFLOAD_AMOUNT__ chips will be removed from your current stack and will be credited to your wallet"
+    "offloadNote": "₹__OFFLOAD_AMOUNT__ chips will be removed from your current stack and will be credited to your wallet",
+    "splashThePotNote": "Hands to be ‘Splashed’ and the splash rewards are selected using our Random Number Generator (RNG).",
+    "splashThePotHeader": "Introducing Splash the Pot",
+    "splashThePotRule1": "Splash the Pot is a unique game feature that drops money directly onto your cash game table!",
+    "splashThePotRule2": "Random hands across all Cash Games stakes are selected and the Pots are boosted at the start of the hand with real money, in real-time! Splashes can range from 5BB to a whopping 1000BB."
   },
 
   "privateTable": {
@@ -1323,5 +1329,20 @@
     "yes": "Yes",
     "no": "No",
     "uploadingDocs": "Uploading documents"
+  },
+  "splashThePot": {
+    "splashThePotTitle": "Splash the POT",
+    "referShareTitle": "Play Poker on PokerBaazi",
+    "referShareMessageWhatsApp": "Hey! Come join me on India's No.1 online poker platform, PokerBaazi. Why? Here's why: 1. Best Poker App in the country. 2. Instant Withdrawals. 3. Free Entry Tournaments worth 25 Lac every month. Start your poker journey by using my referral code *__REFERRAL_CODE__*. Download the app from here: __LINK__",
+    "referShareMySplashWinnings": "I just hit a 'Splashed Pot' on PokerBaazi! Check out the winning hand action in this video. 🔥 Join PokerBaazi now for an exhilarating poker experience. __DOWNLOAD_LINK__",
+    "referShareGlobalSplashWinnings": "Checkout this 'Splashed Pot' on PokerBaazi! Watch the epic winning hand in this video. 🔥 Dive into the action with PokerBaazi for the ultimate poker thrill. __DOWNLOAD_LINK__",
+    "referLinkTitle": "Play Poker on PokerBaazi",
+    "referLinkDescription": "I'm playing poker on PokerBaazi! Do you have what it takes to beat me? Join the game with my code __REFERRAL_CODE__. I'll see you at the felts!",
+    "branchShareReferFeature": "share",
+    "branchShareReferGenericChannel": "social-media",
+    "branchShareReferDesktopUrl": "https://www.pokerbaazi.com/promotions",
+    "branchShareReferCampaign": "refer-a-friend-share-invite-code-app",
+    "whatsAppShareUrl": "whatsapp://send?text=",
+    "twitterShareUrl": "https://twitter.com/intent/tweet?",
   }
 }

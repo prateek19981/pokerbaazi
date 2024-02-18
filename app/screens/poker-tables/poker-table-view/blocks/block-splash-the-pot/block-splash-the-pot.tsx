@@ -1,0 +1,117 @@
+import { AudioPlayer, getGameListType, TRACK_EVENTS, trackEventCleverTap } from '@utils'
+import React, { forwardRef, Ref, useImperativeHandle, useRef, useState } from 'react'
+import { SPLASH_TAB_TYPE } from '../../../poker-table-main/components'
+import { BlockSplashThePotComponentRef, BlockSplashThePotProps, BlockSplashThePotRef, SplashDropParams } from './block-splash-the-pot.props'
+import { SplashAnimation, SplashAnimationRef } from './components/splash-animation/splash-animation'
+import { ISplashPlaceholderRef, SplashPlaceholder } from './components/splash-placeholder'
+import { StoreRef } from '@models'
+import { GameVariants } from '@constants'
+
+export const TimelineConstants = {
+  ResetSplash: 100,
+  ThrowShow: 200,
+  SplashShrink: 250,
+  ThrowTravel: 500,
+  TeaseSplash: 1500
+}
+
+export const BlockSplashThePotComponent = forwardRef((props: BlockSplashThePotProps, ref: Ref<BlockSplashThePotComponentRef>) => {
+  const { table, points, sharedComponents } = props
+
+  const splashAnimationRef = useRef<SplashAnimationRef>(null)
+  const splashPlaceholderRef = useRef<ISplashPlaceholderRef>(null)
+
+  const reset = useRef(() => {
+    splashAnimationRef.current?.reset()
+    AudioPlayer.stopAudio('splashMegaLottie')
+    AudioPlayer.stopAudio('splashNormalLottie')
+    // AudioPlayer.stopAudio('splashMegaWinner')
+    // AudioPlayer.stopAudio('splashNormalWinner')
+    splashPlaceholderRef.current?.setIsVisible(true)
+  }).current
+
+  const showSplashAnimation = useRef((splashDrop: SplashDropParams, animate: boolean) => {
+    reset()
+    splashAnimationRef.current?.showSplashAnimation(splashDrop, animate)
+    if (splashDrop.amount && table?.tableIndex >= 0) {
+      setTimeout(() => {
+        sharedComponents?.tableTabs?.current?.updateSplashTab(table.tableIndex, SPLASH_TAB_TYPE.DROPPING)
+      }, 3000)
+    }
+  }).current
+
+  const showSplashWinnerAnimation = useRef((winnerSeatIds: number[] = []) => {
+    splashAnimationRef.current?.showSplashWinnerAnimation(winnerSeatIds)
+  }).current
+
+  const onSplashAnimationStarted = useRef(() => {
+    splashPlaceholderRef.current?.setIsVisible(false)
+  }).current
+
+  const handleSplashStatsOpen = useRef(() => {
+    sharedComponents.splashStats?.current?.show()
+    const gameState = table?.c?.gameState
+    trackEventCleverTap(TRACK_EVENTS.STP_ICON_CLICKED, StoreRef.store?.AuthStore, {
+      list_type: getGameListType(gameState),
+      game_type: GameVariants[table?.gameId],
+      big_blind: gameState?.gameBigBlind,
+    })
+  }).current
+
+  useImperativeHandle(ref, () => ({
+    reset,
+    showSplashAnimation,
+    showSplashWinnerAnimation,
+  }))
+
+  return (
+    <>
+      <SplashPlaceholder ref={splashPlaceholderRef} handleSplashStatsOpen={handleSplashStatsOpen} />
+      <SplashAnimation
+        ref={splashAnimationRef}
+        onSplashAnimationStarted={onSplashAnimationStarted}
+        table={table}
+        points={points}
+        reset={reset}
+      />
+    </>
+  )
+})
+
+export const BlockSplashThePot = forwardRef((props: BlockSplashThePotProps, ref: Ref<BlockSplashThePotRef>) => {
+  const splashThePotRef = useRef<BlockSplashThePotRef>(null)
+
+  const { table, points, sharedComponents, blocksNotInitialized } = props
+
+  const [isSplashEnabledOnTable, setIsSplashEnabledOnTable] = useState<boolean>(false)
+
+  const show = useRef(() => {
+    setIsSplashEnabledOnTable(true)
+  }).current
+
+  const hide = useRef(() => {
+    setIsSplashEnabledOnTable(false)
+  }).current
+
+  useImperativeHandle(ref, () => ({
+    show,
+    hide,
+    reset: () => splashThePotRef.current?.reset(),
+    showSplashAnimation: (params, animate) => splashThePotRef.current?.showSplashAnimation(params, animate),
+    showSplashWinnerAnimation: (params) => splashThePotRef.current?.showSplashWinnerAnimation(params),
+  }))
+
+  if (!isSplashEnabledOnTable) {
+    return null
+  }
+
+  return (
+    <BlockSplashThePotComponent
+      ref={splashThePotRef}
+      table={table}
+      points={points}
+      blocksNotInitialized={blocksNotInitialized}
+      sharedComponents={sharedComponents}
+    />
+  )
+})

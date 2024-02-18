@@ -167,7 +167,11 @@ export const Z_INDEX_BLOCKS = {
 
   COMMON_BUTTON: 15,
 
-  COMMON_MODAL: 21
+  COMMON_MODAL: 21,
+
+  SPLASH_THE_POT: 22,
+
+  SPLASH_THE_POT_DROPPED: 3.5,
 }
 
 export const Z_INDEX_MODALS = {

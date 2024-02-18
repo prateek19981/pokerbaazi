@@ -37,10 +37,14 @@ export const pokerTableColors = {
   modalHeaderBackgroundColorV2: palette.black181F,
   modalHeaderTextColorV2: palette.greyF2,
   modalContentBackgroundColorV2: palette.black212A,
+  modalListHeaderBackgroundColorV2: palette.black181C,
+  modalListSeparatorColorV2: palette.white008,
+  modalListBorderColorV2: palette.white004,
   modalContentTextColorV2: palette.greyBDB,
   modalContentAlternateTextColorV2: palette.greyF2,
   modalSeparatorColorV2: palette.whiteT08,
   modalContentHighlightBackgroundColorV2: palette.black1B,
   modalContentHighlightBorderColorV2: palette.blue100,
-
+  sideDrawerHeaderBackgroundColorV2: palette.black252,
+  sideDrawerBackgroundColorV2: palette.black0E1,
 }

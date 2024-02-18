@@ -31,7 +31,7 @@ import { Logger, PubSubService, PUSHER_EVENT_CONSTANTS } from '@services'
 
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { SharedComponentsRef } from '../../../poker-table-main/import/use-game-shared-components'
-import { styles } from './table-leaderboard-button.styles'
+import { LEADERBOARD_ICON_SIZE, styles } from './table-leaderboard-button.styles'
 
 interface TableTopUpProps {
   table: PokerTableView
@@ -252,7 +252,7 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
           {leaderboardData?.leaderboardId ? (
             <CircularProgress
               ref={circleRef}
-              size={20}
+              size={Math.round(LEADERBOARD_ICON_SIZE / 2)}
               width={3}
               maxValue={100}
               style={styles.CircleProgress}
@@ -261,7 +261,7 @@ export const TableLeaderboardButton = observer((props:TableTopUpProps) => {
               defaultDuration={0}
             />
           ) : null}
-          <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} height={22} width={22} />
+          <CustomImage source={images['image_table_leaderboard_icon']} style={styles.LeaderboardIcon} />
           {leaderboardData?.leaderboardId && remainingTimeLabel ? (
             <Animated.View style={[styles.timeContainer, animatedStyling]}>
               <CustomLinearGradient style={styles.timeInnerContainer} colors={['#1488CC', '#2B32B2']} useAngle={true} angle={90}>

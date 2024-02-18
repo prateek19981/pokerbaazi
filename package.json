@@ -43,11 +43,11 @@
     "react-native-gesture-handler": "$react-native-gesture-handler"
   },
   "dependencies": {
-    "@baazi-games/connector-services": "0.0.39",
-    "@baazi-games/js-api-services": "0.1.108",
+    "@baazi-games/connector-services": "0.0.40",
+    "@baazi-games/js-api-services": "0.1.109",
     "@baazi-games/js-common-utils": "0.2.35",
     "@baazi-games/poker-rush": "0.0.10",
-    "@baazi-games/rn-components-swipe-modal": "0.2.9",
+    "@baazi-games/rn-components-swipe-modal": "0.2.10",
     "@baazi-games/rn-services-logger": "0.1.9",
     "@baazi-games/rn-services-updater": "0.3.1",
     "@baazi-games/rn-utils-anchor-point": "0.1.2",

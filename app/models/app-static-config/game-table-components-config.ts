@@ -18,6 +18,7 @@ export const gameTableComponentsConfig = {
   blockWinners: true,
   blockChatsBubble: true,
   blockEmojis: true,
+  blockSplashThePot: true,
 
   // Modals
   modalUserActionMain: true,
@@ -63,6 +64,7 @@ export const gameTableComponentsConfig = {
   modalPlayerDetails: true,
   modalUserInfo: true,
   modalGameTableStats: true,
+  modalGameTableSplashStats: true,
   modalMiniTourney: true,
   modalHandHistory: true,
   modalChat: true,

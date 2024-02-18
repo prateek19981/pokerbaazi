@@ -23,8 +23,8 @@ const BlockBankChipsComponent = forwardRef((props: BlockBankChipsProps, ref: Ref
     potChipsRef.current?.updatePotChips(pots)
   }).current
 
-  const updateTotalPotAmount = useRef((amount: string) => {
-    totalPotComponentRef.current?.updateTotalPotAmount(amount)
+  const updateTotalPotAmount = useRef((amount: string, splashAmount: string = '') => {
+    totalPotComponentRef.current?.updateTotalPotAmount(amount, splashAmount)
   }).current
 
   const reset = useRef(() => {

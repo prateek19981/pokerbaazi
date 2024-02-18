@@ -298,6 +298,24 @@ export const POKER_TV_SERIES_LISTING_TABS = {
   }
 }
 
+export const SPLASH_HAND_SECTION_TABS = {
+  splashWinners: {
+    key: 'SplashWinners',
+    name: 'TAB1',
+    label: 'Splash Winners',
+  },
+  myWinnings: {
+    key: 'MyWinnings',
+    name: 'TAB2',
+    label: 'My Winnings',
+  },
+  faqs: {
+    key: 'FAQs',
+    name: 'TAB3',
+    label: 'FAQ’s',
+  }
+}
+
 export const BottomTabScreens = [
   'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerShots', POKER_TV_TABS.learn.name, POKER_TV_TABS.pokerTv.name,
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens

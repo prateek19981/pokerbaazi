@@ -3,10 +3,15 @@ import { Device } from '@utils'
 import { colors, fonts } from '@theme'
 
 export const styles = StyleSheet.create({
-  TotalPotContainer: {
+  CombinedPotContainer: {
     position: 'absolute',
     top: ((Device.tableHeight / 2) - (101 * Device.tableScale)),
-    height: 17 * Device.tableScale,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  } as ViewStyle,
+
+  TotalPotContainer: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
@@ -15,12 +20,20 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 8 * Device.tableScale
   } as ViewStyle,
 
+  SplashPotContainer: {
+    marginLeft: 4 * Device.tableScale,
+  } as ViewStyle,
+
   Pot: {
     textAlign: 'center',
     fontFamily: fonts.semibold,
     fontSize: 12 * Device.tableScale,
     lineHeight: 17 * Device.tableScale,
     color: colors.palette.blue3F,
+  } as TextStyle,
+
+  SplashPot: {
+    color: colors.palette.yellowF7,
   } as TextStyle,
 
   TotalPot: {

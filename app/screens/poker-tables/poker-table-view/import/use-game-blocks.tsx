@@ -1,6 +1,12 @@
+import { useStores } from '@models'
+import { Logger } from '@services'
+import { animateTiming, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, View, ViewStyle } from 'react-native'
 import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
+import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
+import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 
 import {
   BlockBankChips,
@@ -21,21 +27,19 @@ import {
   BlockPlayersRef,
   BlockRabbitCards,
   BlockRit,
+  BlockSplashThePot,
   BlockTimeExtra,
   BlockTimings,
   BlockTimingsRef,
   BlockUserChips,
   BlockUserChipsRef,
   BlockWinners,
+  BlockWinnersRef
 } from '../blocks'
-import { useStores } from '@models'
-import { animateTiming, Device, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { BlockSplashThePotRef } from '../blocks/block-splash-the-pot/block-splash-the-pot.props'
 
 import { DURATION_BLOCKS, Z_INDEX_BLOCKS } from '../poker-table-view.config'
 import { PlayerPoints } from './use-game-points'
-import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
-import { Logger } from '@services'
 
 const FADE_DURATION = 500
 
@@ -56,8 +60,8 @@ const styles = StyleSheet.create({
 
 })
 
-export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
-  const blocksRef = useRef(null)
+export const useGameBlocks = (table: PokerTableView | PokerTableViewNew, points: PlayerPoints, modals, sharedComponents: SharedComponentsRef) => {
+  const blocksRef = useRef<View>(null)
   const blockPlaceholderRef = useRef<BlockPlayerPlaceholderRef>(null)
 
   const blocksNotInitialized = useSharedValue(true, true)
@@ -81,7 +85,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
     player: useRef<BlockPlayersRef>(null),
     timing: useRef<BlockTimingsRef>(null),
     timeExtra: useRef(null),
-    winner: useRef(null),
+    winner: useRef<BlockWinnersRef>(null),
     dealer: useRef<BlockDealersRef>(null),
     chatBubble: useRef<BlockChatsBubbleRef>(null),
     emoji: useRef<BlockEmojisRef>(null),
@@ -90,6 +94,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
     details: useRef(null),
     rit: useRef(null),
     handStrengthMeter: useRef(null),
+    splashThePot: useRef<BlockSplashThePotRef>(null),
   }
 
   const onPlayerImagePress = useCallback((seatId, lbRank = 0) => {
@@ -127,7 +132,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
   }, [table])
 
   const onBlocksLayout = useCallback(() => {
-    blocksRef.current.measure(() => table.setBlocksReady(true))
+    blocksRef.current?.measure(() => table.setBlocksReady(true))
   }, [table])
 
   const showBlocks = useRef(() => {
@@ -188,6 +193,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
           </View>
           {(Device.isRelease || gameTableComponentsConfig.blockChatsBubble) && <BlockChatsBubble ref={blocks.chatBubble} points={points} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockEmojis) && <BlockEmojis ref={blocks.emoji} points={points} blocksNotInitialized={blocksNotInitialized}/>}
+          {(Device.isRelease || gameTableComponentsConfig.blockSplashThePot) && table.newGameEngine  && <BlockSplashThePot ref={blocks.splashThePot} points={points} blocksNotInitialized={blocksNotInitialized} table={table as PokerTableViewNew} sharedComponents={sharedComponents} />}
         </Animated.View>
       </>
     )

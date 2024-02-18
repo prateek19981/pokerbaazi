@@ -167,6 +167,8 @@ export class GameState {
 
   isSuperHoldem = false
 
+  isSplashThePotEnabled = false
+
   get currentUser(): any {
     return this.userSeats.find(user => this.userSeatId === user.seatId)
   }

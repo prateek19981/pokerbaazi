@@ -72,6 +72,7 @@ import { ofcGameConfig } from './ofc-game-config'
 import { ofcRewardsConfig } from './ofc-rewards-config'
 import { appReviewConfig } from './app-review-config'
 import { raiseABugConfig } from './raise-a-bug-config'
+import { splashThePotConfig } from './splash-the-pot-config'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -143,7 +144,8 @@ export const AppStaticConfigData = {
   homeMusicConfig,
   ofcGameConfig,
   ofcRewardsConfig,
-  raiseABugConfig
+  raiseABugConfig,
+  splashThePotConfig
 }
 
 export enum AppTheme {
@@ -265,6 +267,8 @@ const staticConfigActions = (self) => ({
         if (data.ofcRewardsConfig) self.ofcRewardsConfig = data.ofcRewardsConfig
 
         if (data.raiseABugConfig) self.raiseABugConfig = data.raiseABugConfig
+
+        if (data.splashThePotConfig) self.splashThePotConfig = data.splashThePotConfig
 
         const homeConfig = data.homeConfig
 
@@ -440,6 +444,7 @@ export const AppStaticConfigModel = types
     homeMusicConfig: types.frozen<any>(AppStaticConfigData.homeMusicConfig),
     ofcGameConfig: types.frozen<any>(AppStaticConfigData.ofcGameConfig),
     ofcRewardsConfig: types.frozen<any>(AppStaticConfigData.ofcRewardsConfig),
+    splashThePotConfig: types.frozen<any>(AppStaticConfigData.splashThePotConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

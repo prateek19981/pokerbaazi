@@ -1,6 +1,6 @@
-import { StatusBar, StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
-import { Device } from '@utils'
+import { TABS_BUTTON_POSITION } from '../../poker-table-main.styles'
 
 const CHIP_SIZE = 10
 const CHIP_HEIGHT = 14
@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
   TableTabs: {
     height: 42,
     position: 'absolute',
-    top: Device.isAndroid ? (Device.insetTop ? Device.insetTop : StatusBar.currentHeight) : Device.insetTop || 6,
+    top: TABS_BUTTON_POSITION + 4,
     left: 55,
     right: 55,
     flexDirection: 'row',
@@ -18,7 +18,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.transparent,
     zIndex: 2,
-    marginTop: 3,
   },
 
   PokerTableTabsButtonImage: {
@@ -28,7 +27,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     marginHorizontal: 2,
     paddingBottom: 6,
-  } as ViewStyle,
+  },
 
   PokerTableTabsButtonTitle: {
     color: colors.palette.whiteFF,
@@ -138,4 +137,9 @@ export const styles = StyleSheet.create({
     marginTop: -4,
     fontSize: 12,
   },
+
+  TeaseLottie: {
+    height: 30,
+    width: 30,
+  } as ViewStyle
 })

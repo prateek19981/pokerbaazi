@@ -1,18 +1,20 @@
+import { getImage } from '@assets'
+import { CustomButton, CustomFastText } from '@components'
+import { useStores } from '@models'
+import { ErrorHandler, randomNumberGenerator } from '@services'
+import { colors } from '@theme'
+import { Device } from '@utils'
 import React, { useCallback, useMemo, useRef } from 'react'
 import { StyleSheet, View } from 'react-native'
 import Animated, { useAnimatedStyle } from 'react-native-reanimated'
-import { colors } from '@theme'
-import { Device } from '@utils'
-import { ErrorHandler } from '@services'
-import { CustomButton, CustomFastText } from '@components'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
+import { WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 
 import { AnimatedPoint, FloatingPoint, PlayerPoints, SeatShiftAnimationType, StaticPoint } from './use-game-points'
-import { getPointCoordinates } from './use-game-points-native'
 import { LayoutType } from './use-game-points-layout'
-import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
+import { getPointCoordinates } from './use-game-points-native'
 
 let userSeatId = 0
 
@@ -20,7 +22,7 @@ const styles = StyleSheet.create({
 
   TestContainer: {
     position: 'absolute',
-    bottom: 130 * Device.tableScale,
+    bottom: 70 * Device.tableScale,
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
@@ -30,7 +32,7 @@ const styles = StyleSheet.create({
     right: 0
   },
 
-  // eslint-disable-next-line react-native/no-unused-styles
+
   TestButton: {
     alignItems: 'center',
     height: 17 * Device.tableScale,
@@ -41,7 +43,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.palette.blue77
   },
 
-  // eslint-disable-next-line react-native/no-unused-styles
+
   TestButtonTitle: {
     fontSize: 12,
     textAlign: 'center'
@@ -109,7 +111,6 @@ const TestMovingPoints = (props: { points: readonly AnimatedPoint[] | readonly F
     const params = point.params
     const seatShiftTimeline = point.seatShiftTimeline
 
-    // eslint-disable-next-line react-hooks/rules-of-hooks
     const style = useAnimatedStyle(() => {
       const coords = getPointCoordinates(params.value, seatShiftTimeline)
 
@@ -154,6 +155,7 @@ const TestPerimeter = (props: { points, layoutType: LayoutType, color: string })
 export const useGameTests = (points: PlayerPoints, blocks, modals, table?: PokerTableView | PokerTableViewNew) => {
 
   const seatId = useRef(0)
+  const store = useStores()
 
   const getNextShiftedSeatId = useCallback(() => {
     const allIds = Array(points.numberOfSeats)
@@ -566,177 +568,133 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
     }
     table.c.fireAnimationEvent('table-player-action-show', params)
   }
-  const bigRank: WinnerDataInterface = {
-    handStrength: 'Straight Flush',
-    message: 'Like a shooting star, this is a rare sight straight from the poker gods!',
-    potAmount: 1200,
-    handId: '123456',
-    smallBlind: 100,
-    bigBlind: 200,
-    gameId: 1,
-    minWinInBBByGameId: 150,
-    winnerPopupType: WinnerPopupType.BIG_HAND_STRENGTH
+
+  const showTeaseAnimation = () => {
+    blocks.splashThePot?.current?.showSplashAnimation({ amount: 0, isMegaSplash: false })
   }
 
-  const bigPot: WinnerDataInterface = {
-    handStrength: '',
-    message: 'Big Pot',
-    potAmount: 200000,
-    handId: '987654',
-    smallBlind: 100,
-    bigBlind: 200,
-    gameId: 17,
-    winnerPopupType: WinnerPopupType.BIG_POT
+  const showSplashAnimation = () => {
+    blocks.splashThePot?.current?.showSplashAnimation({ amount: randomNumberGenerator(1000, 20000), isMegaSplash: false }, false)
   }
 
-  const tournamentWinner1: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-    winAmount: 20000,
-    participants: 255,
-    rank: 1,
-    gameId: 1,
-    bounty: 1200,
-    winnerPopupType: WinnerPopupType.TOURNAMENT_WINNER
+  const resetSplashAnimation = () => {
+    blocks.splashThePot?.current?.reset()
+    blocks.winner?.current?.getAll().forEach(winner => winner.reset())
   }
 
-  const tournamentWinner2: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-    winAmount: 20000,
-    participants: 255,
-    rank: 2,
-    gameId: 1,
-    winnerPopupType: WinnerPopupType.TOURNAMENT_WINNER
+  const makeTheDrop = () => {
+    blocks.splashThePot?.current?.showSplashAnimation({ amount: randomNumberGenerator(1000, 20000) }, true)
   }
 
-  const tournamentWinner3: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-    winAmount: 20000,
-    participants: 255,
-    rank: 3,
-    gameId: 1,
-    winnerPopupType: WinnerPopupType.TOURNAMENT_WINNER
+  const makeTheMegaDrop = () => {
+    blocks.splashThePot?.current?.showSplashAnimation({ amount: randomNumberGenerator(1000, 200000), isMegaSplash: true }, true)
   }
 
-  const boWithMoney: any = {
-    tournamentName: '(RE Satty) 500X Daily',
-    winAmount: 20000,
-    participants: 255,
-    rank: 10,
-    gameId: 1,
-    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
+  const finishHand = () => {
+    const winnerSeatIds: number[] = [0, 1, 2]
+    blocks.splashThePot?.current?.showSplashWinnerAnimation(winnerSeatIds)
+
+    winnerSeatIds.forEach(winnerSeatId => {
+      blocks.winner.current?.getByIndex(winnerSeatId)?.show(
+        true,
+        winnerSeatId,
+        '100',
+        false,
+        true,
+      )
+    })
   }
 
-  const boWithMoney2: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-    winAmount: 20000,
-    participants: 255,
-    rank: 125,
-    gameId: 1,
-    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
+  const showMegaNotification = () => {
+    // 'table-mega-splash-show'
+    store.ToasterStore.showNotification({
+      title: 'Mega Splash',
+      description: 'dropped on 6PLO - 100/200! Watch the action unfold!',
+      imageUrl: getImage('splash_pot_icon').uri,
+      data: '',
+      messageId: '',
+      sentTime: '',
+      duration: 10000,
+      redirectionData: {
+        "tableId": 282212,
+        "configId": 200512,
+        "serverAddress": "3.6.194.29:8080",
+        "lobbyId": 1,
+        "gameId": 1,
+        "roomId": "Texas 5-10 Normal Table 282212",
+        "id": "Texas 5-10 Normal Table 282212_200512",
+        "maxPlayersCount": 6,
+        "newGameEngine": true,
+        "uniquePlayerId": 282212,
+        "zoomConfigId": 200512,
+        isMegaSplash: true,
+      },
+      containerStyle: {
+        justifyContent: 'space-between',
+      },
+      actionButton: 'View Table',
+      actionButtonStyle: {},
+      titleStyle: {
+        color: colors.palette.yellowF7
+      },
+    })
   }
 
-  const boWithOutMoney: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-    winAmount: 0,
-    participants: 255,
-    rank: 1254,
-    gameId: 1,
-    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
-  }
-
-  const boWithTicket: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac Daily',
-    winAmount: 0,
-    participants: 255,
-    rank: 12545,
-    ticket: {
-      name: '(RE Satty) 500X Daily 1 lac',
-      date: '2024-05-06 20:30:00',
-      serverUrl: 'null',
-      serverId: 0,
-      tournamentId: 1
-    },
-    gameId: 1,
-    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
-  }
-
-  const boWithTicket2: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-    winAmount: 0,
-    participants: 255,
-    rank: 12543,
-    bounty: 0,
-    ticket: {
-      name: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-      date: '2024-06-26 20:30:00',
-      serverUrl: 'null',
-      serverId: 0,
-      tournamentId: 1
-    },
-    gameId: 1,
-    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
-  }
-
-  const boWithBounty: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-    winAmount: 20000,
-    participants: 255,
-    rank: 125,
-    bounty: 12000,
-    gameId: 1,
-    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
-  }
-
-  const immediateBounty: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-    participants: 23,
-    bounty: 120,
-    gameId: 1,
-    winnerPopupType: WinnerPopupType.BOUNTY_WIN
-  }
-
-  const sngWinner1: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-    winAmount: 20000,
-    participants: 0,
-    bounty: 0,
-    rank: 1,
-    gameId: 1,
-    winnerPopupType: WinnerPopupType.TOURNAMENT_WINNER
-  }
-
-  const sngOutOfMoney: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-    winAmount: 0,
-    participants: 0,
-    bounty: 0,
-    rank: 3,
-    gameId: 1,
-    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
-  }
-
-  const sngWinner: any = {
-    tournamentName: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-    winAmount: 0,
-    participants: 0,
-    bounty: 0,
-    rank: 2,
-    gameId: 1,
-    ticket: {
-      name: '(RE Satty) 500X Daily 1 lac GTD Daily Afternoon Sprint',
-      date: '2024-02-13 18:30:00',
-      serverUrl: 'null',
-      serverId: 0,
-      tournamentId: 1
-    },
-    winnerPopupType: WinnerPopupType.TOURNAMENT_BUST_OUT
-  }
-
-  const winnerPopupShow = (data) => {
-    // modals.tourneyBreak?.current?.show({ message: 'Showing message' })
-    // modals.tourneyMessage?.current?.show({ message: 'Showing message' })
-    // modals.gameMessage?.current?.show({ message: 'Showing message' })
-    modals.winnerPopup?.current?.show(data)
+  const showSplashPopup = () => {
+    modals.winnerPopup?.current?.show({
+      winnerPopupType: WinnerPopupType.MEGA_SPLASH,
+      noOfWinners: 1,
+      userWinType: {
+        seatId: 5,
+        winType: "",
+        winTypeRIT: ""
+      },
+      winInfo: {
+        isMegaSplash: false,
+        potWithoutSplash: 100000,
+        splashPotAmount: 300000,
+        totalPotAmount: 400000
+      },
+      winnerInfo: [
+        {
+          activeAvatar: "internal",
+          avatarExternalImage: "",
+          avatarId: 2,
+          balance: 1852.5,
+          isSplashPotWinner: true,
+          isWinTheButton: false,
+          seatId: 5,
+          userCards: [Array],
+          userName: "user571",
+          winnerProfit: 7.5,
+        },
+        {
+          activeAvatar: "internal",
+          avatarExternalImage: "",
+          avatarId: 5,
+          balance: 1852.5,
+          isSplashPotWinner: true,
+          isWinTheButton: false,
+          seatId: 5,
+          userCards: [Array],
+          userName: "user1010",
+          winnerProfit: 7.5,
+        },
+        {
+          activeAvatar: "internal",
+          avatarExternalImage: "",
+          avatarId: 8,
+          balance: 1852.5,
+          isSplashPotWinner: true,
+          isWinTheButton: false,
+          seatId: 5,
+          userCards: [Array],
+          userName: "user958",
+          winnerProfit: 7.5,
+        }
+      ],
+      winningInBB: 0.8
+    })
   }
 
   const cachedButtons = useMemo(() => {
@@ -756,21 +714,14 @@ export const useGameTests = (points: PlayerPoints, blocks, modals, table?: Poker
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={openCards} title="Open Cards" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={dealCards} title="Deal Cards" /> */}
           {/* <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showCards} title="Show Cards" /> */}
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(bigRank)} title="Winner Big Rank" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(bigPot)} title="Winner Big Pot" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(tournamentWinner1)} title="Tourney Winner 1" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(tournamentWinner2)} title="Tourney Winner 2" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(tournamentWinner3)} title="Tourney Winner 3" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(boWithMoney)} title="Bust-Out Money" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(boWithMoney2)} title="Bust-Out Money 2" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(boWithOutMoney)} title="Bust-Out WO Money" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(boWithTicket)} title="Bust-Out Ticket" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(boWithTicket2)} title="Bust-Out Ticket 2" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(boWithBounty)} title="Bust-Out Bounty" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(immediateBounty)} title="Immediate Bounty" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(sngWinner1)} title="SNG Winner 1" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(sngWinner)} title="SNG Winner" />
-          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={() => winnerPopupShow(sngOutOfMoney)} title="SNG Out of Money" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showTeaseAnimation} title="STPTease" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheDrop} title="STPDrop" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={makeTheMegaDrop} title="STPMegaDrop" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={finishHand} title="STPFinish" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showMegaNotification} title="STPNotify" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashPopup} title="STPPopup" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={showSplashAnimation} title="STPDropAlready" />
+          <CustomButton type={'solid'} style={styles.TestButton} titleStyle={styles.TestButtonTitle} onPress={resetSplashAnimation} title="STPReset" />
         </View>
         {/* <TestStaticPoints points={points.seatPoints} color={'red'} /> */}
         {/* <TestStaticPoints points={points.dealerPoints} color={'red'} /> */}

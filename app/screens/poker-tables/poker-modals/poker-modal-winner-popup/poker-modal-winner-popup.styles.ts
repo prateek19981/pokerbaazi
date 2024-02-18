@@ -81,6 +81,10 @@ export const styles = StyleSheet.create({
     bottom: -0.09 * Device.screenHeight,
   } as ImageStyle,
 
+  MegaSplashPopup: {
+    bottom: -0.11 * Device.screenHeight,
+  } as ImageStyle,
+
   TournamentBountyPopup: {
     width: 0.85 * Device.tableWidth,
     bottom: -0.0925 * Device.screenHeight,
@@ -143,6 +147,10 @@ export const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   } as ImageStyle,
+
+  SplashCelebrationContainer: {
+    zIndex: 0,
+  } as ViewStyle,
 
   WinnerInfoText: {
     marginTop: 10,

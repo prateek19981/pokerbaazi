@@ -1,7 +1,7 @@
 import React, { ForwardedRef, forwardRef, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import { Image, View } from 'react-native'
+import { View } from 'react-native'
 
-import { CustomImage, CustomLottieView, ModalAnimation, ModalType, SwipeModal } from '@components'
+import { CustomImage, CustomLottieView, CustomLottieViewRef, CustomTouchableOpacity, ModalAnimation, ModalType, SwipeModal } from '@components'
 import { colors } from '@theme'
 
 import { styles } from './poker-modal-winner-popup.styles'
@@ -11,6 +11,7 @@ import {
   AppReview,
   AudioPlayer,
   generateBranchObjectLink,
+  getGameListType,
   images,
   Logger,
   REDIRECTION_TYPE,
@@ -28,8 +29,8 @@ import {
   WinnerPopupType,
 } from './poker-modal-winner-popup.types'
 import { PokerModalWinnerPopupUtils } from './poker-modal-winner-popup.utils'
-import { FooterButton, HandStrengthWinner, PotWinner, TourneyBounty, TourneyBustOut, TourneyRankWinner } from './components'
-import { Lotties } from '@assets'
+import { FooterButton, HandStrengthWinner, PotWinner, MegaSplash, TourneyRankWinner, TourneyBustOut, TourneyBounty } from './components'
+import { getImage, Lotties } from '@assets'
 import { translate } from '@translate'
 import { convertNumberToCommasKLC } from '@services'
 import { PokerGameUtils } from '../../poker-table-main/utils'
@@ -41,14 +42,14 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   const { table } = props
   const store = useStores()
 
-  const winnerModalRef = useRef(null)
+  const winnerModalRef = useRef<any>(null)
 
   // references for lottie components
   const viewShotRef = useRef(null)
-  const trophyRef = useRef(null)
-  const chipRef = useRef(null)
-  const tourneyRankRef = useRef(null)
-  const sparklesRef = useRef(null)
+  const trophyRef = useRef<CustomLottieViewRef>(null)
+  const chipRef = useRef<CustomLottieViewRef>(null)
+  const tourneyRankRef = useRef<CustomLottieViewRef>(null)
+  const sparklesRef = useRef<CustomLottieViewRef>(null)
 
   const [winnerData, setWinnerData] = useState<WinnerDataInterface>(InitialWinnerData)
   const [isSharing, setIsSharing] = useState<boolean>(false)
@@ -86,6 +87,8 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
         return TRACK_EVENTS.WINNER_POP_UP_TOURNAMENT
       case WinnerPopupType.BOUNTY_WIN:
         return TRACK_EVENTS.WINNER_POP_UP_TOURNAMENT_BOUNTY
+      case WinnerPopupType.MEGA_SPLASH:
+        return TRACK_EVENTS.STP_WINNER_POP_CLICKED
       default:
         return ''
     }
@@ -124,6 +127,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
     const isTournament = WinnerPopupType.TOURNAMENT_WINNER === winnerPopupType
     const isHandStrengthWinner = winnerPopupType === WinnerPopupType.BIG_HAND_STRENGTH
     const isBigPotWinner = winnerPopupType === WinnerPopupType.BIG_POT
+    const isMegaSplash = winnerPopupType === WinnerPopupType.MEGA_SPLASH
 
     if (popupExists) {
       winnerModalRef?.current && winnerModalRef.current.show()
@@ -132,14 +136,14 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       if (isBigPotWinner) chipRef?.current?.play()
       if (isTournament) tourneyRankRef?.current?.play()
 
-      if (isHandStrengthWinner || isBigPotWinner || winAmount || ticket) {
+      if (isMegaSplash || isHandStrengthWinner || isBigPotWinner || winAmount || ticket) {
         play('bigWinnerPopup')
         sparklesRef?.current?.play()
       }
     }
   }, [winnerData])
 
-  const getDownloadUrl = useRef(async (referralCode = null) => {
+  const getDownloadUrl = useRef(async (referralCode = '') => {
     const referLinkTitle = translate(`inviteAndEarn.referLinkTitle`)
     const referLinkDescription = translate(`inviteAndEarn.referLinkDescription`).replace(
       '__REFERRAL_CODE__',
@@ -165,11 +169,12 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   }).current
 
   const onShare = useCallback(async () => {
-    const { winAmount, ticket, isChildTournament, winnerPopupType, handStrength, potAmount, smallBlind, bigBlind, gameId } = winnerData
+    const { winAmount, ticket, isChildTournament, winnerPopupType, handStrength, potAmount = 0, smallBlind, bigBlind = 1, gameId } = winnerData
 
     const gameState = table?.c?.gameState
     const eventName = getTrackEventName(winnerPopupType, gameState?.isFreeRollTourney, gameState?.isSng)
     let message = ''
+    let eventData = {}
 
     setIsSharing(true)
     const referralCode = await store.ReferralStore.fetchReferralCode()
@@ -179,6 +184,13 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       message = winnerPopupSharingMessages?.big_hand_strength?.replace?.('__HAND_STRENGTH__', handStrength)?.replace?.('__POT_SIZE__', `₹${convertNumberToCommasKLC(potAmount, false, true)}`)?.replace?.('__DOWNLOAD_LINK__', downloadUrl)
     } else if (WinnerPopupType.BIG_POT === winnerPopupType) {
       message = winnerPopupSharingMessages?.big_pot?.replace?.('__POT_SIZE__', `${PokerGameUtils.getFormattedGameBalance(potAmount, bigBlind, true, true)} (₹${convertNumberToCommasKLC(potAmount, false, true)})`)?.replace?.('__STAKE__GAME_TYPE__', `${smallBlind}/${bigBlind} ${gameId ? `(${GameVariants[gameId].toUpperCase()})` : ''}`)?.replace?.('__DOWNLOAD_LINK__', downloadUrl)
+    } else if (WinnerPopupType.MEGA_SPLASH === winnerPopupType) {
+      eventData = {
+        list_type: getGameListType(gameState),
+        game_type: GameVariants[table?.gameId] || null,
+        big_blind: gameState?.gameBigBlind,
+      }
+      message = winnerPopupSharingMessages?.mega_splash?.replace?.('__DOWNLOAD_LINK__', downloadUrl)
     } else if (gameState?.isSng) {
       if (winAmount) message = translate('tourneyWinnerMessages.sngInTheMoney').replace('__AMOUNT__', `${convertNumberToCommasKLC(winAmount)}`).replace('__DOWNLOAD_LINK__', downloadUrl)
       else message = translate('tourneyWinnerMessages.sngOutOfMoney').replace('__DOWNLOAD_LINK__', downloadUrl)
@@ -192,18 +204,29 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       if (winAmount) message = translate('tourneyWinnerMessages.tourneyWinner').replace('__AMOUNT__', `${convertNumberToCommasKLC(winAmount)}`).replace('__PRIZE_POOL__', tournamentPrizePools?.regular_tournament).replace('__DOWNLOAD_LINK__', downloadUrl)
       else message = translate('tourneyWinnerMessages.tourneyPlayer').replace('__PRIZE_POOL__', tournamentPrizePools?.regular_tournament).replace('__DOWNLOAD_LINK__', downloadUrl)
     }
-    await PokerModalWinnerPopupUtils.share(store, viewShotRef, eventName, message)
+
+    await PokerModalWinnerPopupUtils.share(message, viewShotRef, eventName, eventData)
     setIsSharing(false)
   }, [winnerData, table, winnerPopupSharingMessages, tournamentPrizePools])
 
   const onDownload = useCallback(async () => {
     const gameState = table?.c?.gameState
     const eventName = getTrackEventName(winnerData.winnerPopupType, gameState?.isFreeRollTourney, gameState?.isSng)
-    await PokerModalWinnerPopupUtils.download(store, viewShotRef, eventName)
+
+    let eventData = {}
+    if (winnerData.winnerPopupType === WinnerPopupType.MEGA_SPLASH) {
+      eventData = {
+        list_type: getGameListType(gameState),
+        game_type: GameVariants[table?.gameId] || null,
+        big_blind: gameState?.gameBigBlind,
+      }
+    }
+
+    await PokerModalWinnerPopupUtils.download(store, viewShotRef, eventName, eventData)
   }, [winnerData])
 
   const WinnerPopup = useCallback(() => {
-    const { handStrength, message, potAmount, winnerPopupType, bounty, participants } = winnerData
+    const { handStrength, message, potAmount, winnerPopupType, bounty = 0, participants = 0 } = winnerData
 
     if (handStrength && message && winnerPopupType === WinnerPopupType.BIG_HAND_STRENGTH) {
       return <HandStrengthWinner lottieRef={trophyRef} userNickname={userNickname} avatarImage={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} winnerData={winnerData} />
@@ -215,7 +238,11 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       return <TourneyBustOut userNickname={userNickname} avatarImage={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} winnerData={winnerData} />
     } else if (winnerPopupType === WinnerPopupType.BOUNTY_WIN) {
       return <TourneyBounty participants={participants} bounty={bounty} />
-    } return null
+    } else if (winnerPopupType === WinnerPopupType.MEGA_SPLASH) {
+      return <MegaSplash winnerData={winnerData} />
+    }
+
+    return null
   }, [winnerData])
 
   const getPopupBackgroundImage = useCallback(() => {
@@ -225,6 +252,8 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       return (winnerData.winAmount || winnerData.ticket) ? images.image_tournament_bust_out_congratulations : images.image_tournament_bust_out
     } else if (winnerData.winnerPopupType === WinnerPopupType.BOUNTY_WIN) {
       return images.image_tournament_bounty_congratulations
+    } else if (winnerData.winnerPopupType === WinnerPopupType.MEGA_SPLASH) {
+      return getImage('splash_winner_popup')
     } else {
       return images.image_winner_congratulations
     }
@@ -233,8 +262,15 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   const buttonStyle = useMemo(() => {
     const isBigPotWinner = winnerData.winnerPopupType === WinnerPopupType.BIG_POT
     const isHandStrengthWinner = winnerData.winnerPopupType === WinnerPopupType.BIG_HAND_STRENGTH
+    const isMegaSplash = winnerData.winnerPopupType === WinnerPopupType.MEGA_SPLASH
 
-    if (winnerData.winAmount && topRanks.includes(winnerData.rank)) {
+    if (isMegaSplash) {
+      return {
+        borderColor: colors.palette.yellowA1,
+        backgroundColor: colors.palette.black1C1,
+        textColor: colors.palette.orangeFFC,
+      }
+    } else if (winnerData.winAmount && topRanks.includes(winnerData.rank || 0)) {
       switch (winnerData.rank) {
         case 1:
           return {
@@ -291,7 +327,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       }
     } else {
       return {
-        onPress: isSharing ? null : onShare,
+        onPress: isSharing ? () => {} : onShare,
         text: isSharing ? 'Sharing...' : 'Share',
         icon: images.image_winner_share,
         image: null,
@@ -312,6 +348,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   const isTournamentPopup = winnerData.winnerPopupType === WinnerPopupType.TOURNAMENT_WINNER
   const isBustOutPopup = winnerData.winnerPopupType === WinnerPopupType.TOURNAMENT_BUST_OUT
   const isBountyPopup = winnerData.winnerPopupType === WinnerPopupType.BOUNTY_WIN
+  const isMegaSplash = winnerData.winnerPopupType === WinnerPopupType.MEGA_SPLASH
 
   return (
     <SwipeModal
@@ -326,19 +363,23 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       modalType={ModalType.REANIMATED}
       onModalHide={onModalHide}
     >
-      <View>
+      <CustomTouchableOpacity onPress={hide} activeOpacity={1}>
         {(isBigPotWinner || isHandStrengthWinner) && <CustomLottieView ref={sparklesRef} style={styles.SparklesCelebration} onAnimationLoaded={() => sparklesRef?.current?.play()} source={Lotties.WinnerPopupGCeleb} autoPlay={false} loop={false} />}
         {(isTournamentPopup || (isBustOutPopup && (winnerData.winAmount || winnerData.ticket))) && <View pointerEvents='none' style={styles.TourneyCelebrationContainer}>
           <CustomLottieView ref={sparklesRef} onAnimationLoaded={() => sparklesRef?.current?.play()} style={styles.TourneyCelebration} source={Lotties.WinnerPopupTCeleb} autoPlay={false} loop={false} />
+        </View>}
+        {isMegaSplash && <View pointerEvents='none' style={[styles.TourneyCelebrationContainer, styles.SplashCelebrationContainer]}>
+          <CustomLottieView ref={sparklesRef} onAnimationLoaded={() => sparklesRef?.current?.play()} style={styles.TourneyCelebration} source={Lotties.SplashPotWinnerPopup} autoPlay={false} loop={false} />
         </View>}
         <ViewShot ref={viewShotRef} style={styles.ShareView}>
           <CustomImage
             style={[
               styles.CongratulationsPopup,
-              isTournamentPopup && styles.TournamentCongratulationsPopup,
-              isBustOutPopup && styles.TournamentBustOutCongratulationsPopup,
-              (isBustOutPopup && !winnerData.winAmount && !winnerData.ticket) && styles.TournamentBustOutPopup,
-              isBountyPopup && styles.TournamentBountyPopup
+              isMegaSplash ? styles.MegaSplashPopup : {},
+              isTournamentPopup ? styles.TournamentCongratulationsPopup : {},
+              isBustOutPopup ? styles.TournamentBustOutCongratulationsPopup : {},
+              (isBustOutPopup && !winnerData.winAmount && !winnerData.ticket) ? styles.TournamentBustOutPopup : {},
+              isBountyPopup ? styles.TournamentBountyPopup : {}
             ]}
             source={getPopupBackgroundImage()}
             contentFit={'contain'}
@@ -350,7 +391,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
           <FooterButton buttonStyle={primaryButton.buttonStyle} textColor={primaryButton.textColor} onPress={primaryButton.onPress} text={primaryButton.text} iconImage={primaryButton.icon} />
           <FooterButton buttonStyle={secondaryButton.buttonStyle} textColor={secondaryButton.textColor} onPress={secondaryButton.onPress} text={secondaryButton.text} iconImage={secondaryButton.icon} />
         </View>
-      </View>
+      </CustomTouchableOpacity>
     </SwipeModal>
   )
 })

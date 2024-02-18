@@ -64,6 +64,7 @@ export const gameTableConfig = {
   winnerPopupSharingMessages: {
     'big_hand_strength': 'Hi! I just hit a __HAND_STRENGTH__ on PokerBaazi in a pot of __POT_SIZE__. You too can have great fun using your skills by playing poker on PokerBaazi!\nGive it a try using my link __DOWNLOAD_LINK__',
     'big_pot': 'Hi! I just won a huge pot of __POT_SIZE__ on PokerBaazi at __STAKE__GAME_TYPE__. You too can have great fun using your skills by playing poker on PokerBaazi!\nGive it a try using my link __DOWNLOAD_LINK__',
+    'mega_splash': 'I just hit a \'Mega Splash\' on PokerBaazi! Check out the winning hand action in this video. 🔥 Join PokerBaazi now for an exhilarating poker experience. __DOWNLOAD_LINK__'
   },
   // Tournament Winner Popups config
   showTournamentWinnerPopups: true,
@@ -82,5 +83,17 @@ export const gameTableConfig = {
       'Allinfold': false,
       'Zoom': false
     }
+  },
+  splashThePotConfigs: {
+    isSplashEnabled: true,
+    splashThePotMaxInfoSheetCount: 3,
+  },
+  chipsOffloadConfig: {
+    bottomSheetHeader: 'Offload Chips',
+    bottomSheetDesc: 'Enjoy an uninterrupted cash game experience! You can now transfer your chips to your wallet when your stack exceeds __TRANSFER_LIMIT__BB without having to leave table.',
+    bottomSheetNote: '• Your final withdrawable balance will be updated once you leave the table\n• Offloading chips to wallet are subjected to your current table stakes',
+    transferWinningsHeader: 'What is offload chips?',
+    transferWinningsInfo1: 'If your stack goes above',
+    transferWinningsInfo2: ', you can transfer the extra winnings to your wallet without having to leave seat'
   }
 }

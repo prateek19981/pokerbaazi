@@ -132,6 +132,9 @@ const Replayer: React.FC<ReplayerProps> = (props) => {
   }
 
   function handleRoundPress(index: number) {
+    if(index < currentFlopIndex && index){
+      controller.playFlop(0)
+    }
     onRoundPress?.(flopList[index])
     controller.playFlop(index)
   }

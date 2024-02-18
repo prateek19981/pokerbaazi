@@ -34,7 +34,6 @@ export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardR
     if (!position.value.active) return { opacity: 0 }
 
     const active = interpolate(timeline.value + collectProgress.value, [0, 1], [0, 1], Extrapolation.CLAMP)
-    const rotate = (1 - active) * 60
     const opacity = interpolate(active, [0, 0.05, 0.95, 1], position.value.reverse ? [0, 1, 0, 0] : [0, 1, 0, 0])
     const translateX = interpolate(active, [0, 1], position.value.reverse ? [position.value.x, bank.x] : [bank.x, position.value.x])
     const translateY = interpolate(active, [0, 1], position.value.reverse ? [position.value.y, bank.y] : [bank.y, position.value.y])
@@ -102,8 +101,6 @@ export interface BlockBankChipProps {
   style?: StyleProp<AnimatedStyle<StyleProp<ViewStyle>>>
   onPressHandler?: () => void
 }
-
-const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
 const ALL_CHIPS = Object.values(ChipType)
 
@@ -299,7 +296,9 @@ export interface BlockBankChipsRef {
     normalize: (value: string | number) => string,
   ) => Promise<void>
   updateTotalPotAmount: (animate: boolean, totalPotAmount: number, hidePot?: boolean) => Promise<void>
+  updateSplashPotAmount: (splashPotAmount: number) => Promise<void>
   reset: (animate: boolean) => Promise<void>
+  resetSplashPotAmount: () => Promise<void>
 }
 
 export interface BlockBankChipsProps {
@@ -329,8 +328,11 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
   const { bank, chips, seats, duration: DURATION } = props
 
   const totalPotAmount = useRef<number | null>(0)
+  const splashPotAmount = useRef<number | null>(0)
   const totalPotRef = useRef<any>(null)
+  const splashPotRef = useRef<any>(null)
   const collectProgress = useSharedValue<number>(0)
+  const [isSplashAmount, setIsSplashAmount] = useState(false)
 
   const { current: winChips } = useRef<BlockBankWinRef[]>([])
   const { current: potChips } = useRef<BlockBankChipsInternalChips[]>([])
@@ -347,6 +349,14 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     if (totalPotAmount.current !== amount && opacity === 1) {
       totalPotAmount.current = amount
       totalPotRef?.current?.setNativeProps({ text: `Pot: ${amount}` })
+    }
+  }
+
+  const setSplashPotAmount = async(splashAmount) => {
+    if(splashPotAmount.current !== splashAmount) {
+      setIsSplashAmount(true)
+      splashPotAmount.current = splashAmount
+      splashPotRef?.current.setNativeProps({ text: `Splash: ${splashAmount}`})
     }
   }
 
@@ -541,6 +551,17 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       await setTotalPotAmount(amount, hidePot)
     },
 
+    updateSplashPotAmount: async (splashAmount) => {
+      if(!splashAmount) return null
+      await setSplashPotAmount(splashAmount)
+    },
+
+    resetSplashPotAmount: async () => {
+      setIsSplashAmount(false)
+      splashPotAmount.current = null
+      await splashPotRef?.current?.setNativeProps({text: ''})
+    },
+
     collectChips: async (animate = true, chips: any = []) => {
       isLock.current = true
 
@@ -585,10 +606,12 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
     reset: () => {
       isLock.current = true
       totalPotAmount.current = null
+      splashPotAmount.current = null
       isLock.current = false
       queueRef.current.forEach((resolve) => resolve(true))
       queueRef.current = []
       totalPotRef?.current?.setNativeProps({ text: '' })
+      splashPotRef?.current?.setNativeProps({ text: '' })
       potChips.forEach((chip) => chip.reset())
       winChips.forEach((chip) => {
         if (chip) {
@@ -640,7 +663,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
           )
         }),
     )
-    .concat([<TextInput ref={totalPotRef} key={'total-pot-amount'} style={styles.TotalPot} editable={false} />])
+    .concat([<TextInput ref={totalPotRef} key={'total-pot-amount'} style={[styles.TotalPot, isSplashAmount && styles.PotWithSplash]} editable={false} />])
+    .concat([<TextInput ref={splashPotRef} key={'splash-pot-amount'} style={styles.SplashPot} editable={false} />])
 
   return <>{components}</>
 })

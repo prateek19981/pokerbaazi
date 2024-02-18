@@ -135,14 +135,18 @@ export const GamingHistoryModel = types
       }
     }),
 
-    getHandHistoryDetail: flow(function* (gameType: string, handId: string) {
+    getHandHistoryDetail: flow(function* (gameType: string, handId: string, gameId: string, tournamentTypeId: string) {
       try {
-        if (!self.handsData[handId]) {
-          const payload = { game_type: gameType, hand_id: handId }
-          const data = yield Api.getHandHistoryDetail(payload)
-          const { summaryList, detailList } = data.msg
-          self.handsData = { ...self.handsData, [handId]: { summaryList, detailList } }
-        }
+        const payload: any= {}
+
+        if (gameType) payload.game_type = gameType
+        if (handId) payload.hand_id = handId
+        if(gameId) payload.game_id = gameId
+        if(tournamentTypeId) payload.tournament_type_id = tournamentTypeId
+
+        const data = yield Api.getHandHistoryDetail(payload)
+        self.handsData = { ...self.handsData, [data.msg.handId || handId]: data.msg }
+        return self.handsData[data.msg.handId || handId] || {}
       } catch (error) {
         self.rootStore.onApiError({ error, defaultError: 'getHandHistoryDetailFailed', sentryLogText: 'getHandHistoryDetail' })
       }

@@ -97,6 +97,8 @@ export * from './start-tutorial'
 export * from './poker-shots'
 export * from './m-site'
 
+export * from './splash-hand-section'
+
 // Bad Beat Counter
 export * from './bad-beat-counter'
 
@@ -109,6 +111,8 @@ export * from './nudge-modal/nudge-modal'
 // App Inbox
 export * from './app-inbox'
 export * from './app-inbox-tabs'
+
+export * from './m-site'
 
 export const AllScreens = [
   // App Launch Screens

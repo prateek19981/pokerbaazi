@@ -23,6 +23,25 @@ export const styles = StyleSheet.create({
     padding: 0,
   },
 
+  SplashPot: {
+    textAlign: 'center',
+    fontFamily: fonts.medium,
+    fontSize: 12 * Device.tableScale,
+    lineHeight: 19 * Device.tableScale,
+    color: colors.palette.white,
+    position: 'absolute',
+    right: (Device.tableWidth / 4) * Device.tableScale,
+    top: Device.tableHeight / 2 - 107 * Device.tableScale,
+    height: 24 * Device.tableScale,
+    padding: 0,
+  },
+
+  PotWithSplash: {
+    left: 0,
+    right: (Device.tableWidth / 8) * Device.tableScale,
+    marginRight: 16,
+  },
+
   Chip: {
     height: CHIP_SIZE,
     width: CHIP_SIZE,
@@ -53,4 +72,5 @@ export const styles = StyleSheet.create({
     borderRadius: BET_CHIP_HEIGHT / 2,
     backgroundColor: colors.palette.black25,
   },
+  
 })

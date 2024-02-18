@@ -39,6 +39,10 @@ async function processPotInfo(this: Connector, params: any, animate: boolean) {
     this.fireAnimationEvent('table-move-chips-collect-chips', collectChips, animate)
   }
 
+  if(params.splashDetails && params.splashDetails.isSplashDrop) {
+    this.fireAnimationEvent('table-splash-the-pot-show', params.splashDetails, false)
+  }
+
   // hide players turn indicator
   this.fireAnimationEvent('table-player-hide-turn', {}, false)
 }

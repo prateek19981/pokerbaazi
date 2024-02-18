@@ -245,5 +245,31 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: 10,
-  } as ViewStyle
+  } as ViewStyle,
+
+  SplashText: {
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+    backgroundColor: colors.palette.yellowED,
+    textAlign: 'center',
+    textAlignVertical: 'center',
+    borderWidth: 0.5,
+    borderColor: colors.palette.red895,
+    fontFamily: fonts.medium,
+    color: colors.palette.brown432,
+    fontSize: 11,
+  } as TextStyle,
+
+  SplashTextAmount: {
+    fontFamily: fonts.bold,
+  } as TextStyle,
+
+  VerticalDivider: {
+    height: 24,
+    width: 1,
+    borderRadius: 20,
+    backgroundColor: colors.palette.greyE9E,
+  } as ViewStyle,
+
 })

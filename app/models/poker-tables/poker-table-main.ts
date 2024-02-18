@@ -511,6 +511,7 @@ const pokerTableModalProps = {
   rabbitTapEmoji: types.optional(types.boolean, true),
   preflopExtraTimerInfoCount: types.optional(types.number, 0),
   preflopExtraTimerSheetCount: types.optional(types.number, 0),
+  splashThePotInfoSheetCount: types.optional(types.number, 0),
 }
 
 const pokerTableSettingsActions = (self: ObjectType) => ({
@@ -641,6 +642,14 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
 
   resetPreflopExtraTimerSheetCount: () => {
     self.preflopExtraTimerSheetCount = 0
+  },
+
+  incrementSplashThePotInfoSheetCount: () => {
+    self.splashThePotInfoSheetCount += 1
+  },
+
+  resetSplashThePotInfoSheetCount: () => {
+    self.splashThePotInfoSheetCount = 0
   },
 
   showNewTagOnThrowable: (id: number) => {

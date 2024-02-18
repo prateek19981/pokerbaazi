@@ -9,4 +9,5 @@ export const HandHistotyEvents = {
   DEALER_CARDS: 'game.dealer_cards',
   SHOW_HOLE_CARDS: 'game.show_hole_cards',
   WINNER_INFO: 'game.winnerInfo',
+  SPLASH_THE_POT: 'game.splash_the_pot'
 }

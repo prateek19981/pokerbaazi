@@ -8,6 +8,7 @@ import {
   CustomImage,
   CustomShadowedView,
   CustomTouchableOpacity,
+  CustomView,
   GenericErrorLottie,
   Icon,
   LoadProgress,
@@ -17,7 +18,7 @@ import {
 import { GameVariantColorPresets, GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { addCommasToNumber, convertNumberToCommasKLC, DATE_FORMAT, formatDate, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 
 import { makeStyles } from './drawer-hand-history-session.styles'
 import Clipboard from '@react-native-clipboard/clipboard'
@@ -46,7 +47,7 @@ const HandItem = ({ data, onItemPress, onHandPlayPress, showHandPlayIcon }) => {
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, bigBlind, evUsed = false } = data
+  const { handId, startDateTime, playerCards, tableCards, tableRitCards, winLoss, bigBlind, evUsed = false, splashAmount, splashDropped, megaSplashDropped } = data
 
   const isWinning = winLoss > 0
   const isOverlappedCard = tableRitCards && tableRitCards.length > 0
@@ -97,7 +98,12 @@ const HandItem = ({ data, onItemPress, onHandPlayPress, showHandPlayIcon }) => {
           </View>
         </View>
         <View style={styles.ItemFooter}>
-          <View/>
+          {splashAmount ? <CustomFastText style={styles.SplashText}>{`${megaSplashDropped ? `Mega ` : ``}Splash`}:
+            {' '}<CustomFastText style={styles.SplashTextAmount}>
+              {addCommasToNumber(splashAmount)}
+            </CustomFastText>
+          </CustomFastText> : <CustomView />}
+          {splashAmount ? <CustomView style={styles.VerticalDivider} /> : null}
           {showHandPlayIcon
             ? (
               <CustomTouchableOpacity hitSlop={HIT_SLOP} style={styles.HandPlayButton} onPress={onHandPlayPress}>

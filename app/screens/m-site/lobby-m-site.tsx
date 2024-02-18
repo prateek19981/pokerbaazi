@@ -11,12 +11,20 @@ import { MSiteLoader } from './components/m-site-loader'
 import { getMSitePage } from './utils/m-site-utils'
 
 interface MSiteComponentProps {
-  route: { params: { mSiteFileName: string } }
+  route: {
+    params: {
+      mSiteFileName: string
+      onBackButtonPress?: () => void
+      goBackRoute?: any
+      goBackRouteParams?: any
+    }
+  }
   navigation: any
 }
 
 const MSiteComponent = (props: MSiteComponentProps) => {
   const { route, navigation } = props
+  const { onBackButtonPress, goBackRoute, goBackRouteParams } = route?.params || {}
   const store = useStores()
   const { colors } = useTheme()
   const scrollY = useSharedValue(0)
@@ -62,6 +70,16 @@ const MSiteComponent = (props: MSiteComponentProps) => {
     return <MSiteSection section={item} scrollY={scrollY} navigateTo={navigateTo} />
   }, [])
 
+  const onHeaderBackPress = () => {
+    if (onBackButtonPress) {
+      onBackButtonPress()
+    } else if (goBackRoute) {
+      navigation.navigate(goBackRoute, goBackRouteParams)
+    } else {
+      navigation.goBack()
+    }
+  }
+
   return (
     <View style={[styles.Container, theme?.containerStyle]}>
       {isLoading ? (
@@ -84,6 +102,7 @@ const MSiteComponent = (props: MSiteComponentProps) => {
             scrollY={scrollY}
             scrollableHeaderBackgroundStyle={[styles.ScrollableHeaderBackground, theme?.scrollableHeaderBackgroundStyle]}
             backButtonColor={theme?.backButtonColor || colors.palette.whiteFF}
+            onBackButtonPress={onHeaderBackPress}
           />
           {theme?.floatingButton && (
             <CustomTouchableOpacity

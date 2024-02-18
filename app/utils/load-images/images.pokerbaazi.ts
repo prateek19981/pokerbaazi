@@ -577,6 +577,8 @@ export const images = {
 
   'image_time_bank_rule_1': getSource(require('../../screens/poker-tables/poker-table-view/assets/time-bank-rule-1.webp')),
   'image_time_bank_rule_2': getSource(require('../../screens/poker-tables/poker-table-view/assets/time-bank-rule-2.webp')),
+  'image_splash_the_pot_rule_1': getSource(require('../../screens/poker-tables/poker-table-view/assets/splash-the-pot-rule-1.webp')),
+  'image_splash_the_pot_rule_2': getSource(require('../../screens/poker-tables/poker-table-view/assets/splash-the-pot-rule-2.webp')),
   'image_extra_time_button': getSource(require('../../screens/poker-tables/poker-table-view/assets/extra-time-button.webp')),
   'image_extra_time_button_clicked': getSource(require('../../screens/poker-tables/poker-table-view/assets/extra-time-button-clicked.webp')),
   'image_extra_time': getSource(require('../../screens/poker-tables/poker-table-view/assets/extra-time-icon.png')),

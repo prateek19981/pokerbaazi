@@ -12,7 +12,7 @@ import { GAME_LIST_TYPE } from '@constants'
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
 import { MODAL_WIDTH } from '../constants'
 import { styles } from './poker-modal-menu.styles'
-import { PokerGameUtils } from '../../poker-table-main/utils'
+import { InfoType, PokerGameUtils } from '../../poker-table-main/utils'
 import { topRanks } from '../'
 
 const MODAL_CLOSING_DURATION = 200
@@ -24,6 +24,7 @@ interface PokerModalMenuComponentProps {
   themeRef: MutableRefObject<{ show: (themeConfig: any) => void }>
   topUpRef: MutableRefObject<{ show: (arg?: any) => void }>
   commonModalRef: MutableRefObject<{ show: (arg?: any) => void; hide: () => void }>
+  componentsRef: SharedComponentsRef
   gameState: any
 }
 
@@ -31,7 +32,7 @@ const isOFC = false
 const DEBOUNCE_DELAY = 1000
 
 const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentProps> = memo((props) => {
-  const { activeTable, hide, settingsRef, themeRef, topUpRef, commonModalRef, gameState } = props
+  const { activeTable, hide, settingsRef, themeRef, topUpRef, commonModalRef, componentsRef, gameState } = props
 
   const navigation = useNavigation()
   const store = useStores()
@@ -382,6 +383,11 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     activeTable.c?.fireAnimationEvent('table-show-remove-chips', { })
   }
 
+  const onSplashThePotPress = () => {
+    hide()
+    PokerGameUtils.showInfoPopup(componentsRef, store, gameState, null, InfoType.SPLASH_THE_POT)
+  }
+
   const onHtpPress = useRef(() => {
     hide()
     trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_HOW_TO_PLAY_CLICKED, store.AuthStore, { })
@@ -550,6 +556,17 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
 
         <Divider style={styles.Divider} />
 
+        {gameState?.userSeated && activeTable.newGameEngine && store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs?.isSplashEnabled && (
+          <CustomTouchableOpacity onPress={onSplashThePotPress} style={styles.DrawerRowContainer} debounceDelay={DEBOUNCE_DELAY}>
+            <View style={styles.RightRowContainer}>
+              <Icon name={'treasure-rupee'} color={colors.palette.white} size={20} />
+              <CustomText style={styles.MenuItemText}>Splash the POT</CustomText>
+            </View>
+          </CustomTouchableOpacity>
+        )}
+
+        <Divider style={styles.Divider} />
+
         {store.PokerTables.openTables.length ? (
           <CustomTouchableOpacity onPress={onExitTablePress} style={styles.Button} debounceDelay={DEBOUNCE_DELAY}>
             <Icon name={'table-drawer-exit'} color={colors.palette.white} size={20} />
@@ -670,6 +687,7 @@ export const PokerModalMenu = forwardRef((props: PokerModalMenuProps, ref) => {
         themeRef={theme}
         topUpRef={topUp}
         commonModalRef={commonModal}
+        componentsRef={props.componentsRef}
         gameState={menuData.gameState}
       />
     </SwipeModal>

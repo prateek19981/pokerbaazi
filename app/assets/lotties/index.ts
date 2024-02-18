@@ -69,9 +69,18 @@ export const Throwables = {
 
 }
 
+export const SplashLotties = {
+  SplashPotTease: { uri: 'splash_pot_tease_mobile_v4.lottie' },
+  SplashPotNormal: { uri: 'splash_pot_normal_mobile_v5.lottie' },
+  SplashPotMega: { uri: 'splash_pot_mega_mobile_v5.lottie' },
+  SplashPotWinner: { uri: 'splash_pot_winner.lottie' },
+  SplashPotWinnerPopup: { uri: 'splash_pot_popup.lottie' },
+}
+
 export const Lotties = {
   ...Emojis,
   ...Throwables,
+  ...SplashLotties,
 
   /** Game Blocks */
   Timer: { uri: 'timer.lottie' },

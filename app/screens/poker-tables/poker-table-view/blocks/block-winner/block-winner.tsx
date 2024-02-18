@@ -1,14 +1,15 @@
-import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
-import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { StyleProp, ViewStyle } from 'react-native'
-import { animateTiming, Device, images } from '@utils'
+import { Lotties } from '@assets'
 import { CustomFastText, CustomImage, CustomLottieView, CustomLottieViewRef } from '@components'
-import { styles } from './block-winner.styles'
+import { animateTiming, Device, images } from '@utils'
+import React, { ForwardedRef, forwardRef, Ref, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import { StyleProp, ViewStyle } from 'react-native'
+import Reanimated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { FloatingPoint, PlayerPoints } from '../../import/use-game-points'
-import { DURATION_TYPE, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
 
 import { getPointCoordinates } from '../../import/use-game-points-native'
-import { Lotties } from '@assets'
+import { DURATION_TYPE, Z_INDEX_BLOCKS } from '../../poker-table-view.config'
+import { TimelineConstants } from '../block-splash-the-pot'
+import { styles } from './block-winner.styles'
 
 export interface BlockWinnerProps {
   point: FloatingPoint
@@ -19,7 +20,7 @@ export interface BlockWinnerProps {
 }
 
 export interface BlockWinnerRef {
-  show: (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => Promise<void>
+  show: (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean, isSplashPotWinner?: boolean) => Promise<void>
   hide: (animate: boolean) => Promise<void>
   reset: (animate?: boolean) => Promise<void>
 }
@@ -45,6 +46,12 @@ const WinnerAmount = forwardRef((_, ref: Ref<WinnerAmountRef>) => {
   )
 })
 
+enum LOTTIE_TYPE {
+  'NORMAL' = 1,
+  'BUTTON' = 2,
+  'SPLASH' = 3
+}
+
 export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRef<BlockWinnerRef>) => {
 
   const { point, visible = false, blocksNotInitialized, duration: DURATION } = props
@@ -53,23 +60,42 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 
   const lottieRef = useRef<CustomLottieViewRef>(null)
   const winnerAmountRef = useRef<any>(null)
-  const [isButton, setIsButton] = useState(false)
+  const [lottieType, setLottieType] = useState<number>(LOTTIE_TYPE.NORMAL)
 
   const lottieSource = useMemo(() => {
-    return isButton ? Lotties.WinnerButton : Lotties.WinnerNew
-  }, [isButton])
+    switch (lottieType) {
+      case LOTTIE_TYPE.BUTTON:
+        return Lotties.WinnerButton
+      case LOTTIE_TYPE.SPLASH:
+        return Lotties.SplashPotWinner
+      default:
+        return Lotties.WinnerNew
+    }
+  }, [lottieType])
 
-  const lottieStyle = useMemo(() => {
-    return {
-      transform: [{ scale: isButton ? 0.96 : 1.1 }]
-    } as ViewStyle
-  }, [isButton])
+  const lottieStyle: ViewStyle = useMemo(() => {
+    switch (lottieType) {
+      case LOTTIE_TYPE.BUTTON:
+        return styles.LottieButton
+      case LOTTIE_TYPE.SPLASH:
+        return styles.LottieSplash
+      default:
+        return styles.LottieNormal
+    }
+  }, [lottieType])
 
   const parentContainerStyle = useMemo(() => {
-    return {
-      zIndex: isButton ? Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON : Z_INDEX_BLOCKS.WINNER_IMAGE
-    } as ViewStyle
-  }, [isButton])
+    switch (lottieType) {
+      case LOTTIE_TYPE.BUTTON:
+        return {
+          zIndex: Z_INDEX_BLOCKS.WINNER_LOTTIE_BUTTON
+        } as ViewStyle
+      default:
+        return {
+          zIndex: Z_INDEX_BLOCKS.WINNER_IMAGE
+        } as ViewStyle
+    }
+  }, [lottieType])
 
   const params = point.params
   const seatShiftTimeline = point.seatShiftTimeline
@@ -99,12 +125,22 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     lottieRef?.current?.reset()
   }).current
 
-  const show = useRef(async (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean) => {
-
-    setIsButton(isWinTheButton)
+  const show = useRef(async (animate: boolean, seatId: number, amount: string, isWinTheButton: boolean, isSplashPotWinner: boolean = false) => {
+    if (animate) {
+      if (isSplashPotWinner) {
+        setLottieType(LOTTIE_TYPE.SPLASH)
+      } else if (isWinTheButton) {
+        setLottieType(LOTTIE_TYPE.BUTTON)
+      } else {
+        setLottieType(LOTTIE_TYPE.NORMAL)
+      }
+    }
 
     /** Sync with chip distribution **/
-    const delay = DURATION.BANK_CHIPS_WIN_MERGE + DURATION.BANK_CHIPS_WIN_DISTRIBUTE
+    let delay = DURATION.BANK_CHIPS_WIN_MERGE + DURATION.BANK_CHIPS_WIN_DISTRIBUTE
+    if (isSplashPotWinner) {
+      delay = delay + TimelineConstants.ThrowShow + TimelineConstants.ThrowTravel
+    }
 
     const isBB = amount.includes('BB')
     amount = amount.replace('BB', '')
@@ -114,13 +150,18 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
 
     point.seatId = seatId
 
-    visibility.value = 0
+    visibility.value = withTiming(0, { duration: 10 })
 
     winnerAmountRef.current?.setAmountData({ isBB, amount })
     if (animate) {
       resetSpinningState()
-      lottieRef?.current?.play()
+      if (isSplashPotWinner) {
+        setTimeout(() => lottieRef?.current?.play(), delay)
+      } else {
+        lottieRef?.current?.play()
+      }
     }
+
     await animateTiming(visibility, 1, animate && { delay, duration: DURATION.WINNER_SHOW })
     await animateTiming(visibility, 0, { duration: DURATION.WINNER_HIDE, delay: DURATION.WINNER_PARTICLES - DURATION.WINNER_SHOW - delay })
 
@@ -138,7 +179,7 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     hideReset(animate, DURATION.WINNER_HIDE)
   }).current
 
-  const reset = useRef(async (animate: boolean) => {
+  const reset = useRef(async (animate: boolean = false) => {
     hideReset(animate, DURATION.RESET)
   }).current
 
@@ -147,8 +188,8 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
   return (
     <Reanimated.View style={[styles.Container, parentContainerStyle, containerStyle]} pointerEvents={'none'}>
       <WinnerAmount ref={winnerAmountRef} />
-      {!isButton ? <CustomImage style={styles.Backer} contentFit={'contain'} source={glowSource} /> : null}
-      <CustomLottieView ref={lottieRef} style={[styles.LottieContainer, lottieStyle]} source={lottieSource} loop={true} />
+      {lottieType === LOTTIE_TYPE.NORMAL ? <CustomImage style={styles.Backer} contentFit={'contain'} source={glowSource} /> : null}
+      <CustomLottieView ref={lottieRef} style={lottieStyle} source={lottieSource} loop={true} />
     </Reanimated.View>
   )
 

@@ -71,6 +71,26 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: Device.horizontalScale(110)
   } as ViewStyle,
 
+  SplashText: {
+    position: 'absolute',
+    right: 8,
+    borderWidth: 0.5,
+    borderColor: colors.palette.red895,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 8,
+    backgroundColor: colors.palette.yellowED,
+    textAlign: 'center',
+    textAlignVertical: 'center',
+    fontFamily: fonts.medium,
+    color: colors.palette.brown432,
+    fontSize: 11,
+  } as TextStyle,
+
+  SplashTextAmount: {
+    fontFamily: fonts.bold,
+  } as TextStyle,
+
   UserActionText: {
     fontSize: 10,
     fontFamily: fonts.medium,

@@ -1,5 +1,6 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { fonts } from '@theme'
+import { Device } from '@baazi-games/rn-utils-device'
 
 export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   FullFlex: {
@@ -144,5 +145,102 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 12,
     paddingVertical: 2,
     paddingHorizontal: 4
-  } as TextStyle
+  } as TextStyle,
+
+  SplashInfoContainer: {
+    backgroundColor: colors.palette.grey95,
+    flexDirection: 'row',
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    borderBottomLeftRadius: 12,
+    borderBottomRightRadius: 12,
+  } as ViewStyle,
+
+  SplashItem: {
+    // alignItems: 'center',
+  } as ViewStyle,
+
+  SplashAmount: {
+    fontSize: 12,
+    lineHeight: 15,
+    fontFamily: fonts.bold,
+    color: colors.palette.yellow09
+  } as TextStyle,
+
+  SplashTextHeaderContainer: {
+    borderColor: colors.palette.brown432,
+    borderWidth: 1,
+    borderRadius: 4,
+    backgroundColor: colors.palette.yellowED,
+    height: 18,
+    paddingHorizontal: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  SplashTextHeader: {
+    fontSize: 10,
+    color: colors.palette.brown432,
+    fontFamily: fonts.medium,
+  } as TextStyle,
+
+  SplashText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.yellow09,
+  } as TextStyle,
+
+  Operator: {
+    width: 16 * Device.tableScale,
+    height: 16 * Device.tableScale,
+    borderRadius: 8 * Device.tableScale,
+    backgroundColor: colors.palette.white,
+    alignItems: 'center',
+    borderColor: colors.palette.red895,
+    borderWidth: 0.5,
+  } as ViewStyle,
+
+  OperatorText: {
+    fontSize: 14 * Device.tableScale,
+    color: colors.palette.red895,
+    top: -4 * Device.tableScale,
+  } as TextStyle,
+
+  PotAmount: {
+    fontSize: 12,
+    lineHeight: 15,
+    fontFamily: fonts.bold,
+    color: colors.palette.yellow09,
+  } as TextStyle,
+
+  PotText: {
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    color: colors.palette.yellow09,
+  } as TextStyle,
+
+  WinAmount: {
+    fontSize: 14,
+    lineHeight: 21,
+    fontFamily: fonts.regular,
+    color: colors.palette.green8B
+  } as TextStyle,
+
+  WinHandStrength: {
+    fontSize: 10,
+    lineHeight: 18,
+    fontFamily: fonts.regular,
+    color: colors.palette.green04,
+  } as TextStyle,
+
+  RedText: {
+    color: colors.palette.redE85,
+  } as TextStyle,
+
+  LoseTypeText: {
+    color: colors.palette.white
+  } as TextStyle,
+
 })

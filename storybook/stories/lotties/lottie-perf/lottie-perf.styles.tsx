@@ -13,9 +13,10 @@ export const styles = StyleSheet.create({
     flexWrap: 'wrap',
     flexDirection: 'row',
   } as ViewStyle,
+
   LottieStyle: {
-    width: 100,
-    height: 100,
+    width: Device.screenWidth,
+    height: 700,
   },
   ButtonBox: {
     height: 30,

@@ -38,6 +38,10 @@ export const sounds = {
   ofcDeal: { file: 'ofc_deal.mp3', title: 'OFC Send', icon: '', count: 1 },
   ofcFoulHand: { file: 'ofc_foul_hand.mp3', title: 'OFC Foul Hand', icon: '', count: 1 },
   shahid1: { file: 'shahid1.mp3', title: 'Shahid Theme 2024', icon: '', count: 1 },
+  splashNormalLottie: { file: 'splash_sound_normal_lottie.mp3', title: 'Splash L', icon: '', count: 1 },
+  splashMegaLottie: { file: 'splash_sound_mega_lottie.mp3', title: 'Mega Splash L', icon: '', count: 1 },
+  splashNormalWinner: { file: 'splash_sound_normal_winner.mp3', title: 'Splash W', icon: '', count: 1 },
+  splashMegaWinner: { file: 'splash_sound_mega_winner.mp3', title: 'Mega Splash W', icon: '', count: 1 },
 }
 
 export type SoundType = keyof typeof sounds
@@ -235,7 +239,13 @@ export const releaseSounds = async () => {
 
 export const stopAudio = (id: SoundType) => {
   const sound = assets[id] as Sound
-  sound.stop()
+  sound?.stop()
+}
+
+export const stopAllAudio = () => {
+  Object.keys(sounds).forEach((soundType: string) => {
+    stopAudio(soundType as SoundType)
+  })
 }
 
 export const AudioPlayer = {
@@ -245,5 +255,6 @@ export const AudioPlayer = {
   playSoundNew,
   getAudioManager,
   releaseSounds,
-  stopAudio
+  stopAudio,
+  stopAllAudio
 }

@@ -67,6 +67,8 @@ export const Z_INDEX_BLOCKS = {
   DEAL_CARDS: 7,
 
   PERCENTAGE: 7,
+
+  SPLASH_THE_POT: 22,
 }
 
 export type DURATION_TYPE = typeof DURATION_BLOCKS

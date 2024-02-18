@@ -109,6 +109,7 @@ export async function initStore() {
             rabbitTapEmoji: snapshot.rabbitTapEmoji,
             preflopExtraTimerInfoCount: snapshot.preflopExtraTimerInfoCount,
             preflopExtraTimerSheetCount: snapshot.preflopExtraTimerSheetCount,
+            splashThePotInfoSheetCount: snapshot.splashThePotInfoSheetCount,
           }
         }
         Storage.save(`${ROOT_STATE_STORAGE_KEY}.${store}`, save, false)

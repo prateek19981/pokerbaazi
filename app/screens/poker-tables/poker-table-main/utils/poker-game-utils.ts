@@ -1,7 +1,18 @@
-import { Alert, ViewStyle } from 'react-native'
-import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES, SNACKBAR_STATUS, ToasterPriority, TransactionType } from '@constants'
+import { Device } from '@baazi-games/rn-utils-device'
 import { config } from '@config'
+import {
+  COIN_TYPE,
+  FREEROLL_PRACTICE_TABS,
+  GAME_LIST_TYPE,
+  MAX_OPEN_TABLES,
+  SNACKBAR_STATUS,
+  ToasterPriority,
+  TransactionType
+} from '@constants'
 import { StoreRef } from '@models'
+import { OFCNotificationType, sfsLoginDetails } from '@services'
+import { colors, fonts } from '@theme'
+import { translate } from '@translate'
 import {
   convertNumberToCommasKLC,
   deeplinkNavigate,
@@ -9,17 +20,14 @@ import {
   REDIRECTION_TYPE,
   RootNavigation,
   TRACK_EVENTS,
-  trackEventCleverTap,
+  trackEventCleverTap
 } from '@utils'
-import { SharedComponentsRef } from '../import/use-game-shared-components'
-import { translate } from '@translate'
-import { OFCNotificationType, sfsLoginDetails } from '@services'
-import { colors } from '@theme'
-import { Device } from '@baazi-games/rn-utils-device'
+import { Alert, ViewStyle } from 'react-native'
+import { SnackbarData } from '../../../../models/toaster'
 import { TableInfoButtonInterface, TableInfoDescritptionInterface } from '../../poker-modals'
+import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { GameState } from '../poker-table-main-state.ts'
 import { TimeBankInfoRule1, TimeBankInfoRule2 } from './poker-game-utils-components'
-import { SnackbarData } from '../../../../models/toaster'
 
 const ofcReadySnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: false }
 const ofcGameStartingSnackbarOptions: SnackbarOptions = { translate: false, priority: ToasterPriority.HIGH, autoHide: true, duration: 3000 }
@@ -66,6 +74,7 @@ export enum InfoType {
   AOF = 'aof',
   TIME_BANK = 'timebank',
   CHIPS_OFFLOADING = 'offloadchips',
+  SPLASH_THE_POT = 'splash-the-pot'
 }
 
 const SuperHoldemInfoMessages: TableInfoDescritptionInterface[] = [
@@ -108,6 +117,18 @@ const TimeBankInfoMessages: TableInfoDescritptionInterface[] = [
     TextComponent: TimeBankInfoRule2
   }
 ]
+
+const SplashThePotInfoMessages: TableInfoDescritptionInterface[] = [
+  {
+    image: images['image_splash_the_pot_rule_1'],
+    text: translate('pokerTable.splashThePotRule1')
+  },
+  {
+    image: images['image_splash_the_pot_rule_2'],
+    text: translate('pokerTable.splashThePotRule2')
+  }
+]
+
 
 export const PokerGameUtils = {
 
@@ -322,7 +343,6 @@ export const PokerGameUtils = {
 
   showInfoPopup: (sharedComponents: SharedComponentsRef, store: any = null, gameState: any = {}, modals, infoType: InfoType) => {
     const buttons: TableInfoButtonInterface[] = []
-    const { isVibrationSelected = false } = store.PokerTables
     const { bottomSheetHeader, bottomSheetDesc, bottomSheetNote } = store.AppStaticConfigStore.gameTableConfig.chipsOffloadConfig
     let note = ''
     let isMultipleNotes = false
@@ -334,6 +354,7 @@ export const PokerGameUtils = {
     let headerBackground = ''
     let headerStyle = {}
     let noteContainerStyle = {}
+
     if (infoType === InfoType.AOF) {
       buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide(), customStyle: {}, customTextStyle: {} })
       const currentUser = gameState?.userSeats?.find((user) => user.username === sfsLoginDetails.username)
@@ -392,6 +413,16 @@ export const PokerGameUtils = {
       imageWidth = 35
       imageHeight = 35
       headerStyle = { backgroundColor: colors.palette.black111 } as ViewStyle
+    } else if (infoType === InfoType.SPLASH_THE_POT) {
+      buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
+
+      note = translate('pokerTable.splashThePotNote')
+      description = SplashThePotInfoMessages
+      header = translate('pokerTable.splashThePotHeader')
+      imageRatio = 2
+      imageWidth = 60
+      imageHeight = 71.2
+      headerStyle = { backgroundColor: colors.modalHeaderBackgroundColor } as ViewStyle
     }
 
     sharedComponents?.commonModalTableInfo?.current?.show({

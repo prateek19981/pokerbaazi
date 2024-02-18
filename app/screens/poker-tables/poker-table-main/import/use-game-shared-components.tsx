@@ -15,6 +15,8 @@ import {
   PokerModalPersonalisedTarget,
   PokerModalSettings,
   PokerModalStats,
+  PokerModalSplashStats,
+  PokerModalSplashStatsRef,
   PokerModalTableInfo,
   PokerModalTableInfoRef,
   PokerModalTheme,
@@ -52,6 +54,7 @@ export interface SharedComponentsRef {
   playerDetails: RefObject<Modal>
   userInfo: RefObject<PokerModalUserInfoRef>
   stats: RefObject<Modal>
+  splashStats: RefObject<PokerModalSplashStatsRef>
   miniTourney: RefObject<Modal>
   handHistory: RefObject<Modal>
   chat: RefObject<Modal>
@@ -85,6 +88,7 @@ export const useGameSharedComponents = function() {
     playerDetails: useRef<Modal>(null),
     userInfo: useRef<PokerModalUserInfoRef>(null),
     stats: useRef<Modal>(null),
+    splashStats: useRef<Modal>(null),
     miniTourney: useRef<Modal>(null),
     handHistory: useRef<Modal>(null),
     chat: useRef<Modal>(null),
@@ -116,6 +120,7 @@ export const useGameSharedComponents = function() {
       {/* {(Device.isRelease || gameTableComponentsConfig.modalPlayerDetails) && <PokerModalPlayerDetails ref={componentsRef.playerDetails} componentsRef={componentsRef}/>} */}
       {(Device.isRelease || gameTableComponentsConfig.modalUserInfo) && <PokerModalUserInfo ref={componentsRef.userInfo} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalGameTableStats) && <PokerModalStats ref={componentsRef.stats} componentsRef={componentsRef}/>}
+      {(Device.isRelease || gameTableComponentsConfig.modalGameTableSplashStats) && <PokerModalSplashStats ref={componentsRef.splashStats} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalMiniTourney) && <PokerModalMiniTourney ref={componentsRef.miniTourney} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalHandHistory) && <PokerModalHandHistory ref={componentsRef.handHistory} componentsRef={componentsRef}/>}
       {(Device.isRelease || gameTableComponentsConfig.modalChat) && <PokerModalChat ref={componentsRef.chat} componentsRef={componentsRef}/>}
@@ -142,6 +147,7 @@ export const useGameSharedComponents = function() {
     // componentsRef.playerDetails?.current?.hide()
     componentsRef.userInfo?.current?.hide()
     componentsRef.stats?.current?.hide()
+    componentsRef.splashStats?.current?.hide()
     componentsRef.miniTourney?.current?.hide()
     componentsRef.handHistory?.current?.hide()
     componentsRef.chat?.current?.hide()

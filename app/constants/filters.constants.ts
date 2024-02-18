@@ -100,3 +100,30 @@ export const CASH_SORT_BY = [
   { label: CASH_SORT_BY_ENUM.STAKES_LOW_TO_HIGH, value: 2, enabled: true },
   { label: CASH_SORT_BY_ENUM.STAKES_HIGH_TO_LOW, value: 3, enabled: true },
 ]
+
+export enum SPLASH_HAND_FILTER_TITLE_ENUM {
+  HOLDEM = 'Holdem',
+  PLO = 'PLO',
+  SUPER_HOLDEM = 'Super Holdem',
+  LOW = 'Low',
+  MID = 'Mid',
+  HIGH = 'High'
+}
+
+export enum SPLASH_HAND_FILTER_KEY_ENUM {
+  HOLDEM = 'holdem',
+  PLO = 'plo',
+  SUPER_HOLDEM = 'superHoldem',
+  LOW = 'buyInLow',
+  MID = 'buyInMid',
+  HIGH = 'buyInHigh'
+}
+
+export const SPLASH_HAND_FILTERS = [
+  { title: SPLASH_HAND_FILTER_TITLE_ENUM.HOLDEM, key: SPLASH_HAND_FILTER_KEY_ENUM.HOLDEM, enabled: true, order: 1 },
+  { title: SPLASH_HAND_FILTER_TITLE_ENUM.PLO, key: SPLASH_HAND_FILTER_KEY_ENUM.PLO, enabled: true, order: 2 },
+  { title: SPLASH_HAND_FILTER_TITLE_ENUM.SUPER_HOLDEM, key: SPLASH_HAND_FILTER_KEY_ENUM.SUPER_HOLDEM, enabled: true, order: 3 },
+  { title: SPLASH_HAND_FILTER_TITLE_ENUM.LOW, key: SPLASH_HAND_FILTER_KEY_ENUM.LOW, enabled: true, order: 4 },
+  { title: SPLASH_HAND_FILTER_TITLE_ENUM.MID, key: SPLASH_HAND_FILTER_KEY_ENUM.MID, enabled: true, order: 5 },
+  { title: SPLASH_HAND_FILTER_TITLE_ENUM.HIGH, key: SPLASH_HAND_FILTER_KEY_ENUM.HIGH, enabled: true, order: 6 },
+]

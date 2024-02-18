@@ -1,5 +1,5 @@
 import { GAME_LIST_TYPE } from '@constants'
-import { GameState } from '../screens/poker-tables/poker-table-main/poker-table-main-state'
+import { GameState } from '@services'
 
 export const getGameListType = (gameState: GameState) => {
   if (gameState) {

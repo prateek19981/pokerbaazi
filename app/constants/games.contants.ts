@@ -115,6 +115,18 @@ export enum GAME_LIST_TYPE {
   RECENTLY_PLAYED = 'recentlyPlayed',
 }
 
+export const LOBBY_LIST_TYPE = {
+  '0': 'Tutorial',
+  '1': 'Cash Game',
+  '2': 'Tournament',
+  '3': 'Sit And Go',
+  '4': 'Private Game',
+  '9': 'Practice Game',
+  '10': 'Open Face',
+  '11': 'Zoom',
+  '12': 'All-In or Fold',
+}
+
 export enum GAME_TYPE {
   ZOOM_GAME = 'Zoom',
   TUTORIAL = 'Tutorial',
@@ -227,6 +239,14 @@ export const CARD_SUITS = {
   SPADE: 'spade',
   CLUB: 'club',
   DIAMOND: 'diamond'
+}
+
+export const MINI_GAME_TYPE = {
+  1: 'TEXAS_HOLDEM',
+  2: 'PLO4',
+  17: 'PLO5',
+  20: 'PLO6',
+  21: 'SUPER_HOLDEM',
 }
 
 export const getOFCGameTypeShadow = (fantasyGroupId: number) => {

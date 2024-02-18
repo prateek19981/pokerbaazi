@@ -15,7 +15,14 @@ export const styles = StyleSheet.create({
     alignContent: 'center',
     opacity: 0,
   },
-
+  BlastLottieContainer: {
+    width: WINNER_SIZE * 2,
+    height: WINNER_SIZE * 2,
+    position: 'absolute',
+    left: -60 * Device.tableScale,
+    top: -60 * Device.tableScale,
+    zIndex: Z_INDEX_BLOCKS.SPLASH_THE_POT,
+  },
   Backer: {
     position: 'absolute',
     width: PLAYER_SIZE * 2,

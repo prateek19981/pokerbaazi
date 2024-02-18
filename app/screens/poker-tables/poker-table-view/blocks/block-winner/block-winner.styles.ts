@@ -1,4 +1,4 @@
-import { StyleSheet, TextStyle } from "react-native"
+import { StyleSheet, TextStyle, ViewStyle } from "react-native"
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { Z_INDEX_BLOCKS } from '../../poker-table-view.config'
@@ -41,11 +41,27 @@ export const styles = StyleSheet.create({
     fontFamily: fonts.medium,
   } as TextStyle,
 
-  LottieContainer: {
+  LottieNormal: {
+    position: 'absolute',
     width: WINNER_SIZE,
     height: WINNER_SIZE,
+    transform: [{ scale: 1.1 }]
+  } as ViewStyle,
+
+  LottieButton: {
     position: 'absolute',
-    transform: [{ scale: 1 }],
-  },
+    width: WINNER_SIZE,
+    height: WINNER_SIZE,
+    transform: [{ scale: 0.96 }]
+  } as ViewStyle,
+
+  LottieSplash: {
+    position: 'absolute',
+    width: WINNER_SIZE * 2,
+    height: WINNER_SIZE * 2,
+    transform: [{ scale: 0.88 }],
+    left: -60 * Device.tableScale,
+    top: -60 * Device.tableScale,
+  } as ViewStyle,
 
 })

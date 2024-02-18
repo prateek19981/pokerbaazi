@@ -21,6 +21,7 @@ import { colors } from '@theme'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
+import { SPLASH_TAB_TYPE } from '../../poker-table-main/components'
 import { PlayerPoints, SeatShiftAnimationType } from './use-game-points'
 
 import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
@@ -30,6 +31,7 @@ import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-m
 import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
 import { PokerModalUserInfoUtils } from '../../poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
 import { Notes } from '../../poker-table-main/poker-table-main-state'
+import { getImage } from '@assets'
 
 const getPots = (pots = [], potsRIT = [], bigBlind = 1, isStackBB = false): string[] => {
   const finalPots: string[] = []
@@ -305,6 +307,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     // Formatting total pot amount
     const totalPotAmount = PokerGameUtils.getFormattedGameBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB)
+    const splashPotAmount = PokerGameUtils.getFormattedGameBalance(params.gameSplashPotAmount, gameState?.gameBigBlind, table?.isStackBB)
     const totalPotAmountRounded = PokerGameUtils.getFormattedGameBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB, true)
     const hideTotalPot = params.gameTotalPotAmount === 0
 
@@ -371,8 +374,12 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     }
 
     sharedComponents.tableTabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
+    const splashTabType: SPLASH_TAB_TYPE = Number(params.gameSplashPotAmount) > 0
+      ? SPLASH_TAB_TYPE.DROPPED
+      : SPLASH_TAB_TYPE.NONE
+    sharedComponents.tableTabs?.current?.updateSplashTab(table.tableIndex, splashTabType)
     blocks.userChips?.current?.betChips(userChips)
-    blocks.bankChips?.current?.updateTotalPotAmount(totalPotAmount)
+    blocks.bankChips?.current?.updateTotalPotAmount(totalPotAmount, splashPotAmount)
     blocks.bankChips?.current?.updatePotsAmounts(pots)
     blocks.openCards?.current?.open(false, openCards, theme.frontCardType, theme.backCardType)
 
@@ -456,13 +463,17 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
               const pots = getPots([...potsRef.current], [], gameState?.gameBigBlind || 1, table?.isStackBB || false)
               const totalPotAmount = PokerGameUtils.getFormattedGameBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB)
+              const splashPotAmount = PokerGameUtils.getFormattedGameBalance(gameState?.gameSplashPotAmount, gameState?.gameBigBlind, table?.isStackBB)
               const totalPotAmountRounded = PokerGameUtils.getFormattedGameBalance(gameState?.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB, true)
               const hideTotalPot = gameState?.gameTotalPotAmount === 0
               sharedComponents.tableTabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
-
+              const splashTabType: SPLASH_TAB_TYPE = Number(gameState?.gameSplashPotAmount) > 0
+                ? SPLASH_TAB_TYPE.DROPPED
+                : SPLASH_TAB_TYPE.NONE
+              sharedComponents.tableTabs?.current?.updateSplashTab(table.tableIndex, splashTabType)
               blocks.userChips?.current?.betChips(userChips)
 
-              blocks.bankChips?.current?.updateTotalPotAmount(totalPotAmount)
+              blocks.bankChips?.current?.updateTotalPotAmount(totalPotAmount, splashPotAmount)
               !gameState?.isHandFinished && blocks.bankChips?.current?.updatePotsAmounts(pots)
             }
 
@@ -602,6 +613,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         blocks.dealCards?.current?.reset()
         blocks.timing?.current?.hide()
         sharedComponents.tableTabs?.current?.updateTotalPotAmount(table.tableIndex, '0', true)
+        sharedComponents.tableTabs?.current?.updateSplashTab(table.tableIndex, SPLASH_TAB_TYPE.NONE)
+        blocks.splashThePot?.current?.reset()
 
         Promise.all([
           blocks.openCards?.current?.reset(shouldAnimateOnReset),
@@ -997,10 +1010,15 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         blocks.bankChips?.current?.updatePotsAmounts(pots)
       } else if (event === 'table-move-chips-update-total-pot-amount') {
         const totalPotAmount = PokerGameUtils.getFormattedGameBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB)
+        const splashPotAmount = PokerGameUtils.getFormattedGameBalance(params.gameSplashPotAmount, gameState?.gameBigBlind, table?.isStackBB)
         const totalPotAmountRounded = PokerGameUtils.getFormattedGameBalance(params.gameTotalPotAmount, gameState?.gameBigBlind, table?.isStackBB, true)
         const hideTotalPot = params.gameTotalPotAmount === 0
-        blocks.bankChips?.current?.updateTotalPotAmount(totalPotAmount)
+        blocks.bankChips?.current?.updateTotalPotAmount(totalPotAmount, splashPotAmount)
         sharedComponents.tableTabs?.current?.updateTotalPotAmount(table.tableIndex, totalPotAmountRounded, hideTotalPot || !gameState?.userSeated)
+        const splashTabType: SPLASH_TAB_TYPE = Number(params.gameSplashPotAmount) > 0
+          ? SPLASH_TAB_TYPE.DROPPED
+          : SPLASH_TAB_TYPE.NONE
+        sharedComponents.tableTabs?.current?.updateSplashTab(table.tableIndex, splashTabType)
       } else if (event === 'table-chat-bubble-show' && !store.PokerTables.isChatBubbleHidden && !store.PokerTables.isChatMuteAll) {
         // For Voice
         const message = params.chatMessage.path ? `Voice Message ${params.chatMessage.voiceDuration}s` : params.chatMessage.message
@@ -1042,7 +1060,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           }
         }
       } else if (event === 'table-winner-popup-show') {
-        const { userWinType, winningInBB, noOfWinners } = params
+        const { userWinType, winningInBB, noOfWinners, winnerInfo, winInfo } = params
         const { handDetails, winningBestHandRank, showWinnerPopups, minimumWinningsInBB } = store.AppStaticConfigStore.gameTableConfig
 
         const minWinInBBByGameId = minimumWinningsInBB ? Number(minimumWinningsInBB[table?.gameId || GAME_ID.HOLD_EM] || 150) : 150
@@ -1057,10 +1075,18 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           bigBlind: gameState.gameBigBlind,
           gameId: gameState.gameId,
           minWinInBBByGameId,
+          winnerInfo,
+          winInfo,
           winnerPopupType: WinnerPopupType.NONE
         }
 
         if (showWinnerPopups && !gameState?.isTourney) {
+          if (winInfo.isMegaSplash) {
+            response.winnerPopupType = WinnerPopupType.MEGA_SPLASH
+            modals.winnerPopup?.current?.show(response)
+            return
+          }
+
           if (!table.isTableAllInFold && noOfWinners === 1 && minWinInBBByGameId && winningInBB >= minWinInBBByGameId) {
             response.winnerPopupType = WinnerPopupType.BIG_POT
             modals.winnerPopup?.current?.show(response)
@@ -1113,6 +1139,17 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           modals.winnerPopup?.current?.show(response)
         }
       } else if (event === 'table-winner-show') {
+        if (params.hideSplash) {
+          const winnerSeatIds: number[] = params?.winnerInfo?.filter((winner) => winner.isSplashPotWinner)?.map((winner) => Number(winner.seatId)) || []
+          blocks.splashThePot?.current?.showSplashWinnerAnimation(winnerSeatIds)
+        }
+
+        // sync with chip distribution
+        // if (params.winInfo?.splashPotAmount) {
+        //   const delay = DURATION_BLOCKS.BANK_CHIPS_WIN_MERGE + DURATION_BLOCKS.BANK_CHIPS_WIN_DISTRIBUTE + TimelineConstants.ThrowShow + TimelineConstants.ThrowTravel
+        //   setTimeout(() => play(params.winInfo?.isMegaSplash ? 'splashMegaWinner' : 'splashNormalWinner'), 0)
+        // }
+
         params?.winnerInfo?.forEach((winner, winnerIndex) => {
 
           let formattedProfit = PokerGameUtils.getFormattedGameBalance(
@@ -1134,6 +1171,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             winner.seatId,
             formattedProfit,
             winner.isWinTheButton,
+            winner.isSplashPotWinner,
           )
 
         })
@@ -1594,6 +1632,37 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           sharedComponents.tableTabs?.current?.hideTabTimer(table.tableIndex)
         }
         table.setTableTabTimer(false)
+      } else if (event === 'table-splash-the-pot-show') {
+        blocks.splashThePot.current?.show(params)
+      } else if (event === 'table-splash-the-pot-hide') {
+        blocks.splashThePot.current?.hide(params)
+      } else if (event === 'table-splash-the-pot-illusion') {
+        blocks.splashThePot.current?.showSplashAnimation({ amount: 0, isMegaSplash: false })
+      } else if (event === 'table-splash-the-pot-drop') {
+        blocks.splashThePot.current?.showSplashAnimation(params, true)
+      } else if (event === 'table-splash-the-pot-amount') {
+        blocks.splashThePot.current?.showSplashAnimation(params, false)
+      } else if (event === 'table-mega-splash-show') {
+        const table = store.PokerTables.openTables?.find((table) => table.roomId === params.roomId)
+        if (!table) {
+          const containerStyle = {}
+          const actionButton = store.PokerTables.canJoinTables && 'View Table'
+          const actionButtonStyle = {}
+
+          store.ToasterStore.showNotification({
+            title: String(params?.title),
+            description: String(params?.message),
+            imageUrl: getImage('splash_pot_icon').uri,
+            data: '',
+            messageId: params.tableId,
+            sentTime: '',
+            duration: 10000,
+            redirectionData: params,
+            containerStyle,
+            actionButton,
+            actionButtonStyle,
+          })
+        }
       } else if (event === 'table-player-tab-cards-show') {
         sharedComponents.tableTabs?.current?.showTabCards(table.tableIndex, params.userCards)
       } else if (event === 'table-player-tab-cards-hide') {
@@ -1615,6 +1684,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           store.AppStateStore.updateChipsOffloadInfoPopUpCount()
           PokerGameUtils.showInfoPopup(sharedComponents, store, gameState, modals, InfoType.CHIPS_OFFLOADING)
         }
+        if (params.userSeated && table.newGameEngine && !table.isPrivateTable && store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs.isSplashEnabled && store.PokerTables.splashThePotInfoSheetCount < store.AppStaticConfigStore.gameTableConfig.splashThePotConfigs.splashThePotMaxInfoSheetCount) {
+          store.PokerTables.incrementSplashThePotInfoSheetCount()
+          PokerGameUtils.showInfoPopup(sharedComponents, store, gameState, modals, InfoType.SPLASH_THE_POT)
+        }
+        // if (table.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
+        //   store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
+        //   PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.SUPER_HOLDEM)
+        // }
       } else if (event === 'table-final-table') {
         const finalTableThemeId = gameState?.finalTableThemeId || 0
         sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[`tourneyDesk${finalTableThemeId}`] })

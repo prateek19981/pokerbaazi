@@ -62,6 +62,11 @@ async function processGameStartDetails(this: Connector, params: any, animate: bo
     dealerState.timestamp = params.timestamp
 
     this.gameState.setState(gameState)
+
+    if(params.splashDetails && params.splashDetails.isSplashDrop) {
+      this.fireAnimationEvent('table-splash-the-pot-show', params.splashDetails, false)  
+    }
+    
     this.fireAnimationEvent('table-dealer-show', dealerState, animate)
   } catch (err) {
     Logger.error('Error in start details', err)

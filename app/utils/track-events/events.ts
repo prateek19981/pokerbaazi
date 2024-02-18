@@ -111,6 +111,18 @@ const BAD_BEAT_COUNTER_EVENTS = {
   MY_BAD_BEATS_CLICKED: 'my_bad_beats_clicked',
 }
 
+const SPLASH_THE_POT_EVENTS = {
+  STP_ICON_CLICKED: 'stp_icon_clicked',
+  STP_WHAT_IS_SPLASH_CLICKED: 'stp_what_is_splash_clicked',
+  STP_VIEW_ALL_CLICKED: 'stp_view_all_clicked',
+  STP_WINNER_POP_CLICKED: 'stp_winner_pop_clicked',
+  STP_TABS_CLICKED: 'stp_tabs_clicked',
+  STP_GAME_FILTER_CLICKED: 'stp_game_filter_clicked',
+  STP_REPLAYER_CLICKED: 'stp_replayer_clicked',
+  STP_FAQ_CLICKED: 'stp_faq_clicked',
+  STP_OTHER_TABLE_NUDGE_CLICK: 'stp_other_table_nudge_click',
+}
+
 export const TRACK_EVENTS = {
   RAF_INVITE_AND_EARN: 'raf_invite_and_earn',
   RAF_MORE_OPTIONS: 'raf_more_options',
@@ -526,6 +538,7 @@ export const TRACK_EVENTS = {
   ...DEV_EVENTS,
   ...CASHIER_MAIN_EVENTS,
   ...BAD_BEAT_COUNTER_EVENTS,
+  ...SPLASH_THE_POT_EVENTS,
 }
 
 export const EVENT_INITIATIONS = {

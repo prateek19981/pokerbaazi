@@ -13,6 +13,7 @@ import {
   GameSoundsStory, GetInstalledAppsStory,
   LottieStory,
   LottiePerf,
+  LottieRemote,
   Notifications,
   OpenFaceChinese,
   PieChartStory,
@@ -26,7 +27,8 @@ import {
   TestPerformanceStory,
   ToasterStory,
   TruecallerAuthStory,
-  ShadowStory
+  ShadowStory,
+  RiveSplash,
 } from './stories'
 
 export const Stories = [
@@ -36,6 +38,8 @@ export const Stories = [
   { name: 'OpenFaceChinese', title: 'Open Face Chinese', component: OpenFaceChinese },
   { name: 'LottieStory', title: 'Lotties', component: LottieStory },
   { name: 'LottiePerf', title: 'Lottie Performance', component: LottiePerf },
+  { name: 'LottieRemote', title: 'Lottie Remote', component: LottieRemote },
+  { name: 'RiveSplash', title: 'Rive Splash', component: RiveSplash },
   { name: 'FpsCounterStory', title: 'Fps Counter', component: FpsCounterStory },
   { name: 'Shadow', title: 'Shadow', component: ShadowStory },
 

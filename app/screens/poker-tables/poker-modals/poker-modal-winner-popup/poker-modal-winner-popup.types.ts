@@ -11,7 +11,8 @@ export enum WinnerPopupType {
   NONE = 'none',
   TOURNAMENT_WINNER = 'tournament_winner',
   TOURNAMENT_BUST_OUT = 'tournament_bust_out',
-  BOUNTY_WIN = 'bounty_win'
+  BOUNTY_WIN = 'bounty_win',
+  MEGA_SPLASH = 'mega_spash'
 }
 
 export interface WinnerDataInterface {
@@ -31,6 +32,8 @@ export interface WinnerDataInterface {
   ticket?: any
   bounty?: number
   isChildTournament?: boolean
+  winnerInfo?: ObjectType[]
+  winInfo?: ObjectType
 }
 
 export const screenId = 'WinnerModalPopup'

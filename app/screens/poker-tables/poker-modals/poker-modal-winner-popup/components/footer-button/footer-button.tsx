@@ -11,8 +11,8 @@ const FooterButtonComponent: FunctionComponent<FooterButtonProps> = (props) => {
     <CustomTouchableOpacity onPress={onPress} style={[styles.ButtonContainer, !image && styles.ButtonContainerStyle, buttonStyle]}>
       {image && <CustomImage style={styles.Image} source={image} contentFit={'contain'}/>}
       <View style={[styles.ButtonContent, !image && styles.CommonContent]}>
-        <CustomImage style={[styles.Icon, textColor ? { tintColor: textColor } : null]} source={iconImage} />
-        <CustomText style={[styles.ButtonText, textColor ? { color: textColor } : null]}>{text}</CustomText>
+        <CustomImage style={[styles.Icon, textColor ? { tintColor: textColor } : {}]} source={iconImage} />
+        <CustomText style={[styles.ButtonText, textColor ? { color: textColor } : {}]}>{text}</CustomText>
       </View>
     </CustomTouchableOpacity>
   )

@@ -1,5 +1,4 @@
 import { Device, Logger } from '../../utils'
-import { isEmpty } from 'lodash'
 import { GAME_ID } from '../../constants'
 import { Card, Config } from '../../typings'
 
@@ -140,19 +139,15 @@ export function getGameId(numberOfHoleCards: number) {
 }
 
 export function validateHandHistory(handHistory: any) {
-  if (
-    isEmpty(handHistory) ||
-    !Array.isArray(handHistory.events) ||
-    handHistory.events.length === 0 ||
-    !handHistory.handId ||
-    !handHistory.roundStartIndex ||
-    !handHistory.roomProperty ||
-    !handHistory.userSeats
-  ) {
-    return false
-  }
 
-  return true
+  return (
+    handHistory &&
+    handHistory.events?.length &&
+    handHistory.handId &&
+    handHistory.roundStartIndex &&
+    handHistory.roomProperty &&
+    handHistory.userSeats
+  )
 }
 
 export function setConfig(config: Config) {

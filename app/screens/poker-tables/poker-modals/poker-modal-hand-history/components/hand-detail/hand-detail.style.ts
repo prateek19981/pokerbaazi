@@ -1,6 +1,6 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Device } from '@utils'
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 
 export const styles = StyleSheet.create({
   ScrollView: {
@@ -88,11 +88,6 @@ export const styles = StyleSheet.create({
     width: 140
   } as ViewStyle,
 
-  PlayerNameConatiner: {
-    width: 90,
-    paddingRight: 15,
-  } as ViewStyle,
-
   ItemHeaderCardContainer: {
     flexDirection: 'row'
   } as ViewStyle,
@@ -105,16 +100,17 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ItemContainer: {
-    marginTop: 6,
-    height: 65,
-    paddingLeft: 20,
     borderBottomWidth: 1,
     borderColor: colors.palette.grey34,
-    flexDirection: 'row'
   } as ViewStyle,
 
-  ItemLeftBox: {
-    width: 122
+  Item: {
+    flexDirection: 'row',
+    paddingHorizontal: 16,
+    paddingVertical: 6,
+    justifyContent: 'space-between',
+    minHeight: 70,
+    // backgroundColor: 'rgba(225, 255, 255, 0.3)',
   } as ViewStyle,
 
   PlayerNameContainer: {
@@ -125,14 +121,12 @@ export const styles = StyleSheet.create({
   PositionText: {
     fontFamily: fonts.regular,
     fontSize: 10,
-    lineHeight: 15,
     color: colors.palette.white,
-    marginRight: 13,
-    width: 33,
-    height: 15,
-    borderRadius: 2,
+    borderRadius: 3,
     backgroundColor: colors.palette.black46,
-    textAlign: 'center'
+    textAlign: 'center',
+    paddingHorizontal: 6,
+    marginRight: 12,
   } as TextStyle,
 
   ItemSelfText: {
@@ -143,8 +137,7 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   ItemRightBox: {
-    flex: 1,
-    marginRight: 10,
+    justifyContent: 'center',
     alignItems: 'flex-end',
   } as ViewStyle,
 
@@ -160,7 +153,7 @@ export const styles = StyleSheet.create({
     paddingVertical: 3,
     paddingHorizontal: 5,
     marginBottom: 4
-  } as ViewStyle,
+  } as ImageStyle,
 
   RoundsEVBorder: {
     borderRadius: 4,
@@ -169,7 +162,41 @@ export const styles = StyleSheet.create({
     marginBottom: 4,
     position: 'absolute',
     right: 10
+  } as ImageStyle,
+
+  SplashTypeText: {
+    borderColor: colors.palette.orangeE9C,
+    borderWidth: 0.5,
+    borderRadius: 4,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+    fontSize: 8,
+    color: colors.palette.yellowD9,
+    backgroundColor: colors.palette.black1C1,
+  } as TextStyle,
+
+  SplashInfoIcon: {
+    position: 'absolute',
+    right: 10,
+    padding: 4,
+    backgroundColor: colors.palette.black1C1,
+    borderRadius: 4,
+    borderColor: colors.palette.orangeE9C,
+    borderWidth: 0.5,
+    minWidth: 65 * Device.tableScale,
+    alignItems: 'center',
+    justifyContent: 'center',
   } as ViewStyle,
+
+  SplashInfoIconText: {
+    fontSize: 8 * Device.tableScale,
+    color: colors.palette.orangeE9C,
+    fontFamily: fonts.bold,
+  } as TextStyle,
+
+  SplashInfoIconTitle: {
+    fontFamily: fonts.regular,
+  } as TextStyle,
 
   PointText: {
     fontFamily: fonts.regular,
@@ -326,7 +353,7 @@ export const styles = StyleSheet.create({
     // borderBottomWidth: 5,
     // borderColor: colors.black
     paddingBottom: 4,
-  } as ViewStyle,
+  } as ImageStyle,
 
   EVUserRow: {
     flexDirection: 'row',
@@ -366,4 +393,68 @@ export const styles = StyleSheet.create({
     borderBottomStartRadius: 8,
     borderBottomEndRadius: 8,
   } as ViewStyle,
+
+  LoseTypeText: {
+    color: colors.palette.white
+  } as TextStyle,
+
+  SplashInfoContainer: {
+    // backgroundColor: 'orange',
+    flexDirection: 'row',
+    paddingVertical: 5,
+    paddingBottom: 10,
+    paddingHorizontal: 16,
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  SplashItem: {
+    // alignItems: 'center',
+  } as ViewStyle,
+
+  SplashAmount: {
+    fontSize: 14,
+    fontFamily: fonts.bold,
+    color: colors.palette.red467
+  } as TextStyle,
+
+  SplashText: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.yellowD9,
+  } as TextStyle,
+
+  OperatorText: {
+    fontSize: 14,
+    fontFamily: fonts.bold,
+    marginHorizontal: 4,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  PotAmount: {
+    fontSize: 14,
+    fontFamily: fonts.medium,
+    color: colors.palette.white,
+  } as TextStyle,
+
+  PotText: {
+    fontSize: 12,
+    fontFamily: fonts.medium,
+    color: colors.palette.grey050,
+  } as TextStyle,
+
+  WinAmount: {
+    fontSize: 14,
+    lineHeight: 21,
+    fontFamily: fonts.regular,
+    color: colors.palette.green8B
+  } as TextStyle,
+
+  WinHandStrength: {
+    fontSize: 10,
+    lineHeight: 18,
+    fontFamily: fonts.regular,
+    color: colors.palette.yellow85,
+  } as TextStyle,
+
 })

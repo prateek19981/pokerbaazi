@@ -11,7 +11,20 @@ import { PortalProvider } from '@gorhom/portal'
 import { CustomSafeAreaAssets, FloatingVideo, OutageNudge, Toaster } from '@components'
 import { RootNavigator } from '@navigation'
 import { initStore, RootStore, RootStoreProvider, StoreRef } from '@models'
-import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, PACK_VERSION, RootNavigation, Storage, RequestTrace, getUnixTimeStamp, TraceUtils } from '@utils'
+import {
+  AudioPlayer,
+  Biometrics,
+  Device,
+  getAppInstanceId,
+  handleNotification,
+  handleNotificationClicked,
+  PACK_VERSION,
+  RootNavigation,
+  Storage,
+  RequestTrace,
+  getUnixTimeStamp,
+  TraceUtils
+} from '@utils'
 import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, ConnectorService } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
@@ -49,13 +62,14 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
 
   useKeepAwake('PokerBaazi', { suppressDeactivateWarnings: true })
 
-  const appStateListener = useRef(async (nextAppState: AppStateStatus) => {
+  const appStateListener = useRef((nextAppState: AppStateStatus) => {
     if (!StoreRef.store) return
     const appState = appStateRef.current
     if (appState !== 'active' && nextAppState === 'active') { // MAXIMIZE
-      await StoreRef.store.setAppMinimized(false)
+      StoreRef.store.setAppMinimized(false)
     } else if (['unknown', 'active'].includes(appState) && nextAppState !== 'active') { // MINIMIZE
-      await StoreRef.store.setAppMinimized(true)
+      AudioPlayer.stopAllAudio()
+      StoreRef.store.setAppMinimized(true)
     }
     appStateRef.current = nextAppState
   }).current

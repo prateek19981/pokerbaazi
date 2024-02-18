@@ -70,6 +70,7 @@ import { OfcRewardsModel } from '../ofc-rewards'
 import { RaiseABugModel } from '../raise-a-bug'
 
 import { HomeOpenFaceGroupsListModel, HomeOpenFaceTablesListModel } from '../home-open-face'
+import { SplashHandLeaderboardModel } from '../splash-hand-leaderboard'
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
@@ -142,7 +143,8 @@ const rootStoreProps = {
   PokerTvStore: types.optional(PokerTvModel, {}),
   PlotlineStore: types.optional(PlotlineStore, {}),
   AppInboxStore: types.optional(AppInboxModel, {}),
-  RaiseABugStore: types.optional(RaiseABugModel, {})
+  RaiseABugStore: types.optional(RaiseABugModel, {}),
+  SplashHandLeaderboardStore: types.optional(SplashHandLeaderboardModel, {})
 }
 
 const rootStoreVolatileProps = () => ({
@@ -166,10 +168,10 @@ const rootStoreVolatileProps = () => ({
 
 const rootAppStateActions = (self: any) => {
   return {
-    setAppMinimized: flow(function* (value: boolean) {
+    setAppMinimized: (value: boolean) => {
       ErrorHandler.addBreadcrumb(`RootStore::setAppMinimized - isAppMinimized: ${value}`)
       if (self.isAppMinimized !== value) self.isAppMinimized = value
-    }),
+    },
     setLobbyConnector: (value: any) => {
       if (self.lobbyConnector !== value) {
         self.lobbyConnector = value

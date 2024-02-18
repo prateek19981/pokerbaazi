@@ -3,8 +3,8 @@ import { ScrollView, View } from 'react-native'
 import { observer } from 'mobx-react-lite'
 import { useFocusEffect, useNavigation } from '@react-navigation/native'
 
-import { CardView, CustomImageBackground, CustomText, CustomTouchableOpacity, OverlapCardHolder } from '@components'
-import { convertNumberToCommasKLC, Device, trackCustomEventFirebase, TRACK_EVENTS, images } from '@utils'
+import { CardView, CustomFastText, CustomImageBackground, CustomText, CustomTouchableOpacity, CustomView, OverlapCardHolder } from '@components'
+import { convertNumberToCommasKLC, Device, trackCustomEventFirebase, TRACK_EVENTS, images, addCommasToNumber } from '@utils'
 import { useStores } from '@models'
 import { colors, useTheme } from '@theme'
 
@@ -65,12 +65,15 @@ const DetailItem = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
-  const { type, tableCards, usersAction, bigBlind, summaryData = null, store } = props
+  const { type, tableCards, usersAction, bigBlind, summaryData = null, splashDetails, store } = props
   return (
     <CardView style={styles.CardContainer}>
       <View style={styles.ItemHeaderContainer}>
         <CustomText style={styles.ItemHeaderText}>{type}</CustomText>
         <OverlapCardHolder cards={[tableCards || []]}/>
+        {splashDetails?.splashAmount ? <CustomFastText style={styles.SplashText}>{`${splashDetails?.megaSplashDropped ? `Mega ` : ``}Splash`}: <CustomFastText style={styles.SplashTextAmount}>
+          {addCommasToNumber(splashDetails?.splashAmount)}
+        </CustomFastText></CustomFastText> : null}
       </View>
       <View style={styles.ItemBodyContainer}>
         {(usersAction || []).map((item, index) => <DetailRow key={index} {...item} bigBlind={bigBlind}/>)}
@@ -115,7 +118,8 @@ export const Detail = observer((props:DetailProps) => {
   const store = useStores()
 
   const { handData, sessionData, miniGamesTypeId, tableId } = props
-  const { bigBlind, handId } = handData
+  const { bigBlind, handId, megaSplashDropped, splashAmount } = handData
+  const splashDetails = { megaSplashDropped, splashAmount }
 
   const { flop, preFlop, river, turn } = store.GamingHistoryStore.handsData[handId]?.detailList || {}
   const summaryData = store.GamingHistoryStore.handsData[handId]?.summaryList || []
@@ -134,7 +138,7 @@ export const Detail = observer((props:DetailProps) => {
 
   return (
     <ScrollView style={styles.FullFlex}>
-      {preFlop?.usersAction && <DetailItem type={'PRE FLOP'} {...preFlop} bigBlind={bigBlind} summaryData={evRoundName === 'PREFLOP' ? summaryData : null} store={store} />}
+      {preFlop?.usersAction && <DetailItem type={'PRE FLOP'} {...preFlop} splashDetails={splashDetails} bigBlind={bigBlind} summaryData={evRoundName === 'PREFLOP' ? summaryData : null} store={store} />}
       {flop?.usersAction && <DetailItem type={'FLOP'} {...flop} bigBlind={bigBlind} summaryData={evRoundName === 'FLOP' ? summaryData : null} store={store} />}
       {turn?.usersAction && <DetailItem type={'TURN'} {...turn} bigBlind={bigBlind} summaryData={evRoundName === 'TURN' ? summaryData : null} store={store} />}
       {river?.usersAction && <DetailItem type={'RIVER'} {...river} bigBlind={bigBlind} summaryData={evRoundName === 'RIVER' ? summaryData : null} store={store} />}
