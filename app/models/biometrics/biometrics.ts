@@ -11,7 +11,7 @@ const biometricsVolatileInstances = () => ({
 })
 
 const biometricsProps = {
-  isUserEnrolled: types.optional(types.boolean, true),
+  isUserEnrolled: types.optional(types.boolean, false),
 }
 
 const biometricsViews = (self) => ({
