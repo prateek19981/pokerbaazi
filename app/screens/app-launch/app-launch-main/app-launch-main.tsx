@@ -10,6 +10,7 @@ import { useStores } from '@models'
 import { checkAppMaintenance, ErrorHandler, MaintenanceDataInterface } from '@services'
 import { LOGO_HEIGHT, makeStyles } from './app-launch-main.styles'
 import { Lotties } from '@assets'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 enum SplashTypeEnum {
   VIDEO = 0,
@@ -115,6 +116,8 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   const isDark = IS_DARK_THEME
   const styles = makeStyles(colors, isDark)
 
+  const isAppLaunched = useRef<boolean>(false)
+  const appLaunchTimerRef = useRef(null)
   const appUpdaterRef = useRef(null)
   const isLock = useRef<boolean>(false)
   const queueRef = useRef<((value: unknown) => void)[]>([])
@@ -274,6 +277,10 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
   }
 
   const appLaunchTasks = async () => {
+    Logger.log(`appLaunchTasks called`)
+    clearTimeout(appLaunchTimerRef.current)
+    isAppLaunched.current = true
+
     hideNativeSplash()
     await appInitialize()
     const isMaintenanceAvailable = await checkForMaintenance()
@@ -290,6 +297,20 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
     isVideoCompleted.current = true
     startApp()
   }).current
+
+  useEffect(() => {
+    Logger.log(`AppLaunchMain Mounted, isAppLaunched.current - ${isAppLaunched.current}`)
+    appLaunchTimerRef.current = setTimeout(() => {
+      if (!isAppLaunched.current) {
+        Logger.log(`Calling appLaunchTasks from setTimeout`)
+        appLaunchTasks()
+      }
+    }, 500)
+
+    return () => {
+      clearTimeout(appLaunchTimerRef.current)
+    }
+  }, [])
 
   return (
     <>

@@ -7,6 +7,7 @@ import RNBootSplash from 'react-native-bootsplash'
 import { getBranchInstallParams, TRACK_EVENTS, trackCustomEventFirebase } from './track-events'
 import { trackPokerSchoolEvent } from './poker-school-event'
 import { AppHaptics } from './index'
+import { Logger } from '@baazi-games/rn-services-logger'
 
 export const RootNavigation = {
   navigate: (name: string, params?: any) => ({ name, params }),
@@ -109,10 +110,11 @@ export const getTabOptions = (tabItem: TabItem, tabBarBadgeValue: number|null = 
   } as any
 }
 
-export const hideSplash = async () => {
-  const splashVisibilityStatus = await RNBootSplash.getVisibilityStatus()
-  if (splashVisibilityStatus === 'visible') {
+export const hideSplash = () => {
+  try {
     RNBootSplash.hide({ fade: true })
+  } catch (err) {
+    Logger.log(`Exception in hiding RNBootSplash - e - ${err}`)
   }
 }
 
