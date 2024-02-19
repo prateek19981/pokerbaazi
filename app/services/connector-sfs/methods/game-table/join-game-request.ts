@@ -1,4 +1,3 @@
-import { v4 as uuid } from 'uuid'
 import { LOBBY_EVENT } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
@@ -25,7 +24,7 @@ async function processJoinTable(this: SfsConnector, response, buyInAmount) {
         isSuccess: true,
         lobbyId: table.roomProperties.lobbyId,
         isZoom: false,
-        id: String(uniquePlayerId) + uuid(),
+        id: String(uniquePlayerId) + Date.now(),
         roomId: table.tableName,
         serverAddress: table.serverAddress || '',
         newGameEngine: true,

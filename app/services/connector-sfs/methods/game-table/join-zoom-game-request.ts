@@ -1,5 +1,3 @@
-import { v4 as uuid } from 'uuid'
-
 import { ZOOM_LOBBY_EVENT } from '../sfs-connector-methods'
 import { SfsConnector } from '../../connector'
 import { Logger } from '@baazi-games/rn-services-logger'
@@ -35,7 +33,7 @@ async function processJoinZoomGame(this: SfsConnector, response) {
       serverAddress: '',
       newGameEngine: true,
       gameId: response.miniGameTypeId,
-      id: response.uniquePlayerId + uuid(),
+      id: response.uniquePlayerId + Date.now(),
       lobbyId: 11,
       uniquePlayerId: response.uniquePlayerId,
       zoomConfigId: response.zoomConfigId,

@@ -17,7 +17,6 @@ import { HomeTourneyDetailsModal } from './components/modal-screen/modal-screen'
 import { makeStyles } from './home-tourney-details.styles'
 import { Footer } from './components/footer/footer'
 import { Loader } from './components/loader/loader'
-import { v4 as uuid } from 'uuid'
 
 const customProps = {
   dropDownHeight: 112,
@@ -104,7 +103,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
   const unsubscribeBalance = useRef(null)
 
   const screenId = useMemo(() => {
-    return `tourney-details-screen-${uuid()}`
+    return `tourney-details-screen-${Date.now()}`
   }, [])
 
   const tourneyDetails = store.HomeTourneysDetails.createTourney(screenId, tourney)

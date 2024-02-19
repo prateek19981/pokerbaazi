@@ -1,5 +1,3 @@
-import { v4 as uuid } from 'uuid'
-
 import { Logger } from '@baazi-games/rn-services-logger'
 import { SfsConnector } from '../../connector'
 
@@ -24,7 +22,7 @@ async function processZoomLobbyUserInfo(this: SfsConnector, params) {
         isSuccess: !info.tableInfo,
         lobbyId: 11,
         isZoom: true,
-        id: String(info.uniquePlayerId) + uuid(),
+        id: String(info.uniquePlayerId) + Date.now(),
         roomId: info.tableInfo?.tableName || String(info.uniquePlayerId),
         serverAddress: info.tableInfo?.serverAddress || '',
         newGameEngine: true,

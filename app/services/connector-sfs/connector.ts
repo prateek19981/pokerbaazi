@@ -68,7 +68,6 @@ import { roomManager } from './room-manager'
 import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
 import { GameState } from '../../screens/poker-tables/poker-table-main/poker-table-main-state'
-import { v4 as uuid } from 'uuid'
 import { GAME_TYPE, LOBBY_ID } from '@constants'
 import { ErrorHandler } from '../error-handler'
 import tableEvChopAction from './methods/game-table/table-ev-chop-action'
@@ -978,7 +977,7 @@ export class SfsConnector extends SfSBaseConnector {
           isSuccess: true,
           lobbyId: table.lobbyId,
           isZoom: false,
-          id: String(uniquePlayerId) + uuid(),
+          id: String(uniquePlayerId),
           roomId: table.tableName,
           serverAddress: table.serverAddress || '',
           newGameEngine: true,
