@@ -49,13 +49,17 @@ function getFormattedCards(this: RoomHandler, cards: any) {
 }
 
 function getOpenCardsInfo(this: RoomHandler, response: any) {
-  const result = { openCards: [], timestamp: 0, handStrength: null }
+  const result = { openCards: [], timestamp: 0, handStrength: null, rabbitMessage: 'Running Rabbit' }
 
   const rabbitCardsArr = Object.values(response.rabbitRunCards).flat()
   const rabbitCards = getFormattedCards.call(this, rabbitCardsArr)
 
   if (rabbitCards) {
     result.openCards = rabbitCards
+  }
+
+  if (!this.roomProperties.isAnonymous && response.username) {
+    result.rabbitMessage = `${response.username} used Rabbit`
   }
 
   result.timestamp = response.timestamp

@@ -3,45 +3,34 @@ import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 import { Z_INDEX_MODALS } from '../../poker-table-view/poker-table-view.config'
 import { MODAL_WIDTH } from '../constants'
+import { Device } from '@baazi-games/rn-utils-device'
+
+const MARGIN_TOP_RATIO = 0.54
+const CONTAINER_WIDTH = 240 * Device.tableScale
+const CONTAINER_HEIGHT = 40 * Device.tableScale
+const CONTAINER_MARGIN_HORIZONTAL = (Device.screenWidth - CONTAINER_WIDTH) / 2
+const CONTAINER_MARGIN_TOP = Device.tableShift + (Device.tableHeight * MARGIN_TOP_RATIO)
 
 export const styles = StyleSheet.create({
   Container: {
-    position: 'relative',
-    left: 0,
-    right: 0,
-    top: -275,
-    alignItems: 'center',
+    flex: 1,
+    flexDirection: 'row',
+    alignContent: 'center',
     justifyContent: 'center',
-    zIndex: Z_INDEX_MODALS.TOURNEY_MESSAGE,
+    alignItems: 'center',
+    position: 'absolute',
+    marginLeft: CONTAINER_MARGIN_HORIZONTAL,
+    marginTop: CONTAINER_MARGIN_TOP,
+    width: CONTAINER_WIDTH,
+    height: CONTAINER_HEIGHT,
+    zIndex: Z_INDEX_MODALS.JOIN_WAITING_LIST,
   } as ViewStyle,
 
-  Message: {
-    color: colors.palette.white,
-    textAlign: 'center',
+  FindingText: {
+    fontSize: 12 * Device.tableScale,
     fontFamily: fonts.medium,
-    lineHeight: 16,
-    fontSize: 11,
-    paddingTop: 8,
-    paddingBottom: 18
-  } as TextStyle,
-
-  MessageBG: {
-    width: MODAL_WIDTH - 20
-  } as ImageStyle,
-
-  KnowMoreBG: {
-    flexDirection: 'row',
-    position: 'relative',
-    top: -10,
-    padding: 2
-  },
-
-  KnowMore: {
-    paddingHorizontal: 5,
-    color: colors.palette.greyD3D,
-    fontSize: 11,
-    fontFamily: fonts.regular,
-    lineHeight: 16
-  } as TextStyle,
+    color: colors.palette.blueBED,
+    marginHorizontal: 10 * Device.tableScale,
+  } as TextStyle
 
 })

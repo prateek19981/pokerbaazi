@@ -578,6 +578,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         modals.rabbit?.current?.hide()
         modals.straddle?.current.hide()
+        modals.gameMessage?.current.hide()
 
         blocks.userChips?.current?.reset()
         blocks.bankChips?.current?.reset()
@@ -1149,6 +1150,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         const betRoundName = getBetRoundNameForRabbitCards(params?.openCards?.length || 0)
         blocks.rabbitCards?.current?.runCards(params, betRoundName)
         modals.rabbit?.current?.hide()
+        if (params?.rabbitMessage) {
+          modals.gameMessage?.current?.show({ message: params?.rabbitMessage })
+        }
       } else if (event === 'table-open-cards-open') {
 
         const numberOfCards = params.openCards.length
