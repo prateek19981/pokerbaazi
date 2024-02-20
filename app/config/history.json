@@ -1,18 +1,53 @@
 [
   {
-    "time": "2024-02-16T15:12:20.590Z",
-    "version": "4.1.0+release.soft",
+    "time": "2024-02-20T06:21:25.426Z",
+    "version": "4.2.0+release.soft",
     "changes": [
+      "You can now see who used 'Rabbit'",
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.1.0.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.2.0.apk"
   },
   {
     "time": "2024-02-15T14:17:11.608Z",
-    "version": "4.0.0+release.hard",
+    "version": "4.0.0+release.hard.force",
     "changes": [
-      "Performance improvements & bug fixes"
+      "🚀🚀Introducing PokerBaazi 4.0, a poker experience, miles ahead",
+      "",
+      "A new home screen for a cleaner look and easier navigation",
+      "A new font for better legibility",
+      "Introducing biometric authentication 🔐. Secure your account by enabling Face ID/Fingerprint authentication",
+      "",
+      "Introducing Poker TV 📺",
+      "A one-stop poker content hub for learning and entertainment",
+      "Watch exciting content from World Series of Poker, High Stakes Poker, Baazi Poker Tour, and many more",
+      "Improve your poker skills by learning about the basics, strategies, maths, and myths behind poker 📖",
+      "",
+      "👑KingMaker👑",
+      "A new game engine called the KingMaker to enhance gameplay, security, and memory consumption",
+      "Improved and more resilient connection/reconnection of game tables",
+      "Show Cards - Just bluffed or folded a big hand? You can now show your cards even after showdown with a cool little animation",
+      "Straddle - You can now choose to straddle in every hand that you are eligible by selecting the option in the menu",
+      "Bad Beat Counter & Run Meter - You can now view the run meter and bad beats received/given of your opponents by clicking on their avatar",
+      "New community cards animations",
+      "New dealing animation for hole cards",
+      "Leaderboard live rank 🏆. The top 3 users of a currently running live leaderboard will now be highlighted on the table",
+      "New table themes",
+      "New card decks",
+      "New avatars",
+      "",
+      "Rabbit cards 🐰",
+      "Easier access - You can now click the Rabbit button on the bottom left of your screen",
+      "Clicking on rabbit pre-flop now shows all 5 cards that would have opened",
+      "Rabbit cards will now be visible to you even if your opponent chooses to do so",
+      "",
+      "Tournaments/Sit & Go",
+      "Registered tournaments are now visible on the top of the tournament listing for easier access",
+      "Sit & Go's are now segregated by 1v1 and Multi-Way",
+      "",
+      "Introducing 📊 Pokershots 📈",
+      "A comprehensive analytical tool which can be used to evaluate your performance and identify your strengths and weaknesses"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.0.0.apk"
@@ -40,107 +75,5 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.53.0.apk"
-  },
-  {
-    "time": "2023-11-17T14:26:24.989Z",
-    "version": "3.48.0+release.hard.force",
-    "changes": [
-      "What's New?",
-      "We will not be passing on the burden of GST to you. Even in the form of bonus",
-      "You deposit 100 you get 100!!",
-      "A whole new experience of adding money to your wallet with last used payment methods",
-      "Balances are now simplified and displayed in 2 parts"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.48.0.apk"
-  },
-  {
-    "time": "2023-10-26T12:25:32.759Z",
-    "version": "3.45.0+release.soft",
-    "changes": [
-      "Cash Battle Royale 4.0 starts on 31st October with a prize pool of over 26 Lacs per day 💰",
-      "Now Hold'em leaderboards will include Super Hold'em format as well 💸",
-      "You can now search for players in a tournament lobby",
-      "Tournament prizes are now organized for your convenience",
-      "Other performance improvements & bug fixes"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.45.0.apk"
-  },
-  {
-    "time": "2023-10-10T14:09:46.494Z",
-    "version": "3.41.0+release.hard",
-    "changes": [
-      "Introducing customisable Auto Top-up and Default Buy-in settings for real cash tables",
-      "UX Improvements"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.41.0.apk"
-  },
-  {
-    "time": "2023-09-30T10:57:28.623Z",
-    "version": "3.40.0+release.hard.force",
-    "changes": [
-      "GST charges on Deposits are applicable w.e.f. 1st October, 2023",
-      "Great news for you! 🍾This 28% deduction is on us in the form of Instant Cash Bonus🍾 Enjoy an uninterrupted PokerBaazi experience because we feel 'The show must go on'"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.40.0.apk"
-  },
-  {
-    "time": "2023-09-26T12:30:57.078Z",
-    "version": "3.38.0+release.soft",
-    "changes": [
-      "🚀 New Stuff",
-      "Selected filters now appear first in lobby listing screens",
-      "New ⚡ ‘Quick Join’ button on the table listing screen",
-      "New 🔎 ‘Find me a seat’ option in the table which appears when the table is full",
-      "Top-up/Offload Chips icons now appear beside your seat and are more accessible",
-      "New 💩 throwable",
-      "New Sit-out and Disconnected badges",
-      "Action buttons and advance checkboxes now appear/disappear with an animation",
-      "",
-      "💡 Optimisations",
-      "Loading table now is up to 100% faster 🚀",
-      "Bets, hand strength, and winning hand ranks are now more readable 👓",
-      "Recently used throwables now appear at the beginning of the list",
-      "The dark theme is now soother on the eyes 🌚",
-      "Navigating between screens is now snappier",
-      "",
-      "🐛 Fixes",
-      "Previous hand cards would sometimes show on players",
-      "Wrong stake would open sometimes on buy-in pops",
-      "Samsung Flip - Minus button on the raise bar would overlap with hand strength",
-      "Several app crashes have now been fixed",
-      "Clicking on fun-formats would sometimes not register clicks",
-      "Player notes would sometimes not appear"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.38.0.apk"
-  },
-  {
-    "time": "2023-09-14T12:07:03.366Z",
-    "version": "3.37.0+release.soft.force",
-    "changes": [
-      "The best feeling is when money gets credited to your bank 💰. We get it!",
-      "Hence, we bring you a brand new withdrawing experience",
-      "Aaaaaanndddd... **drum rolls** 🥁🥁🥁"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.37.0.apk"
-  },
-  {
-    "time": "2023-07-31T11:31:23.330Z",
-    "version": "3.31.0+release.soft",
-    "changes": [
-      "Introducing the all-new 🦸‍♂️SUPER HOLDEM🦸, the game that elevates poker to a whole new level of fun!",
-      "Experience the thrill of the new poker variant that adds an extra card to every hand 🃏🃏🃏",
-      "Revamped cash game lobby listing, designed for easy understanding of available table features and daily real money giveaways",
-      "Get better rewards with our revamped Cash Battle Royale 2.0",
-      "Experience an enhanced cash game experience with an easy to reach top-up ingress and buy-in bug fixes",
-      "Other performance improvements for a seamless and enriching gaming experience"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.31.0.apk"
   }
 ]
