@@ -3,7 +3,7 @@ import { Device } from '@utils'
 
 const SCREEN_WIDTH = Device.screenWidth
 
-const MIN_TAB_WIDTH = 90
+const MIN_TAB_WIDTH = 72
 
 export const makeStyles = (colors: any, isDark: boolean, tabLength = 4) => StyleSheet.create({
 
