@@ -1,4 +1,4 @@
-import { LobbyConnector, TableConnector, TourneyConnector } from '../services/connector-ws'
+import { LobbyConnector, SessionData, TableConnector, TourneyConnector } from '../services/connector-ws'
 import { config } from '@config'
 import { SfsConnector } from '../services/connector-sfs'
 
@@ -15,7 +15,7 @@ export class Environment {
     this.sfsConnector = {}
   }
 
-  getLobbyConnector(sessionData) {
+  getLobbyConnector(sessionData: SessionData) {
     if (!this.lobbyConnector && sessionData.SESSION_ID) {
       this.lobbyConnector = new LobbyConnector(config, sessionData)
     } else if (this.lobbyConnector && sessionData.SESSION_ID && sessionData.SESSION_ID !== this.lobbyConnector.getSession().SESSION_ID) {
@@ -25,15 +25,15 @@ export class Environment {
     return this.lobbyConnector
   }
 
-  getTableConnector(gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl) {
+  getTableConnector(gameType: string, roomId: string, gameId: string, tourneyId: string, lobbyId: string, serverId: string, serverUrl: string) {
     // Note that we're not storing table connector instances here,
     // since this would require to maintain a map of [tableId -> connectorInstance].
     return new TableConnector(config, this.lobbyConnector, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl)
   }
 
-  getTourneyConnector(tourneyId, serverId, serverUrl) {
+  getTourneyConnector(tourneyId: number, serverId: number, serverUrl: string) {
     if (tourneyId && serverId && serverUrl) {
-      return new TourneyConnector(config, this.lobbyConnector, tourneyId, serverId, serverUrl)
+      return new TourneyConnector(config, tourneyId, serverId, serverUrl)
     }
     return null
   }
@@ -45,7 +45,7 @@ export class Environment {
     return this.ngeMainLobbyConnector
   }
 
-  getSfsConnector(address) {
+  getSfsConnector(address: string) {
     if (!this.sfsConnector?.[address]) {
       this.sfsConnector[address] = new SfsConnector(address)
     }

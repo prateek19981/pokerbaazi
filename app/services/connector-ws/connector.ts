@@ -120,8 +120,8 @@ export abstract class BaseConnector extends EventEmitter.EventEmitter {
 
   enableDisconnectionTrace = false
   socketTrace = new RequestTrace()
-  socketConnectionTrace :FirebasePerformanceTypes.Trace = null
-  socketReConnectionTrace :FirebasePerformanceTypes.Trace = null
+  socketConnectionTrace :FirebasePerformanceTypes.Trace | null = null
+  socketReConnectionTrace :FirebasePerformanceTypes.Trace| null = null
 
   startSocketConnectionTrace = async (identifier, attributes = {}) => {
     Logger.log("====> init ws Connection Trace", identifier)
@@ -814,14 +814,14 @@ export class TourneyConnector extends BaseConnector {
   setUserRegistrationStatus = tourneySetUserRegistrationStatus.requestMethod
   spectateTable = tourneySpectateTable.requestMethod
 
-  private readonly _lobbyConnector: LobbyConnector
-  private readonly _tourneyId: string
-  private readonly _serverId: string
+  private readonly _tourneyId: number
+  private readonly _serverId: number
   private readonly _serverUrl: string
 
-  constructor(config, lobbyConnector, tourneyId, serverId, serverUrl) {
+  private _lobbyConnector: LobbyConnector
+
+  constructor(config: ConnectorConfig, tourneyId: number, serverId:number, serverUrl:string) {
     super(config)
-    this._lobbyConnector = lobbyConnector
     this._tourneyId = tourneyId
     this._serverId = serverId
     this._serverUrl = serverUrl
@@ -844,7 +844,8 @@ export class TourneyConnector extends BaseConnector {
     }
   }
 
-  connect() {
+  connect(lobbyConnector: LobbyConnector) {
+    this._lobbyConnector = lobbyConnector
     const url = 'wss://' + this._serverUrl + '/ws/' + `${this._serverId}:${this._tourneyId}TD`
     const socketIdentifier = 'wss://' + this._serverUrl + '/ws/'
     const params = { query: { cookie: 'authToken=' + this._lobbyConnector.getSession().SESSION_ID }, tourneyId: this.tourneyId, socketIdentifier }

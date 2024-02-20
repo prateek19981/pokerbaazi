@@ -97,10 +97,10 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
   const navigation = useNavigation()
   const store = useStores()
 
-  const commonModal = useRef(null)
-  const tourneyDetailsModalRef = useRef(null)
+  const commonModal = useRef<any>(null)
+  const tourneyDetailsModalRef = useRef<any>(null)
 
-  const unsubscribeBalance = useRef(null)
+  const unsubscribeBalance = useRef<any>(null)
 
   const screenId = useMemo(() => {
     return `tourney-details-screen-${Date.now()}`
@@ -154,7 +154,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     }
     userBalanceHandler().then()
     return () => {
-      unsubscribeBalance.current && unsubscribeBalance.current()
+      unsubscribeBalance.current?.()
     }
   }, []))
 
@@ -195,7 +195,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     navigation.dispatch(StackActions.popToTop())
   }
 
-  const sendFirebaseEvent = (eventName) => {
+  const sendFirebaseEvent = (eventName: string) => {
     trackCustomEventFirebase(eventName, store.AuthStore, {
       screenName: store.NavigationState.currentRouteName || "",
       gameType: GameVariants[tourney.gameId] || GameVariants[tourney.gameType],
@@ -247,7 +247,7 @@ export const HomeTourneyDetails: React.FunctionComponent<HomeTourneyDetailsProps
     }
   }, [tourneyStatus])
 
-  const openTable = useRef(async (tableId) => {
+  const openTable = useRef(async (tableId: string) => {
     const openTablesRoomIds = store.PokerTables.openTablesRoomIds
     if (tableId) {
       const tableInfo = await tourneyDetails.observeTable(tableId, store.AuthStore.userNickname)

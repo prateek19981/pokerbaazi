@@ -26,13 +26,13 @@ interface TourneyType {
   firstRankPrize: number
   tournamentMinPlayers?: number
   timerTournamentEndLevel?: number
-  gameType?: string
+  gameType: string
   serverId?: number
   serverUrl?: string
   completionTime?: number
   lateRegEndTime?: number
   remainingPlayers?: number
-  tourneyShortName?: string
-  lobbyId?: number
+  tourneyShortName: string
+  lobbyId: number
   listType?: string
 }

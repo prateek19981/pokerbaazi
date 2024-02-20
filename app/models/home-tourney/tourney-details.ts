@@ -1,7 +1,9 @@
 import { flow, types } from 'mobx-state-tree'
-import { withEnvironment } from '../extensions/with-environment'
-import { Api, Logger, Sentry } from '@services'
+
+import { Api, ErrorHandler, Logger } from '@services'
 import { translate } from '@translate'
+
+import { withEnvironment, withRootStore } from '../extensions'
 
 const initialState = {
   isLoading: true,
@@ -64,6 +66,7 @@ const initialState = {
 export const TourneyDetailsModel = types
   .model('TourneyDetails')
   .extend(withEnvironment)
+  .extend(withRootStore)
   .volatile(() => initialState)
   .volatile(() => ({ tourneyConnector: null }))
   .props({
@@ -78,16 +81,13 @@ export const TourneyDetailsModel = types
     },
   }))
   .actions(self => ({
-    setData: data => {
-      data &&
-        Object.keys(data).forEach(key => {
-          self[key] = data[key]
-        })
 
+    setData: (data:ObjectType) => {
+      data && Object.keys(data).forEach(key => (self[key] = data[key]))
     },
-    setRegStatus: (data) => {
+
+    setRegStatus: (data: ObjectType) => {
       self.regMessage = data.regMessage
-      // self.tourneyStatus = data.tourneyStatus
     },
 
     setRegMessage: () => {
@@ -96,7 +96,8 @@ export const TourneyDetailsModel = types
 
     setLoading: (value: boolean) => {
       self.isLoading !== value && (self.isLoading = value)
-    },
+    }
+
   }))
   .actions(self => {
 
@@ -120,7 +121,7 @@ export const TourneyDetailsModel = types
         }
 
         self.isLoading = true
-        const mainTourneyDetailsListener = async (type, event, data) => {
+        const mainTourneyDetailsListener = async (_: string, event: string, data: ObjectType) => {
           if (event === 'tourney-main-tourney-details') {
             if (data.isOffline && data.tourneyStatus === 4) {
               const params = [
@@ -145,11 +146,11 @@ export const TourneyDetailsModel = types
         self.tourneyConnector?.on('connector', mainTourneyDetailsListener)
 
         try {
-          yield self.tourneyConnector?.connect()
+          yield self.tourneyConnector?.connect(self.rootStore.lobbyConnector)
           yield self.tourneyConnector?.getTourneyDetails(self.tourneyId)
 
         } catch (error) {
-          Sentry.log(`Get tourney details: ${error}, tourneyId: ${self.tourneyId}, serverId: ${self.serverId}`)
+          ErrorHandler.log(`Get tourney details: ${error}, tourneyId: ${self.tourneyId}, serverId: ${self.serverId}`)
           self.isLoading = false
           self.success = false
         }

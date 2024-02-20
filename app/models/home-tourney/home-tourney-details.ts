@@ -14,25 +14,30 @@ export const HomeTourneyDetailsModel = types
   .actions((self) => ({
     createTourney: (screenId: string, newTourney: TourneyType) => {
       const { tourneyId, serverId, serverUrl } = newTourney
-      const existingTourney = self.tourneys.find((tourney) => {
-        return tourney.tourneyId === tourneyId
-      })
+      const existingTourney = self.tourneys.find((tourney) => tourney.tourneyId === Number(tourneyId))
       if (existingTourney) {
         if (!existingTourney.screenIds.includes(screenId)) {
           existingTourney.screenIds.push(screenId)
         }
         return existingTourney
       } else {
-        const tourney = TourneyDetailsModel.create({ tourneyId, serverId, serverUrl, screenIds: [screenId] })
+        const tourney = TourneyDetailsModel.create({
+          tourneyId: Number(tourneyId),
+          serverId: Number(serverId),
+          serverUrl: String(serverUrl),
+          screenIds: [String(screenId)]
+        })
         self.tourneys.push(tourney)
         return tourney
       }
     },
     removeTourney: (tourneyId: number, screenId: string) => {
       const tourney = self.tourneys.find((tourney) => tourney.tourneyId === tourneyId)
-      tourney.screenIds.remove(screenId)
-      if (!tourney.screenIds.length) {
-        detach(tourney)
+      if (tourney) {
+        tourney.screenIds.remove(screenId)
+        if (!tourney.screenIds.length) {
+          detach(tourney)
+        }
       }
     },
     setShowStatusSatelliteNudge: (value: boolean) => {
