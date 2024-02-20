@@ -42,11 +42,11 @@ export type SoundType = keyof typeof sounds
 class Sound {
   adapters: RNSound[] = []
   playing: boolean[] = []
-  filepath: string
+  filepath: string | number
   title: string
   icon: string
 
-  load(source: string, title: string, icon: string, count: number) {
+  load(source: string | number, title: string, icon: string, count: number) {
     return new Promise((resolve, reject) => {
       this.filepath = source
       this.title = title
