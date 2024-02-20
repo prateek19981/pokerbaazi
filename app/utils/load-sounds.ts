@@ -4,8 +4,12 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
 
 import { ErrorHandler } from '@services'
+import { Device } from '@baazi-games/rn-utils-device'
 
-RNSound.setCategory('Ambient', true)
+if (Device.isIOS) {
+  RNSound.setCategory('Ambient', true)
+}
+
 export const sounds = {
   check: { file: 'player_action_check.mp3', title: 'Check', icon: '', count: 1 },
   fold: { file: 'player_action_fold.mp3', title: 'Fold', icon: '', count: 1 },
