@@ -18,7 +18,7 @@ export const sounds = {
   betChips: { file: 'player_action_bet.mp3', title: 'Bet Chips', icon: '', count: 2 },
   chipCollection: { file: 'chip_collection.mp3', title: 'Chip Collection', icon: '', count: 1 },
   chipDistribution: { file: 'chip_distribution.mp3', title: 'Chip Distribution', icon: '', count: 1 },
-  chipDistributionOpponent: { file: 'chip_distribution_opponent.mp3', title: 'Winner Opponent', icon: '', count: 1 },
+  chipDistributionOpponent: { file: 'chip_distribution.mp3', title: 'Winner Opponent', icon: '', count: 1 },
   playerTurn: { file: 'player_turn_act.mp3', title: 'Player Turn', icon: '', count: 1 },
   timeEnding: { file: 'player_turn_extra_time.mp3', title: 'Time Ending', icon: '', count: 1 },
   cardsDeal: { file: 'card_deal.mp3', title: 'Deal Cards', icon: '', count: 1 },
