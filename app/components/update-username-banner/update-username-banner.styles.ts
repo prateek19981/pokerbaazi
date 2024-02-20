@@ -42,7 +42,8 @@ export const styles = StyleSheet.create({
 
   AvatarImage: {
     height: 50,
-    width: 50
+    width: 50,
+    borderRadius: 25
   } as ImageStyle,
 
   ContentContainer: {

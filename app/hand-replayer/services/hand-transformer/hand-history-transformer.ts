@@ -4,6 +4,7 @@ import { GameEvent, HandHistory, RoomProperty, RoundStartIndex, TableCards, User
 import { Logger, modifyCardsValue } from '../../utils'
 import { formatAction, formatCard, getGameId, getRITCards } from '../../views/replayer/utils'
 import { HandHistotyEvents } from './hand-history-events'
+import { ACTIVE_AVATAR } from '@constants'
 
 const PLAYER_TURN_DELAY = 2000
 const INITIAL_ACTIONS_DELAY = 400
@@ -132,12 +133,15 @@ function constructHoleCardEvents(appUser: any) {
   return constructEvent(HandHistotyEvents.HOLE_CARDS, { holeCards: playerCards })
 }
 
-function getPlayersInfo(players: any[], currentUser: string, userAvatarId: number) {
+function getPlayersInfo(players: any[], currentUser: string, userAvatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) {
   const obj = {}
 
   players.forEach((e: any) => {
     e.seatId-- // decrease seatId by 1 to make it 0 index
     e.avatarId = e.username === currentUser ? userAvatarId : e.seatId
+    e.activeAvatar = e.username === currentUser ? activeAvatar : ACTIVE_AVATAR.INTERNAL
+    e.avatarExternalImage = e.username === currentUser ? avatarExternalImage : ''
+
     const startingChips = parseFloat(e.startingChips)
     obj[e.username] = {
       username: e.username,
@@ -146,6 +150,8 @@ function getPlayersInfo(players: any[], currentUser: string, userAvatarId: numbe
       startingChips,
       betAmount: 0,
       avatarId: e.avatarId,
+      activeAvatar: e.activeAvatar,
+      avatarExternalImage: e.avatarExternalImage,
       winningAmount: parseFloat(e.winningAmount),
       isMuck: e.isMuck
     }
@@ -320,6 +326,8 @@ const getUserSeats = (players: any[], currentUser: string) => {
     userSeats.push({
       seatId: e.seatId,
       avatarId: e.avatarId,
+      activeAvatar: e.activeAvatar,
+      avatarExternalImage: e.avatarExternalImage,
       username: e.username,
       stake: e.startingChips,
       state: 'none',
@@ -381,7 +389,7 @@ const getNumberOfSeats = (playersInfo: any) => {
   return seatId > 5 ? 8 : 6
 }
 
-export const transformHandHistory = (history: any, username = '', userAvatarId = 1): HandHistory => {
+export const transformHandHistory = (history: any, username = '', userAvatarId = 1, activeAvatar = ACTIVE_AVATAR.INTERNAL, avatarExternalImage = ''): HandHistory => {
   const handHistory = cloneDeep(history)
   const { handId, numberOfHoleCards, smallBlind, bigBlind, ante } = handHistory
   let { communityCards } = handHistory
@@ -396,7 +404,7 @@ export const transformHandHistory = (history: any, username = '', userAvatarId =
   }
 
   const tableCards: TableCards = {}
-  const playersInfo = getPlayersInfo(handHistory.playerDetails, username, userAvatarId)
+  const playersInfo = getPlayersInfo(handHistory.playerDetails, username, userAvatarId, activeAvatar, avatarExternalImage)
   let potAmount = 0
   let potAmountList = []
 

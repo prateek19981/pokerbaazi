@@ -348,8 +348,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
   const goBackRoute = route.params?.goBackRoute
   const goBackRouteParams = route.params?.goBackRouteParams
 
-  const { avatarImage, userNickname } = store.AuthStore
-  const { personalInformation, isKycDone, isUsernameChangeAllowed } = store.UserStore
+  const { avatarImage, userNickname, avatarExternalImage, activeAvatar } = store.AuthStore
+  const { isKycDone, personalInformation, isUsernameChangeAllowed } = store.UserStore
   const { passwordStatus } = store.ChangePasswordStore
   const { isOTPDialogOpen, sendingOTP, otpError } = store.OtpStore
 
@@ -526,6 +526,8 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               rightComponent={getRightComponent()}
               centerComponent={<></>}
               avatarImage={avatarImage}
+              activeAvatar={activeAvatar}
+              avatarExternalImage={avatarExternalImage}
               containerStyle={styles.HeaderContainer}
               showUsername={false}
               leftContainerStyle={styles.LeftContainerLarge}
@@ -551,7 +553,7 @@ export const DrawerMyInfo: React.FunctionComponent<DrawerMyInfoProps> = observer
               <CardView style={[styles.Form, styles.FormPadding, Device.isSchool && styles.FormMargin]}>
                 <View style={styles.AvatarWrapper}>
                   <CustomTouchableOpacity onPress={() => navigation.navigate('DrawerMyInfoModal', { goBackRoute: null })}>
-                    <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
+                    <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
                     <EditAvatarIcon style={styles.AvatarIcon} />
                   </CustomTouchableOpacity>
                   <Field label={'Name'}

@@ -1,7 +1,10 @@
+import { ACTIVE_AVATAR } from '@constants'
 import { MESSAGE_TYPE } from '../../poker-modal-chat.props'
 
 export interface ChatItemProps {
   avatarId: number
+  activeAvatar: ACTIVE_AVATAR
+  avatarExternalImage: string
   username: string
   message: string
   messageType: MESSAGE_TYPE

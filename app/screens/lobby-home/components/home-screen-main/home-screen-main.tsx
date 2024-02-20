@@ -28,7 +28,7 @@ import {
 } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { HOME_SECTIONS } from '@constants'
+import { ACTIVE_AVATAR, HOME_SECTIONS } from '@constants'
 
 import { HomeScreenSection } from '../home-screen-section'
 import { HomeScreenLoader } from '../home-screen-loader'
@@ -109,7 +109,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
   const { fullHomeConfig, specialThemeAnthemConfig, supportConfig } = store.AppStaticConfigStore
   const { recentlyPlayedCashGames } = store.PokerTables
   const { isM0M3User, appLanguage, appSessionCount } = store.AppStateStore
-  const { avatarImage } = store.AuthStore
+  const { avatarImage, activeAvatar = ACTIVE_AVATAR.INTERNAL, avatarExternalImage = '' } = store.AuthStore
 
   const { showSupportButtonHome = false, supportCallEnabled = false } = supportConfig || {}
 
@@ -249,6 +249,8 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
           rightComponent={<HeaderRightComponent />}
           centerComponent={<HeaderCenterComponent specialThemeAnthemConfig={specialThemeAnthemConfig} />}
           avatarImage={avatarImage}
+          activeAvatar= {activeAvatar}
+          avatarExternalImage={avatarExternalImage}
           containerStyle={styles.HeaderContainer}
           showUsername={!specialThemeAnthemConfig?.enabled}
           leftContainerStyle={specialThemeAnthemConfig?.enabled ? styles.LeftContainerSmall : styles.LeftContainerLarge}
@@ -256,7 +258,7 @@ const HomeScreenComponent: FunctionComponent<HomeScreenProps> = observer((props)
         />
       </View>
     )
-  }, [avatarImage, specialThemeAnthemConfig?.enabled, isDark])
+  }, [avatarImage, activeAvatar, avatarExternalImage, specialThemeAnthemConfig?.enabled, isDark])
 
   return (
     <View style={styles.ImageContainer}>

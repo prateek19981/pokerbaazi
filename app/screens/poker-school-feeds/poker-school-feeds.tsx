@@ -18,7 +18,7 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
   const isFocused = useIsFocused()
   const store = useStores()
   const navigation = useNavigation()
-  const { avatarImage } = store.AuthStore
+  const { avatarImage, avatarExternalImage, activeAvatar } = store.AuthStore
 
   const [isLoading, setIsLoading] = useState(true)
   const [playing, setPlaying] = useState(null)
@@ -150,6 +150,8 @@ export const PokerSchoolFeeds: FunctionComponent<PokerSchoolFeedsProps> = observ
       <ScreenHeader
         rightComponent={getRightComponent()}
         avatarImage={avatarImage}
+        activeAvatar={activeAvatar}
+        avatarExternalImage={avatarExternalImage}
         showUsername={false}
         leftContainerStyle={styles.LeftContainerLarge}
       />

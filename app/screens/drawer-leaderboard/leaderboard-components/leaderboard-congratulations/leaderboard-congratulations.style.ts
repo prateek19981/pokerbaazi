@@ -19,7 +19,7 @@ export const styles = StyleSheet.create({
     height: 160,
     width: 160,
     position: 'absolute',
-    top: 4,
+    top: 10,
     zIndex: 1,
     alignSelf: 'center'
   },
@@ -31,8 +31,8 @@ export const styles = StyleSheet.create({
     zIndex: 1
   },
   AvatarImage: {
-    width: 60,
-    height: 60,
+    width: 50,
+    height: 50,
     position: 'absolute',
     zIndex: 10
   },

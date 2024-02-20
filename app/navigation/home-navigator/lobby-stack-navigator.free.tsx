@@ -110,7 +110,7 @@ export const LobbyStackNavigatorFree = !Device.isFree ? null : observer((props) 
         <LobbyFreeStack.Screen name="HomePracticeGames" component={Screens.HomePracticeGames} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="HomeTourneyRegistered" component={Screens.HomeTourneyRegistered} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="BrowserView" getComponent={() => getScreen('BrowserView')} options={styles.mainScreenConfig} />
-        <LobbyFreeStack.Screen name="DrawerMyInfoModal" component={Screens.DrawerMyInfoModal} options={styles.baseModalConfig} />
+        <LobbyFreeStack.Screen name="DrawerMyInfoModal" component={Screens.DrawerMyInfoModal} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="DrawerAccountSecurity" component={Screens.DrawerAccountSecurity} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="DrawerChangePassword" component={Screens.DrawerChangePassword} options={styles.mainScreenConfig} />
         <LobbyFreeStack.Screen name="UserNotifications" component={Screens.HomeNotifications} />

@@ -39,7 +39,7 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
 
   const isInitialDataFetched = useRef(false)
 
-  const { avatarImage } = store.AuthStore
+  const { avatarImage, activeAvatar, avatarExternalImage } = store.AuthStore
   const { totalBalance, practiceChips } = store.CashierStore
   const cashierBanners = store.AppConfigStore.cashierBanners
   const playStoreHideDetails = store.AppStaticConfigStore.playStoreHideDetails
@@ -145,6 +145,8 @@ export const CashierMain: React.FunctionComponent<CashierMainFreeProps> = observ
           rightComponent={getRightComponent()}
           centerComponent={<></>}
           avatarImage={avatarImage}
+          avatarExternalImage={avatarExternalImage}
+          activeAvatar={activeAvatar}
           containerStyle={styles.HeaderContainer}
           showUsername={false}
           leftContainerStyle={styles.LeftContainerLarge}

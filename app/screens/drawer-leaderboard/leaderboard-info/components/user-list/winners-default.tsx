@@ -2,8 +2,8 @@ import React, { ReactElement, useEffect, useRef } from 'react'
 import { AppState, AppStateStatus, ImageBackground, View, ViewStyle } from 'react-native'
 
 import { checkIsAfter, convertNumberToCommasKLC, getCountDownTime, getDateInUTC, getFormattedDate, DATE_FORMAT, images, isNumber } from '@utils'
-import { CustomFastText, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText } from '@components'
-import { STAKES_IMAGE_BACKGROUND } from '@constants'
+import { CustomFastText, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, GradientText } from '@components'
+import { ACTIVE_AVATAR, STAKES_IMAGE_BACKGROUND } from '@constants'
 import { getAvatarIcon, getAvatarImage, Lotties } from '@assets'
 
 import Podium from '../../../assets/leaderboard-podium.svg'
@@ -30,10 +30,13 @@ const AvatarInfo = ({ avatar, points, winning, isPodium, size, marginTop, lottie
   const lottieRef = useRef(null)
 
   const marginStyle = { marginBottom: -marginTop }
-  const avatarImage = { height: size, width: size, marginBottom: 15 }
+  const avatarImage = { height: size, width: size, marginBottom: 15, borderRadius: size / 2, overflow: 'hidden' } as ViewStyle
   const lottieStyle = { height: size + lottieSize, width: size + lottieSize, position: 'absolute' } as ViewStyle
   console.log(avatar?.img)
   const userImage = getAvatarIcon(avatar?.img)
+  const userActiveAvatar = avatar?.activeAvatar
+  const userAvatarExternalImage = avatar?.avatarExternalImage
+  const userIconSource = (userActiveAvatar === ACTIVE_AVATAR.EXTERNAL && userAvatarExternalImage && userAvatarExternalImage.length > 0) ? { uri: userAvatarExternalImage } : getAvatarImage(userImage)
 
   const isPrizeNumber = isNumber(winning)
   const prizeText = isPodium ? winning : `${convertNumberToCommasKLC(winning?.split(' ')[0], true, false)}`
@@ -56,7 +59,9 @@ const AvatarInfo = ({ avatar, points, winning, isPodium, size, marginTop, lottie
           <View style={styles.AvatarInner}>
             <View style={styles.AvatarContainer}>
               <CustomLottieView ref={lottieRef} style={lottieStyle} source={lottie} autoPlay loop progress={1}/>
-              <CustomImage source={getAvatarImage(userImage)} style={avatarImage} />
+              <CustomView style={avatarImage}>
+                <CustomImage source={userIconSource} style={styles.AvatarImg} />
+              </CustomView>
             </View>
             <CustomText style={styles.NameText}>{avatar?.username?.toUpperCase()}</CustomText>
             <CustomText style={styles.PointsText}>{points}</CustomText>
@@ -79,7 +84,6 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
   const currentDate = getDateInUTC(new Date(), true)
   const end = getDateInUTC(new Date(`${endDate} ${endTime}`), true)
   const isAfterEndDate = checkIsAfter(currentDate, end)
-
   return (
     <ImageBackground source={images[STAKES_IMAGE_BACKGROUND[stakesGroup].winnerBackground]} style={styles.Container}>
 
@@ -103,7 +107,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
           points={points + convertNumberToCommasKLC(topUsers?.rank1?.points, true, false) ?? '-'}
           winning={topUsers?.rank1?.prize}
           isPodium={isPodium}
-          size={60}
+          size={45} // relatively scaled size (44.44), as to lottie size.
           lottieSize={100}
           marginTop={0}
           lottie={Lotties.LeaderboardGoldMedal}

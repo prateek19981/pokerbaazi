@@ -1,12 +1,12 @@
+import { ACTIVE_AVATAR } from '@constants'
 import { Ref } from 'react'
 
 export interface SeatAvatarRef {
   flip: () => void
-  setAvatar: (avatarId: number) => void
+  setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => void
   setLbRank: (lbRank: number) => void
   getLbRank: () => number
 }
-
 export interface SeatAvatarProps {
   ref: Ref<SeatAvatarRef>
   avatar?: number

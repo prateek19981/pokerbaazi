@@ -1,3 +1,4 @@
+import { ACTIVE_AVATAR } from '@constants'
 import { Connector } from '../../connector'
 import { SEAT_INFO_REQUEST } from '../connector-methods'
 
@@ -27,8 +28,10 @@ function getUserCards(this: Connector, username: any) {
 function getUserData(this: Connector, username: any) {
   const userData = this.userList.find((user) => user.username === username)
 
-  const result: any = { avatarId: null, userId: null }
+  const result: any = { avatarId: null, userId: null, activeAvatar: ACTIVE_AVATAR.INTERNAL, avatarExternalImage: '' }
   result.avatarId = userData?.avatarId
+  result.activeAvatar = userData?.activeAvatar
+  result.avatarExternalImage = userData?.avatarExternalImage
   result.userId = userData?.userId
   return result
 }
@@ -47,6 +50,8 @@ async function processSeatInfo(this: Connector, params: any, animate: boolean) {
       seatId: user.seatId,
       userId: this.parseInt(userData.userId),
       avatarId: this.parseInt(userData.avatarId),
+      activeAvatar: this.parseString(userData?.activeAvatar),
+      avatarExternalImage: this.parseString(userData?.avatarExternalImage),
       username: this.parseString(user.userName)?.trim() || 'Anon',
       stake: this.parseFloat(user.userChips),
       state,

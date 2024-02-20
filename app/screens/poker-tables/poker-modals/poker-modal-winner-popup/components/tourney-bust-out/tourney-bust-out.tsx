@@ -11,7 +11,7 @@ import { RankContainer } from '../rank-container/rank-container'
 import { colors } from '@theme'
 
 const TourneyBustOutComponent: FunctionComponent<TourneyBustOutProps> = (props) => {
-  const { userNickname, avatarImage, winnerData } = props
+  const { userNickname, avatarImage, winnerData, activeAvatar, avatarExternalImage } = props
   const { tournamentName, participants = 0, winAmount = 0, rank = 0, ticket = null, bounty = 0, gameId } = winnerData
 
   const subHeaderTextStyle = useMemo(() => {
@@ -34,6 +34,8 @@ const TourneyBustOutComponent: FunctionComponent<TourneyBustOutProps> = (props) 
         {!!ticket && <TourneyTicket ticket={ticket} gameType={gameId} />}
         <TourneyWinnerInfoDetails
           avatarImage={avatarImage}
+          activeAvatar={activeAvatar}
+          avatarExternalImage={avatarExternalImage}
           userNickname={userNickname}
           subHeaderText={winAmount && !ticket ? `₹${convertNumberToCommasKLC(winAmount, false, true)}` : ``}
           subHeaderTextStyle={subHeaderTextStyle}

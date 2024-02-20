@@ -29,7 +29,6 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
 
   const store = useStores()
   const { winnersList, totalRecords } = store.WinnersStore
-
   const flatListRef = useRef(null)
 
   const [refreshing, setRefreshing] = useState(false)
@@ -123,7 +122,7 @@ export const LobbyWinners: React.FunctionComponent<LobbyWinnersInterface> = obse
                       {item.userName}
                     </CustomText>
                     <View>
-                      <IconAvatar icon={getAvatarIcon(item.image, store)} style={styles.Avatar} />
+                      <IconAvatar icon={getAvatarIcon(item.image, store)} activeAvatar={item.activeAvatar} avatarExternalImage={item.avatarExternalImage} style={styles.Avatar} />
                     </View>
                   </View>
 

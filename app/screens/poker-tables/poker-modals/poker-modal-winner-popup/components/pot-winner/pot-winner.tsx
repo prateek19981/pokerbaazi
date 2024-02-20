@@ -9,7 +9,7 @@ import { WinnerInfoDetails } from '../winner-info-details/winner-info-details'
 import { Lotties } from '@assets'
 
 const PotWinnerComponent: FunctionComponent<PotWinnerProps> = (props) => {
-  const { lottieRef, userNickname, avatarImage, winnerData } = props
+  const { lottieRef, userNickname, avatarImage, activeAvatar, avatarExternalImage, winnerData } = props
 
   const CustomSubHeader = useMemo(() => {
     return (
@@ -34,6 +34,8 @@ const PotWinnerComponent: FunctionComponent<PotWinnerProps> = (props) => {
         <HeaderContainer headerText={'You have just won a'} />
         <WinnerInfoDetails
           avatarImage={avatarImage}
+          activeAvatar={activeAvatar}
+          avatarExternalImage={avatarExternalImage}
           winnerData={winnerData}
           userNickname={userNickname}
           isCustomSubHeaderComponent={true}

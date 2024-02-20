@@ -79,7 +79,7 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props: PokerModalPlay
 
     const userInfo = userSeats.find((user) => user.seatId === seatId)
 
-    const { userId, username, level, avatarId, location, device, stake } = userInfo || {}
+    const { userId, username, level, avatarId, activeAvatar, avatarExternalImage, location, device, stake } = userInfo || {}
 
     const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
     const stakeInBB = PokerGameUtils.getFormattedGameBalance(stake, gameBigBlind, true)
@@ -114,6 +114,8 @@ export const PokerModalTutorialPlayerDetails = forwardRef((props: PokerModalPlay
       username,
       level,
       avatarId,
+      activeAvatar,
+      avatarExternalImage,
       stake,
       stakeInBB,
       stakeInKLC,

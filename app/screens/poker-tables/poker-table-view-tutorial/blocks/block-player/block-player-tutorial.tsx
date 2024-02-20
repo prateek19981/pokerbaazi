@@ -18,6 +18,7 @@ import { getPointCoordinates } from '../../import/use-game-points-native'
 import { BountyChips, BountyChipsRef } from './bounty-chips/bounty-chips'
 import { SeatAvatar } from './components'
 import { SeatAvatarRef } from '../../../poker-table-view/blocks/block-player/components'
+import { ACTIVE_AVATAR } from '@constants'
 
 export interface BlockPlayerTutorialProps {
   username?: string
@@ -37,7 +38,7 @@ export interface BlockPlayerTutorialRef {
   setUsername?: (value: string) => void
   getBalance?: () => string
   setBalance?: (value: string) => void
-  setAvatar?: (avatarId: number) => void
+  setAvatar?:(avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => void
   getVisibility?: () => boolean
   setVisibility?: (animate: boolean, value: boolean) => Promise<void>
   bump: (animate?: boolean) => Promise<void>
@@ -187,8 +188,8 @@ export const BlockPlayerTutorial = forwardRef((props: BlockPlayerTutorialProps, 
       }
     },
 
-    setAvatar: (avatarId: number) => {
-      seatAvatarRef.current?.setAvatar(avatarId)
+    setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string = '') => {
+      seatAvatarRef.current?.setAvatar(avatarId, activeAvatar, avatarExternalImage)
     },
 
     getVisibility: () => {

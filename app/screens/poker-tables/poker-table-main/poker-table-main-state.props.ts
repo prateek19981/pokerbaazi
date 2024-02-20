@@ -1,8 +1,11 @@
 import { CardType } from '@assets'
+import { ACTIVE_AVATAR } from '@constants'
 
 export interface PokerTableChatHistoryItemModel {
   seatId: number,
   avatarId: number,
+  activeAvatar: ACTIVE_AVATAR,
+  avatarExternalImage: string,
   username: string,
   message: string,
 }
@@ -66,6 +69,8 @@ export interface PokerTableUserSeatModel {
   seatId: number,
   userId: number,
   avatarId: number,
+  activeAvatar: ACTIVE_AVATAR,
+  avatarExternalImage: string,
   username: string,
   stake: number, // balance
   level: string,

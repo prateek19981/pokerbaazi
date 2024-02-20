@@ -12,6 +12,7 @@ import showHoleCards from './methods/game-table/table-show-hole-cards'
 import gameStart from './methods/game-table/table-start-game-details'
 import holeCards from './methods/game-table/table-user-hole-cards-details'
 import playerTurn from './methods/game-table/table-player-turn'
+import { ACTIVE_AVATAR } from '@constants'
 
 abstract class BaseConnector extends EventEmitter.EventEmitter {
   public parseInt(value: any, defaultValue = 0): number {
@@ -67,6 +68,8 @@ interface UserList {
   state: string
   userId: number
   avatarId: number
+  activeAvatar: ACTIVE_AVATAR
+  avatarExternalImage: string
 }
 
 export class Connector extends BaseConnector {

@@ -8,7 +8,7 @@ import { WinnerInfoDetails } from '../winner-info-details/winner-info-details'
 import { Lotties } from '@assets'
 
 const HandStrengthWinnerComponent: FunctionComponent<HandStrengthWinnerProps> = (props) => {
-  const { lottieRef, userNickname, avatarImage, winnerData } = props
+  const { lottieRef, userNickname, avatarImage, winnerData, activeAvatar, avatarExternalImage } = props
 
   return (
     <>
@@ -17,6 +17,8 @@ const HandStrengthWinnerComponent: FunctionComponent<HandStrengthWinnerProps> = 
         <HeaderContainer headerText={'You have just hit a'} />
         <WinnerInfoDetails
           avatarImage={avatarImage}
+          activeAvatar={activeAvatar}
+          avatarExternalImage={avatarExternalImage}
           winnerData={winnerData}
           userNickname={userNickname}
           subHeaderText1={winnerData.handStrength}

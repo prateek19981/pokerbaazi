@@ -40,7 +40,8 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
 
   const drawerRef = useRef(null)
 
-  const { avatarImage, userNickname } = store.AuthStore
+  const { avatarImage, userNickname, activeAvatar, avatarExternalImage } = store.AuthStore
+
   const { isUsernameChangeAllowed, showTournamentLeaderboard } = store.UserStore
   const { isDrawerOpen } = store.AppStateStore
   const { isMissionAssignedInLifetime } = store.MissionsStore.activeMissions
@@ -111,7 +112,7 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
       <View style={styles.Container}>
         <View style={styles.UserInfoContainer}>
           <CustomTouchableOpacity style={styles.UserInfoContainerTouchable} onPress={onAvatarPress}>
-            <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
+            <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage}/>
             <View style={styles.UserDetails}>
               <CustomText ellipsizeMode={'tail'} numberOfLines={1} style={styles.UserNickname}>
                 {userNickname}

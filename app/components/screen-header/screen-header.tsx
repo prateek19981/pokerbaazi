@@ -3,6 +3,7 @@ import { StatusBarProps, StyleProp, TextStyle, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
+import { ACTIVE_AVATAR } from '@constants'
 import { HeaderProps } from '@components'
 import { colors, commonStyles, useTheme } from '@theme'
 import { AudioPlayer, Device, images, TRACK_EVENTS, trackCustomBranchEvent, trackCustomEventFirebase, trackEventCleverTap, trackPlotlineEvent, PLOTLINE_EVENTS } from '@utils'
@@ -22,6 +23,8 @@ export interface ScreenHeaderProps extends HeaderProps {
   showBackButton?: boolean
   onBackButtonPress?: () => void
   avatarImage?: any
+  activeAvatar?: ACTIVE_AVATAR
+  avatarExternalImage?: string
   showUsername?: boolean
   onUserAvatarPress?: () => void
   showTitleDropDown?: boolean
@@ -57,7 +60,7 @@ const BackButtonComponent = ({ backButtonColor, onBackButtonPress, isModal, styl
 
 const FreeUserAvatarComponent = observer((props: any) => {
 
-  const { styles, onAvatarPress, avatarImage, isUsernameChangeAllowed } = props
+  const { styles, onAvatarPress, avatarImage, isUsernameChangeAllowed, activeAvatar = ACTIVE_AVATAR.INTERNAL, avatarExternalImage = '' } = props
 
   const store = useStores()
   const navigation = useNavigation()
@@ -86,7 +89,7 @@ const FreeUserAvatarComponent = observer((props: any) => {
   return (
     <View style={styles.FreeAvatar}>
       <CustomTouchableOpacity style={styles.UserAvatarComponentContainer} onPress={onAvatarPress}>
-        <IconAvatar icon={avatarImage} style={styles.IconAvatar} />
+        <IconAvatar icon={avatarImage} style={styles.IconAvatar} activeAvatar = {activeAvatar} avatarExternalImage={avatarExternalImage} />
         {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       </CustomTouchableOpacity>
       {Device.isAndroid && <CustomTouchableOpacity style={styles.VipContainer} onPress={onPressJoinVip}>
@@ -98,14 +101,14 @@ const FreeUserAvatarComponent = observer((props: any) => {
 
 const UserAvatarComponent = observer((props: any) => {
 
-  const { styles, leftContainerStyle, onAvatarPress, isUsernameChangeAllowed, avatarImage, showUsername } = props
+  const { styles, leftContainerStyle, onAvatarPress, isUsernameChangeAllowed, avatarImage, showUsername, activeAvatar, avatarExternalImage } = props
 
   const store = useStores()
   const { userNickname, totalPlayers } = store.AuthStore
 
   return (
     <CustomTouchableOpacity testID='left-drawer-avatar' style={[styles.UserAvatarComponentContainer, leftContainerStyle]} onPress={onAvatarPress}>
-      <IconAvatar icon={avatarImage} showRing={true} style={styles.IconAvatar} />
+      <IconAvatar icon={avatarImage} style={styles.IconAvatar} activeAvatar = {activeAvatar} avatarExternalImage={avatarExternalImage} />
       {isUsernameChangeAllowed && <View style={styles.UpdateUsernameNudge} />}
       {showUsername &&
         <View style={styles.UserNameContainer}>

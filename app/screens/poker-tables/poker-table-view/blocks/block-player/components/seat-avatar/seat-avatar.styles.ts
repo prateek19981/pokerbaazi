@@ -10,10 +10,10 @@ const AVATAR_SIZE = PLAYER_WIDTH * 0.9
 export const styles = StyleSheet.create({
   AvatarContainer: {
     position: 'absolute',
-    overflow: 'hidden',
     zIndex: Z_INDEX_BLOCKS.PLAYER,
     width: AVATAR_CONTAINER_SIZE,
     height: AVATAR_CONTAINER_SIZE,
+    borderRadius: AVATAR_CONTAINER_SIZE / 2,
     backgroundColor: colors.palette.transparent,
     alignItems: 'center',
     justifyContent: 'center'
@@ -25,9 +25,15 @@ export const styles = StyleSheet.create({
     height: AVATAR_RING_SIZE,
   },
 
-  Avatar: {
+  AvatarRoundContainer: {
     width: AVATAR_SIZE,
     height: AVATAR_SIZE,
     borderRadius: AVATAR_SIZE / 2,
+    overflow: 'hidden'
+  },
+
+  Avatar: {
+    width: AVATAR_SIZE,
+    height: AVATAR_SIZE,
   },
 })

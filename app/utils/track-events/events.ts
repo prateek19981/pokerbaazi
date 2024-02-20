@@ -471,6 +471,9 @@ export const TRACK_EVENTS = {
   GAME_TRANSACTION_MORE_CLICKED: 'game_transaction_more_clicked',
   GAME_TRANSACTION_HAND_HISTORY_CLICKED: 'game_transaction_hand_history_clicked',
   VIEW_TARGET_CLICKED: 'view_target_clicked',
+  // facebook picture
+  FB_PIC_INITIATED: 'fb_pic_initiated',
+  AVATAR_CHANGED: 'avatar_changed',
 
   // Dialog Events
   BOTTOM_SHEET_DIALOG_FOOTER_BUTTON_PRESS: 'bottom_sheet_dialog_footer_button_press',

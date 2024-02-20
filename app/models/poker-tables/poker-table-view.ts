@@ -2,7 +2,7 @@ import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 
 import { ErrorHandler, TableConnector } from '@services'
-import { COIN_TYPE, CONNECT_STATUS, CONNECTION_ERROR, GAME_ID, GameVariantsCards, LOBBY_ID } from '@constants'
+import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, CONNECTION_ERROR, GAME_ID, GameVariantsCards, LOBBY_ID } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -287,8 +287,8 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.userSeated) self.userSeated = value
   },
 
-  setUserAvatar(avatarId: number) {
-    self.eventQueueManager.emit('model', 'table-set-user-avatar', avatarId)
+  setUserAvatar(avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) {
+    self.eventQueueManager.emit('model', 'table-set-user-avatar', { avatarId, activeAvatar, avatarExternalImage })
   },
 
   setConnected(value: boolean) {

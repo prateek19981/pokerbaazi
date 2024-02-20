@@ -49,6 +49,8 @@ const SWIPE_THRESHOLD_FOR_REPLY = 40
 export const ChatItem = memo((props: ChatItemProps) => {
   const {
     avatarId,
+    activeAvatar,
+    avatarExternalImage,
     username,
     message,
     messageType,
@@ -205,7 +207,7 @@ export const ChatItem = memo((props: ChatItemProps) => {
       }
       <GestureDetector gesture={panGesture}>
         <Animated.View entering={FadeInDown} style={[styles.ChatMessageContainer, isSelf && styles.FlexReverse, messageBlockStyle]}>
-          <IconAvatar icon={getAvatarIcon(avatarId, store)} style={styles.AvatarStyle} showRing={true} />
+          <IconAvatar icon={getAvatarIcon(avatarId, store)} style={styles.AvatarStyle} showRing={true} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
           {isEmoji
             ? <EmojiMessage username={username} usernameColor={usernameColor} message={message} timestamp={timestamp} isSelf={isSelf} />
             : <AudioOrTextMessage />

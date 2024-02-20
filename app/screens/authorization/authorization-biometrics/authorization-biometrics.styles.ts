@@ -42,6 +42,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   UserAvatar: {
     height: 150,
     width: 150,
+    borderRadius: 75
   },
 
   UserAvatarLottie: {

@@ -93,7 +93,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
       <View style={styles.MainContainer}>
         <CardView style={styles.UserInfoCard}>
           <View style={styles.UserInfoMainView}>
-            <IconAvatar icon={getAvatarIcon(userData?.img, store)} style={styles.Avatar} />
+            <IconAvatar icon={getAvatarIcon(userData?.img, store)} activeAvatar={userData?.activeAvatar} avatarExternalImage={userData?.avatarExternalImage} style={styles.Avatar} />
             <View style={styles.Flx}>
               <CustomText style={styles.UserName}>{userData?.username || '- -'}</CustomText>
               <CustomText style={styles.UserPhone}>Phone Number: {userData?.mobile || 'N/A'}</CustomText>

@@ -1,12 +1,13 @@
 import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 
-import { CustomImage } from '@components'
+import { CustomImage, CustomView } from '@components'
 import { images } from '@utils'
 import { styles } from './seat-avatar.styles'
 import { useStores } from '@models'
 import { getAvatarRing, SeatAvatarProps, SeatAvatarRef } from './seat-avatar.props'
 import { View } from 'react-native'
 import { getAvatarIcon, getAvatarImage } from '@assets'
+import { ACTIVE_AVATAR } from '@constants'
 
 const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) => {
 
@@ -18,11 +19,22 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
   const lbRankRef = useRef(0)
   const avatarIdRef = useRef(0)
 
-  const setAvatar = useRef((avatarId: number) => {
-    const avatarImage = getAvatarImage(getAvatarIcon(avatarId, store))
-    avatarIdRef.current = avatarId
-    setSeatAvatarImage(avatarImage)
+  const setAvatar = useRef((avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string = '') => {
+    if (activeAvatar === ACTIVE_AVATAR.EXTERNAL && avatarExternalImage) {
+      const source = { uri: avatarExternalImage }
+      setSeatAvatarImage(source)
+    } else {
+      const source = getAvatarImage(getAvatarIcon(avatarId, store))
+      setSeatAvatarImage(source)
+      avatarIdRef.current = avatarId
+    }
   }).current
+
+  const onImageLoadError = () => {
+    // setting up default avatar in case of any imageload error
+    const source = images[getAvatarIcon(1, store)]
+    setSeatAvatarImage(source)
+  }
 
   const setLbRank = useRef((lbRank: number) => {
     const lbRankImage = images[getAvatarRing(lbRank)]
@@ -42,7 +54,9 @@ const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvatarRef>) 
 
   return (
     <View style={styles.AvatarContainer}>
-      <CustomImage style={styles.Avatar} resizeMode={'contain'} source={seatAvatarImage} />
+      <CustomView style={styles.AvatarRoundContainer}>
+        <CustomImage style={styles.Avatar} resizeMode={'contain'} source={seatAvatarImage} onError={onImageLoadError} />
+      </CustomView>
       <CustomImage style={styles.AvatarRing} resizeMode={'contain'} source={seatFrame} />
     </View>
   )

@@ -2,7 +2,7 @@ import { Instance, detach, flow, types } from 'mobx-state-tree'
 import { StackActions } from '@react-navigation/native'
 
 import { AppHaptics, RootNavigation } from '@utils'
-import { GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, SnackbarDuration, ToasterPriority } from '@constants'
+import { ACTIVE_AVATAR, GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, SnackbarDuration, ToasterPriority } from '@constants'
 import { Logger, connectorConfig, Api, roomManager, ErrorHandler } from '@services'
 
 import { withRootStore } from '../extensions/with-root-store'
@@ -543,10 +543,16 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     }
 
     const avatarId = Number(self.rootStore.UserStore.personalInformation.avatarImg)
+    const activeAvatar = String(self.rootStore.UserStore.personalInformation.activeAvatar)
+    const avatarExternalImage = String(self.rootStore.UserStore.personalInformation.avatarExternalImage)
+
     yield self.env.lobbyConnector.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
-      avatarId
+      avatarId,
+      false,
+      activeAvatar,
+      avatarExternalImage
     )
     self.env.ngeMainLobbyConnector?.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
@@ -554,6 +560,8 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
       requiredBuyInPreferences,
       self.rootStore.AuthStore.userId,
       avatarId,
+      activeAvatar,
+      avatarExternalImage
     )
 
     // TODO: since the listener on OGE for change in settings has been removed
@@ -605,8 +613,10 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
     self.pokerTableSettings.currentSettings = { ...oldSettings, settingOptions: [...settingOptions], buyInPreferences: { ...buyInPreferences, options: [...buyInPreferences.options] } }
   },
 
-  setUserAvatar: (avatarId: number) => {
-    self.openTables.forEach((table: TableType) => table.setUserAvatar(avatarId))
+  setUserAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => {
+    self.openTables.forEach((table:TableType) => {
+      table.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
+    })
   },
 
   setEmojiFrequency: (id: number) => {

@@ -11,16 +11,18 @@ import { ErrorHandler } from '@services'
 
 import { makeStyles } from './authorization-biometrics.styles'
 import { getAvatarImage } from '@assets'
+import { ACTIVE_AVATAR } from '@constants'
 
 export const AuthorizationBiometrics = observer(() => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
 
   const store = useStores()
+  const { avatarImage, avatarExternalImage, activeAvatar } = store.AuthStore
 
   const slideToUnlockRef = useRef<SlideToUnlockRef>(null)
 
-  const avatarImageSource = getAvatarImage(store.AuthStore.avatarImage)
+  const avatarImageSource = activeAvatar === ACTIVE_AVATAR.INTERNAL ? getAvatarImage(avatarImage) : { uri: avatarExternalImage }
 
   const [isVisible, setIsVisible] = useState(store.BiometricsStore.shouldCheckBiometrics)
 

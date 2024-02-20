@@ -1,7 +1,7 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 
 import { DummyRoomHandler, roomManager } from '@services'
-import { CONNECT_STATUS, GAME_ID, LOBBY_ID, NUMBER_OF_CARDS } from '@constants'
+import { ACTIVE_AVATAR, CONNECT_STATUS, GAME_ID, LOBBY_ID, NUMBER_OF_CARDS } from '@constants'
 import { Logger, trackEventCleverTap, TRACK_EVENTS, Timer } from '@utils'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
@@ -807,8 +807,8 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.userSeated) self.userSeated = value
   },
 
-  setUserAvatar(avatarId: number) {
-    self.eventQueueManager.emit('model', 'table-set-user-avatar', avatarId)
+  setUserAvatar(avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) {
+    self.eventQueueManager.emit('model', 'table-set-user-avatar', { avatarId, activeAvatar, avatarExternalImage })
   },
 
   setConnected(value: boolean) {

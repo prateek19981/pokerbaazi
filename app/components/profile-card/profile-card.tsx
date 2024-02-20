@@ -24,7 +24,7 @@ export const ProfileCard: FunctionComponent<ProfileCardProps> = observer((props)
 
   const navigation = useNavigation()
   const store = useStores()
-  const { avatarImage, userNickname } = store.AuthStore
+  const { avatarImage, activeAvatar, avatarExternalImage, userNickname } = store.AuthStore
   const { personalInformation } = store.UserStore
   let helperText1 = personalInformation?.mobile
   if (personalInformation?.email) {
@@ -36,7 +36,7 @@ export const ProfileCard: FunctionComponent<ProfileCardProps> = observer((props)
       <CardView style={[styles.ProfileContainer, containerStyle]}>
         <View style={styles.ProfileAvatarInformationContainer}>
           <View style={styles.ProfileAvatarContainer}>
-            <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
+            <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar = {activeAvatar} avatarExternalImage={avatarExternalImage} />
           </View>
           <View style={styles.ProfileInformationContainer}>
             <CustomText style={styles.UserNickName}>{userNickname}</CustomText>

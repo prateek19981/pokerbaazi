@@ -34,12 +34,18 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     position: 'absolute',
   } as ImageStyle,
 
+  SelectedAvatarExternalBG: {
+    width: Device.screenWidth,
+    height: Device.screenHeight,
+    position: 'absolute',
+  } as ImageStyle,
+
   HeaderContainer: {
     backgroundColor: colors.palette.blackT30
   } as ViewStyle,
 
   IconContainer: {
-    paddingVertical: 10,
+    paddingBottom: 10,
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center'
@@ -140,7 +146,9 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     width: 150,
     height: 150,
     marginTop: 20,
-    marginBottom: 20,
+    marginBottom: 10,
+    overflow: 'hidden',
+    borderRadius: 75
   } as ImageStyle,
 
   CarouselStyle: {
@@ -150,6 +158,136 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   ListContainer: {
     paddingBottom: (Device.insetBottom || 14) + 50
-  } as ViewStyle
+  } as ViewStyle,
+
+  FbLogo: {
+    height: 24,
+    width: 24,
+  } as ImageStyle,
+
+  FbLabel: {
+    fontSize: 14,
+    marginLeft: 12,
+    color: colors.palette.white,
+    fontFamily: fonts.regular
+  } as TextStyle,
+
+  FbTapContainer: {
+    backgroundColor: colors.palette.black1a1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: colors.palette.greyFF3,
+    paddingHorizontal: 25,
+    borderRadius: 8,
+    paddingVertical: 12,
+  } as ViewStyle,
+
+  Line: {
+    width: '100%',
+    height: 1,
+    backgroundColor: colors.palette.black212,
+    opacity: 0.57
+  } as ViewStyle,
+
+  FbBlock: {
+    height: 160,
+    width: '100%',
+  } as ViewStyle,
+
+  FbBlockPadding16: {
+    padding: 16,
+    flex: 1,
+    width: '100%'
+  } as ViewStyle,
+
+  FbBlockPadding32: {
+    paddingHorizontal: 32,
+    marginBottom: 10,
+    width: '100%'
+  } as ViewStyle,
+
+  FbImageContainer: {
+    backgroundColor: colors.palette.black1a1,
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    padding: 16,
+    borderRadius: 16,
+    borderColor: colors.palette.blue04,
+  } as ViewStyle,
+
+  FbImageIcon: {
+    width: AVATAR_BASE_RADIUS,
+    height: AVATAR_BASE_RADIUS,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderRadius: AVATAR_BASE_RADIUS / 2,
+    overflow: 'hidden',
+    marginRight: 10
+  } as ViewStyle,
+
+  LabelContainer: {
+    flex: 1
+  } as ViewStyle,
+
+  ProfileLabel: {
+    color: colors.palette.greyD3D,
+    fontFamily: fonts.regular,
+    fontSize: 16,
+    lineHeight: 16,
+    marginTop: 4,
+    marginBottom: 8,
+  } as TextStyle,
+
+  SyncIcon: {
+    height: 24,
+    width: 24,
+  } as ImageStyle,
+
+  DeleteIcon: {
+    height: 24,
+    width: 24,
+  } as ImageStyle,
+
+  SyncTapContainer: {
+    flexDirection: 'row',
+    alignSelf: 'center',
+    backgroundColor: colors.palette.blueF23,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.palette.grey262,
+    borderRadius: 16,
+    paddingVertical: 4,
+    paddingHorizontal: 8,
+  } as ViewStyle,
+
+  SyncLabel: {
+    marginLeft: 5,
+    color: colors.palette.greyD3D,
+    fontFamily: fonts.regular,
+    fontSize: 16,
+  } as TextStyle,
+
+  DeleteIconContainer: {
+    backgroundColor: colors.palette.black262,
+    justifyContent: 'center',
+    alignItems: 'center',
+    height: 24,
+    width: 24,
+    borderRadius: 4,
+  } as ViewStyle,
+
+  DisableOverlay: {
+    position: 'absolute',
+    top: -1,
+    bottom: -1,
+    right: -1,
+    left: -1,
+    backgroundColor: colors.palette.grey262,
+    opacity: 0.5,
+    borderRadius: 16
+  } as ViewStyle,
 
 })

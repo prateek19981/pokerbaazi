@@ -76,7 +76,7 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
     homeScreenQuizzesHeader,
   } = store.PokerSchoolStore.Home
   const { userQuizzesResponses } = store.PokerSchoolStore.Quiz
-  const { avatarImage, userNickname = '' } = store.AuthStore
+  const { avatarImage, userNickname = '', activeAvatar, avatarExternalImage } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
 
   const { fullHomeConfig } = store.AppStaticConfigStore
@@ -649,6 +649,8 @@ export const PokerSchoolHome: FunctionComponent<SchoolHomeProps> = observer(() =
         rightComponent={getRightComponent()}
         centerComponent={<></>}
         avatarImage={avatarImage}
+        activeAvatar={activeAvatar}
+        avatarExternalImage={avatarExternalImage}
         leftContainerStyle={styles.LeftContainerLarge}
       />
       {

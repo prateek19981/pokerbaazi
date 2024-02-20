@@ -125,7 +125,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     const gameState = table?.c?.gameState
     const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous } = gameState
     const userInfo = userSeats.find(user => user.seatId === seatId)
-    const { userId, username, avatarId, location, isKycComplete = 0, device, stake } = userInfo || {}
+    const { userId, username, avatarId, activeAvatar, avatarExternalImage, location, isKycComplete = 0, device, stake } = userInfo || {}
     const isOpponent = userSeatId !== seatId
 
     const stakeInKLC = convertNumberToCommasKLC(stake, false, true, false)
@@ -143,6 +143,8 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
       username,
       userId,
       avatarId,
+      activeAvatar,
+      avatarExternalImage,
       gameAnonymous,
       isAllInFold: table?.isTableAllInFold,
       isTourney,
@@ -296,6 +298,8 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
         username={playerInfoModalData.username}
         stakeInBB={playerInfoModalData.stakeInBB}
         avatarId={playerInfoModalData.avatarId}
+        activeAvatar={playerInfoModalData.activeAvatar}
+        avatarExternalImage={playerInfoModalData.avatarExternalImage}
         runMeterValue={playerInfoModalData.runMeterValue}
         onRunMeterPress={onRunMeterPress}
         lbRank={playerInfoModalData.lbRank}

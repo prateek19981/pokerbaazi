@@ -17,6 +17,7 @@ import { useStores } from '@models'
 import { POPUP_WIDTH } from '../constants'
 import { NO_OF_EMOJIS_PER_ROW, styles } from './poker-modal-tutorial-player-details.styles'
 import { EmojiPreset, getAvatarIcon, getEmojiImage } from '@assets'
+import { ACTIVE_AVATAR } from '@constants'
 
 interface PlayerInfoProps {
   hideModal: any
@@ -31,6 +32,8 @@ interface PlayerInfoData {
   level: string,
   location: string,
   avatarId: number,
+  activeAvatar: ACTIVE_AVATAR,
+  avatarExternalImage: string,
   isOpponent: boolean,
   isAnonymous: boolean,
   throwingObjectsEnabled: boolean,
@@ -101,7 +104,7 @@ export const PlayerInfo = memo(forwardRef((props: PlayerInfoProps, ref: Forwarde
     userDeviceRef.current.setNativeProps({ text: device })
 
     // Setting user avatar id
-    avatarRef.current.setIcon(getAvatarIcon(infoData.avatarId, store))
+    avatarRef.current.setIcon(getAvatarIcon(infoData.avatarId, store), infoData?.activeAvatar, infoData?.avatarExternalImage)
 
     // Setting user stake
     stakeRef.current.setNativeProps({ text: `₹${infoData.stakeInKLC}` })

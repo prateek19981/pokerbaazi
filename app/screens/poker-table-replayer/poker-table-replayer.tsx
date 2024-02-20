@@ -50,7 +50,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
   const [loading, setLoading] = useState(false)
 
   const store = useStores()
-  const { userNickname, avatarId } = store.AuthStore
+  const { userNickname, avatarId, activeAvatar, avatarExternalImage } = store.AuthStore
   Config.AvatarImages = getUserAvatar(avatarId)
 
   function getCommonEventParams() {
@@ -125,7 +125,7 @@ export const PokerTableReplayer: React.FC<PokerTableReplayerProps> = ({ route })
       } else if (isPokerShotsHandHistory) {
         hand = parseAPIResponseHandHistory(handData)
       }
-      setHandDetails(transformHandHistory(hand, userNickname, avatarId))
+      setHandDetails(transformHandHistory(hand, userNickname, avatarId, activeAvatar, avatarExternalImage))
     } catch (e) {
       Logger.error('Hand Player -> updateHandHistoryDetails error', e)
       setHandDetails(null)

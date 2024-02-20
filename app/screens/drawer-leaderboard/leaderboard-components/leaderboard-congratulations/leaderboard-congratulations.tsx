@@ -12,7 +12,7 @@ import { Lotties } from '@assets'
 
 export const LeaderboardCongratulations = ({ data }) => {
   const store = useStores()
-  const { avatarImage } = store.AuthStore
+  const { avatarImage, activeAvatar, avatarExternalImage } = store.AuthStore
 
   const paginationViewRef = useRef([]).current
   const carouselRef = useRef(null)
@@ -57,7 +57,8 @@ export const LeaderboardCongratulations = ({ data }) => {
           >
             <CustomImage source={images['image_sun_rays']} height={160} width={160} />
             <CustomLottieView source={Lotties.LeaderboardGoldMedal} autoPlay loop style={styles.AvatarLottie} />
-            <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
+            <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar ={activeAvatar } avatarExternalImage= { avatarExternalImage} />
+
             <Icon name="header-cross" color={colors.text} style={styles.HeaderCross} size={20} onPress={() => clearWinnings(index)} />
           </ImageBackground>
 

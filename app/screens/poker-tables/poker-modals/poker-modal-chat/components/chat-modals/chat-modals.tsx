@@ -140,7 +140,7 @@ export const ChatModals = memo(forwardRef((props: ChatModalsProps, ref: Ref<Chat
         hide()
       }}
     >
-      <IconAvatar icon={getAvatarIcon(item.avatarId, store)} style={styles.UserListAvatarStyle} />
+      <IconAvatar icon={getAvatarIcon(item.avatarId, store)} avatarExternalImage={item?.avatarExternalImage} activeAvatar={item?.activeAvatar} style={styles.UserListAvatarStyle} />
       <CustomText style={[styles.ChatPhrasesText, styles.UserNameText]}>{item.username}</CustomText>
     </CustomTouchableOpacity>
   )).current

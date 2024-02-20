@@ -13,6 +13,7 @@ import { DURATION_TYPE } from '../../poker-table-view.config'
 import { PLAYER_HEIGHT, styles } from './block-player.styles'
 import { BlockPlayerTurnsBadge, StatusLabels, StatusLabelsRef } from './status-labels/status-labels'
 import { Timer } from './timer/timer'
+import { ACTIVE_AVATAR } from '@constants'
 
 export interface BlockPlayerProps {
   username?: string
@@ -28,7 +29,7 @@ export interface BlockPlayerRef {
   setUsername?: (value: string) => void
   getBalance?: () => string
   setBalance?: (value: string) => void
-  setAvatar?: (avatarId: number) => void
+  setAvatar?: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => void
   getVisibility?: () => boolean
   setVisibility?: (animate: boolean, value: boolean) => Promise<void>
   getStatus(): StatusLabelsRef
@@ -67,7 +68,8 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
   const backgroundSource = images['image_winner_background']
 
   const [highlightPlayer, setHighlightPlayer] = useState(false)
-  const [imageSource, setImageSource] = useState(DefaultAvatar)
+  const [avatarIconSource, setAvatarIconSource] = useState(getAvatarImage("image_avatar_1"))
+
   const statusRef = useRef<StatusLabelsRef>(null)
 
   const typesRef = useRef<any>(null)
@@ -155,8 +157,14 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       }
     },
 
-    setAvatar: (avatarId: number) => {
-      setImageSource(getAvatarIcon(avatarId))
+    setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => {
+      let iconSource : CustomImageSourceType
+      if (activeAvatar === ACTIVE_AVATAR.EXTERNAL && avatarExternalImage !== '') {
+        iconSource = { uri: avatarExternalImage }
+      } else {
+        iconSource = getAvatarImage(getAvatarIcon(avatarId))
+      }
+      setAvatarIconSource(iconSource)
     },
 
     getVisibility: () => {
@@ -213,7 +221,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
         </Animated.View>
         <Animated.View pointerEvents={'none'} style={[styles.Players, playerStyle]}>
           <View style={styles.AvatarContainer}>
-            <CustomImage style={styles.Avatar} resizeMode={'contain'} source={getAvatarImage(imageSource)} />
+            <CustomImage style={styles.Avatar} resizeMode={'contain'} source={avatarIconSource} />
             <CustomImage style={styles.AvatarRing} resizeMode={'contain'} source={avatarRing} />
           </View>
           {highlightPlayer && <Timer />}

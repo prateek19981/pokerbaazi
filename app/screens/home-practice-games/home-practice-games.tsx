@@ -7,7 +7,7 @@ import { useTheme } from '@theme'
 import { config } from '@config'
 import { Device } from '@utils'
 import { useStores } from '@models'
-import { LOBBY_TYPE } from '@constants'
+import { ACTIVE_AVATAR, LOBBY_TYPE } from '@constants'
 
 import { HomePracticeGamesTopNavigator } from '../../navigation/home-practice-games-navigator'
 
@@ -125,6 +125,8 @@ export const HomePracticeGames = props => {
       <ScreenHeader
         rightComponent={getRightComponent()}
         title={showAvatar ? '' : customProps.title}
+        activeAvatar={showAvatar ? store.AuthStore.activeAvatar : ACTIVE_AVATAR.INTERNAL}
+        avatarExternalImage={showAvatar ? store.AuthStore.avatarExternalImage : ''}
         centerComponent={showAvatar ? <></> : null}
         avatarImage={showAvatar ? store.AuthStore.avatarImage : null}
         showTitleDropDown

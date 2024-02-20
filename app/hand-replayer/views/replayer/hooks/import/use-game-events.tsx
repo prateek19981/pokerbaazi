@@ -106,7 +106,7 @@ export const useGameEvents = (points: PlayerPoints, blocks: any, controller: Con
       }
       player.setUsername(user.username)
       player.setBalance(getFormattedBalance(user.stake))
-      player.setAvatar(user.avatarId)
+      player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
       player.setVisibility(true, true)
     })
     if (params.userSeated) {

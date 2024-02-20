@@ -914,6 +914,13 @@ export const images = {
   'image_kyc_gallery_icon': getSource(require('../../screens/drawer-kyc-hyperverge/assets/images/gallery.webp')),
   'image_kyc_files_icon': getSource(require('../../screens/drawer-kyc-hyperverge/assets/images/files.webp')),
   'image_kyc_documents_icon': getSource(require('../../screens/drawer-kyc-hyperverge/assets/images/documents.webp')),
+  // facebook picture
+  "facebook_logo": getSource(require('../../screens/drawer-my-info-modal/assets/facebook.webp')),
+  "facebook_background": getSource(require('../../screens/drawer-my-info-modal/assets/facebook-background.webp')),
+  "sync_light": getSource(require('../../screens/drawer-my-info-modal/assets/sync-light.webp')),
+  "sync_dark": getSource(require('../../screens/drawer-my-info-modal/assets/sync-dark.webp')),
+  "delete_light": getSource(require('../../screens/drawer-my-info-modal/assets/delete-light.webp')),
+  "delete_dark": getSource(require('../../screens/drawer-my-info-modal/assets/delete-dark.webp')),
 
   'image_leaderboard_plo_tile': getSource(require('../../screens/drawer-leaderboard-v2/assets/plo-tile.webp')),
   'image_leaderboard_my_leaderboard_tile': getSource(require('../../screens/drawer-leaderboard-v2/assets/my-leaderboard-tile.webp')),

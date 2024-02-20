@@ -1,0 +1,3 @@
+export const userProps = {
+  fbAccessToken: '',
+}

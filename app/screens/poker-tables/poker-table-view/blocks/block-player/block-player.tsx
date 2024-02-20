@@ -12,6 +12,7 @@ import { getPointCoordinates } from '../../import/use-game-points-native'
 import { BountyChips, BountyChipsRef } from './bounty-chips/bounty-chips'
 import { LayoutType } from '../../import/use-game-points-layout'
 import { Seat, SeatRef, WinType, WinTypeRef } from './components'
+import { ACTIVE_AVATAR } from '@constants'
 
 export interface BlockPlayerProps {
   username?: string
@@ -28,7 +29,7 @@ export interface BlockPlayerRef {
   setUsername?: (value: string) => void
   getBalance?: () => string
   setBalance?: (value: string) => void
-  setAvatar?: (avatarId: number) => void
+  setAvatar?: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage?: string) => void
   setLbRank?: (lbRank: number) => void
   getVisibility?: () => boolean
   setVisibility?: (value: boolean) => void
@@ -104,8 +105,8 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
       playerSeatRef.current?.setBalance(value)
     },
 
-    setAvatar: (avatarId: number) => {
-      playerSeatRef.current?.setAvatar(avatarId)
+    setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => {
+      playerSeatRef.current?.setAvatar(avatarId, activeAvatar, avatarExternalImage)
     },
 
     setLbRank: (lbRank: number) => {
@@ -170,7 +171,7 @@ export const BlockPlayer = forwardRef((props: BlockPlayerProps, ref: ForwardedRe
 export interface BlockPlayerPlaceholderRef {
   setUsername?: (value: string) => void
   setBalance?: (value: string) => void
-  setAvatar?: (avatarId: number) => void
+  setAvatar?: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage?: string) => void
   setVisibility?: (value: boolean) => void
 }
 
@@ -209,8 +210,8 @@ export const BlockPlayerPlaceholder = forwardRef((props: BlockPlayerPlaceholderP
       playerSeatRef.current?.setBalance(value)
     },
 
-    setAvatar: (avatarId: number) => {
-      playerSeatRef.current?.setAvatar(avatarId)
+    setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string = '') => {
+      playerSeatRef.current?.setAvatar(avatarId, activeAvatar, avatarExternalImage)
     },
 
     setVisibility: (value:boolean) => {

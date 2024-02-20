@@ -17,7 +17,7 @@ import {
   TRACK_EVENTS,
   trackEventCleverTap,
 } from '@utils'
-import { SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
+import { ACTIVE_AVATAR, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
 import {
   Api,
   API_OK,
@@ -57,8 +57,9 @@ import { getAvatarIcon } from '@assets'
 
 const authProps = {
   avatarId: types.optional(types.maybeNull(types.number), 1),
+  activeAvatar: types.optional(types.maybeNull(types.string), ACTIVE_AVATAR.INTERNAL),
+  avatarExternalImage: types.optional(types.maybeNull(types.string), ''),
   userNickname: types.optional(types.string, ''),
-
   /** tutorialShow is added - To show Welcome screen to new user specific to tutorial */
   tutorialShow: false
 }
@@ -85,6 +86,7 @@ const authViews = (self: any) => ({
   get avatarImage() {
     return getAvatarIcon(self.avatarId, self.rootStore)
   },
+
   get user() {
     return getFirebaseInstance()?.auth()?.currentUser
   },
@@ -257,7 +259,14 @@ const authSessionActions = (self: any) => ({
                 userSessionData = gameTokenResponse.msg
                 gameAuthToken = userSessionData['game_auth_token']
                 self.userNickname = userSessionData?.['user_details']?.['username']
-                self.avatarId = Number(userSessionData?.['user_details']?.['avatar_id'])
+                /**
+                 *  --> Code commented to check optimisation. Game login is setting up avatar id.
+                 *   This is setting up avatar id twice on launch.
+                 *
+                 *  self.avatarId = Number(userSessionData?.['user_details']?.['avatar_id'])
+                 *  self.activeAvatar = userSessionData?.['user_details']?.['active_avatar']
+                 *  self.avatarExternalImage = userSessionData?.['user_details']?.['avatar_external_image']
+                 */
                 self.isLoggedIn = true
                 self.isGameLoggedIn = true
 
@@ -518,6 +527,8 @@ const authSessionActions = (self: any) => ({
       self.autoLogout = autoLogout
       self.isVerified = true
       self.avatarId = 1
+      self.activeAvatar = ACTIVE_AVATAR.INTERNAL
+      self.avatarExternalImage = ''
       self.userNickname = ''
       self.isLocationAllowed = true
       self.isDeviceParamsAllowed = true
@@ -615,6 +626,14 @@ const authUserDataActions = (self: any) => ({
 
   setAvatarIcon: (avatarId: number) => {
     self.avatarId = avatarId
+  },
+
+  setActiveAvatar: (activeAvatar: ACTIVE_AVATAR) => {
+    self.activeAvatar = activeAvatar
+  },
+
+  setAvatarExternalImage: (avatarExternalImage: string) => {
+    self.avatarExternalImage = avatarExternalImage
   },
 
   setUserBalance: (balance: number, promoBalance: number) => {

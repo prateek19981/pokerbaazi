@@ -430,7 +430,7 @@ const PokerModalMenuComponent: React.FunctionComponent<PokerModalMenuComponentPr
     <View style={styles.Container}>
       <CustomTouchableOpacity style={styles.UserInfoContainer} onPress={onPressUserInfo}>
         <View style={styles.UserDetails}>
-          <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} showRing={true} />
+          <IconAvatar style={styles.AvatarImage} icon={authDetails.avatarImage} showRing={true} activeAvatar={authDetails.activeAvatar} avatarExternalImage={authDetails.avatarExternalImage}/>
           <CustomText style={styles.UserNickname}>{authDetails.userNickname}</CustomText>
         </View>
         <Icon name={'more-arrow'} color={colors.palette.white} size={16} />

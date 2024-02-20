@@ -1229,5 +1229,12 @@
   },
   "moneyMaker": {
     "moreBracelets": "MORE BRACELETS TO BE WON"
+  },
+  "facebookPicture":{
+    "yourAvatar": "Your Avatar",
+    "sync": "Sync Facebook Pic",
+    "useFacebookPic": "Use Facebook Profile Picture", 
+    "SdkGenericError": "We are presently unable to fetch your details.",
+    "ImageModerationGenericError": "We are presently unable to fetch your details."
   }
 }

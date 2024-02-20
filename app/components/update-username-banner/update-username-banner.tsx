@@ -10,6 +10,7 @@ import { CustomFastText, CustomImage, CustomImageBackground, CustomShadowedView,
 
 import { styles } from './update-username-banner.styles'
 import { getAvatarIcon } from '@assets'
+import { ACTIVE_AVATAR } from '@constants'
 
 interface UpdateUsernameTileViewProps {
   containerStyle: ViewStyle | ViewStyle[]
@@ -59,10 +60,12 @@ export const UpdateUsernameBanner = observer((props: UpdateUsernameTileViewProps
   const navigation = useNavigation()
   const store = useStores()
 
-  const { userNickname = '' } = store.AuthStore
+  const { userNickname = '', avatarId, activeAvatar, avatarExternalImage } = store.AuthStore
   const { isUsernameChangeAllowed } = store.UserStore
 
   const onContainerPress = () => navigation.navigate('DrawerMyInfo')
+
+  const imageSource = activeAvatar === ACTIVE_AVATAR.INTERNAL ? images[getAvatarIcon(avatarId)] : { uri: avatarExternalImage }
 
   if (isUsernameChangeAllowed && userNickname) {
     return (
@@ -73,7 +76,7 @@ export const UpdateUsernameBanner = observer((props: UpdateUsernameTileViewProps
             <CustomImageBackground source={images.update_username_background} style={styles.BackgroundImage} resizeMode={'cover'}>
               <View style={styles.SubContainer}>
                 <CustomImageBackground source={images.update_username_avatar_background} style={styles.AvatarBackgroundImage}>
-                  <CustomImage source={images[getAvatarIcon(store.AuthStore.avatarId)]} style={styles.AvatarImage}/>
+                  <CustomImage source={imageSource} style={styles.AvatarImage}/>
                 </CustomImageBackground>
                 <UsernameView userNickname={userNickname}/>
               </View>

@@ -66,6 +66,7 @@ import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { plotlineConfig } from './static-plotline-config'
 import { pokerRushConfig } from "./static-poker-config"
 import { pokerTvConfig } from './poker-tv-config'
+import { facebookPictureConfig } from './facebook-picture-config'
 
 export const AppStaticConfigData = {
   achievementsConfig,
@@ -132,6 +133,7 @@ export const AppStaticConfigData = {
   badBeatCounterConfig,
   gameAllConfig,
   pokerTvConfig,
+  facebookPictureConfig
 }
 
 export enum AppTheme {
@@ -239,6 +241,8 @@ const staticConfigActions = (self) => ({
         if (data.gameAllConfig) self.gameAllConfig = data.gameAllConfig
 
         if (data.pokerTvConfig) self.pokerTvConfig = data.pokerTvConfig
+
+        if (data.facebookPictureConfig) self.facebookPictureConfig = data.facebookPictureConfig
 
         const homeConfig = data.homeConfig
 
@@ -398,6 +402,7 @@ export const AppStaticConfigModel = types
     userAvatarConfig: types.frozen<any>(AppStaticConfigData.userAvatarConfig),
     badBeatCounterConfig: types.frozen<any>(AppStaticConfigData.badBeatCounterConfig),
     pokerTvConfig: types.frozen<any>(AppStaticConfigData.pokerTvConfig),
+    facebookPictureConfig: types.frozen<any>(AppStaticConfigData.facebookPictureConfig)
   })
   .volatile(() => ({
     isDefaultConfigFetched: false,

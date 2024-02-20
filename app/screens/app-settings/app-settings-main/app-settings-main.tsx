@@ -140,7 +140,7 @@ const ProfileSection = observer(({ menuSection, handleNavigate }: MenuComponentT
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const { avatarImage, userNickname } = store.AuthStore
+  const { avatarImage, userNickname, activeAvatar, avatarExternalImage } = store.AuthStore
 
   const { personalInformation } = store.UserStore
 
@@ -160,7 +160,7 @@ const ProfileSection = observer(({ menuSection, handleNavigate }: MenuComponentT
       <CardView testID={item.key} style={styles.ProfileContainer}>
         <View style={styles.ProfileAvatarInformationContainer}>
           <View style={styles.ProfileAvatarContainer}>
-            <IconAvatar style={styles.AvatarImage} icon={avatarImage} />
+            <IconAvatar style={styles.AvatarImage} icon={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
           </View>
           <View style={styles.ProfileInformationContainer}>
             <CustomText style={styles.UserNickName}>{userNickname}</CustomText>
@@ -238,6 +238,8 @@ export const AppSettingsMain = observer(() => {
     <View style={styles.Container}>
       <ScreenHeader
         avatarImage={store.AuthStore.avatarImage}
+        activeAvatar={store.AuthStore.activeAvatar}
+        avatarExternalImage={store.AuthStore.avatarExternalImage}
         containerStyle={Device.isFull ? styles.HeaderContainer : styles.HeaderContainerFree}
         rightComponent={
           Device.isFull ? (

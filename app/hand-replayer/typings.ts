@@ -1,3 +1,5 @@
+import { ACTIVE_AVATAR } from "@constants"
+
 export interface GameEvent {
   cmd: string
   params: any
@@ -26,6 +28,8 @@ export interface RoomProperty {
 export interface UserSeat {
   seatId: number
   avatarId: number
+  activeAvatar: ACTIVE_AVATAR
+  avatarExternalImage: string
   username: string
   stake: number
   state: string

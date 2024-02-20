@@ -222,7 +222,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
       player.setUsername(user.username)
       player.setBalance(user.stake)
-      player.setAvatar(user.avatarId)
+      player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
 
       player.setVisibility(false, true)
 
@@ -261,7 +261,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         if (player) {
           player.setUsername(user.username)
           player.setBalance(user.stake)
-          player.setAvatar(user.avatarId)
+          player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
           return Promise.all([
             updateBorder(false, user.seatId, gameState?.userNotes, user.username, user.userId),
             player.getSeat?.().setVisibility(false, true),
@@ -677,7 +677,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         if (!player) return
         player.setUsername(joinSeat.username)
         player.setBalance(joinSeat.stake)
-        player.setAvatar(joinSeat.avatarId)
+        player.setAvatar(joinSeat.avatarId, joinSeat.activeAvatar, joinSeat.avatarExternalImage)
         player.getSeat?.().setVisibility(shouldAnimate, false).then(() => {
           Promise.all([
             updateBorder(false, joinSeat.seatId, gameState?.userNotes, joinSeat.username, joinSeat.userId),
@@ -747,7 +747,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             ]
             player.setUsername(user.username)
             player.setBalance(user.stake)
-            player.setAvatar(user.avatarId)
+            player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
             return Promise.all(animArray)
           })
         )?.catch(onCatch)
@@ -784,7 +784,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             if (!player) return Promise.resolve()
             player.setUsername(user.username)
             player.setBalance(user.stake)
-            player.setAvatar(user.avatarId)
+            player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
             return Promise.all([
               statusUpdate(false, user.seatId, user.state, user.isSitOut),
               player.getSeat?.().setVisibility(false, false),
@@ -841,7 +841,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           if (user) {
             player.setUsername(user.username)
             player.setBalance(user.stake)
-            player.setAvatar(user.avatarId)
+            player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
             return Promise.all([
               updateBorder(shouldAnimate, user.seatId, gameState?.userNotes, user.username, user.userId),
               player.getSeat?.().setVisibility(false, true),
@@ -1141,12 +1141,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-set-user-avatar') {
         if (table.userSeated && gameState?.userSeats) {
           const currentUser = gameState?.userSeats.find(seat => seat.seatId === gameState?.userSeatId)
-          if (currentUser) currentUser.avatarId = params // Updating avatarId in game state also
-          // blocks.player?.current?.updateAvatar({
-          //   seatId: gameState?.userSeatId,
-          //   avatarId: params,
-          // })
-          blocks.player?.current?.getByIndex(gameState?.userSeatId)?.setAvatar(params)
+          if (currentUser) currentUser.avatarId = params.avatarId
+          blocks.player?.current?.getByIndex(gameState?.userSeatId)?.setAvatar(params.avatarId, params.activeAvatar, params.avatarExternalImage)
         }
       } else if (event === 'table-bounty-show') {
         const bountyChipsArr = params.seats.map(seat => {

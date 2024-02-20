@@ -187,6 +187,8 @@ export const PokerModalChat = memo(forwardRef((props: PokerModalChatProps, ref) 
   const renderItem = useCallback(({ item }) => {
     const {
       avatarId,
+      activeAvatar,
+      avatarExternalImage,
       username: name,
       message,
       replyMessage,
@@ -202,11 +204,12 @@ export const PokerModalChat = memo(forwardRef((props: PokerModalChatProps, ref) 
       : path ? MESSAGE_TYPE.AUDIO : MESSAGE_TYPE.TEXT
 
     const isSelf = name === store.AuthStore?.userNickname || name === 'You'
-
     return (
       <ChatItem
         key={item.username + item.timestamp}
         avatarId={avatarId}
+        activeAvatar={activeAvatar}
+        avatarExternalImage={avatarExternalImage}
         username={name}
         message={message}
         messageType={messageType}

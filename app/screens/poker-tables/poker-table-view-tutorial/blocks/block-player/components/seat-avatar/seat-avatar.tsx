@@ -7,12 +7,13 @@ import { Logger } from '@baazi-games/rn-services-logger'
 import { useStores } from '@models'
 import { View } from 'react-native'
 import { getAvatarIcon, getAvatarImage } from '@assets'
+import { ACTIVE_AVATAR } from '@constants'
 
 const avatarRing = images.image_frame_avatar
 const defaultAvatarImage = getAvatarImage(getAvatarIcon())
 
 export interface SeatAvatarRef {
-  setAvatar?: (avatarId: number) => void
+  setAvatar?: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => void
 }
 
 export interface SeatAvatarProps {
@@ -31,13 +32,21 @@ export const SeatAvatar = forwardRef((props: SeatAvatarProps, ref: Ref<SeatAvata
 
   useImperativeHandle(ref, () => ({
 
-    setAvatar: (avatarId: number) => {
-      Logger.log(`block-player setAvatar fn avatarId ${avatarId} current avatar id - ${avatarValueRef.current}`)
-      if (avatarImageRef.current && (avatarId !== avatarValueRef.current)) {
-        Logger.log(`setting avatar`)
-        const source = getAvatarImage(getAvatarIcon(avatarId, store))
-        avatarValueRef.current = avatarId
-        avatarImageRef.current?.setNativeProps({ source })
+    setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string = '') => {
+      if (avatarImageRef.current) {
+        Logger.log(`block-player setAvatar fn avatarId ${avatarId} current avatar id - ${avatarValueRef.current}`)
+        Logger.log(`block-player setAvatar fn activeAvatar ${avatarId}, avatar External uri - ${avatarValueRef.current}`)
+
+        if (activeAvatar === ACTIVE_AVATAR.EXTERNAL && avatarExternalImage) {
+          Logger.log(`setting avatar external`)
+          const source = { uri: avatarExternalImage }
+          avatarImageRef.current?.setNativeProps({ source })
+        } else {
+          Logger.log(`setting avatar internal`)
+          const source = getAvatarImage(getAvatarIcon(avatarId, store))
+          avatarValueRef.current = avatarId
+          avatarImageRef.current?.setNativeProps({ source })
+        }
       }
     },
 

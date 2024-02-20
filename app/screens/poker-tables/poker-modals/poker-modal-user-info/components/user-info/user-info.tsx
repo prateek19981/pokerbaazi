@@ -9,6 +9,7 @@ import { colors } from '@theme'
 import { getAvatarIcon, getImage } from '@assets'
 import { FlipInXUp, ZoomIn } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
+import { ACTIVE_AVATAR } from '@constants'
 
 const VerifiedImage = images.image_blue_tick_verified
 const ContextMenuActionsKYC: Array<ContextMenuAction> = [
@@ -65,6 +66,8 @@ interface UserInfoProps {
   stakeInBB: number | string
   device: string
   avatarId: number
+  activeAvatar: ACTIVE_AVATAR
+  avatarExternalImage: string
   runMeterValue?: number
   lbRank?: number
 }
@@ -84,6 +87,9 @@ export const UserInfo = memo((props: UserInfoProps) => {
     stakeInBB = '',
     device = '',
     avatarId = 0,
+    // runMeterValue = 1,
+    activeAvatar = ACTIVE_AVATAR.INTERNAL,
+    avatarExternalImage = '',
     runMeterValue = 1,
     lbRank = 0
   } = props
@@ -101,7 +107,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
     <View style={styles.Container}>
       <View style={styles.UserAvatarInfoContainer}>
         <CustomTouchableOpacity style={styles.AvatarContainer} activeOpacity={isOpponent ? 1 : 0.6} onPress={!isOpponent ? onEditAvatar : undefined}>
-          <IconAvatar showRing={true} icon={getAvatarIcon(avatarId, store)} style={styles.PlayerIconStyle} />
+          <IconAvatar showRing={true} icon={getAvatarIcon(avatarId, store)} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} style={styles.PlayerIconStyle} />
           {!isOpponent
             ? <View style={styles.EditAvatarContainer}>
                 <CustomImage source={images['image_edit_avatar']} style={styles.EditAvatar} />

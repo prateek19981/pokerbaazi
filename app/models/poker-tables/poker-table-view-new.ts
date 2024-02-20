@@ -1,6 +1,6 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector, joinRoomQueue, sfsLoginDetails, connectorConfig, shouldRefreshToken, ApiService, ErrorHandler } from '@services'
-import { COIN_TYPE, CONNECT_STATUS, GAME_ID, GameVariantsCards, LOBBY_ID, LOBBY_QUIT_REASON, NUMBER_OF_CARDS, ROOM_JOIN_ERROR, TABLE_QUIT_REASON } from '@constants'
+import { ACTIVE_AVATAR, COIN_TYPE, CONNECT_STATUS, GAME_ID, GameVariantsCards, LOBBY_ID, LOBBY_QUIT_REASON, NUMBER_OF_CARDS, ROOM_JOIN_ERROR, TABLE_QUIT_REASON } from '@constants'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
@@ -156,6 +156,8 @@ const pokerTableModelHooks = (self: any) => ({
         seatId,
         userId: self.rootStore.AuthStore.userId,
         avatarId: self.rootStore.AuthStore.avatarId,
+        activeAvatar: self.rootStore.AuthStore.activeAvatar,
+        avatarExternalImage: self.rootStore.AuthStore.avatarExternalImage,
         username: sfsLoginDetails.username,
         stake: self.startingPlayerChips,
         level: '',
@@ -820,8 +822,8 @@ const pokerTableSetActions = (self) => ({
     if (value !== self.userSeated) self.userSeated = value
   },
 
-  setUserAvatar(avatarId: number) {
-    self.eventQueueManager.emit('model', 'table-set-user-avatar', avatarId)
+  setUserAvatar(avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) {
+    self.eventQueueManager.emit('model', 'table-set-user-avatar', { avatarId, activeAvatar, avatarExternalImage })
   },
 
   setConnected(value: boolean) {

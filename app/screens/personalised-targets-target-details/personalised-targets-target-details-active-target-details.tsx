@@ -26,7 +26,7 @@ export const PersonalisedTargetActiveTargetDetails = observer((props: Personalis
   const navigation = useNavigation()
   const store = useStores()
 
-  const { avatarImage } = store.AuthStore
+  const { avatarImage, activeAvatar, avatarExternalImage } = store.AuthStore
 
   const { targetDetails = {} } = store.PersonalisedTargetStore
   const {
@@ -145,7 +145,7 @@ export const PersonalisedTargetActiveTargetDetails = observer((props: Personalis
       </CustomImageBackground>
       <CustomImageBackground resizeMode={'stretch'} source={images.td_arc_bg} style={styles.ArcBg}>
         <CustomImageBackground source={images.progress_head} style={styles.ProgressHead}>
-          <IconAvatar icon={avatarImage} style={styles.UserAvatar} />
+          <IconAvatar icon={avatarImage} style={styles.UserAvatar} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage}/>
         </CustomImageBackground>
         <ScrollView bounces={false} style={styles.ScrollContainer} contentContainerStyle={styles.ContentContainer}>
           <View style={styles.ProgressContainer}>

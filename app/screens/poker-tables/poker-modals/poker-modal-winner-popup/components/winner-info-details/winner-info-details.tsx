@@ -5,11 +5,11 @@ import { CustomText, IconAvatar } from '@components'
 import { styles } from './winner-info-details.styles'
 import { View } from 'react-native'
 import { convertNumberToCommasKLC } from '@utils'
-import { GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
+import { ACTIVE_AVATAR, GAME_ID, GameVariantColorPresets, GameVariants } from '@constants'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
 
 const WinnerInfoDetailsComponent: FunctionComponent<WinnerInfoDetailsProps> = (props) => {
-  const { userNickname, avatarImage, winnerData, subHeaderText1, subHeaderText2, isCustomSubHeaderComponent = false, CustomSubHeaderComponent } = props
+  const { userNickname, avatarImage, activeAvatar = ACTIVE_AVATAR.INTERNAL, avatarExternalImage = '', winnerData, subHeaderText1, subHeaderText2, isCustomSubHeaderComponent = false, CustomSubHeaderComponent } = props
 
   const SubHeaderComponent = useMemo(() => {
     if (isCustomSubHeaderComponent) {
@@ -30,7 +30,7 @@ const WinnerInfoDetailsComponent: FunctionComponent<WinnerInfoDetailsProps> = (p
     <View style={styles.WinnerInfoDetails}>
       {SubHeaderComponent}
       <View style={styles.WinnerContainer}>
-        <IconAvatar style={styles.AvatarImage} icon={avatarImage} showRing={true} />
+        <IconAvatar style={styles.AvatarImage} icon={avatarImage} showRing={true} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} />
         <View style={styles.WinnerInfoContainer}>
           <CustomText style={[styles.FlexRow, styles.Winner]}>{userNickname}</CustomText>
           <CustomText style={[styles.FlexRow, styles.WinnerDetailsText, styles.WinnerBlind]}>Blinds: <CustomText style={styles.WinnerDetailsValue}>{convertNumberToCommasKLC(winnerData.smallBlind, true, false, false, false)}/{convertNumberToCommasKLC(winnerData.bigBlind, true, false, false, false)}</CustomText></CustomText>

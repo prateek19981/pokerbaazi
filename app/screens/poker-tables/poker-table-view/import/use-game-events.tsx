@@ -250,7 +250,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       blocks.showPlaceholder({
         username: user.username,
         stake: user.stake,
-        avatarId: user.avatarId
+        avatarId: user.avatarId,
+        activeAvatar: user.activeAvatar,
+        avatarExternalImage: user.avatarExternalImage,
       })
 
       return
@@ -303,7 +305,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         if (player) {
           player.setUsername(user.username)
           player.setBalance(user.stake)
-          player.setAvatar(user.avatarId)
+          player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
           player.setVisibility(true)
           updateBorder(user.seatId, gameState?.userNotes, user.username, user.userId)
           statusUpdate(user.seatId, user.state, user.isSitOut)
@@ -702,7 +704,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         if (!player) return
         player.setUsername(joinSeat.username)
         player.setBalance(joinSeat.stake)
-        player.setAvatar(joinSeat.avatarId)
+        player.setAvatar(joinSeat.avatarId, joinSeat.activeAvatar, joinSeat.avatarExternalImage)
         player.setVisibility(true)
         updateBorder(joinSeat.seatId, gameState?.userNotes, joinSeat.username, joinSeat.userId)
         statusUpdate(joinSeat.seatId, joinSeat.state, joinSeat.isSitOut)
@@ -778,7 +780,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           updateBorder(user.seatId, gameState?.userNotes, user.username, user.userId)
           player.setUsername(user.username)
           player.setBalance(user.stake)
-          player.setAvatar(user.avatarId)
+          player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
         })
 
       } else if (event === 'table-player-init-clear') {
@@ -809,7 +811,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           }
           player.setUsername(user.username)
           player.setBalance(user.stake)
-          player.setAvatar(user.avatarId)
+          player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
           player.setVisibility(true)
           statusUpdate(user.seatId, user.state, user.isSitOut)
           player.handStrength([])
@@ -851,7 +853,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           if (user) {
             player.setUsername(user.username)
             player.setBalance(user.stake)
-            player.setAvatar(user.avatarId)
+            player.setAvatar(user.avatarId, user.activeAvatar, user.avatarExternalImage)
             player.setVisibility(true)
             updateBorder(user.seatId, gameState?.userNotes, user.username, user.userId)
             statusUpdate(user.seatId, user.state, user.isSitOut)
@@ -870,6 +872,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             stake: selfUser.stake,
             username: selfUser.username,
             avatarId: selfUser.avatarId,
+            activeAvatar: selfUser.activeAvatar,
+            avatarExternalImage: selfUser.avatarExternalImage,
           })
         }
         await blocks.showHideBlocks(false, true)
@@ -974,6 +978,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
               const result = {
                 username: userSeat.username,
                 avatarId: userSeat.avatarId,
+                activeAvatar: userSeat.activeAvatar,
+                avatarExternalImage: userSeat.avatarExternalImage,
                 seatId: userSeat.seatId,
                 userId: userSeat.userId,
                 message: params.emojiId,
@@ -1240,12 +1246,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-set-user-avatar') {
         if (table.userSeated && gameState?.userSeats) {
           const currentUser = gameState?.userSeats.find(seat => seat.seatId === gameState?.userSeatId)
-          if (currentUser) currentUser.avatarId = params // Updating avatarId in game state also
-          // blocks.player?.current?.updateAvatar({
-          //   seatId: gameState?.userSeatId,
-          //   avatarId: params,
-          // })
-          blocks.player?.current?.getByIndex(gameState?.userSeatId)?.setAvatar(params)
+          if (currentUser) currentUser.avatarId = params.avatarId
+          blocks.player?.current?.getByIndex(gameState?.userSeatId)?.setAvatar(params.avatarId, params.activeAvatar, params.avatarExternalImage)
         }
       } else if (event === 'table-bounty-show') {
         const bountyChipsArr = params.seats.map(seat => {

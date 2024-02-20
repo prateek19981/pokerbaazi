@@ -2,6 +2,7 @@ import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shar
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { colors } from '@theme'
+import { ACTIVE_AVATAR } from '@constants'
 
 export interface PlayerInfoData {
   seatId: number
@@ -18,6 +19,8 @@ export interface PlayerInfoData {
   isKycComplete: number
   isVisible: boolean
   avatarId: number
+  activeAvatar: ACTIVE_AVATAR
+  avatarExternalImage: string
   newGameEngine: boolean
   userSeated: boolean
   gameId: number
@@ -103,6 +106,8 @@ export const InitialPlayerInfoData: PlayerInfoData = {
   device: '',
   isVisible: false,
   avatarId: 0,
+  activeAvatar: ACTIVE_AVATAR.INTERNAL,
+  avatarExternalImage: '',
   userSeated: false,
   gameId: 0,
   isZoom: false,

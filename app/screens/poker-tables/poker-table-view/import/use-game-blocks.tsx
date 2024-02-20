@@ -154,7 +154,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
 
   const showPlaceholder = useRef((userData) => {
     blockPlaceholderRef.current?.setUsername(userData.username)
-    blockPlaceholderRef.current?.setAvatar(userData.avatarId)
+    blockPlaceholderRef.current?.setAvatar(userData.avatarId, userData.activeAvatar, userData.avatarExternalImage)
     blockPlaceholderRef.current?.setBalance(userData.stake)
     blockPlaceholderRef.current?.setVisibility(true)
   }).current

@@ -7,6 +7,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   } as ViewStyle,
 
+  AvatarImg: {
+    height: '100%',
+    width: '100%'
+  } as ViewStyle,
+
   AvatarInfo: {
     flexDirection: 'row',
     justifyContent: 'center',

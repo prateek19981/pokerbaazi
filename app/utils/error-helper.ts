@@ -52,6 +52,16 @@ const Messages = {
   },
 }
 
+export enum FBSDKGraphRequestError {
+  HTTPStatusCodeKey = "com.facebook.sdk:FBSDKGraphRequestErrorHTTPStatusCodeKey",
+  GraphErrorCodeKey = "com.facebook.sdk:FBSDKGraphRequestErrorGraphErrorCodeKey"
+}
+
+export enum FacebookSdkErrorCodes {
+  httpStatusErrorCode = 400,
+  graphErrorCode = 190
+}
+
 export function getMessage(apiError): string {
   if (apiError?.errCode && Messages[apiError.errCode]) {
     // Show custom message if available

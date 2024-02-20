@@ -1,18 +1,55 @@
 import { flow, types } from 'mobx-state-tree'
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 
-import { AADHAAR_FETCHING_STEPS, AccountPendingErrorCodes, DEFAULT_FETCHING_STEPS, FETCHING_FOR_BACK, GAME_ID, KYC_WORKFLOWS, KycDocStatus, KycScreenComponentKey, MANUAL_FETCHING_STEPS, PAN_FETCHING_STEPS, SELFIE_FETCHING_STEPS, SNACKBAR_STATUS, SnackbarStatus, STAKE_TYPES, ToasterPriority, TOURNEY_TYPE, } from '@constants'
-import { DATE_FORMAT, fixedToDecimal, formatDate, getQueryString, formatHMSToSec, getFormattedCurrentDateTime, trackEventCleverTap, TRACK_EVENTS, Device } from '@utils'
-import { Api, ERROR_CODES, ErrorHandler, Firestore, launchHyperKyc, GoogleSignin } from '@services'
-
+import { Api, ERROR_CODES, ErrorHandler, Firestore, launchHyperKyc, GoogleSignin, Logger } from '@services'
 import { defaultFilterValues, KycStep, userInitialData } from './user-data'
+
+import {
+  AADHAAR_FETCHING_STEPS,
+  AccountPendingErrorCodes,
+  ACTIVE_AVATAR,
+  DEFAULT_FETCHING_STEPS,
+  FETCHING_FOR_BACK,
+  GAME_ID,
+  KYC_WORKFLOWS,
+  KycDocStatus,
+  KycScreenComponentKey,
+  MANUAL_FETCHING_STEPS,
+  PAN_FETCHING_STEPS,
+  SELFIE_FETCHING_STEPS,
+  SNACKBAR_STATUS,
+  SnackbarStatus,
+  STAKE_TYPES,
+  ToasterPriority,
+  TOURNEY_TYPE,
+} from '@constants'
+import {
+  DATE_FORMAT,
+  fixedToDecimal,
+  formatDate,
+  getQueryString,
+  formatHMSToSec,
+  getFormattedCurrentDateTime,
+  trackEventCleverTap,
+  TRACK_EVENTS,
+  Device,
+} from '@utils'
+
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
 import { BUY_IN_OPTIONS, SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
 import { withEnvironment, withRootStore } from '../extensions'
+import { userProps } from './user-props'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
-
+const fbProfileActions = (self) => ({
+  updateFbAccessToken: (accesstoken: string) => {
+    self.fbAccessToken = accesstoken
+  },
+})
 const userActions = (self) => ({
+  setUpdateProfileDetailsLoading: (state: boolean) => {
+    self.isUpdatingProfileDetails = state
+  },
   updateUserDetail: (data) => {
     const {
       personalInformation,
@@ -33,6 +70,10 @@ const userActions = (self) => ({
     self.isKycDone = kycStatus
     if (personalInformation) {
       self.personalInformation = { ...(self.personalInformation || {}), ...personalInformation }
+      self.rootStore.AuthStore.setAvatarIcon(personalInformation.avatarImg)
+      self.rootStore.AuthStore.setActiveAvatar(personalInformation.activeAvatar)
+      self.rootStore.AuthStore.setAvatarExternalImage(personalInformation.avatarExternalImage)
+
       if (personalInformation.username) {
         self.rootStore.AuthStore.saveUsername(personalInformation.username)
       }
@@ -228,6 +269,7 @@ const userActions = (self) => ({
     Object.keys(userInitialData).forEach((key) => {
       self[key] = userInitialData[key]
     })
+    self.fbAccessToken = ''
   },
 
   changeUserNameStatusDetails: () => {
@@ -380,57 +422,33 @@ const userActions = (self) => ({
 
   /**
    *  Update user personal info along with other profile screen data
+   *  to update avatar now use : updateProfileImageDetails.
    */
   updateProfileDetails: flow(function* (payload: ObjectType, fetchData?: any) {
     try {
       self.isUpdatingProfileDetails = true
       yield Api.postProfileDetails(payload)
       const profileDetails = yield self.getProfileDetails('auto', fetchData || ['personal_info', 'username_status'])
-      const avatarId = self.personalInformation.avatarImg
+      const { avatarImg: avatarId, activeAvatar, avatarExternalImage } = self.personalInformation
+
       const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
-      const buyInPreferences = self.rootStore.PokerTables.pokerTableSettings.currentSettings.buyInPreferences
 
       const usernameUpdated = !!payload.username
-
-      const requiredBuyInPreferences = {
-        isDefaultBuyinAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.isSelected ? 1 : 0,
-        defaultBuyInPercentage: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct,
-        isAutoTopUpAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.isSelected ? 1 : 0,
-        autoTopUpStakeThreshold: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpStakeThreshold,
-        autoTopUpValue: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpValue,
-      }
 
       yield self.env.lobbyConnector.setTableSettings(
         settings[SETTINGS_OPTIONS.muckHand].isSelected,
         settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
         avatarId,
         usernameUpdated,
+        activeAvatar,
+        avatarExternalImage,
       ) // Need to send avatar as well as table setting request to set avatar at backend
-      yield self.env.lobbyConnector.setUserAvatar(avatarId)
-      self.isUpdatingProfileDetails = false
-      if (payload.avatar_img || payload.avatar_img === 0) {
-        self.rootStore.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.SUCCESS,
-          error: 'accountApi.updateProfilePicSuccess',
-        })
-      } else {
-        self.rootStore.ToasterStore.showSnackbar({
-          status: SNACKBAR_STATUS.SUCCESS,
-          error: 'accountApi.updateProfileDetailsSuccess',
-        })
-      }
 
-      if (payload.avatar_img) {
-        self.rootStore.AuthStore.setAvatarIcon(profileDetails.personalInformation?.avatarImg)
-        self.rootStore.PokerTables.setUserAvatar(avatarId) // Updating avatar across all open tables
-        self.env.ngeMainLobbyConnector?.setTableSettings(
-          settings[SETTINGS_OPTIONS.muckHand].isSelected,
-          settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
-          requiredBuyInPreferences,
-          self.rootStore.AuthStore.userId,
-          avatarId,
-        ) // Need to send table setting request to set avatar at zoom server
-      }
+      self.isUpdatingProfileDetails = false
+      self.rootStore.ToasterStore.showSnackbar({
+        status: SNACKBAR_STATUS.SUCCESS,
+        error: 'accountApi.updateProfileDetailsSuccess',
+      })
       return profileDetails
     } catch (error) {
       self.isUpdatingProfileDetails = false
@@ -439,6 +457,110 @@ const userActions = (self) => ({
       }
       self.rootStore.onApiError({ error, defaultError: 'updateProfileDetailsFailed', sentryLogText: 'postProfileDetails' })
       return null
+    }
+  }),
+
+  /**
+   *  Update user avatar to oge, nge, local.
+   */
+  updateProfileImageDetails: flow(function* (payload: {
+    avatar_img: number
+    active_avatar: ACTIVE_AVATAR
+    avatar_external_image: string
+  }) {
+    try {
+      self.isUpdatingProfileDetails = true
+      let isAvatarUpdateSuccessful = false
+
+      const {
+        avatar_img: avatarId,
+        active_avatar: activeAvatar,
+        avatar_external_image: avatarExternalImage
+      } = payload
+
+      if (activeAvatar === ACTIVE_AVATAR.EXTERNAL) {
+        const isExternalImageUpdated = yield self.uploadExternalImage({ image: avatarExternalImage })
+        isAvatarUpdateSuccessful = isExternalImageUpdated
+      } else {
+        const isImageSetToInternal = yield self.updateInternalAvatarId({
+          avatar_id: avatarId,
+          active_avatar: ACTIVE_AVATAR.INTERNAL,
+        })
+        isAvatarUpdateSuccessful = isImageSetToInternal
+      }
+
+      if (isAvatarUpdateSuccessful) {
+        // Updating User Store
+        self.personalInformation.avatarImg = String(avatarId)
+        self.personalInformation.activeAvatar = activeAvatar
+        self.personalInformation.avatarExternalImage = avatarExternalImage
+
+        // Setting auth store
+        self.rootStore.AuthStore.setAvatarIcon(avatarId)
+        self.rootStore.AuthStore.setActiveAvatar(activeAvatar)
+        self.rootStore.AuthStore.setAvatarExternalImage(avatarExternalImage)
+
+        const settings = self.rootStore.PokerTables.pokerTableSettings.currentSettings.settingOptions
+        const buyInPreferences = self.rootStore.PokerTables.pokerTableSettings.currentSettings.buyInPreferences
+
+        const requiredBuyInPreferences = {
+          isDefaultBuyinAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.isSelected ? 1 : 0,
+          defaultBuyInPercentage: buyInPreferences?.options?.[BUY_IN_OPTIONS.defaultBuyIn]?.defaultBuyInPct,
+          isAutoTopUpAllowed: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.isSelected ? 1 : 0,
+          autoTopUpStakeThreshold: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpStakeThreshold,
+          autoTopUpValue: buyInPreferences?.options?.[BUY_IN_OPTIONS.autoTopUp]?.autoTopUpValue,
+        }
+
+        self.env.lobbyConnector.setTableSettings(
+          settings[SETTINGS_OPTIONS.muckHand].isSelected,
+          settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+          avatarId,
+          false,
+          activeAvatar,
+          avatarExternalImage,
+        ) // Need to send avatar as well as table setting request to set avatar at backend
+
+        self.env.lobbyConnector.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
+
+        if (self.env.ngeMainLobbyConnector) {
+          self.env.ngeMainLobbyConnector.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
+        }
+
+        self.isUpdatingProfileDetails = false
+
+        trackEventCleverTap(TRACK_EVENTS.AVATAR_CHANGED, self.rootStore.AuthStore, { avatarId: payload.avatar_img })
+
+        self.rootStore.PokerTables.setUserAvatar(avatarId, activeAvatar, avatarExternalImage) // Updating avatar across all open tables
+
+        if (self.env.ngeMainLobbyConnector) {
+          self.env.ngeMainLobbyConnector?.setTableSettings(
+            settings[SETTINGS_OPTIONS.muckHand].isSelected,
+            settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+            requiredBuyInPreferences,
+            self.rootStore.AuthStore.userId,
+            avatarId,
+            activeAvatar,
+            avatarExternalImage
+          ) // Need to send table setting request to set avatar at zoom server
+        }
+
+        self.rootStore.ToasterStore.showSnackbar({
+          status: SNACKBAR_STATUS.SUCCESS,
+          error: 'accountApi.updateProfilePicSuccess',
+        })
+
+        return true
+      } else {
+        self.rootStore.ToasterStore.showSnackbar({
+          status: SNACKBAR_STATUS.ERROR,
+          error: 'accountApi.updateProfileDetailsFailed'
+        })
+        return false
+      }
+    } catch (error) {
+      self.isUpdatingProfileDetails = false
+      self.rootStore.onApiError({ error, defaultError: 'updateProfileDetailsFailed', sentryLogText: 'postProfileDetails' })
+      return false
     }
   }),
 
@@ -652,6 +774,79 @@ const userActions = (self) => ({
       mobile_no: mobile,
     })
   },
+
+  uploadExternalImage: flow(function* (payload: any) {
+
+    let preSignedUrl
+    let imageName
+    let uploadSuccess = false
+    let avatarExternalImage = ''
+    self.isUpdatingProfileDetails = true
+
+    try {
+      const { msg } = yield Api.getPresignedImageUploadUrl()
+      if (msg) {
+        preSignedUrl = msg?.preSignedUrl
+        imageName = msg?.imageName
+      }
+    } catch (error) {
+      Logger.log('Error in fetching presigned url', error)
+    }
+
+    if (preSignedUrl && payload.image) {
+      try {
+        const s3ImagePayload = {
+          uri: payload.image,
+          uploadUrl: preSignedUrl
+        }
+        const { kind } = yield Api.putUploadImage(s3ImagePayload)
+        if (kind === 'ok') {
+          uploadSuccess = true
+        } else {
+          Logger.log('S3 uploading failed')
+        }
+
+      } catch (e) {
+        Logger.log('Error in uploading to S3', e)
+      }
+    }
+
+    if (imageName && uploadSuccess) {
+      try {
+        const imageStorePayload = {
+          image_name: imageName,
+        }
+        const { msg } = yield Api.postImageOnProfile(imageStorePayload)
+        if (msg) {
+          if (msg?.stored && msg?.avatarExternalImage) {
+            avatarExternalImage = msg?.avatarExternalImage
+          }
+        }
+      } catch (e) {
+        Logger.log('Error in updating profile', e)
+      }
+    }
+    self.isUpdatingProfileDetails = false
+    return avatarExternalImage
+  }),
+
+  updateInternalAvatarId: flow(function* (payload: {active_avatar: ACTIVE_AVATAR.INTERNAL, avatar_id: number}) {
+    try {
+      self.isUpdatingProfileDetails = true
+      const response = yield Api.updateInternalAvatar(payload)
+      self.isUpdatingProfileDetails = false
+      if (response.msg?.status === 'fail') { return false }
+      if (response.kind === 'ok') {
+        return true
+      } else {
+        return false
+      }
+    } catch (e) {
+      Logger.log('Error in updating avatar internal image.', e)
+      self.isUpdatingProfileDetails = false
+      return false
+    }
+  })
 })
 
 const coinEnquiryActions = (self) => ({
@@ -1174,9 +1369,11 @@ export const UserModel = types
   .extend(withEnvironment)
   .extend(withRootStore)
   .actions(userActions)
+  .actions(fbProfileActions)
   .actions(personalisedTargetsActions)
   .actions(coinEnquiryActions)
   .actions(leaderboardWinningActions)
   .actions(newKycActions)
   .volatile(() => ({ ...userInitialData }))
+  .props(userProps)
   .views(userViews)

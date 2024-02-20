@@ -12,7 +12,7 @@ import { colors } from '@theme'
 import { Lotties } from '@assets'
 
 const TourneyRankWinnerComponent: FunctionComponent<TourneyRankWinnerProps> = (props) => {
-  const { lottieRef, userNickname, avatarImage, winnerData } = props
+  const { lottieRef, userNickname, avatarImage, winnerData, activeAvatar, avatarExternalImage } = props
   const { tournamentName, participants, winAmount, rank, ticket, bounty = 0 } = winnerData
 
   const getLottieSource = useCallback(() => {
@@ -62,6 +62,8 @@ const TourneyRankWinnerComponent: FunctionComponent<TourneyRankWinnerProps> = (p
         {!!winAmount && <HeaderContainer headerText={'You won'} isTourney={true} />}
         <TourneyWinnerInfoDetails
           avatarImage={avatarImage}
+          activeAvatar={activeAvatar}
+          avatarExternalImage={avatarExternalImage}
           userNickname={userNickname}
           subHeaderText={winAmount ? `₹${convertNumberToCommasKLC(winAmount, false, true)}` : ''}
           subHeaderTextStyle={subHeaderTextStyle}

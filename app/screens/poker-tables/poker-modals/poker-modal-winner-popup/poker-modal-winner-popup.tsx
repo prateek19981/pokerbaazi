@@ -42,7 +42,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
   const [winnerData, setWinnerData] = useState<WinnerDataInterface>(InitialWinnerData)
   const [isSharing, setIsSharing] = useState<boolean>(false)
 
-  const { avatarImage, userNickname } = store.AuthStore
+  const { avatarImage, userNickname, activeAvatar, avatarExternalImage } = store.AuthStore
   const { winnerPopupSharingMessages, tournamentPrizePools } = store.AppStaticConfigStore.gameTableConfig
 
   const onModalHide = useRef(() => {
@@ -187,13 +187,13 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
     const { handStrength, message, potAmount, winnerPopupType, bounty, participants } = winnerData
 
     if (handStrength && message && winnerPopupType === WinnerPopupType.BIG_HAND_STRENGTH) {
-      return <HandStrengthWinner lottieRef={trophyRef} userNickname={userNickname} avatarImage={avatarImage} winnerData={winnerData} />
+      return <HandStrengthWinner lottieRef={trophyRef} userNickname={userNickname} avatarImage={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} winnerData={winnerData} />
     } else if (potAmount && winnerPopupType === WinnerPopupType.BIG_POT) {
-      return <PotWinner lottieRef={chipRef} userNickname={userNickname} avatarImage={avatarImage} winnerData={winnerData} />
+      return <PotWinner lottieRef={chipRef} userNickname={userNickname} avatarImage={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} winnerData={winnerData} />
     } else if (winnerPopupType === WinnerPopupType.TOURNAMENT_WINNER) {
-      return <TourneyRankWinner lottieRef={tourneyRankRef} userNickname={userNickname} avatarImage={avatarImage} winnerData={winnerData} />
+      return <TourneyRankWinner lottieRef={tourneyRankRef} userNickname={userNickname} avatarImage={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} winnerData={winnerData} />
     } else if (winnerPopupType === WinnerPopupType.TOURNAMENT_BUST_OUT) {
-      return <TourneyBustOut userNickname={userNickname} avatarImage={avatarImage} winnerData={winnerData} />
+      return <TourneyBustOut userNickname={userNickname} avatarImage={avatarImage} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} winnerData={winnerData} />
     } else if (winnerPopupType === WinnerPopupType.BOUNTY_WIN) {
       return <TourneyBounty participants={participants} bounty={bounty} />
     } return null

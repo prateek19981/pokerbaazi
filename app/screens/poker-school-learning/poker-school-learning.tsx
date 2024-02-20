@@ -88,6 +88,8 @@ export const PokerSchoolLearning: FunctionComponent<PokerSchoolLearningProps> = 
       <ScreenHeader
         rightComponent={getRightComponent()}
         avatarImage={store.AuthStore.avatarImage}
+        activeAvatar={ store.AuthStore.activeAvatar}
+        avatarExternalImage={store.AuthStore.avatarExternalImage}
         showUsername={false}
         leftContainerStyle={styles.LeftContainerLarge}
       />

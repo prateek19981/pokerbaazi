@@ -4,6 +4,7 @@ import { SeatAvatarAndroid, SeatAvatarIOS, SeatAvatarRef } from '../seat-avatar'
 import { SeatBadge, SeatBadgeRef } from '../seat-badge/seat-badge'
 import { View } from 'react-native'
 import { TOGGLE } from '@utils'
+import { ACTIVE_AVATAR } from '@constants'
 import { Device } from '@baazi-games/rn-utils-device'
 
 export interface SeatRef {
@@ -13,7 +14,7 @@ export interface SeatRef {
   setBalance?: (value: string) => void
   updateBorder: (color?: string) => void
   flip: () => void
-  setAvatar?: (avatarId: number) => void
+  setAvatar?: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string) => void
   setLbRank: (lbRank: number) => void
   getLbRank: () => number
   getVisibility?: () => boolean
@@ -65,8 +66,8 @@ const SeatComponent = forwardRef((props: SeatProps, ref: Ref<SeatRef>) => {
       seatAvatarRef.current?.flip()
     },
 
-    setAvatar: (avatarId: number) => {
-      seatAvatarRef.current?.setAvatar(avatarId)
+    setAvatar: (avatarId: number, activeAvatar: ACTIVE_AVATAR, avatarExternalImage: string = '') => {
+      seatAvatarRef.current?.setAvatar(avatarId, activeAvatar, avatarExternalImage)
     },
 
     setLbRank: (lbRank: number) => {

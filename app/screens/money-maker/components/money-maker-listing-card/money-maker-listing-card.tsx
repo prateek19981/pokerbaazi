@@ -4,10 +4,19 @@ import { CustomFastText, CustomView, CustomShadowedView } from '@components'
 import moment from 'moment'
 import { MoneyMakerWinnerTile } from '../money-maker-winner-tile'
 import { styles } from './money-maker-listing-card.styles'
+import { ACTIVE_AVATAR } from '@constants'
 interface MoneyMakerListingCardProps {
   tournamentName: string
   date: string
-  winnersList: { amount: string; userName: string; rank: number; image: number; winnerId: number }[]
+  winnersList: {
+    amount: string;
+    userName: string;
+    rank: number;
+    image: number;
+    activeAvatar: ACTIVE_AVATAR;
+    avatarExternalImage: string;
+    winnerId: number
+  }[]
 }
 
 export const MoneyMakerListingCard: React.FC<MoneyMakerListingCardProps> = observer((props) => {
@@ -25,6 +34,8 @@ export const MoneyMakerListingCard: React.FC<MoneyMakerListingCardProps> = obser
               winnerName={winner.userName}
               rank={winner.rank}
               avatarId={winner.image}
+              activeAvatar={winner.activeAvatar}
+              avatarExternalImage={winner.avatarExternalImage}
             />
           )
         })}
