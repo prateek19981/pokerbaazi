@@ -160,7 +160,8 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         isSitOut: this.parseBool(user.isSitOut),
         location,
         state,
-        cards
+        cards,
+        isKycComplete: user.isKYCComplete ? 1 : 0
       })
     }
   }

@@ -154,7 +154,8 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         isOnFire: this.parseBool(user.isOnFire),
         location,
         state,
-        cards
+        cards,
+        isKycComplete: user.isKYCComplete ? 1 : 0
       })
     }
   }
@@ -758,7 +759,6 @@ function getExtraTimer(this: TableConnector, response: any) {
 }
 
 function processInitDetails(this: TableConnector, response: any, isShiftingTable: boolean) {
-
   const gameState: any = { }
   const dealerState: any = { }
   const showUserCards: any = { }
