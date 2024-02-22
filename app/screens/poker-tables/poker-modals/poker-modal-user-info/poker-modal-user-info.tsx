@@ -49,7 +49,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const runMeterFilterData: RunMeterFiltersDataInterface = useMemo(() => {
     return {
       filters: store.AppStaticConfigStore.badBeatCounterConfig?.runMeterFilters || [],
-      gameHandsForRunScore: store.AppStaticConfigStore.badBeatCounterConfig?.runMeterFilters?.value || 10
+      gameHandsForRunScore: store.AppStaticConfigStore.badBeatCounterConfig?.runMeterFilters[0]?.value || 10
     }
   }, [])
 
@@ -67,26 +67,37 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const [editMode, setEditMode] = useState<boolean>(false)
   const [isAnimShown, setIsAnimShown] = useState<boolean>(false)
 
-  const getPlayerNote = useRef((username, userId) => {
-    const userNotes = PokerModalUserInfoUtils.getNotes(currentTable.current, username, userId)
-    setNoteData(userNotes)
-    noteDataRef.current = userNotes
+  const getPlayerNote = useRef(() => {
+    if (playerInfoModalDataRef.current?.isOpponent && !playerInfoModalDataRef.current?.gameAnonymous) {
+      const userNotes = PokerModalUserInfoUtils.getNotes(currentTable.current, playerInfoModalDataRef.current?.username, playerInfoModalDataRef.current?.userId)
+      setNoteData(userNotes)
+      noteDataRef.current = userNotes
+    }
   }).current
 
-  const getGameStats = useRef(async (userIds: Array<any>, gameId: Array<any>, isTourney: boolean = false, isZoom: boolean = false, isAllInFold: boolean = false) => {
-    const userStatsData = await PokerModalUserInfoUtils.getGameStats(userIds, gameId, isTourney, isZoom, isAllInFold, store.MyCareerStore)
-    setStatsData(userStatsData)
+  const getGameStats = useRef(async () => {
+    if (!playerInfoModalDataRef.current.isOpponent || !playerInfoModalDataRef.current.gameAnonymous) {
+      const userId = playerInfoModalDataRef.current.userId || store?.AuthStore?.userId
+      const userStatsData = await PokerModalUserInfoUtils.getGameStats([userId], [playerInfoModalDataRef.current?.gameId], playerInfoModalDataRef.current?.isTourney, playerInfoModalDataRef.current?.isZoom, playerInfoModalDataRef.current?.isAllInFold, store.MyCareerStore)
+      setStatsData(userStatsData)
+    }
   }).current
 
-  const getCareerStats = useRef(async (userIds: Array<any>, isTourney: boolean = false) => {
-    const careerStatsData = await PokerModalUserInfoUtils.getCareerStats(userIds, isTourney, store.WinnersStore)
-    setCareerData(careerStatsData)
+  const getCareerStats = useRef(async () => {
+    if (!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) {
+      const userId = playerInfoModalDataRef.current?.userId || store?.AuthStore?.userId
+      const careerStatsData = await PokerModalUserInfoUtils.getCareerStats([userId], playerInfoModalDataRef.current?.isTourney, store.WinnersStore)
+      setCareerData(careerStatsData)
+    }
   }).current
 
-  const getGameBBCData = useRef(async (gameHandsForRunScore = 10, userIds: Array<number | string> = [playerInfoModalDataRef.current.userId]) => {
-    const badBeatSummary = await PokerModalUserInfoUtils.getBadBeatSummary(userIds, store.BadBeatCounterStore, gameHandsForRunScore)
-    setBadBeatSummaryData(badBeatSummary)
-    setPlayerInfoModalData({ ...playerInfoModalDataRef.current, runMeterValue: badBeatSummary.runMeterValue })
+  const getGameBBCData = useRef(async (gameHandsForRunScore = runMeterFilterData.gameHandsForRunScore) => {
+    if (!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) {
+      const userId = playerInfoModalDataRef.current?.userId || store?.AuthStore?.userId
+      const badBeatSummary = await PokerModalUserInfoUtils.getBadBeatSummary([userId], store.BadBeatCounterStore, gameHandsForRunScore)
+      setBadBeatSummaryData(badBeatSummary)
+      setPlayerInfoModalData({ ...playerInfoModalDataRef.current, runMeterValue: badBeatSummary.runMeterValue })
+    }
   }).current
 
   const onModalHide = useRef(() => {
@@ -142,22 +153,10 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     setPlayerInfoModalData(data)
     playerInfoModalDataRef.current = data
 
-    if (isOpponent && !gameAnonymous) {
-      getPlayerNote(username, userId)
-    }
-
-    if (!isOpponent || !gameAnonymous) {
-      if (userId) {
-        getGameStats([userId], [gameId], isTourney, table?.isZoom, table?.isTableAllInFold)
-        getCareerStats([userId], isTourney)
-        getGameBBCData(runMeterFilterData.gameHandsForRunScore)
-      } else {
-        // setting own stats on Anonymous tables
-        getGameStats([store?.AuthStore?.userId], [gameId], isTourney, table?.isZoom, table?.isTableAllInFold)
-        getCareerStats([store?.AuthStore?.userId], isTourney)
-        getGameBBCData(runMeterFilterData.gameHandsForRunScore, [store?.AuthStore?.userId])
-      }
-    }
+    getPlayerNote()
+    getGameStats()
+    getCareerStats()
+    getGameBBCData()
 
   }).current
 

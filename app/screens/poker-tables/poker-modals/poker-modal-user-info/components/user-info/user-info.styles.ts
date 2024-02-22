@@ -1,12 +1,12 @@
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
 
-export const BadgeSize = 24
-export const BadgeMarginLeft = 6
+const BadgeSize = 24
+const BadgeMarginLeft = 6
 
 export const styles = StyleSheet.create({
   Container: {
-    marginHorizontal: 12,
+    marginHorizontal: 10,
     marginVertical: 12,
     flexDirection: 'row',
     alignItems: 'center',
@@ -21,7 +21,9 @@ export const styles = StyleSheet.create({
 
   LocationDeviceContainer: {
     justifyContent: 'center',
-    alignItems: 'flex-end'
+    alignItems: 'flex-end',
+    flex: 1,
+    marginLeft: 10,
   } as ViewStyle,
 
   AvatarContainer: {
@@ -30,8 +32,8 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   PlayerIconStyle: {
-    width: 60,
-    height: 60,
+    width: 50,
+    height: 50,
     zIndex: 3,
   } as ImageStyle,
 
@@ -65,9 +67,13 @@ export const styles = StyleSheet.create({
 
   UserDetailText: {
     color: colors.palette.white,
-    fontSize: 13,
+    fontSize: 12.5,
     fontFamily: fonts.medium,
     textAlign: 'right',
+  } as TextStyle,
+
+  UserLocationText: {
+    fontSize: 12,
   } as TextStyle,
 
   RunMeterImageContainer: {
@@ -91,10 +97,9 @@ export const styles = StyleSheet.create({
     color: colors.palette.blueE3,
   } as TextStyle,
 
-  DeviceText: {
+  DeviceImage: {
     marginTop: 4,
-    color: colors.palette.white,
-    fontSize: 10,
-    fontFamily: fonts.medium,
-  } as TextStyle,
+    width: 20,
+    height: 20,
+  },
 })

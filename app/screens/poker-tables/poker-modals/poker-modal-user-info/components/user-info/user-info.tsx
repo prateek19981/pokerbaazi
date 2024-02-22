@@ -1,7 +1,7 @@
 import React, { memo } from 'react'
 import { UserInfoProps } from './user-info.props'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, IconAvatar, ReanimatedCustomImage } from '@components'
-import { BadgeMarginLeft, BadgeSize, styles } from './user-info.styles'
+import { styles } from './user-info.styles'
 import { View } from 'react-native'
 import { getAvatarIcon, getSuperScript, images } from '@utils'
 import { useStores } from '@models'
@@ -9,11 +9,18 @@ import { FadeInLeft, FlipInXUp } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
 import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
 import { colors } from '@theme'
-import { POPUP_WIDTH } from '../../../constants'
 
 const VerifiedImage = images.image_blue_tick_verified
 const ContextMenuActionsKYC: Array<ContextMenuAction> = [
   { title: "KYC verified", systemIcon: 'checkmark.seal.fill' },
+]
+
+const ContextMenuActionsDeviceMobile: Array<ContextMenuAction> = [
+  { title: "Playing from phone", systemIcon: 'iphone' },
+]
+
+const ContextMenuActionsDeviceDesktop: Array<ContextMenuAction> = [
+  { title: "Playing from PC", systemIcon: 'macbook' },
 ]
 
 const runMeterValues = [0.333, 0.667, 1, 1.333, 1.667]
@@ -76,6 +83,8 @@ export const UserInfo = memo((props: UserInfoProps) => {
     lbRank = 0
   } = props
 
+  const isDesktop = ['pc', 'desktop'].includes(device.toLowerCase())
+
   const lbRankImage = getLbRankImage(lbRank)
   const showLbRank = [1, 2, 3].includes(lbRank) && lbRankImage
   const rankText = showLbRank ? getSuperScript(lbRank) : ''
@@ -83,9 +92,6 @@ export const UserInfo = memo((props: UserInfoProps) => {
   const ContextMenuActionsLB: Array<ContextMenuAction> = showLbRank ? [
     { title: `Running ${lbRank}${rankText} in Leaderboard`, systemIcon: 'trophy.circle.fill' },
   ] : undefined
-
-  const badgeLength = 1 + (isKycComplete === 1 ? 1 : 0) + (showLbRank ? 1 : 0)
-  const locationWidth = POPUP_WIDTH - 220 - (badgeLength * (BadgeSize + BadgeMarginLeft))
 
   return (
     <View style={styles.Container}>
@@ -128,8 +134,10 @@ export const UserInfo = memo((props: UserInfoProps) => {
         </View>
       </View>
       <View style={styles.LocationDeviceContainer}>
-        <CustomFastText style={[styles.UserDetailText, { width: locationWidth }]} numberOfLines={1}>{location}</CustomFastText>
-        <CustomFastText style={styles.DeviceText}>{`Device: ${device}`}</CustomFastText>
+        <CustomFastText style={[styles.UserDetailText, styles.UserLocationText]} numberOfLines={1} ellipsizeMode={'tail'}>{location}</CustomFastText>
+        <ContextMenu actions={isDesktop ? ContextMenuActionsDeviceDesktop : ContextMenuActionsDeviceMobile} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
+          <CustomImage source={isDesktop ? images.image_device_pc_icon : images.image_device_mobile_icon} style={styles.DeviceImage} resizeMode={'contain'} />
+        </ContextMenu>
       </View>
     </View>
   )
