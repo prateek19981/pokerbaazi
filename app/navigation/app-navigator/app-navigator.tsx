@@ -74,7 +74,7 @@ const getBottomTabItem = (tabItem: TabItemType, store: RootStore) => {
       return (<LobbyTabs.Screen key={tabItem.name} name="MyCareerTab" component={Screens.LobbyGameProfile} options={{ ...getTabOptions(FooterTabsMain.Career, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} />)
     }
     case 'PokerShots':{
-      return (<LobbyTabs.Screen key={tabItem.name} name="MyCareerTab" component={Screens.PokerShots} options={{ ...getTabOptions(FooterTabsMain.PokerShots, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} />)
+      return (<LobbyTabs.Screen key={tabItem.name} name="PokerShots" component={Screens.PokerShots} options={{ ...getTabOptions(FooterTabsMain.PokerShots, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} />)
     }
     case 'Cashier': {
       return (<LobbyTabs.Screen key={tabItem.name} name="Cashier" component={Screens.CashierMain} options={{ ...getTabOptions(FooterTabsMain.Cashier, null), ...(tabItem.options || {}) }} listeners={mainTabBarListeners} />)

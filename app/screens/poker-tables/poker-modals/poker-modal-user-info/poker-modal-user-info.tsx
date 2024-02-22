@@ -183,7 +183,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
 
   const onPressShotsLogo = useRef(() => {
     hide()
-    navigation.navigate('LobbyNavigator', { screen: 'MyCareerTab' })
+    navigation.navigate('LobbyNavigator', { screen: 'PokerShots' })
   }).current
 
   const onInfoIconPress = useRef((field, isCustomText = false, customData: InfoIconCustomData = null) => {

@@ -43,6 +43,10 @@ export const REDIRECTION_TYPE = {
   EXIT: 'EXIT',
 }
 
+const SCREEN_MAPPING = {
+  MyCareerTab: 'PokerShots'
+}
+
 const isCustomAlert = (extraParams: ExtraParamsType) => {
   return !!parseBool(extraParams?.showCustomAlert || false) && extraParams?.header && extraParams?.message
 }
@@ -143,8 +147,10 @@ export const deeplinkNavigate = async (navigation: NavigationType, item: Deeplin
     if (isTutorialScreen(item)) {
       handleCleverTapEvent(store, source)
     }
+    item.redirectionParams.redirectionUrl = item.redirectionParams.redirectionUrl.trim()
+    const navigationScreen = SCREEN_MAPPING[item.redirectionParams.redirectionUrl] || item.redirectionParams.redirectionUrl
     navigation.navigate(
-      item.redirectionParams.redirectionUrl.trim(), {
+      navigationScreen, {
         source,
         inviteCode: item.redirectionParams.inviteCode ? item.redirectionParams.inviteCode : '',
         signUpCode: item.redirectionParams.signUpCode ? item.redirectionParams.signUpCode : '',

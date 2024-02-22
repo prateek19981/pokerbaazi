@@ -281,7 +281,7 @@ export const POKER_TV_TABS = {
 }
 
 export const BottomTabScreens = [
-  'Home', 'Cashier', 'More', 'MyCareerTab', POKER_TV_TABS.learn.name, POKER_TV_TABS.pokerTv.name,
+  'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerShots', POKER_TV_TABS.learn.name, POKER_TV_TABS.pokerTv.name,
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens
   'LeaderboardInfo', 'LeaderboardUserStats', 'PersonalisedTargetSummary'
 ]
