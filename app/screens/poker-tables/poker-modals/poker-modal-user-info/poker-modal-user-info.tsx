@@ -184,6 +184,13 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const onPressShotsLogo = useRef(() => {
     hide()
     navigation.navigate('LobbyNavigator', { screen: 'PokerShots' })
+
+    const gameState = currentTable.current?.c?.gameState
+    trackEventCleverTap(TRACK_EVENTS.TABLE_POKERSHOTS_CLICKED, store.AuthStore, {
+      screen_name: 'game_table',
+      listType: getGameListType(gameState),
+      gameType: GameVariants[gameState?.gameId]
+    })
   }).current
 
   const onInfoIconPress = useRef((field, isCustomText = false, customData: InfoIconCustomData = null) => {

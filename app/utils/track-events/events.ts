@@ -379,6 +379,7 @@ export const TRACK_EVENTS = {
   STRADDLE_EVENT: 'straddle_clicked',
   FIND_ME_A_SEAT_EVENT: 'find_me_a_seat_clicked',
   TABLE_DISCONNECTED: 'table_disconnected',
+  TABLE_POKERSHOTS_CLICKED: 'table_pokershots_clicked',
 
   // my career
   UNDERSTAND_STATS_CLICKED: 'understand_stats_clicked',
