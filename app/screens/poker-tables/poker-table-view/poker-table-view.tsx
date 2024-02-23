@@ -4,7 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native'
 import { autorun } from 'mobx'
 
 import { CustomImage, CustomPressable, ScreenBlockerNew } from '@components'
-import { AppHaptics, Device, RequestTrace, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap } from '@utils'
+import { AppHaptics, Device, RequestTrace, TRACK_EVENTS, trackCustomEventFB, trackEventCleverTap, images } from '@utils'
 import { GameVariants, TOURNEY_TYPE } from '@constants'
 import { useStores } from '@models'
 import { ErrorHandler } from '@services'
@@ -33,6 +33,7 @@ import { useGameTests } from './import/use-game-tests'
 import { SharedComponentsRef } from '../poker-table-main/import/use-game-shared-components'
 
 import { styles } from './poker-table-view.styles'
+import { ThemeConfigData } from '../poker-modals'
 
 interface PokerTableViewProps {
   roomId: number|string
@@ -441,10 +442,17 @@ export const PokerTableView = memo((props: PokerTableViewProps) => {
   const onTableLongPress = useRef(() => {
     const gameState = table?.c?.gameState
 
-    const themeConfig = {
+    let customPreviewImageSource = null
+    if (gameState?.isAllInFold) customPreviewImageSource = images.image_desk_tourney_aof
+    else if (gameState?.isZoomGame) customPreviewImageSource = images.image_desk_tourney_zoom
+    else if (gameState?.isFinalGame) customPreviewImageSource = tableDesks[`tourneyDesk${gameState?.finalTableThemeId || 0}`]
+    else if (gameState?.tableThemeId) customPreviewImageSource = tableDesks[`tourneyDesk${gameState?.tableThemeId}`]
+
+    const themeConfig: ThemeConfigData = {
       themeEnabled: !gameState?.isFinalGame && !gameState?.tableThemeId && !gameState?.isAllInFold && !gameState?.isZoomGame,
       cardEnabled: true,
       cardBackEnabled: true,
+      customPreviewImageSource
     }
     store.PokerTables.isVibrationSelected && AppHaptics.notificationAsync(AppHaptics.NotificationFeedbackType.Success)
     sharedComponents?.theme?.current?.show(themeConfig)

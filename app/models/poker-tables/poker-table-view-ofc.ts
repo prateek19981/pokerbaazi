@@ -1,0 +1,500 @@
+import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
+
+import { ErrorHandler, OFCConnector, OpenFaceEvents, PlayerStatusType } from '@services'
+import { CONNECT_STATUS, LOBBY_ID, SEAT_SHIFT_PROGRESS } from '@constants'
+
+import { withEnvironment } from '../extensions/with-environment'
+import { withRootStore } from '../extensions/with-root-store'
+import { EventQueueManager } from './event-queue-manager'
+
+const CONNECTION_ERROR = {
+  IO_SERVER_DISCONNECT: 'io server disconnect',
+  INVALID_NAMESPACE: 'Invalid namespace'
+}
+
+const pokerTableProps = {
+  id: types.identifier,
+  gameType: types.integer,
+  roomId: types.integer,
+  gameId: types.integer,
+  tourneyId: types.integer,
+  lobbyId: types.integer,
+  serverId: types.integer,
+  serverUrl: types.string,
+  numberOfSeats: types.number
+}
+
+const pokerTableInstances = (): { connector: OFCConnector } => ({
+  connector: null,
+})
+
+const pokerTableInitState = () => ({
+  willDestroy: false,
+  forceActive: false,
+  initialized: false,
+  connectStatus: CONNECT_STATUS.NONE,
+  blocksReady: false,
+  blocksVisible: false,
+  hideBlocker: false,
+  pointsReady: false,
+  connected: false,
+  isDetached: false,
+  isTableExiting: false,
+  shiftSeatsProgress: SEAT_SHIFT_PROGRESS.DEFAULT,
+  shouldShiftSeats: true,
+  isFantasyHand: false,
+  isTableClosed: false,
+  pingDisconnect: false
+})
+
+const pokerTableGameState = (self) => ({
+
+  /** @param eventQueueManager: {EventQueueManager} */
+  eventQueueManager: new EventQueueManager(self.roomId),
+
+  /** @param isReplacingTable: {types.boolean} */
+  isReplacingTable: false,
+
+  /** @param userSeated: {types.boolean} */
+  userSeated: false,
+
+  /** @param userTabTimer: {types.boolean} */
+  userTabTimer: false,
+
+  /** @param isJoiningSimilarTable: {types.boolean} */
+  isJoiningSimilarTable: false,
+
+  /** @param fantasyGroupId: {types.integer} */
+  fantasyGroupId: 1,
+
+})
+
+const pokerTableModelHooks = (self) => ({
+  afterAttach: flow(function* () {
+    self.initializeConnector()
+  }),
+
+  beforeDetach: flow(function* () {
+    try {
+      ErrorHandler.addBreadcrumb(`OFCTableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}}`)
+      self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
+      if (self.connector) {
+        self.connector.removeAllListeners('error')
+        self.connector.removeAllListeners('failed')
+        self.connector.removeAllListeners('disconnect')
+        self.connector.removeAllListeners('reconnecting')
+        self.connector.removeAllListeners('connected')
+        self.connector.disconnect()
+      }
+      self.isDetached = true
+    } catch (error) {
+      ErrorHandler.log(`OFCTableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}}, error: ${error}`)
+    }
+  }),
+
+  initializeConnector: flow(function* () {
+    ErrorHandler.addBreadcrumb(`OFCTableStore::initializeConnector - roomId: ${self.serverUrl}|${self.roomId}}`)
+    self.connector = self.env.getOFCConnector(
+      self.gameType,
+      self.roomId,
+      self.gameId,
+      self.tourneyId,
+      self.lobbyId,
+      self.serverId,
+      self.serverUrl,
+    )
+
+    if (self.connector) {
+
+      self.connector.on('connected', () => {
+        ErrorHandler.addBreadcrumb(`OFCTableStore::connected - roomId: ${self.serverUrl}|${self.roomId}}`)
+        if (isAlive(self)) {
+          self.eventQueueManager.emit('model', OpenFaceEvents.TableConnect, { timestamp: null })
+          self.setPingDisconnect(false)
+          self.setInitialized(false)
+          self.setConnectStatus(CONNECT_STATUS.CONNECTED)
+        }
+      })
+
+      self.connector.on('disconnect', (data) => {
+        ErrorHandler.addBreadcrumb(`OFCTableStore::disconnect - roomId: ${self.serverUrl}|${self.roomId}}, data: ${data}`)
+        if (isAlive(self)) {
+          self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
+          self.setInitialized(false)
+          if (data === CONNECTION_ERROR.IO_SERVER_DISCONNECT) {
+            self.connect()
+          }
+        }
+      })
+
+      self.connector.on('reconnect_attempt', () => {
+        ErrorHandler.addBreadcrumb(`OFCTableStore::reconnect_attempt - roomId: ${self.serverUrl}|${self.roomId}}`)
+        if (isAlive(self)) {
+          self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
+        }
+      })
+
+      self.connector.on('reconnect_failed', () => {
+        ErrorHandler.addBreadcrumb(`OFCTableStore::reconnect_failed - roomId: ${self.serverUrl}|${self.roomId}}`)
+        if (isAlive(self)) {
+          self.setConnectStatus(CONNECT_STATUS.CANNOT_CONNECT)
+        }
+      })
+
+      self.connector.on('error', (data) => {
+        ErrorHandler.addBreadcrumb(`OFCTableStore::error - roomId: ${self.serverUrl}|${self.roomId}}, data: ${data}`)
+        if (isAlive(self)) {
+          self.setConnectStatus(CONNECT_STATUS.ERROR)
+          if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
+            self.rootStore.PokerTables.removeTable(self)
+          }
+        }
+      })
+
+      self.connector.on('connect_error', (data) => {
+        ErrorHandler.addBreadcrumb(`OFCTableStore::connect_error - roomId: ${self.serverUrl}|${self.roomId}}, data: ${data}`)
+        if (isAlive(self)) {
+          self.setConnectStatus(CONNECT_STATUS.ERROR)
+          if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
+            self.rootStore.PokerTables.removeTable(self)
+          }
+        }
+      })
+
+    }
+  }),
+
+  connect: flow(function* () {
+    ErrorHandler.addBreadcrumb(`OFCTableStore::connect - roomId: ${self.serverUrl}|${self.roomId}}`)
+    try {
+      yield self.connector?.connect()
+    } catch (error) {
+      ErrorHandler.log(`OFCTableStore::connect - roomId: ${self.serverUrl}|${self.roomId}}, error: ${error}`)
+    }
+
+    // Flags are set in socket handlers.
+    // See error, connected, disconnect.
+  }),
+
+  initialize: flow(function* () {
+    yield self.connector?.init(self.isReplacingTable, self.shouldShiftSeats)
+    self.setReplacingTable(false)
+    self.setShouldShiftSeats(true)
+  }),
+
+  getPlayerStats: flow(function* (userIds) {
+    ErrorHandler.addBreadcrumb(`OFCTableStore::getGamePlayerStats - users: ${JSON.stringify(userIds)}`)
+    try {
+
+      if (userIds.length) {
+        const payload = {
+          gameType: 'ofc',
+          userId: userIds.join(),
+          miniGameType: self.gameType,
+        }
+        self.rootStore.MyCareerStore.getMyCareerStats(payload, userIds, [self.gameType], true)
+      }
+    } catch (error) {
+      ErrorHandler.log(`OFCTableStore::getPlayerStats - roomId: ${self.serverUrl}|${self.roomId}}, error: ${error}`)
+    }
+  }),
+
+  replaceTable: flow(function* (roomId: number) {
+    if (self.roomId !== roomId) {
+      self.setReplacingTable(true)
+      const exitTableIndex = self.rootStore.PokerTables.openTables.findIndex((table) => table.roomId === roomId)
+      if (exitTableIndex >= 0) {
+        const exitTable = self.rootStore.PokerTables.openTables[exitTableIndex]
+        yield self.rootStore.PokerTables.exitTable(exitTable, false)
+      }
+      self.destroyConnector()
+      self.roomId = roomId
+      self.initializeConnector()
+      yield self.connect()
+    }
+  }),
+
+  reconnectTable: flow(function*() {
+    self.setInitialized(false)
+    self.connectStatus = -1
+    self.destroyConnector()
+    self.initializeConnector()
+    yield self.connect()
+  }),
+
+  exit: flow(function*() {
+
+    // Tell server player is leaving, but only
+    // if player is sitting at the game table.
+    // if (self.userSeated || self.userInGame) {
+    // Note that table quit request is returning a corrupt JSON,
+    // so we need to wrap this into a try/catch. Issue has been
+    // reported to the backend team.
+    ErrorHandler.log(`OFCTableStore::exit - roomId: ${self.serverUrl}|${self.roomId}}`)
+    try {
+      yield self.c.quit()
+    } catch (error) {
+      ErrorHandler.log(`OFCTableStore::exit - roomId: ${self.serverUrl}|${self.roomId}}, error: ${error}`)
+    }
+    // }
+
+  }),
+
+  destroy: flow(function* () {
+    delete self.connector
+    destroy(self)
+  }),
+
+  destroyConnector: flow(function* () {
+    self.c.removeAllListeners('error')
+    self.c.removeAllListeners('failed')
+    self.c.removeAllListeners('disconnect')
+    self.c.removeAllListeners('reconnecting')
+    self.c.removeAllListeners('connected')
+    self.c.destroy()
+  }),
+
+  quit(isExit = true, isExitNextHand = false) {
+    self.connector?.quit(isExit, isExitNextHand)
+  },
+
+  joinWaiting(add?: boolean) {
+    self.connector?.joinWaitingList(add)
+  },
+
+  joinSeat(seatId: number, buyInAmount: number) {
+    self.connector?.joinSeat(seatId, buyInAmount)
+  },
+
+  reserveSeat(seatId: number, reserve?: boolean) {
+    self.connector?.reserveSeat(seatId, reserve)
+  },
+
+  sitOut(seatId: number, sitOut?: boolean) {
+    self.connector?.sitOut(seatId, sitOut)
+  },
+
+  ready(seatId: number, isReady?: boolean) {
+    self.connector?.readyButton(seatId, isReady)
+  },
+
+  cardArrange(options: {
+    cards: Array<{
+      card: string
+      swapCardValue: string
+      from: { handType: number; position: number }
+      to: { handType: number; position: number }
+    }>
+    resetRound?: boolean
+    resetHand?: number
+  }) {
+    self.connector?.cardArrange(options.cards, options.resetRound, options.resetHand)
+  },
+
+  cardConfirm(options: { backhand: Array<string>; middlehand: Array<string>; fronthand: Array<string>; discard: Array<string> }) {
+    self.connector?.cardArrangeConfirm(options.backhand, options.middlehand, options.fronthand, options.discard)
+  },
+
+  serverPingListener: ({ pingDropped } : {pingDropped: boolean}) => {
+    self.setPingDisconnect(pingDropped)
+  },
+
+  async getGameHandHistory() {
+    return await self.c.getGameHandHistory()
+  },
+})
+
+const pokerTableSetActions = (self) => ({
+
+  setConnectStatus: (value: number) => {
+    if (self.connectStatus !== value) self.connectStatus = value
+    self.setConnected(value === CONNECT_STATUS.CONNECTED)
+  },
+
+  setInitialized: (value: boolean) => {
+    if (self.initialized !== value) self.initialized = value
+  },
+
+  setPointsReady: (value: boolean) => {
+    if (self.pointsReady !== value) self.pointsReady = value
+  },
+
+  setBlocksReady: (value: boolean) => {
+    if (self.blocksReady !== value) self.blocksReady = value
+  },
+
+  setBlocksVisible: (value: boolean) => {
+    if (self.blocksVisible !== value) self.blocksVisible = value
+  },
+
+  setHideBlocker: (value: boolean) => {
+    if (self.hideBlocker !== value) self.hideBlocker = value
+  },
+
+  setWillDestroy: (value: boolean) => {
+    if (value !== self.willDestroy) self.willDestroy = value
+  },
+
+  setForceActive: (value: boolean) => {
+    if (value !== self.forceActive) self.forceActive = value
+  },
+
+  setReplacingTable: (value: boolean) => {
+    if (value !== self.isReplacingTable) self.isReplacingTable = value
+  },
+
+  setUserSeated(value: boolean) {
+    if (value !== self.userSeated) self.userSeated = value
+  },
+
+  setUserAvatar(avatarId: number) {
+    self.eventQueueManager.emit('model', OpenFaceEvents.SetUserAvatar, avatarId)
+  },
+
+  setConnected(value: boolean) {
+    if (value !== self.connected) self.connected = value
+  },
+
+  setTableTabTimer(value: boolean) {
+    self.userTabTimer = value
+  },
+
+  setTableExiting(value:boolean) {
+    if (value !== self.isTableExiting) self.isTableExiting = value
+  },
+
+  setIsFantasyHand(value: boolean) {
+    if (value !== self.isFantasyHand) self.isFantasyHand = value
+  },
+
+  setTableClosed(value:boolean) {
+    if (value !== self.isTableClosed) self.isTableClosed = value
+  },
+
+  setPingDisconnect(value:boolean) {
+    if (value !== self.pingDisconnect) self.pingDisconnect = value
+  }
+
+})
+
+const pokerTableEventActions = (self) => ({
+  setShiftSeats: (value: number) => {
+    self.shiftSeatsProgress = value
+  },
+
+  setShouldShiftSeats: (value: boolean) => {
+    if (value !== self.shouldShiftSeats) {
+      self.shouldShiftSeats = value
+    }
+  },
+
+  closeTableBuyIn() {
+    self.eventQueueManager.emit('model', OpenFaceEvents.OpenBuyInModal, { show: false })
+  },
+
+  unReserveSeat(seatId: number) {
+    const unReserveSeatState = [{
+      seatId: Number(seatId),
+      status: PlayerStatusType.None,
+      show: false
+    }]
+    self.eventQueueManager.emit('model', OpenFaceEvents.PlayerStatus, unReserveSeatState)
+  },
+
+  setFantasyGroupId(fantasyGroupId: number) {
+    if (self.fantasyGroupId !== fantasyGroupId) {
+      self.fantasyGroupId = fantasyGroupId
+    }
+  },
+})
+
+const pokerTableViews = (self) => ({
+  get c(): OFCConnector { // Support for the old external interface
+    return self.connector
+  },
+
+  get isReconnecting() {
+    return self.connectStatus === CONNECT_STATUS.RECONNECTING || self.connectStatus === CONNECT_STATUS.DISCONNECT || self.connectStatus === CONNECT_STATUS.ERROR
+  },
+
+  get isCannotConnect() {
+    return self.connectStatus === CONNECT_STATUS.CANNOT_CONNECT
+  },
+
+  get isAnimationShiftSeats() {
+    return self.shiftSeatsProgress === SEAT_SHIFT_PROGRESS.INPROGRESS
+  },
+
+  get isAnimationShiftSeatsFinished() {
+    return self.shiftSeatsProgress === SEAT_SHIFT_PROGRESS.COMPLETED
+  },
+
+  get tableIndex () {
+    return self.rootStore.PokerTables?.openTables?.findIndex((table) => table.roomId === self.roomId)
+  },
+
+  // get connected() {
+  //   return self.connectStatus === CONNECT_STATUS.CONNECTED
+  // },
+
+  get isReady() {
+    return self.isTableClosed || (isAlive(self) && self.connected && self.initialized && self.pointsReady && self.hideBlocker)
+  },
+
+  get isAlive() {
+    return isAlive(self) && !self.isDetached
+  },
+
+  get isActive() {
+    return isAlive(self) && self.rootStore.PokerTables.isFocused && // If we want to force game table to be active, this flag takes over
+    (
+      self.forceActive ||
+      // Otherwise, we only have one active table, which deactivates when PokerTableMain blurs
+      self.rootStore.PokerTables.activeTable === self
+    )
+  },
+
+  get isAudible() {
+    return isAlive(self) &&
+      self.rootStore.PokerTables.isReady && // Sound not play any sounds if at least one table is loading
+      self.rootStore.PokerTables.isFocused && // Should not play sounds if we're not at PokerTableMain (e.g. on lobby)
+      self.rootStore.PokerTables.activeTable === self && // Should ONLY play sounds for an active table
+      self.rootStore.PokerTables.isSoundSelected // Should ONLY play sounds if sound is selected in settings modal
+  },
+
+  get canVibrate() {
+    return isAlive(self) &&
+      self.rootStore.PokerTables.isReady && // Sound not vibrate if at least one table is loading
+      self.rootStore.PokerTables.isFocused && // Should not vibrate if we're not at PokerTableMain (e.g. on lobby)
+      self.rootStore.PokerTables.activeTable === self && // Should ONLY vibrate for an active table
+      self.rootStore.PokerTables.isVibrationSelected // Should ONLY vibrate if vibration is selected in settings modal
+  },
+
+  get isEventQueueEnabled() {
+    return self.rootStore.PokerTables.isEventQueueEnabled
+  },
+
+  get isOFC() {
+    return self.lobbyId === LOBBY_ID.OPEN_FACE
+  },
+
+  get configId() {
+    return self.roomId
+  },
+
+})
+
+export const PokerTableModelOFC = types
+  .model('PokerTableViewOFC')
+  .extend(withEnvironment)
+  .extend(withRootStore)
+  .props(pokerTableProps)
+  .volatile(pokerTableInstances)
+  .volatile(pokerTableInitState)
+  .volatile(pokerTableGameState)
+  .actions(pokerTableModelHooks)
+  .actions(pokerTableSetActions)
+  .actions(pokerTableEventActions)
+  .views(pokerTableViews)
+
+export interface PokerTableViewOFC extends Instance<typeof PokerTableModelOFC> {}

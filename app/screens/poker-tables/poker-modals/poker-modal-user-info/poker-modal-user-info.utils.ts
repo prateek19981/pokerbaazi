@@ -102,7 +102,7 @@ export const PokerModalUserInfoUtils = {
   getNotes: (table, username, userId): NoteData => {
     const gameState = table?.c?.gameState
     const userInfo = table?.newGameEngine ? username : userId
-    const note = gameState?.playerUserNotes[userInfo]
+    const note = gameState?.playerUserNotes ? gameState?.playerUserNotes[userInfo] : {}
     const { message = '', color = NoteColorTags[0] } = note || {}
     return {
       note: message,

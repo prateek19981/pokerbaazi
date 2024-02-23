@@ -264,7 +264,9 @@ export const AppLaunchMain: FunctionComponent<AppLaunchMainProps> = () => {
 
     let maintenanceData: MaintenanceDataInterface = null
     try {
-      maintenanceData = await checkAppMaintenance()
+      if (Device.isRelease) {
+        maintenanceData = await checkAppMaintenance()
+      }
     } catch (err) {
       ErrorHandler.log(`Error in fetching maintenance: ${err}`)
     }

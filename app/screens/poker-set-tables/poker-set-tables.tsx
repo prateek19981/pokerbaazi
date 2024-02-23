@@ -66,7 +66,7 @@ export const PokerSetTables = observer(() => {
     }
   }).current
 
-  const handleTourneyStarting = useRef((type, event, data) => {
+  const handleAutoOpenTables = useRef((type, event, data) => {
     Logger.log(`Frontend - Event - ${type} - ${event} - ${JSON.stringify(data)}`)
 
     if (event === 'lobby-user-tourney-table-list' && data.userTourneyTable) {
@@ -177,57 +177,56 @@ export const PokerSetTables = observer(() => {
   }).current
 
   useEffect(() => {
-    (async () => {
-      if (store.AuthStore.isLoggedIn) {
-        if (Object.keys(store.ngeLobbyConnector).length > 0) {
-          Object.keys(store.ngeLobbyConnector).forEach((address) => {
-            if (store.isNgeLobbyConnected[address] || store.isNgeLobbyConnected[address] === undefined) {
-              if (store.ngeLobbyConnector[address].listeners('ngeLobbyConnector').length === 0) {
-                store.ngeLobbyConnector[address].on('ngeLobbyConnector', handleTourneyStarting)
-              }
-            } else {
-              store.ngeLobbyConnector[address]?.removeListener('ngeLobbyConnector', handleTourneyStarting)
-            }
-          })
+    if (Object.keys(store.ngeLobbyConnector).length > 0) {
+      Object.keys(store.ngeLobbyConnector).forEach((address) => {
+        if (store.isNgeLobbyConnected[address] || store.isNgeLobbyConnected[address] === undefined) {
+          if (store.ngeLobbyConnector[address].listeners('ngeLobbyConnector').length === 0) {
+            store.ngeLobbyConnector[address].on('ngeLobbyConnector', handleAutoOpenTables)
+          }
+        } else {
+          store.ngeLobbyConnector[address]?.removeListener('ngeLobbyConnector', handleAutoOpenTables)
         }
-
-      } else {
-        if (Object.keys(store.ngeLobbyConnector).length > 0) {
-          Object.keys(store.ngeLobbyConnector).forEach((address) => {
-            store.ngeLobbyConnector[address]?.removeListener('ngeLobbyConnector', handleTourneyStarting)
-          })
-        }
-      }
-
-    })()
-  }, [store.AuthStore.isLoggedIn, store.ngeLobbyCount])
+      })
+    }
+  }, [store.ngeLobbyCount])
 
   useEffect(() => {
-    (async () => {
-      if (store.AuthStore.isLoggedIn && store.ngeMainLobbyConnector) {
-        store.ngeMainLobbyConnector.on('ngeLobbyConnector', handleTourneyStarting)
-      } else {
-        store.ngeMainLobbyConnector && store.ngeMainLobbyConnector.removeListener('ngeLobbyConnector', handleTourneyStarting)
-      }
-    })()
-  }, [store.AuthStore.isLoggedIn, store.ngeMainLobbyConnector])
+    if (store.ngeMainLobbyConnector) {
+      store.ngeMainLobbyConnector.on('ngeLobbyConnector', handleAutoOpenTables)
+    }
+  }, [store.ngeMainLobbyConnector])
 
   useEffect(() => {
-    (async () => {
-      if (store.AuthStore.isLoggedIn && store.isLobbyConnected) {
-        // Upon receiving this event, we should display a prompt asking
-        // user whether he wants to join tournament, which is starting.
-        store.lobbyConnector.on('connector', handleTourneyStarting)
-        // Automatically open game tables, where user is currently playing.
-        store.lobbyConnector.isConnected && (await store.PokerTables.fetchAutoOpenTables())
-      } else {
-        store.lobbyConnector && store.lobbyConnector.removeListener('connector', handleTourneyStarting)
-      }
-    })()
-  }, [store.AuthStore.isLoggedIn, store.isLobbyConnected])
+    if (store.isLobbyConnected) {
+      // Upon receiving this event, we should display a prompt asking
+      // user whether he wants to join tournament, which is starting.
+      store.lobbyConnector.on('connector', handleAutoOpenTables)
+      // Automatically open game tables, where user is currently playing.
+      store.lobbyConnector.isConnected && store.PokerTables.fetchAutoOpenTables()
+    } else {
+      store.lobbyConnector && store.lobbyConnector.removeListener('connector', handleAutoOpenTables)
+    }
+  }, [store.isLobbyConnected])
+
+  useEffect(() => {
+    if (store.isLobbyOfcConnected) {
+      store.lobbyConnectorOFC.on('connector', handleAutoOpenTables)
+      store.lobbyConnectorOFC.isConnected && store.PokerTables.fetchAutoOpenOFCTables()
+    } else {
+      store.lobbyConnectorOFC && store.lobbyConnectorOFC.removeListener('connector', handleAutoOpenTables)
+    }
+  }, [store.isLobbyOfcConnected])
 
   useEffect(() => {
     store.PokerTables.getUserJoinedRooms()
+    return () => {
+      if (Object.keys(store.ngeLobbyConnector).length > 0) {
+        Object.keys(store.ngeLobbyConnector).forEach((address) => {
+          store.ngeLobbyConnector[address]?.removeListener('ngeLobbyConnector', handleAutoOpenTables)
+        })
+      }
+      store.ngeMainLobbyConnector && store.ngeMainLobbyConnector.removeListener('ngeLobbyConnector', handleAutoOpenTables)
+    }
   }, [])
 
   return null

@@ -53,7 +53,20 @@ const BasicSettingItem = observer((props: BasicSettingItemProps) => {
 })
 
 export const PokerModalSettingsBasicOptions = (props: PokerModalSettingsBasicOptionsProps) => {
-  const { settingOptions } = props
+  const { settingOptions, activeTable } = props
+  if (activeTable.isOFC) {
+    return (
+      <ScrollView>
+      <View style={styles.ContentContainer}>
+        {settingOptions?.map((setting: { title: string }, index: number) => {
+          if (setting.title === 'Sounds' || setting.title === 'Vibration') return <BasicSettingItem key={setting.title} item={setting} index={index} settingOptions={settingOptions} />
+          else return <React.Fragment key={index}></React.Fragment>
+        }
+        )}
+      </View>
+      </ScrollView>
+    )
+  }
   return (
     <ScrollView>
       <View style={styles.ContentContainer}>

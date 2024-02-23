@@ -76,6 +76,7 @@ export const OFCLimitModel = types
       try {
         yield Api.putResponsibleGamingData(updatedSelectedValue)
         self.env.lobbyConnector.updateResponsibleGamingData()
+        self.env.lobbyConnectorOFC.updateResponsibleGamingData()
         self.isLoading = false
         self.defaultOption = { ...self.selectedOption }
         if (self.isIncreasedLimit) {

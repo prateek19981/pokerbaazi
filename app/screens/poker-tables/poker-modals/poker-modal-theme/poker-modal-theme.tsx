@@ -35,15 +35,17 @@ const cardsThemeData: ICardTheme[] = [
 
 const cardBackThemeData: ICardTheme[] = [
   { key: 'classic', name: 'Classic', isActive: false, card: 'CB' },
-  { key: 'fullColor', name: 'Green', isActive: false, card: 'CB' },
+  { key: 'fullColor', name: 'Yellow', isActive: false, card: 'CB' },
   { key: 'fourColor', name: 'Retro', isActive: false, card: 'CB' },
   { key: 'bigFoot', name: 'Black', isActive: false, card: 'CB' },
 ]
 
-interface ThemeConfigData {
+export interface ThemeConfigData {
   themeEnabled: boolean
   cardEnabled: boolean
   cardBackEnabled: boolean
+  customPreviewImageSource?: any
+  isOFC?: boolean
 }
 
 interface ThemeData extends ThemeConfigData {
@@ -51,9 +53,6 @@ interface ThemeData extends ThemeConfigData {
   selectedTheme: number
   selectedCards: number
   selectedCardBack: number
-  themeEnabled: boolean
-  cardEnabled: boolean
-  cardBackEnabled: boolean
 }
 
 interface PokerModalThemeRef {
@@ -73,7 +72,9 @@ const InitialThemeModalData: ThemeData = {
   selectedCardBack: 0,
   themeEnabled: false,
   cardEnabled: false,
-  cardBackEnabled: false
+  cardBackEnabled: false,
+  customPreviewImageSource: null,
+  isOFC: false,
 }
 
 export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => {
@@ -121,17 +122,38 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
         cardBackThemeName: selectedCardBackName
       }
     )
-    store.PokerTables.setThemeSettings(selectedThemeKey, selectedCardsKey, selectedCardBackKey)
+
+    if (themeModalData.isOFC) {
+      store.PokerTables.setOfcThemeSettings(selectedThemeKey, selectedCardsKey, selectedCardBackKey)
+    } else {
+      store.PokerTables.setThemeSettings(selectedThemeKey, selectedCardsKey, selectedCardBackKey)
+    }
     themeModalRef.current?.hide()
   }, [themeModalData])
 
   const resetThemes = useCallback(() => {
-    store.PokerTables.setThemeSettings(
-      tableThemeData[0].key,
-      cardsThemeData[0].key,
-      cardBackThemeData[0].key
-    )
-    setThemeModalData({ ...themeModalData, selectedTheme: 0, selectedCards: 0, selectedCardBack: 0 })
+
+    let selectedCards = 0
+    let selectedCardBack = 0
+    const selectedTheme = 0
+
+    if (themeModalData.isOFC) {
+      selectedCards = 2
+      selectedCardBack = 1
+      store.PokerTables.setOfcThemeSettings(
+        tableThemeData[0].key,
+        cardsThemeData[selectedCards].key,
+        cardBackThemeData[selectedCardBack].key
+      )
+    } else {
+      store.PokerTables.setThemeSettings(
+        tableThemeData[selectedTheme].key,
+        cardsThemeData[selectedCards].key,
+        cardBackThemeData[selectedCardBack].key
+      )
+    }
+
+    setThemeModalData({ ...themeModalData, selectedTheme, selectedCards, selectedCardBack })
   }, [themeModalData])
 
   const TableThemes = useMemo(() => {
@@ -234,10 +256,15 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   }, [themeModalData])
 
   const ThemePreview = useMemo(() => {
-    const imageSource = tableThemeData[themeModalData.selectedTheme].imageSource
+    let imageSource
+    if (themeModalData.customPreviewImageSource) {
+      imageSource = themeModalData.customPreviewImageSource
+    } else {
+      imageSource = tableThemeData[themeModalData.selectedTheme].imageSource
+    }
     return (
       <View style={styles.TableView}>
-        <CustomImage style={styles.ThemeImage} source={imageSource} resizeMode={'contain'}/>
+        <CustomImage style={styles.ThemeImage} source={imageSource} resizeMode={'cover'}/>
         <View style={styles.CardView}>
           <IconCard cardType={'KD'} deckType={cardsThemeData[themeModalData.selectedCards].key} style={styles.CardPreviewImage}/>
           <IconCard deckType={cardsThemeData[themeModalData.selectedCardBack].key} style={styles.CardPreviewImage}/>
@@ -247,7 +274,11 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
   }, [themeModalData])
 
   const ThemeTabs = useMemo(() => {
-    const tabs = [TAB_ITEMS.THEMES, TAB_ITEMS.CARDS, TAB_ITEMS.CARD_BACK]
+    const tabs = []
+    if (themeModalData.themeEnabled) tabs.push(TAB_ITEMS.THEMES)
+    if (themeModalData.cardEnabled) tabs.push(TAB_ITEMS.CARDS)
+    if (themeModalData.cardBackEnabled) tabs.push(TAB_ITEMS.CARD_BACK)
+    if (!tabs.length) return null
     return (
       <>
         <View style={styles.TabContainer}>
@@ -291,18 +322,21 @@ export const PokerModalTheme = forwardRef((props: PokerModalThemeProps, ref) => 
     let selectedTheme = 0
     let selectedCardBack = 0
     let selectedCards = 0
-    if (store.PokerTables.pokerTableSettings.currentTheme) {
-      const { backgroundType, frontCardType, backCardType } = store.PokerTables.pokerTableSettings.currentTheme
+
+    const { currentTheme, ofcTheme } = store.PokerTables.pokerTableSettings
+    if (currentTheme) {
+      const { backgroundType, frontCardType, backCardType } = configData.isOFC ? ofcTheme : currentTheme
       selectedTheme = tableThemeData.findIndex((item) => item.key === backgroundType) || 0
       selectedCards = cardsThemeData.findIndex((item) => item.key === frontCardType) || 0
-      selectedCardBack = cardBackThemeData.findIndex((item) => item.key === backCardType) || 0
+      selectedCardBack = cardBackThemeData.findIndex((item) => item.key === (configData.isOFC ? 'fullColor' : backCardType)) || 0
     }
 
     setThemeModalData({
-      selectedTab: TAB_ITEMS.THEMES,
+      selectedTab: configData.themeEnabled ? TAB_ITEMS.THEMES : TAB_ITEMS.CARDS,
       selectedTheme,
       selectedCards,
       selectedCardBack,
+      customPreviewImageSource: configData.customPreviewImageSource || null,
       ...configData
     })
   }).current

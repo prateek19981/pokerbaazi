@@ -1,10 +1,4 @@
-import {
-  COIN_TYPE,
-  FREEROLL_PRACTICE_TABS,
-  GAME_LIST_TYPE,
-  GameVariants,
-  LOBBY_ID,
-} from '@constants'
+import { COIN_TYPE, FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, GameVariants, LOBBY_ID, OFCGameVariants } from '@constants'
 import { Alert } from 'react-native'
 import { translate } from '@translate'
 import { CommonActions, StackActions } from '@react-navigation/native'
@@ -22,6 +16,29 @@ interface PracticeTableConfigType {
 }
 
 export const GameLobbyUtils = {
+
+  navigateToTableNavigator: async (store, navigation, openTableIds: any[], item?: CashGameTableType, clickEvent?: FunctionType) => {
+
+    store.setIsTableOpening(true)
+
+    if (item?.isPrivate) {
+      Alert.alert('Private Table', translate(`homeCashGame.thisIsPrivateTable`))
+      store.setIsTableOpening(false)
+      return
+    }
+
+    if (item) {
+      clickEvent && clickEvent()
+      if (item.newGameEngine) await store.AuthStore.joinMainLobby()
+    }
+
+    setTimeout(() => {
+      navigation.navigate('PokerTableMain', { openTableIds, disableAnimation: false })
+      if (store.NavigationState.currentRouteName !== 'Home') {
+        navigation.dispatch(StackActions.popToTop())
+      }
+    }, 50)
+  },
 
   showAlert: (navigation, store) => {
     Alert.alert(translate(`commonMessages.maximumTableOpened`), translate(`commonMessages.3TablesAllowed`), [
@@ -115,6 +132,109 @@ export const GameLobbyUtils = {
     }
   },
 
+  onCashGameItemPress: (item, navigation, store, gameTitle, listType) => {
+    if (item.tableSize > 8) {
+      Alert.alert(`Table with number of seats - ${item.tableSize} is not supported in mobile app`)
+      return
+    }
+    const openTablesRoomIds = store.PokerTables.openTablesRoomIds
+    const isOpenTable = openTablesRoomIds.includes(item.roomId)
+
+    if (store.PokerTables.canJoinTables || isOpenTable) {
+      if (Device.isFree) trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, store.AuthStore)
+      const openTableIds = []
+      openTableIds.push({
+        ...item,
+        lobbyId: item.lobbyId || LOBBY_ID.RING_GAME,
+        numberOfSeats: item.maxPlayersCount,
+        isSitOutDummyTable: false,
+        isDummy: false,
+        startingPlayerChips: 0,
+        gameTitle,
+      })
+      const clickEvent = () => {
+        trackCustomEventFirebase(TRACK_EVENTS.CASH_TABLE_SELECTED, store.AuthStore,
+          {
+            averageStack: item.averageStack,
+            bigBlind: item.bigBlind,
+            currentPlayersCount: item.currentPlayersCount,
+            maxPlayersCount: item.maxPlayersCount,
+            miniGameTypeId: item.gameType,
+            runItTwice: item.runItTwice,
+            straddle: item.straddle,
+            isPrivate: item.isPrivate,
+            isAnonymous: item.isAnonymous,
+            gameType: item.gameId ? GameVariants[item.gameId] : GameVariants[item.gameType],
+            screenName: store.NavigationState.currentRouteName || "",
+            listType
+          },
+        )
+      }
+      GameLobbyUtils.navigateToTableNavigator(store, navigation, openTableIds, item, clickEvent)
+    } else {
+      Alert.alert(
+        translate(`commonMessages.maximumTableOpened`),
+        translate(`commonMessages.3TablesAllowed`),
+        [
+          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { GameLobbyUtils.navigateToTableNavigator(store, navigation, []) } },
+          { text: translate(`commonMessages.continue`), onPress: () => null }
+        ]
+      )
+    }
+  },
+
+  onOFCItemPress: (item, navigation, store) => {
+    if (!item) return
+
+    const openTablesRoomIds = store.PokerTables.openTablesRoomIds
+    const isOpenTable = openTablesRoomIds.includes(item.ofcId)
+
+    if (store.PokerTables.canJoinTables || isOpenTable) {
+      if (Device.isFree) trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, store.AuthStore)
+
+      const openTableIds = []
+      openTableIds.push({
+        id: item.id,
+        roomId: item.ofcId,
+        tourneyId: item.ofcId,
+        serverId: item.serverId,
+        gameType: item.gameType,
+        lobbyId: item.lobbyId,
+        gameId: item.gameId,
+        serverUrl: item.serverURL,
+        gameTitle: item.tournamentName,
+        numberOfSeats: item.maxPlayers,
+      })
+      const clickEvent = () => {
+        trackCustomEventFirebase(TRACK_EVENTS.OFC_TABLE_SELECTED, store.AuthStore,
+          {
+            buyIn: item.minBuyIn,
+            pointValue: item.pointValue,
+            currentPlayersCount: item.playersCount,
+            maxPlayersCount: item.maxPlayers,
+            fantasyGroupId: item.fantasyGroupId,
+            gameType: OFCGameVariants[item.gameType] || OFCGameVariants[1],
+            gameName: item.tournamentName,
+            coinType: item.coinType,
+            coinTypeId: item.coinType,
+            screenName: store.NavigationState.currentRouteName || "",
+            listType: GAME_LIST_TYPE.OPEN_FACE
+          },
+        )
+      }
+      GameLobbyUtils.navigateToTableNavigator(store, navigation, openTableIds, item, clickEvent)
+    } else {
+      Alert.alert(
+        translate(`commonMessages.maximumTableOpened`),
+        translate(`commonMessages.3TablesAllowed`),
+        [
+          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { GameLobbyUtils.navigateToTableNavigator(store, navigation, []) } },
+          { text: translate(`commonMessages.continue`), onPress: () => null }
+        ]
+      )
+    }
+  },
+
   onCashItemLongPress: (item, navigation, store, gameListType, from = '') => {
     if (item.lobbyId === LOBBY_ID.ZOOM_GAME || (item.lobbyId === LOBBY_ID.RING_GAME && item.newGameEngine && !item.isAutoJoinEnabled)) {
       GameLobbyUtils.handleJoinGame(item, store, navigation)
@@ -150,6 +270,14 @@ export const GameLobbyUtils = {
     } catch (err) {
       console.log('fetchCashListing', err)
       store.setIsTableOpening(false)
+    }
+  },
+
+  fetchOFCListing: async (isRefreshing = false, store) => {
+    try {
+      await store.HomeOpenFaceGroupsStore.fetch()
+    } catch (err) {
+      console.log('fetchOFCListing', err)
     }
   },
 

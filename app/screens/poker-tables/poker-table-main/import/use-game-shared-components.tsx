@@ -25,6 +25,7 @@ import {
 
 import { TableTopUpButtonRef } from '../../poker-table-view/components/table-top-up-button/table-top-up-button'
 import { TableTabsRef } from '../components/table-tabs/table-tabs'
+import { ModalHandHistoryOFC, ModalHandHistoryOFCRef, ModalMenuOFC, ModalRulesOFC, ModalStatsOFC } from '../../poker-table-view-ofc/modals'
 
 interface Modal {
   show: (arg1?, arg2?, arg3?) => void
@@ -36,6 +37,12 @@ interface MenuModal{
   show: () => void
   hide: () => void
   exitZoomTable?: () => void
+}
+
+interface MenuModalOFC{
+  show: () => void
+  hide: () => void
+  exitOFCTable?: () => void
 }
 
 export interface SharedComponentsRef {
@@ -59,6 +66,10 @@ export interface SharedComponentsRef {
   buyIn: MutableRefObject<any>
   personalisedTarget: MutableRefObject<any>
   missions: MutableRefObject<any>
+  ofcStats: MutableRefObject<Modal>
+  ofcMenu: MutableRefObject<MenuModalOFC>
+  ofcRules: MutableRefObject<Modal>
+  ofcHandHistory: MutableRefObject<ModalHandHistoryOFCRef>
 }
 
 export const useGameSharedComponents = function() {
@@ -86,7 +97,11 @@ export const useGameSharedComponents = function() {
     desk: useRef(new Array(3).fill(null)),
     background: useRef(new Array(3).fill(null)),
     personalisedTarget: useRef<Modal>(null),
-    missions: useRef<Modal>(null)
+    missions: useRef<Modal>(null),
+    ofcStats: useRef<Modal>(null),
+    ofcMenu: useRef<MenuModalOFC>(null),
+    ofcRules: useRef<Modal>(null),
+    ofcHandHistory: useRef<ModalHandHistoryOFCRef>(null),
   }
 
   const modals = useMemo(() => (
@@ -107,6 +122,12 @@ export const useGameSharedComponents = function() {
       {(Device.isRelease || gameTableComponentsConfig.modalCommonTable) && <PokerModalTableInfo ref={componentsRef.commonModalTableInfo} />}
       {(Device.isRelease || gameTableComponentsConfig.modalPersonalisedTarget) && <PokerModalPersonalisedTarget ref={componentsRef.personalisedTarget}/>}
 
+      {/* OFC specific Modals */}
+      {(Device.isRelease || gameTableComponentsConfig.ofcStats) && <ModalStatsOFC ref={componentsRef.ofcStats} />}
+      {(Device.isRelease || gameTableComponentsConfig.ofcModalMenu) && <ModalMenuOFC ref={componentsRef.ofcMenu} componentsRef={componentsRef} />}
+      {(Device.isRelease || gameTableComponentsConfig.ofcRules) && <ModalRulesOFC ref={componentsRef.ofcRules} />}
+      {(Device.isRelease || gameTableComponentsConfig.ofcHandHistory) && <ModalHandHistoryOFC ref={componentsRef.ofcHandHistory} />}
+
     </>
   ), [])
 
@@ -123,6 +144,10 @@ export const useGameSharedComponents = function() {
     componentsRef.chat?.current?.hide()
     componentsRef.topUp?.current?.hide()
     componentsRef.personalisedTarget?.current?.hide()
+    componentsRef.ofcStats?.current?.hide()
+    componentsRef.ofcMenu?.current?.hide()
+    componentsRef.ofcRules?.current?.hide()
+    componentsRef.ofcHandHistory?.current?.hide()
   }).current
 
   return {

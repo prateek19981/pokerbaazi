@@ -1,0 +1,176 @@
+import React, { ForwardedRef, forwardRef, Ref, useCallback, useImperativeHandle, useRef } from 'react'
+import { Pressable } from 'react-native'
+import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+import { UseGamePoints } from '../../import/use-game-points'
+import { Device, SoundType } from '@utils'
+import { styles } from './game-players.styles'
+import { GamePoint } from '../common/common'
+import { Seat, SeatButton, SeatButtonRef, SeatRef, StatusLabels, StatusLabelsRef } from './components'
+
+const MOVE_DURATION = 250
+
+export interface GamePlayerProps {
+  username?: string
+  balance?: string
+  avatar?: number
+  position: GamePoint
+  onPress: (seatIndex: number, lbRank: number) => void
+  seatIndex: number
+  blocksNotInitialized: Animated.SharedValue<boolean>
+  foulPoint: GamePoint
+  play: (sound: SoundType, force?: boolean) => Promise<void>
+}
+
+export interface GamePlayerRef {
+  getUsername: () => string
+  setUsername: (value: string) => void
+  getBalance: () => string
+  setBalance: (value: string) => void
+  setAvatar: (avatarId: number) => void
+  getVisibility: () => boolean
+  setVisibility: (value: boolean) => void
+  getSeat(): SeatButtonRef,
+  getStatus(): StatusLabelsRef
+  setPosition: (value: GamePoint, foulPoint: GamePoint) => void
+}
+
+export interface GamePlayersProps {
+  points: UseGamePoints
+  onPress: (seatIndex: number, lbRank: number) => void
+  blocksNotInitialized: Animated.SharedValue<boolean>
+  play: (sound: SoundType, force?: boolean) => Promise<void>
+}
+
+export interface GamePlayersRef {
+  getByIndex: (index: number) => GamePlayerRef
+  getAll: () => GamePlayerRef[]
+  reposition: () => void
+}
+
+const AnimatedPress = Animated.createAnimatedComponent(Pressable)
+
+export const GamePlayer = forwardRef((props: GamePlayerProps, ref: ForwardedRef<GamePlayerRef>) => {
+  const { onPress, blocksNotInitialized, position = { x: 0, y: 0 }, seatIndex = -1, foulPoint, play } = props
+
+  const seatRef = useRef<SeatButtonRef>(null)
+  const statusRef = useRef<StatusLabelsRef>(null)
+  const playerSeatRef = useRef<SeatRef>(null)
+
+  const positionX = useSharedValue(position.x)
+  const positionY = useSharedValue(position.y)
+  const positionValueRef = useRef<GamePoint>(position)
+
+  const containerStyle = useAnimatedStyle(() => {
+    return Device.isIOS || blocksNotInitialized.value ? {
+      transform: [
+        { translateX: positionX.value },
+        { translateY: positionY.value },
+        { scale: 0.9 }
+      ],
+    } : {
+      translateX: positionX.value,
+      translateY: positionY.value,
+      scaleX: 0.9,
+      scaleY: 0.9,
+    }
+  })
+
+  const getUsername = () => {
+    return playerSeatRef.current?.getUsername()
+  }
+
+  const setUsername = (value: string) => {
+    playerSeatRef.current.setUsername(value)
+  }
+
+  const getBalance = () => {
+    return playerSeatRef.current?.getBalance()
+  }
+
+  const setBalance = (value: string) => {
+    playerSeatRef.current?.setBalance(value)
+  }
+
+  const setAvatar = (avatarId: number) => {
+    playerSeatRef.current?.setAvatar(avatarId)
+  }
+
+  const getVisibility = () => {
+    return playerSeatRef.current?.getVisibility()
+  }
+
+  const setVisibility = (value: boolean) => {
+    playerSeatRef.current?.setVisibility(value)
+    if (!value) {
+      statusRef.current?.clean()
+      playerSeatRef.current?.setUsername('')
+      playerSeatRef.current?.setBalance('')
+    }
+  }
+
+  const getSeat = () => seatRef.current
+
+  const getStatus = () => statusRef.current
+
+  const setPosition = (value: GamePoint, foulPoint: GamePoint) => {
+    if (positionValueRef.current.x !== value.x || positionValueRef.current.y !== value.y) {
+      positionValueRef.current = { x: value.x, y: value.y }
+      positionX.value = withTiming(value.x, { duration: MOVE_DURATION })
+      positionY.value = withTiming(value.y, { duration: MOVE_DURATION })
+    }
+    statusRef.current?.setFoulPoint(foulPoint)
+  }
+
+  useImperativeHandle(ref, () => ({
+    getUsername,
+    setUsername,
+    getBalance,
+    setBalance,
+    setAvatar,
+    getVisibility,
+    setVisibility,
+    getSeat,
+    getStatus,
+    setPosition,
+  }))
+
+  const onPressHandler = useCallback(() => {
+    onPress && onPress(seatIndex, 0)
+  }, [onPress, seatIndex])
+
+  return (
+    <>
+      <AnimatedPress testID={`game-table-ofc-block-player-${seatIndex}`} style={[styles.Container, containerStyle]} onPress={onPressHandler}>
+        <SeatButton ref={seatRef} />
+        <Seat ref={playerSeatRef} />
+      </AnimatedPress>
+      <StatusLabels ref={statusRef} style={[styles.Container, containerStyle]} foulPoint={foulPoint} play={play} />
+    </>
+  )
+})
+
+export const GamePlayers = forwardRef((props: GamePlayersProps, ref: Ref<GamePlayersRef>) => {
+  const { play, points, onPress, blocksNotInitialized } = props
+
+  const playerRefs = useRef<GamePlayerRef[]>([])
+
+  useImperativeHandle(ref, () => ({
+    getByIndex: (index) => playerRefs.current[index],
+    getAll: () => [...playerRefs.current],
+    reposition: () => {
+      playerRefs.current.forEach((player, index) => {
+        const [position] = points.players[index]
+        const foulPoint = points.foulStatus[index][0]
+        player.setPosition(position, foulPoint)
+      })
+    },
+  }))
+
+  return (
+    <>
+      {points.players.map((seatPoints, seatIndex) => (
+        <GamePlayer position={seatPoints[0]} foulPoint={points.foulStatus[seatIndex][0]} key={seatIndex} seatIndex={seatIndex} onPress={onPress} ref={(ref) => { playerRefs.current[seatIndex] = ref }} blocksNotInitialized={blocksNotInitialized} play={play} />
+      ))}
+    </>
+  )
+})

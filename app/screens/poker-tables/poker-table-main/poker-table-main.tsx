@@ -15,7 +15,9 @@ import { ACTIVE_SERVICE, PubSubServiceAdapter, PUSHER_EVENT_CONSTANTS, ErrorHand
 import { CustomTabView } from '../../../components/custom-tab-view'
 import { ScreenBlockerType } from '../../../components/screen-blocker/screen-blocker.props'
 
+import { PokerTableViewOFC } from '../poker-table-view-ofc/poker-table-view-ofc'
 import { PokerTableView } from '../poker-table-view/poker-table-view'
+
 import { PokerTableViewTutorial } from '../poker-table-view-tutorial/poker-table-view-tutorial'
 
 import { useGameSharedComponents } from './import/use-game-shared-components'
@@ -46,7 +48,13 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     if (gameState?.isBuyInOpen) {
       table.closeTableBuyIn()
     }
-    sharedComponents.componentsRef.menu.current?.show()
+
+    if (gameState?.isOFC) {
+      sharedComponents.componentsRef.ofcMenu.current?.show()
+    } else {
+      sharedComponents.componentsRef.menu.current?.show()
+    }
+
     trackCustomEventFirebase(TRACK_EVENTS.GAME_MENU_CLICKED, store.AuthStore, {
       miniGameTypeId: table?.gameId,
       bigBlind: gameState?.gameBigBlind,
@@ -64,7 +72,10 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
     const table = store.PokerTables.activeTable
     if ((table?.pingDisconnect || table?.isReconnecting) && !table?.isTableClosed) return
     const gameState = table?.c?.gameState
-    if (gameState?.isTourney) {
+
+    if (gameState?.isOFC) {
+      sharedComponents?.componentsRef?.ofcStats?.current?.show()
+    } else if (gameState?.isTourney) {
       sharedComponents?.componentsRef?.miniTourney?.current?.show()
     } else {
       sharedComponents?.componentsRef?.stats?.current?.show()
@@ -330,8 +341,11 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
   }, [store.PokerTables.activeTable?.showingBlocker])
 
   const renderTable = useRef(({ item }) => {
+    const tableIndex = store.PokerTables.openTables.findIndex(openTable => openTable.id === item.id)
     if (item.lobbyId === LOBBY_ID.TUTORIAL) {
       return <PokerTableViewTutorial key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} />
+    } else if (item.lobbyId === LOBBY_ID.OPEN_FACE) {
+      return <PokerTableViewOFC key={item.id} tableIndex={tableIndex} sharedComponents={sharedComponents.componentsRef} hideAllModals={sharedComponents.hideAllModals}/>
     }
     return <PokerTableView key={item.id} roomId={item.roomId} sharedComponents={sharedComponents.componentsRef} handleJoinSimilarTable={handleJoinSimilarTable} hideAllModals={sharedComponents.hideAllModals} />
   }).current
@@ -390,7 +404,8 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
         onButtonPress={onBlockerButtonPress}
         backgroundColor={colors.palette.black00D9}
       />
-        <PortalHost name={"PokerTableMain"} />
+      <PortalHost name={"PokerTableMain"} />
+      <PortalHost name={"FantasyScreenOFC"} />
     </View>
   )
 })

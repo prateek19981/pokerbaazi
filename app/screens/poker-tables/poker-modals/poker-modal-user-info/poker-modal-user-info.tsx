@@ -71,7 +71,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const [isAnimShown, setIsAnimShown] = useState<boolean>(false)
 
   const getPlayerNote = useRef(() => {
-    if (playerInfoModalDataRef.current?.isOpponent && !playerInfoModalDataRef.current?.gameAnonymous) {
+    if (playerInfoModalDataRef.current?.isOpponent && !playerInfoModalDataRef.current?.gameAnonymous && !playerInfoModalDataRef.current?.isOFC) {
       const userNotes = PokerModalUserInfoUtils.getNotes(currentTable.current, playerInfoModalDataRef.current?.username, playerInfoModalDataRef.current?.userId)
       setNoteData(userNotes)
       noteDataRef.current = userNotes
@@ -79,7 +79,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   }).current
 
   const getGameStats = useRef(async (period = gameStatsFilterData.period) => {
-    if (!playerInfoModalDataRef.current.isOpponent || !playerInfoModalDataRef.current.gameAnonymous) {
+    if ((!playerInfoModalDataRef.current.isOpponent || !playerInfoModalDataRef.current.gameAnonymous) && !playerInfoModalDataRef.current?.isOFC) {
       const userId = playerInfoModalDataRef.current.userId || store?.AuthStore?.userId
       const userStatsData = await PokerModalUserInfoUtils.getShotsGameStats([userId], [playerInfoModalDataRef.current?.gameId], playerInfoModalDataRef.current?.isTourney, playerInfoModalDataRef.current?.isZoom, playerInfoModalDataRef.current?.isAllInFold, store.MyCareerStore, period)
       setStatsData(userStatsData)
@@ -87,7 +87,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   }).current
 
   const getCareerStats = useRef(async () => {
-    if ((!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) && playerInfoModalDataRef.current?.isTourney) {
+    if ((!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) && playerInfoModalDataRef.current?.isTourney && !playerInfoModalDataRef.current?.isOFC) {
       const userId = playerInfoModalDataRef.current?.userId || store?.AuthStore?.userId
       const careerStatsData = await PokerModalUserInfoUtils.getCareerStats([userId], store.MyCareerStore)
       setCareerData(careerStatsData)
@@ -95,7 +95,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   }).current
 
   const getGameBBCData = useRef(async (gameHandsForRunScore = runMeterFilterData.gameHandsForRunScore) => {
-    if (!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) {
+    if ((!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) && !playerInfoModalDataRef.current?.isOFC) {
       const userId = playerInfoModalDataRef.current?.userId || store?.AuthStore?.userId
       const badBeatSummary = await PokerModalUserInfoUtils.getBadBeatSummary([userId], store.BadBeatCounterStore, gameHandsForRunScore)
       setBadBeatSummaryData(badBeatSummary)
@@ -124,7 +124,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     currentTable.current = table
     const gameState = table?.c?.gameState
     const { userSeatId, isTourney, gameId, gameBigBlind, userSeats, userSeated, gameAnonymous } = gameState
-    const userInfo = userSeats.find(user => user.seatId === seatId)
+    const userInfo = userSeats?.find(user => user.seatId === seatId)
     const { userId, username, avatarId, activeAvatar, avatarExternalImage, location, isKycComplete = 0, device, stake } = userInfo || {}
     const isOpponent = userSeatId !== seatId
 
@@ -135,7 +135,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
       isVisible: true,
       seatId,
       isOpponent,
-      device,
+      device: device || 'Mobile',
       location,
       isKycComplete,
       stake: stakeInKLC,
@@ -147,6 +147,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
       avatarExternalImage,
       gameAnonymous,
       isAllInFold: table?.isTableAllInFold,
+      isOFC: table?.isOFC,
       isTourney,
       newGameEngine: table?.newGameEngine,
       userSeated,
@@ -289,25 +290,15 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     }
     return (
       <UserInfo
-        device={playerInfoModalData.device}
         onEditAvatar={onEditAvatar}
-        stake={playerInfoModalData.stake}
-        isOpponent={playerInfoModalData.isOpponent}
-        location={playerInfoModalData.location}
-        isKycComplete={playerInfoModalData.isKycComplete}
-        username={playerInfoModalData.username}
-        stakeInBB={playerInfoModalData.stakeInBB}
-        avatarId={playerInfoModalData.avatarId}
-        activeAvatar={playerInfoModalData.activeAvatar}
-        avatarExternalImage={playerInfoModalData.avatarExternalImage}
-        runMeterValue={playerInfoModalData.runMeterValue}
         onRunMeterPress={onRunMeterPress}
-        lbRank={playerInfoModalData.lbRank}
+        playerInfoModalData={playerInfoModalData}
       />
     )
   }, [playerInfoModalData])
 
   const PlayerStatsComponent = useMemo(() => {
+    if (playerInfoModalData.isOFC) return null
     if (playerInfoModalData.isOpponent && playerInfoModalData.gameAnonymous) {
       return null
     } else {
@@ -336,6 +327,8 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   }, [playerInfoModalData, careerData, statsData, badBeatSummaryData, isAnimShown])
 
   const PlayerNotesComponent = useMemo(() => {
+    if (playerInfoModalData.isOFC) return null
+
     if (playerInfoModalData.isOpponent && !playerInfoModalData.gameAnonymous) {
       if (PlayerNotes === null) {
         PlayerNotes = require('./components/player-notes/player-notes').PlayerNotes
@@ -374,6 +367,8 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   }, [playerInfoModalData])
 
   const PlayerNotesEditComponent = useMemo(() => {
+    if (playerInfoModalData.isOFC) return null
+
     if (editMode) {
       if (PlayerNotesEdit === null) {
         PlayerNotesEdit = require('./components/player-notes-edit/player-notes-edit').PlayerNotesEdit

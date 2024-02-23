@@ -444,6 +444,15 @@ const userActions = (self) => ({
         avatarExternalImage,
       ) // Need to send avatar as well as table setting request to set avatar at backend
 
+      yield self.env.lobbyConnectorOFC.setTableSettings(
+        settings[SETTINGS_OPTIONS.muckHand].isSelected,
+        settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+        avatarId,
+        usernameUpdated,
+        activeAvatar,
+        avatarExternalImage,
+      )
+
       self.isUpdatingProfileDetails = false
       self.rootStore.ToasterStore.showSnackbar({
         status: SNACKBAR_STATUS.SUCCESS,
@@ -519,8 +528,17 @@ const userActions = (self) => ({
           activeAvatar,
           avatarExternalImage,
         ) // Need to send avatar as well as table setting request to set avatar at backend
+        self.env.lobbyConnectorOFC.setTableSettings(
+          settings[SETTINGS_OPTIONS.muckHand].isSelected,
+          settings[SETTINGS_OPTIONS.showHandStrength].isSelected,
+          avatarId,
+          false,
+          activeAvatar,
+          avatarExternalImage,
+        )
 
         self.env.lobbyConnector.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
+        self.env.lobbyConnectorOFC.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)
 
         if (self.env.ngeMainLobbyConnector) {
           self.env.ngeMainLobbyConnector.setUserAvatar(avatarId, activeAvatar, avatarExternalImage)

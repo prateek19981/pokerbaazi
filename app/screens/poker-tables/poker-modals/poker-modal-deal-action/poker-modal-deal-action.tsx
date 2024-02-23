@@ -5,6 +5,7 @@ import { images } from '@utils'
 
 import { PokerTableView } from '../../../../models/poker-tables/poker-table-view'
 import { styles } from './poker-modal-deal-action.styles'
+import { getImage } from '@assets'
 
 interface PokerModalDealActionProps {
   ref?: Ref<{ show: any, hide: any }>
@@ -38,7 +39,7 @@ export const PokerModalDealAction: React.FunctionComponent<PokerModalDealActionP
       <CustomTouchableOpacity style={styles.ButtonDeal} onPress={handleDealModal}>
          <CustomImageBackground
           style={styles.ButtonDealGlowImage}
-          source={images['image_table_switch_active']}
+          source={getImage('button_light_blue')}
           fadeDuration={0}
           resizeMode={'contain'}
          >

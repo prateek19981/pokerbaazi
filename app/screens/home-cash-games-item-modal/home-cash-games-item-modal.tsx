@@ -1,19 +1,19 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, Alert, FlatList, View } from 'react-native'
-import { StackActions, useNavigation } from '@react-navigation/native'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ActivityIndicator, FlatList, View, Alert } from 'react-native'
+import { useNavigation, StackActions } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 
 import { CashGameTableListFlashItem, CashGameTableListItem, CustomImage, CustomText, ScreenHeader, FilterButton } from '@components'
 import { AppHaptics, convertNumberToCommasKLC, Device, GameLobbyUtils, images, RequestTrace, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { translate } from '@translate'
 import { CASH_TABLES_FILTERS, GAME_LIST_TYPE, GameVariants, LOBBY_ID } from '@constants'
 import { SVGS } from '@assets'
 
 import { QuickJoin } from './components/quick-join/quick-join'
 
 import { makeStyles } from './home-cash-games-item-modal.styles'
+import { translate } from '@translate'
 
 interface CashGamesModalProps {
   route: {
@@ -129,28 +129,9 @@ export const HomeCashGamesItemModal: React.FunctionComponent<CashGamesModalProps
     }
   }, [])
 
-  const onItemPress = useRef(async (item: CashGameTableType) => {
-    if (item.tableSize > 8) {
-      Alert.alert(`Table with number of seats - ${item.tableSize} is not supported in mobile app`)
-      return
-    }
-    const isOpenTable = openTablesRoomIds.includes(item.roomId)
-    if (store.PokerTables.canJoinTables || isOpenTable) {
-      if (Device.isFree) {
-        trackEventCleverTap(TRACK_EVENTS.GAME_TABLE_OPEN, store.AuthStore)
-      }
-      navigateToTableNavigator(item)
-    } else {
-      Alert.alert(
-        translate(`commonMessages.maximumTableOpened`),
-        translate(`commonMessages.3TablesAllowed`),
-        [
-          { text: translate(`commonMessages.gotoMyTables`), onPress: () => { navigateToTableNavigator() } },
-          { text: translate(`commonMessages.continue`), onPress: () => null }
-        ]
-      )
-    }
-  }).current
+  const onItemPress = useCallback((item: CashGameTableType) => {
+    GameLobbyUtils.onCashGameItemPress(item, navigation, store, gameTitle, listType)
+  }, [gameTitle, listType])
 
   const onFilterButtonPress = useRef(async (key: string, index: number) => {
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)

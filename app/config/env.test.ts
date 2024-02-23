@@ -1,4 +1,5 @@
-const QA_SERVER : 'qa' | 'qa2' = 'qa'
+const QA_SERVER : 'qa' | 'qa2' | 'qaofc' = 'qa'
+const OFC_SERVER : 'qa' | 'qa2' | 'qaofc' = 'qaofc'
 
 export const coreEnv = {
 
@@ -9,7 +10,8 @@ export const coreEnv = {
   API_BASE_URL: 'https://nxtgenapiqa.alphabetabox.com',
 
   // Old connector
-  OLD_LOBBY: `wss://${QA_SERVER}main.alphabetabox.com`,
+  OLD_LOBBY: `wss://${QA_SERVER}main.alphabetabox.com/ws/mainLobby`,
+  OFC_LOBBY: `wss://${OFC_SERVER}main.alphabetabox.com/ws/mainLobby`,
   OLD_TABLE: `wss://${QA_SERVER}cash.alphabetabox.com`,
 
   // My career statistics api end point

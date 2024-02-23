@@ -71,5 +71,25 @@ export const gameTableComponentsConfig = {
   modalMissions: true,
 
   // Modal Blocks
-  modalBlocksGameMessage: true
+  modalBlocksGameMessage: true,
+
+  // OFC Blocks
+  gameCells: true,
+  gameDetails: true,
+  gameCards: true,
+  gameSeats: true,
+  gamePlayers: true,
+  gameStatuses: true,
+  gameWinners: true,
+  gameTimings: true,
+  gameDealer: true,
+  gameRankMessages: true,
+  gameButton: true,
+  gameFooter: true,
+  gameTimeExtra: true,
+  // OFC Modal
+  ofcStats: true,
+  ofcModalMenu: true,
+  ofcRules: true,
+  ofcHandHistory: true,
 }

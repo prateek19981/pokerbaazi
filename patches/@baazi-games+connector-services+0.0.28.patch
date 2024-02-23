@@ -1,0 +1,46 @@
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out-buyin.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out-buyin.ts
+index a3b18cf..185ce39 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out-buyin.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out-buyin.ts
+@@ -1,5 +1,6 @@
+ import { OFCConnector } from '../../connector'
+ 
++const state = {}
+ function processSitoutBuyinResponse(this: OFCConnector, response: any): any {
+ 
+   if (this.parseInt(response.playerId) === this.playerId) {
+@@ -8,7 +9,7 @@ function processSitoutBuyinResponse(this: OFCConnector, response: any): any {
+       gameMinBuyIn: this.parseFloat(response.minBuyIn),
+       gameMaxBuyIn: this.parseFloat(response.maxBuyIn),
+       reservedSeatId: this.parseInt(response.seatIndex),
+-      reserveSeatTimer: this.parseInt(response.timeRemaining),
++      reserveSeatTimer: this.parseInt(response.timeRemaining) || 10,
+       errorCode: this.parseInt(response.errorCode),
+       errorMsg: this.parseString(response.errorMsg),
+       autoReady: this.parseBool(response.autoReady),
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out.ts
+index 974b905..84acb56 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/sit-out.ts
+@@ -9,7 +9,8 @@ function processSitOutDetails(this: OFCConnector, response: any, showHideButton
+ 
+   // for self player update sitout next hand
+   if (playerId === this.playerId) {
+-    this.gameState.setState({ sitOutNextHand: this.parseBool(response.sitOutCheckBox) })
++
++    this.gameState.setState({ sitOutNextHand: show || this.parseBool(response.sitOutCheckBox) })
+ 
+     // for player show returned button
+     if (showHideButton) {
+diff --git a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
+index b68a352..a357190 100644
+--- a/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
++++ b/node_modules/@baazi-games/connector-services/connector-ws/methods/ofc/start.ts
+@@ -115,6 +115,7 @@ function processStartResponse(this: OFCConnector, response: any) {
+ 
+       this.fireAnimationEvent(OpenFaceEvents.ShowExtraTiming, extraTimings)
+       this.fireAnimationEvent(OpenFaceEvents.ShowCardCounter, { show: true })
++      this.fireAnimationEvent(OpenFaceEvents.ReadyButton, { show: false })
+     } else {
+       if (isFantasy) {
+         this.fireAnimationEvent(OpenFaceEvents.ShowFantasyBadge, { show: true, seatId })

@@ -56,7 +56,8 @@ const NormalScreens = [
   'LeaderboardGameDashboard',
   'LeaderboardList',
   'MyLeaderboards',
-  'HomeFreerollGames'
+  'HomeFreerollGames',
+  'HomeOpenFace'
 ]
 
 const MinimisedScreens = [

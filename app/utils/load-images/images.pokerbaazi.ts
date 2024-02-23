@@ -234,8 +234,6 @@ export const images = {
   'image_cup': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/cup.png')),
   'image_first_prize': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/first-prize-icon.webp')),
   'image_next_prize': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-mini-tourney/components/tourney-header/assets/next-prize-icon.webp')),
-  'image_table_switch_active': getSource(require('../../screens/poker-tables/poker-table-main/components/table-tabs/assets/table-switch-active.png')),
-  'image_table_switch_normal': getSource(require('../../screens/poker-tables/poker-table-main/components/table-tabs/assets/table-switch-normal.png')),
 
   'image_leaderboard_daily_winnings_banner': getSource(require('../../components/leaderboard-daily-winnings/assets/banner-icon.png')),
   'image_leaderboard_daily_winnings_no_winning': getSource(require('../../components/leaderboard-daily-winnings/assets/no-winnings.png')),
@@ -280,7 +278,6 @@ export const images = {
   'image_no_leaderboard': getSource(require('../../components/generic-error-lottie/assets/no-leaderboards.webp')),
   'image_no_private_tables': getSource(require('../../components/generic-error-lottie/assets/no-private-tables.webp')),
   'image_cash_emoji': getSource(require('../../components/generic-error-lottie/assets/cash-emoji.webp')),
-  'cash_background': getSource(require('../../screens/home-cash-games/assets/cash-background.webp')),
   'progress_drag_icon': getSource(require('../../components/linear-progress/assets/slider-drag-arrow.png')),
   'progress_drag_icon_dark': getSource(require('../../components/linear-progress/assets/slider-drag-arrow-dark.png')),
   'image_practice_poker': getSource(require('../../screens/poker-tables/poker-modals/poker-tutorial-first-hand-ending-modal/assets/practice-poker.webp')),
@@ -389,7 +386,6 @@ export const images = {
   'image_withdrawable_earnings': getSource(require('../../screens/lobby-more-refer-a-friend/refer-&-earn/assets/withdrawable-earnings.webp')),
   'image_refer_nudge_icon': getSource(require('../../screens/lobby-more-refer-a-friend/friends-invited/assets/nudge-icon.png')),
   'image_footer_referral_icon': getSource(require('../../components/navigation/icon-footer-tab/assets/footer-refer-icon.webp')),
-  'image_flash_icon': getSource(require('../../screens/cashier-withdraw-funds-v2/assets/flash-icon.webp')),
   'image_withdraw_revert': getSource(require('../../screens/cashier-transactions-v2/components/transaction-list-item-v2/assets/reverted-image.png')),
 
   'image_placeholder': getSource(require('../../components/custom-native-components/assets/placeholder-image.jpg')),
@@ -958,4 +954,5 @@ export const images = {
   'bronze_label': getSource(require('../../screens/money-maker/assets/bronze-label.webp')),
   'gold_label': getSource(require('../../screens/money-maker/assets/gold-label.webp')),
   'image_chip_icon': getSource(require('../../components/header-add-cash-button/assets/chip.webp')),
+
 }

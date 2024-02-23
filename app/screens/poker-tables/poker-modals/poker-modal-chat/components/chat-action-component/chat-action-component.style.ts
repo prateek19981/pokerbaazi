@@ -26,16 +26,16 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: colors.modalHeaderBackgroundColor,
-    paddingLeft: 10,
+    padding: 10,
     minHeight: Device.isIOS ? 85 : 65,
     maxHeight: Device.isIOS ? 135 : 115,
-    paddingVertical: 10,
   } as ViewStyle,
 
   InputContainer: {
     minHeight: 40,
     display: 'flex',
     flexDirection: 'row',
+    flex: 1,
   } as ViewStyle,
 
   InputContainerGradient: {

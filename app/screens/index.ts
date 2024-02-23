@@ -38,7 +38,7 @@ export * from './home-tourney-details/components/modal-screen/modal-screen'
 export * from './home-tourney/home-tourney'
 export * from './home-tourney-satellite-explanation/home-tourney-satellite-explanation'
 export * from './home-navigation-modal/home-navigation-modal'
-export * from './home-open-face/home-open-face'
+
 export * from './home-tourney-sattelites/home-tourney-sattelites'
 export * from './home-notifications/home-notifications'
 export * from './home-tourney-registered/home-tourney-registered'
@@ -109,9 +109,6 @@ export * from './drawer-leaderboard-v2'
 // Txn Nudge Modal for dashboard
 export * from './nudge-modal/nudge-modal'
 
-// Money Maker Screen
-export * from './money-maker'
-
 export const AllScreens = [
   // App Launch Screens
   'AppLaunchMain',
@@ -133,6 +130,9 @@ export const AllScreens = [
   'HomePrivateGamesCreateTableModal',
   'HomePrivateGamesShareTableModal',
   'HomeFreerollGames',
+  // OFC
+  'HomeOpenFace',
+  'HomeOpenFaceHtp',
 
   // Debug Screens
   'DebugModal',
@@ -146,6 +146,8 @@ export const AllScreens = [
   // Others
   'BrowserView',
   'PostSignupBonus',
+  // Money Maker Screen
+  'MoneyMaker',
 
   // Poker TV
   'PokerTvHome',
@@ -205,8 +207,8 @@ const getScreenResource = (key: ScreenType) => {
     case 'PokerTableReplayer':
       return require('./poker-table-replayer').PokerTableReplayer
 
-      // Lobby Listing Screens
-      // Private Tables
+    // Lobby Listing Screens
+    // Private Tables
     case 'HomePrivateGamesV2':
       return require('./home-private-games-v2/home-private-games').HomePrivateGamesV2
     case 'HomePrivateGamesJoinTable':
@@ -225,12 +227,19 @@ const getScreenResource = (key: ScreenType) => {
       return require('./home-private-games/components/share-table/share-table').HomePrivateGamesShareTableModal
     case 'HomeFreerollGames':
       return require('./home-freeroll-games/home-freeroll-games').HomeFreerollGames
+    case 'HomeOpenFace':
+      return require('./home-open-face/home-open-face').HomeOpenFace
+    // OFC
+    case 'HomeOpenFaceHtp':
+      return require('./home-open-face-htp/home-open-face-htp').HomeOpenFaceHtp
 
     // Others
     case 'PostSignupBonus':
       return require('./post-signup-bonus/post-signup-bonus').PostSignupBonus
     case 'BrowserView':
       return require('./browser-view/browser-view').BrowserView
+    case 'MoneyMaker':
+      return require('./money-maker/money-maker').MoneyMaker
 
       // Poker TV
     case 'PokerTvHome':

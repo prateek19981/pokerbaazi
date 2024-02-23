@@ -1,0 +1,102 @@
+import React, { memo, useCallback, useMemo } from 'react'
+import { FlatList } from 'react-native'
+
+import { CustomShimmerPlaceholder, GenericErrorLottie, LoadProgress, TinyCarouselReanimated } from '@components'
+import { countOccurrences, images, insertPlotlineWidgets } from '@utils'
+import { translate } from '@translate'
+
+import { OpenFaceItem } from '../open-face-item/open-face-item'
+import { styles } from './open-face-list.styles'
+import { GAME_LIST_TYPE } from '@constants'
+import { config } from '@config'
+import { useStores } from '@models'
+
+export interface OpenFaceListProps {
+  isLoading: boolean
+  isRefreshing: boolean
+  list
+  onRefresh
+  onItemPress
+  openTablesConfigIds?: any
+  banners: any
+}
+
+const EmptyComponent = () => (
+  <GenericErrorLottie
+    detail={translate(`emptyStateMessages.noGamesAvailable`)}
+    lottieSource={images['image_no_results']}
+    isLottie={false}
+    isImage={true}
+  />
+)
+
+const keyExtractor = (item: { itemType: string; gameId: any; pointValue: any; lobbyId: any; coinType: any; ofcId: any; maxPlayers: any; tournamentName: any }) =>
+  item.itemType === 'FUN_FORMATS'
+    ? `FUN_FORMATS`
+    : `ofc-item-${item.gameId}-${item.pointValue}-${item.lobbyId}-${item.coinType}-${item.ofcId}-${item.maxPlayers}-${item.tournamentName}`
+
+const Loader = () => (
+  config.ENABLE_SHIMMER_PLACEHOLDER
+    ? <CustomShimmerPlaceholder
+      count={7}
+      style={styles.ShimmerPlaceholder}
+      containerStyle={styles.ShimmerPlaceholderContainer}
+      incrementalDelay={0}
+      duration={1500}
+    />
+    : <LoadProgress visible={true} />
+)
+
+const OpenFaceComponent: React.FunctionComponent<OpenFaceListProps> = (props) => {
+  const { isLoading, list = [], onRefresh, onItemPress, isRefreshing, openTablesConfigIds, banners } = props
+
+  const store = useStores()
+  const { plotlineWidgetConfig = {} } = store.AppStaticConfigStore.plotlineConfig
+  const { ofcListWidgets = [] } = plotlineWidgetConfig
+
+  const data = useMemo(() => {
+    const mergedData = [...list]
+    if (ofcListWidgets.length && mergedData?.length) {
+      return insertPlotlineWidgets(mergedData, ofcListWidgets, GAME_LIST_TYPE.OPEN_FACE)
+    }
+    return mergedData
+  }, [list])
+
+  const HeaderComponent = useMemo(() => {
+    return banners ? (
+      <TinyCarouselReanimated
+        items={banners}
+        from={GAME_LIST_TYPE.OPEN_FACE}
+        showHowToPlay={true}
+        showLb={false}
+      />
+    ) : null
+  }, [banners])
+
+  const renderItem = useCallback(({ item }) => {
+    return <OpenFaceItem item={item} isPlaceholder={!!item.isPlaceholder} onPress={onItemPress} activeTableCount={openTablesConfigIds ? countOccurrences(openTablesConfigIds, item.ofcId) : 0} />
+  }, [openTablesConfigIds?.length])
+
+  return (
+    <>
+      {
+        (isLoading && !isRefreshing)
+          ? <Loader />
+          : <FlatList
+              data={data}
+              renderItem={renderItem}
+              refreshing={isRefreshing}
+              onRefresh={onRefresh}
+              keyExtractor={keyExtractor}
+              ListEmptyComponent={EmptyComponent}
+              ListHeaderComponent={HeaderComponent as any}
+              scrollEventThrottle={16}
+              contentContainerStyle={styles.FlatList}
+              showsVerticalScrollIndicator={false}
+            />
+      }
+    </>
+  )
+}
+
+export const OpenFaceList = memo(OpenFaceComponent)

@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api } from '@services'
-import { formatDate, subtractFromDate, TIME_HANDS, DATE_FORMAT } from '@utils'
+import { Api, ErrorHandler, TableHandHistoryOFCRequest, TableHandHistoryOFCResponse } from '@services'
+import { DATE_FORMAT, formatDate, subtractFromDate, TIME_HANDS } from '@utils'
 import { API_GAME_TYPES } from '@constants'
 
 import { withRootStore } from '../../models/extensions/with-root-store'
@@ -156,4 +156,22 @@ export const GamingHistoryModel = types
     resetFilter: (gameType:string) => {
       self.selectedFilters[gameType] = 'today'
     },
+  }))
+  .actions((self) => ({
+    getOFCTableHandHistory: flow(function* (tableId: number) {
+      try {
+        if (tableId) {
+          const payload: TableHandHistoryOFCRequest = { tableId }
+          const data = yield Api.getTableHandHistoryOFC(payload)
+          const result: TableHandHistoryOFCResponse = data?.msg || {}
+          return result?.hand_history || []
+        } else {
+          ErrorHandler.log(` Invalid Table Id in getOFCTableHandHistory tableId-${tableId}`)
+          return null
+        }
+      } catch (error) {
+        self.rootStore.onApiError({ error, defaultError: 'getOFCTableHistoryFailed', sentryLogText: 'getOFCTableHandHistory' })
+        return null
+      }
+    }),
   }))

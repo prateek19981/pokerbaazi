@@ -1,4 +1,4 @@
-import { fonts } from '@theme'
+import { colors, fonts } from '@theme'
 import { Device } from '@utils'
 import { MaterialTopTabNavigationOptions } from '@react-navigation/material-top-tabs'
 

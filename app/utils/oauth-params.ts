@@ -142,32 +142,40 @@ const getSignUpParams = async (signUpCode?: string) => {
   }
 }
 
+let gameLoginParams = null
 const getGameLoginParams = async (): Promise<GameLoginApiRequest> => {
-  const commonParams = await getCommonParams()
-  return {
-    app_type_info: { app_type: commonParams.app_type, device_type: Number(commonParams.device_type) },
-    app_version_info: { build_version: commonParams.build_version, pack_version: commonParams.pack_version },
-    device_identifiers: {
-      device_ad_identifier: commonParams.device_ad_identifier,
-      device_fingerprint: commonParams.device_fingerprint,
-      device_unique_id: commonParams.device_unique_id,
-    },
-    device_info: {
-      device_model: commonParams.device_model,
-      operating_system: commonParams.operating_system,
-      screen_size: commonParams.screen_size,
-    },
+  if (!gameLoginParams) {
+    const commonParams = await getCommonParams()
+    gameLoginParams = {
+      app_type_info: { app_type: commonParams.app_type, device_type: Number(commonParams.device_type) },
+      app_version_info: { build_version: commonParams.build_version, pack_version: commonParams.pack_version },
+      device_identifiers: {
+        device_ad_identifier: commonParams.device_ad_identifier,
+        device_fingerprint: commonParams.device_fingerprint,
+        device_unique_id: commonParams.device_unique_id,
+      },
+      device_info: {
+        device_model: commonParams.device_model,
+        operating_system: commonParams.operating_system,
+        screen_size: commonParams.screen_size,
+      },
+    }
   }
+  return gameLoginParams
 }
 
+let gameLoginLocationCheckParams = null
 const getGameLoginLocationCheckParams = async (userSession: any): Promise<BaaziLocationCheck> => {
-  const commonParams = await getCommonParams()
-  return {
-    app_type: commonParams.app_type,
-    login_ref_no: userSession,
-    organization_name: 'POKERBAAZI',
-    user_id_game: await Shield.getSessionId(),
+  if (!gameLoginLocationCheckParams) {
+    const commonParams = await getCommonParams()
+    gameLoginLocationCheckParams = {
+      app_type: commonParams.app_type,
+      login_ref_no: userSession,
+      organization_name: 'POKERBAAZI',
+      user_id_game: await Shield.getSessionId(),
+    }
   }
+  return gameLoginLocationCheckParams
 }
 
 export { getSignInParams, getSignUpParams, getCommonParams, getGameLoginParams, getGameLoginLocationCheckParams, getDeviceAdId }

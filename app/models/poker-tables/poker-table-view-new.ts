@@ -1122,6 +1122,10 @@ const pokerTableViews = (self) => ({
     return LOBBY_ID.ZOOM_GAME === self.lobbyId
   },
 
+  get isOFC() {
+    return self.lobbyId === LOBBY_ID.OPEN_FACE
+  },
+
   get configId() {
     return self.room?.roomProperties?.configId
   },

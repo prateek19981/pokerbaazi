@@ -14,7 +14,7 @@ const tabs: any[] = [
   { name: 'Deposit Limits', component: DepositLimit, },
   { name: 'Self Exclusion', component: SelfExclusion, },
   { name: 'Cash Limits', component: CashLimit, },
-  { name: 'OFC Limits', component: OFCLimit, },
+  { name: 'OFP Limits', component: OFCLimit, },
 ]
 
 export interface ResponsibleGamingTopNavigatorProps {}

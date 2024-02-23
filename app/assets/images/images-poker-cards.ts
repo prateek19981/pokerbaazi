@@ -369,6 +369,16 @@ export const getPokerDeckCardImage = (deckType: DeckType = 'classic', cardType: 
   return CardsMap[`deckType-${deckType}-cardType-${cardType}`]
 }
 
+export const getOFCDeckCardImage = (deckType: DeckType = 'classic', cardType: CardType = 'CB') => {
+  if (cardType === 'CB') {
+    deckType = 'fullColor'
+  }
+  if (!CardsMap[`deckType-${deckType}-cardType-${cardType}`]) {
+    CardsMap[`deckType-${deckType}-cardType-${cardType}`] = getCardImageResource(deckType, cardType)
+  }
+  return CardsMap[`deckType-${deckType}-cardType-${cardType}`]
+}
+
 const getClassicCardFanImageResource = (cardFanType: CardFanType) => {
   switch (cardFanType) {
     case 2: return getSource(require('../../components/icon-card/assets/fan/deck-1/fan-2.webp'))

@@ -7,7 +7,8 @@ export const coreEnv = {
   API_BASE_URL: 'https://nxtgenapi.pokerbaazi.com',
 
   // Old connector
-  OLD_LOBBY: 'wss://prodmain.pokerbaazi.com',
+  OLD_LOBBY: 'wss://prodmain.pokerbaazi.com/ws/mainLobby',
+  OFC_LOBBY: 'wss://prodmainofc.pokerbaazi.com/ws/mainLobby',
   OLD_TABLE: 'wss://prodcash.pokerbaazi.com',
 
   // My career statistics api end point

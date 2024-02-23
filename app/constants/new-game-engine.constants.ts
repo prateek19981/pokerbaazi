@@ -3,7 +3,8 @@ export const LOBBY_ID = {
   ZOOM_GAME: 11,
   ALL_IN_OR_FOLD: 12,
   TUTORIAL: 0,
-  PRIVATE_TABLE: 4
+  PRIVATE_TABLE: 4,
+  OPEN_FACE: 10,
 }
 
 export enum USER_STATE {

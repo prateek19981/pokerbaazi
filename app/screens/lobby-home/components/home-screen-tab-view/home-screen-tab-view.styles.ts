@@ -36,12 +36,14 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   SelectedText: {
+    marginTop: 4,
     color: colors.palette.blue67,
     fontFamily: fonts.medium,
     fontSize: 14,
   } as TextStyle,
 
   NotSelectedText: {
+    marginTop: 4,
     color: colors.palette.black,
     fontFamily: fonts.medium,
     fontSize: 14
@@ -52,5 +54,13 @@ export const styles = StyleSheet.create({
     paddingVertical: 16,
     alignItems: 'center',
     backgroundColor: colors.palette.greyF7,
+  } as ViewStyle,
+
+  NewTagLottie: {
+    position: 'absolute',
+    top: -18,
+    right: -12,
+    width: 50,
+    height: 50,
   } as ViewStyle,
 })

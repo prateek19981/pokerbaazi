@@ -28,7 +28,7 @@ import { RecordingAnimation } from '../recording-animation/recording-animation'
 import { translate } from '@translate'
 import { MODAL_WIDTH } from '../../../constants'
 import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
-import { GameVariants, SnackbarStatus, ToasterPriority } from '@constants'
+import { GameVariants, LOBBY_ID, SnackbarStatus, ToasterPriority } from '@constants'
 import { Logger } from '@services'
 import { useStores } from '@models'
 import * as RNFS from 'react-native-fs'
@@ -281,6 +281,8 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
     }
   }, [])
 
+  const isNotOFC = store.PokerTables.activeTable.lobbyId !== LOBBY_ID.OPEN_FACE
+
   return (
     <View style={styles.ChatActionContainer}>
       <Animated.View style={[styles.InputContainer, inputContainerStyle]}>
@@ -316,7 +318,7 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
                   value={chatInputText}
                 />
                 <View style={styles.SendMsgIconContainer}>
-                  {!newGameEngine && (
+                  {!newGameEngine && isNotOFC && (
                     <CustomPressable style={[styles.StartRecordButtonContainer, audioButtonContainerStyle]} onPress={checkPermissionAudio}>
                       <ReanimatedCustomImage
                         source={images['image_audio_note']}
@@ -337,16 +339,18 @@ export const ChatActionComponent = memo(forwardRef((props: ChatActionComponentPr
           }
         </View>
       </Animated.View>
-      <Animated.View style={[styles.Row, rowStyle]}>
-        <Icon
-          onPress={toggleActionSheet}
-          style={styles.ChatActionIcon}
-          name={'table-chat'}
-          key={'table-chat'}
-          size={26}
-          color={colors.palette.grey}
-        />
-      </Animated.View>
+      {isNotOFC && (
+        <Animated.View style={[styles.Row, rowStyle]}>
+          <Icon
+            onPress={toggleActionSheet}
+            style={styles.ChatActionIcon}
+            name={'table-chat'}
+            key={'table-chat'}
+            size={26}
+            color={colors.palette.grey}
+          />
+        </Animated.View>
+      )}
     </View>
   )
 

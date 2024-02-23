@@ -3,12 +3,14 @@ import { PokerTableView } from '../../../../models/poker-tables/poker-table-view
 import { PokerTableViewNew } from '../../../../models/poker-tables/poker-table-view-new'
 import { colors } from '@theme'
 import { ACTIVE_AVATAR } from '@constants'
+import { PokerTableViewOFC } from '../../../../models/poker-tables/poker-table-view-ofc'
 
 export interface PlayerInfoData {
   seatId: number
   isOpponent: boolean
   gameAnonymous: boolean
   isAllInFold: boolean
+  isOFC: boolean
   isTourney: boolean
   username: string
   userId: string | number
@@ -86,7 +88,7 @@ export interface GameStatsFiltersDataInterface {
 }
 
 export interface PokerModalUserInfoRef {
-  show: (seatId: number, table: PokerTableView | PokerTableViewNew, lbRank: number) => void
+  show: (seatId: number, table: PokerTableView | PokerTableViewNew | PokerTableViewOFC, lbRank: number) => void
   hide: () => void
 }
 
@@ -95,6 +97,7 @@ export const InitialPlayerInfoData: PlayerInfoData = {
   isOpponent: false,
   gameAnonymous: false,
   isAllInFold: false,
+  isOFC: false,
   isTourney: false,
   newGameEngine: true,
   username: '',

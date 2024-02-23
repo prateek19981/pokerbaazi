@@ -128,7 +128,6 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
           ? <Loader />
           : <FlatList
               data={data}
-              // estimatedItemSize={estimatedItemSize}
               renderItem={renderItem}
               refreshing={isRefreshing}
               onRefresh={onRefresh}
@@ -139,7 +138,6 @@ const GameListComponent: React.FunctionComponent<GameListProps> = (props) => {
               scrollEventThrottle={16}
               contentContainerStyle={styles.FlatList}
               showsVerticalScrollIndicator={false}
-              // getItemType={(item) => item.lobbyId}
             />
       }
     </>

@@ -2,7 +2,7 @@ import React, { memo, useRef } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
-import { CustomFastText, CustomHorizontalList, CustomImage, CustomTouchableOpacity } from '@components'
+import { CustomFastText, CustomHorizontalList, CustomImage, CustomLottieView, CustomTouchableOpacity } from '@components'
 import { useTheme } from '@theme'
 import { deeplinkNavigate, delay, Device } from '@utils'
 import { useStores } from '@models'
@@ -11,6 +11,7 @@ import { IMAGE_HEIGHT, IMAGE_WIDTH, makeStyles } from './all-games.styles'
 import { BlurView } from '@react-native-community/blur'
 import Reanimated, { FadeInDown } from 'react-native-reanimated'
 import { FlatList } from 'react-native-gesture-handler'
+import { Lotties } from '@assets'
 
 export interface AllGamesProps {
   allGamesSections: any[]
@@ -59,7 +60,15 @@ export const AllGamesComponent: React.FunctionComponent<AllGamesProps> = (props)
     }
     return (
       <View key={section.itemsKey} style={styles.SectionContainer}>
-        <CustomFastText style={styles.Text}>{section.mainTitle}</CustomFastText>
+        <View style={styles.TitleContainer}>
+          <CustomFastText style={styles.Text}>{section.mainTitle}</CustomFastText>
+          {section.showNewTag
+            ? <View style={styles.NewTagContainer}>
+                <CustomLottieView source={Lotties.NewTag} style={styles.NewTagLottie} autoPlay={true} loop={true} speed={0.8} />
+              </View>
+            : null
+          }
+        </View>
         <CustomHorizontalList
           data={store.AppConfigStore[section.itemsKey] || []}
           renderItem={({ item }) => renderItem({ item, section }) }

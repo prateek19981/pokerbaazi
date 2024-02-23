@@ -61,6 +61,7 @@ const cashLimitActions = (self) => ({
     try {
       yield Api.putResponsibleGamingData(updatedSelectedValue)
       self.env.lobbyConnector.updateResponsibleGamingData()
+      self.env.lobbyConnectorOFC.updateResponsibleGamingData()
       self.isLoading = false
       Logger.log('self.selectedOption', self.selectedOption)
       self.defaultOption = { ...self.selectedOption }

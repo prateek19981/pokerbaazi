@@ -54,6 +54,7 @@ const appStaticActions = (self: any) => ({
         if (data.freerollList) self.freeRollList = getActiveBanners(data.freerollList)
         if (data.privateTablesList) self.privateTablesList = getActiveBanners(data.privateTablesList)
         if (data.cashGamesList) self.cashGamesList = getActiveBanners(data.cashGamesList)
+        if (data.ofcGamesList) self.ofcGamesList = getActiveBanners(data.ofcGamesList)
         if (data.allinOrFoldList) self.allinOrFoldList = getActiveBanners(data.allinOrFoldList)
         if (data.leaderboardTournamentList) self.leaderboardTournamentList = getActiveBanners(data.leaderboardTournamentList)
         if (data.leaderboardCashList) self.leaderboardCashList = getActiveBanners(data.leaderboardCashList)
@@ -102,6 +103,7 @@ const appStaticActions = (self: any) => ({
         homeBanners.homePrivateTable = getActiveBanners(data.homePrivateTable || self.homeBanners.homePrivateTable || [])
         homeBanners.homeUpcomingTournaments = getActiveBanners(data.homeUpcomingTournaments || self.homeBanners.homeUpcomingTournaments || [])
         homeBanners.homePokerShots = getActiveBanners(data.homePokerShots || self.homeBanners.homePokerShots || [])
+        homeBanners.homeHighlightFeature1 = getActiveBanners(data.homeHighlightFeature1 || self.homeBanners.homeHighlightFeature1 || [])
 
         Object.keys(homeBanners).forEach(bannerCategory => {
           homeBanners[bannerCategory] = getActiveBanners(homeBanners[bannerCategory])
@@ -183,6 +185,7 @@ export const AppConfigData = {
   freeRollList: [],
   privateTablesList: [],
   cashGamesList: [],
+  ofcGamesList: [],
   allinOrFoldList: [],
   leaderboardTournamentList: [],
   leaderboardCashList: [],
@@ -216,6 +219,7 @@ export const AppConfigData = {
     homeUpcomingTournaments: [],
     homePrivateTable: [],
     homePokerShots: [],
+    homeHighlightFeature1: [],
   },
   rafTestimonial: [],
   cashierBanners: [],
@@ -234,6 +238,7 @@ export const AppConfigModel = types
     freeRollList: types.maybe(types.frozen()),
     privateTablesList: types.maybe(types.frozen()),
     cashGamesList: types.maybe(types.frozen()),
+    ofcGamesList: types.maybe(types.frozen()),
     allinOrFoldList: types.maybe(types.frozen()),
     leaderboardTournamentList: types.maybe(types.frozen()),
     leaderboardCashList: types.maybe(types.frozen()),

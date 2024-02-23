@@ -144,7 +144,11 @@ export const Lotties = {
   Bell: { uri: 'bell_lottie.lottie' },
   CoinRupee: { uri: 'coin_rupee.lottie' },
   PokerTvLiveSignal: require('./json/poker-tv-live.json'),
-  MoneyMakerBracelet: require('./json/money-maker-bracelet.json')
+  MoneyMakerBracelet: require('./json/money-maker-bracelet.json'),
+  NewTag: require('./dot-lottie/new-tag.lottie'),
+
+  /** OFC */
+  OFCFantasy: { uri: 'fantasy_lottie.lottie' }
 }
 
 export const getEmojiSource = (lottieId: number, required = false) => {

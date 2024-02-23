@@ -74,10 +74,10 @@
     "coolDownPeriodDepositLimitMessage": "You can only increase the limits for single transaction and transaction counts as you are in cooldown period. You may resume making changes after COOLDOWN_TIME",
     "postCashLimitIncreasedSuccess": "Your cash games table limit was increased successfully",
     "postCashLimitDecreasedSuccess": "Your cash games table limit was decreased successfully",
-    "postOfcLimitIncreasedSuccess": "Your OFC table limit was increased successfully",
-    "postOfcLimitDecreasedSuccess": "Your OFC table limit was decreased successfully",
+    "postOfcLimitIncreasedSuccess": "Your OFP table limit was increased successfully",
+    "postOfcLimitDecreasedSuccess": "Your OFP table limit was decreased successfully",
     "postCashLimitUpdateFailed": "We could not update your cash games table limit. Please try again or contact support",
-    "postOfcLimitUpdateFailed": "We could not update your OFC table limit. Please try again or contact support",
+    "postOfcLimitUpdateFailed": "We could not update your OFP table limit. Please try again or contact support",
     "kycPendingHeader": "KYC Pending",
     "kycPendingMessage": "You need to complete your KYC before you can request for a withdrawal",
     "bankModeCancel": "UNSAVED CHANGES!",
@@ -95,8 +95,8 @@
     "selfExclusionMessage": "Self-exclusion, a feature of our Responsible Gaming will allow you to cool down by taking a break from playing poker for a duration of your choice. During this period, you will be unable to access your PokerBaazi profile. Your time-out will be irreversible for the selected duration",
     "cashLimitHeader": "Cash Limits",
     "cashLimitMessage": "Cash Table Limit is a Responsible Gaming feature which lets you set your maximum stake preference for any cash table. You can play games at your selected maximum stakes, but not at stakes above them.",
-    "ofcLimitHeader": "OFC Limits",
-    "ofcLimitMessage": "OFC Limit is a Responsible Gaming feature which lets you set your maximum stake preference for any OFC table. You can play games at your selected maximum stakes, but not at stakes above them",
+    "ofcLimitHeader": "OFP Limits",
+    "ofcLimitMessage": "OFP Limit is a Responsible Gaming feature which lets you set your maximum stake preference for any OFC table. You can play games at your selected maximum stakes, but not at stakes above them",
     "changePasswordSuccess": "Your password was changed successfully, Please login again to continue",
     "changePasswordFailed": "We could not update your password. Please try again or contact support",
     "changePasswordInvalidCurrentPassword": "Incorrect current password",
@@ -1229,13 +1229,33 @@
     "noConnectionDescription": "Please check your internet connection or connect to wifi"
   },
   "moneyMaker": {
-    "moreBracelets": "MORE BRACELETS TO BE WON"
+    "moreBracelets": "MORE BRACELETS TO BE WON",
+    "errorNetworkPlayingVideoRedirect" : "Connection Error: Unable to load video. Please check your internet connection."
   },
   "facebookPicture":{
     "yourAvatar": "Your Avatar",
     "sync": "Sync Facebook Pic",
-    "useFacebookPic": "Use Facebook Profile Picture", 
+    "useFacebookPic": "Use Facebook Profile Picture",
     "SdkGenericError": "We are presently unable to fetch your details.",
     "ImageModerationGenericError": "We are presently unable to fetch your details."
+  },
+  "ofc": {
+    "ofcRules": "Open Face Poker Rules",
+    "points": "Points",
+    "topRow": "Top Row",
+    "middleRow": "Middle Row",
+    "bottomRow": "Bottom Row",
+    "fantasy": "FANTASY",
+    "handHistory": "Hand History",
+    "handId": "Hand ID",
+    "handSummary": "Hand Summary",
+    "cardTracker": "Card Tracker",
+    "autoReady": "Auto Ready/Buy-in until disconnected",
+    "invalidDragMessage": "You can only place 2 cards",
+    "autoTopUpBuyoutMessage": "Your buy-in was successful",
+    "lessBalance": "Your balance is less than minimum buying amount",
+    "somethingWentWrong": "Something went wrong!",
+    "autoReadyPending": "Auto ready is pending",
+    "cardsRevealingShortly": "Cards will be revealed shortly"
   }
 }

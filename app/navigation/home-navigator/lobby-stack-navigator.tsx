@@ -16,7 +16,6 @@ import {
   BonusModal,
   CashierPaymentPending,
   EnableNotification,
-  IOGEAuthorizationRef,
   MissionsDailyTaskModal,
   OGEAuthorization,
   PersonalisedTargetsBottomModal,
@@ -27,7 +26,7 @@ import {
   VideoHome,
 } from '@components'
 import { colors } from '@theme'
-import { DrawerUpdateUserAvatar, getScreen } from '@screens'
+import { getScreen } from '@screens'
 import { TdsDeductionModal } from '../../screens/tax-ledger-reset/components/tds-deduction-modal/tds-deduction-modal'
 
 const LobbyStack = createNativeStackNavigator()
@@ -103,11 +102,6 @@ const AppModals = observer(() => {
   const { isBiometricVerified } = store.BiometricsStore
 
   const blockerRef = useRef<ScreenBlockerType>(null)
-  const blockerLobbyRef = useRef<IOGEAuthorizationRef>(null)
-
-  const show = useRef(() => blockerLobbyRef.current?.setIsBlockerVisible(true)).current
-
-  const hide = useRef(() => blockerLobbyRef.current?.setIsBlockerVisible(false)).current
 
   useEffect(() => {
     if ((store.isTableOpening || store.CashierStore.practiceGameAutoJoinLoader) && store.lobbyConnector?.isConnected) {
@@ -116,21 +110,6 @@ const AppModals = observer(() => {
       setTimeout(blockerRef.current?.hide, 200)
     }
   }, [store.isTableOpening, store.CashierStore.practiceGameAutoJoinLoader, store.lobbyConnector?.isConnected])
-
-  useEffect(() => {
-    if (store.lobbyConnector) {
-      store.lobbyConnector.on('connected', hide)
-      store.lobbyConnector.on('disconnect', show)
-      store.lobbyConnector.isConnected && hide()
-    }
-
-    return () => {
-      if (store.lobbyConnector) {
-        store.lobbyConnector.off('connected', hide)
-        store.lobbyConnector.off('disconnect', show)
-      }
-    }
-  }, [store.lobbyConnector])
 
   return (
     <>
@@ -143,7 +122,7 @@ const AppModals = observer(() => {
             <UsernameUpdateModal />
             <UsernameUpdateConfirmationModal/>
             <ScreenBlockerNew defaultVisible={false} ref={blockerRef} backgroundColor={store.CashierStore.practiceGameAutoJoinLoader ? colors.palette.blackH90 : colors.palette.black60}/>
-            <OGEAuthorization ref={blockerLobbyRef} />
+            <OGEAuthorization />
             <Screens.PokerSetTables />
             <VideoHome />
             <PersonalisedTargetsMilestoneAchievedModal />
@@ -218,6 +197,8 @@ export const LobbyStackNavigator = !Device.isFull
               <LobbyStack.Screen name="HomePrivateGamesShareTableModal" getComponent={() => getScreen('HomePrivateGamesShareTableModal')} options={styles.baseModalConfig} />
             </>
           )}
+          <LobbyStack.Screen name='HomeOpenFace' getComponent={() => getScreen('HomeOpenFace')} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name='HomeOpenFaceHtp' getComponent={() => getScreen('HomeOpenFaceHtp')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierTdsCertificatePreviewModal" getComponent={() => Screens.CashierTdsCertificatePreviewModal} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="HomeTourneyBlindsModal" getComponent={() => Screens.HomeTourneyBlindsModal} options={styles.baseModalConfig} />
           <LobbyStack.Screen name="HomeTourney" getComponent={() => Screens.HomeTourney} options={styles.mainScreenConfig} />
@@ -324,7 +305,7 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="PokerTvShortsList" getComponent={() => getScreen('PokerTvShortsList')} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PokerTvVideosList" getComponent={() => getScreen('PokerTvVideosList')} options={styles.mainScreenConfig} />
 
-          <LobbyStack.Screen name="MoneyMaker" getComponent={() => Screens.MoneyMaker} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="MoneyMaker" getComponent={() => getScreen('MoneyMaker')} options={styles.mainScreenConfig} />
 
           { /** Storybook for non-release modes */ }
           {StoryBook}

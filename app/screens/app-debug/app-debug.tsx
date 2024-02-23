@@ -337,23 +337,24 @@ export const AppDebug = observer(() => {
       redirectionParams: { redirectionUrl: 'Storybook' }
     },
     {
+      key: 'ofc',
+      type: 'navigation',
+      title: 'OFP',
+      redirectionType: REDIRECTION_TYPE.GAMELISTING,
+      redirectionParams: { gameType: 'OFC' }
+    },
+    {
       key: 'poker-rush',
       type: 'navigation',
       title: 'Poker Rush',
-      onPress: handleOpenPokerRush,
+      redirectionType: REDIRECTION_TYPE.SCREEN,
+      redirectionParams: { redirectionUrl: 'PokerPuzzle' }
     },
     {
       key: 'network-logs',
       type: 'navigation',
       title: 'Network Logs',
       onPress: handleOpenNetworkLogs,
-    },
-    {
-      key: 'poker-shots',
-      type: 'navigation',
-      title: 'PokerShots',
-      redirectionType: REDIRECTION_TYPE.SCREEN,
-      redirectionParams: { redirectionUrl: 'PokerShots' }
     },
     {
       key: 'fantasy-cricket',
@@ -368,13 +369,6 @@ export const AppDebug = observer(() => {
       title: 'Poker School Introduction',
       redirectionType: REDIRECTION_TYPE.SCREEN,
       redirectionParams: { redirectionUrl: 'PokerSchoolIntro' }
-    },
-    {
-      key: 'chat-bot',
-      type: 'navigation',
-      title: 'Chat Bot',
-      redirectionType: REDIRECTION_TYPE.CHAT_BOT,
-      redirectionParams: { redirectionUrl: REDIRECTION_TYPE.CHAT_BOT }
     },
     {
       key: 'interactive-tutorial',

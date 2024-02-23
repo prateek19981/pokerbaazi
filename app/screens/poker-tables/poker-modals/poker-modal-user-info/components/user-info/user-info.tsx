@@ -10,6 +10,7 @@ import { getAvatarIcon, getImage } from '@assets'
 import { FlipInXUp, ZoomIn } from 'react-native-reanimated'
 import { Device } from '@baazi-games/rn-utils-device'
 import { ACTIVE_AVATAR } from '@constants'
+import { PlayerInfoData } from '../../poker-modal-user-info.props'
 
 const VerifiedImage = images.image_blue_tick_verified
 const ContextMenuActionsKYC: Array<ContextMenuAction> = [
@@ -58,18 +59,7 @@ export const getLbRankImage = (lbRank = 0) => {
 interface UserInfoProps {
   onEditAvatar: FunctionType
   onRunMeterPress: FunctionType
-  isOpponent: boolean
-  username: string
-  location: string
-  isKycComplete: number
-  stake: number | string
-  stakeInBB: number | string
-  device: string
-  avatarId: number
-  activeAvatar: ACTIVE_AVATAR
-  avatarExternalImage: string
-  runMeterValue?: number
-  lbRank?: number
+  playerInfoModalData: PlayerInfoData
 }
 
 export const UserInfo = memo((props: UserInfoProps) => {
@@ -79,6 +69,10 @@ export const UserInfo = memo((props: UserInfoProps) => {
   const {
     onEditAvatar,
     onRunMeterPress,
+    playerInfoModalData,
+  } = props
+
+  const {
     isOpponent = false,
     username = '',
     location = '',
@@ -91,12 +85,13 @@ export const UserInfo = memo((props: UserInfoProps) => {
     activeAvatar = ACTIVE_AVATAR.INTERNAL,
     avatarExternalImage = '',
     runMeterValue = 1,
-    lbRank = 0
-  } = props
+    lbRank = 0,
+    isOFC = false
+  } = playerInfoModalData || {}
 
   const displayUsername = username.substring(0, 15)
   const lbRankImage = getLbRankImage(lbRank)
-  const showLbRank = [1, 2, 3].includes(lbRank) && lbRankImage
+  const showLbRank = !isOFC && [1, 2, 3].includes(lbRank) && lbRankImage
   const rankText = showLbRank ? getSuperScript(lbRank) : ''
 
   const ContextMenuActionsLB: Array<ContextMenuAction> = showLbRank ? [
@@ -106,45 +101,55 @@ export const UserInfo = memo((props: UserInfoProps) => {
   return (
     <View style={styles.Container}>
       <View style={styles.UserAvatarInfoContainer}>
-        <CustomTouchableOpacity style={styles.AvatarContainer} activeOpacity={isOpponent ? 1 : 0.6} onPress={!isOpponent ? onEditAvatar : undefined}>
+        <CustomTouchableOpacity
+          style={styles.AvatarContainer}
+          activeOpacity={isOpponent ? 1 : 0.6}
+          onPress={!isOpponent ? onEditAvatar : undefined}
+        >
           <IconAvatar showRing={true} icon={getAvatarIcon(avatarId, store)} activeAvatar={activeAvatar} avatarExternalImage={avatarExternalImage} style={styles.PlayerIconStyle} />
-          {!isOpponent
-            ? <View style={styles.EditAvatarContainer}>
-                <CustomImage source={images['image_edit_avatar']} style={styles.EditAvatar} />
-              </View>
-            : null
-          }
+          {!isOpponent ? (
+            <View style={styles.EditAvatarContainer}>
+              <CustomImage source={images['image_edit_avatar']} style={styles.EditAvatar} />
+            </View>
+          ) : null}
         </CustomTouchableOpacity>
         <View style={styles.UserInfoContainer}>
           <View style={styles.UsernameContainer}>
             <CustomFastText style={styles.UserDetailText}>{displayUsername}</CustomFastText>
-             <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
-              {runMeterValue > -1
-                ? <ReanimatedCustomImage source={getRunMeterImage(runMeterValue)} style={styles.BadgeImage} entering={Device.isIOS ? FlipInXUp : ZoomIn} />
-                : <View style={styles.BadgeImage} />
-              }
-             </CustomTouchableOpacity>
-            {isKycComplete === 1
-              ? <ContextMenu actions={ContextMenuActionsKYC} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
+            {isOFC ? null : (
+              <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
+                {runMeterValue > -1 ? (
+                  <ReanimatedCustomImage
+                    source={getRunMeterImage(runMeterValue)}
+                    style={styles.BadgeImage}
+                    entering={Device.isIOS ? FlipInXUp : ZoomIn}
+                  />
+                ) : (
+                  <View style={styles.BadgeImage} />
+                )}
+              </CustomTouchableOpacity>
+            )}
+            {isKycComplete === 1 ? (
+              <ContextMenu actions={ContextMenuActionsKYC} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
                 <CustomImage source={VerifiedImage} style={styles.BadgeImage} />
               </ContextMenu>
-              : null
-            }
-            {showLbRank
-              ? <ContextMenu actions={ContextMenuActionsLB} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
+            ) : null}
+            {showLbRank ? (
+              <ContextMenu actions={ContextMenuActionsLB} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
                 <CustomImage source={images[lbRankImage]} style={styles.BadgeImage} />
               </ContextMenu>
-              : null
-            }
+            ) : null}
           </View>
           <View style={styles.StakesContainer}>
             <CustomFastText style={[styles.UserDetailText, styles.StakeText]}>{`₹${stake}`}</CustomFastText>
-            <CustomFastText style={[styles.UserDetailText, styles.StakeInBBText]}>{`(${stakeInBB})`}</CustomFastText>
+            {isOFC ? null : <CustomFastText style={[styles.UserDetailText, styles.StakeInBBText]}>{`(${stakeInBB})`}</CustomFastText>}
           </View>
         </View>
       </View>
       <View style={styles.LocationDeviceContainer}>
-        <CustomFastText style={[styles.UserDetailText, styles.UserLocationText]} numberOfLines={1} ellipsizeMode={'tail'}>{location}</CustomFastText>
+        <CustomFastText style={[styles.UserDetailText, styles.UserLocationText]} numberOfLines={1} ellipsizeMode={'tail'}>
+          {location}
+        </CustomFastText>
         <CustomFastText style={styles.DeviceText}>{`Device: ${device}`}</CustomFastText>
       </View>
     </View>

@@ -87,4 +87,23 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     marginVertical: 10,
     marginStart: MARGIN_HORIZONTAL * 2,
   } as ViewStyle,
+
+  TitleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  } as ViewStyle,
+
+  NewTagContainer: {
+    left: -22,
+    height: 0,
+  } as ViewStyle,
+
+  NewTagLottie: {
+    position: 'absolute',
+    left: 0,
+    top: -26,
+    width: 50,
+    height: 50,
+  } as ViewStyle,
+
 })

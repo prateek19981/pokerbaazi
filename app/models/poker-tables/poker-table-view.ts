@@ -78,7 +78,7 @@ const pokerTableModelHooks = (self) => ({
 
   beforeDetach: flow(function*() {
 
-    ErrorHandler.addBreadcrumb(`TableStore::beforeDetach - roomId: ${self.serverAddress}|${self.roomId}}`)
+    ErrorHandler.addBreadcrumb(`TableStore::beforeDetach - roomId: ${self.serverUrl}|${self.roomId}}`)
     self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
     self.c.removeAllListeners('error')
     self.c.removeAllListeners('failed')
@@ -91,7 +91,7 @@ const pokerTableModelHooks = (self) => ({
   }),
 
   initializeConnector: flow(function*() {
-    ErrorHandler.addBreadcrumb(`TableStore::initializeConnector - roomId: ${self.serverAddress}|${self.roomId}}`)
+    ErrorHandler.addBreadcrumb(`TableStore::initializeConnector - roomId: ${self.serverUrl}|${self.roomId}}`)
 
     self.connector = self.env.getTableConnector(
       self.gameType,
@@ -104,7 +104,7 @@ const pokerTableModelHooks = (self) => ({
     )
 
     self.connector.on('connected', () => {
-      ErrorHandler.addBreadcrumb(`TableStore::connected - roomId: ${self.serverAddress}|${self.roomId}}`)
+      ErrorHandler.addBreadcrumb(`TableStore::connected - roomId: ${self.serverUrl}|${self.roomId}}`)
       if (isAlive(self)) {
         self.eventQueueManager.emit('model', 'table-connect', { timestamp: null })
         self.setInitialized(false)
@@ -113,7 +113,7 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('disconnect', (data) => {
-      ErrorHandler.addBreadcrumb(`TableStore::disconnect - roomId: ${self.serverAddress}|${self.roomId}}, data: ${data}`)
+      ErrorHandler.addBreadcrumb(`TableStore::disconnect - roomId: ${self.serverUrl}|${self.roomId}}, data: ${data}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.DISCONNECT)
         self.setInitialized(false)
@@ -124,21 +124,21 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('reconnect_attempt', () => {
-      ErrorHandler.addBreadcrumb(`TableStore::reconnect_attempt - roomId: ${self.serverAddress}|${self.roomId}}`)
+      ErrorHandler.addBreadcrumb(`TableStore::reconnect_attempt - roomId: ${self.serverUrl}|${self.roomId}}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.RECONNECTING)
       }
     })
 
     self.connector.on('reconnect_failed', () => {
-      ErrorHandler.addBreadcrumb(`TableStore::reconnect_failed - roomId: ${self.serverAddress}|${self.roomId}}`)
+      ErrorHandler.addBreadcrumb(`TableStore::reconnect_failed - roomId: ${self.serverUrl}|${self.roomId}}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.CANNOT_CONNECT)
       }
     })
 
     self.connector.on('error', (data) => {
-      ErrorHandler.addBreadcrumb(`TableStore::error - roomId: ${self.serverAddress}|${self.roomId}}, data: ${data}`)
+      ErrorHandler.addBreadcrumb(`TableStore::error - roomId: ${self.serverUrl}|${self.roomId}}, data: ${data}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
@@ -148,7 +148,7 @@ const pokerTableModelHooks = (self) => ({
     })
 
     self.connector.on('connect_error', (data) => {
-      ErrorHandler.addBreadcrumb(`TableStore::connect_error - roomId: ${self.serverAddress}|${self.roomId}}, data: ${data}`)
+      ErrorHandler.addBreadcrumb(`TableStore::connect_error - roomId: ${self.serverUrl}|${self.roomId}}, data: ${data}`)
       if (isAlive(self)) {
         self.setConnectStatus(CONNECT_STATUS.ERROR)
         if (data === CONNECTION_ERROR.INVALID_NAMESPACE) {
@@ -428,6 +428,10 @@ const pokerTableViews = (self) => ({
 
   get isPrivateTable() {
     return self.lobbyId === LOBBY_ID.PRIVATE_TABLE
+  },
+
+  get isOFC() {
+    return self.lobbyId === LOBBY_ID.OPEN_FACE
   },
 
   get isTableAllInFold() {

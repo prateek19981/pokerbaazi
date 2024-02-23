@@ -130,9 +130,10 @@ export const PokerModalSettings = forwardRef((_props: PokerModalSettingsProps, r
   }, [settingsData])
 
   const SettingsTabs = useMemo(() => {
+    const { isOFC } = settingsData?.activeTable || {}
     const tabs = [TAB_ITEMS.BASIC]
     if (showBuyInPreferences) tabs.push(TAB_ITEMS.BUY_IN)
-    tabs.push(TAB_ITEMS.BETTING_OPTIONS)
+    if (!isOFC) tabs.push(TAB_ITEMS.BETTING_OPTIONS)
 
     return (
       <>

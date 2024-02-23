@@ -1,7 +1,7 @@
-import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react'
+import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, View } from 'react-native'
 
-import { TOURNEY_LISTING_SCREENS } from '@constants'
+import { OFC_LISTING_SCREENS, TOURNEY_LISTING_SCREENS } from '@constants'
 import { images } from '@utils'
 import { useStores } from '@models'
 import { observer } from 'mobx-react-lite'
@@ -11,41 +11,63 @@ import { CustomFastText, CustomImage, CustomTouchableOpacity } from '../custom-n
 
 import { styles } from './oge-authorization.styles'
 
-export interface IOGEAuthorizationRef {
-  setIsBlockerVisible: (value: boolean) => void
-}
-
 export interface IOGEAuthorizationProps {
-  ref?: IOGEAuthorizationRef
+  isOFC: boolean
 }
 
 const defaultBlockerMessage = 'Unstable network. Trying to reconnect...'
 const SCREENS = [...TOURNEY_LISTING_SCREENS]
+const OFC_SCREENS = [...OFC_LISTING_SCREENS]
 
-const OGEAuthorizationComponent = observer(forwardRef((props: IOGEAuthorizationProps, ref:Ref<IOGEAuthorizationRef>) => {
+const AuthorizationComponent = observer((props: IOGEAuthorizationProps) => {
 
+  const { isOFC } = props
   const store = useStores()
   const { checkGameSession, ogeLoginError } = store.AuthStore
+  const lobbyConnector = isOFC ? store.lobbyConnectorOFC : store.lobbyConnector
+
+  const screens = isOFC ? OFC_SCREENS : SCREENS
 
   const [isBlockerVisible, setIsBlockerVisible] = useState<boolean>(false)
   const [isRetrying, setIsRetrying] = useState(false)
 
   const onRetry = useRef(async () => {
     setIsRetrying(true)
-    await store.AuthStore.checkSessionAndLocation()
+    if (isOFC) {
+      await store.AuthStore.connectMainOFCLobbyOGE()
+    } else {
+      await store.AuthStore.checkSessionAndLocation()
+    }
     setIsRetrying(false)
   }).current
 
+  const show = useRef(() => setIsBlockerVisible(true)).current
+
+  const hide = useRef(() => setIsBlockerVisible(false)).current
+
   useEffect(() => {
-    if (checkGameSession) {
+    if (checkGameSession && !isOFC) {
       store.AuthStore.checkSessionAndLocation()
     }
   }, [checkGameSession])
 
-  useImperativeHandle(ref, () => ({ setIsBlockerVisible }))
+  useEffect(() => {
+    if (lobbyConnector) {
+      lobbyConnector.on('connected', hide)
+      lobbyConnector.on('disconnect', show)
+      lobbyConnector.isConnected && hide()
+    }
+
+    return () => {
+      if (lobbyConnector) {
+        lobbyConnector.off('connected', hide)
+        lobbyConnector.off('disconnect', show)
+      }
+    }
+  }, [lobbyConnector])
 
   return useMemo(() => {
-    return (isBlockerVisible || ogeLoginError.isError) && SCREENS.includes(store.NavigationState.currentRouteName) ? (
+    return (isBlockerVisible || ogeLoginError.isError) && screens.includes(store.NavigationState.currentRouteName) ? (
       <View style={styles.Container}>
         <View style={styles.LottieTextContainer}>
           <CustomImage source={images.image_no_internet_icon} style={styles.NoConnectionImage} />
@@ -66,6 +88,15 @@ const OGEAuthorizationComponent = observer(forwardRef((props: IOGEAuthorizationP
     ) : null
   }, [isBlockerVisible, store.NavigationState.currentRouteName, ogeLoginError, isRetrying])
 
-}))
+})
+
+export const OGEAuthorizationComponent = () => {
+  return (
+    <>
+      <AuthorizationComponent isOFC={true}/>
+      <AuthorizationComponent isOFC={false}/>
+    </>
+  )
+}
 
 export const OGEAuthorization = memo(OGEAuthorizationComponent)

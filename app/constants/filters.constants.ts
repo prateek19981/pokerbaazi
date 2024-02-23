@@ -11,6 +11,16 @@ export const CASH_GAME_FILTERS = [
   { title: 'FAST', key: 'flash', enabled: false, icon: images.image_filter_fast, iconStyle: { height: 18, width: 18 }, order: 8 }
 ]
 
+export const OPEN_FACE_FILTERS = [
+  { title: 'Regular', key: 'gameTypeRegular', enabled: true, order: 1 },
+  { title: 'Progressive', key: 'gameTypeProgressive', enabled: true, order: 2 },
+  { title: 'Ultimate', key: 'gameTypeUltimate', enabled: true, order: 3 },
+  { title: 'Hide Full', key: 'hideFullTables', enabled: true, order: 4 },
+  { title: 'Low', key: 'blindsLow', enabled: true, order: 5 },
+  { title: 'Mid', key: 'blindsMid', enabled: true, order: 6 },
+  { title: 'High', key: 'blindsHigh', enabled: true, order: 7 },
+]
+
 export const AOF_FILTERS = [
   { title: 'Holdem', key: 'gameTypeTexas', enabled: true, order: 1 },
   { title: 'PLO', key: 'gameTypePlo', enabled: true, order: 2 },

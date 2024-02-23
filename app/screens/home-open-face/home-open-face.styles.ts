@@ -1,168 +1,86 @@
-import { Dimensions, ImageStyle, StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
+import { fonts } from '@theme'
+import { Device } from '@utils'
 
-const { width: viewportWidth, height: viewportHeight } = Dimensions.get('window')
-
-export const styles = StyleSheet.create({
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
   Container: {
-    backgroundColor: colors.palette.greyF2,
+    backgroundColor: colors.screenBackgroundColorHigh,
     flex: 1,
     height: '100%',
-    padding: 0,
+    width: '100%',
   } as ViewStyle,
 
-  ModalContainer: {
-    justifyContent: 'flex-start',
-    zIndex: 10,
+  ListContainer: {
+    flex: 1,
   } as ViewStyle,
 
-  ModalContentContainer: {
-    position: 'absolute',
-    right: -10,
-  } as ViewStyle,
-
-  HeaderCenterCenterButton: {
-    flexDirection: 'row',
-    justifyContent: 'space-around',
+  TableRoundButton: {
+    justifyContent: 'center',
     alignItems: 'center',
+    height: 32,
+    width: 24,
+  },
+
+  IconWallet: {
+    marginRight: 20,
+    marginLeft: 18,
+  },
+
+  IconMore: {
+    marginLeft: 0,
+    marginTop: -2
+  },
+
+  // ----------- DropDown
+  DropDownContainer: {
+    backgroundColor: colors.inverseWhiteBlackColor,
+    shadowColor: colors.palette.shadowColor,
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 4.5,
   } as ViewStyle,
 
-  HeaderTitleText: {
-    fontSize: 16,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    paddingLeft: 4,
-  } as TextStyle,
-
-  HeaderTextTriangle: {
-    marginTop: 6,
-    marginLeft: 3,
-    borderWidth: 5,
-    borderLeftColor: colors.palette.transparent,
-    borderRightColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.transparent,
-    borderTopColor: colors.palette.white,
-  } as TextStyle,
-
-  Triangle: {
-    borderWidth: 6,
-    width: 10,
-    marginLeft: 190,
-    borderTopColor: colors.palette.transparent,
-    borderRightColor: colors.palette.transparent,
-    borderBottomColor: colors.palette.white,
-    borderLeftColor: colors.palette.transparent,
-  } as ViewStyle,
-
-  DropDownParentView: {
-    width: 168,
-    alignSelf: 'flex-end',
-    backgroundColor: colors.palette.white,
-    borderRadius: 4,
-    zIndex: 10000,
-
-    // shadowColor: '#000',
-    // shadowOffset: {
-    //   width: 0,
-    //   height: 2,
-    // },
-    // shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    //
-    // elevation: 4,
-  } as ViewStyle,
-
-  DropDownChildView: {
-    flexDirection: 'row',
+  DropDownContentContainer: {
     justifyContent: 'flex-start',
-    paddingHorizontal: 25,
     paddingVertical: 12,
-    alignItems: 'center',
   } as ViewStyle,
 
-  DropDownIcon: {
+  DropDownItem: {
+    flexDirection: 'row',
     justifyContent: 'flex-start',
+    alignItems: 'center',
+    paddingHorizontal: 15,
+    paddingVertical: 12,
+  } as ViewStyle,
+
+  IconStyle: {
+    color: colors.inverseBlackWhiteColor,
   },
 
   DropDownText: {
     fontSize: 12,
     marginLeft: 10,
     fontFamily: fonts.regular,
+    color: colors.inverseBlackWhiteColor
   } as TextStyle,
 
-  ActionsContainer: {
+  HeaderRightComponentContainer: {
     flexDirection: 'row',
-    justifyContent: 'center',
-    alignItems: 'center',
-    marginRight: -8,
+    justifyContent: 'flex-end',
+    alignItems: 'center'
   } as ViewStyle,
 
-  IconStyle: {
-    height: 32,
-    width: 32,
-    marginHorizontal: 8,
-    justifyContent: 'center',
-    alignItems: 'center',
-  } as ImageStyle,
-
-  CrossIconStyle: {
-    bottom: 40,
-    position: 'absolute',
-    alignSelf: 'center',
+  FlatListFooter: {
+    height: Device.isIOS ? 280 : 420
   },
 
-  FlatListItem: {
-    justifyContent: 'center',
-    alignItems: 'center',
-    flex: 1,
-  } as ViewStyle,
-
-  FlatListView: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    height: 370,
-  } as ViewStyle,
-
-  BlurStyle: {
-    position: 'absolute',
-    top: -30,
-    left: -30,
-    bottom: 0,
-    right: 0,
-    height: viewportHeight + 300,
-    width: viewportWidth + 100,
-  } as ViewStyle,
-
-  NavigationTextNormal: {
-    fontSize: 16,
-    fontFamily: fonts.regular,
-    color: colors.palette.white,
-    marginVertical: 20,
-    textAlign: 'center',
-  } as TextStyle,
-
-  NavigationTextSelected: {
-    fontSize: 20,
-    color: colors.palette.white,
-    marginVertical: 20,
-    textAlign: 'center',
-  } as TextStyle,
-
-  FilterButtonsPanelWrapper: {
-    flex: 1,
-    justifyContent: 'space-between',
-  } as ViewStyle,
-
-  FilterButtonsPanelContainer: {
-    marginVertical: 6,
-    zIndex: 1,
-  } as ViewStyle,
-
-  HitSlop: {
-    top: 4,
-    bottom: 4,
-    left: 4,
-    right: 4,
-  },
+  FreeHowToPlayPoker: {
+    marginTop: 16,
+    height: Device.isIOS ? 280 : 420
+  } as ViewStyle
 
 })

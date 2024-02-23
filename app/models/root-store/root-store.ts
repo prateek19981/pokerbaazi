@@ -65,6 +65,8 @@ import { PokerTvModel } from '../poker-tv-store'
 import { TimerModel } from "../timer"
 import { HomePrivateGamesV2Model } from '../home-private-games-v2'
 
+import { HomeOpenFaceGroupsListModel, HomeOpenFaceTablesListModel } from '../home-open-face'
+
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
 
@@ -90,7 +92,10 @@ const rootStoreProps = {
   HomePrivateGamesStore: types.optional(HomePrivateGamesModel, {}),
   HomePrivateGamesV2Store: types.optional(HomePrivateGamesV2Model, {}),
   HomeCashGamesGroupsStore: types.optional(HomeCashGamesGroupsListModel, {}),
+  HomeOpenFaceGroupsStore: types.optional(HomeOpenFaceGroupsListModel, {}),
   HomeCashGamesTables: types.optional(HomeCashGamesTablesListModel, {}),
+  HomeOpenFaceTables: types.optional(HomeOpenFaceTablesListModel, {}),
+
   HomeTourneysDetails: types.optional(HomeTourneyDetailsModel, {}),
   HomeSitAndGoListStore: types.optional(HomeSitAndGoListModel, {}),
 
@@ -136,6 +141,8 @@ const rootStoreVolatileProps = () => ({
   isAppMinimized: false,
   lobbyConnector: null,
   isLobbyConnected: false,
+  lobbyConnectorOFC: null,
+  isLobbyOfcConnected: false,
   ngeMainLobbyConnector: null,
   isNgeMainLobbyConnected: false,
   ngeLobbyConnector: {},
@@ -156,16 +163,22 @@ const rootAppStateActions = (self: any) => {
     setLobbyConnector: (value: any) => {
       if (self.lobbyConnector !== value) {
         self.lobbyConnector = value
-        self.lobbyConnector.on('connected', () => {
-          self.setLobbyConnected(true)
-        })
-        self.lobbyConnector.on('disconnect', () => {
-          self.setLobbyConnected(false)
-        })
+        self.lobbyConnector.on('connected', () => self.setLobbyConnected(true))
+        self.lobbyConnector.on('disconnect', () => self.setLobbyConnected(false))
       }
     },
     setLobbyConnected: (value: boolean) => {
       if (self.isLobbyConnected !== value) self.isLobbyConnected = value
+    },
+    setLobbyOfcConnector: (value: any) => {
+      if (self.lobbyConnectorOFC !== value) {
+        self.lobbyConnectorOFC = value
+        self.lobbyConnectorOFC.on('connected', () => self.setLobbyOfcConnected(true))
+        self.lobbyConnectorOFC.on('disconnect', () => self.setLobbyOfcConnected(false))
+      }
+    },
+    setLobbyOfcConnected: (value: boolean) => {
+      if (self.isLobbyOfcConnected !== value) self.isLobbyOfcConnected = value
     },
     setIsTableOpening: (value: boolean) => {
       if (self.isTableOpening !== value) self.isTableOpening = value

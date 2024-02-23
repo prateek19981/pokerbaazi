@@ -1,4 +1,5 @@
 import { colors } from '@theme'
+import { getImage } from '@assets'
 
 export const MAX_OPEN_TABLES = 3
 
@@ -18,6 +19,12 @@ export const GameVariantsShort = {
   '18': '6 +',
   '20': '6 PLO',
   '21': 'Super'
+}
+
+export const OFCGameVariants = {
+  '1': 'Regular',
+  '2': 'Progressive',
+  '17': 'Ultimate',
 }
 
 export const GameVariantsCards = {
@@ -66,8 +73,30 @@ export const GameVariantColorPresets = {
   },
 }
 
+export const OFCGameVariantColorPresets = {
+  // 1 - Regular
+  '1': {
+    backgroundColor: colors.palette.blue04,
+  },
+  // 2 - Progressive
+  '2': {
+    backgroundColor: colors.palette.redA80,
+  },
+  // 17 - Ultimate
+  '17': {
+    backgroundColor: colors.palette.green35,
+  }
+}
+
+export enum OFC_VARIANTS {
+  REGULAR = 1,
+  PROGRESSIVE = 2,
+  ULTIMATE = 17
+}
+
 export enum GAME_LIST_TYPE {
   CASH_GAME = 'cashGame',
+  OPEN_FACE = 'openFace',
   PRACTICE_GAME = 'practiceGame',
   FREE_ROLL = 'freeRoll',
   PRIVATE_GAME = 'privateGame',
@@ -91,7 +120,7 @@ export enum LOBBY_TYPE {
   CASH_GAME = 1,
   TOURNEY = 2,
   PRACTICE_GAME = 9,
-  OFC = 10,
+  OPEN_FACE = 10,
   SNG = 3
 }
 
@@ -145,6 +174,12 @@ export enum TOURNEY_TYPE {
   ALL_IN = 14,
 }
 
+export enum SEAT_SHIFT_PROGRESS {
+  DEFAULT= 0,
+  INPROGRESS= 1,
+  COMPLETED=2
+}
+
 export const TOURNEY_TYPE_LABEL = {
   [TOURNEY_TYPE.CASH]: 'NORMAL CASH GAMES',
   [TOURNEY_TYPE.ZOOM]: 'FLASH',
@@ -185,4 +220,30 @@ export const CARD_SUITS = {
   SPADE: 'spade',
   CLUB: 'club',
   DIAMOND: 'diamond'
+}
+
+export const getOFCGameTypeShadow = (fantasyGroupId: number) => {
+  switch (fantasyGroupId) {
+    case 1:
+      return colors.palette.blue47
+    case 2:
+      return colors.palette.redC6B
+    case 17:
+      return colors.palette.green11B2
+    default:
+      return colors.palette.blue47
+  }
+}
+
+export const getOFCGameTypeImage = (fantasyGroupId: number) => {
+  switch (fantasyGroupId) {
+    case 1:
+      return getImage('ofc_game_card_regular')
+    case 2:
+      return getImage('ofc_game_card_progressive')
+    case 17:
+      return getImage('ofc_game_card_ultimate')
+    default:
+      return getImage('ofc_game_card_regular')
+  }
 }

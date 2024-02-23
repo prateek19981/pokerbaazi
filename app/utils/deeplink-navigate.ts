@@ -249,6 +249,8 @@ export const deeplinkNavigate = async (navigation: NavigationType, item: Deeplin
         handleLobbyListingNavigation('HomePrivateGames', item.redirectionParams.extraParams, navigation, replace)
       } else if (item.redirectionParams.gameType === 'SIT_AND_GO') {
         handleLobbyListingNavigation('HomeSitAndGo', item.redirectionParams.extraParams, navigation, replace)
+      } else if (item.redirectionParams.gameType === "OFC") {
+        navigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE, ...item.redirectionParams.extraParams })
       }
     }
   } else if (item.redirectionType === REDIRECTION_TYPE.TOURNAMENT) {

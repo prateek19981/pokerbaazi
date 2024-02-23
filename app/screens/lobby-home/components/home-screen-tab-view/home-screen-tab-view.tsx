@@ -2,10 +2,13 @@ import React, { useRef, useState } from 'react'
 import { View } from 'react-native'
 import Reanimated, { interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 
-import { CustomFastText, CustomTouchable, ReanimatedCarousel, ReanimatedCarouselRef } from '@components'
+import { CustomFastText, CustomLottieView, CustomTouchable, ReanimatedCarousel, ReanimatedCarouselRef } from '@components'
 import { Device } from '@utils'
 
 import { styles, TAB_BAR_HEIGHT, TAB_BAR_MARGIN } from './home-screen-tab-view.styles'
+import { observer } from 'mobx-react-lite'
+import { useStores } from '@models'
+import { Lotties } from '@assets'
 
 interface HomeTabViewProps {
   data: ObjectType
@@ -15,6 +18,14 @@ interface HomeTabViewProps {
 const panGestureHandlerProps = { activeOffsetX: [-10, 10], activeOffsetY: [-1000000, 1000000] }
 const tabBarWidth = Device.screenWidth - TAB_BAR_MARGIN * 2
 const PAGE_WIDTH = Device.screenWidth
+
+const TabNewTag = observer(() => {
+  const store = useStores()
+  if (!store.AppStateStore.homeScreenFocused) {
+    return null
+  }
+  return <CustomLottieView source={Lotties.NewTag} style={styles.NewTagLottie} autoPlay={true} loop={true} speed={0.8} />
+})
 
 const TabTitle = ({ focused, item }) => {
   return <CustomFastText style={focused ? styles.SelectedText : styles.NotSelectedText}>{item.mainTitle}</CustomFastText>
@@ -64,6 +75,7 @@ const CustomHomeTabView = ({ height, tabsData, renderScreen }) => {
             onPress={() => onTabPress(index)}
           >
             <TabTitle focused={index === selectedTabIndex} item={item} />
+            {item.showNewTag ? <TabNewTag /> : null}
           </CustomTouchable>
         ))}
       </View>

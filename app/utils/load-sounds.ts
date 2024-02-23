@@ -32,6 +32,11 @@ export const sounds = {
   bigWinnerPopup: { file: 'big_winner.mp3', title: 'Big Winner', icon: '', count: 1 },
   generic: { file: 'generic.mp3', title: 'Generic Default', icon: '', count: 1 },
   tourneyTheme: { file: 'tourney_theme.mp3', title: 'Tourney Theme', icon: '', count: 1 },
+  ofcSend: { file: 'ofc_send.mp3', title: 'OFC Send', icon: '', count: 1 },
+  ofcSort: { file: 'ofc_sort.mp3', title: 'OFC Send', icon: '', count: 1 },
+  ofcFantasy: { file: 'ofc_fantasy.mp3', title: 'OFC Send', icon: '', count: 1 },
+  ofcDeal: { file: 'ofc_deal.mp3', title: 'OFC Send', icon: '', count: 1 },
+  ofcFoulHand: { file: 'ofc_foul_hand.mp3', title: 'OFC Foul Hand', icon: '', count: 1 },
 }
 
 export type SoundType = keyof typeof sounds

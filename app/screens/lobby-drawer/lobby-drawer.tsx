@@ -1,34 +1,24 @@
 import React, { useRef } from 'react'
-import { Linking, View } from 'react-native'
+import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 import { observer } from 'mobx-react-lite'
 import { ScrollView } from 'react-native-gesture-handler'
 
-import {
-  CustomImage,
-  CustomText,
-  CustomTouchableOpacity,
-  IconAvatar,
-  Icon,
-  SwipeModal,
-  IconFooter,
-  CustomLottieView,
-  CustomView,
-} from '@components'
+import { CustomImage, CustomText, CustomTouchableOpacity, IconAvatar, Icon, SwipeModal, IconFooter, CustomLottieView, CustomView } from '@components'
+import { deeplinkNavigate, Device, PACK_VERSION, images, IS_HERMES, REDIRECTION_TYPE, trackEventCleverTap, TRACK_EVENTS, trackPokerSchoolEvent, trackCustomEventFirebase } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { deeplinkNavigate, Device, PACK_VERSION, images, IS_HERMES, REDIRECTION_TYPE, trackEventCleverTap, TRACK_EVENTS, trackPokerSchoolEvent, trackCustomEventFirebase } from '@utils'
 import { config } from '@config'
 
-import HandHistoryIcon from './assets/hand-history.svg'
-import SettingsIcon from './assets/settings-icon.svg'
+import { ProfileDrawerTile } from '../../components/personalised-targets-profile-drawer-tile'
 
 import { SocialMediaIcons } from './components/social-media-icons'
+import HandHistoryIcon from './assets/hand-history.svg'
+import SettingsIcon from './assets/settings-icon.svg'
+import NewTagLottie from './assets/new-tag-lottie.json'
 
 import { LobbyDrawerProps } from './lobby-drawer.props'
 import { makeStyles } from './lobby-drawer.styles'
-import { ProfileDrawerTile } from '../../components/personalised-targets-profile-drawer-tile'
-import NewTagLottie from './assets/new-tag-lottie.json'
 
 export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
 
@@ -160,12 +150,6 @@ export const LobbyDrawer = observer((props:LobbyDrawerProps) => {
             <CustomTouchableOpacity testID={'lobby-drawer-winners'} style={styles.Button} onPress={() => onPressNavigateToScreen('DrawerWinners')}>
               <Icon name={'footer-winners-inactive'} size={20} style={styles.MenuIconColor} />
               <CustomText style={styles.MenuItemText}>Winners</CustomText>
-            </CustomTouchableOpacity>
-          )}
-          {Device.isFull && (
-            <CustomTouchableOpacity testID={'lobby-drawer-moneymaker'} style={styles.Button} onPress={() => onPressNavigateToScreen('MoneyMaker')}>
-              <Icon name={'money-maker'} size={20} style={styles.MenuIconColor} />
-              <CustomText style={styles.MenuItemText}>The MoneyMaker</CustomText>
             </CustomTouchableOpacity>
           )}
           {Device.isFull && (

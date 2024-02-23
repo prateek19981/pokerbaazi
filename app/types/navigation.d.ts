@@ -70,6 +70,7 @@ type DeeplinkNavigationDataType = {
   image?: string
   imageUri?: string
   mainTitle?: string
+  showNewTag?: boolean
   event?: string
   redirectionParams?: RedirectionParamsType
   height?: number

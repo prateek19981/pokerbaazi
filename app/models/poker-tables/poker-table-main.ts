@@ -11,6 +11,7 @@ import { PokerTableView, PokerTableViewModel } from '../poker-tables/poker-table
 import { PokerTableViewNew, PokerTableViewNewModel } from './poker-table-view-new'
 import { PokerTableViewTutorialModel } from './poker-table-view-tutorial'
 import { SnackbarData } from '../toaster'
+import { PokerTableModelOFC, PokerTableViewOFC } from './poker-table-view-ofc'
 
 interface BetOptionValue {numerator:number, denominator:number}
 
@@ -171,7 +172,12 @@ const PokerTableSettingsModel = types.model({
     muteSpectator: false,
     hideChatBubble: false,
     muteAll: false
-  })
+  }),
+  ofcTheme: types.frozen<PokerTableThemes>({
+    backgroundType: 'classic',
+    backCardType: 'fourColor',
+    frontCardType: 'fourColor'
+  }),
 })
 
 const FORMAT_BALANCE_TOASTER_DATA: SnackbarData = {
@@ -195,6 +201,15 @@ const pokerTableMainActions = (self: ObjectType) => ({
       yield self.env.lobbyConnector.getUserOpenTableList(1)
     } catch (error) {
       ErrorHandler.log(`PokerTableMain::fetchAutoOpenTables - error: ${error}`)
+    }
+  }),
+
+  fetchAutoOpenOFCTables: flow(function*() {
+    try {
+      ErrorHandler.addBreadcrumb(`PokerTableMain::fetchAutoOpenOFCTables`)
+      yield self.env.lobbyConnectorOFC.getUserOpenTableList(1)
+    } catch (error) {
+      ErrorHandler.log(`PokerTableMain::fetchAutoOpenOFCTables - error: ${error}`)
     }
   }),
 
@@ -270,7 +285,11 @@ const pokerTableMainActions = (self: ObjectType) => ({
       let table: TableType
       if (tableInfo.showTutorial) {
         table = PokerTableViewTutorialModel.create(tableInfo)
-      } else {
+      }
+      else if (tableInfo.lobbyId === LOBBY_ID.OPEN_FACE) {
+        table = PokerTableModelOFC.create(tableInfo)
+      }
+      else {
         table = tableInfo.newGameEngine ? PokerTableViewNewModel.create(tableInfo) : PokerTableViewModel.create(tableInfo)
       }
       self.openTables.push(table)
@@ -284,17 +303,28 @@ const pokerTableMainActions = (self: ObjectType) => ({
   joinTable: flow(function*() {
     if (!self.canJoinTables) return null
     if (!self.activeTable) return null
-    const tableInfo = yield self.env.lobbyConnector.getSimilarTable(self.activeTable)
+    const lobbyConnector = self.activeTable.isOFC ? self.env.lobbyConnectorOFC : self.env.lobbyConnector
+    const tableInfo = yield lobbyConnector.getSimilarTable(self.activeTable)
     if (tableInfo?.success && !tableInfo?.data) return null // Sometimes getSimilarTable returns null
     const sameTable = self.openTables.find((table: TableType) => {
       return ((table.roomId === tableInfo.data.roomId) || (table.id === tableInfo.data.id))
     })
     if (sameTable) return null
+
     if (tableInfo?.success && tableInfo?.data) {
-      const table = PokerTableViewModel.create(tableInfo.data)
+      let table : PokerTableView | PokerTableViewOFC
+
+      if (tableInfo.data.lobbyId === LOBBY_ID.OPEN_FACE) {
+        table = PokerTableModelOFC.create(tableInfo.data)
+      }
+      else {
+        table = PokerTableViewModel.create(tableInfo.data)
+      }
+
       self.openTables.push(table)
       return table
     }
+
     return null
   }),
 
@@ -504,8 +534,8 @@ const pokerTableMainViews = (self: ObjectType) => ({
 })
 
 const pokerTableMainProps = {
-  activeTable: types.maybeNull(types.late(() => types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel)))),
-  openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel)),
+  activeTable: types.maybeNull(types.late(() => types.reference(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel, PokerTableModelOFC)))),
+  openTables: types.array(types.union(PokerTableViewModel, PokerTableViewNewModel, PokerTableViewTutorialModel, PokerTableModelOFC)),
 }
 
 const pokerTableMainInstances = () => ({
@@ -554,6 +584,15 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
       activeAvatar,
       avatarExternalImage
     )
+
+    yield self.env.lobbyConnectorOFC.setTableSettings(
+      settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
+      settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
+      avatarId,
+      false,
+      activeAvatar,
+      avatarExternalImage
+    )
     self.env.ngeMainLobbyConnector?.setTableSettings(
       settingOptions[SETTINGS_OPTIONS.muckHand].isSelected,
       settingOptions[SETTINGS_OPTIONS.showHandStrength].isSelected,
@@ -587,6 +626,10 @@ const pokerTableSettingsActions = (self: ObjectType) => ({
 
   setThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string) => {
     self.pokerTableSettings.currentTheme = { backCardType, backgroundType, frontCardType }
+  },
+
+  setOfcThemeSettings: (backgroundType: string, frontCardType: string, backCardType: string) => {
+    self.pokerTableSettings.ofcTheme = { backCardType, backgroundType, frontCardType }
   },
 
   setChatSettings: (key: string) => {

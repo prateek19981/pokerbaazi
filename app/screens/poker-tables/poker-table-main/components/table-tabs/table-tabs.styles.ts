@@ -18,18 +18,19 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: colors.transparent,
     zIndex: 2,
+    marginTop: 3,
   },
 
   PokerTableTabsButtonImage: {
     width: 80,
-    height: 34,
+    height: 40,
     justifyContent: 'center',
     alignItems: 'center',
     marginHorizontal: 2,
+    paddingBottom: 6,
   } as ViewStyle,
 
   PokerTableTabsButtonTitle: {
-    position: 'absolute',
     color: colors.palette.whiteFF,
     fontSize: 12,
     includeFontPadding: false,
@@ -80,9 +81,15 @@ export const styles = StyleSheet.create({
     top: -6,
     right: -6,
     backgroundColor: colors.palette.redCC0,
-    borderRadius: 500,
+    borderRadius: 10,
     justifyContent: 'center',
     alignItems: 'center',
+  } as ViewStyle,
+
+  UserFantasyTurnNotification: {
+    width: 30,
+    top: -8,
+    right: -8,
   } as ViewStyle,
 
   ChipContainer: {
@@ -123,8 +130,8 @@ export const styles = StyleSheet.create({
 
   PokerTableTabsButtonJoinTitle: {
     color: colors.palette.whiteFF,
-    fontSize: 10,
-    fontFamily: fonts.regular,
+    fontSize: 10.5,
+    fontFamily: fonts.medium,
   },
 
   PokerTableTabsButtonJoinIcon: {

@@ -53,6 +53,7 @@ const pokerBreakActions = (self) => ({
       self.isPokerBreakRequestInProgress = true
       yield Api.putResponsibleGamingData(updatedSelectedValue)
       self.env.lobbyConnector.updateResponsibleGamingData()
+      self.env.lobbyConnectorOFC.updateResponsibleGamingData()
       self.isPokerBreakRequestInProgress = false
       self.rootStore.OtpStore.clearOtpData()
       self.rootStore.ToasterStore.showDialog({

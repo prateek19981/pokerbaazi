@@ -6,6 +6,7 @@ enum StoresType {
   AppConfigStore = 'AppConfigStore',
   HomeTourneysListStore = 'HomeTourneysListStore',
   HomeCashGamesGroupsStore = 'HomeCashGamesGroupsStore',
+  HomeOFCGroupsStore = 'HomeOFCGroupsStore',
   HomeSitAndGoListStore = 'HomeSitAndGoListStore',
   CashierStore = 'CashierStore',
   ReferralStore = 'ReferralStore',

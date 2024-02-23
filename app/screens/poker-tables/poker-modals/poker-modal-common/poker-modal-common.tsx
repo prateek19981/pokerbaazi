@@ -1,4 +1,4 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 import { StyleProp, TextStyle, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
@@ -17,8 +17,14 @@ interface PokerModalCommonComponentProps {
   table?: PokerTableView
 }
 
+export interface PokerModalCommonRef {
+  show: (data: any) => void
+  hide: (enableHide?: boolean, exitTable?: boolean) => void
+}
+
 enum MESSAGE_ID {
-  NO_BALANCE = 299
+  NO_BALANCE = 299,
+  NO_BALANCE_OFC = 300
 }
 // TODO - Refactor to make it dynamic for multiple messages and header - by Bhavya
 
@@ -53,7 +59,7 @@ interface ModalData {
   descriptionStyle?: StyleProp<TextStyle>
 }
 
-export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
+export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref: Ref<PokerModalCommonRef>) => {
 
   const store = useStores()
   const navigation = useNavigation()
@@ -80,7 +86,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const setData = useRef((data) => {
 
     const result: ModalData = {
-      buttons: data.id === MESSAGE_ID.NO_BALANCE
+      buttons: [MESSAGE_ID.NO_BALANCE, MESSAGE_ID.NO_BALANCE_OFC].includes(data.id)
         ? [
             { label: Device.isFull ? 'Add Cash' : 'Claim Chips', handler: buyChips },
             { label: 'Leave seat', handler: data.leaveSeatAction }
@@ -102,6 +108,9 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
 
     if (!data.isAllInFold && data.id === MESSAGE_ID.NO_BALANCE) {
       result.buttons.unshift({ label: 'Top-up', handler: data.topUpAction })
+    } else if (data.id === MESSAGE_ID.NO_BALANCE_OFC && data.buyInAction) {
+      result.buttons.unshift({ label: 'Buy-in', handler: data.buyInAction })
+      result.header = 'Rebuy'
     }
 
     if (result) {

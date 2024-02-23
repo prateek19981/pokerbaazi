@@ -128,6 +128,9 @@ export const PokerGameUtils = {
       } else if (gameState?.isZoomGame) {
         screen = 'HomeCashGamesFlash'
         navigationParams.gameListType = GAME_LIST_TYPE.ZOOM_GAME
+      } else if (gameState.isOFC) {
+        // OFC: Add navigation params
+        screen = 'HomeOpenFace'
       } else {
         navigationParams.gameListType = GAME_LIST_TYPE.CASH_GAME
       }
@@ -157,7 +160,9 @@ export const PokerGameUtils = {
           onPress: () => {
             const table = store.PokerTables.activeTable
             const gameState = table?.c?.gameState
-            if (gameState?.isPracticeGame) {
+            if (table.isOFC) {
+              navigation.navigate('HomeOpenFace', { gameListType: GAME_LIST_TYPE.OPEN_FACE, from: 'PokerTable' })
+            } else if (gameState?.isPracticeGame) {
               navigation.navigate('HomePracticeGames', { gameListType: GAME_LIST_TYPE.PRACTICE_GAME, from: 'PokerTable' })
             } else {
               navigation.navigate('HomeCashGames', { gameListType: GAME_LIST_TYPE.CASH_GAME, from: 'PokerTable' })
