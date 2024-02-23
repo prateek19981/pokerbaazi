@@ -1,5 +1,5 @@
 import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { View } from 'react-native'
+import { StyleProp, TextStyle, View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
 
 import { CustomFastText, CustomTouchableOpacity, ModalAnimation, ModalType, SwipeModal } from '@components'
@@ -49,6 +49,8 @@ interface ModalData {
   secondHeaderData?: SecondHeaderData
   buttons?: ButtonData[]
   descriptionAlignment?: TEXT_ALIGNMENT
+  hideOnBackdropPress?: boolean
+  descriptionStyle?: StyleProp<TextStyle>
 }
 
 export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponentProps, ref) => {
@@ -58,9 +60,11 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
   const commonModalRef = useRef(null)
 
   const [modalData, setModalData] = useState<ModalData>(null)
+  const hideOnBackdropClick = useRef<boolean>(true)
 
-  const hide = useRef(() => {
-    commonModalRef.current?.hide()
+  const hide = useRef((enableHide: boolean = false, exitTable: boolean = false) => {
+    if (hideOnBackdropClick.current || enableHide) commonModalRef.current?.hide()
+    if (exitTable) PokerGameUtils.goBackFromTable(navigation, store.PokerTables.activeTable?.c?.gameState)
   }).current
 
   const buyChips = useRef(async () => {
@@ -90,8 +94,11 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
         secondHeader: data.secondHeader || '',
         secondDescription: data.secondDescription || '',
         footerText: data.footerText || ''
-      }
+      },
+      descriptionStyle: data.messageStyle || {}
     }
+
+    hideOnBackdropClick.current = !(data.hideOnBackdropPress === false)
 
     if (!data.isAllInFold && data.id === MESSAGE_ID.NO_BALANCE) {
       result.buttons.unshift({ label: 'Top-up', handler: data.topUpAction })
@@ -108,6 +115,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
 
   const onModalHide = useRef(() => {
     setModalData(null)
+    hideOnBackdropClick.current = true
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
@@ -127,7 +135,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       contentContainerStyle={styles.Container}
       containerStyle={styles.ModalContainer}
       modalStyle={styles.Modal}
-      enableSwipe={true}
+      enableSwipe={hideOnBackdropClick.current}
       modalType={ModalType.REANIMATED}
       inOutAnimation={ModalAnimation.SPRING}
       springConfig={{ mass: 0.45 }}
@@ -135,7 +143,7 @@ export const PokerModalCommon = memo(forwardRef((props: PokerModalCommonComponen
       <View style={styles.Header} >
         <CustomFastText style={styles.HeaderText}>{modalData.header}</CustomFastText>
       </View>
-      <CustomFastText style={[styles.ContentText, { textAlign: modalData.descriptionAlignment }]}>{modalData.description}</CustomFastText>
+      <CustomFastText style={[styles.ContentText, { textAlign: modalData.descriptionAlignment }, modalData.descriptionStyle]}>{modalData.description}</CustomFastText>
       {modalData.secondHeaderData.secondHeader ? <CustomFastText style={styles.SecondHeaderText}>{modalData.secondHeaderData.secondHeader}</CustomFastText> : null}
       {modalData.secondHeaderData.secondDescription ? <CustomFastText style={styles.SecondHeaderContentText}>{modalData.secondHeaderData.secondDescription}</CustomFastText> : null}
       {modalData.secondHeaderData.footerText ? <CustomFastText style={styles.SecondHeaderFooterText}>{modalData.secondHeaderData.footerText}</CustomFastText> : null}

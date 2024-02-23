@@ -6,6 +6,10 @@ export const ACTION_ID = {
   AllIn: 6,
 }
 
+export const SITOUT_MESSAGE_ID = {
+  AutoSitOut: 7,
+}
+
 export enum HAND_RANK {
   HighCard = 'High card',
   Pair = 'One pair',

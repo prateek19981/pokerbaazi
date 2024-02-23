@@ -172,7 +172,7 @@ export const useGameBlocks = (table: PokerTableView, points: PlayerPoints, modal
       <>
         {(Device.isRelease || gameTableComponentsConfig.blockPlayers) && table?.isZoom && <BlockPlayerPlaceholder points={points} ref={blockPlaceholderRef} />}
         <Animated.View ref={blocksRef} style={[styles.Container, blocksContainerStyle]} onLayout={onBlocksLayout}>
-          {(Device.isRelease || gameTableComponentsConfig.blockTimeExtra) && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} />}
+          {(Device.isRelease || gameTableComponentsConfig.blockTimeExtra) && <BlockTimeExtra ref={blocks.timeExtra} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockDetails) && <BlockDetails ref={blocks.details} table={table} />}
           {(Device.isRelease || gameTableComponentsConfig.blockRit) && !gameState?.isTourney && <BlockRit ref={blocks.rit} duration={DURATION_BLOCKS} blocksNotInitialized={blocksNotInitialized}/>}
           {(Device.isRelease || gameTableComponentsConfig.blockOpenCards) && <BlockOpenCards ref={blocks.openCards} blocksNotInitialized={blocksNotInitialized} supportBezel={supportBezel} />}

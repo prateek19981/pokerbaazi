@@ -1,5 +1,5 @@
-import React, { ForwardedRef, forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
-import Animated, { useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
+import React, { ForwardedRef, forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from 'react'
+import Animated, { SharedValue, useAnimatedProps, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { AppState, AppStateStatus, TextInput, TextInputProps, View } from 'react-native'
 import { styles, TIMING_CUTOFF } from './block-timing.styles'
 import { PlayerPoints } from '../../import/use-game-points'
@@ -10,7 +10,7 @@ import { Lotties } from '@assets'
 
 export interface BlockTimingsProps {
   points: PlayerPoints
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>,
 }
 
 export interface BlockTimingsRef {
@@ -80,7 +80,11 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
   })
 
   const hide = useRef(async () => {
-    if (!visibilityRef.current) return
+    /**
+     * TODO: [MANISH] hide everytime, interval time is not getting to 0
+     * and hence not resetting it in some rare scenarios
+     * if (!visibilityRef.current) return
+     */
 
     await isWait()
 
@@ -100,11 +104,15 @@ const BlockTimingsComponent = forwardRef((props: BlockTimingsProps, ref: Forward
     isLock.current = false
   }).current
 
-  const show = useRef(async (seatId: number, milliseconds: number, callback: (value: number) => void) => {
-    if (intervalRef.current !== null && point.seatId === seatId) {
-      return
-    }
-
+  const show = useRef(async (seatId: number, milliseconds: number, callback: (value: number) => void, isPreflopExtraTimer?: boolean) => {
+    /**
+     * TODO: [MANISH] check if there are any issues due to this?
+     * Events are not in sync in time on disconnection,
+     * this intervalReference is not getting reset hence extra timer interval was not being displayed.
+     * if (intervalRef.current !== null && point.seatId === seatId) {
+     *   return
+     * }
+     */
     await isWait()
 
     point.seatId = seatId

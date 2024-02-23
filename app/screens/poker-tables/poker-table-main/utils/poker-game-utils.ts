@@ -2,18 +2,21 @@ import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@consta
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { Alert } from 'react-native'
+import { Alert, ViewStyle } from 'react-native'
 import { SharedComponentsRef } from '../import/use-game-shared-components'
 import { translate } from '@translate'
 import { sfsLoginDetails } from '@services'
 import { colors } from '@theme'
+import { TableInfoButtonInterface, TableInfoDescritptionInterface } from '../../poker-modals'
+import { TimeBankInfoRule1, TimeBankInfoRule2 } from './poker-game-utils-components'
 
 export enum InfoType {
   SUPER_HOLDEM = 'superholdem',
   AOF = 'aof',
+  TIME_BANK = 'timebank',
 }
 
-const SuperHoldemInfoMessages = [
+const SuperHoldemInfoMessages: TableInfoDescritptionInterface[] = [
   {
     image: images['image_super_rule_1'],
     text: translate('pokerTable.superRule1')
@@ -24,7 +27,7 @@ const SuperHoldemInfoMessages = [
   }
 ]
 
-const AofInfoMessages = [
+const AofInfoMessages: TableInfoDescritptionInterface[] = [
   {
     image: images['image_aof_rule_1'],
     text: translate('pokerTable.aofRule1')
@@ -40,6 +43,17 @@ const AofInfoMessages = [
   {
     image: images['image_aof_rule_4'],
     text: translate('pokerTable.aofRule4')
+  }
+]
+
+const TimeBankInfoMessages: TableInfoDescritptionInterface[] = [
+  {
+    image: images['image_time_bank_rule_1'],
+    TextComponent: TimeBankInfoRule1
+  },
+  {
+    image: images['image_time_bank_rule_2'],
+    TextComponent: TimeBankInfoRule2
   }
 ]
 
@@ -214,20 +228,22 @@ export const PokerGameUtils = {
   },
 
   showInfoPopup: (sharedComponents: SharedComponentsRef, isVibrationSelected = false, gameState: any = {}, modals, infoType: InfoType) => {
-    const buttons = []
+    const buttons: TableInfoButtonInterface[] = []
     let note = ''
-    let message = []
+    let description: TableInfoDescritptionInterface[] = []
     let header = ''
     let imageRatio = 1
     let imageWidth = 1
     let imageHeight = 1
     let headerBackground = ''
+    let headerStyle = {}
+    let noteContainerStyle = {}
     if (infoType === InfoType.AOF) {
-      buttons.push({ label: 'Understood', handler: () => sharedComponents?.commonModalTableInfo?.current?.hide(), customStyle: {}, customTextStyle: {} })
+      buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide(), customStyle: {}, customTextStyle: {} })
       const currentUser = gameState?.userSeats?.find((user) => user.username === sfsLoginDetails.username)
       if (currentUser) {
         buttons.push({
-          label: 'Configure Offload Chips\nBehaviour',
+          label: translate('pokerTable.aofConfigure'),
           handler: () => {
             sharedComponents?.commonModalTableInfo?.current?.hide()
             modals?.removeChips?.current?.show()
@@ -241,32 +257,44 @@ export const PokerGameUtils = {
           }
         })
       }
-      message = AofInfoMessages
+      description = AofInfoMessages
       header = translate('pokerTable.aofHeader')
       imageRatio = 3
       imageWidth = 48
       imageHeight = 48
       headerBackground = images['image_aof_header_bg']
     } else if (infoType === InfoType.SUPER_HOLDEM) {
-      buttons.push({ label: 'Understood', handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
+      buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
       note = translate('pokerTable.superNote')
-      message = SuperHoldemInfoMessages
+      description = SuperHoldemInfoMessages
       header = translate('pokerTable.superHoldemHeader')
       imageRatio = 2
       imageWidth = 100
       imageHeight = 70
+    } else if (infoType === InfoType.TIME_BANK) {
+      buttons.push({ label: translate('pokerTable.underStood'), handler: () => sharedComponents?.commonModalTableInfo?.current?.hide() })
+      note = translate('pokerTable.timeBankNote')
+      description = TimeBankInfoMessages
+      header = translate('pokerTable.timeBankHeader')
+      imageRatio = 2
+      imageWidth = 60
+      imageHeight = 71.2
+      headerStyle = { backgroundColor: colors.modalHeaderBackgroundColor } as ViewStyle
+      noteContainerStyle = { marginTop: -16, } as ViewStyle
     }
 
     sharedComponents?.commonModalTableInfo?.current?.show({
       header,
-      message,
+      description,
       buttons,
       note,
       imageRatio,
       imageWidth,
+      loaded: false,
       imageHeight,
       headerBackground,
-      leftAlign: true,
+      headerStyle,
+      noteContainerStyle,
     })
   }
 

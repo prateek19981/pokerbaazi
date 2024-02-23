@@ -181,6 +181,8 @@ export const palette = {
   black: '#1d1d1d',
   black11: '#11242E',
   black13: '#13181A',
+  black181F: '#181F2A',
+  black181: '#181F2D',
   black18: '#182932',
   black1C1: '#1C1207',
   black1616: '#161616',

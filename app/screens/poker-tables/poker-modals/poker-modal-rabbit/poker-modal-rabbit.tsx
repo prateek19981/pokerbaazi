@@ -5,7 +5,6 @@ import { CustomLottieView, CustomText, CustomTouchableOpacity } from '@component
 import { InitialRabbitButtonData, PokerModalRabbitProps, RabbitButtonData } from './poker-modal-rabbit.props'
 import { styles } from './poker-modal-rabbit.styles'
 import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
-import { TRACK_EVENTS } from '@utils'
 import LottieTapToReveal from './assets/tap-to-reveal.json'
 import { View } from 'react-native'
 import { useStores } from '@models'

@@ -79,6 +79,7 @@ export const BottomSheetDialog: React.FunctionComponent<BottomSheetDialogProps> 
     containerStyle,
     style,
     handleIndicatorStyle = {},
+    handleStyle = {},
     contentContainerStyle = {},
     headerStyle = {},
     messageStyle = {},
@@ -143,6 +144,7 @@ export const BottomSheetDialog: React.FunctionComponent<BottomSheetDialogProps> 
         snapPoints={enableDynamicSizing ? [] : memoizedSnapPoints}
         enableDynamicSizing={enableDynamicSizing}
         backdropComponent={renderBackdrop}
+        handleStyle={handleStyle}
         enableContentPanningGesture={enableContentPanningGesture}
         enableOverDrag={enableOverDrag}
         enablePanDownToClose={enablePanDownToClose}

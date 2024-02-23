@@ -43,9 +43,8 @@ export const styles = StyleSheet.create({
   ContentText: {
     color: colors.modalContentAlternateTextColor,
     fontFamily: fonts.regular,
-    fontSize: 12,
+    fontSize: 14,
     textAlign: 'left',
-    marginVertical: 10,
     includeFontPadding: false,
     lineHeight: 20,
   } as TextStyle,
@@ -72,17 +71,18 @@ export const styles = StyleSheet.create({
 
   ContentContainer: {
     flexDirection: 'row',
-    marginHorizontal: 15,
+    marginHorizontal: 16,
     justifyContent: 'space-around',
-    alignItems: 'center',
+    alignItems: 'flex-start',
+    marginVertical: 6,
   } as ViewStyle,
 
   Image: {
-    marginRight: 16
+    marginRight: 16,
   } as ImageStyle,
 
   Description: {
-    marginVertical: 25
+    marginVertical: 12,
   } as ViewStyle,
 
   NoteContainer: {
@@ -103,10 +103,9 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   Note: {
-    color: colors.noteTextColor,
-    fontFamily: fonts.regular,
+    color: colors.palette.white,
+    fontFamily: fonts.medium,
     fontSize: 12,
-    lineHeight: 16,
     flex: 7
   } as TextStyle,
 
@@ -116,5 +115,27 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   } as ViewStyle,
+
+  SubFooterText: {
+    marginBottom: 10,
+    marginHorizontal: 16,
+    color: colors.modalContentAlternateTextColor,
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    textAlign: 'left',
+    includeFontPadding: false,
+    lineHeight: 16,
+  } as TextStyle,
+
+  SubHeaderText: {
+    marginTop: 10,
+    marginHorizontal: 16,
+    color: colors.modalContentAlternateTextColor,
+    fontFamily: fonts.medium,
+    fontSize: 14,
+    textAlign: 'left',
+    includeFontPadding: false,
+    lineHeight: 20,
+  } as TextStyle
 
 })

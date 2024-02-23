@@ -16,6 +16,7 @@ import {
   PokerModalSettings,
   PokerModalStats,
   PokerModalTableInfo,
+  PokerModalTableInfoRef,
   PokerModalTheme,
   PokerModalTopup,
   PokerModalUserInfo,
@@ -54,7 +55,7 @@ export interface SharedComponentsRef {
   desk: MutableRefObject<any>
   background: MutableRefObject<any>
   commonModal: MutableRefObject<any>
-  commonModalTableInfo: MutableRefObject<any>
+  commonModalTableInfo: MutableRefObject<PokerModalTableInfoRef>
   buyIn: MutableRefObject<any>
   personalisedTarget: MutableRefObject<any>
   missions: MutableRefObject<any>
@@ -80,7 +81,7 @@ export const useGameSharedComponents = function() {
     topUpButton: useRef<TableTopUpButtonRef[]>(new Array(3).fill(null)),
     tableTabs: useRef<TableTabsRef>(null),
     commonModal: useRef<Modal>(null),
-    commonModalTableInfo: useRef<Modal>(null),
+    commonModalTableInfo: useRef<PokerModalTableInfoRef>(null),
     buyIn: useRef<Modal>(null),
     desk: useRef(new Array(3).fill(null)),
     background: useRef(new Array(3).fill(null)),

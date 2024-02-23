@@ -692,6 +692,7 @@ export class TableConnector extends BaseConnector {
   takeSeatRequest = (..._) => {}
   setSeatAnimShown = (..._) => {}
   rabbitRunCardsRequest = (..._) => {}
+  preflopExtraTimeRequest = (..._) => {}
 
   private readonly _lobbyConnector: LobbyConnector
   private readonly _gameType: number

@@ -250,6 +250,20 @@ export const AppDebug = observer(() => {
       value: isM0M3User
     },
     {
+      key: 'preflop-extra-timer',
+      type: 'toggle',
+      title: 'Preflop Extra Timer',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
+      key: 'preflop-extra-timer-sheet',
+      type: 'toggle',
+      title: 'Preflop Extra Timer Sheet',
+      onPress: onPressMoM3,
+      value: isM0M3User
+    },
+    {
       key: 'super-holdem-info-popup-count',
       type: 'toggle',
       title: 'Reset Super Holdem Popup',
@@ -595,11 +609,19 @@ export const AppDebug = observer(() => {
     store?.PokerTables?.showRabbitTapEmoji()
   }
 
+  const resetPreflopExtraTimerInfo = () => {
+    store?.PokerTables?.resetPreflopExtraTimerInfoCount()
+  }
+
+  const resetPreflopExtraTimerSheet = () => {
+    store?.PokerTables?.resetPreflopExtraTimerSheetCount()
+  }
+
   const ResetContent = ({ type }) => {
-    if (['aof-info-popup-count', 'rabbit-tap-count', 'super-holdem-info-popup-count'].includes(type)) {
+    if (['aof-info-popup-count', 'rabbit-tap-count', 'preflop-extra-timer', 'preflop-extra-timer-sheet', 'super-holdem-info-popup-count'].includes(type)) {
       return (
         <View style={styles.AppSessionContainer}>
-          <CustomPressable onPress={type === 'aof-info-popup-count' ? resetAofPopUpCount : type === 'rabbit-tap-count' ? resetRabbitTapEmoji : resetSuperHoldemPopUpCount} style={styles.AppSessionSave}>
+          <CustomPressable onPress={type === 'aof-info-popup-count' ? resetAofPopUpCount : type === 'rabbit-tap-count' ? resetRabbitTapEmoji : type === 'preflop-extra-timer' ? resetPreflopExtraTimerInfo : type === 'preflop-extra-timer-sheet' ? resetPreflopExtraTimerSheet : resetSuperHoldemPopUpCount} style={styles.AppSessionSave}>
             <CustomText style={styles.AppSessionSaveText}>Reset</CustomText>
           </CustomPressable>
         </View>
@@ -703,7 +725,7 @@ export const AppDebug = observer(() => {
                   {menuItem.title ? <CustomText style={styles.MenuItemTitle}>{menuItem.title}</CustomText> : null}
                   {menuItem.subTitle ? <CustomText style={styles.MenuItemSubTitle}>{menuItem.subTitle}</CustomText> : null}
                 </View>
-                {['app-session-count', 'aof-info-popup-count', 'rabbit-tap-count', 'super-holdem-info-popup-count', 'flop-flip', 'flop-delay', 'flop-spread', 'turn-flip'].includes(
+                {['app-session-count', 'aof-info-popup-count', 'rabbit-tap-count', 'preflop-extra-timer', 'preflop-extra-timer-sheet', 'super-holdem-info-popup-count', 'flop-flip', 'flop-delay', 'flop-spread', 'turn-flip'].includes(
                   menuItem.key,
                 ) ? (
                   <ResetContent type={menuItem.key} />

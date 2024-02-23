@@ -106,6 +106,8 @@ export async function initStore() {
             throwableUsed: snapshot.throwableUsed,
             recentlyPlayedCashGames: snapshot.recentlyPlayedCashGames,
             rabbitTapEmoji: snapshot.rabbitTapEmoji,
+            preflopExtraTimerInfoCount: snapshot.preflopExtraTimerInfoCount,
+            preflopExtraTimerSheetCount: snapshot.preflopExtraTimerSheetCount,
           }
         }
         Storage.save(`${ROOT_STATE_STORAGE_KEY}.${store}`, save, false)

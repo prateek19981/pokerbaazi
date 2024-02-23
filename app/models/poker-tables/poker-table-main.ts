@@ -474,6 +474,8 @@ const pokerTableModalProps = {
   throwableUsed: types.optional(ThrowableUsedModel, {}),
   recentlyPlayedCashGames: types.array(RecentlyPlayedCashGamesModel),
   rabbitTapEmoji: types.optional(types.boolean, true),
+  preflopExtraTimerInfoCount: types.optional(types.number, 0),
+  preflopExtraTimerSheetCount: types.optional(types.number, 0),
 }
 
 const pokerTableSettingsActions = self => ({
@@ -567,6 +569,22 @@ const pokerTableSettingsActions = self => ({
 
   showRabbitTapEmoji: () => {
     self.rabbitTapEmoji = true
+  },
+
+  incrementPreflopExtraTimerInfoCount: () => {
+    self.preflopExtraTimerInfoCount += 1
+  },
+
+  resetPreflopExtraTimerInfoCount: () => {
+    self.preflopExtraTimerInfoCount = 0
+  },
+
+  incrementPreflopExtraTimerSheetCount: () => {
+    self.preflopExtraTimerSheetCount += 1
+  },
+
+  resetPreflopExtraTimerSheetCount: () => {
+    self.preflopExtraTimerSheetCount = 0
   },
 
   showNewTagOnThrowable: (id) => {

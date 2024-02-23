@@ -75,6 +75,7 @@ function getSpinnerInfo(this: RoomHandler, response: any) {
       timerName: null,
       timerTime: null,
       turnSeatId: null,
+      preflopExtraTime: null,
       availableExtraTime: null,
       flipUser: true
     },
@@ -86,7 +87,8 @@ function getSpinnerInfo(this: RoomHandler, response: any) {
   result.spinnerInfo.timerName = getTimerName.call(this, response)
   result.spinnerInfo.timerTime = this.parseInt(response.turnTime)
   result.spinnerInfo.turnSeatId = this.parseInt(seatId)
-  result.spinnerInfo.availableExtraTime = this.parseInt(response.availableExtraTime)
+  result.spinnerInfo.preflopExtraTime = this.parseInt(response.extraTimePreflop)
+  result.spinnerInfo.availableExtraTime = this.parseInt(response.extraTurnTime)
 
   result.gameHandId = this.parseInt(response.gameHandId)
   result.timestamp = response.timestamp
@@ -133,6 +135,9 @@ async function processUserTurn(this: RoomHandler, response: any) {
       this.fireAnimationEvent('table-player-advance-action-hide', hideState)
       this.fireAnimationEvent('table-player-action-show', userTurnOptions)
       this.fireAnimationEvent('table-player-tab-timer-show', hideState)
+
+      const showPreflopTimer = isCurrentUserTurn && !gameSpinner.isExtraTimer && gameSpinner.spinnerInfo.preflopExtraTime
+      if (showPreflopTimer) this.fireAnimationEvent('table-preflop-extra-timer-show', hideState)
     } else {
       this.fireAnimationEvent('table-player-tab-timer-hide', hideState)
       this.fireAnimationEvent('table-player-action-hide', hideState)
@@ -148,7 +153,12 @@ async function processUserTurn(this: RoomHandler, response: any) {
   }
 }
 
+async function preflopExtraTimeRequest(this: RoomHandler) {
+  this.sendExtensionRequest(TABLE_EVENT.EXTRA_TIME_PREFLOP, null, this.room)
+}
+
 export default {
+  requestMethod: preflopExtraTimeRequest,
   responseHandlers: [
     {
       triggerAction: TABLE_EVENT.USER_TURN,

@@ -617,6 +617,10 @@ export const images = {
   'image_chip_vip': getSource(require('../../screens/drawer-leaderboard/assets/chip-vip.webp')),
   'image_small_cup_3d_icon': getSource(require('../../screens/drawer-leaderboard/assets/trophy-3d.webp')),
 
+  'image_time_bank_rule_1': getSource(require('../../screens/poker-tables/poker-table-view/assets/time-bank-rule-1.webp')),
+  'image_time_bank_rule_2': getSource(require('../../screens/poker-tables/poker-table-view/assets/time-bank-rule-2.webp')),
+  'image_extra_time_button': getSource(require('../../screens/poker-tables/poker-table-view/assets/extra-time-button.webp')),
+  'image_extra_time_button_clicked': getSource(require('../../screens/poker-tables/poker-table-view/assets/extra-time-button-clicked.webp')),
   'image_extra_time': getSource(require('../../screens/poker-tables/poker-table-view/assets/extra-time-icon.png')),
   'show_rank': getSource(require('../../screens/poker-tables/poker-table-view/assets/rank.webp')),
   'show_card_icon': getSource(require('../../screens/poker-tables/poker-table-view/assets/show-card-icon.png')),

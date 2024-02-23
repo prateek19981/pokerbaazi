@@ -1,31 +1,74 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { View } from 'react-native'
+import React, { Ref, forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
+import { StyleProp, TextStyle, View, ViewStyle } from 'react-native'
 
 import { CustomFastText, CustomImage, CustomImageBackground, CustomPressable, ModalType, SwipeModal } from '@components'
 
 import { styles } from './poker-modal-table-info.styles'
 import { ModalAnimation } from '@baazi-games/rn-components-swipe-modal'
 
-interface PokerModalTableInfoComponentProps {
-
+export interface PokerModalTableInfoRef {
+  show: (data: TableInfoDataInterface) => void
+  hide: () => void
 }
 
-const initialModalData = {
+interface PokerModalTableInfoComponentProps {
+  ref: PokerModalTableInfoRef
+}
+
+export interface TableInfoDescritptionInterface {
+  image: any
+  text?: string
+  TextComponent?: any
+}
+
+export interface TableInfoButtonInterface {
+  label: string
+  handler: FunctionType
+  customStyle?: StyleProp<ViewStyle>
+  customTextStyle?: StyleProp<TextStyle>
+  debounceDelay?: number
+}
+
+export interface TableInfoDataInterface {
+  header: string
+  headerStyle?: StyleProp<ViewStyle>
+  description: TableInfoDescritptionInterface[]
+  note?: string
+  noteContainerStyle?: StyleProp<ViewStyle>
+  loaded: boolean
+  buttons: TableInfoButtonInterface[]
+  headerBackground: any
+  imageWidth: number
+  imageHeight: number
+  imageRatio: number
+  subHeaderText?: string
+  subFooterText?: string
+  SubHeaderComponent?: any
+  SubFooterComponent?: any
+}
+
+const initialModalData: TableInfoDataInterface = {
   header: '',
+  headerStyle: {},
   description: [],
   note: '',
+  noteContainerStyle: {},
   loaded: false,
   buttons: [],
   headerBackground: '',
   imageWidth: 50,
   imageHeight: 50,
   imageRatio: 1,
+  subHeaderText: "",
+  subFooterText: "",
+  SubHeaderComponent: null,
+  SubFooterComponent: null,
 }
 
-export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoComponentProps, ref) => {
+export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoComponentProps, ref: Ref<PokerModalTableInfoRef>) => {
 
   const infoModalRef = useRef(null)
-  const [modalData, setModalData] = useState(initialModalData)
+  const [modalData, setModalData] = useState<TableInfoDataInterface>(initialModalData)
 
   const hide = useRef(() => {
     infoModalRef.current?.hide()
@@ -35,27 +78,62 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
     setModalData(initialModalData)
   }).current
 
-  const setData = useRef((data) => {
+  const show = useRef((data: TableInfoDataInterface) => {
     data = {
       header: data.header || 'Info',
-      description: data.message || [],
+      description: data.description || [],
       note: data.note || '',
       headerBackground: data.headerBackground || '',
       buttons: data.buttons?.length ? data.buttons : [{ label: 'Okay', handler: hide }],
       imageWidth: data.imageWidth || 50,
       imageHeight: data.imageHeight || 50,
       imageRatio: data.imageRatio || 1,
-      loaded: true
+      loaded: true,
+      headerStyle: data.headerStyle || {},
+      noteContainerStyle: data.noteContainerStyle || {},
+      subHeaderText: data.subHeaderText || "",
+      subFooterText: data.subFooterText || "",
+      SubHeaderComponent: data.SubHeaderComponent || null,
+      SubFooterComponent: data.SubFooterComponent || null,
     }
 
     setModalData(data)
   }).current
 
-  const show = useRef((data) => {
-    setData(data)
-  }).current
-
   useImperativeHandle(ref, () => ({ show, hide }))
+
+  const SubHeader = () => {
+    if (modalData.SubHeaderComponent) {
+      const SubHeaderComponent = modalData.SubHeaderComponent
+      return <SubHeaderComponent />
+    }
+    else if (modalData.subHeaderText) {
+      return <CustomFastText style={styles.SubHeaderText}>{modalData.subHeaderText}</CustomFastText>
+    }
+    return null
+  }
+
+  const SubFooter = () => {
+    if (modalData.SubFooterComponent) {
+      const SubFooterComponent = modalData.SubFooterComponent
+      return <SubFooterComponent />
+    }
+    else if (modalData.subFooterText) {
+      return <CustomFastText style={styles.SubFooterText}>{modalData.subFooterText}</CustomFastText>
+    }
+    return null
+  }
+
+  const DescriptionComponent = (props: TableInfoDescritptionInterface) => {
+    const { text, image, TextComponent } = props
+
+    return (
+      <View key={text} style={styles.ContentContainer}>
+        <CustomImage source={image} width={modalData.imageWidth} height={modalData.imageHeight} style={styles.Image} resizeMode='contain' />
+        {TextComponent ? <TextComponent /> : <CustomFastText style={[styles.ContentText, { flex: modalData.imageRatio }]} >{text}</CustomFastText>}
+      </View>
+    )
+  }
 
   if (!modalData.loaded) {
     return null
@@ -82,20 +160,19 @@ export const PokerModalTableInfo = memo(forwardRef((props: PokerModalTableInfoCo
           ? <CustomImageBackground source={modalData.headerBackground} style={styles.Header}>
               <CustomFastText style={styles.HeaderText}>{modalData.header}</CustomFastText>
             </CustomImageBackground>
-          : <View style={styles.Header} >
+          : <View style={[styles.Header, modalData.headerStyle]} >
               <CustomFastText style={styles.HeaderText}>{modalData.header}</CustomFastText>
             </View>
         }
+        <SubHeader />
         <View style={styles.Description}>
-          {modalData?.description?.map(({ image, text }) =>
-            <View key={text} style={styles.ContentContainer}>
-              <CustomImage source={image} width={modalData.imageWidth} height={modalData.imageHeight} style={styles.Image} />
-              <CustomFastText style={[styles.ContentText, { flex: modalData.imageRatio }]} >{text}</CustomFastText>
-            </View>
+          {modalData?.description?.map((descriptionItem, index) =>
+            <DescriptionComponent key={`desc-item-${index}-${descriptionItem.text}`} {...descriptionItem} />
           )}
         </View>
+        <SubFooter />
         {modalData?.note
-          ? <View style={styles.NoteContainer}>
+          ? <View style={[styles.NoteContainer, modalData.noteContainerStyle]}>
               <CustomFastText style={styles.NoteHeading}>Note: </CustomFastText>
               <CustomFastText style={styles.Note}>{modalData.note}</CustomFastText>
             </View>

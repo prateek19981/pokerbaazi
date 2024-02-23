@@ -154,7 +154,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
     setIsSharing(true)
     const referralCode = await store.ReferralStore.fetchReferralCode()
     const downloadUrl = referralCode ? await getDownloadUrl(referralCode.referralCode) : 'NA'
-    console.log(store.AppStaticConfigStore.gameTableConfig)
+
     if (WinnerPopupType.BIG_HAND_STRENGTH === winnerPopupType) {
       message = winnerPopupSharingMessages?.big_hand_strength?.replace?.('__HAND_STRENGTH__', handStrength)?.replace?.('__POT_SIZE__', `₹${convertNumberToCommasKLC(potAmount, false, true)}`)?.replace?.('__DOWNLOAD_LINK__', downloadUrl)
     } else if (WinnerPopupType.BIG_POT === winnerPopupType) {

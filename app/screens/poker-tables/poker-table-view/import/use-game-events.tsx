@@ -27,6 +27,7 @@ import { tableBackgrounds, tableDesks } from '../assets'
 import { InfoType, PokerGameUtils } from '../../poker-table-main/utils'
 import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
+import { colors } from '@theme'
 
 export const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
 
@@ -253,10 +254,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       modals.gameMessage?.current?.hide()
     }
 
-    if (params.isAllInFold && params.userSeated && store.AppStateStore.showAofInfoStackPopUp) {
-      store.AppStateStore.updateAoFStackInfoPopUpCount()
-      PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.AOF)
-    }
+    // if (params.isAllInFold && params.userSeated && store.AppStateStore.showAofInfoStackPopUp) {
+    //   store.AppStateStore.updateAoFStackInfoPopUpCount()
+    //   PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.AOF)
+    // }
 
     // const currentUserData = seats.find(user => user.seatId === params.userSeatId)
     currentUserSeatedRef.current = params.userSeated
@@ -600,6 +601,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         ReanimatedUtils.garbageCollection(true)
 
         !gameState?.isZoomGame && blocks.timeExtra?.current?.hide(false)?.catch(onCatch)
+        !gameState?.isZoomGame && blocks.timeExtra?.current?.hidePreflopTimer(false)?.catch(onCatch)
 
         modals.handStrengthMeter.current?.reset()
         modals.hideAllActions()
@@ -631,6 +633,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           store.BuyinModalStore.setBuyInModalData(null)
           modals.findingOpponents?.current?.hide()
           blocks.timeExtra?.current?.hide(false)?.catch(onCatch)
+          blocks.timeExtra?.current?.hidePreflopTimer(false)?.catch(onCatch)
           blocks.dealer?.current?.getByIndex()?.hide(false)?.catch(onCatch)
         }
       } else if (event === 'table-spinner-timing-show') {
@@ -650,7 +653,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           }
 
           const seatId = params.spinnerInfo.turnSeatId
-          const timerTime = params.spinnerInfo.timerTime * 1000
+          const timerTime = (params.isExtraTimer ? params.spinnerInfo.preflopExtraTime || params.spinnerInfo.availableExtraTime : params.spinnerInfo.timerTime) * 1000
+
+          if (selfTimer && params.spinnerInfo.preflopExtraTime && gameState.flopState === 'preFlop')
+            blocks.timeExtra?.current?.setPreflopTimer(params.spinnerInfo.preflopExtraTime)
 
           const callback = selfTimer ? (currentTime: number) => {
             if (currentTime === 5) {
@@ -658,11 +664,19 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             }
             sharedComponents?.tableTabs?.current?.setTabTimer(table.tableIndex, currentTime)
             if (params.isExtraTimer) {
-              blocks.timeExtra?.current?.tick(currentTime)
+              blocks.timeExtra?.current?.hidePreflopTimer(true)
+              if (params.spinnerInfo.preflopExtraTime) {
+                const extraTime = (params.spinnerInfo.availableExtraTime - params.spinnerInfo.preflopExtraTime + currentTime)
+                blocks.timeExtra?.current?.tick(extraTime, currentTime)
+              } else {
+                blocks.timeExtra?.current?.tick(currentTime)
+              }
             }
           } : undefined
 
-          blocks.timing?.current?.show(seatId, timerTime, callback)
+          const isPreflopExtraTimer = gameState.flopState === 'preFlop' && params.spinnerInfo.timerName === 'extraTime' && params.spinnerInfo.timerTime
+          if (gameState.flopState !== 'preFlop') blocks.timeExtra?.current?.hidePreflopTimer(true)
+          blocks.timing?.current?.show(seatId, timerTime, callback, isPreflopExtraTimer)
         } catch (err) {
           onCatch(err)
         }
@@ -681,14 +695,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-player-show') {
         if (params.userSeated) {
           // blocks.commonValues?.current?.setCurrentUserSeated(true)
-          if (table.isTableAllInFold && store.AppStateStore.showAofInfoStackPopUp) {
-            store.AppStateStore.updateAoFStackInfoPopUpCount()
-            PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.AOF)
-          }
-          else if (params.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
-            store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
-            PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.SUPER_HOLDEM)
-          }
+          // if (table.isTableAllInFold && store.AppStateStore.showAofInfoStackPopUp) {
+          //   store.AppStateStore.updateAoFStackInfoPopUpCount()
+          //   PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.AOF)
+          // }
+          // else if (params.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
+          //   store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
+          //   PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.SUPER_HOLDEM)
+          // }
           currentUserSeatedRef.current = true
         }
 
@@ -754,7 +768,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         Promise.all([
           winnerIndex !== -1 && blocks.winner?.current?.getByIndex(winnerIndex)?.hide(shouldAnimate)
         ])?.catch(onCatch)
-
+        // hide the auto sit-out persistent modal when the user is removed from seat
+        modals?.commonMessage?.current?.hide(true)
       } else if (event === 'table-player-init') {
         const seats = params.seats.map(user => {
           const stake = PokerGameUtils.getFormattedGameBalance(user.stake, gameState?.gameBigBlind, table?.isStackBB)
@@ -894,7 +909,16 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-player-extra-timer-show') {
         if (!table.isTutorial) {
           blocks.timeExtra?.current?.show(shouldAnimate, params.availableExtraTime)?.catch(onCatch)
+          if (params.preflopExtraTime) {
+            blocks.timeExtra?.current?.setPreflopTimer(params.preflopExtraTime)?.catch(onCatch)
+          } else {
+            blocks.timeExtra?.current?.hidePreflopTimer(false)
+          }
         }
+      } else if (event === 'table-preflop-extra-timer-show') {
+        if (gameState.flopState === 'preFlop') blocks.timeExtra?.current?.showPreflopTimer(true, params.preflopExtraTimeEnabled)
+      } else if (event === 'table-preflop-extra-timer-hide') {
+        blocks.timeExtra?.current?.hidePreflopTimer(true)
       } else if (event === 'table-player-extra-timer-hide') {
         blocks.timeExtra?.current?.hide(shouldAnimate)?.catch(onCatch)
       } else if (event === 'table-player-update-balance') {
@@ -1324,6 +1348,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-player-action-hide') {
         modals.playerAction?.current?.hide()
         modals.raiseAction?.current?.hide()
+        blocks.timeExtra?.current?.hidePreflopTimer(true)
       } else if (event === 'table-player-advance-action-show') {
         const stake = gameState?.userSeats.find(user => user.seatId === gameState?.userSeatId)?.stake || 0
         if (!gameState?.isSitOut && stake > 0) { // Checking if user has gone all in then do not show advance buttons, this implementation should be shifted to backend
@@ -1404,6 +1429,38 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.reJoin?.current?.show(params.isAutoSitout)
       } else if (event === 'table-rejoin-hide') {
         modals.reJoin?.current?.hide()
+      } else if (event === 'table-rejoin-modal-show') {
+        const joinNowHandler = () => {
+          modals?.commonMessage?.current?.hide(true)
+          if (table?.newGameEngine) {
+            table.reJoinTable()
+          }
+        }
+
+        const exitTableHandler = () => {
+          const activeTable = store.PokerTables.activeTable
+          activeTable?.setTableExiting(true)
+          if (store.PokerTables.openTables?.length <= 1) {
+            modals?.commonMessage?.current?.hide(true, true)
+          }
+          // Added setTimeout so that we navigate first and then exit the table
+          setTimeout(() => {
+            store.PokerTables.exitTable(activeTable, true)
+          }, 60)
+        }
+
+        modals?.commonMessage?.current?.show({
+          header: 'Auto Sit-Out',
+          message: params.message,
+          buttons: [
+            { label: 'Leave & Exit', handler: exitTableHandler, customStyle: { backgroundColor: colors.palette.redAE3 } },
+            { label: 'Join Now', handler: joinNowHandler, customStyle: { backgroundColor: colors.palette.green04 } },
+          ],
+          hideOnBackdropPress: false,
+          messageStyle: { fontSize: 12 }
+        })
+      } else if (event === 'table-rejoin-modal-hide') {
+        modals?.commonMessage?.current?.hide(true)
       } else if (event === 'table-post-blinds-show') {
         if (table.newGameEngine || gameState?.userSeats.length > 2) {
           modals.postBlinds?.current?.show(params)
@@ -1513,10 +1570,14 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
       } else if (event === 'table-user-seated') {
         table.setUserSeated(params.userSeated)
-        if (table.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
-          store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
-          PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.SUPER_HOLDEM)
+        if (!(table.isPLO && table.isTableAllInFold) && params.userSeated && table.newGameEngine && store.PokerTables.preflopExtraTimerSheetCount < store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerMaxSheetCount) {
+          store.PokerTables.incrementPreflopExtraTimerSheetCount()
+          PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.TIME_BANK)
         }
+        // if (table.gameId === GAME_ID.SUPER_HOLD_EM && params.userSeated && store.AppStateStore.showSuperHoldemInfoStackPopUp && !store.AppStateStore.showAofInfoStackPopUp) {
+        //   store.AppStateStore.updateSuperHoldemStackInfoPopUpCount()
+        //   PokerGameUtils.showInfoPopup(sharedComponents, store.PokerTables.isVibrationSelected, gameState, modals, InfoType.SUPER_HOLDEM)
+        // }
       } else if (event === 'table-final-table') {
         const finalTableThemeId = gameState?.finalTableThemeId || 0
         sharedComponents.desk.current[table.roomId]?.setNativeProps({ source: tableDesks[`tourneyDesk${finalTableThemeId}`] })

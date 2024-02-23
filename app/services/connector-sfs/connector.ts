@@ -348,6 +348,7 @@ export class RoomHandler extends SfSBaseConnector {
   removeUserChips = removeUserChips.requestMethod
   rabbitRunCardsRequest = rabbitRunCards.requestMethod
   evChopActionRequest = tableEvChopAction.requestMethod
+  preflopExtraTimeRequest = userTurn.requestMethod
 
   processExtensionResponse() {
     return {

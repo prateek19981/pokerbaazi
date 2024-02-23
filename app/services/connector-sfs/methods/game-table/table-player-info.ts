@@ -4,7 +4,10 @@ import { Logger } from '@baazi-games/rn-services-logger'
 
 function getUserExtraTimer(this: RoomHandler, params:any) {
   if (params?.extraHandTime >= 0) {
-    return params?.extraHandTime
+    return {
+      availableExtraTime: params?.extraHandTime,
+      preflopExtraTime: params?.extraTimePreflop
+    }
   }
   return null
 }
@@ -13,7 +16,10 @@ async function processPlayerInfo(this: RoomHandler, params) {
   try {
     const extraTime: any = { }
 
-    extraTime.availableExtraTime = getUserExtraTimer.call(this, params)
+    const extraTimeInfo = getUserExtraTimer.call(this, params)
+
+    extraTime.availableExtraTime = extraTimeInfo.availableExtraTime
+    extraTime.preflopExtraTime = extraTimeInfo.preflopExtraTime
     extraTime.timestamp = null
 
     if (extraTime.availableExtraTime >= 0) {

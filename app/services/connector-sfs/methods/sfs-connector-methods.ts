@@ -31,6 +31,7 @@ export enum TABLE_EVENT {
   GAME_START = 'game.game_start',
   HOLE_CARDS = 'game.hole_cards',
   USER_TURN = 'game.user_turn',
+  EXTRA_TIME_PREFLOP = 'game.extra_time_preflop',
   DEALER_CARDS = 'game.dealer_cards',
   WINNER_INFO = 'game.winnerInfo',
   CUMULATIVE_WINNER_INFO = 'game.cumulativeWinnerInfo',

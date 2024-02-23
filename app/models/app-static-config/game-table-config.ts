@@ -70,5 +70,7 @@ export const gameTableConfig = {
   tournamentPrizePools: {
     'regular_tournament': 50,
     'freeroll': 15,
-  }
+  },
+  preflopExtraTimerMaxCount: 5,
+  preflopExtraTimerMaxSheetCount: 3,
 }

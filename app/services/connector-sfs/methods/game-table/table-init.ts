@@ -353,6 +353,8 @@ function getSpinnerInfo(this: RoomHandler, params: any) {
     result.spinnerInfo = {
       timerName,
       timerTime: this.parseInt(turnData.turnTime),
+      preflopExtraTime: this.parseInt(turnData.extraTimePreflop),
+      availableExtraTime: this.parseInt(turnData.extraTurnTime),
       turnSeatId: this.parseInt(params.gameInitResponseData.whoseTurnSeatId) - 1,
       flipUser: false,
     }
@@ -447,8 +449,12 @@ function getBetChipsInfo(this: RoomHandler, params: any) {
 }
 
 function getUserExtraTimer(this: RoomHandler, params:any) {
-  if (params.playerInfoResponseData?.extraHandTime >= 0) {
-    return params.playerInfoResponseData?.extraHandTime
+  if (params.playerInfoResponseData?.extraHandTime >= 0 || params.extraTimePreflopResponseData.extraTimerEnabled) {
+    return {
+      availableExtraTime: params.playerInfoResponseData?.extraHandTime,
+      preflopExtraTime: params.playerInfoResponseData?.extraTimePreflop,
+      preflopExtraTimeEnabled: params.extraTimePreflopResponseData.extraTimerEnabled
+    }
   }
   return null
 }
@@ -699,7 +705,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
 
     const turnSeatId = gameSpinner.spinnerInfo?.turnSeatId || null
 
-    const availableExtraTime = getUserExtraTimer.call(this, params)
+    const extraTimeInfo = getUserExtraTimer.call(this, params)
 
     const currentUser = userSeats.seats.find(user => user.seatId === userSeatId)
 
@@ -712,7 +718,9 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
       timestamp: params.timestamp
     }
 
-    extraTime.availableExtraTime = availableExtraTime
+    extraTime.availableExtraTime = extraTimeInfo?.availableExtraTime
+    extraTime.preflopExtraTime = extraTimeInfo?.preflopExtraTime
+    extraTime.preflopExtraTimeEnabled = extraTimeInfo?.preflopExtraTimeEnabled
     extraTime.timestamp = null
 
     gameState.isGameStarted = userSeats.isGameStarted
@@ -852,6 +860,7 @@ async function processTableInit(this:RoomHandler, params, isShiftingTable) {
     // Show/Hide user action
     if (userInGame && !isFolded && !isSitOut && userTurnOptions) {
       this.fireAnimationEvent('table-player-action-show', userTurnOptions)
+      if (extraTime.preflopExtraTime) this.fireAnimationEvent('table-preflop-extra-timer-show', extraTime)
     } else {
       this.fireAnimationEvent('table-player-action-hide', hideActions)
     }
