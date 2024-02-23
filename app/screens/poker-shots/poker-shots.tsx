@@ -1,5 +1,5 @@
 import React, { useMemo, useRef } from 'react'
-import { StatusBar, View } from 'react-native'
+import { View } from 'react-native'
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { observer } from 'mobx-react-lite'
 import WebView from 'react-native-webview'
@@ -36,6 +36,7 @@ export const PokerShots = observer((props:PokerShotsProps) => {
     .replace('__USER_ID__', store.AuthStore.userId)
     .replace('__AUTH_TOKEN__', ApiService.getInstance().getAuthToken())
 
+  console.log({ uri })
   const webViewAnimatedStyle = useAnimatedStyle(() => ({ opacity: isLoaded.value }))
 
   const handleBrowserMessage = async ({ nativeEvent: { data: message } }) => {

@@ -7,7 +7,7 @@ import { CustomImage, CustomLottieView, CustomText, icons, SlideToUnlock, SlideT
 import { animateTiming, Biometrics, BIOMETRICS_RESPONSE, BIOMETRICS_STATUS, images } from '@utils'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { Sentry } from '@services'
+import { ErrorHandler } from '@services'
 
 import { makeStyles } from './authorization-biometrics.styles'
 
@@ -47,7 +47,7 @@ export const AuthorizationBiometrics = observer(() => {
         setIsVisible(false)
       }
     } catch (err) {
-      Sentry.log(`'[BIOMETRICS_ERROR authenticateBiometrics]': ${err}`)
+      ErrorHandler.log(`'[BIOMETRICS_ERROR authenticateBiometrics]': ${err}`)
     }
   }
 

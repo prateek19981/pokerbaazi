@@ -8,7 +8,7 @@ import { useNavigation } from '@react-navigation/native'
 import { PokerRushNavigator } from '@baazi-games/poker-rush'
 
 import { RootStore, useStores } from '@models'
-import { appOpenScript, Device, getTabOptions, hideSplash, mainTabBarListeners, parseBool, schoolTabBarListeners, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
+import { appOpenScript, Device, getTabOptions, hideSplash, mainTabBarListeners, schoolTabBarListeners, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { colors } from '@theme'
 import { ErrorHandler, Sentry } from '@services'
 import * as Screens from '@screens'

@@ -1,20 +1,21 @@
 import React, { memo, useEffect, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { observer } from 'mobx-react-lite'
-import { useStores } from '@models'
-import { styles } from './my-bad-beats.styles'
+import { useNavigation } from '@react-navigation/native'
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
+
 import { CustomImageBackground, CustomLottieView, CustomText, CustomTouchableOpacity, CustomVideo, Icon } from '@components'
+import { images, PLOTLINE_EVENTS, TRACK_EVENTS, trackEventCleverTapWithJustExtraParams, trackPlotlineEvent, parseBool } from '@utils'
+import { useStores } from '@models'
 import { colors } from '@theme'
 import { translate } from '@translate'
-import { images, PLOTLINE_EVENTS, TRACK_EVENTS, trackEventCleverTapWithJustExtraParams, trackPlotlineEvent } from '@utils'
-import { Sentry } from '@baazi-games/rn-services-sentry'
-import { useNavigation } from '@react-navigation/native'
+import { Lotties } from '@assets'
+import { ErrorHandler } from '@services'
+
 import { AnimatedNumberWithImages } from '../animated-numbers-with-images'
 import { GIVEN_NUMBER_IMAGES, RECIEVED_NUMBER_IMAGES } from '../../bad-beat-counter.constants'
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
 import { BadBeatType } from '../bad-beat-hand-list-header/bad-beat-hand-list-header'
-import { Lotties } from '@assets'
-import { parseBool } from '@baazi-games/js-common-utils'
+import { styles } from './my-bad-beats.styles'
 
 interface MyBadBeatProps {}
 
@@ -68,7 +69,7 @@ const MyBadBeatsComponent: React.FC<MyBadBeatProps> = observer(() => {
   }).current
 
   const onError = useRef((err: any) => {
-    Sentry.log(`Bad Beat video error -`, err)
+    ErrorHandler.log(`Bad Beat video error - ${err}`)
     setVideoPlaceholderVisible(true)
   }).current
 

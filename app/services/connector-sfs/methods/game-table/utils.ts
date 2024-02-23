@@ -1,4 +1,4 @@
-import { Sentry } from "@baazi-games/rn-services-sentry"
+import { ErrorHandler } from '@services'
 import { RoomHandler } from "../../connector"
 
 function getCardRank(rank: string) {
@@ -17,7 +17,7 @@ function getCardRank(rank: string) {
   else if (rank === 'king') return 'K'
   else if (rank === 'ace') return 'A'
   else {
-    Sentry.log(`Not found rank in ShowHoleCards: ${JSON.stringify({ rank })}`)
+    ErrorHandler.log(`Not found rank in ShowHoleCards: ${JSON.stringify({ rank })}`)
     return null
   }
 }
@@ -28,7 +28,7 @@ function getCardSuit(this: RoomHandler, suit: string) {
   else if (suit === 'clubs') return 'C'
   else if (suit === 'diamonds') return 'D'
   else {
-    Sentry.log(`Not found suit in ShowHoleCards: ${JSON.stringify({ suit })}`)
+    ErrorHandler.log(`Not found suit in ShowHoleCards: ${JSON.stringify({ suit })}`)
     return null
   }
 }

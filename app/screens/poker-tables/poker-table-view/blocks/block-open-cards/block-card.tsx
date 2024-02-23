@@ -1,11 +1,13 @@
 import React, { forwardRef, useRef, useImperativeHandle, ForwardedRef, Ref, useMemo } from 'react'
 import { StyleProp, ViewStyle } from 'react-native'
-import Animated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolate, cancelAnimation } from 'react-native-reanimated'
-import { cards, DeckType, CardType } from './block-card.assets'
+import Reanimated, { useAnimatedStyle, useSharedValue, interpolate, SharedValue, Extrapolation, cancelAnimation } from 'react-native-reanimated'
+
 import { Device, TOGGLE, RANDOM, AnimationConfig, animateTiming, images } from '@utils'
-import { styles } from './block-card.styles'
 import { CustomImage, ReanimatedCustomImage } from '@components'
-import { Sentry } from '@baazi-games/rn-services-sentry'
+import { ErrorHandler } from '@services'
+
+import { cards, DeckType, CardType } from './block-card.assets'
+import { styles } from './block-card.styles'
 
 const ALL_DECKS = Object.keys(cards) as DeckType[]
 const ALL_CARDS = Object.keys(cards['classic']) as CardType[]
@@ -27,16 +29,7 @@ export enum BlockCardVisibilityAnimationType {
   Right = 'right',
   Bottom = 'bottom',
   Left = 'left',
-  TopReversed = 'top-reversed',
-  RightReversed = 'right-reversed',
-  BottomReversed = 'bottom-reversed',
-  LeftReversed = 'left-reversed',
   Reset = 'reset',
-}
-
-export enum BlockCardFlipAnimationType {
-  Left = 'left',
-  Right = 'right',
 }
 
 export interface BlockCardVars {
@@ -73,7 +66,7 @@ export interface BlockCardProps {
   style?: StyleProp<ViewStyle>
   supportBezel?: boolean
   rit: boolean
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: SharedValue<boolean>,
   ref: Ref<BlockCardRef>
 }
 
@@ -137,7 +130,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
       flipProgress.value,
       [0, 0.5, 0.5, 1],
       [0, -90, 90, 0],
-      Extrapolate.CLAMP,
+      Extrapolation.CLAMP,
     )
     return {
       transform: [{ rotateY: `${rotate}deg` }]
@@ -259,7 +252,7 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
 
     setBezel: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
       if (!supportBezel) {
-        Sentry.log(`openCards setBezel error: Card component does not support bezel animation. Please set supportBezel prop to true.`)
+        ErrorHandler.log(`openCards setBezel error: Card component does not support bezel animation. Please set supportBezel prop to true.`)
         return
       }
 
@@ -286,16 +279,16 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
   }))
 
   return (
-    <Animated.View style={[styles.Container, style, sizeStyle, cardContainerStyle]}>
-      <Animated.View style={[styles.CardSide, cardFlipStyle]}>
+    <Reanimated.View style={[styles.Container, style, sizeStyle, cardContainerStyle]}>
+      <Reanimated.View style={[styles.CardSide, cardFlipStyle]}>
         {cardImageSource && <CustomImage style={[sizeStyle, styles.Backer]} resizeMode={'contain'} ref={cardImageRef} source={cardImageSource} />}
         {supportBezel ? (
-          <Animated.View style={[sizeStyle, styles.Bezel, bezelStyle]}>
+          <Reanimated.View style={[sizeStyle, styles.Bezel, bezelStyle]}>
             <ReanimatedCustomImage style={[sizeStyle, styles.Highlight]} source={images['image_highlight_overlay']} resizeMode="contain" />
-          </Animated.View>
+          </Reanimated.View>
         ) : null}
-      </Animated.View>
-    </Animated.View>
+      </Reanimated.View>
+    </Reanimated.View>
   )
 
 })
