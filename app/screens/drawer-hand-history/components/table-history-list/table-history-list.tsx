@@ -107,6 +107,7 @@ export const TableHistoryList = observer((props: TableHistoryListProps) => {
           isRefreshing={isRefreshing}
           onRefresh={onRefresh}
           onEndReached={onEndReached}
+          onEndReachedThreshold={0.5}
           emptyListTitle={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
           emptyListMessage={translate(`emptyStateMessages.noHandHistoryDrawerAvailableText`)}
         />

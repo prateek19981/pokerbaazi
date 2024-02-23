@@ -96,9 +96,9 @@ export const GamingHistoryModel = types
 
         self.totalRecords[gameType] = totalRecords
         if (increaseOffset) {
-          self.tableHistory[gameType] = [...self.tableHistory[gameType], ...tableList]
+          self.tableHistory = { ...self.tableHistory, [gameType]: [...self.tableHistory[gameType], ...tableList] }
         } else {
-          self.tableHistory[gameType] = tableList
+          self.tableHistory = { ...self.tableHistory, [gameType]: tableList }
         }
       } catch (error) {
         self.rootStore.onApiError({ error, defaultError: 'getTableHistoryFailed', sentryLogText: 'getTableHistory' })
@@ -153,7 +153,7 @@ export const GamingHistoryModel = types
       }
     }),
 
-    resetFilter: (gameType) => {
+    resetFilter: (gameType:string) => {
       self.selectedFilters[gameType] = 'today'
     },
   }))
