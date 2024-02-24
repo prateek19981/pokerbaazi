@@ -263,7 +263,7 @@ export const HomeCashGamesGroupsListModel = types
     })
   }))
   .actions((self) => ({
-    fetch: flow(function* (listType = GAME_LIST_TYPE.CASH_GAME, isRecentlyPlayed = false) {
+    fetch: flow(function* (listType = GAME_LIST_TYPE.CASH_GAME) {
       self.isLoading = true
       self.isFailed = false
       try {
@@ -303,15 +303,17 @@ export const HomeCashGamesGroupsListModel = types
           fetchNGE = true
         }
 
-        if (lobbyId.length && coinTypeId.length) {
+        const { ngeListingEnabled, ogeListingEnabled } = self.rootStore.AppStaticConfigStore.cashGameConfig
+
+        if (ngeListingEnabled && lobbyId.length && coinTypeId.length) {
           fetchListArr.push(new Promise((resolve) => self.fetchNGELobbyList(lobbyId, coinTypeId, listType).then(resolve)))
         }
 
-        if (fetchNGE) {
+        if (ngeListingEnabled && fetchNGE) {
           fetchListArr.push(new Promise((resolve) => self.fetchNGECashGameList(lobbyId, coinTypeId, listType).then(resolve)))
         }
 
-        if (fetchOGE && self.rootStore.isLobbyConnected) {
+        if (ogeListingEnabled && fetchOGE && self.rootStore.isLobbyConnected) {
           fetchListArr.push(new Promise((resolve) => self.fetchOGECashGameList(listType).then(resolve)))
         }
 
