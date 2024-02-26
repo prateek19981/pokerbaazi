@@ -50,7 +50,7 @@ const NormalScreens = [
   'MyBadBeatList',
   'PokerTvHome',
   'PokerTvVideoDetails',
-  'PokerTvVideoListing',
+  'PokerTvSeriesDetails',
   POKER_TV_TABS.pokerTv.name, POKER_TV_TABS.learn.name, // Poker TV
   'Leaderboards',
   'LeaderboardGameDashboard',

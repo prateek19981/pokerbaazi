@@ -62,8 +62,8 @@ const dropDownData = [
   {
     title: 'How to play poker',
     IconName: 'more-about',
-    navigateTo: 'BrowserView',
-    navigationParams: { uri: config.HOW_TO_PLAY_POKER },
+    navigateTo: 'TutorialStartScreen',
+    navigationParams: { },
   },
   {
     title: TOURNAMENT_SCHEDULE,

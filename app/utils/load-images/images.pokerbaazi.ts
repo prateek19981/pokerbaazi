@@ -890,6 +890,8 @@ export const images = {
   'image_poker_tv_tab_icon_focused': getSource(require('../../navigation/poker-tv-navigator/assets/poker-tv-tab-icon-focused.webp')),
   'image_translate_english': getSource(require('../../screens/poker-tv-video-details/assets/translate-english.webp')),
   'image_translate_hindi': getSource(require('../../screens/poker-tv-video-details/assets/translate-hindi.webp')),
+  'image_poker_shorts_play': getSource(require('../../screens/poker-tv-shorts/assets/play.webp')),
+  'image_poker_tv_no_content': getSource(require('../../screens/poker-tv-home/components/poker-tv-empty-list-component/assets/poker-tv-no-content.webp')),
 
   'image_run_meter_very_cold': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/run-meter-very-cold.webp')),
   'image_run_meter_cold': getSource(require('../../screens/poker-tables/poker-modals/poker-modal-user-info/components/bbc/assets/run-meter-cold.webp')),

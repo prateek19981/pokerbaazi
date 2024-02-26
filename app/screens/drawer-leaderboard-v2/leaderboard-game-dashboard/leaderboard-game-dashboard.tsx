@@ -13,6 +13,7 @@ import { LeaderboardListCardScaled } from '../components/leaderboard-list-card-s
 import { useNavigation } from '@react-navigation/native'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { GAME_TILES } from '@constants'
+import { FloatingRedirection } from '../../drawer-leaderboard/leaderboard-components'
 
 export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> = observer((props: LeaderboardGameDashboardProps) => {
   const scrollRef = useRef(null)
@@ -199,6 +200,7 @@ export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> =
           </View>
         )}
       </ScrollView>
+      <FloatingRedirection type={'cash'} animated={true} />
     </>
   )
 })

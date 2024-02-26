@@ -132,8 +132,10 @@ export * from './poker-puzzle'
 
 export * from './poker-tv-home'
 export * from './poker-tv-video-details'
-export * from './poker-tv-video-listing'
-
+export * from './poker-tv-series-details'
+export * from './poker-tv-shorts'
+export * from './poker-tv-shorts-list'
+export * from './poker-tv-videos-list'
 //* ***************************************************************************************
 // APP LAUNCH SCREENS
 export * from './app-launch'

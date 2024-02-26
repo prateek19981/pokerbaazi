@@ -376,7 +376,10 @@ const LobbyStackNavigator = !Device.isFull
           { /** Poker TV */ }
           <LobbyStack.Screen name="PokerTvHome" component={Screens.PokerTvHome} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="PokerTvVideoDetails" component={Screens.PokerTvVideoDetails} options={styles.mainScreenConfig} />
-          <LobbyStack.Screen name="PokerTvVideoListing" component={Screens.PokerTvVideoListing} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvSeriesDetails" component={Screens.PokerTvSeriesDetails} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvShorts" component={Screens.PokerTvShorts} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvShortsList" component={Screens.PokerTvShortsList} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="PokerTvVideosList" component={Screens.PokerTvVideosList} options={styles.mainScreenConfig} />
 
           { /** Storybook for non-release modes */ }
           {!Device.isRelease && store.DebuggerStore.storyBookEnabled ? (

@@ -11,6 +11,7 @@ import { getLeaderboardDetails, getTitle, leaderboardStakeFilters } from '../dra
 import { LeaderboardListProps } from './leaderboard-list.props'
 import { ScrollView, View } from 'react-native'
 import { useNavigation } from '@react-navigation/core'
+import { FloatingRedirection } from '../../drawer-leaderboard/leaderboard-components'
 
 export const LeaderboardList: React.FC<LeaderboardListProps> = observer(
   ({
@@ -114,6 +115,7 @@ export const LeaderboardList: React.FC<LeaderboardListProps> = observer(
           ListEmptyComponent={ListEmptyComponent}
           stickyHeaderIndices={[0]}
         />
+        <FloatingRedirection type={'cash'} animated={true} />
       </>
     )
   },

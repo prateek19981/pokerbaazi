@@ -280,6 +280,17 @@ export const POKER_TV_TABS = {
   }
 }
 
+export const POKER_TV_SERIES_LISTING_TABS = {
+  videos: {
+    name: 'videos',
+    label: 'Videos'
+  },
+  shorts: {
+    name: 'shorts',
+    label: 'Shorts'
+  }
+}
+
 export const BottomTabScreens = [
   'Home', 'Cashier', 'More', 'MyCareerTab', 'PokerShots', POKER_TV_TABS.learn.name, POKER_TV_TABS.pokerTv.name,
   'PokerSchoolPracticeGames', 'PokerSchoolHome', 'PokerSchoolCourses', 'PokerSchoolLearning', 'PokerSchoolFeeds', // School Lobby Screens

@@ -1224,6 +1224,9 @@
     "errorUnderMaintenance": "We're in maintenance mode. Try again in a bit. Thanks for your patience.",
     "errorLanguageSwitch": "Sorry, we're currently streaming in one language only.",
     "errorPlayingVideo": "Video loading failed. Please retry.",
-    "errorNetworkPlayingVideoRedirect" : "Connection Error: Unable to load video. Please check your internet connection."
+    "errorNetworkPlayingVideoRedirect" : "Connection Error: Unable to load video. Please check your internet connection.",
+    "noContentAvailable": "Please refresh the feed in a bit.",
+    "noInternetConnection": "No Internet Connection!",
+    "noConnectionDescription": "Please check your internet connection or connect to wifi"
   }
 }

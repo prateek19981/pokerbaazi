@@ -217,6 +217,16 @@ export const styles = StyleSheet.create({
     backgroundColor: colors.palette.grey1F2,
     borderWidth: 0.5,
   } as ViewStyle,
+  ViewAllShortsContainer: {
+    width: Device.windowWidth * 0.33,
+    height: Device.windowWidth * 0.59,
+    borderRadius: 8,
+    marginRight: 10,
+    overflow: 'hidden',
+    borderColor: colors.palette.grey353,
+    backgroundColor: colors.palette.grey1F2,
+    borderWidth: 0.5,
+  },
 
   VideoContainer: {
     height: 166,

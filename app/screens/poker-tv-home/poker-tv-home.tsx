@@ -21,7 +21,7 @@ export const PokerTvHome = (props: PokerTvHomeProps) => {
 
   return (
     <>
-      <PokerTvTopNavigator getHomeScreenData={ getHomeScreenData} {...props} />
+      <PokerTvTopNavigator getHomeScreenData={getHomeScreenData} {...props} />
     </>
   )
 }

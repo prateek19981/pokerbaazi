@@ -408,6 +408,11 @@ export const TRACK_EVENTS = {
   LANG_CHANGED_POKER_TV: 'lang_changed_poker_tv',
   VIEW_ALL: 'view_all',
   VIDEO_SHARED: 'video_shared',
+  VIDEO_REWATCH: 'video_rewatch',
+  SHORTS_SHARED: 'shorts_shared',
+  SHORTS_VIEWED: 'shorts_viewed',
+  SHORTS_CATEGORY_CLICKED: 'shorts_category_clicked',
+  WATCH_TIME_ENDED: 'watch_time_ended',
 
   // Winner-Popups events
   WINNER_HAND_STRENGTH_POPUP: 'winner_hand_strength_popup',

@@ -11,6 +11,7 @@ import { observer } from 'mobx-react-lite'
 import { useNavigation } from '@react-navigation/native'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { HomeScreenFaq } from '../../lobby-home/components'
+import { FloatingRedirection } from '../../drawer-leaderboard/leaderboard-components'
 
 export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer((props: ObjectType) => {
   const store = useStores()
@@ -28,7 +29,7 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
       store.LeaderboardStore.getLeaderboardWinningLedger(0),
       store.LeaderboardStore.getUserLeaderboardEarningsDetails(),
       store.LeaderboardStore.fetchLeaderboardData(LeaderboardGameType.CashLeaderboard, false),
-      store.LeaderboardStore.fetchMyLeaderboards()
+      store.LeaderboardStore.fetchMyLeaderboards(),
     ])
     setLoading(false)
   }
@@ -65,29 +66,32 @@ export const CashLeaderboardsHome: React.FC<CashLeaderboardHomeProps> = observer
   }
 
   return (
-    <View style={styles.MainContainer}>
-      <ScreenHeader title="Leaderboards" onBackButtonPress={onBackButtonPress}/>
-      <ScrollView contentContainerStyle={styles.Container}>
-        <TwoLineHeader title="Cash Game" subtitle="Leaderboards" containerStyle={styles.headerContainer} />
-        <LeaderboardCarousel isLoading={loading} />
-        {leaderboardGameTypes?.map(({ id, title, subtitle, img, primaryColor, secondaryColor }) => (
-          <GameTile
-            key={id}
-            title={title}
-            subtitle={subtitle}
-            image={img}
-            winnings={totalEarnings}
-            primaryColor={primaryColor}
-            secondaryColor={secondaryColor}
-            isLoading={loading}
-            onPress={() => onPress(id)}
-          />
-        ))}
-        <CustomText style={styles.FaqTitle}>FAQS</CustomText>
-        <View style={styles.FaqContainer}>
-          <HomeScreenFaq faqConfig={leaderboardConfig} faqEventName={TRACK_EVENTS.LEADERBOARD_FAQ_CLICKED} />
-        </View>
-      </ScrollView>
-    </View>
+    <>
+      <View style={styles.MainContainer}>
+        <ScreenHeader title="Leaderboards" onBackButtonPress={onBackButtonPress} />
+        <ScrollView contentContainerStyle={styles.Container}>
+          <TwoLineHeader title="Cash Game" subtitle="Leaderboards" containerStyle={styles.headerContainer} />
+          <LeaderboardCarousel isLoading={loading} />
+          {leaderboardGameTypes?.map(({ id, title, subtitle, img, primaryColor, secondaryColor }) => (
+            <GameTile
+              key={id}
+              title={title}
+              subtitle={subtitle}
+              image={img}
+              winnings={totalEarnings}
+              primaryColor={primaryColor}
+              secondaryColor={secondaryColor}
+              isLoading={loading}
+              onPress={() => onPress(id)}
+            />
+          ))}
+          <CustomText style={styles.FaqTitle}>FAQS</CustomText>
+          <View style={styles.FaqContainer}>
+            <HomeScreenFaq faqConfig={leaderboardConfig} faqEventName={TRACK_EVENTS.LEADERBOARD_FAQ_CLICKED} />
+          </View>
+        </ScrollView>
+      </View>
+      <FloatingRedirection type={'cash'} animated={true} />
+    </>
   )
 })

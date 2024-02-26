@@ -17,6 +17,8 @@ import {
   OverlayHiddenProps,
 } from './video-component.props'
 
+type ViewAllCardType = 'sub-series' | 'videos-horizontal-list' | 'shorts-horizontal-list'
+
 const ShareVideo = memo((props: ShareVideoProps) => {
   return props?.showShare ? (
     <CustomTouchableOpacity style={styles.ShareContainer} onPress={props?.onShare}>
@@ -194,13 +196,15 @@ export const VideoComponent = (props: VideoComponentProps) => {
   )
 }
 
-export const ViewAllCard = ({ type = 'videos-horizontal-list', onViewAllPress } : { type: 'sub-series' | 'videos-horizontal-list', onViewAllPress: FunctionType }) => {
-  const ContainerStyle = (type: 'sub-series' | 'videos-horizontal-list') => {
+export const ViewAllCard = ({ type = 'videos-horizontal-list', onViewAllPress } : { type: ViewAllCardType, onViewAllPress: FunctionType }) => {
+  const ContainerStyle = (type: ViewAllCardType) => {
     switch (type) {
       case 'sub-series':
         return styles.ViewAllSubSeriesContainer
       case 'videos-horizontal-list':
         return styles.ViewAllVideoContainer
+      case 'shorts-horizontal-list':
+        return styles.ViewAllShortsContainer
       default:
         return styles.ViewAllVideoContainer
     }

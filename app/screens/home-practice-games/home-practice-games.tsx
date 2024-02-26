@@ -50,8 +50,8 @@ const dropDownData = [
   {
     title: 'How to play poker',
     IconName: 'more-about',
-    navigateTo: 'BrowserView',
-    navigationParams: { uri: config.HOW_TO_PLAY_POKER }
+    navigateTo: "TutorialStartScreen",
+    navigationParams: { }
   },
 ]
 
@@ -59,8 +59,8 @@ const dropDownDataFree = [
   {
     title: 'How to play poker',
     IconName: 'more-about',
-    navigateTo: 'BrowserView',
-    navigationParams: { uri: config.HOW_TO_PLAY_POKER, title: 'How To Play Poker' }
+    navigateTo: "TutorialStartScreen",
+    navigationParams: { }
   },
   {
     title: 'My Profile',

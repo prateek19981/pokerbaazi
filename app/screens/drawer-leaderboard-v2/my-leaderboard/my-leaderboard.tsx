@@ -15,6 +15,7 @@ import { LeaderboardActiveListCard } from '../components/leaderboard-active-list
 import { useNavigation } from '@react-navigation/core'
 import { Device, TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { HOME_LEADERBOARD_BANNER } from '@constants'
+import { FloatingRedirection } from '../../drawer-leaderboard/leaderboard-components'
 
 const FILTER_HEIGHT = 32
 const FILTER_WIDTH = 100
@@ -221,6 +222,7 @@ export const MyLeaderboard: React.FC<MyLeaderboardProps> = observer(({ route }) 
           bounces={false}
         />
       )}
+      <FloatingRedirection type={'cash'} animated={true} />
     </>
   )
 })

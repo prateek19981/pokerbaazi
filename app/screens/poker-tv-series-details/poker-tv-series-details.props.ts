@@ -1,4 +1,4 @@
-export interface PokerTvVideoListingProps {
+export interface PokerTvSeriesDetailsProps {
     route: {
         params: CategoryItem
     }

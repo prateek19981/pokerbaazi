@@ -1,8 +1,6 @@
-import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
-import { colors, fonts } from '@theme'
+import { StyleSheet, ViewStyle } from 'react-native'
+import { colors } from '@theme'
 import { BottomTabNavigationOptions } from '@react-navigation/bottom-tabs'
-import { HEADER_HEIGHT } from '@components'
-import { Device } from '@baazi-games/rn-utils-device'
 
 export const styles = StyleSheet.create({
   SceneContainerStyle: {

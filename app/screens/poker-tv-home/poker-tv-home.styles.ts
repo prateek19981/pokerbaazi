@@ -1,29 +1,19 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { Device } from '@utils'
-import { colors, fonts } from '@theme'
+import { colors } from '@theme'
 import { HEADER_HEIGHT } from '@components'
 
 export const styles = StyleSheet.create({
   Container: {
     height: 30,
     width: 30,
-  },
-  HeaderStyle: { backgroundColor: colors.palette.black00, height: Device.statusBarHeight },
-  Loader: { backgroundColor: colors.palette.blue01F, flex: 1, alignItems: 'center', justifyContent: 'center' },
+  } as ViewStyle,
+  HeaderStyle: { backgroundColor: colors.palette.black00, height: Device.statusBarHeight } as ViewStyle,
+  Loader: { backgroundColor: colors.palette.blue01F, flex: 1, alignItems: 'center', justifyContent: 'center' } as ViewStyle,
   FlatList: {
     flex: 1,
     backgroundColor: colors.palette.blue01F,
-    paddingTop: HEADER_HEIGHT,
   } as ViewStyle,
-  ErrorDetail: {
-    fontSize: 24,
-    color: colors.palette.white,
-    fontFamily: fonts.bold,
-  },
-  ErrorContainer: {
-    alignSelf: 'center',
-    marginTop: 200,
-  },
 
   TranslateButtonContainer: {
     position: 'absolute',
@@ -48,10 +38,11 @@ export const styles = StyleSheet.create({
   } as TextStyle,
 
   PaddingBottom: {
-    paddingBottom: 200,
-  },
+    paddingBottom: Device.windowHeight * 0.1,
+    paddingTop: HEADER_HEIGHT,
+  } as ViewStyle,
 
   SectionContainerStyle: {
     marginBottom: 12,
-  },
+  } as ViewStyle,
 })
