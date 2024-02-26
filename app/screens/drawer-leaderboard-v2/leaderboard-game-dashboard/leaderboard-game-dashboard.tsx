@@ -100,7 +100,7 @@ export const LeaderboardGameDashboard: React.FC<LeaderboardGameDashboardProps> =
           <Filter
             defaultFilter={selectedStake}
             filterItemStyle={styles.FilterItem}
-            filters={leaderboardStakeFilters}
+            filters={leaderboardStakeFilters(gameType)}
             onFilterChange={onFilterChange}
             ref={scrollRef}
           />

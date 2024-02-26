@@ -14,12 +14,20 @@ export const STAKE_TYPES = {
   VIP: 'vip',
 }
 
-export const STAKE_GROUPS = {
+export const TEXAS_STAKE_GROUPS = {
   [STAKE_TYPES.MICRO]: ["2/5", "5/10"],
   [STAKE_TYPES.LOW]: ["10/25", "25/50"],
   [STAKE_TYPES.MID]: ["50/100", "100/200"],
   [STAKE_TYPES.HIGH]: ["250/500"],
-  [STAKE_TYPES.VIP]: ["500/1000"],
+  [STAKE_TYPES.VIP]: ["500/1k"],
+}
+
+export const PLO_STAKE_GROUPS = {
+  [STAKE_TYPES.MICRO]: ["2/5", "5/10"],
+  [STAKE_TYPES.LOW]: ["10/25", "25/50"],
+  [STAKE_TYPES.MID]: ["50/100", "100/200"],
+  [STAKE_TYPES.HIGH]: ["250/500"],
+  [STAKE_TYPES.VIP]: ["500/1k", "1k/2k"],
 }
 
 export enum GAME_VARIANT {

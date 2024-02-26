@@ -92,7 +92,7 @@ export const LeaderboardList: React.FC<LeaderboardListProps> = observer(
             <Filter
               defaultFilter={selectedStake}
               filterItemStyle={styles.FilterItem}
-              filters={leaderboardStakeFilters}
+              filters={leaderboardStakeFilters(gameType)}
               onFilterChange={onFilterChange}
             />
           </ScrollView>
