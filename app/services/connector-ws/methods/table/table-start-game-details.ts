@@ -140,6 +140,9 @@ function getUserSeatInfo(this: TableConnector, response: any) {
     const userInfo: any = Object.values(details)
     for (const user of userInfo) {
       const seatId = this.parseInt(user.tableIndex)
+      // We're getting wrong values for isKYCComplete in the details object and the correct values in cloneDetails
+      // Need to be fixed from backend later. For now, fetching isKYCComplete from cloneDetails
+      const cloneUser: any = Object.values(source.cloneDetails).filter((clone: any) => clone?.userId === user.userId)
 
       if (seatId === -1) continue // Server send us spectator data also, so not considering spectator data
 
@@ -161,7 +164,7 @@ function getUserSeatInfo(this: TableConnector, response: any) {
         location,
         state,
         cards,
-        isKycComplete: user.isKYCComplete ? 1 : 0
+        isKycComplete: cloneUser[0].isKYCComplete ? 1 : 0
       })
     }
   }
