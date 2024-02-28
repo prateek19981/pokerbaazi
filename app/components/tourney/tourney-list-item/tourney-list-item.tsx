@@ -1,15 +1,7 @@
 import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
-import {
-  appendTextForSingular,
-  convertNumberToCommasKLC, Device,
-  getDate,
-  getDateDiffInMilliseconds,
-  getSuperScript,
-  getTime,
-  images,
-} from '@utils'
+import { appendTextForSingular, convertNumberToCommasKLC, Device, getDate, getDateDiffInMilliseconds, getTime, images } from '@utils'
 import { translate } from '@translate'
 import { TOURNEY_LIST_STATUS, TourneyListPresets, TourneyListPresetsDark } from '@constants'
 import { useTheme } from '@theme'
@@ -25,6 +17,7 @@ import {
 
 import { TourneyListItemProps } from './tourney-list-item.props'
 import { makeStyles, TOURNEY_CARD_TOP_HEIGHT } from './tourney-list-item.styles'
+import { BottomContainerData, FeaturedIcon } from './components'
 
 const tournamentCardIconUris = {
   1: images['image_tournament_icon'],
@@ -40,86 +33,6 @@ const getTourneyIcon = (tourney) => {
   else if (tourney.timerTournament) return 5
   else if (tourney.parentTournamentId !== 0) return 2
   return 1
-}
-
-const FeaturedIcon = (props:any) => {
-  const { styles } = props
-
-  return (
-    <View style={styles.FeaturedContainer}>
-      <View style={styles.RibbonLower} />
-      <CustomImage source={images['image_ribbon_upper']} style={styles.RibbonUpper}/>
-      <CustomFastText style={styles.FeaturedText}>{translate('tourney.featured')}</CustomFastText>
-    </View>
-  )
-}
-
-const FirstPrizeAmount = (props:any) => {
-  const { styles, firstRankPrize } = props
-  if (!firstRankPrize) {
-    return null
-  }
-  return (
-    <>
-      <CustomImage style={styles.FirstPrizeIcon} source={images['image_first_position_win']} />
-      <CustomFastText style={styles.FirstPrizeText}>{`₹${convertNumberToCommasKLC(firstRankPrize, false, true, true)}`}</CustomFastText>
-    </>
-  )
-}
-
-const FirstPrizeTicket = (props:any) => {
-  const { styles, prize, isMultiDay } = props
-
-  if (isMultiDay) {
-    return null
-  }
-
-  return (
-    <>
-      {
-        prize > 1
-          ? <View style={styles.MultipleTicketsContainer}>
-              <CustomFastText style={styles.FirstPrizeTicketText}>1</CustomFastText>
-              <CustomFastText style={styles.FirstPrizeTicketSuperScriptText}>st</CustomFastText>
-              <CustomFastText style={styles.FirstPrizeTicketText}>{` - ${prize}`}</CustomFastText>
-              <CustomFastText style={styles.FirstPrizeTicketSuperScriptText}>{getSuperScript(prize)}</CustomFastText>
-            </View>
-          : <CustomImage style={styles.FirstPrizeIcon} source={images['image_first_position_win']} />
-      }
-      <CustomImage source={images['image_ticket_icon']} style={styles.FirstPrizeTicketIcon}/>
-    </>
-  )
-}
-
-const BottomContainerData = (props:any) => {
-  const { styles, firstRankPrize, isPrizeTicket, prize, isMultiDay, completionTime, status, testID } = props
-
-  let completionTimeText = ''
-  if (completionTime) {
-    completionTimeText = appendTextForSingular(completionTime, 'min', 's')
-    if (completionTime >= 60) {
-      const hrs = Math.round(completionTime / 60)
-      completionTimeText = appendTextForSingular(hrs, 'hr', 's')
-    }
-  }
-
-  return (
-    <View style={styles.CardBottomContainer}>
-      <View testID={`${testID}-footer-left`} style={styles.CardBottomFirstPrize}>
-        {isPrizeTicket ? (
-          <FirstPrizeTicket styles={styles} prize={prize} isMultiDay={isMultiDay} />
-        ) : (
-          <FirstPrizeAmount styles={styles} firstRankPrize={firstRankPrize} />
-        )}
-      </View>
-      {completionTime && [TOURNEY_LIST_STATUS.ANNOUNCED, TOURNEY_LIST_STATUS.REGISTERING].includes(Number(status)) ? (
-        <CustomFastText
-          testID={`${testID}-footer-right`}
-          style={styles.TournamentEndText}
-        >{`Takes ~ ${completionTimeText} to complete`}</CustomFastText>
-      ) : null}
-    </View>
-  )
 }
 
 const Container = Device.isIOS ? CustomTouchable : CustomTouchableOpacity
@@ -251,7 +164,6 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
           showBottomContainer
             ? <BottomContainerData
                 testID={testID}
-                styles={styles}
                 firstRankPrize={firstRankPrize}
                 isPrizeTicket={isPrizeTicket}
                 prize={prize}
@@ -261,7 +173,7 @@ const TourneyListItemComponent: FunctionComponent<TourneyListItemProps> = (props
               />
             : null
         }
-        {featured ? <FeaturedIcon styles={styles}/> : null}
+        {featured ? <FeaturedIcon /> : null}
       </Container>
     </CustomShadowedView>
   )
