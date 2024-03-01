@@ -64,7 +64,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TournamentPrizeContainer: {
     flexDirection: 'row',
-    width: '40%',
+    width: '35%',
     justifyContent: 'flex-start',
     alignItems: 'center',
   } as ViewStyle,
@@ -111,7 +111,7 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
 
   TournamentEntryContainer: {
     flexDirection: 'row',
-    width: '30%',
+    width: '35%',
     paddingRight: 16,
     justifyContent: 'flex-end',
     alignItems: 'center',
