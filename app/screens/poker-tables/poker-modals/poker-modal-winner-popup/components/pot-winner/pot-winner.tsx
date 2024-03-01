@@ -39,7 +39,7 @@ const PotWinnerComponent: FunctionComponent<PotWinnerProps> = (props) => {
           isCustomSubHeaderComponent={true}
           CustomSubHeaderComponent={CustomSubHeader}
         />
-        <CustomText style={styles.WinnerInfoText}>That's a lot of money for one hand<CustomText style={styles.WinnerInfoTextBold}>{`\nKeep it up!`}</CustomText></CustomText>
+        <CustomText style={styles.WinnerInfoText}>You just made it look so easy, what a player!</CustomText>
       </View>
     </>
   )
