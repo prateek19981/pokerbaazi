@@ -2,7 +2,7 @@ import React, { FunctionComponent, memo } from 'react'
 import { View } from 'react-native'
 
 import { CustomImageBackground, CustomPressable, IconHeader, Icon, CustomImage, CustomFastText } from '@components'
-import { convertNumberToCommasKLC, fixedToDecimal, images } from '@utils'
+import { convertNumberToCommasKLC, images } from '@utils'
 import { colors } from '@theme'
 
 import { RankingListRowProps } from './ranking-list-row.props'
@@ -50,7 +50,6 @@ const PrizeContainer = (props: any) => {
           false,
           true,
         )}`}</CustomFastText>
-        <CustomFastText style={[styles.PrizeLabel, isHighlight && styles.HighlightText]}>{`(${fixedToDecimal(userPrize.winPercent, 3, true, false)}%)`}</CustomFastText>
       </View>
     )
   }
