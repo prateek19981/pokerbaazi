@@ -1,11 +1,21 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
-import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector, joinRoomQueue, shouldRefreshToken, ApiService } from '@services'
+import {
+  ApiService,
+  ErrorHandler,
+  joinedZoomLobby,
+  joinRoomQueue,
+  RoomHandler,
+  roomManager,
+  SfsConnector,
+  shouldRefreshToken,
+} from '@services'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { Logger } from '@baazi-games/rn-services-logger'
 import { config } from '@config'
 import {
+  COIN_TYPE,
   CONNECT_STATUS,
   GAME_ID,
   GameVariantsCards,
@@ -14,12 +24,13 @@ import {
   NUMBER_OF_CARDS,
   ROOM_JOIN_ERROR,
   TABLE_QUIT_REASON,
-  COIN_TYPE,
 } from '@constants'
 import { sfsLoginDetails } from '../../services/connector-sfs/sfs-login-details'
 import { BUY_IN_OPTIONS } from './poker-table-main'
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
+import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
+import { StatsUsersInterface } from './index'
 
 const pokerTableProps = {
   roomId: types.string,
@@ -686,10 +697,23 @@ const pokerTableModelHooks = (self) => ({
 
   }),
 
-  getGamePlayerStats: flow(function* (userIds) {
-    PokerModalUserInfoUtils.getGameStats(userIds, [self.room.roomProperties.miniGameTypeId], self.isTourney, self.isZoom, self.isTableAllInFold, self.rootStore.MyCareerStore)
-    PokerModalUserInfoUtils.getCareerStats(userIds, self.isTourney, self.rootStore.WinnersStore)
-    // PokerModalUserInfoUtils.getBadBeatSummary(userIds, self.rootStore.BadBeatCounterStore)
+  getGamePlayerStats: flow(function* (users: StatsUsersInterface[]) {
+    try {
+      const userIds = users.map(user => user.userId)
+      PokerModalUserInfoUtils.getCareerStats(userIds, self.isTourney, self.rootStore.WinnersStore)
+      const statsPeriod = Number(self.rootStore.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.defaultPeriod || 7)
+
+      const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(self.isTourney, self.isZoom, self.isTableAllInFold)
+      const myCareerStats: ShotsGameStatsUserData = yield self.rootStore.MyCareerStore.getShotsGameStats(gameType, userIds, [self.room.roomProperties.miniGameTypeId], statsPeriod, true)
+
+      users.forEach(user => {
+        const data: ShotsGameStatsInterface = myCareerStats?.[user.userId]?.[self.room.roomProperties.miniGameTypeId] || {} as ShotsGameStatsInterface
+        const vpip = self.isTableAllInFold ? (data?.allin || '') : (data?.vpip || '')
+        self.room.fireAnimationEvent('table-update-vpip', { seatId: user.seatId, userId: user.userId, vpip, timestamp: Date.now() })
+      })
+    } catch (error) {
+      ErrorHandler.log(`getGamePlayerStats error found: ${error}`)
+    }
   }),
 
   getUserBalanceInfo: flow(function* () {

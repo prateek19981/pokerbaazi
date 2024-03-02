@@ -1,11 +1,12 @@
 import { colors } from '@theme'
-import { StatsData } from '../../poker-modal-user-info.props'
+import { GameStatsFilterInterface, StatsData } from '../../poker-modal-user-info.props'
 
 export interface AofStatsProps {
   onInfoIconPress: FunctionType
   statsData: StatsData
-  onPressWhatAreStats: FunctionType
   onPressShotsLogo: FunctionType
+  getGameStats: (period: number) => Promise<void>
+  gameStatsFilters: GameStatsFilterInterface[]
 }
 
 export const AOFStats = [

@@ -1,8 +1,8 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { DIALOG_STATE } from '@constants'
-import { Api } from '@services'
-
+import { Api, ErrorHandler } from '@services'
+import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
 export const MyCareerModel = types
@@ -72,5 +72,23 @@ export const MyCareerModel = types
         self.setStatsLoading(gameType, false)
         return self.data
       }
+    }),
+
+    getShotsGameStats: flow(function* (gameType: SHOTS_GAME_STATS_GAME_TYPE, userIds: any, miniGameType = [], period = 7) {
+      let userData: ShotsGameStatsUserData = {}
+      try {
+        userIds = userIds.filter(userId => userId)
+        if (userIds?.length) {
+          const payload = { gameType, userId: userIds.join(), miniGameType: miniGameType.join(), period }
+
+          const { msg } = yield Api.getShotsGameStats(payload)
+          if (msg?.userData) {
+            userData = msg?.userData
+          }
+        }
+      } catch (error) {
+        ErrorHandler.log(`Error in getShotsGameStats error - ${error}`)
+      }
+      return userData
     }),
   }))

@@ -6,6 +6,7 @@ import { CustomFastText, CustomImage } from '@components'
 import { images } from '@utils'
 
 import { styles } from './status-labels.styles'
+import { VpipBadge, VpipBadgeRef } from '../components'
 
 export interface StatusLabelsVars {
   playerTurnValue: React.MutableRefObject<string>
@@ -50,6 +51,7 @@ export interface StatusLabelsRef {
   resetPlayerTurn: () => void
   reset: () => void
   hide: ()=> void
+  setVpipValue: (value: string) => void
 }
 
 export interface StatusLabelsProps {
@@ -80,6 +82,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const { style } = props
 
   const playerTurnValue = useRef<BlockPlayerTurnsBadge>(null)
+  const vpipBadgeRef = useRef<VpipBadgeRef>(null)
 
   const [badgeData, setBadgeData] = useState(badges[StatusLabelsType.None])
   const [isNoteVisible, setIsNoteVisible] = useState<boolean>(false)
@@ -90,6 +93,8 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
   const reset = useRef(() => {
     setStatusIcon(null)
     setIsBlackOut(false)
+    vpipBadgeRef.current?.hide()
+    vpipBadgeRef.current?.setIsBlackout(false)
     setIsNoteVisible(false)
     playerTurnValue.current = null
     setBadgeData(badges[StatusLabelsType.None])
@@ -118,6 +123,15 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     setBlackOutImage([1, 2, 3].includes(lbRank) ? images.image_player_blackout_badge : images.image_player_blackout)
   }).current
 
+  const showBlackout = useRef((visibility: boolean) => {
+    setIsBlackOut(visibility)
+    vpipBadgeRef.current?.setIsBlackout(visibility)
+  }).current
+
+  const setVpipValue = useRef((value: string) => {
+    vpipBadgeRef.current?.show(value)
+  }).current
+
   useImperativeHandle(ref, () => ({
 
     getVariables: () => { return { playerTurnValue } },
@@ -130,7 +144,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
     hide: reset,
 
     setNoteVisibility: setIsNoteVisible,
-    showBlackout: setIsBlackOut,
+    showBlackout,
 
     resetNote: () => {
       setIsNoteVisible(false)
@@ -142,8 +156,9 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
 
     resetBlackout: () => {
       setIsBlackOut(false)
+      vpipBadgeRef.current?.setIsBlackout(false)
     },
-
+    setVpipValue,
   }))
 
   return (
@@ -151,6 +166,7 @@ export const StatusLabels = forwardRef((props: StatusLabelsProps, ref: Ref<Statu
       {isBlackOut ? <CustomImage style={styles.Blackout} source={blackOutImage} resizeMode={'contain'} /> : null}
       {statusIcon ? <CustomImage source={statusIcon} style={styles.Icon} pointerEvents={'none'} /> : null}
       {!!badgeData.title && <CustomFastText style={[styles.Badge, badgeData.style]} numberOfLines={1}>{badgeData.title}</CustomFastText>}
+      <VpipBadge ref={vpipBadgeRef} />
       {isNoteVisible
         ? <View style={styles.NoteIndicator}>
             <CustomFastText style={styles.NoteIndicatorText}>N</CustomFastText>

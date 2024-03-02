@@ -201,6 +201,7 @@ async function processGameStartDetails(this: RoomHandler, params) {
     this.gameState.setState(gameState)
     this.fireAnimationEvent('table-dealer-show', dealerState)
     this.fireAnimationEvent('table-player-init', seatInfo)
+    this.fireAnimationEvent('table-get-latest-vpip', { seats: seatInfo.seats })
 
     // If current user is seating on table
     // firing deal cards when we get table player info event

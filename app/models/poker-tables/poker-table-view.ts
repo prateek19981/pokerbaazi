@@ -1,12 +1,14 @@
-import { Instance, flow, isAlive, types, destroy } from 'mobx-state-tree'
+import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 
-import { Logger, TableConnector } from '@services'
-import { CONNECT_STATUS, CONNECTION_ERROR, GameVariantsCards, LOBBY_ID, COIN_TYPE, GAME_ID } from '@constants'
+import { ErrorHandler, Logger, TableConnector } from '@services'
+import { COIN_TYPE, CONNECT_STATUS, CONNECTION_ERROR, GAME_ID, GameVariantsCards, LOBBY_ID } from '@constants'
 
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
+import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
+import { StatsUsersInterface } from './index'
 
 const pokerTableProps = {
   id: types.identifier,
@@ -164,10 +166,22 @@ const pokerTableModelHooks = (self) => ({
     self.setReplacingTable(false)
   }),
 
-  getGamePlayerStats: flow(function* (userIds) {
-    PokerModalUserInfoUtils.getGameStats(userIds, [self.gameType], self.isTourney, self.isZoom, self.isTableAllInFold, self.rootStore.MyCareerStore)
-    PokerModalUserInfoUtils.getCareerStats(userIds, self.isTourney, self.rootStore.WinnersStore)
-    // PokerModalUserInfoUtils.getBadBeatSummary(userIds, self.rootStore.BadBeatCounterStore)
+  getGamePlayerStats: flow(function* (users: StatsUsersInterface[]) {
+    try {
+      const userIds = users.map(user => user.userId)
+      PokerModalUserInfoUtils.getCareerStats(userIds, self.isTourney, self.rootStore.WinnersStore)
+      const statsPeriod = Number(self.rootStore.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.defaultPeriod || 7)
+      const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(self.isTourney, false, false)
+      const myCareerStats: ShotsGameStatsUserData = yield self.rootStore.MyCareerStore.getShotsGameStats(gameType, userIds, [self.gameId], statsPeriod, true)
+
+      users.forEach(user => {
+        const data: ShotsGameStatsInterface = myCareerStats?.[user.userId]?.[self.gameId] || {} as ShotsGameStatsInterface
+        const vpip = data?.vpip || ''
+        self.c?.fireAnimationEvent('table-update-vpip', { seatId: user.seatId, userId: user.userId, vpip, timestamp: Date.now() })
+      })
+    } catch (error) {
+      ErrorHandler.log(`getGamePlayerStats error found: ${error}`)
+    }
   }),
 
   replaceTable: flow(function*(roomId: number) {

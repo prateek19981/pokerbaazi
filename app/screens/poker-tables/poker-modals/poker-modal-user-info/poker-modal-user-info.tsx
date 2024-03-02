@@ -8,6 +8,7 @@ import { ModalType, SwipeModal } from '@components'
 import {
   BadBeatSummaryData,
   CareerData,
+  GameStatsFiltersDataInterface,
   InfoIconCustomData,
   InfoModalContentKeys,
   InitialBadBeatSummaryData,
@@ -53,6 +54,13 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     }
   }, [])
 
+  const gameStatsFilterData: GameStatsFiltersDataInterface = useMemo(() => {
+    return {
+      filters: store.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.gameStatsFilters || [],
+      period: store.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.gameStatsFilters[0]?.value || 7
+    }
+  }, [])
+
   const userInfoModalRef = useRef(null)
   const playerStatsRef = useRef<PlayerStatsRef>(null)
 
@@ -75,10 +83,10 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
     }
   }).current
 
-  const getGameStats = useRef(async () => {
+  const getGameStats = useRef(async (period = gameStatsFilterData.period) => {
     if (!playerInfoModalDataRef.current.isOpponent || !playerInfoModalDataRef.current.gameAnonymous) {
       const userId = playerInfoModalDataRef.current.userId || store?.AuthStore?.userId
-      const userStatsData = await PokerModalUserInfoUtils.getGameStats([userId], [playerInfoModalDataRef.current?.gameId], playerInfoModalDataRef.current?.isTourney, playerInfoModalDataRef.current?.isZoom, playerInfoModalDataRef.current?.isAllInFold, store.MyCareerStore)
+      const userStatsData = await PokerModalUserInfoUtils.getShotsGameStats([userId], [playerInfoModalDataRef.current?.gameId], playerInfoModalDataRef.current?.isTourney, playerInfoModalDataRef.current?.isZoom, playerInfoModalDataRef.current?.isAllInFold, store.MyCareerStore, period)
       setStatsData(userStatsData)
     }
   }).current
@@ -165,26 +173,6 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const onEditAvatar = useRef(() => {
     hide()
     navigation.navigate('HomeNavigator', { screen: 'DrawerMyInfoModal', params: { goBackRoute: 'PokerTableMain', goBackRouteParams: { openTableIds: null } } })
-  }).current
-
-  const onPressWhatAreStats = useRef(() => {
-    const { uriEn, uriHi, videoWidthDeviceRatio = 0.95, videoAspectRatio = 1.25 } = store.AppStaticConfigStore.myCareerConfig
-    const { appLanguage } = store.AppStateStore
-    const uri = appLanguage === AppLanguage.HINDI ? uriHi : uriEn
-    hide()
-
-    const gameState = currentTable.current?.c?.gameState
-
-    const width = Device.windowWidth * videoWidthDeviceRatio
-    const height = width / videoAspectRatio
-
-    store.AppStateStore.showFloatingVideoPlayer(true, uri, width, height)
-
-    trackEventCleverTap(TRACK_EVENTS.UNDERSTAND_STATS_CLICKED, store.AuthStore, {
-      screen_name: 'game_table',
-      listType: getGameListType(gameState),
-      gameType: GameVariants[gameState?.gameId]
-    })
   }).current
 
   const onPressShotsLogo = useRef(() => {
@@ -327,10 +315,11 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
         isAllInFold={playerInfoModalData.isAllInFold}
         isTourney={playerInfoModalData.isTourney}
         onInfoIconPress={onInfoIconPress}
-        onPressWhatAreStats={onPressWhatAreStats}
         onPressShotsLogo={onPressShotsLogo}
         getGameBBCData={getGameBBCData}
+        getGameStats={getGameStats}
         runMeterFilters={runMeterFilterData.filters}
+        gameStatsFilters={gameStatsFilterData.filters}
         careerData={careerData}
         statsData={statsData}
         badBeatSummaryData={badBeatSummaryData}

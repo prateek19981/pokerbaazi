@@ -9,5 +9,14 @@ export const myCareerConfig = {
   videoWidthDeviceRatio: 0.95,
   videoAspectRatio: 1.25,
   shotsLogoUri: "https://mobile.pokerbaazi.com/config/assets/game-profile/shots-logo.webp",
-  shotsLogoAspectRatio: 4.84
+  shotsLogoAspectRatio: 4.84,
+  gameStatsConfig: {
+    defaultPeriod: 7,
+    gameStatsFilters: [
+      { title: "7 Days", key: "7-days", value: 7 },
+      { title: "30 Days", key: "30-days", value: 30 },
+      { title: "90 Days", key: "90-days", value: 90 },
+      { title: "Lifetime", key: "lifetime", value: 0 }
+    ]
+  }
 }

@@ -358,8 +358,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     blocks.details?.current?.setData(params)?.catch(onCatch)
 
-    table.getGamePlayerStats(params.userSeats.map(user => user.userId))
-
     if (table?.isZoom && !params.isGameStarted) {
       // Don't show blocks yet. We expect next event as 'table-zoom-players-show' in which we will show all blocks
       Logger.error('-------------> Table Init isGameStarted is false')
@@ -719,7 +717,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         updateBorder(joinSeat.seatId, gameState?.userNotes, joinSeat.username, joinSeat.userId)
         statusUpdate(joinSeat.seatId, joinSeat.state, joinSeat.isSitOut)
 
-        table.getGamePlayerStats([params.joinSeat.userId])
       } else if (event === 'table-player-status') {
         ['fold', 'check'].includes(params.status) && play(params.status)
         if (params.status === 'allin' && gameState?.isAllInFold && store.PokerTables.isDealerVoiceSelected) {
@@ -1631,6 +1628,19 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         modals.straddle?.current.show()
       } else if (event === 'table-hide-straddle-button') {
         modals.straddle?.current.hide()
+      } else if (event === 'table-get-latest-vpip') {
+        if (params.seats?.length) {
+          table.getGamePlayerStats(params.seats.map(user => {
+            return { userId: user.userId, seatId: user.seatId }
+          }))
+        }
+      } else if (event === 'table-update-vpip') {
+        if (params.seatId === 0 || params.seatId) {
+          const player = blocks.player?.current?.getByIndex(params.seatId)
+          if (player) {
+            player.getStatus().setVpipValue(params.vpip)
+          }
+        }
       } else if (event === 'table-show-remove-chips') {
         modals.removeChips?.current?.show()
       } else if (event === 'table-show-narrator-modal') {

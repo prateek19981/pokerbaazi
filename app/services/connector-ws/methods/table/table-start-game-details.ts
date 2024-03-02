@@ -454,6 +454,9 @@ function processStartGame(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
   this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
+  if (userSeats.seats?.length) {
+    this.fireAnimationEvent('table-get-latest-vpip', { seats: userSeats.seats })
+  }
 
   // Show extra timer icon
   if (userInGame) {

@@ -7,7 +7,7 @@ import { styles } from './aof-stats.styles'
 import { InfoField } from '../info-field'
 import { AOFStats, AofStatsProps } from './aof-stats.props'
 import { GaugeConfig, LiquidGauge } from 'react-native-liquid-gauge'
-import { WhatAreStats } from '../what-are-stats'
+import { StatsFilters } from '../stats-filters'
 
 const GaugeDefaultConfig: Partial<GaugeConfig> = {
   minValue: 0,
@@ -24,10 +24,11 @@ const GaugeDefaultConfig: Partial<GaugeConfig> = {
 
 export const AofStats = memo((props: AofStatsProps) => {
 
-  const { onInfoIconPress, onPressWhatAreStats, onPressShotsLogo, statsData } = props
+  const { onInfoIconPress, onPressShotsLogo, statsData, gameStatsFilters, getGameStats } = props
 
   return (
     <View style={styles.StatisticContainer}>
+      <StatsFilters getGameStats={getGameStats} gameStatsFilters={gameStatsFilters} onPressShotsLogo={onPressShotsLogo} />
       <View style={styles.AOFStats}>
         {AOFStats.map((stats) => {
           const value = statsData ? statsData[stats.key] || 0 : 0
@@ -45,7 +46,6 @@ export const AofStats = memo((props: AofStatsProps) => {
           )
         })}
       </View>
-      <WhatAreStats onPressWhatAreStats={onPressWhatAreStats} onPressShotsLogo={onPressShotsLogo} />
     </View>
   )
 })

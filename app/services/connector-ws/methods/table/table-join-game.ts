@@ -115,6 +115,9 @@ function processUserJoinGame(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-player-show', joinSeat)
     this.fireAnimationEvent('table-user-seated', userSeatedState)
     this.fireAnimationEvent('table-player-hand-strength-meter-show', handStrengthMeterState)
+    if (joinSeat.joinSeat) {
+      this.fireAnimationEvent('table-get-latest-vpip', { seats: [joinSeat.joinSeat] })
+    }
 
     // Show/Hide post blinds
     if (postBlinds.showPostBlindCheckbox && !this.isTourney) {
@@ -151,6 +154,9 @@ function processAutoUserJoinGame(this: TableConnector, response: any) {
 
   // Animation events
   this.fireAnimationEvent('table-player-show', joinSeatDetails)
+  if (joinSeatDetails.joinSeat) {
+    this.fireAnimationEvent('table-get-latest-vpip', { seats: [joinSeatDetails.joinSeat] })
+  }
 
   if (this.parseInt(source.userId) === session.USER_ID) {
     const userSeatedState: any = { }

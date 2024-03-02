@@ -4,22 +4,23 @@ import { styles } from './game-stats.styles'
 import { View } from 'react-native'
 import { StatsRow } from '../stats-row'
 import { ShowdownProgress } from '../showdown-progress'
-import { WhatAreStats } from '../what-are-stats'
+import { StatsFilters } from '../stats-filters'
 
 export const GameStats = memo((props: GameStatsProps) => {
 
   const {
     onInfoIconPress,
-    onPressWhatAreStats,
     onPressShotsLogo,
     statsData,
+    getGameStats,
+    gameStatsFilters,
   } = props
 
   return (
     <View style={styles.StatisticContainer}>
+      <StatsFilters gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onPressShotsLogo={onPressShotsLogo} />
       <StatsRow onInfoIconPress={onInfoIconPress} statsData={statsData} />
       <ShowdownProgress wsd={statsData.wsd} wtsd={statsData.wtsd} onInfoIconPress={onInfoIconPress} />
-      <WhatAreStats onPressWhatAreStats={onPressWhatAreStats} onPressShotsLogo={onPressShotsLogo} />
     </View>
   )
 })

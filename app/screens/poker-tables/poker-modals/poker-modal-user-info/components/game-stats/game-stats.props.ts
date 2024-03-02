@@ -1,8 +1,9 @@
-import { StatsData } from '../../poker-modal-user-info.props'
+import { GameStatsFilterInterface, StatsData } from '../../poker-modal-user-info.props'
 
 export interface GameStatsProps {
   onInfoIconPress: FunctionType
-  onPressWhatAreStats: FunctionType
   onPressShotsLogo: FunctionType
   statsData: StatsData
+  getGameStats: (period: number) => Promise<void>
+  gameStatsFilters: GameStatsFilterInterface[]
 }

@@ -77,9 +77,20 @@ export interface RunMeterFilterInterface {
   key: string
 }
 
+export interface GameStatsFilterInterface {
+  title: string
+  value: number
+  key: string
+}
+
 export interface RunMeterFiltersDataInterface {
   filters: RunMeterFilterInterface[]
   gameHandsForRunScore: number
+}
+
+export interface GameStatsFiltersDataInterface {
+  filters: GameStatsFilterInterface[]
+  period: number
 }
 
 export interface PokerModalUserInfoRef {

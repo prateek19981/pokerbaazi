@@ -950,6 +950,10 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   this.fireAnimationEvent('table-init', gameState)
   this.fireAnimationEvent('table-user-seated', userSeatedState)
 
+  if (userSeats.seats?.length) {
+    this.fireAnimationEvent('table-get-latest-vpip', { seats: userSeats.seats })
+  }
+
   if (showCards.userCards?.length) {
     this.fireAnimationEvent('table-deal-cards-open-cards', showCards)
   }

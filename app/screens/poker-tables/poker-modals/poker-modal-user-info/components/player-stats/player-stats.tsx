@@ -12,10 +12,11 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
 
   const {
     onInfoIconPress,
-    onPressWhatAreStats,
-    onPressShotsLogo,
     getGameBBCData,
+    getGameStats,
+    onPressShotsLogo,
     runMeterFilters,
+    gameStatsFilters,
     isAllInFold = false,
     isTourney = false,
     careerData,
@@ -63,8 +64,8 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
         return <BadBeatCounterGame badBeatSummaryData={badBeatSummaryData} setIsAnimShown={setIsAnimShown} isAnimShown={isAnimShown} onInfoIconPress={onInfoIconPress} getGameBBCData={getGameBBCData} runMeterFilters={runMeterFilters} />
       case PLAYER_STATS_TAB_ITEMS.GAME_STATS:
         return isAllInFold
-          ? <AofStats onInfoIconPress={onInfoIconPress} onPressWhatAreStats={onPressWhatAreStats} onPressShotsLogo={onPressShotsLogo} statsData={statsData} />
-          : <GameStats onInfoIconPress={onInfoIconPress} onPressWhatAreStats={onPressWhatAreStats} onPressShotsLogo={onPressShotsLogo} statsData={statsData} />
+          ? <AofStats gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onInfoIconPress={onInfoIconPress} onPressShotsLogo={onPressShotsLogo} statsData={statsData} />
+          : <GameStats gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onInfoIconPress={onInfoIconPress} onPressShotsLogo={onPressShotsLogo} statsData={statsData} />
       default:
         return null
     }

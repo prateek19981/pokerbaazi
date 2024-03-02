@@ -107,6 +107,9 @@ function showSeatStatus(this:RoomHandler, list, params) {
 
       // Animation events
       this.fireAnimationEvent('table-player-show', joinSeatDetails)
+      if (joinSeatDetails.joinSeat) {
+        this.fireAnimationEvent('table-get-latest-vpip', { seats: [joinSeatDetails.joinSeat] })
+      }
 
       if (this.parseString(user.userName) === sfsLoginDetails.username) {
         const userSeatedState: any = {}
