@@ -60,9 +60,9 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
 
   const rankRatio = source.playerRank ? (this.parseString(source.playerRank || '-') + '/' + this.parseString(source?.details?.activeTournamentPlayersCount || '-')) : '-'
 
-  const userInfo = source.tournamentPlayerList ? source.tournamentPlayerList.filter((user) => this.parseString(user.userName) === this.parseString(source.userName)) : []
-  const playersEliminated = this.parseInt(userInfo[0]?.bountyCount) || 0
-  const bountyCollected = this.parseFloat(userInfo[0]?.earnedBountyAmount) || 0
+  const userInfo = source.tournamentPlayerList?.find((user) => this.parseString(user.userName) === this.parseString(source.userName))
+  const playersEliminated = this.parseInt(userInfo?.bountyCount) || 0
+  const bountyCollected = this.parseFloat(userInfo?.earnedBountyAmount) || 0
 
   const mainTourneyDetails: any = source.details
 
@@ -90,7 +90,9 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
       isTourneyOnBreak: this.parseInt(mainTourneyDetails.isBreak) > 0,
       paidPlayers: this.parseInt(source.tournamentPriceList?.length || 0),
       rank: rankRatio,
-      remainingPlayers: source?.details?.activeTournamentPlayersCount || 0,
+      remainingPlayers: 0,
+      firstPrize: '-',
+      nextPrize: '-',
       playersEliminated,
       bountyCollected,
       tourneyStatus
@@ -123,7 +125,13 @@ function processMainTourneyDetails(this: TableConnector, response: any) {
 
   if (source.tournamentPlayerList) {
     data.playerEntriesList = getUserEntriesList.call(this, source.tournamentPlayerList, userTableMapping)
+    data.tourneyDetails.remainingPlayers = data.playerEntriesList.filter(player => player.status && player.walletAmount).length
   }
+
+  data.prizeList.forEach((prize) => {
+    if (prize.rank === '1') data.tourneyDetails.firstPrize = prize.amount
+    if (data.tourneyDetails.remainingPlayers > 0 && parseInt(prize.rank) <= data.tourneyDetails.remainingPlayers) data.tourneyDetails.nextPrize = prize.amount
+  })
 
   data.isAddOnAvailable = this.parseBool(mainTourneyDetails.addonAvailable)
   data.gameLevel = this.parseInt(mainTourneyDetails.level)

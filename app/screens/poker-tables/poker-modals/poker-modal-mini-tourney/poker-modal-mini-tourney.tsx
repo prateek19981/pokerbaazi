@@ -189,22 +189,25 @@ export const PokerModalMiniTourney = memo(forwardRef((props: PokerModalMiniTourn
         {!miniTourneyData.loaded
           ? <Loader />
           : <>
-              <View style={styles.InsetTopView}/>
+            <View style={styles.InsetTopView}/>
               {!miniTourneyData.error
-                ? <View style={styles.Container}>
-                    <TourneyHeader tourneyDetails={tourneyDetails} isAddOnAvailable={isAddOnAvailable} gameLevel={gameLevel} prizeList={prizeList} />
+                ? (
+                  <View style={styles.Container}>
+                    <TourneyHeader tourneyDetails={tourneyDetails} isAddOnAvailable={isAddOnAvailable} gameLevel={gameLevel}/>
                     <View style={styles.BottomContainer}>
                       {MiniTourneyTabs}
                       {SelectedTabData}
                     </View>
                   </View>
-                : <GenericErrorLottie
+                  ) : (
+                  <GenericErrorLottie
                     containerStyle={styles.LottieError}
                     detail={translate(`pokerTable.miniTourneyFailed`)}
                     lottieSource={images['image_no_results']}
                     isLottie={false}
                     isImage={true}
                   />
+                  )
               }
             </>
         }

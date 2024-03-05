@@ -1,16 +1,48 @@
-import React, { FunctionComponent, memo } from 'react'
+import React, { memo } from 'react'
 import { View } from 'react-native'
 
 import { CustomFastText, CustomImage, Icon } from '@components'
 import { useStores } from '@models'
 import { convertNumberToCommasKLC, images } from '@utils'
 
-import Preset from './tourney-header.presets'
-import { GameTableTournamentHeaderProps } from './tourney-header.props'
-import { styles } from './tourney-header.styles'
 import { PokerGameUtils } from '../../../../poker-table-main/utils'
+import Preset from './tourney-header.presets'
+import { styles } from './tourney-header.styles'
 
-export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = memo((props) => {
+interface GameTableTournamentHeaderProps {
+  tourneyDetails: {
+    prizeAmount: number
+    reEntries: number
+    status: number
+    averageStake: number
+    smallestStake: number
+    largestStake: number
+    lateRegEndTime: number
+    lateRegAvailable: boolean
+    nextLevelIn: number
+    nextLevel: string
+    tourneyName: string
+    currentLevel: string
+    entrants: number
+    tourneyStatus: number
+    isBounty: boolean
+    playersEliminated: number
+    bountyCollected: number
+    addOnCount: number
+    paidPlayers: number
+    rank: string
+    remainingPlayers: number
+    isTourneyOnBreak: boolean
+    firstPrize: string
+    nextPrize: string
+  }
+  isAddOnAvailable: boolean
+  gameLevel: number
+}
+
+export const TourneyHeader = memo((props: GameTableTournamentHeaderProps) => {
+
+  const { tourneyDetails, isAddOnAvailable, gameLevel } = props
 
   const {
     lateRegEndTime,
@@ -34,13 +66,13 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
     playersEliminated,
     bountyCollected,
     isTourneyOnBreak,
-  } = props.tourneyDetails || { }
+    firstPrize = '-',
+    nextPrize = '-'
+  } = tourneyDetails || {}
 
   const store = useStores()
   const table = store.PokerTables.activeTable
   const gameState = table?.c?.gameState || {}
-
-  const { isAddOnAvailable, gameLevel, prizeList } = props || { }
 
   const formattedCurrentLevel = currentLevel
     ? convertNumberToCommasKLC(currentLevel.split('/')[0], true, false, true) +
@@ -48,7 +80,8 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
       convertNumberToCommasKLC(currentLevel.split('/')[1], true, false, true)
     : '-'
 
-  const formattedNextLevel = nextLevel ? convertNumberToCommasKLC(nextLevel.split('/')[0], true, false, true) +
+  const formattedNextLevel = nextLevel
+    ? convertNumberToCommasKLC(nextLevel.split('/')[0], true, false, true) +
       '/' +
       convertNumberToCommasKLC(nextLevel.split('/')[1], true, false, true)
     : '-'
@@ -69,16 +102,6 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
 
   const tourneyBadge = Preset[tourneyStatus] || Preset[1]
 
-  let firstPrize = '-'
-  let nextPrize = '-'
-  prizeList.forEach(prize => {
-    if (prize.rank === '1')
-      firstPrize = prize.amount
-
-    if (remainingPlayers > 0 && parseInt(prize.rank) <= remainingPlayers)
-      nextPrize = prize.amount
-  })
-
   return (
     <View style={styles.Container}>
       <View style={styles.TourneyNameHeader}>
@@ -96,11 +119,11 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
             <View style={styles.BlindsUpContainer}>
               <CustomFastText style={[styles.Contents, styles.BlindsUpText]}>
                 {nextLevelIn || '-'}
-                <CustomFastText style={[styles.Contents, styles.BlindsUpText, styles.BlindsUpMinuteText]}>{nextLevelIn ? 'm' : ''}</CustomFastText>
+                <CustomFastText style={[styles.Contents, styles.BlindsUpText, styles.BlindsUpMinuteText]}>
+                  {nextLevelIn ? 'm' : ''}
+                </CustomFastText>
               </CustomFastText>
-              {(nextLevelIn &&
-                <Icon name={'arrow-up'} style={styles.Arrow} size={26} />
-              )}
+              {nextLevelIn && <Icon name={'arrow-up'} style={styles.Arrow} size={26} />}
             </View>
           </View>
           <View style={styles.NextLevelContainer}>
@@ -120,18 +143,14 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
           <View style={styles.EntrantsContainer}>
             <CustomFastText style={styles.InnerHeader}>Entrants</CustomFastText>
             <CustomFastText style={styles.Contents}>{entrants || '-'}</CustomFastText>
-            {
-              remainingPlayers
-                ? (
-                    <View style={styles.RemainingPlayersContainer}>
-                      <CustomFastText style={styles.RemainingPlayerText}>
-                        {`${remainingPlayers} `}
-                        <CustomFastText style={styles.RemainingPlayerText}>Remaining</CustomFastText>
-                      </CustomFastText>
-                    </View>
-                  )
-                : null
-            }
+            {remainingPlayers ? (
+              <View style={styles.RemainingPlayersContainer}>
+                <CustomFastText style={styles.RemainingPlayerText}>
+                  {`${remainingPlayers} `}
+                  <CustomFastText style={styles.RemainingPlayerText}>Remaining</CustomFastText>
+                </CustomFastText>
+              </View>
+            ) : null}
           </View>
         </View>
         <View style={styles.InnerContainer}>
@@ -144,21 +163,15 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
               <View style={[styles.LateRegButton, { backgroundColor: tourneyBadge.backgroundColor }]}>
                 <CustomFastText style={[styles.Contents, styles.PD0, styles.LateRegTitle]}>{tourneyBadge.title}</CustomFastText>
               </View>
-              {lateRegAvailable ? (
-                <CustomFastText style={[styles.Contents, styles.FS11]}>
-                  {lateRegValue}
-                </CustomFastText>
-              ) : null }
+              {lateRegAvailable ? <CustomFastText style={[styles.Contents, styles.FS11]}>{lateRegValue}</CustomFastText> : null}
               {isTourneyOnBreak ? (
-                <CustomFastText style={[styles.Contents, styles.TourneyBreakText, styles.FS11]}>
-                  Tournament is on break
-                </CustomFastText>)
-                : null }
+                <CustomFastText style={[styles.Contents, styles.TourneyBreakText, styles.FS11]}>Tournament is on break</CustomFastText>
+              ) : null}
             </>
           </View>
           <View style={styles.EntrantsContainer}>
             <CustomFastText style={styles.InnerHeader}>{isAddOnAvailable ? 'Re-buys' : 'Re-entries'}</CustomFastText>
-            <CustomFastText style={styles.Contents}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A` : (reEntries || '-')}</CustomFastText>
+            <CustomFastText style={styles.Contents}>{isAddOnAvailable ? `${reEntries}R, ${addOnCount}A` : reEntries || '-'}</CustomFastText>
           </View>
         </View>
         {/* <View style={styles.Separator} /> */}
@@ -225,5 +238,4 @@ export const TourneyHeader: FunctionComponent<GameTableTournamentHeaderProps> = 
       <View style={styles.Separator} />
     </View>
   )
-}
-)
+})
