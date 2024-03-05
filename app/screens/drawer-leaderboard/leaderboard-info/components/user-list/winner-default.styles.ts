@@ -5,58 +5,72 @@ export const styles = StyleSheet.create({
   Container: {
     justifyContent: 'center',
     alignItems: 'center',
-  },
+  } as ViewStyle,
+
   AvatarInfo: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     height: 250,
     width: '100%',
-  },
+  } as ViewStyle,
+
   Avatar: {
     justifyContent: 'center',
     alignItems: 'center',
     width: '25%',
     marginTop: 70
-  },
+  } as ViewStyle,
+
   AvatarInner: {
     alignItems: 'center'
-  },
+  } as ViewStyle,
+
   AvatarContainer: {
     justifyContent: 'center',
     alignItems: 'center'
-  },
-  AvatarImage: { },
+  } as ViewStyle,
+
+  AvatarImage: {
+
+  } as ViewStyle,
+
   PointsText: {
     fontSize: 10,
     color: colors.dim,
     fontFamily: fonts.regular,
-  },
+  } as TextStyle,
+
   TimeText: {
     fontSize: 12,
     color: colors.background,
     fontFamily: fonts.regular,
-  },
+  } as TextStyle,
+
   CountDownTimeText: {
     fontSize: 12,
     color: colors.background,
     fontFamily: fonts.bold
-  },
-  Nametext: {
+  } as TextStyle,
+
+  NameText: {
     fontSize: 10,
     color: colors.text,
     fontFamily: fonts.semibold,
     paddingVertical: 2,
     marginTop: 10
-  },
+  } as TextStyle,
+
   PrizeText: {
     fontFamily: fonts.bold,
-    fontSize: 16,
+    fontSize: 14,
     marginLeft: 5,
     includeFontPadding: false,
     color: colors.palette.white,
     paddingVertical: 2,
+    textAlign: 'center'
   } as TextStyle,
+
   PreviousIconContainer: {
     padding: 3,
     backgroundColor: colors.background,
@@ -67,6 +81,7 @@ export const styles = StyleSheet.create({
     height: 30,
     marginHorizontal: 5,
   } as ViewStyle,
+
   NextIconContainer: {
     padding: 3,
     backgroundColor: colors.background,
@@ -77,6 +92,7 @@ export const styles = StyleSheet.create({
     height: 30,
     transform: [{ rotate: '180deg' }],
   } as ViewStyle,
+
   ButtonsContainer: {
     position: 'absolute',
     flexDirection: 'row',
@@ -84,19 +100,20 @@ export const styles = StyleSheet.create({
     left: 15,
     right: 15,
     top: 80,
-  },
+  } as ViewStyle,
+
   LeaderboardUpdateView: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    // backgroundColor: colors.palette.purple26B,
     height: 24,
     width: 24,
     borderRadius: 10,
     position: 'absolute',
     top: 10,
     left: 10,
-  },
+  } as ViewStyle,
+
   TimeContainer: {
     position: 'absolute',
     right: 0,
@@ -106,20 +123,24 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 15,
     padding: 5,
-  },
+  } as ViewStyle,
+
   Podium: {
     marginBottom: -12,
     marginLeft: 14
-  },
+  } as ViewStyle,
+
   AvatarLottieContainer: {
     justifyContent: 'center',
     alignItems: 'center'
-  },
+  } as ViewStyle,
+
   GlowContainer: {
     position: 'absolute'
-  },
+  } as ViewStyle,
+
   InfoIconContainer: {
     margin: 8,
     alignSelf: 'flex-start'
-  }
+  } as ViewStyle
 })

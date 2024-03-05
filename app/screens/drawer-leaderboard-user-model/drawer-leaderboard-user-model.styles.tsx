@@ -222,7 +222,8 @@ export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
     lineHeight: 17,
     fontFamily: fonts.regular,
     color: colors.inverseBlackWhiteColor,
-    marginTop: 4
+    marginTop: 4,
+    textAlign: 'center'
   } as TextStyle,
 
   LeftBorder: {

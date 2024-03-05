@@ -6,7 +6,7 @@ import { observer } from 'mobx-react-lite'
 import { CustomImage, CardView, Header, IconAvatar, CustomTouchableOpacity, CustomText, Icon } from '@components'
 import { useStores } from '@models'
 import { useTheme } from '@theme'
-import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getAvatarIcon, images } from '@utils'
+import { convertNumberToCommasKLC, DATE_FORMAT, formatDate, getAvatarIcon, images, isNumber } from '@utils'
 
 import TotalPoints from './assets/points-icon.svg'
 import Score from './assets/score.svg'
@@ -62,7 +62,7 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
         value: userData?.prize || '0',
         title: 'Prize',
         svg: Prize,
-        isAmount: true,
+        isAmount: isNumber(userData?.prize),
       },
     ],
     gameType !== 'cash' && (
@@ -127,10 +127,10 @@ export const LeaderboardUserModal: React.FunctionComponent<DrawerLeaderboardUser
                     const Path = item.svg ? item.svg : item.img
                     return (
                       <View key={index} style={[styles.DataItemContainer, index !== 0 && styles.LeftBorder]}>
-                        {item.svg ? <Path height={30} width={30} />
-                          : <CustomImage style={styles.StatusIcon} source={Path} />}
-                        <CustomText numberOfLines={1}
-                          style={styles.InfoValueText}>{item.isAmount && item.value !== '-' ? '\u20B9 ' : ''}{isPodium ? item.value : convertNumberToCommasKLC(item.value, true, false)}</CustomText>
+                        {item.svg ? <Path height={30} width={30} /> : <CustomImage style={styles.StatusIcon} source={Path} />}
+                        <CustomText numberOfLines={2} style={styles.InfoValueText}>
+                          {item.isAmount && item.value !== '-' ? '\u20B9 ' : ''}{isPodium ? item.value : convertNumberToCommasKLC(item.value, true, false)}
+                        </CustomText>
                         <CustomText style={styles.InfoTitleText}>{item.title}</CustomText>
                       </View>
                     )

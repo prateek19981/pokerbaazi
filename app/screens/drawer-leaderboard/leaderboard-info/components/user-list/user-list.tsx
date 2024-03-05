@@ -382,47 +382,52 @@ const UserListComponent = forwardRef((props: UserListProps, ref: Ref<any>) => {
 
     switch (item.section) {
 
-      case LIST_SECTIONS.LIC_VIEW : return null
+      case LIST_SECTIONS.LIC_VIEW :
+        return null
 
-      case LIST_SECTIONS.EMPTY_VIEW : return (
+      case LIST_SECTIONS.EMPTY_VIEW :
+        return (
+          <ListEmptyComponent
+            stakesGroup={stakesGroup}
+            isActive={isActive}
+            updateNote={updateNote}
+            gameType={gameType}
+            startingIn={startingIn}
+            promotionUri={promotionUri}
+            leaderBoardFinished={leaderBoardFinished}
+          />
+        )
 
-        <ListEmptyComponent
-          stakesGroup={stakesGroup}
-          isActive={isActive}
-          updateNote={updateNote}
-          gameType={gameType}
-          startingIn={startingIn}
-          promotionUri={promotionUri}
-          leaderBoardFinished={leaderBoardFinished}
-        />
-      )
+      case LIST_SECTIONS.RANK:
+        return promotionType === 'lic' ? (
+          <WinnersLic
+            topUsers={topUsers}
+            onUserPress={onUserPress}
+            stakesGroup={stakesGroup}
+            isPodium={isPodium}
+          />
+        ) : (
+          <WinnersDefault
+            isPodium={isPodium}
+            leaderboardTypeDetails={leaderboardTypeDetails}
+            onUserPress={onUserPress}
+            showEmptyComponentInList={showEmptyComponentInList}
+            topUsers={topUsers}
+            stakesGroup={stakesGroup}
+            renderInfoIcon={renderInfoIcon}
+            gameType={gameType}
+          />
+        )
 
-      case LIST_SECTIONS.RANK: return promotionType === 'lic' ? (
-        <WinnersLic
-          topUsers={topUsers}
-          onUserPress={onUserPress}
-          stakesGroup={stakesGroup}
-          isPodium={isPodium}
-        />
-      ) : (
-        <WinnersDefault
-          isPodium={isPodium}
-          leaderboardTypeDetails={leaderboardTypeDetails}
-          onUserPress={onUserPress}
-          showEmptyComponentInList={showEmptyComponentInList}
-          topUsers={topUsers}
-          stakesGroup={stakesGroup}
-          renderInfoIcon={renderInfoIcon}
-          gameType={gameType}
-        />
-      )
-      case LIST_SECTIONS.PRIZE_STRUCTURE: return (
-        <View style={styles.PrizeStructureView}>
-          <CustomText style={styles.PrizeStructureText}>PRIZE STRUCTURE</CustomText>
-        </View>
-      )
+      case LIST_SECTIONS.PRIZE_STRUCTURE:
+        return (
+          <View style={styles.PrizeStructureView}>
+            <CustomText style={styles.PrizeStructureText}>PRIZE STRUCTURE</CustomText>
+          </View>
+        )
 
-      case LIST_SECTIONS.HEADER : return showEmptyComponentInList ? <PrizeListHeader /> : <UserListHeader />
+      case LIST_SECTIONS.HEADER :
+        return showEmptyComponentInList ? <PrizeListHeader /> : <UserListHeader />
 
       default : return (
         <ListItem

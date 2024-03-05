@@ -1,7 +1,7 @@
 import React, { ReactElement, useEffect, useRef } from 'react'
 import { AppState, AppStateStatus, ImageBackground, View, ViewStyle } from 'react-native'
 
-import { checkIsAfter, convertNumberToCommasKLC, getCountDownTime, getDateInUTC, getFormattedDate, DATE_FORMAT, getAvatarIcon, images } from '@utils'
+import { checkIsAfter, convertNumberToCommasKLC, getCountDownTime, getDateInUTC, getFormattedDate, DATE_FORMAT, getAvatarIcon, images, isNumber } from '@utils'
 import { CustomFastText, CustomImage, CustomLottieView, CustomText, CustomTouchableOpacity, GradientText } from '@components'
 import { STAKES_IMAGE_BACKGROUND } from '@constants'
 import { Lotties } from '@assets'
@@ -16,7 +16,7 @@ const getCountDown = (startTime: number, endTime: number, endDate: number) => {
 }
 
 interface WinnersDefaultProps {
-  topUsers: any
+  topUsers: ObjectType
   isPodium: boolean
   showEmptyComponentInList: boolean
   leaderboardTypeDetails: any
@@ -26,14 +26,18 @@ interface WinnersDefaultProps {
   gameType: string
 }
 
-const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSize = 90, onPress }) => {
+const AvatarInfo = ({ avatar, points, winning, isPodium, size, marginTop, lottie, lottieSize = 90, onPress }) => {
+  const lottieRef = useRef(null)
+
   const marginStyle = { marginBottom: -marginTop }
   const avatarImage = { height: size, width: size, marginBottom: 15 }
   const lottieStyle = { height: size + lottieSize, width: size + lottieSize, position: 'absolute' } as ViewStyle
   const userImage = getAvatarIcon(avatar?.img)
-  const lottieRef = useRef(null)
 
-  function handleAppStateChange(nextAppState: AppStateStatus) {
+  const isPrizeNumber = isNumber(winning)
+  const prizeText = isPodium ? winning : `${convertNumberToCommasKLC(winning.split(' ')[0], true, false)}`
+
+  const handleAppStateChange = (nextAppState: AppStateStatus) => {
     if (nextAppState === 'active') {
       lottieRef.current?.play()
     }
@@ -41,24 +45,26 @@ const AvatarInfo = ({ avatar, points, winning, size, marginTop, lottie, lottieSi
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', handleAppStateChange)
-    return () => {
-      subscription.remove()
-    }
+    return () => subscription.remove()
   }, [])
 
   return (
     <CustomTouchableOpacity activeOpacity={0.8} style={[styles.Avatar, marginStyle]} onPress={() => onPress(avatar)}>
-      {winning ? <View style={styles.AvatarInner}>
-        <View style={styles.AvatarContainer}>
-          <CustomLottieView ref={lottieRef} style={lottieStyle} source={lottie} autoPlay loop progress={1}/>
-          <CustomImage source={images[userImage]} style={avatarImage} />
-        </View>
-        <CustomText style={styles.Nametext}>{avatar?.username.toUpperCase()}</CustomText>
-        <CustomText style={styles.PointsText}>{points}</CustomText>
-        <GradientText style={styles.PrizeText}>
-          {'\u20B9'} {winning}
-        </GradientText>
-      </View> : null }
+      {
+        winning ? (
+          <View style={styles.AvatarInner}>
+            <View style={styles.AvatarContainer}>
+              <CustomLottieView ref={lottieRef} style={lottieStyle} source={lottie} autoPlay loop progress={1}/>
+              <CustomImage source={images[userImage]} style={avatarImage} />
+            </View>
+            <CustomText style={styles.NameText}>{avatar?.username?.toUpperCase()}</CustomText>
+            <CustomText style={styles.PointsText}>{points}</CustomText>
+            <GradientText style={styles.PrizeText}>
+              {isPrizeNumber ? '\u20B9 ' : ''}{prizeText}
+            </GradientText>
+          </View>
+        ) : null
+      }
     </CustomTouchableOpacity>
   )
 }
@@ -83,7 +89,8 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
         <AvatarInfo
           avatar={topUsers?.rank2}
           points={points + convertNumberToCommasKLC(topUsers?.rank2?.points, true, false) ?? '-'}
-          winning={isPodium ? topUsers?.rank2?.prize : convertNumberToCommasKLC(topUsers?.rank2?.prize.split(' ')[0], true, false)}
+          isPodium={isPodium}
+          winning={topUsers?.rank2?.prize}
           size={40}
           marginTop={60}
           lottie={Lotties.LeaderboardSilverMedal}
@@ -93,7 +100,8 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
         <AvatarInfo
           avatar={topUsers?.rank1}
           points={points + convertNumberToCommasKLC(topUsers?.rank1?.points, true, false) ?? '-'}
-          winning={isPodium ? topUsers?.rank1?.prize : convertNumberToCommasKLC(topUsers?.rank1?.prize.split(' ')[0], true, false)}
+          winning={topUsers?.rank1?.prize}
+          isPodium={isPodium}
           size={60}
           lottieSize={100}
           marginTop={0}
@@ -103,7 +111,8 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
         <AvatarInfo
           avatar={topUsers?.rank3}
           points={points + convertNumberToCommasKLC(topUsers?.rank3?.points, true, false) ?? '-'}
-          winning={isPodium ? topUsers?.rank3?.prize : convertNumberToCommasKLC(topUsers?.rank3?.prize.split(' ')[0], true, false)}
+          winning={topUsers?.rank3?.prize}
+          isPodium={isPodium}
           size={40}
           marginTop={80}
           lottie={Lotties.LeaderboardBronzeMedal}
