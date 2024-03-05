@@ -132,12 +132,9 @@ export const PokerTableMain: React.FunctionComponent<PokerTableMainProps> = obse
 
       store.AudioPlayerStore.setForcePause(true)
 
-      const openTableIds = props?.route?.params?.openTableIds || []
-      Logger.log(
-          `${Date.now()}, 'PokerTableMain - OPENING TABLES, roomIds:  ${openTableIds
-            .map((id) => id.roomId)
-            .join(', ')}`,
-      )
+      const openTableIds = props?.route?.params?.openTableIds?.filter(id => id) || []
+      Logger.log(`${Date.now()}, 'PokerTableMain - OPENING TABLES, roomIds:  ${openTableIds.map((id) => id.roomId).join(', ')}`)
+
       if (openTableIds.length) {
         const tables = openTableIds.map((tableId) => store.PokerTables.openTable(tableId))
         store.PokerTables.setActiveTable(tables[tables.length - 1])
