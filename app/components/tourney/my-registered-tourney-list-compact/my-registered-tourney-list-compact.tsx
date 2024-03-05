@@ -78,10 +78,10 @@ export const MyRegisteredTourneyListCompactComponent: FunctionComponent<MyRegist
   }, [isSng])
 
   const title = useMemo(() => {
-    return isSng ? 'My SIt & Go`s' : 'My Tournaments'
+    return isSng ? 'My Sit & Go`s' : 'My Tournaments'
   }, [isSng])
 
-  const onTourneyPress = useRef((tourney) => {
+  const onTourneyPress = useRef((tourney: TourneyType) => {
     trackCustomEventFirebase(clickEventName, store.AuthStore,
       {
         buyIn: tourney.buyIn,
@@ -137,8 +137,8 @@ export const MyRegisteredTourneyListCompactComponent: FunctionComponent<MyRegist
     <View style={styles.SectionContainer}>
       <SectionHeader onPress={onPress} title={title} />
       <CustomHorizontalList
-        testID='games-lobby-tournaments-my-tourney-compact-horizontal-list'
-        keyExtractor={(item, index) => (`MY_TOURNAMENT-${String(index)}`)}
+        testID="games-lobby-tournaments-my-tourney-compact-horizontal-list"
+        keyExtractor={(_, index) => `MY_TOURNAMENT-${String(index)}`}
         containerStyle={styles.SectionBannerContainer}
         contentContainerStyle={styles.ScrollableView}
         scrollEnabled={true}
@@ -146,7 +146,7 @@ export const MyRegisteredTourneyListCompactComponent: FunctionComponent<MyRegist
         renderItem={renderItem}
         ListEmptyComponent={EmptyListComponent}
         showIndicator={showCustomScrollbar && registeredTourneyList?.length > 1}
-    />
+      />
     </View>
   )
 }
