@@ -3,7 +3,7 @@ import { Device } from '@utils'
 
 const SCREEN_WIDTH = Device.screenWidth
 
-const MIN_TAB_WIDTH = 72
+const MIN_TAB_WIDTH = 82
 
 export const makeStyles = (colors: any, isDark: boolean, tabLength = 4) => StyleSheet.create({
 
@@ -26,7 +26,7 @@ export const makeStyles = (colors: any, isDark: boolean, tabLength = 4) => Style
   },
 
   LabelStyle: {
-    fontSize: 12,
+    fontSize: 11,
     justifyContent: 'center',
     alignItems: 'center',
     textTransform: 'capitalize',
