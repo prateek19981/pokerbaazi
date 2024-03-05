@@ -252,7 +252,6 @@ export const BlockCard: React.FunctionComponent<BlockCardProps> = forwardRef((pr
 
     setBezel: async (value: boolean | typeof TOGGLE, animationConfig?: AnimationConfig): Promise<void> => {
       if (!supportBezel) {
-        ErrorHandler.log(`openCards setBezel error: Card component does not support bezel animation. Please set supportBezel prop to true.`)
         return
       }
 
