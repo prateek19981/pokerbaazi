@@ -1,245 +1,184 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef, useState } from 'react'
+
+import { GameMessage } from '@components'
+
+import { styles } from './poker-modal-tourney-message.styles'
+import { PokerModalCommon } from '@screens'
+import { images } from '@utils'
+import { TOURNEY_MESSAGES } from '@constants'
+import { translate } from '@translate'
+import { TourneyMessageInterface } from '../../../../services/connector-ws/constants'
 import { View } from 'react-native'
 
-import { CustomImage, CustomTextInput, CustomTouchableOpacity, Icon, ModalType, SwipeModal, Timer } from '@components'
-import { colors } from '@theme'
-import { images } from '@utils'
-import { translate } from '@translate'
+export interface TourneyMessageDataInterface {
+  messageId: number
+  isVisible: boolean
+  title: string
+  message: string
+  showLoader: boolean
+  headerImageSource: any
+  messageImageSource: any
+  onTitlePress: FunctionType
+  hideMessage: boolean
+  time: number
+  countDown: number
+}
 
-import { PokerModalCommon } from '../poker-modal-common/poker-modal-common'
-import { styles } from './poker-modal-tourney-message.styles'
-import { SharedComponentsRef } from '../../poker-table-main/import/use-game-shared-components'
-
+export interface PokerModalTourneyMessageRef {
+  show: (data: TourneyMessageInterface) => void
+  hide: (forceHide?: boolean) => void
+  hideBubble: () => void
+}
 interface PokerModalTourneyMessageProps {
-  sharedComponents: SharedComponentsRef
+  ref: PokerModalTourneyMessageRef
 }
 
-enum MESSAGE_ID {
-  BLINDS_UP = 303,
-  NO_RANK = 308,
-  HAND_START = 309,
-  BUBBLE = 311,
-  IN_THE_MONEY = 315,
-  DEAL_IN_PROGRESS = 322,
-  SERVER_MAINTENANCE = 1
+const InitialMessageData: TourneyMessageDataInterface = {
+  messageId: 0,
+  title: '',
+  message: '',
+  showLoader: false,
+  isVisible: false,
+  headerImageSource: null,
+  messageImageSource: null,
+  onTitlePress: undefined,
+  hideMessage: true,
+  time: 0,
+  countDown: 0,
 }
 
-const image = {
-  [MESSAGE_ID.HAND_START]: images['image_hand_starting'],
-  [MESSAGE_ID.NO_RANK]: images['image_no_money'],
-  [MESSAGE_ID.IN_THE_MONEY]: images['image_in_the_money'],
-  [MESSAGE_ID.DEAL_IN_PROGRESS]: images['image_deal_icon'],
+const getHeaderImage = (messageId: number) => {
+  switch (messageId) {
+    case TOURNEY_MESSAGES.BLINDS_UP: {
+      return images.image_up_green_icon
+    }
+    case TOURNEY_MESSAGES.SERVER_MAINTENANCE: {
+      return images.image_maintenance_icon
+    }
+    case TOURNEY_MESSAGES.DEAL_IN_PROGRESS: {
+      return images.image_deal_icon
+    }
+    default: {
+      return images.image_info
+    }
+  }
 }
 
-export const PokerModalTourneyMessage = memo(
-  forwardRef((props: PokerModalTourneyMessageProps, ref) => {
-    const tourneyMessageModalRef = useRef(null)
-    const modalContainerRef = useRef<View>(null)
-    const messageBlockRef = useRef(null)
-    const headerRef = useRef<View>(null)
-    const headerLabelRef = useRef(null)
-    const messageRef = useRef(null)
-    const hideTimerRef = useRef(null)
-    const messageId = useRef<number>(null)
-    const blindsIconRef = useRef(null)
-    const infoIconRef = useRef(null)
-    const imageRef = useRef(null)
-    const commonModalRef = useRef(null)
-    const timerRef = useRef(null)
-    const timerContainerRef = useRef(null)
-    const messageContainerRef = useRef(null)
-    const maintenanceIconRef = useRef(null)
-
-    const startTimer = (time) => {
-      if (time) {
-        timerContainerRef.current && timerContainerRef.current.setNativeProps({ display: 'flex' })
-        timerRef.current && timerRef.current.startTimer(time)
-      }
+const getMessageImage = (messageId: number) => {
+  switch (messageId) {
+    case TOURNEY_MESSAGES.HAND_STARTING: {
+      return images.image_hand_starting
     }
-
-    const onFinishCountDown = () => {
-      timerContainerRef.current && timerContainerRef.current.setNativeProps({ display: 'none' })
+    case TOURNEY_MESSAGES.IN_THE_MONEY:
+      return images.image_in_the_money
+    default: {
+      return null
     }
+  }
+}
 
-    const styleUpdates = (messageId) => {
-      if ([MESSAGE_ID.DEAL_IN_PROGRESS, MESSAGE_ID.SERVER_MAINTENANCE].includes(messageId)) {
-        imageRef.current && imageRef.current.setNativeProps({ style: { height: 50, width: 50 } })
-        messageRef.current && messageRef.current.setNativeProps({ style: { fontSize: 10 } })
-        messageContainerRef.current && messageContainerRef.current.setNativeProps({ style: { marginTop: 10 } })
-      } else {
-        imageRef.current && imageRef.current.setNativeProps({ style: { height: 33, width: 33 } })
-        messageRef.current && messageRef.current.setNativeProps({ style: { fontSize: 13 } })
-        messageContainerRef.current && messageContainerRef.current.setNativeProps({ style: { marginTop: 20 } })
-      }
+const PokerModalTourneyMessageComponent = forwardRef((props: PokerModalTourneyMessageProps, ref: Ref<PokerModalTourneyMessageRef>) => {
+
+  const autoHideRef = useRef(null)
+  const commonModalRef = useRef(null)
+  const [tourneyMessageData, setTourneyMessageData] = useState<TourneyMessageDataInterface>(InitialMessageData)
+  const tourneyMessageDataRef = useRef<TourneyMessageDataInterface>(InitialMessageData)
+
+  const hideCommonModal = useRef(() => {
+    commonModalRef.current?.hide()
+  }).current
+
+  const onPressHandStarting = useRef(() => {
+    commonModalRef.current?.show({
+      message: translate('tableTourneyMessages.handForHandInfoDescription'),
+      buttons: [{ label: 'Okay', handler: hideCommonModal }]
+    })
+  }).current
+
+  const reset = useRef(() => {
+    setTourneyMessageData(InitialMessageData)
+    tourneyMessageDataRef.current = InitialMessageData
+    clearTimeout(autoHideRef.current)
+  }).current
+
+  const hide = useRef((forceHide = false) => {
+    const shouldReset = (forceHide || tourneyMessageDataRef.current?.messageId !== TOURNEY_MESSAGES.HAND_FOR_HAND) && tourneyMessageDataRef.current?.isVisible
+    if (shouldReset) {
+      reset()
     }
+  }).current
 
-    const hide = useRef((isFinalBubble?: boolean | undefined, tableShifted?: boolean | undefined) => {
-      commonModalRef.current?.hide()
-
-      if ((messageId.current === 311 && isFinalBubble) || (messageId.current !== 311 && !isFinalBubble) || tableShifted) {
-        modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'none' })
-
-        tourneyMessageModalRef.current?.hide()
-
-        clearInterval(hideTimerRef.current)
-
-        hideTimerRef.current = null
-      }
-    }).current
-
-    const setHeaderIcon = (messageId) => {
-      blindsIconRef.current && blindsIconRef.current.setNativeProps({ style: { display: 'none' } })
-      infoIconRef.current && infoIconRef.current.setNativeProps({ style: { display: 'none' } })
-      maintenanceIconRef.current && maintenanceIconRef.current.setNativeProps({ style: { display: 'none' } })
-      headerLabelRef.current && headerLabelRef.current.setNativeProps({ style: { marginLeft: 9 } })
-      headerRef.current && headerRef.current.setNativeProps({ style: { marginTop: 2 } })
-
-      switch (messageId) {
-        case MESSAGE_ID.BLINDS_UP: {
-          blindsIconRef.current && blindsIconRef.current.setNativeProps({ style: { display: 'flex' } })
-          headerRef.current && headerRef.current.setNativeProps({ style: { marginTop: 20 } })
-          messageContainerRef.current && messageContainerRef.current.setNativeProps({ style: { marginTop: 40 } })
-          break
-        }
-        case MESSAGE_ID.SERVER_MAINTENANCE: {
-          headerLabelRef.current && headerLabelRef.current.setNativeProps({ style: { marginLeft: 6 } })
-          maintenanceIconRef.current && maintenanceIconRef.current.setNativeProps({ style: { display: 'flex' } })
-          break
-        }
-        case MESSAGE_ID.DEAL_IN_PROGRESS: {
-          break
-        }
-        default: {
-          infoIconRef.current && infoIconRef.current.setNativeProps({ style: { display: 'flex' } })
-        }
-      }
+  const hideBubble = useRef(() => {
+    const shouldReset = tourneyMessageDataRef.current?.messageId === TOURNEY_MESSAGES.HAND_FOR_HAND && tourneyMessageDataRef.current?.isVisible
+    if (shouldReset) {
+      reset()
     }
+  }).current
 
-    const show = useRef((data) => {
-      messageId.current = data.id
-      styleUpdates(data.id)
-      setHeaderIcon(data.id)
-      // Second half of Condition is for showing info icon when table is shifted
-      if ((data.id === MESSAGE_ID.BLINDS_UP || data.id === MESSAGE_ID.IN_THE_MONEY) && !(data.id === MESSAGE_ID.BLINDS_UP && data.headerLabel === 'Info')) {
-        modalContainerRef.current && modalContainerRef.current.setNativeProps({ style: { bottom: -110 } })
-      } else {
-        modalContainerRef.current && modalContainerRef.current.setNativeProps({ style: { bottom: 110 } })
-      }
-
-      if ([MESSAGE_ID.HAND_START, MESSAGE_ID.NO_RANK, MESSAGE_ID.IN_THE_MONEY, MESSAGE_ID.DEAL_IN_PROGRESS].includes(data.id)) {
-        imageRef.current && imageRef.current.setNativeProps({ source: image[data.id], style: { display: 'flex' } })
-      } else {
-        imageRef.current && imageRef.current.setNativeProps({ style: { display: 'none' } })
-      }
-
-      if (data.headerLabel) {
-        headerRef.current && headerRef.current.setNativeProps({ display: 'flex', style: { position: 'absolute' } })
-        headerLabelRef.current && headerLabelRef.current.setNativeProps({ text: `${data.headerLabel}` })
-      } else {
-        headerRef.current && headerRef.current.setNativeProps({ display: 'none', style: { position: 'relative' } })
-      }
-
-      if (data.hideMessage) {
-        if (!hideTimerRef.current && data.time) {
-          hideTimerRef.current = setTimeout(() => {
-            const tableShifted = data.id === 303 && data.headerLabel === 'Info'
-            hide(undefined, tableShifted)
-          }, data.time)
-        }
-
-      }
-
-      if (data.countDown) {
-        startTimer(data.countDown)
-      } else {
-        timerContainerRef.current && timerContainerRef.current.setNativeProps({ display: 'none' })
-      }
-
-      if (data.id === MESSAGE_ID.BUBBLE) { // Make only Hand for Hand message clickable
-        messageBlockRef.current && messageBlockRef.current.setNativeProps({ pointerEvents: 'auto' })
-      } else {
-        messageBlockRef.current && messageBlockRef.current.setNativeProps({ pointerEvents: 'none' })
-      }
-
-      messageRef.current && messageRef.current.setNativeProps({ text: `${data.message || ''}` })
-
-      modalContainerRef.current && modalContainerRef.current.setNativeProps({ display: 'flex' })
-
-      tourneyMessageModalRef?.current && tourneyMessageModalRef.current.show()
-    }).current
-
-    const hideCommonModal = () => {
-      commonModalRef.current?.hide()
+  const handleAutoHide = useRef(() => {
+    if (tourneyMessageDataRef.current?.hideMessage && tourneyMessageDataRef.current?.time) {
+      clearTimeout(autoHideRef.current)
+      autoHideRef.current = setTimeout(() => {
+        const tableShifted = tourneyMessageDataRef.current?.messageId === TOURNEY_MESSAGES.BLINDS_UP && tourneyMessageDataRef.current?.title === 'Info'
+        hide(tableShifted)
+      }, tourneyMessageDataRef.current.time)
     }
+  }).current
 
-    const onPressHandStarting = useRef(() => {
-      commonModalRef.current?.show({
-        message: translate('tableTourneyMessages.handForHandInfoDescription'),
-        buttons: [{ label: 'Okay', handler: hideCommonModal }]
-      })
-    }).current
+  const show = useRef((data: TourneyMessageInterface) => {
+    if (data) {
+      const putData: TourneyMessageDataInterface = {
+        isVisible: true,
+        messageId: data.id,
+        headerImageSource: getHeaderImage(data.id),
+        title: data.headerLabel || '',
+        messageImageSource: getMessageImage(data.id),
+        message: data.message || '',
+        showLoader: data.showLoader,
+        hideMessage: data.hideMessage,
+        time: data.time,
+        countDown: data.countDown,
+        onTitlePress: undefined,
+      }
 
-    useImperativeHandle(ref, () => ({ show, hide }))
+      if (data.id === TOURNEY_MESSAGES.HAND_FOR_HAND) {
+        putData.onTitlePress = onPressHandStarting
+      }
 
-    return (
-      <>
-        <PokerModalCommon ref={commonModalRef}/>
-        <View ref={modalContainerRef} style={styles.ModalContainer} pointerEvents={'box-none'}>
-          <SwipeModal
-            ref={tourneyMessageModalRef}
-            showHeader={false}
-            tag={'PokerModalTourneyMessage'}
-            modalStyle={styles.ModalBackdropContainer}
-            containerStyle={styles.Modal}
-            backdropColor={colors.transparent}
-            modalType={ModalType.NON_ANIMATED}
-          >
-            <View pointerEvents={'none'} ref={messageBlockRef}>
-              <CustomTouchableOpacity style={styles.Container} onPress={onPressHandStarting} >
-                <View ref={messageContainerRef} style={styles.MessageContainer}>
-                  <CustomImage
-                    ref={(ref) => { imageRef.current = ref }}
-                    source={image[MESSAGE_ID.NO_RANK]}
-                    style={styles.MessageIcon}
-                    fadeDuration={0}
-                    resizeMode={'contain'}/>
-                  <CustomTextInput
-                    ref={messageRef}
-                    style={styles.Message}
-                    multiline={true}
-                    editable={false}
-                    underlineColorAndroid={null}
-                    pointerEvents={'none'}
-                  />
-                </View>
-                <View ref={timerContainerRef} style={styles.TimerContainer}>
-                  <Timer ref={timerRef} onTimeFinish={onFinishCountDown}/>
-                </View>
-                <View style={styles.HeaderContainer} ref={headerRef}>
-                  <View style={styles.HeaderLabelContainer}>
-                    <Icon ref={blindsIconRef} name={'blinds-up-icon'} size={13} color={colors.palette.white} style={styles.Icon} />
-                    <Icon ref={infoIconRef} name = {'info-icon-big'} size={13} color={colors.palette.white} style={styles.Icon}/>
-                    <CustomImage
-                      ref={(ref) => { maintenanceIconRef.current = ref }}
-                      source={images['image_maintenance_icon']}
-                      style={styles.MaintenanceHeaderIcon}
-                      fadeDuration={0}
-                      resizeMode={'contain'}
-                    />
-                    <CustomTextInput
-                      ref={headerLabelRef}
-                      style={styles.HeaderLabel}
-                      editable={false}
-                      underlineColorAndroid={null}
-                    />
-                  </View>
-                </View>
-              </CustomTouchableOpacity>
-            </View>
-          </SwipeModal>
-        </View>
-      </>
-    )
-  }),
-  () => true
-)
+      tourneyMessageDataRef.current = putData
+      setTourneyMessageData(putData)
+      handleAutoHide()
+    }
+  }).current
+
+  useImperativeHandle(ref, () => ({ show, hide, hideBubble }))
+
+  useEffect(() => {
+    return () => {
+      clearTimeout(autoHideRef.current)
+    }
+  }, [])
+
+  if (!tourneyMessageData.isVisible) {
+    return null
+  }
+
+  return (
+    <>
+      <PokerModalCommon ref={commonModalRef} />
+      <View style={styles.Container}>
+        <GameMessage
+          countDown={tourneyMessageData.countDown}
+          showLoader={tourneyMessageData.showLoader}
+          message={tourneyMessageData.message}
+          title={tourneyMessageData.title}
+          messageImageSource={tourneyMessageData.messageImageSource}
+          headerImageSource={tourneyMessageData.headerImageSource}
+          onTitlePress={tourneyMessageData.onTitlePress}
+        />
+      </View>
+    </>
+  )
+})
+
+export const PokerModalTourneyMessage = memo(PokerModalTourneyMessageComponent)

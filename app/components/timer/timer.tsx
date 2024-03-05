@@ -1,5 +1,5 @@
 import { View } from 'react-native'
-import React, { forwardRef, memo, useEffect, useImperativeHandle, useRef } from 'react'
+import React, { forwardRef, memo, Ref, useEffect, useImperativeHandle, useRef } from 'react'
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg'
 
 import { colors } from '@theme'
@@ -8,11 +8,15 @@ import { CustomText, CustomTextInput } from '../custom-native-components'
 
 import { styles } from './timer.styles'
 
+export interface TimerRef {
+  startTimer: (time: number) => void
+}
 interface TimerProps {
+  ref?: TimerRef
   onTimeFinish: () => void
 }
 
-export const Timer = memo(forwardRef((props: TimerProps, ref) => {
+export const Timer = memo(forwardRef((props: TimerProps, ref: Ref<TimerRef>) => {
   const { onTimeFinish } = props
   const breakTime = useRef(0)
   const startTime = useRef(null)
@@ -55,7 +59,7 @@ export const Timer = memo(forwardRef((props: TimerProps, ref) => {
   const startTimer = useRef((time) => {
     if (time) {
       startTime.current = Date.now()
-      clearInterval(timerInterval.current)
+      clearTimeout(timerInterval.current)
       breakTime.current = time
       const seconds = Math.ceil(time * 60)
       setTimerValue(seconds)
@@ -65,7 +69,7 @@ export const Timer = memo(forwardRef((props: TimerProps, ref) => {
 
   useEffect(() => {
     return () => {
-      clearInterval(timerInterval.current)
+      clearTimeout(timerInterval.current)
     }
   }, [])
 

@@ -1,4 +1,6 @@
 import { TableConnector } from '@services'
+import { TOURNEY_MESSAGES } from '@constants'
+import { TourneyMessageInterface } from '../../constants'
 
 function processAutoRebuy(this: TableConnector, response: any) {
   const lobbyConnector = this.getLobbyConnector()
@@ -8,13 +10,14 @@ function processAutoRebuy(this: TableConnector, response: any) {
   const reBuyDetails = source.userDetails[session.USER_ID]
   const resetTableDetails = { turnSeatId: null, gameHandId: null, timestamp: 0 }
   const userBadgeDetails = { seatId: null, status: null, timestamp: 0 }
-  const reBuyMessage = {
-    gameTableMessagesDetails: {
-      message: 'Waiting for players to rebuy',
-      headerLabel: 'Info'
-    },
-    timestamp: null
+
+  const gameTableMessagesDetails: TourneyMessageInterface = {
+    id: TOURNEY_MESSAGES.UNKNOWN,
+    message: 'Waiting for players to rebuy',
+    headerLabel: '',
+    showLoader: true
   }
+  const reBuyMessage = { gameTableMessagesDetails, timestamp: null }
 
   const seatIds: number[] = []
 

@@ -4,6 +4,7 @@ import { Logger, ErrorHandler } from '@services'
 import { TableConnector } from '../../connector'
 import { WinnerPopupType } from '../../../../screens/poker-tables/poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 import { topRanks } from '@screens'
+import { TourneyMessageInterface } from '../../constants'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
 
@@ -431,7 +432,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
   let showTourneyWinner = false
   let tourneyBreakTimer = null
 
-  const gameTableMessagesDetails: any = { }
+  const gameTableMessagesDetails: TourneyMessageInterface = { id: 0 }
   const gameTourneyWinnerDetails: any = { }
   const fromInit = true
   const timestamp = source.timestamp
@@ -459,7 +460,7 @@ function getTourneyMessageInfo(this: TableConnector, response: any) {
 
     } else if (messageId === TOURNEY_MESSAGES.WINNER) {
       const rank = this.parseInt(source.rank)
-      let winnerPopupType = WinnerPopupType.NONE
+      let winnerPopupType: WinnerPopupType
 
       if ((source.price || source.totalUserBounty) && topRanks.includes(rank)) {
         winnerPopupType = WinnerPopupType.TOURNAMENT_WINNER
@@ -1097,14 +1098,15 @@ function processInitDetails(this: TableConnector, response: any, isShiftingTable
   this.fireAnimationEvent('table-zoom-update-hand-id', handId)
 
   if (isShiftingTable) { // Show shifting message on shifting table in tourneys
+    const gameTableMessagesDetails: TourneyMessageInterface = {
+      id: 303, // Just to show up the message same as Blinds up
+      hideMessage: true,
+      time: AUTO_HIDE_MESSAGE_TIME,
+      headerLabel: 'Info',
+      message: 'You have been shifted to a new table. Good Luck!'
+    }
     const tableShiftingMessage = {
-      gameTableMessagesDetails: {
-        id: 303, // Just to show up the message same as Blinds up
-        hideMessage: true,
-        time: AUTO_HIDE_MESSAGE_TIME,
-        headerLabel: 'Info',
-        message: 'You have been shifted to a new table. Good Luck!'
-      },
+      gameTableMessagesDetails,
       fromInit: true,
       timestamp: null
     }

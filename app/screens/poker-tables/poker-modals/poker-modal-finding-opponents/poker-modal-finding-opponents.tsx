@@ -1,48 +1,32 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator } from 'react-native'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
+import { styles } from './poker-modal-finding-opponents.style'
+import { GameMessage } from '@components'
+import { View } from 'react-native'
 
-import { CustomLinearGradient, CustomText } from '@components'
+export interface PokerModalFindingOpponentsRef {
+  show: () => void
+  hide: () => void
+}
+interface PokerModalFindingOpponentsProps {
+  ref: PokerModalFindingOpponentsRef
+}
 
-import { PokerModalFindingOpponentsProps } from './poker-modal-finding-opponents.props'
-import { ContainerColors, styles } from './poker-modal-finding-opponents.style'
-import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { animateTiming } from '@utils'
-import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
-import { colors } from '@theme'
+const FINDING_TEXT = 'Finding New Players'
 
-export const PokerModalFindingOpponents: React.FunctionComponent<PokerModalFindingOpponentsProps> = memo(forwardRef((props, ref) => {
+const PokerModalFindingOpponentsComponent = memo(forwardRef((props: PokerModalFindingOpponentsProps, ref: Ref<PokerModalFindingOpponentsRef>) => {
 
   const [isVisible, setIsVisible] = useState<boolean>(false)
-  const modalVisibility = useSharedValue(0, true)
-
-  const containerStyle = useAnimatedStyle(() => {
-    return {
-      opacity: modalVisibility.value
-    }
-  }, [isVisible])
-
-  const show = useRef(async () => {
-    setIsVisible(true)
-    await animateTiming(modalVisibility, 1, { duration: DURATION_BLOCKS.FINDING_OPPONENTS_SHOW })
-  }).current
-
-  const hide = useRef(async () => {
-    await animateTiming(modalVisibility, 0, { duration: DURATION_BLOCKS.FINDING_OPPONENTS_HIDE })
-    setIsVisible(false)
-  }).current
-
+  const show = useRef(() => { setIsVisible(true) }).current
+  const hide = useRef(() => { setIsVisible(false) }).current
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  if (!isVisible) {
-    return null
-  }
+  if (!isVisible) { return null }
 
   return (
-    <Animated.View style={[styles.Container, containerStyle]}>
-      <CustomLinearGradient style={styles.Container} colors={ContainerColors} useAngle={true} angle={90}>
-        <CustomText style={styles.FindingText}>Finding New Players</CustomText>
-        <ActivityIndicator color={colors.palette.blueBED} size={'small'} />
-      </CustomLinearGradient>
-    </Animated.View>
+    <View style={styles.Container}>
+      <GameMessage showLoader={true} message={FINDING_TEXT} />
+    </View>
   )
 }))
+
+export const PokerModalFindingOpponents = memo(PokerModalFindingOpponentsComponent)

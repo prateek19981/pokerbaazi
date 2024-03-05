@@ -18,3 +18,14 @@ export enum HAND_RANK {
   StraightFlush = 'Straight flush',
   RoyalFlush = 'Royal Flush',
 }
+
+export interface GameMessageInterface {
+  id: number
+  headerLabel?: string
+  time?: number
+  hideMessage?: boolean
+  isAddOn?: boolean
+  message?: string
+  countDown?: number
+  showLoader?: boolean
+}

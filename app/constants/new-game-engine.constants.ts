@@ -16,3 +16,9 @@ export enum CURRENT_SEAT_STATE {
   EMPTY = 'empty',
   NONE = 'none'
 }
+
+export enum GAME_MESSAGES {
+  SERVER_MAINTENANCE = 5,
+  EV_CHOP = 6,
+  UNKNOWN = 999,
+}

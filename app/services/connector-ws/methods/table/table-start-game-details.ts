@@ -416,7 +416,6 @@ function processStartGame(this: TableConnector, response: any) {
 
   hideState.timestamp = null
 
-  tourneyMessageHideState.isFinalBubble = true
   tourneyMessageHideState.timestamp = null
 
   extraTime.availableExtraTime = availableExtraTime
@@ -500,7 +499,7 @@ function processStartGame(this: TableConnector, response: any) {
     this.fireAnimationEvent('table-post-blinds-hide', hideState)
   }
 
-  this.fireAnimationEvent('table-tourney-message-hide', tourneyMessageHideState)
+  this.fireAnimationEvent('table-tourney-message-hide-bubble', tourneyMessageHideState)
 
   this.fireAnimationEvent('table-zoom-update-hand-id', handId)
 }

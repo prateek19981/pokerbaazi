@@ -354,7 +354,6 @@ function processSpectatorDetails(this: TableConnector, response: any) {
 
   bountyHide.timestamp = response.classObj.timestamp
 
-  tourneyMessageHideState.isFinalBubble = true
   tourneyMessageHideState.timestamp = null
 
   shiftSeats.userSeatId = userSeatId
@@ -405,7 +404,7 @@ function processSpectatorDetails(this: TableConnector, response: any) {
   this.fireAnimationEvent('table-move-chips-bet-chips', betChips)
   this.fireAnimationEvent('table-deal-cards-deal-cards', dealCards)
   this.fireAnimationEvent('table-move-chips-update-total-pot-amount', totalPot)
-  this.fireAnimationEvent('table-tourney-message-hide', tourneyMessageHideState)
+  this.fireAnimationEvent('table-tourney-message-hide-bubble', tourneyMessageHideState)
   this.fireAnimationEvent('table-zoom-update-hand-id', handId)
 
 }

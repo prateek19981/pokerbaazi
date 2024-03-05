@@ -5,6 +5,7 @@ import {
   AudioPlayer,
   convertNumberToCommasKLC,
   getGameListType,
+  images,
   PLOTLINE_EVENTS,
   ReanimatedUtils,
   SoundType,
@@ -249,7 +250,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
     if (params.isZoomGame) {
       // Case - disconnection when user is in sitOut
       // hiding Table Closed message for Flash if getting table-init for that table
-      modals.tourneyMessage?.current?.hide()
+      modals.gameMessage?.current?.hide()
     }
 
     if (params.isAllInFold && params.userSeated && store.AppStateStore.showAofInfoStackPopUp) {
@@ -622,7 +623,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
           table?.setTableClosed(true)
           blocks.hidePlaceholder()
-          modals.tourneyMessage?.current?.show({ hideMessage: false, message: translate(`tableTourneyMessages.tableClosed`) })
+          modals.gameMessage?.current?.show({ message: translate(`tableTourneyMessages.tableClosed`), showLoader: false })
           sharedComponents.tableTabs?.current?.hideTabCards(table.tableIndex)
           sharedComponents.tableTabs?.current?.toggleTabTimer(table.tableIndex, false)
           modals.handStrengthMeter.current?.hide()
@@ -1339,7 +1340,16 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-player-advance-action-reset-checkbox') {
         modals.advanceAction?.current?.reset()
       } else if (event === 'table-maintenance-message-show') {
-        modals.tourneyMessage?.current?.show(params.gameTableMessagesDetails)
+        store.ToasterStore.showNotification({
+          title: translate(`pokerTable.serverMaintenanceHeader`),
+          description: String(params?.message) || translate(`pokerTable.serverMaintenanceMessage`),
+          imageUrl: images.image_maintenance_icon.uri,
+          data: '',
+          messageId: '',
+          sentTime: '',
+          duration: 10000,
+          redirectionData: {},
+        })
       } else if (event === 'table-player-ev-chop-action-show') {
         modals.evChopAction?.current?.show(params)
       } else if (event === 'table-player-ev-chop-action-hide') {
@@ -1347,7 +1357,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-game-message-show') {
         modals.gameMessage?.current?.show(params)
       } else if (event === 'table-game-message-hide') {
-        modals.gameMessage?.current?.hide(params)
+        modals.gameMessage?.current?.hide()
       } else if (event === 'table-tourney-message-show') {
         const isSng = gameState?.isSng
         if (isSng && params.gameTableMessagesDetails) {
@@ -1367,7 +1377,9 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
         modals.tourneyMessage?.current?.show(params.gameTableMessagesDetails)
       } else if (event === 'table-tourney-message-hide') {
-        modals.tourneyMessage?.current?.hide(params?.isFinalBubble)
+        modals.tourneyMessage?.current?.hide()
+      } else if (event === 'table-tourney-message-hide-bubble') {
+        modals.tourneyMessage?.current?.hideBubble()
       } else if (event === 'table-tourney-break-show') {
         modals.tourneyBreak?.current?.show(params.gameTableMessagesDetails)
       } else if (event === 'table-tourney-break-hide') {

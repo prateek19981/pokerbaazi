@@ -1,27 +1,11 @@
 import { TableConnector } from '@services'
-import { translate } from '@translate'
-
-const AUTO_HIDE_MESSAGE_TIME = 3000
+import { TOURNEY_MESSAGES } from '@constants'
 
 function processPromotionalMessage(this: TableConnector, response: any) {
   const source = response.classObj
   const messageId = this.parseInt(source.messageId)
-  const gameState: any = { }
-
-  gameState.gameTableMessagesDetails = {
-    id: messageId,
-    headerLabel: '',
-    time: null
-  }
-
-  if (messageId === 1) {
-    gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
-    gameState.gameTableMessagesDetails.hideMessage = true
-    gameState.gameTableMessagesDetails.headerLabel = translate(`pokerTable.serverMaintenanceHeader`)
-    gameState.gameTableMessagesDetails.message = translate(`pokerTable.serverMaintenanceMessage`)
-    gameState.showTableMessages = true
-
-    this.fireAnimationEvent('table-tourney-message-show', gameState)
+  if (messageId === TOURNEY_MESSAGES.SERVER_MAINTENANCE) {
+    this.fireAnimationEvent('table-maintenance-message-show', {})
   }
 }
 

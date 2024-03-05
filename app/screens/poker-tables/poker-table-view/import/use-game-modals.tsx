@@ -12,8 +12,12 @@ import {
   PokerModalDeal,
   PokerModalDealAction,
   PokerModalDealMessage,
+  PokerModalEVChopAction,
   PokerModalFindingOpponents,
+  PokerModalFindingOpponentsRef,
   PokerModalGameInfo,
+  PokerModalGameMessage,
+  PokerModalGameMessageRef,
   PokerModalHandStrength,
   PokerModalHandStrengthMeter,
   PokerModalJoinWaitingList,
@@ -29,10 +33,9 @@ import {
   PokerModalStraddle,
   PokerModalTourneyBreak,
   PokerModalTourneyMessage,
+  PokerModalTourneyMessageRef,
   PokerModalWinner,
   PokerModalWinnerPopup,
-  PokerModalEVChopAction,
-  PokerModalGameMessage,
 } from '../../poker-modals'
 import { Device, getGameListType, PLOTLINE_EVENTS, trackPlotlineEvent } from '@utils'
 import { useStores } from '@models'
@@ -61,7 +64,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     postBlinds: useRef<Blocks>(null),
     bounty: useRef<Blocks>(null),
     tourneyBreak: useRef<Blocks>(null),
-    tourneyMessage: useRef<Blocks>(null),
     commonMessage: useRef<Blocks>(null),
     buyIn: useRef<Blocks>(null),
     dealAction: useRef<Blocks>(null),
@@ -69,7 +71,6 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     dealMessage: useRef<Blocks>(null),
     handStrengthMeter: useRef(null),
     zoomBuyIn: useRef(null),
-    findingOpponents: useRef<Blocks>(null),
     gameInfo: useRef(null),
     straddle: useRef(null),
     rabbit: useRef(null),
@@ -78,9 +79,11 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
     tooltip: useRef(null),
     tableInfo: useRef<Blocks>(null),
     evChopAction: useRef<Blocks>(null),
-    gameMessage: useRef<Blocks>(null),
     winnerPopup: useRef<Blocks>(null),
-    removeChips: useRef<PokerModalRemoveChipsRef>(null)
+    removeChips: useRef<PokerModalRemoveChipsRef>(null),
+    gameMessage: useRef<PokerModalGameMessageRef>(null),
+    tourneyMessage: useRef<PokerModalTourneyMessageRef>(null),
+    findingOpponents: useRef<PokerModalFindingOpponentsRef>(null),
   }
 
   const showRaiseActions = useRef(() => {
@@ -131,11 +134,10 @@ export const useGameModals = function(table: PokerTableView, sharedComponents?: 
       {(Device.isRelease || gameTableComponentsConfig.modalRabbitTable) && <PokerModalRabbit ref={modals.rabbit} table={table} />}
 
       {/** Modals in center of the table */}
-      {(Device.isRelease || gameTableComponentsConfig.modalFindingOpponents) && table.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
-      {(Device.isRelease || gameTableComponentsConfig.modalEvChopAction) && <PokerModalGameMessage ref={modals.gameMessage} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalFindingOpponents) && table?.isZoom && <PokerModalFindingOpponents ref={modals.findingOpponents} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalBlocksGameMessage) && <PokerModalGameMessage ref={modals.gameMessage} />}
+      {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && table?.isTourney && <PokerModalTourneyMessage ref={modals.tourneyMessage} />}
       {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && <PokerModalDealMessage ref={modals.dealMessage}/>}
-      {/* PokerModalTourneyMessage is also used for showing Maintenance Message on Cash Tables */}
-      {(Device.isRelease || gameTableComponentsConfig.modalTourneyMessageModal) && <PokerModalTourneyMessage ref={modals.tourneyMessage} sharedComponents={sharedComponents} />}
 
       {/** Buttons in footer */}
       {(Device.isRelease || gameTableComponentsConfig.modalDealAction) && table.isTourney && <PokerModalDealAction ref={modals.dealAction} table={table}/>}

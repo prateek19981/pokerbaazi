@@ -1,64 +1,86 @@
-import React, { forwardRef, memo, useImperativeHandle, useRef, useState } from 'react'
-import { ActivityIndicator } from 'react-native'
+import React, { forwardRef, memo, Ref, useImperativeHandle, useRef, useState } from 'react'
 
-import { CustomFastText, CustomLinearGradient } from '@components'
+import { GameMessage } from '@components'
 
 import { styles } from './poker-modal-game-message.styles'
-import { ContainerColors } from '../poker-modal-finding-opponents/poker-modal-finding-opponents.style'
-import { colors } from '@theme'
-import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated'
-import { DURATION_BLOCKS } from '../../poker-table-view/poker-table-view.config'
+import { GameMessageInterface } from '../../../../services/connector-sfs/constants'
+import { View } from 'react-native'
 
-interface PokerModalGameMessageProps {}
-
-interface MessageDataInterface {
+interface GameMessageDataInterface {
+  messageId: number
+  isVisible: boolean
+  title: string
   message: string
-  loader?: boolean
+  showLoader: boolean
+  headerImageSource: any
+  messageImageSource: any
+  onTitlePress: FunctionType
 }
 
-const InitialMessageData: MessageDataInterface = {
+export interface PokerModalGameMessageRef {
+  show: (data: GameMessageInterface) => void
+  hide: () => void
+}
+interface PokerModalGameMessageProps {
+  ref: PokerModalGameMessageRef
+}
+
+const InitialMessageData: GameMessageDataInterface = {
+  messageId: 0,
+  title: '',
   message: '',
-  loader: false
+  showLoader: false,
+  isVisible: false,
+  headerImageSource: null,
+  messageImageSource: null,
+  onTitlePress: undefined,
 }
 
-const PokerModalGameMessageComponent = memo(forwardRef((props: PokerModalGameMessageProps, ref) => {
+const PokerModalGameMessageComponent = memo(forwardRef((props: PokerModalGameMessageProps, ref: Ref<PokerModalGameMessageRef>) => {
 
-  const [data, setData] = useState<MessageDataInterface>(InitialMessageData)
-  const modalVisibility = useSharedValue(0, true)
+  const [gameMessageData, setGameMessageData] = useState<GameMessageDataInterface>(InitialMessageData)
+  const gameMessageDataRef = useRef<GameMessageDataInterface>(InitialMessageData)
 
-  const containerStyle = useAnimatedStyle(() => {
-    return { opacity: modalVisibility.value }
-  }, [])
+  const show = useRef((data: GameMessageInterface) => {
+    if (data) {
+      const putData: GameMessageDataInterface = {
+        isVisible: true,
+        messageId: data.id,
+        headerImageSource: null,
+        title: data.headerLabel || '',
+        messageImageSource: null,
+        message: data.message || '',
+        showLoader: data.showLoader,
+        onTitlePress: undefined,
+      }
 
-  const show = useRef((data) => {
-    if (data?.message) {
-      setData({
-        message: data.message,
-        loader: !!data.loader
-      })
+      gameMessageDataRef.current = putData
+      setGameMessageData(putData)
     }
-    modalVisibility.value = withTiming(1, { duration: DURATION_BLOCKS.FINDING_OPPONENTS_SHOW })
   }).current
 
   const hide = useRef(() => {
-    modalVisibility.value = withTiming(0, { duration: DURATION_BLOCKS.FINDING_OPPONENTS_SHOW }, () => {
-      runOnJS(setData)(InitialMessageData)
-    })
+    gameMessageDataRef.current = InitialMessageData
+    setGameMessageData(InitialMessageData)
   }).current
 
   useImperativeHandle(ref, () => ({ show, hide }))
 
-  if (!data.message) {
+  if (!gameMessageData.isVisible) {
     return null
   }
 
   return (
-    <Animated.View style={[styles.Container, containerStyle]}>
-      <CustomLinearGradient style={styles.Container} colors={ContainerColors} useAngle={true} angle={90}>
-        <CustomFastText style={styles.FindingText}>{data.message}</CustomFastText>
-        {data.loader ? <ActivityIndicator color={colors.palette.blueBED} size={'small'} /> : null}
-      </CustomLinearGradient>
-    </Animated.View>
+    <View style={styles.Container}>
+      <GameMessage
+        showLoader={gameMessageData.showLoader}
+        message={gameMessageData.message}
+        title={gameMessageData.title}
+        messageImageSource={gameMessageData.messageImageSource}
+        headerImageSource={gameMessageData.headerImageSource}
+        onTitlePress={gameMessageData.onTitlePress}
+      />
+    </View>
   )
 }))
 

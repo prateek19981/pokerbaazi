@@ -63,7 +63,7 @@ import zoomLobbyLeaveGame from './methods/game-table/zoom-lobby-leave-game'
 import removeUserChips from './methods/game-table/remove-chips-request'
 import joinGameRequest from './methods/game-table/join-game-request'
 import getLobbyBalance from './methods/game-table/lobby-balance-refresh'
-import tableMaintenanceMessage from './methods/game-table/table-maintenance-message'
+import tableGameMessage from './methods/game-table/table-game-message'
 import { roomManager } from './room-manager'
 import { ACTION_ID } from './constants'
 import { sfsLoginDetails } from './sfs-login-details'
@@ -389,7 +389,7 @@ export class RoomHandler extends SfSBaseConnector {
       [ZOOM_LOBBY_EVENT.PLAYER_STATUS]: zoomLobbyPlayerStatus,
       [TABLE_EVENT.AOF_REMOVE_CHIPS]: removeUserChips,
       [TABLE_EVENT.STRADDLE]: straddle,
-      [TABLE_EVENT.MESSAGE]: tableMaintenanceMessage,
+      [TABLE_EVENT.MESSAGE]: tableGameMessage,
       [TABLE_EVENT.EV_CHOP_ACTION]: tableEvChopAction,
       [TABLE_EVENT.REVEAL_CARDS_REQUEST]: revealCards,
       [TABLE_EVENT.SHOW_CARDS_REQUEST]: showCardsRequest

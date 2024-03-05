@@ -5,12 +5,17 @@ import { TOURNEY_MESSAGES } from '@constants'
 import { convertNumberToCommasKLC } from '../../../../utils'
 import { WinnerPopupType } from '../../../../screens/poker-tables/poker-modals/poker-modal-winner-popup/poker-modal-winner-popup.types'
 import { topRanks } from '@screens'
+import { TourneyMessageInterface } from '../../constants'
 
 const AUTO_HIDE_MESSAGE_TIME = 3000
+interface GameState {
+  [key:string]: boolean | string | number | ObjectType | any
+  gameTableMessagesDetails?: TourneyMessageInterface
+}
 
 function processTourneyMessage(this: TableConnector, response: any) {
   const source = response.classObj
-  const gameState: any = { }
+  const gameState: GameState = { }
   const hideMessageState: any = { }
   const message = this.parseString(source.message)
   const messageId = this.parseInt(source.messageId)
@@ -39,7 +44,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
   } else if (messageId === TOURNEY_MESSAGES.WINNER) {
     const rank = this.parseInt(source.rank)
-    let winnerPopupType = WinnerPopupType.NONE
+    let winnerPopupType: WinnerPopupType
 
     if ((source.prize || source.totalUserBounty) && topRanks.includes(rank)) {
       winnerPopupType = WinnerPopupType.TOURNAMENT_WINNER
@@ -105,7 +110,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
       // Multi day type 1 means it’s a level based multi day (this tournament ends at a predefined level and surviving players qualify for next tournament)
       // Multi day type 2 means it’s a percentage based multi day (in this, the tournament ends when certain number of players remain in the tournament,
-      // for e.g. if it’s is configured as 10% and 1000 players play the tournaments, then tournament will end when 100 players remain)
+      // for e.g. if it is configured as 10% and 1000 players play the tournaments, then tournament will end when 100 players remain)
       // So by this definition multiDayFinal will only come as true when multiDayType comes as 1
       // Because in multiDay type 2 there is no level. We never know at what level the tournament will end
 
@@ -118,7 +123,7 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
       gameState.gameTableMessagesDetails.hideMessage = true
       gameState.gameTableMessagesDetails.time = AUTO_HIDE_MESSAGE_TIME
-      gameState.gameTableMessagesDetails.message = `${displayMessage}${'\n'}${subMessage}`
+      gameState.gameTableMessagesDetails.message = subMessage ? `${displayMessage}${'\n'}${subMessage}` : `${displayMessage}`
       gameState.gameTableMessagesDetails.headerLabel = headerLabel
 
     } else if (messageId === TOURNEY_MESSAGES.FINISHED) {
@@ -184,8 +189,8 @@ function processTourneyMessage(this: TableConnector, response: any) {
 
     } else if (messageId === TOURNEY_MESSAGES.DEAL_IN_PROGRESS) {
       gameState.gameTableMessagesDetails.hideMessage = true
-      gameState.gameTableMessagesDetails.headerLabel = ''
-      gameState.gameTableMessagesDetails.message = translate(`tableTourneyMessages.dealInProgress`)
+      gameState.gameTableMessagesDetails.headerLabel = translate(`tableTourneyMessages.dealInProgress`)
+      gameState.gameTableMessagesDetails.message = ''
       gameState.gameTableMessagesDetails.time = (this.parseInt(source.remainingMinutes) * 60 + this.parseInt(source.remainingSeconds)) * 1000 || AUTO_HIDE_MESSAGE_TIME
       gameState.gameTableMessagesDetails.countDown = (this.parseInt(source.remainingMinutes) + this.parseInt(source.remainingSeconds) / 60) || null
 
