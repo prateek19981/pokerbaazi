@@ -119,7 +119,9 @@ export const BlockWinner = forwardRef((props: BlockWinnerProps, ref: ForwardedRe
     visibility.value = 0
 
     winnerAmountRef.current?.setAmountData({ isBB, amount })
-    lottieRef?.current?.play()
+    if (animate) {
+      lottieRef?.current?.play()
+    }
     await animateTiming(visibility, 1, animate && { delay, duration: DURATION.WINNER_SHOW })
     await animateTiming(visibility, 0, { duration: DURATION.WINNER_HIDE, delay: DURATION.WINNER_PARTICLES - DURATION.WINNER_SHOW - delay })
 
