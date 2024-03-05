@@ -6,7 +6,7 @@ export const supportConfig = {
   supportCallEnabled: true,
   supportCallNumber: '+918046163173',
   supportCallTimings: {
-    startTime: '12:00:00',
-    endTime: '21:00:00'
+    startTime: '8:00:00',
+    endTime: '24:00:00'
   },
 }

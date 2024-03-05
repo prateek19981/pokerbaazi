@@ -1,42 +1,14 @@
 import { flow, types } from 'mobx-state-tree'
+import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
 
-import {
-  AADHAAR_FETCHING_STEPS,
-  AccountPendingErrorCodes,
-  DEFAULT_FETCHING_STEPS,
-  FETCHING_FOR_BACK,
-  GAME_ID,
-  KYC_WORKFLOWS,
-  KycDocStatus,
-  KycScreenComponentKey,
-  MANUAL_FETCHING_STEPS,
-  PAN_FETCHING_STEPS,
-  SELFIE_FETCHING_STEPS,
-  SNACKBAR_STATUS,
-  SnackbarStatus,
-  STAKE_TYPES,
-  ToasterPriority,
-  TOURNEY_TYPE,
-} from '@constants'
-import {
-  DATE_FORMAT,
-  fixedToDecimal,
-  formatDate,
-  getQueryString,
-  formatHMSToSec,
-  getFormattedCurrentDateTime,
-  trackEventCleverTap,
-  TRACK_EVENTS,
-  Device,
-} from '@utils'
+import { AADHAAR_FETCHING_STEPS, AccountPendingErrorCodes, DEFAULT_FETCHING_STEPS, FETCHING_FOR_BACK, GAME_ID, KYC_WORKFLOWS, KycDocStatus, KycScreenComponentKey, MANUAL_FETCHING_STEPS, PAN_FETCHING_STEPS, SELFIE_FETCHING_STEPS, SNACKBAR_STATUS, SnackbarStatus, STAKE_TYPES, ToasterPriority, TOURNEY_TYPE, } from '@constants'
+import { DATE_FORMAT, fixedToDecimal, formatDate, getQueryString, formatHMSToSec, getFormattedCurrentDateTime, trackEventCleverTap, TRACK_EVENTS, Device } from '@utils'
 import { Api, ERROR_CODES, ErrorHandler, Firestore, launchHyperKyc, GoogleSignin } from '@services'
 
 import { defaultFilterValues, KycStep, userInitialData } from './user-data'
 import { KYC_BUTTON, KYC_STEP_STATUS } from '../../screens/drawer-kyc/kyc-status'
 import { BUY_IN_OPTIONS, SETTINGS_OPTIONS } from '../poker-tables/poker-table-main'
-import { withRootStore } from '../extensions/with-root-store'
-import { withEnvironment } from '../extensions/with-environment'
-import { check, PERMISSIONS, request, RESULTS } from 'react-native-permissions'
+import { withEnvironment, withRootStore } from '../extensions'
 
 const retryStates = [KYC_STEP_STATUS.FAILED, KYC_STEP_STATUS.REJECTED]
 
@@ -1150,7 +1122,12 @@ const userViews = (self) => ({
       const startTimeSeconds = formatHMSToSec(supportConfig.supportCallTimings.startTime)
       const endTimeSeconds = formatHMSToSec(supportConfig.supportCallTimings.endTime)
       const currentTimeSeconds = formatHMSToSec(getFormattedCurrentDateTime(DATE_FORMAT.HH_mm_ss))
-      return currentTimeSeconds > startTimeSeconds && currentTimeSeconds < endTimeSeconds
+
+      if (startTimeSeconds > endTimeSeconds) {
+        return !(currentTimeSeconds < startTimeSeconds && currentTimeSeconds > endTimeSeconds)
+      } else {
+        return currentTimeSeconds > startTimeSeconds && currentTimeSeconds < endTimeSeconds
+      }
     }
     return false
   },
