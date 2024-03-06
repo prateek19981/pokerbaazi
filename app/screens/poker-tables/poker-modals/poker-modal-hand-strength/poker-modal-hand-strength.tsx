@@ -1,8 +1,10 @@
 import React, { forwardRef, memo, Ref, useCallback, useImperativeHandle, useState } from 'react'
 import { View } from 'react-native'
 
-import { Device, images } from '@utils'
+import { Device, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { CustomFastText, CustomImage, CustomTouchableOpacity } from '@components'
+import { GameVariants, TOURNEY_TYPE, TOURNEY_TYPE_LABEL } from '@constants'
+import { useStores } from '@models'
 import { colors } from '@theme'
 
 import { PokerModalHandStrengthProps, PokerModalHandStrengthRef } from './poker-modal-hand-strength.props'
@@ -29,6 +31,9 @@ const DEFAULT_HAND_STRENGTH = {
 
 export const PokerModalHandStrength: React.FunctionComponent<any> = memo(forwardRef((props: PokerModalHandStrengthProps, ref: Ref<PokerModalHandStrengthRef>) => {
 
+  const { table } = props
+
+  const store = useStores()
   const [isBarVisible, setIsBarVisible] = useState<boolean>(null)
   const [isRankModalVisible, setIsRankModalVisible] = useState<boolean>(false)
   const [handStrength, setHandStrength] = useState(DEFAULT_HAND_STRENGTH)
@@ -73,6 +78,17 @@ export const PokerModalHandStrength: React.FunctionComponent<any> = memo(forward
 
   const toggleRankModal = useCallback(() => {
     setIsRankModalVisible(!isRankModalVisible)
+
+    const { gameBigBlind, isAllInFold, isZoomGame } = table?.c?.gameState || {}
+    const tournamentTypeId = isAllInFold ? TOURNEY_TYPE.ALL_IN : isZoomGame ? TOURNEY_TYPE.ZOOM : TOURNEY_TYPE.CASH
+
+    trackCustomEventFirebase(TRACK_EVENTS.HAND_STRENGTH_METER_CLICKED, store.AuthStore, {
+      big_blind: gameBigBlind,
+      game_type: GameVariants[table.gameId],
+      list_type: TOURNEY_TYPE_LABEL[tournamentTypeId],
+      table_id: table?.id
+    })
+
   }, [isRankModalVisible])
 
   useImperativeHandle(ref, () => ({ show, hide, reset }))
