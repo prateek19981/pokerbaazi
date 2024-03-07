@@ -12,8 +12,7 @@ import { makeStyles } from './debug-modal.styles'
 import { AppDebug } from '../app-debug'
 import { BlurView } from '@react-native-community/blur'
 import { images } from '@utils'
-import { config as apiConfig } from '@services'
-import { config } from '@config'
+import { config as apiConfig, connectorConfig } from '@services'
 
 const BUTTON_SIZE = 50
 const MIN_TRANSLATE_X = 0
@@ -101,9 +100,9 @@ export const DebugModal = observer(() => {
     if (ngeSelectedEnvConfig.env && !Device.isProd) {
       const envItem = ngeEnvConfig.ngeEnvList.find(item => item.key === ngeSelectedEnvConfig.env)
       if (envItem) {
-        config.SFS_SERVER.address = envItem.address
+        connectorConfig.SFS_SERVER.address = envItem.address
         apiConfig.POKER_NEW_GAME_BASE_URL = envItem.apiUrl
-        config.SFS_SERVER.useSSL = envItem.useSSL
+        connectorConfig.SFS_SERVER.useSSL = envItem.useSSL
       }
     }
 

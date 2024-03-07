@@ -1,19 +1,9 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
-import {
-  ApiService,
-  ErrorHandler,
-  joinedZoomLobby,
-  joinRoomQueue,
-  RoomHandler,
-  roomManager,
-  SfsConnector,
-  shouldRefreshToken,
-} from '@services'
+import { joinedZoomLobby, RoomHandler, roomManager, SfsConnector, joinRoomQueue, sfsLoginDetails, connectorConfig, shouldRefreshToken, ApiService, ErrorHandler } from '@services'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'
 import { Logger } from '@baazi-games/rn-services-logger'
-import { config } from '@config'
 import {
   COIN_TYPE,
   CONNECT_STATUS,
@@ -25,7 +15,6 @@ import {
   ROOM_JOIN_ERROR,
   TABLE_QUIT_REASON,
 } from '@constants'
-import { sfsLoginDetails } from '../../services/connector-sfs/sfs-login-details'
 import { BUY_IN_OPTIONS } from './poker-table-main'
 import { getFirebaseInstance } from '../../services/firebase-oauth/react-hooks/firebase-config'
 import { PokerModalUserInfoUtils } from '../../screens/poker-tables/poker-modals/poker-modal-user-info/poker-modal-user-info.utils'
@@ -127,13 +116,15 @@ const pokerTableModelHooks = (self) => ({
   },
 
   initializeConnector: () => {
+    const { serverAddress, env, initializeRoom } = self
+    const isSfsAddressSame = connectorConfig.SFS_SERVER.address === serverAddress
     self.isDummy = false
-    self.serverAddress = self.serverAddress.split(';')[0]
-    self.connector = config.SFS_SERVER.address === self.serverAddress ? self.env.getSfsLobbyConnector() : self.env.getSfsConnector(self.serverAddress)
-    if (config.SFS_SERVER.address === self.serverAddress && !self.env.sfsConnector[self.serverAddress]) {
-      self.env.sfsConnector[self.serverAddress] = self.env.getSfsLobbyConnector()
+    self.serverAddress = serverAddress.split(';')[0]
+    self.connector = isSfsAddressSame ? self.env.getSfsLobbyConnector() : env.getSfsConnector(self.serverAddress)
+    if (isSfsAddressSame && !env.sfsConnector[serverAddress]) {
+      self.env.sfsConnector[serverAddress] = env.getSfsLobbyConnector()
     }
-    self.initializeRoom()
+    initializeRoom()
     if (!self.connector?.listeners('connected').length) {
       self.connector.on('disconnected', self.disconnectedListener)
       self.connector.on('login_success', self.connectedListener)

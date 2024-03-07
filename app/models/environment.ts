@@ -1,6 +1,4 @@
-import { LobbyConnector, SessionData, TableConnector, TourneyConnector } from '../services/connector-ws'
-import { config } from '@config'
-import { SfsConnector } from '../services/connector-sfs'
+import { LobbyConnector, SessionData, TableConnector, TourneyConnector, SfsConnector, connectorConfig } from '@services'
 
 interface SFSConnectorInterface{
   [key:number] : SfsConnector
@@ -17,10 +15,10 @@ export class Environment {
 
   getLobbyConnector(sessionData: SessionData) {
     if (!this.lobbyConnector && sessionData.SESSION_ID) {
-      this.lobbyConnector = new LobbyConnector(config, sessionData)
+      this.lobbyConnector = new LobbyConnector(connectorConfig, sessionData)
     } else if (this.lobbyConnector && sessionData.SESSION_ID && sessionData.SESSION_ID !== this.lobbyConnector.getSession().SESSION_ID) {
       this.lobbyConnector.destroy()
-      this.lobbyConnector = new LobbyConnector(config, sessionData)
+      this.lobbyConnector = new LobbyConnector(connectorConfig, sessionData)
     }
     return this.lobbyConnector
   }
@@ -28,19 +26,19 @@ export class Environment {
   getTableConnector(gameType: string, roomId: string, gameId: string, tourneyId: string, lobbyId: string, serverId: string, serverUrl: string) {
     // Note that we're not storing table connector instances here,
     // since this would require to maintain a map of [tableId -> connectorInstance].
-    return new TableConnector(config, this.lobbyConnector, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl)
+    return new TableConnector(connectorConfig, this.lobbyConnector, gameType, roomId, gameId, tourneyId, lobbyId, serverId, serverUrl)
   }
 
   getTourneyConnector(tourneyId: number, serverId: number, serverUrl: string) {
     if (tourneyId && serverId && serverUrl) {
-      return new TourneyConnector(config, tourneyId, serverId, serverUrl)
+      return new TourneyConnector(connectorConfig, tourneyId, serverId, serverUrl)
     }
     return null
   }
 
   getSfsLobbyConnector() {
     if (!this.ngeMainLobbyConnector) {
-      this.ngeMainLobbyConnector = new SfsConnector(config.SFS_SERVER.address)
+      this.ngeMainLobbyConnector = new SfsConnector(connectorConfig.SFS_SERVER.address)
     }
     return this.ngeMainLobbyConnector
   }

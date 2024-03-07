@@ -11,3 +11,8 @@ export const CONNECTION_ERROR = {
   IO_SERVER_DISCONNECT: 'io server disconnect',
   INVALID_NAMESPACE: 'Invalid namespace'
 }
+
+export const ENV = {
+  PROD: 'prod',
+  QA: 'qa',
+}

@@ -1,9 +1,8 @@
 import { Instance, detach, flow, types } from 'mobx-state-tree'
 
-import { AppHaptics, convertNumberToCommasKLC } from '@utils'
+import { AppHaptics } from '@utils'
 import { GAME_TYPE, LOBBY_ID, MAX_OPEN_TABLES, SNACKBAR_STATUS, SnackbarDuration, ToasterPriority } from '@constants'
-import { config } from '@config'
-import { Logger } from '@services'
+import { Logger, connectorConfig } from '@services'
 
 import { withRootStore } from '../extensions/with-root-store'
 import { withEnvironment } from '../extensions/with-environment'
@@ -659,9 +658,10 @@ const newServerTableMainActions = (self) => ({
 
   joinZoomLobbyServer: flow(function* (zoomLobbyAddress) {
     const sfsConnector = yield self.rootStore.AuthStore.joinMainLobby()
+    const isZoomLobbyAddressSame = connectorConfig.SFS_SERVER.address === zoomLobbyAddress
 
-    const ngeLobbyConnector = config.SFS_SERVER.address === zoomLobbyAddress ? sfsConnector : self.env.getSfsConnector(zoomLobbyAddress)
-    if (config.SFS_SERVER.address === zoomLobbyAddress && !self.env.sfsConnector[zoomLobbyAddress]) {
+    const ngeLobbyConnector = isZoomLobbyAddressSame ? sfsConnector : self.env.getSfsConnector(zoomLobbyAddress)
+    if (isZoomLobbyAddressSame && !self.env.sfsConnector[zoomLobbyAddress]) {
       self.env.sfsConnector[zoomLobbyAddress] = sfsConnector
     }
     self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, zoomLobbyAddress)

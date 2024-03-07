@@ -29,8 +29,6 @@ import { WinnerDataInterface, WinnerPopupType } from '../../poker-modals/poker-m
 import { MESSAGE_TYPE } from '../../poker-modals/poker-modal-chat/poker-modal-chat.props'
 import { colors } from '@theme'
 
-export const normalizeCard = (card = '') => card && card.includes('10') ? card.replace('10', 'T') : card
-
 const getPots = (pots = [], potsRIT = [], bigBlind = 1, isStackBB = false): string[] => {
   const finalPots: string[] = []
   if (pots?.length) {
@@ -326,10 +324,10 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
     table.c.previousUserSeatId = params.userSeatId
 
-    const openCards = params.openCards.map(normalizeCard)
+    const openCards = params.openCards
     const userSeats = seats
       .filter((seat: any) => seat.cards.length > 0 && (params.userSeatId === seat.seatId || seat.state !== 'fold'))
-      .map((seat: any) => ({ seatId: seat.seatId, cards: seat.cards.map(normalizeCard) }))
+      .map((seat: any) => ({ seatId: seat.seatId, cards: seat.cards }))
 
     ;(async () => {
       try {
@@ -1109,7 +1107,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           play('flipCard').then(() => {})
         }
 
-        let userCards = params.userCards.map(({ seatId, cards }) => ({ seatId, cards: cards.map(normalizeCard) }))
+        let userCards = params.userCards.map(({ seatId, cards }) => ({ seatId, cards }))
 
         /**
          * Fix for OGE card back showing on current user
@@ -1132,7 +1130,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
         const userSeats = params.userSeats
           .filter((seat: any) => seat.cards.length > 0 && (params.userSeatId === seat.seatId || seat.state !== 'fold'))
-          .map((seat) => ({ seatId: seat.seatId, cards: seat.cards.map(normalizeCard) }))
+          .map((seat) => ({ seatId: seat.seatId, cards: seat.cards }))
 
         ;(async () => {
           try {
@@ -1176,7 +1174,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
             }
           }
         }
-        const openCards = params.openCards.map(normalizeCard)
+        const openCards = params.openCards
         gameState.setState({ openCards })
         blocks.openCards?.current?.open(shouldAnimate, openCards, theme.frontCardType, theme.backCardType, displayHandStrength, params.highlights).catch(onCatch)
 
@@ -1284,8 +1282,8 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
       } else if (event === 'table-player-hand-strength-meter-hide') {
         modals.handStrengthMeter.current?.hide()
       } else if (event === 'table-player-highlight-cards') {
-        store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && blocks.openCards?.current?.highlightCards(params.bestHandCards.map(normalizeCard))
-        store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && blocks.dealCards?.current?.highlightCards(params.bestHandCards.map(normalizeCard))
+        store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && blocks.openCards?.current?.highlightCards(params.bestHandCards)
+        store.AppStaticConfigStore?.highlightCardsConfig?.enabledGameIds?.includes(table.gameId) && blocks.dealCards?.current?.highlightCards(params.bestHandCards)
       }
 
       // -------------------------------------- Modals Events ------------------------------------- //

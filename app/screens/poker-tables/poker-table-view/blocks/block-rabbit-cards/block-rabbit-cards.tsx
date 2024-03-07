@@ -9,7 +9,6 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 import { cards } from '../block-open-cards/block-card.assets'
-import { normalizeCard } from '../../import/use-game-events'
 import { styles } from './block-rabbit-cards.styles'
 import { AppHaptics, images, TRACK_EVENTS, trackCustomEventFirebase } from '@utils'
 import { CustomImage, CustomTouchableOpacity, ReanimatedCustomImage } from '@components'
@@ -121,7 +120,7 @@ export const BlockRabbitCards: React.FunctionComponent<BlockRabbitCardsProps> = 
     if (!isCardHidden.current) return
 
     const translateX = Number(styles.CardSizeStyle.width) * (table?.c?.gameState?.openCards?.length || 0)
-    setRabbitData({ cards: params?.openCards.map(normalizeCard), translateX })
+    setRabbitData({ cards: params?.openCards, translateX })
 
     clearTimeout(hideRabbitTimeout.current)
     store.PokerTables.isVibrationSelected && AppHaptics.impactAsync(AppHaptics.ImpactFeedbackStyle.Light)

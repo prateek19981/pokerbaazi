@@ -172,7 +172,7 @@ export const PokerModalWinnerPopup = forwardRef((props: PokerModalWinnerPopupPro
       if (winAmount) message = translate('tourneyWinnerMessages.tourneyWinner').replace('__AMOUNT__', `${convertNumberToCommasKLC(winAmount)}`).replace('__PRIZE_POOL__', tournamentPrizePools?.regular_tournament).replace('__DOWNLOAD_LINK__', downloadUrl)
       else message = translate('tourneyWinnerMessages.tourneyPlayer').replace('__PRIZE_POOL__', tournamentPrizePools?.regular_tournament).replace('__DOWNLOAD_LINK__', downloadUrl)
     }
-    console.log('message: ' + message)
+
     await PokerModalWinnerPopupUtils.share(store, viewShotRef, eventName, message)
     setIsSharing(false)
   }, [winnerData, table, winnerPopupSharingMessages, tournamentPrizePools])

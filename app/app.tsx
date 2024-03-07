@@ -12,10 +12,14 @@ import { CustomImagePreload, CustomSafeAreaAssets, FloatingVideo, Toaster } from
 import { RootNavigator } from '@navigation'
 import { NetworkLogs } from '@screens'
 import { initStore, RootStore, RootStoreProvider } from '@models'
-import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, PACK_VERSION, setRootNavigation, Storage, RequestTrace } from '@utils'
-import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, Shield } from '@services'
+import { Biometrics, Device, getAppInstanceId, handleNotification, handleNotificationClicked, images, PACK_VERSION, setRootNavigation, Storage, RequestTrace, getUnixTimeStamp } from '@utils'
+import { ApiService, addNotificationListener, CleverTap, initFirebaseMessaging, Logger, startNetworkLogging, ErrorHandler, Shield, ConnectorService } from '@services'
 import { config } from '@config'
 import { BottomSheetModalProvider } from '@gorhom/bottom-sheet'
+import * as RNFS from 'react-native-fs'
+import FirebasePerf from '@react-native-firebase/perf'
+import { ENV } from './constants/connector.constants'
+import Crashlytics from '@react-native-firebase/crashlytics'
 
 ReactScreens.enableScreens()
 const GestureRootViewStyle = { flex: 1 }
@@ -143,6 +147,10 @@ const App: FunctionComponent<AppProps> = observer((props: AppProps) => {
     ApiService.getInstance().init({ configType: Device.isProd ? 'prod' : 'qa', config, commonRequestParams, logger: apiLogger })
     CustomImagePreload([images['image_nps_default_video_banner'], images['image_nps_video_error'], images['pro_user_bg'], images['beg_user_bg']])
     ApiService.getInstance().logoutHandler(logout)
+
+    // External packages required for Connector Services
+    const connectorUtils = { Logger, FirebasePerf, RNFS, Device, Crashlytics, getUnixTimeStamp }
+    ConnectorService.getInstance().init({ configType: Device.isProd ? ENV.PROD : ENV.QA, config, ...connectorUtils })
 
     setCanRenderApp(true)
 

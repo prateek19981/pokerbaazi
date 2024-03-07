@@ -1,9 +1,8 @@
 import { destroy, flow, Instance, isAlive, types } from 'mobx-state-tree'
 
-import { DummyRoomHandler } from '@services'
+import { DummyRoomHandler, roomManager } from '@services'
 import { CONNECT_STATUS, GAME_ID, LOBBY_ID, NUMBER_OF_CARDS } from '@constants'
 import { Logger, trackEventCleverTap, TRACK_EVENTS, Timer } from '@utils'
-import { roomManager } from '../../services/connector-dummy/room-manager'
 import { withEnvironment } from '../extensions/with-environment'
 import { withRootStore } from '../extensions/with-root-store'
 import { EventQueueManager } from './event-queue-manager'

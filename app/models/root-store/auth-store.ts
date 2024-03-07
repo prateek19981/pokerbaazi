@@ -3,7 +3,7 @@ import includes from 'lodash/includes'
 
 import { Device, Storage, getCommonParams, addLoginEvent, FlowType, SignInMethods, TRACK_EVENTS, trackEventCleverTap, getSignInParams, parseJwt, getAvatarIcon, getGameLoginParams, getAppInstanceId, getGameLoginLocationCheckParams, parseBool } from '@utils'
 import { LOBBY_ID, SNACKBAR_STATUS, SnackbarDuration, SnackbarStatus, ToasterPriority } from '@constants'
-import { ApiService, ChatBot, Firestore, Logger, SfsConnector, Api, ERROR_CODES, API_OK, updateFirebaseConfig, ErrorHandler } from '@services'
+import { ApiService, ChatBot, Firestore, Logger, SfsConnector, Api, ERROR_CODES, API_OK, updateFirebaseConfig, ErrorHandler, connectorConfig } from '@services'
 import { config } from '@config'
 import { translate } from '@translate'
 
@@ -193,8 +193,8 @@ const authSessionActions = (self: any) => ({
           yield self.joinMainLobby()
         } else {
           Object.keys(userJoinedLobbies).forEach(async (address) => {
-            const ngeLobbyConnector = config.SFS_SERVER.address === address ? sfsConnector : self.env.getSfsConnector(address)
-            if (config.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
+            const ngeLobbyConnector = connectorConfig.SFS_SERVER.address === address ? sfsConnector : self.env.getSfsConnector(address)
+            if (connectorConfig.SFS_SERVER.address === address && !self.env.sfsConnector[address]) {
               self.env.sfsConnector[address] = sfsConnector
             }
             self.rootStore.setNgeLobbyConnector(ngeLobbyConnector, address)

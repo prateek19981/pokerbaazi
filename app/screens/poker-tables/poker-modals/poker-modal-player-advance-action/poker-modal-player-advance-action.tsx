@@ -5,7 +5,7 @@ import { CheckboxButtonGlow } from '@components'
 
 import { PokerModalPlayerAdvanceActionProps } from './poker-modal-player-advance-action.props'
 import { styles } from './poker-modal-player-advance-action.styles'
-import { ACTION_ID } from '../../../../services/connector-sfs/constants'
+import { ACTION_ID } from '@services'
 import { ActionButton } from '../poker-modal-player-action/components'
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { HIDE_ACTION_POSITION, SHOW_ACTION_POSITION } from '../constants'
