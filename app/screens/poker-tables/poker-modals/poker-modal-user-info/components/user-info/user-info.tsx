@@ -15,14 +15,6 @@ const ContextMenuActionsKYC: Array<ContextMenuAction> = [
   { title: "KYC verified", systemIcon: 'checkmark.seal.fill' },
 ]
 
-const ContextMenuActionsDeviceMobile: Array<ContextMenuAction> = [
-  { title: "Playing from phone", systemIcon: 'iphone' },
-]
-
-const ContextMenuActionsDeviceDesktop: Array<ContextMenuAction> = [
-  { title: "Playing from PC", systemIcon: 'macbook' },
-]
-
 const runMeterValues = [0.333, 0.667, 1, 1.333, 1.667]
 
 const getRunMeterImage = (value: number) => {
@@ -83,8 +75,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
     lbRank = 0
   } = props
 
-  const isDesktop = ['pc', 'desktop'].includes(device.toLowerCase())
-
+  const displayUsername = username.substring(0, 15)
   const lbRankImage = getLbRankImage(lbRank)
   const showLbRank = [1, 2, 3].includes(lbRank) && lbRankImage
   const rankText = showLbRank ? getSuperScript(lbRank) : ''
@@ -107,7 +98,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
         </CustomTouchableOpacity>
         <View style={styles.UserInfoContainer}>
           <View style={styles.UsernameContainer}>
-            <CustomFastText style={styles.UserDetailText}>{username}</CustomFastText>
+            <CustomFastText style={styles.UserDetailText}>{displayUsername}</CustomFastText>
             <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterImageContainer}>
               {runMeterValue > -1
                 ? <CustomImageContainer source={getRunMeterImage(runMeterValue)} style={styles.BadgeImage} entering={Device.isIOS ? FlipInXUp.springify() : null} />
@@ -135,9 +126,7 @@ export const UserInfo = memo((props: UserInfoProps) => {
       </View>
       <View style={styles.LocationDeviceContainer}>
         <CustomFastText style={[styles.UserDetailText, styles.UserLocationText]} numberOfLines={1} ellipsizeMode={'tail'}>{location}</CustomFastText>
-        <ContextMenu actions={isDesktop ? ContextMenuActionsDeviceDesktop : ContextMenuActionsDeviceMobile} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent}>
-          <CustomImage source={isDesktop ? images.image_device_pc_icon : images.image_device_mobile_icon} style={styles.DeviceImage} resizeMode={'contain'} />
-        </ContextMenu>
+        <CustomFastText style={styles.DeviceText}>{`Device: ${device}`}</CustomFastText>
       </View>
     </View>
   )

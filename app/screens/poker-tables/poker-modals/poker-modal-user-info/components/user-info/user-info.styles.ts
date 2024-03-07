@@ -23,7 +23,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'flex-end',
     flex: 1,
-    marginLeft: 10,
   } as ViewStyle,
 
   AvatarContainer: {
@@ -57,7 +56,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
-    marginTop: 4,
+    marginTop: 2,
   } as ViewStyle,
 
   UsernameContainer: {
@@ -67,13 +66,13 @@ export const styles = StyleSheet.create({
 
   UserDetailText: {
     color: colors.palette.white,
-    fontSize: 12.5,
+    fontSize: 12,
     fontFamily: fonts.medium,
-    textAlign: 'right',
+    textAlign: 'left',
   } as TextStyle,
 
   UserLocationText: {
-    fontSize: 12,
+    fontSize: 11.5,
   } as TextStyle,
 
   RunMeterImageContainer: {
@@ -97,9 +96,10 @@ export const styles = StyleSheet.create({
     color: colors.palette.blueE3,
   } as TextStyle,
 
-  DeviceImage: {
-    marginTop: 4,
-    width: 20,
-    height: 20,
-  },
+  DeviceText: {
+    marginTop: 6,
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.medium,
+  } as TextStyle,
 })
