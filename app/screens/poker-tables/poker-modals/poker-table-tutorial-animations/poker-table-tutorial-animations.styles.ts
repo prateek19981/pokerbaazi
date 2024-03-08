@@ -112,7 +112,7 @@ export const styles = StyleSheet.create({
 
   Arrow2: {
     position: 'absolute',
-    top: Device.isIOS ? Device.tableHeight / 8 : Device.tableHeight / 5.5,
+    top: Device.isIOS ? Device.tableHeight / 5.6 : Device.tableHeight / 5.5,
     right: Device.tableScale,
     height: Device.screenHeight / 6,
     width: Device.screenWidth / 4,
@@ -120,8 +120,8 @@ export const styles = StyleSheet.create({
 
   Arrow3: {
     position: 'absolute',
-    top: Device.isIOS ? Device.tableHeight / 4.05 : Device.tableHeight / 2.65,
-    left: Device.isIOS ? 45 * Device.tableScale : 65 * Device.tableScale,
+    top: Device.isIOS ? Device.tableHeight / 2.65 : Device.tableHeight / 2.65,
+    left: Device.isIOS ? 60 * Device.tableScale : 62 * Device.tableScale,
     height: Device.screenWidth / 2.8,
     width: Device.screenWidth - 10,
     transform: [{ rotate: '2deg' }],
@@ -129,8 +129,8 @@ export const styles = StyleSheet.create({
 
   Arrow4: {
     position: 'absolute',
-    top: Device.isIOS ? Device.tableHeight / 3.9 : Device.tableHeight / 2.56,
-    left: Device.isIOS ? -32 * Device.tableScale : -45 * Device.tableScale,
+    top: Device.isIOS ? Device.tableHeight / 2.58 : Device.tableHeight / 2.56,
+    left: Device.isIOS ? -48 * Device.tableScale : -45 * Device.tableScale,
     height: Device.screenWidth / 2.8,
     width: Device.screenWidth - 10,
     transform: [{ rotate: '-1deg' }],
@@ -138,10 +138,11 @@ export const styles = StyleSheet.create({
 
   Arrow5: {
     position: 'absolute',
-    top: Device.isIOS ? 65 * Device.tableScale : 90 * Device.tableScale,
-    left: Device.isIOS ? -5 * Device.tableScale : -10 * Device.tableScale,
-    height: Device.screenWidth / (Device.isIOS ? 3 : 2.3),
-    width: Device.screenWidth / 2.6,
+    top: Device.isIOS ? Device.tableHeight / 5.6 : Device.tableHeight / 5.5,
+    left: -90 * Device.tableScale,
+    height: Device.screenHeight / 6,
+    width: Device.screenWidth / 4,
+    transform: [{ rotate: '-85deg' }],
   },
 
   PlaceholderContainer: {

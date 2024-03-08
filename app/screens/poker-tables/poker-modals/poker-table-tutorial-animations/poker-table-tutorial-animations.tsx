@@ -250,7 +250,7 @@ export const PokerTableTutorialAnimations = observer(
             <CustomLottieView
               ref={arrowFiveLottieRef}
               style={styles.Arrow5}
-              source={Lotties.TutorialArrow5}
+              source={Lotties.TutorialArrow2}
               resizeMode={'contain'}
               loop={false}
               autoPlay={false}

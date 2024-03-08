@@ -75,7 +75,6 @@ export const Lotties = {
   TutorialArrow2: require('./dot-lottie/tutorial/tutorial-arrow-2.lottie'),
   TutorialArrow3: require('./dot-lottie/tutorial/tutorial-arrow-3.lottie'),
   TutorialArrow4: require('./dot-lottie/tutorial/tutorial-arrow-4.lottie'),
-  TutorialArrow5: require('./dot-lottie/tutorial/tutorial-arrow-5.lottie'),
   TutorialArrowRanking: require('./dot-lottie/tutorial/tutorial-arrow-ranking.lottie'),
   TutorialCardsPreview: require('./dot-lottie/tutorial/tutorial-cards-preview.lottie'),
   TutorialFingerGesture: require('./dot-lottie/tutorial/tutorial-finger-gesture.lottie'),

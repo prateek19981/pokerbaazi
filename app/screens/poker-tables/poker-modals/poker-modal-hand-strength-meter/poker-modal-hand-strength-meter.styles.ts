@@ -61,7 +61,7 @@ export const styles = StyleSheet.create({
   Overlay: {
     display: 'none',
     position: 'absolute',
-    zIndex: 10,
+    zIndex: 8,
     height: Device.screenHeight,
     width: Device.screenWidth,
     backgroundColor: colors.palette.black50
