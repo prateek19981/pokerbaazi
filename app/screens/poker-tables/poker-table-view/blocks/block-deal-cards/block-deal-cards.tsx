@@ -309,7 +309,7 @@ export const BlockDealCard = forwardRef((props:BlockDealCardProps, ref: Forwarde
       <ReanimatedCustomImage style={[styles.Card, cardStyle]} resizeMode={'stretch'} ref={cardImageRef} source={cardImageSource} />
       {showCardVisible && <CustomImage source={SHOW_CARD_ICON} style={styles.ShowCardIcon} />}
       {showBezel &&
-        <Animated.View style={[styles.BorderStyle, styles.Bezel, BezelStyle]} >
+        <Animated.View style={[styles.BorderStyle, styles.Bezel, cardStyle, BezelStyle]} >
           <CustomImage style={[styles.BorderStyle, styles.Highlight]} source={images['image_highlight_overlay']} resizeMode="contain" />
         </Animated.View>
       }
@@ -459,6 +459,12 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       }
     })
 
+    // set all card value to CB initially, this will fix the issue previous hands cards were showing
+    cardRefs.current.forEach(cardRef => {
+      cardRef.setDeck(backDeckType)
+      cardRef.setCard('CB')
+    })
+
     seatIds.forEach(seatId => {
       const seat = seatValues[seatId]
 
@@ -478,11 +484,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
         const cardRef = cardRefs.current[cardId]
         if (cardRef) {
           const point = points.seats[seatId]
-
           const coords = getPointCoordinates(point.params.value, point.seatShiftTimeline)
-
-          cardRef.setDeck(backDeckType)
-          cardRef.setCard('CB')
           cardRef.setPosition({ y: coords.translateY, x: coords.translateX })
         }
       })
@@ -691,6 +693,7 @@ export const BlockDealCards: React.FunctionComponent<BlockDealCardsProps> = forw
       card?.setShowCardIconVisiblity(false)
       card?.setBezel(0)
       card?.setShowCard(false, true)
+      card?.setCard('CB')
     })
 
     dealing.value = 0
