@@ -6,8 +6,6 @@
 	<string>$(APP_TYPE)</string>
 	<key>BUILD_TYPE</key>
 	<string>$(BUILD_TYPE)</string>
-	<key>CADisableMinimumFrameDurationOnPhone</key>
-	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
@@ -90,10 +88,10 @@
 	<string>1</string>
 	<key>CleverTapAccountID</key>
 	<string>${CLEVERTAP_ACCOUNT_ID}</string>
-	<key>CleverTapToken</key>
-	<string>${CLEVERTAP_TOKEN}</string>
 	<key>CleverTapDisableIDFV</key>
 	<string>1</string>
+	<key>CleverTapToken</key>
+	<string>${CLEVERTAP_TOKEN}</string>
 	<key>CodePushDeploymentKey</key>
 	<string>$(CODE_PUSH_DEPLOYMENT_KEY)</string>
 	<key>FacebookAppID</key>
