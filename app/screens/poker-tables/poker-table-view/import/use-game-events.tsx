@@ -916,7 +916,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
           }
         }
       } else if (event === 'table-preflop-extra-timer-show') {
-        if (gameState.flopState === 'preFlop') blocks.timeExtra?.current?.showPreflopTimer(true, params.preflopExtraTimeEnabled)
+        if (gameState.flopState === 'preFlop' && store.AppStaticConfigStore.gameTableConfig.preflopExtraTimerEnabled) blocks.timeExtra?.current?.showPreflopTimer(true, params.preflopExtraTimeEnabled)
       } else if (event === 'table-preflop-extra-timer-hide') {
         blocks.timeExtra?.current?.hidePreflopTimer(true)
       } else if (event === 'table-player-extra-timer-hide') {
