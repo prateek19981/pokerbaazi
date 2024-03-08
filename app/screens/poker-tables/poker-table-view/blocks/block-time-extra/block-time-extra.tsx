@@ -1,7 +1,7 @@
 import React, { forwardRef, Ref, useCallback, useImperativeHandle, useRef, useState } from 'react'
 import { View } from 'react-native'
 import Animated, { Extrapolation, interpolate, useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
-import { images, Device, animateTiming } from '@utils'
+import { images, Device, animateTiming, trackEventCleverTap, TRACK_EVENTS } from '@utils'
 import { styles } from './block-time-extra.styles'
 import { CustomFastText, CustomImageBackground, CustomTouchable } from '@components'
 import { useStores } from '@models'
@@ -68,7 +68,13 @@ export const BlockTimeExtra = forwardRef((props: BlockTimeExtraProps, ref: Ref<B
     preflopScale.value = 0.8
     setButtonPressed(true)
     table?.c?.preflopExtraTimeRequest()
-  }, [buttonPressed])
+
+    trackEventCleverTap(TRACK_EVENTS.AVAIL_TIMEBANK_CLICKED, store.AuthStore, {
+      hand_id: table?.c?.gameState?.gameHandId,
+      table_id: table?.id,
+      big_blind: table?.c?.gameState?.gameBigBlind,
+    })
+  }, [buttonPressed, table])
 
   const hidePreflopTimer = useRef(async (animate: boolean) => {
     setIsTooltipVisible(false)

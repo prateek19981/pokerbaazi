@@ -284,6 +284,9 @@ export const TRACK_EVENTS = {
   RABBIT_CARD_CLICKED: 'rabbit_clicked',
   RABBIT_BUTTON_CLICKED: 'rabbit_button_clicked',
 
+  // Time Bank Events
+  AVAIL_TIMEBANK_CLICKED: 'avail_timebank_clicked',
+
   LEADERBOARD_TILE_CLICKED: 'leaderboard_tile_clicked',
   SNG_COMPACT_LIST_TOURNEY_CLICKED: 'sng_compact_list_tourney_clicked',
   SNG_COMPACT_LIST_VIEW_ALL_CLICKED: 'sng_compact_list_view_all_clicked',
