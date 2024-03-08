@@ -1,6 +1,6 @@
 export const plotlineConfig = {
   plotlineWidgetConfig: {
-    cashGameListWidgets: [1, 3],
+    cashGameListWidgets: [0, 1],
     practiceGameListWidgets: [1, 3],
     tournamentListWidgets: [0, 1],
     sngListWidgets: [1, 3],
