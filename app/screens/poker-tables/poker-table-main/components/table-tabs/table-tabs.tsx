@@ -57,10 +57,8 @@ export const TableTabs: React.FunctionComponent<TableTabsProps> = observer(forwa
   }, [turnTimers])
 
   const setTabTimer = useCallback((index: number, time: number | string) => {
-    if (turnTimers[index] !== String(time)) {
-      turnTimers[index] = String(time)
-      setTurnTimers([...turnTimers])
-    }
+    turnTimers[index] = String(time)
+    setTurnTimers([...turnTimers])
   }, [turnTimers])
 
   const hideTabCards = useCallback((index: number) => {
