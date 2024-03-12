@@ -35,7 +35,7 @@ const AvatarInfo = ({ avatar, points, winning, isPodium, size, marginTop, lottie
   const userImage = getAvatarIcon(avatar?.img)
 
   const isPrizeNumber = isNumber(winning)
-  const prizeText = isPodium ? winning : `${convertNumberToCommasKLC(winning.split(' ')[0], true, false)}`
+  const prizeText = isPodium ? winning : `${convertNumberToCommasKLC(winning?.split(' ')[0], true, false)}`
 
   const handleAppStateChange = (nextAppState: AppStateStatus) => {
     if (nextAppState === 'active') {
@@ -108,6 +108,7 @@ export const WinnersDefault = (props: WinnersDefaultProps) => {
           lottie={Lotties.LeaderboardGoldMedal}
           onPress={onUserPress}
         />
+
         <AvatarInfo
           avatar={topUsers?.rank3}
           points={points + convertNumberToCommasKLC(topUsers?.rank3?.points, true, false) ?? '-'}
