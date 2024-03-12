@@ -1,12 +1,12 @@
 [
   {
-    "time": "2024-03-08T12:42:41.892Z",
-    "version": "4.7.0+release.hard",
+    "time": "2024-03-12T11:51:36.468Z",
+    "version": "4.8.0+release.hard",
     "changes": [
       "Performance improvements & bug fixes"
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.7.0.apk"
+    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-4.8.0.apk"
   },
   {
     "time": "2024-02-20T06:34:53.497Z",
@@ -72,17 +72,5 @@
     ],
     "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
     "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.56.0.apk"
-  },
-  {
-    "time": "2023-12-05T06:41:02.169Z",
-    "version": "3.53.0+release.soft.force",
-    "changes": [
-      "What’s New",
-      "The most-awaited PokerBaazi Shuffled 2023 is back!",
-      "NOW REVEALED: Your biggest rival, your favourite opponent, and a lot more",
-      "Find out if you have also earned yourself brag-worthy badges 😉"
-    ],
-    "ipa_url": "itms-apps://apps.apple.com/in/app/pokerbaazi-online-poker/id1369524104",
-    "apk_url": "https://mobile.pokerbaazi.com/sources/PokerBaazi-release-3.53.0.apk"
   }
 ]
