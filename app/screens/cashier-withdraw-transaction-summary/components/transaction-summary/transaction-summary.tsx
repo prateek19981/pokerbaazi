@@ -21,7 +21,7 @@ import InstantSuccessful from '../../assets/instant-successful.svg'
 import VerifiedIcon from '../../assets/verified-icon.svg'
 
 import Clipboard from '@react-native-community/clipboard'
-import { WithdrawPaymentStatus } from '@constants'
+import { TransactionType, WithdrawPaymentStatus } from '@constants'
 import { ActivityIndicator, AppState, AppStateStatus, RefreshControl } from 'react-native'
 
 import ArrowDownIcon from '../../../cashier-withdraw-funds-v2/assets/arrow-down.svg'
@@ -119,7 +119,7 @@ export const TransactionSummary = (props: TransactionSummaryProps) => {
       navigation.navigate('CashierWithdrawPaymentMode')
     } else {
       sendEventsOnTap?.({ tabs: 'my_transactions' })
-      navigation.navigate('CashierTransactions', { tab: 'Withdrawals', shouldFetchLastTransaction: true, goBackRoute: 'Home' })
+      navigation.navigate('CashierTransactions', { tab: TransactionType.WITHDRAWALS, shouldFetchLastTransaction: true, goBackRoute: 'Home' })
     }
   }, [isFailedTransaction])
 

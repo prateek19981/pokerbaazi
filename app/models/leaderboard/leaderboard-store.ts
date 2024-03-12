@@ -454,6 +454,38 @@ const leaderboardActions = (self) => ({
       self.updateMyLeaderboardUsers([])
     }
   }),
+  fetchLeaderboardDetails: flow(function* (
+    leaderboardId: string,
+    filter
+  ) {
+    try {
+      const params = {
+        leaderboard_id: leaderboardId,
+        gameType: 'cash'
+      }
+
+      const { msg } = yield Api.getLeaderboardUsers(params)
+      self.isErrorUserList = false
+      const { userList, currentUserData, topUsers, info, updateNote, updateDate, startDate, isPodium, isDummyList, howItWorks } = msg
+      // self.isLoadingUserList = false
+      self.lastFilter = filter
+      self.isDummyList = isDummyList
+      self.updateNote = updateNote
+      self.isPodium = isPodium
+      self.updateDate = updateDate
+      self.info = info
+      self.howItWorks = howItWorks
+      self.startDate = startDate
+      self.currentUser = currentUserData
+      self.topUsers = topUsers
+      self.updateMyLeaderboardUsers(userList)
+    } catch (e) {
+      // self.isLoadingUserList = false
+      self.isErrorUserList = true
+      ErrorHandler.log(`Fetch leaderBoard users list by leaderboard id: ${JSON.stringify({ status: SNACKBAR_STATUS.ERROR })}`)
+      self.updateMyLeaderboardUsers([])
+    }
+  }),
 
   transformStatsEventResponse: (event) => {
     const {

@@ -33,7 +33,7 @@ import {
 import { useTheme } from '@theme'
 import { useStores } from '@models'
 import { config } from '@config'
-import { AccountStatus, DIALOG_STATE, KycDocStatus, KycPaymentMethods, WithdrawConfig, WithdrawType } from '@constants'
+import { AccountStatus, DIALOG_STATE, KycDocStatus, KycPaymentMethods, TransactionType, WithdrawConfig, WithdrawType } from '@constants'
 
 import SummaryIcon from './assets/withdraw-summary.svg'
 import InstantWithdrawIcon from './assets/thurnder-bolt-icon.svg'
@@ -460,7 +460,7 @@ export const CashierWithdrawFunds: React.FunctionComponent<CashierWithdrawFundsP
 
   const goToWithdrawalSummary = () => {
     trackEventCleverTap(TRACK_EVENTS.WITHDRAWAL_SCREEN_TABS_CLICKED, store.AuthStore, { tabs: 'withdrawal_summary' }, true, true)
-    navigation.navigate('CashierTransactions', { tab: 'Withdrawals' })
+    navigation.navigate('CashierTransactions', { tab: TransactionType.WITHDRAWALS })
   }
 
   const goToAccountLedger = () => {

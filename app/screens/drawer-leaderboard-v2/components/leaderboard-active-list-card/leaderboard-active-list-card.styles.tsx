@@ -72,7 +72,7 @@ export const makeStyles = (colors: any, stake: string, cardHeight = 134) =>
     BottomOverlay: {
       height: cardHeight / 2,
       width: '100%',
-      backgroundColor: colors.palette.black05,
+      backgroundColor: colors.palette.black50,
       position: 'absolute',
       top: 0,
     },

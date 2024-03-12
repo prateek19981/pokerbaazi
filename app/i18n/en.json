@@ -149,6 +149,7 @@
     "otpNotVerified": "Unable to verify OTP",
     "revertedSuccessfully": "Your withdrawal revert request has been approved",
     "getWalletTransactionFailed": "Unable to fetch data. Please try again or contact support",
+    "transactionPaymentModeUnavailable": "We have updated your payment mode to last successful payment mode",
     "otpLimitExceeded": "You may have requested OTP too many times. Please try again after sometime",
     "depositCashFailed": "Unable to add funds. Please try again or contact support",
     "invalidPaymentGateway": "Unable to validate payment gateway. Please try again or contact support",

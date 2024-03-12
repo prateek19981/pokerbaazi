@@ -264,6 +264,7 @@ const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="CashierAddCash" component={Screens.CashierAddCash} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierOffers" component={Screens.CashierOffers} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierTransactions" component={Screens.CashierTransactions} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name='CashierTransactionDetails' component={Screens.CashierTransactionDetails} options={styles.mainScreenConfig}/>
           <LobbyStack.Screen name="CashierTransferFunds" component={Screens.CashierTransferFunds} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierVerifyAccount" component={Screens.CashierVerifyAccount} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="DrawerKyc" component={Screens.DrawerKyc} options={styles.mainScreenConfig} />

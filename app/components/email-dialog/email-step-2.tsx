@@ -32,6 +32,8 @@ export interface ModalOtpProps {
   onEditClick: FunctionType
 
   setVerificationState: FunctionType
+
+  successCallback: FunctionType
 }
 
 const screenId = 'email-verify-step-2'
@@ -40,7 +42,7 @@ export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
 
-  const { enabled, onResend, setVerificationState } = props
+  const { enabled, onResend, setVerificationState, successCallback } = props
   const store = useStores()
   const { personalInformation } = store.UserStore
 
@@ -112,7 +114,11 @@ export const EmailStep2: FunctionComponent<ModalOtpProps> = (props) => {
     })
     if (!status.error) {
       Keyboard.dismiss()
-      setVerificationState(2)
+      if (successCallback) {
+        successCallback()
+      } else {
+        setVerificationState(2)
+      }
     } else if (status.errorMessage) {
       setOtpError(status.errorMessage)
     }

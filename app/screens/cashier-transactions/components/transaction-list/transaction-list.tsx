@@ -73,7 +73,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
 
   const onEndReached = async () => {
     if (isRefreshingFromBottom || isRefreshing) return
-    if (totalPages[transactionType] > transactions[transactionType].length) {
+    if (totalPages[transactionType] > transactions.length) {
       setIsRefreshingFromBottom(true)
       await store.WalletTransactionStore.fetchTransactions(transactionType, 1)
       setIsRefreshingFromBottom(false)
@@ -107,7 +107,7 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
       <View style={styles.Container}>
         <FlatList
           keyExtractor={(item) => `${item.transId}-${item.subType}`}
-          data={transactions[transactionType]}
+          data={transactions}
           renderItem={renderItem}
           onEndReached={onEndReached}
           onEndReachedThreshold={0.7}
@@ -122,5 +122,5 @@ export const TransactionList: React.FunctionComponent<TransactionListProps> = ob
 
       </View>
     )
-  }, [transactions[transactionType], isRefreshing, isRefreshingFromBottom, isLoading, isDark])
+  }, [transactions, isRefreshing, isRefreshingFromBottom, isLoading, isDark])
 })

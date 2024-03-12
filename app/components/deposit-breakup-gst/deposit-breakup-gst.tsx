@@ -12,7 +12,7 @@ import { fixedToDecimal } from '@baazi-games/js-common-utils'
 import { TRACK_EVENTS, trackEventCleverTap } from '@utils'
 import { useStores } from '@models'
 
-export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downloadInvoice = () => {} }: any) => {
+export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downloadInvoice = () => {}, containerStyle }: any) => {
   const getDepositDataFrom = (data: any) => {
     const gatewayFee: {
       feeRate: number
@@ -62,7 +62,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
   }
 
   const depositData = getDepositDataFrom(data)
-  const { gst, amountToBeCredited = 0, gstApplicableOnDeposit = false } = data
+  const { gst, amountToBeCredited = 0, gstApplicableOnDeposit = true } = data
   const { rate = 0, amountToBeRefunded = 0, amount: gstAmount = 0 } = gst || {}
   const gstPaid = +(gstAmount - amountToBeRefunded).toFixed(2)
   const isGstBorneByUser = gstAmount !== amountToBeRefunded
@@ -157,7 +157,7 @@ export const DepositBreakupGst = ({ data = {}, isDownloadInvoice = false, downlo
   }
 
   return (
-    <View style={styles.DepositContainerStatus}>
+    <View style={containerStyle || styles.DepositContainerStatus}>
       <View style={styles.DepositRequestedContainer}>
         <CustomText style={styles.GstApplicableHeading}>Deposit Request</CustomText>
         <CustomView style={styles.TaxComputationIndex}>

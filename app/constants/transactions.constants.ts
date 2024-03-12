@@ -1,4 +1,5 @@
 import { colors } from '@theme'
+import { getDateDiffInMilliseconds } from '@utils'
 
 // constants for different Limit and Offset
 export const WALLET_TRANSACTION_CONSTANTS = {
@@ -28,7 +29,7 @@ const DefaultConfig = {
     backgroundColor: colors.palette.green0F,
     showDropDown: false,
     dropDownLabel: 'View Details',
-    statusLabel: 'Success',
+    statusLabel: 'Successful',
     dropDownList: []
   },
 
@@ -36,7 +37,7 @@ const DefaultConfig = {
     backgroundColor: colors.palette.green0F,
     showDropDown: false,
     dropDownLabel: 'View Details',
-    statusLabel: 'Approved',
+    statusLabel: 'Successful',
     dropDownList: []
   },
 
@@ -44,7 +45,7 @@ const DefaultConfig = {
     backgroundColor: colors.palette.green0F,
     showDropDown: false,
     dropDownLabel: 'View Details',
-    statusLabel: 'Credited',
+    statusLabel: 'Successful',
     dropDownList: []
   },
 
@@ -52,7 +53,7 @@ const DefaultConfig = {
     backgroundColor: colors.palette.green0F,
     showDropDown: false,
     dropDownLabel: 'View Details',
-    statusLabel: 'Debited',
+    statusLabel: 'Successful',
     dropDownList: []
   },
 
@@ -68,7 +69,7 @@ const DefaultConfig = {
     backgroundColor: colors.palette.redC5,
     showDropDown: false,
     dropDownLabel: 'View Details',
-    statusLabel: 'Rejected',
+    statusLabel: 'Failed',
     dropDownList: []
   },
 
@@ -84,7 +85,7 @@ const DefaultConfig = {
     backgroundColor: colors.palette.orange,
     showDropDown: false,
     dropDownLabel: 'View Details',
-    statusLabel: 'In-Process',
+    statusLabel: 'Inprogress',
     dropDownList: []
   },
 
@@ -110,7 +111,11 @@ export const TransactionStatus = {
   PENDING: 'PENDING',
   SUCCESS: 'SUCCESS',
   FAILED: 'FAILED',
-  APPROVED: 'APPROVED'
+  APPROVED: 'APPROVED',
+  REVERTED: 'REVERTED',
+  REJECTED: 'REJECTED',
+  IN_PROCESS: 'IN_PROCESS',
+  INITIATED: 'INITIATED'
 }
 
 const WithdrawalConfig = {
@@ -119,8 +124,8 @@ const WithdrawalConfig = {
 
   INITIATED: {
     ...DefaultConfig.INITIATED,
-    statusLabel: 'Processing',
-    showDropDown: true,
+    // statusLabel: 'Processing',
+    showDropDown: false,
     showBreakup: true,
     dropDownList: [
       {
@@ -139,8 +144,8 @@ const WithdrawalConfig = {
 
   IN_PROCESS: {
     ...DefaultConfig.IN_PROCESS,
-    statusLabel: 'Processing',
-    showDropDown: true,
+    // statusLabel: 'Processing',
+    showDropDown: false,
     showBreakup: true,
     dropDownList: [
       {
@@ -159,21 +164,23 @@ const WithdrawalConfig = {
 
   PENDING: {
     ...DefaultConfig.PENDING,
-    showDropDown: true,
+    showDropDown: false,
     showBreakup: true,
     isStatusTouchable: true,
     showRevert: true,
     dropDownList: [
       {
-        label: 'Withdrawal Type',
-        subLabel: '__WITHDRAWAL_TYPE__',
-        type: WithdrawDropdownType.PENDING
-        // active: true
+        label: 'Instant Withdraw',
+        subLabel: `Withdrawal has been approved and is under process from bank's end`,
+        type: WithdrawDropdownType.PENDING,
+        // active: true,
+        transType: 'instant'
       },
       {
-        label: 'Processing Time',
-        subLabel: '12-36 hours',
-        type: WithdrawDropdownType.NORMAL
+        label: 'Normal Withdraw',
+        subLabel: 'Estimated resolution time',
+        type: WithdrawDropdownType.NORMAL,
+        transType: 'normal'
       }
     ]
 
@@ -191,26 +198,28 @@ const WithdrawalConfig = {
 
   REJECTED: {
     ...DefaultConfig.REJECTED,
-    statusLabel: 'Failed',
-    showDropDown: true,
+    // statusLabel: 'Failed',
+    showDropDown: false,
     dropDownList: [
       {
-        label: 'Bank Error',
-        subLabel: 'Bank server unresponsive',
+        label: 'Instant Withdraw',
+        subLabel: 'Amount has been refunded to your PokerBaazi wallet',
         // active: true,
-        type: WithdrawDropdownType.FAILED
+        type: WithdrawDropdownType.FAILED,
+        transType: 'instant'
       },
       {
         label: 'Amount Reverted',
-        subLabel: 'Amount reverted to your PokerBaazi wallet',
-        type: WithdrawDropdownType.SUCCESS
+        subLabel: 'Amount has been refunded to your PokerBaazi wallet',
+        type: WithdrawDropdownType.SUCCESS,
+        transType: 'normal'
       }
     ]
   },
 
   FAILED: {
     ...DefaultConfig.FAILED,
-    showDropDown: true,
+    showDropDown: false,
     dropDownList: [
       {
         label: 'Bank Error',
@@ -235,14 +244,20 @@ const TourneyWinRefundConfig = {
     dropDownLabel: 'View Details',
     dropDownList: [
       {
+        label: 'Multiple Ticket',
+        subLabel: 'Multiple ticket refund of __TOURNAMENT__ has been credited to your PokerBaazi wallet',
+        active: true,
+        transType: 'multiple_refund'
+      },
+      {
         label: 'Satty Ticket',
-        subLabel: 'Refund for multiple tickets to __TOURNAMENT__ received through __SOURCE__ ',
+        subLabel: 'Satty refund of __TOURNAMENT__ has been credited to your PokerBaazi wallet',
         active: true,
         transType: 'satty_refund'
       },
       {
         label: 'Tournament Cancelled',
-        subLabel: 'Your ticket to __TOURNAMENT__ through __SOURCE__ was cancelled. ',
+        subLabel: 'Refund amount of __TOURNAMENT__ has been credited to your PokerBaazi wallet',
         active: true,
         transType: 'cancel_refund'
       },
@@ -254,9 +269,117 @@ const TourneyWinRefundConfig = {
       },
       {
         label: 'Unused Ticket Refund',
-        subLabel: 'Refund for an unused ticket to __TOURNAMENT__ received through __SOURCE__',
+        subLabel: 'Refund amount of __TOURNAMENT__ has been credited to your PokerBaazi wallet',
         active: true,
         transType: 'unused_refund'
+      },
+      {
+        label: 'Buy In',
+        subLabel: 'Tournament name __TOURNAMENT__',
+        active: true,
+        transType: 'buy_in'
+      },
+      {
+        label: 'Re-buy/Re-entry',
+        subLabel: 'Tournament name __TOURNAMENT__',
+        active: true,
+        transType: 'rebuy_in'
+      },
+      {
+        label: 'Buy In Fee',
+        subLabel: 'Tournament name __TOURNAMENT__',
+        active: true,
+        transType: 'buy_in_fee'
+      },
+      {
+        label: 'Re Buy Fee',
+        subLabel: 'Tournament name __TOURNAMENT__',
+        active: true,
+        transType: 'rebuy_fee'
+      },
+      {
+        label: 'Bounty',
+        subLabel: 'Tournament name __TOURNAMENT__',
+        active: true,
+        transType: 'bounty'
+      },
+      {
+        label: 'Bounty Fee',
+        subLabel: 'Tournament name __TOURNAMENT__',
+        active: true,
+        transType: 'bounty_fee'
+      }
+    ]
+  }
+}
+
+export const TOURNAMENT_BUY_IN_KEYS = ['buy_in', 'buy_in_fee', 'rebuy_in', 'rebuy_fee', 'bounty', 'bounty_fee']
+
+const BonusConfig = {
+  ...DefaultConfig,
+  SUCCESS: {
+    ...DefaultConfig.SUCCESS,
+    showDropDown: true,
+    dropDownLabel: 'View Details',
+    dropDownList: [
+      {
+        label: 'Deposit',
+        subLabel: 'Promo Code __BOUNS_SOURCE__',
+        active: true,
+        transType: 'deposit'
+      },
+      {
+        label: 'Mission',
+        subLabel: 'Mission name __BOUNS_SOURCE__',
+        active: true,
+        transType: 'mission'
+      },
+      {
+        label: 'Missions & Rewards',
+        subLabel: 'Target name __BOUNS_SOURCE__',
+        active: true,
+        transType: 'personal'
+      },
+      {
+        label: 'Voucher',
+        subLabel: 'Bonus Voucher',
+        active: true,
+        transType: 'voucher'
+      },
+      {
+        label: 'Tournament Win',
+        subLabel: 'Congratulations! You have cashed __TOURNAMENT__',
+        active: true,
+        transType: 'tournament'
+      },
+    ]
+  }
+}
+
+const RewardConfig = {
+  ...DefaultConfig,
+  SUCCESS: {
+    ...DefaultConfig.SUCCESS,
+    showDropDown: true,
+    dropDownLabel: 'View Details',
+    dropDownList: [
+      {
+        label: 'Mission',
+        subLabel: 'Mission name __BOUNS_SOURCE__',
+        active: true,
+        transType: 'mission'
+      },
+      {
+        label: 'Missions & Rewards',
+        subLabel: 'Target name __BOUNS_SOURCE__',
+        active: true,
+        transType: 'personal'
+      },
+      {
+        label: 'Voucher',
+        subLabel: 'Bonus Voucher',
+        active: true,
+        transType: 'voucher'
       }
     ]
   }
@@ -266,7 +389,7 @@ const CashBackConfig = {
   ...DefaultConfig,
   SUCCESS: {
     ...DefaultConfig.SUCCESS,
-    showDropDown: true,
+    showDropDown: false,
     dropDownLabel: 'View Details',
     showCashBreakup: true
   }
@@ -276,7 +399,7 @@ const LeaderboardConfig = {
   ...DefaultConfig,
   CREDITED: {
     ...DefaultConfig.SUCCESS,
-    showDropDown: true,
+    showDropDown: false,
     dropDownList: [
       {
         label: 'Winnings',
@@ -302,90 +425,130 @@ const LeaderboardConfig = {
 }
 
 export enum TransactionType {
-  DEPOSIT = 'DEPOSIT',
-  WITHDRAWALS = 'WITHDRAWALS',
-  REWARDS = 'REWARDS',
-  COMMISSION = 'COMMISSION',
+  ALL = 'All',
+  DEPOSIT = 'deposit',
+  WITHDRAWALS = 'withdraw',
+  REWARDS = 'reward',
+  COMMISSION = 'comission',
   RCC = 'RCC',
-  TDS = 'TDS',
-  BONUS = 'BONUS',
-  FANTASY_CRICKET = 'FANTASY_CRICKET',
-  TOURNEY_WIN_REFUND = 'TOURNEY_WIN_REFUND',
-  CASHBACK = 'CASHBACK',
-  LEADERBOARD = 'LEADERBOARD',
+  TDS = 'tds',
+  BONUS = 'bonus',
+  FANTASY_CRICKET = 'fantasy',
+  TOURNEY_WIN_REFUND = 'tournament',
+  CASHBACK = 'cashback',
+  LEADERBOARD = 'leaderboard',
+  GAMEPLAY = 'game_play',
+  PERSONALISED_TARGET = 'personal'
 }
 export enum TransactionSubType{
   DEPOSIT = 'Deposit',
   ADJUSTMENT ='Adjustment',
-  WINNINGS ='Winnings'
+  WINNINGS ='Winnings',
+  WITHDRAW = 'Withdraw',
+  WITHDRAW_FEE_REFUND = 'Withdraw_Fee_Refund'
 }
 export const TransactionsConfig = {
+  [TransactionType.ALL]: {
+    title: 'All',
+    // requestType: 'real',
+    requestType: 'all_txn',
+    requestSubType: 'all',
+    amountType: '+',
+    ...DefaultConfig
+  },
   [TransactionType.DEPOSIT]: {
     title: 'Deposits',
-    requestType: 'real',
+    // requestType: 'real',
+    requestType: 'deposit',
     requestSubType: 'purchase',
+    amountType: '+',
     ...DefaultConfig
   },
   [TransactionType.WITHDRAWALS]: {
     title: 'Withdrawals',
-    requestType: 'real',
+    // requestType: 'real',
+    requestType: 'withdraw',
     requestSubType: 'withdrawals',
+    amountType: '-',
     ...WithdrawalConfig
   },
   [TransactionType.REWARDS]: {
     title: 'Rewards',
     requestType: 'reward',
     requestSubType: 'all',
-    ...DefaultConfig
+    amountType: '+',
+    ...RewardConfig
   },
   [TransactionType.COMMISSION]: {
     title: 'Rewards',
     requestType: 'commission',
     requestSubType: 'all',
+    amountType: '+',
     ...DefaultConfig
   },
   [TransactionType.RCC]: {
     title: 'RCC',
     requestType: 'personalised_target',
     requestSubType: 'rcc',
+    amountType: '+',
     ...DefaultConfig
   },
   [TransactionType.TDS]: {
     title: 'TDS',
     requestType: 'tds',
     requestSubType: 'all',
+    amountType: '+',
     ...DefaultConfig
   },
   [TransactionType.BONUS]: {
     title: 'Bonus',
     requestType: 'bonus',
     requestSubType: 'all',
-    ...DefaultConfig
+    amountType: '+',
+    ...BonusConfig
   },
   [TransactionType.FANTASY_CRICKET]: {
     title: 'Fantasy Cricket',
     requestType: 'fantasy',
     requestSubType: 'all',
+    amountType: '+',
     ...DefaultConfig
   },
   [TransactionType.TOURNEY_WIN_REFUND]: {
     title: 'Tournament Figures',
     requestType: 'tournament',
     requestSubType: 'all',
+    amountType: '+',
     ...TourneyWinRefundConfig
   },
   [TransactionType.CASHBACK]: {
     title: 'Cashback',
     requestType: 'cashback',
     requestSubType: 'all',
+    amountType: '+',
     ...CashBackConfig
   },
   [TransactionType.LEADERBOARD]: {
     title: 'Leaderboards',
     requestType: 'leaderboard',
     requestSubType: 'all',
+    amountType: '+',
     ...LeaderboardConfig
-  }
+  },
+  [TransactionType.GAMEPLAY]: {
+    title: 'Cash Games',
+    requestType: 'game_play',
+    requestSubType: 'all',
+    amountType: '+',
+    ...DefaultConfig
+  },
+  [TransactionType.PERSONALISED_TARGET]: {
+    title: 'Missions & Rewards',
+    requestType: 'personal',
+    requestSubType: 'all',
+    amountType: '+',
+    ...DefaultConfig
+  },
 }
 
 export const getTransactionStatusConfig = (type:TransactionType, status:string, transType:string) => {
@@ -405,3 +568,229 @@ export const getTransactionStatusConfig = (type:TransactionType, status:string, 
 
   return {}
 }
+
+export const getTransactionDetailIconType = (status) => {
+  switch (status) {
+    case 'INITIATED':
+    case 'PENDING':
+    case 'IN_PROCESS':
+      return TransactionStatus.PENDING
+    case 'SUCCESS':
+    case 'APPROVED':
+    case 'CREDITED':
+    case 'DEBITED':
+    case 'SEMI_APPROVED':
+      return TransactionStatus.SUCCESS
+    case 'FAILED':
+    case 'REJECTED':
+      return TransactionStatus.FAILED
+    case 'REVERTED':
+      return TransactionStatus.REVERTED
+    default:
+      return null
+  }
+}
+
+export const CASHIER_TRANSACTIONS_FILTERS = [
+  { title: TransactionsConfig[TransactionType.ALL].title, key: TransactionType.ALL, enabled: true, order: 1, width: 39 },
+  { title: TransactionsConfig[TransactionType.DEPOSIT].title, key: TransactionType.DEPOSIT, enabled: true, order: 2, width: 72 },
+  { title: TransactionsConfig[TransactionType.WITHDRAWALS].title, key: TransactionType.WITHDRAWALS, enabled: true, order: 3, width: 92 },
+  { title: TransactionsConfig[TransactionType.BONUS].title, key: TransactionType.BONUS, enabled: true, order: 4, width: 58 },
+  { title: TransactionsConfig[TransactionType.CASHBACK].title, key: TransactionType.CASHBACK, enabled: true, order: 5, width: 76 },
+  // { title: TransactionsConfig[TransactionType.TDS].title, key: TransactionType.TDS, enabled: true, order: 6 },
+  { title: TransactionsConfig[TransactionType.LEADERBOARD].title, key: TransactionType.LEADERBOARD, enabled: true, order: 7, width: 94 },
+  { title: TransactionsConfig[TransactionType.REWARDS].title, key: TransactionType.REWARDS, enabled: true, order: 8, width: 71 },
+  { title: TransactionsConfig[TransactionType.TOURNEY_WIN_REFUND].title, key: TransactionType.TOURNEY_WIN_REFUND, enabled: true, order: 9, width: 130 },
+  { title: TransactionsConfig[TransactionType.GAMEPLAY].title, key: TransactionType.GAMEPLAY, enabled: true, order: 10, width: 78 },
+  { title: TransactionsConfig[TransactionType.PERSONALISED_TARGET].title, key: TransactionType.PERSONALISED_TARGET, enabled: true, order: 11, width: 131 }
+]
+
+export const isTransactionFailed = (status) => {
+  return (status === TransactionStatus.FAILED || status === TransactionStatus.REJECTED)
+}
+
+export const isTransactionSuccess = (status) => {
+  return status === TransactionStatus.SUCCESS || status === TransactionStatus.APPROVED
+}
+
+export const isTransactionInProgress = (status) => {
+  return status === TransactionStatus.IN_PROCESS || status === TransactionStatus.PENDING || status === TransactionStatus.INITIATED
+}
+
+export const TRANSACTIONS_FILTER_TYPE = {
+  SORT: 'SORT',
+  CATEGORY: 'CATEGORY',
+  DURATION: 'DURATION'
+}
+
+export const TRANSACTIONS_FILTERS = {
+  [TRANSACTIONS_FILTER_TYPE.SORT]: {
+    key: TRANSACTIONS_FILTER_TYPE.SORT,
+    label: 'Sort',
+    filters: [
+      {
+        key: 'dateDesc',
+        title: 'Latest to Oldest',
+        orderColumn: 'date',
+        orderType: 'desc'
+      },
+      {
+        key: 'amountDesc',
+        title: 'Max to Min Amount',
+        orderColumn: 'amount',
+        orderType: 'desc'
+      },
+      {
+        key: 'amountAsc',
+        title: 'Min to Max Amount',
+        orderColumn: 'amount',
+        orderType: 'asc'
+      },
+    ]
+  },
+  [TRANSACTIONS_FILTER_TYPE.CATEGORY]: {
+    key: TRANSACTIONS_FILTER_TYPE.CATEGORY,
+    label: 'Category',
+    filters: CASHIER_TRANSACTIONS_FILTERS
+  },
+  [TRANSACTIONS_FILTER_TYPE.DURATION]: {
+    key: TRANSACTIONS_FILTER_TYPE.DURATION,
+    label: 'Duration',
+    filters: [
+      {
+        key: 'allTime',
+        title: 'All Time',
+        getDates: () => {
+          return {}
+        }
+      },
+      {
+        key: 'today',
+        title: 'Today',
+        getDates: () => {
+          const fromDate = new Date()
+          const toDate = new Date(fromDate)
+          fromDate.setHours(0, 0, 0)
+          toDate.setHours(23, 59, 59)
+          return { fromDate, toDate }
+        }
+      },
+      {
+        key: 'yesterday',
+        title: 'Yesterday',
+        getDates: () => {
+          const today = new Date()
+          const yesterdayStart = new Date(today)
+          yesterdayStart.setDate(today.getDate() - 1)
+          const yesterdayEnd = new Date(yesterdayStart)
+          yesterdayStart.setHours(0, 0, 0)
+          yesterdayEnd.setHours(23, 59, 59)
+
+          return { fromDate: yesterdayStart, toDate: yesterdayEnd }
+        }
+      },
+      {
+        key: 'lastWeek',
+        title: 'Last Week',
+        getDates: () => {
+          const today = new Date()
+          const lastWeekStart = new Date(today)
+          lastWeekStart.setDate(today.getDate() - today.getDay() - 6)
+
+          const lastWeekEnd = new Date(today)
+          lastWeekEnd.setDate(today.getDate() - today.getDay())
+
+          lastWeekStart.setHours(0, 0, 0)
+          lastWeekEnd.setHours(23, 59, 59)
+
+          return {
+            fromDate: lastWeekStart,
+            toDate: lastWeekEnd,
+          }
+        }
+      },
+      {
+        key: 'lastMonth',
+        title: 'Last Month',
+        getDates: () => {
+          const today = new Date()
+          // Set the current date to the first day of the current month
+          const firstDayOfCurrentMonth = new Date(today.getFullYear(), today.getMonth(), 1)
+
+          // Set the current date to the last day of the previous month
+          const lastDayOfLastMonth = new Date(firstDayOfCurrentMonth)
+          lastDayOfLastMonth.setDate(firstDayOfCurrentMonth.getDate() - 1)
+          // Set the current date to the first day of the previous month
+          const firstDayOfLastMonth = new Date(lastDayOfLastMonth)
+          firstDayOfLastMonth.setDate(1)
+
+          firstDayOfLastMonth.setHours(0, 0, 0)
+          lastDayOfLastMonth.setHours(23, 59, 59)
+
+          return {
+            fromDate: firstDayOfLastMonth,
+            toDate: lastDayOfLastMonth,
+          }
+        }
+      },
+      {
+        key: 'last6Months',
+        title: 'Last 6 Months',
+        getDates: () => {
+          const today = new Date()
+          const firstDayOfCurrentMonth = new Date(today.getFullYear(), today.getMonth(), 1)
+
+          // Calculate the first day of the month 6 months ago
+          const firstDayOfLastSixMonths = new Date(firstDayOfCurrentMonth)
+          firstDayOfLastSixMonths.setMonth(firstDayOfLastSixMonths.getMonth() - 6)
+
+          // Calculate the last day of the month 6 months ago
+          const lastDayOfLastSixMonths = new Date(firstDayOfCurrentMonth)
+          lastDayOfLastSixMonths.setDate(0)
+
+          firstDayOfLastSixMonths.setHours(0, 0, 0)
+          lastDayOfLastSixMonths.setHours(23, 59, 59)
+
+          return {
+            fromDate: firstDayOfLastSixMonths,
+            toDate: lastDayOfLastSixMonths,
+          }
+        }
+      },
+      {
+        key: 'customDate',
+        title: 'Custom Date',
+        getDates: () => {
+          return { }
+        }
+      }
+    ]
+  }
+}
+
+export const TRANSACTIONS_FILTERS_DEFAULT_STATE = {
+  [TRANSACTIONS_FILTER_TYPE.SORT]: 'dateDesc',
+  [TRANSACTIONS_FILTER_TYPE.DURATION]: 'allTime',
+  [TRANSACTIONS_FILTER_TYPE.CATEGORY]: TransactionType.ALL
+}
+
+export const WITHDRAW_MESSAGES = {
+  'NO_FEE_INSTANT_WITHDRAW': `Withdrawal has been approved and is under process from bank's end.`,
+  'FEE_INSTANT_WITHDRAW': `If money does not get credited to your bank account in 30 min, we will refund the fee to your PB wallet.`,
+  'FEE_REFUNDED_INSTANT_WITHDRAW': `Instant withdraw fee has been refunded to your PB wallet as transaction took longer than 30 min. Transaction pending from bank's end.`
+}
+
+export const DEPOSIT_FETCH_TIMEOUT = 10 * 60 * 1000
+
+export const WITHDRAW_FETCH_TIMEOUT = 30 * 60 * 1000
+
+export const shouldFetchTransactionStatus = (transaction) => {
+  const { status, date, txnType, withdrawType, withdrawTimeout, feeDeducted } = transaction
+  if (!isTransactionInProgress(status) || !(txnType === TransactionType.DEPOSIT || (txnType === TransactionType.WITHDRAWALS && withdrawType === 'instant' && feeDeducted > 0))) {
+    return false
+  }
+  const timeout = txnType === TransactionType.DEPOSIT ? DEPOSIT_FETCH_TIMEOUT : (withdrawTimeout ? getDateDiffInMilliseconds(date, withdrawTimeout) : WITHDRAW_FETCH_TIMEOUT)
+  return getDateDiffInMilliseconds(date, Date.now()) < timeout
+}
+
+export const DYNAMIC_CATEGORIES = [TransactionType.BONUS, TransactionType.CASHBACK, TransactionType.PERSONALISED_TARGET, TransactionType.REWARDS]

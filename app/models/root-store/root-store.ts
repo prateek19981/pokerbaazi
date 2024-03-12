@@ -71,6 +71,7 @@ import { BuyinModalModel } from '../buyin-modal'
 import { BadBeatCounterModel } from '../bad-beat-counter'
 import { PokerPuzzleAuthStoreModel } from '../poker-puzzle'
 import { PokerTvModel } from '../poker-tv-store'
+import { TimerModel } from "../timer"
 
 const rootStoreProps = {
   VersionStore: types.optional(VersionModel, {}),
@@ -132,6 +133,7 @@ const rootStoreProps = {
   BadBeatCounterStore: types.optional(BadBeatCounterModel, {}),
   MissionsStore: types.optional(MissionsModel, {}),
   BuyinModalStore: types.optional(BuyinModalModel, {}),
+  TimerStore: types.optional(TimerModel, {}),
 
   PokerPuzzleAuthStore: types.optional(PokerPuzzleAuthStoreModel, {}),
   PokerTvStore: types.optional(PokerTvModel, {})

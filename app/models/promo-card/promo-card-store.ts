@@ -25,7 +25,7 @@ export const PromoCardModel = types
       }
     }
 
-    const checkPromoCard = flow(function* (code: string) {
+    const checkPromoCard = flow(function* (code: string, noSnackbar = false) {
       try {
         const payload = {
           code
@@ -33,7 +33,7 @@ export const PromoCardModel = types
         const data = yield Api.checkDepositCode(payload)
         return data?.msg?.response?.data?.[0]
       } catch (error) {
-        self.rootStore.ToasterStore.showSnackbar(
+        !noSnackbar && self.rootStore.ToasterStore.showSnackbar(
           { status: SNACKBAR_STATUS.ERROR, error: error?.message || translate('accountApi.checkDepositCodeFailed') },
           { translate: false }
         )

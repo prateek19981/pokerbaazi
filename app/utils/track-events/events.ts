@@ -447,6 +447,25 @@ export const TRACK_EVENTS = {
   KYC_ALT_DOC_CONFIRMED_CLICKED: 'kyc_alt_doc_confirmed_clicked',
   WITHDRAW_FTW_LINK_CLICKED: 'withdrawal_link_bank_clicked',
 
+  FILTER_APPLIED: 'filter_applied',
+  DEPOSIT_CARD_CLICKED: 'deposit_card_clicked',
+  WITHDRAWAL_CARD_CLICKED: 'withdrawal_card_clicked',
+  LEADERBOARD_CARD_CLICKED: 'leaderboard_card_clicked',
+  REWARD_CARD_CLICKED: 'reward_card_clicked',
+  REPORT_ISSUE: 'report_issue',
+  TRANSACTION_REPEAT_CLICKED: 'transaction_repeat_clicked',
+  REF_COPIED: 'ref_copied',
+  TRANSACTION_REPEAT_POPUP_CLICKED: 'transaction_repeat_popup_clicked',
+  TOURNAMENT_TICKET_CLICKED: 'tournament_ticket_clicked',
+  TOURNAMENT_TICKET_POPUP_CLICKED: 'tournament_ticket_popup_clicked',
+  // TRANSACTION_FAILED_RETRY_CLICKED: 'transaction_failed_retry_clicked',
+  VIEW_TDS_CLICKED: 'view_tds_clicked',
+  STATEMENT_DOWNLOAD_CLICKED: 'statement_download_clicked',
+  WITHDRAWAL_REVERT_CLICKED: 'withdrawal_revert_clicked',
+  GAME_TRANSACTION_MORE_CLICKED: 'game_transaction_more_clicked',
+  GAME_TRANSACTION_HAND_HISTORY_CLICKED: 'game_transaction_hand_history_clicked',
+  VIEW_TARGET_CLICKED: 'view_target_clicked',
+
   // Dialog Events
   BOTTOM_SHEET_DIALOG_FOOTER_BUTTON_PRESS: 'bottom_sheet_dialog_footer_button_press',
 

@@ -214,7 +214,7 @@ const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRout
         </CustomView>
         {isValidDepositAmount && <CustomView>
           <CustomView style={styles.DepositBreakupContainer}>
-            {<DepositDynamicBreakup userGstCollectionRate={userGstCollectionRate} amount={value} gstRate={gstRate} gstRefundRate={gstRefundRate} gatewayFee={gatewayFee} paymentMode={!!paymentMode && gatewayFee?.lastPaymentMode} onInfoIconPress={onInfoIconPress} />}
+            {<DepositDynamicBreakup userGstCollectionRate={userGstCollectionRate} amount={value} gstRate={gstRate} gstRefundRate={gstRefundRate} gatewayFee={gatewayFee} paymentMode={!!paymentMode && gatewayFee?.paymentModeKey} onInfoIconPress={onInfoIconPress} />}
           </CustomView>
         </CustomView>}
         {isError && <CustomView style={styles.ErrorContainer}>
@@ -322,7 +322,7 @@ const AddCashCardView = observer(({ paymentMode, amount, goBackRoute, goBackRout
   )
 })
 
-const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDepositLoading, setIsDepositLoading, onDeposit }: any) => {
+const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDepositLoading, setIsDepositLoading, onDeposit, transactionPaymentModeDetails }: any) => {
   const store = useStores()
   const navigation = useNavigation()
 
@@ -352,6 +352,9 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   const featuredPromoCards = allPromoCards.filter(item => item.code && (['MY OFFER', 'FEATURED'].includes(item.couponTag)))
 
   const [promoCards, setPromoCards] = useState(featuredPromoCards)
+  const [paymentMode, setPaymentMode] = useState(null)
+  const [paymentModeDeatils, setPaymentModeDeatils] = useState(null)
+  const [paymentModeKey, setPaymentModeKey] = useState(null)
 
   const { showSnackbar } = store.ToasterStore
 
@@ -371,6 +374,13 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
       }, 0)
     }
   }, [appliedDepositCode])
+
+  useEffect(() => {
+    const { paymentMode: toUpdatePaymentMode, paymentModeDeatils: toUpdatePaymentModeDeatils, paymentModeKey: toUpdatePaymentModeKey } = getPaymentModeDetails()
+    setPaymentMode(toUpdatePaymentMode)
+    setPaymentModeDeatils(toUpdatePaymentModeDeatils)
+    setPaymentModeKey(toUpdatePaymentModeKey)
+  }, [bankList.length, upiList.length, walletsList.length, savedCardsList, lastPaymentMode, transactionPaymentModeDetails])
 
   useEffect(() => {
     const valueInNum = parseInt(value) || 0
@@ -427,9 +437,9 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
   }
 
   function validateCards(card1, card2) {
-    const lastFourCard1 = card1?.cardNo.slice(card1?.cardNo.length - 4, card1?.cardNo.length)
+    const lastFourCard1 = card1?.cardNo?.slice(card1?.cardNo?.length - 4, card1?.cardNo?.length)
     const lastFourCard2 = card2?.last_four_digit
-    const card2Expiry = card2?.expiry_month + '/' + card2?.expiry_year.slice(2, 4)
+    const card2Expiry = card2?.expiry_month + '/' + card2?.expiry_year?.slice(2, 4)
 
     if (lastFourCard1 === lastFourCard2 && card1?.expiry === card2Expiry && card1?.name === card2?.name_on_card) {
       return true // Cards have the same last 4 digits, expiry date, and name on card
@@ -438,23 +448,51 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
     return false
   }
 
-  const paymentMode = useMemo(() => {
-    switch (lastPaymentMode) {
+  const getPaymentModeKey = (paymentMethod) => {
+    const payMode = paymentMethod?.toUpperCase()
+    return payMode === 'DEBIT CARD' || payMode === 'CREDIT CARD' ? 'CARD' : payMode
+  }
+
+  const getPaymentMode = (mode, modeDetails, upis, banks, wallets, savedCards) => {
+    switch (getPaymentModeKey(mode)) {
       case PaymentMethodSections.UPI:
-        return upiList.find((element) => element.packageName === gatewayFee?.lastPaymentModeDetails?.payer_app_name)
+        return upis.find((element) => element.packageName === modeDetails?.payer_app_name)
       case PaymentMethodSections.NETBANKING:
-        return bankList.find((element) => element.code === gatewayFee?.lastPaymentModeDetails?.pay_code)
+        return banks.find((element) => element.code === modeDetails?.pay_code)
       case PaymentMethodSections.WALLET:
-        return walletsList.find((element) => element.code === gatewayFee?.lastPaymentModeDetails?.pay_code)
+        return wallets.find((element) => element.code === modeDetails?.pay_code)
       case PaymentMethodSections.CARD:
-        return savedCardsList.find((element) => validateCards(element, gatewayFee?.lastPaymentModeDetails))
+        return savedCards.find((element) => validateCards(element, modeDetails))
       default:
         return null
     }
-  }, [bankList.length, upiList.length, walletsList.length, savedCardsList, lastPaymentMode])
+  }
+
+  const showTxnPaymentModeUnaviableSnackbar = () => {
+    store.ToasterStore.showSnackbar({
+      status: SNACKBAR_STATUS.ERROR,
+      error: 'accountApi.transactionPaymentModeUnavailable',
+    })
+  }
+
+  const getPaymentModeDetails = () => {
+    if (transactionPaymentModeDetails) {
+      const mode = getPaymentMode(transactionPaymentModeDetails.paymentMethod, transactionPaymentModeDetails.details, upiList, bankList, walletsList, savedCardsList)
+      if (mode) {
+        return { paymentMode: mode, paymentModeDeatils: transactionPaymentModeDetails.details, paymentModeKey: getPaymentModeKey(transactionPaymentModeDetails.paymentMethod) }
+      }
+    }
+
+    const mode = getPaymentMode(lastPaymentMode, lastPaymentModeDetails, upiList, bankList, walletsList, savedCardsList)
+    // console.log({ paymentMode: mode, paymentModeDeatils: lastPaymentModeDetails, paymentModeKey: lastPaymentMode })
+    if (transactionPaymentModeDetails && !!mode) {
+      showTxnPaymentModeUnaviableSnackbar()
+    }
+    return { paymentMode: mode, paymentModeDeatils: lastPaymentModeDetails, paymentModeKey: lastPaymentMode }
+  }
 
   const handleDeposit = async () => {
-    switch (lastPaymentMode) {
+    switch (paymentModeKey) {
       case PaymentMethodSections.UPI:
         store.PaymentStore.updateSelectedPaymentMethod(PaymentMethods.UPI)
         trackEventCleverTap(TRACK_EVENTS.PAYMENT_MODE_SELECTED, store.AuthStore, {
@@ -503,7 +541,7 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
             deposit_code: appliedDepositCode || '',
           })
           await onDeposit(
-            lastPaymentModeDetails?.cardType === SelectionPaymentType.CREDIT ? PaymentMethodModes.CC : PaymentMethodModes.DC,
+            paymentModeDeatils?.cardType === SelectionPaymentType.CREDIT ? PaymentMethodModes.CC : PaymentMethodModes.DC,
             async (clientAuthToken, orderId) => {
               return await PaymentService.payWithCard(orderId, clientAuthToken, { ...paymentMode, cvv })
             },
@@ -664,13 +702,13 @@ const AddCashView = observer(({ amount, goBackRoute, goBackRouteParams, isDeposi
             paymentMode={paymentMode}
             onDepositPress={() => onAddCash(false)}
             cvvLessSupport={paymentMode?.cvvLessSupport}
-            showCvv={lastPaymentMode === PaymentMethodSections.CARD && !paymentMode?.cvvLessSupport} setCvv={setCvv}
+            showCvv={paymentModeKey === PaymentMethodSections.CARD && !paymentMode?.cvvLessSupport} setCvv={setCvv}
             onPayUsingPress={() => onAddCash(true)}
             netPayAmount={addCommasToNumber(netPayAmount)}
             gstBonus={gstToBeRefunded}
             paymentMethod = {paymentMethodForBottomSheet}
             show={isValidDepositAmount && paymentMode && !appliedCodeError}
-            isPaymentEnabled = {!(lastPaymentMode === PaymentMethodSections.CARD && (paymentMode?.cvvLessSupport ? false : !cvv))}
+            isPaymentEnabled = {!(paymentModeKey === PaymentMethodSections.CARD && (paymentMode?.cvvLessSupport ? false : !cvv))}
             isValidDepositAmount = {isValidDepositAmount}
             isDepositLoading={isDepositLoading}
           />
@@ -706,7 +744,8 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
     couponApplied = isLastDepositFailed ? paymentStatusInfo.depositCode : '',
     couponMinDeposit = isLastDepositFailed ? paymentStatusInfo.minDepositForAppliedCode : '',
     goBackRoute,
-    goBackRouteParams
+    goBackRouteParams,
+    transactionPaymentModeDetails
   } = route.params || {}
 
   const { depositInProcess, onDeposit } = useDeposit()
@@ -889,7 +928,7 @@ export const CashierAddCash: React.FunctionComponent<LobbyAddCashScreenProps> = 
         isLoading
           ? <Loader />
           : userFirstNameAvailable
-            ? <AddCashView onDeposit={onDeposit} isDepositLoading={isDepositLoading || depositInProcess} setIsDepositLoading={setIsDepositLoading} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} />
+            ? <AddCashView onDeposit={onDeposit} isDepositLoading={isDepositLoading || depositInProcess} setIsDepositLoading={setIsDepositLoading} amount={amount} goBackRoute={goBackRoute} goBackRouteParams={goBackRouteParams} transactionPaymentModeDetails={transactionPaymentModeDetails} />
             : <UserNameInput/>
       }
       { isUpdatingProfileDetails || fetchingDepositLimits ? <LoadProgress absoluteCenter={true}/> : null}

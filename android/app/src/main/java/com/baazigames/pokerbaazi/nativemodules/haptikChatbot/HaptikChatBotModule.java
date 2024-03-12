@@ -49,9 +49,26 @@ public class HaptikChatBotModule extends ReactContextBaseJavaModule {
     String signupType = options.getString("signupType");
     String firstName = options.getString("firstName");
     String lastName = options.getString("lastName");
+    String txnId = options.getString("txnId");
+    String subType = options.getString("subType");
+    String amount = options.getString("amount");
+    String date = options.getString("date");
+    String balance = options.getString("balance");
+    String status = options.getString("status");
+    String isFraud = options.getString("isFraud");
+    String depositCode = options.getString("depositCode");
+    String launchMessage = options.getString("launchMessage");
     JSONObject customDataObject = new JSONObject();
     customDataObject.put("firstName", firstName);
     customDataObject.put("lastName", lastName);
+    customDataObject.put("txn_id", txnId);
+    customDataObject.put("sub_type", subType);
+    customDataObject.put("amount", amount);
+    customDataObject.put("date", date);
+    customDataObject.put("balance", balance);
+    customDataObject.put("status", status);
+    customDataObject.put("is_fraud", isFraud);
+    customDataObject.put("deposit_code", depositCode);
     initialiseHaptikChatBot(options);
 
     SignupData signupData = new SignupData();
@@ -63,6 +80,9 @@ public class HaptikChatBotModule extends ReactContextBaseJavaModule {
     signupData.setSignupType(signupType!= null ? signupType : "");
     signupData.setCustomData(customDataObject);
     HaptikSDK.INSTANCE.loadConversation(signupData, response -> null);
+    if (!launchMessage.isEmpty()) {
+      HaptikSDK.INSTANCE.setLaunchMessage(launchMessage, true);
+    }
   }
 
   @ReactMethod

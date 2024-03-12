@@ -24,13 +24,15 @@ const OTP_PAYLOAD = { send_to: 'email', send_for: 'email-verify' }
 const testEmail = (newEmail) => /^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/.test(newEmail)
 interface EmailStep1Props {
   setVerificationState: FunctionType
+  successCallback: FunctionType
+  placeHolders: ObjectType
 }
 export const EmailStep1 = observer((props: EmailStep1Props) => {
   const rootStore = useStores()
   const { personalInformation, handleGetEmailFromGoogle } = rootStore.UserStore
   const { colors } = useTheme()
   const styles = makeStyles(colors)
-  const { setVerificationState } = props
+  const { setVerificationState, successCallback, placeHolders } = props
 
   const [email, setEmail] = useState(personalInformation.email)
   const [isLoading, setIsLoading] = useState<boolean>(false)
@@ -84,15 +86,18 @@ export const EmailStep1 = observer((props: EmailStep1Props) => {
     const status = await handleGetEmailFromGoogle()
     setShowGoogleLoading(false)
     if (!status.error) {
+      if (successCallback) {
+        successCallback()
+      }
       setVerificationState(2)
     }
   }
 
   return (
     <CustomView style={styles.DetailsContainer}>
-      <CustomText style={styles.Heading}>{'Before we proceed, one quick check'}</CustomText>
+      <CustomText style={styles.Heading}>{placeHolders ? placeHolders.heading : 'Before we proceed, one quick check'}</CustomText>
       <CustomText style={styles.SubHeading}>
-        {'Verify your email ID to get status updates of your KYC & receive exclusive offers.'}
+        {placeHolders ? placeHolders.subHeading : 'Verify your email ID to get status updates of your KYC & receive exclusive offers.'}
       </CustomText>
       <BetterInput
         placeholder={'Enter Email ID'}

@@ -1,0 +1,239 @@
+import { StyleSheet } from 'react-native'
+import { fonts } from '@theme'
+
+export const makeStyles = (colors: any, isDark: boolean) => StyleSheet.create({
+  Container: {
+    marginVertical: 8,
+    marginHorizontal: 16,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: colors.palette.greyE9E
+  },
+  Flex1: {
+    flex: 1
+  },
+  DetailsContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginVertical: 16,
+    marginHorizontal: 16
+  },
+  Heading: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  AmountDetails: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+  BankDetailsContainer: {
+    backgroundColor: colors.palette.grayF9,
+    paddingHorizontal: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 5,
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8
+  },
+  BankDetailSeparator: {
+    width: 1,
+    height: 24,
+    borderRadius: 20,
+    backgroundColor: colors.palette.greyE9E,
+    marginHorizontal: 5
+  },
+  BankDetailsSubText: {
+    fontSize: 11,
+    color: colors.palette.black80,
+    flex: 1
+  },
+  BankDetailsSubTextRight: {
+    fontSize: 11,
+    color: colors.palette.black80,
+    flex: 1,
+    textAlign: 'right'
+  },
+  HeadingText: {
+    color: colors.palette.black212,
+    flex: 1
+  },
+  TransactionTimeText: {
+    fontSize: 11,
+    color: colors.palette.grey909,
+    flex: 1
+  },
+  AmountText: {
+    fontSize: 18,
+    color: colors.palette.black212,
+    fontFamily: fonts.semibold
+  },
+  ProcessingFeeText: {
+    color: colors.palette.black80,
+    fontSize: 11
+  },
+  FontMedium: {
+    fontFamily: fonts.medium
+  },
+  FailedTextContainer: {
+    backgroundColor: colors.palette.pink252,
+    borderBottomLeftRadius: 8,
+    borderBottomRightRadius: 8,
+    paddingHorizontal: 16,
+    paddingVertical: 12
+  },
+  FailedText: {
+    color: colors.palette.grey373,
+    fontSize: 12,
+    lineHeight: 18
+  },
+  BuyInIcon: {
+    marginRight: 5
+  },
+  BuyOutColor: {
+    color: colors.palette.green0F
+  },
+  GameItemContainer: {
+    paddingTop: 17,
+    paddingBottom: 13,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 16,
+    justifyContent: 'space-between'
+  },
+
+  RowCenter: {
+    flexDirection: 'row',
+    alignItems: 'center'
+  },
+
+  AofTag: {
+    width: 55,
+    height: 17,
+    overflow: 'hidden',
+    elevation: 1000
+  },
+
+  ZoomBadge: {
+    height: 20,
+    flexDirection: 'row',
+    elevation: 1000,
+    paddingHorizontal: 10,
+    paddingVertical: 1,
+    borderRadius: 3,
+    borderCurve: 'continuous',
+    backgroundColor: colors.palette.green2D,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  GameTitle: {
+    color: colors.palette.black212,
+    fontSize: 14
+  },
+
+  GameBlindsIcon: {
+    width: 16,
+    height: 16,
+  },
+
+  GameBlinds: {
+    color: colors.palette.black212,
+    fontSize: 10,
+    marginLeft: 3,
+    marginRight: 8
+  },
+
+  GameDottedLine: {
+    color: colors.palette.greyD0,
+    // fontSize: 20,
+    marginTop: -7,
+    marginHorizontal: 16
+  },
+
+  GameTypeBadge: {
+    minWidth: 60,
+    borderRadius: 2,
+    overflow: 'hidden',
+    elevation: 1000,
+    paddingVertical: 2,
+    paddingHorizontal: 11
+  },
+
+  GameTypeBadgeSuperHoldem: {
+    minWidth: 84,
+  },
+
+  GameTypeBadgeText: {
+    lineHeight: 15,
+    textAlign: 'center',
+    color: colors.palette.white,
+    fontSize: 10,
+    fontFamily: fonts.regular,
+    textTransform: 'uppercase'
+  },
+
+  GameInprogressContainer: {
+    backgroundColor: colors.palette.orange248,
+    paddingVertical: 6,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+
+  GameInProgressText: {
+    fontSize: 10,
+    color: colors.palette.redF27,
+    marginLeft: 4
+  },
+
+  GameStuckContainer: {
+    backgroundColor: colors.palette.yellow16,
+    paddingVertical: 3
+  },
+
+  GameStuckText: {
+    color: colors.palette.blue3B41,
+    marginLeft: 6
+  },
+
+  NetWinningsContainer: {
+    backgroundColor: colors.palette.grayF9,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderBottomLeftRadius: 7,
+    borderBottomRightRadius: 7
+  },
+
+  NetWinCase: {
+    backgroundColor: colors.palette.green15
+  },
+
+  NetWinningsText: {
+    color: colors.palette.black212,
+    flex: 1
+  },
+
+  NetWinningsTextPositive: {
+    fontFamily: fonts.medium
+  },
+
+  NetWinningsAmount: {
+    fontSize: 16,
+    fontFamily: fonts.medium,
+    color: colors.palette.black212
+  },
+
+  NetWinningsPositive: {
+    color: colors.palette.green0F,
+    fontFamily: fonts.semibold
+  },
+
+  NetWinningsNegative: {
+    color: colors.palette.redA80
+  }
+
+})

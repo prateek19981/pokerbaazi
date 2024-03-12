@@ -28,15 +28,18 @@ const SUCCESS_BUTTONS = {
   HomeTourneyDetails: 'PLAY TOURNAMENTS',
   Default: `LET'S GO`,
 }
-const Tickets = observer<any>(() => {
+const Tickets = observer<any>(({ data, ticketRedirection }) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
   const store = useStores()
-  const { tickets } = store.PaymentStore.paymentStatusInfo || {}
+  let { tickets } = store.PaymentStore.paymentStatusInfo || {}
+  if (data) {
+    tickets = data
+  }
 
   const renderTicketItem = ({ item }) => {
 
-    const style = tickets.length > 1 ? styles.TicketSmall : styles.TicketLarge
+    const style = styles.TicketLarge
     const onClickEvent = () => {
       trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_CLICK, store.AuthStore, { ...item })
     }
@@ -50,6 +53,9 @@ const Tickets = observer<any>(() => {
         time={item.startDate}
         containerStyle={style}
         onClick={onClickEvent}
+        ticketRedirection={ticketRedirection}
+        displayEndTime={item.displayEndTime}
+        endDate={item.endDate}
       />
     )
 
@@ -75,6 +81,49 @@ const Tickets = observer<any>(() => {
     </>
   )
 })
+
+export const DepositCodeDetails = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+
+  const navigation = useNavigation()
+
+  const { depositCode, fppBonus, depositCodeDesc, rcb, tickets } = props?.data || {}
+  const { ticketRedirection } = props || {}
+
+  return (
+    <CustomView>
+      {!!depositCode && (
+        <CustomView style={styles.DepositCodeContainer}>
+          <CustomView style={styles.OfferCodeDetailsContainer}>
+            {fppBonus > 0 ? <LockedBonusIcon width={38} /> : <DepositCodeIcon width={38} />}
+            <CustomView style={styles.GstBonusHeadingContainer}>
+              <CustomText style={styles.DepositCodeLabel}>
+                {'Offer Applied: '}
+                {depositCode}
+              </CustomText>
+              <CustomText style={styles.GstBonusHeading}>{depositCodeDesc}</CustomText>
+            </CustomView>
+            {(rcb > 0 || fppBonus > 0) && (
+              <CustomView style={styles.GstBonusAmount}>
+                <CustomText style={styles.GstBonusAmountText}>
+                  {'₹'}
+                  {fppBonus > 0 ? Math.round(fppBonus) : Math.round(rcb)}
+                </CustomText>
+              </CustomView>
+            )}
+          </CustomView>
+          {(fppBonus > 0) && (
+            <CustomTouchableOpacity style={styles.LearnMoreButton} onPress={() => navigation.navigate('FTDBonusDetails')}>
+              <CustomText style={styles.LearnMoreText}>{'Learn more >'}</CustomText>
+            </CustomTouchableOpacity>
+          )}
+          <Tickets data={tickets} ticketRedirection={ticketRedirection} />
+        </CustomView>
+      )}
+    </CustomView>
+  )
+}
 
 export const PaymentSuccess = observer<any>(({ onPlayCashGamesPress, goBackRoute }) => {
   const { colors, isDark } = useTheme()

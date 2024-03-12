@@ -56,6 +56,7 @@ export interface LeaderboardInfoProps {
       stakesGroup?: string
       gameFormat?: string
       leaderboardDate?: string
+      calledFromTxnScreen?: boolean
     }
   }
 }
@@ -78,7 +79,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
     desc,
     stakesGroup,
     goBackRoute,
-    leaderboardDate
+    leaderboardDate,
+    calledFromTxnScreen = false
   } = props?.route?.params || {}
 
   const styles = makeStyles(colors, isDark, stakesGroup)
@@ -93,7 +95,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
 
   const selectedCashPromotion = cashLeaderboardData.length > 0 ? cashLeaderboardData[selectedPromotionIndex] : {}
 
-  const [floatView, setFloatView] = useState(true)
+  const [floatView, setFloatView] = useState(!calledFromTxnScreen)
   const [date, setDate] = useState(formatDate(lastFilter.date || new Date(), DATE_FORMAT.YYYY_MM_DD) || '')
   const [show, setShow] = useState(false)
   const [isDatePickerVisible, setDatePickerVisibility] = useState(false)
@@ -406,7 +408,8 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
       if (promotionType === 'myLeaderboard') {
         const filter: any = store.LeaderboardStore.myLeaderboardInitialFilter(props.route.params)
         if (leaderboardDate) filter.date = leaderboardDate
-        refreshUserList(gameType, groupId, filter, overrideParams)
+        !calledFromTxnScreen && refreshUserList(gameType, groupId, filter, overrideParams)
+        calledFromTxnScreen && setLoading(false)
       } else {
         const filter: any = store.LeaderboardStore.initialFilter(
           gameType,
@@ -597,7 +600,7 @@ export const LeaderboardInfo: React.FunctionComponent<LeaderboardInfoProps> = ob
           </SwipeModal>
         </>
       )}
-      {!isLoading && (
+      {!isLoading && !calledFromTxnScreen && (
         <FloatingRedirection
           type={gameType === 'cash' ? 'cash' : 'tournament'}
           goBackRoute={'Leaderboards'}

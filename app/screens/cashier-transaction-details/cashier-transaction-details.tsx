@@ -1,0 +1,374 @@
+import { CustomLottieView, CustomText, CustomTouchableOpacity, CustomView, LoadProgress, ScreenHeader, SwipeModal, TransactionCtaModal } from '@components'
+import React, { useEffect, useRef, useState } from 'react'
+import { TransactionDetails } from './components/transaction-details/transaction-details'
+import { useTheme } from '@theme'
+import { makeStyles } from './cashier-transaction-details.styles'
+
+import ErrorInfoIcon from './assets/error-info-icon.svg'
+import { useStores } from '@models'
+import { DATE_FORMAT, REDIRECTION_TYPE, TRACK_EVENTS, deeplinkNavigate, formatDate, trackEventCleverTap } from '@utils'
+import { Linking } from 'react-native'
+import { useNavigation } from '@react-navigation/core'
+import { TransactionType } from '@constants'
+import { Lotties } from '@assets'
+
+export interface CashierTransactionDetailsProps {
+  route: {
+    params: {
+      transaction,
+      transactionType,
+      statusConfig,
+      status,
+      amount,
+      onRevert
+    }
+  }
+}
+
+export const CashierTransactionDetails : React.FunctionComponent<CashierTransactionDetailsProps> = (props) => {
+  const { colors, isDark } = useTheme()
+  const styles = makeStyles(colors, isDark)
+  const rootStore = useStores()
+
+  const [isVisible, setIsVisible] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+  const [transactionDetails, setTransactionDetails] = useState({})
+  const [downloadingInvoice, setDownloadingInvoice] = useState(false)
+  const [repeatDepositLoading, setRepeatDepositLoading] = useState(false)
+  const [detailApiError, setDetailApiError] = useState(false)
+  const [isVisibleRevertModal, setIsVisibleRevertModal] = useState(false)
+  const [showRevertModal, setShowRevertModal] = useState(false)
+  const [isVisibleTourneyDetailsUnavailable, setIsVisibleTourneyDetailsUnavailable] = useState(false)
+  const [isTourneyDetailsUnavailable, setIsTourneyDetailsUnavailable] = useState(false)
+  const [isCtaButtonLoading, setIsCtaButtonLoading] = useState(false)
+  const store = useStores()
+  const navigation = useNavigation()
+
+  const { transaction, transactionType, statusConfig, status, amount, onRevert } = props.route?.params || {}
+  const lottieRef = useRef(null)
+
+  const isAppMinimized = store.isAppMinimized
+
+  useEffect(() => {
+    if (!isAppMinimized) {
+      lottieRef.current?.play()
+    }
+  }, [isAppMinimized])
+
+  useEffect(() => {
+    (async () => {
+      if (transactionType) {
+        setIsLoading(true)
+        const { msg: result, error } = await store.WalletTransactionStore.fetchTransactionDetails(transactionType, transaction.transId, transaction.subTypeKey, transaction.date)
+        setTransactionDetails(result)
+        setDetailApiError(error)
+        setIsLoading(false)
+      }
+    })()
+  }, [transactionType])
+
+  const closeModal = () => {
+    setIsVisible(false)
+  }
+
+  const closeRevertModal = () => {
+    setIsVisibleRevertModal(false)
+    setTimeout(() => {
+      setShowRevertModal(false)
+    }, 250)
+  }
+
+  const closeTourneyDetailsUnavaiableModal = () => {
+    trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_TICKET_POPUP_CLICKED, rootStore?.AuthStore, {
+      cta: 'Okay'
+    })
+    setIsVisibleTourneyDetailsUnavailable(false)
+    setTimeout(() => {
+      setIsTourneyDetailsUnavailable(false)
+    }, 250)
+  }
+
+  const downloadInvoice = () => {
+    (async() => {
+      trackEventCleverTap(TRACK_EVENTS.DOWNLOAD_INVOICE, store.AuthStore, { screenName: store.NavigationState.currentRouteName || "" }, true, true)
+      setDownloadingInvoice(true)
+      const url = await store.PaymentStore.getGstInvoiceUrl(transactionDetails.txnId)
+      if (!url) {
+        // showDownloadFailed()
+        setDownloadingInvoice(false)
+        return
+      }
+      const supported = await Linking.canOpenURL(url)
+      if (supported) {
+        Linking.openURL(url)
+      }
+      setDownloadingInvoice(false)
+    })()
+  }
+
+  const onReportIssues = () => {
+    trackEventCleverTap(TRACK_EVENTS.REPORT_ISSUE, rootStore?.AuthStore, {
+      source: transaction?.txnType,
+    })
+    let extraData = {}
+    if (transactionType === TransactionType.DEPOSIT) {
+      extraData = {
+
+        "status": String(transaction.status),
+
+        "depositCode": String(transaction.depositCode)
+      }
+    } else if (transactionType === TransactionType.WITHDRAWALS) {
+      extraData = {
+
+        "status": String(transaction.status),
+
+        "isFraud": String(transaction.isFraud)
+      }
+    } else if (transactionType === TransactionType.GAMEPLAY) {
+      extraData = {
+
+        date: String(transaction.buyIn?.date_time || ''),
+
+        amount: String(transaction.buyIn?.amount || ''),
+
+        balance: String(transaction.buyIn?.closing_balance || ''),
+      }
+    }
+    const customData = {
+
+      "subType": String(transaction.subType),
+
+      "txnId": String(transaction.transId) || '',
+
+      "amount": String(transaction.amount) || '',
+
+      "date": String(transaction.date),
+
+      "balance": String(transaction.balance),
+
+      ...extraData
+
+    }
+    let launchMessage = ""
+    if (transactionType === TransactionType.DEPOSIT) {
+      launchMessage = `Report_issue_deposit{api_name:report_issue, status:“${String(transaction.status)}"}`
+    } else if (transactionType === TransactionType.WITHDRAWALS) {
+      if (transaction.tdsDeducted > 0) {
+        launchMessage = `Report_issue_withdrawal_with_tds{api_name:report_issue, status:“${String(transaction.status)}”}`
+      } else {
+        launchMessage = `Report_issue_withdrawal{api_name:report_issue, status:“${String(transaction.status)}"}`
+      }
+    }
+    deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store)
+    // deeplinkNavigate(navigation, { redirectionType: REDIRECTION_TYPE.CHAT_BOT }, store, undefined, customData, launchMessage)
+  }
+
+  const navigateToLeaderboard = async () => {
+    setIsCtaButtonLoading(true)
+    const { leaderboardStartTime, leaderboardEndTime } = transaction
+    const filter = store.LeaderboardStore.myLeaderboardInitialFilter({
+      endDate: leaderboardEndTime,
+      intervals: [
+        {
+          startTime: formatDate(leaderboardStartTime, DATE_FORMAT.HH_mm_ss),
+          endTime: formatDate(leaderboardEndTime, DATE_FORMAT.HH_mm_ss),
+        },
+      ],
+    })
+    await store.LeaderboardStore.fetchLeaderboardDetails(transactionDetails.leaderboardId, filter)
+    navigation.navigate('LeaderboardInfo', {
+      gameType: 'cash',
+      promotionType: 'myLeaderboard',
+      selectedPromotionIndex: 0,
+      startingIn: 'Finished',
+      leaderBoardFinished: true,
+      isAfterStartTime: true,
+      // overrideParams,
+      stakesGroup: transaction.stakesGroup,
+      name: transaction.subType,
+      startDate: formatDate(leaderboardStartTime, DATE_FORMAT.YYYY_MM_DD),
+      endDate: formatDate(leaderboardEndTime, DATE_FORMAT.YYYY_MM_DD),
+      startTime: formatDate(leaderboardStartTime, DATE_FORMAT.HH_mm_ss),
+      endTime: formatDate(leaderboardEndTime, DATE_FORMAT.HH_mm_ss),
+      intervals: [
+        {
+          startTime: formatDate(leaderboardStartTime, DATE_FORMAT.HH_mm_ss),
+          endTime: formatDate(leaderboardEndTime, DATE_FORMAT.HH_mm_ss)
+        }
+      ],
+      isActive: false,
+      calledFromTxnScreen: true,
+      leaderboardDate: leaderboardEndTime
+    })
+    setIsCtaButtonLoading(false)
+  }
+
+  const ticketRedirection = (params) => {
+    trackEventCleverTap(TRACK_EVENTS.TOURNAMENT_TICKET_CLICKED, rootStore?.AuthStore, {
+      tournament_name: params?.tourney?.tourneyName || '',
+      source: transaction?.txnType || '',
+      amount: transaction?.amount || 0,
+    })
+    const { endDate } = params
+    if (!endDate) {
+      navigation.navigate('HomeTourneyDetails', params)
+    } else {
+      setIsVisibleTourneyDetailsUnavailable(true)
+      setIsTourneyDetailsUnavailable(true)
+    }
+  }
+
+  const navigateToTournament = () => {
+    const { tourneyId, serverId, serverUrl, tournament: tourneyName } = transactionDetails
+    navigation.navigate('HomeTourneyDetails', {
+      tourney: {
+        tourneyId,
+        serverId,
+        serverUrl,
+        tourneyName,
+      },
+    })
+  }
+
+  const navigateToPersonalisedTarget = () => {
+    trackEventCleverTap(TRACK_EVENTS.VIEW_TARGET_CLICKED, rootStore?.AuthStore, {
+      mission_name: transaction?.subType || '',
+      list_type: transaction?.txnType || '',
+      reward: transaction?.amount || '',
+    })
+    const { targetId } = transactionDetails
+    navigation.navigate('PersonalisedTargetDetails', { targetId })
+    // if (targetStatus === 0) {
+    //   navigation.navigate('PersonalisedTargetExpiredTargetsList')
+    // } else {
+    //   navigation.navigate('PersonalisedTargetDetails', { targetId })
+    // }
+  }
+
+  const navigateToHandHistory = () => {
+    trackEventCleverTap(TRACK_EVENTS.GAME_TRANSACTION_HAND_HISTORY_CLICKED, rootStore?.AuthStore, {
+      game_type: transaction?.miniGameTypeId || '',
+      list_type: transaction?.txnType || '',
+      big_blind: transaction?.stakes || '',
+      buyin: transaction?.buyIn?.amount || 0,
+      buyout: transaction?.buyOut?.amount || 0,
+    })
+    navigation.navigate('DrawerHandHistorySession', { item: { internalRef: transaction.transId, gameType: 'cash' } })
+  }
+
+  const navigateToAddCash = (couponCode = null, couponMinDeposit = null) => {
+    navigation.navigate('CashierAddCash', { couponApplied: couponCode, couponMinDeposit, amount: transaction.amount || '', transactionPaymentModeDetails: { paymentMethod: transactionDetails?.paymentMethod, details: transactionDetails?.paymentMethodDetails } })
+  }
+
+  const onRepeatDeposit = async () => {
+    trackEventCleverTap(TRACK_EVENTS.TRANSACTION_REPEAT_CLICKED, rootStore?.AuthStore, {
+      amount: transaction?.amount || 0,
+    })
+    setRepeatDepositLoading(true)
+    if (transaction.depositCode) {
+      const result = await store.PromoCardStore.checkPromoCard(transaction.depositCode, true)
+      const { code: couponCode, min_deposit: couponMinDeposit } = result || {}
+      if (couponCode) {
+        navigateToAddCash(couponCode, couponMinDeposit)
+      } else {
+        setIsVisible(true)
+      }
+    } else {
+      navigateToAddCash()
+    }
+    setRepeatDepositLoading(false)
+  }
+
+  const onClickRevert = () => {
+    closeRevertModal()
+    navigation.goBack()
+    onRevert?.()
+  }
+
+  const ListErrorComponent = () => (
+    <CustomView style={styles.EmptyViewContainer}>
+      <CustomLottieView ref={lottieRef} source={Lotties.CashierTransactionApiFailed} style={styles.FailedLottie} autoPlay={true} loop={true} />
+      <CustomText style={[styles.NoTransactionsHeading, styles.FailedText]}>{'We are presently unable to fetch your details'}</CustomText>
+    </CustomView>
+  )
+
+  const renderBottomCTASwipeModal = () => {
+    return (
+      <TransactionCtaModal
+        tag={'CashierTransactionDetailsDialogue'}
+        isVisible={isVisible}
+        closeModal={closeModal}
+        message={'Previously applied offer on this transaction is no longer applicable'}
+        onCancel={closeModal}
+        cancelText={'Cancel'}
+        onProceed={() => {
+          trackEventCleverTap(TRACK_EVENTS.TRANSACTION_REPEAT_POPUP_CLICKED, rootStore?.AuthStore, {
+            cta: 'Continue',
+          })
+          navigateToAddCash()
+        }}
+        proceedText={'Continue'}
+      />
+    )
+  }
+
+  return (
+    <CustomView style={styles.Container}>
+      <ScreenHeader title={'Transaction Details'} />
+      {isLoading ? <LoadProgress visible={true} />
+        : (detailApiError ? <>{ListErrorComponent()}</>
+            : <>
+            <TransactionDetails
+              transaction={transaction}
+              transactionType={transactionType}
+              statusConfig={statusConfig}
+              status={status}
+              amount={amount}
+              transactionDetails={transactionDetails}
+              downloadInvoice={downloadInvoice}
+              downloadingInvoice={downloadingInvoice}
+              repeatDepositLoading={repeatDepositLoading}
+              onRepeatDeposit={onRepeatDeposit}
+              onReportIssues={onReportIssues}
+              navigateToHandHistory={navigateToHandHistory}
+              navigateToLeaderboard={navigateToLeaderboard}
+              navigateToTournament={navigateToTournament}
+              navigateToPersonalisedTarget={navigateToPersonalisedTarget}
+              ticketRedirection={ticketRedirection}
+              isCtaButtonLoading={isCtaButtonLoading}
+              onRevert={() => {
+                setIsVisibleRevertModal(true)
+                setShowRevertModal(true)
+              }}
+            />
+            {renderBottomCTASwipeModal()}
+
+            {showRevertModal && (
+              <TransactionCtaModal
+                tag={'CashierTransactionRevertDialogue'}
+                isVisible={isVisibleRevertModal}
+                closeModal={closeRevertModal}
+                message={'Do you really want to revert this transactions?'}
+                onCancel={closeRevertModal}
+                cancelText={'No'}
+                onProceed={onClickRevert}
+                proceedText={'Yes'}
+              />
+            )}
+
+            {isTourneyDetailsUnavailable && (
+              <TransactionCtaModal
+                tag={'CashierTransactionTourneyDetailsUnavailable'}
+                isVisible={isVisibleTourneyDetailsUnavailable}
+                closeModal={closeTourneyDetailsUnavaiableModal}
+                message={'Previously applied tournament ticket has expired and is no longer available'}
+                onProceed={closeTourneyDetailsUnavaiableModal}
+                proceedText={'Okay'}
+              />
+            )}
+          </>)
+        }
+    </CustomView>
+  )
+}

@@ -37,7 +37,7 @@ export const MyEarnings: React.FC<MyEarningsProps> = ({ totalEarnings, currentDa
   const handlePress = () => {
     trackEventCleverTap(TRACK_EVENTS.MY_LEADERBOARD_WITHDRAW_WINNINGS_CLICKED, store.AuthStore, {}, true)
     navigation.navigate('CashierTransactions', {
-      screen: TransactionsConfig[TransactionType.LEADERBOARD].title,
+      tab: TransactionType.LEADERBOARD
     })
   }
 

@@ -19,12 +19,14 @@ interface EmailDialogProps {
   isVisible: boolean
   onModalHide: FunctionType
   onBackButtonPress: FunctionType
+  successCallback: FunctionType
+  placeHolders: ObjectType
 }
 
 export const EmailDialog: React.FunctionComponent<EmailDialogProps> = observer((props) => {
   const { colors } = useTheme()
   const styles = makeStyles(colors)
-  const { isVisible, onModalHide, onBackButtonPress } = props
+  const { isVisible, onModalHide, onBackButtonPress, successCallback, placeHolders } = props
   const [verificationState, setVerificationState] = useState(0)
   const rootStore = useStores()
   const { sendingOTP } = rootStore.OtpStore
@@ -45,7 +47,7 @@ export const EmailDialog: React.FunctionComponent<EmailDialogProps> = observer((
   }
 
   const renderData = [
-    <EmailStep1 key={1} setVerificationState={setVerificationState} />,
+    <EmailStep1 key={1} setVerificationState={setVerificationState} successCallback={successCallback} placeHolders={placeHolders} />,
     <EmailStep2
       key={2}
       email={personalInformation.email}
@@ -56,6 +58,7 @@ export const EmailDialog: React.FunctionComponent<EmailDialogProps> = observer((
         setVerificationState(0)
       }}
       setVerificationState={setVerificationState}
+      successCallback={successCallback}
     />,
     <EmailStep3 key={3} onModalHide={onModalHide} />,
   ]

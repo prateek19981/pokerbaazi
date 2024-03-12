@@ -17,19 +17,34 @@ interface TicketProps {
   serverId: string
   serverUrl:string
   tourneyId: any
+  displayEndTime: string
+  endDate?: string
   containerStyle?: StyleProp<ViewStyle>
   onClick?: FunctionType
+  ticketRedirection?: FunctionType
 }
 
 export const Ticket: React.FunctionComponent<TicketProps> = (props) => {
   const { colors, isDark } = useTheme()
   const styles = makeStyles(colors, isDark)
-  const { name, time, serverId, serverUrl, tourneyId, containerStyle = {}, onClick = () => {} } = props
+  const { name, time, serverId, serverUrl, tourneyId, containerStyle = {}, onClick = () => {}, ticketRedirection, displayEndTime, endDate } = props
   const navigation = useNavigation()
   const date = new Date(time)
   const gradient = isDark ? [colors.palette.grey81, colors.palette.grey81] : [colors.palette.lighterGrey, colors.palette.offWhite]
 
   const onTicketPressNavigate = () => {
+    if (ticketRedirection) {
+      ticketRedirection?.({
+        tourney: {
+          tourneyId,
+          serverId,
+          serverUrl,
+          tourneyName: name,
+        },
+        endDate
+      })
+      return
+    }
     if (serverUrl && serverId && name && tourneyId) {
       onClick()
       navigation.navigate('HomeTourneyDetails', {

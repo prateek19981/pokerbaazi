@@ -38,6 +38,15 @@ class HaptikChatBotModule : NSObject {
     var customData = [String : String]()
     customData["firstName"] = options["firstName"] as? String
     customData["lastName"] = options["lastName"] as? String
+    customData["txn_id"] = options["txnId"] as? String
+    customData["sub_type"] = options["subType"] as? String
+    customData["amount"] = options["amount"] as? String
+    customData["date"] = options["date"] as? String
+    customData["balance"] = options["balance"] as? String
+    customData["status"] = options["status"] as? String
+    customData["is_fraud"] = options["is_fraud"] as? String
+    customData["deposit_code"] = options["depositCode"] as? String
+
     let customSetting = HPCustomBuilder.build { (builder) in
       builder.noHeader = false
       builder.privacyPolicyUrl = (options["privacyPolicyUrl"] as? String)!
@@ -50,6 +59,9 @@ class HaptikChatBotModule : NSObject {
         let appDelegate = UIApplication.shared.delegate as? AppDelegate
         let launchController = appDelegate?.reactNativeViewController
         try HPKit.sharedSDK.loadConversation(launchController: launchController!, attributes: authAttributes, customData: customData)
+         if let launchMessage = options["launchMessage"] as? String, !launchMessage.isEmpty {
+           try HPKit.sharedSDK.setLaunchMessage(message: launchMessage, hidden: true)
+         }
       } catch {
         print("Haptik Error : \(error)")
       }

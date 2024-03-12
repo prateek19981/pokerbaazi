@@ -93,7 +93,7 @@ const handleLobbyListingNavigation = (route:string, params: ObjectType, navigati
   }
 }
 
-export const deeplinkNavigate = async (navigation: NavigationType, item: DeeplinkNavigationDataType, store: RootStore, source = '') => {
+export const deeplinkNavigate = async (navigation: NavigationType, item: DeeplinkNavigationDataType, store: RootStore, source = '', customData = {}, launchMessage = "") => {
   const isLoggedIn = store.AuthStore.isLoggedIn
 
   if (isAlert(item)) {
@@ -106,7 +106,18 @@ export const deeplinkNavigate = async (navigation: NavigationType, item: Deeplin
     const { supportConfig } = store.AppStaticConfigStore
 
     if (supportConfig?.haptikEnabled) {
-      ChatBot.startChat(uuid, username, mobile, email, firstName, lastName)
+      ChatBot.startChat(
+        uuid,
+        username,
+        mobile,
+        email,
+        {
+          ...customData,
+          firstName: String(firstName || 'NA'),
+          lastName: String(lastName || 'NA'),
+        },
+        launchMessage,
+      )
     } else {
       const queryString = store.UserStore.getProfileQueryString()
       navigation.navigate('BrowserView', {

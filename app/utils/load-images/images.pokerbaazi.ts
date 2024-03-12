@@ -398,6 +398,7 @@ export const images = {
   'image_refer_nudge_icon': getSource(require('../../screens/lobby-more-refer-a-friend/friends-invited/assets/nudge-icon.png')),
   'image_footer_referral_icon': getSource(require('../../components/navigation/icon-footer-tab/assets/footer-refer-icon.webp')),
   'image_flash_icon': getSource(require('../../screens/cashier-withdraw-funds-v2/assets/flash-icon.webp')),
+  'image_withdraw_revert': getSource(require('../../screens/cashier-transactions-v2/components/transaction-list-item-v2/assets/reverted-image.png')),
 
   'image_placeholder': getSource(require('../../components/custom-native-components/assets/placeholder-image.jpg')),
   'image_placeholder_transparent': getSource(require('../../components/custom-native-components/assets/placeholder-image-transparent.png')),
@@ -719,6 +720,9 @@ export const images = {
   'releasable_bonus': getSource(require('../../screens/cashier-main/assets/releasable-bonus-title.webp')),
   'image_transactions': getSource(require('../../screens/cashier-main/assets/other-sections/my-transactions.webp')),
   'image_transactions_dark': getSource(require('../../screens/cashier-main/assets/other-sections/my-transactions-dark.webp')),
+  'image_deposit_code_background': getSource(require('../../screens/cashier-transactions-v2/components/transaction-list-item-v2/assets/deposit-code-background.webp')),
+  'image_deposit_timer_background': getSource(require('../../screens/cashier-transactions-v2/components/transaction-list-item-v2/assets/deposit-timer-background.webp')),
+  'image_instant_withdraw_background': getSource(require('../../screens/cashier-transactions-v2/components/transaction-list-item-v2/assets/instant-withdraw-background.webp')),
   'image_bonus': getSource(require('../../screens/cashier-main/assets/other-sections/bonus-enquiry.webp')),
   'image_bonus_dark': getSource(require('../../screens/cashier-main/assets/other-sections/bonus-enquiry-dark.webp')),
   'image_lock': getSource(require('../../screens/cashier-main/assets/other-sections/responsible-gaming.webp')),

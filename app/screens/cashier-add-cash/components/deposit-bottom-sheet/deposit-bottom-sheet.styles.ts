@@ -87,6 +87,7 @@ export const makeStyles = (colors: any, isDark: boolean) =>
       paddingHorizontal: 14,
       // paddingBottom: 15,
       // paddingTop: 10,
+      flex: 1
     },
     TotalValueWithoutDiscount: {
       color: colors.palette.grey909,

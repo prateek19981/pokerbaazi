@@ -1,4 +1,4 @@
-import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES } from '@constants'
+import { FREEROLL_PRACTICE_TABS, GAME_LIST_TYPE, MAX_OPEN_TABLES, TransactionType } from '@constants'
 import { config } from '@config'
 import { Device } from '@baazi-games/rn-utils-device'
 import { convertNumberToCommasKLC, images, TRACK_EVENTS, trackEventCleverTap } from '@utils'
@@ -78,7 +78,7 @@ export const PokerGameUtils = {
 
   handleTransactions: (navigation, store, initiationPoint = "",) => {
     navigation.navigate('CashierTransactions', {
-      tab: 'Tournament Figures',
+      tab: TransactionType.TOURNEY_WIN_REFUND,
       goBackRoute: 'PokerTableMain',
       goBackRouteParams: { openTableIds: null }
     })
