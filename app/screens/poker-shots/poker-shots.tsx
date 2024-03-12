@@ -36,7 +36,6 @@ export const PokerShots = observer((props:PokerShotsProps) => {
     .replace('__USER_ID__', store.AuthStore.userId)
     .replace('__AUTH_TOKEN__', ApiService.getInstance().getAuthToken())
 
-  console.log({ uri })
   const webViewAnimatedStyle = useAnimatedStyle(() => ({ opacity: isLoaded.value }))
 
   const handleBrowserMessage = async ({ nativeEvent: { data: message } }) => {

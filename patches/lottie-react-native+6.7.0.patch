@@ -1,0 +1,290 @@
+diff --git a/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewManagerImpl.kt b/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewManagerImpl.kt
+index 18c5252..375b7db 100644
+--- a/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewManagerImpl.kt
++++ b/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewManagerImpl.kt
+@@ -80,8 +80,9 @@ internal object LottieAnimationViewManagerImpl {
+     }
+
+     @JvmStatic
+-    fun play(view: LottieAnimationView, startFrame: Int, endFrame: Int) {
++    fun play(view: LottieAnimationView, startFrame: Int, endFrame: Int, speed: Float) {
+         Handler(Looper.getMainLooper()).post {
++            view.speed = speed
+             if (startFrame != -1 && endFrame != -1) {
+                 if (startFrame > endFrame) {
+                     view.setMinAndMaxFrame(endFrame, startFrame)
+diff --git a/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewPropertyManager.kt b/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewPropertyManager.kt
+index e4bfb4a..4f663cd 100644
+--- a/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewPropertyManager.kt
++++ b/node_modules/lottie-react-native/android/src/main/java/com/airbnb/android/react/lottie/LottieAnimationViewPropertyManager.kt
+@@ -147,7 +147,7 @@ class LottieAnimationViewPropertyManager(view: LottieAnimationView) {
+
+             // resource needs to be loaded in release mode: https://github.com/facebook/react-native/issues/24963#issuecomment-532168307
+             val resourceId = view.resources.getIdentifier(
+-                assetName,
++                assetName.replace(".lottie",""),
+                 "raw",
+                 view.context.packageName
+             )
+diff --git a/node_modules/lottie-react-native/android/src/newarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt b/node_modules/lottie-react-native/android/src/newarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt
+index af9771e..7543407 100644
+--- a/node_modules/lottie-react-native/android/src/newarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt
++++ b/node_modules/lottie-react-native/android/src/newarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt
+@@ -106,8 +106,8 @@ class LottieAnimationViewManager :
+         delegate.receiveCommand(root, commandId, args)
+     }
+
+-    override fun play(view: LottieAnimationView, startFrame: Int, endFrame: Int) {
+-        LottieAnimationViewManagerImpl.play(view, startFrame, endFrame)
++    override fun play(view: LottieAnimationView, startFrame: Int, endFrame: Int, speed: Float) {
++        LottieAnimationViewManagerImpl.play(view, startFrame, endFrame, speed)
+     }
+
+     override fun reset(view: LottieAnimationView) {
+diff --git a/node_modules/lottie-react-native/android/src/oldarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt b/node_modules/lottie-react-native/android/src/oldarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt
+index 00b3f93..c824977 100644
+--- a/node_modules/lottie-react-native/android/src/oldarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt
++++ b/node_modules/lottie-react-native/android/src/oldarch/com/airbnb/android/react/lottie/LottieAnimationViewManager.kt
+@@ -90,10 +90,12 @@ class LottieAnimationViewManager : SimpleViewManager<LottieAnimationView>() {
+         args: ReadableArray?
+     ) {
+         when (commandName) {
+-            "play" -> play(view, args?.getInt(0) ?: -1, args?.getInt(1) ?: -1)
++            "play" -> play(view, args?.getInt(0) ?: -1, args?.getInt(1) ?: -1, args?.getDouble(2)?.toFloat()?: 1f)
+             "reset" -> reset(view)
+             "pause" -> pause(view)
+             "resume" -> resume(view)
++            "setSourceJson" -> setSourceJson(view, args?.getString(0))
++            "setSourceDotLottie" -> setSourceDotLottie(view, args?.getString(0))
+             else -> {
+                 // do nothing
+             }
+diff --git a/node_modules/lottie-react-native/ios/LottieReactNative/AnimationViewManagerModule.swift b/node_modules/lottie-react-native/ios/LottieReactNative/AnimationViewManagerModule.swift
+index 83beee3..2087dbf 100644
+--- a/node_modules/lottie-react-native/ios/LottieReactNative/AnimationViewManagerModule.swift
++++ b/node_modules/lottie-react-native/ios/LottieReactNative/AnimationViewManagerModule.swift
+@@ -22,8 +22,8 @@ class AnimationViewManagerModule: RCTViewManager {
+         return ["VERSION": 1]
+     }
+
+-    @objc(play:fromFrame:toFrame:)
+-    public func play(_ reactTag: NSNumber, startFrame: NSNumber, endFrame: NSNumber) {
++    @objc(play:fromFrame:toFrame:withSpeed:)
++    public func play(_ reactTag: NSNumber, startFrame: NSNumber, endFrame: NSNumber, speed: CGFloat) {
+         self.bridge.uiManager.addUIBlock { (_, viewRegistry) in
+             guard let view = viewRegistry?[reactTag] as? ContainerView else {
+                 if RCT_DEBUG == 1 {
+@@ -31,7 +31,7 @@ class AnimationViewManagerModule: RCTViewManager {
+                 }
+                 return
+             }
+-
++            view.setSpeed(speed)
+             if startFrame.intValue != -1 && endFrame.intValue != -1 {
+                 view.play(fromFrame: AnimationFrameTime(truncating: startFrame), toFrame: AnimationFrameTime(truncating: endFrame))
+             } else {
+@@ -82,6 +82,34 @@ class AnimationViewManagerModule: RCTViewManager {
+         }
+     }
+
++    @objc(setSourceJson:withSourceJson:)
++    public func setSourceJson(_ reactTag: NSNumber, sourceJson: String) {
++        self.bridge.uiManager.addUIBlock { _, viewRegistry in
++            guard let view = viewRegistry?[reactTag] as? ContainerView else {
++                if RCT_DEBUG == 1 {
++                    print("Invalid view returned from registry, expecting ContainerView")
++                }
++                return
++            }
++
++            view.setSourceJson(sourceJson)
++        }
++    }
++
++    @objc(setSourceDotLottie:withSourceDotLottie:)
++    public func setSourceDotLottie(_ reactTag: NSNumber, sourceDotLottie: String) {
++        self.bridge.uiManager.addUIBlock { _, viewRegistry in
++            guard let view = viewRegistry?[reactTag] as? ContainerView else {
++                if RCT_DEBUG == 1 {
++                    print("Invalid view returned from registry, expecting ContainerView")
++                }
++                return
++            }
++
++            view.setSourceDotLottieURI(sourceDotLottie)
++        }
++    }
++
+     override static func requiresMainQueueSetup() -> Bool {
+         return true
+     }
+diff --git a/node_modules/lottie-react-native/ios/LottieReactNative/ContainerView.swift b/node_modules/lottie-react-native/ios/LottieReactNative/ContainerView.swift
+index 38fd960..fed0de5 100644
+--- a/node_modules/lottie-react-native/ios/LottieReactNative/ContainerView.swift
++++ b/node_modules/lottie-react-native/ios/LottieReactNative/ContainerView.swift
+@@ -166,9 +166,12 @@ class ContainerView: RCTView {
+             return
+         }
+
+-        guard let url = URL(string: uri) else {
+-            return
++        var url = URL(string: uri)
++        if url?.scheme == nil {
++            // interpret raw URL paths as relative to the resource bundle
++            url = URL(fileURLWithPath: uri, relativeTo: Bundle.main.resourceURL)
+         }
++        guard let url = url else { return }
+
+         _ = LottieAnimationView(
+             dotLottieUrl: url,
+diff --git a/node_modules/lottie-react-native/ios/LottieReactNative/LRNAnimationViewManagerObjC.m b/node_modules/lottie-react-native/ios/LottieReactNative/LRNAnimationViewManagerObjC.m
+index c43a4e7..45e6dfb 100644
+--- a/node_modules/lottie-react-native/ios/LottieReactNative/LRNAnimationViewManagerObjC.m
++++ b/node_modules/lottie-react-native/ios/LottieReactNative/LRNAnimationViewManagerObjC.m
+@@ -19,11 +19,13 @@ @interface RCT_EXTERN_MODULE(LottieAnimationView, RCTViewManager)
+ RCT_EXPORT_VIEW_PROPERTY(textFiltersIOS, NSArray);
+ RCT_EXPORT_VIEW_PROPERTY(renderMode, NSString);
+
+-RCT_EXTERN_METHOD(play:(nonnull NSNumber *)reactTag fromFrame:(nonnull NSNumber *) startFrame toFrame:(nonnull NSNumber *) endFrame);
++RCT_EXTERN_METHOD(play:(nonnull NSNumber *)reactTag fromFrame:(nonnull NSNumber *) startFrame toFrame:(nonnull NSNumber *) endFrame withSpeed:(nonnull CGFloat *) speed);
+
+ RCT_EXTERN_METHOD(reset:(nonnull NSNumber *)reactTag);
+ RCT_EXTERN_METHOD(pause:(nonnull NSNumber *)reactTag);
+ RCT_EXTERN_METHOD(resume:(nonnull NSNumber *)reactTag);
++RCT_EXTERN_METHOD(setSourceJson:(nonnull NSNumber *)reactTag withSourceJson:(nonnull NSString *) sourceJson);
++RCT_EXTERN_METHOD(setSourceDotLottie:(nonnull NSNumber *)reactTag withSourceDotLottie:(nonnull NSString *) sourceDotLottie);
+
+ @end
+
+diff --git a/node_modules/lottie-react-native/src/LottieView/index.tsx b/node_modules/lottie-react-native/src/LottieView/index.tsx
+index bb64c8e..7a8a931 100644
+--- a/node_modules/lottie-react-native/src/LottieView/index.tsx
++++ b/node_modules/lottie-react-native/src/LottieView/index.tsx
+@@ -1,5 +1,5 @@
+ import React from 'react';
+-import { NativeSyntheticEvent, ViewProps, processColor } from 'react-native';
++import { NativeSyntheticEvent, ViewProps, processColor, Image } from 'react-native'
+
+ import { parsePossibleSources } from './utils';
+
+@@ -39,6 +39,8 @@ export class LottieView extends React.PureComponent<Props, {}> {
+     this.reset = this.reset.bind(this);
+     this.pause = this.pause.bind(this);
+     this.resume = this.resume.bind(this);
++    this.setSourceJson = this.setSourceJson.bind(this);
++    this.setSourceDotLottie = this.setSourceDotLottie.bind(this);
+     this.onAnimationFinish = this.onAnimationFinish.bind(this);
+     this.captureRef = this.captureRef.bind(this);
+
+@@ -47,11 +49,26 @@ export class LottieView extends React.PureComponent<Props, {}> {
+     }
+   }
+
+-  play(startFrame?: number, endFrame?: number): void {
++  setSourceJson(sourceJson: string) {
++    Commands.setSourceJson(
++      this.lottieAnimationViewRef,
++      sourceJson
++    );
++  }
++
++  setSourceDotLottie(sourceDotLottie: number) {
++    Commands.setSourceDotLottie(
++      this.lottieAnimationViewRef,
++      Image.resolveAssetSource(sourceDotLottie).uri
++    );
++  }
++
++  play(startFrame?: number, endFrame?: number, speed?: number): void {
+     Commands.play(
+       this.lottieAnimationViewRef,
+       startFrame ?? -1,
+       endFrame ?? -1,
++      speed ?? 1,
+     );
+   }
+
+@@ -90,7 +107,22 @@ export class LottieView extends React.PureComponent<Props, {}> {
+
+     this.lottieAnimationViewRef = ref;
+     if (this.props.autoPlay === true) {
+-      this.play();
++      const {
++        source,
++        duration,
++      } = this.props;
++
++      let speed = this.props.speed || 1
++      if (duration && source) {
++        const sources = parsePossibleSources(source);
++        if (sources && sources.sourceJson && (source as any).fr) {
++          speed = Math.round(
++            (((source as any).op / (source as any).fr) * 1000) / duration,
++          )
++        }
++      }
++
++      this.play(null, null, speed);
+     }
+   }
+
+diff --git a/node_modules/lottie-react-native/src/specs/LottieAnimationViewNativeComponent.ts b/node_modules/lottie-react-native/src/specs/LottieAnimationViewNativeComponent.ts
+index 3dc70d8..1ea0161 100644
+--- a/node_modules/lottie-react-native/src/specs/LottieAnimationViewNativeComponent.ts
++++ b/node_modules/lottie-react-native/src/specs/LottieAnimationViewNativeComponent.ts
+@@ -75,14 +75,17 @@ interface NativeCommands {
+     viewRef: React.ElementRef<LottieViewNativeComponentType>,
+     startFrame: Int32,
+     endFrame: Int32,
++    speed: Float,
+   ) => void;
+   reset: (viewRef: React.ElementRef<LottieViewNativeComponentType>) => void;
+   pause: (viewRef: React.ElementRef<LottieViewNativeComponentType>) => void;
+   resume: (viewRef: React.ElementRef<LottieViewNativeComponentType>) => void;
++  setSourceJson: (viewRef: React.ElementRef<LottieViewNativeComponentType>, sourceJson: string) => void;
++  setSourceDotLottie: (viewRef: React.ElementRef<LottieViewNativeComponentType>, sourceDotLottie: string) => void;
+ }
+
+ export const Commands: NativeCommands = codegenNativeCommands<NativeCommands>({
+-  supportedCommands: ['play', 'reset', 'pause', 'resume'],
++  supportedCommands: ['play', 'reset', 'pause', 'resume', 'setSourceJson', 'setSourceDotLottie'],
+ });
+
+ export default codegenNativeComponent<NativeProps>('LottieAnimationView') as HostComponent<NativeProps>;
+diff --git a/node_modules/lottie-react-native/tsconfig.json b/node_modules/lottie-react-native/tsconfig.json
+new file mode 100644
+index 0000000..a2380db
+--- /dev/null
++++ b/node_modules/lottie-react-native/tsconfig.json
+@@ -0,0 +1,31 @@
++{
++  "compilerOptions": {
++    "allowUnreachableCode": false,
++    "allowUnusedLabels": false,
++    "esModuleInterop": true,
++    "forceConsistentCasingInFileNames": true,
++    "jsx": "react-native",
++    "lib": ["dom", "esnext"],
++    "module": "esnext",
++    "moduleResolution": "node",
++    "noFallthroughCasesInSwitch": true,
++    "noImplicitReturns": true,
++    "noStrictGenericChecks": false,
++    "noUnusedLocals": true,
++    "noUnusedParameters": true,
++    "noUncheckedIndexedAccess": true,
++    "resolveJsonModule": true,
++    "skipLibCheck": true,
++    "strict": false,
++    "target": "esnext"
++  },
++  "include": [
++    "src",
++    ".eslintrc.js",
++    "babel.config.js",
++  ],
++  "exclude": [
++    "node_modules",
++    "lib",
++  ]
++}
