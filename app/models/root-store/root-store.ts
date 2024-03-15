@@ -65,6 +65,8 @@ import { PokerTvModel } from '../poker-tv-store'
 import { TimerModel } from "../timer"
 import { HomePrivateGamesV2Model } from '../home-private-games-v2'
 import { PlotlineStore } from '../plotline-store'
+import { AppInboxModel } from '../app-inbox'
+
 import { HomeOpenFaceGroupsListModel, HomeOpenFaceTablesListModel } from '../home-open-face'
 
 const rootStoreProps = {
@@ -136,6 +138,7 @@ const rootStoreProps = {
   PokerPuzzleAuthStore: types.optional(PokerPuzzleAuthStoreModel, {}),
   PokerTvStore: types.optional(PokerTvModel, {}),
   PlotlineStore: types.optional(PlotlineStore, {}),
+  AppInboxStore: types.optional(AppInboxModel, {})
 }
 
 const rootStoreVolatileProps = () => ({

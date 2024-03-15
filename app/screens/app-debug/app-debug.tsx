@@ -421,12 +421,14 @@ export const AppDebug = observer(() => {
     }]
 
     displaySegments.forEach((segment: { segmentKey: string; segmentName: string }, index: number) => {
+      const segmentKey = segment.segmentKey || ''
+      const updatedSegmentKey = segmentKey.includes('v3/') ? segmentKey.replace('v3/', '') : segmentKey
       segmentsItemsData.push({
         key: `${segment.segmentKey}-${index}`,
         type: 'custom',
         title: segment.segmentName,
         subTitle: segment.segmentKey,
-        onPress: () => store.AppStaticConfigStore.fetchAppStaticConfig(false, segment.segmentKey),
+        onPress: () => store.AppStaticConfigStore.fetchAppStaticConfig(false, updatedSegmentKey),
       })
     })
     return segmentsItemsData

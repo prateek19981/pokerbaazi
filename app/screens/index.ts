@@ -109,6 +109,10 @@ export * from './drawer-leaderboard-v2'
 // Txn Nudge Modal for dashboard
 export * from './nudge-modal/nudge-modal'
 
+// App Inbox
+export * from './app-inbox'
+export * from './app-inbox-tabs'
+
 export const AllScreens = [
   // App Launch Screens
   'AppLaunchMain',

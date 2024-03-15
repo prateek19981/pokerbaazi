@@ -253,6 +253,7 @@ export const LobbyStackNavigator = !Device.isFull
           <LobbyStack.Screen name="SelfExclusion" getComponent={() => Screens.SelfExclusion} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierTdsCertificate" getComponent={() => Screens.CashierTdsCertificate} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="UserNotifications" getComponent={() => Screens.HomeNotifications} options={styles.mainScreenConfig} />
+          <LobbyStack.Screen name="AppInboxNotifications" getComponent={() => Screens.AppInbox} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierBalanceDetails" getComponent={() => Screens.CashierBalanceDetails} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierBankAccount" getComponent={() => Screens.CashierBankAccount} options={styles.mainScreenConfig} />
           <LobbyStack.Screen name="CashierWithdrawTransactionSummary" getComponent={() => Screens.WithdrawTransactionSummary} options={styles.mainScreenConfig} />

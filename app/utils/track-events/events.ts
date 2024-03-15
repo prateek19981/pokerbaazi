@@ -480,6 +480,8 @@ export const TRACK_EVENTS = {
 
   // Dialog Events
   BOTTOM_SHEET_DIALOG_FOOTER_BUTTON_PRESS: 'bottom_sheet_dialog_footer_button_press',
+  // App Inbox
+  APP_INBOX_CLICKED: 'app_inbox_clicked',
 
   OUTAGE_NUDGE_CLICKED: 'outage_nudge_clicked',
   OUTAGE_NUDGE_CLOSED: 'outage_nudge_closed',

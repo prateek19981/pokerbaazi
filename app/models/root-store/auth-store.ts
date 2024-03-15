@@ -565,6 +565,7 @@ const authSessionActions = (self: any) => ({
       self.rootStore.HomeSitAndGoListStore.clearSelectedSngFilters()
       self.rootStore.BadBeatCounterStore.resetBadBeatCounterData(true)
       self.rootStore.MissionsStore.clearMissionsData()
+      self.rootStore.AppInboxStore.resetStore()
     } catch (error) {
       Logger.log(error)
     }

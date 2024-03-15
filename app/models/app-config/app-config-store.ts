@@ -1,6 +1,6 @@
 import { flow, types } from 'mobx-state-tree'
 
-import { Api, ErrorHandler } from '@services'
+import { Api, CleverTap, ErrorHandler } from '@services'
 import { Device, getMillis, isVersionGreaterThanCurrent, isVersionLessThanCurrent } from '@utils'
 import { CustomImagePreload, CustomImageSource } from '@components'
 
@@ -165,8 +165,11 @@ const appStaticActions = (self: any) => ({
   }),
 
   updateUserSegment: (userSegment:any) => {
-    self.userCurrentSegment = { segmentKey: userSegment || DEFAULT_SEGMENT_KEY }
-  }
+    const configName = userSegment || DEFAULT_SEGMENT_KEY
+    self.userCurrentSegment = { segmentKey: configName }
+    CleverTap.profileSet({ configName })
+  },
+
 })
 
 const appStaticViews = (self: any) => ({

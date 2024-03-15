@@ -1232,6 +1232,18 @@
     "moreBracelets": "MORE BRACELETS TO BE WON",
     "errorNetworkPlayingVideoRedirect" : "Connection Error: Unable to load video. Please check your internet connection."
   },
+  "appInbox": {
+
+    "noNotificationsPromotionsHeading": "No offers yet!",
+    "noNotificationsPromotionsInfo": "No promotions available currently. Keep an eye out for upcoming offers.",
+
+    "noNotificationsMyInboxHeading": "No messages yet!",
+    "noNotificationsMyInboxInfo": "Stay informed! Your activity updates will be here.",
+
+    "noNotificationsUpdatesHeading": "No updates yet!",
+    "noNotificationsUpdatesInfo": "Discover key announcements and updates here."
+
+  },
   "facebookPicture":{
     "yourAvatar": "Your Avatar",
     "sync": "Sync Facebook Pic",

@@ -7,10 +7,8 @@ import { observer } from 'mobx-react-lite'
 import {
   ContactSupportMenu,
   CustomAudio,
-  CustomTouchable,
   HEADER_HEIGHT,
   HeaderAddCashButton,
-  IconHeader,
   ReanimatedFlatList,
   ScreenHeader,
 } from '@components'
@@ -35,6 +33,7 @@ import { HomeScreenLoader } from '../home-screen-loader'
 import { HomeScreenNudges } from '../home-screen-nudges'
 
 import { makeStyles } from './home-screen-main.styles'
+import { HomeNotificationBell } from '../home-notification-bell'
 
 export interface HomeScreenProps {
   isRefreshing: boolean
@@ -52,11 +51,6 @@ const HeaderRightComponent = observer(() => {
   const styles = makeStyles(colors, isDark)
   const store = useStores()
 
-  const { isNewNotificationsAvailable } = store.UserNotificationsStore
-  const navigateToNotifications = useRef(() => {
-    navigation.navigate('UserNotifications')
-  }).current
-
   return (
     <View style={styles.HeaderRightComponentContainer}>
       <HeaderAddCashButton
@@ -71,12 +65,7 @@ const HeaderRightComponent = observer(() => {
           navigation.navigate('CashierAddCash')
         }}
       />
-      {Device.isFull && (
-        <CustomTouchable animated={false} testID={'header-notification'} onPress={navigateToNotifications}>
-          <IconHeader icon="header-notification" color={colors.palette.white} size={24} style={styles.TableRoundButton} />
-          {isNewNotificationsAvailable && (<View style={styles.NotificationDot}/>)}
-        </CustomTouchable>
-      )}
+      <HomeNotificationBell/>
     </View>
   )
 })

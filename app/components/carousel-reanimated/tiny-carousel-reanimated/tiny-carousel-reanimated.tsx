@@ -155,7 +155,7 @@ const TinyCarouselReanimatedComponent: React.FunctionComponent<TinyCarouselReani
            ref={carouselRef}
             panGestureHandlerProps={panGestureHandlerProps}
             loop={loop}
-            width={Device.screenWidth}
+            width={props.width || Device.screenWidth}
             height={itemHeight + 20}
             autoPlay={autoplay}
             data={banners}

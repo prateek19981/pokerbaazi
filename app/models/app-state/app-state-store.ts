@@ -1,7 +1,7 @@
 import { flow, types } from 'mobx-state-tree'
 
 import { DATE_FORMAT, formatDate, TRACK_EVENTS, trackEventCleverTap } from '@utils'
-import { ErrorHandler, Firestore } from '@services'
+import { CleverTap, ErrorHandler, Firestore } from '@services'
 
 import { DEFAULT_SEGMENT_KEY } from '../app-config'
 import { withRootStore } from '../extensions'
@@ -74,6 +74,7 @@ const appStateActions = (self: any) => ({
       const firebaseUserData = yield Firestore.getUserData()
       if (firebaseUserData?.appSessionCount > 0) {
         self.appSessionCount = firebaseUserData.appSessionCount
+        CleverTap.profileSet({ sessionCount: firebaseUserData.appSessionCount })
       }
     } catch (e) {
       ErrorHandler.log(`updateAppSessionCount ERROR ${e}`)
@@ -83,6 +84,7 @@ const appStateActions = (self: any) => ({
       self.lastSessionTimeStamp = date
       self.appSessionCount += 1
       yield Firestore.updateUserData({ appSessionCount: self.appSessionCount })
+      CleverTap.profileSet({ sessionCount: self.appSessionCount })
     }
     ErrorHandler.addBreadcrumb(`AppStateStore::updateAppSessionCount - appSessionCount: ${self.appSessionCount}`)
   }),
@@ -93,6 +95,7 @@ const appStateActions = (self: any) => ({
         self.appSessionCount = value
       }
       yield Firestore.updateUserData({ appSessionCount: value })
+      CleverTap.profileSet({ sessionCount: value })
     } catch (e) {
       ErrorHandler.log(e)
     }

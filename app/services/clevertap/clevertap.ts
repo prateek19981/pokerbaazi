@@ -13,6 +13,8 @@ export const CleverTap = {
     CleverTap.createNotificationChannel()
     CleverTapService.registerForPush()
     CleverTapService.enableDeviceNetworkInfoReporting(true)
+    // Initializing CT App Inbox
+    CleverTapService.initializeInbox()
 
     // getInitialUrl is called to fix the CleverTap InApp listener issue
     CleverTapService.getInitialUrl(() => {})
@@ -85,5 +87,44 @@ export const CleverTap = {
         }
       }
     })
+  },
+  /**
+   * Clevertap App Inbox Functions
+   */
+
+  getAllInboxMessages: () => {
+    return new Promise((resolve) => {
+      CleverTapService.getAllInboxMessages((error, response) => {
+        if (response) {
+          resolve(response)
+        } else {
+          resolve(error)
+        }
+      })
+    })
+  },
+
+  getInboxMessageUnreadCount: () => {
+    return new Promise((resolve) => {
+      CleverTapService.getInboxMessageUnreadCount((error, response) => {
+        if (response) {
+          resolve(response)
+        } else {
+          resolve(error)
+        }
+      })
+    })
+  },
+  markReadInboxMessageForId: (messageId: string) => {
+    CleverTapService.markReadInboxMessageForId(messageId)
+  },
+  markReadInboxMessagesForIDs: (messages: string[]) => {
+    CleverTapService.markReadInboxMessagesForIDs(messages)
+  },
+  pushInboxNotificationViewed: (id: string) => {
+    CleverTap.pushInboxNotificationViewedEventForId(id)
+  },
+  pushInboxNotificationClicked: (id: string) => {
+    CleverTap.pushInboxNotificationClickedEventForId(id)
   }
 }

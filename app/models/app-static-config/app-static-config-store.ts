@@ -17,6 +17,7 @@ import { registerScreenConfig } from './static-auth-config'
 import { socialMediaConfig } from './social-media-config'
 import { mainBannersDefault } from './static-banners-config'
 import { homeConfig } from './static-home-config'
+import { appInboxConfig } from './app-inbox-config'
 import { apiErrorConfig } from './static-api-error-config'
 import { specialThemeAnthemConfig } from './special-theme-anthem-config'
 import { satelliteDescriptionConfig } from './static-satellite-tourney-config'
@@ -74,6 +75,7 @@ export const AppStaticConfigData = {
   achievementsConfig,
   allinOrFoldGameConfig,
   apiErrorConfig,
+  appInboxConfig,
   baseHomeConfig: {
     homeConfig,
     homeBanners: {},
@@ -159,6 +161,7 @@ const staticConfigActions = (self) => ({
         self.bottomTabsConfig = data.bottomTabsConfig || AppStaticConfigData.bottomTabsConfig
         self.homeFaqConfig = data.homeFaqConfig || AppStaticConfigData.homeFaqConfig
         self.supportConfig = data.supportConfig || AppStaticConfigData.supportConfig
+        self.appInboxConfig = data.appInboxConfig || AppStaticConfigData.appInboxConfig
 
         if (data.sessionConfig) self.sessionConfig = data.sessionConfig
 
@@ -348,6 +351,7 @@ export const AppStaticConfigModel = types
   .model('AppStaticConfig', {
     achievementsConfig: types.frozen<any>(AppStaticConfigData.achievementsConfig),
     allinOrFoldGameConfig: types.frozen<any>(AppStaticConfigData.allinOrFoldGameConfig),
+    appInboxConfig: types.frozen<any>(AppStaticConfigData.appInboxConfig),
     apiErrorConfig: types.frozen<any>(AppStaticConfigData.apiErrorConfig),
     appTheme: types.optional(
       types.enumeration(Object.values(AppTheme)),
