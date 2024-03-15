@@ -462,12 +462,12 @@
   },
 
   "tourneyWinnerMessages": {
-    "tourneyWinner": "Hi! I just scooped up a sweet win at poker worth ₹__AMOUNT__ 💸 on PokerBaazi. You too can have great fun using your skills and win from 💰__PRIZE_POOL__ Crore💰 prizepool every month!\nGive it a try using this referral link __DOWNLOAD_LINK__",
-    "tourneyPlayer": "I just participated in a poker tournament on PokerBaazi. You too can have great fun using your skills and win from 💰__PRIZE_POOL__ Crore💰 prizepool every month!\nGive it a try using this referral link __DOWNLOAD_LINK__",
+    "tourneyWinner": "Hi! I just scooped up a sweet win of ₹__AMOUNT__ 💸 in poker on PokerBaazi. You too can have great fun using your skills and win from 💰__PRIZE_POOL__ Crore💰 prizepool every month!\nGive it a try using my link __DOWNLOAD_LINK__",
+    "tourneyPlayer": "I just participated in a poker tournament on PokerBaazi. You too can have great fun using your skills and win from 💰__PRIZE_POOL__ Crore💰 prizepool every month!\nGive it a try using my link __DOWNLOAD_LINK__",
     "satelliteWinner": "Hi! I just won an Entry Ticket🎫 to a poker tournament on PokerBaazi. You too can have great fun using your skills and win from 💰__PRIZE_POOL__ Crore💰 prizepool every month!\nGive it a try using my link __DOWNLOAD_LINK__",
-    "satellitePlayer": "I just participated in a poker tournament on PokerBaazi. You too can have great fun using your skills and win from 💰__PRIZE_POOL__ Crore💰 prizepool every month!\nGive it a try using this referral link __DOWNLOAD_LINK__",
-    "freerollWinner": "Hi! I just pulled off a sweet win at poker worth 💰₹__AMOUNT__💰 by participating in a Freeroll Tournament on PokerBaazi, and guess what? The entry for it was completely free! You can play & win too💵🤑, give it a try using this referral link __DOWNLOAD_LINK__",
-    "freerollPlayer": "I just participated in a Free Entry poker tournament on PokerBaazi. You too can have great fun using your skills and win from a freeroll prize pool of __PRIZE_POOL__ lacs every month!!\nGive it a try using this referral link __DOWNLOAD_LINK__",
+    "satellitePlayer": "I just participated in a poker tournament on PokerBaazi. You too can have great fun using your skills and win from 💰__PRIZE_POOL__ Crore💰 prizepool every month!\nGive it a try using my link __DOWNLOAD_LINK__",
+    "freerollWinner": "Hi! I just pulled off a sweet win of 💰₹__AMOUNT__💰 in poker by participating in a Freeroll Tournament on PokerBaazi, and guess what? The entry for it was completely free! You can play & win too💵🤑, give it a try using my link __DOWNLOAD_LINK__",
+    "freerollPlayer": "I just participated in a Free Entry poker tournament on PokerBaazi. You too can have great fun using your skills and win from a freeroll prize pool of __PRIZE_POOL__ lacs every month!!\nGive it a try using my link __DOWNLOAD_LINK__",
     "sngInTheMoney": "I just won ₹__AMOUNT__💵🤑 in a Sit&Go on PokerBaazi. It's a quick poker tournament, thrilling & perfect for a busy schedule. Check it out!\nGive it a try using my link __DOWNLOAD_LINK__",
     "sngOutOfMoney": "I just participated in a Sit&Go poker tournament on PokerBaazi, gave a great boost to my adrenaline😍! It's quick, thrilling & perfect for a busy schedule. You too can play & win!\nGive it a try using my link __DOWNLOAD_LINK__"
   },

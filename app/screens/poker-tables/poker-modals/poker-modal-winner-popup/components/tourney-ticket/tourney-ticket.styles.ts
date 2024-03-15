@@ -26,10 +26,28 @@ export const styles = StyleSheet.create({
     width: 0.65 * Device.tableWidth,
   } as ViewStyle,
 
+  TicketIconContainer: {
+    alignItems: 'center',
+  } as ViewStyle,
+
   TicketIcon: {
-    width: 40,
-    height: 40,
+    width: 35 * Device.tableScale,
+    height: 31 * Device.tableScale,
+    marginBottom: 5,
   } as ImageStyle,
+
+  TicketTextContainer: {
+    backgroundColor: colors.palette.yellowF2,
+    borderRadius: 3,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+  } as ViewStyle,
+
+  TicketText: {
+    fontSize: 9,
+    fontFamily: fonts.bold,
+    color: colors.palette.yellowFFE7
+  } as TextStyle,
 
   TicketInfoContainer: {
     flex: 1,
@@ -39,7 +57,7 @@ export const styles = StyleSheet.create({
 
   TicketName: {
     color: colors.palette.yellowFFE7,
-    fontSize: 10,
+    fontSize: 12,
     letterSpacing: 0.25,
     fontFamily: fonts.semibold,
   } as TextStyle,
@@ -47,7 +65,7 @@ export const styles = StyleSheet.create({
   TicketDate: {
     color: colors.palette.orangeF7C,
     lineHeight: 16,
-    fontSize: 9,
+    fontSize: 11,
     letterSpacing: 0.45,
     fontFamily: fonts.medium,
   } as TextStyle,

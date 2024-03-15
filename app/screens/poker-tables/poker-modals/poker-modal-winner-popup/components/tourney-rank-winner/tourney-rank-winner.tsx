@@ -70,7 +70,7 @@ const TourneyRankWinnerComponent: FunctionComponent<TourneyRankWinnerProps> = (p
           infoImage={infoImage}
         />
         <FooterContainer
-          subFooterText={participants ? `${participants} Entries` : ``}
+          subFooterText={participants ? `${convertNumberToCommasKLC(participants, false, true)} Entries` : ``}
           footerText={tournamentName}
           footerTextStyle={footerTextStyle}
           footerStyle={footerStyle}

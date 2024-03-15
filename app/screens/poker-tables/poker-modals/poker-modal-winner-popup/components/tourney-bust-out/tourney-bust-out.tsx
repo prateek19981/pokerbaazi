@@ -42,7 +42,7 @@ const TourneyBustOutComponent: FunctionComponent<TourneyBustOutProps> = (props) 
           infoImage={images.image_tournament_winner_info}
         />
         <FooterContainer
-          subFooterText={participants ? `${participants} Entries` : ''}
+          subFooterText={participants ? `${convertNumberToCommasKLC(participants, false, true)} Entries` : ''}
           footerText={tournamentName}
           footerTextStyle={footerTextStyle}
         />

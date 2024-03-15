@@ -1022,6 +1022,7 @@ export const palette = {
   yellowEA: '#FFEA00',
   yellowEA7: '#FFEA73',
   yellowFFE7: '#FFE7AB',
+  yellowF2: 'rgba(255, 231, 171, 0.2)',
   yellowBE: 'rgba(190, 204, 53, 0.2)',
   yellow23: '#FFC723',
   yellowFFEC: '#FFEC98',
