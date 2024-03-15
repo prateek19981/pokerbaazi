@@ -1,22 +1,11 @@
 import { Ref } from 'react'
 import { DURATION_TYPE } from '../../poker-table-view.config'
 import { PlayerPoints, StaticPoint } from '../../import/use-game-points'
-import Animated, { AnimateStyle, SharedValue } from 'react-native-reanimated'
+import Reanimated, { AnimateStyle, SharedValue } from 'react-native-reanimated'
 import { PokerTableView } from '../../../../../models/poker-tables/poker-table-view'
 import { PokerTableViewNew } from '../../../../../models/poker-tables/poker-table-view-new'
 import { AnimationConfig, RANDOM, SoundType } from '@utils'
 import { StyleProp, ViewStyle } from 'react-native'
-
-export interface BlockBankWinRef {
-  timeline: SharedValue<number>
-  position: SharedValue<{ x: number, y: number, reverse: boolean, active: boolean }>
-}
-
-export interface BlockBankWinProps {
-  ref?: Ref<BlockBankWinRef>,
-  bank: StaticPoint,
-  blocksNotInitialized: Animated.SharedValue<boolean>,
-}
 
 export enum ChipType {
   Default = "image_chip_default",
@@ -60,7 +49,7 @@ export interface BlockBankChipProps {
   position?: StaticPoint
   supportAmount?: boolean,
   style?: StyleProp<AnimateStyle<StyleProp<ViewStyle>>>
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: Reanimated.SharedValue<boolean>,
   onPressHandler?: () => void
 }
 
@@ -71,7 +60,6 @@ export interface Seat {
 
 export interface BlockBankChipsRef {
   winChips: (animate: boolean, seats: Seat[], play: FunctionType, soundName: SoundType) => Promise<void>
-  collectChips: (seats: { seatId: number}[]) => void
   updatePotsAmounts: (
     animate: boolean,
     amounts: { potsRit: Array<number | string>; pots: Array<number | string> },
@@ -85,7 +73,7 @@ export interface BlockBankChipsProps {
   ref?: Ref<BlockBankChipsRef>
   duration: DURATION_TYPE
   points: PlayerPoints,
-  blocksNotInitialized: Animated.SharedValue<boolean>,
+  blocksNotInitialized: Reanimated.SharedValue<boolean>,
   table: PokerTableView | PokerTableViewNew
 }
 

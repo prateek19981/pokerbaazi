@@ -4,60 +4,21 @@ import Reanimated, { interpolate, useAnimatedProps, useAnimatedStyle, useSharedV
 import { animateTiming, AnimationConfig, Device, images, isNumber, RANDOM, TOGGLE } from '@utils'
 import { StaticPoint } from '../../import/use-game-points'
 import { BET_CHIP_AMOUNT_WIDTH, BET_CHIP_HEIGHT, BET_CHIP_WIDTH, styles } from './block-bank-chips.style'
-import { getPointCoordinates } from '../../import/use-game-points-native'
 import { useStores } from '@models'
-import { CustomImage, CustomText, ReanimatedCustomImage } from '@components'
-import { TotalPot, TotalPotRef } from './components'
+import { CustomImage, CustomText } from '@components'
+import { TotalPot, TotalPotRef, WinChips, WinChipsRef } from './components'
 import {
   BlockBankChipProps,
   BlockBankChipsInternalChips,
   BlockBankChipsProps,
   BlockBankChipsRef,
   BlockBankChipVisibilityAnimationType,
-  BlockBankWinProps,
-  BlockBankWinRef,
   ChipType,
   getChipType,
 } from './block-bank-chips.props'
 
 const ReanimatedPress = Reanimated.createAnimatedComponent(Pressable)
-
-export const BlockBankWin: React.FunctionComponent<BlockBankWinProps> = forwardRef((props, ref) => {
-  const { bank, blocksNotInitialized } = props
-
-  const chipImageSource = images['image_chip_default']
-  const timeline = useSharedValue<number>(0, true)
-  const position = useSharedValue({ x: 0, y: 0, reverse: false, active: false }, true)
-
-  const containerStyle = useAnimatedStyle(() => {
-    if (!position.value.active) return { opacity: 0 }
-
-    const opacity = interpolate(timeline.value, [0, 0.01, 0.95, 1], position.value.reverse ? [0, 1, 1, 0] : [0, 1, 1, 0])
-    const translateX = interpolate(timeline.value, [0, 1], position.value.reverse ? [position.value.x, bank.x] : [bank.x, position.value.x])
-    const translateY = interpolate(timeline.value, [0, 1], position.value.reverse ? [position.value.y, bank.y] : [bank.y, position.value.y])
-
-    return Device.isIOS || blocksNotInitialized.value ? {
-      opacity,
-      transform: [
-        { translateX },
-        { translateY },
-      ],
-    } : {
-      opacity,
-      translateX,
-      translateY,
-    }
-  })
-
-  useImperativeHandle(ref, () => ({ timeline, position }))
-
-  return (
-    <ReanimatedCustomImage style={[styles.Container, styles.Chip, containerStyle]} source={chipImageSource} resizeMode={'contain'} />
-  )
-})
-
 const AnimatedTextInput = Reanimated.createAnimatedComponent(TextInput)
-
 const ALL_CHIPS = Object.values(ChipType)
 
 export const BlockBankChip: React.FunctionComponent<BlockBankChipProps> = forwardRef((props, ref) => {
@@ -255,8 +216,8 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
 
   const store = useStores()
   const totalPotComponentRef = useRef<TotalPotRef>(null)
+  const winChipsRef = useRef<WinChipsRef>(null)
 
-  const { current: winChips } = useRef<BlockBankWinRef[]>([])
   const { current: potChips } = useRef<BlockBankChipsInternalChips[]>([])
 
   const isLock = useRef<boolean>(false)
@@ -328,19 +289,10 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
         }, [])
       )
 
-      await Promise.all(chips.map(async ({ seatId }) => {
-        const chip = winChips[Number(seatId)]
-        const point = points.seats[Number(seatId)]
-
-        const params = point.params
-        const seatShiftTimeline = point.seatShiftTimeline
-
-        const coords = getPointCoordinates(params.value, seatShiftTimeline)
-        chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: false, active: true }
-        play(soundName)
-        await animateTiming(chip.timeline, 1, animate && { duration: distributeDuration })
-        chip.timeline.value = 0
-      }))
+      setTimeout(() => { play(soundName) }, distributeDuration)
+      if (chips.length) {
+        winChipsRef.current?.winChips(chips.map(chip => chip.seatId))
+      }
 
     },
 
@@ -435,34 +387,6 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       totalPotComponentRef.current?.updateTotalPotAmount(amount)
     },
 
-    collectChips: (chips = []) => {
-      isLock.current = true
-
-      // const duration = DURATION.USER_CHIPS_COLLECTION / 2
-
-      chips?.forEach(({ seatId }) => {
-        const chip = winChips[Number(seatId)]
-        if (chip) {
-          const point = points.chips[Number(seatId)]
-          const params = point.params
-          const seatShiftTimeline = point.seatShiftTimeline
-          const coords = getPointCoordinates(params.value, seatShiftTimeline)
-          chip.position.value = { x: coords.translateX, y: coords.translateY, reverse: true, active: true }
-        }
-      })
-
-      winChips?.forEach(chip => {
-        if (chip) {
-          chip.timeline.value = 0
-          chip.position.value = { x: 0, y: 0, reverse: false, active: false }
-        }
-      })
-
-      isLock.current = false
-      queueRef.current.forEach(resolve => resolve(true))
-      queueRef.current = []
-    },
-
     reset: () => {
       isLock.current = true
       totalPotComponentRef.current?.reset()
@@ -470,32 +394,16 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
       queueRef.current.forEach(resolve => resolve(true))
       queueRef.current = []
       potChips.forEach(chip => chip.reset())
-      winChips.forEach(chip => {
-        if (chip) {
-          chip.timeline.value = 0
-          chip.position.value = { x: 0, y: 0, reverse: false, active: false }
-        }
-      })
+      winChipsRef.current?.reset()
     },
   }))
 
-  const components = points.chips.map((_, index) => {
-    const key = `block-win-chip-${index}`
+  const components = Array(MAX_POT_COUNT).fill(0).map((_, index) => {
+    const key = `block-bet-pot-${index}`
+    const type = getChipType(index)
+    const { section, sectionIndex, row, column } = getPotInfo(index)
+    const zIndex = POT_ROW - Math.floor(index % 7 / POT_ROW)
     return (
-      <BlockBankWin
-        key={key}
-        bank={points.bank}
-        blocksNotInitialized={blocksNotInitialized}
-        ref={(ref) => { winChips[index] = ref }}
-      />
-    )
-  }).concat(
-    Array(MAX_POT_COUNT).fill(0).map((_, index) => {
-      const key = `block-bet-pot-${index}`
-      const type = getChipType(index)
-      const { section, sectionIndex, row, column } = getPotInfo(index)
-      const zIndex = POT_ROW - Math.floor(index % 7 / POT_ROW)
-      return (
         <BlockBankChip
           key={key}
           type={type}
@@ -505,10 +413,10 @@ export const BlockBankChips: React.FunctionComponent<BlockBankChipsProps> = forw
           ref={(ref) => { potChips[index] = Object.assign({}, ref, { zIndex, section, sectionIndex, row, column }) }}
           onPressHandler={store.PokerTables.formatBalance}
         />
-      )
-    })
-  ).concat([
-    <TotalPot key='total-pot-amount' ref={totalPotComponentRef}/>
+    )
+  }).concat([
+    <TotalPot key='total-pot-amount' ref={totalPotComponentRef}/>,
+    <WinChips key='win-chips-distribute' bank={points.bank} ref={winChipsRef} points={points} />
   ])
 
   return (<>{components}</>)

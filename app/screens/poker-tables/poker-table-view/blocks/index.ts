@@ -3,6 +3,7 @@ export * from './block-dealer/block-dealer'
 export * from './block-winner/block-winner'
 export * from './block-timing/block-timing'
 export * from './block-time-extra/block-time-extra'
+export * from './block-time-extra/block-time-extra.props'
 
 export * from './block-user-chips/block-user-chips'
 export * from './block-bank-chips'

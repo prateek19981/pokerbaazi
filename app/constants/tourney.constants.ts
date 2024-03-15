@@ -58,6 +58,7 @@ export enum TOURNEY_MESSAGES {
   DEAL_UNSUCCESSFUL = 324,
   DEAL_SUCCESSFUL = 325,
   UNKNOWN = 999,
+  RABBIT = 2000,
 }
 
 export const TourneyListPresets = {

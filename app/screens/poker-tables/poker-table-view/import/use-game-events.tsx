@@ -11,7 +11,7 @@ import {
   SoundType,
   trackPlotlineEvent,
 } from '@utils'
-import { CURRENT_SEAT_STATE, GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority } from '@constants'
+import { CURRENT_SEAT_STATE, GAME_ID, GameVariants, SNACKBAR_STATUS, ToasterPriority, TOURNEY_MESSAGES } from '@constants'
 import { useStores } from '@models'
 import { config } from '@config'
 import { ErrorHandler, Logger } from '@services'
@@ -623,7 +623,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
 
           table?.setTableClosed(true)
           blocks.hidePlaceholder()
-          modals.gameMessage?.current?.show({ message: translate(`tableTourneyMessages.tableClosed`), showLoader: false })
+          modals.gameMessage?.current?.show({ id: TOURNEY_MESSAGES.TABLE_CLOSED, message: translate(`tableTourneyMessages.tableClosed`), showLoader: false })
           sharedComponents.tableTabs?.current?.hideTabCards(table.tableIndex)
           sharedComponents.tableTabs?.current?.toggleTabTimer(table.tableIndex, false)
           modals.handStrengthMeter.current?.hide()
@@ -954,7 +954,6 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         }
       } else if (event === 'table-move-chips-collect-chips') {
         blocks.userChips?.current?.collectChips()
-        blocks.bankChips?.current?.collectChips(chipsRef.current)
         chipsRef.current = []
       } else if (event === 'table-move-chips-update-pot-amounts') {
         potsRef.current = params.gamePots ? [...params.gamePots] : []
@@ -1172,7 +1171,7 @@ export const useGameEvents = (table: PokerTableView | PokerTableViewNew, points:
         blocks.rabbitCards?.current?.runCards(params, betRoundName)
         modals.rabbit?.current?.hide()
         if (params?.rabbitMessage) {
-          modals.gameMessage?.current?.show({ message: params?.rabbitMessage })
+          modals.gameMessage?.current?.show({ id: TOURNEY_MESSAGES.RABBIT, message: params?.rabbitMessage })
         }
       } else if (event === 'table-open-cards-open') {
 
