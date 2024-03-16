@@ -1,8 +1,6 @@
 import {
   BadBeatSummaryData,
-  CareerData,
   InitialBadBeatSummaryData,
-  InitialCareerData,
   InitialStatsData,
   NoteColorTags,
   NoteData,
@@ -11,6 +9,7 @@ import {
 } from '../poker-modal-user-info/poker-modal-user-info.props'
 import { SNACKBAR_STATUS, ToasterPriority } from '@constants'
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsInterface, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
+import { CareerStatsInterface, CareerStatsType, DefaultCareerData, UserCareerStatsData } from '@models'
 
 export const PokerModalUserInfoUtils = {
 
@@ -52,9 +51,7 @@ export const PokerModalUserInfoUtils = {
 
   getShotsGameStats: async (userIds: Array<any>, gameIds: Array<any>, isTourney: boolean = false, isZoom: boolean = false, isAllInFold: boolean = false, careerStore: any, period: number = 7): Promise<StatsData> => {
 
-    if (!userIds.length || !gameIds.length) {
-      return InitialStatsData
-    }
+    if (!userIds.length || !gameIds.length) { return InitialStatsData }
 
     const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(isTourney, isZoom, isAllInFold)
     const myCareerStats: ShotsGameStatsUserData = await careerStore.getShotsGameStats(gameType, userIds, gameIds, period, true)
@@ -78,21 +75,10 @@ export const PokerModalUserInfoUtils = {
     } as StatsData
   },
 
-  getCareerStats: async (userIds: Array<any>, isTourney, winnersStore: any): Promise<CareerData> => {
-
-    if (!userIds.length || !isTourney) {
-      return InitialCareerData
-    }
-
-    const result = await winnersStore.fetchWinnerDetails(userIds, ['tournament_lifetime_details'], true)
-    const data = result?.[userIds[0]] || {}
-
-    return {
-      totalWinnings: data ? data['totalWinnings'] || 0 : 0,
-      tournamentsCashed: data ? data['tournamentsCashed'] || 0 : 0,
-      tournamentsWon: data ? data['tournamentsWon'] || 0 : 0,
-      tournamentsPlayed: data ? data['tournamentsPlayed'] || 0 : 0,
-    } as CareerData
+  getCareerStats: async (userIds: Array<any>, careerStore: any): Promise<UserCareerStatsData> => {
+    if (!userIds.length) { return DefaultCareerData }
+    const result: CareerStatsInterface = await careerStore.getCareerStats(userIds, [CareerStatsType.TOP_SCORES_TOURNAMENT, CareerStatsType.RECENT_SCORES_TOURNAMENT, CareerStatsType.TOURNAMENT_CAREER_STATS, CareerStatsType.TOP_SCORES_CASH], true)
+    return result?.[userIds[0]] || {} as UserCareerStatsData
   },
 
   getBadBeatSummary: async (userIds: Array<any>, bbcStore: any, gameHandsForRunScore = 10): Promise<BadBeatSummaryData> => {

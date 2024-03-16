@@ -31,13 +31,6 @@ export interface NoteData {
   note: string
 }
 
-export interface CareerData {
-  tournamentsPlayed: number
-  tournamentsWon: number
-  tournamentsCashed: number
-  totalWinnings: number
-}
-
 export interface BadBeatSummaryData {
   runMeterValue: number
   badBeatsGiven: number
@@ -131,13 +124,6 @@ export const InitialBadBeatSummaryData: BadBeatSummaryData = {
   badBeatsGiven: 0,
   badBeatsReceived: 0,
   showdownHands: 0,
-}
-
-export const InitialCareerData: CareerData = {
-  totalWinnings: 0,
-  tournamentsCashed: 0,
-  tournamentsPlayed: 0,
-  tournamentsWon: 0
 }
 
 export const InitialStatsData: StatsData = {

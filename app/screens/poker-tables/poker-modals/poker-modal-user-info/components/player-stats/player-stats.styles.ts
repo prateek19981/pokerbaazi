@@ -26,8 +26,10 @@ export const styles = StyleSheet.create({
   } as ViewStyle,
 
   ActiveTabIndicator: {
+    position: 'absolute',
+    bottom: 0,
     height: 3,
-    width: 45,
+    width: 80,
     borderRadius: 4,
     backgroundColor: colors.palette.blueE7
   } as ViewStyle,

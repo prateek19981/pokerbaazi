@@ -7,48 +7,42 @@ export const styles = StyleSheet.create({
     height: STATS_CONTAINER_HEIGHT,
   } as ViewStyle,
 
-  InfoDataRowWrapper: {
-    height: 92,
+  FiltersRow: {
+    marginLeft: 14,
+    marginTop: 12,
+    marginBottom: 6,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start'
+  } as ViewStyle,
+
+  FilterContainer: {
+    width: 160,
+    height: 32,
+    borderWidth: 1,
+    borderColor: colors.palette.black11,
+    backgroundColor: colors.modalHeaderBackgroundColor,
+    borderRadius: 6,
+    marginHorizontal: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
     flexDirection: 'row'
   } as ViewStyle,
 
-  DataItemContainer: {
-    marginVertical: 28,
-    flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center'
-  } as ViewStyle,
-
-  LeftBorder: {
-    borderLeftColor: colors.palette.grey,
-    borderLeftWidth: 0.5
-  } as ViewStyle,
-
-  TopBorder: {
-    borderTopColor: colors.palette.grey,
-    borderTopWidth: 0.5,
-  } as ViewStyle,
-
-  StatsImage: {
-    height: 24,
-    width: 25,
-    marginBottom: 4
-  },
-
-  PercentageText: {
-    width: '100%',
-    textAlign: 'center',
-    color: colors.palette.white,
-    lineHeight: 18,
-    fontSize: 15,
+  FilterText: {
     fontFamily: fonts.medium,
+    fontSize: 12,
+    color: colors.palette.white
   } as TextStyle,
 
-  CategoryText: {
-    color: colors.palette.grey9A,
-    lineHeight: 13,
-    fontSize: 11,
+  ArrowStyle: {
+    transform: [{ rotate: '-90deg' }],
+    marginLeft: 4,
+  } as ViewStyle,
+
+  DescText: {
     fontFamily: fonts.medium,
-    marginRight: 2,
+    fontSize: 12,
+    color: colors.palette.white
   } as TextStyle,
 })

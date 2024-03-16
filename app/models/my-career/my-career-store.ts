@@ -5,6 +5,76 @@ import { Api, ErrorHandler } from '@services'
 import { SHOTS_GAME_STATS_GAME_TYPE, ShotsGameStatsUserData } from '@baazi-games/js-api-services/src/types'
 import { withRootStore } from '../../models/extensions/with-root-store'
 
+const CACHE_MAX_AGE = 20 * 60 * 1000
+
+export enum CareerStatsType {
+  TOP_SCORES_TOURNAMENT = 'top_scores',
+  RECENT_SCORES_TOURNAMENT = 'recent_activities',
+  TOURNAMENT_CAREER_STATS = 'tournament_lifetime_details',
+  TOP_SCORES_CASH = 'top_scores_cash',
+}
+
+export interface WinnersPayload {
+  winner_id: number[]
+  info_params: CareerStatsType[]
+}
+
+export interface CashScoreInterface {
+  bigBlind: number
+  win: number
+  tableCards: string[]
+  tableCardsRIT: string[]
+  isRIT: boolean
+  playerCards: string[]
+  winType: string[]
+  winResultType: string[]
+  date: string
+}
+
+export interface TournamentScoreInterface {
+  date: string
+  prize: number
+  rank: number
+  tournamentName: string
+  prizeCoinTypeId: number
+}
+
+export interface UserCareerStatsData {
+  userName: string
+  fullName: string
+  image: number
+  mobile: string
+  location: string
+  regDate: string
+  totalWinnings: number
+  tournamentsWon: number
+  tournamentsCashed: number
+  tournamentsPlayed: number
+  topScores: TournamentScoreInterface[]
+  recentActivities: TournamentScoreInterface[]
+  topScoresCash: CashScoreInterface[]
+}
+
+export interface CareerStatsInterface {
+  [user_id: string]: UserCareerStatsData
+}
+
+export const DefaultCareerData: UserCareerStatsData = {
+  userName: '',
+  fullName: '',
+  image: 1,
+  mobile: '',
+  location: '',
+  regDate: '',
+  totalWinnings: 0,
+  tournamentsWon: 0,
+  tournamentsCashed: 0,
+  tournamentsPlayed: 0,
+  recentActivities: [],
+  topScoresCash: [],
+  topScores: [],
+}
+
 export const MyCareerModel = types
   .model('MyCareer')
   .extend(withRootStore)
@@ -20,6 +90,7 @@ export const MyCareerModel = types
     filter: {},
     noStatisticFound: false,
     statsLoadingUsers: {},
+    winnersData: {},
   }))
   .actions((self) => ({
     setStatsLoading: (gameType: string, value: boolean) => {
@@ -90,5 +161,89 @@ export const MyCareerModel = types
         ErrorHandler.log(`Error in getShotsGameStats error - ${error}`)
       }
       return userData
+    }),
+
+    getCareerStats: flow(function* (userIds: number[], careerStatsTypes: CareerStatsType[]) {
+      const finalData: CareerStatsInterface = {}
+
+      const userIdsToFetch: number[] = userIds.filter(userId => {
+        let shouldFetch = false
+        careerStatsTypes.forEach(infoParam => {
+          const lastUpdated = self.winnersData?.[userId]?.lastUpdated?.[infoParam] || 0
+          shouldFetch = shouldFetch || Date.now() - lastUpdated > CACHE_MAX_AGE
+        })
+        if (!shouldFetch) {
+          finalData[userId] = self.winnersData[userId]
+        }
+        return shouldFetch
+      })
+
+      if (userIdsToFetch?.length) {
+        const payload: WinnersPayload = { winner_id: userIdsToFetch, info_params: [] }
+        if (careerStatsTypes?.length) payload.info_params = careerStatsTypes
+        try {
+          const { msg } = yield Api.getWinnersData(payload)
+          const winnerUsersData = msg?.winnerUsersData
+          if (winnerUsersData) {
+            Object.keys(winnerUsersData).forEach(userId => {
+              const recentActivities: TournamentScoreInterface[] = winnerUsersData[userId]?.recentActivities?.map(tournament => {
+                return {
+                  date: tournament.date || '',
+                  prize: tournament.prize || 0,
+                  rank: tournament.rank || 0,
+                  tournamentName: tournament.tournamentName || '',
+                  prizeCoinTypeId: tournament.prizeCoinTypeId || 1,
+                } as TournamentScoreInterface
+              })
+              const topScores: TournamentScoreInterface[] = winnerUsersData[userId]?.topScores?.map(tournament => {
+                return {
+                  date: tournament.date || '',
+                  prize: tournament.prize || 0,
+                  rank: tournament.rank || 0,
+                  tournamentName: tournament.tournamentName || '',
+                  prizeCoinTypeId: tournament.prizeCoinTypeId || 1,
+                } as TournamentScoreInterface
+              })
+              const topScoresCash: CashScoreInterface[] = winnerUsersData[userId]?.topScoresCash?.map(cash => {
+                return {
+                  bigBlind: cash.bigBlind || 1,
+                  win: cash.win || 0,
+                  tableCards: cash.tableCards || [],
+                  tableCardsRIT: cash.tableCardsRIT || [],
+                  isRIT: cash.isRIT || false,
+                  playerCards: cash.playerCards || [],
+                  winType: cash.winType || [],
+                  winResultType: cash.winResultType || [],
+                  date: cash.date || '',
+                } as CashScoreInterface
+              })
+
+              finalData[userId] = {
+                userName: winnerUsersData[userId].userName || '',
+                fullName: winnerUsersData[userId].fullName || '',
+                image: winnerUsersData[userId].image || 0,
+                mobile: winnerUsersData[userId].mobile || '',
+                location: winnerUsersData[userId].location || '',
+                regDate: winnerUsersData[userId].regDate || '',
+                totalWinnings: winnerUsersData[userId].totalWinnings || 0,
+                tournamentsWon: winnerUsersData[userId].tournamentsWon || 0,
+                tournamentsCashed: winnerUsersData[userId].tournamentsCashed || 0,
+                tournamentsPlayed: winnerUsersData[userId].tournamentsPlayed || 0,
+                topScores,
+                recentActivities,
+                topScoresCash,
+              }
+              if (self.winnersData[userId]) {
+                self.winnersData = { ...self.winnersData, [userId]: { ...self.winnersData[userId], ...finalData[userId] } }
+              } else {
+                self.winnersData = { ...self.winnersData, [userId]: finalData[userId] }
+              }
+            })
+          }
+        } catch (error) {
+          ErrorHandler.log(`Error in getCareerStats error - ${error}`)
+        }
+      }
+      return finalData
     }),
   }))

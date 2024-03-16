@@ -1,18 +1,16 @@
 import React, { ForwardedRef, forwardRef, useCallback, useImperativeHandle, useMemo, useRef, useState } from 'react'
 import { View } from 'react-native'
 import { useNavigation } from '@react-navigation/native'
-import { useStores } from '@models'
+import { DefaultCareerData, UserCareerStatsData, useStores } from '@models'
 import { translate } from '@translate'
-import { convertNumberToCommasKLC, Device, getGameListType, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
+import { convertNumberToCommasKLC, getGameListType, TRACK_EVENTS, trackCustomEventFirebase, trackEventCleverTap } from '@utils'
 import { ModalType, SwipeModal } from '@components'
 import {
   BadBeatSummaryData,
-  CareerData,
   GameStatsFiltersDataInterface,
   InfoIconCustomData,
   InfoModalContentKeys,
   InitialBadBeatSummaryData,
-  InitialCareerData,
   InitialNoteData,
   InitialPlayerInfoData,
   InitialStatsData,
@@ -37,7 +35,6 @@ import {
 } from './components'
 import { PokerModalUserInfoUtils } from './poker-modal-user-info.utils'
 import { PokerGameUtils } from '../../poker-table-main/utils'
-import { AppLanguage } from '../../../../models/app-state'
 import { GameVariants } from '@constants'
 
 export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, ref: ForwardedRef<PokerModalUserInfoRef>) => {
@@ -69,7 +66,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const playerInfoModalDataRef = useRef<PlayerInfoData>(null)
   const [noteData, setNoteData] = useState<NoteData>(InitialNoteData)
   const noteDataRef = useRef<NoteData>(null)
-  const [careerData, setCareerData] = useState<CareerData>(InitialCareerData)
+  const [careerData, setCareerData] = useState<UserCareerStatsData>(DefaultCareerData)
   const [statsData, setStatsData] = useState<StatsData>(InitialStatsData)
   const [badBeatSummaryData, setBadBeatSummaryData] = useState<BadBeatSummaryData>(InitialBadBeatSummaryData)
   const [editMode, setEditMode] = useState<boolean>(false)
@@ -92,9 +89,9 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   }).current
 
   const getCareerStats = useRef(async () => {
-    if (!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) {
+    if ((!playerInfoModalDataRef.current?.isOpponent || !playerInfoModalDataRef.current?.gameAnonymous) && playerInfoModalDataRef.current?.isTourney) {
       const userId = playerInfoModalDataRef.current?.userId || store?.AuthStore?.userId
-      const careerStatsData = await PokerModalUserInfoUtils.getCareerStats([userId], playerInfoModalDataRef.current?.isTourney, store.WinnersStore)
+      const careerStatsData = await PokerModalUserInfoUtils.getCareerStats([userId], store.MyCareerStore)
       setCareerData(careerStatsData)
     }
   }).current
@@ -111,7 +108,7 @@ export const PokerModalUserInfo = forwardRef((props: PokerModalUserInfoProps, re
   const onModalHide = useRef(() => {
     setPlayerInfoModalData(InitialPlayerInfoData)
     setNoteData(InitialNoteData)
-    setCareerData(InitialCareerData)
+    setCareerData(DefaultCareerData)
     setBadBeatSummaryData(InitialBadBeatSummaryData)
     setStatsData(InitialStatsData)
     setEditMode(false)

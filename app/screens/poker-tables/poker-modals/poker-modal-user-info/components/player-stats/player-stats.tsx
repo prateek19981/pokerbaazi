@@ -1,8 +1,10 @@
 import React, { ForwardedRef, forwardRef, memo, useImperativeHandle, useMemo, useState } from 'react'
-import { PLAYER_STATS_TAB_ITEMS, PlayerStatsProps, PlayerStatsRef, PlayerStatsTabItems } from './player-stats.props'
-import { styles } from './player-stats.styles'
+import { PLAYER_STATS_TAB_ITEMS, PlayerStatsProps, PlayerStatsRef } from './player-stats.props'
 import { View } from 'react-native'
+
 import { CustomFastText, CustomTouchableOpacity } from '@components'
+
+import { styles } from './player-stats.styles'
 import { GameStats } from '../game-stats'
 import { CareerStats } from '../career-stats'
 import { AofStats } from '../aof-stats'
@@ -26,35 +28,33 @@ export const PlayerStats = memo(forwardRef((props: PlayerStatsProps, ref: Forwar
     isAnimShown = false
   } = props
 
-  const [selectedTab, setSelectedTab] = useState<PLAYER_STATS_TAB_ITEMS>(PLAYER_STATS_TAB_ITEMS.GAME_STATS)
+  const TabItems = useMemo((): PLAYER_STATS_TAB_ITEMS[] => {
+    const tabs: PLAYER_STATS_TAB_ITEMS[] = [PLAYER_STATS_TAB_ITEMS.GAME_STATS, PLAYER_STATS_TAB_ITEMS.BBC]
+    if (isTourney) {
+      tabs.splice(1, 0, PLAYER_STATS_TAB_ITEMS.CAREER_STATS)
+    }
+    return tabs
+  }, [isTourney])
 
-  useImperativeHandle(ref, () => ({
-    setSelectedTab
-  }))
+  const [selectedTab, setSelectedTab] = useState<PLAYER_STATS_TAB_ITEMS>(TabItems[0] || PLAYER_STATS_TAB_ITEMS.NONE)
+
+  useImperativeHandle(ref, () => ({ setSelectedTab }))
 
   const PlayerStatsTabs = useMemo(() => {
+    if (!TabItems?.length) { return null }
     return (
         <>
           <View style={styles.TabContainer}>
-            {PlayerStatsTabItems.map((item) => {
-              if (!isTourney && item === PLAYER_STATS_TAB_ITEMS.CAREER_STATS) {
-                return null
-              }
-              return (
-                <CustomTouchableOpacity onPress={() => setSelectedTab(item)}
-                  key={`player-stats-tab-${item}`}
-                  style={styles.TabLabelContainer}>
-                  <View style={styles.TabLabelContainer}>
-                    <CustomFastText style={styles.TabLabelText}>{item}</CustomFastText>
-                  </View>
-                  {item === selectedTab ? <View style={styles.ActiveTabIndicator} /> : null}
-                </CustomTouchableOpacity>
-              )
-            })}
+            {TabItems.map((item) =>
+              <CustomTouchableOpacity onPress={() => setSelectedTab(item)} key={`player-stats-tab-${item}`} style={styles.TabLabelContainer}>
+                <CustomFastText style={styles.TabLabelText}>{item}</CustomFastText>
+                {item === selectedTab ? <View style={styles.ActiveTabIndicator} /> : null}
+              </CustomTouchableOpacity>
+            )}
           </View>
         </>
     )
-  }, [selectedTab, isTourney])
+  }, [selectedTab])
 
   const StatsContent = useMemo(() => {
     switch (selectedTab) {

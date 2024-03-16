@@ -700,7 +700,6 @@ const pokerTableModelHooks = (self) => ({
   getGamePlayerStats: flow(function* (users: StatsUsersInterface[]) {
     try {
       const userIds = users.map(user => user.userId)
-      PokerModalUserInfoUtils.getCareerStats(userIds, self.isTourney, self.rootStore.WinnersStore)
       const statsPeriod = Number(self.rootStore.AppStaticConfigStore.myCareerConfig?.gameStatsConfig?.defaultPeriod || 7)
 
       const gameType: SHOTS_GAME_STATS_GAME_TYPE = PokerModalUserInfoUtils.getShotsGameType(self.isTourney, self.isZoom, self.isTableAllInFold)
