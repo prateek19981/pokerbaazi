@@ -13,10 +13,10 @@ export const myCareerConfig = {
   gameStatsConfig: {
     defaultPeriod: 7,
     gameStatsFilters: [
-      { title: "7 Days", key: "7-days", value: 7 },
-      { title: "30 Days", key: "30-days", value: 30 },
-      { title: "90 Days", key: "90-days", value: 90 },
-      { title: "Lifetime", key: "lifetime", value: 0 }
+      { title: "7 Days", key: "7-days", value: 7, selected: true, desc: '' },
+      { title: "30 Days", key: "30-days", value: 30, selected: false, desc: '' },
+      { title: "90 Days", key: "90-days", value: 90, selected: false, desc: '' },
+      { title: "Lifetime", key: "lifetime", value: 0, selected: false, desc: '' }
     ]
   }
 }

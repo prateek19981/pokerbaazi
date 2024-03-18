@@ -1,5 +1,4 @@
-import React, { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { BadBeatCounterGameProps } from './bad-beat-counter-game.props'
+import React, { memo, useCallback, useEffect, useMemo, useRef } from 'react'
 import { View } from 'react-native'
 import { RunMeterColors, RunMeterInnerProgressWidth, RunMeterNeedleWidth, styles } from './bad-beat-counter-game.styles'
 import {
@@ -9,7 +8,6 @@ import {
   CustomImageBackground,
   CustomLinearGradient,
   CustomTouchableOpacity,
-  Icon,
   ReanimatedCustomImage,
 } from '@components'
 import { images } from '@utils'
@@ -26,8 +24,20 @@ import { convertNumberToCommasKLC } from '@baazi-games/js-common-utils'
 import { InfoField } from '../info-field'
 import { useStores } from '@models'
 import { translate } from '@translate'
-import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
-import { colors } from '@theme'
+import { ContextMenuAction } from 'react-native-context-menu-view'
+import { BadBeatSummaryData, InfoIconCustomData, StatsFilterInterface } from '../../poker-modal-user-info.props'
+import { FilterContextMenu } from '../filter-context-menu'
+
+interface BadBeatCounterGameProps {
+  badBeatSummaryData: BadBeatSummaryData
+  setIsAnimShown: FunctionType
+  isAnimShown: boolean
+  onInfoIconPress: (field: string, isCustomText?: boolean, customData?: InfoIconCustomData) => void
+  getGameBBCData: FunctionType
+  runMeterFilters: StatsFilterInterface[]
+  selectedFilter: StatsFilterInterface
+  setSelectedFilter: (filter: StatsFilterInterface) => void
+}
 
 const TIMING_DURATION = 600
 
@@ -42,14 +52,12 @@ const RunMeterConfig = [
 const InitialRunMeterPosition = RunMeterInnerProgressWidth - RunMeterNeedleWidth
 const RunMeterInputRange = [0.333, 1.667]
 const RunMeterOutputRange = [0, InitialRunMeterPosition]
-const DefaultFilterState = { title: '10 Showdowns', key: '10-showdowns', value: 10 }
 
 export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
 
-  const { badBeatSummaryData, onInfoIconPress, isAnimShown, setIsAnimShown, getGameBBCData, runMeterFilters = [] } = props
-
+  const { badBeatSummaryData, onInfoIconPress, isAnimShown, setIsAnimShown, getGameBBCData, runMeterFilters = [], selectedFilter, setSelectedFilter } = props
   const store = useStores()
-  const [selectedFilter, setSelectedFilter] = useState(runMeterFilters.length ? runMeterFilters[0] : DefaultFilterState)
+
   const ContextMenuActionsFilters: Array<ContextMenuAction> = useMemo(() => {
     const data: Array<ContextMenuAction> = []
     runMeterFilters?.forEach(filter => {
@@ -170,12 +178,7 @@ export const BadBeatCounterGame = memo((props: BadBeatCounterGameProps) => {
       <View style={styles.RunMeterProgressContainer}>
         <View style={styles.RunMeterInfoContainer}>
           <CustomTouchableOpacity style={styles.RunMeterInfoLabelContainer} onPress={onRunMeterPress}><InfoField fieldName={'Run Meter'} /></CustomTouchableOpacity>
-          <ContextMenu actions={ContextMenuActionsFilters} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent} onPress={onContextMenuPress}>
-            <View style={styles.RunMeterFilterContainer}>
-              <CustomFastText style={styles.RunMeterFilterText}>{selectedFilter.title}</CustomFastText>
-              <Icon name={'header-back'} size={16} color={colors.palette.white} style={styles.ArrowStyle} />
-            </View>
-          </ContextMenu>
+          <FilterContextMenu onContextMenuPress={onContextMenuPress} ContextMenuActionsFilters={ContextMenuActionsFilters} selectedTitle={selectedFilter.title} width={140} />
         </View>
         <CustomTouchableOpacity onPress={onRunMeterPress} style={styles.RunMeterProgressInnerContainer}>
           <CustomLinearGradient colors={RunMeterColors} style={styles.RunMeterProgress} useAngle={true} angle={90} />

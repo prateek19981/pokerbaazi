@@ -1,11 +1,30 @@
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native'
 import { colors, fonts } from '@theme'
+import { POPUP_WIDTH } from '../../../constants'
 
 export const styles = StyleSheet.create({
 
   TournamentScoresContainer: {
 
   } as ViewStyle,
+
+  TournamentEmptyScoresContainer: {
+    width: POPUP_WIDTH,
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingBottom: 0,
+  } as ViewStyle,
+
+  EmptyImageStyle: {
+    height: 120,
+    width: 120,
+    marginTop: 0,
+  },
+
+  EmptyTextStyle: {
+    marginTop: 6
+  } as TextStyle,
 
   TournamentScoreContainer: {
     flex: 1,

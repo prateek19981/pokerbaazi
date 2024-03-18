@@ -64,25 +64,21 @@ export interface PokerModalUserInfoProps {
   componentsRef: SharedComponentsRef
 }
 
-export interface RunMeterFilterInterface {
+export interface StatsFilterInterface {
   title: string
   value: number
   key: string
-}
-
-export interface GameStatsFilterInterface {
-  title: string
-  value: number
-  key: string
+  desc: string
+  selected: boolean
 }
 
 export interface RunMeterFiltersDataInterface {
-  filters: RunMeterFilterInterface[]
+  filters: StatsFilterInterface[]
   gameHandsForRunScore: number
 }
 
 export interface GameStatsFiltersDataInterface {
-  filters: GameStatsFilterInterface[]
+  filters: StatsFilterInterface[]
   period: number
 }
 

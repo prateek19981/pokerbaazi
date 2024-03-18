@@ -5,9 +5,9 @@ import { CustomTouchableOpacity } from '@components'
 import { colors } from '@theme'
 import { styles } from './aof-stats.styles'
 import { InfoField } from '../info-field'
-import { AOFStats, AofStatsProps } from './aof-stats.props'
 import { GaugeConfig, LiquidGauge } from 'react-native-liquid-gauge'
 import { StatsFilters } from '../stats-filters'
+import { StatsData, StatsFilterInterface } from '../../poker-modal-user-info.props'
 
 const GaugeDefaultConfig: Partial<GaugeConfig> = {
   minValue: 0,
@@ -22,13 +22,30 @@ const GaugeDefaultConfig: Partial<GaugeConfig> = {
   waveRise: true,
 }
 
+const AOFStats = [
+  { id: 0, title: 'All-In', key: 'allin', value: 0, color: colors.palette.orange },
+  { id: 1, title: 'ATS', key: 'ats', value: 0, color: colors.palette.redF27 },
+  { id: 2, title: 'Fold', key: 'fold', value: 0, color: colors.palette.green00C },
+  { id: 3, title: 'FTA', key: 'fta', value: 0, color: colors.palette.lightblue },
+]
+
+interface AofStatsProps {
+  onInfoIconPress: FunctionType
+  statsData: StatsData
+  onPressShotsLogo: FunctionType
+  getGameStats: (period: number) => Promise<void>
+  gameStatsFilters: StatsFilterInterface[]
+  selectedFilter: StatsFilterInterface
+  setSelectedFilter: (filter: StatsFilterInterface) => void
+}
+
 export const AofStats = memo((props: AofStatsProps) => {
 
-  const { onInfoIconPress, onPressShotsLogo, statsData, gameStatsFilters, getGameStats } = props
+  const { onInfoIconPress, onPressShotsLogo, statsData, gameStatsFilters, getGameStats, selectedFilter, setSelectedFilter } = props
 
   return (
     <View style={styles.StatisticContainer}>
-      <StatsFilters getGameStats={getGameStats} gameStatsFilters={gameStatsFilters} onPressShotsLogo={onPressShotsLogo} />
+      <StatsFilters getGameStats={getGameStats} gameStatsFilters={gameStatsFilters} onPressShotsLogo={onPressShotsLogo} selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
       <View style={styles.AOFStats}>
         {AOFStats.map((stats) => {
           const value = statsData ? statsData[stats.key] || 0 : 0

@@ -1,10 +1,20 @@
 import React, { memo } from 'react'
-import { GameStatsProps } from './game-stats.props'
 import { styles } from './game-stats.styles'
 import { View } from 'react-native'
 import { StatsRow } from '../stats-row'
 import { ShowdownProgress } from '../showdown-progress'
 import { StatsFilters } from '../stats-filters'
+import { StatsData, StatsFilterInterface } from '@screens'
+
+export interface GameStatsProps {
+  onInfoIconPress: FunctionType
+  onPressShotsLogo: FunctionType
+  statsData: StatsData
+  getGameStats: (period: number) => Promise<void>
+  gameStatsFilters: StatsFilterInterface[]
+  selectedFilter: StatsFilterInterface
+  setSelectedFilter: (filter: StatsFilterInterface) => void
+}
 
 export const GameStats = memo((props: GameStatsProps) => {
 
@@ -14,11 +24,13 @@ export const GameStats = memo((props: GameStatsProps) => {
     statsData,
     getGameStats,
     gameStatsFilters,
+    selectedFilter,
+    setSelectedFilter,
   } = props
 
   return (
     <View style={styles.StatisticContainer}>
-      <StatsFilters gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onPressShotsLogo={onPressShotsLogo} />
+      <StatsFilters gameStatsFilters={gameStatsFilters} getGameStats={getGameStats} onPressShotsLogo={onPressShotsLogo} selectedFilter={selectedFilter} setSelectedFilter={setSelectedFilter} />
       <StatsRow onInfoIconPress={onInfoIconPress} statsData={statsData} />
       <ShowdownProgress wsd={statsData.wsd} wtsd={statsData.wtsd} onInfoIconPress={onInfoIconPress} />
     </View>

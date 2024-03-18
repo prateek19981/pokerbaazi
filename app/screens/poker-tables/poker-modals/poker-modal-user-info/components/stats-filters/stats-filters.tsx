@@ -1,29 +1,28 @@
-import React, { memo, useMemo, useRef, useState } from 'react'
+import React, { memo, useMemo, useRef } from 'react'
 import { CustomFastText, CustomImage, CustomTouchableOpacity, Icon } from '@components'
 import { SHOTS_LOGO_HEIGHT, styles } from './stats-filters.styles'
 import { View } from 'react-native'
 import { colors } from '@theme'
 import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
-import { GameStatsFilterInterface } from '@screens'
+import { StatsFilterInterface } from '@screens'
 import { useStores } from '@models'
+import { FilterContextMenu } from '../filter-context-menu'
 
-export interface StatsFiltersProps {
+interface StatsFiltersProps {
   getGameStats: (period: number) => Promise<void>
-  gameStatsFilters: GameStatsFilterInterface[]
+  gameStatsFilters: StatsFilterInterface[]
   onPressShotsLogo: FunctionType
+  selectedFilter: StatsFilterInterface
+  setSelectedFilter: (filter: StatsFilterInterface) => void
 }
-
-const DefaultFilterState = { title: '7 Days', key: '7-days', value: 7 }
 
 export const StatsFilters = memo((props: StatsFiltersProps) => {
 
-  const { getGameStats, gameStatsFilters, onPressShotsLogo } = props
+  const { getGameStats, gameStatsFilters, onPressShotsLogo, selectedFilter, setSelectedFilter } = props
 
   const store = useStores()
   const { myCareerConfig } = store.AppStaticConfigStore
   const { shotsLogoUri = '', shotsLogoAspectRatio = 0 } = myCareerConfig
-
-  const [selectedFilter, setSelectedFilter] = useState(gameStatsFilters.length ? gameStatsFilters[0] : DefaultFilterState)
 
   const ContextMenuActionsFilters: Array<ContextMenuAction> = useMemo(() => {
     const data: Array<ContextMenuAction> = []
@@ -47,12 +46,7 @@ export const StatsFilters = memo((props: StatsFiltersProps) => {
 
   return (
     <View style={styles.Container}>
-      <ContextMenu actions={ContextMenuActionsFilters} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent} onPress={onContextMenuPress}>
-        <View style={styles.FilterContainer}>
-          <CustomFastText style={styles.FilterText}>{selectedFilter.title}</CustomFastText>
-          <Icon name={'header-back'} size={16} color={colors.palette.white} style={styles.ArrowStyle} />
-        </View>
-      </ContextMenu>
+      <FilterContextMenu onContextMenuPress={onContextMenuPress} ContextMenuActionsFilters={ContextMenuActionsFilters} selectedTitle={selectedFilter.title} width={100} />
       {(shotsLogoUri && Number(shotsLogoAspectRatio))
         ? <CustomTouchableOpacity onPress={onPressShotsLogo}>
             <CustomImage source={{ uri: shotsLogoUri }} style={[styles.ShotsLogo, { width: SHOTS_LOGO_HEIGHT * Number(shotsLogoAspectRatio) }]}/>

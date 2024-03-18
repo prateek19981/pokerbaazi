@@ -1,37 +1,27 @@
-import React, { memo, useMemo, useRef, useState } from 'react'
+import React, { memo, useMemo, useRef } from 'react'
 import { styles } from './career-stats.styles'
 import { View } from 'react-native'
-import { CustomFastText, Icon } from '@components'
 import { UserCareerStatsData } from '@models'
-import ContextMenu, { ContextMenuAction } from 'react-native-context-menu-view'
+import { ContextMenuAction } from 'react-native-context-menu-view'
 import { LifetimeCareerStats } from '../lifetime-career-stats'
 import { TournamentScores } from '../tournament-scores'
-import { colors } from '@theme'
+import { StatsFilterInterface } from '@screens'
+import { careerFilters, CareerStatsKeys } from '../player-stats'
+import { FilterContextMenu } from '../filter-context-menu'
 
 interface CareerStatsProps {
   careerData: UserCareerStatsData
+  selectedFilter: StatsFilterInterface
+  setSelectedFilter: (filter: StatsFilterInterface) => void
 }
-
-enum CareerStatsKeys {
-  CAREER= 'tournament-career',
-  TOP_FIVE_SCORES= 'top-five-scores',
-  RECENT_FIVE_SCORES= 'recent-five-scores'
-}
-
-const tournamentScoresFilters = [
-  { title: 'Tournament Career', selected: true, key: CareerStatsKeys.CAREER, desc: 'Lifetime Career Stats' },
-  { title: 'Top Scores', selected: false, key: CareerStatsKeys.TOP_FIVE_SCORES, desc: 'Showing top 5 tournaments' },
-  { title: 'Recent Scores', selected: false, key: CareerStatsKeys.RECENT_FIVE_SCORES, desc: 'Showing last 5 tournaments' }
-]
 
 export const CareerStats = memo((props: CareerStatsProps) => {
 
-  const { careerData } = props
-  const [selectedFilter, setSelectedFilter] = useState(tournamentScoresFilters[0])
+  const { careerData, selectedFilter, setSelectedFilter } = props
 
   const ContextMenuActionsFilters: Array<ContextMenuAction> = useMemo(() => {
     const data: Array<ContextMenuAction> = []
-    tournamentScoresFilters.forEach(filter => {
+    careerFilters.forEach(filter => {
       data.push({ title: filter.title, selected: selectedFilter.key === filter.key })
     })
     return data
@@ -39,7 +29,7 @@ export const CareerStats = memo((props: CareerStatsProps) => {
 
   const onContextMenuPress = useRef(({ nativeEvent }) => {
     if (nativeEvent?.index === 0 || nativeEvent?.index) {
-      const userSelection = tournamentScoresFilters[nativeEvent.index]
+      const userSelection = careerFilters[nativeEvent.index]
       setSelectedFilter(userSelection)
     }
   }).current
@@ -60,12 +50,7 @@ export const CareerStats = memo((props: CareerStatsProps) => {
   return (
     <View style={styles.TournamentStatisticContainer}>
       <View style={styles.FiltersRow}>
-        <ContextMenu actions={ContextMenuActionsFilters} dropdownMenuMode={true} previewBackgroundColor={colors.palette.transparent} onPress={onContextMenuPress}>
-          <View style={styles.FilterContainer}>
-            <CustomFastText style={styles.FilterText}>{selectedFilter.title}</CustomFastText>
-            <Icon name={'header-back'} size={16} color={colors.palette.white} style={styles.ArrowStyle} />
-          </View>
-        </ContextMenu>
+        <FilterContextMenu onContextMenuPress={onContextMenuPress} ContextMenuActionsFilters={ContextMenuActionsFilters} selectedTitle={selectedFilter.title} width={160} />
       </View>
       {CareerStatsContent}
     </View>

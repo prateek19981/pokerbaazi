@@ -123,28 +123,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'center'
   } as ViewStyle,
 
-  RunMeterFilterContainer: {
-    width: 140,
-    height: 32,
-    backgroundColor: colors.modalHeaderBackgroundColor,
-    borderRadius: 6,
-    marginHorizontal: 10,
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexDirection: 'row'
-  } as ViewStyle,
-
-  RunMeterFilterText: {
-    fontFamily: fonts.medium,
-    fontSize: 12,
-    color: colors.palette.white
-  } as TextStyle,
-
-  ArrowStyle: {
-    transform: [{ rotate: '-90deg' }],
-    marginLeft: 4,
-  } as ViewStyle,
-
   RunMeterProgress: {
     position: 'absolute',
     top: (RunMeterImageSize / 2) - (RunMeterProgressBarHeight / 2),
